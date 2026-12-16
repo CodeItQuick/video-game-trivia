@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { TruthCheck, Verdict } from './lesson-types';
+import absentValues from '../../absent.json';
+
+const { absent } = absentValues;
 
 // Every statement shows at once, unlike the stepped game and deck. A pick
 // stamps the verdict. QUIZ-599. QUIZ-726: a finding page shows its paragraph above the check.
-const props = defineProps<{ checks: TruthCheck[] }>();
+const properties = defineProps<{ checks: TruthCheck[] }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
 const emit = defineEmits<{ finished: [done: boolean] }>();
 
@@ -21,15 +24,25 @@ const list = useTemplateRef<HTMLElement>('list');
 const announcement = ref('');
 const IN_WORDS: Record<Verdict, string> = { True: 'true', False: 'false', Partly: 'partly true' };
 const resultText = (index: number) => {
-  const verdict = props.checks[index]!.verdict;
+  const verdict = properties.checks[index]!.verdict;
   const statement = `The statement is ${IN_WORDS[verdict]}.`;
   return picks.value[index] === verdict ? `Right. ${statement}` : `Wrong. You said ${IN_WORDS[picks.value[index]!]}. ${statement}`;
 };
 
-const picks = ref<(Verdict | null)[]>(props.checks.map(() => null));
-const right = computed(() => picks.value.filter((pick, index) => pick === props.checks[index]!.verdict).length);
-const judged = computed(() => picks.value.filter(pick => pick !== null).length);
-watch(judged, count => emit('finished', count === props.checks.length), { immediate: true });
+const noPicks = properties.checks.map(() => absent);
+const picks = ref<(Verdict | null)[]>(noPicks);
+const right = computed(() => {
+  const rightPicks = picks.value.filter((pick, index) => pick === properties.checks[index]!.verdict);
+  return rightPicks.length;
+});
+const judged = computed(() => {
+  const madePicks = picks.value.filter(pick => pick !== null);
+  return madePicks.length;
+});
+watch(judged, count => {
+  const isAllJudged = count === properties.checks.length;
+  emit('finished', isAllJudged);
+}, { immediate: true });
 
 const pick = (index: number, verdict: Verdict) => {
   if (picks.value[index] !== null) {return;}
@@ -37,13 +50,16 @@ const pick = (index: number, verdict: Verdict) => {
   // Named by its number, so two results in the same words still change the region.
   announcement.value = `Statement ${index + 1}: ${resultText(index)}`;
   // QUIZ-701. The verdict buttons go, so the focus moves to the result that replaces them.
-  void nextTick(() => list.value?.children[index]?.querySelector<HTMLElement>('.truth-result')?.focus());
+  void nextTick(() => {
+    const result = list.value?.children[index]?.querySelector<HTMLElement>('.truth-result');
+    result?.focus();
+  });
 };
 
 const dotClass = (index: number) => {
   const chosen = picks.value[index];
   if (chosen === null) {return 'border-border-control';}
-  return chosen === props.checks[index]!.verdict ? 'bg-correct border-correct' : 'bg-incorrect border-incorrect';
+  return chosen === properties.checks[index]!.verdict ? 'bg-correct border-correct' : 'bg-incorrect border-incorrect';
 };
 </script>
 

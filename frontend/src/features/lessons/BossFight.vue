@@ -3,10 +3,13 @@ import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { BossQuestion } from './lesson-types';
 import { answerLabel } from './answer-label';
 import RoundFade from './RoundFade.vue';
+import absentValues from '../../absent.json';
+
+const { absent } = absentValues;
 
 // The bank questions of the lesson's claims, one at a time. A right answer
 // knocks a segment off the boss bar, a wrong one costs a heart. QUIZ-600.
-const props = defineProps<{ questions: BossQuestion[] }>();
+const properties = defineProps<{ questions: BossQuestion[] }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
 const emit = defineEmits<{ finished: [done: boolean] }>();
 
@@ -15,31 +18,41 @@ const HEARTS = 3;
 const fight = useTemplateRef<HTMLElement>('fight');
 // QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
 // QUIZ-711. A new round mounts after the old one fades out, so the focus moves again when it enters.
-let focusSelector = '';
-const refocus = () => fight.value?.querySelector<HTMLElement>(focusSelector)?.focus();
+const focusSelector = ref('');
+const refocus = () => {
+  const target = fight.value?.querySelector<HTMLElement>(focusSelector.value);
+  target?.focus();
+};
 const focus = (selector: string) => {
-  focusSelector = selector;
+  focusSelector.value = selector;
   void nextTick(refocus);
 };
 
 const index = ref(0);
-const picked = ref<number | null>(null);
+const picked = ref<number | null>(absent);
 const hits = ref(0);
 const hearts = ref(HEARTS);
 
-const question = computed(() => props.questions[index.value]!);
+const question = computed(() => properties.questions[index.value]!);
 const defeated = computed(() => hearts.value === 0);
-const won = computed(() => !defeated.value && index.value === props.questions.length);
+const won = computed(() => !defeated.value && index.value === properties.questions.length);
 const fighting = computed(() => !defeated.value && !won.value);
-watch(fighting, active => emit('finished', !active), { immediate: true });
+watch(fighting, active => {
+  const isDone = !active;
+  emit('finished', isDone);
+}, { immediate: true });
 // Only a clean sweep empties the boss bar, so only a clean sweep defeats the boss.
-const bossLeft = computed(() => props.questions.length - hits.value);
+const bossLeft = computed(() => properties.questions.length - hits.value);
 const resultText = computed(() => {
   const answer = `The answer is “${question.value?.options[question.value.answer]}”.`;
   return picked.value === question.value?.answer ? `Right. ${answer} The boss takes a hit.` : `Wrong. ${answer} You lose a heart.`;
 });
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.
-const announcement = computed(() => (picked.value === null ? '' : `${resultText.value}${defeated.value ? ' Out of hearts.' : ''}`));
+const announcement = computed(() => {
+  if (picked.value === null) {return '';}
+  const outOfHearts = defeated.value ? ' Out of hearts.' : '';
+  return `${resultText.value}${outOfHearts}`;
+});
 
 const pick = (option: number) => {
   if (picked.value !== null) {return;}
@@ -51,13 +64,13 @@ const pick = (option: number) => {
 
 const next = () => {
   index.value++;
-  picked.value = null;
+  picked.value = absent;
   focus('.boss-option, .boss-won');
 };
 
 const retry = () => {
   index.value = 0;
-  picked.value = null;
+  picked.value = absent;
   hits.value = 0;
   hearts.value = HEARTS;
   focus('.boss-option');

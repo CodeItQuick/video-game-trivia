@@ -7,10 +7,10 @@ defineProps<{
 }>();
 
 /**
- * QUIZ-080. No difficulty section: the folklore hunt has no tiers, and its
- * categories are the areas the claims came from, which the topic sections
- * below already report.
- */
+QUIZ-080. No difficulty section: the folklore hunt has no tiers, and its
+categories are the areas the claims came from, which the topic sections
+below already report.
+*/
 </script>
 
 <template>

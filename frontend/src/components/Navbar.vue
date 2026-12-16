@@ -8,17 +8,16 @@ interface NavItem {
   icon?: string;
 }
 
-interface Props {
+interface Properties {
   items: NavItem[];
   activeItem?: string;
-  /** Where the API lives, so the account can be deleted. QUIZ-138. */
+  /**
+  Where the API lives, so the account can be deleted. QUIZ-138.
+  */
   hostAddress?: string;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  activeItem: '',
-  hostAddress: ''
-});
+const { items, activeItem = '', hostAddress = '' } = defineProps<Properties>();
 
 const emit = defineEmits<{
   itemClick: [itemId: string];
@@ -37,15 +36,16 @@ const handleClick = (item: NavItem) => {
 const session = useAuthSession();
 
 /**
- * QUIZ-138. Deleting is irreversible and cannot be undone by logging back in,
- * so it asks first. A browser dialog rather than a modal: this is one
- * destructive action on one screen, and a modal would be more code than the
- * thing it guards.
- */
+QUIZ-138. Deleting is irreversible and cannot be undone by logging back in,
+so it asks first. A browser dialog rather than a modal: this is one
+destructive action on one screen, and a modal would be more code than the
+thing it guards.
+*/
 const removeAccount = async () => {
-  if (!window.confirm('Delete your account and every result kept against it? This cannot be undone.')) {return;}
+  if (!globalThis.confirm('Delete your account and every result kept against it? This cannot be undone.')) {return;}
 
-  const deleted = await didDeleteAccount(props.hostAddress, await session.token());
+  const token = await session.token();
+  const deleted = await didDeleteAccount(hostAddress, token);
   if (deleted) {session.logOut();}
 };
 </script>

@@ -2,38 +2,52 @@
 import { onMounted, ref } from 'vue';
 
 /**
- * QUIZ-629. A pointer from the results to the lessons for the weakest topic.
- * A lesson group is titled with a bank category, so a weakest topic whose tag
- * names a group has lessons. A free descriptive tag names no group and is
- * skipped. With no such topic, or a failed request, nothing is drawn.
- */
-const props = defineProps<{
+QUIZ-629. A pointer from the results to the lessons for the weakest topic.
+A lesson group is titled with a bank category, so a weakest topic whose tag
+names a group has lessons. A free descriptive tag names no group and is
+skipped. With no such topic, or a failed request, nothing is drawn.
+*/
+const properties = defineProps<{
   sessionId: string;
   hostAddress: string;
   questionerType: string;
 }>();
 
-type Topic = { tag: string };
-
-const area = props.questionerType.replace(/-/g, '_');
-const topic = ref<string | null>(null);
+const area = properties.questionerType.replaceAll('-', '_');
+const topic = ref<string>();
 
 const getJson = async (path: string) => {
-  const response = await fetch(`${props.hostAddress}${path}`);
-  if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
-  return response.json();
+  const url = `${properties.hostAddress}${path}`;
+  const response = await fetch(url);
+  if (!response.ok) {
+    const serverError = `Server error: ${response.status}`;
+    throw new Error(serverError);
+  }
+  const body = await response.json();
+  return body;
 };
 
 onMounted(async () => {
   try {
-    const [stats, listing] = await Promise.all([
-      getJson(`/api/statistics?session_id=${props.sessionId}`),
-      getJson(`/api/lessons?area=${encodeURIComponent(area)}`),
-    ]);
-    const groups = new Set((listing.lessons ?? []).map((lesson: { group: string | null }) => lesson.group));
-    topic.value = (stats.weakestTopics ?? []).find((weak: Topic) => groups.has(weak.tag))?.tag ?? null;
+    type Topic = { tag: string };
+    const statisticsPath = `/api/statistics?session_id=${properties.sessionId}`;
+    const encodedArea = encodeURIComponent(area);
+    const lessonsPath = `/api/lessons?area=${encodedArea}`;
+    const statisticsRequest = getJson(statisticsPath);
+    const lessonsRequest = getJson(lessonsPath);
+    const requests = [statisticsRequest, lessonsRequest];
+    const [stats, listing] = await Promise.all(requests);
+    const lessons = listing.lessons ?? [];
+    const lessonGroups = lessons.map((lesson: { group: string | null }) => lesson.group);
+    const groups = new Set(lessonGroups);
+    const weakestTopics = stats.weakestTopics ?? [];
+    const weakestWithLessons = weakestTopics.find((weak: Topic) => {
+      const hasLessons = groups.has(weak.tag);
+      return hasLessons;
+    });
+    topic.value = weakestWithLessons?.tag;
   } catch {
-    topic.value = null;
+    topic.value = undefined;
   }
 });
 </script>

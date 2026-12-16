@@ -4,15 +4,29 @@ import type { StatisticsData } from '../statistics-types';
 import { getPerformanceFillClass, getPerformanceChipClass } from '../statistics-types';
 import { toFactorScores, describeFactorBand } from './work-style-factors';
 
-const props = defineProps<{
+const properties = defineProps<{
   stats: StatisticsData;
 }>();
 
-const factors = computed(() => toFactorScores(props.stats.personalityScores));
+const factors = computed(() => {
+  const factorScores = toFactorScores(properties.stats.personalityScores);
+  return factorScores;
+});
 
-const rankedFactors = computed(() => [...factors.value].sort((a, b) => b.score - a.score));
-const strongestFactors = computed(() => rankedFactors.value.slice(0, 3));
-const developmentAreas = computed(() => rankedFactors.value.slice(-3).reverse());
+const rankedFactors = computed(() => {
+  const highestScoreFirst = [...factors.value];
+  highestScoreFirst.sort((a, b) => b.score - a.score);
+  return highestScoreFirst;
+});
+const strongestFactors = computed(() => {
+  const topThree = rankedFactors.value.slice(0, 3);
+  return topThree;
+});
+const developmentAreas = computed(() => {
+  const bottomThree = rankedFactors.value.slice(-3);
+  bottomThree.reverse();
+  return bottomThree;
+});
 </script>
 
 <template>

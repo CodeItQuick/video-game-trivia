@@ -7,23 +7,23 @@ defineProps<{
 }>();
 
 /**
- * QUIZ-137. The account is asked for here because this is the only moment the
- * visitor has something to lose. Asking before the test trades a score nobody
- * has yet for a sign-up form.
- *
- * The score renders above this. Declining is one click and is not asked again
- * in this sitting, and a player who is already logged in never sees it.
- */
+QUIZ-137. The account is asked for here because this is the only moment the
+visitor has something to lose. Asking before the test trades a score nobody
+has yet for a sign-up form.
+
+The score renders above this. Declining is one click and is not asked again
+in this sitting, and a player who is already logged in never sees it.
+*/
 const session = useAuthSession();
 const declined = ref(false);
 
 /**
- * The rating this sitting earns for the whole role, not for one bank. QUIZ-132.
- *
- * The bands match the four tiers the branch banks are written to, so a player
- * who reads "Senior Backend Developer" here and "Senior" on a branch node is
- * being told the same thing twice rather than two different things.
- */
+The rating this sitting earns for the whole role, not for one bank. QUIZ-132.
+
+The bands match the four tiers the branch banks are written to, so a player
+who reads "Senior Backend Developer" here and "Senior" on a branch node is
+being told the same thing twice rather than two different things.
+*/
 const getRankName = (mmr: number): string => {
   if (mmr < 2000) {return 'Aspiring Backend Developer';}
   if (mmr < 2500) {return 'Junior Backend Developer';}

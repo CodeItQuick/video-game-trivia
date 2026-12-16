@@ -4,8 +4,11 @@ import type { StatisticsData } from '../../quizzes/statistics-types';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 import TagMasteryMap from '../../components/TagMasteryMap.vue';
 import BeliefAudit from '../../components/BeliefAudit.vue';
+import absentValues from '../../absent.json';
 
-const props = defineProps<{
+const { absent } = absentValues;
+
+const properties = defineProps<{
   show: boolean;
   sessionId: string;
   hostAddress: string;
@@ -16,27 +19,34 @@ const emit = defineEmits<{
   close: [];
 }>();
 
-const stats = ref<StatisticsData | null>(null);
+const stats = ref<StatisticsData>();
 const loading = ref(true);
-const error = ref<string | null>(null);
+const error = ref<string>();
 
-const quizDefinition = computed(() => quizDefinitionFor(props.questionerType));
+const quizDefinition = computed(() => {
+  const definition = quizDefinitionFor(properties.questionerType);
+  return definition;
+});
 
 const fetchStatistics = async () => {
-  error.value = null;
+  error.value = undefined;
   try {
     loading.value = true;
-    const response = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`);
-    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
+    const statisticsUrl = `${properties.hostAddress}/api/statistics?session_id=${properties.sessionId}`;
+    const response = await fetch(statisticsUrl);
+    if (!response.ok) {
+      const serverError = `Server error: ${response.status}`;
+      throw new Error(serverError);
+    }
     stats.value = await response.json();
-  } catch (e) {
+  } catch {
     error.value = 'Failed to load statistics. Please try again.';
   } finally {
     loading.value = false;
   }
 };
 
-watch(() => props.show, (newValue) => {
+watch(() => properties.show, (newValue) => {
   if (newValue) {
     fetchStatistics();
   }
@@ -46,20 +56,20 @@ watch(() => props.show, (newValue) => {
 // trap, Escape to dismiss, an inert background and focus restored to the
 // trigger. jsdom implements none of the API, so every call is optional and the
 // real behaviour is covered in e2e.
-const dialog = ref<HTMLDialogElement | null>(null);
+const dialog = ref<HTMLDialogElement | null>(absent);
 
-watch(() => props.show, async (show) => {
+watch(() => properties.show, async (show) => {
   await nextTick();
-  const el = dialog.value;
-  if (!el) {return;}
-  if (show && !el.open) {el.showModal?.();}
-  if (!show && el.open) {el.close?.();}
+  const element = dialog.value;
+  if (!element) {return;}
+  if (show && !element.open) {element.showModal?.();}
+  if (!show && element.open) {element.close?.();}
 });
 
 // Escape and any other native dismissal route back through the parent's state.
-// Guarded on props.show so closing from the parent does not emit a second time.
+// Guarded on properties.show so closing from the parent does not emit a second time.
 const closeFromNative = () => {
-  if (props.show) {emit('close');}
+  if (properties.show) {emit('close');}
 };
 
 // On a <dialog> the backdrop is the element itself, so a click that lands on

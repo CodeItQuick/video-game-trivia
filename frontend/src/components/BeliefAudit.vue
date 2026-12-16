@@ -2,15 +2,15 @@
 import type { BeliefEntry } from '../quizzes/statistics-types';
 
 /**
- * The belief audit. QUIZ-082.
- *
- * An LLM reproduces folklore as fluently as findings, so being confident is
- * not being right. This names the questions where the answer the player picked
- * is the belief the research does not support, and what was measured instead.
- *
- * An empty audit says so out loud. A blank panel would read as a missing
- * feature rather than as a clean run.
- */
+The belief audit. QUIZ-082.
+
+An LLM reproduces folklore as fluently as findings, so being confident is
+not being right. This names the questions where the answer the player picked
+is the belief the research does not support, and what was measured instead.
+
+An empty audit says so out loud. A blank panel would read as a missing
+feature rather than as a clean run.
+*/
 defineProps<{
   entries: BeliefEntry[];
 }>();
@@ -36,7 +36,7 @@ defineProps<{
         <p v-if="entry.measuredInstead" class="mt-1 mb-0 text-[0.9rem] text-sage-hover">
           What was measured: {{ entry.measuredInstead }}
         </p>
-        <ul v-if="entry.sources.length" class="mt-2 mb-0 pl-4 list-disc">
+        <ul v-if="entry.sources.length > 0" class="mt-2 mb-0 pl-4 list-disc">
           <li v-for="source in entry.sources" :key="source.n" class="text-[0.8rem] text-text-secondary">
             <a :href="source.url" target="_blank" rel="noopener" class="underline">{{ source.title }}</a>
             <span v-if="source.year"> ({{ source.year }})</span>

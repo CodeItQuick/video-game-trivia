@@ -4,7 +4,13 @@ import QuestionEvidence from './QuestionEvidence.vue';
 import type { QuestionReviewData } from './question-review-types';
 import type { LessonIndex } from '../features/lessons/lesson-types';
 
-const props = withDefaults(defineProps<{
+const {
+  review,
+  heading,
+  whyAfterAnswers = false,
+  collapsibleWhy = false,
+  lessonIndex,
+} = defineProps<{
   review: QuestionReviewData;
   // Shown above the question. Omitted in a list, where the position is the heading.
   heading?: string;
@@ -13,19 +19,19 @@ const props = withDefaults(defineProps<{
   // Fold Why away behind a toggle. Useful in a list of ten reviews.
   collapsibleWhy?: boolean;
   lessonIndex?: LessonIndex;
-}>(), {
-  whyAfterAnswers: false,
-  collapsibleWhy: false,
-});
+}>();
 
 // Correctness is read off the review itself, not off a shared "last answer"
 // ref, so a list of reviews colours each question by its own outcome.
-const isCorrect = computed(() => props.review.userAnswerIndex === props.review.correctAnswerIndex);
-const isPartialAnswer = computed(() => !isCorrect.value && (props.review.partialCredit ?? 0) > 0);
+const isCorrect = computed(() => review.userAnswerIndex === review.correctAnswerIndex);
+const isPartialAnswer = computed(() => !isCorrect.value && (review.partialCredit ?? 0) > 0);
 
-const hasWhy = computed(() =>
-  Boolean(props.review.explanation) || (props.review.citations ?? []).length > 0
-);
+const hasWhy = computed(() => {
+  const hasExplanation = Boolean(review.explanation);
+  const citations = review.citations ?? [];
+  const hasWhyContent = hasExplanation || citations.length > 0;
+  return hasWhyContent;
+});
 </script>
 
 <template>

@@ -84,7 +84,7 @@
               </div>
               <!-- QUIZ-121. Without it the node is a picture and a number. -->
               <p v-if="measures(branch)" class="branch__measures">{{ measures(branch) }}</p>
-              <p v-if="branch.dependsOn.length" class="branch__after">
+              <p v-if="branch.dependsOn.length > 0" class="branch__after">
                 After {{ branch.dependsOn.map(labelFor).join(' and ') }}
               </p>
               <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
@@ -93,13 +93,13 @@
 
               <!-- QUIZ-888. One segment a topic, in reading order. The bar is a
                    picture of the line under it, so a screen reader skips it. -->
-              <template v-if="topicsOf(branch).length">
+              <template v-if="topicsOf(branch).length > 0">
                 <span class="branch__bar" aria-hidden="true">
                   <span
                     v-for="topic in topicsOf(branch)"
                     :key="topic.title"
                     class="branch__segment"
-                    :class="{ 'branch__segment--done': topicDone(topic) }"
+                    :class="{ 'branch__segment--done': isTopicDone(topic) }"
                   />
                 </span>
                 <span class="branch__topics-done">{{ topicsDone(branch) }} of {{ topicsOf(branch).length }} topics done</span>
@@ -128,8 +128,11 @@ import AppButton from '../../components/AppButton.vue';
 import { useAuthSession } from '../../auth-session';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
+import absentValues from '../../absent.json';
 
-const props = defineProps<{
+const { absent } = absentValues;
+
+const properties = defineProps<{
   hostAddress: string;
   trackId?: string;
 }>();
@@ -139,12 +142,18 @@ const emit = defineEmits<{
 }>();
 
 interface BranchRating {
-  /** 0 is a branch never started. 1 to 4 are Junior through Staff. */
+  /**
+  0 is a branch never started. 1 to 4 are Junior through Staff.
+  */
   level: 0 | 1 | 2 | 3 | 4;
   label: string;
-  /** The net MMR earned here, floored at zero. QUIZ-150. */
+  /**
+  The net MMR earned here, floored at zero. QUIZ-150.
+  */
   progress: number;
-  /** The progress that completes this branch. QUIZ-151. */
+  /**
+  The progress that completes this branch. QUIZ-151.
+  */
   threshold: number;
 }
 
@@ -152,7 +161,9 @@ interface Topic {
   title: string;
   lessonCount: number;
   lessonsCompleted: number;
-  /** QUIZ-890. The player scored 8 of 10 in a sitting on this topic alone. */
+  /**
+  QUIZ-890. The player scored 8 of 10 in a sitting on this topic alone.
+  */
   passed?: boolean;
 }
 
@@ -162,22 +173,36 @@ interface TrackBranch {
   questionerType: string | null;
   dependsOn: string[];
   built: boolean;
-  /** How many lessons teach this branch. QUIZ-540. */
+  /**
+  How many lessons teach this branch. QUIZ-540.
+  */
   lessonCount: number;
-  /** How many of them this player has completed. QUIZ-662. */
+  /**
+  How many of them this player has completed. QUIZ-662.
+  */
   lessonsCompleted: number;
-  /** QUIZ-889. The topics in reading order, with the lessons of each. */
+  /**
+  QUIZ-889. The topics in reading order, with the lessons of each.
+  */
   topics?: Topic[];
-  /** Null on a branch with no bank: there is nothing to have reached. */
+  /**
+  Null on a branch with no bank: there is nothing to have reached.
+  */
   rating: BranchRating | null;
-  /** Null on a branch with no bank. QUIZ-150. */
+  /**
+  Null on a branch with no bank. QUIZ-150.
+  */
   progress: { progress: number; complete: boolean } | null;
 }
 
 interface TrackScore {
-  /** Summed progress as a percentage of summed thresholds. QUIZ-152. */
+  /**
+  Summed progress as a percentage of summed thresholds. QUIZ-152.
+  */
   score: number;
-  /** Branches finished. Completion is permanent. QUIZ-152. */
+  /**
+  Branches finished. Completion is permanent. QUIZ-152.
+  */
   complete: number;
   rateable: number;
 }
@@ -191,25 +216,29 @@ interface Track {
 
 const session = useAuthSession();
 
-const track = ref<Track | null>(null);
+const track = ref<Track>();
 const loading = ref(true);
-const error = ref<string | null>(null);
+const error = ref<string | null>(absent);
 
 const load = async () => {
   loading.value = true;
-  error.value = null;
+  error.value = absent;
   try {
-    const id = props.trackId ?? 'backend-developer';
+    const id = properties.trackId ?? 'backend-developer';
     // The same localStorage GUID the lobby sends when it starts a sitting. It is
     // what makes the ratings this player's rather than nobody's. QUIZ-135: a
     // verified token overrides it, so an account's ratings follow it to a
     // second device.
     const token = await session.token();
-    const response = await fetch(
-      `${props.hostAddress}/api/track?track=${encodeURIComponent(id)}&player_id=${playerId()}`,
-      ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
-    );
-    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
+    const encodedId = encodeURIComponent(id);
+    const player = playerId();
+    const trackUrl = `${properties.hostAddress}/api/track?track=${encodedId}&player_id=${player}`;
+    const requestOptions = token ? [{ headers: { Authorization: `Bearer ${token}` } }] : [];
+    const response = await fetch(trackUrl, ...requestOptions);
+    if (!response.ok) {
+      const serverError = `Server error: ${response.status}`;
+      throw new Error(serverError);
+    }
     track.value = await response.json();
     document.title = pageTitle(track.value!.label);
   } catch {
@@ -233,58 +262,77 @@ const labelFor = (id: string): string =>
 const definitionFor = (branch: TrackBranch) =>
   quizRegistry.find(quiz => quiz.questionerType === branch.questionerType);
 
-/** What this branch's quiz measures, from the registry. Empty on an unbuilt branch. */
+/**
+What this branch's quiz measures, from the registry. Empty on an unbuilt branch.
+*/
 const measures = (branch: TrackBranch): string => definitionFor(branch)?.description ?? '';
 
-const starting = ref<string | null>(null);
+const starting = ref<string>();
 
 /**
- * QUIZ-656. The first built branch, in the track's order, that is not complete.
- * Undefined until the player has a rung anywhere, because before that the role
- * test is the way in and keeps the one full accent on the page.
- */
+QUIZ-656. The first built branch, in the track's order, that is not complete.
+Undefined until the player has a rung anywhere, because before that the role
+test is the way in and keeps the one full accent on the page.
+*/
 const nextStepId = computed<string | undefined>(() => {
   const branches = track.value?.branches ?? [];
-  if (!branches.some(branch => (branch.rating?.level ?? 0) > 0)) {return undefined;}
-  return branches.find(branch => branch.built && !branch.progress?.complete)?.id;
+  const isUnstarted = branches.every(branch => (branch.rating?.level ?? 0) <= 0);
+  if (isUnstarted) {return;}
+  const nextBranch = branches.find(branch => branch.built && !branch.progress?.complete);
+  return nextBranch?.id;
 });
 
-/** QUIZ-887. The rung name and the raw MMR read as a code. A percentage of the threshold does not. */
-const quizPercent = (rating: BranchRating): string =>
-  `Quiz ${Math.min(100, Math.floor((rating.progress / rating.threshold) * 100))}%`;
+/**
+QUIZ-887. The rung name and the raw MMR read as a code. A percentage of the threshold does not.
+*/
+const quizPercent = (rating: BranchRating): string => {
+  const share = (rating.progress / rating.threshold) * 100;
+  const percent = Math.floor(share);
+  const cappedPercent = Math.min(100, percent);
+  return `Quiz ${cappedPercent}%`;
+};
 
-/** QUIZ-540. The lessons area is the branch id with '_' for '-'. */
-const areaOf = (branch: TrackBranch): string => branch.id.replace(/-/g, '_');
+/**
+QUIZ-540. The lessons area is the branch id with '_' for '-'.
+*/
+const areaOf = (branch: TrackBranch): string => branch.id.replaceAll('-', '_');
 
 const topicsOf = (branch: TrackBranch): Topic[] => branch.topics ?? [];
 
 /**
- * QUIZ-890. A topic is done when its lessons are complete and its quiz is
- * passed. A topic with no lessons yet is done on the quiz alone.
- */
-const topicDone = (topic: Topic): boolean => topic.passed === true && topic.lessonsCompleted === topic.lessonCount;
+QUIZ-890. A topic is done when its lessons are complete and its quiz is
+passed. A topic with no lessons yet is done on the quiz alone.
+*/
+const isTopicDone = (topic: Topic): boolean => topic.passed === true && topic.lessonsCompleted === topic.lessonCount;
 
-const topicsDone = (branch: TrackBranch): number => topicsOf(branch).filter(topicDone).length;
-
-/** The questioner behind the whole-role sitting, keyed by track id. QUIZ-132. */
-const ROLE_TEST = props.trackId ?? 'backend-developer';
+const topicsDone = (branch: TrackBranch): number => {
+  const topics = topicsOf(branch);
+  const doneTopics = topics.filter(topic => isTopicDone(topic));
+  return doneTopics.length;
+};
 
 /**
- * QUIZ-162. The whole-role test offers no picker and is sent no tags. It draws
- * across thirteen banks, and a tag from one of them would narrow it to that
- * branch while still reporting itself as a sitting across the role.
- */
+The questioner behind the whole-role sitting, keyed by track id. QUIZ-132.
+*/
+const ROLE_TEST = properties.trackId ?? 'backend-developer';
+
+/**
+QUIZ-162. The whole-role test offers no picker and is sent no tags. It draws
+across thirteen banks, and a tag from one of them would narrow it to that
+branch while still reporting itself as a sitting across the role.
+*/
 const startRoleTest = () => startType(ROLE_TEST, ROLE_TEST, []);
 
 const startType = async (startingId: string, questionerType: string, tags: string[]) => {
-  error.value = null;
+  error.value = absent;
   starting.value = startingId;
   try {
-    const started = await startQuiz(props.hostAddress, questionerType, tags, await session.token());
+    const token = await session.token();
+    const started = await startQuiz(properties.hostAddress, questionerType, tags, token);
     if (started.sessionId) {emit('gameCreated', started.sessionId, questionerType, started.notice);}
     else {error.value = started.error;}
   } finally {
-    starting.value = null;
+    starting.value = undefined;
   }
 };
 </script>

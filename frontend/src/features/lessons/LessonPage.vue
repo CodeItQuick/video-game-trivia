@@ -17,34 +17,43 @@ import { DEFAULT_TRACK } from '../../track-link';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
+import absentValues from '../../absent.json';
 
-const props = withDefaults(defineProps<{
+const { absent } = absentValues;
+
+const { hostAddress, lessonId, step: initialStep = 1 } = defineProps<{
   hostAddress: string;
   lessonId: string;
   step?: number;
-}>(), { step: 1 });
+}>();
 
-const lesson = ref<LessonView | null>(null);
+const lesson = ref<LessonView>();
 const loading = ref(true);
 const notFound = ref(false);
-const error = ref<string | null>(null);
+const error = ref<string>();
 
 const session = useAuthSession();
 
 const load = async () => {
   loading.value = true;
-  error.value = null;
+  error.value = undefined;
   notFound.value = false;
   try {
-    const response = await fetch(`${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}`);
+    const encodedLessonId = encodeURIComponent(lessonId);
+    const lessonUrl = `${hostAddress}/api/lessons/${encodedLessonId}`;
+    const response = await fetch(lessonUrl);
     if (response.status === 404) {
       notFound.value = true;
       return;
     }
-    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
+    if (!response.ok) {
+      const message = `Server error: ${response.status}`;
+      throw new Error(message);
+    }
     lesson.value = await response.json();
     void loadSeeLessonTitle();
-    void recordProgress(stepIndex.value === steps.value.length - 1);
+    const isLastStep = stepIndex.value === steps.value.length - 1;
+    void recordProgress(isLastStep);
   } catch {
     error.value = 'The lesson did not load. Check your connection, then try again.';
   } finally {
@@ -53,20 +62,25 @@ const load = async () => {
 };
 
 /**
- * QUIZ-658, QUIZ-660. Any step page starts the lesson for this player, and the
- * last one completes it. A failed write is not worth a banner: the lesson
- * itself still works, and the list only shows one card unmarked.
- */
-const recordProgress = async (completed: boolean) => {
+QUIZ-658, QUIZ-660. Any step page starts the lesson for this player, and the
+last one completes it. A failed write is not worth a banner: the lesson
+itself still works, and the list only shows one card unmarked.
+*/
+const recordProgress = async (isCompleted: boolean) => {
   try {
     const token = await session.token();
-    await fetch(`${props.hostAddress}/api/lessons/${encodeURIComponent(props.lessonId)}/progress?player_id=${playerId()}`, {
+    const encodedLessonId = encodeURIComponent(lessonId);
+    const player = playerId();
+    const progressUrl = `${hostAddress}/api/lessons/${encodedLessonId}/progress?player_id=${player}`;
+    const hasToken = Boolean(token);
+    const progressRequest: RequestInit = {
       method: 'POST',
       // QUIZ-674. The write outlives a click that leaves the page.
       keepalive: true,
-      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify({ completed }),
-    });
+      headers: { 'Content-Type': 'application/json', ...(hasToken && { Authorization: `Bearer ${token}` }) },
+      body: JSON.stringify({ completed: isCompleted }),
+    };
+    await fetch(progressUrl, progressRequest);
   } catch {
     // Nothing to tell the reader. See above.
   }
@@ -75,37 +89,53 @@ const recordProgress = async (completed: boolean) => {
 onMounted(load);
 
 /**
- * QUIZ-691. The lesson that the boss fight's note points to, by title. The
- * lesson API sends only its id, and the list of the area holds the titles.
- * Without the title the link says "Read that lesson", so a failed read is
- * not worth a banner.
- */
-const seeLessonTitle = ref<string | null>(null);
+QUIZ-691. The lesson that the boss fight's note points to, by title. The
+lesson API sends only its id, and the list of the area holds the titles.
+Without the title the link says "Read that lesson", so a failed read is
+not worth a banner.
+*/
+const seeLessonTitle = ref<string>();
 const loadSeeLessonTitle = async () => {
   const seeLessonId = lesson.value?.bossFight?.seeLessonId;
-  if (!seeLessonId || seeLessonId === lesson.value?.nextLesson?.id) {return;}
+  const isNextLesson = seeLessonId === lesson.value?.nextLesson?.id;
+  if (!seeLessonId || isNextLesson) {return;}
   try {
-    const response = await fetch(`${props.hostAddress}/api/lessons?area=${encodeURIComponent(lesson.value!.area)}`);
+    const encodedArea = encodeURIComponent(lesson.value!.area);
+    const listingUrl = `${hostAddress}/api/lessons?area=${encodedArea}`;
+    const response = await fetch(listingUrl);
     if (!response.ok) {return;}
     const listing: { lessons: { id: string; title: string }[] } = await response.json();
-    seeLessonTitle.value = listing.lessons.find(candidate => candidate.id === seeLessonId)?.title ?? null;
+    seeLessonTitle.value = listing.lessons.find(candidate => candidate.id === seeLessonId)?.title;
   } catch {
     // The link keeps its plain text.
   }
 };
 // The next-lesson button on the last step already opens that lesson.
-const showSeeLesson = computed(() =>
-  Boolean(lesson.value?.bossFight?.seeLessonId) && lesson.value?.bossFight?.seeLessonId !== lesson.value?.nextLesson?.id);
+const showSeeLesson = computed(() => {
+  const seeLessonId = lesson.value?.bossFight?.seeLessonId;
+  if (!seeLessonId) {return false;}
+  const isNextLesson = seeLessonId === lesson.value?.nextLesson?.id;
+  return !isNextLesson;
+});
 
 // QUIZ-687. The count is of the quiz questions that cite the lesson's claims, not the length of the lesson.
 const questionLabel = computed(() =>
   lesson.value?.questionCount === 1 ? 'Backs 1 quiz question' : `Backs ${lesson.value?.questionCount} quiz questions`
 );
 // A step with no claim is the conclusion the graded steps lead to. QUIZ-597.
-const gradedSteps = computed(() => lesson.value?.apply?.filter(step => step.claimId) ?? []);
-const takeaways = computed(() => lesson.value?.apply?.filter(step => !step.claimId) ?? []);
+const gradedSteps = computed(() => {
+  const graded = lesson.value?.apply?.filter(step => step.claimId);
+  return graded ?? [];
+});
+const takeaways = computed(() => {
+  const conclusions = lesson.value?.apply?.filter(step => !step.claimId);
+  return conclusions ?? [];
+});
 // QUIZ-728. The gap guesser keeps its answer for the finding page of the same claim, and that page shows the guess.
-const findingClaimIds = computed(() => lesson.value?.findings?.map(finding => finding.claimId) ?? []);
+const findingClaimIds = computed(() => {
+  const claimIds = lesson.value?.findings?.map(finding => finding.claimId);
+  return claimIds ?? [];
+});
 const guesses = reactive<Record<string, number>>({});
 const gapRoundFor = (claimId: string) => lesson.value?.gapGuesser?.rounds.find(round => round.claimId === claimId);
 const guessLine = (claimId: string) => {
@@ -116,37 +146,62 @@ const guessLine = (claimId: string) => {
 // QUIZ-729. A table row that names a claim carries the badge of the finding on that claim.
 const rowBadges = computed(() => {
   const graphic = lesson.value?.show.graphic;
-  if (graphic?.kind !== 'table' || !graphic.claimIds) {return undefined;}
-  return graphic.claimIds.map(claimId => {
+  const claimIds = graphic?.kind === 'table' ? graphic.claimIds : undefined;
+  if (!claimIds) {return;}
+  const badges = claimIds.map(claimId => {
     const label = lesson.value?.findings?.find(finding => finding.claimId === claimId)?.badge;
     const grade = lesson.value?.claims.find(claim => claim.claimId === claimId)?.grade;
-    return label && grade ? { label, grade } : null;
+    return label && grade ? { label, grade } : absent;
   });
+  return badges;
 });
 const backHref = computed(() => (lesson.value?.trackId ? `?track=${lesson.value.trackId}` : '/'));
 
 // QUIZ-603, QUIZ-620. A lesson shows one step at a time. A step out of range shows the first.
-const steps = computed(() => (lesson.value ? lessonSteps(lesson.value) : []));
-const currentStep = ref(props.step);
+const steps = computed(() => {
+  if (!lesson.value) {return [];}
+  const lessonStepList = lessonSteps(lesson.value);
+  return lessonStepList;
+});
+const currentStep = ref(initialStep);
 const stepIndex = computed(() => (currentStep.value <= steps.value.length ? currentStep.value - 1 : 0));
 const stepKey = computed(() => steps.value[stepIndex.value]?.key);
-const visible = (key: string) => stepKey.value === key;
+const isVisible = (key: string) => stepKey.value === key;
 // QUIZ-673. A step mounts when first shown and then only hides, so a game keeps its state across Back and Next.
-const seen = reactive(new Set<string>());
-watch(stepKey, key => key && seen.add(key), { immediate: true });
-watch(stepKey, key => key && rememberStep(props.lessonId, stepIndex.value + 1));
+const seenKeys = new Set<string>();
+const seen = reactive(seenKeys);
+watch(stepKey, key => {
+  if (!key) {return;}
+  seen.add(key);
+}, { immediate: true });
+watch(stepKey, key => {
+  if (!key) {return;}
+  const stepNumber = stepIndex.value + 1;
+  rememberStep(lessonId, stepNumber);
+});
 const mounted = (key: string) => seen.has(key);
-const GAME_STEPS = ['game', 'gapGuesser', 'detective', 'shipIt'];
-const onGameStep = computed(() => GAME_STEPS.includes(stepKey.value ?? ''));
-// QUIZ-672. Null on a step with no game. While its game is not finished, the game holds the filled button.
+const GAME_STEPS = new Set(['game', 'gapGuesser', 'detective', 'shipIt']);
+const onGameStep = computed(() => {
+  const key = stepKey.value ?? '';
+  const isGameStep = GAME_STEPS.has(key);
+  return isGameStep;
+});
+// QUIZ-672. Undefined on a step with no game. While its game is not finished, the game holds the filled button.
 const finishedByStep = reactive<Record<string, boolean>>({});
-const gameFinished = computed(() => (stepKey.value ? finishedByStep[stepKey.value] ?? null : null));
+const gameFinished = computed(() => {
+  if (!stepKey.value) {return;}
+  const isFinished = finishedByStep[stepKey.value];
+  return isFinished;
+});
 // QUIZ-674. The boss fight is the last game, so a learner who finishes it has completed the lesson.
-watch(() => finishedByStep.close, done => done && recordProgress(true));
-const stepHref = (index: number) => `?lesson=${encodeURIComponent(props.lessonId)}&step=${index + 1}`;
+watch(() => finishedByStep.close, isDone => {
+  if (!isDone) {return;}
+  void recordProgress(true);
+});
+const stepHref = (index: number) => `?lesson=${encodeURIComponent(lessonId)}&step=${index + 1}`;
 
 // QUIZ-673. A step change is a history entry, not a page load. A modified click still opens a new tab.
-const pageTop = ref<HTMLElement | null>(null);
+const pageTop = ref<HTMLElement>();
 const showStep = async (step: number) => {
   currentStep.value = step;
   await nextTick();
@@ -154,22 +209,36 @@ const showStep = async (step: number) => {
   pageTop.value?.focus();
 };
 const goToStep = (event: MouseEvent, index: number) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {return;}
+  const isPrimaryButton = event.button === 0;
+  const isModifiedClick = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+  if (!isPrimaryButton || isModifiedClick) {return;}
   event.preventDefault();
-  window.history.pushState(null, '', stepHref(index));
-  void showStep(index + 1);
-  void recordProgress(stepIndex.value === steps.value.length - 1);
+  const href = stepHref(index);
+  globalThis.history.pushState(absent, '', href);
+  const stepNumber = index + 1;
+  void showStep(stepNumber);
+  const isLastStep = stepIndex.value === steps.value.length - 1;
+  void recordProgress(isLastStep);
 };
 const onPopState = () => {
-  const link = lessonLinkFromLocation(window.location.search);
-  if (link.kind === 'lesson' && link.id === props.lessonId) {void showStep(link.step);}
+  const link = lessonLinkFromLocation(globalThis.location.search);
+  const isThisLesson = link.kind === 'lesson' && link.id === lessonId;
+  if (!isThisLesson) {return;}
+  void showStep(link.step);
 };
-onMounted(() => window.addEventListener('popstate', onPopState));
-onUnmounted(() => window.removeEventListener('popstate', onPopState));
+onMounted(() => {
+  globalThis.addEventListener('popstate', onPopState);
+});
+onUnmounted(() => {
+  globalThis.removeEventListener('popstate', onPopState);
+});
 
 // QUIZ-705. The tab names the step and the lesson, so a screen reader hears where a step change went.
 watch([lesson, stepIndex], () => {
-  if (lesson.value) {document.title = pageTitle(`Step ${stepIndex.value + 1} of ${steps.value.length}`, lesson.value.title);}
+  if (!lesson.value) {return;}
+  const stepNumber = stepIndex.value + 1;
+  const stepCounter = `Step ${stepNumber} of ${steps.value.length}`;
+  document.title = pageTitle(stepCounter, lesson.value.title);
 });
 onUnmounted(() => {
   document.title = SITE_TITLE;
@@ -217,22 +286,22 @@ onUnmounted(() => {
       <!-- A game draws its own heading, so a game step has none here. QUIZ-694: the heading font, which loads at 700. -->
       <h1 v-if="!onGameStep" class="lesson-step-heading font-heading text-(length:--type-xl) leading-snug font-bold mb-4">{{ steps[stepIndex]?.title }}</h1>
 
-      <section v-if="mounted('idea')" v-show="visible('idea')" class="lesson-idea mb-6">
+      <section v-if="mounted('idea')" v-show="isVisible('idea')" class="lesson-idea mb-6">
         <p>{{ lesson.idea }}</p>
         <!-- QUIZ-727. The ship-it scenario opens the lesson, and the ship-it page answers it. -->
         <ShipItGame v-if="lesson.shipIt?.hook" :ship-it="lesson.shipIt" part="scenario" class="mt-6" />
       </section>
 
-      <LessonGame v-if="lesson.game && mounted('game')" v-show="visible('game')" :game="lesson.game" @finished="finishedByStep.game = $event" />
+      <LessonGame v-if="lesson.game && mounted('game')" v-show="isVisible('game')" :game="lesson.game" @finished="finishedByStep.game = $event" />
 
-      <section v-if="mounted('show')" v-show="visible('show')" class="lesson-show mb-6">
+      <section v-if="mounted('show')" v-show="isVisible('show')" class="lesson-show mb-6">
         <p v-if="lesson.show.illustrative" class="text-(length:--type-sm) font-semibold uppercase tracking-wide">Example</p>
         <GraphicView :graphic="lesson.show.graphic" :alt="lesson.show.alt" :row-badges="rowBadges" @finished="finishedByStep.show = $event" />
       </section>
 
       <GapGuesser
         v-if="lesson.gapGuesser && mounted('gapGuesser')"
-        v-show="visible('gapGuesser')"
+        v-show="isVisible('gapGuesser')"
         :guesser="lesson.gapGuesser"
         :deferred-claim-ids="findingClaimIds"
         @finished="finishedByStep.gapGuesser = $event"
@@ -241,7 +310,7 @@ onUnmounted(() => {
 
       <!-- QUIZ-726, QUIZ-730. One page for each finding: its paragraph, an aside, the myth it answers, its check, then its badge. -->
       <template v-for="(finding, index) in lesson.findings" :key="finding.claimId">
-        <section v-if="mounted(`findings:${index}`)" v-show="visible(`findings:${index}`)" class="lesson-finding mb-6 space-y-4">
+        <section v-if="mounted(`findings:${index}`)" v-show="isVisible(`findings:${index}`)" class="lesson-finding mb-6 space-y-4">
           <p class="finding-text">{{ finding.text }}</p>
           <p v-if="gapRoundFor(finding.claimId)" class="finding-guess font-semibold border-l-4 border-sage pl-4">{{ guessLine(finding.claimId) }}</p>
           <aside v-if="finding.aside" class="finding-aside rounded bg-surface border border-border p-4 text-(length:--type-sm)">
@@ -257,13 +326,13 @@ onUnmounted(() => {
         </section>
       </template>
 
-      <DetectiveCase v-if="lesson.detective && mounted('detective')" v-show="visible('detective')" :detective="lesson.detective" @finished="finishedByStep.detective = $event" />
+      <DetectiveCase v-if="lesson.detective && mounted('detective')" v-show="isVisible('detective')" :detective="lesson.detective" @finished="finishedByStep.detective = $event" />
 
-      <section v-if="lesson.myth && mounted('myth')" v-show="visible('myth')" class="lesson-myth mb-6">
+      <section v-if="lesson.myth && mounted('myth')" v-show="isVisible('myth')" class="lesson-myth mb-6">
         <p>{{ lesson.myth.text }}</p>
       </section>
 
-      <section v-if="mounted('apply')" v-show="visible('apply')" class="lesson-apply mb-6">
+      <section v-if="mounted('apply')" v-show="isVisible('apply')" class="lesson-apply mb-6">
         <p class="mb-3">{{ lesson.applyIntro }}</p>
         <ul class="space-y-3 list-disc pl-5">
           <li v-for="step in gradedSteps" :key="step.text" :class="{ 'list-none -ml-5': step.headline }">
@@ -274,16 +343,16 @@ onUnmounted(() => {
             <template v-else>{{ step.text }}</template>
           </li>
         </ul>
-        <div v-if="takeaways.length" class="lesson-takeaway mt-4 rounded border-2 border-sage p-4">
+        <div v-if="takeaways.length > 0" class="lesson-takeaway mt-4 rounded border-2 border-sage p-4">
           <h3 class="font-semibold mb-2">So what do you do?</h3>
           <p v-for="step in takeaways" :key="step.text" class="mb-2">{{ step.text }}</p>
           <p class="text-(length:--type-sm) italic">Our conclusion from the findings above. No study tested it directly.</p>
         </div>
       </section>
 
-      <ShipItGame v-if="lesson.shipIt && mounted('shipIt')" v-show="visible('shipIt')" :ship-it="lesson.shipIt" :part="lesson.shipIt.hook ? 'payoff' : undefined" @finished="finishedByStep.shipIt = $event" />
+      <ShipItGame v-if="lesson.shipIt && mounted('shipIt')" v-show="isVisible('shipIt')" :ship-it="lesson.shipIt" :part="lesson.shipIt.hook ? 'payoff' : undefined" @finished="finishedByStep.shipIt = $event" />
 
-      <section v-if="mounted('close')" v-show="visible('close')" class="lesson-close mb-6">
+      <section v-if="mounted('close')" v-show="isVisible('close')" class="lesson-close mb-6">
         <template v-if="lesson.bossFight">
           <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" @finished="finishedByStep.close = $event" />
           <p class="lesson-not-covered text-(length:--type-sm) mt-3">
@@ -294,7 +363,7 @@ onUnmounted(() => {
         <p v-else>{{ lesson.close }}</p>
       </section>
 
-      <div v-if="mounted('sources')" v-show="visible('sources')">
+      <div v-if="mounted('sources')" v-show="isVisible('sources')">
       <!-- QUIZ-657, QUIZ-681. The way on comes first, above the sources, along the reading order the list shows. -->
       <div class="lesson-finish flex flex-col items-start gap-3 mb-8">
         <AppButton
@@ -318,7 +387,7 @@ onUnmounted(() => {
             <span v-if="claim.grade === 'contested'" class="text-(length:--type-sm) font-semibold">The evidence disagrees</span>
           </div>
           <p class="italic">{{ claim.claim }}</p>
-          <ul v-if="claim.sources.length" class="space-y-1">
+          <ul v-if="claim.sources.length > 0" class="space-y-1">
             <li v-for="source in claim.sources" :key="source.n" class="text-(length:--type-sm)">
               <a
                 :href="source.url"

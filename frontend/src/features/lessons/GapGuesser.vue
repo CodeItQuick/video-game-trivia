@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue';
+import { computed, nextTick, ref, shallowRef, useId, useTemplateRef, watch } from 'vue';
 import type { GapGuesser } from './lesson-types';
 import RoundFade from './RoundFade.vue';
 
 // QUIZ-728. A round whose claim a later finding page states keeps its answer for that page.
-const props = defineProps<{ guesser: GapGuesser; deferredClaimIds?: string[] }>();
+const properties = defineProps<{ guesser: GapGuesser; deferredClaimIds?: string[] }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
 const emit = defineEmits<{ finished: [done: boolean]; guessed: [claimId: string, guess: number] }>();
 
@@ -17,10 +17,14 @@ const nextButton = useTemplateRef<HTMLButtonElement>('nextButton');
 const finalResult = useTemplateRef<HTMLElement>('finalResult');
 // QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
 // QUIZ-711. A new round mounts after the old one fades out, so the focus moves again when it enters.
-let focusTarget: () => HTMLElement | null | undefined = () => null;
-const refocus = () => focusTarget()?.focus();
-const focus = (target: typeof focusTarget) => {
-  focusTarget = target;
+type FocusTarget = () => HTMLElement | null | undefined;
+const focusTarget = shallowRef<FocusTarget>();
+const refocus = () => {
+  const target = focusTarget.value?.();
+  target?.focus();
+};
+const focus = (target: FocusTarget) => {
+  focusTarget.value = target;
   void nextTick(refocus);
 };
 
@@ -28,28 +32,78 @@ const focus = (target: typeof focusTarget) => {
 const questionId = useId();
 
 const roundIndex = ref(0);
-const round = computed(() => props.guesser.rounds[roundIndex.value]!);
-const guess = ref(Math.round((round.value.min + round.value.max) / 2));
+const round = computed(() => properties.guesser.rounds[roundIndex.value]!);
+const middleGuess = () => {
+  const middle = (round.value.min + round.value.max) / 2;
+  const roundedMiddle = Math.round(middle);
+  return roundedMiddle;
+};
+const firstGuess = middleGuess();
+const guess = ref(firstGuess);
 const locked = ref(false);
 const total = ref(0);
 const finished = ref(false);
-watch(finished, done => emit('finished', done), { immediate: true });
+watch(finished, done => {
+  emit('finished', done);
+}, { immediate: true });
 
 // The slider moves in steps as fine as the answer, so a decimal answer can be hit. A score is a whole number.
-const decimals = (value: number) => (String(value).split('.')[1] ?? '').length;
-const step = computed(() => 10 ** -Math.max(decimals(round.value.low), decimals(round.value.high)));
+const decimals = (value: number) => {
+  const text = String(value);
+  const parts = text.split('.', 2);
+  const fraction = parts[1] ?? '';
+  return fraction.length;
+};
+const step = computed(() => {
+  const lowDecimals = decimals(round.value.low);
+  const highDecimals = decimals(round.value.high);
+  const finestDecimals = Math.max(lowDecimals, highDecimals);
+  return 10 ** -finestDecimals;
+});
 // QUIZ-695. DM Sans as loaded has no tabular figures, so the guess gets a box as wide as its longest value.
 // A ch is the width of 0, the widest digit.
-const guessWidth = computed(() => `${Math.max(String(round.value.min).length, String(round.value.max).length) + (step.value < 1 ? -Math.log10(step.value) + 1 : 0)}ch`);
-const distance = computed(() => Math.max(round.value.low - guess.value, guess.value - round.value.high, 0));
+const guessWidth = computed(() => {
+  const minText = String(round.value.min);
+  const maxText = String(round.value.max);
+  const widestDigits = Math.max(minText.length, maxText.length);
+  const decimalWidth = step.value < 1 ? -Math.log10(step.value) + 1 : 0;
+  return `${widestDigits + decimalWidth}ch`;
+});
+const distance = computed(() => {
+  const belowAnswer = round.value.low - guess.value;
+  const aboveAnswer = guess.value - round.value.high;
+  const outsideAnswer = Math.max(belowAnswer, aboveAnswer, 0);
+  return outsideAnswer;
+});
 const pointsLostPerUnit = computed(() => 100 / ((round.value.max - round.value.min) * ZERO_SCORE_SHARE_OF_RANGE));
-const score = computed(() => Math.max(Math.round(100 - distance.value * pointsLostPerUnit.value), 0));
-const answer = computed(() =>
-  round.value.low === round.value.high ? `${round.value.low}` : `${round.value.low} to ${round.value.high}`
-);
-const lastRound = computed(() => roundIndex.value === props.guesser.rounds.length - 1);
-const deferred = computed(() => Boolean(props.deferredClaimIds?.includes(round.value.claimId)));
-const allDeferred = computed(() => props.guesser.rounds.every(each => props.deferredClaimIds?.includes(each.claimId)));
+const score = computed(() => {
+  const unroundedScore = 100 - distance.value * pointsLostPerUnit.value;
+  const roundedScore = Math.round(unroundedScore);
+  const shownScore = Math.max(roundedScore, 0);
+  return shownScore;
+});
+const answer = computed(() => {
+  const { low, high } = round.value;
+  if (low === high) {
+    const singleAnswer = String(low);
+    return singleAnswer;
+  }
+  return `${low} to ${high}`;
+});
+const lastRound = computed(() => roundIndex.value === properties.guesser.rounds.length - 1);
+const deferred = computed(() => {
+  const deferredClaimIds = properties.deferredClaimIds ?? [];
+  const isDeferred = deferredClaimIds.includes(round.value.claimId);
+  return isDeferred;
+});
+const allDeferred = computed(() => {
+  const deferredClaimIds = properties.deferredClaimIds ?? [];
+  const isEveryDeferred = properties.guesser.rounds.every(each => {
+    const isDeferred = deferredClaimIds.includes(each.claimId);
+    return isDeferred;
+  });
+  return isEveryDeferred;
+});
 const resultText = computed(() => (deferred.value
   ? `Locked in: ${guess.value}${round.value.unit}. The answer comes on the page that covers it.`
   : `Answer: ${answer.value}${round.value.unit}. Score: ${score.value} of 100.`));
@@ -70,7 +124,7 @@ const next = () => {
     return;
   }
   roundIndex.value++;
-  guess.value = Math.round((round.value.min + round.value.max) / 2);
+  guess.value = middleGuess();
   locked.value = false;
   focus(() => slider.value);
 };
@@ -78,7 +132,7 @@ const next = () => {
 // QUIZ-728. With every answer kept for later, the reader can go back and guess again. A new guess replaces the old one.
 const guessAgain = () => {
   roundIndex.value = 0;
-  guess.value = Math.round((round.value.min + round.value.max) / 2);
+  guess.value = middleGuess();
   locked.value = false;
   finished.value = false;
   focus(() => slider.value);

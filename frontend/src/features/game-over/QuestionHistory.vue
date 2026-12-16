@@ -3,8 +3,11 @@ import { nextTick, ref, watch } from 'vue';
 import QuestionReview from '../../components/QuestionReview.vue';
 import type { QuestionReviewData } from '../../components/question-review-types';
 import type { LessonIndex } from '../lessons/lesson-types';
+import absentValues from '../../absent.json';
 
-const props = defineProps<{
+const { absent } = absentValues;
+
+const properties = defineProps<{
   show: boolean;
   sessionId: string;
   hostAddress: string;
@@ -16,17 +19,21 @@ const emit = defineEmits<{
 
 const reviews = ref<QuestionReviewData[]>([]);
 const loading = ref(true);
-const error = ref<string | null>(null);
+const error = ref<string>();
 
 const fetchQuestionHistory = async () => {
-  error.value = null;
+  error.value = undefined;
   try {
     loading.value = true;
-    const response = await fetch(`${props.hostAddress}/api/question-history?session_id=${props.sessionId}`);
-    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
+    const questionHistoryUrl = `${properties.hostAddress}/api/question-history?session_id=${properties.sessionId}`;
+    const response = await fetch(questionHistoryUrl);
+    if (!response.ok) {
+      const serverError = `Server error: ${response.status}`;
+      throw new Error(serverError);
+    }
     const questionHistoryResponse = await response.json();
     reviews.value = questionHistoryResponse?.reviews ?? [];
-  } catch (e) {
+  } catch {
     error.value = 'Failed to load your answers. Please try again.';
   } finally {
     loading.value = false;
@@ -39,39 +46,42 @@ const lessonIndex = ref<LessonIndex>({});
 
 const fetchLessonIndex = async () => {
   try {
-    const response = await fetch(`${props.hostAddress}/api/lesson-index`);
-    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
+    const lessonIndexUrl = `${properties.hostAddress}/api/lesson-index`;
+    const response = await fetch(lessonIndexUrl);
+    if (!response.ok) {
+      const serverError = `Server error: ${response.status}`;
+      throw new Error(serverError);
+    }
     lessonIndex.value = await response.json();
   } catch {
     lessonIndex.value = {};
   }
 };
 
-watch(() => props.show, (newValue) => {
-  if (newValue) {
-    fetchQuestionHistory();
-    fetchLessonIndex();
-  }
+watch(() => properties.show, (newValue) => {
+  if (!newValue) {return;}
+  fetchQuestionHistory();
+  fetchLessonIndex();
 }, { immediate: true });
 
 // Native <dialog> carries the four things this modal used to lack: a focus
 // trap, Escape to dismiss, an inert background and focus restored to the
 // trigger. jsdom implements none of the API, so every call is optional and the
 // real behaviour is covered in e2e.
-const dialog = ref<HTMLDialogElement | null>(null);
+const dialog = ref<HTMLDialogElement | null>(absent);
 
-watch(() => props.show, async (show) => {
+watch(() => properties.show, async (show) => {
   await nextTick();
-  const el = dialog.value;
-  if (!el) {return;}
-  if (show && !el.open) {el.showModal?.();}
-  if (!show && el.open) {el.close?.();}
+  const element = dialog.value;
+  if (!element) {return;}
+  if (show && !element.open) {element.showModal?.();}
+  if (!show && element.open) {element.close?.();}
 });
 
 // Escape and any other native dismissal route back through the parent's state.
-// Guarded on props.show so closing from the parent does not emit a second time.
+// Guarded on properties.show so closing from the parent does not emit a second time.
 const closeFromNative = () => {
-  if (props.show) {emit('close');}
+  if (properties.show) {emit('close');}
 };
 
 // On a <dialog> the backdrop is the element itself, so a click that lands on
@@ -118,7 +128,7 @@ const closeFromBackdrop = (event: MouseEvent) => {
         </button>
       </div>
 
-      <div v-else-if="reviews.length" class="flex flex-col gap-2 text-left">
+      <div v-else-if="reviews.length > 0" class="flex flex-col gap-2 text-left">
         <QuestionReview
           v-for="(review, index) in reviews"
           :key="index"

@@ -3,29 +3,40 @@ import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { ShipIt, ShipItOption } from './lesson-types';
 
 // QUIZ-727. `scenario` poses the question alone, to open a lesson. `payoff` recalls it above the options.
-const props = defineProps<{ shipIt: ShipIt; part?: 'scenario' | 'payoff' }>();
+const properties = defineProps<{ shipIt: ShipIt; part?: 'scenario' | 'payoff' }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
 const emit = defineEmits<{ finished: [done: boolean] }>();
 
 // Sorted, so the answer does not sit in one fixed place. QUIZ-606.
-const options = computed(() => [...props.shipIt.options].sort((a, b) => a.text.localeCompare(b.text)));
+const byText = (first: ShipItOption, second: ShipItOption) => first.text.localeCompare(second.text);
+const options = computed(() => {
+  const sortedOptions = [...properties.shipIt.options];
+  sortedOptions.sort(byText);
+  return sortedOptions;
+});
 const list = useTemplateRef<HTMLElement>('list');
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.
 const announcement = ref('');
 const ruledOut = ref<string[]>([]);
 const shipped = ref(false);
-watch(shipped, done => emit('finished', done), { immediate: true });
+watch(shipped, done => {
+  emit('finished', done);
+}, { immediate: true });
 
 const isAnswer = (option: ShipItOption) => !option.claimId;
 
 const pick = (option: ShipItOption) => {
-  if (shipped.value || ruledOut.value.includes(option.text)) {return;}
+  const isSettled = shipped.value || ruledOut.value.includes(option.text);
+  if (isSettled) {return;}
   if (isAnswer(option)) {shipped.value = true;}
   else {ruledOut.value.push(option.text);}
   announcement.value = shipped.value ? resultText.value : `Wrong call: ${option.text}`;
   // QUIZ-701. A picked option is disabled and loses the focus, so the focus moves to the feedback the pick opened.
   const item = options.value.indexOf(option);
-  void nextTick(() => list.value?.children[item]?.querySelector<HTMLElement>('.ship-it-feedback')?.focus());
+  void nextTick(() => {
+    const feedback = list.value?.children[item]?.querySelector<HTMLElement>('.ship-it-feedback');
+    feedback?.focus();
+  });
 };
 
 const resultText = computed(() => `Shipped, after ${ruledOut.value.length} wrong ${ruledOut.value.length === 1 ? 'call' : 'calls'}.`);

@@ -5,13 +5,15 @@ import QuestionHistory from './QuestionHistory.vue';
 import WeakestTopicLessons from './WeakestTopicLessons.vue';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 
-const props = defineProps<{
+const properties = defineProps<{
   finalMmr: number;
   correctAnswers: number;
   sessionId: string;
   hostAddress: string;
   questionerType: string;
-  /** QUIZ-890. The one topic this sitting was drafted to, when it was. */
+  /**
+  QUIZ-890. The one topic this sitting was drafted to, when it was.
+  */
   topic?: string | null;
 }>();
 
@@ -23,11 +25,16 @@ const emit = defineEmits<{
 const showStatistics = ref(false);
 const showQuestionHistory = ref(false);
 
-const quizDefinition = computed(() => quizDefinitionFor(props.questionerType));
+const quizDefinition = computed(() => {
+  const definition = quizDefinitionFor(properties.questionerType);
+  return definition;
+});
 
-/** QUIZ-890. The server records a pass at the same mark, in `topic-pass.js`. */
+/**
+QUIZ-890. The server records a pass at the same mark, in `topic-pass.js`.
+*/
 const TOPIC_PASS_MARK = 8;
-const topicPassed = computed(() => props.correctAnswers >= TOPIC_PASS_MARK);
+const topicPassed = computed(() => properties.correctAnswers >= TOPIC_PASS_MARK);
 
 const requestNewInstance = () => {
   emit('restart');
@@ -105,23 +112,23 @@ const heading = computed(() =>
 
     <!-- QUIZ-629. Its own element, below the actions. -->
     <WeakestTopicLessons
-      :session-id="props.sessionId"
-      :host-address="props.hostAddress"
-      :questioner-type="props.questionerType"
+      :session-id="properties.sessionId"
+      :host-address="properties.hostAddress"
+      :questioner-type="properties.questionerType"
     />
 
     <Statistics
       :show="showStatistics"
-      :session-id="props.sessionId"
-      :host-address="props.hostAddress"
-      :questioner-type="props.questionerType"
+      :session-id="properties.sessionId"
+      :host-address="properties.hostAddress"
+      :questioner-type="properties.questionerType"
       @close="showStatistics = false"
     />
 
     <QuestionHistory
       :show="showQuestionHistory"
-      :session-id="props.sessionId"
-      :host-address="props.hostAddress"
+      :session-id="properties.sessionId"
+      :host-address="properties.hostAddress"
       @close="showQuestionHistory = false"
     />
   </div>

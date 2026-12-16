@@ -6,12 +6,15 @@ import type { LessonClaim } from './lesson-types';
 // One badge for each claim: its grade, a label, and its first source. Opening
 // a badge shows the boundary of the grade, from the ledger. QUIZ-602. The page never names the ledger. QUIZ-690.
 // The grid aligns its items to the start, so an open badge does not stretch the one beside it. QUIZ-684.
-const props = defineProps<{ badges: { claimId: string; label: string }[]; claims: LessonClaim[] }>();
+const properties = defineProps<{ badges: { claimId: string; label: string }[]; claims: LessonClaim[] }>();
 
-const rows = computed(() => props.badges.flatMap(badge => {
-  const claim = props.claims.find(candidate => candidate.claimId === badge.claimId);
-  return claim ? [{ ...badge, claim, source: claim.sources[0] }] : [];
-}));
+const rows = computed(() => {
+  const badgeRows = properties.badges.flatMap(badge => {
+    const claim = properties.claims.find(candidate => candidate.claimId === badge.claimId);
+    return claim ? { ...badge, claim, source: claim.sources[0] } : [];
+  });
+  return badgeRows;
+});
 </script>
 
 <template>

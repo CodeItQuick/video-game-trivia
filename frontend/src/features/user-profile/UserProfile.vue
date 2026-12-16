@@ -6,7 +6,7 @@ const emit = defineEmits<{
 }>();
 
 // Mock user data - you can replace this with actual data from your backend
-const userName = ref('Player One');
+const username = ref('Player One');
 const userMMR = ref(2000);
 const gamesPlayed = ref(0);
 const averageAccuracy = ref(0);
@@ -21,7 +21,7 @@ const totalQuestions = ref(0);
 
     <div class="profile-container">
       <div class="profile-header">
-        <h2>{{ userName }}</h2>
+        <h2>{{ username }}</h2>
         <p>Current MMR: {{ userMMR }}</p>
       </div>
 

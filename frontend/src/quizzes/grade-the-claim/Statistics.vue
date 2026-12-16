@@ -7,10 +7,10 @@ defineProps<{
 }>();
 
 /**
- * QUIZ-081. No difficulty section: grading claims has no tiers, and its
- * categories are the areas the claims came from, which the topic sections
- * below already report.
- */
+QUIZ-081. No difficulty section: grading claims has no tiers, and its
+categories are the areas the claims came from, which the topic sections
+below already report.
+*/
 </script>
 
 <template>

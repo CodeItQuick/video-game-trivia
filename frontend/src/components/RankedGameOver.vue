@@ -2,14 +2,17 @@
 import { computed } from 'vue';
 import type { RankBand } from './ranked-game-over';
 
-const props = defineProps<{
+const properties = defineProps<{
   finalMmr: number;
   quizName: string;
   ranks: RankBand[];
 }>();
 
 // The last band is `below: Infinity`, so a rank is always found.
-const rankName = computed(() => props.ranks.find(rank => props.finalMmr < rank.below)!.title);
+const rankName = computed(() => {
+  const rank = properties.ranks.find(band => properties.finalMmr < band.below)!;
+  return rank.title;
+});
 </script>
 
 <template>

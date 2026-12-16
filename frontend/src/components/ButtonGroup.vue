@@ -7,7 +7,7 @@ interface Button {
   variant?: 'primary' | 'secondary' | 'danger' | 'success';
 }
 
-interface Props {
+interface Properties {
   buttons: Button[];
   direction?: 'vertical' | 'horizontal' | 'grid';
   maxWidth?: string;
@@ -16,13 +16,14 @@ interface Props {
   selectedId?: string;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  direction: 'vertical',
-  maxWidth: 'max-w-xs',
-  gap: 'gap-y-5',
-  fullWidth: true,
-  selectedId: ''
-});
+const {
+  buttons,
+  direction = 'vertical',
+  maxWidth = 'max-w-xs',
+  gap = 'gap-y-5',
+  fullWidth = true,
+  selectedId = ''
+} = defineProps<Properties>();
 
 const emit = defineEmits<{
   buttonClick: [buttonId: string];
@@ -49,16 +50,14 @@ const getVariantClasses = (variant?: string) => {
 // 'grid' lays the buttons out two across, collapsing to one column on narrow
 // screens where two would leave each button too cramped to read.
 const getLayoutClasses = () => {
-  if (props.direction === 'grid') {return 'grid grid-cols-1 sm:grid-cols-2';}
-  if (props.direction === 'vertical') {return 'flex flex-col';}
+  if (direction === 'grid') {return 'grid grid-cols-1 sm:grid-cols-2';}
+  if (direction === 'vertical') {return 'flex flex-col';}
   return 'flex flex-row flex-wrap';
 };
 
 const getGapClass = () => {
-  if (props.direction === 'vertical') {
-    return props.gap;
-  }
-  return 'gap-x-3 gap-y-3';
+  const gapClass = direction === 'vertical' ? gap : 'gap-x-3 gap-y-3';
+  return gapClass;
 };
 </script>
 

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-const props = defineProps<{
+defineProps<{
   finalMmr: number;
 }>();
 
 /**
- * QUIZ-080. The rank names how well the player told measured findings from
- * folklore, which is the only thing this mode asks about.
- */
+QUIZ-080. The rank names how well the player told measured findings from
+folklore, which is the only thing this mode asks about.
+*/
 const getRankName = (mmr: number): string => {
   if (mmr < 2000) {return 'Repeats What It Heard';}
   if (mmr < 2500) {return 'Checks Sometimes';}

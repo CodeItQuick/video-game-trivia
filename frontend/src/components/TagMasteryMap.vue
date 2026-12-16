@@ -3,20 +3,23 @@ import { computed } from 'vue';
 import type { TagMastery } from '../quizzes/statistics-types';
 
 /**
- * The per-tag mastery map. QUIZ-076.
- *
- * A score says how a sitting went, and a player has no reason to return for a
- * bigger one. A map says what is left, so the tags nobody has asked yet lead
- * the list and read as gaps rather than as a zero.
- *
- * It renders for every quiz that has a bank, so it lives beside the per-quiz
- * panels rather than inside the nine copies of the tiered one.
- */
-const props = defineProps<{
+The per-tag mastery map. QUIZ-076.
+
+A score says how a sitting went, and a player has no reason to return for a
+bigger one. A map says what is left, so the tags nobody has asked yet lead
+the list and read as gaps rather than as a zero.
+
+It renders for every quiz that has a bank, so it lives beside the per-quiz
+panels rather than inside the nine copies of the tiered one.
+*/
+const properties = defineProps<{
   mastery: TagMastery[];
 }>();
 
-const untouched = computed(() => props.mastery.filter(tag => tag.untouched).length);
+const untouched = computed(() => {
+  const untouchedTags = properties.mastery.filter(tag => tag.untouched);
+  return untouchedTags.length;
+});
 </script>
 
 <template>

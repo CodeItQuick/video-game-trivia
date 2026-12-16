@@ -9,39 +9,52 @@ import {
   leanStrength,
 } from './leadership-dimensions';
 
-const props = defineProps<{
+const properties = defineProps<{
   stats: StatisticsData;
 }>();
 
-const style = computed(() => props.stats.personalityType ?? '');
-const scores = computed(() => (props.stats.personalityScores as LeadershipScores | undefined) ?? null);
-const readableName = computed(() => styleName(style.value));
+const style = computed(() => properties.stats.personalityType ?? '');
+const scores = computed(() => properties.stats.personalityScores as LeadershipScores | undefined);
+const readableName = computed(() => {
+  const name = styleName(style.value);
+  return name;
+});
 
-/** Each dimension with the pole it leaned to and how far, strongest first. */
+/**
+Each dimension with the pole it leaned to and how far, strongest first.
+*/
 const leanings = computed(() => {
   const current = scores.value;
   if (!current) {return [];}
 
-  return leadershipDimensions
-    .map(dimension => {
-      const score = current[dimension.key];
-      const pole = score >= 0 ? dimension.positive : dimension.negative;
-      return {
-        key: dimension.key,
-        pole: pole.label,
-        opposite: (score >= 0 ? dimension.negative : dimension.positive).label,
-        score,
-        magnitude: Math.abs(score),
-        strength: leanStrength(score),
-        position: axisPosition(score),
-        dimension,
-      };
-    })
-    .sort((a, b) => b.magnitude - a.magnitude);
+  const dimensionLeanings = leadershipDimensions.map(dimension => {
+    const score = current[dimension.key];
+    const hasPositiveLean = score >= 0;
+    const pole = hasPositiveLean ? dimension.positive : dimension.negative;
+    const opposite = hasPositiveLean ? dimension.negative : dimension.positive;
+    const strength = leanStrength(score);
+    const position = axisPosition(score);
+    const leaning = {
+      key: dimension.key,
+      pole: pole.label,
+      opposite: opposite.label,
+      score,
+      magnitude: Math.abs(score),
+      strength,
+      position,
+      dimension,
+    };
+    return leaning;
+  });
+  dimensionLeanings.sort((a, b) => b.magnitude - a.magnitude);
+  return dimensionLeanings;
 });
 
-const strongestLean = computed(() => leanings.value[0] ?? null);
-const mostBalanced = computed(() => leanings.value[leanings.value.length - 1] ?? null);
+const strongestLean = computed(() => leanings.value[0]);
+const mostBalanced = computed(() => {
+  const [weakestLean] = leanings.value.slice(-1);
+  return weakestLean;
+});
 </script>
 
 <template>

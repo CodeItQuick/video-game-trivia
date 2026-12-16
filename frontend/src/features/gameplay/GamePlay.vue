@@ -3,7 +3,7 @@ import { ref, computed } from 'vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 
-const props = defineProps<{
+const properties = defineProps<{
   sessionId: string;
   hostAddress: string;
   questionerType: string;
@@ -14,7 +14,7 @@ const emit = defineEmits<{
   quit: [];
 }>();
 
-const quizDefinition = quizDefinitionFor(props.questionerType);
+const quizDefinition = quizDefinitionFor(properties.questionerType);
 const isMultipleChoice = computed(() => quizDefinition.answerStyle === 'multiple-choice');
 // QUIZ-630. Names the quiz beside the progress count, so a player who comes
 // back to the tab knows what they are playing. The trailing "Quiz" repeats
@@ -32,14 +32,18 @@ const totalQuestionsNeeded = ref(quizDefinition.totalQuestions);
 // asked. Every quiz auto-advances, so the options are replaced in place and a
 // second click would otherwise land on a question nobody has read yet.
 const answering = ref(false);
-const questionError = ref<string | null>(null);
-const actionError = ref<string | null>(null);
+const questionError = ref<string>();
+const actionError = ref<string>();
 
 const askQuestion = async () => {
-  questionError.value = null;
+  questionError.value = undefined;
   try {
-    const response = await fetch(`${props.hostAddress}/api/ask-question?session_id=${props.sessionId}`);
-    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
+    const askQuestionUrl = `${properties.hostAddress}/api/ask-question?session_id=${properties.sessionId}`;
+    const response = await fetch(askQuestionUrl);
+    if (!response.ok) {
+      const serverError = `Server error: ${response.status}`;
+      throw new Error(serverError);
+    }
     const askQuestionResponse = await response.json();
     console.log(askQuestionResponse);
     currentCategory.value = askQuestionResponse?.category || '';
@@ -47,23 +51,29 @@ const askQuestion = async () => {
     currentSetup.value = askQuestionResponse?.setup || '';
     totalQuestionsAnswered.value = askQuestionResponse?.totalQuestionsAnswered || 0;
     totalQuestionsNeeded.value = askQuestionResponse?.totalQuestionsNeeded || quizDefinition.totalQuestions;
-  } catch (e) {
+  } catch {
     questionError.value = 'Failed to load question. Please try again.';
   }
 };
 
-const answerQuestion = async (answerIdx: number) => {
+const answerQuestion = async (answerIndex: number) => {
   if (answering.value) {return;}
   answering.value = true;
-  actionError.value = null;
+  actionError.value = undefined;
   try {
-    const response = await fetch(`${props.hostAddress}/api/answer-question?answer_idx=${answerIdx}&session_id=${props.sessionId}`);
-    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
+    const answerQuestionUrl = `${properties.hostAddress}/api/answer-question?answer_idx=${answerIndex}&session_id=${properties.sessionId}`;
+    const response = await fetch(answerQuestionUrl);
+    if (!response.ok) {
+      const serverError = `Server error: ${response.status}`;
+      throw new Error(serverError);
+    }
     const answerQuestionResponse = await response.json();
     console.log(answerQuestionResponse);
 
     if (answerQuestionResponse?.gameOver) {
-      emit('gameOver', answerQuestionResponse?.currentPlayerMMR || 0, answerQuestionResponse?.currentPlayerCoins || 0);
+      const finalMmr = answerQuestionResponse?.currentPlayerMMR || 0;
+      const correctAnswers = answerQuestionResponse?.currentPlayerCoins || 0;
+      emit('gameOver', finalMmr, correctAnswers);
       return;
     }
 
@@ -74,7 +84,7 @@ const answerQuestion = async (answerIdx: number) => {
     // citations are shown.
     await endTurn();
     await askQuestion();
-  } catch (e) {
+  } catch {
     actionError.value = 'Failed to submit answer. Please try again.';
   } finally {
     answering.value = false;
@@ -83,22 +93,26 @@ const answerQuestion = async (answerIdx: number) => {
 
 
 const endTurn = async () => {
-  actionError.value = null;
+  actionError.value = undefined;
   try {
     // The rotated-player payload is no longer rendered anywhere, so the call is
     // made for its server-side effect and the body is discarded.
-    const response = await fetch(`${props.hostAddress}/api/end-turn?session_id=${props.sessionId}`);
-    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
-  } catch (e) {
+    const endTurnUrl = `${properties.hostAddress}/api/end-turn?session_id=${properties.sessionId}`;
+    const response = await fetch(endTurnUrl);
+    if (!response.ok) {
+      const serverError = `Server error: ${response.status}`;
+      throw new Error(serverError);
+    }
+  } catch (error) {
     // Deliberately not shown. There is no turn-advance control, so "try again"
     // named an action the player cannot take, and the next question loads
     // regardless, leaving a stale banner over a working screen.
-    console.error('end-turn failed', e);
+    console.error('end-turn failed', error);
   }
 };
 
 // Initialize question when component mounts
-askQuestion();
+void askQuestion();
 
 </script>
 
