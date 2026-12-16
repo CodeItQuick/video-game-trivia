@@ -34,29 +34,52 @@ describe('the Observability bank', () => {
     it('tags every question with exactly two tags', () => {
         const wrong = bank.filter(question => question.tags.length !== 2);
 
-        expect(wrong.map(question => question.question)).toEqual([]);
+        const wrongQuestions = wrong.map(question => question.question);
+
+        expect(wrongQuestions).toEqual([]);
     });
 
     it('opens every question with a known category', () => {
         const unknown = bank.filter(
-            question => !OBSERVABILITY_CATEGORIES.includes(categoryOf(question) as never),
+            question => {
+                const category = categoryOf(question);
+                const isKnown = OBSERVABILITY_CATEGORIES.includes(category as never);
+
+                return !isKnown;
+            },
         );
 
-        expect(unknown.map(question => question.question)).toEqual([]);
+        const unknownQuestions = unknown.map(question => question.question);
+
+        expect(unknownQuestions).toEqual([]);
     });
 
     it('uses a category nowhere but the first tag', () => {
         const misplaced = bank.filter(
-            question => OBSERVABILITY_CATEGORIES.includes(question.tags[1] as never),
+            question => {
+                const isCategory = OBSERVABILITY_CATEGORIES.includes(question.tags[1] as never);
+
+                return isCategory;
+            },
         );
 
-        expect(misplaced.map(question => question.question)).toEqual([]);
+        const misplacedQuestions = misplaced.map(question => question.question);
+
+        expect(misplacedQuestions).toEqual([]);
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(question => categoryOf(question)));
+        const categories = bank.map(question => categoryOf(question));
+        const used = new Set(categories);
 
-        expect([...OBSERVABILITY_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
+        const allCategories = [...OBSERVABILITY_CATEGORIES];
+        const unused = allCategories.filter(category => {
+            const isUsed = used.has(category);
+
+            return !isUsed;
+        });
+
+        expect(unused).toEqual([]);
     });
 });
 
@@ -86,7 +109,11 @@ describe('the floor under each Observability category', () => {
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = OBSERVABILITY_CATEGORIES.filter(
-            category => countIn(bank, category) < QUESTIONS_PER_CATEGORY,
+            category => {
+                const questionCount = countIn(bank, category);
+
+                return questionCount < QUESTIONS_PER_CATEGORY;
+            },
         );
 
         expect(short).toEqual([]);
@@ -98,11 +125,19 @@ describe('the floor under each Observability category', () => {
         // failing, and a role-track sitting draws uniformly across the stocked
         // ones, so drafting such a category quietly changes which rungs the
         // player is rated on. CONTEXT.md forbids exactly that.
-        const missing = OBSERVABILITY_CATEGORIES.flatMap(category =>
-            Object.entries(tiersByName)
-                .filter(([, questions]) => countIn(questions, category) === 0)
-                .map(([tier]) => `${category} is missing from ${tier}`),
-        );
+        const missing = OBSERVABILITY_CATEGORIES.flatMap(category => {
+            const tierEntries = Object.entries(tiersByName);
+            const emptyTiers = tierEntries
+                .filter(([, questions]) => {
+                    const questionCount = countIn(questions, category);
+
+                    return questionCount === 0;
+                });
+
+            const missingTiers = emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
+
+            return missingTiers;
+        });
 
         expect(missing).toEqual([]);
     });
@@ -124,9 +159,11 @@ describe('the balance between the four Observability tiers', () => {
     const TOLERANCE = 1.1;
 
     it('keeps the largest tier within a tenth of the smallest', () => {
-        const sizes = Object.entries(tiersByName)
+        const tierEntries = Object.entries(tiersByName);
+        const sizes = tierEntries
             .map(([name, questions]) => [name, questions.length] as const);
-        const smallest = Math.min(...sizes.map(([, size]) => size));
+        const sizeValues = sizes.map(([, size]) => size);
+        const smallest = Math.min(...sizeValues);
 
         const runaway = sizes.filter(([, size]) => size > smallest * TOLERANCE);
 

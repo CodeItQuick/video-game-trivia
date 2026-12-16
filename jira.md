@@ -67,6 +67,8 @@
 | E58 | AI-Assisted Workflow Lessons | Write a lesson for each AI-Assisted Workflow claim that keys a question, 113 claims in 35 lessons under five groups, as E57 did for Building on LLM APIs. |
 | E59 | Reviewing AI-Generated Code Lessons | Write a lesson for each Reviewing AI-Generated Code claim that keys a question, 97 claims in 35 lessons under six groups, as E58 did for AI-Assisted Workflow. |
 | E60 | Lint Error Fixes | Fix the 1,337 errors that the SonarJS and Unicorn recommended rules report in the domain, server and frontend lint, with no rule off and no behavior change. |
+| E64 | Readability Warning Fixes | Fix the 1,022 warnings that the two readability rules of `eslint-plugin-ai-feedback` report in the domain, server and frontend lint, with no behavior change. |
+| E65 | Name Before Use Warning Fixes | Fix the 2,803 warnings that `eslint-plugin-ai-feedback` 1.3.0 reports in the domain, server and frontend lint, with no behavior change. |
 
 ---
 
@@ -6921,6 +6923,7 @@ clean.
 
 ### QUIZ-152 · Complete a branch, and score the role from progress
 **Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Superseded in part:** 2026-11-29 by QUIZ-891. Completion is no longer permanent: a branch also needs all its lessons complete. The role score rule stays.
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
 **Depends on:** QUIZ-151
 
@@ -30724,6 +30727,7 @@ that the cut drops from the badge.
 
 ### QUIZ-796 · A branch play-through in role-track.spec.ts failed once and passed on rerun
 **Type:** Tech Debt | **Priority:** P3
+**Seen again:** 2026-11-29, in the E63 full run (47 of 48) and in 1 of 72 runs of `--repeat-each=3`. The failed assertion is `e2e/role-track.spec.ts:100`, `expect(await positionInSitting(page).textContent()).not.toBe(previousPosition)`: the position line did not change after an answer within the wait.
 **Discovered by:** the E55 Build and Test run on 2026-11-22. The full `npm test`
 failed one Playwright test in `e2e/role-track.spec.ts`, from the
 "every branch plays end to end" block ("<branch> reaches its own results
@@ -33496,6 +33500,1033 @@ The cost: the "line coverage must not go down" check cannot be trusted for
 - The cause of the difference is named
 - The main tree and a clean worktree report the same server line coverage
 
+### QUIZ-882 · The domain lint reads the coverage report
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `domain/eslint.config.js` ignores the gitignored `coverage/` and `reports/` folders. With `domain/coverage/` on disk, `npm run lint:domain` reports 0 errors and 11 warnings. No rule is off.
+**Discovered by:** the E61 lint check on 2026-11-29.
+`domain/eslint.config.js` ignores no folder. After `npm run coverage`, the
+gitignored `domain/coverage/` holds three generated `.js` files, and
+`npm run lint:domain` reports 3 errors in them, all
+`unicorn/no-abusive-eslint-disable`. A clean checkout reports 0.
+
+The cost: the error count of the domain lint depends on whether a coverage run
+happened, so a 0-error check can fail on a file that nobody wrote.
+
+**Value alone:** the domain lint reports the same count with or without a
+coverage report on disk.
+
+**Acceptance Criteria:**
+- With `domain/coverage/` on disk, `npm run lint:domain` reports 0 errors
+- No rule is turned off
+
+## E61 — Domain Scripts
+
+**E61 is complete, 2026-11-29.** The root `scripts/` folder holds only `hooks/`. `domain/scripts/` holds `generate-citations.mjs`, `check-lessons.ts`, `claims-without-lesson.ts` and `checks/lesson-check.ts`, and the check scripts run with `ts-node` on `domain/src`. The shipped dist holds no `lesson-check.js`. The full suite passes: domain 988, server 358, frontend 1391, e2e 46. The domain lint reports 0 errors and 11 warnings, apart from the coverage report (QUIZ-882). The `adversarial-pr-review` proposed 5 findings, and all 5 survived refutation. Each has its own fix commit, `84ab0e3f` to `c8f8afb5`: a source URL with parentheses, a Banks value on the next line, the order of two ref errors, and two stale sentences in `writing-a-lesson`. QUIZ-882 came from the run and stays open in E60. The domain build now prints a `DEP0180` warning from `ts-node`.
+
+Filed on 2026-11-29. The root `scripts/` folder holds two domain build scripts
+and one git hook. Only the domain build and the domain authoring skills use the
+two build scripts, so they belong in `domain/`. `domain/src/lessons/lesson-check.ts`
+runs only from those scripts and from tests, but tsc compiles it into the
+shipped server bundle in `server/src/domain/dist/`.
+
+Target layout:
+
+```
+scripts/hooks/commit-msg                  (unchanged)
+domain/scripts/generate-citations.mjs     (from scripts/)
+domain/scripts/check-lessons.ts           (from scripts/check-lessons.mjs)
+domain/scripts/claims-without-lesson.ts   (from .claude/skills/writing-a-lesson/scripts/)
+domain/scripts/checks/lesson-check.ts     (from domain/src/lessons/)
+```
+
+**The measure.** The root `scripts/` folder holds only `hooks/`. No live file
+names an old path. The tests, the domain build and the lint pass.
+
+**Rules.** `scripts/hooks/commit-msg` stays at the repo root, because it checks
+every commit and `core.hooksPath` points at it. The lesson checks run with
+`ts-node` on `domain/src`, not on the compiled dist. `ts-node` is already a
+domain dependency for `npm start`. Each move uses `git mv`, so the history
+follows the file. Dated notes in `docs/notes/` and the records in
+`aidlc/spaces/` keep the old paths as history.
+
+### QUIZ-878 · Move generate-citations.mjs into domain/scripts
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `604bfa24`. `domain/scripts/generate-citations.mjs` replaces the root copy. The root and domain npm scripts call it, and each file in `domain/src/generated/` changed only its header line. `npm run check:citations` passes.
+**Discovered by:** a question on 2026-11-29 about why a domain build script lives at the repo root.
+`scripts/generate-citations.mjs` writes only into `domain/src/generated/`, and
+the domain build runs it with `node ../scripts/generate-citations.mjs --check`.
+
+**Value alone:** the citation generator lives beside the files that it writes.
+
+**Work:**
+- `git mv scripts/generate-citations.mjs domain/scripts/generate-citations.mjs`
+- Add one `..` to `ROOT` and to the import of `validate-ledger.mjs`
+- Update the build script in `domain/package.json`, and `generate:citations` and `check:citations` in the root `package.json`
+- Regenerate, so that the header of each file in `domain/src/generated/` names the new path
+- Update the path in `docs/research/practice/README.md`, in the skills `sharpening-quiz-questions`, `evidence-based-practice-questions`, `keying-a-bank-to-its-ledger` and `verifying-tests`, in the comments of `validate-ledger.mjs` and `validate-citation-wiring.mjs`, and in `domain/src/questioners/tiered-questioner.ts`
+
+**Acceptance Criteria:**
+- `npm run check:citations` passes from the repo root
+- The files in `domain/src/generated/` change only in their header line
+- The tests, the domain build and the lint pass
+
+### QUIZ-879 · Move lesson-check.ts into domain/scripts/checks and run the check with ts-node
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `78c5e212`. `lesson-check.ts` is at `domain/scripts/checks/`, and `npm run check-lessons` runs `domain/scripts/check-lessons.ts` with `ts-node` and `domain/scripts/tsconfig.json`. A 16-word badge failed the build with exit 1. The dist holds no `lesson-check.js`. The domain build took 8.5 s, against 6.0 s before.
+**Discovered by:** a question on 2026-11-29 about what `lesson-check.ts` does.
+`lesson-check.ts` is the lesson validator. Only `scripts/check-lessons.mjs`, the
+skill script `claims-without-lesson.mjs` and two domain tests use it. The server
+never calls it, but tsc ships it in `server/src/domain/dist/lessons/`.
+
+**Value alone:** the build check leaves the shipped bundle, and it reads
+`domain/src` directly, not the compiled output.
+
+**Work:**
+- `git mv domain/src/lessons/lesson-check.ts domain/scripts/checks/lesson-check.ts`. Its imports become `../../src/lessons/*.js`
+- Rewrite `scripts/check-lessons.mjs` as `domain/scripts/check-lessons.ts`. It imports `./checks/lesson-check.js`, `../src/lessons/index.js` and `../src/generated/practice-citations.js`
+- The build becomes `node scripts/generate-citations.mjs --check && tsc && ts-node --project tsconfig.json scripts/check-lessons.ts`. Do not pass `--transpile-only`, because tsc no longer type-checks these files
+- Update the imports in `domain/tests/lesson-check.test.ts` and `domain/tests/boss-fight.test.ts`, and the `mutate` path in `domain/stryker.config.json`
+- Delete `server/src/domain/dist/lessons/lesson-check.js` and its `.d.ts`. tsc does not delete stale output
+- Measure the domain build time before and after. QUIZ-810 already shows a slow lesson-check test
+
+**Acceptance Criteria:**
+- A lesson that breaks a rule fails the domain build (break one, then revert it)
+- `server/src/domain/dist/lessons/` holds no `lesson-check.js`
+- `npm run lint:domain` lints `domain/scripts/` and reports no new error
+- The tests, the domain build and the lint pass
+
+### QUIZ-880 · Move claims-without-lesson into domain/scripts
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `78c5e212` and `c8f8afb5`. `npm run claims-without-lesson -- <area>` in `domain/` printed the same ids as the old script for `prompting`, `agentic_coding` and `security`. `writing-a-lesson` and `team.md` name the new paths.
+**Depends on:** QUIZ-879
+**Discovered by:** the QUIZ-879 plan on 2026-11-29.
+`.claude/skills/writing-a-lesson/scripts/claims-without-lesson.mjs` requires
+`dist/lessons/lesson-check.js`, which QUIZ-879 deletes. Without this ticket the
+skill script breaks.
+
+**Value alone:** `writing-a-lesson` lists the untaught claims of an area with
+one domain npm script.
+
+**Work:**
+- Move the script to `domain/scripts/claims-without-lesson.ts`, and add a domain npm script `claims-without-lesson`
+- Update `writing-a-lesson/SKILL.md` to call the npm script and to name `domain/scripts/check-lessons.ts`
+- Update the `scripts/check-lessons.mjs` path in `aidlc/spaces/default/memory/team.md`
+
+**Acceptance Criteria:**
+- Before the move, record the output of the old script for `prompting`. After the move, `npm --prefix domain run claims-without-lesson -- prompting` prints the same ids
+- No live file names `scripts/check-lessons.mjs` or `claims-without-lesson.mjs`
+- The tests, the domain build and the lint pass
+
+### QUIZ-881 · Lint errors in generate-citations.mjs
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `5ff9942f`, `84ab0e3f` and `d4a5a8e1`. The generator reports 0 lint errors. `domain/eslint.config.js` declares `console` and `process` for `scripts/**/*.mjs`, and no rule is off. A regenerate leaves `git status` clean, and the dry runs and the unknown-area error print the same text as before.
+**Discovered by:** QUIZ-879 on 2026-11-29. After QUIZ-878, `npm run lint:domain` lints the generator for the first time.
+`domain/scripts/generate-citations.mjs` reports 54 errors. 13 are `no-undef`
+on `console` and `process`, because the domain lint config gives `.mjs` files
+no Node globals. The rest are SonarJS and Unicorn rules: two functions over the
+cognitive complexity limit, three super-linear regexes, and mechanical rules.
+The root `scripts/` folder was never linted, so E60 did not see them.
+
+The cost: the domain lint reports 54 errors, so E61 cannot show 0 errors.
+
+**Value alone:** the domain lint reports 0 errors again, and the generator
+follows the same rules as the rest of `domain/`.
+
+**Acceptance Criteria:**
+- `npx eslint scripts/generate-citations.mjs` in `domain/` reports 0 errors, with no rule off and no `eslint-disable` comment
+- `npm run generate:citations` leaves `git status` clean
+- `--dry-run` and `--area agile --area security --dry-run` print the same output as before the change, and `--area nope` prints the same error
+
+## E62 — Player Questioner In Domain
+
+**E62 is complete, 2026-11-29.** `server/src/` holds no `player-questioner.js` and no `question-key.js`. The server requires both from `./domain/dist/`, and the domain sends `undefined` where the old module sent `null`, with `remaining ?? null` in `app.js`, so each API response is the same. `TieredQuestioner` lists and narrows its own bank, and no domain file reads a questioner's fields. The full suite passes: domain 999, server 358, frontend 1391, e2e 46. The `adversarial-pr-review` ran three hunters, and none proposed a finding. They compared the old and new modules on all 31 quiz types, 8,669 question keys and random filter cases, with 0 differences. QUIZ-886, a random-draw flake in `game.test.ts`, came from the run and closed the same day.
+
+Filed on 2026-11-29. The server is to be a thin layer that calls the domain.
+`server/src/player-questioner.js` does not fit that. It holds the rules that
+choose the questions of a sitting: it removes answered questions, requeues up
+to `REQUEUE_LIMIT` wrong answers, applies drafted topics, counts tags, and finds
+the top-tier MMR of a bank. None of it uses HTTP or a database. It also finds
+the tier arrays of a `TieredQuestioner` by reflection, because those arrays are
+private in TypeScript.
+
+Target layout:
+
+```
+domain/src/question-key.ts                     (from server/src/question-key.js)
+domain/src/questioners/player-questioner.ts    (from server/src/player-questioner.js)
+```
+
+**The measure.** `server/src/` holds no `player-questioner.js` and no
+`question-key.js`. The server imports both from `./domain/dist/`. Each API
+response is the same as before.
+
+**Rules.** The domain `tsconfig.json` already sets `"types": ["node"]`, so
+`node:crypto` is available there. Each move uses `git mv`, so the history
+follows the file. The behavior does not change in E62: a defect found during the
+move gets its own ticket. The domain does not import a store. `roleTrackForPlayer`
+receives the store as an argument, as it does now.
+
+### QUIZ-883 · Move question-key.js into domain/src
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `d97bb819`. `domain/src/question-key.ts` replaces the server file, and `app.js`, `session-codec.js`, `player-questioner` and `requeue.test.js` require it from the dist. `domain/tests/question-key.test.ts` pins `hHVSnlBQnwde`, the key that the old function gave the first `software_testing` question.
+**Discovered by:** a review on 2026-11-29 of which server files hold domain rules.
+`questionKey` is the content key of a `Question`. `app.js`, `session-codec.js`
+and `player-questioner.js` use it, and the domain cannot, because it is in the
+server. QUIZ-884 needs it in the domain.
+
+**Value alone:** the key that names a question lives beside `Question`, and the
+domain can use it.
+
+**Work:**
+- `git mv server/src/question-key.js domain/src/question-key.ts`, and add the types
+- Change the imports in `server/src/app.js`, `server/src/session-codec.js`, `server/src/player-questioner.js` and `server/tests/requeue.test.js` to `./domain/dist/question-key`
+- Add `domain/tests/question-key.test.ts`: the same question gives the same key, a changed answer gives a new key, and two questions with one stem give two keys
+
+**Acceptance Criteria:**
+- `server/src/question-key.js` does not exist
+- A key from the domain function equals a key from the old function for the same question (record one literal before the move)
+- The tests, the domain build and the lint pass
+
+### QUIZ-884 · Move player-questioner.js into domain/src/questioners
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `d6cecf8c`. `domain/src/questioners/player-questioner.ts` is typed, with an `AnsweredStore` type for the store. It returns `undefined` where the server module returned `null`, and `app.js` sends `questionsRemaining: remaining ?? null`. The server tests changed only their import paths. `domain/tests/player-questioner.test.ts` covers the answered filter, the requeue limit, a drafted tag, an exhausted bank and a Likert quiz.
+**Depends on:** QUIZ-883
+**Discovered by:** a review on 2026-11-29 of which server files hold domain rules.
+The server calls `questionerForPlayer`, `roleTrackForPlayer`, `bankTags`,
+`reportedTags`, `bankQuestions`, `isRoleTrackType` and `topTierMmrFor`, and
+reads `REQUEUE_LIMIT` and `MAX_DRAFTED_TAGS`. Only the server tests cover these
+rules, and they cover them through HTTP.
+
+**Value alone:** the rules that choose the questions of a sitting are in the
+domain, with domain tests, and the server calls them.
+
+**Work:**
+- `git mv server/src/player-questioner.js domain/src/questioners/player-questioner.ts`, and add the types
+- Give `roleTrackForPlayer` an interface for its store argument, with `keysFor` and `wrongKeysFor` only
+- Keep `bankFields` as it is. QUIZ-885 replaces it
+- Change the import in `server/src/app.js`, and in `server/tests/branch-threshold.test.js`, `drafted-topics.test.js`, `requeue.test.js` and `returning-player.test.js`, to `./domain/dist/questioners/player-questioner`
+- Update the path in `.claude/skills/converting-a-bank-to-categories/SKILL.md`
+- Add `domain/tests/player-questioner.test.ts`: the answered filter, the requeue limit, a drafted tag, and an exhausted bank
+
+**Acceptance Criteria:**
+- `server/src/player-questioner.js` does not exist
+- The server tests pass with no change other than the import paths
+- No live file names `server/src/player-questioner.js`
+- The tests, the domain build and the lint pass
+
+### QUIZ-885 · Let TieredQuestioner filter its own bank
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29 in `aec5f238`. `TieredQuestioner` has `allQuestions()` and `keepOnly()`, and `bankFields` is deleted. `topTierMmrFor` also read MBTI, folklore and grade-the-claim by reflection, and a top MMR of zero would complete those branches on the first answer. So those three classes also got `allQuestions()`, which keeps their top MMR at 100. Two tests in `tiered-questioner.test.ts` cover the methods.
+**Depends on:** QUIZ-884
+**Discovered by:** the QUIZ-884 plan on 2026-11-29.
+`bankFields` finds the tier arrays by reflection on the fields of a questioner,
+and `questionerForPlayer` writes over them. The arrays are `private` in
+`tiered-questioner.ts`, so a rename of a field breaks the filter, and the
+TypeScript build does not see it. In the domain, the questioner can do this
+work itself.
+
+**Value alone:** the filter uses a public method of `TieredQuestioner`, and the
+compiler checks it.
+
+**Work:**
+- Add a public method to `TieredQuestioner` that returns every question in the bank, and one that keeps only the questions that pass a predicate
+- Use them in `player-questioner.ts`, and delete `bankFields`
+- Add tests for the two methods in `domain/tests/tiered-questioner.test.ts`
+
+**Acceptance Criteria:**
+- No domain file reads a questioner's fields with `Object.entries`
+- The server tests pass with no change
+- The tests, the domain build and the lint pass
+
+### QUIZ-886 · The three-player GameRunner test fails when the draw gives no correct answer
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. The test seeds `Math.random` with `seededRandom(1)` from `tests/support/random.ts` and restores it in an `afterEach`. It now asserts the literal first score line of that seed, `Evan now has 1/2 correct answers (MMR: 2022.5)`, in place of a pattern. A change to the developer bank changes that line. 20 full domain runs in a row passed.
+**Discovered by:** the QUIZ-885 test run on 2026-11-29. One full domain run of four failed it, and it passed 4 times alone.
+`domain/tests/game.test.ts:60` answers `3` on every one of 8 turns, and the
+answer order is a random draw. `DisplayMessages.displayRewardPlayer` prints the
+line that the test matches only after a correct answer. If no turn draws the
+correct answer into slot 3, the line never prints, and the test fails.
+
+The cost: a red domain suite that no change caused, which reads as a regression.
+
+**Value alone:** the test gives the same result on every run.
+
+**Acceptance Criteria:**
+- The test controls the draw, or picks the correct slot on each turn
+- 20 full domain runs in a row pass it
+
+---
+## E63 — Lessons First Track Page
+
+**E63 is complete, 2026-11-29.** The track page is a table of contents: each branch card is one link to its chapter, with a topic bar, "N of M topics done" and "Lessons x of y · Quiz N%". No rung name shows, and "Pick topics" is gone. The chapter shows each topic's lessons as rows, with "Quiz this topic" and "Quiz the whole branch". A sitting on one topic passes it at 8 of 10 (migration `011_topic_pass.sql`), and a branch is complete only with its lessons and its quiz threshold. Backend Developer is hidden until it has lessons, so `/` opens AI-Assisted Developer. The full suite passes: domain 1005, server 374, frontend 1400, e2e 48. The `interface-review` fixed one finding, the topic in each topic quiz button's screen reader name. The `adversarial-pr-review` ran 8 hunters and 5 refuters: 14 of 15 findings survived. Three major ones were fixed: a spent topic now recycles (`ad15c9ad`), and route and page tests now cover the lesson gate and the topic replay. QUIZ-893 to QUIZ-897 hold the 11 minor ones.
+
+Filed on 2026-11-29 from a grilling session on the AI-Assisted Developer
+branch card. The card showed `Junior · 0 / 2400`, a "Next step" chip, a
+"Lessons" text link, a "Climb this branch" button and "Pick topics". The user
+found the rung and the MMR number confusing. The main button started a quiz,
+and the lessons were a small link.
+
+Each lesson group in `domain/src/lessons/groups.ts` uses a bank category as its
+title. So a branch already has one unit for reading and quizzing: **topic =
+lesson group = quiz category**.
+
+**Decisions (2026-11-29):**
+- Two pages, like a book. The track page is the table of contents. The branch
+  page (`?lessons=<area>`) is the chapter.
+- A branch is complete when all its lessons are complete **and** its quiz MMR
+  reached the threshold.
+- A topic is done when all its lessons are complete **and** the player scored
+  at least 8 of 10 in one sitting that draws only that topic. Attempts have no
+  limit.
+- A topic sitting counts toward the branch MMR, as a drafted sitting does now.
+- The rung names (Junior to Staff) leave the track page. Quiz progress shows as
+  `Quiz N%` of the threshold.
+- The track card says "N of M topics done". It never names a topic, so topics
+  done out of order need no special text.
+- "Pick topics" goes. "Quiz this topic" and "Quiz the whole branch" replace it.
+  The whole-branch quiz has no lock.
+- The role test keeps today's rule: primary until the player has a score on a
+  branch, secondary after.
+
+**Not decided:** what the `/ 100` role score in the track header measures. It
+stays as it is.
+
+**The measure.** A new player sees each branch as one link with a topic bar. On
+the branch page, the main action reads a lesson, and each topic offers its own
+quiz.
+
+### QUIZ-887 · Show quiz progress as a percentage, not a rung
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `RoleTrack.vue` shows `Quiz N%` in the rated chip, from `quizPercent`, rounded down and capped at 100. `role-track.test.ts` pins `Quiz 62%` for 1500 of 2400 and `Quiz 100%` for 2600.
+**Discovered by:** the grilling session on 2026-11-29. The user called
+`Junior · 0 / 2400` confusing. The 0 is net MMR floored at zero, so a player
+who sat the branch once can see 0.
+The chip in `frontend/src/features/role-track/RoleTrack.vue` shows
+`{{ rating.label }} · {{ rating.progress }} / {{ rating.threshold }}`.
+
+**Value alone:** the branch card says how far the quiz is in one plain number.
+
+**Work:**
+- Replace the chip text with `Quiz N%`, where N is `progress / threshold`, rounded down and capped at 100
+
+**Acceptance Criteria:**
+- No rung name (Junior, Mid, Senior, Staff) shows on the track page
+- 840 of 2400 shows `Quiz 35%`, and 2600 of 2400 shows `Quiz 100%`
+- A branch never sat shows no quiz figure, as now (QUIZ-668)
+
+### QUIZ-888 · Make each branch card one link to its chapter
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. Each branch card in `RoleTrack.vue` is one `a.branch__link` to `?lessons=<area>`, with a chevron and no control inside it. It draws one segment a topic from `/api/track` `topics`, the line "N of M topics done" and the line "Lessons x of y · Quiz N%", or "Lessons coming soon". A small "Next step" label and a 2 px accent edge replace the chip. The branch quiz starts on the chapter, and a chapter with no topics (Fundamentals) still offers "Quiz the whole branch". `e2e/support/candidate.ts` starts a branch through the card and the chapter. The full e2e run passed 47 of 48, and the one failure passed three reruns: the QUIZ-796 flake.
+**Depends on:** QUIZ-887
+**Discovered by:** the grilling session on 2026-11-29. With topic tiles on the
+track page, twelve branches made 72 tiles. The user chose two pages, a table
+of contents and a chapter, to keep each page short.
+
+**Value alone:** the track page reads as a table of contents, and one click
+opens a branch's lessons.
+
+**Work:**
+- Make the whole branch card one link to `?lessons=<area>`, with a chevron, and remove its buttons
+- Add a segmented bar, one segment for each lesson group, in group order. A segment fills when the group's lessons are complete (QUIZ-890 adds the topic pass)
+- Add the line "N of M topics done" and the line "Lessons x of y · Quiz N%"
+- Replace the "Next step" chip with an accent border and a small "Next step" label on the same card
+
+**Acceptance Criteria:**
+- A branch card holds no button or link inside its link
+- Vibe Coding shows five segments, and How LLMs Work shows six
+- Topics done out of order fill their own segments and leave gaps
+- A keyboard user reaches each card with Tab and opens it with Enter
+- A branch with no lessons (AI Security, Responsible AI) stays on the track and still links to a chapter. Its card says "Lessons coming soon" in place of the lesson count. Its chapter shows "Lessons coming soon" in each topic section in place of lesson rows, and keeps "Quiz this topic" and "Quiz the whole branch"
+
+### QUIZ-889 · Give each topic on the branch page its own quiz
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `branchTopics` in `domain/src/lessons/lesson-view.ts` gives a branch's topics in reading order, and a bank category with no lesson group is a topic with no lessons. `/api/track` sends `topics` on each branch. `LessonList.vue` draws one section a topic with dots, "Quiz this topic" and "Lessons coming soon", short lesson rows, a header with "Lessons x of y · Quiz N%" and "Quiz the whole branch". The existing Start or Continue button is the one primary action and opens the first unread lesson, and that row says "Next". The rows drop the opening sentence and the question count. A sitting started here returns to this page. `TopicPicker.vue` is deleted. `e2e/role-track.spec.ts` starts a topic quiz from `?lessons=llm_fundamentals`.
+**Discovered by:** the grilling session on 2026-11-29. The user wanted lessons
+first and a quiz after each topic, then a whole-branch quiz at the end.
+`frontend/src/features/lessons/LessonList.vue` shows the lessons in topic
+sections and has no quiz.
+
+**Value alone:** a player can read a topic and quiz on that topic from the same
+page.
+
+**Work:**
+- Add "Quiz the whole branch" to the branch page header
+- Add "Quiz this topic" to each topic section. It starts a branch sitting drafted to that one category
+- Show each topic's progress as one dot for each lesson
+- Show a "Read" button on the first unread lesson in reading order
+- Replace the large lesson cards (E40) with short rows: a check mark when complete, the title and the minutes
+- Show "Lessons x of y · Quiz N%" in the branch page header
+- Remove "Pick topics" from the track page
+
+**Acceptance Criteria:**
+- "Quiz this topic" on Tokens & Training starts a sitting where every question carries that category
+- The `#<topic>` link from the results screen still scrolls to its section (QUIZ-629)
+- Exactly one primary button shows on the page
+- Each lesson is one row with its status, title and minutes, and the row opens the lesson
+- The header shows the same lesson count and Quiz % as the branch card on the track page
+
+### QUIZ-890 · Record a topic pass at 8 of 10
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `server/src/topic-pass.js` stores passes (memory and Postgres), and migration `011_topic_pass.sql` adds the `topic_pass` table. A sitting drafted to one topic passes it at 8 of 10 (`TOPIC_PASS_MARK`). `/api/track` sends `passed` on each topic. The card counts a topic done when its lessons are complete and its quiz is passed. The chapter shows "✓ Quiz passed" and "Quiz again", and the results screen says "Topic passed." or "You need 8 to pass this topic.". Play again keeps the topic. A deploy must run `npm run migrate -- 011`, then `npm run check:schema`. The chapter reads the passes from `/api/track`, not `/api/lessons` as the Work list said: the chapter already reads that route for its topics. The adversarial review found that a spent topic refused to start, so it could never be passed. `ad15c9ad` lets a sitting on one topic recycle that topic.
+**Depends on:** QUIZ-889
+**Discovered by:** the grilling session on 2026-11-29. The user chose that a
+topic is done only after its lessons **and** its quiz. The server stores MMR
+for each branch, not for each topic, so nothing records a topic result now.
+
+**Value alone:** a topic segment fills only when the player read it and showed
+that they know it.
+
+**Work:**
+- Store a pass for each player and each topic when a sitting drafted to that one topic ends with at least 8 of 10 correct
+- A migration adds the store. The deploy runs it before the code that uses it
+- Send the passed topics with `/api/track` and `/api/lessons`
+- A topic segment and a topic section show done only with all lessons complete and a pass
+
+**Acceptance Criteria:**
+- 8 of 10 records a pass, and 7 of 10 does not
+- A sitting drafted to two topics records no pass
+- A pass recorded before the lessons are complete counts when the last lesson is complete
+- After a topic sitting, the results screen gives the score and the pass mark: "7 of 10. You need 8 to pass this topic." or "8 of 10. Topic passed."
+- On the branch page, a passed topic shows "✓ Quiz passed" in place of "Quiz this topic", and a player can still start that topic quiz again
+- `npm run check:schema` passes after the migration
+
+### QUIZ-891 · Complete a branch only when its lessons are complete too
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `/api/track` sends `progress.complete` as the stored completion and `areAllLessonsCompleted` (`domain/src/lessons/lesson-view.ts`). The stored completion stays permanent, and the lessons are a second gate on top of it, so a branch complete by MMR alone shows complete again once its lessons are. The track header count and the next-step branch read the same field. A branch with no lessons keeps the quiz rule alone. The domain tests pin the rule, and `server/tests/lesson-gate-route.test.js` checks the route: a branch past its threshold with one unread lesson is not complete, then is complete after that lesson.
+**Discovered by:** the grilling session on 2026-11-29. The user chose that a
+branch needs both its lessons and its quiz threshold. Now `progress.complete`
+uses only the MMR.
+
+**Value alone:** "✓ Complete" means that the player read the branch and passed
+its quiz.
+
+**Work:**
+- Set a branch complete only when all its lessons are complete and the MMR reached the threshold
+- Use the same rule for "N of M branches complete" in the track header and for the next-step branch
+
+**Acceptance Criteria:**
+- A branch at the threshold with one unread lesson does not show "✓ Complete"
+- A branch with no lessons keeps the MMR rule alone
+- A branch that is complete by MMR alone loses "✓ Complete" until its lessons are complete. This replaces the permanent completion of QUIZ-152
+- The `/ 100` role score does not change
+
+### QUIZ-892 · Hide the Backend Developer track until it has lessons
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-11-29. `track-link.ts` gives each track a `listed` flag, and Backend Developer is `false`. `LISTED_TRACKS` feeds the navbar and `DEFAULT_TRACK`, so `/` opens AI-Assisted Developer, and `?track=backend-developer` still opens the hidden track. `game-page.test.ts` and `e2e/role-track.spec.ts` cover both.
+**Discovered by:** the E63 gap review on 2026-11-29. No Backend Developer
+branch has lessons, so QUIZ-888 would make eleven cards that open a chapter
+with no reading. The user chose to hide the track until its lessons exist.
+`frontend/src/track-link.ts` lists it in `LINKABLE_TRACKS`, and `RoleTrack.vue`
+opens it when no `?track=` is given.
+
+**Value alone:** a player sees only the track that has lessons, and `/` opens it.
+
+**Work:**
+- Remove Backend Developer from the navbar
+- Open AI-Assisted Developer at `/`
+- Keep the track data, the banks and the questioners. Nothing is deleted
+
+**Acceptance Criteria:**
+- The navbar names only AI-Assisted Developer
+- `/` opens AI-Assisted Developer
+- `?track=backend-developer` still opens the track, so an old link does not break
+- The e2e tests that open `/` expect AI-Assisted Developer
+
+**Show the track again when:** Backend Developer has lessons for its branches.
+
+### QUIZ-893 · Show one primary button on a chapter whose lessons are all read
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E63 adversarial review on 2026-11-29. QUIZ-889 says that exactly one primary button
+shows on the branch page. In `frontend/src/features/lessons/LessonList.vue`
+the primary button is Start or Continue, with `v-if="nextUp"`. When every lesson
+is complete, or the branch has no lessons, the only header button is the
+secondary "Quiz the whole branch". The page then has no primary action at the
+moment that the whole-branch quiz is the next step. The test "shows exactly one
+primary button" mounts only a chapter with unread lessons.
+
+**Value alone:** a player who finished the reading sees the branch quiz as the next step.
+
+**Work:**
+- Make "Quiz the whole branch" primary when no lesson is left to read
+
+**Acceptance Criteria:**
+- A chapter with every lesson complete shows exactly one primary button, "Quiz the whole branch"
+- A chapter with no lessons shows the same
+- A chapter with unread lessons keeps Start or Continue as its one primary button
+
+### QUIZ-894 · Show a topic pass that fell back to memory, or stop saying it is kept
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E63 adversarial review on 2026-11-29. The doc of `PostgresTopicPasses` in
+`server/src/topic-pass.js` says that a failed write lands in memory, "so the
+result is not lost for the session". `passedFor` never reads that fallback, so
+a pass written while the database is down does not show until a later sitting
+passes the topic again. `server/tests/topic-pass.test.js` checks only that the
+failed write does not throw. `lesson-progress.js` states the same trade-off
+honestly.
+
+**Value alone:** the code and its doc agree on what a failed write keeps.
+
+**Work:**
+- Either merge the fallback into the result of `passedFor`, or correct the doc to say that a read answers nothing from the fallback
+
+**Acceptance Criteria:**
+- A test writes a pass to an unreachable database, reads it back, and asserts the chosen result
+
+### QUIZ-895 · Give the topic pass mark one source
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the E63 adversarial review on 2026-11-29. `TOPIC_PASS_MARK = 8` is declared in
+`server/src/topic-pass.js` and again in
+`frontend/src/features/game-over/GameOver.vue`. Nothing ties the two. If one
+changes, the results screen says "Topic passed." for a sitting that the server
+did not record as a pass.
+
+**Value alone:** the results screen and the stored pass use the same mark.
+
+**Work:**
+- Send the mark from the server, for example on each topic of `/api/track` or with the end of the sitting, and read it in `GameOver.vue`
+
+**Acceptance Criteria:**
+- The frontend holds no literal pass mark
+- A test fails if the mark that the results screen uses differs from the server's
+
+### QUIZ-896 · Close the test gaps that the E63 review found
+**Type:** Test | **Priority:** P3
+**Discovered by:** the E63 adversarial review on 2026-11-29. Each gap below lets a regression pass the suite.
+- No route test checks that a claim moves topic passes to the account, or that a player delete removes them (`topicPasses.reassign` and `forget` in `server/src/app.js`).
+- `frontend/test/features/role-track/role-track.test.ts` has an `it.each` row that asserts the card text does not contain '/'. The quiz figure is now `Quiz N%`, so the row cannot fail.
+- E63 deleted the RoleTrack test "carries the recycle notice up with the sitting", and no test replaced it.
+- `frontend/test/features/lessons/lesson-list.test.ts` has no test of the header quiz figure at the 100% cap, or of no figure for a branch never sat.
+- `e2e/role-track.spec.ts` "a topic quiz starts from the branch lessons" checks only that a sitting starts, not that it is drafted to the topic.
+
+**Value alone:** each of these behaviors has a test that fails when it breaks.
+
+**Acceptance Criteria:**
+- Each gap above has a test, and each new test fails when the behavior it covers is removed
+
+### QUIZ-897 · Tidy two leftovers of the E63 change
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E63 adversarial review on 2026-11-29.
+- The comment above `onReplay` in `frontend/src/pages/GamePage.vue` says that topic picks are not carried, but the code now carries the topic of a topic sitting.
+- `startType` in `frontend/src/features/role-track/RoleTrack.vue` has one caller, so its `tags` and `startingId` parameters always get `[]` and `ROLE_TEST`.
+
+**Value alone:** the code says what it does, with no parameter that carries nothing.
+
+**Acceptance Criteria:**
+- The `onReplay` comment describes the topic replay
+- `startType` takes no parameter that has only one value
+
+---
+
+## E64 — Readability Warning Fixes
+
+**E64 is complete, 2026-12-16.** The readability warnings that `eslint-plugin-ai-feedback` 1.2.0 added are at 0 in domain, server and frontend, and QUIZ-907 type-checks the domain tests in the build. The full suite passes: domain 1005, server 374, frontend 1400, e2e 48. The `adversarial-pr-review` of E64 to E66 ran 8 hunters and 4 refuters, and 2 of 4 findings survived. QUIZ-922 (a blank page with Auth0 configured) is fixed, and QUIZ-923 holds the minor one.
+
+Filed on 2026-12-07. `eslint-plugin-ai-feedback` 1.2.0 added two rules,
+`max-expression-depth` and `no-chained-array-method`. Its commit `698008e` put
+them in a `readability` config, and the domain, server and frontend lint configs
+load it. The lint scope of each package then reported 0 errors and 1,022
+readability warnings in 127 files: 447 in `domain`, 122 in `server/tests` and
+453 in `frontend/test`. The user asked that all of them be fixed, although the
+team leaves warnings by default.
+
+**The measure.** The two readability rules report 0 warnings in the lint scope
+of each package: `domain` (`.`), `server/tests` and `frontend/test`. The lint
+reports 0 errors.
+
+**Rules.** No behavior change. A deep statement or a chain splits into `const`s
+with names, or a callback gets a block body. No rule is turned off, and no
+`eslint-disable` comment is added. A test keeps its expected values. Each story
+runs the lint and the tests of its own files. The domain build runs once, after
+the domain stories.
+
+**Pass criterion of each story.** The two rules report 0 warnings in the files
+of the story, those files report 0 lint errors, and their tests pass.
+
+### QUIZ-898 · Readability warnings in the domain source and scripts
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 16 files in `domain/src/` and `domain/scripts/` went from 78 readability warnings to 0. The type check, the 1,005 domain tests and the domain build pass, and `generate-citations.mjs --check` reports no change. `lesson-check.ts` builds its problem lists with `if` and `push`, and `statistics.ts` merges two pure filters into one.
+**Discovered by:** the E64 lint run on 2026-12-07.
+78 warnings in 16 files under `domain/src/` and `domain/scripts/`.
+
+**Value alone:** the production code of the domain reads one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in `domain/src/` and `domain/scripts/`
+- The domain tests and the domain build pass
+
+### QUIZ-899 · Readability warnings in the domain bank tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 25 bank test and support files went to 0 readability warnings. The 18 bank tests share one shape, and each now asserts a named `const`. Their tests pass.
+**Discovered by:** the E64 lint run on 2026-12-07.
+171 warnings in 25 files: the `*-bank.test.ts` files and `domain/tests/support/`.
+
+**Value alone:** the bank tests read one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-900 · Readability warnings in the domain game and lesson tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 11 domain test files went from about 128 readability warnings to 0, and 597 tests pass. The run found two old type errors in the tests, filed as QUIZ-907.
+**Discovered by:** the E64 lint run on 2026-12-07.
+131 warnings in 11 files: the belief audit, boss fight, folklore, game, citation,
+grade-the-claim, leadership and lesson tests in `domain/tests/`.
+
+**Value alone:** those tests read one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-901 · Readability warnings in the other domain tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 10 domain test files went from 67 readability warnings to 0, and 235 tests pass.
+**Discovered by:** the E64 lint run on 2026-12-07.
+67 warnings in the other 10 files of `domain/tests/`: mastery map, MBTI,
+question key, factory, role track, statistics, tiered, track rating and work
+style.
+
+**Value alone:** the domain tests report no readability warning.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-902 · Readability warnings in the server tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 22 server test files went from 122 readability warnings to 0, and 341 tests pass. `drafted-topics.test.js` was fixed before the epic, the same way.
+**Discovered by:** the E64 lint run on 2026-12-07.
+122 warnings in 22 files under `server/tests/`.
+
+**Value alone:** the server lint reports no readability warning.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in `server/tests/`
+- The server tests pass
+
+### QUIZ-903 · Readability warnings in the lesson page tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 4 lesson test files went from 123 readability warnings to 0, and 418 tests pass. The shared read helpers moved to the new `frontend/test/support/lesson-wrapper.ts`, because `no-copied-helper` reports a copy.
+**Discovered by:** the E64 lint run on 2026-12-07.
+123 warnings in the 4 `frontend/test/features/lessons/lesson-*.test.ts` files.
+`lesson-page.test.ts` alone holds 75.
+
+**Value alone:** the lesson page and lesson list tests read one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-904 · Readability warnings in the role track, game page and game over tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 6 role track, game page and game over test files went from 129 readability warnings to 0, and 179 tests pass.
+**Discovered by:** the E64 lint run on 2026-12-07.
+129 warnings in 6 files under `frontend/test/features/role-track/`,
+`frontend/test/pages/` and `frontend/test/features/game-over/`.
+
+**Value alone:** those tests read one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-905 · Readability warnings in the component and lesson game tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 14 component and lesson game test files went from 125 readability warnings to 0, and 136 tests pass.
+**Discovered by:** the E64 lint run on 2026-12-07.
+122 warnings in 14 files under `frontend/test/components/`,
+`frontend/test/features/gameplay/` and the lesson game tests in
+`frontend/test/features/lessons/`.
+
+**Value alone:** those tests read one step at a time.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-906 · Readability warnings in the quiz and support tests of the frontend
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-07. 19 quiz, registry, support and top-level test files went from 79 readability warnings to 0, and 883 tests pass with the tests that import the support files.
+**Discovered by:** the E64 lint run on 2026-12-07.
+79 warnings in the other 19 files of `frontend/test/`: the quiz tests, the quiz
+registry tests, the support files and the top-level tests.
+
+**Value alone:** the frontend lint reports no readability warning.
+
+**Acceptance Criteria:**
+- The two rules report 0 warnings in those files
+- Those tests pass
+
+### QUIZ-907 · Type-check the domain tests
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `domain/tsconfig.test.json` type-checks `src/` and `tests/` with `noEmit`, and `npm run typecheck:tests` runs at the end of the domain build (`08e64e83`). It found the four known errors and no others. The `runner` stub in `game.test.ts` is async, the claim set in `lessons.test.ts` takes `string | undefined`, and `SpyQuestioner.getCurrentQuestion()` returns `undefined` (`ab904a66`). The check reports 0 errors, and the 1,005 domain tests pass.
+**Discovered by:** QUIZ-900 on 2026-12-07. The domain build runs `tsc` on
+`src/` only, so no check type-checks `domain/tests/`. A `tsc` run with a scratch
+config on 11 test files found two type errors that were there before E64:
+- `domain/tests/game.test.ts:72`: the prompter stub returns plain values where
+  the interface expects Promises.
+- `domain/tests/lessons.test.ts:69`: `used.filter(claimId => left.has(claimId))`
+  passes `string | undefined` where `string` is expected.
+
+The cost: a test can drift from the types of the code that it tests, and no
+check reports it.
+
+**Value alone:** a type error in a domain test fails a check.
+
+**Acceptance Criteria:**
+- A script type-checks `domain/tests/`
+- It reports 0 errors
+
+**Also found by:** E65 on 2026-12-12. A scratch `tsc` run found three more type
+errors that were there before E65: `domain/tests/game.test.ts:73` (the `runner`
+mock does not match the type of `GameRunner.main`) and
+`domain/tests/role-track-questioner.test.ts:47` and `:78` (`SpyQuestioner` does
+not match `IQuestioner`).
+
+---
+
+## E65 — Name Before Use Warning Fixes
+
+Filed on 2026-12-12. `eslint-plugin-ai-feedback` 1.3.0 (commit `d95c220`) added
+the rule `readability/name-before-use`. The lint scope of each package then
+reported 0 errors and 2,803 warnings: 2,775 from the new rule, and 28 from
+`no-same-name-helper`, `no-control-flow-in-helper` and
+`no-computed-expected-value`, which were there before. The user asked that all
+of them be fixed, although the team leaves warnings by default.
+
+**The measure.** The `ai-feedback` rules report 0 warnings in the lint scope of
+each package: `domain` (`.`), `server/tests` and `frontend/test`. The lint
+reports 0 errors.
+
+**Rules.** No behavior change. A computed value goes into a `const` with a name
+before the statement that uses it. No rule is turned off, and no `eslint-disable`
+comment is added. A test keeps every case and what it asserts. Ten agents fixed
+ten batches of files in parallel, each batch with no file in common with another.
+
+**Pass criterion of each story.** The `ai-feedback` rules report 0 warnings in
+the files of the story, those files report 0 lint errors, and their tests pass.
+
+### QUIZ-908 · Name before use warnings in the domain source and scripts
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-12. 26 files in `domain/src/` and `domain/scripts/` went from 306 warnings to 2. The 2 left are QUIZ-913. The type check, the 1,005 domain tests and the domain build pass, and `generate-citations.mjs --check` reports no change. `game.ts` `askQuestion` calls `getCurrentQuestion()` once, not three times.
+**Discovered by:** the E65 lint run on 2026-12-12.
+306 warnings in 26 files under `domain/src/` and `domain/scripts/`.
+
+**Value alone:** the production code of the domain names each value before it uses it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `domain/src/` and `domain/scripts/`, except the cases in QUIZ-913
+- The domain tests and the domain build pass
+
+### QUIZ-909 · Name before use warnings in the domain tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-12. 54 files in `domain/tests/` went from 906 warnings to 0. The 1,005 domain tests pass. Computed expected values in `branch-rating`, `game`, `mbti-questioner`, `leadership-questioner`, `grade-the-claim-questioner` and `work-style-bank` became literals. The `citation` helpers got three names. Two groups of same-shape tests became `it.each`.
+**Discovered by:** the E65 lint run on 2026-12-12.
+906 warnings in 54 files under `domain/tests/`.
+
+**Value alone:** the domain tests name each value before they assert on it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `domain/tests/`
+- The domain tests pass
+
+### QUIZ-910 · Name before use warnings in the frontend tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-12. 46 files in `frontend/test/` went from 1,057 warnings to 2. The 2 left are QUIZ-913. The 1,400 frontend tests and the 48 e2e tests pass. `mountList` and `claim` got distinct names. The `role-track.test.ts` `branch()` fixture takes an explicit `isComplete`. Groups of same-shape tests in `game-play`, `tiered-statistics` and `leadership/statistics` became one case table each.
+**Discovered by:** the E65 lint run on 2026-12-12.
+1,057 warnings in 46 files under `frontend/test/`.
+
+**Value alone:** the frontend tests name each value before they assert on it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `frontend/test/`, except the cases in QUIZ-913
+- The frontend tests pass
+
+### QUIZ-911 · Name before use warnings in the server tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-12. 31 files in `server/tests/` went from 534 warnings to 0. The 374 server tests pass. The loop helpers of `lesson-gate-route` and `topic-pass-route` moved into `server/tests/support/sittings.js`. Three asserts in `claim.test.js` and `answered-questions.test.js` compare the size or the spread keys of a `Set`, so they no longer check that the value is a `Set`.
+**Discovered by:** the E65 lint run on 2026-12-12.
+534 warnings in 31 files under `server/tests/`.
+
+**Value alone:** the server tests name each value before they assert on it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `server/tests/`
+- The server tests pass
+
+### QUIZ-912 · Type-check the frontend tests
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `frontend/tsconfig.test.json` type-checks `src/` and every file under `test/` with `noEmit`, and `npm run typecheck:tests` runs at the end of the frontend build (`5c55621a`). It found 20 errors in 9 test files. Most were index reads that the strict config types as possibly `undefined`, the case tables became tuples, and the unused `openTopics` helper is gone (`3d059876`). No assert changed. The check reports 0 errors, and the 1,400 frontend tests pass.
+**Discovered by:** QUIZ-910 on 2026-12-12. A `vue-tsc` run on `tsconfig.app.json`
+found four type errors in `frontend/test/support/fetch-stubs.ts` that were there
+before E65:
+- line 38: `Promise.withResolvers` needs lib `es2024`.
+- lines 47, 91 and 110: an indexed `Record | undefined` goes to `okResponse`.
+
+**Corrected 2026-12-12.** `tsconfig.app.json` includes `test/*.test.ts`, and
+`npm run build` in `frontend/` runs `vue-tsc -b`, so these errors failed the
+frontend build. The build failed from 2026-11-28 (`58e29d67`, QUIZ-872, which added
+`Promise.withResolvers`) and had four errors from 2026-12-07 (`ca340498`, E64). The
+tests, the e2e run and `vite build` do not type-check, so nothing showed it. The
+same day `okResponse` took `Record<string, unknown> | undefined` and
+`tsconfig.app.json` added the `ES2024.Promise` lib, and `vue-tsc -b` reports 0
+errors. The tests in the subfolders of `test/` are still not in the include list.
+
+The cost: a frontend test in a subfolder of `test/` can drift from the types of the
+code that it tests, and no check reports it. This is QUIZ-907 for the frontend.
+
+**Value alone:** a type error in a frontend test fails a check.
+
+**Acceptance Criteria:**
+- A script type-checks `frontend/test/`
+- It reports 0 errors
+
+### QUIZ-913 · Four name before use warnings that a fix would break
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-908 and QUIZ-910 on 2026-12-12. `name-before-use` reports
+four warnings that no fix can clear without harm:
+- `domain/src/question-key.ts:23`, two warnings on
+  `createHash('sha1').update(text).digest('base64')`. A split chain makes
+  `sonarjs/hashing` report an error, because that rule allows sha1 only when it
+  sees `.digest()` chained to `createHash`.
+- `frontend/test/quiz-registry/resolves-its-own-views.test.ts:9` and `:10`, on
+  `import.meta.glob(...)`. Vite rewrites the call only when it is written
+  literally, so a hoisted `import.meta` stops the glob.
+
+The cost: the lint never reaches 0 warnings, so a new warning hides among the
+four old ones. The fix belongs in `eslint-plugin-ai-feedback`: an exemption for
+`import.meta.glob` and for a hash chain.
+
+**Progress 2026-12-16.** The domain half is fixed with no plugin change.
+`9593b363` replaced the chain with `hash('sha1', text, 'base64')` from
+`node:crypto`. That is one call, so neither `name-before-use` nor
+`sonarjs/hashing` reports it, and it gives the same digest, so stored keys do
+not change. It needs Node 21.7 or later. The domain lint reports 0 warnings.
+Only the 2 `import.meta.glob` warnings in the frontend remain.
+
+**Value alone:** the lint reports 0 warnings, so any new warning is visible.
+
+**Acceptance Criteria:**
+- The domain and frontend lint report 0 `ai-feedback` warnings with no `eslint-disable` comment
+
+### QUIZ-914 · Lint errors in the server and frontend source
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-12. `npm run lint` reports 0 errors in `server/`, `frontend/` and `domain/`. The last 8 errors: four boolean-returning exports became `isAuth0Configured`, `didInstallAuth0`, `didClaimHistory` and `didDeleteAccount` (`71996819`). `mermaid-source.ts` uses `replaceAll`, with `ES2021.String` in the frontend lib (`bacd3181`). A lesson step that is not a safe integer reads as step 1 (`3e9b1808`). A failed `listen` throws after it logs, in place of `process.exit(1)` (`ed4c1be4`). All suites, the domain build and the frontend build pass.
+**Discovered by:** a question from the user on 2026-12-12, after E65. The server
+`lint` script was `eslint tests` and the frontend one was `eslint test`, so no
+lint run read `server/src/` or `frontend/src/`. E60 and E65 reported 0 errors for
+the test folders only. On 2026-12-12 both scripts started to lint `src` too, with
+the built `server/src/dist/` and `server/src/domain/dist/` left out. They then
+reported:
+- `server/src/`: 190 errors and 300 warnings in 12 of 47 files.
+- `frontend/src/`: 96 errors and 47 warnings in 22 of 104 files.
+
+The most frequent are `unicorn/no-asterisk-prefix-in-documentation-comments`,
+`unicorn/no-null`, `unicorn/single-line-block-comment-style` and
+`ai-feedback/readability/name-before-use`.
+
+The cost: `npm run lint` fails in `server/` and `frontend/` until they are fixed,
+so a new error there is hidden among the old ones.
+
+**Progress 2026-12-12.** Five parallel agents fixed 243 errors with no behavior
+change. The 43 `null`s that reach the API JSON, the database or an asserted value
+now read `absent` from `server/src/absent.json` and `frontend/src/absent.json`,
+as QUIZ-867 did with JSON fixtures. All suites, the domain build and the frontend
+build pass. 8 errors remain, each a change in behavior or in names that other
+files use:
+- `server/src/app.js:990`, `no-process-exit` in the start-up callback.
+- `frontend/src/auth.ts:24` and `:57`, `claim-history.ts:16`, `delete-account.ts:12`,
+  `consistent-boolean-name` on exports that other files import.
+- `frontend/src/features/lessons/graphics/mermaid-source.ts:5`,
+  `prefer-string-replace-all`, which needs the `ES2021.String` lib.
+- `frontend/src/features/lessons/lesson-steps.ts:46` and `lesson-link.ts:31`,
+  `prefer-number-is-safe-integer`, which changes how a step above 2^53 reads.
+
+**Value alone:** the server and frontend lint report 0 errors on all the code
+that they read.
+
+**Acceptance Criteria:**
+- `npm run lint` in `server/` and `frontend/` reports 0 errors, with no rule off and no behavior change
+
+### QUIZ-915 · Lint the Vue files of the frontend
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `frontend/eslint.config.mjs` reads the `.vue` files with `vue-eslint-parser`, and a Vue file is named in PascalCase while the `.ts` files still check the directories (`172e71fb`). The lint then reported 280 errors and 349 warnings in 46 Vue files. `eslint --fix` with a curly-only config added the braces (`8553a7ff`), and four agents fixed the rest by hand (`0c7408cd`). Local null state became `undefined`, and a null that crosses a prop, an emit or a null comparison reads `absent` from `src/absent.json`. `withDefaults` props became Vue 3.5 props destructure. `FlowGraphic.vue` names its mermaid diagram `flow-` plus `crypto.randomUUID()`. The frontend lint reports 0 errors, vue-tsc reports 0 errors, the 1,400 frontend tests and the 48 e2e tests pass.
+**Discovered by:** QUIZ-914 on 2026-12-12. `frontend/eslint.config.mjs` sets a
+parser only for `**/*.ts`, so `eslint test src` does not read the 51 `.vue` files
+in `frontend/src/`. Their `<script>` blocks get no lint.
+
+The cost: half of the frontend source gets no lint, and nothing reports it.
+
+**Value alone:** a lint error in a Vue component fails `npm run lint`.
+
+**Acceptance Criteria:**
+- The frontend lint reads the `.vue` files in `frontend/src/`, with `vue-eslint-parser` or the like
+
+---
+
+### QUIZ-922 · A configured Auth0 tenant leaves the page blank
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `mountAfterAuth0` in `frontend/src/auth.ts` holds the `try`/`finally` around the install and the mount, and `main.ts` calls it with `void` and no top-level await (`6620c31b`), with the rebuilt `server/public` (`bfa665ca`). The lint adds no `eslint-disable`. In Chromium, the tenant build in `server/public` now fills `#app` with 1,606 characters, where it filled 0 before. No automated check is added. The e2e suite runs the Vite dev server, where the SDK does not import the entry chunk, so the cycle exists only in a production build with a tenant, and a check for it needs a second build and a static server in the suite. The 1,400 frontend tests pass, and the e2e suite passes 48 with 1 skipped, after one rerun of the QUIZ-796 flake.
+
+**Discovered by:** the adversarial review of E64 to E66 on 2026-12-16. A hunter found it, and a refuter confirmed it in Chromium.
+
+`fb972393` (QUIZ-914, 2026-12-12) changed `frontend/src/main.ts` from `installAuth0(app).finally(() => app.mount('#app'))` to a top-level `try { await didInstallAuth0(app) } finally { app.mount('#app') }`, for `unicorn/prefer-top-level-await`. `didInstallAuth0` imports the Auth0 chunk, and that chunk imports the entry chunk, which waits on the import. The module graph never finishes, so `#app` stays empty.
+
+The cost: every build with an Auth0 tenant shows a blank page. The committed `server/public` is such a build, because `frontend/.env.local` names a tenant. In Chromium, `#app` held 0 characters of HTML after 5 seconds. The build from `fb972393^` held 1,606. The same HEAD build with only the `.finally` form restored also held 1,606. The tests, the build and the e2e run with no tenant, so none of them caught it.
+
+**Value alone:** a deploy with Auth0 renders the app again.
+
+**Acceptance Criteria:**
+- With a tenant configured, the built app mounts `#app`
+- `main.ts` does not await at the top level, and the lint adds no `eslint-disable`
+- A check that runs a tenant build fails on a blank `#app`, or the ticket records why no check is added
+
+---
+
+### QUIZ-923 · A role-test crediting test reads the tier from the store that wrote it
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. The test records the tier through one `tiers()` call and reads it through another (`fc543bb7`). The lint of `server/tests` reports 0 problems, and the 374 server tests pass.
+
+**Discovered by:** the adversarial review of E64 to E66 on 2026-12-16. A hunter found it, and a refuter confirmed it with a condition.
+
+`1d133e0e` (QUIZ-911) changed the test "starts the next role test where the last one reached" in `server/tests/role-test-crediting.test.js` (lines 162 to 168). It once called `tiers()` for the write and again for the read. Now one `const store = tiers()` does both. With no `DATABASE_URL`, `createPlayerTier` returns one shared memory store, so the test is the same. With `DATABASE_URL` set, each `PostgresPlayerTier` has its own `#fallback`. If the database write fails, the same instance reads `'hard'` from its fallback, and the test passes without proof that the app kept the tier.
+
+The cost: small. Nothing loads `server/.env` during `npm test`, so the gap opens only when the shell exports `DATABASE_URL`.
+
+**Value alone:** the test fails again when the tier does not reach a second store.
+
+**Acceptance Criteria:**
+- The test records the tier through one `tiers()` call and reads it through another
+- The lint of `server/tests` reports 0 problems, and the server tests pass
+
+---
+
+## E66 — Server and Frontend Lint Warning Fixes
+
+**E66 is complete, 2026-12-16.** The server and frontend lint report 0 errors and 0 warnings, except the 2 `import.meta.glob` warnings that QUIZ-913 holds. The `adversarial-pr-review` of E64 to E66 ran 8 hunters and 4 refuters, and 2 of 4 findings survived. QUIZ-922 (a blank page with Auth0 configured) is fixed, and QUIZ-923 holds the minor one.
+
+Filed on 2026-12-16. The domain lint reached 0 errors and 0 warnings that day
+(`4320e415` to `95d37dd6`). The server and frontend lint report 0 errors but
+721 warnings, for three reasons:
+- QUIZ-914 made both lint scripts read `src` on 2026-12-12. It fixed the errors
+  and left the warnings.
+- `eslint-plugin-ai-feedback` moved to `76a515f` (`08f5460e`) and to `8ad5926`
+  (`115c0c9e`) on 2026-12-16. `8ad5926` exempts a pass-through callback and
+  judges a one-return arrow block like its expression body.
+- `curly` reports an `if` body with no braces.
+
+A lint run on 2026-12-16 counted these warnings:
+- `server/` (`eslint tests src`): 508 in 36 files. 397 `name-before-use`, 86
+  `curly`, 19 `max-expression-depth` and 6 `no-chained-array-method`.
+  `src/app.js` alone holds 142.
+- `frontend/` (`eslint test src`): 213 in 48 files. 166 `name-before-use`, 36
+  `curly`, 8 `max-expression-depth` and 3 `no-chained-array-method`.
+
+The `.vue` files get no lint until QUIZ-915 lands, so this epic covers only the
+files that the lint reads today.
+
+**The measure.** `npm run lint` in `server/` and `frontend/` reports 0 errors
+and 0 warnings, except the 2 `import.meta.glob` warnings in QUIZ-913.
+
+**Rules.** No behavior change. No rule is turned off, and no `eslint-disable`
+comment is added. A computed value goes into a `const` with a name. A callback
+is not passed by reference, because `unicorn/no-array-callback-reference`
+reports that as an error. A call is not wrapped in a block that only returns
+it, because `8ad5926` reports that too. A ternary or a short circuit that makes
+a call becomes an early return, so no call runs that did not run before. A test
+keeps every case, what it asserts and its expected values, and a test edit loads
+`writing-tests` first. QUIZ-916 runs first. After it, no two stories share a
+file, so they can run in parallel.
+
+**Pass criterion of each story.** The warnings of the story reach 0, its files
+report 0 lint errors, and its tests pass.
+
+### QUIZ-916 · Missing braces in the server and frontend
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `eslint --fix` added the braces for 122 `curly` warnings in 29 files (`222ab974`). The server tests, the frontend tests and the frontend build pass.
+**Discovered by:** the E66 lint run on 2026-12-16.
+122 `curly` warnings in 29 files: 86 in `server/` and 36 in `frontend/`.
+`eslint --fix` adds the braces, as `95d37dd6` did for 108 in `domain/`.
+
+**Value alone:** every `if` body in the server and frontend has braces, and the
+later stories do not edit the same lines.
+
+**Acceptance Criteria:**
+- `curly` reports 0 warnings in `server/` and `frontend/`
+- The server tests, the frontend tests and the frontend build pass
+
+### QUIZ-917 · Readability warnings in the server app
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `server/src/app.js` went from 124 readability warnings to 0 (`10a1ca0f`). Each `reply.code(N).send(...)` became two statements, long conditions became named booleans that keep their short circuits, and `trackOfArea` serves `/api/lessons` and `/api/folklore`. The 374 server tests pass.
+**Discovered by:** the E66 lint run on 2026-12-16.
+124 warnings in `server/src/app.js`, a file of 992 lines: 107
+`name-before-use`, 13 `max-expression-depth` and 4 `no-chained-array-method`.
+
+**Value alone:** the routes of the server read one step at a time.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `server/src/app.js`
+- The server tests pass
+
+### QUIZ-918 · Readability warnings in the other server source
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. 11 files in `server/src/` went from 234 warnings to 0 (`d393e0f2`). Two `eslint-disable` comments in `branch-progress.js` are gone, because its loops copy with `new Map` and `new Set`. `session-codec.js` has an `isObject` predicate. The 374 server tests pass.
+**Discovered by:** the E66 lint run on 2026-12-16.
+234 warnings in 11 files under `server/src/`: `answered-questions.js` 37,
+`branch-progress.js` 34, `lesson-progress.js` 27, `results-repository.js` 26,
+`player-tier.js` 24, `session-codec.js` 24, `schema-check.js` 19, `auth.js` 17,
+`topic-pass.js` 16, `session-snapshots.js` 7 and `session-store.js` 3.
+
+**Value alone:** the server source outside `app.js` names each value before it
+uses it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in those files
+- The server tests pass
+
+### QUIZ-919 · Name before use warnings in the server tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. 23 files in `server/tests/` went from 64 warnings to 0 (`7b311a79`). No assert or expected value changed. The 374 server tests pass.
+**Discovered by:** the E66 lint run on 2026-12-16.
+64 warnings in 23 files under `server/tests/`. `drafted-topics.test.js` holds
+16.
+
+**Value alone:** the server lint reports no warning in its tests.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `server/tests/`
+- The server tests pass
+
+### QUIZ-920 · Readability warnings in the frontend source
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. 16 `.ts` files in `frontend/src/` went from 67 readability warnings to 0, with the rebuilt `server/public` (`c00a4089`). `claim-history.ts` has a `hasNothingToClaim` guard that keeps its short circuit. vue-tsc reports 0 errors, and the 1,400 frontend tests pass.
+**Discovered by:** the E66 lint run on 2026-12-16.
+67 warnings in 16 `.ts` files under `frontend/src/`: 56 `name-before-use`, 8
+`max-expression-depth` and 3 `no-chained-array-method`. `start-quiz.ts` and
+`features/lessons/lesson-steps.ts` hold the most.
+
+**Value alone:** the frontend source names each value before it uses it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `frontend/src/`
+- The frontend tests and the frontend build pass
+
+### QUIZ-921 · Name before use warnings in the frontend tests
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. 30 files in `frontend/test/` went from 108 warnings to 0 (`bdb9a6a3`). `test/support/auth.ts` exports `loggedOutAuth`. No assert changed. The 2 `import.meta.glob` warnings stay for QUIZ-913. The 1,400 frontend tests pass.
+**Discovered by:** the E66 lint run on 2026-12-16.
+108 warnings in 31 files under `frontend/test/`, without the 2 QUIZ-913 cases in
+`quiz-registry/resolves-its-own-views.test.ts`. `features/lessons/` holds the
+most, with `lesson-list.test.ts` at 11.
+
+**Value alone:** the frontend lint reports no warning in its tests, except the
+QUIZ-913 cases.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `frontend/test/`, except the cases in QUIZ-913
+- The frontend tests pass
+
 ---
 ## Summary Table
 
@@ -34361,3 +35392,49 @@ The cost: the "line coverage must not go down" check cannot be trusted for
 | QUIZ-875 | Remaining unicorn rules in server and frontend tests                                                                          | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-876 | Four new lint warnings from the helpers that QUIZ-872 moved                                                                   | E60 Lint Error Fixes                         | P3 | Yes       |
 | QUIZ-877 | Server line coverage reads lower in the main tree than in a clean worktree                                                    | E60 Lint Error Fixes                         | P3 | No        |
+| QUIZ-878 | Move generate-citations.mjs into domain/scripts                                                                               | E61 Domain Scripts                           | P3 | Yes        |
+| QUIZ-879 | Move lesson-check.ts into domain/scripts/checks and run the check with ts-node                                                | E61 Domain Scripts                           | P3 | Yes        |
+| QUIZ-880 | Move claims-without-lesson into domain/scripts                                                                                | E61 Domain Scripts                           | P3 | Yes        |
+| QUIZ-881 | Lint errors in generate-citations.mjs                                                                                          | E61 Domain Scripts                           | P3 | Yes        |
+| QUIZ-882 | The domain lint reads the coverage report                                                                                      | E60 Lint Error Fixes                         | P3 | Yes        |
+| QUIZ-883 | Move question-key.js into domain/src                                                                                          | E62 Player Questioner In Domain              | P3 | Yes        |
+| QUIZ-884 | Move player-questioner.js into domain/src/questioners                                                                          | E62 Player Questioner In Domain              | P3 | Yes        |
+| QUIZ-885 | Let TieredQuestioner filter its own bank                                                                                       | E62 Player Questioner In Domain              | P3 | Yes        |
+| QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain              | P3 | Yes       |
+| QUIZ-887 | Show quiz progress as a percentage, not a rung                                                                               | E63 Lessons First Track Page                 | P2 | Yes       |
+| QUIZ-888 | Make each branch card one link to its chapter                                                                                 | E63 Lessons First Track Page                 | P2 | Yes       |
+| QUIZ-889 | Give each topic on the branch page its own quiz                                                                               | E63 Lessons First Track Page                 | P2 | Yes       |
+| QUIZ-890 | Record a topic pass at 8 of 10                                                                                                | E63 Lessons First Track Page                 | P2 | Yes       |
+| QUIZ-891 | Complete a branch only when its lessons are complete too                                                                      | E63 Lessons First Track Page                 | P2 | Yes       |
+| QUIZ-892 | Hide the Backend Developer track until it has lessons                                                                         | E63 Lessons First Track Page                 | P2 | Yes       |
+| QUIZ-893 | Show one primary button on a chapter whose lessons are all read | E63 Lessons First Track Page | P3 | No |
+| QUIZ-894 | Show a topic pass that fell back to memory, or stop saying it is kept | E63 Lessons First Track Page | P3 | No |
+| QUIZ-895 | Give the topic pass mark one source | E63 Lessons First Track Page | P3 | No |
+| QUIZ-896 | Close the test gaps that the E63 review found | E63 Lessons First Track Page | P3 | No |
+| QUIZ-897 | Tidy two leftovers of the E63 change | E63 Lessons First Track Page | P3 | No |
+| QUIZ-898 | Readability warnings in the domain source and scripts | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-899 | Readability warnings in the domain bank tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-900 | Readability warnings in the domain game and lesson tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-901 | Readability warnings in the other domain tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-902 | Readability warnings in the server tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-903 | Readability warnings in the lesson page tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-904 | Readability warnings in the role track, game page and game over tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-905 | Readability warnings in the component and lesson game tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-906 | Readability warnings in the quiz and support tests of the frontend | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-907 | Type-check the domain tests | E64 Readability Warning Fixes | P3 | Yes |
+| QUIZ-908 | Name before use warnings in the domain source and scripts | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-909 | Name before use warnings in the domain tests | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-910 | Name before use warnings in the frontend tests | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-911 | Name before use warnings in the server tests | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-912 | Type-check the frontend tests | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-913 | Four name before use warnings that a fix would break | E65 Name Before Use Warning Fixes | P3 | No |
+| QUIZ-914 | Lint errors in the server and frontend source | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-915 | Lint the Vue files of the frontend | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-916 | Missing braces in the server and frontend | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-917 | Readability warnings in the server app | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-918 | Readability warnings in the other server source | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-919 | Name before use warnings in the server tests | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-920 | Readability warnings in the frontend source | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-921 | Name before use warnings in the frontend tests | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-922 | A configured Auth0 tenant leaves the page blank | E65 Name Before Use Warning Fixes | P1 | Yes |
+| QUIZ-923 | A role-test crediting test reads the tier from the store that wrote it | E65 Name Before Use Warning Fixes | P3 | Yes |

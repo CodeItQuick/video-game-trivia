@@ -10,36 +10,52 @@ import { quizRegistry } from '../quiz-registry/quiz-registry';
 import { startQuiz } from '../start-quiz';
 import { useAuthSession } from '../auth-session';
 import { lessonLinkFromLocation } from '../lesson-link';
-import { DEFAULT_TRACK, LINKABLE_TRACKS, trackFromLocation } from '../track-link';
+import { DEFAULT_TRACK, LISTED_TRACKS, trackFromLocation } from '../track-link';
+import absentValues from '../absent.json';
 
-const props = defineProps<{ hostAddress: string }>()
+const { absent } = absentValues;
+
+const properties = defineProps<{ hostAddress: string }>()
 
 type HomePage = 'role-track' | 'not-found' | 'lesson' | 'lesson-list' | 'folklore';
 
 /**
- * QUIZ-129. Every screen in this app is the same URL, so a track could not be
- * bookmarked or sent to anyone. A query param read once at boot is the smaller
- * half of the answer than a router, and it is all a share link needs.
- *
- * QUIZ-308. No param opens the first track, and the navbar names every track.
- * An id nothing recognises opens a not-found screen rather than a guess.
- */
-const trackLink = trackFromLocation(window.location.search);
+QUIZ-129. Every screen in this app is the same URL, so a track could not be
+bookmarked or sent to anyone. A query param read once at boot is the smaller
+half of the answer than a router, and it is all a share link needs.
+
+QUIZ-308. No param opens the first track, and the navbar names every track.
+An id nothing recognises opens a not-found screen rather than a guess.
+*/
+const trackLink = trackFromLocation(globalThis.location.search);
 // QUIZ-539. A lesson link wins over the track param and opens no track.
-const lessonLink = lessonLinkFromLocation(window.location.search);
-const requestedLesson: string | null = lessonLink.kind === 'lesson' ? lessonLink.id : null;
+const lessonLink = lessonLinkFromLocation(globalThis.location.search);
+const requestedLesson: string | undefined = lessonLink.kind === 'lesson' ? lessonLink.id : undefined;
 const requestedStep = lessonLink.kind === 'lesson' ? lessonLink.step : 1;
-const requestedLessonArea: string | null = lessonLink.kind === 'list' ? lessonLink.area : null;
-const requestedFolkloreArea: string | null = lessonLink.kind === 'folklore' ? lessonLink.area : null;
+const requestedLessonArea: string | undefined = lessonLink.kind === 'list' ? lessonLink.area : undefined;
+const requestedFolkloreArea: string | undefined = lessonLink.kind === 'folklore' ? lessonLink.area : undefined;
 const FolkloreList = defineAsyncComponent(() => import('../features/lessons/FolkloreList.vue'));
 const LessonList = defineAsyncComponent(() => import('../features/lessons/LessonList.vue'));
 const LessonPage = defineAsyncComponent(() => import('../features/lessons/LessonPage.vue'));
-const requestedTrack: string | null =
-  requestedLesson || requestedLessonArea || requestedFolkloreArea ? null
-  : trackLink.kind === 'track' ? trackLink.id
-  : trackLink.kind === 'none' ? DEFAULT_TRACK.id
-  : null;
-const homePage: HomePage = requestedLesson ? 'lesson' : requestedLessonArea ? 'lesson-list' : requestedFolkloreArea ? 'folklore' : requestedTrack ? 'role-track' : 'not-found';
+const requestedLessonPage = requestedLesson || requestedLessonArea || requestedFolkloreArea;
+
+function trackToOpen(): string | undefined {
+  if (requestedLessonPage) {return undefined;}
+  if (trackLink.kind === 'track') {return trackLink.id;}
+  if (trackLink.kind === 'none') {return DEFAULT_TRACK.id;}
+  return undefined;
+}
+
+function homePageToOpen(): HomePage {
+  if (requestedLesson) {return 'lesson';}
+  if (requestedLessonArea) {return 'lesson-list';}
+  if (requestedFolkloreArea) {return 'folklore';}
+  if (requestedTrack) {return 'role-track';}
+  return 'not-found';
+}
+
+const requestedTrack = trackToOpen();
+const homePage = homePageToOpen();
 
 // Page navigation state. There is no router, so a screen is a value here and a
 // v-if below. 'quiz' names the play and results screens a track leads to.
@@ -49,30 +65,39 @@ const gameInstance = ref(false);
 const gameOver = ref(false);
 const finalMMR = ref(0);
 const correctAnswers = ref(0);
+/**
+QUIZ-890. The topic a sitting from a branch's lessons was drafted to. Play again keeps it.
+*/
+const topic = ref<string | null>(absent);
 const sessionId = ref<string>('');
-const questionerType = ref<string>(quizRegistry[0]?.id || '');
+const firstQuizId = quizRegistry[0]?.id || '';
+const questionerType = ref<string>(firstQuizId);
 
 // One navbar item per track, keyed by track id.
-const navItems = LINKABLE_TRACKS.map(track => ({ id: track.id, label: track.label }));
+const navItems = LISTED_TRACKS.map(track => ({ id: track.id, label: track.label }));
 const activeNavItem = requestedTrack ?? '';
 
-/** QUIZ-155. Why the questions in this sitting look familiar. Not an error. */
-const notice = ref<string | null>(null);
-/** QUIZ-628. Why "Play again" did not start. Cleared by any start. */
-const replayError = ref<string | null>(null);
+/**
+QUIZ-155. Why the questions in this sitting look familiar. Not an error.
+*/
+const notice = ref<string | null>(absent);
+/**
+QUIZ-628. Why "Play again" did not start. Cleared by any start.
+*/
+const replayError = ref<string | null>(absent);
 
 const onGameCreated = (
   newSessionId: string,
   newQuestionerType: string,
-  newNotice?: string,
+  newNotice: string | null = absent,
 ) => {
   gameInstance.value = true;
   sessionId.value = newSessionId;
   questionerType.value = newQuestionerType;
   // QUIZ-155. Carried onto the sitting rather than shown on the page that
   // starts it: that page is replaced the moment the sitting begins.
-  notice.value = newNotice ?? null;
-  replayError.value = null;
+  notice.value = newNotice;
+  replayError.value = absent;
 };
 
 const onGameOver = (mmr: number, correct: number) => {
@@ -85,7 +110,9 @@ const onRestart = () => {
   // QUIZ-120. Finishing returns to the track, which is where every sitting
   // now starts. The track re-fetches on mount, so the branch just climbed
   // shows its new rung without any state carried across.
-  currentPage.value = 'role-track';
+  // QUIZ-889. A sitting started from a branch's lessons returns there, since
+  // that page opened with no track to go back to.
+  currentPage.value = homePage;
   gameInstance.value = false;
   gameOver.value = false;
   finalMMR.value = 0;
@@ -94,15 +121,17 @@ const onRestart = () => {
 };
 
 /**
- * QUIZ-628. The same quiz again, through the path a branch start takes. Topic
- * picks from the first start are not carried: the track held them, not this.
- */
+QUIZ-628. The same quiz again, through the path a branch start takes. Topic
+picks from the first start are not carried: the track held them, not this.
+*/
 const session = useAuthSession();
 
 const onReplay = async () => {
-  replayError.value = null;
+  replayError.value = absent;
   const type = questionerType.value;
-  const started = await startQuiz(props.hostAddress, type, [], await session.token());
+  const draftedTopics = topic.value ? [topic.value] : [];
+  const token = await session.token();
+  const started = await startQuiz(properties.hostAddress, type, draftedTopics, token);
   if (!started.sessionId) {
     replayError.value = started.error;
     return;
@@ -115,8 +144,11 @@ const onReplay = async () => {
 // The open track returns to its page. Another track is a new URL, since the
 // track is read once at boot.
 const handleNavClick = (trackId: string) => {
-  if (trackId === requestedTrack) currentPage.value = 'role-track';
-  else window.location.assign(`?track=${trackId}`);
+  if (trackId === requestedTrack) {currentPage.value = 'role-track';}
+  else {
+    const trackQuery = `?track=${trackId}`;
+    globalThis.location.assign(trackQuery);
+  }
 };
 
 // Handle back button from UserProfile
@@ -140,7 +172,7 @@ const handleBackToGame = () => {
       <Navbar
         :items="navItems"
         :active-item="activeNavItem"
-        :host-address="props.hostAddress"
+        :host-address="properties.hostAddress"
         @item-click="handleNavClick"
       />
     </div>
@@ -162,7 +194,7 @@ const handleBackToGame = () => {
           <GamePlay
             v-if="gameInstance && !gameOver"
             :session-id="sessionId"
-            :host-address="props.hostAddress"
+            :host-address="properties.hostAddress"
             :questioner-type="questionerType"
             @game-over="onGameOver"
             @quit="onRestart"
@@ -178,8 +210,9 @@ const handleBackToGame = () => {
             :final-mmr="finalMMR"
             :correct-answers="correctAnswers"
             :session-id="sessionId"
-            :host-address="props.hostAddress"
+            :host-address="properties.hostAddress"
             :questioner-type="questionerType"
+            :topic="topic"
             @restart="onRestart"
             @replay="onReplay"
           />
@@ -188,25 +221,29 @@ const handleBackToGame = () => {
         <!-- Role Track Section -->
         <div v-else-if="currentPage === 'role-track' && requestedTrack">
           <RoleTrack
-            :host-address="props.hostAddress"
+            :host-address="properties.hostAddress"
             :track-id="requestedTrack"
-            @game-created="(id, type, note) => { currentPage = 'quiz'; onGameCreated(id, type, note); }"
+            @game-created="(id, type, note) => { currentPage = 'quiz'; topic = null; onGameCreated(id, type, note); }"
           />
         </div>
 
         <!-- QUIZ-539. A lesson is read outside any sitting. -->
         <div v-else-if="currentPage === 'lesson' && requestedLesson">
-          <LessonPage :host-address="props.hostAddress" :lesson-id="requestedLesson" :step="requestedStep" />
+          <LessonPage :host-address="properties.hostAddress" :lesson-id="requestedLesson" :step="requestedStep" />
         </div>
 
         <!-- QUIZ-540. The lessons of one branch. -->
         <div v-else-if="currentPage === 'lesson-list' && requestedLessonArea">
-          <LessonList :host-address="props.hostAddress" :area="requestedLessonArea" />
+          <LessonList
+            :host-address="properties.hostAddress"
+            :area="requestedLessonArea"
+            @game-created="(id, type, note, drafted) => { currentPage = 'quiz'; topic = drafted ?? null; onGameCreated(id, type, note); }"
+          />
         </div>
 
         <!-- QUIZ-492. The folklore of one area. -->
         <div v-else-if="currentPage === 'folklore' && requestedFolkloreArea">
-          <FolkloreList :host-address="props.hostAddress" :area="requestedFolkloreArea" />
+          <FolkloreList :host-address="properties.hostAddress" :area="requestedFolkloreArea" />
         </div>
         <!-- QUIZ-308. A broken link says it is broken. -->
         <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card">

@@ -2,7 +2,7 @@
 import { watch } from 'vue';
 import GamePage from './pages/GamePage.vue'
 import { useAuthSession } from './auth-session';
-import { claimHistory } from './claim-history';
+import { didClaimHistory } from './claim-history';
 
 const hostAddress = import.meta.env.DEV ? 'http://localhost:3000' : '';
 
@@ -14,7 +14,9 @@ const session = useAuthSession();
 watch(
   session.isAuthenticated,
   async loggedIn => {
-    if (loggedIn) await claimHistory(hostAddress, await session.token());
+    if (!loggedIn) {return;}
+    const token = await session.token();
+    await didClaimHistory(hostAddress, token);
   },
   { immediate: true },
 );

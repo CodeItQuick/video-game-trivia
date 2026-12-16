@@ -9,6 +9,8 @@ import unicorn from 'eslint-plugin-unicorn';
 const compat = new FlatCompat();
 
 export default [
+  // Generated reports, gitignored. QUIZ-882.
+  { ignores: ['coverage/', 'reports/'] },
   js.configs.recommended,
   ...compat.extends('plugin:@typescript-eslint/recommended'),
   sonarjs.configs.recommended,
@@ -27,12 +29,18 @@ export default [
     },
   },
   {
+    // The build scripts run in Node. QUIZ-881.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { console: 'readonly', process: 'readonly' } },
+  },
+  {
     files: ['**/*.test.ts'],
     rules: {
       'no-undef': 'off',
     },
   },
   aiFeedback.configs['writing-tests'],
+  aiFeedback.configs.readability,
   {
     rules: {
       // Domain terms, not abbreviations: DevOps, the MBTI letter pairs, and the

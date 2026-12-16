@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT.
-// Produced by scripts/generate-citations.mjs from docs/research/practice/.
+// Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
 // Area: agentic_coding

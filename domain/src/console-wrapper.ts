@@ -11,6 +11,7 @@
 
     log(message: string | undefined) {
         console.log(message)
-        this._existingMessages.push(message || '');
+        const text = message || '';
+        this._existingMessages.push(text);
     }
 }

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { bossQuestions, lessonBanks } from '../src/lessons/boss-fight.js';
 import { allLessons } from '../src/lessons/index.js';
-import { pickedGames } from '../src/lessons/lesson-check.js';
+import { pickedGames } from '../scripts/checks/lesson-check.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 import type { PracticeCitation } from '../src/generated/practice-citations.js';
 import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
@@ -18,18 +18,25 @@ describe('bossQuestions', () => {
         const bank = [raw('One-a?'), raw('One-b?'), raw('Two-a?')];
         const citations = { 'One-a?': [cite('a-1')], 'One-b?': [cite('a-1')], 'Two-a?': [cite('a-2')] };
 
-        expect(bossQuestions(lesson, citations, bank).map(q => q.question)).toEqual(['One-a?', 'Two-a?', 'One-b?']);
+        const bossFight = bossQuestions(lesson, citations, bank);
+        const asked = bossFight.map(q => q.question);
+
+        expect(asked).toEqual(['One-a?', 'Two-a?', 'One-b?']);
     });
 
     it('skips a distractor citation and a citation of another area', () => {
         const bank = [raw('Distractor?'), raw('Elsewhere?')];
         const citations = { 'Distractor?': [cite('a-1', 'distractor')], 'Elsewhere?': [cite('a-1', 'key', 'b')] };
 
-        expect(bossQuestions(lesson, citations, bank)).toEqual([]);
+        const asked = bossQuestions(lesson, citations, bank);
+
+        expect(asked).toEqual([]);
     });
 
     it('sorts the options and points the answer at the stored c option', () => {
-        const [question] = bossQuestions(lesson, { 'One?': [cite('a-1')] }, [raw('One?')]);
+        const citations = { 'One?': [cite('a-1')] };
+        const bank = [raw('One?')];
+        const [question] = bossQuestions(lesson, citations, bank);
 
         expect(question).toEqual({
             claimId: 'a-1', setup: '', question: 'One?', options: ['Alpha', 'Beta', 'Mu', 'Zeta'], answer: 2, explanation: 'Why One?',
@@ -38,16 +45,24 @@ describe('bossQuestions', () => {
 
     it('stops at five questions', () => {
         const stems = ['Q1?', 'Q2?', 'Q3?', 'Q4?', 'Q5?', 'Q6?'];
-        const citations = Object.fromEntries(stems.map(stem => [stem, [cite('a-1')]]));
+        const citationEntries = stems.map(stem => {
+            const cited = [cite('a-1')];
+            return [stem, cited];
+        });
+        const citations = Object.fromEntries(citationEntries);
+        const bank = stems.map(stem => raw(stem));
 
-        expect(bossQuestions(lesson, citations, stems.map(stem => raw(stem)))).toHaveLength(5);
+        const bossFight = bossQuestions(lesson, citations, bank);
+
+        expect(bossFight).toHaveLength(5);
     });
 });
 
 describe('the shipped boss fights', () => {
     const bossLessons = allLessons.filter(shipped => shipped.bossFight);
     for (const shipped of bossLessons) {
-        it(`${shipped.id} has at least three questions`, () => {
+        const title = `${shipped.id} has at least three questions`;
+        it(title, () => {
             const count = bossQuestions(shipped, citationsByStem, lessonBanks[shipped.area]!).length;
             expect(count).toBeGreaterThanOrEqual(3);
         });
@@ -59,7 +74,13 @@ const canHoldBossFight = (shipped: Lesson) => bossQuestions(shipped, citationsBy
 
 describe('the shipped game lessons with a close', () => {
     it('each has fewer than three boss questions', () => {
-        const closeLessons = allLessons.filter(shipped => pickedGames(shipped).length > 0).filter(shipped => shipped.close);
-        expect(closeLessons.filter(shipped => canHoldBossFight(shipped)).map(shipped => shipped.id)).toEqual([]);
+        const gameLessons = allLessons.filter(shipped => {
+            const games = pickedGames(shipped);
+            return games.length > 0;
+        });
+        const closeLessons = gameLessons.filter(shipped => shipped.close);
+        const bossReady = closeLessons.filter(shipped => canHoldBossFight(shipped));
+        const bossReadyIds = bossReady.map(shipped => shipped.id);
+        expect(bossReadyIds).toEqual([]);
     });
 });

@@ -1,5 +1,6 @@
 const { Game } = require('./domain/dist/game');
 const { QuestionerFactory } = require('./domain/dist/questioners/questioner-factory');
+const { absent } = require('./absent.json');
 
 class SessionStore {
     #sessions = new Map();
@@ -14,14 +15,14 @@ class SessionStore {
     }
 
     /**
-     * A new session. The caller passes a questioner when the player's history
-     * has already shaped it (QUIZ-074); otherwise the factory builds a fresh one.
-     */
+    A new session. The caller passes a questioner when the player's history
+    has already shaped it (QUIZ-074); otherwise the factory builds a fresh one.
+    */
     create(sessionId, questionerType = 'developer', questioner = QuestionerFactory.create(questionerType)) {
         const session = {
             game: new Game(questioner),
             winner: false,
-            correctAnswer: null,
+            correctAnswer: absent,
             // One review per answered question, in order. Read by /api/question-history.
             reviews: [],
             questionerType,
@@ -31,13 +32,16 @@ class SessionStore {
         return session;
     }
 
-    /** Adopts a session rebuilt from a snapshot, so this process serves it next time. */
+    /**
+    Adopts a session rebuilt from a snapshot, so this process serves it next time.
+    */
     put(sessionId, session) {
         this.#sessions.set(sessionId, session);
     }
 
     get(sessionId) {
-        return this.#sessions.get(sessionId);
+        const session = this.#sessions.get(sessionId);
+        return session;
     }
 
     delete(sessionId) {
@@ -48,18 +52,18 @@ class SessionStore {
         const now = Date.now();
         let removed = 0;
         for (const [id, session] of this.#sessions) {
-            if (now - session.createdAt > this.#ttl) {
-                this.#sessions.delete(id);
-                removed++;
-            }
+            const isExpired = now - session.createdAt > this.#ttl;
+            if (!isExpired) {continue;}
+            this.#sessions.delete(id);
+            removed++;
         }
-        this.#logger.info(
-            `[session-cleanup] removed ${removed} expired sessions, ${this.#sessions.size} remaining`
-        );
+        const cleanupReport = `[session-cleanup] removed ${removed} expired sessions, ${this.#sessions.size} remaining`;
+        this.#logger.info(cleanupReport);
     }
 
     startCleanupInterval() {
-        const handle = setInterval(this.cleanup.bind(this), this.#cleanupInterval);
+        const boundCleanup = this.cleanup.bind(this);
+        const handle = setInterval(boundCleanup, this.#cleanupInterval);
         handle.unref();
         return handle;
     }

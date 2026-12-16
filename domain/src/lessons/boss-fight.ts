@@ -78,28 +78,47 @@ gets one question before any claim gets a second. The options are sorted, so the
 which a bank always stores as `c`, does not sit in one place.
 */
 export function bossQuestions(lesson: Lesson, citations: Citations, bank: readonly RawQuestion[]): BossQuestion[] {
-    const keyed = (raw: RawQuestion, claimId: string) =>
-        (citations[raw.question] ?? []).some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
-    const byClaim = lesson.claimIds.map(claimId => bank.filter(raw => keyed(raw, claimId)).map(raw => ({ raw, claimId })));
+    const keyed = (raw: RawQuestion, claimId: string) => {
+        const stemCitations = citations[raw.question] ?? [];
+        const isKeyed = stemCitations.some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
+        return isKeyed;
+    };
+    const byClaim = lesson.claimIds.map(claimId => {
+        const keyedToClaim = bank.filter(raw => {
+            const isKeyedToClaim = keyed(raw, claimId);
+            return isKeyedToClaim;
+        });
+        const claimQuestions = keyedToClaim.map(raw => ({ raw, claimId }));
+        return claimQuestions;
+    });
 
     const picked: { raw: RawQuestion; claimId: string }[] = [];
-    for (let round = 0; picked.length < BOSS_QUESTIONS && byClaim.some(list => list.length > round); round++) {
+    const hasRoundToPick = (round: number) => picked.length < BOSS_QUESTIONS && byClaim.some(list => list.length > round);
+    for (let round = 0; hasRoundToPick(round); round++) {
         for (const list of byClaim) {
             const candidate = list[round];
-            if (candidate && picked.length < BOSS_QUESTIONS && picked.every(p => p.raw !== candidate.raw)) picked.push(candidate);
+            const canPick = candidate && picked.length < BOSS_QUESTIONS && picked.every(p => p.raw !== candidate.raw);
+            if (canPick) {
+                picked.push(candidate);
+            }
         }
     }
 
-    return picked.map(({ raw, claimId }) => {
+    const bossQuestionList = picked.map(({ raw, claimId }) => {
         const options = [raw.a, raw.b, raw.c, raw.e];
-        options.sort((x, y) => x.localeCompare(y));
+        options.sort((x, y) => {
+            const order = x.localeCompare(y);
+            return order;
+        });
+        const answer = options.indexOf(raw.c);
         return {
             claimId,
             setup: raw.setup ?? '',
             question: raw.question,
             options,
-            answer: options.indexOf(raw.c),
+            answer,
             explanation: raw.explanation ?? '',
         };
     });
+    return bossQuestionList;
 }

@@ -4,23 +4,35 @@ const LABEL_LINE_CHARS = 15;
 
 // Chart.js draws an array label as one line per item, so a long label wraps
 // instead of clipping on the left at 375 px.
+const canFitOnLine = (line: string | undefined, word: string): boolean =>
+  line !== undefined && `${line} ${word}`.length <= LABEL_LINE_CHARS;
+
 export function wrapLabel(label: string): string[] {
-  return label.split(' ').reduce<string[]>((lines, word) => {
-    const last = lines[lines.length - 1];
-    if (last !== undefined && `${last} ${word}`.length <= LABEL_LINE_CHARS) {
-      lines[lines.length - 1] = `${last} ${word}`;
+  const lines: string[] = [];
+  let last: string | undefined;
+  const words = label.split(' ');
+  for (const word of words) {
+    if (canFitOnLine(last, word)) {
+      last += ` ${word}`;
     } else {
-      lines.push(word);
+      if (last !== undefined) {lines.push(last);}
+      last = word;
     }
-    return lines;
-  }, []);
+  }
+  if (last !== undefined) {lines.push(last);}
+  return lines;
 }
 
 export function barChartConfig(graphic: Extract<Graphic, { kind: 'bars' }>, colors: { bar: string; text: string }) {
-  return {
+  const labels = graphic.bars.map(bar => {
+    const labelLines = wrapLabel(bar.label);
+    return labelLines;
+  });
+  const values = graphic.bars.map(bar => bar.value);
+  const config = {
     data: {
-      labels: graphic.bars.map(bar => wrapLabel(bar.label)),
-      datasets: [{ label: graphic.unit, data: graphic.bars.map(bar => bar.value), backgroundColor: colors.bar }],
+      labels,
+      datasets: [{ label: graphic.unit, data: values, backgroundColor: colors.bar }],
     },
     options: {
       indexAxis: 'y' as const,
@@ -35,4 +47,5 @@ export function barChartConfig(graphic: Extract<Graphic, { kind: 'bars' }>, colo
       plugins: { legend: { display: false } },
     },
   };
+  return config;
 }

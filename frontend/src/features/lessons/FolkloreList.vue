@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 
-const props = defineProps<{
+const properties = defineProps<{
   hostAddress: string;
   area: string;
 }>();
@@ -9,16 +9,21 @@ const props = defineProps<{
 type Claim = { claimId: string; claim: string; boundary: string };
 type Listing = { claims: Claim[]; trackId: string | null };
 
-const listing = ref<Listing | null>(null);
+const listing = ref<Listing>();
 const loading = ref(true);
-const error = ref<string | null>(null);
+const error = ref<string>();
 
 const load = async () => {
   loading.value = true;
-  error.value = null;
+  error.value = undefined;
   try {
-    const response = await fetch(`${props.hostAddress}/api/folklore?area=${encodeURIComponent(props.area)}`);
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    const area = encodeURIComponent(properties.area);
+    const url = `${properties.hostAddress}/api/folklore?area=${area}`;
+    const response = await fetch(url);
+    if (!response.ok) {
+      const message = `Server error: ${response.status}`;
+      throw new Error(message);
+    }
     listing.value = await response.json();
   } catch {
     error.value = 'Failed to load the folklore.';

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { branchFor, trackBranches, COMPLETION_SENTENCE } from './support/quiz-catalog';
-import { openTrack, startBranch, playToGameOver } from './support/candidate';
+import { openTrack, startBranch, playToGameOver, questionHeading } from './support/candidate';
 
 /**
  * QUIZ-118 to QUIZ-120. The track is only worth the page if a player can start
@@ -19,23 +19,22 @@ test('the track draws every branch of the role, each startable', async ({ page }
     await expect(page.locator('.branch')).toHaveCount(11);
     await expect(page.locator('.branch--unbuilt')).toHaveCount(0);
     await expect(page.locator('#branch-databases')).not.toContainText('No bank yet');
-    await expect(page.locator('#start-branch-databases')).toHaveCount(1);
+    await expect(page.locator('#branch-databases a.branch__link')).toHaveCount(1);
 });
 
-test('a branch is startable from the track and returns to it, rated', async ({ page }) => {
+test('a branch is startable from its lessons and the track shows it rated', async ({ page }) => {
     await openTrack(page);
+    await expect(page.locator('#branch-concurrency .branch__quiz')).toHaveCount(0);
 
-    await expect(page.locator('#branch-concurrency .chip--rated')).toHaveCount(0);
-    await page.locator('#start-branch-concurrency').click();
-
+    await startBranch(page, 'concurrency');
     await playToGameOver(page, concurrency);
-
     await page.getByRole('button', { name: 'Back to the track' }).click();
 
-    // Back on the track rather than on the lobby, and the branch just sat now
-    // carries the rung the sitting reached.
-    await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
-    await expect(page.locator('#branch-concurrency .chip--rated')).toHaveCount(1);
+    // QUIZ-889. The sitting started on the branch's lessons, so it returns
+    // there, and the header now carries the quiz figure.
+    await expect(page.locator('.lesson-list-completed')).toContainText('Quiz');
+    await page.locator('.lesson-back').click();
+    await expect(page.locator('#branch-concurrency .branch__quiz')).toHaveCount(1);
 });
 
 test('a track link opens the track directly', async ({ page }) => {
@@ -44,13 +43,28 @@ test('a track link opens the track directly', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
 });
 
-test('the navbar switches to the other track', async ({ page }) => {
+// QUIZ-892. Backend Developer is unlisted until its branches have lessons.
+test('the start page opens AI-Assisted Developer', async ({ page }) => {
     await page.goto('/');
 
-    await page.locator('nav').getByRole('button', { name: 'AI-Assisted Developer' }).click();
-
-    await expect(page).toHaveURL(/\?track=ai-assisted-developer$/);
     await expect(page.getByRole('heading', { name: 'AI-Assisted Developer' })).toBeVisible();
+});
+
+test('the navbar does not name the unlisted track', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.locator('nav').getByRole('button', { name: 'AI-Assisted Developer' })).toHaveCount(1);
+    await expect(page.locator('nav').getByRole('button', { name: 'Backend Developer' })).toHaveCount(0);
+});
+
+// QUIZ-889. The chapter starts a quiz on one topic, through the same start as a branch.
+test('a topic quiz starts from the branch lessons', async ({ page }) => {
+    await page.goto('/?lessons=llm_fundamentals');
+
+    await page.locator('.lesson-group-quiz').first().click();
+
+    await expect(questionHeading(page)).toBeVisible();
+    await expect(page.getByText('Question 1 of 10')).toBeVisible();
 });
 
 test('a link naming a track that does not exist says so', async ({ page }) => {

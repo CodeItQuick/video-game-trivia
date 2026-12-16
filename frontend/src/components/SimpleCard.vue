@@ -1,5 +1,5 @@
 ﻿<script setup lang="ts">
-interface Props {
+interface Properties {
   title?: string;
   description?: string;
   date?: string;
@@ -13,19 +13,19 @@ interface Props {
   showHeader?: boolean;
 }
 
-withDefaults(defineProps<Props>(), {
-  title: '',
-  description: '',
-  date: '',
-  category: '',
-  categoryColor: 'bg-text-secondary hover:bg-text-primary',
-  readMoreUrl: '#',
-  authorName: '',
-  authorAvatar: '',
-  authorUrl: '#',
-  showReadMore: true,
-  showHeader: true
-});
+const {
+  title = '',
+  description = '',
+  date = '',
+  category = '',
+  categoryColor = 'bg-text-secondary hover:bg-text-primary',
+  readMoreUrl = '#',
+  authorName = '',
+  authorAvatar = '',
+  authorUrl = '#',
+  showReadMore = true,
+  showHeader = true
+} = defineProps<Properties>();
 
 const emit = defineEmits<{
   titleClick: [];

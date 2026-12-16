@@ -165,9 +165,10 @@ cd domain && npx stryker run --mutate src/<file>.ts --buildCommand "" --reporter
 **Three traps, all hit on a first run here.**
 
 `buildCommand` in `stryker.config.json` is `npm run build`, which is
-`node ../scripts/generate-citations.mjs --check && tsc`. Stryker copies the
-package into `.stryker-tmp/` and runs it there, where `../scripts` does not
-exist, so every run dies with `MODULE_NOT_FOUND`. Passing `--buildCommand ""`
+`node scripts/generate-citations.mjs --check && tsc && ...`. Stryker copies the
+package into `.stryker-tmp/` and runs it there. The generator reads the ledgers
+and a skill script through paths relative to the repo root, and those paths do
+not exist in the copy, so every run dies with `MODULE_NOT_FOUND`. Passing `--buildCommand ""`
 works because the vitest runner transpiles TypeScript itself.
 
 `.stryker-tmp/` survives a failed run, and vitest then collects the sandbox copy

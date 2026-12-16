@@ -8,7 +8,10 @@ import { startedSessionTwo, refusedStart } from '../fixtures/start-quiz.json';
 
 // QUIZ-628. "Play again" starts through the same call a branch
 // does. Mocked here, so a test says what the server answered.
-vi.mock('../../src/start-quiz', () => ({ startQuiz: vi.fn() }));
+vi.mock('../../src/start-quiz', () => {
+  const mockedStartQuiz = vi.fn();
+  return { startQuiz: mockedStartQuiz };
+});
 
 // Stub every child so tests only exercise GamePage.vue's own state machine.
 // Each stub declares the same emits as its real counterpart so we can
@@ -37,6 +40,7 @@ vi.mock('../../src/features/lessons/LessonList.vue', () => ({
   default: {
     name: 'LessonList',
     props: ['hostAddress', 'area'],
+    emits: ['gameCreated'],
     template: '<div data-testid="lesson-list" />',
   },
 }));
@@ -53,7 +57,7 @@ vi.mock('../../src/features/gameplay/GamePlay.vue', () => ({
 vi.mock('../../src/features/game-over/GameOver.vue', () => ({
   default: {
     name: 'GameOver',
-    props: ['finalMmr', 'correctAnswers', 'sessionId', 'hostAddress', 'questionerType'],
+    props: ['finalMmr', 'correctAnswers', 'sessionId', 'hostAddress', 'questionerType', 'topic'],
     emits: ['restart', 'replay'],
     template: '<div data-testid="game-over" />',
   },
@@ -82,9 +86,32 @@ vi.mock('../../src/components/Navbar.vue', () => ({
 GamePage reads `?track=` once, when it mounts. No param opens the first track.
 */
 const mountMain = (search = '?track=backend-developer') => {
-  globalThis.history.replaceState(noHistoryState,'', `/${search}`);
-  return mount(Main, { props: { msg: 'Developer Knowledge Quiz', hostAddress: 'http://localhost:3000' } });
+  const path = `/${search}`;
+  globalThis.history.replaceState(noHistoryState,'', path);
+  const wrapper = mount(Main, { props: { msg: 'Developer Knowledge Quiz', hostAddress: 'http://localhost:3000' } });
+  return wrapper;
 };
+
+const childNamed = (wrapper: ReturnType<typeof mountMain>, name: string) => wrapper.findComponent({ name });
+
+const isShown = (wrapper: ReturnType<typeof mountMain>, name: string) => {
+  const child = childNamed(wrapper, name);
+  const isChildShown = child.exists();
+  return isChildShown;
+};
+
+const propertyOf = (wrapper: ReturnType<typeof mountMain>, name: string, property: string) => {
+  const child = childNamed(wrapper, name);
+  const propertyValue = child.props(property);
+  return propertyValue;
+};
+
+const emitFrom = (wrapper: ReturnType<typeof mountMain>, name: string, event: string, ...eventArguments: unknown[]) => {
+  const child = childNamed(wrapper, name);
+  child.vm.$emit(event, ...eventArguments);
+};
+
+const mockedStartQuiz = vi.mocked(startQuiz);
 
 /**
 The track is the only way into a sitting since QUIZ-298.
@@ -94,13 +121,13 @@ const startSitting = async (
   sessionId = 'session-42',
   questionerType = 'developer',
 ) => {
-  await wrapper.findComponent({ name: 'RoleTrack' }).vm.$emit('gameCreated', sessionId, questionerType);
+  await emitFrom(wrapper, 'RoleTrack', 'gameCreated', sessionId, questionerType);
   await flushPromises();
 };
 
 const playToGameOver = async (wrapper: ReturnType<typeof mountMain>) => {
   await startSitting(wrapper);
-  await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 3500, 7);
+  await emitFrom(wrapper, 'GamePlay', 'gameOver', 3500, 7);
   await flushPromises();
 };
 
@@ -111,22 +138,26 @@ const playToGameOver = async (wrapper: ReturnType<typeof mountMain>) => {
 describe('GamePage - initial state', () => {
   it('shows RoleTrack on first render', () => {
     const wrapper = mountMain();
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(true);
+    const trackShown = isShown(wrapper, 'RoleTrack');
+    expect(trackShown).toBe(true);
   });
 
   it('does not show GamePlay on first render', () => {
     const wrapper = mountMain();
-    expect(wrapper.findComponent({ name: 'GamePlay' }).exists()).toBe(false);
+    const playShown = isShown(wrapper, 'GamePlay');
+    expect(playShown).toBe(false);
   });
 
   it('does not show GameOver on first render', () => {
     const wrapper = mountMain();
-    expect(wrapper.findComponent({ name: 'GameOver' }).exists()).toBe(false);
+    const gameOverShown = isShown(wrapper, 'GameOver');
+    expect(gameOverShown).toBe(false);
   });
 
   it('opens the track the URL names', () => {
     const wrapper = mountMain('?track=ai-assisted-developer');
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).props('trackId')).toBe('ai-assisted-developer');
+    const trackId = propertyOf(wrapper, 'RoleTrack', 'trackId');
+    expect(trackId).toBe('ai-assisted-developer');
   });
 });
 
@@ -136,8 +167,11 @@ describe('GamePage - lesson link', () => {
     await vi.dynamicImportSettled();
     await flushPromises();
 
-    expect(wrapper.find('[data-testid="lesson-page"]').exists()).toBe(true);
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(false);
+    const lessonPage = wrapper.find('[data-testid="lesson-page"]');
+    const lessonPageShown = lessonPage.exists();
+    const trackShown = isShown(wrapper, 'RoleTrack');
+    expect(lessonPageShown).toBe(true);
+    expect(trackShown).toBe(false);
   });
 });
 
@@ -147,8 +181,10 @@ describe('GamePage - lesson list link', () => {
     await vi.dynamicImportSettled();
     await flushPromises();
 
-    expect(wrapper.findComponent({ name: 'LessonList' }).props('area')).toBe('agentic_coding');
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(false);
+    const area = propertyOf(wrapper, 'LessonList', 'area');
+    const trackShown = isShown(wrapper, 'RoleTrack');
+    expect(area).toBe('agentic_coding');
+    expect(trackShown).toBe(false);
   });
 });
 
@@ -162,45 +198,53 @@ describe('GamePage - starting a branch goes straight to GamePlay', () => {
     const wrapper = mountMain();
     await startSitting(wrapper);
 
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(false);
-    expect(wrapper.findComponent({ name: 'GamePlay' }).exists()).toBe(true);
+    const trackShown = isShown(wrapper, 'RoleTrack');
+    const playShown = isShown(wrapper, 'GamePlay');
+    expect(trackShown).toBe(false);
+    expect(playShown).toBe(true);
   });
 
   it('asks for nothing in between, because nothing is collected', async () => {
     const wrapper = mountMain();
     await startSitting(wrapper);
 
-    expect(wrapper.find('form').exists()).toBe(false);
+    const form = wrapper.find('form');
+    const formShown = form.exists();
+    expect(formShown).toBe(false);
   });
 
   it('passes the sessionId from gameCreated down to GamePlay', async () => {
     const wrapper = mountMain();
     await startSitting(wrapper);
 
-    expect(wrapper.findComponent({ name: 'GamePlay' }).props('sessionId')).toBe('session-42');
+    const sessionId = propertyOf(wrapper, 'GamePlay', 'sessionId');
+    expect(sessionId).toBe('session-42');
   });
 
   it('passes questionerType developer down to GamePlay', async () => {
     const wrapper = mountMain();
     await startSitting(wrapper);
 
-    expect(wrapper.findComponent({ name: 'GamePlay' }).props('questionerType')).toBe('developer');
+    const questionerType = propertyOf(wrapper, 'GamePlay', 'questionerType');
+    expect(questionerType).toBe('developer');
   });
 
   it('passes questionerType dsa down to GamePlay', async () => {
     const wrapper = mountMain();
     await startSitting(wrapper, 'session-99', 'concurrency');
 
-    expect(wrapper.findComponent({ name: 'GamePlay' }).props('questionerType')).toBe('concurrency');
+    const questionerType = propertyOf(wrapper, 'GamePlay', 'questionerType');
+    expect(questionerType).toBe('concurrency');
   });
 
   it('carries the recycled-bank notice onto the sitting', async () => {
     const wrapper = mountMain();
-    await wrapper.findComponent({ name: 'RoleTrack' })
-      .vm.$emit('gameCreated', 'session-42', 'concurrency', 'You have seen these before.');
+    await emitFrom(wrapper, 'RoleTrack', 'gameCreated', 'session-42', 'concurrency', 'You have seen these before.');
     await flushPromises();
 
-    expect(wrapper.find('#recycled-notice').text()).toContain('You have seen these before.');
+    const recycledNotice = wrapper.find('#recycled-notice');
+    const noticeText = recycledNotice.text();
+    expect(noticeText).toContain('You have seen these before.');
   });
 });
 
@@ -213,36 +257,42 @@ describe('GamePage - game over transitions to GameOver', () => {
     const wrapper = mountMain();
     await playToGameOver(wrapper);
 
-    expect(wrapper.findComponent({ name: 'GamePlay' }).exists()).toBe(false);
-    expect(wrapper.findComponent({ name: 'GameOver' }).exists()).toBe(true);
+    const playShown = isShown(wrapper, 'GamePlay');
+    const gameOverShown = isShown(wrapper, 'GameOver');
+    expect(playShown).toBe(false);
+    expect(gameOverShown).toBe(true);
   });
 
   it('passes the final MMR to GameOver as finalMmr', async () => {
     const wrapper = mountMain();
     await playToGameOver(wrapper);
 
-    expect(wrapper.findComponent({ name: 'GameOver' }).props('finalMmr')).toBe(3500);
+    const finalMmr = propertyOf(wrapper, 'GameOver', 'finalMmr');
+    expect(finalMmr).toBe(3500);
   });
 
   it('passes the right answers to GameOver as correctAnswers', async () => {
     const wrapper = mountMain();
     await playToGameOver(wrapper);
 
-    expect(wrapper.findComponent({ name: 'GameOver' }).props('correctAnswers')).toBe(7);
+    const correctAnswers = propertyOf(wrapper, 'GameOver', 'correctAnswers');
+    expect(correctAnswers).toBe(7);
   });
 
   it('passes the sessionId through to GameOver', async () => {
     const wrapper = mountMain();
     await playToGameOver(wrapper);
 
-    expect(wrapper.findComponent({ name: 'GameOver' }).props('sessionId')).toBe('session-42');
+    const sessionId = propertyOf(wrapper, 'GameOver', 'sessionId');
+    expect(sessionId).toBe('session-42');
   });
 
   it('passes the questionerType through to GameOver', async () => {
     const wrapper = mountMain();
     await playToGameOver(wrapper);
 
-    expect(wrapper.findComponent({ name: 'GameOver' }).props('questionerType')).toBe('developer');
+    const questionerType = propertyOf(wrapper, 'GameOver', 'questionerType');
+    expect(questionerType).toBe('developer');
   });
 });
 
@@ -255,43 +305,47 @@ describe('GamePage - restart returns to the track', () => {
   it('shows RoleTrack again after restart fires', async () => {
     const wrapper = mountMain();
     await playToGameOver(wrapper);
-    await wrapper.findComponent({ name: 'GameOver' }).vm.$emit('restart');
+    await emitFrom(wrapper, 'GameOver', 'restart');
     await flushPromises();
 
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(true);
+    const trackShown = isShown(wrapper, 'RoleTrack');
+    expect(trackShown).toBe(true);
   });
 
   it('shows RoleTrack and no GamePlay after GamePlay emits quit', async () => {
     const wrapper = mountMain();
     await startSitting(wrapper);
-    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('quit');
+    await emitFrom(wrapper, 'GamePlay', 'quit');
     await flushPromises();
 
-    expect({
-      track: wrapper.findComponent({ name: 'RoleTrack' }).exists(),
-      play: wrapper.findComponent({ name: 'GamePlay' }).exists(),
-    }).toEqual({ track: true, play: false });
+    const track = isShown(wrapper, 'RoleTrack');
+    const play = isShown(wrapper, 'GamePlay');
+
+    expect({ track, play }).toEqual({ track: true, play: false });
   });
 
   it('hides GameOver after restart fires', async () => {
     const wrapper = mountMain();
     await playToGameOver(wrapper);
-    await wrapper.findComponent({ name: 'GameOver' }).vm.$emit('restart');
+    await emitFrom(wrapper, 'GameOver', 'restart');
     await flushPromises();
 
-    expect(wrapper.findComponent({ name: 'GameOver' }).exists()).toBe(false);
+    const gameOverShown = isShown(wrapper, 'GameOver');
+    expect(gameOverShown).toBe(false);
   });
 
   it('a second full game flow works correctly after a restart', async () => {
     const wrapper = mountMain();
     await playToGameOver(wrapper);
-    await wrapper.findComponent({ name: 'GameOver' }).vm.$emit('restart');
+    await emitFrom(wrapper, 'GameOver', 'restart');
     await flushPromises();
 
     await startSitting(wrapper, 'session-2', 'concurrency');
 
-    expect(wrapper.findComponent({ name: 'GamePlay' }).props('sessionId')).toBe('session-2');
-    expect(wrapper.findComponent({ name: 'GamePlay' }).props('questionerType')).toBe('concurrency');
+    const sessionId = propertyOf(wrapper, 'GamePlay', 'sessionId');
+    const questionerType = propertyOf(wrapper, 'GamePlay', 'questionerType');
+    expect(sessionId).toBe('session-2');
+    expect(questionerType).toBe('concurrency');
   });
 });
 
@@ -300,15 +354,17 @@ describe('GamePage - restart returns to the track', () => {
 // ---------------------------------------------------------------------------
 
 const replay = async (wrapper: ReturnType<typeof mountMain>) => {
-  await wrapper.findComponent({ name: 'GameOver' }).vm.$emit('replay');
+  await emitFrom(wrapper, 'GameOver', 'replay');
   await flushPromises();
 };
 
 describe('GamePage - replay starts the same quiz again', () => {
-  afterEach(() => vi.mocked(startQuiz).mockReset());
+  afterEach(() => {
+    mockedStartQuiz.mockReset();
+  });
 
   it('starts the questioner just played, with no topic picks and no token', async () => {
-    vi.mocked(startQuiz).mockResolvedValue(startedSessionTwo);
+    mockedStartQuiz.mockResolvedValue(startedSessionTwo);
     const wrapper = mountMain();
     await playToGameOver(wrapper);
     await replay(wrapper);
@@ -317,26 +373,78 @@ describe('GamePage - replay starts the same quiz again', () => {
   });
 
   it('shows GamePlay on the new session of the same quiz', async () => {
-    vi.mocked(startQuiz).mockResolvedValue(startedSessionTwo);
+    mockedStartQuiz.mockResolvedValue(startedSessionTwo);
     const wrapper = mountMain();
     await playToGameOver(wrapper);
     await replay(wrapper);
 
-    expect(wrapper.findComponent({ name: 'GameOver' }).exists()).toBe(false);
-    expect(wrapper.findComponent({ name: 'GamePlay' }).props()).toMatchObject({
+    const gameOverShown = isShown(wrapper, 'GameOver');
+    expect(gameOverShown).toBe(false);
+    const gamePlay = childNamed(wrapper, 'GamePlay');
+    const gamePlayProperties = gamePlay.props();
+    expect(gamePlayProperties).toMatchObject({
       sessionId: 'session-2',
       questionerType: 'developer',
     });
   });
 
   it('stays on the results and says why when the start is refused', async () => {
-    vi.mocked(startQuiz).mockResolvedValue(refusedStart);
+    mockedStartQuiz.mockResolvedValue(refusedStart);
     const wrapper = mountMain();
     await playToGameOver(wrapper);
     await replay(wrapper);
 
-    expect(wrapper.findComponent({ name: 'GameOver' }).exists()).toBe(true);
-    expect(wrapper.find('#replay-error').text()).toBe('Failed to start game. Please try again.');
+    const gameOverShown = isShown(wrapper, 'GameOver');
+    expect(gameOverShown).toBe(true);
+    const replayError = wrapper.find('#replay-error');
+    const errorText = replayError.text();
+    expect(errorText).toBe('Failed to start game. Please try again.');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// QUIZ-890. A sitting on one topic, started from a branch's lessons.
+// ---------------------------------------------------------------------------
+
+const playTopicToGameOver = async (wrapper: ReturnType<typeof mountMain>) => {
+  await flushPromises();
+  await emitFrom(wrapper, 'LessonList', 'gameCreated', 'session-7', 'agentic-coding', undefined, 'Sandboxing');
+  await flushPromises();
+  await emitFrom(wrapper, 'GamePlay', 'gameOver', 3500, 8);
+  await flushPromises();
+};
+
+describe('GamePage - a topic sitting', () => {
+  afterEach(() => {
+    mockedStartQuiz.mockReset();
+    globalThis.history.replaceState(noHistoryState, '', '/');
+  });
+
+  it('hands the topic to the results screen', async () => {
+    const wrapper = mountMain('?lessons=agentic_coding');
+    await playTopicToGameOver(wrapper);
+
+    const topic = propertyOf(wrapper, 'GameOver', 'topic');
+    expect(topic).toBe('Sandboxing');
+  });
+
+  it('replays the same topic', async () => {
+    mockedStartQuiz.mockResolvedValue(startedSessionTwo);
+    const wrapper = mountMain('?lessons=agentic_coding');
+    await playTopicToGameOver(wrapper);
+    await replay(wrapper);
+
+    expect(startQuiz).toHaveBeenCalledWith('http://localhost:3000', 'agentic-coding', ['Sandboxing'], signedOutToken);
+  });
+
+  it('returns to the lessons after restart', async () => {
+    const wrapper = mountMain('?lessons=agentic_coding');
+    await playTopicToGameOver(wrapper);
+    await emitFrom(wrapper, 'GameOver', 'restart');
+    await flushPromises();
+
+    const area = propertyOf(wrapper, 'LessonList', 'area');
+    expect(area).toBe('agentic_coding');
   });
 });
 
@@ -352,20 +460,34 @@ describe('GamePage - the track link', () => {
   it('shows not found for a track id nothing serves, and no track', () => {
     const wrapper = mountMain('?track=astronaut');
 
-    expect(wrapper.find('#track-not-found').exists()).toBe(true);
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(false);
+    const trackNotFound = wrapper.find('#track-not-found');
+    const notFoundShown = trackNotFound.exists();
+    const trackShown = isShown(wrapper, 'RoleTrack');
+    expect(notFoundShown).toBe(true);
+    expect(trackShown).toBe(false);
   });
 
   it('links from not found back to the start', () => {
     const wrapper = mountMain('?track=astronaut');
 
-    expect(wrapper.find('#track-not-found a').attributes('href')).toBe('/');
+    const notFoundLink = wrapper.find('#track-not-found a');
+    const linkHref = notFoundLink.attributes('href');
+    expect(linkHref).toBe('/');
   });
 
-  it('opens the first track when the URL names none', () => {
+  // QUIZ-892. Backend Developer is unlisted, so `/` opens the first listed track.
+  it('opens the first listed track when the URL names none', () => {
     const wrapper = mountMain('');
 
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).props('trackId')).toBe('backend-developer');
+    const trackId = propertyOf(wrapper, 'RoleTrack', 'trackId');
+    expect(trackId).toBe('ai-assisted-developer');
+  });
+
+  it('still opens an unlisted track that the URL names', () => {
+    const wrapper = mountMain('?track=backend-developer');
+
+    const trackId = propertyOf(wrapper, 'RoleTrack', 'trackId');
+    expect(trackId).toBe('backend-developer');
   });
 });
 
@@ -376,13 +498,15 @@ describe('GamePage - the track link', () => {
 describe('GamePage - navbar', () => {
   it('marks the open track as the active item', () => {
     const wrapper = mountMain('?track=ai-assisted-developer');
-    expect(wrapper.findComponent({ name: 'Navbar' }).props('activeItem')).toBe('ai-assisted-developer');
+    const activeItem = propertyOf(wrapper, 'Navbar', 'activeItem');
+    expect(activeItem).toBe('ai-assisted-developer');
   });
 
-  it('names every track and nothing else', () => {
+  // QUIZ-892. Backend Developer is unlisted until its branches have lessons.
+  it('names every listed track and nothing else', () => {
     const wrapper = mountMain();
-    expect(wrapper.findComponent({ name: 'Navbar' }).props('items')).toEqual([
-      { id: 'backend-developer', label: 'Backend Developer' },
+    const items = propertyOf(wrapper, 'Navbar', 'items');
+    expect(items).toEqual([
       { id: 'ai-assisted-developer', label: 'AI-Assisted Developer' },
     ]);
   });
@@ -390,11 +514,13 @@ describe('GamePage - navbar', () => {
   it('returns to the track from a sitting when the navbar item is clicked', async () => {
     const wrapper = mountMain();
     await startSitting(wrapper);
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(false);
+    const trackShownBefore = isShown(wrapper, 'RoleTrack');
+    expect(trackShownBefore).toBe(false);
 
-    await wrapper.findComponent({ name: 'Navbar' }).vm.$emit('itemClick', 'backend-developer');
+    await emitFrom(wrapper, 'Navbar', 'itemClick', 'backend-developer');
     await flushPromises();
 
-    expect(wrapper.findComponent({ name: 'RoleTrack' }).exists()).toBe(true);
+    const trackShownAfter = isShown(wrapper, 'RoleTrack');
+    expect(trackShownAfter).toBe(true);
   });
 });

@@ -11,7 +11,10 @@ The rate of the read time on a lesson card. QUIZ-583.
 const WORDS_PER_MINUTE = 200;
 
 export function wordCount(texts: string[]): number {
-    return texts.join(' ').split(/\s+/).filter(Boolean).length;
+    const joined = texts.join(' ');
+    const tokens = joined.split(/\s+/);
+    const words = tokens.filter(Boolean);
+    return words.length;
 }
 
 /**
@@ -21,7 +24,9 @@ stay whole, and a period after `et al`, `e.g`, `i.e` or `vs` ends nothing.
 The bound of four keeps the look-behind linear.
 */
 export function sentencesOf(paragraph: string): string[] {
-    const pieces = paragraph.trim().split(/(?<=[.?!]['"’”)]{0,4})\s+/).filter(Boolean);
+    const trimmed = paragraph.trim();
+    const splitPieces = trimmed.split(/(?<=[.?!]['"’”)]{0,4})\s+/);
+    const pieces = splitPieces.filter(Boolean);
     const sentences: string[] = [];
     let open = '';
     for (const piece of pieces) {
@@ -37,16 +42,18 @@ export function sentencesOf(paragraph: string): string[] {
 }
 
 export function sentenceCount(paragraph: string): number {
-    return sentencesOf(paragraph).length;
+    const sentences = sentencesOf(paragraph);
+    return sentences.length;
 }
 
 /**
 The prose paragraphs of a lesson. The `apply` steps are a list, so they are not paragraphs.
 */
 export function paragraphsOf(lesson: Lesson): string[] {
+    const findingTexts = lesson.findings.map(finding => finding.text);
     return [
         lesson.idea,
-        ...lesson.findings.map(finding => finding.text),
+        ...findingTexts,
         ...(lesson.myth ? [lesson.myth.text] : []),
         ...(lesson.applyIntro === undefined ? [] : [lesson.applyIntro]),
         ...(lesson.close ? [lesson.close] : []),
@@ -57,16 +64,25 @@ export function paragraphsOf(lesson: Lesson): string[] {
 The text of each aside on a finding. A box, so it is not a paragraph of 3 to 5 sentences. QUIZ-730.
 */
 export function asidesOf(lesson: Lesson): string[] {
-    return lesson.findings.flatMap(finding => (finding.aside ? [finding.aside.text] : []));
+    const asideTexts = lesson.findings.flatMap(finding => (finding.aside ? [finding.aside.text] : []));
+    return asideTexts;
 }
 
 /**
 The words that the length rule counts: the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550.
 */
 export function lessonWordCount(lesson: Lesson): number {
-    return wordCount([...paragraphsOf(lesson), ...asidesOf(lesson), ...(lesson.apply ?? []).map(step => step.text)]);
+    const paragraphs = paragraphsOf(lesson);
+    const asides = asidesOf(lesson);
+    const apply = lesson.apply ?? [];
+    const applySteps = apply.map(step => step.text);
+    const countedTexts = [...paragraphs, ...asides, ...applySteps];
+    const count = wordCount(countedTexts);
+    return count;
 }
 
 export function readMinutes(lesson: Lesson): number {
-    return Math.ceil(lessonWordCount(lesson) / WORDS_PER_MINUTE);
+    const minutes = lessonWordCount(lesson) / WORDS_PER_MINUTE;
+    const roundedMinutes = Math.ceil(minutes);
+    return roundedMinutes;
 }

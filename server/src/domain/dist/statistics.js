@@ -13,12 +13,11 @@ class Statistics {
             }
             categoryMap.set(attempt.category, current);
         }
-        return Array.from(categoryMap, ([category, stats]) => ({
-            category,
-            correct: stats.correct,
-            total: stats.total,
-            percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
-        }));
+        const categories = Array.from(categoryMap, ([category, stats]) => {
+            const percentage = stats.total > 0 ? (stats.correct / stats.total) * 100 : 0;
+            return { category, correct: stats.correct, total: stats.total, percentage };
+        });
+        return categories;
     }
     recordAttempt(question, category, // Can be difficulty level or MBTI dimension
     tags, isCorrect, mmrChange, questionMmr = Math.abs(mmrChange)) {
@@ -38,13 +37,19 @@ class Statistics {
         return this.attempts.length;
     }
     getCorrectAnswers() {
-        return this.attempts.filter(a => a.correct).length;
+        const correctAttempts = this.attempts.filter(a => a.correct);
+        return correctAttempts.length;
     }
     getIncorrectAnswers() {
-        return this.attempts.filter(a => !a.correct).length;
+        const incorrectAttempts = this.attempts.filter(a => !a.correct);
+        return incorrectAttempts.length;
     }
     getAccuracyRate() {
-        return this.attempts.length === 0 ? 0 : (this.getCorrectAnswers() / this.attempts.length) * 100;
+        if (this.attempts.length === 0) {
+            return 0;
+        }
+        const correctAnswers = this.getCorrectAnswers();
+        return (correctAnswers / this.attempts.length) * 100;
     }
     getTagPerformance() {
         const tagStats = new Map();
@@ -70,18 +75,20 @@ class Statistics {
     // QUIZ-626. Above half right is a strength and half or below is not, so a
     // topic sits in one list only and a 0% topic is never called strong.
     getStrongestTopics(limit = 3) {
-        const strong = this.getTagPerformance()
-            .filter(tp => tp.total >= 2) // Minimum 2 questions to be considered
-            .filter(tp => tp.percentage > 50);
+        // Minimum 2 questions to be considered
+        const tagPerformance = this.getTagPerformance();
+        const strong = tagPerformance.filter(tp => tp.total >= 2 && tp.percentage > 50);
         strong.sort((a, b) => b.percentage - a.percentage);
-        return strong.slice(0, limit);
+        const strongest = strong.slice(0, limit);
+        return strongest;
     }
     getWeakestTopics(limit = 3) {
-        const weak = this.getTagPerformance()
-            .filter(tp => tp.total >= 2) // Minimum 2 questions to be considered
-            .filter(tp => tp.percentage <= 50);
+        // Minimum 2 questions to be considered
+        const tagPerformance = this.getTagPerformance();
+        const weak = tagPerformance.filter(tp => tp.total >= 2 && tp.percentage <= 50);
         weak.sort((a, b) => a.percentage - b.percentage);
-        return weak.slice(0, limit);
+        const weakest = weak.slice(0, limit);
+        return weakest;
     }
     getCategoryBreakdown() {
         const breakdown = this.getCategoriesInFirstSeenOrder();
@@ -91,13 +98,15 @@ class Statistics {
     // Legacy method for backward compatibility with developer quiz
     getDifficultyBreakdown() {
         const byCategory = {};
-        for (const { category, correct, total, percentage } of this.getCategoriesInFirstSeenOrder()) {
+        const categories = this.getCategoriesInFirstSeenOrder();
+        for (const { category, correct, total, percentage } of categories) {
             byCategory[category] = { correct, total, percentage };
         }
         return byCategory;
     }
     getTotalMmrGained() {
-        return this.attempts.reduce((sum, attempt) => sum + attempt.mmrChange, 0);
+        const totalMmrGained = this.attempts.reduce((sum, attempt) => sum + attempt.mmrChange, 0);
+        return totalMmrGained;
     }
     /**
     What this sitting is worth on a branch. QUIZ-149.
@@ -114,7 +123,8 @@ class Statistics {
     progress, not to a single sitting.
     */
     getNetMmr() {
-        return this.attempts.reduce((sum, attempt) => sum + (attempt.correct ? attempt.questionMmr : -attempt.questionMmr), 0);
+        const netMmr = this.attempts.reduce((sum, attempt) => sum + (attempt.correct ? attempt.questionMmr : -attempt.questionMmr), 0);
+        return netMmr;
     }
     reset() {
         this.attempts = [];

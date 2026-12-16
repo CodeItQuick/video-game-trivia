@@ -26,7 +26,7 @@ export async function openTrack(page: Page, trackId = 'backend-developer') {
  * to sit between them, so this is one click.
  *
  * By branch id rather than by quiz id: the branch `fundamentals` starts the quiz
- * `developer`, and `#start-branch-<id>` names the branch. `branchFor` in
+ * `developer`, and `#branch-<id>` names the branch. `branchFor` in
  * `quiz-catalog.ts` maps one to the other.
  *
  * Every branch starts from a cold track. `dependsOn` renders an "After X"
@@ -35,7 +35,10 @@ export async function openTrack(page: Page, trackId = 'backend-developer') {
 export async function startBranch(page: Page, branchId: string) {
     await openTrack(page, trackBranches.find(branch => branch.branchId === branchId)?.trackId);
 
-    const start = page.locator(`#start-branch-${branchId}`);
+    // QUIZ-888. The card is a link to the branch's lessons, and the quiz on the
+    // whole branch starts there.
+    await page.locator(`#branch-${branchId} a.branch__link`).click();
+    const start = page.locator('.lesson-list-branch-quiz');
     await expect(start).toBeVisible();
     await start.click();
 }

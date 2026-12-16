@@ -3,26 +3,36 @@ import { ref, computed, onMounted } from 'vue';
 import { leadershipDimensions, letterLabel, styleName, axisPosition } from './leadership-dimensions';
 import type { LeadershipScores } from '../statistics-types';
 
-const props = defineProps<{
+const properties = defineProps<{
   sessionId: string;
   hostAddress: string;
 }>();
 
 const style = ref<string>('');
-const scores = ref<LeadershipScores | null>(null);
-const error = ref<string | null>(null);
+const scores = ref<LeadershipScores | undefined>();
+const error = ref<string | undefined>();
 
-const readableName = computed(() => styleName(style.value));
-const letters = computed(() => style.value.split(''));
+const readableName = computed(() => {
+  const name = styleName(style.value);
+  return name;
+});
+const letters = computed(() => {
+  const styleLetters = style.value.split('');
+  return styleLetters;
+});
 
 const fetchLeadershipStyle = async () => {
-  error.value = null;
+  error.value = undefined;
   try {
-    const response = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`);
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    const statisticsUrl = `${properties.hostAddress}/api/statistics?session_id=${properties.sessionId}`;
+    const response = await fetch(statisticsUrl);
+    if (!response.ok) {
+      const serverErrorMessage = `Server error: ${response.status}`;
+      throw new Error(serverErrorMessage);
+    }
     const stats = await response.json();
-    if (stats.personalityType) style.value = stats.personalityType;
-    if (stats.personalityScores) scores.value = stats.personalityScores;
+    if (stats.personalityType) {style.value = stats.personalityType;}
+    if (stats.personalityScores) {scores.value = stats.personalityScores;}
   } catch {
     error.value = 'Failed to load your leadership style. Please try again.';
   }

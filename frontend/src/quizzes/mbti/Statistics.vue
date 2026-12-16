@@ -3,71 +3,81 @@ import { computed } from 'vue';
 import type { StatisticsData, MBTIScores } from '../statistics-types';
 import { getPerformanceFillClass, getPerformanceChipClass } from '../statistics-types';
 
-const props = defineProps<{
+const properties = defineProps<{
   stats: StatisticsData;
 }>();
 
-const calculatedMBTIType = computed(() => props.stats.personalityType ?? '');
+const calculatedMBTIType = computed(() => properties.stats.personalityType ?? '');
+
+const byLean = (score: number, positive: string, negative: string, balanced: string): string => {
+  if (score > 0) {return positive;}
+  if (score < 0) {return negative;}
+  return balanced;
+};
 
 const mbtiDimensionData = computed(() => {
-  if (!props.stats.personalityScores) return [];
-  const scores = props.stats.personalityScores as unknown as MBTIScores;
+  if (!properties.stats.personalityScores) {return [];}
+  const scores = properties.stats.personalityScores as unknown as MBTIScores;
 
-  return [
-    {
-      dimension: 'E/I',
-      score: scores.EI,
-      emoji: scores.EI >= 0 ? '🗣️' : '🤫',
-      letter: scores.EI >= 0 ? 'E' : 'I',
-      tendency: scores.EI > 0 ? 'Extraverted' : scores.EI < 0 ? 'Introverted' : 'Balanced',
-      description: scores.EI > 0
-        ? 'You gain energy from external interaction and collaboration'
-        : scores.EI < 0
-          ? 'You recharge through solitude and deep, focused work'
-          : 'You balance social interaction with independent work',
-    },
-    {
-      dimension: 'N/S',
-      score: scores.NS,
-      emoji: scores.NS >= 0 ? '💡' : '👁️',
-      letter: scores.NS >= 0 ? 'N' : 'S',
-      tendency: scores.NS > 0 ? 'Intuitive' : scores.NS < 0 ? 'Sensing' : 'Balanced',
-      description: scores.NS > 0
-        ? 'You focus on patterns, possibilities, and big-picture thinking'
-        : scores.NS < 0
-          ? 'You prefer concrete facts, details, and practical solutions'
-          : 'You balance abstract thinking with practical implementation',
-    },
-    {
-      dimension: 'T/F',
-      score: scores.TF,
-      emoji: scores.TF >= 0 ? '🧠' : '❤️',
-      letter: scores.TF >= 0 ? 'T' : 'F',
-      tendency: scores.TF > 0 ? 'Thinking' : scores.TF < 0 ? 'Feeling' : 'Balanced',
-      description: scores.TF > 0
-        ? 'You make decisions based on logic, objectivity, and technical merit'
-        : scores.TF < 0
-          ? 'You prioritize values, empathy, and team harmony in decisions'
-          : 'You balance logical analysis with people considerations',
-    },
-    {
-      dimension: 'J/P',
-      score: scores.JP,
-      emoji: scores.JP >= 0 ? '📋' : '🎲',
-      letter: scores.JP >= 0 ? 'J' : 'P',
-      tendency: scores.JP > 0 ? 'Judging' : scores.JP < 0 ? 'Perceiving' : 'Balanced',
-      description: scores.JP > 0
-        ? 'You prefer structure, planning, and decisive action'
-        : scores.JP < 0
-          ? 'You thrive with flexibility, spontaneity, and keeping options open'
-          : 'You balance planning with adaptability',
-    },
-  ];
+  const energy = {
+    dimension: 'E/I',
+    score: scores.EI,
+    emoji: scores.EI >= 0 ? '🗣️' : '🤫',
+    letter: scores.EI >= 0 ? 'E' : 'I',
+    tendency: byLean(scores.EI, 'Extraverted', 'Introverted', 'Balanced'),
+    description: byLean(
+      scores.EI,
+      'You gain energy from external interaction and collaboration',
+      'You recharge through solitude and deep, focused work',
+      'You balance social interaction with independent work',
+    ),
+  };
+  const information = {
+    dimension: 'N/S',
+    score: scores.NS,
+    emoji: scores.NS >= 0 ? '💡' : '👁️',
+    letter: scores.NS >= 0 ? 'N' : 'S',
+    tendency: byLean(scores.NS, 'Intuitive', 'Sensing', 'Balanced'),
+    description: byLean(
+      scores.NS,
+      'You focus on patterns, possibilities, and big-picture thinking',
+      'You prefer concrete facts, details, and practical solutions',
+      'You balance abstract thinking with practical implementation',
+    ),
+  };
+  const decisions = {
+    dimension: 'T/F',
+    score: scores.TF,
+    emoji: scores.TF >= 0 ? '🧠' : '❤️',
+    letter: scores.TF >= 0 ? 'T' : 'F',
+    tendency: byLean(scores.TF, 'Thinking', 'Feeling', 'Balanced'),
+    description: byLean(
+      scores.TF,
+      'You make decisions based on logic, objectivity, and technical merit',
+      'You prioritize values, empathy, and team harmony in decisions',
+      'You balance logical analysis with people considerations',
+    ),
+  };
+  const structure = {
+    dimension: 'J/P',
+    score: scores.JP,
+    emoji: scores.JP >= 0 ? '📋' : '🎲',
+    letter: scores.JP >= 0 ? 'J' : 'P',
+    tendency: byLean(scores.JP, 'Judging', 'Perceiving', 'Balanced'),
+    description: byLean(
+      scores.JP,
+      'You prefer structure, planning, and decisive action',
+      'You thrive with flexibility, spontaneity, and keeping options open',
+      'You balance planning with adaptability',
+    ),
+  };
+  return [energy, information, decisions, structure];
 });
 
 const getScalePosition = (score: number): number => {
   const maxRange = 60;
-  const clampedScore = Math.max(-maxRange, Math.min(maxRange, score));
+  const cappedScore = Math.min(maxRange, score);
+  const clampedScore = Math.max(-maxRange, cappedScore);
   return ((clampedScore + maxRange) / (maxRange * 2)) * 100;
 };
 

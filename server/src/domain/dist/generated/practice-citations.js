@@ -1,6 +1,6 @@
 "use strict";
 // GENERATED FILE - DO NOT EDIT.
-// Produced by scripts/generate-citations.mjs from docs/research/practice/.
+// Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
 // Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs
@@ -58,5 +58,8 @@ const entriesByStem = Object.entries({
     ...vibe_coding_js_1.citations,
     ...agent_specs_js_1.citations,
 });
-entriesByStem.sort(([a], [b]) => a.localeCompare(b));
+entriesByStem.sort(([a], [b]) => {
+    const order = a.localeCompare(b);
+    return order;
+});
 exports.citationsByStem = Object.fromEntries(entriesByStem);

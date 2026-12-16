@@ -4,13 +4,14 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build --emptyOutDir",
+    "build": "vue-tsc -b && vite build --emptyOutDir && npm run typecheck:tests",
+    "typecheck:tests": "vue-tsc --noEmit -p tsconfig.test.json",
     "preview": "vite preview",
     "test": "vitest run --environment jsdom",
     "check:tokens": "node scripts/check-tokens.mjs",
     "coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --environment jsdom",
     "mutate": "stryker run --buildCommand \"\" --mutate",
-    "lint": "eslint test"
+    "lint": "eslint test src"
   },
   "dependencies": {
     "@auth0/auth0-vue": "^2.9.0",
@@ -41,6 +42,7 @@
     "typescript": "~5.9.3",
     "vite": "^7.2.4",
     "vitest": "4.0.16",
+    "vue-eslint-parser": "^10.5.1",
     "vue-tsc": "^3.1.4"
   }
 }

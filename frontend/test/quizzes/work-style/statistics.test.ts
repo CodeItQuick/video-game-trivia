@@ -17,19 +17,35 @@ const PROFILE: Record<string, number> = {
   'perseverance': 44,
 };
 
-const mountWorkStyle = (personalityScores?: Record<string, number>) =>
-  mount(WorkStyleStatistics, { props: { stats: makeStats({ personalityScores }) } });
+const mountWorkStyle = (personalityScores?: Record<string, number>) => {
+  const stats = makeStats({ personalityScores });
+  const wrapper = mount(WorkStyleStatistics, { props: { stats } });
+  return wrapper;
+};
 
-const listAt = (index: number) =>
-  mountWorkStyle(PROFILE)
-    .findAll('ul')[index]
-    .findAll('li')
-    .map(row => row.text());
+const listAt = (index: number) => {
+  const wrapper = mountWorkStyle(PROFILE);
+  const lists = wrapper.findAll('ul');
+  const list = lists[index]!;
+  const rows = list.findAll('li');
+  const rowTexts = rows.map(row => {
+    const rowText = row.text();
+    return rowText;
+  });
+  return rowTexts;
+};
 
 describe('work style statistics – the nine-factor profile', () => {
   it('lists every factor in the instrument order, not the payload order', () => {
-    const labels = mountWorkStyle(PROFILE).findAll('section')[0].findAll('span.text-sm.text-text-primary');
-    expect(labels.map(label => label.text())).toEqual([
+    const wrapper = mountWorkStyle(PROFILE);
+    const sections = wrapper.findAll('section');
+    const profile = sections[0]!;
+    const labels = profile.findAll('span.text-sm.text-text-primary');
+    const labelTexts = labels.map(label => {
+      const labelText = label.text();
+      return labelText;
+    });
+    expect(labelTexts).toEqual([
       'Patience',
       'Good Communication Skills',
       'Cooperation with Peers',
@@ -43,21 +59,30 @@ describe('work style statistics – the nine-factor profile', () => {
   });
 
   it('describes the band a score falls in beside the score', () => {
-    expect(mountWorkStyle(PROFILE).text()).toContain('82 — a defining strength');
+    const wrapper = mountWorkStyle(PROFILE);
+    const text = wrapper.text();
+    expect(text).toContain('82 — a defining strength');
   });
 
   it('describes a low score as a development area', () => {
-    expect(mountWorkStyle(PROFILE).text()).toContain('21 — a development area');
+    const wrapper = mountWorkStyle(PROFILE);
+    const text = wrapper.text();
+    expect(text).toContain('21 — a development area');
   });
 
   it('shows nothing in the profile when no factors were scored', () => {
-    expect(mountWorkStyle(undefined).findAll('section')[0].findAll('span.text-sm.text-text-primary')).toHaveLength(0);
+    const wrapper = mountWorkStyle(undefined);
+    const sections = wrapper.findAll('section');
+    const profile = sections[0]!;
+    const labels = profile.findAll('span.text-sm.text-text-primary');
+    expect(labels).toHaveLength(0);
   });
 });
 
 describe('work style statistics – strongest and weakest', () => {
   it('names the three highest-scoring factors, highest first', () => {
-    expect(listAt(0)).toEqual([
+    const strongest = listAt(0);
+    expect(strongest).toEqual([
       'Patience82',
       'Good Communication Skills71',
       'Cooperation with Peers65',
@@ -65,7 +90,8 @@ describe('work style statistics – strongest and weakest', () => {
   });
 
   it('names the three lowest-scoring factors, lowest first', () => {
-    expect(listAt(1)).toEqual([
+    const weakest = listAt(1);
+    expect(weakest).toEqual([
       'Locus of Control21',
       'Openness to Change30',
       'Attention to Detail38',
@@ -73,6 +99,8 @@ describe('work style statistics – strongest and weakest', () => {
   });
 
   it('says the scores are indicative rather than precise', () => {
-    expect(mountWorkStyle(PROFILE).text()).toContain('Scores are indicative rather than precise');
+    const wrapper = mountWorkStyle(PROFILE);
+    const text = wrapper.text();
+    expect(text).toContain('Scores are indicative rather than precise');
   });
 });

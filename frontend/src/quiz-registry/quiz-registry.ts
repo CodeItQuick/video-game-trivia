@@ -35,49 +35,53 @@ export interface QuizDefinition {
   id: string;
   label: string;
   /**
-   * One sentence naming what the score measures, not what the topic is.
-   * QUIZ-121. A track node was a picture and a number without it. QUIZ-030
-   * renders the same field on the lobby preview card.
-   */
+  One sentence naming what the score measures, not what the topic is.
+  QUIZ-121. A track node was a picture and a number without it. QUIZ-030
+  renders the same field on the lobby preview card.
+  */
   description: string;
   emoji: string;
   buttonColor: string;
   totalQuestions: number;
-  /** The day this bank first shipped, as YYYY-MM-DD. QUIZ-085. */
+  /**
+  The day this bank first shipped, as YYYY-MM-DD. QUIZ-085.
+  */
   releasedOn: string;
   questionerType: string;
   answerStyle: 'multiple-choice' | 'likert';
   answerCount: number;
-  /** Overrides the derived estimate shown on the lobby card, in minutes. */
+  /**
+  Overrides the derived estimate shown on the lobby card, in minutes.
+  */
   estimatedMinutes?: number;
   /**
-   * The bank is grouped into five or six categories worth choosing between, so
-   * it offers a topic picker. QUIZ-159 converted Software Testing first and the
-   * other thirteen follow one at a time.
-   *
-   * An unconverted bank carries about thirty tags over forty questions, most of
-   * them on a single question, which is a list rather than a choice. It offers
-   * no picker until its vocabulary lands. Set this in the same commit that
-   * gives the questioner its `categories`.
-   */
+  The bank is grouped into five or six categories worth choosing between, so
+  it offers a topic picker. QUIZ-159 converted Software Testing first and the
+  other thirteen follow one at a time.
+  
+  An unconverted bank carries about thirty tags over forty questions, most of
+  them on a single question, which is a list rather than a choice. It offers
+  no picker until its vocabulary lands. Set this in the same commit that
+  gives the questioner its `categories`.
+  */
   topicsPickable?: boolean;
   gameOverComponent: Component;
   statisticsComponent: Component;
 }
 
 /**
- * Every quiz, reachable or not.
- *
- * It is not a list of what a player can start. Four views look a definition up
- * here by `questionerType`, and a miss falls through to the developer views
- * and renders the wrong quiz's results. So a quiz stays registered whether a
- * branch names it or not, and `resolves-its-own-views.test.ts` holds that.
- *
- * What a player can start is a fact about the role tracks: a quiz is reachable
- * when a branch names it, or when a track names it as its role test. QUIZ-299
- * deleted the filtered list this file used to export, because it answered a
- * question only the lobby asked.
- */
+Every quiz, reachable or not.
+
+It is not a list of what a player can start. Four views look a definition up
+here by `questionerType`, and a miss falls through to the developer views
+and renders the wrong quiz's results. So a quiz stays registered whether a
+branch names it or not, and `resolves-its-own-views.test.ts` holds that.
+
+What a player can start is a fact about the role tracks: a quiz is reachable
+when a branch names it, or when a track names it as its role test. QUIZ-299
+deleted the filtered list this file used to export, because it answered a
+question only the lobby asked.
+*/
 export const quizRegistry: QuizDefinition[] = [
   developerQuizDefinition,
   mbtiQuizDefinition,
@@ -113,10 +117,10 @@ export const quizRegistry: QuizDefinition[] = [
 ];
 
 /**
- * The definition that answers to a questionerType. A type that nothing claims
- * falls back to the developer quiz, which renders its views, so a quiz that the
- * lookup misses reads as the wrong quiz rather than as an error.
- */
+The definition that answers to a questionerType. A type that nothing claims
+falls back to the developer quiz, which renders its views, so a quiz that the
+lookup misses reads as the wrong quiz rather than as an error.
+*/
 export const quizDefinitionFor = (questionerType: string): QuizDefinition =>
   quizRegistry.find(quiz => quiz.questionerType === questionerType) ?? quizRegistry[0]!;
 

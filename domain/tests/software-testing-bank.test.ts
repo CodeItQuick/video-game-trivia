@@ -30,29 +30,52 @@ describe('the Software Testing bank', () => {
     it('tags every question with exactly two tags', () => {
         const wrong = bank.filter(question => question.tags.length !== 2);
 
-        expect(wrong.map(question => question.question)).toEqual([]);
+        const wrongQuestions = wrong.map(question => question.question);
+
+        expect(wrongQuestions).toEqual([]);
     });
 
     it('opens every question with a known category', () => {
         const unknown = bank.filter(
-            question => !TESTING_CATEGORIES.includes(categoryOf(question) as never),
+            question => {
+                const category = categoryOf(question);
+                const isKnown = TESTING_CATEGORIES.includes(category as never);
+
+                return !isKnown;
+            },
         );
 
-        expect(unknown.map(question => question.question)).toEqual([]);
+        const unknownQuestions = unknown.map(question => question.question);
+
+        expect(unknownQuestions).toEqual([]);
     });
 
     it('uses a category nowhere but the first tag', () => {
         const misplaced = bank.filter(
-            question => TESTING_CATEGORIES.includes(question.tags[1] as never),
+            question => {
+                const isCategory = TESTING_CATEGORIES.includes(question.tags[1] as never);
+
+                return isCategory;
+            },
         );
 
-        expect(misplaced.map(question => question.question)).toEqual([]);
+        const misplacedQuestions = misplaced.map(question => question.question);
+
+        expect(misplacedQuestions).toEqual([]);
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(question => categoryOf(question)));
+        const categories = bank.map(question => categoryOf(question));
+        const used = new Set(categories);
 
-        expect([...TESTING_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
+        const allCategories = [...TESTING_CATEGORIES];
+        const unused = allCategories.filter(category => {
+            const isUsed = used.has(category);
+
+            return !isUsed;
+        });
+
+        expect(unused).toEqual([]);
     });
 });
 
@@ -74,7 +97,11 @@ describe('the floor under each Testing category', () => {
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = TESTING_CATEGORIES.filter(
-            category => countIn(bank, category) < QUESTIONS_PER_CATEGORY,
+            category => {
+                const questionCount = countIn(bank, category);
+
+                return questionCount < QUESTIONS_PER_CATEGORY;
+            },
         );
 
         expect(short).toEqual([]);
@@ -83,10 +110,17 @@ describe('the floor under each Testing category', () => {
     it('places every category in at least three of the four tiers', () => {
         // A category living in one tier is a category the random draw meets
         // rarely, because the four tiers are drawn from independently.
-        const thin = TESTING_CATEGORIES.filter(
-            category => Object.values(tiersByName)
-                .filter(questions => countIn(questions, category) > 0).length < TIERS_PER_CATEGORY,
-        );
+        const thin = TESTING_CATEGORIES.filter(category => {
+            const tierQuestions = Object.values(tiersByName);
+            const stockedTiers = tierQuestions
+                .filter(questions => {
+                    const questionCount = countIn(questions, category);
+
+                    return questionCount > 0;
+                });
+
+            return stockedTiers.length < TIERS_PER_CATEGORY;
+        });
 
         expect(thin).toEqual([]);
     });
@@ -108,8 +142,10 @@ describe('the balance between the four Testing tiers', () => {
     const TOLERANCE = 1.1;
 
     it('keeps the largest tier within a tenth of the smallest', () => {
-        const sizes = Object.entries(tiersByName).map(([name, questions]) => [name, questions.length] as const);
-        const smallest = Math.min(...sizes.map(([, size]) => size));
+        const tierEntries = Object.entries(tiersByName);
+        const sizes = tierEntries.map(([name, questions]) => [name, questions.length] as const);
+        const sizeValues = sizes.map(([, size]) => size);
+        const smallest = Math.min(...sizeValues);
 
         const runaway = sizes.filter(([, size]) => size > smallest * TOLERANCE);
 

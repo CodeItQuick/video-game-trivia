@@ -6,10 +6,14 @@ describe('Statistics', () => {
     it('starts empty, with an accuracy of zero rather than a division by zero', () => {
         const statistics = new Statistics();
 
-        expect(statistics.getTotalAttempts()).toBe(0);
-        expect(statistics.getAttempts()).toEqual([]);
-        expect(statistics.getAccuracyRate()).toBe(0);
-        expect(statistics.getTotalMmrGained()).toBe(0);
+        const totalAttempts = statistics.getTotalAttempts();
+        expect(totalAttempts).toBe(0);
+        const attempts = statistics.getAttempts();
+        expect(attempts).toEqual([]);
+        const accuracyRate = statistics.getAccuracyRate();
+        expect(accuracyRate).toBe(0);
+        const totalMmrGained = statistics.getTotalMmrGained();
+        expect(totalMmrGained).toBe(0);
     });
 
     it('keeps every field of a recorded attempt', () => {
@@ -20,7 +24,8 @@ describe('Statistics', () => {
             tags: ['legacy'], correct: false, mmrChange: -25, questionMmr: 50,
         });
 
-        expect(statistics.getAttempts()).toEqual([{
+        const attempts = statistics.getAttempts();
+        expect(attempts).toEqual([{
             question: 'What is a seam?', category: 'senior',
             tags: ['legacy'], correct: false, mmrChange: -25, questionMmr: 50,
         }]);
@@ -30,12 +35,14 @@ describe('Statistics', () => {
         const statistics = new Statistics();
         record(statistics);
 
-        statistics.getAttempts().push({
+        const attempts = statistics.getAttempts();
+        attempts.push({
             question: 'Forged', category: 'junior', tags: [], correct: true, mmrChange: 0,
             questionMmr: 0,
         });
 
-        expect(statistics.getTotalAttempts()).toBe(1);
+        const totalAttempts = statistics.getTotalAttempts();
+        expect(totalAttempts).toBe(1);
     });
 
     it('counts the correct and the incorrect separately', () => {
@@ -44,9 +51,12 @@ describe('Statistics', () => {
         record(statistics, { correct: true });
         record(statistics, { correct: false });
 
-        expect(statistics.getTotalAttempts()).toBe(3);
-        expect(statistics.getCorrectAnswers()).toBe(2);
-        expect(statistics.getIncorrectAnswers()).toBe(1);
+        const totalAttempts = statistics.getTotalAttempts();
+        expect(totalAttempts).toBe(3);
+        const correctAnswers = statistics.getCorrectAnswers();
+        expect(correctAnswers).toBe(2);
+        const incorrectAnswers = statistics.getIncorrectAnswers();
+        expect(incorrectAnswers).toBe(1);
     });
 
     it('reports accuracy as a percentage, not a fraction', () => {
@@ -56,7 +66,8 @@ describe('Statistics', () => {
         record(statistics, { correct: false });
         record(statistics, { correct: false });
 
-        expect(statistics.getAccuracyRate()).toBe(25);
+        const accuracyRate = statistics.getAccuracyRate();
+        expect(accuracyRate).toBe(25);
     });
 
     it('sums mmr changes, including the losses', () => {
@@ -64,7 +75,8 @@ describe('Statistics', () => {
         record(statistics, { mmrChange: 30 });
         record(statistics, { mmrChange: -12 });
 
-        expect(statistics.getTotalMmrGained()).toBe(18);
+        const totalMmrGained = statistics.getTotalMmrGained();
+        expect(totalMmrGained).toBe(18);
     });
 
     it('counts one attempt against every tag it carries', () => {
@@ -72,7 +84,8 @@ describe('Statistics', () => {
         record(statistics, { tags: ['tdd', 'refactoring'], correct: true });
         record(statistics, { tags: ['tdd'], correct: false });
 
-        expect(statistics.getTagPerformance()).toEqual([
+        const tagPerformance = statistics.getTagPerformance();
+        expect(tagPerformance).toEqual([
             { tag: 'tdd', correct: 1, total: 2, percentage: 50 },
             { tag: 'refactoring', correct: 1, total: 1, percentage: 100 },
         ]);
@@ -84,7 +97,10 @@ describe('Statistics', () => {
         record(statistics, { tags: ['common'] });
         record(statistics, { tags: ['common'] });
 
-        expect(statistics.getTagPerformance().map(tp => tp.tag)).toEqual(['common', 'rare']);
+        const tagPerformance = statistics.getTagPerformance();
+        const tagsByFrequency = tagPerformance.map(tp => tp.tag);
+
+        expect(tagsByFrequency).toEqual(['common', 'rare']);
     });
 
     it('ignores a tag asked only once, which is too little to call a topic', () => {
@@ -93,8 +109,13 @@ describe('Statistics', () => {
         record(statistics, { tags: ['twice'], correct: true });
         record(statistics, { tags: ['twice'], correct: true });
 
-        expect(statistics.getStrongestTopics().map(tp => tp.tag)).toEqual(['twice']);
-        expect(statistics.getWeakestTopics().map(tp => tp.tag)).toEqual([]);
+        const strongestTopics = statistics.getStrongestTopics();
+        const strongest = strongestTopics.map(tp => tp.tag);
+        const weakestTopics = statistics.getWeakestTopics();
+        const weakest = weakestTopics.map(tp => tp.tag);
+
+        expect(strongest).toEqual(['twice']);
+        expect(weakest).toEqual([]);
     });
 
     it('puts a topic above half right in the strongest list only, and half or below in the weakest only', () => {
@@ -107,10 +128,12 @@ describe('Statistics', () => {
         record(statistics, { tags: ['all'], correct: true });
         record(statistics, { tags: ['all'], correct: true });
 
-        expect({
-            strongest: statistics.getStrongestTopics().map(tp => tp.tag),
-            weakest: statistics.getWeakestTopics().map(tp => tp.tag),
-        }).toEqual({ strongest: ['all'], weakest: ['none', 'half'] });
+        const strongestTopics = statistics.getStrongestTopics();
+        const strongest = strongestTopics.map(tp => tp.tag);
+        const weakestTopics = statistics.getWeakestTopics();
+        const weakest = weakestTopics.map(tp => tp.tag);
+
+        expect({ strongest, weakest }).toEqual({ strongest: ['all'], weakest: ['none', 'half'] });
     });
 
     it('ranks the strongest topics best first and the weakest worst first', () => {
@@ -127,8 +150,13 @@ describe('Statistics', () => {
         record(statistics, { tags: ['weak'], correct: false });
         record(statistics, { tags: ['weak'], correct: false });
 
-        expect(statistics.getStrongestTopics().map(tp => tp.tag)).toEqual(['strong', 'mostly']);
-        expect(statistics.getWeakestTopics().map(tp => tp.tag)).toEqual(['weak', 'middling']);
+        const strongestTopics = statistics.getStrongestTopics();
+        const strongest = strongestTopics.map(tp => tp.tag);
+        const weakestTopics = statistics.getWeakestTopics();
+        const weakest = weakestTopics.map(tp => tp.tag);
+
+        expect(strongest).toEqual(['strong', 'mostly']);
+        expect(weakest).toEqual(['weak', 'middling']);
     });
 
     it('returns three topics unless asked for another number', () => {
@@ -141,9 +169,13 @@ describe('Statistics', () => {
         recordTimes(statistics, 2, { tags: ['f'], correct: false });
         recordTimes(statistics, 2, { tags: ['g'], correct: false });
 
-        expect(statistics.getStrongestTopics()).toHaveLength(3);
-        expect(statistics.getStrongestTopics(1).map(tp => tp.tag)).toEqual(['a']);
-        expect(statistics.getWeakestTopics(2)).toHaveLength(2);
+        const strongestTopics = statistics.getStrongestTopics();
+        expect(strongestTopics).toHaveLength(3);
+        const strongestTopicsTop1 = statistics.getStrongestTopics(1);
+        const strongestOne = strongestTopicsTop1.map(tp => tp.tag);
+        expect(strongestOne).toEqual(['a']);
+        const weakestTopicsTop2 = statistics.getWeakestTopics(2);
+        expect(weakestTopicsTop2).toHaveLength(2);
     });
 
     it('breaks results down by category, most-asked first', () => {
@@ -152,7 +184,8 @@ describe('Statistics', () => {
         record(statistics, { category: 'junior', correct: true });
         record(statistics, { category: 'junior', correct: false });
 
-        expect(statistics.getCategoryBreakdown()).toEqual([
+        const categoryBreakdown = statistics.getCategoryBreakdown();
+        expect(categoryBreakdown).toEqual([
             { category: 'junior', correct: 1, total: 2, percentage: 50 },
             { category: 'senior', correct: 1, total: 1, percentage: 100 },
         ]);
@@ -164,7 +197,8 @@ describe('Statistics', () => {
         record(statistics, { category: 'junior', correct: false });
         record(statistics, { category: 'senior', correct: true });
 
-        expect(statistics.getDifficultyBreakdown()).toEqual({
+        const difficultyBreakdown = statistics.getDifficultyBreakdown();
+        expect(difficultyBreakdown).toEqual({
             junior: { correct: 1, total: 2, percentage: 50 },
             senior: { correct: 1, total: 1, percentage: 100 },
         });
@@ -176,17 +210,25 @@ describe('Statistics', () => {
 
         statistics.reset();
 
-        expect(statistics.getTotalAttempts()).toBe(0);
-        expect(statistics.getTagPerformance()).toEqual([]);
-        expect(statistics.getCategoryBreakdown()).toEqual([]);
-        expect(statistics.getDifficultyBreakdown()).toEqual({});
-        expect(statistics.getTotalMmrGained()).toBe(0);
+        const totalAttempts = statistics.getTotalAttempts();
+        expect(totalAttempts).toBe(0);
+        const tagPerformance = statistics.getTagPerformance();
+        expect(tagPerformance).toEqual([]);
+        const categoryBreakdown = statistics.getCategoryBreakdown();
+        expect(categoryBreakdown).toEqual([]);
+        const difficultyBreakdown = statistics.getDifficultyBreakdown();
+        expect(difficultyBreakdown).toEqual({});
+        const totalMmrGained = statistics.getTotalMmrGained();
+        expect(totalMmrGained).toBe(0);
     });
 });
 
 describe('Statistics.getNetMmr', () => {
     it('is zero for a sitting with no attempts', () => {
-        expect(new Statistics().getNetMmr()).toBe(0);
+        const statistics = new Statistics();
+
+        const netMmr = statistics.getNetMmr();
+        expect(netMmr).toBe(0);
     });
 
     it('adds what a question is worth when the answer is right', () => {
@@ -194,7 +236,8 @@ describe('Statistics.getNetMmr', () => {
 
         record(statistics, { correct: true, questionMmr: 400 });
 
-        expect(statistics.getNetMmr()).toBe(400);
+        const netMmr = statistics.getNetMmr();
+        expect(netMmr).toBe(400);
     });
 
     it('subtracts what a question is worth when the answer is wrong', () => {
@@ -202,7 +245,8 @@ describe('Statistics.getNetMmr', () => {
 
         record(statistics, { correct: false, questionMmr: 400 });
 
-        expect(statistics.getNetMmr()).toBe(-400);
+        const netMmr = statistics.getNetMmr();
+        expect(netMmr).toBe(-400);
     });
 
     // QUIZ-149. The reason a sitting is scored by MMR at all: ten easy answers
@@ -213,8 +257,10 @@ describe('Statistics.getNetMmr', () => {
         recordTimes(easy, 10, { correct: true, questionMmr: 100 });
         recordTimes(extreme, 10, { correct: true, questionMmr: 400 });
 
-        expect(easy.getNetMmr()).toBe(1000);
-        expect(extreme.getNetMmr()).toBe(4000);
+        const easyNetMmr = easy.getNetMmr();
+        expect(easyNetMmr).toBe(1000);
+        const extremeNetMmr = extreme.getNetMmr();
+        expect(extremeNetMmr).toBe(4000);
     });
 
     // One sitting may be negative. The floor at zero belongs to stored
@@ -224,7 +270,8 @@ describe('Statistics.getNetMmr', () => {
         record(statistics, { correct: true, questionMmr: 100 });
         record(statistics, { correct: false, questionMmr: 400 });
 
-        expect(statistics.getNetMmr()).toBe(-300);
+        const netMmr = statistics.getNetMmr();
+        expect(netMmr).toBe(-300);
     });
 
     // The guessing line the whole design turns on: four answers, so a guesser
@@ -235,7 +282,8 @@ describe('Statistics.getNetMmr', () => {
         recordTimes(statistics, 3, { correct: false, questionMmr: 250 });
 
         // One gain of 250 against three losses of 250: getNetMmr in src/statistics.ts.
-        expect(statistics.getNetMmr()).toBe(-500);
+        const netMmr = statistics.getNetMmr();
+        expect(netMmr).toBe(-500);
     });
 
     // getTotalMmrGained is the movement in the player's own MMR, which halves a
@@ -245,7 +293,9 @@ describe('Statistics.getNetMmr', () => {
 
         record(statistics, { correct: false, mmrChange: -200, questionMmr: 400 });
 
-        expect(statistics.getTotalMmrGained()).toBe(-200);
-        expect(statistics.getNetMmr()).toBe(-400);
+        const totalMmrGained = statistics.getTotalMmrGained();
+        expect(totalMmrGained).toBe(-200);
+        const netMmr = statistics.getNetMmr();
+        expect(netMmr).toBe(-400);
     });
 });

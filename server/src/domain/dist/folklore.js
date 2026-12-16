@@ -11,6 +11,9 @@ record no link from a folklore claim to the claim that contradicts it, so
 none is offered.
 */
 function folkloreFor(area, table = folklore_claims_js_1.folkloreByArea) {
-    const isAiArea = role_track_js_1.aiAssistedDeveloperTrack.branches.some(branch => (0, lesson_view_js_1.areaOf)(branch.id) === area);
+    const isAiArea = role_track_js_1.aiAssistedDeveloperTrack.branches.some(branch => {
+        const isInArea = (0, lesson_view_js_1.areaOf)(branch.id) === area;
+        return isInArea;
+    });
     return isAiArea ? (table[area] ?? []) : [];
 }

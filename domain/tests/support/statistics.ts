@@ -10,18 +10,20 @@ export type Attempt = {
 
 // The five positional arguments of recordAttempt read as noise at every call
 // site, so each test names only the field it is about.
-export const record = (statistics: Statistics, over: Attempt = {}) => statistics.recordAttempt(
-    over.question ?? 'A question',
-    over.category ?? 'junior',
-    over.tags ?? [],
-    over.correct ?? true,
-    over.mmrChange ?? 0,
-    over.questionMmr ?? 0,
-);
+export const record = (statistics: Statistics, over: Attempt = {}) => {
+    const question = over.question ?? 'A question';
+    const category = over.category ?? 'junior';
+    const tags = over.tags ?? [];
+    const correct = over.correct ?? true;
+    const mmrChange = over.mmrChange ?? 0;
+    const questionMmr = over.questionMmr ?? 0;
+    const recorded = statistics.recordAttempt(question, category, tags, correct, mmrChange, questionMmr);
+    return recorded;
+};
 
 /**
 Records the same attempt `times` times.
 */
 export function recordTimes(statistics: Statistics, times: number, over: Attempt): void {
-    for (let attempt = 0; attempt < times; attempt++) record(statistics, over);
+    for (let attempt = 0; attempt < times; attempt++) {record(statistics, over);}
 }

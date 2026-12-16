@@ -18,7 +18,7 @@
 - `NOW.md` holds the goal and the next step, in ten lines or fewer. When a step finishes, we update `NOW.md` and mark the ticket done in `jira.md` in the same change, then run `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs`.
 - When we find a defect or a gap mid-task, we file a ticket in `jira.md` at that moment. Filing is not fixing.
 - Before an epic closes, we run `adversarial-pr-review` on the epic diff from its merge base.
-- For a bug, we first explain the cause and the fix, then wait for approval before the fix.
+- For a bug, we first explain the cause and the fix, then wait for approval before the fix. While a `/goal` is set, the agent fixes a bug that blocks the goal without approval, in its own commit, and reports the cause and the fix.
 
 ## Walking Skeleton
 
@@ -28,7 +28,7 @@
 ## Testing Posture
 
 - **Methodology**: test-after
-- **Methodology evidence**: The root `CLAUDE.md` says "Write tests after the production code is written" for feature work. The org default is also test-after. The git history shows no test-first commits for lesson batches. Lesson content is checked by the domain build (`scripts/check-lessons.mjs`), not by a test that is written first.
+- **Methodology evidence**: The root `CLAUDE.md` says "Write tests after the production code is written" for feature work. The org default is also test-after. The git history shows no test-first commits for lesson batches. Lesson content is checked by the domain build (`domain/scripts/check-lessons.ts`), not by a test that is written first.
 - **Ordering**: We write the production code or lesson content for a step, then update and run that layer's tests.
 - After each task, we run the tests, the TypeScript build and the linter, in that order (root `CLAUDE.md`, rule 4). The linter is `npm run lint:domain` from the root.
 - Test runner: Vitest in `domain/`, `server/` and `frontend/`. Playwright (Chromium only) for `e2e/`. Root `npm test` runs all four.

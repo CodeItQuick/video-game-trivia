@@ -22,12 +22,13 @@ This file provides guidance on how you, the AI agent, should carry out tasks whe
 - Follow the style of the existing code
 - Write tests after the production code is written
 - Use dependency injection where possible to make the code more testable
-- Do not fix existing bugs if you happen to find them in existing code
+- Do not fix existing bugs if you happen to find them in existing code. Exception: while a `/goal` is set, fix one that blocks the goal in its own commit, and report its cause and fix
 - After the feature is built make sure all the tests pass, the typescript builds, and the linter cleans up all errors
 
 ### Bug Fixing Tasks
 - First outline what is causing the bug to happen
 - Second tell me the potential fix for the bug, then ask me whether to fix it or not
+- Exception: while a `/goal` is set, do not ask. If a bug stands between you and the goal, fix it in its own commit, then report the cause and the fix
 
 ### Testing Tasks
 - If you are told to run the tests, run the `npm test` command and provide a summary of the results.

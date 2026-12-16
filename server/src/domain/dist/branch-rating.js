@@ -33,7 +33,9 @@ exports.THRESHOLD_TOP_TIER_QUESTIONS = 6;
 What completes a branch whose hardest question is worth `topTierMmr`.
 */
 function thresholdFor(topTierMmr) {
-    return Math.max(0, Math.round(topTierMmr)) * exports.THRESHOLD_TOP_TIER_QUESTIONS;
+    const roundedMmr = Math.round(topTierMmr);
+    const nonNegativeMmr = Math.max(0, roundedMmr);
+    return nonNegativeMmr * exports.THRESHOLD_TOP_TIER_QUESTIONS;
 }
 /**
 Level 0 is the absence of a sitting, and says so rather than reading as a score of nothing.
@@ -54,7 +56,15 @@ being feedback about a sitting and becomes a label on a person. It is kept
 because the results screen still reports one sitting's own accuracy.
 */
 function accuracyOf(record) {
-    return !record || record.answered <= 0 ? undefined : Math.round((record.correct / record.answered) * 100);
+    if (!record) {
+        return undefined;
+    }
+    if (record.answered <= 0) {
+        return undefined;
+    }
+    const percentage = (record.correct / record.answered) * 100;
+    const roundedPercentage = Math.round(percentage);
+    return roundedPercentage;
 }
 exports.TOP_LEVEL = 4;
 /**
@@ -69,10 +79,17 @@ A branch whose threshold is unknown rates as unplayed rather than dividing by
 zero: an unreadable bank is not evidence about the player.
 */
 function branchRating(progress, threshold, isStarted) {
-    if (!isStarted || threshold <= 0)
+    if (!isStarted) {
         return exports.UNPLAYED;
+    }
+    if (threshold <= 0) {
+        return exports.UNPLAYED;
+    }
     const earned = Math.max(0, progress);
-    const quarter = Math.min(RUNGS.length - 1, Math.floor((earned / threshold) * RUNGS.length));
+    const lastRung = RUNGS.length - 1;
+    const scaledProgress = (earned / threshold) * RUNGS.length;
+    const reachedRung = Math.floor(scaledProgress);
+    const quarter = Math.min(lastRung, reachedRung);
     const rung = RUNGS[quarter];
     return { level: rung.level, label: rung.label, progress: earned, threshold };
 }

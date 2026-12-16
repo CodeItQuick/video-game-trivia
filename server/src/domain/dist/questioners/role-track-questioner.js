@@ -48,14 +48,17 @@ class RoleTrackQuestioner {
         return this.rotation;
     }
     displayQuestionAndAnswers() {
-        if (this.rotation.length === 0)
+        if (this.rotation.length === 0) {
             return ['', '', '', '', '', '', ''];
+        }
         this.current = this.rotation[this.drawn % this.rotation.length];
         this.drawn += 1;
         const questioner = this.current.questioner;
-        if (canResume(questioner))
+        if (canResume(questioner)) {
             questioner.resumeAt(this.difficulty);
-        return questioner.displayQuestionAndAnswers();
+        }
+        const questionAndAnswers = questioner.displayQuestionAndAnswers();
+        return questionAndAnswers;
     }
     /**
     Climbs the way a single bank does, by asking the branch that just scored.
@@ -64,8 +67,9 @@ class RoleTrackQuestioner {
     becomes the tier the next branch is asked at.
     */
     onAnswerResult(consecutiveCorrect, consecutiveWrong) {
-        if (!this.current)
+        if (!this.current) {
             return { resetCorrect: false, resetWrong: false };
+        }
         const result = this.current.questioner.onAnswerResult(consecutiveCorrect, consecutiveWrong);
         this.difficulty = this.current.questioner.getCurrentCategory();
         return result;
@@ -77,28 +81,35 @@ class RoleTrackQuestioner {
         this.difficulty = tier;
     }
     displayCategory() {
-        return this.current?.questioner.displayCategory() ?? '';
+        const displayedCategory = this.current?.questioner.displayCategory();
+        return displayedCategory ?? '';
     }
     getCurrentCategory() {
         return this.difficulty;
     }
     answer(guess) {
-        return this.current?.questioner.answer(guess) ?? { isCorrect: false, partialCredit: 0 };
+        const outcome = this.current?.questioner.answer(guess);
+        return outcome ?? { isCorrect: false, partialCredit: 0 };
     }
     getAnswerCount() {
-        return this.current?.questioner.getAnswerCount() ?? 4;
+        const answerCount = this.current?.questioner.getAnswerCount();
+        return answerCount ?? 4;
     }
     getCurrentQuestion() {
-        return this.current?.questioner.getCurrentQuestion();
+        const currentQuestion = this.current?.questioner.getCurrentQuestion();
+        return currentQuestion;
     }
     getCurrentQuestionMmr() {
-        return this.current?.questioner.getCurrentQuestionMmr() ?? 100;
+        const mmr = this.current?.questioner.getCurrentQuestionMmr();
+        return mmr ?? 100;
     }
     getCurrentQuestionTags() {
-        return this.current?.questioner.getCurrentQuestionTags() ?? [];
+        const tags = this.current?.questioner.getCurrentQuestionTags();
+        return tags ?? [];
     }
     getCurrentAnswerOrdering() {
-        return this.current?.questioner.getCurrentAnswerOrdering() ?? [0, 1, 2, 4];
+        const answerOrdering = this.current?.questioner.getCurrentAnswerOrdering();
+        return answerOrdering ?? [0, 1, 2, 4];
     }
     getPersonalityType() {
         return;
@@ -115,7 +126,8 @@ branch comes first, which is the only way to assert on the rotation.
 function shuffleBranches(branches) {
     const shuffled = [...branches];
     for (let index = shuffled.length - 1; index > 0; index--) {
-        const swap = Math.floor(Math.random() * (index + 1));
+        const randomPosition = Math.random() * (index + 1);
+        const swap = Math.floor(randomPosition);
         const held = shuffled[index];
         shuffled[index] = shuffled[swap];
         shuffled[swap] = held;

@@ -11,10 +11,14 @@ export async function playTurns(app, sessionId, count, answerIndex) {
     const stems = [];
 
     for (let asked = 0; asked < count; asked++) {
-        const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-        stems.push(JSON.parse(question.body).question[0]);
-        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=${answerIndex}` });
-        await app.inject({ method: 'GET', url: `/api/end-turn?session_id=${sessionId}` });
+        const askRequest = { method: 'GET', url: `/api/ask-question?session_id=${sessionId}` };
+        const question = await app.inject(askRequest);
+        const stem = JSON.parse(question.body).question[0];
+        stems.push(stem);
+        const answerRequest = { method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=${answerIndex}` };
+        await app.inject(answerRequest);
+        const endTurnRequest = { method: 'GET', url: `/api/end-turn?session_id=${sessionId}` };
+        await app.inject(endTurnRequest);
     }
 
     return stems;
@@ -25,7 +29,9 @@ Asks and answers `count` questions, with no end-turn between them, as a survey i
 */
 export async function answerQuestions(app, sessionId, count, answerIndex) {
     for (let asked = 0; asked < count; asked++) {
-        await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=${answerIndex}` });
+        const askRequest = { method: 'GET', url: `/api/ask-question?session_id=${sessionId}` };
+        await app.inject(askRequest);
+        const answerRequest = { method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=${answerIndex}` };
+        await app.inject(answerRequest);
     }
 }

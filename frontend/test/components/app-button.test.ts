@@ -6,35 +6,45 @@ describe('AppButton', () => {
   it('renders a button of type button with no href', () => {
     const wrapper = mount(AppButton, { slots: { default: 'Start' } });
 
+    const type = wrapper.attributes('type');
+    const label = wrapper.text();
+
     expect(wrapper.element.tagName).toBe('BUTTON');
-    expect(wrapper.attributes('type')).toBe('button');
-    expect(wrapper.text()).toBe('Start');
+    expect(type).toBe('button');
+    expect(label).toBe('Start');
   });
 
   it('renders a link with an href', () => {
     const wrapper = mount(AppButton, { props: { href: '?lesson=one' } });
 
+    const href = wrapper.attributes('href');
+
     expect(wrapper.element.tagName).toBe('A');
-    expect(wrapper.attributes('href')).toBe('?lesson=one');
+    expect(href).toBe('?lesson=one');
   });
 
   it('is primary by default', () => {
     const wrapper = mount(AppButton);
+    const classes = wrapper.classes();
 
-    expect(wrapper.classes()).toContain('app-button--primary');
+    expect(classes).toContain('app-button--primary');
   });
 
   it('carries the variant it is given', () => {
     const wrapper = mount(AppButton, { props: { variant: 'text' } });
+    const classes = wrapper.classes();
 
-    expect(wrapper.classes()).toContain('app-button--text');
+    expect(classes).toContain('app-button--text');
   });
 
   it('keeps the class and id of the page that uses it', () => {
     const wrapper = mount(AppButton, { attrs: { class: 'branch__start', id: 'start-branch-x' } });
 
-    expect(wrapper.classes()).toContain('branch__start');
-    expect(wrapper.attributes('id')).toBe('start-branch-x');
+    const classes = wrapper.classes();
+    const id = wrapper.attributes('id');
+
+    expect(classes).toContain('branch__start');
+    expect(id).toBe('start-branch-x');
   });
 
   it('does not emit a click while disabled', async () => {

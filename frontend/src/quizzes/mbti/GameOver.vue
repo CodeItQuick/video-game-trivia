@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
 
-const props = defineProps<{
+const properties = defineProps<{
   sessionId: string;
   hostAddress: string;
 }>();
 
 const mbtiType = ref<string>('');
-const error = ref<string | null>(null);
+const error = ref<string | undefined>();
 
 const getMBTITypeName = (type: string): string => {
   const typeNames: { [key: string]: string } = {
@@ -32,15 +32,19 @@ const getMBTITypeName = (type: string): string => {
 };
 
 const fetchMBTIType = async () => {
-  error.value = null;
+  error.value = undefined;
   try {
-    const response = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`);
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    const statisticsUrl = `${properties.hostAddress}/api/statistics?session_id=${properties.sessionId}`;
+    const response = await fetch(statisticsUrl);
+    if (!response.ok) {
+      const serverErrorMessage = `Server error: ${response.status}`;
+      throw new Error(serverErrorMessage);
+    }
     const stats = await response.json();
     if (stats.personalityType) {
       mbtiType.value = stats.personalityType;
     }
-  } catch (e) {
+  } catch {
     error.value = 'Failed to load your personality type. Please try again.';
   }
 };

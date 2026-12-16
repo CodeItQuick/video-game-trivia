@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { deleteAccount } from '../src/delete-account';
+import { didDeleteAccount } from '../src/delete-account';
 import { HOST } from './support/api';
+import { mockFetchJson, mockFetchRejected, mockFetchStatus } from './support/fetch-stubs';
 import { signedOutToken } from './fixtures/auth.json';
 
 /**
@@ -12,11 +13,7 @@ const storedBrowser = () => {
   localStorage.setItem('quiz.claimedBy', 'guid-1');
 };
 
-const okDelete = () =>
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-    ok: true,
-    json: () => Promise.resolve({ deleted: true, auth0Deleted: true }),
-  }));
+const okDelete = () => mockFetchJson({ deleted: true, auth0Deleted: true });
 
 beforeEach(() => {
   localStorage.clear();
@@ -32,16 +29,19 @@ describe('deleting an account', () => {
   it('does nothing without a session, because there is no account to delete', async () => {
     okDelete();
 
-    expect(await deleteAccount(HOST, signedOutToken)).toBe(false);
-    expect(vi.mocked(fetch)).not.toHaveBeenCalled();
+    const reported = await didDeleteAccount(HOST, signedOutToken);
+    expect(reported).toBe(false);
+    const fetchStub = vi.mocked(fetch);
+    expect(fetchStub).not.toHaveBeenCalled();
   });
 
   it('asks the server to delete the account', async () => {
     okDelete();
 
-    await deleteAccount(HOST, 'a-token');
+    await didDeleteAccount(HOST, 'a-token');
 
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(`${HOST}/api/me`, {
+    const fetchStub = vi.mocked(fetch);
+    expect(fetchStub).toHaveBeenCalledWith('http://localhost:3000/api/me', {
       method: 'DELETE',
       headers: { Authorization: 'Bearer a-token' },
     });
@@ -50,40 +50,45 @@ describe('deleting an account', () => {
   it('reports the deletion', async () => {
     okDelete();
 
-    expect(await deleteAccount(HOST, 'a-token')).toBe(true);
+    const reported = await didDeleteAccount(HOST, 'a-token');
+    expect(reported).toBe(true);
   });
 
   it('forgets the player id, so the browser is a stranger afterwards', async () => {
     okDelete();
 
-    await deleteAccount(HOST, 'a-token');
+    await didDeleteAccount(HOST, 'a-token');
 
-    expect(localStorage.getItem('quiz.playerId')).toBeNull();
+    const storedPlayerId = localStorage.getItem('quiz.playerId');
+    expect(storedPlayerId).toBeNull();
   });
 
   it('forgets the claim marker, so a new id can be claimed later', async () => {
     okDelete();
 
-    await deleteAccount(HOST, 'a-token');
+    await didDeleteAccount(HOST, 'a-token');
 
-    expect(localStorage.getItem('quiz.claimedBy')).toBeNull();
+    const claimMarker = localStorage.getItem('quiz.claimedBy');
+    expect(claimMarker).toBeNull();
   });
 
   it('keeps the browser intact when the server refuses', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 401 }));
+    mockFetchStatus(401);
 
-    const deleted = await deleteAccount(HOST, 'a-token');
+    const deleted = await didDeleteAccount(HOST, 'a-token');
 
     expect(deleted).toBe(false);
-    expect(localStorage.getItem('quiz.playerId')).toBe('guid-1');
+    const storedPlayerId = localStorage.getItem('quiz.playerId');
+    expect(storedPlayerId).toBe('guid-1');
   });
 
   it('keeps the browser intact when the request never lands', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network down')));
+    mockFetchRejected();
 
-    const deleted = await deleteAccount(HOST, 'a-token');
+    const deleted = await didDeleteAccount(HOST, 'a-token');
 
     expect(deleted).toBe(false);
-    expect(localStorage.getItem('quiz.claimedBy')).toBe('guid-1');
+    const claimMarker = localStorage.getItem('quiz.claimedBy');
+    expect(claimMarker).toBe('guid-1');
   });
 });

@@ -21,8 +21,11 @@ beforeEach(async () => {
     server.app = ready.fastify;
 });
 
-const track = async (query = '') =>
-    await server.app.inject({ method: 'GET', url: `/api/track${query}` });
+const track = async (query = '') => {
+    const trackRequest = { method: 'GET', url: `/api/track${query}` };
+    const response = await server.app.inject(trackRequest);
+    return response;
+};
 
 describe('GET /api/track', () => {
     it('serves the backend developer track', async () => {
@@ -45,9 +48,15 @@ describe('GET /api/track', () => {
         const response = await track();
         const body = JSON.parse(response.body);
 
-        const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'progress', 'questionerType', 'rating'];
+        const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'progress', 'questionerType', 'rating', 'topics'];
 
-        expect(body.branches.map(branch => Object.keys(branch).toSorted(byCodeUnit))).toEqual(body.branches.map(() => fields));
+        const branchFields = body.branches.map((branch) => {
+            const keys = Object.keys(branch);
+            const sortedKeys = keys.toSorted(byCodeUnit);
+            return sortedKeys;
+        });
+        const everyBranchFields = body.branches.map(() => fields);
+        expect(branchFields).toEqual(everyBranchFields);
     });
 
     it('marks a branch as built exactly when it names a questioner', async () => {
@@ -59,7 +68,8 @@ describe('GET /api/track', () => {
             return branch.built !== hasQuestioner;
         });
 
-        expect(mismarked.map(branch => branch.id)).toEqual([]);
+        const mismarkedIds = mismarked.map(branch => branch.id);
+        expect(mismarkedIds).toEqual([]);
     });
 
     it('has a bank behind every branch as of QUIZ-127', async () => {
@@ -68,15 +78,21 @@ describe('GET /api/track', () => {
 
         // The unbuilt case is still real for a branch added ahead of its bank,
         // and is covered in domain/tests/role-track.test.ts rather than here.
-        expect(branches.filter(branch => !branch.built)).toEqual([]);
+        const unbuilt = branches.filter(branch => !branch.built);
+        expect(unbuilt).toEqual([]);
     });
 
     it('names only branches of this track in dependsOn', async () => {
         const response = await track();
         const { branches } = JSON.parse(response.body);
-        const ids = new Set(branches.map(branch => branch.id));
+        const branchIds = branches.map(branch => branch.id);
+        const ids = new Set(branchIds);
 
-        const foreign = branches.flatMap(branch => branch.dependsOn).filter(required => !ids.has(required));
+        const required = branches.flatMap(branch => branch.dependsOn);
+        const foreign = required.filter((dependency) => {
+            const isKnown = ids.has(dependency);
+            return !isKnown;
+        });
 
         expect(foreign).toEqual([]);
     });
@@ -85,7 +101,8 @@ describe('GET /api/track', () => {
         const response = await track('?track=astronaut');
 
         expect(response.statusCode).toBe(404);
-        expect(JSON.parse(response.body)).toEqual({ error: 'Track not available' });
+        const body = JSON.parse(response.body);
+        expect(body).toEqual({ error: 'Track not available' });
     });
 });
 
@@ -93,7 +110,8 @@ describe('GET /api/track lessonCount', () => {
     it('counts the lessons of a branch on the AI track', async () => {
         const response = await track('?track=ai-assisted-developer');
         const { branches } = JSON.parse(response.body);
-        const counts = Object.fromEntries(branches.map(branch => [branch.id, branch.lessonCount]));
+        const countEntries = branches.map(branch => [branch.id, branch.lessonCount]);
+        const counts = Object.fromEntries(countEntries);
 
         expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'], evaluation: counts['llm-evaluation'], fundamentals: counts['llm-fundamentals'], retrieval: counts['context-retrieval'], vibe: counts['vibe-coding'], specs: counts['agent-specs'], apis: counts['llm-apis'], workflow: counts['ai-workflow'], review: counts['ai-code-review'] })
             .toEqual({ agentic: 26, prompting: 35, evaluation: 24, fundamentals: 29, retrieval: 37, vibe: 26, specs: 35, apis: 40, workflow: 35, review: 35 });
@@ -101,9 +119,12 @@ describe('GET /api/track lessonCount', () => {
 });
 
 const completedOn = async (playerId) => {
-    const response = await track(`?track=ai-assisted-developer&player_id=${playerId}`);
+    const playerQuery = `?track=ai-assisted-developer&player_id=${playerId}`;
+    const response = await track(playerQuery);
     const { branches } = JSON.parse(response.body);
-    return Object.fromEntries(branches.map(branch => [branch.id, branch.lessonsCompleted]));
+    const completedEntries = branches.map(branch => [branch.id, branch.lessonsCompleted]);
+    const completedCounts = Object.fromEntries(completedEntries);
+    return completedCounts;
 };
 
 describe('GET /api/track lessonsCompleted', () => {
@@ -116,5 +137,49 @@ describe('GET /api/track lessonsCompleted', () => {
         const counts = await completedOn('track-reader-1');
 
         expect({ agentic: counts['agentic-coding'], prompting: counts['prompting'] }).toEqual({ agentic: 1, prompting: 0 });
+    });
+});
+
+const topicsOf = async (branchId, playerId = 'topic-stranger') => {
+    const playerQuery = `?track=ai-assisted-developer&player_id=${playerId}`;
+    const response = await track(playerQuery);
+    const { branches } = JSON.parse(response.body);
+    const branch = branches.find(candidate => candidate.id === branchId);
+    return branch.topics;
+};
+
+// QUIZ-889. A topic is a lesson group, titled by a bank category.
+describe('GET /api/track topics', () => {
+    it('lists the topics of a branch in reading order, with their lesson counts', async () => {
+        const topics = await topicsOf('vibe-coding');
+
+        expect(topics).toHaveLength(5);
+        const lessons = topics.reduce((sum, topic) => sum + topic.lessonCount, 0);
+        expect(lessons).toBe(26);
+    });
+
+    it('lists the categories of a branch with no lessons, each with none', async () => {
+        const topics = await topicsOf('ai-security');
+
+        const counts = topics.map(topic => [topic.title, topic.lessonCount]);
+        expect(counts).toEqual([
+            ['Prompt Injection & Leakage', 0],
+            ['Injection Defenses', 0],
+            ['Agent & Tool Attacks', 0],
+            ['Data & Memory Poisoning', 0],
+            ['Model Supply Chain', 0],
+            ['Hallucinated Packages', 0],
+        ]);
+    });
+
+    it('counts the lessons a player completed in the topic that holds them', async () => {
+        await server.app.inject({ method: 'POST', url: '/api/lessons/tool-selection/progress?player_id=topic-reader-1', payload: { completed: true } });
+
+        const topics = await topicsOf('agentic-coding', 'topic-reader-1');
+
+        const agentLoops = topics.find(topic => topic.title === 'Agent Loops & Tools');
+        expect(agentLoops.lessonsCompleted).toBe(1);
+        const completed = topics.reduce((sum, topic) => sum + topic.lessonsCompleted, 0);
+        expect(completed).toBe(1);
     });
 });

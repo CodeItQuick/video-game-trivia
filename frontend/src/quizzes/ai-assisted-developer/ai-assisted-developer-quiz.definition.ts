@@ -3,10 +3,10 @@ import aiAssistedDeveloperGameOver from './GameOver.vue';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 /**
- * The role test for the second track, E24. It is in the registry so the Game
- * Over and Statistics screens resolve, and it is reached from the AI-Assisted
- * Developer track.
- */
+The role test for the second track, E24. It is in the registry so the Game
+Over and Statistics screens resolve, and it is reached from the AI-Assisted
+Developer track.
+*/
 export const aiAssistedDeveloperQuizDefinition: QuizDefinition = {
   id: 'ai-assisted-developer',
   label: 'AI-Assisted Developer Test',

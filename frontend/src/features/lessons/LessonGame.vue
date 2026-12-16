@@ -1,44 +1,57 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
+import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue';
 import type { Game } from './lesson-types';
 import { answerLabel } from './answer-label';
 import RoundFade from './RoundFade.vue';
+import absentValues from '../../absent.json';
 
-const props = defineProps<{ game: Game }>();
+const { absent } = absentValues;
+
+const properties = defineProps<{ game: Game }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
 const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const roundIndex = ref(0);
-const picked = ref<number | null>(null);
+const picked = ref<number | null>(absent);
 const score = ref(0);
 const finished = ref(false);
-watch(finished, done => emit('finished', done), { immediate: true });
+watch(finished, done => {
+  emit('finished', done);
+}, { immediate: true });
 
 const optionButtons = useTemplateRef<HTMLButtonElement[]>('optionButtons');
 const nextButton = useTemplateRef<HTMLButtonElement>('nextButton');
 const finalResult = useTemplateRef<HTMLElement>('finalResult');
 // QUIZ-701. Each action removes the control it came from, so the focus moves on to the result or the next control.
 // QUIZ-711. A new round mounts after the old one fades out, so the focus moves again when it enters.
-let focusTarget: () => HTMLElement | null | undefined = () => null;
-const refocus = () => focusTarget()?.focus();
-const focus = (target: typeof focusTarget) => {
-  focusTarget = target;
+type FocusTarget = () => HTMLElement | null | undefined;
+const focusTarget = shallowRef<FocusTarget>();
+const refocus = () => {
+  const target = focusTarget.value?.();
+  target?.focus();
+};
+const focus = (target: FocusTarget) => {
+  focusTarget.value = target;
   void nextTick(refocus);
 };
 
-const round = computed(() => props.game.rounds[roundIndex.value]!);
+const round = computed(() => properties.game.rounds[roundIndex.value]!);
 const winner = computed(() => (round.value.options[0].value > round.value.options[1].value ? 0 : 1));
-const gap = computed(() => Math.abs(round.value.options[0].value - round.value.options[1].value));
-const lastRound = computed(() => roundIndex.value === props.game.rounds.length - 1);
+const gap = computed(() => {
+  const difference = round.value.options[0].value - round.value.options[1].value;
+  const absoluteGap = Math.abs(difference);
+  return absoluteGap;
+});
+const lastRound = computed(() => roundIndex.value === properties.game.rounds.length - 1);
 const resultText = computed(() =>
   `${picked.value === winner.value ? 'Right.' : 'Wrong.'} The answer is “${round.value.options[winner.value].text}”. Gap: ${gap.value} points.`);
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.
 const announcement = computed(() => (picked.value === null ? '' : resultText.value));
 
 const pick = (option: number) => {
-  if (picked.value !== null) return;
+  if (picked.value !== null) {return;}
   picked.value = option;
-  if (option === winner.value) score.value++;
+  if (option === winner.value) {score.value++;}
   focus(() => nextButton.value);
 };
 
@@ -49,13 +62,13 @@ const next = () => {
     return;
   }
   roundIndex.value++;
-  picked.value = null;
+  picked.value = absent;
   focus(() => optionButtons.value?.[0]);
 };
 
 const optionClass = (option: number) => {
-  if (picked.value === null) return 'border-border-control hover:bg-bg';
-  if (option === winner.value) return 'border-correct text-correct font-semibold';
+  if (picked.value === null) {return 'border-border-control hover:bg-bg';}
+  if (option === winner.value) {return 'border-correct text-correct font-semibold';}
   return option === picked.value ? 'border-incorrect text-incorrect' : 'border-border-control';
 };
 </script>

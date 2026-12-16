@@ -69,9 +69,13 @@ class LeadershipQuestioner {
         for (const source of allSources) {
             for (const q of source) {
                 const question = new question_1.Question(q.question, standardAnswers, 100, q.tags);
-                const matchedTag = q.tags.find(tag => Object.hasOwn(tagToPole, tag));
-                if (matchedTag)
+                const matchedTag = q.tags.find(tag => {
+                    const hasPole = Object.hasOwn(tagToPole, tag);
+                    return hasPole;
+                });
+                if (matchedTag) {
                     this.pools[tagToPole[matchedTag]].push(question);
+                }
             }
         }
     }
@@ -88,9 +92,11 @@ class LeadershipQuestioner {
     }
     getQuestionFromPole(pole) {
         const pool = this.pools[pole];
-        if (pool.length === 0)
+        if (pool.length === 0) {
             return undefined;
-        const randomQuestionIndex = Math.floor(Math.random() * pool.length);
+        }
+        const randomPosition = Math.random() * pool.length;
+        const randomQuestionIndex = Math.floor(randomPosition);
         const question = pool[randomQuestionIndex];
         pool.splice(randomQuestionIndex, 1);
         return question;
@@ -108,7 +114,7 @@ class LeadershipQuestioner {
         // labels, so those two really are empty. The stem and the first four
         // are always non-empty, so a fallback there is a branch no execution
         // can take. QUIZ-060.
-        return [
+        const questionAndAnswers = [
             question.message(),
             question.answer(0),
             question.answer(1),
@@ -117,6 +123,7 @@ class LeadershipQuestioner {
             question.answer(4) || "",
             question.answer(5) || ""
         ];
+        return questionAndAnswers;
     }
     displayCategory() {
         return this.currentPole ? `Leadership: ${LeadershipQuestioner.POLE_NAMES[this.currentPole]}` : "Leadership Question";
@@ -139,10 +146,12 @@ class LeadershipQuestioner {
         return { isCorrect, partialCredit };
     }
     getCurrentQuestionMmr() {
-        return this.currentQuestion?.mmr() || 100;
+        const mmr = this.currentQuestion?.mmr();
+        return mmr || 100;
     }
     getCurrentQuestionTags() {
-        return this.currentQuestion?.tags() || [];
+        const tags = this.currentQuestion?.tags();
+        return tags || [];
     }
     getCurrentQuestion() {
         return this.currentQuestion;
@@ -160,10 +169,12 @@ class LeadershipQuestioner {
         return { resetCorrect: false, resetWrong: false };
     }
     getPersonalityType() {
-        return this.calculateLeadershipStyle();
+        const leadershipStyle = this.calculateLeadershipStyle();
+        return leadershipStyle;
     }
     getPersonalityScores() {
-        return this.getStyleScores();
+        const styleScores = this.getStyleScores();
+        return styleScores;
     }
     /**
     Raw dimension scores. Positive is the first pole of each pair:

@@ -31,29 +31,52 @@ describe('the evaluating LLM output bank', () => {
     it('tags every question with exactly two tags', () => {
         const wrong = bank.filter(question => question.tags.length !== 2);
 
-        expect(wrong.map(question => question.question)).toEqual([]);
+        const wrongQuestions = wrong.map(question => question.question);
+
+        expect(wrongQuestions).toEqual([]);
     });
 
     it('opens every question with a known category', () => {
         const unknown = bank.filter(
-            question => !LLM_EVALUATION_CATEGORIES.includes(categoryOf(question) as never),
+            question => {
+                const category = categoryOf(question);
+                const isKnown = LLM_EVALUATION_CATEGORIES.includes(category as never);
+
+                return !isKnown;
+            },
         );
 
-        expect(unknown.map(question => question.question)).toEqual([]);
+        const unknownQuestions = unknown.map(question => question.question);
+
+        expect(unknownQuestions).toEqual([]);
     });
 
     it('uses a category nowhere but the first tag', () => {
         const misplaced = bank.filter(
-            question => LLM_EVALUATION_CATEGORIES.includes(question.tags[1] as never),
+            question => {
+                const isCategory = LLM_EVALUATION_CATEGORIES.includes(question.tags[1] as never);
+
+                return isCategory;
+            },
         );
 
-        expect(misplaced.map(question => question.question)).toEqual([]);
+        const misplacedQuestions = misplaced.map(question => question.question);
+
+        expect(misplacedQuestions).toEqual([]);
     });
 
     it('leaves no category with nothing behind it', () => {
-        const used = new Set(bank.map(question => categoryOf(question)));
+        const categories = bank.map(question => categoryOf(question));
+        const used = new Set(categories);
 
-        expect([...LLM_EVALUATION_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
+        const allCategories = [...LLM_EVALUATION_CATEGORIES];
+        const unused = allCategories.filter(category => {
+            const isUsed = used.has(category);
+
+            return !isUsed;
+        });
+
+        expect(unused).toEqual([]);
     });
 });
 
@@ -68,7 +91,11 @@ describe('the floor under each evaluating LLM output category', () => {
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = LLM_EVALUATION_CATEGORIES.filter(
-            category => countIn(bank, category) < QUESTIONS_PER_CATEGORY,
+            category => {
+                const questionCount = countIn(bank, category);
+
+                return questionCount < QUESTIONS_PER_CATEGORY;
+            },
         );
 
         expect(short).toEqual([]);
@@ -83,11 +110,19 @@ describe('the floor under each evaluating LLM output category', () => {
         // QUIZ-372 deliberately left this out and QUIZ-378 adds it here, in the
         // same diff as the questions that make it pass. Two of 24 cells were
         // empty after the retag.
-        const missing = LLM_EVALUATION_CATEGORIES.flatMap(category =>
-            Object.entries(tiersByName)
-                .filter(([, questions]) => countIn(questions, category) === 0)
-                .map(([tier]) => `${category} is missing from ${tier}`),
-        );
+        const missing = LLM_EVALUATION_CATEGORIES.flatMap(category => {
+            const tierEntries = Object.entries(tiersByName);
+            const emptyTiers = tierEntries
+                .filter(([, questions]) => {
+                    const questionCount = countIn(questions, category);
+
+                    return questionCount === 0;
+                });
+
+            const missingTiers = emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
+
+            return missingTiers;
+        });
 
         expect(missing).toEqual([]);
     });
@@ -101,9 +136,11 @@ describe('the balance between the four evaluating LLM output tiers', () => {
     const TOLERANCE = 1.1;
 
     it('keeps the largest tier within a tenth of the smallest', () => {
-        const sizes = Object.entries(tiersByName)
+        const tierEntries = Object.entries(tiersByName);
+        const sizes = tierEntries
             .map(([name, questions]) => [name, questions.length] as const);
-        const smallest = Math.min(...sizes.map(([, size]) => size));
+        const sizeValues = sizes.map(([, size]) => size);
+        const smallest = Math.min(...sizeValues);
 
         const runaway = sizes.filter(([, size]) => size > smallest * TOLERANCE);
 

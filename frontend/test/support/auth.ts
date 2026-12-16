@@ -5,14 +5,22 @@ import type { Auth0Vue } from '../../src/auth';
 A stand-in for the Auth0 plugin, logged in as Alice. Hand it to
 `setAuth0Hook`, and call `setAuth0Hook(null)` in `afterEach`.
 */
-export const fakeAuth = (overrides: Partial<Auth0Vue> = {}): Auth0Vue => ({
-  isAuthenticated: { value: true },
-  user: { value: { name: 'Alice', email: 'alice@example.com' } },
-  loginWithRedirect: vi.fn(),
-  logout: vi.fn(),
-  getAccessTokenSilently: vi.fn().mockResolvedValue('a-token'),
-  ...overrides,
-});
+export const fakeAuth = (overrides: Partial<Auth0Vue> = {}): Auth0Vue => {
+  const alice = { name: 'Alice', email: 'alice@example.com' };
+  const getAccessTokenSilently = vi.fn();
+  getAccessTokenSilently.mockResolvedValue('a-token');
+  const loginWithRedirect = vi.fn();
+  const logout = vi.fn();
+  const auth = {
+    isAuthenticated: { value: true },
+    user: { value: alice },
+    loginWithRedirect,
+    logout,
+    getAccessTokenSilently,
+    ...overrides,
+  };
+  return auth;
+};
 
 /**
 The overrides that make `fakeAuth` a visitor who is not logged in.
@@ -21,3 +29,8 @@ export const LOGGED_OUT: Partial<Auth0Vue> = {
   isAuthenticated: { value: false },
   user: { value: undefined },
 };
+
+/**
+An Auth0 hook that answers a fresh logged-out `fakeAuth` on each call.
+*/
+export const loggedOutAuth = () => fakeAuth(LOGGED_OUT);

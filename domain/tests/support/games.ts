@@ -45,7 +45,7 @@ zero and still pass its "greater than" assertion for the wrong reason.
 */
 export function mmrOf(game: Game): number {
     const player = game.currentPlayer();
-    if (!player) throw new Error('the game has no current player, so there is no MMR to read');
+    if (!player) {throw new Error('the game has no current player, so there is no MMR to read');}
 
     return player.mmr;
 }
@@ -58,8 +58,9 @@ claim, so a single ask proves nothing either way.
 */
 export function askUntilCited(game: Game, attempts: number) {
     let citations = game.getLastQuestionDetails().citations;
+    const shouldKeepAsking = (attempt: number) => attempt < attempts && citations.length === 0;
 
-    for (let attempt = 0; attempt < attempts && citations.length === 0; attempt++) {
+    for (let attempt = 0; shouldKeepAsking(attempt); attempt++) {
         game.askQuestion();
         citations = game.getLastQuestionDetails().citations;
     }
@@ -71,8 +72,9 @@ The last "The category is …" line the game logged, or undefined before the fir
 */
 export function lastCategoryLogged(consoleWrapper: ConsoleWrapper): string | undefined {
     let last: string | undefined;
-    for (const message of consoleWrapper.getMessages()) {
-        if (message.includes('The category is')) last = message;
+    const messages = consoleWrapper.getMessages();
+    for (const message of messages) {
+        if (message.includes('The category is')) {last = message;}
     }
     return last;
 }
@@ -81,7 +83,9 @@ export function lastCategoryLogged(consoleWrapper: ConsoleWrapper): string | und
 Every answer index below `count` except `index`.
 */
 export function indicesOtherThan(index: number, count: number): number[] {
-    return Array.from({ length: count }, (_, candidate) => candidate).filter(candidate => candidate !== index);
+    const allIndices = Array.from({ length: count }, (_, candidate) => candidate);
+    const otherIndices = allIndices.filter(candidate => candidate !== index);
+    return otherIndices;
 }
 
 /**
@@ -98,7 +102,8 @@ A prompter that reads its answers in order, then offers none. The 0 it falls
 back to is the answer that ends `GameRunner.takeTurnsIn`.
 */
 export function prompterOffering(answers: number[]) {
-    return { promptAnswer: () => answers.shift() ?? 0 };
+    const prompter = { promptAnswer: () => answers.shift() ?? 0 };
+    return prompter;
 }
 
 /**

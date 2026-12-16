@@ -36,7 +36,8 @@ Returns a shuffled copy of the input, leaving the input untouched.
 function shuffled<T>(items: T[]): T[] {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index--) {
-        const swapIndex = Math.floor(Math.random() * (index + 1));
+        const randomPosition = Math.random() * (index + 1);
+        const swapIndex = Math.floor(randomPosition);
         const held = copy[index] as T;
         copy[index] = copy[swapIndex] as T;
         copy[swapIndex] = held;
@@ -58,7 +59,9 @@ whose first factor equals the previous round's last factor is rotated by one.
 export function interleaveByFactor(bank: WorkStyleRawQuestion[]): WorkStyleRawQuestion[] {
     const remaining = new Map<WorkStyleFactorTag, WorkStyleRawQuestion[]>();
     for (const factor of WORK_STYLE_FACTORS) {
-        remaining.set(factor, shuffled(bank.filter(question => question.factor === factor)));
+        const ofFactor = bank.filter(question => question.factor === factor);
+        const shuffledOfFactor = shuffled(ofFactor);
+        remaining.set(factor, shuffledOfFactor);
     }
 
     const ordered: WorkStyleRawQuestion[] = [];
@@ -66,14 +69,17 @@ export function interleaveByFactor(bank: WorkStyleRawQuestion[]): WorkStyleRawQu
         const factorOrder = shuffled(WORK_STYLE_FACTORS);
         const previousFactor = ordered.at(-1)?.factor;
         if (factorOrder[0] === previousFactor) {
-            factorOrder.push(factorOrder.shift() as WorkStyleFactorTag);
+            const firstFactor = factorOrder.shift() as WorkStyleFactorTag;
+            factorOrder.push(firstFactor);
         }
 
         // Every factor pool holds exactly QUESTIONS_PER_FACTOR questions and the
         // loop runs that many rounds, so each shift yields one. A guard here
         // would be a branch no execution can take.
         for (const factor of factorOrder) {
-            ordered.push((remaining.get(factor) as WorkStyleRawQuestion[]).shift() as WorkStyleRawQuestion);
+            const pool = remaining.get(factor) as WorkStyleRawQuestion[];
+            const nextQuestion = pool.shift() as WorkStyleRawQuestion;
+            ordered.push(nextQuestion);
         }
     }
 
@@ -103,15 +109,14 @@ export class WorkStyleQuestioner implements IQuestioner {
     readonly totalQuestionsNeeded = QUESTIONS_PER_FACTOR * WORK_STYLE_FACTORS.length;
 
     constructor() {
-        this.drawn = interleaveByFactor(workStyleBank).map(raw => ({
-            question: new Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor]),
-            factor: raw.factor,
-            reverseScored: raw.reverseScored,
-        }));
+        const interleaved = interleaveByFactor(workStyleBank);
+        this.drawn = interleaved.map(raw => {
+            const question = new Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor]);
+            return { question, factor: raw.factor, reverseScored: raw.reverseScored };
+        });
 
-        this.rawScores = Object.fromEntries(
-            WORK_STYLE_FACTORS.map(factor => [factor, 0])
-        ) as Record<WorkStyleFactorTag, number>;
+        const zeroScores = WORK_STYLE_FACTORS.map(factor => [factor, 0]);
+        this.rawScores = Object.fromEntries(zeroScores) as Record<WorkStyleFactorTag, number>;
     }
 
     public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
@@ -123,7 +128,7 @@ export class WorkStyleQuestioner implements IQuestioner {
         this.nextQuestionIndex++;
         this.currentQuestion = next;
 
-        return [
+        const questionAndAnswers: [string, string, string, string, string, string, string] = [
             next.question.message(),
             next.question.answer(0) ?? '',
             next.question.answer(1) ?? '',
@@ -132,6 +137,7 @@ export class WorkStyleQuestioner implements IQuestioner {
             next.question.answer(4) ?? '',
             '', // the sixth answer slot is unused by a five-point scale
         ];
+        return questionAndAnswers;
     }
 
     public displayCategory(): string {
@@ -150,7 +156,9 @@ export class WorkStyleQuestioner implements IQuestioner {
     out-of-range weight would push a factor past its maximum raw score.
     */
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
-        const selected = Math.min(Math.max(guess, 0), LIKERT_OPTION_COUNT - 1);
+        const nonNegativeGuess = Math.max(guess, 0);
+        const lastOption = LIKERT_OPTION_COUNT - 1;
+        const selected = Math.min(nonNegativeGuess, lastOption);
         const weight = selected + LOWEST_WEIGHT;
 
         if (this.currentQuestion) {
@@ -181,12 +189,14 @@ export class WorkStyleQuestioner implements IQuestioner {
     // hold the same value, and Statistics records the Question's, so a single
     // reader keeps them from drifting apart. QUIZ-057.
     public getCurrentQuestionTags(): string[] {
-        return this.currentQuestion?.question.tags() ?? [];
+        const tags = this.currentQuestion?.question.tags();
+        return tags ?? [];
     }
 
     // Answers are never shuffled — the Likert order carries the meaning.
     public getCurrentAnswerOrdering(): number[] {
-        return LIKERT_SCALE_LABELS.map((_label, index) => index);
+        const naturalOrdering = LIKERT_SCALE_LABELS.map((_label, index) => index);
+        return naturalOrdering;
     }
 
     public getCurrentCategory(): string {
@@ -200,11 +210,13 @@ export class WorkStyleQuestioner implements IQuestioner {
 
     public getPersonalityType(): string | undefined {
         const scores = this.getPersonalityScores();
-        if (!scores) return undefined;
+        if (!scores) {return undefined;}
 
         let strongest = WORK_STYLE_FACTORS[0];
         for (const factor of WORK_STYLE_FACTORS) {
-            if ((scores[factor] ?? 0) > (scores[strongest] ?? 0)) strongest = factor;
+            const factorScore = scores[factor] ?? 0;
+            const strongestScore = scores[strongest] ?? 0;
+            if (factorScore > strongestScore) {strongest = factor;}
         }
         return WORK_STYLE_FACTOR_LABELS[strongest];
     }
@@ -215,10 +227,13 @@ export class WorkStyleQuestioner implements IQuestioner {
     */
     public getPersonalityScores(): Record<string, number> | undefined {
         const range = MAX_RAW_FACTOR_SCORE - MIN_RAW_FACTOR_SCORE;
-        return Object.fromEntries(WORK_STYLE_FACTORS.map(factor => [
-            factor,
-            Math.round(((this.rawScores[factor] - MIN_RAW_FACTOR_SCORE) / range) * 100),
-        ]));
+        const scores = WORK_STYLE_FACTORS.map((factor): [WorkStyleFactorTag, number] => {
+            const percentage = ((this.rawScores[factor] - MIN_RAW_FACTOR_SCORE) / range) * 100;
+            const score = Math.round(percentage);
+            return [factor, score];
+        });
+        const scoresByFactor = Object.fromEntries(scores);
+        return scoresByFactor;
     }
 
     // --- Test and presentation helpers ---
@@ -232,6 +247,10 @@ export class WorkStyleQuestioner implements IQuestioner {
     }
 
     public getDrawnQuestionTexts(): string[] {
-        return this.drawn.map(drawn => drawn.question.message());
+        const questionTexts = this.drawn.map(drawn => {
+            const questionText = drawn.question.message();
+            return questionText;
+        });
+        return questionTexts;
     }
 }

@@ -12,7 +12,7 @@ interface FormField {
   rows?: number; // For textarea
 }
 
-interface Props {
+interface Properties {
   title: string;
   fields: FormField[];
   submitButtonText?: string;
@@ -22,13 +22,15 @@ interface Props {
   buttonAlignment?: 'left' | 'center' | 'right';
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  submitButtonText: 'Save',
-  cancelButtonText: 'Cancel',
-  showCancelButton: false,
-  gridColumns: 2,
-  buttonAlignment: 'right'
-});
+const {
+  title,
+  fields,
+  submitButtonText = 'Save',
+  cancelButtonText = 'Cancel',
+  showCancelButton = false,
+  gridColumns = 2,
+  buttonAlignment = 'right'
+} = defineProps<Properties>();
 
 const emit = defineEmits<{
   submit: [formData: Record<string, string | number>];
@@ -40,11 +42,11 @@ const formData = ref<Record<string, string | number>>({});
 
 // Initialize form data with default values
 onMounted(() => {
-  props.fields.forEach(field => {
+  for (const field of fields) {
     if (field.value !== undefined) {
       formData.value[field.id] = field.value;
     }
-  });
+  }
 });
 
 const handleSubmit = (event: Event) => {
@@ -67,7 +69,7 @@ const getGridClass = () => {
     2: 'grid-cols-1 sm:grid-cols-2',
     3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
   };
-  return cols[props.gridColumns];
+  return cols[gridColumns];
 };
 
 const getButtonAlignmentClass = () => {
@@ -76,7 +78,7 @@ const getButtonAlignmentClass = () => {
     center: 'justify-center',
     right: 'justify-end'
   };
-  return alignment[props.buttonAlignment];
+  return alignment[buttonAlignment];
 };
 </script>
 

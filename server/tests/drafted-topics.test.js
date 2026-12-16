@@ -11,8 +11,9 @@ QUIZ-078. A player picks up to two topics and is asked only about those.
 Needs no identity and stores nothing: the picks live in the request that
 starts the sitting.
 */
-const require = createRequire(import.meta.url);
-const { MAX_DRAFTED_TAGS, bankQuestions } = require('../src/player-questioner.js');
+const thisModuleUrl = import.meta.url;
+const require = createRequire(thisModuleUrl);
+const { MAX_DRAFTED_TAGS, bankQuestions } = require('../src/domain/dist/questioners/player-questioner.js');
 const { TESTING_CATEGORIES } = require('../src/domain/dist/software-testing-questions/testing-categories');
 
 const QUIZ = 'frontend';
@@ -25,13 +26,17 @@ beforeEach(async () => {
 });
 
 const start = async (query) => {
-    const response = await server.app.inject({ method: 'GET', url: `/api/?questioner_type=${QUIZ}${query}` });
-    return JSON.parse(response.body);
+    const startRequest = { method: 'GET', url: `/api/?questioner_type=${QUIZ}${query}` };
+    const response = await server.app.inject(startRequest);
+    const sitting = JSON.parse(response.body);
+    return sitting;
 };
 
 const offeredTags = async () => {
-    const response = await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
-    return JSON.parse(response.body);
+    const tagsRequest = { method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` };
+    const response = await server.app.inject(tagsRequest);
+    const offeredBody = JSON.parse(response.body);
+    return offeredBody;
 };
 
 describe('the topics a player drafts', () => {
@@ -39,9 +44,15 @@ describe('the topics a player drafts', () => {
         const { tags } = await offeredTags();
         const picked = tags[0].tag;
 
-        const { asked } = await sitQuestions(server.app,`questioner_type=${QUIZ}&tags=${encodeURIComponent(picked)}`, 3);
+        const draftQuery = `questioner_type=${QUIZ}&tags=${encodeURIComponent(picked)}`;
+        const { asked } = await sitQuestions(server.app,draftQuery, 3);
 
-        expect(asked.map(question => question.tags).filter(questionTags => !questionTags.includes(picked))).toEqual([]);
+        const askedTags = asked.map(question => question.tags);
+        const offTopic = askedTags.filter((questionTags) => {
+            const isOnTopic = questionTags.includes(picked);
+            return !isOnTopic;
+        });
+        expect(offTopic).toEqual([]);
     });
 
     it('are reported back, so a screen can show what is being asked', async () => {
@@ -52,11 +63,15 @@ describe('the topics a player drafts', () => {
 
     it('stop at the limit, because an extra one comes from a URL and not from the picker', async () => {
         const { tags } = await offeredTags();
-        const tooMany = tags.slice(0, MAX_DRAFTED_TAGS + 1).map(tag => tag.tag);
+        const oneOverTheLimit = MAX_DRAFTED_TAGS + 1;
+        const overLimit = tags.slice(0, oneOverTheLimit);
+        const tooMany = overLimit.map(tag => tag.tag);
+        const encoded = tooMany.map(tag => encodeURIComponent(tag));
 
-        const sitting = await start(`&tags=${tooMany.map(tag => encodeURIComponent(tag)).join(',')}`);
+        const tagsQuery = `&tags=${encoded.join(',')}`;
+        const sitting = await start(tagsQuery);
 
-        expect(sitting.draftedTags).toHaveLength(2); // MAX_DRAFTED_TAGS, player-questioner.js:121
+        expect(sitting.draftedTags).toHaveLength(2); // MAX_DRAFTED_TAGS, player-questioner.ts:46
     });
 
     it('behave exactly as today when nothing is picked', async () => {
@@ -78,27 +93,53 @@ describe('the topics a player drafts', () => {
 
 describe('the topics a quiz offers', () => {
     it('names each tag of the bank with how many questions hold it', async () => {
-        const response =await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+        const tagsRequest = { method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` };
+        const response =await server.app.inject(tagsRequest);
 
         const { tags, maxTags } = JSON.parse(response.body);
         const bank = bankQuestions(QUIZ);
-        const holding = tag => bank.filter(question => question.tags().includes(tag)).length;
-        expect(tags.map(topic => topic.tag).toSorted(byCodeUnit)).toEqual([...new Set(bank.flatMap(question => question.tags()))].toSorted(byCodeUnit));
-        expect(tags.map(topic => topic.questions)).toEqual(tags.map(topic => holding(topic.tag)));
-        expect(maxTags).toBe(2); // MAX_DRAFTED_TAGS, player-questioner.js:121
+        const bankTags = bank.map((question) => {
+            const questionTags = question.tags();
+            return questionTags;
+        });
+        const holding = (tag) => {
+            const holders = bankTags.filter((questionTags) => {
+                const isHolding = questionTags.includes(tag);
+                return isHolding;
+            });
+            return holders.length;
+        };
+        const offeredNames = tags.map(topic => topic.tag);
+        const bankTagList = bankTags.flat();
+        const bankNames = new Set(bankTagList);
+        const offeredSorted = offeredNames.toSorted(byCodeUnit);
+        const uniqueBankNames = [...bankNames];
+        const bankSorted = uniqueBankNames.toSorted(byCodeUnit);
+        expect(offeredSorted).toEqual(bankSorted);
+        const offeredCounts = tags.map(topic => topic.questions);
+        const bankCounts = tags.map((topic) => {
+            const holderCount = holding(topic.tag);
+            return holderCount;
+        });
+        expect(offeredCounts).toEqual(bankCounts);
+        expect(maxTags).toBe(2); // MAX_DRAFTED_TAGS, player-questioner.ts:46
     });
 
     it('lists the most common topic first', async () => {
-        const response =await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+        const tagsRequest = { method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` };
+        const response =await server.app.inject(tagsRequest);
 
-        const counts = JSON.parse(response.body).tags.map(tag => tag.questions);
-        expect(counts.toSorted((first, next) => next - first)).toEqual(counts);
+        const { tags } = JSON.parse(response.body);
+        const counts = tags.map(tag => tag.questions);
+        const mostFirst = counts.toSorted((first, next) => next - first);
+        expect(mostFirst).toEqual(counts);
     });
 
     it('offers none for a survey, which has no bank to draft from', async () => {
         const response =await server.app.inject({ method: 'GET', url: '/api/tags?questioner_type=leadership' });
 
-        expect(JSON.parse(response.body).tags).toEqual([]);
+        const { tags } = JSON.parse(response.body);
+        expect(tags).toEqual([]);
     });
 
     it('refuses a hidden quiz, the way starting one does', async () => {
@@ -117,8 +158,13 @@ describe('the topics a quiz offers', () => {
     it('offers the six categories of a converted bank, and not its tags', async () => {
         const response =await server.app.inject({ method: 'GET', url: '/api/tags?questioner_type=software-testing' });
 
-        const offered = JSON.parse(response.body).tags.map(topic => topic.tag);
-        expect([...offered].toSorted(byCodeUnit)).toEqual([...TESTING_CATEGORIES].toSorted(byCodeUnit));
+        const { tags } = JSON.parse(response.body);
+        const offered = tags.map(topic => topic.tag);
+        const offeredCopy = [...offered];
+        const offeredSorted = offeredCopy.toSorted(byCodeUnit);
+        const categoriesCopy = [...TESTING_CATEGORIES];
+        const categoriesSorted = categoriesCopy.toSorted(byCodeUnit);
+        expect(offeredSorted).toEqual(categoriesSorted);
     });
 });
 
@@ -130,15 +176,21 @@ answered most of a topic could pick it and be refused after committing to it.
 The topics offered to an identity query; an empty one is a visitor with no GUID.
 */
 const offered = async (identity) => {
-    const response =await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}${identity}` });
-    return JSON.parse(response.body);
+    const tagsRequest = { method: 'GET', url: `/api/tags?questioner_type=${QUIZ}${identity}` };
+    const response =await server.app.inject(tagsRequest);
+    const offeredBody = JSON.parse(response.body);
+    return offeredBody;
 };
 const as = player => `&player_id=${player}`;
 
 /**
 Answers a whole sitting, so the player has ten questions behind them.
 */
-const sit = player => sitQuestions(server.app,`questioner_type=${QUIZ}&player_id=${player}`, 10);
+const sit = player => {
+    const playerQuery = `questioner_type=${QUIZ}&player_id=${player}`;
+    const sitting = sitQuestions(server.app,playerQuery, 10);
+    return sitting;
+};
 
 const totalQuestions = (body) => body.tags.reduce((sum, topic) => sum + topic.questions, 0);
 
@@ -153,12 +205,15 @@ describe('the topics a returning player is offered', () => {
 
     it('counts what the player can still be asked, not what the bank holds', async () => {
         const player = 'tag-counts';
-        const before = await offered(as(player));
+        const identity = as(player);
+        const before = await offered(identity);
 
         await sit(player);
-        const after = await offered(as(player));
+        const after = await offered(identity);
 
-        expect(totalQuestions(after)).toBeLessThan(totalQuestions(before));
+        const totalAfter = totalQuestions(after);
+        const totalBefore = totalQuestions(before);
+        expect(totalAfter).toBeLessThan(totalBefore);
     });
 
     it('gives an anonymous player the whole-bank counts', async () => {
@@ -167,17 +222,20 @@ describe('the topics a returning player is offered', () => {
 
         await sit(player);
 
-        expect(await offered(anonymously)).toEqual(before);
+        const after = await offered(anonymously);
+        expect(after).toEqual(before);
     });
 
     it('still lists the most answerable topic first', async () => {
         const player = 'tag-order';
         await sit(player);
 
-        const { tags } = await offered(as(player));
+        const identity = as(player);
+        const { tags } = await offered(identity);
         const counts = tags.map(topic => topic.questions);
+        const mostFirst = counts.toSorted((first, next) => next - first);
 
-        expect(counts.toSorted((first, next) => next - first)).toEqual(counts);
+        expect(mostFirst).toEqual(counts);
     });
 });
 
@@ -196,33 +254,67 @@ category holds enough questions to fill a sitting. Between the two it is
 categorised and hidden on purpose. Naming it here keeps that state legal and
 keeps the accident this test was written for illegal.
 */
+const questionerTypeOf = source => source.match(/questionerType:\s*'([^']+)'/)?.[1];
+
 describe('the banks that offer a topic picker', () => {
     const { readdirSync, readFileSync } = require('node:fs');
     const path = require('node:path');
     const { QuestionerFactory, REGISTERED_QUESTIONER_TYPES } = require('../src/domain/dist/questioners/questioner-factory');
 
-    const QUIZZES = path.join(import.meta.dirname, '..', '..', 'frontend', 'src', 'quizzes');
+    const thisFolder = import.meta.dirname;
+    const QUIZZES = path.join(thisFolder, '..', '..', 'frontend', 'src', 'quizzes');
+    const PICKABLE_FLAG = /topicsPickable:\s*true/;
 
     /**
     Every questioner type the frontend marks as offering a picker.
     */
-    const pickableInTheInterface = () => readdirSync(QUIZZES, { withFileTypes: true })
-        .filter(entry => entry.isDirectory())
-        .flatMap(entry => readdirSync(path.join(QUIZZES, entry.name))
-            .filter(file => file.endsWith('.definition.ts'))
-            .map(file => readFileSync(path.join(QUIZZES, entry.name, file), 'utf8')))
-        .filter(source => /topicsPickable:\s*true/.test(source))
-        .map(source => source.match(/questionerType:\s*'([^']+)'/)?.[1])
-        .filter(Boolean)
-        .toSorted(byCodeUnit);
+    const definitionsIn = (entry) => {
+        const folder = path.join(QUIZZES, entry.name);
+        const read = file => {
+            const filePath = path.join(folder, file);
+            const source = readFileSync(filePath, 'utf8');
+            return source;
+        };
+        const files = readdirSync(folder);
+        const definitions = files.filter((file) => {
+            const isDefinition = file.endsWith('.definition.ts');
+            return isDefinition;
+        });
+        const sources = definitions.map(file => read(file));
+        return sources;
+    };
 
-    const categorisedBanks = () => REGISTERED_QUESTIONER_TYPES
-        .filter(type => QuestionerFactory.create(type).categories)
-        .toSorted(byCodeUnit);
+    const pickableInTheInterface = () => {
+        const entries = readdirSync(QUIZZES, { withFileTypes: true });
+        const folders = entries.filter((entry) => {
+            const isFolder = entry.isDirectory();
+            return isFolder;
+        });
+        const sources = folders.flatMap(entry => definitionsIn(entry));
+        const pickable = sources.filter(source => PICKABLE_FLAG.test(source));
+        const types = pickable.map(source => questionerTypeOf(source));
+        const named = types.filter(Boolean);
+        const sortedTypes = named.toSorted(byCodeUnit);
+        return sortedTypes;
+    };
+
+    const categorisedBanks = () => {
+        const declaring = REGISTERED_QUESTIONER_TYPES.filter((type) => {
+            const { categories } = QuestionerFactory.create(type);
+            return categories;
+        });
+        const sortedBanks = declaring.toSorted(byCodeUnit);
+        return sortedBanks;
+    };
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
-        expect(pickableInTheInterface())
-            .toEqual(categorisedBanks().filter(type => !UNDER_CONVERSION.has(type)));
+        const banks = categorisedBanks();
+        const converted = banks.filter((type) => {
+            const isUnderConversion = UNDER_CONVERSION.has(type);
+            return !isUnderConversion;
+        });
+        const pickable = pickableInTheInterface();
+        expect(pickable).toEqual(converted);
     });
 });
 
@@ -233,17 +325,22 @@ bank into the next request. These check that it does not.
 */
 describe('a bank built for one request', () => {
     it('reports the same topics however many times it is asked', async () => {
-        const first = await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
-        const second = await server.app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+        const firstRequest = { method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` };
+        const first = await server.app.inject(firstRequest);
+        const secondRequest = { method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` };
+        const second = await server.app.inject(secondRequest);
 
-        expect(JSON.parse(second.body)).toEqual(JSON.parse(first.body));
+        const secondBody = JSON.parse(second.body);
+        const firstBody = JSON.parse(first.body);
+        expect(secondBody).toEqual(firstBody);
     });
 
     it('is not narrowed for everyone by one player drafting a topic', async () => {
         const before = await offeredTags();
 
         const { tags } = before;
-        await start(`&tags=${encodeURIComponent(tags[0].tag)}&player_id=cache-check`);
+        const draftQuery = `&tags=${encodeURIComponent(tags[0].tag)}&player_id=cache-check`;
+        await start(draftQuery);
         const after = await offeredTags();
 
         expect(after).toEqual(before);

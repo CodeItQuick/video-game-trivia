@@ -28,7 +28,7 @@ export function playAnswering(questioner: IQuestioner, count: number, answerInde
 Shows `count` questions without answering any, as a player who runs a bank dry.
 */
 export function drawTimes(questioner: IQuestioner, count: number): void {
-    for (let asked = 0; asked < count; asked++) questioner.displayQuestionAndAnswers();
+    for (let asked = 0; asked < count; asked++) {questioner.displayQuestionAndAnswers();}
 }
 
 /**
@@ -39,7 +39,8 @@ export function categoriesOver(questioner: IQuestioner, count: number): string[]
 
     for (let asked = 0; asked < count; asked++) {
         questioner.displayQuestionAndAnswers();
-        categories.push(questioner.displayCategory());
+        const category = questioner.displayCategory();
+        categories.push(category);
     }
     return categories;
 }
@@ -55,7 +56,10 @@ const MBTI_PAIRS: ReadonlyArray<[string, string, string]> = [
 The dimension pair a displayed MBTI category belongs to.
 */
 export function mbtiDimensionPair(category: string): string {
-    const pair = MBTI_PAIRS.find(([one, other]) => category.includes(one) || category.includes(other));
+    const pair = MBTI_PAIRS.find(([one, other]) => {
+        const isInPair = category.includes(one) || category.includes(other);
+        return isInPair;
+    });
     return pair ? pair[2] : 'unknown';
 }
 
@@ -86,7 +90,8 @@ export function mbtiSittingFavouringNegativePoles(questioner: {
     for (let asked = 0; asked < questioner.totalQuestionsNeeded; asked++) {
         questioner.displayQuestionAndAnswers(0);
         const pole = questioner.getCurrentCategory();
-        questioner.answer(MBTI_NEGATIVE_POLES.has(pole) ? MBTI_MOSTLY_AGREE : MBTI_MOSTLY_DISAGREE);
+        const choice = MBTI_NEGATIVE_POLES.has(pole) ? MBTI_MOSTLY_AGREE : MBTI_MOSTLY_DISAGREE;
+        questioner.answer(choice);
     }
 }
 
@@ -98,11 +103,12 @@ export function mbtiStems(questioner: {
     displayQuestionAndAnswers(ordering?: number): (string | undefined)[];
     answer(guess: number): unknown;
 }, count: number): string[] {
-    return Array.from({ length: count }, () => {
+    const stems = Array.from({ length: count }, () => {
         const shown = questioner.displayQuestionAndAnswers(0)[0] as string;
         questioner.answer(MBTI_MOSTLY_AGREE);
         return shown;
     });
+    return stems;
 }
 
 // ── Work Style ────────────────────────────────────────────────────────────
@@ -113,7 +119,9 @@ const SITTING = 99;
 Every factor a sitting scores, all at the same value.
 */
 export function everyFactorAt(score: number): Record<string, number> {
-    return Object.fromEntries(WORK_STYLE_FACTORS.map(factor => [factor, score]));
+    const scores = WORK_STYLE_FACTORS.map(factor => [factor, score]);
+    const scoreByFactor = Object.fromEntries(scores);
+    return scoreByFactor;
 }
 
 /**
@@ -126,8 +134,10 @@ export function playSitting(
     const shown: string[] = [];
 
     for (let asked = 0; asked < SITTING; asked++) {
-        shown.push(questioner.displayQuestionAndAnswers()[0] as string);
-        questioner.answer(chooseAnswer(questioner));
+        const stem = questioner.displayQuestionAndAnswers()[0] as string;
+        shown.push(stem);
+        const choice = chooseAnswer(questioner);
+        questioner.answer(choice);
     }
     return shown;
 }
@@ -144,4 +154,9 @@ export const aboveTheScale: AnswerStrategy<WorkStyleQuestioner> =
 export const belowTheScale: AnswerStrategy<WorkStyleQuestioner> =
     q => (q.isCurrentQuestionReverseScored() ? 4 : -1);
 export const favourPatienceOnly: AnswerStrategy<WorkStyleQuestioner> =
-    q => (q.getCurrentFactor() === 'patience' ? favourTheFactor(q) : opposeTheFactor(q));
+    q => {
+        const isPatience = q.getCurrentFactor() === 'patience';
+        const strategy = isPatience ? favourTheFactor : opposeTheFactor;
+        const choice = strategy(q);
+        return choice;
+    };

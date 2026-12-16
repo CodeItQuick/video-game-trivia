@@ -11,5 +11,5 @@
   "testRunner": "vitest",
   "testRunner_comment": "Take a look at https://stryker-mutator.io/docs/stryker-js/vitest-runner for information about the vitest plugin.",
   "coverageAnalysis": "perTest",
-  "buildCommand_comment": "No build step. Stryker copies the package into .stryker-tmp/ and runs there, where the repo-relative ../scripts/generate-citations.mjs that npm run build calls does not exist. The vitest runner transpiles the TypeScript itself, so nothing is lost. QUIZ-056."
+  "buildCommand_comment": "No build step. Stryker copies the package into .stryker-tmp/ and runs there, where the repo-root paths that domain/scripts/generate-citations.mjs reads do not exist. The vitest runner transpiles the TypeScript itself, so nothing is lost. QUIZ-056."
 }

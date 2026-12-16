@@ -1,63 +1,88 @@
 import { computed, type ComputedRef } from 'vue';
 import { auth0Hook } from './auth';
+import absentValues from './absent.json';
+
+const { absent } = absentValues;
 
 /**
- * What the app needs to know about who is logged in. QUIZ-134.
- *
- * `useAuth0` throws when the plugin was never installed, which is the normal
- * state of a checkout with no tenant. Every caller would then need the same
- * try/catch, so it lives here once and answers a logged-out session instead.
- */
+What the app needs to know about who is logged in. QUIZ-134.
+
+`useAuth0` throws when the plugin was never installed, which is the normal
+state of a checkout with no tenant. Every caller would then need the same
+try/catch, so it lives here once and answers a logged-out session instead.
+*/
 export interface AuthSession {
-  /** False when no tenant is configured. The UI hides the control entirely. */
+  /**
+  False when no tenant is configured. The UI hides the control entirely.
+  */
   available: boolean;
   isAuthenticated: ComputedRef<boolean>;
-  /** The name Auth0 holds, or the email, or null. */
+  /**
+  The name Auth0 holds, or the email, or null.
+  */
   name: ComputedRef<string | null>;
   logIn: () => void;
   logOut: () => void;
-  /** The access token for the API, or null when there is no session. */
+  /**
+  The access token for the API, or null when there is no session.
+  */
   token: () => Promise<string | null>;
 }
 
-const loggedOut = (): AuthSession => ({
-  available: false,
-  isAuthenticated: computed(() => false),
-  name: computed(() => null),
-  logIn: () => {},
-  logOut: () => {},
-  token: async () => null,
-});
+const loggedOut = (): AuthSession => {
+  const isAuthenticated = computed(() => false);
+  const name = computed(() => absent);
+  const session: AuthSession = {
+    available: false,
+    isAuthenticated,
+    name,
+    logIn: () => {},
+    logOut: () => {},
+    token: async () => absent,
+  };
+  return session;
+};
 
 /**
- * Must be called from a component's setup, because the Auth0 plugin is read off
- * the active instance. Anywhere else it answers a logged-out session.
- */
+Must be called from a component's setup, because the Auth0 plugin is read off
+the active instance. Anywhere else it answers a logged-out session.
+*/
 export function useAuthSession(): AuthSession {
   const useAuth0 = auth0Hook();
-  if (!useAuth0) return loggedOut();
+  if (!useAuth0) {
+    const anonymousSession = loggedOut();
+    return anonymousSession;
+  }
 
   let auth;
   try {
     auth = useAuth0();
   } catch {
-    return loggedOut();
+    const anonymousSession = loggedOut();
+    return anonymousSession;
   }
 
-  return {
+  const isAuthenticated = computed(() => {
+    const hasSession = Boolean(auth.isAuthenticated.value);
+    return hasSession;
+  });
+  const name = computed(() => auth.user.value?.name ?? auth.user.value?.email ?? absent);
+  const session: AuthSession = {
     available: true,
-    isAuthenticated: computed(() => Boolean(auth.isAuthenticated.value)),
-    name: computed(() => auth.user.value?.name ?? auth.user.value?.email ?? null),
+    isAuthenticated,
+    name,
     logIn: () => auth.loginWithRedirect(),
-    logOut: () => auth.logout({ logoutParams: { returnTo: window.location.origin } }),
+    logOut: () => auth.logout({ logoutParams: { returnTo: globalThis.location.origin } }),
     token: async () => {
       try {
-        return await auth.getAccessTokenSilently();
+        const accessToken = await auth.getAccessTokenSilently();
+        return accessToken;
       } catch {
         // A session that cannot be refreshed is a logged-out one. The caller
         // falls back to the anonymous path rather than failing the request.
-        return null;
+        return absent;
       }
     },
   };
+  return session;
 }

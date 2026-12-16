@@ -1,5 +1,5 @@
 // Checks that every area whose ledger carries Questions references is listed in
-// ENABLED_AREAS in scripts/generate-citations.mjs.
+// ENABLED_AREAS in domain/scripts/generate-citations.mjs.
 //
 // This is the failure the two neighbouring skills leave open. A ledger can carry
 // a full column of `file#index:role` references and the generator will not read
@@ -10,7 +10,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const LEDGER_DIR = 'docs/research/practice';
-const GENERATOR = 'scripts/generate-citations.mjs';
+const GENERATOR = 'domain/scripts/generate-citations.mjs';
 
 function enabledAreas() {
     const src = readFileSync(GENERATOR, 'utf8');

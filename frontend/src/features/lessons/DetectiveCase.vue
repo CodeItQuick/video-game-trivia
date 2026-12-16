@@ -2,32 +2,38 @@
 import { computed, ref, watch } from 'vue';
 import type { Detective } from './lesson-types';
 import { answerLabel } from './answer-label';
+import absentValues from '../../absent.json';
 
-const props = defineProps<{ detective: Detective }>();
+const { absent } = absentValues;
+
+const properties = defineProps<{ detective: Detective }>();
 // QUIZ-672. The page keeps its Next button secondary until the game shows its finding.
 const emit = defineEmits<{ finished: [done: boolean] }>();
 
 const opened = ref<number[]>([]);
-const accused = ref<number | null>(null);
-watch(accused, suspect => emit('finished', suspect !== null), { immediate: true });
+const accused = ref<number | null>(absent);
+watch(accused, suspect => {
+  const isAccused = suspect !== null;
+  emit('finished', isAccused);
+}, { immediate: true });
 
-const solved = computed(() => accused.value === props.detective.culprit);
+const solved = computed(() => accused.value === properties.detective.culprit);
 // QUIZ-704. One live region from the first render, so a screen reader hears every result.
 const resultText = computed(() =>
-  `${solved.value ? 'Right.' : 'Wrong.'} The culprit is “${props.detective.suspects[props.detective.culprit]}”.`);
-const announcement = computed(() => (accused.value === null ? '' : `${resultText.value} ${props.detective.solution}`));
+  `${solved.value ? 'Right.' : 'Wrong.'} The culprit is “${properties.detective.suspects[properties.detective.culprit]}”.`);
+const announcement = computed(() => (accused.value === null ? '' : `${resultText.value} ${properties.detective.solution}`));
 
 const open = (clue: number) => {
-  if (!opened.value.includes(clue)) opened.value.push(clue);
+  if (!opened.value.includes(clue)) {opened.value.push(clue);}
 };
 
 const accuse = (suspect: number) => {
-  if (accused.value === null) accused.value = suspect;
+  if (accused.value === null) {accused.value = suspect;}
 };
 
 const suspectClass = (suspect: number) => {
-  if (accused.value === null) return 'border-border-control hover:bg-bg';
-  if (suspect === props.detective.culprit) return 'border-correct text-correct font-semibold';
+  if (accused.value === null) {return 'border-border-control hover:bg-bg';}
+  if (suspect === properties.detective.culprit) {return 'border-correct text-correct font-semibold';}
   return suspect === accused.value ? 'border-incorrect text-incorrect' : 'border-border-control';
 };
 </script>

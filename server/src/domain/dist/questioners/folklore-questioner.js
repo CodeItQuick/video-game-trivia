@@ -49,16 +49,20 @@ question stem, so one claim appears under every question it backs.
 */
 function gradedClaims() {
     const byId = new Map();
-    for (const citations of Object.values(practice_citations_js_1.citationsByStem)) {
-        for (const citation of citations)
+    const citationLists = Object.values(practice_citations_js_1.citationsByStem);
+    for (const citations of citationLists) {
+        for (const citation of citations) {
             byId.set(citation.claimId, citation);
+        }
     }
-    return Array.from(byId, ([, citation]) => citation);
+    const uniqueClaims = Array.from(byId, ([, citation]) => citation);
+    return uniqueClaims;
 }
 function shuffled(items) {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index--) {
-        const swap = Math.floor(Math.random() * (index + 1));
+        const randomPosition = Math.random() * (index + 1);
+        const swap = Math.floor(randomPosition);
         const held = copy[index];
         copy[index] = copy[swap];
         copy[swap] = held;
@@ -77,23 +81,32 @@ function folkloreQuestions() {
     const claims = gradedClaims();
     const supportedByArea = new Map();
     for (const claim of claims) {
-        if (!SUPPORTED.has(claim.grade))
+        if (!SUPPORTED.has(claim.grade)) {
             continue;
-        supportedByArea.set(claim.area, [...(supportedByArea.get(claim.area) ?? []), claim]);
+        }
+        const areaClaims = supportedByArea.get(claim.area) ?? [];
+        supportedByArea.set(claim.area, [...areaClaims, claim]);
     }
     const questions = [];
     for (const folklore of claims) {
-        if (folklore.grade !== 'folklore')
+        if (folklore.grade !== 'folklore') {
             continue;
+        }
         const pool = supportedByArea.get(folklore.area) ?? [];
-        if (pool.length < SUPPORTED_PER_QUESTION)
+        if (pool.length < SUPPORTED_PER_QUESTION) {
             continue;
-        const supported = shuffled(pool).slice(0, SUPPORTED_PER_QUESTION);
-        questions.push(new question_js_1.Question(`Which of these claims about ${areaLabel(folklore.area)} does the research not support?`, 
+        }
+        const shuffledPool = shuffled(pool);
+        const supported = shuffledPool.slice(0, SUPPORTED_PER_QUESTION);
+        const area = areaLabel(folklore.area);
+        const stem = `Which of these claims about ${area} does the research not support?`;
+        const explanation = `"${folklore.claim}" is graded folklore: no study in the ledger supports it. `
+            + 'The other three are graded strong or moderate, and their sources are below.';
+        const question = new question_js_1.Question(stem, 
         // Slot 2 is the correct answer and slots 3 and 5 stay empty, the
         // same shape a tiered bank has, so Game reports the same review.
-        [supported[0].claim, supported[1].claim, folklore.claim, '', supported[2].claim, ''], 100, [areaLabel(folklore.area), 'folklore'], `"${folklore.claim}" is graded folklore: no study in the ledger supports it. `
-            + 'The other three are graded strong or moderate, and their sources are below.', [folklore, ...supported], ''));
+        [supported[0].claim, supported[1].claim, folklore.claim, '', supported[2].claim, ''], 100, [area, 'folklore'], explanation, [folklore, ...supported], '');
+        questions.push(question);
     }
     return questions;
 }
@@ -106,15 +119,20 @@ function interleaveByArea(questions) {
     const byArea = new Map();
     for (const question of questions) {
         const area = question.tags()[0] ?? '';
-        byArea.set(area, [...(byArea.get(area) ?? []), question]);
+        const areaQuestions = byArea.get(area) ?? [];
+        byArea.set(area, [...areaQuestions, question]);
     }
-    const queues = shuffled(Array.from(byArea.values(), area => shuffled(area)));
+    const questionsPerArea = byArea.values();
+    const shuffledAreas = Array.from(questionsPerArea, area => shuffled(area));
+    const queues = shuffled(shuffledAreas);
     const ordered = [];
-    while (queues.some(queue => queue.length > 0)) {
+    const hasQueuedQuestion = () => queues.some(queue => queue.length > 0);
+    while (hasQueuedQuestion()) {
         for (const queue of queues) {
             const next = queue.shift();
-            if (next)
+            if (next) {
                 ordered.push(next);
+            }
         }
     }
     return ordered;
@@ -123,26 +141,39 @@ function interleaveByArea(questions) {
 Every ordering of four answers, so the folklore claim lands in each slot equally often.
 */
 function orderingsOf(slots) {
-    if (slots.length <= 1)
+    if (slots.length <= 1) {
         return [slots];
-    return slots.flatMap((slot, index) => orderingsOf([
-        ...slots.slice(0, index),
-        ...slots.slice(index + 1)
-    ]).map(rest => [slot, ...rest]));
+    }
+    const orderings = slots.flatMap((slot, index) => {
+        const nextIndex = index + 1;
+        const others = [...slots.slice(0, index), ...slots.slice(nextIndex)];
+        const orderingsOfOthers = orderingsOf(others);
+        const orderingsStartingWithSlot = orderingsOfOthers.map(rest => [slot, ...rest]);
+        return orderingsStartingWithSlot;
+    });
+    return orderings;
+}
+function interleavedFolkloreQuestions() {
+    const questions = folkloreQuestions();
+    const interleavedQuestions = interleaveByArea(questions);
+    return interleavedQuestions;
 }
 class FolkloreQuestioner {
-    questions = interleaveByArea(folkloreQuestions());
+    questions = interleavedFolkloreQuestions();
     currentQuestion;
     currentOrdering = [0, 1, 2, 4];
     orderings = orderingsOf([0, 1, 2, 4]);
     totalQuestionsNeeded = 10;
     displayQuestionAndAnswers() {
         const next = this.questions.shift();
-        if (!next)
+        if (!next) {
             return ['', '', '', '', '', '', ''];
+        }
         this.currentQuestion = next;
-        this.currentOrdering = this.orderings[Math.floor(Math.random() * this.orderings.length)];
-        return [
+        const randomPosition = Math.random() * this.orderings.length;
+        const orderingIndex = Math.floor(randomPosition);
+        this.currentOrdering = this.orderings[orderingIndex];
+        const questionAndAnswers = [
             next.message(),
             next.answer(this.currentOrdering[0]),
             next.answer(this.currentOrdering[1]),
@@ -151,15 +182,18 @@ class FolkloreQuestioner {
             '',
             ''
         ];
+        return questionAndAnswers;
     }
     displayCategory() {
-        return `The category is ${this.getCurrentCategory()}`;
+        const category = this.getCurrentCategory();
+        return `The category is ${category}`;
     }
     /**
     The area the claims came from, which is what the statistics break down by.
     */
     getCurrentCategory() {
-        return this.currentQuestion?.tags()[0] ?? 'Evidence';
+        const tags = this.currentQuestion?.tags();
+        return tags?.[0] ?? 'Evidence';
     }
     answer(guess) {
         const isCorrect = this.currentOrdering[guess] === 2;
@@ -173,10 +207,20 @@ class FolkloreQuestioner {
     }
     getAnswerCount() { return 4; }
     getCurrentQuestion() { return this.currentQuestion; }
-    getCurrentQuestionMmr() { return this.currentQuestion?.mmr() ?? 100; }
-    getCurrentQuestionTags() { return this.currentQuestion?.tags() ?? []; }
+    getCurrentQuestionMmr() {
+        const mmr = this.currentQuestion?.mmr();
+        return mmr ?? 100;
+    }
+    getCurrentQuestionTags() {
+        const tags = this.currentQuestion?.tags();
+        return tags ?? [];
+    }
     getCurrentAnswerOrdering() { return this.currentOrdering; }
     getPersonalityType() { return; }
     getPersonalityScores() { return; }
+    /**
+    Every question it holds. QUIZ-885: `topTierMmrFor` reads this.
+    */
+    allQuestions() { return [...this.questions]; }
 }
 exports.FolkloreQuestioner = FolkloreQuestioner;

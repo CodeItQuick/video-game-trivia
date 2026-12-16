@@ -2,7 +2,8 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { readyApp } from './support/app.js';
 
-const require = createRequire(import.meta.url);
+const thisModule = import.meta.url;
+const require = createRequire(thisModule);
 const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
 
 afterEach(() => vi.restoreAllMocks());
@@ -13,7 +14,8 @@ in the answer ordering [0,1,2,4] (tiered-questioner.ts:130-150).
 */
 function firstDeveloperQuestionDrawnAtZero() {
     const [drawn] = QuestionerFactory.create('developer').easy;
-    return [drawn.message(), drawn.answer(0), drawn.answer(1), drawn.answer(2), drawn.answer(4), '', ''];
+    const questionRow = [drawn.message(), drawn.answer(0), drawn.answer(1), drawn.answer(2), drawn.answer(4), '', ''];
+    return questionRow;
 }
 
 // QUIZ-099. Each readyApp() stands for a second serverless instance: app.js and
@@ -23,24 +25,29 @@ function firstDeveloperQuestionDrawnAtZero() {
 
 describe('a session served by a second instance', () => {
     it('asks a question against an instance that never made the session', async () => {
-        vi.spyOn(Math, 'random').mockReturnValue(0);
+        const random = vi.spyOn(Math, 'random');
+        random.mockReturnValue(0);
         const first = await readyApp();
         const start = await first.fastify.inject({ method: 'GET', url: '/api/' });
         const { sessionId } = JSON.parse(start.body);
 
         const second = await readyApp();
-        expect(second.sessionStore.get(sessionId)).toBeUndefined();
+        const held = second.sessionStore.get(sessionId);
+        expect(held).toBeUndefined();
 
         // QUIZ-144 removed the second call that used to carry the player's
         // name, so the first request a new instance sees is this one. The
         // snapshot still has to carry the session, and the player added with it.
+        const askUrl = `/api/ask-question?session_id=${sessionId}`;
         const asked = await second.fastify.inject({
             method: 'GET',
-            url: `/api/ask-question?session_id=${sessionId}`
+            url: askUrl
         });
 
         expect(asked.statusCode).toBe(200);
-        expect(JSON.parse(asked.body).question).toEqual(firstDeveloperQuestionDrawnAtZero());
+        const body = JSON.parse(asked.body);
+        const drawnQuestion = firstDeveloperQuestionDrawnAtZero();
+        expect(body.question).toEqual(drawnQuestion);
     });
 
     it('carries the score into a third instance mid-quiz', async () => {
@@ -49,14 +56,18 @@ describe('a session served by a second instance', () => {
         const { sessionId } = JSON.parse(start.body);
 
         const second = await readyApp();
-        await second.fastify.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-        await second.fastify.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+        const askUrl = `/api/ask-question?session_id=${sessionId}`;
+        await second.fastify.inject({ method: 'GET', url: askUrl });
+        const answerUrl = `/api/answer-question?session_id=${sessionId}&answer_idx=1`;
+        await second.fastify.inject({ method: 'GET', url: answerUrl });
 
         const third = await readyApp();
-        const stats = await third.fastify.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+        const statisticsUrl = `/api/statistics?session_id=${sessionId}`;
+        const stats = await third.fastify.inject({ method: 'GET', url: statisticsUrl });
 
         expect(stats.statusCode).toBe(200);
-        expect(JSON.parse(stats.body).totalAttempts).toBe(1);
+        const statistics = JSON.parse(stats.body);
+        expect(statistics.totalAttempts).toBe(1);
     });
 
     it('still refuses a session id that was never created', async () => {

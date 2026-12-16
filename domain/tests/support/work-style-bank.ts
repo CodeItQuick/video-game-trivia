@@ -12,36 +12,38 @@ failure names every factor that is wrong rather than the first.
 How many questions each factor holds.
 */
 export function questionsPerFactor(): Record<string, number> {
-    return Object.fromEntries(
-        WORK_STYLE_FACTORS.map(factor => [factor, workStyleBank.filter(q => q.factor === factor).length]),
-    );
-}
-
-/**
-The same count for every factor, for comparing against.
-*/
-export function everyFactorHolding(count: number): Record<string, number> {
-    return Object.fromEntries(WORK_STYLE_FACTORS.map(factor => [factor, count]));
+    const counts = WORK_STYLE_FACTORS.map(factor => {
+        const inFactor = workStyleBank.filter(q => q.factor === factor);
+        return [factor, inFactor.length] as const;
+    });
+    const countByFactor = Object.fromEntries(counts);
+    return countByFactor;
 }
 
 /**
 Factor tags in the bank that are not one of the nine.
 */
 export function unknownFactorTags(): string[] {
-    return [...new Set(workStyleBank.map(q => q.factor))]
-        .filter(factor => !WORK_STYLE_FACTORS.includes(factor));
+    const factors = workStyleBank.map(q => q.factor);
+    const factorTags = new Set(factors);
+    const distinctTags = [...factorTags];
+    const unknownTags = distinctTags.filter(factor => {
+        const isKnown = WORK_STYLE_FACTORS.includes(factor);
+        return !isKnown;
+    });
+    return unknownTags;
 }
 
 /**
 How many reverse-scored questions each factor holds.
 */
 export function reverseScoredPerFactor(): Record<string, number> {
-    return Object.fromEntries(
-        WORK_STYLE_FACTORS.map(factor => [
-            factor,
-            workStyleBank.filter(q => q.factor === factor && q.reverseScored).length,
-        ]),
-    );
+    const counts = WORK_STYLE_FACTORS.map(factor => {
+        const reverseScored = workStyleBank.filter(q => q.factor === factor && q.reverseScored);
+        return [factor, reverseScored.length] as const;
+    });
+    const countByFactor = Object.fromEntries(counts);
+    return countByFactor;
 }
 
 /**
@@ -53,7 +55,10 @@ naming the offenders instead means the assertion is `toEqual([])` and the
 message lists every factor that broke the rule.
 */
 export function factorsWithTooFewReverseScored(): string[] {
-    return Object.entries(reverseScoredPerFactor())
-        .filter(([, count]) => count > 0 && count < 3)
-        .map(([factor, count]) => `${factor} (${count})`);
+    const reverseCounts = reverseScoredPerFactor();
+    const reverseEntries = Object.entries(reverseCounts);
+    const tooFew = reverseEntries
+        .filter(([, count]) => count > 0 && count < 3);
+    const offenders = tooFew.map(([factor, count]) => `${factor} (${count})`);
+    return offenders;
 }

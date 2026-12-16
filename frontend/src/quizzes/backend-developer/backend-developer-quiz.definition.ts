@@ -3,12 +3,12 @@ import backendDeveloperGameOver from './GameOver.vue';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 /**
- * The role test. QUIZ-132.
- *
- * It is in the registry so the Game Over and Statistics screens resolve, and in
- * `HIDDEN_QUIZ_IDS` so the lobby does not offer it as a twentieth topic. It is
- * reached from the Backend Developer track, which is the screen it belongs to.
- */
+The role test. QUIZ-132.
+
+It is in the registry so the Game Over and Statistics screens resolve, and in
+`HIDDEN_QUIZ_IDS` so the lobby does not offer it as a twentieth topic. It is
+reached from the Backend Developer track, which is the screen it belongs to.
+*/
 export const backendDeveloperQuizDefinition: QuizDefinition = {
   id: 'backend-developer',
   label: 'Backend Developer Test',

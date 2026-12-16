@@ -40,7 +40,7 @@ Order of operations is wiring → evidence → substance → form.
 reach for when an area needs to go from nothing to a converted bank. This one
 still owns the ledger and still stops before `domain/src/`; that one owns the
 handoff, including the step neither of these covers, which is adding the area to
-`ENABLED_AREAS` in `scripts/generate-citations.mjs`. Skipping it leaves a ledger
+`ENABLED_AREAS` in `domain/scripts/generate-citations.mjs`. Skipping it leaves a ledger
 full of references that resolve to nothing at runtime, which is the state
 `agile.md` is in today with 13 keyed references and no citations displayed.
 
@@ -184,7 +184,7 @@ forever. That is the correct outcome here, not a coverage failure to work
 around. `## Open gaps` must name the parts of the bank no claim can ever reach.
 
 **Each ledger declares its own tiers, in its `Banks:` line.** That line is the
-single declaration of scope: the validator and `scripts/generate-citations.mjs`
+single declaration of scope: the validator and `domain/scripts/generate-citations.mjs`
 both read it, and a tier the ledger does not list cannot carry a `Questions`
 reference.
 

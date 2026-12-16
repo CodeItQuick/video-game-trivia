@@ -80,12 +80,14 @@ bank. A branch added without one is skipped rather than dispatched to the
 developer fallback.
 */
 function roleTest(track) {
-    return new role_track_questioner_js_1.RoleTrackQuestioner(track.branches
-        .filter(role_track_js_1.isBuilt)
-        .map(branch => ({
-        questionerType: branch.questionerType,
-        questioner: exports.QuestionerFactory.create(branch.questionerType),
-    })));
+    const built = track.branches.filter(role_track_js_1.isBuilt);
+    const branchQuestioners = built.map(branch => {
+        const questionerType = branch.questionerType;
+        const questioner = exports.QuestionerFactory.create(questionerType);
+        return { questionerType, questioner };
+    });
+    const roleTrackQuestioner = new role_track_questioner_js_1.RoleTrackQuestioner(branchQuestioners);
+    return roleTrackQuestioner;
 }
 /**
 Every type the factory answers with something other than the fallback.
@@ -98,6 +100,11 @@ exports.REGISTERED_QUESTIONER_TYPES = Object.keys(QUESTIONERS);
 exports.QuestionerFactory = {
     create(questionerType) {
         const make = QUESTIONERS[questionerType];
-        return make ? make() : new questioner_js_1.Questioner();
+        if (!make) {
+            const fallbackQuestioner = new questioner_js_1.Questioner();
+            return fallbackQuestioner;
+        }
+        const questioner = make();
+        return questioner;
     },
 };

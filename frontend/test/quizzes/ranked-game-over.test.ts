@@ -10,19 +10,29 @@ const mountAt = (component: (typeof rankedGameOvers)[number]['component'], final
   mount(component, { props: { finalMmr } });
 
 for (const quiz of rankedGameOvers) {
-  describe(`${quiz.id} game over`, () => {
+  const title = `${quiz.id} game over`;
+  describe(title, () => {
     it('names the quiz that was completed', () => {
-      expect(mountAt(quiz.component, 2500).text()).toContain(quiz.intro);
+      const wrapper = mountAt(quiz.component, 2500);
+      const text = wrapper.text();
+      expect(text).toContain(quiz.intro);
     });
 
     it('shows the final MMR it was given', () => {
-      expect(mountAt(quiz.component, 3142).text()).toContain('3142');
+      const wrapper = mountAt(quiz.component, 3142);
+      const text = wrapper.text();
+      expect(text).toContain('3142');
     });
 
-    for (const [index, band] of quiz.bands.entries()) {
-      for (const mmr of edgesOf(quiz.bands, index)) {
-        it(`ranks ${mmr} MMR as ${band.rank}`, () => {
-          expect(mountAt(quiz.component, mmr).text()).toContain(band.rank);
+    const indexedBands = quiz.bands.entries();
+    for (const [index, band] of indexedBands) {
+      const edges = edgesOf(quiz.bands, index);
+      for (const mmr of edges) {
+        const name = `ranks ${mmr} MMR as ${band.rank}`;
+        it(name, () => {
+          const wrapper = mountAt(quiz.component, mmr);
+          const text = wrapper.text();
+          expect(text).toContain(band.rank);
         });
       }
     }
@@ -31,7 +41,8 @@ for (const quiz of rankedGameOvers) {
 
 describe('the ranked game-over catalog', () => {
   it('covers the ten quizzes that rank a final MMR', () => {
-    expect(rankedGameOvers.map(quiz => quiz.id)).toEqual([
+    const ids = rankedGameOvers.map(quiz => quiz.id);
+    expect(ids).toEqual([
       'agile',
       'code-quality',
       'developer',

@@ -8,8 +8,16 @@ const CHECKS: TruthCheck[] = [
   { statement: 'A larger model is stable.', verdict: 'Partly' },
 ];
 const mountCheck = () => mount(TruthCheckView, { props: { checks: CHECKS } });
-const choose = (wrapper: ReturnType<typeof mount>, item: number, verdict: string) =>
-  wrapper.findAll('.truth-item')[item]!.findAll('.truth-choice').find(choice => choice.text() === verdict)!.trigger('click');
+const choose = (wrapper: ReturnType<typeof mount>, item: number, verdict: string) => {
+  const items = wrapper.findAll('.truth-item');
+  const choices = items[item]!.findAll('.truth-choice');
+  const picked = choices.find(choice => {
+    const choiceText = choice.text();
+    return choiceText === verdict;
+  })!;
+  const clicked = picked.trigger('click');
+  return clicked;
+};
 
 describe('TruthCheckView', () => {
   // QUIZ-672.
@@ -19,7 +27,8 @@ describe('TruthCheckView', () => {
     await choose(wrapper, 0, 'True');
     await choose(wrapper, 1, 'True');
 
-    expect(wrapper.emitted('finished')).toEqual([[false], [false], [true]]);
+    const finishedEvents = wrapper.emitted('finished');
+    expect(finishedEvents).toEqual([[false], [false], [true]]);
   });
 
   // QUIZ-701.
@@ -29,7 +38,9 @@ describe('TruthCheckView', () => {
     await choose(wrapper, 1, 'True');
     await flushPromises();
 
-    expect(document.activeElement).toBe(wrapper.findAll('.truth-item')[1]!.find('.truth-result').element);
+    const items = wrapper.findAll('.truth-item');
+    const result = items[1]!.find('.truth-result');
+    expect(document.activeElement).toBe(result.element);
     wrapper.unmount();
   });
 
@@ -37,26 +48,39 @@ describe('TruthCheckView', () => {
   it('announces each verdict from one live region', async () => {
     const wrapper = mountCheck();
     const region = wrapper.find('[role="status"]');
-    expect(region.text()).toBe('');
+    const regionText = region.text();
+    expect(regionText).toBe('');
 
     await choose(wrapper, 0, 'True');
-    expect(region.text()).toBe('Statement 1: Right. The statement is true.');
+    const firstAnnouncement = region.text();
+    expect(firstAnnouncement).toBe('Statement 1: Right. The statement is true.');
     await choose(wrapper, 1, 'False');
 
-    expect(region.text()).toBe('Statement 2: Wrong. You said false. The statement is partly true.');
-    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
+    const secondAnnouncement = region.text();
+    expect(secondAnnouncement).toBe('Statement 2: Wrong. You said false. The statement is partly true.');
+    const liveRegions = wrapper.findAll('[role="status"]');
+    expect(liveRegions).toHaveLength(1);
   });
 
   it('shows every statement at once, with no result and no stamp', () => {
     const wrapper = mountCheck();
 
-    expect(wrapper.findAll('.truth-statement').map(statement => statement.text())).toEqual([
+    const statements = wrapper.findAll('.truth-statement');
+    const statementTexts = statements.map(statement => {
+      const statementText = statement.text();
+      return statementText;
+    });
+
+    expect(statementTexts).toEqual([
       '“Two wordings can differ by 40 points.”',
       '“A larger model is stable.”',
     ]);
-    expect(wrapper.findAll('.truth-result')).toHaveLength(0);
-    expect(wrapper.findAll('.truth-stamp')).toHaveLength(0);
-    expect(wrapper.findAll('.truth-tally')).toHaveLength(0);
+    const results = wrapper.findAll('.truth-result');
+    expect(results).toHaveLength(0);
+    const stamps = wrapper.findAll('.truth-stamp');
+    expect(stamps).toHaveLength(0);
+    const tallies = wrapper.findAll('.truth-tally');
+    expect(tallies).toHaveLength(0);
   });
 
   it('stamps a right pick, shows its result, and fills its dot', async () => {
@@ -65,11 +89,20 @@ describe('TruthCheckView', () => {
     await choose(wrapper, 0, 'True');
 
     const item = wrapper.findAll('.truth-item')[0]!;
-    expect(item.find('.truth-stamp').text()).toBe('True');
-    expect(item.find('.truth-result').text()).toBe('Right. The statement is true.');
-    expect(item.findAll('.truth-choice')).toHaveLength(0);
-    expect(wrapper.findAll('.truth-dot')[0]!.classes()).toContain('bg-correct');
-    expect(wrapper.find('.truth-tally').text()).toBe('Score: 1 of 2');
+    const stampElement = item.find('.truth-stamp');
+    const stamp = stampElement.text();
+    const resultElement = item.find('.truth-result');
+    const result = resultElement.text();
+    const dot = wrapper.findAll('.truth-dot')[0]!;
+    const tallyElement = wrapper.find('.truth-tally');
+    const tally = tallyElement.text();
+    expect(stamp).toBe('True');
+    expect(result).toBe('Right. The statement is true.');
+    const choicesLeft = item.findAll('.truth-choice');
+    expect(choicesLeft).toHaveLength(0);
+    const dotClasses = dot.classes();
+    expect(dotClasses).toContain('bg-correct');
+    expect(tally).toBe('Score: 1 of 2');
   });
 
   it('stamps the real verdict on a wrong pick, and says what the reader picked', async () => {
@@ -78,10 +111,19 @@ describe('TruthCheckView', () => {
     await choose(wrapper, 1, 'True');
 
     const item = wrapper.findAll('.truth-item')[1]!;
-    expect(item.find('.truth-stamp').text()).toBe('Partly');
-    expect(item.find('.truth-stamp').classes()).toContain('text-amber');
-    expect(item.find('.truth-result').text()).toBe('Wrong. You said true. The statement is partly true.');
-    expect(wrapper.findAll('.truth-dot')[1]!.classes()).toContain('bg-incorrect');
-    expect(wrapper.find('.truth-tally').text()).toBe('Score: 0 of 2');
+    const stamp = item.find('.truth-stamp');
+    const resultElement = item.find('.truth-result');
+    const result = resultElement.text();
+    const dot = wrapper.findAll('.truth-dot')[1]!;
+    const tallyElement = wrapper.find('.truth-tally');
+    const tally = tallyElement.text();
+    const stampText = stamp.text();
+    expect(stampText).toBe('Partly');
+    const stampClasses = stamp.classes();
+    expect(stampClasses).toContain('text-amber');
+    expect(result).toBe('Wrong. You said true. The statement is partly true.');
+    const dotClasses = dot.classes();
+    expect(dotClasses).toContain('bg-incorrect');
+    expect(tally).toBe('Score: 0 of 2');
   });
 });

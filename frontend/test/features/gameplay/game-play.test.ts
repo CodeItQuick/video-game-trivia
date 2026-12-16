@@ -37,8 +37,22 @@ const gameplayProperties = ({
   questionerType = 'developer',
 }: MountOptions = {}) => ({ sessionId, hostAddress, questionerType });
 
-const mountGamePlay = (options: MountOptions = {}) =>
-  mount(GamePlay, { props: gameplayProperties(options) });
+const mountGamePlay = (options: MountOptions = {}) => {
+  const properties = gameplayProperties(options);
+  const wrapper = mount(GamePlay, { props: properties });
+  return wrapper;
+};
+
+const isAnswerCall = ([url]: unknown[]) => {
+  const urlText = String(url);
+  const isAnswerUrl = urlText.includes('/api/answer-question');
+  return isAnswerUrl;
+};
+
+const emitAnswer = (wrapper: ReturnType<typeof mount>, answerIndex: string) => {
+  const group = wrapper.findComponent({ name: 'ButtonGroup' });
+  group.vm.$emit('buttonClick', answerIndex);
+};
 
 // A minimal ask-question response that causes the question UI to appear
 const makeAskResponse = (overrides: Record<string, unknown> = {}) => ({
@@ -75,8 +89,11 @@ const makeEndTurnResponse = () => ({
 const mountGamePlayAndFlush = async (
   { options = {}, ask = {} }: { options?: MountOptions; ask?: Record<string, unknown> } = {},
 ) => {
-  mockFetchSequence(makeAskResponse(ask));
-  return mountAndFlush(GamePlay, gameplayProperties(options));
+  const askResponse = makeAskResponse(ask);
+  mockFetchSequence(askResponse);
+  const properties = gameplayProperties(options);
+  const wrapper = await mountAndFlush(GamePlay, properties);
+  return wrapper;
 };
 
 // ---------------------------------------------------------------------------
@@ -85,38 +102,48 @@ const mountGamePlayAndFlush = async (
 
 describe('GamePlay – askQuestion called on mount', () => {
   beforeEach(() => {
-    mockFetchSequence(makeAskResponse());
+    const askResponse = makeAskResponse();
+    mockFetchSequence(askResponse);
   });
 
   it('calls fetch once when the component mounts', async () => {
     mountGamePlay();
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledOnce();
+    const fetchMock = vi.mocked(fetch);
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 
   it('calls the ask-question endpoint', async () => {
     mountGamePlay();
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('/api/ask-question'));
+    const fetchMock = vi.mocked(fetch);
+    const expectedUrlPart = expect.stringContaining('/api/ask-question');
+    expect(fetchMock).toHaveBeenCalledWith(expectedUrlPart);
   });
 
   it('includes the session id in the ask-question URL', async () => {
     mountGamePlay({ sessionId: 'session-99' });
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('session_id=session-99'));
+    const fetchMock = vi.mocked(fetch);
+    const expectedUrlPart = expect.stringContaining('session_id=session-99');
+    expect(fetchMock).toHaveBeenCalledWith(expectedUrlPart);
   });
 
   it('uses the hostAddress prop in the ask-question URL', async () => {
     mountGamePlay({ hostAddress: 'https://custom.host' });
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('https://custom.host'));
+    const fetchMock = vi.mocked(fetch);
+    const expectedUrlPart = expect.stringContaining('https://custom.host');
+    expect(fetchMock).toHaveBeenCalledWith(expectedUrlPart);
   });
 
   it('constructs the full ask-question URL correctly', async () => {
     mountGamePlay();
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/ask-question?session_id=${SESSION}`,
+    const fetchMock = vi.mocked(fetch);
+    const expectedUrl = `${HOST}/api/ask-question?session_id=${SESSION}`;
+    expect(fetchMock).toHaveBeenCalledWith(
+      expectedUrl,
     );
   });
 });
@@ -126,31 +153,28 @@ describe('GamePlay – askQuestion called on mount', () => {
 // ---------------------------------------------------------------------------
 
 describe('GamePlay – progress bar rendering', () => {
-  it('does not show the MBTI progress bar for developer type', async () => {
-    const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'developer' } });
-    expect(wrapper.text()).not.toContain('Personality Assessment');
+  it.each([
+    ['does not show the MBTI progress bar for developer type', 'developer', 'Personality Assessment'],
+    ['does not show the developer progress bar for mbti type', 'mbti', 'Questions:'],
+    ['does not show the ask-question category', 'developer', 'The category is General'],
+  ] as const)('%s', async (_name, questionerType, absent) => {
+    const wrapper = await mountGamePlayAndFlush({ options: { questionerType } });
+    const pageText = wrapper.text();
+    expect(pageText).not.toContain(absent);
   });
 
   it('shows the MBTI progress bar for mbti type', async () => {
     const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'mbti' } });
-    expect(wrapper.text()).toContain('Personality Assessment');
-  });
-
-  it('does not show the developer progress bar for mbti type', async () => {
-    const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'mbti' } });
-    expect(wrapper.text()).not.toContain('Questions:');
+    const pageText = wrapper.text();
+    expect(pageText).toContain('Personality Assessment');
   });
 
   // QUIZ-630. The label is 'Senior Developer Quiz' in developer-quiz.definition.ts,
   // and the trailing "Quiz" is dropped.
   it('names the quiz beside the question count', async () => {
     const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'developer' } });
-    expect(wrapper.text()).toContain('Senior Developer · Question 1 of 10');
-  });
-
-  it('does not show the ask-question category', async () => {
-    const wrapper = await mountGamePlayAndFlush({ options: { questionerType: 'developer' } });
-    expect(wrapper.text()).not.toContain('The category is General');
+    const pageText = wrapper.text();
+    expect(pageText).toContain('Senior Developer · Question 1 of 10');
   });
 
 });
@@ -162,8 +186,10 @@ describe('GamePlay – progress bar rendering', () => {
 describe('GamePlay – quit', () => {
   it('emits quit once when the quit button is clicked', async () => {
     const wrapper = await mountGamePlayAndFlush();
-    await wrapper.find('#quit-quiz').trigger('click');
-    expect(wrapper.emitted('quit')).toEqual([[]]);
+    const quitButton = wrapper.find('#quit-quiz');
+    await quitButton.trigger('click');
+    const quitEvents = wrapper.emitted('quit');
+    expect(quitEvents).toEqual([[]]);
   });
 });
 
@@ -176,26 +202,33 @@ describe('GamePlay – question display after askQuestion resolves', () => {
     const wrapper = await mountGamePlayAndFlush({
       ask: { category: 'The category is General', question: ['What is 2+2?', '3', '4', '5', '6'] },
     });
-    expect(wrapper.text()).toContain('What is 2+2?');
+    const pageText = wrapper.text();
+    expect(pageText).toContain('What is 2+2?');
   });
 
   it('renders the ButtonGroup when a question is loaded', async () => {
     const wrapper = await mountGamePlayAndFlush();
-    expect(wrapper.findComponent({ name: 'ButtonGroup' }).exists()).toBe(true);
+    const group = wrapper.findComponent({ name: 'ButtonGroup' });
+    const groupExists = group.exists();
+    expect(groupExists).toBe(true);
   });
 
   it('does not render the ButtonGroup before the fetch resolves', () => {
-    mockFetchSequence(makeAskResponse());
+    const askResponse = makeAskResponse();
+    mockFetchSequence(askResponse);
     const wrapper = mountGamePlay();
     // flush not called yet
-    expect(wrapper.findComponent({ name: 'ButtonGroup' }).exists()).toBe(false);
+    const group = wrapper.findComponent({ name: 'ButtonGroup' });
+    const groupExists = group.exists();
+    expect(groupExists).toBe(false);
   });
 
   it('renders 4-button layout for developer quiz', async () => {
     const wrapper = await mountGamePlayAndFlush({
       ask: { category: 'The category is Senior Developer', question: ['Q?', 'a', 'b', 'c', 'e', '', ''] },
     });
-    const buttons = (wrapper.findComponent({ name: 'ButtonGroup' }).props('buttons') as { id: string }[]);
+    const group = wrapper.findComponent({ name: 'ButtonGroup' });
+    const buttons = (group.props('buttons') as { id: string }[]);
     expect(buttons).toHaveLength(4);
   });
 
@@ -204,7 +237,8 @@ describe('GamePlay – question display after askQuestion resolves', () => {
       options: { questionerType: 'mbti' },
       ask: { category: 'The category is General', question: ['Q?', 'a', 'b', 'c', 'd'] },
     });
-    const buttons = (wrapper.findComponent({ name: 'ButtonGroup' }).props('buttons') as { id: string }[]);
+    const group = wrapper.findComponent({ name: 'ButtonGroup' });
+    const buttons = (group.props('buttons') as { id: string }[]);
     expect(buttons).toHaveLength(4);
   });
 });
@@ -215,44 +249,66 @@ describe('GamePlay – question display after askQuestion resolves', () => {
 
 describe('GamePlay – answerQuestion fetch', () => {
   it('calls the answer-question endpoint when ButtonGroup emits buttonClick', async () => {
-    mockFetchSequence(makeAskResponse(), makeAnswerResponse());
+    const askResponse = makeAskResponse();
+    const answerResponse = makeAnswerResponse();
+    mockFetchSequence(askResponse, answerResponse);
     const wrapper = mountGamePlay();
     await flushPromises();
 
-    await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
+    await emitAnswer(wrapper, '2');
     await flushPromises();
 
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('/api/answer-question'));
+    const fetchMock = vi.mocked(fetch);
+
+    const expectedUrlPart = expect.stringContaining('/api/answer-question');
+
+    expect(fetchMock).toHaveBeenCalledWith(expectedUrlPart);
   });
 
   it('includes the answer index in the answer-question URL', async () => {
-    mockFetchSequence(makeAskResponse(), makeAnswerResponse());
+    const askResponse = makeAskResponse();
+    const answerResponse = makeAnswerResponse();
+    mockFetchSequence(askResponse, answerResponse);
     const wrapper = mountGamePlay();
     await flushPromises();
 
-    await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '3');
+    await emitAnswer(wrapper, '3');
     await flushPromises();
 
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('answer_idx=3'));
+    const fetchMock = vi.mocked(fetch);
+
+    const expectedUrlPart = expect.stringContaining('answer_idx=3');
+
+    expect(fetchMock).toHaveBeenCalledWith(expectedUrlPart);
   });
 
   it('includes the session id in the answer-question URL', async () => {
-    mockFetchSequence(makeAskResponse(), makeAnswerResponse());
+    const askResponse = makeAskResponse();
+    const answerResponse = makeAnswerResponse();
+    mockFetchSequence(askResponse, answerResponse);
     const wrapper = mountGamePlay({ sessionId: 'session-77' });
     await flushPromises();
 
-    await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '1');
+    await emitAnswer(wrapper, '1');
     await flushPromises();
 
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('session_id=session-77'));
+    const fetchMock = vi.mocked(fetch);
+
+    const expectedUrlPart = expect.stringContaining('session_id=session-77');
+
+    expect(fetchMock).toHaveBeenCalledWith(expectedUrlPart);
   });
 
   it('ignores a second answer click while the first is in flight', async () => {
+    const askResponse = makeAskResponse();
+    const answerResponse = makeAnswerResponse();
+    const endTurnResponse = makeEndTurnResponse();
+    const nextAskResponse = makeAskResponse();
     mockFetchSequence(
-      makeAskResponse(),
-      makeAnswerResponse(),
-      makeEndTurnResponse(),
-      makeAskResponse(),
+      askResponse,
+      answerResponse,
+      endTurnResponse,
+      nextAskResponse,
     );
     const wrapper = mountGamePlay();
     await flushPromises();
@@ -265,15 +321,19 @@ describe('GamePlay – answerQuestion fetch', () => {
     group.vm.$emit('buttonClick', '2');
     await flushPromises();
 
-    const answerCalls = vi.mocked(fetch).mock.calls
-      .filter(([url]) => String(url).includes('/api/answer-question'));
+    const fetchCalls = vi.mocked(fetch).mock.calls;
+    const answerCalls = fetchCalls.filter(call => isAnswerCall(call));
     expect(answerCalls).toHaveLength(1);
   });
 
   it('disables the answer buttons while an answer is in flight', async () => {
     // Call 1 is the answer request, held open.
+    const askResponse = makeAskResponse();
+    const answerResponse = makeAnswerResponse();
+    const endTurnResponse = makeEndTurnResponse();
+    const nextAskResponse = makeAskResponse();
     const releaseAnswer = mockFetchHolding(
-      [makeAskResponse(), makeAnswerResponse(), makeEndTurnResponse(), makeAskResponse()],
+      [askResponse, answerResponse, endTurnResponse, nextAskResponse],
       1,
     );
 
@@ -285,21 +345,30 @@ describe('GamePlay – answerQuestion fetch', () => {
 
     // answerCount: 4, src/quizzes/developer/developer-quiz.definition.ts:16
     const buttons = group.props('buttons') as { disabled?: boolean }[];
-    expect(buttons.map(b => b.disabled)).toEqual([true, true, true, true]);
+    const disabled = buttons.map(b => b.disabled);
+    expect(disabled).toEqual([true, true, true, true]);
 
     releaseAnswer();
     await flushPromises();
   });
   it('constructs the full answer-question URL correctly', async () => {
-    mockFetchSequence(makeAskResponse(), makeAnswerResponse());
+    const askResponse = makeAskResponse();
+    const answerResponse = makeAnswerResponse();
+    mockFetchSequence(askResponse, answerResponse);
     const wrapper = mountGamePlay();
     await flushPromises();
 
-    await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
+    await emitAnswer(wrapper, '2');
     await flushPromises();
 
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/answer-question?answer_idx=2&session_id=${SESSION}`,
+    const fetchMock = vi.mocked(fetch);
+
+    const expectedUrl = `${HOST}/api/answer-question?answer_idx=2&session_id=${SESSION}`;
+
+    expect(fetchMock).toHaveBeenCalledWith(
+
+      expectedUrl,
+
     );
   });
 });
@@ -311,15 +380,19 @@ describe('GamePlay – answerQuestion fetch', () => {
 
 // Answering advances on its own now: it calls end-turn and then re-asks.
 const mountAndAnswer = async () => {
+  const askResponse = makeAskResponse();
+  const answerResponse = makeAnswerResponse();
+  const endTurnResponse = makeEndTurnResponse();
+  const nextAskResponse = makeAskResponse();
   mockFetchSequence(
-    makeAskResponse(),
-    makeAnswerResponse(),
-    makeEndTurnResponse(),
-    makeAskResponse(), // re-asked once the turn ends
+    askResponse,
+    answerResponse,
+    endTurnResponse,
+    nextAskResponse, // re-asked once the turn ends
   );
   const wrapper = mountGamePlay();
   await flushPromises();
-  await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
+  await emitAnswer(wrapper, '2');
   await flushPromises();
   return wrapper;
 };
@@ -327,36 +400,48 @@ const mountAndAnswer = async () => {
 describe('GamePlay – endTurn fetch', () => {
   it('calls the end-turn endpoint after an answer', async () => {
     await mountAndAnswer();
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('/api/end-turn'));
+    const fetchMock = vi.mocked(fetch);
+    const expectedUrlPart = expect.stringContaining('/api/end-turn');
+    expect(fetchMock).toHaveBeenCalledWith(expectedUrlPart);
   });
 
   it('includes the session id in the end-turn URL', async () => {
+    const askResponse = makeAskResponse();
+    const answerResponse = makeAnswerResponse();
+    const endTurnResponse = makeEndTurnResponse();
+    const nextAskResponse = makeAskResponse();
     mockFetchSequence(
-      makeAskResponse(),
-      makeAnswerResponse(),
-      makeEndTurnResponse(),
-      makeAskResponse(),
+      askResponse,
+      answerResponse,
+      endTurnResponse,
+      nextAskResponse,
     );
     const wrapper = mountGamePlay({ sessionId: 'session-55' });
     await flushPromises();
-    await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
+    await emitAnswer(wrapper, '2');
     await flushPromises();
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('session_id=session-55'));
+    const fetchMock = vi.mocked(fetch);
+    const expectedUrlPart = expect.stringContaining('session_id=session-55');
+    expect(fetchMock).toHaveBeenCalledWith(expectedUrlPart);
   });
 
   it('constructs the full end-turn URL correctly', async () => {
     await mountAndAnswer();
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/end-turn?session_id=${SESSION}`,
+    const fetchMock = vi.mocked(fetch);
+    const expectedUrl = `${HOST}/api/end-turn?session_id=${SESSION}`;
+    expect(fetchMock).toHaveBeenCalledWith(
+      expectedUrl,
     );
   });
 
   it('hides the "Next Question" button after end turn resolves', async () => {
     await mountAndAnswer();
     // fetch calls: initial ask + answer + end-turn + re-ask = 4
-    expect(vi.mocked(fetch)).toHaveBeenCalledTimes(4);
-    expect(vi.mocked(fetch)).toHaveBeenLastCalledWith(
-      `${HOST}/api/ask-question?session_id=${SESSION}`,
+    const fetchMock = vi.mocked(fetch);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+    const expectedUrl = `${HOST}/api/ask-question?session_id=${SESSION}`;
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      expectedUrl,
     );
   });
 });
@@ -366,13 +451,15 @@ describe('GamePlay – endTurn fetch', () => {
 // ---------------------------------------------------------------------------
 
 const mountAndAnswerWithGameOver = async (overrides: Record<string, unknown> = {}) => {
+  const askResponse = makeAskResponse();
+  const answerResponse = makeAnswerResponse({ gameOver: true, currentPlayer: PLAYER, currentPlayerMMR: 3500, ...overrides });
   mockFetchSequence(
-    makeAskResponse(),
-    makeAnswerResponse({ gameOver: true, currentPlayer: PLAYER, currentPlayerMMR: 3500, ...overrides }),
+    askResponse,
+    answerResponse,
   );
   const wrapper = mountGamePlay();
   await flushPromises();
-  await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
+  await emitAnswer(wrapper, '2');
   await flushPromises();
   return wrapper;
 };
@@ -380,12 +467,14 @@ const mountAndAnswerWithGameOver = async (overrides: Record<string, unknown> = {
 describe('GamePlay – gameOver event', () => {
   it('emits gameOver when the backend signals the game is over', async () => {
     const wrapper = await mountAndAnswerWithGameOver();
-    expect(wrapper.emitted('gameOver')).toEqual([[3500, 1]]);
+    const gameOverEvents = wrapper.emitted('gameOver');
+    expect(gameOverEvents).toEqual([[3500, 1]]);
   });
 
   it('emits gameOver carrying the MMR and the right answers, since there is no name', async () => {
     const wrapper = await mountAndAnswerWithGameOver({ currentPlayerMMR: 3500 });
-    expect(wrapper.emitted('gameOver')![0]).toEqual([3500, 1]);
+    const [firstGameOver] = wrapper.emitted('gameOver')!;
+    expect(firstGameOver).toEqual([3500, 1]);
   });
 
   it('emits gameOver with the final MMR from the backend', async () => {
@@ -396,24 +485,31 @@ describe('GamePlay – gameOver event', () => {
 
   it('emits gameOver exactly once', async () => {
     const wrapper = await mountAndAnswerWithGameOver();
-    expect(wrapper.emitted('gameOver')).toHaveLength(1);
+    const gameOverEvents = wrapper.emitted('gameOver');
+    expect(gameOverEvents).toHaveLength(1);
   });
 
   it('does not emit gameOver when the game is not over', async () => {
-    mockFetchSequence(makeAskResponse(), makeAnswerResponse({ gameOver: false }));
+    const askResponse = makeAskResponse();
+    const answerResponse = makeAnswerResponse({ gameOver: false });
+    mockFetchSequence(askResponse, answerResponse);
     const wrapper = mountGamePlay();
     await flushPromises();
-    await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
+    await emitAnswer(wrapper, '2');
     await flushPromises();
-    expect(wrapper.emitted('gameOver')).toBeUndefined();
+    const gameOverEvents = wrapper.emitted('gameOver');
+    expect(gameOverEvents).toBeUndefined();
   });
 
   it('does not emit gameOver when gameOver field is missing from the response', async () => {
-    mockFetchSequence(makeAskResponse(), makeAnswerResponse({ gameOver: undefined }));
+    const askResponse = makeAskResponse();
+    const answerResponse = makeAnswerResponse({ gameOver: undefined });
+    mockFetchSequence(askResponse, answerResponse);
     const wrapper = mountGamePlay();
     await flushPromises();
-    await wrapper.findComponent({ name: 'ButtonGroup' }).vm.$emit('buttonClick', '2');
+    await emitAnswer(wrapper, '2');
     await flushPromises();
-    expect(wrapper.emitted('gameOver')).toBeUndefined();
+    const gameOverEvents = wrapper.emitted('gameOver');
+    expect(gameOverEvents).toBeUndefined();
   });
 });

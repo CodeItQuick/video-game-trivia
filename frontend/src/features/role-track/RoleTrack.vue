@@ -71,69 +71,49 @@
             }"
             :id="`branch-${branch.id}`"
           >
-            <div class="branch__main">
-              <h2 class="branch__label">{{ branch.label }}</h2>
+            <!-- QUIZ-888. The whole card is one link to the branch's lessons, the
+                 chapter, so the track reads as a table of contents. The card
+                 holds no other control: a button inside a link breaks the
+                 keyboard and the screen reader. -->
+            <a class="branch__main branch__link" :href="`?lessons=${areaOf(branch)}`">
+              <!-- QUIZ-656, QUIZ-888. Said in words, so the accent is not the message. -->
+              <span v-if="branch.id === nextStepId" class="branch__next">Next step</span>
+              <div class="branch__head">
+                <h2 class="branch__label">{{ branch.label }}</h2>
+                <span class="branch__chevron" aria-hidden="true">›</span>
+              </div>
               <!-- QUIZ-121. Without it the node is a picture and a number. -->
               <p v-if="measures(branch)" class="branch__measures">{{ measures(branch) }}</p>
-              <p v-if="branch.dependsOn.length" class="branch__after">
+              <p v-if="branch.dependsOn.length > 0" class="branch__after">
                 After {{ branch.dependsOn.map(labelFor).join(' and ') }}
               </p>
               <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
-              <!-- QUIZ-151. The rung and how far into the branch it is. No
-                   correctness rate: on a roadmap card that stops being feedback
-                   about a sitting and becomes a label on a person. QUIZ-668. A
-                   branch never sat shows no chip: twelve "Not started" chips
-                   repeated one fact, and no chip still reads as no zero. -->
-              <span
-                v-else-if="branch.rating && branch.rating.level > 0"
-                class="chip chip--rated"
-              >{{ branch.rating.label }} · {{ branch.rating.progress }} / {{ branch.rating.threshold }}</span>
-              <!-- QUIZ-152. Complete says so in words. The border alone would
-                   leave the state unreadable to anyone who cannot separate it by
-                   colour, and a player who has finished a branch is exactly who
-                   wants to see it at a glance. -->
+              <!-- QUIZ-152. Complete says so in words, not by the border alone. -->
               <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
-              <!-- QUIZ-656. Said in words, so the accent is not the message. -->
-              <span v-if="branch.id === nextStepId" class="chip chip--next">Next step</span>
 
-              <!-- Lessons first, then the quiz: a player reads before a sitting. -->
-              <div class="branch__actions">
-                <!-- QUIZ-540. The area is the branch id with '_' for '-'. -->
-                <AppButton
-                  v-if="branch.lessonCount > 0"
-                  variant="text"
-                  :id="`lessons-branch-${branch.id}`"
-                  class="branch__lessons"
-                  :href="`?lessons=${branch.id.replace(/-/g, '_')}`"
-                >{{ lessonsLabel(branch) }}</AppButton>
-                <!-- QUIZ-120. Without this the track is a page a player reads and
-                     then leaves, and the tier it shows changes somewhere else. -->
-                <AppButton
-                  v-if="branch.built"
-                  variant="secondary"
-                  class="branch__start"
-                  :id="`start-branch-${branch.id}`"
-                  :disabled="starting === branch.id"
-                  @click="start(branch)"
-                >
-                  {{ starting === branch.id ? 'Starting…' : startLabel(branch) }}
-                </AppButton>
-              </div>
-            </div>
-
-            <!-- QUIZ-162. A branch is where the subjects actually live, so
-                 the picker belongs here. QUIZ-654 closed it under the start
-                 button, because a full sitting needs no topics. QUIZ-664 moved
-                 it out of .branch__main, into the card's second grid row. -->
-            <TopicPicker
-              v-if="branch.questionerType && hasTopics(branch)"
-              class="branch__topics"
-              :picker-id="`branch-${branch.id}`"
-              :host-address="hostAddress"
-              :questioner-type="branch.questionerType"
-              :model-value="picked[branch.id] ?? []"
-              @update:model-value="value => (picked = { ...picked, [branch.id]: value })"
-            />
+              <!-- QUIZ-888. One segment a topic, in reading order. The bar is a
+                   picture of the line under it, so a screen reader skips it. -->
+              <template v-if="topicsOf(branch).length > 0">
+                <span class="branch__bar" aria-hidden="true">
+                  <span
+                    v-for="topic in topicsOf(branch)"
+                    :key="topic.title"
+                    class="branch__segment"
+                    :class="{ 'branch__segment--done': isTopicDone(topic) }"
+                  />
+                </span>
+                <span class="branch__topics-done">{{ topicsDone(branch) }} of {{ topicsOf(branch).length }} topics done</span>
+              </template>
+              <!-- QUIZ-887, QUIZ-888. No correctness rate: on a roadmap card it
+                   becomes a label on a person (QUIZ-151). A branch never sat
+                   shows no quiz figure (QUIZ-668). -->
+              <span class="branch__progress">
+                {{ branch.lessonCount ? `Lessons ${branch.lessonsCompleted} of ${branch.lessonCount}` : 'Lessons coming soon' }}<span
+                  v-if="branch.rating && branch.rating.level > 0"
+                  class="branch__quiz"
+                > · {{ quizPercent(branch.rating) }}</span>
+              </span>
+            </a>
           </li>
       </ol>
     </div>
@@ -144,13 +124,15 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { playerId } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
-import TopicPicker from '../../components/TopicPicker.vue';
 import AppButton from '../../components/AppButton.vue';
 import { useAuthSession } from '../../auth-session';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
+import absentValues from '../../absent.json';
 
-const props = defineProps<{
+const { absent } = absentValues;
+
+const properties = defineProps<{
   hostAddress: string;
   trackId?: string;
 }>();
@@ -160,13 +142,29 @@ const emit = defineEmits<{
 }>();
 
 interface BranchRating {
-  /** 0 is a branch never started. 1 to 4 are Junior through Staff. */
+  /**
+  0 is a branch never started. 1 to 4 are Junior through Staff.
+  */
   level: 0 | 1 | 2 | 3 | 4;
   label: string;
-  /** The net MMR earned here, floored at zero. QUIZ-150. */
+  /**
+  The net MMR earned here, floored at zero. QUIZ-150.
+  */
   progress: number;
-  /** The progress that completes this branch. QUIZ-151. */
+  /**
+  The progress that completes this branch. QUIZ-151.
+  */
   threshold: number;
+}
+
+interface Topic {
+  title: string;
+  lessonCount: number;
+  lessonsCompleted: number;
+  /**
+  QUIZ-890. The player scored 8 of 10 in a sitting on this topic alone.
+  */
+  passed?: boolean;
 }
 
 interface TrackBranch {
@@ -175,20 +173,36 @@ interface TrackBranch {
   questionerType: string | null;
   dependsOn: string[];
   built: boolean;
-  /** How many lessons teach this branch. QUIZ-540. */
+  /**
+  How many lessons teach this branch. QUIZ-540.
+  */
   lessonCount: number;
-  /** How many of them this player has completed. QUIZ-662. */
+  /**
+  How many of them this player has completed. QUIZ-662.
+  */
   lessonsCompleted: number;
-  /** Null on a branch with no bank: there is nothing to have reached. */
+  /**
+  QUIZ-889. The topics in reading order, with the lessons of each.
+  */
+  topics?: Topic[];
+  /**
+  Null on a branch with no bank: there is nothing to have reached.
+  */
   rating: BranchRating | null;
-  /** Null on a branch with no bank. QUIZ-150. */
+  /**
+  Null on a branch with no bank. QUIZ-150.
+  */
   progress: { progress: number; complete: boolean } | null;
 }
 
 interface TrackScore {
-  /** Summed progress as a percentage of summed thresholds. QUIZ-152. */
+  /**
+  Summed progress as a percentage of summed thresholds. QUIZ-152.
+  */
   score: number;
-  /** Branches finished. Completion is permanent. QUIZ-152. */
+  /**
+  Branches finished. Completion is permanent. QUIZ-152.
+  */
   complete: number;
   rateable: number;
 }
@@ -202,25 +216,29 @@ interface Track {
 
 const session = useAuthSession();
 
-const track = ref<Track | null>(null);
+const track = ref<Track>();
 const loading = ref(true);
-const error = ref<string | null>(null);
+const error = ref<string | null>(absent);
 
 const load = async () => {
   loading.value = true;
-  error.value = null;
+  error.value = absent;
   try {
-    const id = props.trackId ?? 'backend-developer';
+    const id = properties.trackId ?? 'backend-developer';
     // The same localStorage GUID the lobby sends when it starts a sitting. It is
     // what makes the ratings this player's rather than nobody's. QUIZ-135: a
     // verified token overrides it, so an account's ratings follow it to a
     // second device.
     const token = await session.token();
-    const response = await fetch(
-      `${props.hostAddress}/api/track?track=${encodeURIComponent(id)}&player_id=${playerId()}`,
-      ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
-    );
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    const encodedId = encodeURIComponent(id);
+    const player = playerId();
+    const trackUrl = `${properties.hostAddress}/api/track?track=${encodedId}&player_id=${player}`;
+    const requestOptions = token ? [{ headers: { Authorization: `Bearer ${token}` } }] : [];
+    const response = await fetch(trackUrl, ...requestOptions);
+    if (!response.ok) {
+      const serverError = `Server error: ${response.status}`;
+      throw new Error(serverError);
+    }
     track.value = await response.json();
     document.title = pageTitle(track.value!.label);
   } catch {
@@ -244,67 +262,77 @@ const labelFor = (id: string): string =>
 const definitionFor = (branch: TrackBranch) =>
   quizRegistry.find(quiz => quiz.questionerType === branch.questionerType);
 
-/** What this branch's quiz measures, from the registry. Empty on an unbuilt branch. */
+/**
+What this branch's quiz measures, from the registry. Empty on an unbuilt branch.
+*/
 const measures = (branch: TrackBranch): string => definitionFor(branch)?.description ?? '';
 
+const starting = ref<string>();
+
 /**
- * QUIZ-159. Only a bank grouped into categories offers a picker, and the
- * registry is where that is recorded, so a branch card and a lobby card agree
- * without asking the server which banks are converted.
- */
-const hasTopics = (branch: TrackBranch): boolean =>
-  branch.questionerType !== null && definitionFor(branch)?.topicsPickable === true;
-
-const starting = ref<string | null>(null);
-
-/** QUIZ-662. The count appears once there is one, so a new player sees a plain link. */
-const lessonsLabel = (branch: TrackBranch): string =>
-  branch.lessonsCompleted > 0 ? `Lessons · ${branch.lessonsCompleted} of ${branch.lessonCount} completed` : 'Lessons';
-
-/** A branch already sat invites the player back to climb, not to begin again. */
-/**
- * QUIZ-656. The first built branch, in the track's order, that is not complete.
- * Undefined until the player has a rung anywhere, because before that the role
- * test is the way in and keeps the one full accent on the page.
- */
+QUIZ-656. The first built branch, in the track's order, that is not complete.
+Undefined until the player has a rung anywhere, because before that the role
+test is the way in and keeps the one full accent on the page.
+*/
 const nextStepId = computed<string | undefined>(() => {
   const branches = track.value?.branches ?? [];
-  if (!branches.some(branch => (branch.rating?.level ?? 0) > 0)) return undefined;
-  return branches.find(branch => branch.built && !branch.progress?.complete)?.id;
+  const isUnstarted = branches.every(branch => (branch.rating?.level ?? 0) <= 0);
+  if (isUnstarted) {return;}
+  const nextBranch = branches.find(branch => branch.built && !branch.progress?.complete);
+  return nextBranch?.id;
 });
 
-const startLabel = (branch: TrackBranch): string =>
-  (branch.rating?.level ?? 0) > 0 ? 'Climb this branch' : 'Start this branch';
-
-// QUIZ-162. One list per branch, held here rather than in the picker, because
-// this is what starts the sitting. A branch sitting goes through the ordinary
-// start endpoint, which already narrows a bank by tag.
-const picked = ref<Record<string, string[]>>({});
-
-const start = async (branch: TrackBranch) => {
-  if (!branch.questionerType) return;
-  await startType(branch.id, branch.questionerType, picked.value[branch.id] ?? []);
+/**
+QUIZ-887. The rung name and the raw MMR read as a code. A percentage of the threshold does not.
+*/
+const quizPercent = (rating: BranchRating): string => {
+  const share = (rating.progress / rating.threshold) * 100;
+  const percent = Math.floor(share);
+  const cappedPercent = Math.min(100, percent);
+  return `Quiz ${cappedPercent}%`;
 };
 
-/** The questioner behind the whole-role sitting, keyed by track id. QUIZ-132. */
-const ROLE_TEST = props.trackId ?? 'backend-developer';
+/**
+QUIZ-540. The lessons area is the branch id with '_' for '-'.
+*/
+const areaOf = (branch: TrackBranch): string => branch.id.replaceAll('-', '_');
+
+const topicsOf = (branch: TrackBranch): Topic[] => branch.topics ?? [];
 
 /**
- * QUIZ-162. The whole-role test offers no picker and is sent no tags. It draws
- * across thirteen banks, and a tag from one of them would narrow it to that
- * branch while still reporting itself as a sitting across the role.
- */
+QUIZ-890. A topic is done when its lessons are complete and its quiz is
+passed. A topic with no lessons yet is done on the quiz alone.
+*/
+const isTopicDone = (topic: Topic): boolean => topic.passed === true && topic.lessonsCompleted === topic.lessonCount;
+
+const topicsDone = (branch: TrackBranch): number => {
+  const topics = topicsOf(branch);
+  const doneTopics = topics.filter(topic => isTopicDone(topic));
+  return doneTopics.length;
+};
+
+/**
+The questioner behind the whole-role sitting, keyed by track id. QUIZ-132.
+*/
+const ROLE_TEST = properties.trackId ?? 'backend-developer';
+
+/**
+QUIZ-162. The whole-role test offers no picker and is sent no tags. It draws
+across thirteen banks, and a tag from one of them would narrow it to that
+branch while still reporting itself as a sitting across the role.
+*/
 const startRoleTest = () => startType(ROLE_TEST, ROLE_TEST, []);
 
 const startType = async (startingId: string, questionerType: string, tags: string[]) => {
-  error.value = null;
+  error.value = absent;
   starting.value = startingId;
   try {
-    const started = await startQuiz(props.hostAddress, questionerType, tags, await session.token());
-    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType, started.notice);
-    else error.value = started.error;
+    const token = await session.token();
+    const started = await startQuiz(properties.hostAddress, questionerType, tags, token);
+    if (started.sessionId) {emit('gameCreated', started.sessionId, questionerType, started.notice);}
+    else {error.value = started.error;}
   } finally {
-    starting.value = null;
+    starting.value = undefined;
   }
 };
 </script>
@@ -435,51 +463,34 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 }
 
 /* ── Node ── */
-/* QUIZ-664. Two rows from the list's grid: the card body, then the topics.
-   The card is drawn by its two parts, not by the <li>, so the body stretches
-   to the row and keeps closed cards level, while the topic panel sits at the
-   top of its row. An open list grows only its own card, and the card beside
-   it keeps its size instead of stretching around an empty area. */
+/* QUIZ-888. One box a branch, and the box is the link to its lessons. */
 .branch {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-}
-
-.branch__main,
-.branch__topics {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  display: flex;
 }
 
 .branch__main {
+  flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  /* The same bottom padding with or without topics, so the bodies in a row
-     size alike and their action rows stay level. */
-  padding: 16px 20px 12px;
-  border-bottom: none;
-  border-radius: var(--corner-lg) var(--corner-lg) 0 0;
-}
-
-.branch__topics {
-  align-self: start;
-  /* Overlaps the body by a pixel, so no seam shows between the two parts. */
-  margin-top: -1px;
-  padding: 1px 20px 16px;
-  border-top: none;
-  border-radius: 0 0 var(--corner-lg) var(--corner-lg);
-  box-shadow: var(--shadow-card);
-}
-
-/* A branch with no topic picker is one box. */
-.branch__main:last-child {
-  border-bottom: 1px solid var(--color-border);
+  padding: 16px 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--corner-lg);
   box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+}
+
+.branch__link:hover {
+  border-color: var(--color-border-control);
+}
+
+/* The browser's own ring on a link is thin against a card. */
+.branch__link:focus-visible {
+  outline: 2px solid var(--color-sage-hover);
+  outline-offset: 2px;
 }
 
 /* A branch with no bank recedes by sitting flat on the page instead of on a
@@ -491,6 +502,13 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   box-shadow: none;
 }
 
+.branch__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .branch__label {
   font-family: var(--font-heading);
   font-size: var(--type-base);
@@ -498,6 +516,12 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   color: var(--color-text-primary);
   margin: 0;
   line-height: 1.3;
+}
+
+.branch__chevron {
+  font-size: var(--type-lg);
+  line-height: 1;
+  color: var(--color-text-secondary);
 }
 
 .branch__measures {
@@ -531,16 +555,6 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   white-space: nowrap;
 }
 
-/* A reached rung is stated by weight and text colour, not by the accent.
-   Thirteen sage chips beat the one sage button above them, so the page stopped
-   saying which action came first. Declared after .chip: both carry one class,
-   so the later rule wins. */
-.chip--rated {
-  border-color: var(--color-border-control);
-  color: var(--color-text-primary);
-  font-weight: 600;
-}
-
 /* QUIZ-152. The chip carries the word, so the colour is reinforcement and not
    the message. */
 .chip--complete {
@@ -549,65 +563,56 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   font-weight: 600;
 }
 
-/* QUIZ-656. Sage-hover, because plain sage text measured 4.35:1 on the page
-   background (QUIZ-632). */
-.chip--next {
-  border-color: var(--color-sage-hover);
-  color: var(--color-sage-hover);
+/* QUIZ-656, QUIZ-888. Sage-hover, because plain sage text measured 4.35:1 on
+   the page background (QUIZ-632). */
+.branch__next {
+  font-family: var(--font-body);
+  font-size: var(--type-xs);
   font-weight: 600;
+  color: var(--color-sage-hover);
 }
 
-/* QUIZ-656. The one start button that carries the full accent at rest. */
-.branch--next .branch__start:not(:disabled) {
-  background-color: var(--color-sage);
-  border-color: var(--color-sage);
-  color: white;
-}
-
-/* A finished branch is still startable, so this changes its edge and nothing
-   about whether it can be played. */
-.branch--complete .branch__main,
-.branch--complete .branch__topics {
+/* QUIZ-888. The one card with the accent edge is the next step. */
+.branch--next .branch__main,
+.branch--complete .branch__main {
   border-color: var(--color-sage);
 }
 
-/* Auto, not a fixed gap: a row stretches its cards to one height, and the
-   nodes carry different numbers of chips. A fixed gap left the buttons on a
-   ragged line across the row. QUIZ-667. A column, so the lessons link sits
-   above the start button and takes none of its width. */
-.branch__actions {
+.branch--next .branch__main {
+  border-width: 2px;
+  /* The thicker edge would push the content in by a pixel. */
+  padding: 15px 19px;
+}
+
+/* QUIZ-888. One segment a topic. Auto top margin keeps the bars of a row level. */
+.branch__bar {
   margin-top: auto;
   padding-top: 6px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  gap: 3px;
 }
 
-/* The accent lands on the node the player is pointing at, the way the lobby
-   card's CTA does. Thirteen full-strength buttons would mark nothing. */
-/* The keyboard indicator is AppButton's ring, not the hover accent. With the
-   pointer resting on a card, an identical treatment says nothing about where
-   focus sits. */
-.branch__start {
-  align-self: stretch;
-  padding: 8px;
-  border-color: var(--color-border);
-  font-size: var(--type-sm);
+.branch__segment {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--color-border);
 }
 
-.branch__start:hover:not(:disabled),
-.branch:hover .branch__start:not(:disabled) {
+.branch__segment--done {
   background-color: var(--color-sage);
-  border-color: var(--color-sage);
-  color: white;
 }
 
-/* QUIZ-667. AppButton's text variant is 24 px tall, the WCAG 2.5.8 minimum. */
-.branch__lessons {
-  padding: 0;
-  font-size: var(--type-sm);
+.branch__topics-done,
+.branch__progress {
+  font-family: var(--font-body);
+  font-size: var(--type-xs);
+  color: var(--color-text-secondary);
+}
+
+.branch__quiz {
   color: var(--color-text-primary);
+  font-weight: 600;
 }
 
 @media (max-width: 640px) {

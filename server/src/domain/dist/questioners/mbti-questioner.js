@@ -66,9 +66,13 @@ class MBTIQuestioner {
         for (const source of allSources) {
             for (const q of source) {
                 const question = new question_1.Question(q.question, standardAnswers, 100, q.tags);
-                const matchedTag = q.tags.find(tag => Object.hasOwn(tagToPool, tag));
-                if (matchedTag)
+                const matchedTag = q.tags.find(tag => {
+                    const hasPool = Object.hasOwn(tagToPool, tag);
+                    return hasPool;
+                });
+                if (matchedTag) {
                     tagToPool[matchedTag].push(question);
+                }
             }
         }
     }
@@ -101,7 +105,8 @@ class MBTIQuestioner {
         if (questionPool.length === 0) {
             return undefined;
         }
-        const randomQuestionIndex = Math.floor(Math.random() * questionPool.length);
+        const randomPosition = Math.random() * questionPool.length;
+        const randomQuestionIndex = Math.floor(randomPosition);
         const question = questionPool[randomQuestionIndex];
         questionPool.splice(randomQuestionIndex, 1);
         return question;
@@ -117,7 +122,7 @@ class MBTIQuestioner {
         }
         this.currentQuestion = question;
         // Return answers in order (0, 1, 2, 3, 4, 5) - for MBTI, only first four are meaningful
-        return [
+        const questionAndAnswers = [
             question.message() || "",
             question.answer(0) || "",
             question.answer(1) || "",
@@ -126,6 +131,7 @@ class MBTIQuestioner {
             question.answer(4) || "",
             question.answer(5) || ""
         ];
+        return questionAndAnswers;
     }
     displayCategory() {
         if (!this.currentCategory) {
@@ -161,10 +167,12 @@ class MBTIQuestioner {
         return { isCorrect, partialCredit };
     }
     getCurrentQuestionMmr() {
-        return this.currentQuestion?.mmr() || 100;
+        const mmr = this.currentQuestion?.mmr();
+        return mmr || 100;
     }
     getCurrentQuestionTags() {
-        return this.currentQuestion?.tags() || [];
+        const tags = this.currentQuestion?.tags();
+        return tags || [];
     }
     getCurrentQuestion() {
         return this.currentQuestion;
@@ -174,8 +182,9 @@ class MBTIQuestioner {
         return [0, 1, 2, 3, 4, 5];
     }
     getCurrentCategory() {
-        if (!this.currentCategory)
+        if (!this.currentCategory) {
             return '';
+        }
         const categoryNames = {
             E: 'Extraversion', I: 'Introversion',
             S: 'Sensing', N: 'Intuition',
@@ -191,10 +200,12 @@ class MBTIQuestioner {
         return { resetCorrect: false, resetWrong: false };
     }
     getPersonalityType() {
-        return this.calculateMBTIType();
+        const mbtiType = this.calculateMBTIType();
+        return mbtiType;
     }
     getPersonalityScores() {
-        return this.getMBTIScores();
+        const mbtiScores = this.getMBTIScores();
+        return mbtiScores;
     }
     /**
     Get the raw MBTI dimension scores
@@ -213,6 +224,15 @@ class MBTIQuestioner {
         const tVsF = this.mbtiScores.TF >= 0 ? 'T' : 'F';
         const jVsP = this.mbtiScores.JP >= 0 ? 'J' : 'P';
         return `${eVsI}${nVsS}${tVsF}${jVsP}`;
+    }
+    /**
+    Every question of the eight letter pools. QUIZ-885: `topTierMmrFor` reads this.
+    */
+    allQuestions() {
+        return [
+            ...this.eQuestions, ...this.iQuestions, ...this.sQuestions, ...this.nQuestions,
+            ...this.tQuestions, ...this.fQuestions, ...this.jQuestions, ...this.pQuestions,
+        ];
     }
 }
 exports.MBTIQuestioner = MBTIQuestioner;

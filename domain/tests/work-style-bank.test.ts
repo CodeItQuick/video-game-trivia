@@ -1,10 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { workStyleBank } from '../src/work-style-questions/index.js';
 import {
-    QUESTIONS_PER_FACTOR,
-} from '../src/work-style-questions/work-style-question.js';
-import {
-    everyFactorHolding,
     factorsWithTooFewReverseScored,
     questionsPerFactor,
     unknownFactorTags,
@@ -16,16 +12,29 @@ describe('Work Style question bank', () => {
     });
 
     it('holds exactly QUESTIONS_PER_FACTOR questions in every factor', () => {
-        expect(questionsPerFactor()).toEqual(everyFactorHolding(QUESTIONS_PER_FACTOR));
+        const perFactor = questionsPerFactor();
+        expect(perFactor).toEqual({
+            patience: 11,
+            communication: 11,
+            cooperation: 11,
+            'do-it-now': 11,
+            ownership: 11,
+            perseverance: 11,
+            'attention-to-detail': 11,
+            'openness-to-change': 11,
+            'locus-of-control': 11,
+        });
     });
 
     it('tags every question with a known factor', () => {
-        expect(unknownFactorTags()).toEqual([]);
+        const unknownTags = unknownFactorTags();
+        expect(unknownTags).toEqual([]);
     });
 
     it('has no duplicate question text', () => {
         const texts = workStyleBank.map(q => q.question);
-        expect(new Set(texts).size).toBe(texts.length);
+        const distinctTexts = new Set(texts);
+        expect(distinctTexts.size).toBe(texts.length);
     });
 
     it('keeps every factor either single-direction or reverse-balanced', () => {
@@ -41,16 +50,16 @@ describe('Work Style question bank', () => {
         // One or two is the failure this guards: enough reverse questions to
         // pay the method-factor cost, too few to cancel any acquiescence.
         // See docs/research/work-style/locus-of-control.md.
-        expect(factorsWithTooFewReverseScored()).toEqual([]);
+        const tooFew = factorsWithTooFewReverseScored();
+        expect(tooFew).toEqual([]);
     });
 
     it('words the locus-of-control factor in a single direction', () => {
         // Converted first because it is the only factor with a research note
         // behind its wording. The remaining eight convert as their notes land,
         // and reverseScored comes out of WorkStyleRawQuestion once they have.
-        const reversed = workStyleBank
-            .filter(q => q.factor === 'locus-of-control')
-            .filter(q => q.reverseScored);
+        const locusOfControl = workStyleBank.filter(q => q.factor === 'locus-of-control');
+        const reversed = locusOfControl.filter(q => q.reverseScored);
         expect(reversed).toHaveLength(0);
     });
 });

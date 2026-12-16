@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 
-const require = createRequire(import.meta.url);
-const { topTierMmrFor } = require('../src/player-questioner');
+const thisModuleUrl = import.meta.url;
+const require = createRequire(thisModuleUrl);
+const { topTierMmrFor } = require('../src/domain/dist/questioners/player-questioner');
 const { thresholdFor } = require('../src/domain/dist/branch-rating');
 
 /**
@@ -11,18 +12,23 @@ question, so the banks stay comparable without sharing a scale.
 */
 describe('topTierMmrFor', () => {
     it('reads the hardest question of a bank', () => {
-        expect(topTierMmrFor('concurrency')).toBe(400);
+        const topTierMmr = topTierMmrFor('concurrency');
+        expect(topTierMmr).toBe(400);
     });
 
     // Code Quality runs 250/500/1000/2000. A flat threshold would finish it on a
     // single correct answer and ask six of everywhere else.
     it('follows an outlier scale rather than assuming 400', () => {
-        expect(topTierMmrFor('code-quality')).toBe(2000);
-        expect(thresholdFor(topTierMmrFor('code-quality'))).toBe(12_000);
+        const topTierMmr = topTierMmrFor('code-quality');
+        expect(topTierMmr).toBe(2000);
+        const threshold = thresholdFor(topTierMmr);
+        expect(threshold).toBe(12_000);
     });
 
     it('gives Fundamentals the same threshold as the other 400-top banks', () => {
-        expect(thresholdFor(topTierMmrFor('developer'))).toBe(2400);
+        const topTierMmr = topTierMmrFor('developer');
+        const threshold = thresholdFor(topTierMmr);
+        expect(threshold).toBe(2400);
     });
 
     /**
@@ -32,15 +38,21 @@ describe('topTierMmrFor', () => {
     worked, which is the trap the factory's own comment warns about.
     */
     it('answers zero for a type no questioner answers to', () => {
-        expect(topTierMmrFor('code_quality')).toBe(0);
-        expect(topTierMmrFor('not-a-quiz')).toBe(0);
+        const underscoredTopTierMmr = topTierMmrFor('code_quality');
+        expect(underscoredTopTierMmr).toBe(0);
+        const unknownTopTierMmr = topTierMmrFor('not-a-quiz');
+        expect(unknownTopTierMmr).toBe(0);
     });
 
     it('turns an unknown type into no threshold rather than a borrowed one', () => {
-        expect(thresholdFor(topTierMmrFor('not-a-quiz'))).toBe(0);
+        const topTierMmr = topTierMmrFor('not-a-quiz');
+        const threshold = thresholdFor(topTierMmr);
+        expect(threshold).toBe(0);
     });
 
     it('answers the same figure twice, since a bank is fixed for the process', () => {
-        expect(topTierMmrFor('security')).toBe(topTierMmrFor('security'));
+        const firstRead = topTierMmrFor('security');
+        const secondRead = topTierMmrFor('security');
+        expect(firstRead).toBe(secondRead);
     });
 });

@@ -21,25 +21,26 @@ export interface FactorScore {
 }
 
 /**
- * Turns the raw profile payload into an ordered, labelled list. Factors absent
- * from the payload are skipped rather than shown as zero, so a partial response
- * never reads as a genuine low score.
- */
+Turns the raw profile payload into an ordered, labelled list. Factors absent
+from the payload are skipped rather than shown as zero, so a partial response
+never reads as a genuine low score.
+*/
 export const toFactorScores = (profile: Record<string, number> | undefined): FactorScore[] => {
   const scores = profile ?? {};
-  return WORK_STYLE_FACTOR_ORDER
-    .filter(slug => slug in scores)
-    .map(slug => ({
-      slug,
-      label: WORK_STYLE_FACTOR_LABELS[slug] ?? slug,
-      score: scores[slug] ?? 0,
-    }));
+  const presentSlugs = Object.keys(scores);
+  const presentFactors = WORK_STYLE_FACTOR_ORDER.filter(slug => presentSlugs.includes(slug));
+  const factorScores = presentFactors.map(slug => ({
+    slug,
+    label: WORK_STYLE_FACTOR_LABELS[slug] ?? slug,
+    score: scores[slug] ?? 0,
+  }));
+  return factorScores;
 };
 
 export const describeFactorBand = (score: number): string => {
-  if (score >= 75) return 'a defining strength';
-  if (score >= 55) return 'a consistent strength';
-  if (score >= 45) return 'balanced';
-  if (score >= 25) return 'situational';
+  if (score >= 75) {return 'a defining strength';}
+  if (score >= 55) {return 'a consistent strength';}
+  if (score >= 45) {return 'balanced';}
+  if (score >= 25) {return 'situational';}
   return 'a development area';
 };

@@ -18,37 +18,59 @@ const mountAudit = (entries: BeliefEntry[]) => mount(BeliefAudit, { props: { ent
 
 describe('BeliefAudit', () => {
   it('names the belief the research does not support', () => {
-    expect(mountAudit([entry()]).text()).toContain('Training changes what employees do');
+    const entries = [entry()];
+    const wrapper = mountAudit(entries);
+    const text = wrapper.text();
+
+    expect(text).toContain('Training changes what employees do');
   });
 
   it('names what was measured instead', () => {
-    expect(mountAudit([entry()]).text()).toContain('Training changes what employees know');
+    const entries = [entry()];
+    const wrapper = mountAudit(entries);
+    const text = wrapper.text();
+
+    expect(text).toContain('Training changes what employees know');
   });
 
   it('links the sources behind the measured claim', () => {
-    const link = mountAudit([entry()]).find('a');
+    const entries = [entry()];
+    const wrapper = mountAudit(entries);
+    const link = wrapper.find('a');
 
-    expect(link.attributes('href')).toBe('https://example.test');
-    expect(link.text()).toBe('A measured study');
+    const href = link.attributes('href');
+    const linkText = link.text();
+
+    expect(href).toBe('https://example.test');
+    expect(linkText).toBe('A measured study');
   });
 
   it('says a clean run is clean, rather than showing an empty panel', () => {
     const wrapper = mountAudit([]);
+    const clean = wrapper.find('#belief-audit-clean');
+    const panel = wrapper.find('#belief-audit');
+    const panelText = panel.text();
+    const cleanShown = clean.exists();
 
-    expect(wrapper.find('#belief-audit-clean').exists()).toBe(true);
-    expect(wrapper.find('#belief-audit').text()).toContain('None of the answers you got wrong');
+    expect(cleanShown).toBe(true);
+    expect(panelText).toContain('None of the answers you got wrong');
   });
 
   it('shows a folklore claim the ledger has no measured claim for', () => {
-    const wrapper = mountAudit([entry({ measuredInstead: '', sources: [] })]);
+    const entries = [entry({ measuredInstead: '', sources: [] })];
+    const wrapper = mountAudit(entries);
+    const text = wrapper.text();
+    const links = wrapper.findAll('a');
 
-    expect(wrapper.text()).not.toContain('What was measured');
-    expect(wrapper.findAll('a')).toHaveLength(0);
+    expect(text).not.toContain('What was measured');
+    expect(links).toHaveLength(0);
   });
 
   it('lists one block per audited answer', () => {
-    const wrapper = mountAudit([entry(), entry({ question: 'Another question' })]);
+    const entries = [entry(), entry({ question: 'Another question' })];
+    const wrapper = mountAudit(entries);
+    const text = wrapper.text();
 
-    expect(wrapper.text()).toContain('Another question');
+    expect(text).toContain('Another question');
   });
 });

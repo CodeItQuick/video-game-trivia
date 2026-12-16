@@ -12,7 +12,7 @@
     "check:schema": "node --env-file-if-exists=.env scripts/check-schema.mjs",
     "coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary",
     "mutate": "stryker run --buildCommand \"\" --mutate",
-    "lint": "eslint tests"
+    "lint": "eslint tests src"
   },
   "repository": {
     "type": "git",

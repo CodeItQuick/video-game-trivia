@@ -4,7 +4,7 @@ import type { QuestionReviewData } from './question-review-types';
 import { gradeClass } from './grade-class';
 import type { LessonIndex } from '../features/lessons/lesson-types';
 
-const props = defineProps<{
+const properties = defineProps<{
   review: QuestionReviewData;
   lessonIndex?: LessonIndex;
 }>();
@@ -12,18 +12,25 @@ const props = defineProps<{
 // One entry per lesson, however many claims of the review it teaches.
 const lessons = computed(() => {
   const byId = new Map<string, { id: string; title: string }>();
-  for (const citation of props.review.citations ?? []) {
-    for (const lesson of props.lessonIndex?.[citation.claimId] ?? []) byId.set(lesson.id, lesson);
+  const citations = properties.review.citations ?? [];
+  for (const citation of citations) {
+    const citedLessons = properties.lessonIndex?.[citation.claimId] ?? [];
+    for (const lesson of citedLessons) {byId.set(lesson.id, lesson);}
   }
-  return [...byId.values()];
+  const uniqueLessons = Array.from(byId, ([, lesson]) => lesson);
+  return uniqueLessons;
 });
 
-const keyCitations = computed(() =>
-  (props.review.citations ?? []).filter(citation => citation.role === 'key')
-);
-const folkloreCitations = computed(() =>
-  (props.review.citations ?? []).filter(citation => citation.role === 'distractor')
-);
+const keyCitations = computed(() => {
+  const citations = properties.review.citations ?? [];
+  const keyOnes = citations.filter(citation => citation.role === 'key');
+  return keyOnes;
+});
+const folkloreCitations = computed(() => {
+  const citations = properties.review.citations ?? [];
+  const distractorOnes = citations.filter(citation => citation.role === 'distractor');
+  return distractorOnes;
+});
 </script>
 
 <template>
@@ -39,7 +46,7 @@ const folkloreCitations = computed(() =>
       </div>
       <p class="italic">{{ citation.claim }}</p>
 
-      <div v-if="citation.sources.length" class="mt-2">
+      <div v-if="citation.sources.length > 0" class="mt-2">
         <h5 class="text-sm font-semibold mb-1">Sources</h5>
         <ul class="space-y-1">
           <li v-for="source in citation.sources" :key="source.n" class="text-sm">
@@ -67,7 +74,7 @@ const folkloreCitations = computed(() =>
       <p class="italic">{{ citation.claim }}</p>
     </div>
 
-    <div v-if="lessons.length" class="mt-4">
+    <div v-if="lessons.length > 0" class="mt-4">
       <h5 class="text-sm font-semibold mb-1">Learn more</h5>
       <ul class="space-y-1">
         <li v-for="lesson in lessons" :key="lesson.id" class="text-sm">

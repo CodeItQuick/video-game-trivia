@@ -7,19 +7,21 @@ import { barChartConfig } from './bar-chart-config';
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
 
-const props = defineProps<{ graphic: Extract<Graphic, { kind: 'bars' }>; alt: string }>();
+const properties = defineProps<{ graphic: Extract<Graphic, { kind: 'bars' }>; alt: string }>();
 
 const BAR_HEIGHT_PX = 48;
 const AXIS_HEIGHT_PX = 40;
 const failed = ref(false);
 
 const styles = getComputedStyle(document.documentElement);
-const config = computed(() =>
-  barChartConfig(props.graphic, {
-    bar: styles.getPropertyValue('--color-sage').trim(),
-    text: styles.getPropertyValue('--color-text-secondary').trim(),
-  }),
-);
+const config = computed(() => {
+  const sageValue = styles.getPropertyValue('--color-sage');
+  const textValue = styles.getPropertyValue('--color-text-secondary');
+  const bar = sageValue.trim();
+  const text = textValue.trim();
+  const chartConfig = barChartConfig(properties.graphic, { bar, text });
+  return chartConfig;
+});
 
 onErrorCaptured(() => {
   failed.value = true;

@@ -21,56 +21,89 @@ describe('DetectiveCase', () => {
   it('keeps each clue at its own height in the grid', () => {
     const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });
 
-    expect(wrapper.find('.detective-clues').classes()).toContain('items-start');
+    const clueGrid = wrapper.find('.detective-clues');
+    const clueClasses = clueGrid.classes();
+
+    expect(clueClasses).toContain('items-start');
   });
 
   // QUIZ-704.
   it('announces the verdict from one live region', async () => {
     const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });
     const region = wrapper.find('[role="status"]');
-    expect(region.text()).toBe('');
+    const textBefore = region.text();
+    expect(textBefore).toBe('');
 
-    await wrapper.findAll('.detective-suspect')[1]!.trigger('click');
+    const secondSuspect = wrapper.findAll('.detective-suspect')[1]!;
+    await secondSuspect.trigger('click');
 
-    expect(region.text()).toBe('Right. The culprit is “The new wording”. The wording.');
-    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
+    const textAfter = region.text();
+    const liveRegions = wrapper.findAll('[role="status"]');
+    expect(textAfter).toBe('Right. The culprit is “The new wording”. The wording.');
+    expect(liveRegions).toHaveLength(1);
   });
 
   // QUIZ-672.
   it('reports finished once the reader accuses a suspect', async () => {
     const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });
 
-    await wrapper.findAll('.detective-suspect')[0]!.trigger('click');
+    const firstSuspect = wrapper.findAll('.detective-suspect')[0]!;
+    await firstSuspect.trigger('click');
 
-    expect(wrapper.emitted('finished')).toEqual([[false], [true]]);
+    const finished = wrapper.emitted('finished');
+    expect(finished).toEqual([[false], [true]]);
   });
 
   it('hides each clue until the reader opens it', async () => {
     const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });
 
-    await wrapper.findAll('.detective-clue')[1]!.trigger('click');
+    const secondClue = wrapper.findAll('.detective-clue')[1]!;
+    await secondClue.trigger('click');
 
-    expect(wrapper.findAll('.detective-clue-text').map(clue => clue.text())).toEqual(['Wording moves scores.']);
+    const clues = wrapper.findAll('.detective-clue-text');
+    const clueTexts = clues.map(clue => {
+      const clueText = clue.text();
+      return clueText;
+    });
+    expect(clueTexts).toEqual(['Wording moves scores.']);
   });
 
   it('closes the case for the culprit and counts the clues opened', async () => {
     const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });
-    await wrapper.findAll('.detective-clue')[0]!.trigger('click');
-    await wrapper.findAll('.detective-clue')[0]!.trigger('click');
+    const firstClue = wrapper.findAll('.detective-clue')[0]!;
+    await firstClue.trigger('click');
+    const firstClueAgain = wrapper.findAll('.detective-clue')[0]!;
+    await firstClueAgain.trigger('click');
 
-    await wrapper.findAll('.detective-suspect')[1]!.trigger('click');
+    const secondSuspect = wrapper.findAll('.detective-suspect')[1]!;
+    await secondSuspect.trigger('click');
 
-    expect(wrapper.findAll('.detective-verdict p').map(part => part.text()))
+    const parts = wrapper.findAll('.detective-verdict p');
+    const partTexts = parts.map(part => {
+      const partText = part.text();
+      return partText;
+    });
+    expect(partTexts)
       .toEqual(['Right. The culprit is “The new wording”.', 'The wording.', 'You opened 1 of 2 clues.']);
   });
 
   it('names a wrong suspect and keeps the first accusation', async () => {
     const wrapper = mount(DetectiveCase, { props: { detective: DETECTIVE } });
 
-    await wrapper.findAll('.detective-suspect')[0]!.trigger('click');
-    await wrapper.findAll('.detective-suspect')[1]!.trigger('click');
+    const firstSuspect = wrapper.findAll('.detective-suspect')[0]!;
+    await firstSuspect.trigger('click');
+    const secondSuspect = wrapper.findAll('.detective-suspect')[1]!;
+    await secondSuspect.trigger('click');
 
-    expect(wrapper.find('.detective-verdict p').text()).toBe('Wrong. The culprit is “The new wording”.');
-    expect(wrapper.findAll('.detective-answer-label').map(label => label.text())).toEqual(['Your answer', 'Correct answer']);
+    const verdictLine = wrapper.find('.detective-verdict p');
+    const verdict = verdictLine.text();
+    const labels = wrapper.findAll('.detective-answer-label');
+    const labelTexts = labels.map(label => {
+      const labelText = label.text();
+      return labelText;
+    });
+
+    expect(verdict).toBe('Wrong. The culprit is “The new wording”.');
+    expect(labelTexts).toEqual(['Your answer', 'Correct answer']);
   });
 });

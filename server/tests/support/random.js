@@ -6,9 +6,14 @@ export function seededRandom(seed) {
     let current = seed;
     return () => {
         // Int32Array.of wraps the sum to 32 bits, as `| 0` did.
-        [current] = Int32Array.of(current + 0x6D_2B_79_F5);
-        let mixed = Math.imul(current ^ (current >>> 15), 1 | current);
-        mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed);
+        const advanced = current + 0x6D_2B_79_F5;
+        [current] = Int32Array.of(advanced);
+        const currentShifted = current ^ (current >>> 15);
+        const currentOdd = 1 | current;
+        let mixed = Math.imul(currentShifted, currentOdd);
+        const mixedShifted = mixed ^ (mixed >>> 7);
+        const mixedOdd = 61 | mixed;
+        mixed ^= mixed + Math.imul(mixedShifted, mixedOdd);
         return ((mixed ^ (mixed >>> 14)) >>> 0) / 4_294_967_296;
     };
 }

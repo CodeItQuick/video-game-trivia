@@ -79,8 +79,11 @@ export class LeadershipQuestioner implements IQuestioner {
         for (const source of allSources) {
             for (const q of source) {
                 const question = new Question(q.question, standardAnswers, 100, q.tags);
-                const matchedTag = q.tags.find(tag => Object.hasOwn(tagToPole, tag));
-                if (matchedTag) this.pools[tagToPole[matchedTag] as Pole].push(question);
+                const matchedTag = q.tags.find(tag => {
+                    const hasPole = Object.hasOwn(tagToPole, tag);
+                    return hasPole;
+                });
+                if (matchedTag) {this.pools[tagToPole[matchedTag] as Pole].push(question);}
             }
         }
     }
@@ -101,9 +104,10 @@ export class LeadershipQuestioner implements IQuestioner {
 
     private getQuestionFromPole(pole: Pole): Question | undefined {
         const pool = this.pools[pole];
-        if (pool.length === 0) return undefined;
+        if (pool.length === 0) {return undefined;}
 
-        const randomQuestionIndex = Math.floor(Math.random() * pool.length);
+        const randomPosition = Math.random() * pool.length;
+        const randomQuestionIndex = Math.floor(randomPosition);
         const question = pool[randomQuestionIndex];
         pool.splice(randomQuestionIndex, 1);
 
@@ -127,7 +131,7 @@ export class LeadershipQuestioner implements IQuestioner {
         // labels, so those two really are empty. The stem and the first four
         // are always non-empty, so a fallback there is a branch no execution
         // can take. QUIZ-060.
-        return [
+        const questionAndAnswers: [string, string, string, string, string, string, string] = [
             question.message(),
             question.answer(0),
             question.answer(1),
@@ -136,6 +140,7 @@ export class LeadershipQuestioner implements IQuestioner {
             question.answer(4) || "",
             question.answer(5) || ""
         ];
+        return questionAndAnswers;
     }
 
     public displayCategory(): string {
@@ -164,11 +169,13 @@ export class LeadershipQuestioner implements IQuestioner {
     }
 
     public getCurrentQuestionMmr(): number {
-        return this.currentQuestion?.mmr() || 100;
+        const mmr = this.currentQuestion?.mmr();
+        return mmr || 100;
     }
 
     public getCurrentQuestionTags(): string[] {
-        return this.currentQuestion?.tags() || [];
+        const tags = this.currentQuestion?.tags();
+        return tags || [];
     }
 
     public getCurrentQuestion(): Question | undefined {
@@ -192,11 +199,13 @@ export class LeadershipQuestioner implements IQuestioner {
     }
 
     public getPersonalityType(): string | undefined {
-        return this.calculateLeadershipStyle();
+        const leadershipStyle = this.calculateLeadershipStyle();
+        return leadershipStyle;
     }
 
     public getPersonalityScores(): Record<string, number> | undefined {
-        return this.getStyleScores();
+        const styleScores = this.getStyleScores();
+        return styleScores;
     }
 
     /**

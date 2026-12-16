@@ -29,6 +29,12 @@ export type CategoryLabels = {
 
 export type Difficulty = 'easy' | 'medium' | 'hard' | 'extreme';
 
+function randomIndex(length: number): number {
+    const randomPosition = Math.random() * length;
+    const index = Math.floor(randomPosition);
+    return index;
+}
+
 export class TieredQuestioner implements IQuestioner {
     // Original answer positions that reach the player: a, b, c, e. Position 2
     // (c) is the correct answer. Slots 3 and 5 are empty in a tiered bank.
@@ -109,21 +115,30 @@ export class TieredQuestioner implements IQuestioner {
     }
 
     private loadQuestions(rawList: RawQuestion[], defaultMmr: number): Question[] {
-        return rawList.map(raw => new Question(
-            raw.question,
-            // Slots 3 and 5 stay empty. Question holds a six-tuple because the
-            // Likert questioners fill all six; a tiered bank offers four.
-            [raw.a, raw.b, raw.c, '', raw.e, ''],
-            raw.mmr ?? defaultMmr,
-            raw.tags ?? [],
-            raw.explanation ?? '',
+        const questions = rawList.map(raw => {
+            const mmr = raw.mmr ?? defaultMmr;
+            const tags = raw.tags ?? [];
+            const explanation = raw.explanation ?? '';
             // Keyed by stem, since a bank array carries no file identity here.
-            // scripts/generate-citations.mjs fails the build if a ledger
+            // domain/scripts/generate-citations.mjs fails the build if a ledger
             // reference stops resolving, so a miss here means "not researched",
             // never "stem was reworded".
-            citationsByStem[raw.question] ?? [],
-            raw.setup ?? ''
-        ));
+            const citations = citationsByStem[raw.question] ?? [];
+            const setup = raw.setup ?? '';
+            const question = new Question(
+                raw.question,
+                // Slots 3 and 5 stay empty. Question holds a six-tuple because the
+                // Likert questioners fill all six; a tiered bank offers four.
+                [raw.a, raw.b, raw.c, '', raw.e, ''],
+                mmr,
+                tags,
+                explanation,
+                citations,
+                setup
+            );
+            return question;
+        });
+        return questions;
     }
 
     /**
@@ -150,51 +165,56 @@ export class TieredQuestioner implements IQuestioner {
             // samples the bank rather than one rung of it. An empty tier is out
             // of the draw for the same reason the walk below skips it: a blank
             // question is reachable in normal play otherwise.
-            if (stocked.length === 0) return [];
+            if (stocked.length === 0) {return [];}
 
             // QUIZ-079 comes first. A requeued question sits in the tier it came
             // from, and a uniform pick would step over that tier and leave the
             // second attempt to chance. Narrowing the draw to the tiers holding
             // one keeps the requeue a promise rather than a lottery.
-            const holdingRequeued = stocked.filter(([, questions]) =>
-                questions.some(question => this.prioritised.includes(question)));
+            const holdingRequeued = stocked.filter(([, questions]) => {
+                const holdsRequeued = questions.some(question => this.prioritised.includes(question));
+                return holdsRequeued;
+            });
             const pool = holdingRequeued.length > 0 ? holdingRequeued : stocked;
 
-            const picked = pool[Math.floor(Math.random() * pool.length)];
+            const picked = pool[randomIndex(pool.length)];
             this.currentQuestionDifficulty = picked[0];
             return picked[1];
         }
 
         const start = tiers.findIndex(([tier]) => tier === this.currentQuestionDifficulty);
         const byDistance = [...tiers];
-        byDistance.sort(
-            (left, right) =>
-                Math.abs(tiers.indexOf(left) - start) - Math.abs(tiers.indexOf(right) - start)
-        );
+        byDistance.sort((left, right) => {
+            const leftOffset = tiers.indexOf(left) - start;
+            const leftDistance = Math.abs(leftOffset);
+            const rightOffset = tiers.indexOf(right) - start;
+            const rightDistance = Math.abs(rightOffset);
+            return leftDistance - rightDistance;
+        });
 
         const found = byDistance.find(([, questions]) => questions.length > 0);
-        if (!found) return [];
+        if (!found) {return [];}
 
         this.currentQuestionDifficulty = found[0];
         return found[1];
     }
 
     public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
-        this.currentQuestionIdxOrdering = Math.floor(Math.random() * this.randIdx.length);
+        this.currentQuestionIdxOrdering = randomIndex(this.randIdx.length);
 
         const pool = this.poolToDrawFrom();
-        if (pool.length === 0) return ['', '', '', '', '', '', ''];
+        if (pool.length === 0) {return ['', '', '', '', '', '', ''];}
 
         // A requeued question is asked before the tier's unseen ones, so it is
         // a second attempt at something explained rather than a lottery.
         const requeuedIndex = pool.findIndex(question => this.prioritised.includes(question));
-        const questionIndex = requeuedIndex === -1 ? Math.floor(Math.random() * pool.length) : requeuedIndex;
+        const questionIndex = requeuedIndex === -1 ? randomIndex(pool.length) : requeuedIndex;
         this.currentQuestion = pool[questionIndex];
         pool.splice(questionIndex, 1);
 
         const idxs = this.randIdx[this.currentQuestionIdxOrdering];
         const q = this.currentQuestion!;
-        return [
+        const questionAndAnswers: [string, string, string, string, string, string, string] = [
             q.message(),
             q.answer(idxs[0]),
             q.answer(idxs[1]),
@@ -203,6 +223,7 @@ export class TieredQuestioner implements IQuestioner {
             '',
             ''
         ];
+        return questionAndAnswers;
     }
 
     /**
@@ -215,7 +236,7 @@ export class TieredQuestioner implements IQuestioner {
     public resumeAt(tier: Difficulty): void {
         // QUIZ-153. A random draw has nowhere to resume to, and honouring a
         // stored tier would say the sitting starts somewhere it does not.
-        if (this.drawsAtRandom) return;
+        if (this.drawsAtRandom) {return;}
         this.currentQuestionDifficulty = tier;
     }
 
@@ -248,6 +269,25 @@ export class TieredQuestioner implements IQuestioner {
         this.prioritised = [...questions];
     }
 
+    /**
+    Every question the four tiers hold, easy first. QUIZ-885: the player
+    filter and the top-tier MMR read the bank through this, not through the
+    private fields.
+    */
+    public allQuestions(): Question[] {
+        return [...this.easy, ...this.medium, ...this.hard, ...this.extreme];
+    }
+
+    /**
+    Takes out every question that fails the test, in each tier. QUIZ-885.
+    */
+    public keepOnly(isKept: (question: Question) => boolean): void {
+        this.easy = this.easy.filter(question => isKept(question));
+        this.medium = this.medium.filter(question => isKept(question));
+        this.hard = this.hard.filter(question => isKept(question));
+        this.extreme = this.extreme.filter(question => isKept(question));
+    }
+
     public displayCategory(): string {
         return this.categoryLabels[this.currentQuestionDifficulty];
     }
@@ -266,7 +306,7 @@ export class TieredQuestioner implements IQuestioner {
     ): { resetCorrect: boolean; resetWrong: boolean } {
         // QUIZ-153. A random draw has no rung to climb, and moving one would
         // change which tier the next question is reported as coming from.
-        if (this.drawsAtRandom) return { resetCorrect: false, resetWrong: false };
+        if (this.drawsAtRandom) {return { resetCorrect: false, resetWrong: false };}
 
         let isResetCorrect = false;
         let isResetWrong = false;
@@ -294,8 +334,14 @@ export class TieredQuestioner implements IQuestioner {
         return { isCorrect, partialCredit: isCorrect ? 1 : 0 };
     }
 
-    public getCurrentQuestionMmr(): number  { return this.currentQuestion?.mmr?.() ?? 100; }
-    public getCurrentQuestionTags(): string[] { return this.currentQuestion?.tags?.() ?? []; }
+    public getCurrentQuestionMmr(): number {
+        const mmr = this.currentQuestion?.mmr?.();
+        return mmr ?? 100;
+    }
+    public getCurrentQuestionTags(): string[] {
+        const tags = this.currentQuestion?.tags?.();
+        return tags ?? [];
+    }
     public getCurrentQuestion(): Question | undefined { return this.currentQuestion; }
     public getCurrentAnswerOrdering(): number[] { return this.randIdx[this.currentQuestionIdxOrdering]; }
     public getPersonalityType(): undefined { return; }

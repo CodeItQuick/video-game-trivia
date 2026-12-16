@@ -3,14 +3,19 @@ import { computed, ref } from 'vue';
 import { ToggleGroupItem, ToggleGroupRoot } from 'reka-ui';
 import type { Graphic } from '../lesson-types';
 
-const props = defineProps<{ graphic: Extract<Graphic, { kind: 'toggle' }> }>();
+const properties = defineProps<{ graphic: Extract<Graphic, { kind: 'toggle' }> }>();
 
 const open = ref('0');
-const state = computed(() => props.graphic.states[Number(open.value)]!);
+const state = computed(() => {
+  const openIndex = Number(open.value);
+  const openState = properties.graphic.states[openIndex]!;
+  return openState;
+});
 
 // An empty value means the reader clicked the open control. Keep the open state.
 const select = (value: unknown) => {
-  if (typeof value === 'string' && value !== '') open.value = value;
+  const isStateValue = typeof value === 'string' && value !== '';
+  if (isStateValue) {open.value = value;}
 };
 </script>
 

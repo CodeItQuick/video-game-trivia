@@ -27,8 +27,10 @@ beforeEach(async () => {
 afterEach(() => vi.restoreAllMocks());
 
 const statisticsOf = async (sessionId) => {
-    const response = await server.app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
-    return JSON.parse(response.body);
+    const statisticsRequest = { method: 'GET', url: `/api/statistics?session_id=${sessionId}` };
+    const response = await server.app.inject(statisticsRequest);
+    const statistics = JSON.parse(response.body);
+    return statistics;
 };
 
 describe('the belief audit', () => {
@@ -41,22 +43,28 @@ describe('the belief audit', () => {
     });
 
     it('names the measured claim and its sources beside each folklore one', async () => {
-        vi.spyOn(Math, 'random').mockImplementation(seededRandom(SOME_FOLKLORE_WRONG));
+        const randomSpy = vi.spyOn(Math, 'random');
+        const seeded = seededRandom(SOME_FOLKLORE_WRONG);
+        randomSpy.mockImplementation(seeded);
         const sessionId = await playToGameOver(server.app,'security');
 
         const { beliefAudit: audit } = await statisticsOf(sessionId);
 
         expect(audit).not.toHaveLength(0);
-        expect(audit).toEqual(audit.map(() => ({
+        const cited = {
             question: expect.stringMatching(/./),
             folklore: expect.stringMatching(/./),
             measuredInstead: expect.any(String),
             sources: expect.any(Array),
-        })));
+        };
+        const everyEntryCited = audit.map(() => cited);
+        expect(audit).toEqual(everyEntryCited);
     });
 
     it('is an empty list, not a missing one, for a researched run with no folklore wrong', async () => {
-        vi.spyOn(Math, 'random').mockImplementation(seededRandom(NO_FOLKLORE_WRONG));
+        const randomSpy = vi.spyOn(Math, 'random');
+        const seeded = seededRandom(NO_FOLKLORE_WRONG);
+        randomSpy.mockImplementation(seeded);
         const sessionId = await playToGameOver(server.app,'security');
 
         const stats = await statisticsOf(sessionId);

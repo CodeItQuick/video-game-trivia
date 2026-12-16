@@ -33,7 +33,8 @@ export function sittingFavouringSecondPoles(questioner: LeadershipQuestioner): v
     for (let asked = 0; asked < questioner.totalQuestionsNeeded; asked++) {
         questioner.displayQuestionAndAnswers();
         const pole = questioner.getCurrentCategory();
-        questioner.answer(SECOND_POLES.has(pole) ? MOSTLY_AGREE : MOSTLY_DISAGREE);
+        const guess = SECOND_POLES.has(pole) ? MOSTLY_AGREE : MOSTLY_DISAGREE;
+        questioner.answer(guess);
     }
 }
 
@@ -45,7 +46,8 @@ export function sitting(questioner: LeadershipQuestioner, guess: number): string
 
     for (let asked = 0; asked < questioner.totalQuestionsNeeded; asked++) {
         questioner.displayQuestionAndAnswers();
-        categories.push(questioner.getCurrentCategory());
+        const category = questioner.getCurrentCategory();
+        categories.push(category);
         questioner.answer(guess);
     }
     return categories;

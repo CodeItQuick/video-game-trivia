@@ -10,7 +10,8 @@ import {
 
 describe('leadershipDimensions', () => {
   it('lists the four bipolar dimensions in display order', () => {
-    expect(leadershipDimensions.map(dimension => dimension.key)).toEqual(['DF', 'AU', 'TP', 'SC']);
+    const keys = leadershipDimensions.map(dimension => dimension.key);
+    expect(keys).toEqual(['DF', 'AU', 'TP', 'SC']);
   });
 
   it('keys each dimension by its own two pole letters', () => {
@@ -29,62 +30,79 @@ describe('letterLabel', () => {
     S: 'Assertive', C: 'Collaborative',
   };
 
-  for (const [letter, label] of Object.entries(labels)) {
-    it(`reads ${letter} as ${label}`, () => {
-      expect(letterLabel(letter)).toBe(label);
+  const letterLabels = Object.entries(labels);
+  for (const [letter, label] of letterLabels) {
+    const testName = `reads ${letter} as ${label}`;
+    it(testName, () => {
+      const readLabel = letterLabel(letter);
+      expect(readLabel).toBe(label);
     });
   }
 
   it('returns an unknown letter unchanged rather than blank', () => {
-    expect(letterLabel('Z')).toBe('Z');
+    const readLabel = letterLabel('Z');
+    expect(readLabel).toBe('Z');
   });
 });
 
 describe('styleName', () => {
   it('names the decisive, delivery-leaning analyst', () => {
-    expect(styleName('DATS')).toBe('The Directive Delivery Analyst');
+    const name = styleName('DATS');
+    expect(name).toBe('The Directive Delivery Analyst');
   });
 
   it('names the facilitative, people-leaning navigator', () => {
-    expect(styleName('FUPC')).toBe('The Facilitative People Navigator');
+    const name = styleName('FUPC');
+    expect(name).toBe('The Facilitative People Navigator');
   });
 
   it('reads the noun from the second letter only', () => {
-    expect(styleName('DUTS')).toBe('The Directive Delivery Navigator');
+    const name = styleName('DUTS');
+    expect(name).toBe('The Directive Delivery Navigator');
   });
 
   it('ignores the fourth letter, which names no part of the style', () => {
-    expect(styleName('DATC')).toBe(styleName('DATS'));
+    const name = styleName('DATC');
+    expect(name).toBe('The Directive Delivery Analyst');
   });
 
   it('returns an empty name for a code that is not four letters', () => {
-    expect(styleName('DAT')).toBe('');
+    const name = styleName('DAT');
+    expect(name).toBe('');
   });
 });
 
 describe('axisPosition', () => {
   it('puts a neutral score at the midpoint', () => {
-    expect(axisPosition(0)).toBe(50);
+    const position = axisPosition(0);
+    expect(position).toBe(50);
   });
 
   it('puts the maximum positive score at the positive pole', () => {
-    expect(axisPosition(MAX_DIMENSION_SCORE)).toBe(100);
+    const position = axisPosition(MAX_DIMENSION_SCORE);
+    expect(position).toBe(100);
   });
 
   it('puts the maximum negative score at the negative pole', () => {
-    expect(axisPosition(-MAX_DIMENSION_SCORE)).toBe(0);
+    const position = axisPosition(-MAX_DIMENSION_SCORE);
+    expect(position).toBe(0);
   });
 
   it('places a half-strength lean a quarter of the way out', () => {
-    expect(axisPosition(9)).toBe(75);
+    const position = axisPosition(9);
+    expect(position).toBe(75);
   });
 
   it('clamps a score above the maximum to the pole', () => {
-    expect(axisPosition(MAX_DIMENSION_SCORE + 100)).toBe(100);
+    const aboveMaximum = MAX_DIMENSION_SCORE + 100;
+    const position = axisPosition(aboveMaximum);
+    expect(position).toBe(100);
   });
 
   it('clamps a score below the minimum to the pole', () => {
-    expect(axisPosition(-MAX_DIMENSION_SCORE - 100)).toBe(0);
+    const belowMinimum = -MAX_DIMENSION_SCORE - 100;
+    const position = axisPosition(belowMinimum);
+    expect(position).toBe(0);
   });
 });
 
@@ -100,15 +118,20 @@ describe('leanStrength', () => {
   ];
 
   for (const band of bands) {
-    it(`calls a score of ${band.score} ${band.strength}`, () => {
-      expect(leanStrength(band.score)).toBe(band.strength);
+    const testName = `calls a score of ${band.score} ${band.strength}`;
+    it(testName, () => {
+      const strength = leanStrength(band.score);
+      expect(strength).toBe(band.strength);
     });
   }
 
   const positiveBands = bands.filter(candidate => candidate.score > 0);
   for (const band of positiveBands) {
-    it(`calls a score of -${band.score} ${band.strength} too`, () => {
-      expect(leanStrength(-band.score)).toBe(band.strength);
+    const testName = `calls a score of -${band.score} ${band.strength} too`;
+    it(testName, () => {
+      const negativeScore = -band.score;
+      const strength = leanStrength(negativeScore);
+      expect(strength).toBe(band.strength);
     });
   }
 });

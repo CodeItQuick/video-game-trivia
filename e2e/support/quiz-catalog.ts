@@ -118,7 +118,7 @@ export const allQuizzes: Quiz[] = loadQuizzes();
 export interface TrackBranch {
     /** The track that carries it, e.g. `backend-developer`. */
     trackId: string;
-    /** The branch's own id, which is what `#start-branch-<id>` uses. */
+    /** The branch's own id, which is what `#branch-<id>` uses. */
     branchId: string;
     /** The quiz the branch starts. Joined on questionerType, not on the id. */
     quiz: Quiz;

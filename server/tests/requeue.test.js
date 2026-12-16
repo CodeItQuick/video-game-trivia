@@ -11,10 +11,12 @@ in its tier, and leaves the queue once it is answered correctly.
 The app reaches its stores through require, so this file does too: an import
 would build a second in-memory store and read an empty one.
 */
-const require = createRequire(import.meta.url);
-const answeredStore = require('../src/answered-questions.js').createAnsweredQuestions();
-const { questionKey } = require('../src/question-key.js');
-const { REQUEUE_LIMIT, bankQuestions } = require('../src/player-questioner.js');
+const thisModule = import.meta.url;
+const require = createRequire(thisModule);
+const answeredQuestions = require('../src/answered-questions.js');
+const answeredStore = answeredQuestions.createAnsweredQuestions();
+const { questionKey } = require('../src/domain/dist/question-key.js');
+const { REQUEUE_LIMIT, bankQuestions } = require('../src/domain/dist/questioners/player-questioner.js');
 const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
 
 const QUIZ = 'concurrency';
@@ -25,14 +27,25 @@ its own tier, so one from `hard` would not be met until the player climbed.
 
 Only stems that appear once in the whole bank are used, because these tests
 recognise a question by its stem and two questions may share one. That is
-why `question-key.js` hashes the answers as well.
+why `domain/src/question-key.ts` hashes the answers as well.
 */
 function easyQuestions(count) {
     const questioner = QuestionerFactory.create(QUIZ);
-    const stems = bankQuestions(QUIZ).map(question => question.message());
-    const isUnique = stem => stems.filter(other => other === stem).length === 1;
+    const bank = bankQuestions(QUIZ);
+    const stems = bank.map((question) => {
+        const stem = question.message();
+        return stem;
+    });
+    const isUnique = (question) => {
+        const stem = question.message();
+        const sameStems = stems.filter(other => other === stem);
+        const isOnce = sameStems.length === 1;
+        return isOnce;
+    };
 
-    return questioner.easy.filter(question => isUnique(question.message())).slice(0, count);
+    const unique = questioner.easy.filter(question => isUnique(question));
+    const firstUnique = unique.slice(0, count);
+    return firstUnique;
 }
 
 // A fresh app and a new player for each test, read through this holder.
@@ -48,17 +61,22 @@ beforeEach(async () => {
 /**
 Marks these questions as asked and answered wrongly, without playing.
 */
-const alreadyGotWrong = questions =>
-    recordWrongAnswers(answeredStore, state.player, QUIZ, questions.map(question => questionKey(question)));
+const alreadyGotWrong = (questions) => {
+    const keys = questions.map(question => questionKey(question));
+    const recording = recordWrongAnswers(answeredStore, state.player, QUIZ, keys);
+    return recording;
+};
 
 /**
 Sits this quiz as this player, answering `count` questions with `answerIndex`.
 Answers the stems asked, in order, and the last answer payload.
 */
 async function sitThisQuiz(count, answerIndex = 1) {
-    const { asked, lastAnswer } = await sitQuestions(state.app, `questioner_type=${QUIZ}&player_id=${state.player}`, count, answerIndex);
+    const query = `questioner_type=${QUIZ}&player_id=${state.player}`;
+    const { asked, lastAnswer } = await sitQuestions(state.app, query, count, answerIndex);
     // The payload's question is the stem followed by its answers.
-    return { asked: asked.map(payload => payload.question[0]), lastAnswer };
+    const askedStems = asked.map(payload => payload.question[0]);
+    return { asked: askedStems, lastAnswer };
 }
 
 describe('a question answered wrongly', () => {
@@ -68,7 +86,10 @@ describe('a question answered wrongly', () => {
         // shows third: answer 3 is right and answer 1 is wrong.
         const RIGHT = 3;
         const WRONG = 1;
-        beforeEach(() => vi.spyOn(Math, 'random').mockReturnValue(0));
+        beforeEach(() => {
+            const random = vi.spyOn(Math, 'random');
+            random.mockReturnValue(0);
+        });
         afterEach(() => vi.restoreAllMocks());
 
         it('is recorded as wrong', async () => {
@@ -94,16 +115,19 @@ describe('a question answered wrongly', () => {
 
         const { asked } = await sitThisQuiz(1);
 
-        expect(asked[0]).toBe(missed.message());
+        const missedStem = missed.message();
+        expect(asked[0]).toBe(missedStem);
     });
 
     it('leaves the queue once it is answered correctly', async () => {
         const [missed] = easyQuestions(1);
         await alreadyGotWrong([missed]);
 
-        await answeredStore.markAnswer(state.player, QUIZ, questionKey(missed), true);
+        const missedKey = questionKey(missed);
+        await answeredStore.markAnswer(state.player, QUIZ, missedKey, true);
 
-        expect(await answeredStore.wrongKeysFor(state.player, QUIZ)).not.toContain(questionKey(missed));
+        const wrongKeys = await answeredStore.wrongKeysFor(state.player, QUIZ);
+        expect(wrongKeys).not.toContain(missedKey);
     });
 
     it('is not filtered out as a question the player has already seen', async () => {
@@ -114,16 +138,23 @@ describe('a question answered wrongly', () => {
 
         // QUIZ-074 removes an answered question from the bank. This is the one
         // case where that exclusion must not apply.
-        expect(asked).toContain(missed.message());
+        const missedStem = missed.message();
+        expect(asked).toContain(missedStem);
     });
 
     it('never crowds the unseen questions out of a sitting', async () => {
-        const missed = easyQuestions(REQUEUE_LIMIT + 2);
+        const overTheLimit = REQUEUE_LIMIT + 2;
+        const missed = easyQuestions(overTheLimit);
         await alreadyGotWrong(missed);
 
         const { asked } = await sitThisQuiz(10);
 
-        const seenBefore = asked.filter(stem => missed.some(question => question.message() === stem));
+        const missedMessages = missed.map((question) => {
+            const stem = question.message();
+            return stem;
+        });
+        const missedStems = new Set(missedMessages);
+        const seenBefore = asked.filter(stem => missedStems.has(stem));
         expect(seenBefore.length).toBeLessThanOrEqual(REQUEUE_LIMIT);
         expect(asked).toHaveLength(10);
     });

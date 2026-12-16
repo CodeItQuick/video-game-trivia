@@ -3,7 +3,8 @@ import { createRequire } from 'node:module';
 import { UNREACHABLE } from './support/database.js';
 import { storeResults } from './support/results.js';
 
-const require = createRequire(import.meta.url);
+const thisModule = import.meta.url;
+const require = createRequire(thisModule);
 const {
     InMemoryResultsRepository,
     PostgresResultsRepository,
@@ -22,10 +23,12 @@ const SITTING = {
 A Postgres repository pointed at nothing, with its fallback logging silenced.
 */
 function repositoryWithoutADatabase() {
-    return new PostgresResultsRepository({
+    const silent = { error: () => {} };
+    const repository = new PostgresResultsRepository({
         connectionString: UNREACHABLE,
-        logger: { error: () => {} }
+        logger: silent
     });
+    return repository;
 }
 
 afterEach(() => vi.unstubAllEnvs());
@@ -36,13 +39,15 @@ describe('InMemoryResultsRepository', () => {
 
         await repository.save(SITTING);
 
-        expect(await repository.findById('session-1')).toEqual(SITTING);
+        const found = await repository.findById('session-1');
+        expect(found).toEqual(SITTING);
     });
 
     it('returns null for a session it never stored', async () => {
         const repository = new InMemoryResultsRepository();
 
-        expect(await repository.findById('session-1')).toBeNull();
+        const found = await repository.findById('session-1');
+        expect(found).toBeNull();
     });
 
     it('keeps the later sitting when a session id is saved twice', async () => {
@@ -61,13 +66,15 @@ describe('createResultsRepository', () => {
     it('selects the in-memory store when DATABASE_URL is absent', () => {
         vi.stubEnv('DATABASE_URL');
 
-        expect(createResultsRepository()).toBeInstanceOf(InMemoryResultsRepository);
+        const repository = createResultsRepository();
+        expect(repository).toBeInstanceOf(InMemoryResultsRepository);
     });
 
     it('selects Postgres when DATABASE_URL names a database', () => {
         vi.stubEnv('DATABASE_URL', UNREACHABLE);
 
-        expect(createResultsRepository()).toBeInstanceOf(PostgresResultsRepository);
+        const repository = createResultsRepository();
+        expect(repository).toBeInstanceOf(PostgresResultsRepository);
     });
 });
 
@@ -75,7 +82,9 @@ describe('createResultsRepository', () => {
 // picks Postgres. The sitting must survive that, minus its durability.
 describe('PostgresResultsRepository with the database down', () => {
     it('saves without throwing', async () => {
-        await expect(repositoryWithoutADatabase().save(SITTING)).resolves.toBeUndefined();
+        const repository = repositoryWithoutADatabase();
+        const saving = repository.save(SITTING);
+        await expect(saving).resolves.toBeUndefined();
     });
 
     it('reads the sitting back from memory', async () => {
@@ -83,11 +92,14 @@ describe('PostgresResultsRepository with the database down', () => {
 
         await repository.save(SITTING);
 
-        expect(await repository.findById('session-1')).toEqual(SITTING);
+        const found = await repository.findById('session-1');
+        expect(found).toEqual(SITTING);
     });
 
     it('returns null for a session it never stored', async () => {
-        expect(await repositoryWithoutADatabase().findById('session-1')).toBeNull();
+        const repository = repositoryWithoutADatabase();
+        const record = await repository.findById('session-1');
+        expect(record).toBeNull();
     });
 });
 
@@ -111,7 +123,9 @@ describe('InMemoryResultsRepository.findAll', () => {
 
         const found = await repository.findAll(ALL);
 
-        expect(found.map(record => record.sessionId)).toEqual(['session-2', 'session-1', 'session-0']);
+        const sessions = found.map(record => record.sessionId);
+
+        expect(sessions).toEqual(['session-2', 'session-1', 'session-0']);
     });
 
     it('keeps only the quiz the caller named', async () => {
@@ -119,7 +133,9 @@ describe('InMemoryResultsRepository.findAll', () => {
 
         const found = await repository.findAll({ ...ALL, questionerType: 'security' });
 
-        expect(found.map(record => record.sessionId)).toEqual(['session-2']);
+        const sessions = found.map(record => record.sessionId);
+
+        expect(sessions).toEqual(['session-2']);
     });
 
     it('keeps only the player the caller named', async () => {
@@ -127,7 +143,9 @@ describe('InMemoryResultsRepository.findAll', () => {
 
         const found = await repository.findAll({ ...ALL, playerName: 'Sam' });
 
-        expect(found.map(record => record.sessionId)).toEqual(['session-2']);
+        const sessions = found.map(record => record.sessionId);
+
+        expect(sessions).toEqual(['session-2']);
     });
 
     it('drops a sitting finished before the from date', async () => {
@@ -135,7 +153,9 @@ describe('InMemoryResultsRepository.findAll', () => {
 
         const found = await repository.findAll({ ...ALL, from: '2026-08-30T00:00:00.000Z' });
 
-        expect(found.map(record => record.sessionId)).toEqual(['session-2', 'session-1']);
+        const sessions = found.map(record => record.sessionId);
+
+        expect(sessions).toEqual(['session-2', 'session-1']);
     });
 
     it('drops a sitting finished after the to date', async () => {
@@ -143,7 +163,9 @@ describe('InMemoryResultsRepository.findAll', () => {
 
         const found = await repository.findAll({ ...ALL, to: '2026-08-30T23:59:59.000Z' });
 
-        expect(found.map(record => record.sessionId)).toEqual(['session-1', 'session-0']);
+        const sessions = found.map(record => record.sessionId);
+
+        expect(sessions).toEqual(['session-1', 'session-0']);
     });
 
     it('pages from the offset the caller gave', async () => {
@@ -151,7 +173,9 @@ describe('InMemoryResultsRepository.findAll', () => {
 
         const found = await repository.findAll({ limit: 1, offset: 1 });
 
-        expect(found.map(record => record.sessionId)).toEqual(['session-1']);
+        const sessions = found.map(record => record.sessionId);
+
+        expect(sessions).toEqual(['session-1']);
     });
 });
 
@@ -163,7 +187,9 @@ describe('PostgresResultsRepository.findAll with the database down', () => {
 
         const found = await repository.findAll(ALL);
 
-        expect(found.map(record => record.sessionId)).toEqual(['session-2', 'session-1']);
+        const sessions = found.map(record => record.sessionId);
+
+        expect(sessions).toEqual(['session-2', 'session-1']);
     });
 
     // Every filter at once, because each one adds a placeholder to the WHERE
@@ -181,7 +207,9 @@ describe('PostgresResultsRepository.findAll with the database down', () => {
             to: '2026-09-01T00:00:00.000Z'
         });
 
-        expect(found.map(record => record.sessionId)).toEqual(['session-2']);
+        const sessions = found.map(record => record.sessionId);
+
+        expect(sessions).toEqual(['session-2']);
     });
 });
 
@@ -227,7 +255,9 @@ describe('a finished result keyed to the player who sat it', () => {
 
         const found = await repository.findAll({ playerId: 'guid-alice', ...ALL });
 
-        expect(found.map(record => record.sessionId)).toEqual(['session-alice-2', 'session-alice-1']);
+        const sessions = found.map(record => record.sessionId);
+
+        expect(sessions).toEqual(['session-alice-2', 'session-alice-1']);
     });
 
     it('does not list another player who typed the same name', async () => {
@@ -235,7 +265,9 @@ describe('a finished result keyed to the player who sat it', () => {
 
         const found = await repository.findAll({ playerId: 'guid-bob', ...ALL });
 
-        expect(found.map(record => record.playerName)).toEqual(['Bob']);
+        const names = found.map(record => record.playerName);
+
+        expect(names).toEqual(['Bob']);
     });
 
     it('leaves a sitting with no id out of a player listing', async () => {
@@ -243,7 +275,9 @@ describe('a finished result keyed to the player who sat it', () => {
 
         const found = await repository.findAll({ playerId: 'guid-alice', ...ALL });
 
-        expect(found.map(record => record.sessionId)).not.toContain('session-anon');
+        const sessions = found.map(record => record.sessionId);
+
+        expect(sessions).not.toContain('session-anon');
     });
 
     it('still lists a sitting with no id when nobody is named', async () => {

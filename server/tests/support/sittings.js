@@ -10,10 +10,12 @@ Starts a sitting, sat by `playerId` when one is given.
 */
 export async function startSitting(app, questionerType, playerId) {
     const player = playerId === undefined ? '' : `&player_id=${playerId}`;
-    const startResponse = await app.inject({ method: 'GET', url: `/api/?questioner_type=${questionerType}${player}` });
+    const startRequest = { method: 'GET', url: `/api/?questioner_type=${questionerType}${player}` };
+    const startResponse = await app.inject(startRequest);
     const sessionId = JSON.parse(startResponse.body).sessionId;
     // Game.askQuestion returns early without a player, so nothing gets scored.
-    await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
+    const newGameRequest = { method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` };
+    await app.inject(newGameRequest);
     return sessionId;
 }
 
@@ -21,12 +23,15 @@ export async function playToGameOver(app, questionerType, playerId) {
     const sessionId = await startSitting(app, questionerType, playerId);
 
     for (let asked = 0; asked < MAX_QUESTIONS; asked++) {
-        await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-        const response = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
-        if (JSON.parse(response.body).gameOver) return sessionId;
+        const askRequest = { method: 'GET', url: `/api/ask-question?session_id=${sessionId}` };
+        await app.inject(askRequest);
+        const answerRequest = { method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` };
+        const response = await app.inject(answerRequest);
+        if (JSON.parse(response.body).gameOver) {return sessionId;}
     }
 
-    throw new Error(`${questionerType} did not finish within ${MAX_QUESTIONS} questions`);
+    const unfinishedMessage = `${questionerType} did not finish within ${MAX_QUESTIONS} questions`;
+    throw new Error(unfinishedMessage);
 }
 
 /**
@@ -35,18 +40,24 @@ answers `count` questions with `answerIndex`. Answers the start body, every
 ask-question payload and every answer payload in order, and the last answer.
 */
 export async function sitQuestions(app, query, count, answerIndex = 1) {
-    const startResponse = await app.inject({ method: 'GET', url: `/api/?${query}` });
+    const startRequest = { method: 'GET', url: `/api/?${query}` };
+    const startResponse = await app.inject(startRequest);
     const start = JSON.parse(startResponse.body);
 
     const asked = [];
     const answers = [];
     for (let answered = 0; answered < count; answered++) {
-        const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${start.sessionId}` });
-        asked.push(JSON.parse(question.body));
-        const result = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${start.sessionId}&answer_idx=${answerIndex}` });
-        answers.push(JSON.parse(result.body));
+        const askRequest = { method: 'GET', url: `/api/ask-question?session_id=${start.sessionId}` };
+        const question = await app.inject(askRequest);
+        const questionPayload = JSON.parse(question.body);
+        asked.push(questionPayload);
+        const answerRequest = { method: 'GET', url: `/api/answer-question?session_id=${start.sessionId}&answer_idx=${answerIndex}` };
+        const result = await app.inject(answerRequest);
+        const answerPayload = JSON.parse(result.body);
+        answers.push(answerPayload);
     }
-    return { start, asked, answers, lastAnswer: answers.at(-1) };
+    const lastAnswer = answers.at(-1);
+    return { start, asked, answers, lastAnswer };
 }
 
 /**
@@ -72,7 +83,91 @@ export async function sitUntilRecycled(app, questionerType, playerId) {
     const query = `questioner_type=${questionerType}&player_id=${playerId}`;
     for (let sittings = 0; sittings < MAX_SITTINGS; sittings++) {
         const { start } = await sitQuestions(app, query, 10);
-        if (start.recycled) return { recycled: start, sittings };
+        if (start.recycled) {return { recycled: start, sittings };}
     }
-    throw new Error(`${questionerType} had not recycled after ${MAX_SITTINGS} sittings`);
+    const notRecycledMessage = `${questionerType} had not recycled after ${MAX_SITTINGS} sittings`;
+    throw new Error(notRecycledMessage);
+}
+
+/**
+The JSON body of a GET to `url`.
+*/
+export async function getJson(app, url) {
+    const response = await app.inject({ method: 'GET', url });
+    const body = JSON.parse(response.body);
+    return body;
+}
+
+const MAX_BRANCH_QUESTIONS = 40;
+
+/**
+Sits one whole-branch agentic-coding sitting for `player` with every answer
+right. Needs `Math.random` held at 0, so RIGHT_ON_A_ZERO_DRAW is right.
+*/
+export async function sitAllRight(app, player) {
+    const startUrl = `/api/?questioner_type=agentic-coding&player_id=${player}`;
+    const start = await getJson(app, startUrl);
+    for (let asked = 0; asked < MAX_BRANCH_QUESTIONS; asked++) {
+        const askUrl = `/api/ask-question?session_id=${start.sessionId}`;
+        await getJson(app, askUrl);
+        const answerUrl = `/api/answer-question?session_id=${start.sessionId}&answer_idx=${RIGHT_ON_A_ZERO_DRAW}`;
+        const answer = await getJson(app, answerUrl);
+        if (answer.gameOver) {return;}
+    }
+    const unendedMessage = `the sitting did not end within ${MAX_BRANCH_QUESTIONS} questions`;
+    throw new Error(unendedMessage);
+}
+
+/**
+Sits `sittings` whole-branch sittings for `player`, every answer right.
+*/
+export async function sitAllRightRepeatedly(app, player, sittings) {
+    for (let sitting = 0; sitting < sittings; sitting++) {
+        await sitAllRight(app, player);
+    }
+}
+
+/**
+The answer index that is wrong when `Math.random()` returns 0.
+*/
+const WRONG_ON_A_ZERO_DRAW = 1;
+
+/**
+Sits one agentic-coding sitting for `player`, drafted to `tags`: `right`
+questions answered right, then wrong ones until it ends. Needs `Math.random`
+held at 0, so RIGHT_ON_A_ZERO_DRAW is right.
+*/
+export async function sitDrafted(app, player, tags, right) {
+    const encoded = tags.map(tag => encodeURIComponent(tag));
+    const startUrl = `/api/?questioner_type=agentic-coding&player_id=${player}&tags=${encoded.join(',')}`;
+    const start = await getJson(app, startUrl);
+    for (let asked = 0; asked < MAX_BRANCH_QUESTIONS; asked++) {
+        const askUrl = `/api/ask-question?session_id=${start.sessionId}`;
+        await getJson(app, askUrl);
+        const answerIndex = asked < right ? RIGHT_ON_A_ZERO_DRAW : WRONG_ON_A_ZERO_DRAW;
+        const answerUrl = `/api/answer-question?session_id=${start.sessionId}&answer_idx=${answerIndex}`;
+        const answer = await getJson(app, answerUrl);
+        if (answer.gameOver) {return;}
+    }
+    const unendedMessage = `the sitting did not end within ${MAX_BRANCH_QUESTIONS} questions`;
+    throw new Error(unendedMessage);
+}
+
+/**
+Sits `sittings` failed drafted sittings on one topic for `player`, in turn.
+*/
+export async function spendTopic(app, player, topic, sittings) {
+    for (let sitting = 0; sitting < sittings; sitting++) {
+        await sitDrafted(app, player, [topic], 0);
+    }
+}
+
+/**
+Marks each lesson complete for `player`.
+*/
+export async function completeLessons(app, player, ids) {
+    for (const id of ids) {
+        const progressRequest = { method: 'POST', url: `/api/lessons/${id}/progress?player_id=${player}`, payload: { completed: true } };
+        await app.inject(progressRequest);
+    }
 }

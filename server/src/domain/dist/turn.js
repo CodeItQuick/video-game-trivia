@@ -10,7 +10,8 @@ class Turn {
     currentPlayer = 0;
     constructor() { }
     addPlayer(name) {
-        this.players.push(new player_1.Player(name));
+        const player = new player_1.Player(name);
+        this.players.push(player);
     }
     rotatePlayer() {
         this.currentPlayer += 1;

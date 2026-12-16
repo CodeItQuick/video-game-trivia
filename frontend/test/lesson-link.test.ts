@@ -3,43 +3,57 @@ import { lessonLinkFromLocation } from '../src/lesson-link';
 
 describe('lessonLinkFromLocation', () => {
   it('reads the lesson a link names', () => {
-    expect(lessonLinkFromLocation('?lesson=tool-selection')).toEqual({ kind: 'lesson', id: 'tool-selection', step: 1 });
+    const link = lessonLinkFromLocation('?lesson=tool-selection');
+    expect(link).toEqual({ kind: 'lesson', id: 'tool-selection', step: 1 });
   });
 
   it('reads the step a link names', () => {
-    expect(lessonLinkFromLocation('?lesson=a&step=4')).toEqual({ kind: 'lesson', id: 'a', step: 4 });
+    const link = lessonLinkFromLocation('?lesson=a&step=4');
+    expect(link).toEqual({ kind: 'lesson', id: 'a', step: 4 });
   });
 
   it('reads a zero, negative, fractional or non-numeric step as the first', () => {
-    expect(['0', '-2', '1.5', 'x'].map(step => lessonLinkFromLocation(`?lesson=a&step=${step}`)))
-      .toEqual([1, 1, 1, 1].map(step => ({ kind: 'lesson', id: 'a', step })));
+    const steps = ['0', '-2', '1.5', 'x'];
+    const links = steps.map(step => {
+      const search = `?lesson=a&step=${step}`;
+      const link = lessonLinkFromLocation(search);
+      return link;
+    });
+    const firstStep = { kind: 'lesson', id: 'a', step: 1 };
+    expect(links).toEqual([firstStep, firstStep, firstStep, firstStep]);
   });
 
   it('answers none for an empty param', () => {
-    expect(lessonLinkFromLocation('?lesson=')).toEqual({ kind: 'none' });
+    const link = lessonLinkFromLocation('?lesson=');
+    expect(link).toEqual({ kind: 'none' });
   });
 
   it('answers none for an empty query string', () => {
-    expect(lessonLinkFromLocation('')).toEqual({ kind: 'none' });
+    const link = lessonLinkFromLocation('');
+    expect(link).toEqual({ kind: 'none' });
   });
 });
 
 describe('lessonLinkFromLocation list', () => {
   it('reads the area a list link names', () => {
-    expect(lessonLinkFromLocation('?lessons=agentic_coding')).toEqual({ kind: 'list', area: 'agentic_coding' });
+    const link = lessonLinkFromLocation('?lessons=agentic_coding');
+    expect(link).toEqual({ kind: 'list', area: 'agentic_coding' });
   });
 
   it('lets a lesson win over a list', () => {
-    expect(lessonLinkFromLocation('?lesson=a&lessons=b')).toEqual({ kind: 'lesson', id: 'a', step: 1 });
+    const link = lessonLinkFromLocation('?lesson=a&lessons=b');
+    expect(link).toEqual({ kind: 'lesson', id: 'a', step: 1 });
   });
 });
 
 describe('lessonLinkFromLocation folklore', () => {
   it('reads the area a folklore link names', () => {
-    expect(lessonLinkFromLocation('?folklore=agent_specs')).toEqual({ kind: 'folklore', area: 'agent_specs' });
+    const link = lessonLinkFromLocation('?folklore=agent_specs');
+    expect(link).toEqual({ kind: 'folklore', area: 'agent_specs' });
   });
 
   it('answers none for an empty folklore param', () => {
-    expect(lessonLinkFromLocation('?folklore=')).toEqual({ kind: 'none' });
+    const link = lessonLinkFromLocation('?folklore=');
+    expect(link).toEqual({ kind: 'none' });
   });
 });

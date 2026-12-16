@@ -1,16 +1,17 @@
 const { neon } = require('@neondatabase/serverless');
+const { absent } = require('./absent.json');
 
 /**
- * What each player has already been asked, behind one interface so the durable
- * implementation can replace the in-memory one without touching app.js.
- *
- * QUIZ-074. A topic bank holds 40 questions and a sitting serves 10, so without
- * this a bank feels exhausted after two sittings: the second repeats the first.
- *
- * A player is a GUID the browser keeps in localStorage and nothing else. There
- * is no name and no email here, and a player who clears their storage starts
- * again as a stranger, which is the intended way out.
- */
+What each player has already been asked, behind one interface so the durable
+implementation can replace the in-memory one without touching app.js.
+
+QUIZ-074. A topic bank holds 40 questions and a sitting serves 10, so without
+this a bank feels exhausted after two sittings: the second repeats the first.
+
+A player is a GUID the browser keeps in localStorage and nothing else. There
+is no name and no email here, and a player who clears their storage starts
+again as a stranger, which is the intended way out.
+*/
 class InMemoryAnsweredQuestions {
     #byPlayer = new Map();
     // QUIZ-079. The keys this player got wrong, which come back.
@@ -19,28 +20,68 @@ class InMemoryAnsweredQuestions {
     // denominator: a question recorded and never answered is not evidence.
     #graded = new Map();
 
+    /**
+    The quizzes this player has any record against.
+    */
+    #typesFor(playerId) {
+        const types = new Set();
+        const stores = [this.#byPlayer, this.#wrong, this.#graded];
+        const prefix = `${playerId} `;
+        const typeStart = playerId.length + 1;
+        for (const map of stores) {
+            const storeKeys = map.keys();
+            for (const key of storeKeys) {
+                const isPlayerKey = key.startsWith(prefix);
+                if (!isPlayerKey) {continue;}
+                const type = key.slice(typeStart);
+                types.add(type);
+            }
+        }
+        return types;
+    }
+
+    #keysFor(playerId, questionerType) {
+        const keys = this.#setIn(this.#byPlayer, playerId, questionerType);
+        return keys;
+    }
+
+    #wrongFor(playerId, questionerType) {
+        const wrongKeys = this.#setIn(this.#wrong, playerId, questionerType);
+        return wrongKeys;
+    }
+
+    #setIn(map, playerId, questionerType) {
+        const key = `${playerId} ${questionerType}`;
+        const existing = map.get(key);
+        if (existing) {return existing;}
+
+        const keys = new Set();
+        map.set(key, keys);
+        return keys;
+    }
+
     async record(playerId, questionerType, questionKey) {
         const keys = this.#keysFor(playerId, questionerType);
         keys.add(questionKey);
     }
 
     /**
-     * Records how the question went, and answers how it went last time.
-     *
-     * The previous outcome is `true`, `false`, or null when this player has
-     * never been graded on the question. QUIZ-150 needs it: a question counts
-     * once by its latest outcome, so answering it right after getting it wrong
-     * moves branch progress by twice the question's MMR, and answering it the
-     * same way twice moves nothing.
-     */
+    Records how the question went, and answers how it went last time.
+
+    The previous outcome is `true`, `false`, or null when this player has
+    never been graded on the question. QUIZ-150 needs it: a question counts
+    once by its latest outcome, so answering it right after getting it wrong
+    moves branch progress by twice the question's MMR, and answering it the
+    same way twice moves nothing.
+    */
     async markAnswer(playerId, questionerType, questionKey, correct) {
         const wrong = this.#wrongFor(playerId, questionerType);
         const graded = this.#setIn(this.#graded, playerId, questionerType);
 
-        const previous = graded.has(questionKey) ? !wrong.has(questionKey) : null;
+        const previous = graded.has(questionKey) ? !wrong.has(questionKey) : absent;
 
-        if (correct) wrong.delete(questionKey);
-        else wrong.add(questionKey);
+        if (correct) {wrong.delete(questionKey);}
+        else {wrong.add(questionKey);}
         graded.add(questionKey);
 
         return previous;
@@ -57,93 +98,77 @@ class InMemoryAnsweredQuestions {
     }
 
     async keysFor(playerId, questionerType) {
-        return new Set(this.#keysFor(playerId, questionerType));
+        const keys = this.#keysFor(playerId, questionerType);
+        const keysCopy = new Set(keys);
+        return keysCopy;
     }
 
     async wrongKeysFor(playerId, questionerType) {
-        return new Set(this.#wrongFor(playerId, questionerType));
+        const wrongKeys = this.#wrongFor(playerId, questionerType);
+        const wrongKeysCopy = new Set(wrongKeys);
+        return wrongKeysCopy;
     }
 
     async forget(playerId) {
-        for (const map of [this.#byPlayer, this.#wrong, this.#graded]) {
-            for (const key of [...map.keys()]) {
-                if (key.startsWith(`${playerId} `)) map.delete(key);
+        const stores = [this.#byPlayer, this.#wrong, this.#graded];
+        const prefix = `${playerId} `;
+        for (const map of stores) {
+            const storeKeys = map.keys();
+            for (const key of storeKeys) {
+                const isPlayerKey = key.startsWith(prefix);
+                if (isPlayerKey) {map.delete(key);}
             }
         }
     }
 
     /**
-     * Moves a browser's answered questions onto an account. QUIZ-136.
-     *
-     * A question the account has already answered stays as the account
-     * answered it: that outcome was recorded against the identity that keeps
-     * it, and the anonymous copy has less claim to be right.
-     */
+    Moves a browser's answered questions onto an account. QUIZ-136.
+
+    A question the account has already answered stays as the account
+    answered it: that outcome was recorded against the identity that keeps
+    it, and the anonymous copy has less claim to be right.
+    */
     async reassign(fromPlayerId, toPlayerId) {
-        for (const questionerType of this.#typesFor(fromPlayerId)) {
+        const fromTypes = this.#typesFor(fromPlayerId);
+        const stores = [this.#byPlayer, this.#wrong, this.#graded];
+        for (const questionerType of fromTypes) {
             // Read before anything moves: it is what the account had answered
             // for itself, and it is what the SQL version's NOT EXISTS checks.
-            const alreadyGraded = new Set(this.#setIn(this.#graded, toPlayerId, questionerType));
+            const accountGraded = this.#setIn(this.#graded, toPlayerId, questionerType);
+            const alreadyGraded = new Set(accountGraded);
+            const fromKey = `${fromPlayerId} ${questionerType}`;
 
-            for (const map of [this.#byPlayer, this.#wrong, this.#graded]) {
-                const source = map.get(`${fromPlayerId} ${questionerType}`);
-                map.delete(`${fromPlayerId} ${questionerType}`);
-                if (!source) continue;
+            for (const map of stores) {
+                const source = map.get(fromKey);
+                map.delete(fromKey);
+                if (!source) {continue;}
 
                 const destination = this.#setIn(map, toPlayerId, questionerType);
                 for (const questionKey of source) {
-                    if (!alreadyGraded.has(questionKey)) destination.add(questionKey);
+                    if (!alreadyGraded.has(questionKey)) {destination.add(questionKey);}
                 }
             }
         }
     }
-
-    /** The quizzes this player has any record against. */
-    #typesFor(playerId) {
-        const types = new Set();
-        for (const map of [this.#byPlayer, this.#wrong, this.#graded]) {
-            for (const key of map.keys()) {
-                if (key.startsWith(`${playerId} `)) types.add(key.slice(playerId.length + 1));
-            }
-        }
-        return types;
-    }
-
-    #keysFor(playerId, questionerType) {
-        return this.#setIn(this.#byPlayer, playerId, questionerType);
-    }
-
-    #wrongFor(playerId, questionerType) {
-        return this.#setIn(this.#wrong, playerId, questionerType);
-    }
-
-    #setIn(map, playerId, questionerType) {
-        const key = `${playerId} ${questionerType}`;
-        const existing = map.get(key);
-        if (existing) return existing;
-
-        const keys = new Set();
-        map.set(key, keys);
-        return keys;
-    }
 }
 
 /**
- * The durable store. It falls back to memory the same way the results
- * repository does: a suspended Neon project must cost a player their history
- * across processes, never the sitting they are in the middle of.
- *
- * A read that fails answers an empty set rather than the fallback's copy. An
- * empty set repeats questions, which is the behaviour before this ticket; a
- * partial set would hide half a bank for no reason the player can see.
- */
+The durable store. It falls back to memory the same way the results
+repository does: a suspended Neon project must cost a player their history
+across processes, never the sitting they are in the middle of.
+
+A read that fails answers an empty set rather than the fallback's copy. An
+empty set repeats questions, which is the behaviour before this ticket; a
+partial set would hide half a bank for no reason the player can see.
+*/
 class PostgresAnsweredQuestions {
     #sql;
     #fallback = new InMemoryAnsweredQuestions();
     #logger;
 
     constructor({ connectionString, logger } = {}) {
-        this.#sql = neon(connectionString ?? process.env.DATABASE_URL);
+        const databaseUrl = connectionString ?? process.env.DATABASE_URL;
+        this.#sql = neon(databaseUrl);
         this.#logger = logger ?? console;
     }
 
@@ -156,18 +181,19 @@ class PostgresAnsweredQuestions {
                 ON CONFLICT DO NOTHING
             `;
         } catch (error) {
-            this.#logger.error(`[answered] record fell back to memory: ${error.message}`);
+            const failure = `[answered] record fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
     /**
-     * Records the outcome and answers the one it replaced. QUIZ-150.
-     *
-     * The previous value is read in the same statement that overwrites it, so
-     * two requests cannot both read "never graded" and both credit the same
-     * question. A read that fails answers the fallback's value rather than
-     * null: null means "never graded" and would credit the question twice.
-     */
+    Records the outcome and answers the one it replaced. QUIZ-150.
+
+    The previous value is read in the same statement that overwrites it, so
+    two requests cannot both read "never graded" and both credit the same
+    question. A read that fails answers the fallback's value rather than
+    null: null means "never graded" and would credit the question twice.
+    */
     async markAnswer(playerId, questionerType, questionKey, correct) {
         const remembered = await this.#fallback.markAnswer(playerId, questionerType, questionKey, correct);
         try {
@@ -184,19 +210,20 @@ class PostgresAnsweredQuestions {
                   AND question_key = ${questionKey}
                 RETURNING (SELECT correct FROM previous) AS previous
             `;
-            return rows.length ? rows[0].previous : null;
+            return rows.length > 0 ? rows[0].previous : absent;
         } catch (error) {
-            this.#logger.error(`[answered] outcome fell back to memory: ${error.message}`);
+            const failure = `[answered] outcome fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
             return remembered;
         }
     }
 
     /**
-     * The questions this player got wrong. A failed read answers an empty set
-     * rather than the fallback's copy, the same way keysFor does: nothing comes
-     * back, which is the behaviour before QUIZ-079, and never a queue built out
-     * of half the data.
-     */
+    The questions this player got wrong. A failed read answers an empty set
+    rather than the fallback's copy, the same way keysFor does: nothing comes
+    back, which is the behaviour before QUIZ-079, and never a queue built out
+    of half the data.
+    */
     async wrongKeysFor(playerId, questionerType) {
         try {
             const rows = await this.#sql`
@@ -205,27 +232,30 @@ class PostgresAnsweredQuestions {
                   AND questioner_type = ${questionerType}
                   AND correct IS FALSE
             `;
-            return new Set(rows.map(row => row.question_key));
+            const wrongKeys = rows.map(row => row.question_key);
+            const wrongKeySet = new Set(wrongKeys);
+            return wrongKeySet;
         } catch (error) {
-            this.#logger.error(`[answered] wrong-answer read answered none: ${error.message}`);
-            return new Set();
+            const failure = `[answered] wrong-answer read answered none: ${error.message}`;
+            this.#logger.error(failure);
+            const noKeys = new Set();
+            return noKeys;
         }
     }
 
     /**
-     * How many questions this player has answered per quiz, and how many they
-     * got right. QUIZ-128.
-     *
-     * Rows written before migration 006 carry a null outcome and are counted
-     * neither way, because a null is not a wrong answer. A read that fails
-     * answers nothing rather than a partial count, which reads as "no accuracy
-     * known" and leaves the tier-only rating in place.
-     */
+    How many questions this player has answered per quiz, and how many they
+    got right. QUIZ-128.
+
+    Rows written before migration 006 carry a null outcome and are counted
+    neither way, because a null is not a wrong answer. A read that fails
+    answers nothing rather than a partial count, which reads as "no accuracy
+    known" and leaves the tier-only rating in place.
+    */
     async accuracyFor(playerId, questionerTypes) {
-        const empty = Object.fromEntries(
-            questionerTypes.map(type => [type, { answered: 0, correct: 0 }])
-        );
-        if (questionerTypes.length === 0) return {};
+        if (questionerTypes.length === 0) {return {};}
+        const emptyEntries = questionerTypes.map(type => [type, { answered: 0, correct: 0 }]);
+        const empty = Object.fromEntries(emptyEntries);
 
         try {
             const rows = await this.#sql`
@@ -242,7 +272,8 @@ class PostgresAnsweredQuestions {
             }
             return accuracy;
         } catch (error) {
-            this.#logger.error(`[answered] accuracy read answered nothing: ${error.message}`);
+            const failure = `[answered] accuracy read answered nothing: ${error.message}`;
+            this.#logger.error(failure);
             return empty;
         }
     }
@@ -253,10 +284,14 @@ class PostgresAnsweredQuestions {
                 SELECT question_key FROM answered_questions
                 WHERE player_id = ${playerId} AND questioner_type = ${questionerType}
             `;
-            return new Set(rows.map(row => row.question_key));
+            const keys = rows.map(row => row.question_key);
+            const keySet = new Set(keys);
+            return keySet;
         } catch (error) {
-            this.#logger.error(`[answered] read fell back to memory: ${error.message}`);
-            return this.#fallback.keysFor(playerId, questionerType);
+            const failure = `[answered] read fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
+            const rememberedKeys = this.#fallback.keysFor(playerId, questionerType);
+            return rememberedKeys;
         }
     }
 
@@ -265,11 +300,14 @@ class PostgresAnsweredQuestions {
         try {
             await this.#sql`DELETE FROM answered_questions WHERE player_id = ${playerId}`;
         } catch (error) {
-            this.#logger.error(`[answered] forget failed: ${error.message}`);
+            const failure = `[answered] forget failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
-    /** Moves a browser's answered questions onto an account. QUIZ-136. */
+    /**
+    Moves a browser's answered questions onto an account. QUIZ-136.
+    */
     async reassign(fromPlayerId, toPlayerId) {
         await this.#fallback.reassign(fromPlayerId, toPlayerId);
         try {
@@ -288,7 +326,8 @@ class PostgresAnsweredQuestions {
             `;
             await this.#sql`DELETE FROM answered_questions WHERE player_id = ${fromPlayerId}`;
         } catch (error) {
-            this.#logger.error(`[answered] reassign failed: ${error.message}`);
+            const failure = `[answered] reassign failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 }
@@ -297,10 +336,15 @@ class PostgresAnsweredQuestions {
 // for a second instance sees the same history. See session-snapshots.js.
 const sharedMemory = new InMemoryAnsweredQuestions();
 
-/** Postgres when DATABASE_URL names one, memory otherwise. */
+/**
+Postgres when DATABASE_URL names one, memory otherwise.
+*/
 function createAnsweredQuestions({ logger } = {}) {
-    if (!process.env.DATABASE_URL) return sharedMemory;
-    return new PostgresAnsweredQuestions({ logger });
+    if (!process.env.DATABASE_URL) {
+        return sharedMemory;
+    }
+    const postgresAnswered = new PostgresAnsweredQuestions({ logger });
+    return postgresAnswered;
 }
 
 module.exports = { InMemoryAnsweredQuestions, PostgresAnsweredQuestions, createAnsweredQuestions };

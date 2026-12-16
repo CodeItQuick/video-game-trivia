@@ -13,29 +13,24 @@ QUIZ-081. One claim, and the player says how well the evidence supports it.
 The claims are the real ones from the ledgers, so these tests read the
 generated data rather than a fixture.
 */
-/**
-GRADE_LABELS, src/questioners/grade-the-claim-questioner.ts:27-32.
-*/
-const GRADE_LABELS = [
-    'Strong: replicated, and the finding holds',
-    'Moderate: measured once or narrowly',
-    'Contested: the studies disagree',
-    'Folklore: widely repeated, never shown',
-];
-
 describe('grading a claim', () => {
     it('gives full credit for the grade the ledger gave', () => {
-        expect(creditFor('strong', 'strong')).toBe(1);
+        const credit = creditFor('strong', 'strong');
+        expect(credit).toBe(1);
     });
 
     it('gives half credit for a neighbour on the ladder', () => {
-        expect(creditFor('moderate', 'strong')).toBe(0.5);
-        expect(creditFor('contested', 'folklore')).toBe(0.5);
+        const belowCredit = creditFor('moderate', 'strong');
+        expect(belowCredit).toBe(0.5);
+        const aboveCredit = creditFor('contested', 'folklore');
+        expect(aboveCredit).toBe(0.5);
     });
 
     it('gives nothing for a grade two or more steps away', () => {
-        expect(creditFor('strong', 'contested')).toBe(0);
-        expect(creditFor('strong', 'folklore')).toBe(0);
+        const twoStepsCredit = creditFor('strong', 'contested');
+        expect(twoStepsCredit).toBe(0);
+        const threeStepsCredit = creditFor('strong', 'folklore');
+        expect(threeStepsCredit).toBe(0);
     });
 
     it('runs the ladder from replicated evidence down to none at all', () => {
@@ -47,9 +42,15 @@ describe('the claims offered for grading', () => {
     it('offers only grades the rubric allows a player to pick', () => {
         const offered = new Set(['strong', 'moderate', 'contested', 'folklore']);
 
-        const outside = gradeQuestions()
-            .map(question => question.citations()[0]!.grade)
-            .filter(grade => !offered.has(grade));
+        const questions = gradeQuestions();
+        const grades = questions.map(question => {
+            const [citation] = question.citations();
+            return citation!.grade;
+        });
+        const outside = grades.filter(grade => {
+            const isOffered = offered.has(grade);
+            return !isOffered;
+        });
 
         expect(outside).toEqual([]);
     });
@@ -57,22 +58,37 @@ describe('the claims offered for grading', () => {
     it('shows the claim itself as the setup, so the stem stays one sentence', () => {
         const question = gradeQuestions()[0]!;
 
-        expect(question.setup()).toBe(question.citations()[0]!.claim);
-        expect(question.message()).toContain('How well does the evidence support');
+        const setup = question.setup();
+        const claim = question.citations()[0]!.claim;
+        expect(setup).toBe(claim);
+        const message = question.message();
+        expect(message).toContain('How well does the evidence support');
     });
 
     it('names the grade and its boundary in the reveal', () => {
-        const bounded = gradeQuestions().find(question => question.citations()[0]!.boundary);
+        const questions = gradeQuestions();
+        const bounded = questions.find(question => {
+            const [citation] = question.citations();
+            return citation!.boundary;
+        });
 
-        expect(bounded!.explanation()).toContain('Graded');
-        expect(bounded!.explanation()).toContain(bounded!.citations()[0]!.boundary);
+        const explanation = bounded!.explanation();
+        expect(explanation).toContain('Graded');
+        const boundary = bounded!.citations()[0]!.boundary;
+        expect(explanation).toContain(boundary);
     });
 
     it('offers four different grades, one of them the right one', () => {
-        const gradesPerQuestion = gradeQuestions().slice(0, 20).map(question =>
-            new Set([0, 1, 2, 4].map(slot => question.answer(slot))).size);
+        const questions = gradeQuestions();
+        const firstTwenty = questions.slice(0, 20);
+        const slots = [0, 1, 2, 4];
+        const gradesPerQuestion = firstTwenty.map(question => {
+            const grades = slots.map(slot => question.answer(slot));
+            const distinctGrades = new Set(grades);
+            return distinctGrades.size;
+        });
 
-        expect(gradesPerQuestion).toEqual(Array.from({ length: 20 }, () => 4));
+        expect(gradesPerQuestion).toEqual([4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]);
     });
 });
 
@@ -83,27 +99,43 @@ describe('GradeTheClaimQuestioner', () => {
         const [stem, ...answers] = questioner.displayQuestionAndAnswers();
 
         expect(stem).toContain('How well does the evidence support');
-        expect(sortedCopy(answers.slice(0, 4), byCodeUnit)).toEqual(sortedCopy(GRADE_LABELS, byCodeUnit));
-        expect(answers.slice(4)).toEqual(['', '']);
+        const shown = answers.slice(0, 4);
+        const sortedShown = sortedCopy(shown, byCodeUnit);
+        expect(sortedShown).toEqual([
+            'Contested: the studies disagree',
+            'Folklore: widely repeated, never shown',
+            'Moderate: measured once or narrowly',
+            'Strong: replicated, and the finding holds',
+        ]);
+        const blanks = answers.slice(4);
+        expect(blanks).toEqual(['', '']);
     });
 
     it('scores the ledger grade as right wherever it landed', () => {
         const questioner = new GradeTheClaimQuestioner();
         questioner.displayQuestionAndAnswers();
 
-        const rightSlot = questioner.getCurrentAnswerOrdering().indexOf(2);
+        const ordering = questioner.getCurrentAnswerOrdering();
+        const rightSlot = ordering.indexOf(2);
 
-        expect(questioner.answer(rightSlot)).toEqual({ isCorrect: true, partialCredit: 1 });
+        const result = questioner.answer(rightSlot);
+        expect(result).toEqual({ isCorrect: true, partialCredit: 1 });
     });
 
     it('gives a near miss partial credit rather than nothing', () => {
         const questioner = new GradeTheClaimQuestioner();
 
         // Some claim in the first ten has a neighbour among its options.
-        const credits = Array.from({ length: 10 }, () => {
+        const slots = [0, 1, 2, 3];
+        const creditsPerQuestion = Array.from({ length: 10 }, () => {
             questioner.displayQuestionAndAnswers();
-            return [0, 1, 2, 3].map(slot => questioner.answer(slot).partialCredit);
-        }).flat();
+            const credits = slots.map(slot => {
+                const outcome = questioner.answer(slot);
+                return outcome.partialCredit;
+            });
+            return credits;
+        });
+        const credits = creditsPerQuestion.flat();
 
         expect(credits).toContain(0.5);
     });
@@ -113,10 +145,12 @@ describe('GradeTheClaimQuestioner', () => {
 
         const areas = Array.from({ length: 10 }, () => {
             questioner.displayQuestionAndAnswers();
-            return questioner.getCurrentCategory();
+            const area = questioner.getCurrentCategory();
+            return area;
         });
 
-        expect(areas.filter((area, index) => area === areas[index - 1])).toEqual([]);
+        const repeats = areas.filter((area, index) => area === areas[index - 1]);
+        expect(repeats).toEqual([]);
     });
 
     it('reports the area as its category, so the statistics break down by area', () => {
@@ -124,21 +158,28 @@ describe('GradeTheClaimQuestioner', () => {
         const [stem] = questioner.displayQuestionAndAnswers();
 
         // The stem names the area too: gradeQuestion in grade-the-claim-questioner.ts.
-        expect(stem).toBe(`How well does the evidence support this ${questioner.getCurrentCategory()} claim?`);
+        const area = questioner.getCurrentCategory();
+        const stemForArea = `How well does the evidence support this ${area} claim?`;
+        expect(stem).toBe(stemForArea);
     });
 
     it('climbs nothing, and reports no personality', () => {
         const questioner = new GradeTheClaimQuestioner();
 
-        expect(questioner.onAnswerResult()).toEqual({ resetCorrect: false, resetWrong: false });
-        expect(questioner.getPersonalityType()).toBeUndefined();
-        expect(questioner.getPersonalityScores()).toBeUndefined();
+        const answerResult = questioner.onAnswerResult();
+        expect(answerResult).toEqual({ resetCorrect: false, resetWrong: false });
+        const personalityType = questioner.getPersonalityType();
+        expect(personalityType).toBeUndefined();
+        const personalityScores = questioner.getPersonalityScores();
+        expect(personalityScores).toBeUndefined();
     });
 
     it('answers a blank question once the claims run out, rather than throwing', () => {
         const questioner = new GradeTheClaimQuestioner();
-        drawTimes(questioner, gradeQuestions().length);
+        const claimCount = gradeQuestions().length;
+        drawTimes(questioner, claimCount);
 
-        expect(questioner.displayQuestionAndAnswers()).toEqual(['', '', '', '', '', '', '']);
+        const blankQuestion = questioner.displayQuestionAndAnswers();
+        expect(blankQuestion).toEqual(['', '', '', '', '', '', '']);
     });
 });

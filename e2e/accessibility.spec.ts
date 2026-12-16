@@ -16,20 +16,20 @@ test.describe('reduced motion', () => {
         // not reach the context here, and matchMedia stayed false.
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await openTrack(page);
-        // The app mounts behind installAuth0, which dynamically imports the
+        // The app mounts behind didInstallAuth0, which dynamically imports the
         // Auth0 SDK when a tenant is configured, so the track is not in the DOM
         // when `load` fires. Without this the probe reads a null element.
-        await expect(page.locator('.branch__start').first()).toBeVisible();
+        await expect(page.locator('#start-role-test')).toBeVisible();
         const probe = await page.evaluate(() => ({
             mediaMatches: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-            cardCta: getComputedStyle(document.querySelector('.branch__start')!).transitionDuration,
+            cardCta: getComputedStyle(document.querySelector('#start-role-test')!).transitionDuration,
             card: getComputedStyle(document.querySelector('.branch')!).transitionDuration,
-            spinnerAnim: getComputedStyle(document.querySelector('.branch__start')!).animationDuration,
+            spinnerAnim: getComputedStyle(document.querySelector('#start-role-test')!).animationDuration,
         }));
         expect(probe.mediaMatches).toBe(true);
         expect(probe.cardCta).toBe('1e-05s');
         expect(probe.spinnerAnim).toBe('1e-05s');
-        await expect(page.locator(`#start-branch-${branchId}`)).toBeVisible();
+        await expect(page.locator(`#branch-${branchId} a.branch__link`)).toBeVisible();
     });
 });
 

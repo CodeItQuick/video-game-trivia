@@ -88,7 +88,7 @@ is longer" has no meaning and `research-backed-questions` owns the evidence.
 Check with
 `node .claude/skills/keying-a-bank-to-its-ledger/scripts/validate-citation-wiring.mjs`.
 
-- **The area is added to `ENABLED_AREAS` in `scripts/generate-citations.mjs` on
+- **The area is added to `ENABLED_AREAS` in `domain/scripts/generate-citations.mjs` on
   the first tier commit.** This is the one that fails silently and the reason for
   the baseline above. It is documented in `docs/research/practice/README.md:42`
   and in no skill, which is why three runs nearly missed it.

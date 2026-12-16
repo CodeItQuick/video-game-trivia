@@ -11,7 +11,8 @@ class ConsoleWrapper {
     }
     log(message) {
         console.log(message);
-        this._existingMessages.push(message || '');
+        const text = message || '';
+        this._existingMessages.push(text);
     }
 }
 exports.ConsoleWrapper = ConsoleWrapper;

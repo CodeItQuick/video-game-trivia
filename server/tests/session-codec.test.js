@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'node:module';
 
-const require = createRequire(import.meta.url);
+const thisModule = import.meta.url;
+const require = createRequire(thisModule);
 const { encodeSession, decodeSession } = require('../src/session-codec.js');
 const { SessionStore } = require('../src/session-store.js');
 const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
@@ -11,7 +12,10 @@ const silent = { info() {}, error() {} };
 
 // Math.random() at 0 draws the first question left in the tier
 // (tiered-questioner.ts:138), so every sitting here asks the same questions.
-beforeEach(() => vi.spyOn(Math, 'random').mockReturnValue(0));
+beforeEach(() => {
+    const random = vi.spyOn(Math, 'random');
+    random.mockReturnValue(0);
+});
 afterEach(() => vi.restoreAllMocks());
 
 /**
@@ -30,43 +34,61 @@ function playedSession(questionerType) {
 describe('session codec', () => {
     it('restores the player, the score and the recorded attempts', () => {
         const session = playedSession('developer');
-        const restored = decodeSession(encodeSession(session));
+        const encoded = encodeSession(session);
+        const restored = decodeSession(encoded);
 
-        expect(restored.game.currentPlayer().name).toBe('Evan');
-        expect(restored.game.currentPlayer().mmr).toBe(session.game.currentPlayer().mmr);
-        expect(restored.game.currentPlayer().mmr).toBeGreaterThan(2000);
-        expect(restored.game.currentPlayer().correctAnswers).toBe(1);
-        expect(restored.game.getStatistics().getTotalAttempts()).toBe(1);
+        const player = restored.game.currentPlayer();
+        expect(player.name).toBe('Evan');
+        const original = session.game.currentPlayer();
+        expect(player.mmr).toBe(original.mmr);
+        expect(player.mmr).toBeGreaterThan(2000);
+        expect(player.correctAnswers).toBe(1);
+        const statistics = restored.game.getStatistics();
+        const totalAttempts = statistics.getTotalAttempts();
+        expect(totalAttempts).toBe(1);
         expect(restored.reviews).toEqual([{ questionText: 'asked' }]);
         expect(restored.questionerType).toBe('developer');
     });
 
     it('restores a questioner that can still ask and score the next question', () => {
-        const restored = decodeSession(encodeSession(playedSession('developer')));
+        const session = playedSession('developer');
+        const encoded = encodeSession(session);
+        const restored = decodeSession(encoded);
 
         const [category, question] = restored.game.askQuestion();
         // The played sitting took easy[0], so the restored bank serves easy[1].
         expect(category).toBe('The category is Junior Developer');
-        expect(question[0]).toBe(QuestionerFactory.create('developer').easy[1].message());
-        expect(restored.game.answerQuestion(0)).toHaveProperty('isCorrect');
+        const freshBank = QuestionerFactory.create('developer');
+        const secondEasy = freshBank.easy[1];
+        const secondEasyMessage = secondEasy.message();
+        expect(question[0]).toBe(secondEasyMessage);
+        const answer = restored.game.answerQuestion(0);
+        expect(answer).toHaveProperty('isCorrect');
     });
 
     it('restores the personality state of a work-style sitting', () => {
         const session = playedSession('work-style');
         const before = session.game.getPersonalityScores();
 
-        const restored = decodeSession(encodeSession(session));
+        const encoded = encodeSession(session);
+        const restored = decodeSession(encoded);
 
-        expect(restored.game.getPersonalityScores()).toEqual(before);
-        expect(restored.game.getPersonalityType()).toBe(session.game.getPersonalityType());
+        const scores = restored.game.getPersonalityScores();
+        expect(scores).toEqual(before);
+        const restoredType = restored.game.getPersonalityType();
+        const originalType = session.game.getPersonalityType();
+        expect(restoredType).toBe(originalType);
     });
 
     it('restores a leadership sitting, which keeps its own pools', () => {
         const session = playedSession('leadership');
-        const restored = decodeSession(encodeSession(session));
+        const encoded = encodeSession(session);
+        const restored = decodeSession(encoded);
 
         // With the draw fixed, a restored pool serves the item the original serves next.
-        expect(restored.game.askQuestion()[1][0]).toBe(session.game.askQuestion()[1][0]);
+        const restoredNext = restored.game.askQuestion()[1][0];
+        const originalNext = session.game.askQuestion()[1][0];
+        expect(restoredNext).toBe(originalNext);
     });
 });
 
@@ -76,20 +98,31 @@ what a deploy that rewords a stem leaves behind. The stem is part of the key,
 so rewording one and deleting it are the same event to a snapshot.
 */
 function snapshotOfARewordedBank(questionerType) {
-    const encoded = encodeSession(playedSession(questionerType));
-    const text = gunzipSync(Buffer.from(encoded, 'base64')).toString();
+    const session = playedSession(questionerType);
+    const encoded = encodeSession(session);
+    const compressed = Buffer.from(encoded, 'base64');
+    const decompressed = gunzipSync(compressed);
+    const text = decompressed.toString();
 
-    return gzipSync(Buffer.from(text.replace(/"q":"[^"]+"/, '"q":"gone"'))).toString('base64');
+    const reworded = text.replace(/"q":"[^"]+"/, '"q":"gone"');
+    const rewordedBytes = Buffer.from(reworded);
+    const recompressed = gzipSync(rewordedBytes);
+    const rewordedSnapshot = recompressed.toString('base64');
+    return rewordedSnapshot;
 }
 
 describe('a snapshot taken against a bank that has since changed', () => {
     it('reports the session as gone rather than one with a hole in it', () => {
-        expect(decodeSession(snapshotOfARewordedBank('developer'))).toBeNull();
+        const snapshot = snapshotOfARewordedBank('developer');
+        const decoded = decodeSession(snapshot);
+        expect(decoded).toBeNull();
     });
 
     it('keeps a sitting whose questions are all still in the bank', () => {
-        const encoded = encodeSession(playedSession('developer'));
+        const session = playedSession('developer');
+        const encoded = encodeSession(session);
 
-        expect(decodeSession(encoded)).toMatchObject({ questionerType: 'developer', reviews: [{ questionText: 'asked' }] });
+        const decoded = decodeSession(encoded);
+        expect(decoded).toMatchObject({ questionerType: 'developer', reviews: [{ questionText: 'asked' }] });
     });
 });

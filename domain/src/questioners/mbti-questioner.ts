@@ -74,8 +74,11 @@ export class MBTIQuestioner implements IQuestioner {
         for (const source of allSources) {
             for (const q of source) {
                 const question = new Question(q.question, standardAnswers, 100, q.tags);
-                const matchedTag = q.tags.find(tag => Object.hasOwn(tagToPool, tag));
-                if (matchedTag) tagToPool[matchedTag].push(question);
+                const matchedTag = q.tags.find(tag => {
+                    const hasPool = Object.hasOwn(tagToPool, tag);
+                    return hasPool;
+                });
+                if (matchedTag) {tagToPool[matchedTag].push(question);}
             }
         }
     }
@@ -115,7 +118,8 @@ export class MBTIQuestioner implements IQuestioner {
             return undefined;
         }
 
-        const randomQuestionIndex = Math.floor(Math.random() * questionPool.length);
+        const randomPosition = Math.random() * questionPool.length;
+        const randomQuestionIndex = Math.floor(randomPosition);
         const question = questionPool[randomQuestionIndex];
         questionPool.splice(randomQuestionIndex, 1);
 
@@ -138,7 +142,7 @@ export class MBTIQuestioner implements IQuestioner {
         this.currentQuestion = question;
 
         // Return answers in order (0, 1, 2, 3, 4, 5) - for MBTI, only first four are meaningful
-        return [
+        const questionAndAnswers: [string, string, string, string, string, string, string] = [
             question.message() || "",
             question.answer(0) || "",
             question.answer(1) || "",
@@ -147,6 +151,7 @@ export class MBTIQuestioner implements IQuestioner {
             question.answer(4) || "",
             question.answer(5) || ""
         ];
+        return questionAndAnswers;
     }
 
     public displayCategory(): string {
@@ -190,11 +195,13 @@ export class MBTIQuestioner implements IQuestioner {
     }
 
     public getCurrentQuestionMmr(): number {
-        return this.currentQuestion?.mmr() || 100;
+        const mmr = this.currentQuestion?.mmr();
+        return mmr || 100;
     }
 
     public getCurrentQuestionTags(): string[] {
-        return this.currentQuestion?.tags() || [];
+        const tags = this.currentQuestion?.tags();
+        return tags || [];
     }
 
     public getCurrentQuestion(): Question | undefined {
@@ -207,7 +214,7 @@ export class MBTIQuestioner implements IQuestioner {
     }
 
     public getCurrentCategory(): string {
-        if (!this.currentCategory) return '';
+        if (!this.currentCategory) {return '';}
         const categoryNames: Record<string, string> = {
             E: 'Extraversion', I: 'Introversion',
             S: 'Sensing',      N: 'Intuition',
@@ -226,11 +233,13 @@ export class MBTIQuestioner implements IQuestioner {
     }
 
     public getPersonalityType(): string | undefined {
-        return this.calculateMBTIType();
+        const mbtiType = this.calculateMBTIType();
+        return mbtiType;
     }
 
     public getPersonalityScores(): Record<string, number> | undefined {
-        return this.getMBTIScores();
+        const mbtiScores = this.getMBTIScores();
+        return mbtiScores;
     }
 
     /**
@@ -252,5 +261,15 @@ export class MBTIQuestioner implements IQuestioner {
         const jVsP = this.mbtiScores.JP >= 0 ? 'J' : 'P';
 
         return `${eVsI}${nVsS}${tVsF}${jVsP}`;
+    }
+
+    /**
+    Every question of the eight letter pools. QUIZ-885: `topTierMmrFor` reads this.
+    */
+    public allQuestions(): Question[] {
+        return [
+            ...this.eQuestions, ...this.iQuestions, ...this.sQuestions, ...this.nQuestions,
+            ...this.tQuestions, ...this.fQuestions, ...this.jQuestions, ...this.pQuestions,
+        ];
     }
 }
