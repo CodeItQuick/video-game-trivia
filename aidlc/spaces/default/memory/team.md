@@ -18,7 +18,7 @@
 - `NOW.md` holds the goal and the next step, in ten lines or fewer. When a step finishes, we update `NOW.md` and mark the ticket done in `jira.md` in the same change, then run `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs`.
 - When we find a defect or a gap mid-task, we file a ticket in `jira.md` at that moment. Filing is not fixing.
 - Before an epic closes, we run `adversarial-pr-review` on the epic diff from its merge base.
-- For a bug, we first explain the cause and the fix, then wait for approval before the fix.
+- For a bug, we first explain the cause and the fix, then wait for approval before the fix. While a `/goal` is set, the agent fixes a bug that blocks the goal without approval, in its own commit, and reports the cause and the fix.
 
 ## Walking Skeleton
 

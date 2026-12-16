@@ -64,7 +64,7 @@
 
 - NEVER edit the compiled domain output in `server/src/domain/dist` directly. Edit `domain/src` and run the TypeScript build. [root `CLAUDE.md`, rule 7] (affirmed 2026-11-21)
 
-- NEVER fix a bug before the person approves the proposed fix. [root `CLAUDE.md`, Bug Fixing Tasks] (affirmed 2026-11-21)
+- NEVER fix a bug before the person approves the proposed fix, except while a `/goal` is set. Then fix a bug that blocks the goal in its own commit, and report its cause and fix. [root `CLAUDE.md`, Bug Fixing Tasks] (affirmed 2026-11-21, `/goal` exception 2026-12-16)
 
 - NEVER fix an existing bug found during feature work. [root `CLAUDE.md`, Feature Building Tasks] (affirmed 2026-11-21)
 

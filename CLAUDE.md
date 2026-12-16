@@ -28,6 +28,7 @@ This file provides guidance on how you, the AI agent, should carry out tasks whe
 ### Bug Fixing Tasks
 - First outline what is causing the bug to happen
 - Second tell me the potential fix for the bug, then ask me whether to fix it or not
+- Exception: while a `/goal` is set, do not ask. If a bug stands between you and the goal, fix it in its own commit, then report the cause and the fix
 
 ### Testing Tasks
 - If you are told to run the tests, run the `npm test` command and provide a summary of the results.
