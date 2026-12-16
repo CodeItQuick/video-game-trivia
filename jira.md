@@ -34363,6 +34363,24 @@ The cost: half of the frontend source gets no lint, and nothing reports it.
 
 ---
 
+### QUIZ-922 · A configured Auth0 tenant leaves the page blank
+**Type:** Bug | **Priority:** P1
+
+**Discovered by:** the adversarial review of E64 to E66 on 2026-12-16. A hunter found it, and a refuter confirmed it in Chromium.
+
+`fb972393` (QUIZ-914, 2026-12-12) changed `frontend/src/main.ts` from `installAuth0(app).finally(() => app.mount('#app'))` to a top-level `try { await didInstallAuth0(app) } finally { app.mount('#app') }`, for `unicorn/prefer-top-level-await`. `didInstallAuth0` imports the Auth0 chunk, and that chunk imports the entry chunk, which waits on the import. The module graph never finishes, so `#app` stays empty.
+
+The cost: every build with an Auth0 tenant shows a blank page. The committed `server/public` is such a build, because `frontend/.env.local` names a tenant. In Chromium, `#app` held 0 characters of HTML after 5 seconds. The build from `fb972393^` held 1,606. The same HEAD build with only the `.finally` form restored also held 1,606. The tests, the build and the e2e run with no tenant, so none of them caught it.
+
+**Value alone:** a deploy with Auth0 renders the app again.
+
+**Acceptance Criteria:**
+- With a tenant configured, the built app mounts `#app`
+- `main.ts` does not await at the top level, and the lint adds no `eslint-disable`
+- A check that runs a tenant build fails on a blank `#app`, or the ticket records why no check is added
+
+---
+
 ## E66 — Server and Frontend Lint Warning Fixes
 
 Filed on 2026-12-16. The domain lint reached 0 errors and 0 warnings that day
@@ -35395,3 +35413,4 @@ QUIZ-913 cases.
 | QUIZ-919 | Name before use warnings in the server tests | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
 | QUIZ-920 | Readability warnings in the frontend source | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
 | QUIZ-921 | Name before use warnings in the frontend tests | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-922 | A configured Auth0 tenant leaves the page blank | E65 Name Before Use Warning Fixes | P1 | No |
