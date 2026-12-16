@@ -28,7 +28,7 @@ export function playAnswering(questioner: IQuestioner, count: number, answerInde
 Shows `count` questions without answering any, as a player who runs a bank dry.
 */
 export function drawTimes(questioner: IQuestioner, count: number): void {
-    for (let asked = 0; asked < count; asked++) questioner.displayQuestionAndAnswers();
+    for (let asked = 0; asked < count; asked++) {questioner.displayQuestionAndAnswers();}
 }
 
 /**

@@ -86,8 +86,9 @@ function bossQuestions(lesson, citations, bank) {
         for (const list of byClaim) {
             const candidate = list[round];
             const canPick = candidate && picked.length < BOSS_QUESTIONS && picked.every(p => p.raw !== candidate.raw);
-            if (canPick)
+            if (canPick) {
                 picked.push(candidate);
+            }
         }
     }
     const bossQuestionList = picked.map(({ raw, claimId }) => {

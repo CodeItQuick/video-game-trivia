@@ -56,7 +56,7 @@ export class Game {
         this.console.log('Question was incorrectly answered');
 
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) return;
+        if (currentPlayer === undefined) {return;}
 
         const mmrBefore = currentPlayer.mmr;
         currentPlayer.deductPenalty(this.currentQuestionMmr);
@@ -87,15 +87,15 @@ export class Game {
             currentPlayer.consecutiveCorrect,
             currentPlayer.consecutiveWrong
         );
-        if (r.resetCorrect) currentPlayer.consecutiveCorrect = 0;
-        if (r.resetWrong) currentPlayer.consecutiveWrong = 0;
+        if (r.resetCorrect) {currentPlayer.consecutiveCorrect = 0;}
+        if (r.resetWrong) {currentPlayer.consecutiveWrong = 0;}
     }
 
     public partialCreditAnswer(creditPercentage: number): void {
         this.console.log('Question was partially answered correctly');
 
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) return;
+        if (currentPlayer === undefined) {return;}
 
         currentPlayer.consecutiveCorrect++;
         currentPlayer.consecutiveWrong = 0;
@@ -128,14 +128,14 @@ export class Game {
             currentPlayer.consecutiveCorrect,
             currentPlayer.consecutiveWrong
         );
-        if (r.resetCorrect) currentPlayer.consecutiveCorrect = 0;
-        if (r.resetWrong) currentPlayer.consecutiveWrong = 0;
+        if (r.resetCorrect) {currentPlayer.consecutiveCorrect = 0;}
+        if (r.resetWrong) {currentPlayer.consecutiveWrong = 0;}
     }
 
     public correctAnswer(): void {
         this.console.log("Answer was correct!!!!");
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) return;
+        if (currentPlayer === undefined) {return;}
 
         const mmrBefore = currentPlayer.mmr;
         currentPlayer.addCorrectAnswer(this.currentQuestionMmr);
@@ -168,8 +168,8 @@ export class Game {
             currentPlayer.consecutiveCorrect,
             currentPlayer.consecutiveWrong
         );
-        if (r.resetCorrect) currentPlayer.consecutiveCorrect = 0;
-        if (r.resetWrong) currentPlayer.consecutiveWrong = 0;
+        if (r.resetCorrect) {currentPlayer.consecutiveCorrect = 0;}
+        if (r.resetWrong) {currentPlayer.consecutiveWrong = 0;}
     }
 
     public askQuestion(): [string, (string | undefined)[], boolean] {

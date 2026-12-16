@@ -43,8 +43,9 @@ class Game {
     wrongAnswer() {
         this.console.log('Question was incorrectly answered');
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined)
+        if (currentPlayer === undefined) {
             return;
+        }
         const mmrBefore = currentPlayer.mmr;
         currentPlayer.deductPenalty(this.currentQuestionMmr);
         const mmrChange = currentPlayer.mmr - mmrBefore;
@@ -59,16 +60,19 @@ class Game {
         const penaltyMessage = this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, penaltyCategory);
         this.console.log(penaltyMessage);
         const r = this.questioner.onAnswerResult(currentPlayer.consecutiveCorrect, currentPlayer.consecutiveWrong);
-        if (r.resetCorrect)
+        if (r.resetCorrect) {
             currentPlayer.consecutiveCorrect = 0;
-        if (r.resetWrong)
+        }
+        if (r.resetWrong) {
             currentPlayer.consecutiveWrong = 0;
+        }
     }
     partialCreditAnswer(creditPercentage) {
         this.console.log('Question was partially answered correctly');
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined)
+        if (currentPlayer === undefined) {
             return;
+        }
         currentPlayer.consecutiveCorrect++;
         currentPlayer.consecutiveWrong = 0;
         const mmrBefore = currentPlayer.mmr;
@@ -86,16 +90,19 @@ class Game {
         const partialCreditMessage = `${currentPlayer.name} earned ${partialMmr} MMR (${creditPercentage * 100}% credit). Total MMR: ${currentPlayer.mmr}`;
         this.console.log(partialCreditMessage);
         const r = this.questioner.onAnswerResult(currentPlayer.consecutiveCorrect, currentPlayer.consecutiveWrong);
-        if (r.resetCorrect)
+        if (r.resetCorrect) {
             currentPlayer.consecutiveCorrect = 0;
-        if (r.resetWrong)
+        }
+        if (r.resetWrong) {
             currentPlayer.consecutiveWrong = 0;
+        }
     }
     correctAnswer() {
         this.console.log("Answer was correct!!!!");
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined)
+        if (currentPlayer === undefined) {
             return;
+        }
         const mmrBefore = currentPlayer.mmr;
         currentPlayer.addCorrectAnswer(this.currentQuestionMmr);
         const mmrChange = currentPlayer.mmr - mmrBefore;
@@ -109,10 +116,12 @@ class Game {
         const rewardMessage = this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.totalQuestionsAnswered, currentPlayer.mmr);
         this.console.log(rewardMessage);
         const r = this.questioner.onAnswerResult(currentPlayer.consecutiveCorrect, currentPlayer.consecutiveWrong);
-        if (r.resetCorrect)
+        if (r.resetCorrect) {
             currentPlayer.consecutiveCorrect = 0;
-        if (r.resetWrong)
+        }
+        if (r.resetWrong) {
             currentPlayer.consecutiveWrong = 0;
+        }
     }
     askQuestion() {
         const currentPlayer = this.turn.retrieveCurrentPlayer();

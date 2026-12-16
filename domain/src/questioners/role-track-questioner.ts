@@ -72,13 +72,13 @@ export class RoleTrackQuestioner implements IQuestioner {
     }
 
     public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
-        if (this.rotation.length === 0) return ['', '', '', '', '', '', ''];
+        if (this.rotation.length === 0) {return ['', '', '', '', '', '', ''];}
 
         this.current = this.rotation[this.drawn % this.rotation.length];
         this.drawn += 1;
 
         const questioner = this.current.questioner;
-        if (canResume(questioner)) questioner.resumeAt(this.difficulty);
+        if (canResume(questioner)) {questioner.resumeAt(this.difficulty);}
 
         const questionAndAnswers = questioner.displayQuestionAndAnswers();
         return questionAndAnswers;
@@ -94,7 +94,7 @@ export class RoleTrackQuestioner implements IQuestioner {
         consecutiveCorrect: number,
         consecutiveWrong: number
     ): { resetCorrect: boolean; resetWrong: boolean } {
-        if (!this.current) return { resetCorrect: false, resetWrong: false };
+        if (!this.current) {return { resetCorrect: false, resetWrong: false };}
 
         const result = this.current.questioner.onAnswerResult(consecutiveCorrect, consecutiveWrong);
         this.difficulty = this.current.questioner.getCurrentCategory() as Difficulty;

@@ -97,7 +97,7 @@ function bankSpecOf(text) {
 True when the braces at open and close hold at least one name.
 */
 function hasBracedNames(open, close) {
-    if (open === -1) return false;
+    if (open === -1) {return false;}
     const namesStart = open + 1;
     return close > namesStart;
 }
@@ -129,7 +129,7 @@ function urlAndTrailing(text, urlStart) {
     let urlEnd = text.indexOf(')', searchStart);
     while (urlEnd !== -1) {
         const url = text.slice(urlStart, urlEnd);
-        if (WHITESPACE.test(url)) return;
+        if (WHITESPACE.test(url)) {return;}
         const restStart = urlEnd + 1;
         const untrimmedRest = text.slice(restStart);
         const rest = untrimmedRest.trim();
@@ -145,8 +145,8 @@ function urlAndTrailing(text, urlStart) {
 True when the text after a url is empty or one parenthesised group.
 */
 function isEmptyOrParenthesised(rest) {
-    if (rest === '') return true;
-    if (!rest.startsWith('(')) return false;
+    if (rest === '') {return true;}
+    if (!rest.startsWith('(')) {return false;}
     const isClosed = rest.endsWith(')');
     return isClosed;
 }
@@ -159,7 +159,7 @@ is tried in order, as the lazy title of the old regex did. QUIZ-881.
 function parseSourceLine(line) {
     const text = line.trimEnd();
     const head = SOURCE_HEAD.exec(text);
-    if (!head) return;
+    if (!head) {return;}
     const titleStart = head[0].length;
     const searchStart = titleStart + 1;
     let titleEnd = text.indexOf('](', searchStart);
@@ -181,7 +181,7 @@ function parseSourceEntries(ledgerText, area) {
     const lines = sourcesSection.split('\n');
     for (const line of lines) {
         const match = parseSourceLine(line);
-        if (!match) continue;
+        if (!match) {continue;}
         const { number, title, url, trailing } = match;
         // "V. Basili et al., 1987, 580 citations, IEEE ..." -> authors, year
         // QUIZ-861: an unknown year is left out, because unicorn/no-null rejects null.
@@ -232,7 +232,7 @@ function* shownReferences(area, claim) {
             const message = `${area}/${claim.id}: malformed question ref "${reference.raw}"`;
             throw new GenerationError(message);
         }
-        if (SHOWN_ROLES.has(reference.role)) yield reference;
+        if (SHOWN_ROLES.has(reference.role)) {yield reference;}
     }
 }
 
@@ -314,7 +314,7 @@ function collectArea(area) {
             }
             owner.set(stem, question);
 
-            if (!byStem.has(stem)) byStem.set(stem, []);
+            if (!byStem.has(stem)) {byStem.set(stem, []);}
             const stemCitations = byStem.get(stem);
             const citation = citationOf(area, claim, reference, sources);
             stemCitations.push(citation);
@@ -368,7 +368,7 @@ function renderFolklore(areas) {
     });
     const lines = [];
     for (const [area, rows] of rowsByArea) {
-        if (rows.length === 0) continue;
+        if (rows.length === 0) {continue;}
         const rowsJson = JSON.stringify(rows, undefined, 4);
         const line = `    ${JSON.stringify(area)}: ${indent(rowsJson)},`;
         lines.push(line);
@@ -524,7 +524,7 @@ function expectedFiles(areas, byArea) {
 Files in the area folder that no area writes, for example after an area is removed.
 */
 function strayAreaFiles(files) {
-    if (!existsSync(AREA_DIR)) return [];
+    if (!existsSync(AREA_DIR)) {return [];}
     const names = readdirSync(AREA_DIR);
     const present = names.map(name => {
         const areaFile = path.join(AREA_DIR, name);
@@ -544,7 +544,7 @@ function areasFrom(argv) {
     const named = [];
     const indexedArguments = argv.entries();
     for (const [index, argument] of indexedArguments) {
-        if (argument !== '--area') continue;
+        if (argument !== '--area') {continue;}
         const areaName = argv[index + 1];
         named.push(areaName);
     }
@@ -571,7 +571,7 @@ function reportArea(area, perBank) {
         console.log(bankLine);
         cited += indices.size;
     }
-    if (perBank.size === 0) console.log('  no question references in the ledger yet');
+    if (perBank.size === 0) {console.log('  no question references in the ledger yet');}
     return cited;
 }
 
@@ -634,8 +634,8 @@ function main(argv) {
     }
 
     mkdirSync(AREA_DIR, { recursive: true });
-    for (const [file, text] of files) writeFileSync(file, text);
-    for (const file of stray) rmSync(file);
+    for (const [file, text] of files) {writeFileSync(file, text);}
+    for (const file of stray) {rmSync(file);}
     const summary = `\n${cited} questions cited -> ${files.size} files, largest ${largest} lines`;
     console.log(summary);
     return 0;

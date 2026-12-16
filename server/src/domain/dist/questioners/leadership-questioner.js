@@ -73,8 +73,9 @@ class LeadershipQuestioner {
                     const hasPole = Object.hasOwn(tagToPole, tag);
                     return hasPole;
                 });
-                if (matchedTag)
+                if (matchedTag) {
                     this.pools[tagToPole[matchedTag]].push(question);
+                }
             }
         }
     }
@@ -91,8 +92,9 @@ class LeadershipQuestioner {
     }
     getQuestionFromPole(pole) {
         const pool = this.pools[pole];
-        if (pool.length === 0)
+        if (pool.length === 0) {
             return undefined;
+        }
         const randomPosition = Math.random() * pool.length;
         const randomQuestionIndex = Math.floor(randomPosition);
         const question = pool[randomQuestionIndex];

@@ -48,13 +48,15 @@ class RoleTrackQuestioner {
         return this.rotation;
     }
     displayQuestionAndAnswers() {
-        if (this.rotation.length === 0)
+        if (this.rotation.length === 0) {
             return ['', '', '', '', '', '', ''];
+        }
         this.current = this.rotation[this.drawn % this.rotation.length];
         this.drawn += 1;
         const questioner = this.current.questioner;
-        if (canResume(questioner))
+        if (canResume(questioner)) {
             questioner.resumeAt(this.difficulty);
+        }
         const questionAndAnswers = questioner.displayQuestionAndAnswers();
         return questionAndAnswers;
     }
@@ -65,8 +67,9 @@ class RoleTrackQuestioner {
     becomes the tier the next branch is asked at.
     */
     onAnswerResult(consecutiveCorrect, consecutiveWrong) {
-        if (!this.current)
+        if (!this.current) {
             return { resetCorrect: false, resetWrong: false };
+        }
         const result = this.current.questioner.onAnswerResult(consecutiveCorrect, consecutiveWrong);
         this.difficulty = this.current.questioner.getCurrentCategory();
         return result;

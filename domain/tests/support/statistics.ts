@@ -25,5 +25,5 @@ export const record = (statistics: Statistics, over: Attempt = {}) => {
 Records the same attempt `times` times.
 */
 export function recordTimes(statistics: Statistics, times: number, over: Attempt): void {
-    for (let attempt = 0; attempt < times; attempt++) record(statistics, over);
+    for (let attempt = 0; attempt < times; attempt++) {record(statistics, over);}
 }

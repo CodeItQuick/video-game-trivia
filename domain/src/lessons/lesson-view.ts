@@ -29,7 +29,7 @@ export function claimsById(citations: Citations): Map<string, PracticeCitation> 
     const citationLists = Object.values(citations);
     for (const stemCitations of citationLists) {
         for (const citation of stemCitations) {
-            if (!byId.has(citation.claimId)) byId.set(citation.claimId, citation);
+            if (!byId.has(citation.claimId)) {byId.set(citation.claimId, citation);}
         }
     }
     return byId;
@@ -48,7 +48,7 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
     const claims = [];
     for (const claimId of lesson.claimIds) {
         const found = byId.get(claimId);
-        if (found) claims.push({ claimId, claim: found.claim, grade: found.grade, boundary: found.boundary, sources: found.sources });
+        if (found) {claims.push({ claimId, claim: found.claim, grade: found.grade, boundary: found.boundary, sources: found.sources });}
     }
 
     // A stem counts once, and only when a listed claim carries the lesson's area.
@@ -124,7 +124,7 @@ export function nextLessonOf(
     const ordered = placedLessons.map(placed => placed.lesson);
     const position = ordered.findIndex(candidate => candidate.id === lesson.id);
     // A lesson no group lists is off the path, so it leads nowhere.
-    if (position === -1) return undefined;
+    if (position === -1) {return undefined;}
     const next = ordered[position + 1];
     return next ? { id: next.id, title: next.title } : undefined;
 }

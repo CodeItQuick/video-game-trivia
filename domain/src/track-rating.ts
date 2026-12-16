@@ -51,7 +51,7 @@ whole role.
 */
 export function trackRating(standings: readonly (BranchStanding | null)[]): TrackRating {
     const rateable = standings.filter((standing): standing is BranchStanding => standing !== null);
-    if (rateable.length === 0) return { score: 0, complete: 0, rateable: 0 };
+    if (rateable.length === 0) {return { score: 0, complete: 0, rateable: 0 };}
 
     let earned = 0;
     let needed = 0;
@@ -74,7 +74,7 @@ export function trackRating(standings: readonly (BranchStanding | null)[]): Trac
 }
 
 function scoreOf(earned: number, needed: number): number {
-    if (needed === 0) return 0;
+    if (needed === 0) {return 0;}
 
     const percentage = (earned / needed) * 100;
     const roundedPercentage = Math.round(percentage);

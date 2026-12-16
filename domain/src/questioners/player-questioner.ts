@@ -82,7 +82,7 @@ export function questionerForPlayer(
     questioner.keepOnly(question => {
         // QUIZ-078. A drafted topic narrows the bank before anything else
         // does, because a player asked for these questions and not others.
-        if (isOutsideDraftedTags(question, tags)) return false;
+        if (isOutsideDraftedTags(question, tags)) {return false;}
 
         const key = questionKey(question);
         // A requeued question is not filtered as "already seen": that
@@ -118,7 +118,7 @@ export function questionerForPlayer(
 True when a drafted topic list exists and this question carries none of its tags. QUIZ-078.
 */
 function isOutsideDraftedTags(question: Question, tags: readonly string[]): boolean {
-    if (tags.length === 0) return false;
+    if (tags.length === 0) {return false;}
 
     const questionTags = question.tags();
     const hasNoDraftedTag = questionTags.every(tag => {
@@ -187,7 +187,7 @@ const topTierMmrCache = new Map<string, number>();
 
 export function topTierMmrFor(questionerType: string): number {
     const cached = topTierMmrCache.get(questionerType);
-    if (cached !== undefined) return cached;
+    if (cached !== undefined) {return cached;}
 
     let top = 0;
     // `QuestionerFactory.create` cannot report a miss: an unknown type falls
@@ -250,7 +250,7 @@ export function bankTags(
     answeredKeys: ReadonlySet<string> = new Set(),
 ): { questionsNeeded: number; tags: { tag: string; questions: number }[] } | undefined {
     const bank = bankQuestions(questionerType);
-    if (!bank) return undefined;
+    if (!bank) {return undefined;}
 
     const counts = new Map<string, number>();
     for (const question of bank) {
@@ -321,7 +321,7 @@ How many questions one sitting asks. Static per quiz, so memoised with it.
 const questionsNeededCache = new Map<string, number>();
 function questionsNeededFor(questionerType: string): number {
     const cached = questionsNeededCache.get(questionerType);
-    if (cached !== undefined) return cached;
+    if (cached !== undefined) {return cached;}
     const needed = QuestionerFactory.create(questionerType).totalQuestionsNeeded;
     questionsNeededCache.set(questionerType, needed);
     return needed;

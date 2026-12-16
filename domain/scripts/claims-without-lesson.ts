@@ -19,6 +19,6 @@ if (ids.length === 0) {
     console.error(message);
     process.exit(1);
 }
-for (const id of ids) console.log(id);
+for (const id of ids) {console.log(id);}
 const summary = `${area}: ${ids.length} claims have no lesson`;
 console.log(summary);

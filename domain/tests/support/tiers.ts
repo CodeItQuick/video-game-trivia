@@ -1,4 +1,4 @@
-import { TieredQuestioner, RawQuestion } from '../../src/questioners/tiered-questioner.js';
+import {RawQuestion, TieredQuestioner} from '../../src/questioners/tiered-questioner.js';
 
 /**
 Reaching the parts of `TieredQuestioner` a test needs to see.
@@ -59,8 +59,7 @@ The answer-ordering table, as data.
 */
 export function orderingTable(): number[][] {
     const questioner = questionerWithNamedTiers(1);
-    const orderings = questioner.orderings();
-    return orderings;
+    return questioner.orderings();
 }
 
 /**
@@ -72,7 +71,7 @@ export function correctAnswerSlotCounts(): number[] {
     for (const ordering of table) {
         const slots = counts.keys();
         for (const slot of slots) {
-            if (ordering[slot] === 2) counts[slot]++;
+            if (ordering[slot] === 2) {counts[slot]++;}
         }
     }
     return counts;
@@ -95,8 +94,7 @@ Draws `count` questions, returning the tier each one came from.
 export function drawCategories(questioner: TieredQuestioner, count: number): string[] {
     const categories = Array.from({ length: count }, () => {
         questioner.displayQuestionAndAnswers();
-        const category = questioner.getCurrentCategory();
-        return category;
+        return questioner.getCurrentCategory();
     });
     return categories;
 }

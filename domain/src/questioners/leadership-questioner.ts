@@ -83,7 +83,7 @@ export class LeadershipQuestioner implements IQuestioner {
                     const hasPole = Object.hasOwn(tagToPole, tag);
                     return hasPole;
                 });
-                if (matchedTag) this.pools[tagToPole[matchedTag] as Pole].push(question);
+                if (matchedTag) {this.pools[tagToPole[matchedTag] as Pole].push(question);}
             }
         }
     }
@@ -104,7 +104,7 @@ export class LeadershipQuestioner implements IQuestioner {
 
     private getQuestionFromPole(pole: Pole): Question | undefined {
         const pool = this.pools[pole];
-        if (pool.length === 0) return undefined;
+        if (pool.length === 0) {return undefined;}
 
         const randomPosition = Math.random() * pool.length;
         const randomQuestionIndex = Math.floor(randomPosition);

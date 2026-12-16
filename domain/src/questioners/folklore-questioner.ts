@@ -51,7 +51,7 @@ export function gradedClaims(): PracticeCitation[] {
     const byId = new Map<string, PracticeCitation>();
     const citationLists = Object.values(citationsByStem);
     for (const citations of citationLists) {
-        for (const citation of citations) byId.set(citation.claimId, citation);
+        for (const citation of citations) {byId.set(citation.claimId, citation);}
     }
     const uniqueClaims = Array.from(byId, ([, citation]) => citation);
     return uniqueClaims;
@@ -81,16 +81,16 @@ export function folkloreQuestions(): Question[] {
     const claims = gradedClaims();
     const supportedByArea = new Map<string, PracticeCitation[]>();
     for (const claim of claims) {
-        if (!SUPPORTED.has(claim.grade)) continue;
+        if (!SUPPORTED.has(claim.grade)) {continue;}
         const areaClaims = supportedByArea.get(claim.area) ?? [];
         supportedByArea.set(claim.area, [...areaClaims, claim]);
     }
 
     const questions: Question[] = [];
     for (const folklore of claims) {
-        if (folklore.grade !== 'folklore') continue;
+        if (folklore.grade !== 'folklore') {continue;}
         const pool = supportedByArea.get(folklore.area) ?? [];
-        if (pool.length < SUPPORTED_PER_QUESTION) continue;
+        if (pool.length < SUPPORTED_PER_QUESTION) {continue;}
 
         const shuffledPool = shuffled(pool);
         const supported = shuffledPool.slice(0, SUPPORTED_PER_QUESTION);
@@ -135,7 +135,7 @@ export function interleaveByArea(questions: Question[]): Question[] {
     while (hasQueuedQuestion()) {
         for (const queue of queues) {
             const next = queue.shift();
-            if (next) ordered.push(next);
+            if (next) {ordered.push(next);}
         }
     }
     return ordered;
@@ -145,7 +145,7 @@ export function interleaveByArea(questions: Question[]): Question[] {
 Every ordering of four answers, so the folklore claim lands in each slot equally often.
 */
 function orderingsOf(slots: number[]): number[][] {
-    if (slots.length <= 1) return [slots];
+    if (slots.length <= 1) {return [slots];}
     const orderings = slots.flatMap((slot, index) => {
         const nextIndex = index + 1;
         const others = [...slots.slice(0, index), ...slots.slice(nextIndex)];
@@ -172,7 +172,7 @@ export class FolkloreQuestioner implements IQuestioner {
 
     public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
         const next = this.questions.shift();
-        if (!next) return ['', '', '', '', '', '', ''];
+        if (!next) {return ['', '', '', '', '', '', ''];}
 
         this.currentQuestion = next;
         const randomPosition = Math.random() * this.orderings.length;

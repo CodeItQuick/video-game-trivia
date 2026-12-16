@@ -37,8 +37,9 @@ function creditFor(guessed, actual) {
     const actualRung = exports.GRADE_LADDER.indexOf(actual);
     const signedDistance = guessedRung - actualRung;
     const distance = Math.abs(signedDistance);
-    if (distance === 0)
+    if (distance === 0) {
         return 1;
+    }
     return distance === 1 ? 0.5 : 0;
 }
 function shuffled(items) {
@@ -98,8 +99,9 @@ class GradeTheClaimQuestioner {
     totalQuestionsNeeded = 10;
     displayQuestionAndAnswers() {
         const next = this.questions.shift();
-        if (!next)
+        if (!next) {
             return ['', '', '', '', '', '', ''];
+        }
         this.currentQuestion = next;
         const displayed = shuffled([0, 1, 2, 4]);
         this.currentOrdering = displayed;
@@ -135,8 +137,9 @@ class GradeTheClaimQuestioner {
     answer(guess) {
         const actual = this.currentGrades[this.currentOrdering.indexOf(2)];
         const guessed = this.currentGrades[guess];
-        if (!actual || !guessed)
+        if (!actual || !guessed) {
             return { isCorrect: false, partialCredit: 0 };
+        }
         const credit = creditFor(guessed, actual);
         return { isCorrect: credit === 1, partialCredit: credit };
     }

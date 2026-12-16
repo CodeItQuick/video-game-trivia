@@ -118,8 +118,9 @@ class TieredQuestioner {
             // samples the bank rather than one rung of it. An empty tier is out
             // of the draw for the same reason the walk below skips it: a blank
             // question is reachable in normal play otherwise.
-            if (stocked.length === 0)
+            if (stocked.length === 0) {
                 return [];
+            }
             // QUIZ-079 comes first. A requeued question sits in the tier it came
             // from, and a uniform pick would step over that tier and leave the
             // second attempt to chance. Narrowing the draw to the tiers holding
@@ -143,16 +144,18 @@ class TieredQuestioner {
             return leftDistance - rightDistance;
         });
         const found = byDistance.find(([, questions]) => questions.length > 0);
-        if (!found)
+        if (!found) {
             return [];
+        }
         this.currentQuestionDifficulty = found[0];
         return found[1];
     }
     displayQuestionAndAnswers() {
         this.currentQuestionIdxOrdering = randomIndex(this.randIdx.length);
         const pool = this.poolToDrawFrom();
-        if (pool.length === 0)
+        if (pool.length === 0) {
             return ['', '', '', '', '', '', ''];
+        }
         // A requeued question is asked before the tier's unseen ones, so it is
         // a second attempt at something explained rather than a lottery.
         const requeuedIndex = pool.findIndex(question => this.prioritised.includes(question));
@@ -182,8 +185,9 @@ class TieredQuestioner {
     resumeAt(tier) {
         // QUIZ-153. A random draw has nowhere to resume to, and honouring a
         // stored tier would say the sitting starts somewhere it does not.
-        if (this.drawsAtRandom)
+        if (this.drawsAtRandom) {
             return;
+        }
         this.currentQuestionDifficulty = tier;
     }
     /**
@@ -241,8 +245,9 @@ class TieredQuestioner {
     onAnswerResult(consecutiveCorrect, consecutiveWrong) {
         // QUIZ-153. A random draw has no rung to climb, and moving one would
         // change which tier the next question is reported as coming from.
-        if (this.drawsAtRandom)
+        if (this.drawsAtRandom) {
             return { resetCorrect: false, resetWrong: false };
+        }
         let isResetCorrect = false;
         let isResetWrong = false;
         if (consecutiveCorrect >= 2) {

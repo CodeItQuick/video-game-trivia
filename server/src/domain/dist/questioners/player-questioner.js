@@ -61,8 +61,9 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
     questioner.keepOnly(question => {
         // QUIZ-078. A drafted topic narrows the bank before anything else
         // does, because a player asked for these questions and not others.
-        if (isOutsideDraftedTags(question, tags))
+        if (isOutsideDraftedTags(question, tags)) {
             return false;
+        }
         const key = (0, question_key_js_1.questionKey)(question);
         // A requeued question is not filtered as "already seen": that
         // exclusion is QUIZ-074's, and this is the one case it must not
@@ -95,8 +96,9 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
 True when a drafted topic list exists and this question carries none of its tags. QUIZ-078.
 */
 function isOutsideDraftedTags(question, tags) {
-    if (tags.length === 0)
+    if (tags.length === 0) {
         return false;
+    }
     const questionTags = question.tags();
     const hasNoDraftedTag = questionTags.every(tag => {
         const isUndrafted = !tags.includes(tag);
@@ -153,8 +155,9 @@ building one means constructing every Question in it.
 const topTierMmrCache = new Map();
 function topTierMmrFor(questionerType) {
     const cached = topTierMmrCache.get(questionerType);
-    if (cached !== undefined)
+    if (cached !== undefined) {
         return cached;
+    }
     let top = 0;
     // `QuestionerFactory.create` cannot report a miss: an unknown type falls
     // back to a real quiz, so a typo would silently take the developer bank's
@@ -210,8 +213,9 @@ whether it is enough.
 */
 function bankTags(questionerType, answeredKeys = new Set()) {
     const bank = bankQuestions(questionerType);
-    if (!bank)
+    if (!bank) {
         return undefined;
+    }
     const counts = new Map();
     for (const question of bank) {
         const key = (0, question_key_js_1.questionKey)(question);
@@ -277,8 +281,9 @@ How many questions one sitting asks. Static per quiz, so memoised with it.
 const questionsNeededCache = new Map();
 function questionsNeededFor(questionerType) {
     const cached = questionsNeededCache.get(questionerType);
-    if (cached !== undefined)
+    if (cached !== undefined) {
         return cached;
+    }
     const needed = questioner_factory_js_1.QuestionerFactory.create(questionerType).totalQuestionsNeeded;
     questionsNeededCache.set(questionerType, needed);
     return needed;

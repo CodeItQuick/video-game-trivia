@@ -210,13 +210,13 @@ export class WorkStyleQuestioner implements IQuestioner {
 
     public getPersonalityType(): string | undefined {
         const scores = this.getPersonalityScores();
-        if (!scores) return undefined;
+        if (!scores) {return undefined;}
 
         let strongest = WORK_STYLE_FACTORS[0];
         for (const factor of WORK_STYLE_FACTORS) {
             const factorScore = scores[factor] ?? 0;
             const strongestScore = scores[strongest] ?? 0;
-            if (factorScore > strongestScore) strongest = factor;
+            if (factorScore > strongestScore) {strongest = factor;}
         }
         return WORK_STYLE_FACTOR_LABELS[strongest];
     }

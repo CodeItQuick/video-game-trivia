@@ -98,7 +98,9 @@ export function bossQuestions(lesson: Lesson, citations: Citations, bank: readon
         for (const list of byClaim) {
             const candidate = list[round];
             const canPick = candidate && picked.length < BOSS_QUESTIONS && picked.every(p => p.raw !== candidate.raw);
-            if (canPick) picked.push(candidate);
+            if (canPick) {
+                picked.push(candidate);
+            }
         }
     }
 

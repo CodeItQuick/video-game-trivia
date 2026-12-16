@@ -78,7 +78,7 @@ export class MBTIQuestioner implements IQuestioner {
                     const hasPool = Object.hasOwn(tagToPool, tag);
                     return hasPool;
                 });
-                if (matchedTag) tagToPool[matchedTag].push(question);
+                if (matchedTag) {tagToPool[matchedTag].push(question);}
             }
         }
     }
@@ -214,7 +214,7 @@ export class MBTIQuestioner implements IQuestioner {
     }
 
     public getCurrentCategory(): string {
-        if (!this.currentCategory) return '';
+        if (!this.currentCategory) {return '';}
         const categoryNames: Record<string, string> = {
             E: 'Extraversion', I: 'Introversion',
             S: 'Sensing',      N: 'Intuition',

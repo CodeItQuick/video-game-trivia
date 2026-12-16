@@ -44,9 +44,9 @@ about a contested claim is not the same as believing folklore.
 export function beliefAudit(answers: AuditedAnswer[]): BeliefEntry[] {
     const entries: BeliefEntry[] = [];
     for (const answer of answers) {
-        if (answer.correct) continue;
+        if (answer.correct) {continue;}
         const folklore = answer.citations.find(citation => citation.grade === 'folklore');
-        if (!folklore) continue;
+        if (!folklore) {continue;}
 
         const key = answer.citations.find(citation => citation.role === 'key');
         const entry: BeliefEntry = {

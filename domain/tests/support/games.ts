@@ -45,7 +45,7 @@ zero and still pass its "greater than" assertion for the wrong reason.
 */
 export function mmrOf(game: Game): number {
     const player = game.currentPlayer();
-    if (!player) throw new Error('the game has no current player, so there is no MMR to read');
+    if (!player) {throw new Error('the game has no current player, so there is no MMR to read');}
 
     return player.mmr;
 }
@@ -74,7 +74,7 @@ export function lastCategoryLogged(consoleWrapper: ConsoleWrapper): string | und
     let last: string | undefined;
     const messages = consoleWrapper.getMessages();
     for (const message of messages) {
-        if (message.includes('The category is')) last = message;
+        if (message.includes('The category is')) {last = message;}
     }
     return last;
 }

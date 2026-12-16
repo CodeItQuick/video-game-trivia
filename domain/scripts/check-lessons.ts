@@ -7,7 +7,7 @@ import { allLessons } from '../src/lessons/index.js';
 import { citationsByStem } from '../src/generated/practice-citations.js';
 
 const problems = lessonProblems(allLessons, citationsByStem);
-for (const problem of problems) console.error(problem);
+for (const problem of problems) {console.error(problem);}
 
 const lessonAreas = allLessons.map(l => l.area);
 const areas = new Set(lessonAreas);
@@ -17,4 +17,4 @@ for (const area of areas) {
     console.log(summary);
 }
 
-if (problems.length > 0) process.exit(1);
+if (problems.length > 0) {process.exit(1);}

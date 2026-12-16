@@ -39,7 +39,7 @@ export function creditFor(guessed: EvidenceGrade, actual: EvidenceGrade): number
     const actualRung = GRADE_LADDER.indexOf(actual);
     const signedDistance = guessedRung - actualRung;
     const distance = Math.abs(signedDistance);
-    if (distance === 0) return 1;
+    if (distance === 0) {return 1;}
     return distance === 1 ? 0.5 : 0;
 }
 
@@ -114,7 +114,7 @@ export class GradeTheClaimQuestioner implements IQuestioner {
 
     public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
         const next = this.questions.shift();
-        if (!next) return ['', '', '', '', '', '', ''];
+        if (!next) {return ['', '', '', '', '', '', ''];}
 
         this.currentQuestion = next;
         const displayed = shuffled([0, 1, 2, 4]);
@@ -155,7 +155,7 @@ export class GradeTheClaimQuestioner implements IQuestioner {
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
         const actual = this.currentGrades[this.currentOrdering.indexOf(2)];
         const guessed = this.currentGrades[guess];
-        if (!actual || !guessed) return { isCorrect: false, partialCredit: 0 };
+        if (!actual || !guessed) {return { isCorrect: false, partialCredit: 0 };}
 
         const credit = creditFor(guessed, actual);
         return { isCorrect: credit === 1, partialCredit: credit };

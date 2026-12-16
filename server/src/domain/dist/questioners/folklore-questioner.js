@@ -51,8 +51,9 @@ function gradedClaims() {
     const byId = new Map();
     const citationLists = Object.values(practice_citations_js_1.citationsByStem);
     for (const citations of citationLists) {
-        for (const citation of citations)
+        for (const citation of citations) {
             byId.set(citation.claimId, citation);
+        }
     }
     const uniqueClaims = Array.from(byId, ([, citation]) => citation);
     return uniqueClaims;
@@ -80,18 +81,21 @@ function folkloreQuestions() {
     const claims = gradedClaims();
     const supportedByArea = new Map();
     for (const claim of claims) {
-        if (!SUPPORTED.has(claim.grade))
+        if (!SUPPORTED.has(claim.grade)) {
             continue;
+        }
         const areaClaims = supportedByArea.get(claim.area) ?? [];
         supportedByArea.set(claim.area, [...areaClaims, claim]);
     }
     const questions = [];
     for (const folklore of claims) {
-        if (folklore.grade !== 'folklore')
+        if (folklore.grade !== 'folklore') {
             continue;
+        }
         const pool = supportedByArea.get(folklore.area) ?? [];
-        if (pool.length < SUPPORTED_PER_QUESTION)
+        if (pool.length < SUPPORTED_PER_QUESTION) {
             continue;
+        }
         const shuffledPool = shuffled(pool);
         const supported = shuffledPool.slice(0, SUPPORTED_PER_QUESTION);
         const area = areaLabel(folklore.area);
@@ -126,8 +130,9 @@ function interleaveByArea(questions) {
     while (hasQueuedQuestion()) {
         for (const queue of queues) {
             const next = queue.shift();
-            if (next)
+            if (next) {
                 ordered.push(next);
+            }
         }
     }
     return ordered;
@@ -136,8 +141,9 @@ function interleaveByArea(questions) {
 Every ordering of four answers, so the folklore claim lands in each slot equally often.
 */
 function orderingsOf(slots) {
-    if (slots.length <= 1)
+    if (slots.length <= 1) {
         return [slots];
+    }
     const orderings = slots.flatMap((slot, index) => {
         const nextIndex = index + 1;
         const others = [...slots.slice(0, index), ...slots.slice(nextIndex)];
@@ -160,8 +166,9 @@ class FolkloreQuestioner {
     totalQuestionsNeeded = 10;
     displayQuestionAndAnswers() {
         const next = this.questions.shift();
-        if (!next)
+        if (!next) {
             return ['', '', '', '', '', '', ''];
+        }
         this.currentQuestion = next;
         const randomPosition = Math.random() * this.orderings.length;
         const orderingIndex = Math.floor(randomPosition);

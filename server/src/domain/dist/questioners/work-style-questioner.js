@@ -171,14 +171,16 @@ class WorkStyleQuestioner {
     }
     getPersonalityType() {
         const scores = this.getPersonalityScores();
-        if (!scores)
+        if (!scores) {
             return undefined;
+        }
         let strongest = work_style_question_js_1.WORK_STYLE_FACTORS[0];
         for (const factor of work_style_question_js_1.WORK_STYLE_FACTORS) {
             const factorScore = scores[factor] ?? 0;
             const strongestScore = scores[strongest] ?? 0;
-            if (factorScore > strongestScore)
+            if (factorScore > strongestScore) {
                 strongest = factor;
+            }
         }
         return work_style_question_js_1.WORK_STYLE_FACTOR_LABELS[strongest];
     }

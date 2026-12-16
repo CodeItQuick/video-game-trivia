@@ -70,8 +70,9 @@ class MBTIQuestioner {
                     const hasPool = Object.hasOwn(tagToPool, tag);
                     return hasPool;
                 });
-                if (matchedTag)
+                if (matchedTag) {
                     tagToPool[matchedTag].push(question);
+                }
             }
         }
     }
@@ -181,8 +182,9 @@ class MBTIQuestioner {
         return [0, 1, 2, 3, 4, 5];
     }
     getCurrentCategory() {
-        if (!this.currentCategory)
+        if (!this.currentCategory) {
             return '';
+        }
         const categoryNames = {
             E: 'Extraversion', I: 'Introversion',
             S: 'Sensing', N: 'Intuition',

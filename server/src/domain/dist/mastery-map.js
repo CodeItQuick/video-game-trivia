@@ -21,8 +21,9 @@ function masteryMap(bank, performance) {
         for (const tag of question.tags) {
             const current = counts.get(tag) ?? { questions: 0, covered: 0 };
             current.questions++;
-            if (question.covered)
+            if (question.covered) {
                 current.covered++;
+            }
             counts.set(tag, current);
         }
     }

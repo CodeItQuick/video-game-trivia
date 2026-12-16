@@ -82,18 +82,18 @@ function orderProblems(lesson: Lesson): string[] {
     const keys = stepKeysOf(lesson);
     const problems: string[] = [];
     for (const key of lesson.order) {
-        if (keys.includes(key)) continue;
+        if (keys.includes(key)) {continue;}
         const message = `${lesson.id}: order names ${key}, which the lesson does not have`;
         problems.push(message);
     }
     for (const key of keys) {
-        if (lesson.order.includes(key)) continue;
+        if (lesson.order.includes(key)) {continue;}
         const message = `${lesson.id}: order leaves out ${key}`;
         problems.push(message);
     }
     for (const key of keys) {
         const times = lesson.order.filter(named => named === key).length;
-        if (times <= 1) continue;
+        if (times <= 1) {continue;}
         const message = `${lesson.id}: order names ${key} twice`;
         problems.push(message);
     }
@@ -101,7 +101,7 @@ function orderProblems(lesson: Lesson): string[] {
 }
 
 function stringsIn(value: unknown): string[] {
-    if (typeof value === 'string') return [value];
+    if (typeof value === 'string') {return [value];}
     const isObject = typeof value === 'object' && value !== null;
     if (isObject) {
         const items = Object.values(value);
@@ -194,7 +194,7 @@ function claimGradeProblems(lesson: Lesson, byId: ClaimsById): string[] {
             problems.push(message);
         }
         const isFolkloreOutsideMyth = claim.grade === 'folklore' && claimId !== lesson.myth?.claimId;
-        if (!isFolkloreOutsideMyth) continue;
+        if (!isFolkloreOutsideMyth) {continue;}
         const message = `${id}: folklore claim ${claimId} is not the myth`;
         problems.push(message);
     }
@@ -208,7 +208,7 @@ function graphicClaimIds(graphics: readonly Graphic[]): string[] {
     const bars: string[] = [];
     const tables: string[] = [];
     for (const graphic of graphics) {
-        if (graphic.kind === 'bars') bars.push(graphic.claimId);
+        if (graphic.kind === 'bars') {bars.push(graphic.claimId);}
         else if (graphic.kind === 'table') {
             const rowClaimIds = graphic.claimIds ?? [];
             tables.push(...rowClaimIds);
@@ -223,7 +223,7 @@ The claim of each item that has one, in order.
 function claimIdsOf(items: readonly { claimId?: string }[]): string[] {
     const ids: string[] = [];
     for (const item of items) {
-        if (item.claimId) ids.push(item.claimId);
+        if (item.claimId) {ids.push(item.claimId);}
     }
     return ids;
 }
@@ -248,7 +248,7 @@ function unlistedClaimProblems(lesson: Lesson): string[] {
     ];
     const usedIds = new Set(used);
     for (const claimId of usedIds) {
-        if (lesson.claimIds.includes(claimId)) continue;
+        if (lesson.claimIds.includes(claimId)) {continue;}
         const message = `${id}: ${claimId} is used but not in claimIds`;
         problems.push(message);
     }
@@ -256,7 +256,7 @@ function unlistedClaimProblems(lesson: Lesson): string[] {
 }
 
 function mythProblems(lesson: Lesson, byId: ClaimsById): string[] {
-    if (!lesson.myth) return [];
+    if (!lesson.myth) {return [];}
     const mythClaim = byId.get(lesson.myth.claimId);
     const mythNotFolklore = mythClaim && mythClaim.grade !== 'folklore';
     return mythNotFolklore ? [`${lesson.id}: myth ${lesson.myth.claimId} is not folklore`] : [];
@@ -267,11 +267,11 @@ function barsProblems(lesson: Lesson, byId: ClaimsById): string[] {
     const problems: string[] = [];
     const graphics = graphicsOf(lesson);
     for (const graphic of graphics) {
-        if (graphic.kind !== 'bars') continue;
+        if (graphic.kind !== 'bars') {continue;}
         const text = byId.get(graphic.claimId)?.claim;
-        if (text === undefined) continue;
+        if (text === undefined) {continue;}
         for (const bar of graphic.bars) {
-            if (hasValue(text, bar.value)) continue;
+            if (hasValue(text, bar.value)) {continue;}
             const message = `${id}: bars value ${bar.value} is not in the text of ${graphic.claimId}`;
             problems.push(message);
         }
@@ -313,10 +313,10 @@ function tableRowProblems(lesson: Lesson): string[] {
     const problems: string[] = [];
     const graphics = graphicsOf(lesson);
     for (const graphic of graphics) {
-        if (graphic.kind !== 'table') continue;
+        if (graphic.kind !== 'table') {continue;}
         const rowClaimIds = graphic.claimIds;
         const isRowCountValid = !rowClaimIds || rowClaimIds.length === graphic.rows.length;
-        if (isRowCountValid) continue;
+        if (isRowCountValid) {continue;}
         const message = `${lesson.id}: table has ${rowClaimIds.length} row claims for ${graphic.rows.length} rows`;
         problems.push(message);
     }
@@ -328,17 +328,17 @@ function lineupProblems(lesson: Lesson): string[] {
     const problems: string[] = [];
     const graphics = graphicsOf(lesson);
     for (const graphic of graphics) {
-        if (graphic.kind !== 'lineup') continue;
+        if (graphic.kind !== 'lineup') {continue;}
         for (const card of graphic.cards) {
             const bin = graphic.bins[card.bin];
-            if (bin) continue;
+            if (bin) {continue;}
             const message = `${id}: lineup card "${card.label}" names bin ${card.bin}, which does not exist`;
             problems.push(message);
         }
         const indexedBins = graphic.bins.entries();
         for (const [index, bin] of indexedBins) {
             const hasNoCard = graphic.cards.every(card => card.bin !== index);
-            if (!hasNoCard) continue;
+            if (!hasNoCard) {continue;}
             const message = `${id}: lineup bin "${bin}" has no card`;
             problems.push(message);
         }
@@ -394,7 +394,7 @@ function paragraphProblems(lesson: Lesson): string[] {
     for (const paragraph of paragraphs) {
         const sentences = sentenceCount(paragraph);
         const isOutsideRange = sentences < MIN_SENTENCES || sentences > MAX_SENTENCES;
-        if (!isOutsideRange) continue;
+        if (!isOutsideRange) {continue;}
         const message = `${lesson.id}: ${sentences} sentences, outside ${MIN_SENTENCES} to ${MAX_SENTENCES}, in "${firstWords(paragraph)}"`;
         problems.push(message);
     }
@@ -413,7 +413,7 @@ function applyStepProblems(lesson: Lesson): string[] {
         }
         const headline = step.headline ?? '';
         const headlineWords = wordCount([headline]);
-        if (headlineWords <= MAX_HEADLINE_WORDS) continue;
+        if (headlineWords <= MAX_HEADLINE_WORDS) {continue;}
         const message = `${id}: headline "${firstWords(headline)}" has ${headlineWords} words`;
         problems.push(message);
     }
@@ -427,7 +427,7 @@ function repeatedClaimProblems(lesson: Lesson, earlier: readonly Lesson[], byId:
     const problems: string[] = [];
     for (const claimId of lesson.claimIds) {
         const claimArea = byId.get(claimId)?.area;
-        if (claimArea !== lesson.area) continue;
+        if (claimArea !== lesson.area) {continue;}
         const other = earlier.find(o => {
             if (o.area !== lesson.area) {
                 return false;
@@ -435,7 +435,7 @@ function repeatedClaimProblems(lesson: Lesson, earlier: readonly Lesson[], byId:
             const hasClaim = o.claimIds.includes(claimId);
             return hasClaim;
         });
-        if (!other) continue;
+        if (!other) {continue;}
         const message = `${lesson.id}: claim ${claimId} is also in ${other.id}`;
         problems.push(message);
     }
@@ -456,13 +456,13 @@ function findingProblems(lesson: Lesson): string[] {
     }
     for (const { check } of findings) {
         const words = wordCount([check.statement]);
-        if (words <= MAX_STATEMENT_WORDS) continue;
+        if (words <= MAX_STATEMENT_WORDS) {continue;}
         const message = `${id}: statement "${firstWords(check.statement)}" has ${words} words`;
         problems.push(message);
     }
     for (const { badge } of findings) {
         const words = wordCount([badge]);
-        if (words <= MAX_BADGE_WORDS) continue;
+        if (words <= MAX_BADGE_WORDS) {continue;}
         const message = `${id}: badge label "${firstWords(badge)}" has ${words} words`;
         problems.push(message);
     }
@@ -470,7 +470,7 @@ function findingProblems(lesson: Lesson): string[] {
     const asides = asidesOf(lesson);
     for (const text of asides) {
         const sentences = sentenceCount(text);
-        if (sentences <= MAX_SENTENCES) continue;
+        if (sentences <= MAX_SENTENCES) {continue;}
         const message = `${id}: aside "${firstWords(text)}" has ${sentences} sentences, over ${MAX_SENTENCES}`;
         problems.push(message);
     }
@@ -494,9 +494,9 @@ function gameProblems(id: string, game: Game, claimText: string | undefined): st
             problems.push(message);
         }
         const skipsValueCheck = claimText === undefined || game.illustrative;
-        if (skipsValueCheck) continue;
+        if (skipsValueCheck) {continue;}
         for (const option of round.options) {
-            if (hasValue(claimText, option.value)) continue;
+            if (hasValue(claimText, option.value)) {continue;}
             const message = `${id}: game value ${option.value} is not in the text of ${game.claimId}`;
             problems.push(message);
         }
@@ -509,7 +509,7 @@ The value as plain digits or with thousands commas, so 2500 matches "2,500". QUI
 */
 const hasValue = (text: string, value: number) => {
     const plain = String(value);
-    if (text.includes(plain)) return true;
+    if (text.includes(plain)) {return true;}
     const withCommas = value.toLocaleString('en-US');
     const hasWithCommas = text.includes(withCommas);
     return hasWithCommas;
@@ -534,7 +534,7 @@ function gapGuesserProblems(id: string, guesser: GapGuesser, byId: ReturnType<ty
         const ends = [...new Set([round.low, round.high])];
         for (const value of ends) {
             const isMissingFromText = text !== undefined && !hasValue(text, value);
-            if (!isMissingFromText) continue;
+            if (!isMissingFromText) {continue;}
             const message = `${name}: value ${value} is not in the text of ${round.claimId}`;
             problems.push(message);
         }
@@ -552,21 +552,21 @@ function groupProblems(lessons: readonly Lesson[], groups: Readonly<Record<strin
         const placed = areaGroups.flatMap(group => group.lessonIds);
         const areaLessons = lessons.filter(lesson => lesson.area === area);
         const ofArea = areaLessons.map(lesson => lesson.id);
-        if (ofArea.length === 0) return [];
+        if (ofArea.length === 0) {return [];}
         const problems: string[] = [];
         for (const id of ofArea) {
-            if (placed.includes(id)) continue;
+            if (placed.includes(id)) {continue;}
             const message = `${id}: in no ${area} group`;
             problems.push(message);
         }
         for (const id of ofArea) {
             const times = placed.filter(p => p === id).length;
-            if (times <= 1) continue;
+            if (times <= 1) {continue;}
             const message = `${id}: in two ${area} groups`;
             problems.push(message);
         }
         for (const id of placed) {
-            if (ofArea.includes(id)) continue;
+            if (ofArea.includes(id)) {continue;}
             const message = `${area} groups: unknown lesson ${id}`;
             problems.push(message);
         }
@@ -587,7 +587,7 @@ export function claimsWithoutLesson(lessons: readonly Lesson[], citations: Citat
         for (const c of stemCitations) {
             const isTeachable = c.grade === 'strong' || c.grade === 'moderate';
             const isUntaughtKey = isTeachable && c.area === area && c.role === 'key' && !taught.has(c.claimId);
-            if (isUntaughtKey) missing.add(c.claimId);
+            if (isUntaughtKey) {missing.add(c.claimId);}
         }
     }
     const sorted = [...missing];

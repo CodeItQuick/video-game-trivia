@@ -88,13 +88,15 @@ function trackProblems(track) {
             }
             // QUIZ-655. The array order is the recommended order the page draws.
             const requiredPosition = ids.indexOf(required);
-            if (requiredPosition <= position)
+            if (requiredPosition <= position) {
                 continue;
+            }
             const message = `${branch.id} comes before ${required}, which it depends on`;
             problems.push(message);
         }
-        if (!branch.dependsOn.includes(branch.id))
+        if (!branch.dependsOn.includes(branch.id)) {
             continue;
+        }
         const message = `${branch.id} depends on itself`;
         problems.push(message);
     }
