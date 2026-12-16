@@ -7,9 +7,9 @@ import { makeStats } from '../../support/quiz-statistics';
 // DF leans furthest from neutral and SC sits on it, so the panel's ordering,
 // its strongest lean and its most balanced dimension are all decided by this
 // one payload.
-const SCORES: LeadershipScores = { DF: 12, AU: 8, TP: -4, SC: 0 };
+const SCORES = { DF: 12, AU: 8, TP: -4, SC: 0 } satisfies LeadershipScores;
 
-const mountLeadership = (personalityType?: string, personalityScores?: LeadershipScores) => {
+const mountLeadership = (personalityType?: string, personalityScores?: Record<string, number>) => {
   const stats = makeStats({ personalityType, personalityScores });
   const wrapper = mount(LeadershipStatistics, { props: { stats } });
   return wrapper;
@@ -65,7 +65,7 @@ describe('leadership statistics – the style', () => {
   it('labels each of the four letters', () => {
     const wrapper = mountProfiled();
     const sections = wrapper.findAll('section');
-    const lettersSection = sections[2];
+    const lettersSection = sections[2]!;
     const letters = lettersSection.findAll('span');
     const letterTexts = letters.map(letter => {
       const letterText = letter.text();
@@ -81,7 +81,7 @@ describe('leadership statistics – the style', () => {
 });
 
 // What the panel says about the leanings in SCORES.
-const LEANING_COMMENTARY = [
+const LEANING_COMMENTARY: [string, string][] = [
   ['names the pole a negative score leans toward', 'People-Focused'],
   ['reads a score sitting on neutral as the positive pole', 'Assertive'],
   ['calls out the dimension that leaned furthest', 'Your clearest preference is Directive over Facilitative'],
@@ -93,7 +93,7 @@ describe('leadership statistics – the leanings', () => {
   it('orders the dimensions by how far they lean, strongest first', () => {
     const wrapper = mountProfiled();
     const sections = wrapper.findAll('section');
-    const leaningsSection = sections[0];
+    const leaningsSection = sections[0]!;
     const poles = leaningsSection.findAll('span.text-sm.text-text-primary');
     const poleNames = poles.map(pole => {
       const poleText = pole.text();
@@ -117,7 +117,7 @@ describe('leadership statistics – the leanings', () => {
   it('grades how strongly each dimension leaned', () => {
     const wrapper = mountProfiled();
     const sections = wrapper.findAll('section');
-    const leaningsSection = sections[0];
+    const leaningsSection = sections[0]!;
     const strengths = leaningsSection.findAll('.border-amber');
     const strengthLabels = strengths.map(strength => {
       const strengthText = strength.text();

@@ -26,7 +26,7 @@ const mountWorkStyle = (personalityScores?: Record<string, number>) => {
 const listAt = (index: number) => {
   const wrapper = mountWorkStyle(PROFILE);
   const lists = wrapper.findAll('ul');
-  const list = lists[index];
+  const list = lists[index]!;
   const rows = list.findAll('li');
   const rowTexts = rows.map(row => {
     const rowText = row.text();
@@ -39,7 +39,7 @@ describe('work style statistics – the nine-factor profile', () => {
   it('lists every factor in the instrument order, not the payload order', () => {
     const wrapper = mountWorkStyle(PROFILE);
     const sections = wrapper.findAll('section');
-    const profile = sections[0];
+    const profile = sections[0]!;
     const labels = profile.findAll('span.text-sm.text-text-primary');
     const labelTexts = labels.map(label => {
       const labelText = label.text();
@@ -73,7 +73,7 @@ describe('work style statistics – the nine-factor profile', () => {
   it('shows nothing in the profile when no factors were scored', () => {
     const wrapper = mountWorkStyle(undefined);
     const sections = wrapper.findAll('section');
-    const profile = sections[0];
+    const profile = sections[0]!;
     const labels = profile.findAll('span.text-sm.text-text-primary');
     expect(labels).toHaveLength(0);
   });

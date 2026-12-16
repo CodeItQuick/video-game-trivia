@@ -10,7 +10,7 @@ const definitions = import.meta.glob<Record<string, QuizDefinition>>('../../src/
 const views = import.meta.glob<Component>('../../src/quizzes/*/{GameOver,Statistics}.vue', { eager: true, import: 'default' });
 const definitionEntries = Object.entries(definitions);
 const folderEntries = definitionEntries.map(([path, module]) => {
-  const { id } = Object.values(module)[0];
+  const { id } = Object.values(module)[0]!;
   const lastSlash = path.lastIndexOf('/');
   const folder = path.slice(0, lastSlash);
   return [id, folder];

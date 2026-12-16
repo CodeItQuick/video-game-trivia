@@ -138,7 +138,7 @@ describe('LessonList', () => {
 
     await mountLessonList();
 
-    const requestedUrl = vi.mocked(fetch).mock.calls[0][0];
+    const requestedUrl = vi.mocked(fetch).mock.calls[0]![0];
     expect(requestedUrl).toBe('http://localhost:3000/api/lessons?area=agentic_coding&player_id=reader-guid');
   });
 

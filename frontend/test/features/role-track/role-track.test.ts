@@ -547,16 +547,6 @@ describe('RoleTrack – the next step', () => {
 // The whole-role test — QUIZ-132
 // ---------------------------------------------------------------------------
 
-/**
-QUIZ-654. Opens the picker on a branch, which is when its topics load.
-*/
-const openTopics = async (wrapper: Awaited<ReturnType<typeof mountTrack>>, id: string) => {
-  const toggleSelector = `#topics-toggle-branch-${id}`;
-  const topicsToggle = wrapper.find(toggleSelector);
-  await topicsToggle.trigger('click');
-  await flushPromises();
-};
-
 describe('RoleTrack – the 10-question role test', () => {
   it('offers the test above the branch graph', async () => {
     mockFetchJson(TRACK);

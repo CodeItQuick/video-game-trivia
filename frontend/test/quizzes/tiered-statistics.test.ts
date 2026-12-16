@@ -17,7 +17,7 @@ const tierNames = [
 ];
 
 // What the panel shows for the default sitting.
-const defaultPanelContents = [
+const defaultPanelContents: [string, string][] = [
   ['shows the score as correct out of attempted', '7/10'],
   ['shows each tier as correct out of asked', '2/4'],
   ['shows a tier percentage to one decimal place', '50.0%'],

@@ -9,7 +9,11 @@ import FlowGraphic from '../../../src/features/lessons/graphics/FlowGraphic.vue'
 import { mermaidSource } from '../../../src/features/lessons/graphics/mermaid-source';
 import BarsGraphic from '../../../src/features/lessons/graphics/BarsGraphic.vue';
 import { barChartConfig, wrapLabel } from '../../../src/features/lessons/graphics/bar-chart-config';
-import { firstRowBadgeOnly } from '../../fixtures/lesson-graphics.json';
+import type { LessonClaim } from '../../../src/features/lessons/lesson-types';
+import { firstRowBadgeOnly as jsonBadges } from '../../fixtures/lesson-graphics.json';
+
+// JSON widens each grade to string. The fixture holds a known grade.
+const firstRowBadgeOnly = jsonBadges as ({ label: string; grade: LessonClaim['grade'] } | null)[];
 
 const mermaidRender = vi.hoisted(() => vi.fn());
 const mermaidInitialize = vi.hoisted(() => vi.fn());
@@ -72,7 +76,7 @@ describe('ToggleGraphic', () => {
     expect(countBefore).toBe(80);
     expect(textBefore).toContain('The 7 marked tools all search code.');
 
-    const second = wrapper.findAll('button')[1];
+    const second = wrapper.findAll('button')[1]!;
     await second.trigger('click');
 
     const countAfter = itemCount(wrapper);
@@ -83,7 +87,7 @@ describe('ToggleGraphic', () => {
 
   it('keeps the open state on a second click of the open control', async () => {
     const wrapper = mount(ToggleGraphic, { props: { graphic: TOGGLE } });
-    const second = wrapper.findAll('button')[1];
+    const second = wrapper.findAll('button')[1]!;
 
     await second.trigger('click');
     await second.trigger('click');
@@ -142,7 +146,7 @@ describe('barChartConfig', () => {
   it('maps the bars to one dataset', () => {
     const { data } = barChartConfig(BARS, COLORS);
     expect(data.labels).toEqual([['Without'], ['With']]);
-    expect(data.datasets[0].data).toEqual([13.62, 43.13]);
+    expect(data.datasets[0]!.data).toEqual([13.62, 43.13]);
   });
 
   it('starts the value axis at zero and sizes to the container', () => {

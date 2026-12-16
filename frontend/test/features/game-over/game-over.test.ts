@@ -92,7 +92,7 @@ describe('GameOver - leaving the results (QUIZ-628)', () => {
   it('emits restart from Back to the track', async () => {
     const wrapper = mountFor('developer');
 
-    const [backButton] = buttonNamed(wrapper, 'Back to the track');
+    const backButton = buttonNamed(wrapper, 'Back to the track')[0]!;
     await backButton.trigger('click');
 
     const events = wrapper.emitted();
