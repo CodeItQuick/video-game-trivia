@@ -59,7 +59,8 @@ The answer-ordering table, as data.
 */
 export function orderingTable(): number[][] {
     const questioner = questionerWithNamedTiers(1);
-    return questioner.orderings();
+    const orderings = questioner.orderings();
+    return orderings;
 }
 
 /**
@@ -94,7 +95,8 @@ Draws `count` questions, returning the tier each one came from.
 export function drawCategories(questioner: TieredQuestioner, count: number): string[] {
     const categories = Array.from({ length: count }, () => {
         questioner.displayQuestionAndAnswers();
-        return questioner.getCurrentCategory();
+        const category = questioner.getCurrentCategory();
+        return category;
     });
     return categories;
 }

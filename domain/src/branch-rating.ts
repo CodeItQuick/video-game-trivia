@@ -94,7 +94,8 @@ export function accuracyOf(record: AnswerRecord | null | undefined): number | un
     if (record.answered <= 0) {return undefined;}
 
     const percentage = (record.correct / record.answered) * 100;
-    return Math.round(percentage);
+    const roundedPercentage = Math.round(percentage);
+    return roundedPercentage;
 }
 
 export const TOP_LEVEL: Level = 4;
