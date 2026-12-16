@@ -22,29 +22,37 @@ class InMemoryLessonProgress {
     }
 
     async markStarted(playerId, lessonId) {
-        this.#started.add(this.#key(playerId, lessonId));
+        const key = this.#key(playerId, lessonId);
+        this.#started.add(key);
     }
 
     async markCompleted(playerId, lessonId) {
-        this.#started.add(this.#key(playerId, lessonId));
-        this.#completed.add(this.#key(playerId, lessonId));
+        const key = this.#key(playerId, lessonId);
+        this.#started.add(key);
+        this.#completed.add(key);
     }
 
     /**
     'completed', 'started' or null for each lesson id, in one read. Completed wins.
     */
     async statusesFor(playerId, lessonIds) {
-        return Object.fromEntries(lessonIds.map(id => {
+        const entries = lessonIds.map(id => {
             const key = this.#key(playerId, id);
             if (this.#completed.has(key)) {return [id, 'completed'];}
-            return [id, this.#started.has(key) ? 'started' : absent];
-        }));
+            const isStarted = this.#started.has(key);
+            return [id, isStarted ? 'started' : absent];
+        });
+        const statuses = Object.fromEntries(entries);
+        return statuses;
     }
 
     async forget(playerId) {
-        for (const set of [this.#started, this.#completed]) {
+        const sets = [this.#started, this.#completed];
+        const prefix = `${playerId} `;
+        for (const set of sets) {
             for (const key of set) {
-                if (key.startsWith(`${playerId} `)) {set.delete(key);}
+                const isPlayerKey = key.startsWith(prefix);
+                if (isPlayerKey) {set.delete(key);}
             }
         }
     }
@@ -54,11 +62,17 @@ class InMemoryLessonProgress {
     stamps, so a lesson both have read is simply read.
     */
     async reassign(fromPlayerId, toPlayerId) {
-        for (const set of [this.#started, this.#completed]) {
+        const sets = [this.#started, this.#completed];
+        const prefix = `${fromPlayerId} `;
+        const idStart = fromPlayerId.length + 1;
+        for (const set of sets) {
             const keys = new Set(set);
             for (const key of keys) {
-                if (!key.startsWith(`${fromPlayerId} `)) {continue;}
-                set.add(this.#key(toPlayerId, key.slice(fromPlayerId.length + 1)));
+                const isFromKey = key.startsWith(prefix);
+                if (!isFromKey) {continue;}
+                const lessonId = key.slice(idStart);
+                const destination = this.#key(toPlayerId, lessonId);
+                set.add(destination);
                 set.delete(key);
             }
         }
@@ -76,7 +90,8 @@ class PostgresLessonProgress {
     #logger;
 
     constructor({ connectionString, logger } = {}) {
-        this.#sql = neon(connectionString ?? process.env.DATABASE_URL);
+        const databaseUrl = connectionString ?? process.env.DATABASE_URL;
+        this.#sql = neon(databaseUrl);
         this.#logger = logger ?? console;
     }
 
@@ -93,7 +108,8 @@ class PostgresLessonProgress {
                     SET started_at = COALESCE(lesson_progress.started_at, now())
             `;
         } catch (error) {
-            this.#logger.error(`[lessons] start write fell back to memory: ${error.message}`);
+            const failure = `[lessons] start write fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
@@ -111,24 +127,29 @@ class PostgresLessonProgress {
                         completed_at = COALESCE(lesson_progress.completed_at, now())
             `;
         } catch (error) {
-            this.#logger.error(`[lessons] completion write fell back to memory: ${error.message}`);
+            const failure = `[lessons] completion write fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
     async statusesFor(playerId, lessonIds) {
-        const none = Object.fromEntries(lessonIds.map(id => [id, absent]));
         if (lessonIds.length === 0) {return {};}
+        const noneEntries = lessonIds.map(id => [id, absent]);
+        const none = Object.fromEntries(noneEntries);
         try {
             const rows = await this.#sql`
                 SELECT lesson_id, completed_at FROM lesson_progress
                 WHERE player_id = ${playerId} AND lesson_id = ANY(${lessonIds})
             `;
-            return {
-                ...none,
-                ...Object.fromEntries(rows.map(row => [row.lesson_id, row.completed_at === null ? 'started' : 'completed'])),
-            };
+            const foundEntries = rows.map(row => {
+                const status = row.completed_at === null ? 'started' : 'completed';
+                return [row.lesson_id, status];
+            });
+            const found = Object.fromEntries(foundEntries);
+            return { ...none, ...found };
         } catch (error) {
-            this.#logger.error(`[lessons] read answered nothing: ${error.message}`);
+            const failure = `[lessons] read answered nothing: ${error.message}`;
+            this.#logger.error(failure);
             return none;
         }
     }
@@ -138,7 +159,8 @@ class PostgresLessonProgress {
         try {
             await this.#sql`DELETE FROM lesson_progress WHERE player_id = ${playerId}`;
         } catch (error) {
-            this.#logger.error(`[lessons] forget failed: ${error.message}`);
+            const failure = `[lessons] forget failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
@@ -160,7 +182,8 @@ class PostgresLessonProgress {
             `;
             await this.#sql`DELETE FROM lesson_progress WHERE player_id = ${fromPlayerId}`;
         } catch (error) {
-            this.#logger.error(`[lessons] reassign failed: ${error.message}`);
+            const failure = `[lessons] reassign failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 }
@@ -172,8 +195,12 @@ const sharedMemory = new InMemoryLessonProgress();
 Postgres when DATABASE_URL names one, memory otherwise, said out loud.
 */
 function createLessonProgress({ logger } = {}) {
-    if (process.env.DATABASE_URL) {return new PostgresLessonProgress({ logger });}
-    (logger ?? console).warn('[lessons] DATABASE_URL is not set, so lesson progress is in memory and is lost at restart');
+    if (process.env.DATABASE_URL) {
+        const postgresProgress = new PostgresLessonProgress({ logger });
+        return postgresProgress;
+    }
+    const warningLogger = logger ?? console;
+    warningLogger.warn('[lessons] DATABASE_URL is not set, so lesson progress is in memory and is lost at restart');
     return sharedMemory;
 }
 

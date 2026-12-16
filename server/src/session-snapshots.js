@@ -18,7 +18,8 @@ class InMemorySessionSnapshots {
     }
 
     async load(sessionId) {
-        return this.#snapshots.get(sessionId) ?? absent;
+        const snapshot = this.#snapshots.get(sessionId) ?? absent;
+        return snapshot;
     }
 
     async delete(sessionId) {
@@ -37,7 +38,8 @@ class PostgresSessionSnapshots {
     #logger;
 
     constructor({ connectionString, logger } = {}) {
-        this.#sql = neon(connectionString ?? process.env.DATABASE_URL);
+        const databaseUrl = connectionString ?? process.env.DATABASE_URL;
+        this.#sql = neon(databaseUrl);
         this.#logger = logger ?? console;
     }
 
@@ -51,7 +53,8 @@ class PostgresSessionSnapshots {
                     SET snapshot = EXCLUDED.snapshot, updated_at = EXCLUDED.updated_at
             `;
         } catch (error) {
-            this.#logger.error(`[sessions] save fell back to memory: ${error.message}`);
+            const failure = `[sessions] save fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
@@ -60,9 +63,11 @@ class PostgresSessionSnapshots {
             const rows = await this.#sql`SELECT snapshot FROM sessions WHERE session_id = ${sessionId}`;
             if (rows.length > 0) {return rows[0].snapshot;}
         } catch (error) {
-            this.#logger.error(`[sessions] read fell back to memory: ${error.message}`);
+            const failure = `[sessions] read fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
         }
-        return this.#fallback.load(sessionId);
+        const fallbackSnapshot = this.#fallback.load(sessionId);
+        return fallbackSnapshot;
     }
 
     async delete(sessionId) {
@@ -70,7 +75,8 @@ class PostgresSessionSnapshots {
         try {
             await this.#sql`DELETE FROM sessions WHERE session_id = ${sessionId}`;
         } catch (error) {
-            this.#logger.error(`[sessions] delete failed: ${error.message}`);
+            const failure = `[sessions] delete failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 }
@@ -84,7 +90,11 @@ const sharedMemorySnapshots = new InMemorySessionSnapshots();
 Postgres when DATABASE_URL names one, memory otherwise.
 */
 function createSessionSnapshots({ logger } = {}) {
-    return process.env.DATABASE_URL ? new PostgresSessionSnapshots({ logger }) : sharedMemorySnapshots;
+    if (!process.env.DATABASE_URL) {
+        return sharedMemorySnapshots;
+    }
+    const postgresSnapshots = new PostgresSessionSnapshots({ logger });
+    return postgresSnapshots;
 }
 
 module.exports = { InMemorySessionSnapshots, PostgresSessionSnapshots, createSessionSnapshots };

@@ -25,20 +25,29 @@ class InMemoryAnsweredQuestions {
     */
     #typesFor(playerId) {
         const types = new Set();
-        for (const map of [this.#byPlayer, this.#wrong, this.#graded]) {
-            for (const key of map.keys()) {
-                if (key.startsWith(`${playerId} `)) {types.add(key.slice(playerId.length + 1));}
+        const stores = [this.#byPlayer, this.#wrong, this.#graded];
+        const prefix = `${playerId} `;
+        const typeStart = playerId.length + 1;
+        for (const map of stores) {
+            const storeKeys = map.keys();
+            for (const key of storeKeys) {
+                const isPlayerKey = key.startsWith(prefix);
+                if (!isPlayerKey) {continue;}
+                const type = key.slice(typeStart);
+                types.add(type);
             }
         }
         return types;
     }
 
     #keysFor(playerId, questionerType) {
-        return this.#setIn(this.#byPlayer, playerId, questionerType);
+        const keys = this.#setIn(this.#byPlayer, playerId, questionerType);
+        return keys;
     }
 
     #wrongFor(playerId, questionerType) {
-        return this.#setIn(this.#wrong, playerId, questionerType);
+        const wrongKeys = this.#setIn(this.#wrong, playerId, questionerType);
+        return wrongKeys;
     }
 
     #setIn(map, playerId, questionerType) {
@@ -89,17 +98,25 @@ class InMemoryAnsweredQuestions {
     }
 
     async keysFor(playerId, questionerType) {
-        return new Set(this.#keysFor(playerId, questionerType));
+        const keys = this.#keysFor(playerId, questionerType);
+        const keysCopy = new Set(keys);
+        return keysCopy;
     }
 
     async wrongKeysFor(playerId, questionerType) {
-        return new Set(this.#wrongFor(playerId, questionerType));
+        const wrongKeys = this.#wrongFor(playerId, questionerType);
+        const wrongKeysCopy = new Set(wrongKeys);
+        return wrongKeysCopy;
     }
 
     async forget(playerId) {
-        for (const map of [this.#byPlayer, this.#wrong, this.#graded]) {
-            for (const key of map.keys()) {
-                if (key.startsWith(`${playerId} `)) {map.delete(key);}
+        const stores = [this.#byPlayer, this.#wrong, this.#graded];
+        const prefix = `${playerId} `;
+        for (const map of stores) {
+            const storeKeys = map.keys();
+            for (const key of storeKeys) {
+                const isPlayerKey = key.startsWith(prefix);
+                if (isPlayerKey) {map.delete(key);}
             }
         }
     }
@@ -112,14 +129,18 @@ class InMemoryAnsweredQuestions {
     it, and the anonymous copy has less claim to be right.
     */
     async reassign(fromPlayerId, toPlayerId) {
-        for (const questionerType of this.#typesFor(fromPlayerId)) {
+        const fromTypes = this.#typesFor(fromPlayerId);
+        const stores = [this.#byPlayer, this.#wrong, this.#graded];
+        for (const questionerType of fromTypes) {
             // Read before anything moves: it is what the account had answered
             // for itself, and it is what the SQL version's NOT EXISTS checks.
-            const alreadyGraded = new Set(this.#setIn(this.#graded, toPlayerId, questionerType));
+            const accountGraded = this.#setIn(this.#graded, toPlayerId, questionerType);
+            const alreadyGraded = new Set(accountGraded);
+            const fromKey = `${fromPlayerId} ${questionerType}`;
 
-            for (const map of [this.#byPlayer, this.#wrong, this.#graded]) {
-                const source = map.get(`${fromPlayerId} ${questionerType}`);
-                map.delete(`${fromPlayerId} ${questionerType}`);
+            for (const map of stores) {
+                const source = map.get(fromKey);
+                map.delete(fromKey);
                 if (!source) {continue;}
 
                 const destination = this.#setIn(map, toPlayerId, questionerType);
@@ -146,7 +167,8 @@ class PostgresAnsweredQuestions {
     #logger;
 
     constructor({ connectionString, logger } = {}) {
-        this.#sql = neon(connectionString ?? process.env.DATABASE_URL);
+        const databaseUrl = connectionString ?? process.env.DATABASE_URL;
+        this.#sql = neon(databaseUrl);
         this.#logger = logger ?? console;
     }
 
@@ -159,7 +181,8 @@ class PostgresAnsweredQuestions {
                 ON CONFLICT DO NOTHING
             `;
         } catch (error) {
-            this.#logger.error(`[answered] record fell back to memory: ${error.message}`);
+            const failure = `[answered] record fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
@@ -189,7 +212,8 @@ class PostgresAnsweredQuestions {
             `;
             return rows.length > 0 ? rows[0].previous : absent;
         } catch (error) {
-            this.#logger.error(`[answered] outcome fell back to memory: ${error.message}`);
+            const failure = `[answered] outcome fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
             return remembered;
         }
     }
@@ -208,10 +232,14 @@ class PostgresAnsweredQuestions {
                   AND questioner_type = ${questionerType}
                   AND correct IS FALSE
             `;
-            return new Set(rows.map(row => row.question_key));
+            const wrongKeys = rows.map(row => row.question_key);
+            const wrongKeySet = new Set(wrongKeys);
+            return wrongKeySet;
         } catch (error) {
-            this.#logger.error(`[answered] wrong-answer read answered none: ${error.message}`);
-            return new Set();
+            const failure = `[answered] wrong-answer read answered none: ${error.message}`;
+            this.#logger.error(failure);
+            const noKeys = new Set();
+            return noKeys;
         }
     }
 
@@ -225,10 +253,9 @@ class PostgresAnsweredQuestions {
     known" and leaves the tier-only rating in place.
     */
     async accuracyFor(playerId, questionerTypes) {
-        const empty = Object.fromEntries(
-            questionerTypes.map(type => [type, { answered: 0, correct: 0 }])
-        );
         if (questionerTypes.length === 0) {return {};}
+        const emptyEntries = questionerTypes.map(type => [type, { answered: 0, correct: 0 }]);
+        const empty = Object.fromEntries(emptyEntries);
 
         try {
             const rows = await this.#sql`
@@ -245,7 +272,8 @@ class PostgresAnsweredQuestions {
             }
             return accuracy;
         } catch (error) {
-            this.#logger.error(`[answered] accuracy read answered nothing: ${error.message}`);
+            const failure = `[answered] accuracy read answered nothing: ${error.message}`;
+            this.#logger.error(failure);
             return empty;
         }
     }
@@ -256,10 +284,14 @@ class PostgresAnsweredQuestions {
                 SELECT question_key FROM answered_questions
                 WHERE player_id = ${playerId} AND questioner_type = ${questionerType}
             `;
-            return new Set(rows.map(row => row.question_key));
+            const keys = rows.map(row => row.question_key);
+            const keySet = new Set(keys);
+            return keySet;
         } catch (error) {
-            this.#logger.error(`[answered] read fell back to memory: ${error.message}`);
-            return this.#fallback.keysFor(playerId, questionerType);
+            const failure = `[answered] read fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
+            const rememberedKeys = this.#fallback.keysFor(playerId, questionerType);
+            return rememberedKeys;
         }
     }
 
@@ -268,7 +300,8 @@ class PostgresAnsweredQuestions {
         try {
             await this.#sql`DELETE FROM answered_questions WHERE player_id = ${playerId}`;
         } catch (error) {
-            this.#logger.error(`[answered] forget failed: ${error.message}`);
+            const failure = `[answered] forget failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
@@ -293,7 +326,8 @@ class PostgresAnsweredQuestions {
             `;
             await this.#sql`DELETE FROM answered_questions WHERE player_id = ${fromPlayerId}`;
         } catch (error) {
-            this.#logger.error(`[answered] reassign failed: ${error.message}`);
+            const failure = `[answered] reassign failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 }
@@ -306,7 +340,11 @@ const sharedMemory = new InMemoryAnsweredQuestions();
 Postgres when DATABASE_URL names one, memory otherwise.
 */
 function createAnsweredQuestions({ logger } = {}) {
-    return process.env.DATABASE_URL ? new PostgresAnsweredQuestions({ logger }) : sharedMemory;
+    if (!process.env.DATABASE_URL) {
+        return sharedMemory;
+    }
+    const postgresAnswered = new PostgresAnsweredQuestions({ logger });
+    return postgresAnswered;
 }
 
 module.exports = { InMemoryAnsweredQuestions, PostgresAnsweredQuestions, createAnsweredQuestions };

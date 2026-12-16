@@ -14,28 +14,34 @@ class InMemoryTopicPasses {
     #passed = new Set();
 
     #key(playerId, questionerType, topic) {
-        return JSON.stringify([playerId, questionerType, topic]);
+        const key = JSON.stringify([playerId, questionerType, topic]);
+        return key;
     }
 
     async markPassed(playerId, questionerType, topic) {
-        this.#passed.add(this.#key(playerId, questionerType, topic));
+        const key = this.#key(playerId, questionerType, topic);
+        this.#passed.add(key);
     }
 
     /**
     The passed topics of each quiz, in one read.
     */
     async passedFor(playerId, questionerTypes) {
-        const passed = Object.fromEntries(questionerTypes.map(type => [type, []]));
+        const emptyEntries = questionerTypes.map(type => [type, []]);
+        const passed = Object.fromEntries(emptyEntries);
         for (const key of this.#passed) {
             const [player, type, topic] = JSON.parse(key);
-            if (player === playerId && Object.hasOwn(passed, type)) {passed[type].push(topic);}
+            const isAskedPlayer = player === playerId;
+            const isAskedType = Object.hasOwn(passed, type);
+            if (isAskedPlayer && isAskedType) {passed[type].push(topic);}
         }
         return passed;
     }
 
     async forget(playerId) {
         for (const key of this.#passed) {
-            if (JSON.parse(key)[0] === playerId) {this.#passed.delete(key);}
+            const [player] = JSON.parse(key);
+            if (player === playerId) {this.#passed.delete(key);}
         }
     }
 
@@ -47,7 +53,8 @@ class InMemoryTopicPasses {
         for (const key of keys) {
             const [player, type, topic] = JSON.parse(key);
             if (player !== fromPlayerId) {continue;}
-            this.#passed.add(this.#key(toPlayerId, type, topic));
+            const movedKey = this.#key(toPlayerId, type, topic);
+            this.#passed.add(movedKey);
             this.#passed.delete(key);
         }
     }
@@ -64,7 +71,8 @@ class PostgresTopicPasses {
     #logger;
 
     constructor({ connectionString, logger } = {}) {
-        this.#sql = neon(connectionString ?? process.env.DATABASE_URL);
+        const databaseUrl = connectionString ?? process.env.DATABASE_URL;
+        this.#sql = neon(databaseUrl);
         this.#logger = logger ?? console;
     }
 
@@ -77,12 +85,14 @@ class PostgresTopicPasses {
                 ON CONFLICT (player_id, questioner_type, topic) DO NOTHING
             `;
         } catch (error) {
-            this.#logger.error(`[topics] pass write fell back to memory: ${error.message}`);
+            const failure = `[topics] pass write fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
     async passedFor(playerId, questionerTypes) {
-        const passed = Object.fromEntries(questionerTypes.map(type => [type, []]));
+        const emptyEntries = questionerTypes.map(type => [type, []]);
+        const passed = Object.fromEntries(emptyEntries);
         if (questionerTypes.length === 0) {return passed;}
         try {
             const rows = await this.#sql`
@@ -92,8 +102,11 @@ class PostgresTopicPasses {
             for (const row of rows) {passed[row.questioner_type].push(row.topic);}
             return passed;
         } catch (error) {
-            this.#logger.error(`[topics] read answered nothing: ${error.message}`);
-            return Object.fromEntries(questionerTypes.map(type => [type, []]));
+            const failure = `[topics] read answered nothing: ${error.message}`;
+            this.#logger.error(failure);
+            const freshEntries = questionerTypes.map(type => [type, []]);
+            const nonePassed = Object.fromEntries(freshEntries);
+            return nonePassed;
         }
     }
 
@@ -102,7 +115,8 @@ class PostgresTopicPasses {
         try {
             await this.#sql`DELETE FROM topic_pass WHERE player_id = ${playerId}`;
         } catch (error) {
-            this.#logger.error(`[topics] forget failed: ${error.message}`);
+            const failure = `[topics] forget failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
@@ -121,7 +135,8 @@ class PostgresTopicPasses {
             `;
             await this.#sql`DELETE FROM topic_pass WHERE player_id = ${fromPlayerId}`;
         } catch (error) {
-            this.#logger.error(`[topics] reassign failed: ${error.message}`);
+            const failure = `[topics] reassign failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 }
@@ -138,8 +153,12 @@ const sharedMemory = new InMemoryTopicPasses();
 Postgres when DATABASE_URL names one, memory otherwise, said out loud.
 */
 function createTopicPasses({ logger } = {}) {
-    if (process.env.DATABASE_URL) {return new PostgresTopicPasses({ logger });}
-    (logger ?? console).warn('[topics] DATABASE_URL is not set, so topic passes are in memory and are lost at restart');
+    if (process.env.DATABASE_URL) {
+        const postgresPasses = new PostgresTopicPasses({ logger });
+        return postgresPasses;
+    }
+    const warningLogger = logger ?? console;
+    warningLogger.warn('[topics] DATABASE_URL is not set, so topic passes are in memory and are lost at restart');
     return sharedMemory;
 }
 

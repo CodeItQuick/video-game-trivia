@@ -49,9 +49,16 @@ const EXPECTED = {
 Every expected column, flattened to `{ table, column, migration }`.
 */
 function expectedColumns(expected = EXPECTED) {
-    return Object.entries(expected).flatMap(([table, byMigration]) =>
-        Object.entries(byMigration).flatMap(([migration, columns]) =>
-            columns.map(column => ({ table, column, migration }))));
+    const tableEntries = Object.entries(expected);
+    const allColumns = tableEntries.flatMap(([table, byMigration]) => {
+        const migrationEntries = Object.entries(byMigration);
+        const tableColumns = migrationEntries.flatMap(([migration, columns]) => {
+            const migrationColumns = columns.map(column => ({ table, column, migration }));
+            return migrationColumns;
+        });
+        return tableColumns;
+    });
+    return allColumns;
 }
 
 /**
@@ -68,8 +75,15 @@ async function missingColumns(sql, expected = EXPECTED) {
         [tables]
     );
 
-    const present = new Set(rows.map(row => `${row.table_name}.${row.column_name}`));
-    return expectedColumns(expected).filter(({ table, column }) => !present.has(`${table}.${column}`));
+    const presentKeys = rows.map(row => `${row.table_name}.${row.column_name}`);
+    const present = new Set(presentKeys);
+    const allColumns = expectedColumns(expected);
+    const missing = allColumns.filter(({ table, column }) => {
+        const columnKey = `${table}.${column}`;
+        const isPresent = present.has(columnKey);
+        return !isPresent;
+    });
+    return missing;
 }
 
 /**
@@ -96,24 +110,31 @@ async function checkSchema({ sql, logger = console, connectionString } = {}) {
         // An unreachable database is not a schema fault. The repositories
         // already fall back per call and log it there, so this stays quiet
         // rather than reporting a drift it never managed to look for.
-        logger.error(`[schema] could not be checked: ${error.message}`);
+        const failure = `[schema] could not be checked: ${error.message}`;
+        logger.error(failure);
         return [];
     }
 
     if (missing.length === 0) {return [];}
 
-    const migrations = [...new Set(missing.map(({ migration }) => migration))].toSorted((left, right) => {
+    const missingMigrations = missing.map(({ migration }) => migration);
+    const uniqueMigrations = new Set(missingMigrations);
+    const migrationList = [...uniqueMigrations];
+    const migrations = migrationList.toSorted((left, right) => {
         const isAfter = left > right;
         const isBefore = left < right;
-        return Number(isAfter) - Number(isBefore);
+        const order = Number(isAfter) - Number(isBefore);
+        return order;
     });
-    const columns = missing.map(({ table, column }) => `${table}.${column}`).join(', ');
-
-    logger.error(
+    const columnNames = missing.map(({ table, column }) => `${table}.${column}`);
+    const columns = columnNames.join(', ');
+    const migrationNames = migrations.join(', ');
+    const warning =
         `[schema] DATABASE IS BEHIND THE CODE. Missing: ${columns}. ` +
-        `Run \`npm run migrate\` in server/ to apply ${migrations.join(', ')}. ` +
-        `Until then every write to these tables falls back to memory and is lost when the process ends.`
-    );
+        `Run \`npm run migrate\` in server/ to apply ${migrationNames}. ` +
+        `Until then every write to these tables falls back to memory and is lost when the process ends.`;
+
+    logger.error(warning);
 
     return missing;
 }

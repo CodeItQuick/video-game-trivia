@@ -36,8 +36,10 @@ The rules, in order:
 The tenant, or undefined when none is configured.
 */
 function auth0Config(environment = process.env) {
-    const domain = (environment.AUTH0_DOMAIN ?? '').trim();
-    const audience = (environment.AUTH0_AUDIENCE ?? '').trim();
+    const rawDomain = environment.AUTH0_DOMAIN ?? '';
+    const rawAudience = environment.AUTH0_AUDIENCE ?? '';
+    const domain = rawDomain.trim();
+    const audience = rawAudience.trim();
     return domain && audience ? { domain, audience } : undefined;
 }
 
@@ -51,12 +53,13 @@ deployment with no tenant must not reach out to a domain that is not set.
 function createTokenVerifier({ env: environment = process.env, verify } = {}) {
     const config = auth0Config(environment);
     let keys;
+    const isConfigured = Boolean(config) || Boolean(verify);
 
     return {
         /**
         True when tokens can be checked at all.
         */
-        configured: Boolean(config) || Boolean(verify),
+        configured: isConfigured,
 
         /**
         The `sub` of a valid token, or undefined. Throws nothing: a caller must
@@ -75,12 +78,13 @@ function createTokenVerifier({ env: environment = process.env, verify } = {}) {
 
                 const { createRemoteJWKSet, jwtVerify } = await jose();
                 if (!keys) {
-                    keys = createRemoteJWKSet(new URL(`https://${config.domain}/.well-known/jwks.json`));
+                    const jwksAddress = `https://${config.domain}/.well-known/jwks.json`;
+                    const jwksUrl = new URL(jwksAddress);
+                    keys = createRemoteJWKSet(jwksUrl);
                 }
-                const { payload } = await jwtVerify(token, keys, {
-                    issuer: `https://${config.domain}/`,
-                    audience: config.audience,
-                });
+                const issuer = `https://${config.domain}/`;
+                const claims = { issuer, audience: config.audience };
+                const { payload } = await jwtVerify(token, keys, claims);
                 return payload.sub;
             } catch {
                 return;
@@ -95,7 +99,12 @@ The bearer token on a request, or null.
 function bearerToken(request) {
     const header = request.headers?.authorization ?? '';
     const [scheme, token] = header.split(' ', 2);
-    return token && scheme.toLowerCase() === 'bearer' ? token.trim() || absent : absent;
+    const isBearer = scheme.toLowerCase() === 'bearer';
+    if (!token || !isBearer) {
+        return absent;
+    }
+    const trimmedToken = token.trim();
+    return trimmedToken || absent;
 }
 
 /**
@@ -133,31 +142,41 @@ enough that one extra round trip costs nothing, and a cached management token
 is a credential sitting in memory for no reason.
 */
 async function deleteAuth0User(subject, { env: environment = process.env, fetchImpl = fetch } = {}) {
-    const domain = (environment.AUTH0_DOMAIN ?? '').trim();
-    const clientId = (environment.AUTH0_M2M_CLIENT_ID ?? '').trim();
-    const clientSecret = (environment.AUTH0_M2M_CLIENT_SECRET ?? '').trim();
-    if (!domain || !clientId || !clientSecret || !subject) {return false;}
+    const rawDomain = environment.AUTH0_DOMAIN ?? '';
+    const rawClientId = environment.AUTH0_M2M_CLIENT_ID ?? '';
+    const rawClientSecret = environment.AUTH0_M2M_CLIENT_SECRET ?? '';
+    const domain = rawDomain.trim();
+    const clientId = rawClientId.trim();
+    const clientSecret = rawClientSecret.trim();
+    const isMissingInput = !domain || !clientId || !clientSecret || !subject;
+    if (isMissingInput) {return false;}
 
     try {
-        const tokenResponse = await fetchImpl(`https://${domain}/oauth/token`, {
+        const tokenUrl = `https://${domain}/oauth/token`;
+        const managementAudience = `https://${domain}/api/v2/`;
+        const credentials = {
+            grant_type: 'client_credentials',
+            client_id: clientId,
+            client_secret: clientSecret,
+            audience: managementAudience,
+        };
+        const credentialsBody = JSON.stringify(credentials);
+        const tokenRequest = {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                grant_type: 'client_credentials',
-                client_id: clientId,
-                client_secret: clientSecret,
-                audience: `https://${domain}/api/v2/`,
-            }),
-        });
+            body: credentialsBody,
+        };
+        const tokenResponse = await fetchImpl(tokenUrl, tokenRequest);
         if (!tokenResponse.ok) {return false;}
 
         const { access_token: managementToken } = await tokenResponse.json();
         if (!managementToken) {return false;}
 
-        const deleted = await fetchImpl(
-            `https://${domain}/api/v2/users/${encodeURIComponent(subject)}`,
-            { method: 'DELETE', headers: { Authorization: `Bearer ${managementToken}` } },
-        );
+        const encodedSubject = encodeURIComponent(subject);
+        const userUrl = `https://${domain}/api/v2/users/${encodedSubject}`;
+        const authorization = `Bearer ${managementToken}`;
+        const deleteRequest = { method: 'DELETE', headers: { Authorization: authorization } };
+        const deleted = await fetchImpl(userUrl, deleteRequest);
         return deleted.ok;
     } catch {
         return false;

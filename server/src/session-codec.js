@@ -12,6 +12,11 @@ const DIST = path.join(__dirname, 'domain/dist');
 const SKIPPED_MODULES = new Set(['index.js', 'game-runner.js']);
 
 /**
+True for an object or an array, false for null and every primitive.
+*/
+const isObject = value => value !== null && typeof value === 'object';
+
+/**
 Every domain class that can appear inside a session, by name. A snapshot
 stores the name and the own fields, so restoring only has to put the
 prototype back. Built by scanning the built domain rather than by a hand
@@ -27,10 +32,15 @@ function buildClassRegistry() {
     const registry = {};
     const files = fs.readdirSync(DIST, { recursive: true });
     for (const file of files) {
-        if (!file.endsWith('.js') || SKIPPED_MODULES.has(file)) {continue;}
-        const exportedValues = Object.values(require(path.join(DIST, file)));
+        const isScript = file.endsWith('.js');
+        const isSkipped = SKIPPED_MODULES.has(file);
+        if (!isScript || isSkipped) {continue;}
+        const modulePath = path.join(DIST, file);
+        const moduleExports = require(modulePath);
+        const exportedValues = Object.values(moduleExports);
         for (const exported of exportedValues) {
-            if (typeof exported === 'function' && exported.prototype) {
+            const isFunction = typeof exported === 'function';
+            if (isFunction && exported.prototype) {
                 registry[exported.name] = exported;
             }
         }
@@ -59,7 +69,9 @@ function questionIndex(questionerType) {
     if (cached) {return cached;}
 
     const index = new Map();
-    collectQuestions(QuestionerFactory.create(questionerType), index, new Set());
+    const freshQuestioner = QuestionerFactory.create(questionerType);
+    const seen = new Set();
+    collectQuestions(freshQuestioner, index, seen);
     questionIndexes.set(questionerType, index);
     return index;
 }
@@ -68,14 +80,17 @@ function questionIndex(questionerType) {
 Walks a fresh questioner and keys every Question it holds.
 */
 function collectQuestions(value, index, seen) {
-    if (value === null || typeof value !== 'object' || seen.has(value)) {return;}
+    const isUnseenObject = isObject(value) && !seen.has(value);
+    if (!isUnseenObject) {return;}
     seen.add(value);
 
     if (value instanceof CLASSES.Question) {
-        index.set(questionKey(value), value);
+        const key = questionKey(value);
+        index.set(key, value);
         return;
     }
-    for (const nested of Object.values(value)) {collectQuestions(nested, index, seen);}
+    const nestedValues = Object.values(value);
+    for (const nested of nestedValues) {collectQuestions(nested, index, seen);}
 }
 
 /**
@@ -85,11 +100,16 @@ data, and a Question, which travels as a key into the bank it came from.
 */
 function tagValue(key, value) {
     if (key === 'console') {return;}
-    if (value === null || typeof value !== 'object' || Array.isArray(value)) {return value;}
+    const isPlainData = !isObject(value) || Array.isArray(value);
+    if (isPlainData) {return value;}
 
     const name = Object.getPrototypeOf(value)?.constructor?.name;
-    if (!name || name === 'Object') {return value;}
-    if (name === 'Question') {return { q: questionKey(value) };}
+    const isPlainObject = !name || name === 'Object';
+    if (isPlainObject) {return value;}
+    if (name === 'Question') {
+        const key = questionKey(value);
+        return { q: key };
+    }
     return { ...value, __class: name };
 }
 
@@ -97,7 +117,7 @@ function tagValue(key, value) {
 Puts back what tagValue took out. Records a key the bank no longer holds.
 */
 function restoreValue(index, missing, key, value) {
-    if (value === null || typeof value !== 'object') {return value;}
+    if (!isObject(value)) {return value;}
 
     if (value.q !== undefined) {
         const question = index.get(value.q);
@@ -107,16 +127,24 @@ function restoreValue(index, missing, key, value) {
     if (value.__class === undefined) {return value;}
 
     const constructor = CLASSES[value.__class];
-    if (!constructor) {throw new Error(`No domain class named ${value.__class}`);}
+    if (!constructor) {
+        const message = `No domain class named ${value.__class}`;
+        throw new Error(message);
+    }
     delete value.__class;
-    return Object.setPrototypeOf(value, constructor.prototype);
+    const restored = Object.setPrototypeOf(value, constructor.prototype);
+    return restored;
 }
 
 /**
 The whole session as one base64 string, small enough to write per request.
 */
 function encodeSession(session) {
-    return gzipSync(Buffer.from(JSON.stringify(session, tagValue))).toString('base64');
+    const json = JSON.stringify(session, tagValue);
+    const jsonBytes = Buffer.from(json);
+    const compressed = gzipSync(jsonBytes);
+    const encoded = compressed.toString('base64');
+    return encoded;
 }
 
 /**
@@ -125,15 +153,21 @@ changed underneath it. A caller treats null as a session that is gone, which
 is the outcome a deploy already has.
 */
 function decodeSession(encoded) {
-    const text = gunzipSync(Buffer.from(encoded, 'base64')).toString();
+    const compressed = Buffer.from(encoded, 'base64');
+    const jsonBytes = gunzipSync(compressed);
+    const text = jsonBytes.toString();
 
     // Parsed twice, because the reviver runs innermost first and reaches a
     // question key before it reaches the quiz that key belongs to. The text is
     // small now that questions travel as keys, so the second pass is cheap.
-    const index = questionIndex(JSON.parse(text).questionerType);
+    const { questionerType } = JSON.parse(text);
+    const index = questionIndex(questionerType);
     const missing = [];
 
-    const session = JSON.parse(text, (key, value) => restoreValue(index, missing, key, value));
+    const session = JSON.parse(text, (key, value) => {
+        const restored = restoreValue(index, missing, key, value);
+        return restored;
+    });
     if (missing.length > 0) {return absent;}
 
     session.game.console = console;

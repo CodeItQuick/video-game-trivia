@@ -15,26 +15,33 @@ class InMemoryPlayerTier {
     #tiers = new Map();
 
     async record(playerId, questionerType, tier) {
-        this.#tiers.set(`${playerId} ${questionerType}`, tier);
+        const key = `${playerId} ${questionerType}`;
+        this.#tiers.set(key, tier);
     }
 
     async tierFor(playerId, questionerType) {
-        return this.#tiers.get(`${playerId} ${questionerType}`) ?? absent;
+        const key = `${playerId} ${questionerType}`;
+        const tier = this.#tiers.get(key) ?? absent;
+        return tier;
     }
 
     async tiersFor(playerId, questionerTypes) {
         const tiers = {};
         for (const questionerType of questionerTypes) {
-            tiers[questionerType] = this.#tiers.get(`${playerId} ${questionerType}`) ?? absent;
+            const key = `${playerId} ${questionerType}`;
+            tiers[questionerType] = this.#tiers.get(key) ?? absent;
         }
         return tiers;
     }
 
     async distributionsFor(questionerTypes) {
-        const counts = Object.fromEntries(questionerTypes.map(type => [type, {}]));
+        const emptyEntries = questionerTypes.map(type => [type, {}]);
+        const counts = Object.fromEntries(emptyEntries);
         for (const [key, tier] of this.#tiers) {
             for (const questionerType of questionerTypes) {
-                if (!key.endsWith(` ${questionerType}`)) {continue;}
+                const typeSuffix = ` ${questionerType}`;
+                const isTypeKey = key.endsWith(typeSuffix);
+                if (!isTypeKey) {continue;}
                 counts[questionerType][tier] = (counts[questionerType][tier] ?? 0) + 1;
             }
         }
@@ -42,8 +49,11 @@ class InMemoryPlayerTier {
     }
 
     async forget(playerId) {
-        for (const key of this.#tiers.keys()) {
-            if (key.startsWith(`${playerId} `)) {this.#tiers.delete(key);}
+        const keys = this.#tiers.keys();
+        const prefix = `${playerId} `;
+        for (const key of keys) {
+            const isPlayerKey = key.startsWith(prefix);
+            if (isPlayerKey) {this.#tiers.delete(key);}
         }
     }
 
@@ -56,9 +66,12 @@ class InMemoryPlayerTier {
     */
     async reassign(fromPlayerId, toPlayerId) {
         const tiers = new Map(this.#tiers);
+        const prefix = `${fromPlayerId} `;
+        const typeStart = fromPlayerId.length + 1;
         for (const [key, tier] of tiers) {
-            if (!key.startsWith(`${fromPlayerId} `)) {continue;}
-            const questionerType = key.slice(fromPlayerId.length + 1);
+            const isFromKey = key.startsWith(prefix);
+            if (!isFromKey) {continue;}
+            const questionerType = key.slice(typeStart);
             const destination = `${toPlayerId} ${questionerType}`;
             if (!this.#tiers.has(destination)) {this.#tiers.set(destination, tier);}
             this.#tiers.delete(key);
@@ -77,7 +90,8 @@ class PostgresPlayerTier {
     #logger;
 
     constructor({ connectionString, logger } = {}) {
-        this.#sql = neon(connectionString ?? process.env.DATABASE_URL);
+        const databaseUrl = connectionString ?? process.env.DATABASE_URL;
+        this.#sql = neon(databaseUrl);
         this.#logger = logger ?? console;
     }
 
@@ -91,7 +105,8 @@ class PostgresPlayerTier {
                 DO UPDATE SET tier = EXCLUDED.tier, reached_at = now()
             `;
         } catch (error) {
-            this.#logger.error(`[tier] record fell back to memory: ${error.message}`);
+            const failure = `[tier] record fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
@@ -103,8 +118,10 @@ class PostgresPlayerTier {
             `;
             return rows[0]?.tier ?? absent;
         } catch (error) {
-            this.#logger.error(`[tier] read fell back to memory: ${error.message}`);
-            return this.#fallback.tierFor(playerId, questionerType);
+            const failure = `[tier] read fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
+            const rememberedTier = this.#fallback.tierFor(playerId, questionerType);
+            return rememberedTier;
         }
     }
 
@@ -118,8 +135,9 @@ class PostgresPlayerTier {
     would rate them somewhere they never reached.
     */
     async tiersFor(playerId, questionerTypes) {
-        const missing = Object.fromEntries(questionerTypes.map(type => [type, absent]));
         if (questionerTypes.length === 0) {return {};}
+        const missingEntries = questionerTypes.map(type => [type, absent]);
+        const missing = Object.fromEntries(missingEntries);
 
         try {
             const rows = await this.#sql`
@@ -130,7 +148,8 @@ class PostgresPlayerTier {
             for (const row of rows) {tiers[row.questioner_type] = row.tier;}
             return tiers;
         } catch (error) {
-            this.#logger.error(`[tier] batch read answered nothing: ${error.message}`);
+            const failure = `[tier] batch read answered nothing: ${error.message}`;
+            this.#logger.error(failure);
             return missing;
         }
     }
@@ -147,8 +166,9 @@ class PostgresPlayerTier {
     to rank against rather than as a rank built on nothing.
     */
     async distributionsFor(questionerTypes) {
-        const empty = Object.fromEntries(questionerTypes.map(type => [type, {}]));
         if (questionerTypes.length === 0) {return {};}
+        const emptyEntries = questionerTypes.map(type => [type, {}]);
+        const empty = Object.fromEntries(emptyEntries);
 
         try {
             const rows = await this.#sql`
@@ -162,7 +182,8 @@ class PostgresPlayerTier {
             }
             return counts;
         } catch (error) {
-            this.#logger.error(`[tier] distribution read answered nothing: ${error.message}`);
+            const failure = `[tier] distribution read answered nothing: ${error.message}`;
+            this.#logger.error(failure);
             return empty;
         }
     }
@@ -172,7 +193,8 @@ class PostgresPlayerTier {
         try {
             await this.#sql`DELETE FROM player_tier WHERE player_id = ${playerId}`;
         } catch (error) {
-            this.#logger.error(`[tier] forget failed: ${error.message}`);
+            const failure = `[tier] forget failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
@@ -194,7 +216,8 @@ class PostgresPlayerTier {
             `;
             await this.#sql`DELETE FROM player_tier WHERE player_id = ${fromPlayerId}`;
         } catch (error) {
-            this.#logger.error(`[tier] reassign failed: ${error.message}`);
+            const failure = `[tier] reassign failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 }
@@ -206,7 +229,11 @@ const sharedMemory = new InMemoryPlayerTier();
 Postgres when DATABASE_URL names one, memory otherwise.
 */
 function createPlayerTier({ logger } = {}) {
-    return process.env.DATABASE_URL ? new PostgresPlayerTier({ logger }) : sharedMemory;
+    if (!process.env.DATABASE_URL) {
+        return sharedMemory;
+    }
+    const postgresTier = new PostgresPlayerTier({ logger });
+    return postgresTier;
 }
 
 module.exports = { InMemoryPlayerTier, PostgresPlayerTier, createPlayerTier };

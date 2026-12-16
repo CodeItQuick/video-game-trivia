@@ -40,7 +40,8 @@ class SessionStore {
     }
 
     get(sessionId) {
-        return this.#sessions.get(sessionId);
+        const session = this.#sessions.get(sessionId);
+        return session;
     }
 
     delete(sessionId) {
@@ -56,13 +57,13 @@ class SessionStore {
             this.#sessions.delete(id);
             removed++;
         }
-        this.#logger.info(
-            `[session-cleanup] removed ${removed} expired sessions, ${this.#sessions.size} remaining`
-        );
+        const cleanupReport = `[session-cleanup] removed ${removed} expired sessions, ${this.#sessions.size} remaining`;
+        this.#logger.info(cleanupReport);
     }
 
     startCleanupInterval() {
-        const handle = setInterval(this.cleanup.bind(this), this.#cleanupInterval);
+        const boundCleanup = this.cleanup.bind(this);
+        const handle = setInterval(boundCleanup, this.#cleanupInterval);
         handle.unref();
         return handle;
     }

@@ -23,15 +23,24 @@ class InMemoryResultsRepository {
     }
 
     async findById(sessionId) {
-        return this.#records.get(sessionId) ?? absent;
+        const record = this.#records.get(sessionId) ?? absent;
+        return record;
     }
 
     async findAll(filter) {
-        return this.#records.values()
-            .filter(record => isMatch(record, filter))
-            .toArray()
-            .toSorted((older, newer) => newer.completedAt.localeCompare(older.completedAt))
-            .slice(filter.offset, filter.offset + filter.limit);
+        const records = this.#records.values();
+        const matching = records.filter(record => {
+            const isMatching = isMatch(record, filter);
+            return isMatching;
+        });
+        const matchingList = matching.toArray();
+        const newestFirst = matchingList.toSorted((older, newer) => {
+            const order = newer.completedAt.localeCompare(older.completedAt);
+            return order;
+        });
+        const end = filter.offset + filter.limit;
+        const page = newestFirst.slice(filter.offset, end);
+        return page;
     }
 
     /**
@@ -75,13 +84,14 @@ function isMatch(record, { questionerType, playerName, playerId, from, to }) {
 Maps one row of the `results` table back to the record shape above.
 */
 function toRecord(row) {
+    const completedAt = row.completed_at.toISOString();
     return {
         sessionId: row.session_id,
         questionerType: row.questioner_type,
         playerName: row.player_name,
         // Null on every row written before QUIZ-110, and on a visitor with no id.
         playerId: row.player_id ?? absent,
-        completedAt: row.completed_at.toISOString(),
+        completedAt,
         statistics: row.statistics
     };
 }
@@ -99,7 +109,8 @@ class PostgresResultsRepository {
     #logger;
 
     constructor({ connectionString, logger } = {}) {
-        this.#sql = neon(connectionString ?? process.env.DATABASE_URL);
+        const databaseUrl = connectionString ?? process.env.DATABASE_URL;
+        this.#sql = neon(databaseUrl);
         this.#logger = logger ?? console;
     }
 
@@ -116,17 +127,24 @@ class PostgresResultsRepository {
                         player_id = EXCLUDED.player_id
             `;
         } catch (error) {
-            this.#logger.error(`[results] save fell back to memory: ${error.message}`);
+            const failure = `[results] save fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
     async findById(sessionId) {
         try {
             const rows = await this.#sql`SELECT * FROM results WHERE session_id = ${sessionId}`;
-            return rows.length > 0 ? toRecord(rows[0]) : absent;
+            if (rows.length === 0) {
+                return absent;
+            }
+            const record = toRecord(rows[0]);
+            return record;
         } catch (error) {
-            this.#logger.error(`[results] read fell back to memory: ${error.message}`);
-            return this.#fallback.findById(sessionId);
+            const failure = `[results] read fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
+            const rememberedRecord = this.#fallback.findById(sessionId);
+            return rememberedRecord;
         }
     }
 
@@ -140,7 +158,8 @@ class PostgresResultsRepository {
                 UPDATE results SET player_id = ${toPlayerId} WHERE player_id = ${fromPlayerId}
             `;
         } catch (error) {
-            this.#logger.error(`[results] reassign failed: ${error.message}`);
+            const failure = `[results] reassign failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
@@ -152,21 +171,25 @@ class PostgresResultsRepository {
         try {
             await this.#sql`DELETE FROM results WHERE player_id = ${playerId}`;
         } catch (error) {
-            this.#logger.error(`[results] forget failed: ${error.message}`);
+            const failure = `[results] forget failed: ${error.message}`;
+            this.#logger.error(failure);
         }
     }
 
     async findAll(filter) {
         const [where, values] = whereClause(filter);
         try {
-            const rows = await this.#sql.query(
-                `SELECT * FROM results ${where} ORDER BY completed_at DESC LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
-                [...values, filter.limit, filter.offset]
-            );
-            return rows.map(row => toRecord(row));
+            const limitPosition = values.length + 1;
+            const offsetPosition = values.length + 2;
+            const query = `SELECT * FROM results ${where} ORDER BY completed_at DESC LIMIT $${limitPosition} OFFSET $${offsetPosition}`;
+            const rows = await this.#sql.query(query, [...values, filter.limit, filter.offset]);
+            const records = rows.map(row => toRecord(row));
+            return records;
         } catch (error) {
-            this.#logger.error(`[results] list fell back to memory: ${error.message}`);
-            return this.#fallback.findAll(filter);
+            const failure = `[results] list fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
+            const rememberedRecords = this.#fallback.findAll(filter);
+            return rememberedRecords;
         }
     }
 }
@@ -180,7 +203,8 @@ function whereClause({ questionerType, playerName, playerId, from, to }) {
     const values = [];
     const add = (sql, value) => {
         values.push(value);
-        conditions.push(`${sql} $${values.length}`);
+        const condition = `${sql} $${values.length}`;
+        conditions.push(condition);
     };
 
     if (questionerType) {add('questioner_type =', questionerType);}
@@ -189,14 +213,21 @@ function whereClause({ questionerType, playerName, playerId, from, to }) {
     if (from) {add('completed_at >=', from);}
     if (to) {add('completed_at <=', to);}
 
-    return [conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '', values];
+    const joinedConditions = conditions.join(' AND ');
+    const where = conditions.length > 0 ? `WHERE ${joinedConditions}` : '';
+    return [where, values];
 }
 
 /**
 Postgres when DATABASE_URL names one, memory otherwise.
 */
 function createResultsRepository({ logger } = {}) {
-    return process.env.DATABASE_URL ? new PostgresResultsRepository({ logger }) : new InMemoryResultsRepository();
+    if (!process.env.DATABASE_URL) {
+        const memoryRepository = new InMemoryResultsRepository();
+        return memoryRepository;
+    }
+    const postgresRepository = new PostgresResultsRepository({ logger });
+    return postgresRepository;
 }
 
 module.exports = { InMemoryResultsRepository, PostgresResultsRepository, createResultsRepository };
