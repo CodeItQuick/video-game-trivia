@@ -56,7 +56,9 @@ describe('the Code Quality bank', () => {
     it('uses a category nowhere but the first tag', () => {
         const misplaced = bank.filter(
             question => {
-                return CODE_QUALITY_CATEGORIES.includes(question.tags[1] as never);
+                const isCategory = CODE_QUALITY_CATEGORIES.includes(question.tags[1] as never);
+
+                return isCategory;
             },
         );
 
@@ -128,7 +130,9 @@ describe('the floor under each Code Quality category', () => {
                     return questionCount === 0;
                 });
 
-            return emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
+            const missingTiers = emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
+
+            return missingTiers;
         });
 
         expect(missing).toEqual([]);
