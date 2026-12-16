@@ -34254,7 +34254,8 @@ the files of the story, those files report 0 lint errors, and their tests pass.
 - The server tests pass
 
 ### QUIZ-912 · Type-check the frontend tests
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `frontend/tsconfig.test.json` type-checks `src/` and every file under `test/` with `noEmit`, and `npm run typecheck:tests` runs at the end of the frontend build (`5c55621a`). It found 20 errors in 9 test files. Most were index reads that the strict config types as possibly `undefined`, the case tables became tuples, and the unused `openTopics` helper is gone (`3d059876`). No assert changed. The check reports 0 errors, and the 1,400 frontend tests pass.
 **Discovered by:** QUIZ-910 on 2026-12-12. A `vue-tsc` run on `tsconfig.app.json`
 found four type errors in `frontend/test/support/fetch-stubs.ts` that were there
 before E65:
@@ -35384,7 +35385,7 @@ QUIZ-913 cases.
 | QUIZ-909 | Name before use warnings in the domain tests | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-910 | Name before use warnings in the frontend tests | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-911 | Name before use warnings in the server tests | E65 Name Before Use Warning Fixes | P3 | Yes |
-| QUIZ-912 | Type-check the frontend tests | E65 Name Before Use Warning Fixes | P3 | No |
+| QUIZ-912 | Type-check the frontend tests | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-913 | Four name before use warnings that a fix would break | E65 Name Before Use Warning Fixes | P3 | No |
 | QUIZ-914 | Lint errors in the server and frontend source | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-915 | Lint the Vue files of the frontend | E65 Name Before Use Warning Fixes | P3 | Yes |
