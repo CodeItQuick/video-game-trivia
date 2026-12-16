@@ -20,17 +20,21 @@ export async function didClaimHistory(
   if (!token) {return false;}
 
   const guid = playerId();
-  if (!guid || isAlreadyClaimed(guid)) {return false;}
+  if (hasNothingToClaim(guid)) {return false;}
 
   try {
-    const response = await fetch(`${hostAddress}/api/claim`, {
+    const claimUrl = `${hostAddress}/api/claim`;
+    const claimPayload = { playerId: guid };
+    const claimBody = JSON.stringify(claimPayload);
+    const claimRequest = {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ playerId: guid }),
-    });
+      body: claimBody,
+    };
+    const response = await fetch(claimUrl, claimRequest);
     if (!response.ok) {return false;}
 
     const body = await response.json();
@@ -44,6 +48,12 @@ export async function didClaimHistory(
   }
 }
 
+function hasNothingToClaim(guid: string): boolean {
+  if (!guid) {return true;}
+  const isClaimed = isAlreadyClaimed(guid);
+  return isClaimed;
+}
+
 /**
 True when this browser has already handed this GUID over.
 
@@ -52,7 +62,9 @@ claim moves nothing, because the first one moved the rows.
 */
 function isAlreadyClaimed(guid: string): boolean {
   try {
-    return localStorage.getItem(CLAIMED_KEY) === guid;
+    const claimedGuid = localStorage.getItem(CLAIMED_KEY);
+    const isClaimed = claimedGuid === guid;
+    return isClaimed;
   } catch {
     return false;
   }

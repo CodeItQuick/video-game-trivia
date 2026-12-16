@@ -37,28 +37,32 @@ export async function startQuiz(
   draftedTags: string[] = [],
   token?: string | null,
 ): Promise<StartedQuiz> {
-  const tags = draftedTags.length > 0
-    ? `&tags=${draftedTags.map(tag => encodeURIComponent(tag)).join(',')}`
-    : '';
+  const encodedTags = draftedTags.map(tag => encodeURIComponent(tag));
+  const tagList = encodedTags.join(',');
+  const tags = draftedTags.length > 0 ? `&tags=${tagList}` : '';
 
   try {
     // Spread rather than a second argument, so an anonymous request is the
     // one-argument call it has always been.
-    const response = await fetch(
-      `${hostAddress}/api/?questioner_type=${questionerType}&player_id=${playerId()}${tags}`,
-      ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
-    );
-    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
+    const startUrl = `${hostAddress}/api/?questioner_type=${questionerType}&player_id=${playerId()}${tags}`;
+    const authOptions = token ? [{ headers: { Authorization: `Bearer ${token}` } }] : [];
+    const response = await fetch(startUrl, ...authOptions);
+    if (!response.ok) {
+      const message = `Server error: ${response.status}`;
+      throw new Error(message);
+    }
     const started = await response.json();
 
     if (started?.bankExhausted) {
-      return refused('You have answered every question in this quiz. Try another one.');
+      const exhausted = refused('You have answered every question in this quiz. Try another one.');
+      return exhausted;
     }
 
     // QUIZ-078. The picks are the problem, not the bank, so the message asks for
     // a different pick rather than a different quiz.
     if (started?.tooFewQuestions) {
-      return refused('Those topics do not hold enough questions for a full sitting. Pick another one.');
+      const tooFew = refused('Those topics do not hold enough questions for a full sitting. Pick another one.');
+      return tooFew;
     }
 
     if (started?.gameInstanceMade && started.sessionId) {
@@ -69,8 +73,10 @@ export async function startQuiz(
       };
     }
 
-    return refused('Failed to start game. Please try again.');
+    const notStarted = refused('Failed to start game. Please try again.');
+    return notStarted;
   } catch {
-    return refused('Failed to start game. Please try again.');
+    const failed = refused('Failed to start game. Please try again.');
+    return failed;
   }
 }

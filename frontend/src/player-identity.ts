@@ -20,6 +20,7 @@ export function playerId(): string {
     localStorage.setItem(STORAGE_KEY, created);
     return created;
   } catch {
-    return crypto.randomUUID();
+    const freshId = crypto.randomUUID();
+    return freshId;
   }
 }

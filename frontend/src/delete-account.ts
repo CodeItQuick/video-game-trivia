@@ -16,10 +16,12 @@ export async function didDeleteAccount(
   if (!token) {return false;}
 
   try {
-    const response = await fetch(`${hostAddress}/api/me`, {
+    const deleteUrl = `${hostAddress}/api/me`;
+    const deleteRequest = {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` },
-    });
+    };
+    const response = await fetch(deleteUrl, deleteRequest);
     if (!response.ok) {return false;}
 
     forgetThisBrowser();

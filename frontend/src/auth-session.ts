@@ -29,14 +29,19 @@ export interface AuthSession {
   token: () => Promise<string | null>;
 }
 
-const loggedOut = (): AuthSession => ({
-  available: false,
-  isAuthenticated: computed(() => false),
-  name: computed(() => absent),
-  logIn: () => {},
-  logOut: () => {},
-  token: async () => absent,
-});
+const loggedOut = (): AuthSession => {
+  const isAuthenticated = computed(() => false);
+  const name = computed(() => absent);
+  const session: AuthSession = {
+    available: false,
+    isAuthenticated,
+    name,
+    logIn: () => {},
+    logOut: () => {},
+    token: async () => absent,
+  };
+  return session;
+};
 
 /**
 Must be called from a component's setup, because the Auth0 plugin is read off
@@ -44,24 +49,34 @@ the active instance. Anywhere else it answers a logged-out session.
 */
 export function useAuthSession(): AuthSession {
   const useAuth0 = auth0Hook();
-  if (!useAuth0) {return loggedOut();}
+  if (!useAuth0) {
+    const anonymousSession = loggedOut();
+    return anonymousSession;
+  }
 
   let auth;
   try {
     auth = useAuth0();
   } catch {
-    return loggedOut();
+    const anonymousSession = loggedOut();
+    return anonymousSession;
   }
 
-  return {
+  const isAuthenticated = computed(() => {
+    const hasSession = Boolean(auth.isAuthenticated.value);
+    return hasSession;
+  });
+  const name = computed(() => auth.user.value?.name ?? auth.user.value?.email ?? absent);
+  const session: AuthSession = {
     available: true,
-    isAuthenticated: computed(() => Boolean(auth.isAuthenticated.value)),
-    name: computed(() => auth.user.value?.name ?? auth.user.value?.email ?? absent),
+    isAuthenticated,
+    name,
     logIn: () => auth.loginWithRedirect(),
     logOut: () => auth.logout({ logoutParams: { returnTo: globalThis.location.origin } }),
     token: async () => {
       try {
-        return await auth.getAccessTokenSilently();
+        const accessToken = await auth.getAccessTokenSilently();
+        return accessToken;
       } catch {
         // A session that cannot be refreshed is a logged-out one. The caller
         // falls back to the anonymous path rather than failing the request.
@@ -69,4 +84,5 @@ export function useAuthSession(): AuthSession {
       }
     },
   };
+  return session;
 }

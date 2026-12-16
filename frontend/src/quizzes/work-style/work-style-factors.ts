@@ -28,13 +28,13 @@ never reads as a genuine low score.
 export const toFactorScores = (profile: Record<string, number> | undefined): FactorScore[] => {
   const scores = profile ?? {};
   const presentSlugs = Object.keys(scores);
-  return WORK_STYLE_FACTOR_ORDER
-    .filter(slug => presentSlugs.includes(slug))
-    .map(slug => ({
-      slug,
-      label: WORK_STYLE_FACTOR_LABELS[slug] ?? slug,
-      score: scores[slug] ?? 0,
-    }));
+  const presentFactors = WORK_STYLE_FACTOR_ORDER.filter(slug => presentSlugs.includes(slug));
+  const factorScores = presentFactors.map(slug => ({
+    slug,
+    label: WORK_STYLE_FACTOR_LABELS[slug] ?? slug,
+    score: scores[slug] ?? 0,
+  }));
+  return factorScores;
 };
 
 export const describeFactorBand = (score: number): string => {

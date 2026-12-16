@@ -20,9 +20,16 @@ The pages of a lesson, in its `order`. QUIZ-603, QUIZ-725. The domain build chec
 each page of the lesson once (`stepKeysOf`). `findings` is one page for each finding, keyed `findings:<index>`. QUIZ-726.
 */
 export function lessonSteps(lesson: LessonView): LessonStep[] {
-  return lesson.order.flatMap(key => (key === 'findings'
-    ? lesson.findings.map((finding, index) => ({ key: `findings:${index}`, title: finding.heading }))
-    : { key, title: TITLES[key](lesson) }));
+  const steps = lesson.order.flatMap(key => {
+    if (key === 'findings') {
+      const findingSteps = lesson.findings.map((finding, index) => ({ key: `findings:${index}`, title: finding.heading }));
+      return findingSteps;
+    }
+    const title = TITLES[key](lesson);
+    const step: LessonStep = { key, title };
+    return step;
+  });
+  return steps;
 }
 
 /**
@@ -34,7 +41,9 @@ const storageKey = (lessonId: string) => `quiz.lessonStep.${lessonId}`;
 
 export function rememberStep(lessonId: string, step: number): void {
   try {
-    localStorage.setItem(storageKey(lessonId), String(step));
+    const key = storageKey(lessonId);
+    const storedStep = String(step);
+    localStorage.setItem(key, storedStep);
   } catch {
     // Private mode or full storage. The card opens on step 1.
   }
@@ -42,8 +51,14 @@ export function rememberStep(lessonId: string, step: number): void {
 
 export function rememberedStep(lessonId: string): number {
   try {
-    const step = Number(localStorage.getItem(storageKey(lessonId)));
-    return Number.isSafeInteger(step) && step >= 1 ? step : 1;
+    const key = storageKey(lessonId);
+    const storedStep = localStorage.getItem(key);
+    const step = Number(storedStep);
+    const isWholeStep = Number.isSafeInteger(step);
+    const isPastFirst = step >= 1;
+    const isUsableStep = isWholeStep && isPastFirst;
+    const rememberedOrFirst = isUsableStep ? step : 1;
+    return rememberedOrFirst;
   } catch {
     return 1;
   }

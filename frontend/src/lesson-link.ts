@@ -21,14 +21,21 @@ export function lessonLinkFromLocation(search: string): LessonLink {
     requested = parameters.get('lesson');
     area = parameters.get('lessons');
     folklore = parameters.get('folklore');
-    step = Number(parameters.get('step'));
+    const requestedStep = parameters.get('step');
+    step = Number(requestedStep);
   } catch {
     return { kind: 'none' };
   }
 
   // QUIZ-540. One lesson wins over the list of a branch.
   // QUIZ-603. A missing or malformed step reads as the first.
-  if (requested) {return { kind: 'lesson', id: requested, step: Number.isSafeInteger(step) && step >= 1 ? step : 1 };}
+  if (requested) {
+    const isWholeStep = Number.isSafeInteger(step);
+    const isPastFirst = step >= 1;
+    const isUsableStep = isWholeStep && isPastFirst;
+    const lessonStep = isUsableStep ? step : 1;
+    return { kind: 'lesson', id: requested, step: lessonStep };
+  }
   if (area) {return { kind: 'list', area };}
   // QUIZ-492. The folklore of one area.
   return folklore ? { kind: 'folklore', area: folklore } : { kind: 'none' };

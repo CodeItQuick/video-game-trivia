@@ -5,4 +5,8 @@ load, so the title says where the reader is.
 */
 export const SITE_TITLE = 'Developer Quizzes';
 
-export const pageTitle = (...parts: string[]): string => [...parts, SITE_TITLE].join(' · ');
+export const pageTitle = (...parts: string[]): string => {
+  const titleParts = [...parts, SITE_TITLE];
+  const title = titleParts.join(' · ');
+  return title;
+};

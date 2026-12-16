@@ -72,7 +72,8 @@ export const MAX_DIMENSION_SCORE = 18;
 Position on a 0-100 axis, where 50 is neutral and 100 is the positive pole.
 */
 export const axisPosition = (score: number): number => {
-  const clamped = Math.max(-MAX_DIMENSION_SCORE, Math.min(MAX_DIMENSION_SCORE, score));
+  const cappedAbove = Math.min(MAX_DIMENSION_SCORE, score);
+  const clamped = Math.max(-MAX_DIMENSION_SCORE, cappedAbove);
   return ((clamped + MAX_DIMENSION_SCORE) / (2 * MAX_DIMENSION_SCORE)) * 100;
 };
 

@@ -61,11 +61,13 @@ reads as no track named.
 export function trackFromLocation(search: string): TrackLink {
   let requested: string | null;
   try {
-    requested = new URLSearchParams(search).get('track');
+    const parameters = new URLSearchParams(search);
+    requested = parameters.get('track');
   } catch {
     return { kind: 'none' };
   }
 
   if (!requested) {return { kind: 'none' };}
-  return LINKABLE_TRACK_IDS.includes(requested) ? { kind: 'track', id: requested } : { kind: 'unknown' };
+  const isLinkable = LINKABLE_TRACK_IDS.includes(requested);
+  return isLinkable ? { kind: 'track', id: requested } : { kind: 'unknown' };
 }

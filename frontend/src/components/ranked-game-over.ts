@@ -22,7 +22,17 @@ QUIZ-718. The results screen of a quiz whose only differences are its rank
 titles and its name. The game-over page passes `finalMmr` alone, so the
 quiz's data is bound here, in its definition.
 */
-export const rankedGameOver = (results: RankedResults) => defineComponent({
-  props: { finalMmr: { type: Number, required: true } },
-  setup: properties => () => h(RankedGameOver, { ...results, finalMmr: properties.finalMmr }),
-});
+export const rankedGameOver = (results: RankedResults) => {
+  const propertyTypes = { finalMmr: { type: Number, required: true as const } };
+  const setup = (properties: { finalMmr: number }) => {
+    const render = () => {
+      const viewProperties = { ...results, finalMmr: properties.finalMmr };
+      const view = h(RankedGameOver, viewProperties);
+      return view;
+    };
+    return render;
+  };
+  const definition = { props: propertyTypes, setup };
+  const component = defineComponent(definition);
+  return component;
+};
