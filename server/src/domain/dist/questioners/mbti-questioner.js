@@ -66,7 +66,10 @@ class MBTIQuestioner {
         for (const source of allSources) {
             for (const q of source) {
                 const question = new question_1.Question(q.question, standardAnswers, 100, q.tags);
-                const matchedTag = q.tags.find(tag => Object.hasOwn(tagToPool, tag));
+                const matchedTag = q.tags.find(tag => {
+                    const hasPool = Object.hasOwn(tagToPool, tag);
+                    return hasPool;
+                });
                 if (matchedTag)
                     tagToPool[matchedTag].push(question);
             }
@@ -118,7 +121,7 @@ class MBTIQuestioner {
         }
         this.currentQuestion = question;
         // Return answers in order (0, 1, 2, 3, 4, 5) - for MBTI, only first four are meaningful
-        return [
+        const questionAndAnswers = [
             question.message() || "",
             question.answer(0) || "",
             question.answer(1) || "",
@@ -127,6 +130,7 @@ class MBTIQuestioner {
             question.answer(4) || "",
             question.answer(5) || ""
         ];
+        return questionAndAnswers;
     }
     displayCategory() {
         if (!this.currentCategory) {
@@ -162,10 +166,12 @@ class MBTIQuestioner {
         return { isCorrect, partialCredit };
     }
     getCurrentQuestionMmr() {
-        return this.currentQuestion?.mmr() || 100;
+        const mmr = this.currentQuestion?.mmr();
+        return mmr || 100;
     }
     getCurrentQuestionTags() {
-        return this.currentQuestion?.tags() || [];
+        const tags = this.currentQuestion?.tags();
+        return tags || [];
     }
     getCurrentQuestion() {
         return this.currentQuestion;
@@ -192,10 +198,12 @@ class MBTIQuestioner {
         return { resetCorrect: false, resetWrong: false };
     }
     getPersonalityType() {
-        return this.calculateMBTIType();
+        const mbtiType = this.calculateMBTIType();
+        return mbtiType;
     }
     getPersonalityScores() {
-        return this.getMBTIScores();
+        const mbtiScores = this.getMBTIScores();
+        return mbtiScores;
     }
     /**
     Get the raw MBTI dimension scores

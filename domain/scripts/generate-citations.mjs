@@ -73,7 +73,7 @@ function bankFilesFrom(ledgerText, area) {
     const close = spec.lastIndexOf('}');
     const paths = hasBracedNames(open, close) ? bracedPaths(spec, open, close) : [spec];
 
-    return paths.map(relative => {
+    const absolutePaths = paths.map(relative => {
         const absolute = path.join(ROOT, relative);
         if (!existsSync(absolute)) {
             const message = `${area}: Banks names ${relative}, which does not exist`;
@@ -81,6 +81,7 @@ function bankFilesFrom(ledgerText, area) {
         }
         return absolute;
     });
+    return absolutePaths;
 }
 
 /**
@@ -88,7 +89,8 @@ The text after `Banks:`, without its backticks.
 */
 function bankSpecOf(text) {
     const unquoted = text.replaceAll('`', '');
-    return unquoted.trim();
+    const bankSpec = unquoted.trim();
+    return bankSpec;
 }
 
 /**
@@ -107,11 +109,14 @@ function bracedPaths(spec, open, close) {
     const namesStart = open + 1;
     const namesText = spec.slice(namesStart, close);
     const names = namesText.split(',');
-    return names.map(name => {
+    const expandedPaths = names.map(name => {
         const trimmed = name.trim();
         const suffixStart = close + 1;
-        return `${spec.slice(0, open)}${trimmed}${spec.slice(suffixStart)}`;
+        const prefix = spec.slice(0, open);
+        const suffix = spec.slice(suffixStart);
+        return `${prefix}${trimmed}${suffix}`;
     });
+    return expandedPaths;
 }
 
 /**
@@ -128,7 +133,10 @@ function urlAndTrailing(text, urlStart) {
         const restStart = urlEnd + 1;
         const untrimmedRest = text.slice(restStart);
         const rest = untrimmedRest.trim();
-        if (isEmptyOrParenthesised(rest)) return { url, trailing: rest.slice(1, -1) };
+        if (isEmptyOrParenthesised(rest)) {
+            const trailing = rest.slice(1, -1);
+            return { url, trailing };
+        }
         urlEnd = text.indexOf(')', restStart);
     }
 }
@@ -139,7 +147,8 @@ True when the text after a url is empty or one parenthesised group.
 function isEmptyOrParenthesised(rest) {
     if (rest === '') return true;
     if (!rest.startsWith('(')) return false;
-    return rest.endsWith(')');
+    const isClosed = rest.endsWith(')');
+    return isClosed;
 }
 
 /**
@@ -157,7 +166,10 @@ function parseSourceLine(line) {
     while (titleEnd !== -1) {
         const urlStart = titleEnd + 2;
         const parts = urlAndTrailing(text, urlStart);
-        if (parts) return { number: head[1], title: text.slice(titleStart, titleEnd), ...parts };
+        if (parts) {
+            const title = text.slice(titleStart, titleEnd);
+            return { number: head[1], title, ...parts };
+        }
         const nextSearchStart = titleEnd + 1;
         titleEnd = text.indexOf('](', nextSearchStart);
     }
@@ -202,9 +214,11 @@ function stemsOf(bankFile) {
     const matches = source.matchAll(QUESTION_STEM);
     const stems = matches.map(m => {
         const singleQuotesUnescaped = m[1].replaceAll(ESCAPED_SINGLE_QUOTE, "'");
-        return singleQuotesUnescaped.replaceAll(ESCAPED_DOUBLE_QUOTE, '"');
+        const stem = singleQuotesUnescaped.replaceAll(ESCAPED_DOUBLE_QUOTE, '"');
+        return stem;
     });
-    return stems.toArray();
+    const stemList = stems.toArray();
+    return stemList;
 }
 
 /**
@@ -240,6 +254,14 @@ function stemOf(area, claim, reference, stemsByBank) {
 }
 
 function citationOf(area, claim, reference, sources) {
+    const citedSources = claim.sources.map(n => {
+        const source = sources.get(n);
+        if (!source) {
+            const message = `${area}/${claim.id}: cites [${n}], absent from Sources`;
+            throw new GenerationError(message);
+        }
+        return source;
+    });
     return {
         area,
         claimId: claim.id,
@@ -250,14 +272,7 @@ function citationOf(area, claim, reference, sources) {
         // what one study measured.
         boundary: claim.boundary ?? '',
         role: reference.role,
-        sources: claim.sources.map(n => {
-            const source = sources.get(n);
-            if (!source) {
-                const message = `${area}/${claim.id}: cites [${n}], absent from Sources`;
-                throw new GenerationError(message);
-            }
-            return source;
-        }),
+        sources: citedSources,
     };
 }
 
@@ -316,7 +331,9 @@ function collectArea(area) {
         citations.sort((a, b) => {
             const isBKey = b.role === 'key';
             const isAKey = a.role === 'key';
-            return Number(isBKey) - Number(isAKey);
+            const bKeySign = Number(isBKey);
+            const aKeySign = Number(isAKey);
+            return bKeySign - aKeySign;
         });
     }
 
@@ -327,7 +344,8 @@ function collectArea(area) {
 True when a stem already belongs to a different question.
 */
 function isOwnedByAnother(previous, question) {
-    return Boolean(previous) && previous !== question;
+    const hasPrevious = Boolean(previous);
+    return hasPrevious && previous !== question;
 }
 
 /**
@@ -339,7 +357,8 @@ function folkloreOf(area) {
     const text = readFileSync(ledgerPath, 'utf8');
     const ledger = parseLedger(text);
     const folklore = ledger.claims.filter(claim => claim.grade === 'folklore');
-    return folklore.map(claim => ({ claimId: claim.id, claim: claim.claim, boundary: claim.boundary ?? '' }));
+    const folkloreRows = folklore.map(claim => ({ claimId: claim.id, claim: claim.claim, boundary: claim.boundary ?? '' }));
+    return folkloreRows;
 }
 
 function renderFolklore(areas) {
@@ -355,11 +374,12 @@ function renderFolklore(areas) {
         lines.push(line);
     }
     const body = lines.join('\n');
+    const areaList = areas.join(', ');
 
     return `// GENERATED FILE - DO NOT EDIT.
 // Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // Edit the ledger and regenerate: npm run generate:citations
-// Areas included: ${areas.join(', ')}
+// Areas included: ${areaList}
 
 export type FolkloreClaim = {
     claimId: string;
@@ -375,7 +395,8 @@ ${body}
 }
 
 function indent(json) {
-    return json.replaceAll('\n', '\n    ');
+    const indented = json.replaceAll('\n', '\n    ');
+    return indented;
 }
 
 const HEADER = `// GENERATED FILE - DO NOT EDIT.
@@ -387,7 +408,8 @@ function renderArea(area, entries) {
     const lines = entries.map(([stem, citations]) => {
         const citationsJson = JSON.stringify(citations, undefined, 4);
         const json = indent(citationsJson);
-        return `    ${JSON.stringify(stem)}: ${json},`;
+        const stemJson = JSON.stringify(stem);
+        return `    ${stemJson}: ${json},`;
     });
     const body = lines.join('\n');
 
@@ -406,13 +428,17 @@ ${body}
 const fileNameOf = area => area.replaceAll('_', '-');
 
 function renderEntry(areas) {
-    const importLines = areas.map(area => `import { citations as ${area} } from './citations/${fileNameOf(area)}.js';`);
+    const importLines = areas.map(area => {
+        const fileName = fileNameOf(area);
+        return `import { citations as ${area} } from './citations/${fileName}.js';`;
+    });
     const imports = importLines.join('\n');
     const spreadLines = areas.map(area => `    ...${area},`);
     const spreads = spreadLines.join('\n');
+    const areaList = areas.join(', ');
 
     return `${HEADER}
-// Areas included: ${areas.join(', ')}
+// Areas included: ${areaList}
 
 ${imports}
 
@@ -459,7 +485,10 @@ export type PracticeCitation = {
 const entriesByStem = Object.entries({
 ${spreads}
 });
-entriesByStem.sort(([a], [b]) => a.localeCompare(b));
+entriesByStem.sort(([a], [b]) => {
+    const order = a.localeCompare(b);
+    return order;
+});
 
 export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = Object.fromEntries(entriesByStem);
 `;
@@ -474,7 +503,10 @@ function expectedFiles(areas, byArea) {
     const files = new Map([[OUT_FILE, entry], [FOLKLORE_FILE, folklore]]);
     for (const area of areas) {
         const areaEntries = [...byArea.get(area)];
-        const sortedEntries = areaEntries.toSorted(([a], [b]) => a.localeCompare(b));
+        const sortedEntries = areaEntries.toSorted(([a], [b]) => {
+            const order = a.localeCompare(b);
+            return order;
+        });
         const text = renderArea(area, sortedEntries);
         const lines = text.split('\n').length;
         if (lines > MAX_LINES) {
@@ -494,8 +526,15 @@ Files in the area folder that no area writes, for example after an area is remov
 function strayAreaFiles(files) {
     if (!existsSync(AREA_DIR)) return [];
     const names = readdirSync(AREA_DIR);
-    const present = names.map(name => path.join(AREA_DIR, name));
-    return present.filter(file => !files.has(file));
+    const present = names.map(name => {
+        const areaFile = path.join(AREA_DIR, name);
+        return areaFile;
+    });
+    const strayFiles = present.filter(file => {
+        const isWritten = files.has(file);
+        return !isWritten;
+    });
+    return strayFiles;
 }
 
 /**
@@ -523,7 +562,9 @@ function reportArea(area, perBank) {
     const byBank = banks.toSorted(([a], [b]) => {
         const isAAfterB = a > b;
         const isABeforeB = a < b;
-        return Number(isAAfterB) - Number(isABeforeB);
+        const afterSign = Number(isAAfterB);
+        const beforeSign = Number(isABeforeB);
+        return afterSign - beforeSign;
     });
     for (const [bank, indices] of byBank) {
         const bankLine = `  ${bank.padEnd(20)} ${indices.size} question${indices.size === 1 ? '' : 's'} cited`;
@@ -536,7 +577,13 @@ function reportArea(area, perBank) {
 
 function checkFiles(files, stray, cited) {
     const fileEntries = [...files];
-    const staleEntries = fileEntries.filter(([file, text]) => !existsSync(file) || readFileSync(file, 'utf8') !== text);
+    const staleEntries = fileEntries.filter(([file, text]) => {
+        if (!existsSync(file)) {
+            return true;
+        }
+        const written = readFileSync(file, 'utf8');
+        return written !== text;
+    });
     const stale = staleEntries.map(([file]) => file);
     const hasStale = stale.length > 0;
     const hasStray = stray.length > 0;
@@ -568,11 +615,15 @@ function main(argv) {
     const files = expectedFiles(areas, byArea);
     const stray = strayAreaFiles(files);
 
-    if (argv.includes('--check')) return checkFiles(files, stray, cited);
+    if (argv.includes('--check')) {
+        const exitCode = checkFiles(files, stray, cited);
+        return exitCode;
+    }
 
     const texts = files.values();
     const lineCounts = texts.map(text => {
-        return text.split('\n').length;
+        const lines = text.split('\n');
+        return lines.length;
     });
     const largest = Math.max(...lineCounts);
 

@@ -6,7 +6,8 @@ import {ConsoleWrapper} from "./console-wrapper";
 // prompt resolves a string, so this coerces it as the global isNaN did (QUIZ-874).
 const isNotANumber = (value: unknown) => {
     const number = Number(value);
-    return Number.isNaN(number);
+    const isNotNumeric = Number.isNaN(number);
+    return isNotNumeric;
 };
 
 const isOutOfRange = (value: number, lowerBound: number, upperBound: number) =>

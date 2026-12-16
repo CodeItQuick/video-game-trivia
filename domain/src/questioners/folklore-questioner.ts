@@ -53,7 +53,8 @@ export function gradedClaims(): PracticeCitation[] {
     for (const citations of citationLists) {
         for (const citation of citations) byId.set(citation.claimId, citation);
     }
-    return Array.from(byId, ([, citation]) => citation);
+    const uniqueClaims = Array.from(byId, ([, citation]) => citation);
+    return uniqueClaims;
 }
 
 function shuffled<T>(items: T[]): T[] {
@@ -145,17 +146,20 @@ Every ordering of four answers, so the folklore claim lands in each slot equally
 */
 function orderingsOf(slots: number[]): number[][] {
     if (slots.length <= 1) return [slots];
-    return slots.flatMap((slot, index) => {
+    const orderings = slots.flatMap((slot, index) => {
         const nextIndex = index + 1;
         const others = [...slots.slice(0, index), ...slots.slice(nextIndex)];
         const orderingsOfOthers = orderingsOf(others);
-        return orderingsOfOthers.map(rest => [slot, ...rest]);
+        const orderingsStartingWithSlot = orderingsOfOthers.map(rest => [slot, ...rest]);
+        return orderingsStartingWithSlot;
     });
+    return orderings;
 }
 
 function interleavedFolkloreQuestions(): Question[] {
     const questions = folkloreQuestions();
-    return interleaveByArea(questions);
+    const interleavedQuestions = interleaveByArea(questions);
+    return interleavedQuestions;
 }
 
 export class FolkloreQuestioner implements IQuestioner {
@@ -175,7 +179,7 @@ export class FolkloreQuestioner implements IQuestioner {
         const orderingIndex = Math.floor(randomPosition);
         this.currentOrdering = this.orderings[orderingIndex]!;
 
-        return [
+        const questionAndAnswers: [string, string, string, string, string, string, string] = [
             next.message(),
             next.answer(this.currentOrdering[0]!),
             next.answer(this.currentOrdering[1]!),
@@ -184,17 +188,20 @@ export class FolkloreQuestioner implements IQuestioner {
             '',
             ''
         ];
+        return questionAndAnswers;
     }
 
     public displayCategory(): string {
-        return `The category is ${this.getCurrentCategory()}`;
+        const category = this.getCurrentCategory();
+        return `The category is ${category}`;
     }
 
     /**
     The area the claims came from, which is what the statistics break down by.
     */
     public getCurrentCategory(): string {
-        return this.currentQuestion?.tags()[0] ?? 'Evidence';
+        const tags = this.currentQuestion?.tags();
+        return tags?.[0] ?? 'Evidence';
     }
 
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
@@ -211,8 +218,14 @@ export class FolkloreQuestioner implements IQuestioner {
 
     public getAnswerCount(): number { return 4; }
     public getCurrentQuestion(): Question | undefined { return this.currentQuestion; }
-    public getCurrentQuestionMmr(): number { return this.currentQuestion?.mmr() ?? 100; }
-    public getCurrentQuestionTags(): string[] { return this.currentQuestion?.tags() ?? []; }
+    public getCurrentQuestionMmr(): number {
+        const mmr = this.currentQuestion?.mmr();
+        return mmr ?? 100;
+    }
+    public getCurrentQuestionTags(): string[] {
+        const tags = this.currentQuestion?.tags();
+        return tags ?? [];
+    }
     public getCurrentAnswerOrdering(): number[] { return this.currentOrdering; }
     public getPersonalityType(): undefined { return; }
     public getPersonalityScores(): undefined { return; }

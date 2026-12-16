@@ -37,7 +37,8 @@ class Game {
         this.console.log(playerNumberMessage);
     }
     answerQuestion(guess) {
-        return this.questioner.answer(guess);
+        const answerResult = this.questioner.answer(guess);
+        return answerResult;
     }
     wrongAnswer() {
         this.console.log('Question was incorrectly answered');
@@ -142,10 +143,15 @@ class Game {
     // Code Smell: middleman - but moving it would be worse
     currentPlayerWon() {
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        return currentPlayer === undefined ? false : currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
+        if (currentPlayer === undefined) {
+            return false;
+        }
+        const hasWon = currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
+        return hasWon;
     }
     currentPlayer() {
-        return this.turn.retrieveCurrentPlayer();
+        const player = this.turn.retrieveCurrentPlayer();
+        return player;
     }
     getStatistics() {
         return this.statistics;
@@ -154,20 +160,24 @@ class Game {
     The tier or dimension the next question comes from. QUIZ-075 stores it.
     */
     getCurrentCategory() {
-        return this.questioner.getCurrentCategory();
+        const category = this.questioner.getCurrentCategory();
+        return category;
     }
     getCurrentQuestionTags() {
-        return this.questioner.getCurrentQuestionTags();
+        const tags = this.questioner.getCurrentQuestionTags();
+        return tags;
     }
     getCurrentQuestionSetup() {
         const currentQuestion = this.questioner.getCurrentQuestion();
-        return currentQuestion?.setup() ?? '';
+        const setup = currentQuestion?.setup();
+        return setup ?? '';
     }
     /**
     The question on the table, for a caller that needs the whole of it.
     */
     getCurrentQuestion() {
-        return this.questioner.getCurrentQuestion();
+        const question = this.questioner.getCurrentQuestion();
+        return question;
     }
     getLastQuestionDetails() {
         return {
@@ -192,15 +202,19 @@ class Game {
     */
     getCurrentQuestionerType() {
         const questioner = this.questioner;
-        return typeof questioner.currentQuestionerType === 'function'
-            ? questioner.currentQuestionerType()
-            : undefined;
+        if (typeof questioner.currentQuestionerType !== 'function') {
+            return undefined;
+        }
+        const questionerType = questioner.currentQuestionerType();
+        return questionerType;
     }
     getPersonalityType() {
-        return this.questioner.getPersonalityType() ?? '';
+        const personalityType = this.questioner.getPersonalityType();
+        return personalityType ?? '';
     }
     getPersonalityScores() {
-        return this.questioner.getPersonalityScores();
+        const personalityScores = this.questioner.getPersonalityScores();
+        return personalityScores;
     }
 }
 exports.Game = Game;

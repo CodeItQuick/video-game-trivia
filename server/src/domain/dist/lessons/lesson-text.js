@@ -18,7 +18,8 @@ const WORDS_PER_MINUTE = 200;
 function wordCount(texts) {
     const joined = texts.join(' ');
     const tokens = joined.split(/\s+/);
-    return tokens.filter(Boolean).length;
+    const words = tokens.filter(Boolean);
+    return words.length;
 }
 /**
 The rule: a sentence ends at `.`, `?` or `!`, with up to four closing quotes
@@ -43,15 +44,17 @@ function sentencesOf(paragraph) {
     return open ? [...sentences, open] : sentences;
 }
 function sentenceCount(paragraph) {
-    return sentencesOf(paragraph).length;
+    const sentences = sentencesOf(paragraph);
+    return sentences.length;
 }
 /**
 The prose paragraphs of a lesson. The `apply` steps are a list, so they are not paragraphs.
 */
 function paragraphsOf(lesson) {
+    const findingTexts = lesson.findings.map(finding => finding.text);
     return [
         lesson.idea,
-        ...lesson.findings.map(finding => finding.text),
+        ...findingTexts,
         ...(lesson.myth ? [lesson.myth.text] : []),
         ...(lesson.applyIntro === undefined ? [] : [lesson.applyIntro]),
         ...(lesson.close ? [lesson.close] : []),
@@ -61,7 +64,8 @@ function paragraphsOf(lesson) {
 The text of each aside on a finding. A box, so it is not a paragraph of 3 to 5 sentences. QUIZ-730.
 */
 function asidesOf(lesson) {
-    return lesson.findings.flatMap(finding => (finding.aside ? [finding.aside.text] : []));
+    const asideTexts = lesson.findings.flatMap(finding => (finding.aside ? [finding.aside.text] : []));
+    return asideTexts;
 }
 /**
 The words that the length rule counts: the paragraphs and the apply steps, not headings, alt text or graphics. QUIZ-550.
@@ -71,9 +75,12 @@ function lessonWordCount(lesson) {
     const asides = asidesOf(lesson);
     const apply = lesson.apply ?? [];
     const applySteps = apply.map(step => step.text);
-    return wordCount([...paragraphs, ...asides, ...applySteps]);
+    const countedTexts = [...paragraphs, ...asides, ...applySteps];
+    const count = wordCount(countedTexts);
+    return count;
 }
 function readMinutes(lesson) {
     const minutes = lessonWordCount(lesson) / WORDS_PER_MINUTE;
-    return Math.ceil(minutes);
+    const roundedMinutes = Math.ceil(minutes);
+    return roundedMinutes;
 }

@@ -53,15 +53,22 @@ export function trackRating(standings: readonly (BranchStanding | null)[]): Trac
     const rateable = standings.filter((standing): standing is BranchStanding => standing !== null);
     if (rateable.length === 0) return { score: 0, complete: 0, rateable: 0 };
 
-    const earned = rateable.reduce((sum, standing) => sum + Math.max(0, standing.progress), 0);
-    const needed = rateable.reduce((sum, standing) => sum + Math.max(0, standing.threshold), 0);
+    let earned = 0;
+    let needed = 0;
+    for (const standing of rateable) {
+        const progress = Math.max(0, standing.progress);
+        const threshold = Math.max(0, standing.threshold);
+        earned += progress;
+        needed += threshold;
+    }
 
     // A role whose banks are all unreadable has nothing to divide by, which
     // is a score of zero rather than a division by zero.
     const score = scoreOf(earned, needed);
+    const completeStandings = rateable.filter(standing => standing.complete);
     return {
         score,
-        complete: rateable.filter(standing => standing.complete).length,
+        complete: completeStandings.length,
         rateable: rateable.length,
     };
 }
@@ -71,5 +78,6 @@ function scoreOf(earned: number, needed: number): number {
 
     const percentage = (earned / needed) * 100;
     const roundedPercentage = Math.round(percentage);
-    return Math.min(100, roundedPercentage);
+    const cappedPercentage = Math.min(100, roundedPercentage);
+    return cappedPercentage;
 }

@@ -54,7 +54,8 @@ function gradedClaims() {
         for (const citation of citations)
             byId.set(citation.claimId, citation);
     }
-    return Array.from(byId, ([, citation]) => citation);
+    const uniqueClaims = Array.from(byId, ([, citation]) => citation);
+    return uniqueClaims;
 }
 function shuffled(items) {
     const copy = [...items];
@@ -137,16 +138,19 @@ Every ordering of four answers, so the folklore claim lands in each slot equally
 function orderingsOf(slots) {
     if (slots.length <= 1)
         return [slots];
-    return slots.flatMap((slot, index) => {
+    const orderings = slots.flatMap((slot, index) => {
         const nextIndex = index + 1;
         const others = [...slots.slice(0, index), ...slots.slice(nextIndex)];
         const orderingsOfOthers = orderingsOf(others);
-        return orderingsOfOthers.map(rest => [slot, ...rest]);
+        const orderingsStartingWithSlot = orderingsOfOthers.map(rest => [slot, ...rest]);
+        return orderingsStartingWithSlot;
     });
+    return orderings;
 }
 function interleavedFolkloreQuestions() {
     const questions = folkloreQuestions();
-    return interleaveByArea(questions);
+    const interleavedQuestions = interleaveByArea(questions);
+    return interleavedQuestions;
 }
 class FolkloreQuestioner {
     questions = interleavedFolkloreQuestions();
@@ -162,7 +166,7 @@ class FolkloreQuestioner {
         const randomPosition = Math.random() * this.orderings.length;
         const orderingIndex = Math.floor(randomPosition);
         this.currentOrdering = this.orderings[orderingIndex];
-        return [
+        const questionAndAnswers = [
             next.message(),
             next.answer(this.currentOrdering[0]),
             next.answer(this.currentOrdering[1]),
@@ -171,15 +175,18 @@ class FolkloreQuestioner {
             '',
             ''
         ];
+        return questionAndAnswers;
     }
     displayCategory() {
-        return `The category is ${this.getCurrentCategory()}`;
+        const category = this.getCurrentCategory();
+        return `The category is ${category}`;
     }
     /**
     The area the claims came from, which is what the statistics break down by.
     */
     getCurrentCategory() {
-        return this.currentQuestion?.tags()[0] ?? 'Evidence';
+        const tags = this.currentQuestion?.tags();
+        return tags?.[0] ?? 'Evidence';
     }
     answer(guess) {
         const isCorrect = this.currentOrdering[guess] === 2;
@@ -193,8 +200,14 @@ class FolkloreQuestioner {
     }
     getAnswerCount() { return 4; }
     getCurrentQuestion() { return this.currentQuestion; }
-    getCurrentQuestionMmr() { return this.currentQuestion?.mmr() ?? 100; }
-    getCurrentQuestionTags() { return this.currentQuestion?.tags() ?? []; }
+    getCurrentQuestionMmr() {
+        const mmr = this.currentQuestion?.mmr();
+        return mmr ?? 100;
+    }
+    getCurrentQuestionTags() {
+        const tags = this.currentQuestion?.tags();
+        return tags ?? [];
+    }
     getCurrentAnswerOrdering() { return this.currentOrdering; }
     getPersonalityType() { return; }
     getPersonalityScores() { return; }

@@ -92,14 +92,16 @@ export function questionerForPlayer(
             requeuedQuestions.push(question);
             return true;
         }
-        return !answeredKeys.has(key);
+        const isUnanswered = !answeredKeys.has(key);
+        return isUnanswered;
     });
     // Counted as what the player has never met, so a requeued question
     // does not read as bank left to explore.
     const allQuestions = questioner.allQuestions();
     const neverMet = allQuestions.filter(question => {
         const key = questionKey(question);
-        return !answeredKeys.has(key);
+        const isUnanswered = !answeredKeys.has(key);
+        return isUnanswered;
     });
     const remaining = neverMet.length;
 
@@ -119,7 +121,11 @@ function isOutsideDraftedTags(question: Question, tags: readonly string[]): bool
     if (tags.length === 0) return false;
 
     const questionTags = question.tags();
-    return questionTags.every(tag => !tags.includes(tag));
+    const hasNoDraftedTag = questionTags.every(tag => {
+        const isUndrafted = !tags.includes(tag);
+        return isUndrafted;
+    });
+    return hasNoDraftedTag;
 }
 
 /**
@@ -163,7 +169,8 @@ export async function roleTrackForPlayer(
 True when this sitting draws from more than one bank.
 */
 export function isRoleTrackType(questionerType: string): boolean {
-    return QuestionerFactory.create(questionerType) instanceof RoleTrackQuestioner;
+    const questioner = QuestionerFactory.create(questionerType);
+    return questioner instanceof RoleTrackQuestioner;
 }
 
 /**
@@ -210,7 +217,11 @@ of the private fields with this.
 */
 function questionsHeldBy(questioner: IQuestioner): Question[] {
     const holder = questioner as Partial<{ allQuestions(): Question[] }>;
-    return typeof holder.allQuestions === 'function' ? holder.allQuestions() : [];
+    if (typeof holder.allQuestions !== 'function') {
+        return [];
+    }
+    const heldQuestions = holder.allQuestions();
+    return heldQuestions;
 }
 
 /**
@@ -255,8 +266,16 @@ export function bankTags(
     }
 
     const tags = Array.from(counts, ([tag, questions]) => ({ tag, questions }));
-    tags.sort((first, second) => second.questions - first.questions || first.tag.localeCompare(second.tag));
-    return { questionsNeeded: questionsNeededFor(questionerType), tags };
+    tags.sort((first, second) => {
+        const countDifference = second.questions - first.questions;
+        if (countDifference !== 0) {
+            return countDifference;
+        }
+        const tagOrder = first.tag.localeCompare(second.tag);
+        return tagOrder;
+    });
+    const questionsNeeded = questionsNeededFor(questionerType);
+    return { questionsNeeded, tags };
 }
 
 /**
@@ -270,7 +289,11 @@ reporting it would put a singleton beside a subject and call them peers.
 export function reportedTags(questionerType: string, question: Question): string[] {
     const categories = bankCategories(questionerType);
     const questionTags = question.tags();
-    return categories ? questionTags.slice(0, 1) : questionTags;
+    if (!categories) {
+        return questionTags;
+    }
+    const categoryTags = questionTags.slice(0, 1);
+    return categoryTags;
 }
 
 /**
@@ -288,7 +311,8 @@ export function bankCategories(questionerType: string): readonly string[] | unde
         const questioner = QuestionerFactory.create(questionerType) as IQuestioner & { categories?: readonly string[] };
         categoriesCache.set(questionerType, questioner.categories);
     }
-    return categoriesCache.get(questionerType);
+    const categories = categoriesCache.get(questionerType);
+    return categories;
 }
 
 /**
@@ -311,7 +335,9 @@ from one would lose exactly the tags it is meant to report.
 */
 export function bankQuestions(questionerType: string): Question[] | undefined {
     const questioner = QuestionerFactory.create(questionerType);
-    return questioner instanceof TieredQuestioner
-        ? questioner.allQuestions()
-        : undefined;
+    if (!(questioner instanceof TieredQuestioner)) {
+        return undefined;
+    }
+    const questions = questioner.allQuestions();
+    return questions;
 }

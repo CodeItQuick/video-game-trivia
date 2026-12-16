@@ -30,7 +30,8 @@ function claimsById(citations) {
 A branch id uses '-', a ledger area uses '_'.
 */
 function areaOf(branchId) {
-    return branchId.replaceAll('-', '_');
+    const area = branchId.replaceAll('-', '_');
+    return area;
 }
 function buildLessonView(lesson, citations, tracks) {
     const byId = claimsById(citations);
@@ -43,13 +44,20 @@ function buildLessonView(lesson, citations, tracks) {
     // A stem counts once, and only when a listed claim carries the lesson's area.
     const citationLists = Object.values(citations);
     const citedStems = citationLists.filter(stemCitations => {
-        return stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area);
+        const isCited = stemCitations.some(c => {
+            const isListed = lesson.claimIds.includes(c.claimId);
+            return isListed && c.area === lesson.area;
+        });
+        return isCited;
     });
     const questionCount = citedStems.length;
     let branchId;
     let trackId;
     for (const track of tracks) {
-        const branch = track.branches.find(b => areaOf(b.id) === lesson.area);
+        const branch = track.branches.find(b => {
+            const isLessonArea = areaOf(b.id) === lesson.area;
+            return isLessonArea;
+        });
         if (branch) {
             branchId = branch.id;
             trackId = track.id;
@@ -64,15 +72,23 @@ list and the next-lesson link both read this, so they cannot disagree.
 */
 function readingOrder(lessons, area, groups = groups_js_1.lessonGroups[area] ?? []) {
     const ofArea = lessons.filter(lesson => lesson.area === area);
-    if (groups.length === 0)
-        return ofArea.map(lesson => ({ lesson }));
-    return groups.flatMap(group => {
-        const inGroup = group.lessonIds.flatMap(id => lessonsWithId(ofArea, id));
-        return inGroup.map(lesson => ({ lesson, group: group.title }));
+    if (groups.length === 0) {
+        const ungroupedLessons = ofArea.map(lesson => ({ lesson }));
+        return ungroupedLessons;
+    }
+    const groupedLessons = groups.flatMap(group => {
+        const inGroup = group.lessonIds.flatMap(id => {
+            const withId = lessonsWithId(ofArea, id);
+            return withId;
+        });
+        const placedLessons = inGroup.map(lesson => ({ lesson, group: group.title }));
+        return placedLessons;
     });
+    return groupedLessons;
 }
 function lessonsWithId(lessons, id) {
-    return lessons.filter(lesson => lesson.id === id);
+    const withId = lessons.filter(lesson => lesson.id === id);
+    return withId;
 }
 /**
 The lesson after this one in its area's reading order, or undefined for the last.
@@ -93,17 +109,20 @@ The lessons of one area, as list rows in group order. Reuses the view's question
 */
 function lessonSummaries(lessons, area, citations, groups = groups_js_1.lessonGroups[area] ?? []) {
     const ordered = readingOrder(lessons, area, groups);
-    return ordered.map(({ lesson, group }) => {
+    const summaries = ordered.map(({ lesson, group }) => {
         const { questionCount } = buildLessonView(lesson, citations, []);
+        const ideaSentences = (0, lesson_text_js_1.sentencesOf)(lesson.idea);
+        const minutes = (0, lesson_text_js_1.readMinutes)(lesson);
         return {
             id: lesson.id,
             title: lesson.title,
             questionCount,
-            opening: (0, lesson_text_js_1.sentencesOf)(lesson.idea)[0],
-            minutes: (0, lesson_text_js_1.readMinutes)(lesson),
+            opening: ideaSentences[0],
+            minutes,
             group,
         };
     });
+    return summaries;
 }
 /**
 The lessons that teach each claim, in lesson order.
@@ -136,7 +155,10 @@ function branchTopics(lessons, area, categories, groups = groups_js_1.lessonGrou
     });
     const titles = groups.map(group => group.title);
     const groupTitles = new Set(titles);
-    const unclaimed = categories.filter(category => !groupTitles.has(category));
+    const unclaimed = categories.filter(category => {
+        const isClaimed = groupTitles.has(category);
+        return !isClaimed;
+    });
     const ungrouped = unclaimed.map(title => ({ title, lessonIds: [] }));
     return [...grouped, ...ungrouped];
 }
@@ -146,8 +168,10 @@ a complete branch. True for an area with no lessons, which keeps the quiz rule a
 */
 function areAllLessonsCompleted(lessons, area, statuses) {
     const ofArea = lessons.filter(lesson => lesson.area === area);
-    return ofArea.every(lesson => statuses[lesson.id] === 'completed');
+    const isEveryCompleted = ofArea.every(lesson => statuses[lesson.id] === 'completed');
+    return isEveryCompleted;
 }
 function lessonCountFor(lessons, area) {
-    return lessons.filter(lesson => lesson.area === area).length;
+    const ofArea = lessons.filter(lesson => lesson.area === area);
+    return ofArea.length;
 }

@@ -48,7 +48,8 @@ export class Game {
     }
 
     public answerQuestion(guess: number): { isCorrect: boolean; partialCredit: number } {
-        return this.questioner.answer(guess);
+        const answerResult = this.questioner.answer(guess);
+        return answerResult;
     }
 
     public wrongAnswer(): void {
@@ -207,11 +208,16 @@ export class Game {
     // Code Smell: middleman - but moving it would be worse
     public currentPlayerWon(): boolean {
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        return currentPlayer === undefined ? false : currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
+        if (currentPlayer === undefined) {
+            return false;
+        }
+        const hasWon = currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
+        return hasWon;
     }
 
     public currentPlayer(): Player | undefined {
-        return this.turn.retrieveCurrentPlayer();
+        const player = this.turn.retrieveCurrentPlayer();
+        return player;
     }
 
     public getStatistics(): Statistics {
@@ -222,23 +228,27 @@ export class Game {
     The tier or dimension the next question comes from. QUIZ-075 stores it.
     */
     public getCurrentCategory(): string {
-        return this.questioner.getCurrentCategory();
+        const category = this.questioner.getCurrentCategory();
+        return category;
     }
 
     public getCurrentQuestionTags(): string[] {
-        return this.questioner.getCurrentQuestionTags();
+        const tags = this.questioner.getCurrentQuestionTags();
+        return tags;
     }
 
     public getCurrentQuestionSetup(): string {
         const currentQuestion = this.questioner.getCurrentQuestion();
-        return currentQuestion?.setup() ?? '';
+        const setup = currentQuestion?.setup();
+        return setup ?? '';
     }
 
     /**
     The question on the table, for a caller that needs the whole of it.
     */
     public getCurrentQuestion(): Question | undefined {
-        return this.questioner.getCurrentQuestion();
+        const question = this.questioner.getCurrentQuestion();
+        return question;
     }
 
     public getLastQuestionDetails(): {
@@ -273,16 +283,20 @@ export class Game {
     */
     public getCurrentQuestionerType(): string | undefined {
         const questioner = this.questioner as { currentQuestionerType?: () => string | undefined };
-        return typeof questioner.currentQuestionerType === 'function'
-            ? questioner.currentQuestionerType()
-            : undefined;
+        if (typeof questioner.currentQuestionerType !== 'function') {
+            return undefined;
+        }
+        const questionerType = questioner.currentQuestionerType();
+        return questionerType;
     }
 
     public getPersonalityType(): string {
-        return this.questioner.getPersonalityType() ?? '';
+        const personalityType = this.questioner.getPersonalityType();
+        return personalityType ?? '';
     }
 
     public getPersonalityScores(): Record<string, number> | undefined {
-        return this.questioner.getPersonalityScores();
+        const personalityScores = this.questioner.getPersonalityScores();
+        return personalityScores;
     }
 }

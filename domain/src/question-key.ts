@@ -21,5 +21,6 @@ export function questionKey(question: Pick<Question, 'message' | 'answer'>): str
     const parts = [message, ...answers];
     const text = parts.join(' ');
     const digest = createHash('sha1').update(text).digest('base64');
-    return digest.slice(0, 12);
+    const shortDigest = digest.slice(0, 12);
+    return shortDigest;
 }

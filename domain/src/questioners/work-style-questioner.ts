@@ -128,7 +128,7 @@ export class WorkStyleQuestioner implements IQuestioner {
         this.nextQuestionIndex++;
         this.currentQuestion = next;
 
-        return [
+        const questionAndAnswers: [string, string, string, string, string, string, string] = [
             next.question.message(),
             next.question.answer(0) ?? '',
             next.question.answer(1) ?? '',
@@ -137,6 +137,7 @@ export class WorkStyleQuestioner implements IQuestioner {
             next.question.answer(4) ?? '',
             '', // the sixth answer slot is unused by a five-point scale
         ];
+        return questionAndAnswers;
     }
 
     public displayCategory(): string {
@@ -188,12 +189,14 @@ export class WorkStyleQuestioner implements IQuestioner {
     // hold the same value, and Statistics records the Question's, so a single
     // reader keeps them from drifting apart. QUIZ-057.
     public getCurrentQuestionTags(): string[] {
-        return this.currentQuestion?.question.tags() ?? [];
+        const tags = this.currentQuestion?.question.tags();
+        return tags ?? [];
     }
 
     // Answers are never shuffled — the Likert order carries the meaning.
     public getCurrentAnswerOrdering(): number[] {
-        return LIKERT_SCALE_LABELS.map((_label, index) => index);
+        const naturalOrdering = LIKERT_SCALE_LABELS.map((_label, index) => index);
+        return naturalOrdering;
     }
 
     public getCurrentCategory(): string {
@@ -229,7 +232,8 @@ export class WorkStyleQuestioner implements IQuestioner {
             const score = Math.round(percentage);
             return [factor, score];
         });
-        return Object.fromEntries(scores);
+        const scoresByFactor = Object.fromEntries(scores);
+        return scoresByFactor;
     }
 
     // --- Test and presentation helpers ---
@@ -243,6 +247,10 @@ export class WorkStyleQuestioner implements IQuestioner {
     }
 
     public getDrawnQuestionTexts(): string[] {
-        return this.drawn.map(drawn => drawn.question.message());
+        const questionTexts = this.drawn.map(drawn => {
+            const questionText = drawn.question.message();
+            return questionText;
+        });
+        return questionTexts;
     }
 }

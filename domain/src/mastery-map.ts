@@ -63,8 +63,13 @@ export function masteryMap(bank: BankQuestion[], performance: TagPerformance[]):
             untouched: count.covered === 0
         };
     });
-    map.sort((first, second) =>
-        first.covered / first.questions - second.covered / second.questions
-        || first.tag.localeCompare(second.tag));
+    map.sort((first, second) => {
+        const coverageOrder = first.covered / first.questions - second.covered / second.questions;
+        if (coverageOrder) {
+            return coverageOrder;
+        }
+        const tagOrder = first.tag.localeCompare(second.tag);
+        return tagOrder;
+    });
     return map;
 }

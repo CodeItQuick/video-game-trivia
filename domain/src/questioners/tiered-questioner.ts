@@ -31,7 +31,8 @@ export type Difficulty = 'easy' | 'medium' | 'hard' | 'extreme';
 
 function randomIndex(length: number): number {
     const randomPosition = Math.random() * length;
-    return Math.floor(randomPosition);
+    const index = Math.floor(randomPosition);
+    return index;
 }
 
 export class TieredQuestioner implements IQuestioner {
@@ -114,7 +115,7 @@ export class TieredQuestioner implements IQuestioner {
     }
 
     private loadQuestions(rawList: RawQuestion[], defaultMmr: number): Question[] {
-        return rawList.map(raw => {
+        const questions = rawList.map(raw => {
             const mmr = raw.mmr ?? defaultMmr;
             const tags = raw.tags ?? [];
             const explanation = raw.explanation ?? '';
@@ -124,7 +125,7 @@ export class TieredQuestioner implements IQuestioner {
             // never "stem was reworded".
             const citations = citationsByStem[raw.question] ?? [];
             const setup = raw.setup ?? '';
-            return new Question(
+            const question = new Question(
                 raw.question,
                 // Slots 3 and 5 stay empty. Question holds a six-tuple because the
                 // Likert questioners fill all six; a tiered bank offers four.
@@ -135,7 +136,9 @@ export class TieredQuestioner implements IQuestioner {
                 citations,
                 setup
             );
+            return question;
         });
+        return questions;
     }
 
     /**
@@ -169,7 +172,8 @@ export class TieredQuestioner implements IQuestioner {
             // second attempt to chance. Narrowing the draw to the tiers holding
             // one keeps the requeue a promise rather than a lottery.
             const holdingRequeued = stocked.filter(([, questions]) => {
-                return questions.some(question => this.prioritised.includes(question));
+                const holdsRequeued = questions.some(question => this.prioritised.includes(question));
+                return holdsRequeued;
             });
             const pool = holdingRequeued.length > 0 ? holdingRequeued : stocked;
 
@@ -210,7 +214,7 @@ export class TieredQuestioner implements IQuestioner {
 
         const idxs = this.randIdx[this.currentQuestionIdxOrdering];
         const q = this.currentQuestion!;
-        return [
+        const questionAndAnswers: [string, string, string, string, string, string, string] = [
             q.message(),
             q.answer(idxs[0]),
             q.answer(idxs[1]),
@@ -219,6 +223,7 @@ export class TieredQuestioner implements IQuestioner {
             '',
             ''
         ];
+        return questionAndAnswers;
     }
 
     /**
@@ -329,8 +334,14 @@ export class TieredQuestioner implements IQuestioner {
         return { isCorrect, partialCredit: isCorrect ? 1 : 0 };
     }
 
-    public getCurrentQuestionMmr(): number  { return this.currentQuestion?.mmr?.() ?? 100; }
-    public getCurrentQuestionTags(): string[] { return this.currentQuestion?.tags?.() ?? []; }
+    public getCurrentQuestionMmr(): number {
+        const mmr = this.currentQuestion?.mmr?.();
+        return mmr ?? 100;
+    }
+    public getCurrentQuestionTags(): string[] {
+        const tags = this.currentQuestion?.tags?.();
+        return tags ?? [];
+    }
     public getCurrentQuestion(): Question | undefined { return this.currentQuestion; }
     public getCurrentAnswerOrdering(): number[] { return this.randIdx[this.currentQuestionIdxOrdering]; }
     public getPersonalityType(): undefined { return; }

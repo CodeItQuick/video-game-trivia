@@ -83,9 +83,11 @@ function roleTest(track) {
     const built = track.branches.filter(role_track_js_1.isBuilt);
     const branchQuestioners = built.map(branch => {
         const questionerType = branch.questionerType;
-        return { questionerType, questioner: exports.QuestionerFactory.create(questionerType) };
+        const questioner = exports.QuestionerFactory.create(questionerType);
+        return { questionerType, questioner };
     });
-    return new role_track_questioner_js_1.RoleTrackQuestioner(branchQuestioners);
+    const roleTrackQuestioner = new role_track_questioner_js_1.RoleTrackQuestioner(branchQuestioners);
+    return roleTrackQuestioner;
 }
 /**
 Every type the factory answers with something other than the fallback.
@@ -98,6 +100,11 @@ exports.REGISTERED_QUESTIONER_TYPES = Object.keys(QUESTIONERS);
 exports.QuestionerFactory = {
     create(questionerType) {
         const make = QUESTIONERS[questionerType];
-        return make ? make() : new questioner_js_1.Questioner();
+        if (!make) {
+            const fallbackQuestioner = new questioner_js_1.Questioner();
+            return fallbackQuestioner;
+        }
+        const questioner = make();
+        return questioner;
     },
 };

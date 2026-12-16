@@ -80,11 +80,16 @@ which a bank always stores as `c`, does not sit in one place.
 export function bossQuestions(lesson: Lesson, citations: Citations, bank: readonly RawQuestion[]): BossQuestion[] {
     const keyed = (raw: RawQuestion, claimId: string) => {
         const stemCitations = citations[raw.question] ?? [];
-        return stemCitations.some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
+        const isKeyed = stemCitations.some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
+        return isKeyed;
     };
     const byClaim = lesson.claimIds.map(claimId => {
-        const keyedToClaim = bank.filter(raw => keyed(raw, claimId));
-        return keyedToClaim.map(raw => ({ raw, claimId }));
+        const keyedToClaim = bank.filter(raw => {
+            const isKeyedToClaim = keyed(raw, claimId);
+            return isKeyedToClaim;
+        });
+        const claimQuestions = keyedToClaim.map(raw => ({ raw, claimId }));
+        return claimQuestions;
     });
 
     const picked: { raw: RawQuestion; claimId: string }[] = [];
@@ -97,16 +102,21 @@ export function bossQuestions(lesson: Lesson, citations: Citations, bank: readon
         }
     }
 
-    return picked.map(({ raw, claimId }) => {
+    const bossQuestionList = picked.map(({ raw, claimId }) => {
         const options = [raw.a, raw.b, raw.c, raw.e];
-        options.sort((x, y) => x.localeCompare(y));
+        options.sort((x, y) => {
+            const order = x.localeCompare(y);
+            return order;
+        });
+        const answer = options.indexOf(raw.c);
         return {
             claimId,
             setup: raw.setup ?? '',
             question: raw.question,
             options,
-            answer: options.indexOf(raw.c),
+            answer,
             explanation: raw.explanation ?? '',
         };
     });
+    return bossQuestionList;
 }

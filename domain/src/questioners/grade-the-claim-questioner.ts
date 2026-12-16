@@ -60,8 +60,12 @@ One question per claim the rubric allows to be graded.
 */
 export function gradeQuestions(): Question[] {
     const claims = gradedClaims();
-    const offered = claims.filter(claim => OFFERED.includes(claim.grade));
-    return offered.map(claim => gradeQuestion(claim));
+    const offered = claims.filter(claim => {
+        const isOffered = OFFERED.includes(claim.grade);
+        return isOffered;
+    });
+    const questions = offered.map(claim => gradeQuestion(claim));
+    return questions;
 }
 
 function gradeQuestion(claim: PracticeCitation): Question {
@@ -73,7 +77,7 @@ function gradeQuestion(claim: PracticeCitation): Question {
     const tags = [area, 'evidence grading'];
     const boundary = claim.boundary || 'The ledger records no boundary for this one.';
     const explanation = `Graded ${claim.grade}. ${boundary}`;
-    return new Question(
+    const question = new Question(
         stem,
         [
             GRADE_LABELS[others[0]!]!,
@@ -89,11 +93,13 @@ function gradeQuestion(claim: PracticeCitation): Question {
         [claim],
         claim.claim
     );
+    return question;
 }
 
 function interleavedGradeQuestions(): Question[] {
     const questions = gradeQuestions();
-    return interleaveByArea(questions);
+    const interleavedQuestions = interleaveByArea(questions);
+    return interleavedQuestions;
 }
 
 export class GradeTheClaimQuestioner implements IQuestioner {
@@ -115,10 +121,11 @@ export class GradeTheClaimQuestioner implements IQuestioner {
         this.currentOrdering = displayed;
         this.currentGrades = displayed.map(slot => {
             const answer = next.answer(slot);
-            return gradeOf(answer);
+            const grade = gradeOf(answer);
+            return grade;
         });
 
-        return [
+        const questionAndAnswers: [string, string, string, string, string, string, string] = [
             next.message(),
             next.answer(displayed[0]!),
             next.answer(displayed[1]!),
@@ -127,14 +134,17 @@ export class GradeTheClaimQuestioner implements IQuestioner {
             '',
             ''
         ];
+        return questionAndAnswers;
     }
 
     public displayCategory(): string {
-        return `The category is ${this.getCurrentCategory()}`;
+        const category = this.getCurrentCategory();
+        return `The category is ${category}`;
     }
 
     public getCurrentCategory(): string {
-        return this.currentQuestion?.tags()[0] ?? 'Evidence';
+        const tags = this.currentQuestion?.tags();
+        return tags?.[0] ?? 'Evidence';
     }
 
     /**
@@ -160,8 +170,14 @@ export class GradeTheClaimQuestioner implements IQuestioner {
 
     public getAnswerCount(): number { return 4; }
     public getCurrentQuestion(): Question | undefined { return this.currentQuestion; }
-    public getCurrentQuestionMmr(): number { return this.currentQuestion?.mmr() ?? 100; }
-    public getCurrentQuestionTags(): string[] { return this.currentQuestion?.tags() ?? []; }
+    public getCurrentQuestionMmr(): number {
+        const mmr = this.currentQuestion?.mmr();
+        return mmr ?? 100;
+    }
+    public getCurrentQuestionTags(): string[] {
+        const tags = this.currentQuestion?.tags();
+        return tags ?? [];
+    }
     public getCurrentAnswerOrdering(): number[] { return this.currentOrdering; }
     public getPersonalityType(): undefined { return; }
     public getPersonalityScores(): undefined { return; }

@@ -71,14 +71,16 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
             requeuedQuestions.push(question);
             return true;
         }
-        return !answeredKeys.has(key);
+        const isUnanswered = !answeredKeys.has(key);
+        return isUnanswered;
     });
     // Counted as what the player has never met, so a requeued question
     // does not read as bank left to explore.
     const allQuestions = questioner.allQuestions();
     const neverMet = allQuestions.filter(question => {
         const key = (0, question_key_js_1.questionKey)(question);
-        return !answeredKeys.has(key);
+        const isUnanswered = !answeredKeys.has(key);
+        return isUnanswered;
     });
     const remaining = neverMet.length;
     questioner.prioritise(requeuedQuestions);
@@ -96,7 +98,11 @@ function isOutsideDraftedTags(question, tags) {
     if (tags.length === 0)
         return false;
     const questionTags = question.tags();
-    return questionTags.every(tag => !tags.includes(tag));
+    const hasNoDraftedTag = questionTags.every(tag => {
+        const isUndrafted = !tags.includes(tag);
+        return isUndrafted;
+    });
+    return hasNoDraftedTag;
 }
 /**
 The role-track sitting, with each branch filtered by what this player has
@@ -131,7 +137,8 @@ async function roleTrackForPlayer(questionerType, playerId, answeredStore) {
 True when this sitting draws from more than one bank.
 */
 function isRoleTrackType(questionerType) {
-    return questioner_factory_js_1.QuestionerFactory.create(questionerType) instanceof role_track_questioner_js_1.RoleTrackQuestioner;
+    const questioner = questioner_factory_js_1.QuestionerFactory.create(questionerType);
+    return questioner instanceof role_track_questioner_js_1.RoleTrackQuestioner;
 }
 /**
 The MMR of the hardest question in a bank. QUIZ-151.
@@ -174,7 +181,11 @@ of the private fields with this.
 */
 function questionsHeldBy(questioner) {
     const holder = questioner;
-    return typeof holder.allQuestions === 'function' ? holder.allQuestions() : [];
+    if (typeof holder.allQuestions !== 'function') {
+        return [];
+    }
+    const heldQuestions = holder.allQuestions();
+    return heldQuestions;
 }
 /**
 The tags a quiz's bank carries, each with how many questions this player can
@@ -214,8 +225,16 @@ function bankTags(questionerType, answeredKeys = new Set()) {
         }
     }
     const tags = Array.from(counts, ([tag, questions]) => ({ tag, questions }));
-    tags.sort((first, second) => second.questions - first.questions || first.tag.localeCompare(second.tag));
-    return { questionsNeeded: questionsNeededFor(questionerType), tags };
+    tags.sort((first, second) => {
+        const countDifference = second.questions - first.questions;
+        if (countDifference !== 0) {
+            return countDifference;
+        }
+        const tagOrder = first.tag.localeCompare(second.tag);
+        return tagOrder;
+    });
+    const questionsNeeded = questionsNeededFor(questionerType);
+    return { questionsNeeded, tags };
 }
 /**
 The tags a bank reports about one of its questions. QUIZ-159.
@@ -228,7 +247,11 @@ reporting it would put a singleton beside a subject and call them peers.
 function reportedTags(questionerType, question) {
     const categories = bankCategories(questionerType);
     const questionTags = question.tags();
-    return categories ? questionTags.slice(0, 1) : questionTags;
+    if (!categories) {
+        return questionTags;
+    }
+    const categoryTags = questionTags.slice(0, 1);
+    return categoryTags;
 }
 /**
 The categories a bank declares, or undefined when it has none yet. QUIZ-159.
@@ -245,7 +268,8 @@ function bankCategories(questionerType) {
         const questioner = questioner_factory_js_1.QuestionerFactory.create(questionerType);
         categoriesCache.set(questionerType, questioner.categories);
     }
-    return categoriesCache.get(questionerType);
+    const categories = categoriesCache.get(questionerType);
+    return categories;
 }
 /**
 How many questions one sitting asks. Static per quiz, so memoised with it.
@@ -267,7 +291,9 @@ from one would lose exactly the tags it is meant to report.
 */
 function bankQuestions(questionerType) {
     const questioner = questioner_factory_js_1.QuestionerFactory.create(questionerType);
-    return questioner instanceof tiered_questioner_js_1.TieredQuestioner
-        ? questioner.allQuestions()
-        : undefined;
+    if (!(questioner instanceof tiered_questioner_js_1.TieredQuestioner)) {
+        return undefined;
+    }
+    const questions = questioner.allQuestions();
+    return questions;
 }

@@ -83,9 +83,11 @@ function roleTest(track: RoleTrack): IQuestioner {
     const built = track.branches.filter(isBuilt);
     const branchQuestioners = built.map(branch => {
         const questionerType = branch.questionerType!;
-        return { questionerType, questioner: QuestionerFactory.create(questionerType) };
+        const questioner = QuestionerFactory.create(questionerType);
+        return { questionerType, questioner };
     });
-    return new RoleTrackQuestioner(branchQuestioners);
+    const roleTrackQuestioner = new RoleTrackQuestioner(branchQuestioners);
+    return roleTrackQuestioner;
 }
 
 /**
@@ -100,6 +102,11 @@ export const REGISTERED_QUESTIONER_TYPES: readonly string[] = Object.keys(QUESTI
 export const QuestionerFactory = {
     create(questionerType: string): IQuestioner {
         const make = QUESTIONERS[questionerType];
-        return make ? make() : new Questioner();
+        if (!make) {
+            const fallbackQuestioner = new Questioner();
+            return fallbackQuestioner;
+        }
+        const questioner = make();
+        return questioner;
     },
 };

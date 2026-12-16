@@ -89,6 +89,9 @@ const entriesByStem = Object.entries({
     ...vibe_coding,
     ...agent_specs,
 });
-entriesByStem.sort(([a], [b]) => a.localeCompare(b));
+entriesByStem.sort(([a], [b]) => {
+    const order = a.localeCompare(b);
+    return order;
+});
 
 export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = Object.fromEntries(entriesByStem);

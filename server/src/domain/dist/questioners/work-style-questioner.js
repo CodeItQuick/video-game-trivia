@@ -101,7 +101,7 @@ class WorkStyleQuestioner {
         }
         this.nextQuestionIndex++;
         this.currentQuestion = next;
-        return [
+        const questionAndAnswers = [
             next.question.message(),
             next.question.answer(0) ?? '',
             next.question.answer(1) ?? '',
@@ -110,6 +110,7 @@ class WorkStyleQuestioner {
             next.question.answer(4) ?? '',
             '', // the sixth answer slot is unused by a five-point scale
         ];
+        return questionAndAnswers;
     }
     displayCategory() {
         const factor = this.currentQuestion?.factor;
@@ -153,11 +154,13 @@ class WorkStyleQuestioner {
     // hold the same value, and Statistics records the Question's, so a single
     // reader keeps them from drifting apart. QUIZ-057.
     getCurrentQuestionTags() {
-        return this.currentQuestion?.question.tags() ?? [];
+        const tags = this.currentQuestion?.question.tags();
+        return tags ?? [];
     }
     // Answers are never shuffled — the Likert order carries the meaning.
     getCurrentAnswerOrdering() {
-        return LIKERT_SCALE_LABELS.map((_label, index) => index);
+        const naturalOrdering = LIKERT_SCALE_LABELS.map((_label, index) => index);
+        return naturalOrdering;
     }
     getCurrentCategory() {
         const factor = this.currentQuestion?.factor;
@@ -190,7 +193,8 @@ class WorkStyleQuestioner {
             const score = Math.round(percentage);
             return [factor, score];
         });
-        return Object.fromEntries(scores);
+        const scoresByFactor = Object.fromEntries(scores);
+        return scoresByFactor;
     }
     // --- Test and presentation helpers ---
     getCurrentFactor() {
@@ -200,7 +204,11 @@ class WorkStyleQuestioner {
         return this.currentQuestion?.reverseScored ?? false;
     }
     getDrawnQuestionTexts() {
-        return this.drawn.map(drawn => drawn.question.message());
+        const questionTexts = this.drawn.map(drawn => {
+            const questionText = drawn.question.message();
+            return questionText;
+        });
+        return questionTexts;
     }
 }
 exports.WorkStyleQuestioner = WorkStyleQuestioner;

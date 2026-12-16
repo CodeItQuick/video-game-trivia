@@ -39,7 +39,8 @@ export function claimsById(citations: Citations): Map<string, PracticeCitation> 
 A branch id uses '-', a ledger area uses '_'.
 */
 export function areaOf(branchId: string): string {
-    return branchId.replaceAll('-', '_');
+    const area = branchId.replaceAll('-', '_');
+    return area;
 }
 
 export function buildLessonView(lesson: Lesson, citations: Citations, tracks: readonly RoleTrack[]): LessonView {
@@ -53,14 +54,21 @@ export function buildLessonView(lesson: Lesson, citations: Citations, tracks: re
     // A stem counts once, and only when a listed claim carries the lesson's area.
     const citationLists = Object.values(citations);
     const citedStems = citationLists.filter(stemCitations => {
-        return stemCitations.some(c => lesson.claimIds.includes(c.claimId) && c.area === lesson.area);
+        const isCited = stemCitations.some(c => {
+            const isListed = lesson.claimIds.includes(c.claimId);
+            return isListed && c.area === lesson.area;
+        });
+        return isCited;
     });
     const questionCount = citedStems.length;
 
     let branchId: string | undefined;
     let trackId: string | undefined;
     for (const track of tracks) {
-        const branch = track.branches.find(b => areaOf(b.id) === lesson.area);
+        const branch = track.branches.find(b => {
+            const isLessonArea = areaOf(b.id) === lesson.area;
+            return isLessonArea;
+        });
         if (branch) {
             branchId = branch.id;
             trackId = track.id;
@@ -85,15 +93,24 @@ export function readingOrder(
     lessons: readonly Lesson[], area: string, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
 ): { lesson: Lesson; group?: string }[] {
     const ofArea = lessons.filter(lesson => lesson.area === area);
-    if (groups.length === 0) return ofArea.map(lesson => ({ lesson }));
-    return groups.flatMap(group => {
-        const inGroup = group.lessonIds.flatMap(id => lessonsWithId(ofArea, id));
-        return inGroup.map(lesson => ({ lesson, group: group.title }));
+    if (groups.length === 0) {
+        const ungroupedLessons = ofArea.map(lesson => ({ lesson }));
+        return ungroupedLessons;
+    }
+    const groupedLessons = groups.flatMap(group => {
+        const inGroup = group.lessonIds.flatMap(id => {
+            const withId = lessonsWithId(ofArea, id);
+            return withId;
+        });
+        const placedLessons = inGroup.map(lesson => ({ lesson, group: group.title }));
+        return placedLessons;
     });
+    return groupedLessons;
 }
 
 function lessonsWithId(lessons: readonly Lesson[], id: string): Lesson[] {
-    return lessons.filter(lesson => lesson.id === id);
+    const withId = lessons.filter(lesson => lesson.id === id);
+    return withId;
 }
 
 /**
@@ -119,17 +136,20 @@ export function lessonSummaries(
     lessons: readonly Lesson[], area: string, citations: Citations, groups: readonly LessonGroup[] = lessonGroups[area] ?? [],
 ): LessonSummary[] {
     const ordered = readingOrder(lessons, area, groups);
-    return ordered.map(({ lesson, group }) => {
+    const summaries = ordered.map(({ lesson, group }) => {
         const { questionCount } = buildLessonView(lesson, citations, []);
+        const ideaSentences = sentencesOf(lesson.idea);
+        const minutes = readMinutes(lesson);
         return {
             id: lesson.id,
             title: lesson.title,
             questionCount,
-            opening: sentencesOf(lesson.idea)[0],
-            minutes: readMinutes(lesson),
+            opening: ideaSentences[0],
+            minutes,
             group,
         };
     });
+    return summaries;
 }
 
 /**
@@ -167,7 +187,10 @@ export function branchTopics(
     });
     const titles = groups.map(group => group.title);
     const groupTitles = new Set(titles);
-    const unclaimed = categories.filter(category => !groupTitles.has(category));
+    const unclaimed = categories.filter(category => {
+        const isClaimed = groupTitles.has(category);
+        return !isClaimed;
+    });
     const ungrouped = unclaimed.map(title => ({ title, lessonIds: [] }));
     return [...grouped, ...ungrouped];
 }
@@ -180,9 +203,11 @@ export function areAllLessonsCompleted(
     lessons: readonly Lesson[], area: string, statuses: Readonly<Record<string, string | undefined>>,
 ): boolean {
     const ofArea = lessons.filter(lesson => lesson.area === area);
-    return ofArea.every(lesson => statuses[lesson.id] === 'completed');
+    const isEveryCompleted = ofArea.every(lesson => statuses[lesson.id] === 'completed');
+    return isEveryCompleted;
 }
 
 export function lessonCountFor(lessons: readonly Lesson[], area: string): number {
-    return lessons.filter(lesson => lesson.area === area).length;
+    const ofArea = lessons.filter(lesson => lesson.area === area);
+    return ofArea.length;
 }

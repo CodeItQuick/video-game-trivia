@@ -9,7 +9,8 @@ const game_js_1 = require("./game.js");
 // prompt resolves a string, so this coerces it as the global isNaN did (QUIZ-874).
 const isNotANumber = (value) => {
     const number = Number(value);
-    return Number.isNaN(number);
+    const isNotNumeric = Number.isNaN(number);
+    return isNotNumeric;
 };
 const isOutOfRange = (value, lowerBound, upperBound) => isNotANumber(value) || value < lowerBound || value > upperBound;
 const gamePrompter = {

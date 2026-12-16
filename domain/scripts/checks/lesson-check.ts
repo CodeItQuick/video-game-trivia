@@ -30,7 +30,8 @@ export function pickedGames(lesson: Lesson): string[] {
         lesson.detective && 'detective case',
         lesson.shipIt && 'ship it',
     ];
-    return games.filter((name): name is string => typeof name === 'string');
+    const gameNames = games.filter((name): name is string => typeof name === 'string');
+    return gameNames;
 }
 
 /**
@@ -70,7 +71,8 @@ export function stepKeysOf(lesson: Lesson): StepKey[] {
         'findings', Boolean(lesson.detective) && 'detective',
         Boolean(lesson.myth) && !mythOnFinding && 'myth', Boolean(lesson.apply) && 'apply', Boolean(lesson.shipIt) && 'shipIt', 'close', 'sources',
     ];
-    return keys.filter((key): key is StepKey => key !== false);
+    const stepKeys = keys.filter((key): key is StepKey => key !== false);
+    return stepKeys;
 }
 
 /**
@@ -103,7 +105,8 @@ function stringsIn(value: unknown): string[] {
     const isObject = typeof value === 'object' && value !== null;
     if (isObject) {
         const items = Object.values(value);
-        return items.flatMap(item => stringsIn(item));
+        const itemStrings = items.flatMap(item => stringsIn(item));
+        return itemStrings;
     }
     return [];
 }
@@ -111,7 +114,8 @@ function stringsIn(value: unknown): string[] {
 function firstWords(paragraph: string): string {
     const allWords = paragraph.split(/\s+/);
     const words = allWords.slice(0, 6);
-    return words.join(' ');
+    const opening = words.join(' ');
+    return opening;
 }
 
 function graphicsOf(lesson: Lesson): Graphic[] {
@@ -168,7 +172,8 @@ export function lessonProblems(
         );
     }
 
-    return [...problems, ...groupProblems(lessons, groups)];
+    const groupIssues = groupProblems(lessons, groups);
+    return [...problems, ...groupIssues];
 }
 
 type ClaimsById = ReturnType<typeof claimsById>;
@@ -344,9 +349,14 @@ function lineupProblems(lesson: Lesson): string[] {
 function stemProblems(lesson: Lesson, stems: readonly string[]): string[] {
     const lessonStrings = stringsIn(lesson);
     const quoted = stems.filter(stem => {
-        return lessonStrings.some(s => s.includes(stem));
+        const isQuoted = lessonStrings.some(s => {
+            const containsStem = s.includes(stem);
+            return containsStem;
+        });
+        return isQuoted;
     });
-    return quoted.map(stem => `${lesson.id}: text contains the question stem "${stem}"`);
+    const stemMessages = quoted.map(stem => `${lesson.id}: text contains the question stem "${stem}"`);
+    return stemMessages;
 }
 
 function lengthProblems(lesson: Lesson): string[] {
@@ -418,7 +428,13 @@ function repeatedClaimProblems(lesson: Lesson, earlier: readonly Lesson[], byId:
     for (const claimId of lesson.claimIds) {
         const claimArea = byId.get(claimId)?.area;
         if (claimArea !== lesson.area) continue;
-        const other = earlier.find(o => o.area === lesson.area && o.claimIds.includes(claimId));
+        const other = earlier.find(o => {
+            if (o.area !== lesson.area) {
+                return false;
+            }
+            const hasClaim = o.claimIds.includes(claimId);
+            return hasClaim;
+        });
         if (!other) continue;
         const message = `${lesson.id}: claim ${claimId} is also in ${other.id}`;
         problems.push(message);
@@ -495,13 +511,14 @@ const hasValue = (text: string, value: number) => {
     const plain = String(value);
     if (text.includes(plain)) return true;
     const withCommas = value.toLocaleString('en-US');
-    return text.includes(withCommas);
+    const hasWithCommas = text.includes(withCommas);
+    return hasWithCommas;
 };
 /**
 An answer that is a range inside the slider, with each end in the claim text. QUIZ-604.
 */
 function gapGuesserProblems(id: string, guesser: GapGuesser, byId: ReturnType<typeof claimsById>): string[] {
-    return guesser.rounds.flatMap((round, index) => {
+    const roundProblems = guesser.rounds.flatMap((round, index) => {
         const name = `${id}: gap guesser round ${index + 1}`;
         const text = byId.get(round.claimId)?.claim;
         const problems: string[] = [];
@@ -523,6 +540,7 @@ function gapGuesserProblems(id: string, guesser: GapGuesser, byId: ReturnType<ty
         }
         return problems;
     });
+    return roundProblems;
 }
 
 /**
@@ -530,7 +548,7 @@ A lesson of a grouped area sits in exactly one group, and a group names only les
 */
 function groupProblems(lessons: readonly Lesson[], groups: Readonly<Record<string, readonly LessonGroup[]>>): string[] {
     const groupsByArea = Object.entries(groups);
-    return groupsByArea.flatMap(([area, areaGroups]) => {
+    const areaProblems = groupsByArea.flatMap(([area, areaGroups]) => {
         const placed = areaGroups.flatMap(group => group.lessonIds);
         const areaLessons = lessons.filter(lesson => lesson.area === area);
         const ofArea = areaLessons.map(lesson => lesson.id);
@@ -554,6 +572,7 @@ function groupProblems(lessons: readonly Lesson[], groups: Readonly<Record<strin
         }
         return problems;
     });
+    return areaProblems;
 }
 
 /**
@@ -575,7 +594,9 @@ export function claimsWithoutLesson(lessons: readonly Lesson[], citations: Citat
     sorted.sort((left, right) => {
         const isAfter = left > right;
         const isBefore = left < right;
-        return Number(isAfter) - Number(isBefore);
+        const afterSign = Number(isAfter);
+        const beforeSign = Number(isBefore);
+        return afterSign - beforeSign;
     });
     return sorted;
 }

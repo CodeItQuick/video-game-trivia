@@ -61,7 +61,8 @@ What completes a branch whose hardest question is worth `topTierMmr`.
 */
 export function thresholdFor(topTierMmr: number): number {
     const roundedMmr = Math.round(topTierMmr);
-    return Math.max(0, roundedMmr) * THRESHOLD_TOP_TIER_QUESTIONS;
+    const nonNegativeMmr = Math.max(0, roundedMmr);
+    return nonNegativeMmr * THRESHOLD_TOP_TIER_QUESTIONS;
 }
 
 /**
@@ -93,7 +94,8 @@ export function accuracyOf(record: AnswerRecord | null | undefined): number | un
     if (record.answered <= 0) return undefined;
 
     const percentage = (record.correct / record.answered) * 100;
-    return Math.round(percentage);
+    const roundedPercentage = Math.round(percentage);
+    return roundedPercentage;
 }
 
 export const TOP_LEVEL: Level = 4;

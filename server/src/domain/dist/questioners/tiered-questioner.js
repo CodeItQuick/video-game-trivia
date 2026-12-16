@@ -5,7 +5,8 @@ const question_js_1 = require("../question.js");
 const practice_citations_js_1 = require("../generated/practice-citations.js");
 function randomIndex(length) {
     const randomPosition = Math.random() * length;
-    return Math.floor(randomPosition);
+    const index = Math.floor(randomPosition);
+    return index;
 }
 class TieredQuestioner {
     // Original answer positions that reach the player: a, b, c, e. Position 2
@@ -76,7 +77,7 @@ class TieredQuestioner {
         this.extreme = this.loadQuestions(extremeRaw, 400);
     }
     loadQuestions(rawList, defaultMmr) {
-        return rawList.map(raw => {
+        const questions = rawList.map(raw => {
             const mmr = raw.mmr ?? defaultMmr;
             const tags = raw.tags ?? [];
             const explanation = raw.explanation ?? '';
@@ -86,11 +87,13 @@ class TieredQuestioner {
             // never "stem was reworded".
             const citations = practice_citations_js_1.citationsByStem[raw.question] ?? [];
             const setup = raw.setup ?? '';
-            return new question_js_1.Question(raw.question, 
+            const question = new question_js_1.Question(raw.question, 
             // Slots 3 and 5 stay empty. Question holds a six-tuple because the
             // Likert questioners fill all six; a tiered bank offers four.
             [raw.a, raw.b, raw.c, '', raw.e, ''], mmr, tags, explanation, citations, setup);
+            return question;
         });
+        return questions;
     }
     /**
     The tier this question comes from: the player's own, or the nearest one
@@ -122,7 +125,8 @@ class TieredQuestioner {
             // second attempt to chance. Narrowing the draw to the tiers holding
             // one keeps the requeue a promise rather than a lottery.
             const holdingRequeued = stocked.filter(([, questions]) => {
-                return questions.some(question => this.prioritised.includes(question));
+                const holdsRequeued = questions.some(question => this.prioritised.includes(question));
+                return holdsRequeued;
             });
             const pool = holdingRequeued.length > 0 ? holdingRequeued : stocked;
             const picked = pool[randomIndex(pool.length)];
@@ -157,7 +161,7 @@ class TieredQuestioner {
         pool.splice(questionIndex, 1);
         const idxs = this.randIdx[this.currentQuestionIdxOrdering];
         const q = this.currentQuestion;
-        return [
+        const questionAndAnswers = [
             q.message(),
             q.answer(idxs[0]),
             q.answer(idxs[1]),
@@ -166,6 +170,7 @@ class TieredQuestioner {
             '',
             ''
         ];
+        return questionAndAnswers;
     }
     /**
     Starts this sitting at the tier a returning player reached. QUIZ-075.
@@ -281,8 +286,14 @@ class TieredQuestioner {
         const isCorrect = guessedOriginalIndex === 2;
         return { isCorrect, partialCredit: isCorrect ? 1 : 0 };
     }
-    getCurrentQuestionMmr() { return this.currentQuestion?.mmr?.() ?? 100; }
-    getCurrentQuestionTags() { return this.currentQuestion?.tags?.() ?? []; }
+    getCurrentQuestionMmr() {
+        const mmr = this.currentQuestion?.mmr?.();
+        return mmr ?? 100;
+    }
+    getCurrentQuestionTags() {
+        const tags = this.currentQuestion?.tags?.();
+        return tags ?? [];
+    }
     getCurrentQuestion() { return this.currentQuestion; }
     getCurrentAnswerOrdering() { return this.randIdx[this.currentQuestionIdxOrdering]; }
     getPersonalityType() { return; }

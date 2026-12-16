@@ -21,5 +21,6 @@ function questionKey(question) {
     const parts = [message, ...answers];
     const text = parts.join(' ');
     const digest = (0, node_crypto_1.createHash)('sha1').update(text).digest('base64');
-    return digest.slice(0, 12);
+    const shortDigest = digest.slice(0, 12);
+    return shortDigest;
 }

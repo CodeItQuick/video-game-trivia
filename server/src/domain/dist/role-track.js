@@ -56,7 +56,8 @@ exports.roleTracks = [exports.backendDeveloperTrack, exports.aiAssistedDeveloper
 The track with this id, or undefined. Callers answer 404 on undefined.
 */
 function trackById(id) {
-    return exports.roleTracks.find(track => track.id === id);
+    const matchingTrack = exports.roleTracks.find(track => track.id === id);
+    return matchingTrack;
 }
 /**
 True once a branch has a bank a player can sit.

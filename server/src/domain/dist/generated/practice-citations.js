@@ -58,5 +58,8 @@ const entriesByStem = Object.entries({
     ...vibe_coding_js_1.citations,
     ...agent_specs_js_1.citations,
 });
-entriesByStem.sort(([a], [b]) => a.localeCompare(b));
+entriesByStem.sort(([a], [b]) => {
+    const order = a.localeCompare(b);
+    return order;
+});
 exports.citationsByStem = Object.fromEntries(entriesByStem);

@@ -34,7 +34,8 @@ What completes a branch whose hardest question is worth `topTierMmr`.
 */
 function thresholdFor(topTierMmr) {
     const roundedMmr = Math.round(topTierMmr);
-    return Math.max(0, roundedMmr) * exports.THRESHOLD_TOP_TIER_QUESTIONS;
+    const nonNegativeMmr = Math.max(0, roundedMmr);
+    return nonNegativeMmr * exports.THRESHOLD_TOP_TIER_QUESTIONS;
 }
 /**
 Level 0 is the absence of a sitting, and says so rather than reading as a score of nothing.
@@ -60,7 +61,8 @@ function accuracyOf(record) {
     if (record.answered <= 0)
         return undefined;
     const percentage = (record.correct / record.answered) * 100;
-    return Math.round(percentage);
+    const roundedPercentage = Math.round(percentage);
+    return roundedPercentage;
 }
 exports.TOP_LEVEL = 4;
 /**

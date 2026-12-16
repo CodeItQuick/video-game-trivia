@@ -80,7 +80,8 @@ export class RoleTrackQuestioner implements IQuestioner {
         const questioner = this.current.questioner;
         if (canResume(questioner)) questioner.resumeAt(this.difficulty);
 
-        return questioner.displayQuestionAndAnswers();
+        const questionAndAnswers = questioner.displayQuestionAndAnswers();
+        return questionAndAnswers;
     }
 
     /**
@@ -108,7 +109,8 @@ export class RoleTrackQuestioner implements IQuestioner {
     }
 
     public displayCategory(): string {
-        return this.current?.questioner.displayCategory() ?? '';
+        const displayedCategory = this.current?.questioner.displayCategory();
+        return displayedCategory ?? '';
     }
 
     public getCurrentCategory(): string {
@@ -116,27 +118,33 @@ export class RoleTrackQuestioner implements IQuestioner {
     }
 
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
-        return this.current?.questioner.answer(guess) ?? { isCorrect: false, partialCredit: 0 };
+        const outcome = this.current?.questioner.answer(guess);
+        return outcome ?? { isCorrect: false, partialCredit: 0 };
     }
 
     public getAnswerCount(): number {
-        return this.current?.questioner.getAnswerCount() ?? 4;
+        const answerCount = this.current?.questioner.getAnswerCount();
+        return answerCount ?? 4;
     }
 
     public getCurrentQuestion(): Question | undefined {
-        return this.current?.questioner.getCurrentQuestion();
+        const currentQuestion = this.current?.questioner.getCurrentQuestion();
+        return currentQuestion;
     }
 
     public getCurrentQuestionMmr(): number {
-        return this.current?.questioner.getCurrentQuestionMmr() ?? 100;
+        const mmr = this.current?.questioner.getCurrentQuestionMmr();
+        return mmr ?? 100;
     }
 
     public getCurrentQuestionTags(): string[] {
-        return this.current?.questioner.getCurrentQuestionTags() ?? [];
+        const tags = this.current?.questioner.getCurrentQuestionTags();
+        return tags ?? [];
     }
 
     public getCurrentAnswerOrdering(): number[] {
-        return this.current?.questioner.getCurrentAnswerOrdering() ?? [0, 1, 2, 4];
+        const answerOrdering = this.current?.questioner.getCurrentAnswerOrdering();
+        return answerOrdering ?? [0, 1, 2, 4];
     }
 
     public getPersonalityType(): undefined {

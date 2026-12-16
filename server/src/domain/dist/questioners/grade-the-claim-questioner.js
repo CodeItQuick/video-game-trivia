@@ -57,8 +57,12 @@ One question per claim the rubric allows to be graded.
 */
 function gradeQuestions() {
     const claims = (0, folklore_questioner_js_1.gradedClaims)();
-    const offered = claims.filter(claim => OFFERED.includes(claim.grade));
-    return offered.map(claim => gradeQuestion(claim));
+    const offered = claims.filter(claim => {
+        const isOffered = OFFERED.includes(claim.grade);
+        return isOffered;
+    });
+    const questions = offered.map(claim => gradeQuestion(claim));
+    return questions;
 }
 function gradeQuestion(claim) {
     // The true grade sits in slot 2, which is what Game reads as correct, and
@@ -69,7 +73,7 @@ function gradeQuestion(claim) {
     const tags = [area, 'evidence grading'];
     const boundary = claim.boundary || 'The ledger records no boundary for this one.';
     const explanation = `Graded ${claim.grade}. ${boundary}`;
-    return new question_js_1.Question(stem, [
+    const question = new question_js_1.Question(stem, [
         GRADE_LABELS[others[0]],
         GRADE_LABELS[others[1]],
         GRADE_LABELS[claim.grade],
@@ -77,10 +81,12 @@ function gradeQuestion(claim) {
         GRADE_LABELS[others[2]],
         ''
     ], 100, tags, explanation, [claim], claim.claim);
+    return question;
 }
 function interleavedGradeQuestions() {
     const questions = gradeQuestions();
-    return (0, folklore_questioner_js_1.interleaveByArea)(questions);
+    const interleavedQuestions = (0, folklore_questioner_js_1.interleaveByArea)(questions);
+    return interleavedQuestions;
 }
 class GradeTheClaimQuestioner {
     // Interleaved by area for the reason QUIZ-080 gives: the stems differ
@@ -99,9 +105,10 @@ class GradeTheClaimQuestioner {
         this.currentOrdering = displayed;
         this.currentGrades = displayed.map(slot => {
             const answer = next.answer(slot);
-            return gradeOf(answer);
+            const grade = gradeOf(answer);
+            return grade;
         });
-        return [
+        const questionAndAnswers = [
             next.message(),
             next.answer(displayed[0]),
             next.answer(displayed[1]),
@@ -110,12 +117,15 @@ class GradeTheClaimQuestioner {
             '',
             ''
         ];
+        return questionAndAnswers;
     }
     displayCategory() {
-        return `The category is ${this.getCurrentCategory()}`;
+        const category = this.getCurrentCategory();
+        return `The category is ${category}`;
     }
     getCurrentCategory() {
-        return this.currentQuestion?.tags()[0] ?? 'Evidence';
+        const tags = this.currentQuestion?.tags();
+        return tags?.[0] ?? 'Evidence';
     }
     /**
     A neighbouring grade earns half credit. Calling `moderate` a `strong`
@@ -138,8 +148,14 @@ class GradeTheClaimQuestioner {
     }
     getAnswerCount() { return 4; }
     getCurrentQuestion() { return this.currentQuestion; }
-    getCurrentQuestionMmr() { return this.currentQuestion?.mmr() ?? 100; }
-    getCurrentQuestionTags() { return this.currentQuestion?.tags() ?? []; }
+    getCurrentQuestionMmr() {
+        const mmr = this.currentQuestion?.mmr();
+        return mmr ?? 100;
+    }
+    getCurrentQuestionTags() {
+        const tags = this.currentQuestion?.tags();
+        return tags ?? [];
+    }
     getCurrentAnswerOrdering() { return this.currentOrdering; }
     getPersonalityType() { return; }
     getPersonalityScores() { return; }

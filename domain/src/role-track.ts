@@ -92,7 +92,8 @@ export const roleTracks: readonly RoleTrack[] = [backendDeveloperTrack, aiAssist
 The track with this id, or undefined. Callers answer 404 on undefined.
 */
 export function trackById(id: string): RoleTrack | undefined {
-    return roleTracks.find(track => track.id === id);
+    const matchingTrack = roleTracks.find(track => track.id === id);
+    return matchingTrack;
 }
 
 /**
