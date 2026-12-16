@@ -34157,7 +34157,8 @@ registry tests, the support files and the top-level tests.
 - Those tests pass
 
 ### QUIZ-907 · Type-check the domain tests
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `domain/tsconfig.test.json` type-checks `src/` and `tests/` with `noEmit`, and `npm run typecheck:tests` runs at the end of the domain build (`08e64e83`). It found the four known errors and no others. The `runner` stub in `game.test.ts` is async, the claim set in `lessons.test.ts` takes `string | undefined`, and `SpyQuestioner.getCurrentQuestion()` returns `undefined` (`ab904a66`). The check reports 0 errors, and the 1,005 domain tests pass.
 **Discovered by:** QUIZ-900 on 2026-12-07. The domain build runs `tsc` on
 `src/` only, so no check type-checks `domain/tests/`. A `tsc` run with a scratch
 config on 11 test files found two type errors that were there before E64:
@@ -34399,7 +34400,8 @@ file, so they can run in parallel.
 report 0 lint errors, and its tests pass.
 
 ### QUIZ-916 · Missing braces in the server and frontend
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `eslint --fix` added the braces for 122 `curly` warnings in 29 files (`222ab974`). The server tests, the frontend tests and the frontend build pass.
 **Discovered by:** the E66 lint run on 2026-12-16.
 122 `curly` warnings in 29 files: 86 in `server/` and 36 in `frontend/`.
 `eslint --fix` adds the braces, as `95d37dd6` did for 108 in `domain/`.
@@ -34412,7 +34414,8 @@ later stories do not edit the same lines.
 - The server tests, the frontend tests and the frontend build pass
 
 ### QUIZ-917 · Readability warnings in the server app
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `server/src/app.js` went from 124 readability warnings to 0 (`10a1ca0f`). Each `reply.code(N).send(...)` became two statements, long conditions became named booleans that keep their short circuits, and `trackOfArea` serves `/api/lessons` and `/api/folklore`. The 374 server tests pass.
 **Discovered by:** the E66 lint run on 2026-12-16.
 124 warnings in `server/src/app.js`, a file of 992 lines: 107
 `name-before-use`, 13 `max-expression-depth` and 4 `no-chained-array-method`.
@@ -34424,7 +34427,8 @@ later stories do not edit the same lines.
 - The server tests pass
 
 ### QUIZ-918 · Readability warnings in the other server source
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. 11 files in `server/src/` went from 234 warnings to 0 (`d393e0f2`). Two `eslint-disable` comments in `branch-progress.js` are gone, because its loops copy with `new Map` and `new Set`. `session-codec.js` has an `isObject` predicate. The 374 server tests pass.
 **Discovered by:** the E66 lint run on 2026-12-16.
 234 warnings in 11 files under `server/src/`: `answered-questions.js` 37,
 `branch-progress.js` 34, `lesson-progress.js` 27, `results-repository.js` 26,
@@ -34439,7 +34443,8 @@ uses it.
 - The server tests pass
 
 ### QUIZ-919 · Name before use warnings in the server tests
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. 23 files in `server/tests/` went from 64 warnings to 0 (`7b311a79`). No assert or expected value changed. The 374 server tests pass.
 **Discovered by:** the E66 lint run on 2026-12-16.
 64 warnings in 23 files under `server/tests/`. `drafted-topics.test.js` holds
 16.
@@ -34451,7 +34456,8 @@ uses it.
 - The server tests pass
 
 ### QUIZ-920 · Readability warnings in the frontend source
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. 16 `.ts` files in `frontend/src/` went from 67 readability warnings to 0, with the rebuilt `server/public` (`c00a4089`). `claim-history.ts` has a `hasNothingToClaim` guard that keeps its short circuit. vue-tsc reports 0 errors, and the 1,400 frontend tests pass.
 **Discovered by:** the E66 lint run on 2026-12-16.
 67 warnings in 16 `.ts` files under `frontend/src/`: 56 `name-before-use`, 8
 `max-expression-depth` and 3 `no-chained-array-method`. `start-quiz.ts` and
@@ -34464,7 +34470,8 @@ uses it.
 - The frontend tests and the frontend build pass
 
 ### QUIZ-921 · Name before use warnings in the frontend tests
-**Type:** Refactor | **Priority:** P3
+**Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. 30 files in `frontend/test/` went from 108 warnings to 0 (`bdb9a6a3`). `test/support/auth.ts` exports `loggedOutAuth`. No assert changed. The 2 `import.meta.glob` warnings stay for QUIZ-913. The 1,400 frontend tests pass.
 **Discovered by:** the E66 lint run on 2026-12-16.
 108 warnings in 31 files under `frontend/test/`, without the 2 QUIZ-913 cases in
 `quiz-registry/resolves-its-own-views.test.ts`. `features/lessons/` holds the
@@ -35371,7 +35378,7 @@ QUIZ-913 cases.
 | QUIZ-904 | Readability warnings in the role track, game page and game over tests | E64 Readability Warning Fixes | P3 | Yes |
 | QUIZ-905 | Readability warnings in the component and lesson game tests | E64 Readability Warning Fixes | P3 | Yes |
 | QUIZ-906 | Readability warnings in the quiz and support tests of the frontend | E64 Readability Warning Fixes | P3 | Yes |
-| QUIZ-907 | Type-check the domain tests | E64 Readability Warning Fixes | P3 | No |
+| QUIZ-907 | Type-check the domain tests | E64 Readability Warning Fixes | P3 | Yes |
 | QUIZ-908 | Name before use warnings in the domain source and scripts | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-909 | Name before use warnings in the domain tests | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-910 | Name before use warnings in the frontend tests | E65 Name Before Use Warning Fixes | P3 | Yes |
@@ -35380,9 +35387,9 @@ QUIZ-913 cases.
 | QUIZ-913 | Four name before use warnings that a fix would break | E65 Name Before Use Warning Fixes | P3 | No |
 | QUIZ-914 | Lint errors in the server and frontend source | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-915 | Lint the Vue files of the frontend | E65 Name Before Use Warning Fixes | P3 | No |
-| QUIZ-916 | Missing braces in the server and frontend | E66 Server and Frontend Lint Warning Fixes | P3 | No |
-| QUIZ-917 | Readability warnings in the server app | E66 Server and Frontend Lint Warning Fixes | P3 | No |
-| QUIZ-918 | Readability warnings in the other server source | E66 Server and Frontend Lint Warning Fixes | P3 | No |
-| QUIZ-919 | Name before use warnings in the server tests | E66 Server and Frontend Lint Warning Fixes | P3 | No |
-| QUIZ-920 | Readability warnings in the frontend source | E66 Server and Frontend Lint Warning Fixes | P3 | No |
-| QUIZ-921 | Name before use warnings in the frontend tests | E66 Server and Frontend Lint Warning Fixes | P3 | No |
+| QUIZ-916 | Missing braces in the server and frontend | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-917 | Readability warnings in the server app | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-918 | Readability warnings in the other server source | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-919 | Name before use warnings in the server tests | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-920 | Readability warnings in the frontend source | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
+| QUIZ-921 | Name before use warnings in the frontend tests | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
