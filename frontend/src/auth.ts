@@ -48,8 +48,8 @@ export type Auth0Vue = {
 The SDK's composable, once the plugin is installed. Undefined until then, and
 undefined forever when no tenant is configured.
 
-It is set by `didInstallAuth0`, which `main.ts` awaits before mounting, so no
-component's setup can run while this is still resolving.
+It is set by `didInstallAuth0`, which `mountAfterAuth0` awaits before mounting,
+so no component's setup can run while this is still resolving.
 */
 const auth0State: { useAuth0Hook?: () => Auth0Vue } = {};
 
@@ -86,6 +86,21 @@ export async function didInstallAuth0(app: App): Promise<boolean> {
   } catch {
     auth0State.useAuth0Hook = undefined;
     return false;
+  }
+}
+
+/**
+Installs the Auth0 plugin, then mounts the app whether or not that worked.
+
+QUIZ-922. `main.ts` calls this and must not await the install at its top level.
+The built SDK chunk imports the entry chunk, so a top-level await on the import
+waits for itself, and the app never mounts.
+*/
+export async function mountAfterAuth0(app: App, container: string): Promise<void> {
+  try {
+    await didInstallAuth0(app);
+  } finally {
+    app.mount(container);
   }
 }
 
