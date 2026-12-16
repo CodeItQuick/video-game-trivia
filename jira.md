@@ -34528,6 +34528,302 @@ QUIZ-913 cases.
 - The frontend tests pass
 
 ---
+## E67 — Machine Checks for Agent Code
+
+Filed on 2026-12-16, from the web survey in
+`docs/notes/2026-12-16-ai-dev-tooling.md`. The survey found that the repository
+guides an agent with prose and enforces little by machine. No lint config has
+type information, no hook holds a turn on a red check, and `server/` has no
+type check. Each story adds one check, in one package first. The stories are in
+the rank order of the note. The user decides which stories to skip.
+
+**The measure.** Each story names one defect class that a command now reports
+and that no command reported before.
+
+**Rules.** A story takes one package first, and the count from that package
+decides the later slices. No rule is turned off to reach 0 errors, and no
+`eslint-disable` comment is added. No story installs a tool from the "Not on
+the list" section of the note. Each story states its evidence grade from the
+note: peer-reviewed, practitioner report or vendor claim. QUIZ-928 and QUIZ-931
+both edit `frontend/eslint.config.mjs`, so they do not run in parallel.
+
+**Pass criterion of each story.** The check of the story runs from a cold
+checkout on Windows, its counts are in the ticket, and the tests and build of
+the package pass.
+
+### QUIZ-924 · Typed lint in the domain package
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the tooling survey on 2026-12-16, row 1 of the note.
+`domain/eslint.config.js` loads `plugin:@typescript-eslint/recommended` with no
+type information, because no config sets `parserOptions.projectService`. The
+same file sets `@typescript-eslint/no-explicit-any` to `off`. The lint cannot
+report a floating promise, an unsafe `any` or a type assertion.
+
+The cost: a study of 545 agent and 269 human pull requests found that agents
+add `any` about nine times as often as humans, 2.16 against 0.24 for each pull
+request (Lee et al., MSR 2026). Evidence grade: peer-reviewed.
+
+typescript-eslint supports TypeScript below 6.1 only, so this story stays on
+5.9. An agent answers a strict rule with `!` or an inline disable, so the rules
+against both go on in the same change.
+
+**Value alone:** the domain lint reports the type defects that an agent adds
+most, and the count for each rule sizes the frontend and server slices.
+
+**Acceptance Criteria:**
+- `domain/eslint.config.js` loads the type-checked recommended config and sets `parserOptions.projectService: true`
+- `@typescript-eslint/no-explicit-any` is `error` in `domain/`
+- `@typescript-eslint/no-non-null-assertion` and `reportUnusedDisableDirectives` are on
+- This ticket records the count of new reports for each rule, and the lint run time before and after
+- A rule with 30 reports or fewer is fixed here. A rule with more stays at `warn`, and a fix story is filed for it
+- `npm run lint` in `domain/` reports 0 errors, and the domain tests and build pass
+
+### QUIZ-925 · Stryker incremental mode and the TypeScript checker in the domain package
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the tooling survey on 2026-12-16, row 2 of the note.
+The `verifying-tests` skill already reads the survivors of a mutation run and
+writes the missing tests. Two Stryker features that make that step cheap are
+off: `domain/stryker.config.json` sets no incremental mode and no checker. A
+second run on an unchanged file repeats all the work, and a mutant that does
+not compile counts as a test result.
+
+The cost: the survivor step runs on demand only, so an agent's new tests get no
+mutation check at the end of a feature. The ledger row `ai_code_review-72`
+holds that survivors in the prompt make generated tests catch more faults
+(moderate). Evidence grade: peer-reviewed, from Python and Java.
+
+Incremental mode does not see a change outside the mutated files and the test
+files, so a full run with `--force` stays necessary. No source gives a run time
+for the checker, and its support for Vue files is not confirmed.
+
+**Value alone:** a second mutation run on a domain file takes seconds, so the
+survivor step of `verifying-tests` can follow each feature.
+
+**Acceptance Criteria:**
+- `npm run mutate -- <file>` in `domain/` runs in incremental mode, and the incremental file is gitignored
+- This ticket records the run time of a first run and of a second run on the same file
+- `@stryker-mutator/typescript-checker` is tried on the same file. This ticket records the mutants that it removes and the run time, and the checker stays only if the run is not slower
+- `verifying-tests` names the incremental command and the `--force` case
+- The mutation score of the file is the same with and without incremental mode
+
+### QUIZ-926 · A Stop hook that holds a turn on a red domain type check
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the tooling survey on 2026-12-16, row 3 of the note.
+`.claude/settings.json` has one `Stop` hook, `aidlc engine hook
+continue-workflow`. No hook runs a type check or a test at the end of a turn,
+so a turn can end on a red check. The rule "run the tests, the build and the
+linter after a task" is prose in `CLAUDE.md`.
+
+The cost: Anthropic states that such a line "works most of the time, not every
+time", and documents a `command` hook on `Stop` that exits with code 2 as the
+fix. No source measures the gate. Evidence grade: vendor claim.
+
+The traps that the sources name:
+- Claude Code overrides the gate after eight blocks in a row.
+- The hook must exit early when `stop_hook_active` is true.
+- On Windows, `npm` and `npx` are `.cmd` shims and need the shell form.
+- The hook has a time limit, so Playwright stays out of it.
+
+**Value alone:** a turn that leaves a type error in `domain/` does not end
+until the error is gone.
+
+**Acceptance Criteria:**
+- A second `Stop` entry in `.claude/settings.json` runs the domain type check. The AI-DLC entry does not change
+- The hook runs the check only when a file under `domain/` changed in the turn, and it prints nothing on success
+- On a type error, the hook prints the errors to stderr and exits with code 2
+- The hook exits with code 0 when `stop_hook_active` is true
+- A type error made on purpose holds the turn, and the fix releases it. This ticket records both results and the run time of the hook
+- The hook runs on Windows from PowerShell and from Git Bash
+
+### QUIZ-927 · Repeat a changed e2e spec before the suite trusts it
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the tooling survey on 2026-12-16, row 4 of the note.
+`npm run e2e` is `playwright test` with no flag. A committed `test.only` passes
+the suite with one test, and a new spec runs once before it is trusted.
+QUIZ-796 found its flake only with a `--repeat-each=3` run by hand.
+
+The cost: a flaky spec reads as a broken quiz, as QUIZ-301 and QUIZ-796
+describe. The ledger row `software_testing-16` holds that most flaky tests are
+flaky from the start, and that a detector on new and changed tests catches
+about 85% of them (moderate). Evidence grade: peer-reviewed for the practice,
+vendor claim for the flags.
+
+`--fail-on-flaky-tests` has an effect only with retries, and
+`playwright.config.ts` sets none. With one worker, `--repeat-each` multiplies
+the run time.
+
+**Value alone:** one command runs each changed spec three times, and a
+committed `test.only` fails the suite.
+
+**Acceptance Criteria:**
+- `npm run e2e` fails on a `test.only`, through `--forbid-only` or `forbidOnly` in `playwright.config.ts`
+- A new root script runs `playwright test --only-changed --repeat-each 3`
+- This ticket records the run time of the new script after an edit to one spec
+- A `test.only` added on purpose fails `npm run e2e`, and this ticket records the output
+
+### QUIZ-928 · Lint rules for a skipped, focused or empty test
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the tooling survey on 2026-12-16, row 5 of the note.
+`eslint-plugin-ai-feedback` checks the shape of a test. No rule in the lint
+reports a skipped test, a focused test, a test with no `expect`, or a
+Playwright call with no `await`. `@vitest/eslint-plugin` and
+`eslint-plugin-playwright` have rules for each.
+
+The cost: in one preprint on 2025 models, test edits were more than 79% of the
+cheats by Claude models (ImpossibleBench). A second preprint found a weak
+oracle or none in 80.2% of 86,156 agent test patches. Evidence grade:
+practitioner report.
+
+The survey did not confirm that either plugin supports ESLint 10. That check
+comes first.
+
+**Value alone:** the lint fails on a test that was skipped, focused or emptied
+to make a suite pass.
+
+**Acceptance Criteria:**
+- This ticket records the `peerDependencies` of both plugins against ESLint 10 and Vitest 4. If a plugin does not support them, that half is skipped with the condition that reopens it
+- Each of these rules is compared with the `writing-tests` config of `eslint-plugin-ai-feedback`: `no-focused-tests`, `no-disabled-tests`, `no-commented-out-tests`, `expect-expect`, `valid-expect`, `missing-playwright-await`, `no-wait-for-timeout`, `no-force-option`
+- A rule with no equal is on at `error` for `frontend/test/` and `e2e/`. This ticket records the count for each rule
+- A rule with 30 reports or fewer is fixed here, after `writing-tests` is loaded. A rule with more gets a fix story
+- The lint reports 0 errors, and the frontend tests pass
+
+### QUIZ-929 · Test files that an agent cannot edit while it writes production code
+**Type:** Spike | **Priority:** P3
+**Discovered by:** the tooling survey on 2026-12-16, row 6 of the note.
+An agent can edit a test to make it pass. Nothing stops that edit, and the
+rule "it is the production code changes that have caused the bugs" is prose in
+`CLAUDE.md`.
+
+The cost: in ImpossibleBench, read-only tests blocked test edits, but not
+special cases in production code. Vaccari recommends test data that the agent
+cannot rewrite unseen. Evidence grade: practitioner report.
+
+The team writes tests after the code, so a lock on the tests needs a switch for
+the test step. The question is whether the lock catches anything here.
+
+**Value alone:** the count of test edits that an agent attempts during one
+production change is known, and the lock is kept or dropped on that count.
+
+**Acceptance Criteria:**
+- For one refactor or bug-fix ticket, a deny rule in `.claude/settings.local.json` blocks edits to the tests of the package
+- This ticket records each test edit that the agent attempted, and whether the edit was correct
+- The decision is recorded: keep the lock as a switch for each task, or skip it with the condition that reopens it
+
+### QUIZ-930 · Vitest 5.1 and Stryker 10.1.1 in the domain package
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the tooling survey on 2026-12-16, row 7 of the note.
+`domain/` pins Vitest 4.0.16. In Vitest 4, a `resolves`, a `rejects` or a
+`toMatchFileSnapshot` with no `await` passes. Vitest 5.0 (2026-09-03) fails
+such a test and sets `clearMocks` to `true`. Vitest 5.1 adds `--last-failed`.
+
+The cost: a test with an assertion that never runs counts as a pass. Evidence
+grade: vendor claim.
+
+Vitest 5 needs Node 22.12 or later and Vite 6.4 or later. This machine has Node
+24.23.0. Stryker 10.0 does not list Vitest 5 support, and 10.1.0 does, so both
+move in one change. The survey did not read the migration guide.
+
+**Value alone:** a domain test with an unawaited assertion fails, and the count
+of such tests is known for the frontend and server slices.
+
+**Acceptance Criteria:**
+- The migration guide of Vitest 5 is read first, and this ticket records each change that applies
+- `domain/` uses Vitest 5.1, the matching `@vitest/coverage-v8`, and Stryker 10.1.1 or later
+- This ticket records the tests that fail after the upgrade, with the cause of each
+- Each such test is fixed, after `writing-tests` is loaded. A test keeps its cases and its expected values
+- `npm test`, `npm run build`, `npm run coverage` and `npm run mutate -- <file>` work in `domain/`
+- `expect.requireAssertions` is on if Vitest 5.1 has it. If not, this ticket records that
+
+### QUIZ-931 · Vue rules in the frontend lint
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the tooling survey on 2026-12-16, row 8 of the note.
+QUIZ-915 made the lint read the `.vue` files, through `vue-eslint-parser`.
+`frontend/eslint.config.mjs` applies no Vue rule to them, because
+`eslint-plugin-vue` is not installed. The lint cannot report a template defect
+or a loss of reactivity.
+
+The cost: no source measures this plugin on agent output. Its release notes say
+that v10.8.0 supports ESLint 10. Evidence grade: vendor claim.
+
+The two rules that use type information, `vue/no-ref-as-operand` and
+`vue/no-ref-object-reactivity-loss`, need typed lint in the frontend, which is
+a later slice of QUIZ-924.
+
+**Value alone:** the frontend lint reports a Vue defect in a template or a
+script block.
+
+**Acceptance Criteria:**
+- `frontend/eslint.config.mjs` loads the recommended config of `eslint-plugin-vue` for `**/*.vue`
+- This ticket records the count of reports for each rule
+- A rule with 30 reports or fewer is fixed here. A rule with more stays at `warn`, and a fix story is filed for it
+- `npm run lint` in `frontend/` reports 0 errors, and the frontend tests and build pass
+- The `interface-review` skill runs on the change, because it edits `frontend/src/`
+
+### QUIZ-932 · A type check for the server JavaScript
+**Type:** Spike | **Priority:** P3
+**Discovered by:** the tooling survey on 2026-12-16, row 9 of the note.
+`server/` is CommonJS JavaScript with no `tsconfig.json` and no type check. A
+wrong property name, a wrong argument count or a `require` of an absent module
+is found only by a test or at run time. `src/app.js` is 1,128 lines.
+
+The cost: TypeScript can check JavaScript with `allowJs`, `checkJs` and
+`noEmit`, with no rewrite. The check is loose, because many values default to
+`any`. No source reports `checkJs` as a signal for an agent. Evidence grade:
+vendor claim.
+
+**Value alone:** the count of type errors in the server is known, and a sample
+shows whether the errors are defects or noise.
+
+**Acceptance Criteria:**
+- `tsc --allowJs --checkJs --noEmit` runs on `server/src`, without `src/domain/dist`
+- This ticket records the count of errors for each error code
+- Ten errors are read, and each is marked as a defect or as noise
+- A defect gets its own ticket and is not fixed here
+- The decision is recorded: add a `typecheck` script to `server/`, or skip it with the condition that reopens it
+
+### QUIZ-933 · Find the skills that never fire
+**Type:** Spike | **Priority:** P3
+**Discovered by:** the tooling survey on 2026-12-16, row 10 of the note.
+The repository has about 40 project skills. Since 2026-11-14,
+`.claude/hooks/log-skill.mjs` logs each `Skill` call to
+`.claude/skill-usage.jsonl`, but no step reads that log against the list of
+skills. Claude Code added `/skill-doctor` in v2.1.252.
+
+The cost: a skill that never fires costs context in each session and checks
+nothing. One preprint found that focused skills beat larger bundles
+(SkillsBench), and the Technology Radar puts "agent instruction bloat" in
+Caution. Evidence grade: vendor claim.
+
+`/eval-builder` and `REVIEW.md` are a later slice. `/eval-builder` is in beta
+and asks for about 20 past pull requests that introduced a bug.
+`claude plugin eval` does not run shell cases on native Windows.
+
+**Value alone:** the skills with no call are named, and each has a decision.
+
+**Acceptance Criteria:**
+- The user runs `/skill-doctor`, and this ticket records its report
+- This ticket lists each project skill with its count of calls in the skill log
+- Each skill with no call gets one decision: keep, rewrite its description, or delete
+- No skill is changed or deleted in this ticket
+
+### QUIZ-934 · The root package pins TypeScript 5.8.3 and the packages use 5.9.3
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** the tooling survey on 2026-12-16, in its read of the four
+`package.json` files.
+The root `package.json` pins `typescript` at `5.8.3`. `domain/` and `frontend/`
+use `~5.9.3`. A `tsc` or a `ts-node` that resolves from the root runs a
+different compiler from the one that builds the packages.
+
+The cost: none is known today. QUIZ-932 runs `tsc` on `server/`, which has no
+TypeScript of its own, so that check resolves the root version.
+
+**Value alone:** one TypeScript version checks all of the repository.
+
+**Acceptance Criteria:**
+- The four `package.json` files resolve one TypeScript version, or this ticket records the reason for the difference
+- The domain build, the frontend build and `npm run e2e` pass
+
+---
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -35438,3 +35734,14 @@ QUIZ-913 cases.
 | QUIZ-921 | Name before use warnings in the frontend tests | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
 | QUIZ-922 | A configured Auth0 tenant leaves the page blank | E65 Name Before Use Warning Fixes | P1 | Yes |
 | QUIZ-923 | A role-test crediting test reads the tier from the store that wrote it | E65 Name Before Use Warning Fixes | P3 | Yes |
+| QUIZ-924 | Typed lint in the domain package | E67 Machine Checks for Agent Code | P2 | No |
+| QUIZ-925 | Stryker incremental mode and the TypeScript checker in the domain package | E67 Machine Checks for Agent Code | P3 | No |
+| QUIZ-926 | A Stop hook that holds a turn on a red domain type check | E67 Machine Checks for Agent Code | P2 | No |
+| QUIZ-927 | Repeat a changed e2e spec before the suite trusts it | E67 Machine Checks for Agent Code | P3 | No |
+| QUIZ-928 | Lint rules for a skipped, focused or empty test | E67 Machine Checks for Agent Code | P3 | No |
+| QUIZ-929 | Test files that an agent cannot edit while it writes production code | E67 Machine Checks for Agent Code | P3 | No |
+| QUIZ-930 | Vitest 5.1 and Stryker 10.1.1 in the domain package | E67 Machine Checks for Agent Code | P3 | No |
+| QUIZ-931 | Vue rules in the frontend lint | E67 Machine Checks for Agent Code | P3 | No |
+| QUIZ-932 | A type check for the server JavaScript | E67 Machine Checks for Agent Code | P3 | No |
+| QUIZ-933 | Find the skills that never fire | E67 Machine Checks for Agent Code | P3 | No |
+| QUIZ-934 | The root package pins TypeScript 5.8.3 and the packages use 5.9.3 | E67 Machine Checks for Agent Code | P4 | No |

@@ -21,7 +21,7 @@ The grades are **peer-reviewed**, **practitioner report** and **vendor claim**. 
 | # | Candidate | Gap that it closes | Primary source | Grade | Trial of one hour or less |
 |---|---|---|---|---|---|
 | 1 | Typed lint in the installed ESLint 10: `recommendedTypeChecked`, `projectService: true`, and `no-explicit-any` at error | No config has type information, and `no-explicit-any` is `off` in `domain/` | [typescript-eslint typed lint](https://typescript-eslint.io/getting-started/typed-linting/) | Peer-reviewed | Add the two settings to `domain/eslint.config.js`. Run `npm run lint`. Count the new errors for each rule. Fix nothing. |
-| 2 | Stryker survivors as agent feedback, with incremental mode | An assertion that checks no behavior passes today | [Stryker incremental mode](https://stryker-mutator.io/docs/stryker-js/incremental/) | Peer-reviewed | Run `npm run mutate` on one `domain/` file from the last week. Give the survivor list to an agent. Count the mutants that the new tests kill. |
+| 2 | Stryker incremental mode and the TypeScript checker. The `verifying-tests` skill already reads survivors and writes the missing tests | The survivor step repeats all the work on each run, so it runs on demand only | [Stryker incremental mode](https://stryker-mutator.io/docs/stryker-js/incremental/) | Peer-reviewed | Run `npm run mutate` twice on one `domain/` file with incremental mode on. Record both run times. |
 | 3 | A `command` hook on `Stop` that runs the type check and exits with code 2 | A turn can end on a red check | [Claude Code best practices](https://code.claude.com/docs/en/best-practices.md) | Vendor claim | Add the hook to `.claude/settings.local.json` for `domain/` only. Break one type on purpose. Confirm that the turn does not end. |
 | 4 | Unused Playwright flags: `--repeat-each`, `--only-changed`, `--fail-on-flaky-tests`, `--forbid-only` | A flaky test is found late, as in QUIZ-796 | [Playwright CLI](https://playwright.dev/docs/test-cli) | Peer-reviewed | Run the QUIZ-796 spec with `--repeat-each 10`. Then run `npx playwright test --only-changed --repeat-each 3` after the next e2e edit. |
 | 5 | Selected rules from `@vitest/eslint-plugin` and `eslint-plugin-playwright` | A skipped, focused or empty test passes lint | [Vitest plugin](https://github.com/vitest-dev/eslint-plugin-vitest), [Playwright plugin](https://github.com/mskelton/eslint-plugin-playwright) | Practitioner report | Confirm ESLint 10 support first. Add four rules to `frontend/eslint.config.mjs`. Compare each hit with the rules of `eslint-plugin-ai-feedback`. |
@@ -68,7 +68,7 @@ The grades are **peer-reviewed**, **practitioner report** and **vendor claim**. 
 - The root `package.json` pins TypeScript 5.8.3. The three packages use 5.9.3.
 - `@typescript-eslint/no-explicit-any` is `off` in `domain/eslint.config.js`.
 
-Neither has a ticket yet.
+QUIZ-934 holds the first, and QUIZ-924 holds the second. The ten candidates are QUIZ-924 to QUIZ-933 in E67 of `jira.md`, in the row order of the table.
 
 ## Sources to read again
 
