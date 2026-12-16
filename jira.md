@@ -34352,6 +34352,125 @@ The cost: half of the frontend source gets no lint, and nothing reports it.
 - The frontend lint reads the `.vue` files in `frontend/src/`, with `vue-eslint-parser` or the like
 
 ---
+
+## E66 — Server and Frontend Lint Warning Fixes
+
+Filed on 2026-12-16. The domain lint reached 0 errors and 0 warnings that day
+(`4320e415` to `95d37dd6`). The server and frontend lint report 0 errors but
+721 warnings, for three reasons:
+- QUIZ-914 made both lint scripts read `src` on 2026-12-12. It fixed the errors
+  and left the warnings.
+- `eslint-plugin-ai-feedback` moved to `76a515f` (`08f5460e`) and to `8ad5926`
+  (`115c0c9e`) on 2026-12-16. `8ad5926` exempts a pass-through callback and
+  judges a one-return arrow block like its expression body.
+- `curly` reports an `if` body with no braces.
+
+A lint run on 2026-12-16 counted these warnings:
+- `server/` (`eslint tests src`): 508 in 36 files. 397 `name-before-use`, 86
+  `curly`, 19 `max-expression-depth` and 6 `no-chained-array-method`.
+  `src/app.js` alone holds 142.
+- `frontend/` (`eslint test src`): 213 in 48 files. 166 `name-before-use`, 36
+  `curly`, 8 `max-expression-depth` and 3 `no-chained-array-method`.
+
+The `.vue` files get no lint until QUIZ-915 lands, so this epic covers only the
+files that the lint reads today.
+
+**The measure.** `npm run lint` in `server/` and `frontend/` reports 0 errors
+and 0 warnings, except the 2 `import.meta.glob` warnings in QUIZ-913.
+
+**Rules.** No behavior change. No rule is turned off, and no `eslint-disable`
+comment is added. A computed value goes into a `const` with a name. A callback
+is not passed by reference, because `unicorn/no-array-callback-reference`
+reports that as an error. A call is not wrapped in a block that only returns
+it, because `8ad5926` reports that too. A ternary or a short circuit that makes
+a call becomes an early return, so no call runs that did not run before. A test
+keeps every case, what it asserts and its expected values, and a test edit loads
+`writing-tests` first. QUIZ-916 runs first. After it, no two stories share a
+file, so they can run in parallel.
+
+**Pass criterion of each story.** The warnings of the story reach 0, its files
+report 0 lint errors, and its tests pass.
+
+### QUIZ-916 · Missing braces in the server and frontend
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E66 lint run on 2026-12-16.
+122 `curly` warnings in 29 files: 86 in `server/` and 36 in `frontend/`.
+`eslint --fix` adds the braces, as `95d37dd6` did for 108 in `domain/`.
+
+**Value alone:** every `if` body in the server and frontend has braces, and the
+later stories do not edit the same lines.
+
+**Acceptance Criteria:**
+- `curly` reports 0 warnings in `server/` and `frontend/`
+- The server tests, the frontend tests and the frontend build pass
+
+### QUIZ-917 · Readability warnings in the server app
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E66 lint run on 2026-12-16.
+124 warnings in `server/src/app.js`, a file of 992 lines: 107
+`name-before-use`, 13 `max-expression-depth` and 4 `no-chained-array-method`.
+
+**Value alone:** the routes of the server read one step at a time.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `server/src/app.js`
+- The server tests pass
+
+### QUIZ-918 · Readability warnings in the other server source
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E66 lint run on 2026-12-16.
+234 warnings in 11 files under `server/src/`: `answered-questions.js` 37,
+`branch-progress.js` 34, `lesson-progress.js` 27, `results-repository.js` 26,
+`player-tier.js` 24, `session-codec.js` 24, `schema-check.js` 19, `auth.js` 17,
+`topic-pass.js` 16, `session-snapshots.js` 7 and `session-store.js` 3.
+
+**Value alone:** the server source outside `app.js` names each value before it
+uses it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in those files
+- The server tests pass
+
+### QUIZ-919 · Name before use warnings in the server tests
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E66 lint run on 2026-12-16.
+64 warnings in 23 files under `server/tests/`. `drafted-topics.test.js` holds
+16.
+
+**Value alone:** the server lint reports no warning in its tests.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `server/tests/`
+- The server tests pass
+
+### QUIZ-920 · Readability warnings in the frontend source
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E66 lint run on 2026-12-16.
+67 warnings in 16 `.ts` files under `frontend/src/`: 56 `name-before-use`, 8
+`max-expression-depth` and 3 `no-chained-array-method`. `start-quiz.ts` and
+`features/lessons/lesson-steps.ts` hold the most.
+
+**Value alone:** the frontend source names each value before it uses it.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `frontend/src/`
+- The frontend tests and the frontend build pass
+
+### QUIZ-921 · Name before use warnings in the frontend tests
+**Type:** Refactor | **Priority:** P3
+**Discovered by:** the E66 lint run on 2026-12-16.
+108 warnings in 31 files under `frontend/test/`, without the 2 QUIZ-913 cases in
+`quiz-registry/resolves-its-own-views.test.ts`. `features/lessons/` holds the
+most, with `lesson-list.test.ts` at 11.
+
+**Value alone:** the frontend lint reports no warning in its tests, except the
+QUIZ-913 cases.
+
+**Acceptance Criteria:**
+- The `ai-feedback` rules report 0 warnings in `frontend/test/`, except the cases in QUIZ-913
+- The frontend tests pass
+
+---
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                         | Priority | Complete? |
@@ -35254,3 +35373,9 @@ The cost: half of the frontend source gets no lint, and nothing reports it.
 | QUIZ-913 | Four name before use warnings that a fix would break | E65 Name Before Use Warning Fixes | P3 | No |
 | QUIZ-914 | Lint errors in the server and frontend source | E65 Name Before Use Warning Fixes | P3 | Yes |
 | QUIZ-915 | Lint the Vue files of the frontend | E65 Name Before Use Warning Fixes | P3 | No |
+| QUIZ-916 | Missing braces in the server and frontend | E66 Server and Frontend Lint Warning Fixes | P3 | No |
+| QUIZ-917 | Readability warnings in the server app | E66 Server and Frontend Lint Warning Fixes | P3 | No |
+| QUIZ-918 | Readability warnings in the other server source | E66 Server and Frontend Lint Warning Fixes | P3 | No |
+| QUIZ-919 | Name before use warnings in the server tests | E66 Server and Frontend Lint Warning Fixes | P3 | No |
+| QUIZ-920 | Readability warnings in the frontend source | E66 Server and Frontend Lint Warning Fixes | P3 | No |
+| QUIZ-921 | Name before use warnings in the frontend tests | E66 Server and Frontend Lint Warning Fixes | P3 | No |
