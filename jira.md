@@ -34381,6 +34381,23 @@ The cost: every build with an Auth0 tenant shows a blank page. The committed `se
 
 ---
 
+### QUIZ-923 · A role-test crediting test reads the tier from the store that wrote it
+**Type:** Bug | **Priority:** P3
+
+**Discovered by:** the adversarial review of E64 to E66 on 2026-12-16. A hunter found it, and a refuter confirmed it with a condition.
+
+`1d133e0e` (QUIZ-911) changed the test "starts the next role test where the last one reached" in `server/tests/role-test-crediting.test.js` (lines 162 to 168). It once called `tiers()` for the write and again for the read. Now one `const store = tiers()` does both. With no `DATABASE_URL`, `createPlayerTier` returns one shared memory store, so the test is the same. With `DATABASE_URL` set, each `PostgresPlayerTier` has its own `#fallback`. If the database write fails, the same instance reads `'hard'` from its fallback, and the test passes without proof that the app kept the tier.
+
+The cost: small. Nothing loads `server/.env` during `npm test`, so the gap opens only when the shell exports `DATABASE_URL`.
+
+**Value alone:** the test fails again when the tier does not reach a second store.
+
+**Acceptance Criteria:**
+- The test records the tier through one `tiers()` call and reads it through another
+- The lint of `server/tests` reports 0 problems, and the server tests pass
+
+---
+
 ## E66 — Server and Frontend Lint Warning Fixes
 
 Filed on 2026-12-16. The domain lint reached 0 errors and 0 warnings that day
@@ -35414,3 +35431,4 @@ QUIZ-913 cases.
 | QUIZ-920 | Readability warnings in the frontend source | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
 | QUIZ-921 | Name before use warnings in the frontend tests | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
 | QUIZ-922 | A configured Auth0 tenant leaves the page blank | E65 Name Before Use Warning Fixes | P1 | No |
+| QUIZ-923 | A role-test crediting test reads the tier from the store that wrote it | E65 Name Before Use Warning Fixes | P3 | No |
