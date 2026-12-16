@@ -159,12 +159,15 @@ describe('the tier a role sitting reaches', () => {
     // three consecutive wrong. So the tier read back is the tier it started
     // from, which is the resume QUIZ-075 promised and never delivered here.
     it('starts the next role test where the last one reached', async () => {
-        const store = tiers();
-        await store.record(state.player, 'backend-developer', 'hard');
+        const writer = tiers();
+        await writer.record(state.player, 'backend-developer', 'hard');
 
         await sitRoleTest(state.player, 1);
 
-        const tier = await store.tierFor(state.player, 'backend-developer');
+        // QUIZ-923. A second store reads the tier, so the test cannot pass on
+        // the writer's own fallback memory.
+        const reader = tiers();
+        const tier = await reader.tierFor(state.player, 'backend-developer');
 
         expect(tier).toBe('hard');
     });
