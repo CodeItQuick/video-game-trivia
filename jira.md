@@ -34364,7 +34364,8 @@ The cost: half of the frontend source gets no lint, and nothing reports it.
 ---
 
 ### QUIZ-922 · A configured Auth0 tenant leaves the page blank
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. `mountAfterAuth0` in `frontend/src/auth.ts` holds the `try`/`finally` around the install and the mount, and `main.ts` calls it with `void` and no top-level await (`6620c31b`), with the rebuilt `server/public` (`bfa665ca`). The lint adds no `eslint-disable`. In Chromium, the tenant build in `server/public` now fills `#app` with 1,606 characters, where it filled 0 before. No automated check is added. The e2e suite runs the Vite dev server, where the SDK does not import the entry chunk, so the cycle exists only in a production build with a tenant, and a check for it needs a second build and a static server in the suite. The 1,400 frontend tests pass, and the e2e suite passes 48 with 1 skipped, after one rerun of the QUIZ-796 flake.
 
 **Discovered by:** the adversarial review of E64 to E66 on 2026-12-16. A hunter found it, and a refuter confirmed it in Chromium.
 
@@ -35430,5 +35431,5 @@ QUIZ-913 cases.
 | QUIZ-919 | Name before use warnings in the server tests | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
 | QUIZ-920 | Readability warnings in the frontend source | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
 | QUIZ-921 | Name before use warnings in the frontend tests | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
-| QUIZ-922 | A configured Auth0 tenant leaves the page blank | E65 Name Before Use Warning Fixes | P1 | No |
+| QUIZ-922 | A configured Auth0 tenant leaves the page blank | E65 Name Before Use Warning Fixes | P1 | Yes |
 | QUIZ-923 | A role-test crediting test reads the tier from the store that wrote it | E65 Name Before Use Warning Fixes | P3 | No |
