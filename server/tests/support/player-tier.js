@@ -10,7 +10,8 @@ A Postgres tier store pointed at nothing, with its fallback logging silenced.
 */
 export function tierWithoutADatabase() {
     const silent = { error: () => {} };
-    return new PostgresPlayerTier({ connectionString: UNREACHABLE, logger: silent });
+    const tier = new PostgresPlayerTier({ connectionString: UNREACHABLE, logger: silent });
+    return tier;
 }
 
 /**
@@ -18,5 +19,6 @@ The tier store the app would make now, read from the same environment.
 */
 export const tierStore = () => {
     const playerTier = require('../../src/player-tier');
-    return playerTier.createPlayerTier();
+    const store = playerTier.createPlayerTier();
+    return store;
 };

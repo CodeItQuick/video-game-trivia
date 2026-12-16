@@ -112,13 +112,15 @@ QUIZ-658. The store is one per process, so each test names its own player.
 */
 const complete = (lessonId, playerId, isCompleted = true) => {
     const url = `/api/lessons/${lessonId}/progress?player_id=${playerId}`;
-    return server.app.inject({ method: 'POST', url, payload: { completed: isCompleted } });
+    const completion = server.app.inject({ method: 'POST', url, payload: { completed: isCompleted } });
+    return completion;
 };
 const statusOf = async (playerId) => {
     const url = `/api/lessons?area=agentic_coding&player_id=${playerId}`;
     const response = await server.app.inject({ method: 'GET', url });
     const { lessons } = JSON.parse(response.body);
-    return lessons.find(lesson => lesson.id === 'tool-selection').status;
+    const toolSelection = lessons.find(lesson => lesson.id === 'tool-selection');
+    return toolSelection.status;
 };
 
 describe('lesson progress', () => {

@@ -15,10 +15,11 @@ A Postgres store pointed at nothing, with its fallback logging silenced.
 */
 function answeredWithoutADatabase() {
     const silent = { error: () => {} };
-    return new PostgresAnsweredQuestions({
+    const answered = new PostgresAnsweredQuestions({
         connectionString: UNREACHABLE,
         logger: silent
     });
+    return answered;
 }
 
 afterEach(() => vi.unstubAllEnvs());

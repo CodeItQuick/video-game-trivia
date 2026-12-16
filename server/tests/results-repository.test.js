@@ -24,10 +24,11 @@ A Postgres repository pointed at nothing, with its fallback logging silenced.
 */
 function repositoryWithoutADatabase() {
     const silent = { error: () => {} };
-    return new PostgresResultsRepository({
+    const repository = new PostgresResultsRepository({
         connectionString: UNREACHABLE,
         logger: silent
     });
+    return repository;
 }
 
 afterEach(() => vi.unstubAllEnvs());

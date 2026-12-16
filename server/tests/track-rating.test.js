@@ -80,7 +80,8 @@ describe('GET /api/track ratings', () => {
     const trackFor = async (query) => {
         const url = `/api/track${query}`;
         const response = await app.inject({ method: 'GET', url });
-        return JSON.parse(response.body);
+        const track = JSON.parse(response.body);
+        return track;
     };
 
     const branchesFor = async (query) => {

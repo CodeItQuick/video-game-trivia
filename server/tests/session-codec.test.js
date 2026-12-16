@@ -107,7 +107,8 @@ function snapshotOfARewordedBank(questionerType) {
     const reworded = text.replace(/"q":"[^"]+"/, '"q":"gone"');
     const rewordedBytes = Buffer.from(reworded);
     const recompressed = gzipSync(rewordedBytes);
-    return recompressed.toString('base64');
+    const rewordedSnapshot = recompressed.toString('base64');
+    return rewordedSnapshot;
 }
 
 describe('a snapshot taken against a bank that has since changed', () => {

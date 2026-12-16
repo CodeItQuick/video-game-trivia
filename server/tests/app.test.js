@@ -40,7 +40,8 @@ describe('API endpoints', () => {
         randomSpy.mockReturnValue(0);
         const startRequest = { method: 'GET', url: `/api/?questioner_type=${questionerType}` };
         const response =await app.inject(startRequest);
-        return JSON.parse(response.body).sessionId;
+        const { sessionId } = JSON.parse(response.body);
+        return sessionId;
     }
 
     describe('GET /api/', () => {
@@ -671,7 +672,8 @@ describe('GET /api/results', () => {
         };
         const response =await app.inject(listRequest);
         const { results } = JSON.parse(response.body);
-        return results.map(record => record.sessionId);
+        const sessionIds = results.map(record => record.sessionId);
+        return sessionIds;
     }
 
     it('returns 401 without an api key', async () => {

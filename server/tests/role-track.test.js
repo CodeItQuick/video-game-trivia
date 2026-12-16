@@ -23,7 +23,8 @@ beforeEach(async () => {
 
 const track = async (query = '') => {
     const trackRequest = { method: 'GET', url: `/api/track${query}` };
-    return await server.app.inject(trackRequest);
+    const response = await server.app.inject(trackRequest);
+    return response;
 };
 
 describe('GET /api/track', () => {
@@ -51,7 +52,8 @@ describe('GET /api/track', () => {
 
         const branchFields = body.branches.map((branch) => {
             const keys = Object.keys(branch);
-            return keys.toSorted(byCodeUnit);
+            const sortedKeys = keys.toSorted(byCodeUnit);
+            return sortedKeys;
         });
         const everyBranchFields = body.branches.map(() => fields);
         expect(branchFields).toEqual(everyBranchFields);
@@ -87,7 +89,10 @@ describe('GET /api/track', () => {
         const ids = new Set(branchIds);
 
         const required = branches.flatMap(branch => branch.dependsOn);
-        const foreign = required.filter(dependency => !ids.has(dependency));
+        const foreign = required.filter((dependency) => {
+            const isKnown = ids.has(dependency);
+            return !isKnown;
+        });
 
         expect(foreign).toEqual([]);
     });
@@ -118,7 +123,8 @@ const completedOn = async (playerId) => {
     const response = await track(playerQuery);
     const { branches } = JSON.parse(response.body);
     const completedEntries = branches.map(branch => [branch.id, branch.lessonsCompleted]);
-    return Object.fromEntries(completedEntries);
+    const completedCounts = Object.fromEntries(completedEntries);
+    return completedCounts;
 };
 
 describe('GET /api/track lessonsCompleted', () => {
@@ -138,7 +144,8 @@ const topicsOf = async (branchId, playerId = 'topic-stranger') => {
     const playerQuery = `?track=ai-assisted-developer&player_id=${playerId}`;
     const response = await track(playerQuery);
     const { branches } = JSON.parse(response.body);
-    return branches.find(branch => branch.id === branchId).topics;
+    const branch = branches.find(candidate => candidate.id === branchId);
+    return branch.topics;
 };
 
 // QUIZ-889. A topic is a lesson group, titled by a bank category.

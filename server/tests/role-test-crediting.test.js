@@ -37,7 +37,8 @@ Sits the role test as this player, answering `count` questions with `answerIndex
 async function sitRoleTest(playerId, count, answerIndex = 1) {
     const query = `questioner_type=backend-developer&player_id=${playerId}`;
     const { start, asked, answers } = await sitQuestions(state.handler.fastify, query, count, answerIndex);
-    return { ...start, asked: stemsOf(asked), answers };
+    const askedStems = stemsOf(asked);
+    return { ...start, asked: askedStems, answers };
 }
 
 /**
@@ -46,7 +47,8 @@ The branches of the Backend Developer track that have a bank.
 function branchTypes() {
     const { backendDeveloperTrack, isBuilt } = require('../src/domain/dist/role-track');
     const built = backendDeveloperTrack.branches.filter(branch => isBuilt(branch));
-    return built.map(branch => branch.questionerType);
+    const types = built.map(branch => branch.questionerType);
+    return types;
 }
 
 describe('the role test starts at all', () => {
@@ -81,7 +83,10 @@ describe('crediting a role sitting to the banks it drew from', () => {
         await sitRoleTest(state.player, 10);
 
         const types = branchTypes();
-        const reads = types.map(type => answered.keysFor(state.player, type));
+        const reads = types.map((type) => {
+            const branchKeys = answered.keysFor(state.player, type);
+            return branchKeys;
+        });
         const perBranch = await Promise.all(reads);
 
         const recorded = perBranch.reduce((total, keys) => total + keys.size, 0);
@@ -94,7 +99,10 @@ describe('crediting a role sitting to the banks it drew from', () => {
         await sitRoleTest(state.player, 10);
 
         const types = branchTypes();
-        const reads = types.map(type => answered.keysFor(state.player, type));
+        const reads = types.map((type) => {
+            const branchKeys = answered.keysFor(state.player, type);
+            return branchKeys;
+        });
         const perBranch = await Promise.all(reads);
 
         const touched = perBranch.filter(keys => keys.size > 0);
@@ -138,7 +146,8 @@ describe('the tier a role sitting reaches', () => {
         const types = branchTypes();
         const reads = types.map((type) => {
             const store = tiers();
-            return store.tierFor(state.player, type);
+            const branchTier = store.tierFor(state.player, type);
+            return branchTier;
         });
         const branchTiers = await Promise.all(reads);
 

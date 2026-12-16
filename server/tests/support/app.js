@@ -22,14 +22,16 @@ export function buildHandler() {
             delete require.cache[key];
         }
     }
-    return require('../../src/app.js');
+    const appModule = require('../../src/app.js');
+    return appModule;
 }
 
 /**
 The app alone, for a test that needs no store.
 */
 export function buildApp() {
-    return buildHandler().fastify;
+    const { fastify } = buildHandler();
+    return fastify;
 }
 
 /**

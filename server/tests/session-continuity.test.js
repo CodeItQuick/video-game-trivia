@@ -14,7 +14,8 @@ in the answer ordering [0,1,2,4] (tiered-questioner.ts:130-150).
 */
 function firstDeveloperQuestionDrawnAtZero() {
     const [drawn] = QuestionerFactory.create('developer').easy;
-    return [drawn.message(), drawn.answer(0), drawn.answer(1), drawn.answer(2), drawn.answer(4), '', ''];
+    const questionRow = [drawn.message(), drawn.answer(0), drawn.answer(1), drawn.answer(2), drawn.answer(4), '', ''];
+    return questionRow;
 }
 
 // QUIZ-099. Each readyApp() stands for a second serverless instance: app.js and

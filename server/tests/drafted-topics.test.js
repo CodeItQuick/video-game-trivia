@@ -28,13 +28,15 @@ beforeEach(async () => {
 const start = async (query) => {
     const startRequest = { method: 'GET', url: `/api/?questioner_type=${QUIZ}${query}` };
     const response = await server.app.inject(startRequest);
-    return JSON.parse(response.body);
+    const sitting = JSON.parse(response.body);
+    return sitting;
 };
 
 const offeredTags = async () => {
     const tagsRequest = { method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` };
     const response = await server.app.inject(tagsRequest);
-    return JSON.parse(response.body);
+    const offeredBody = JSON.parse(response.body);
+    return offeredBody;
 };
 
 describe('the topics a player drafts', () => {
@@ -46,7 +48,10 @@ describe('the topics a player drafts', () => {
         const { asked } = await sitQuestions(server.app,draftQuery, 3);
 
         const askedTags = asked.map(question => question.tags);
-        const offTopic = askedTags.filter(questionTags => !questionTags.includes(picked));
+        const offTopic = askedTags.filter((questionTags) => {
+            const isOnTopic = questionTags.includes(picked);
+            return !isOnTopic;
+        });
         expect(offTopic).toEqual([]);
     });
 
@@ -93,9 +98,15 @@ describe('the topics a quiz offers', () => {
 
         const { tags, maxTags } = JSON.parse(response.body);
         const bank = bankQuestions(QUIZ);
-        const bankTags = bank.map(question => question.tags());
+        const bankTags = bank.map((question) => {
+            const questionTags = question.tags();
+            return questionTags;
+        });
         const holding = (tag) => {
-            const holders = bankTags.filter(questionTags => questionTags.includes(tag));
+            const holders = bankTags.filter((questionTags) => {
+                const isHolding = questionTags.includes(tag);
+                return isHolding;
+            });
             return holders.length;
         };
         const offeredNames = tags.map(topic => topic.tag);
@@ -106,7 +117,10 @@ describe('the topics a quiz offers', () => {
         const bankSorted = uniqueBankNames.toSorted(byCodeUnit);
         expect(offeredSorted).toEqual(bankSorted);
         const offeredCounts = tags.map(topic => topic.questions);
-        const bankCounts = tags.map(topic => holding(topic.tag));
+        const bankCounts = tags.map((topic) => {
+            const holderCount = holding(topic.tag);
+            return holderCount;
+        });
         expect(offeredCounts).toEqual(bankCounts);
         expect(maxTags).toBe(2); // MAX_DRAFTED_TAGS, player-questioner.ts:46
     });
@@ -164,7 +178,8 @@ The topics offered to an identity query; an empty one is a visitor with no GUID.
 const offered = async (identity) => {
     const tagsRequest = { method: 'GET', url: `/api/tags?questioner_type=${QUIZ}${identity}` };
     const response =await server.app.inject(tagsRequest);
-    return JSON.parse(response.body);
+    const offeredBody = JSON.parse(response.body);
+    return offeredBody;
 };
 const as = player => `&player_id=${player}`;
 
@@ -173,7 +188,8 @@ Answers a whole sitting, so the player has ten questions behind them.
 */
 const sit = player => {
     const playerQuery = `questioner_type=${QUIZ}&player_id=${player}`;
-    return sitQuestions(server.app,playerQuery, 10);
+    const sitting = sitQuestions(server.app,playerQuery, 10);
+    return sitting;
 };
 
 const totalQuestions = (body) => body.tags.reduce((sum, topic) => sum + topic.questions, 0);
@@ -256,31 +272,47 @@ describe('the banks that offer a topic picker', () => {
         const folder = path.join(QUIZZES, entry.name);
         const read = file => {
             const filePath = path.join(folder, file);
-            return readFileSync(filePath, 'utf8');
+            const source = readFileSync(filePath, 'utf8');
+            return source;
         };
         const files = readdirSync(folder);
-        const definitions = files.filter(file => file.endsWith('.definition.ts'));
-        return definitions.map(file => read(file));
+        const definitions = files.filter((file) => {
+            const isDefinition = file.endsWith('.definition.ts');
+            return isDefinition;
+        });
+        const sources = definitions.map(file => read(file));
+        return sources;
     };
 
     const pickableInTheInterface = () => {
         const entries = readdirSync(QUIZZES, { withFileTypes: true });
-        const folders = entries.filter(entry => entry.isDirectory());
+        const folders = entries.filter((entry) => {
+            const isFolder = entry.isDirectory();
+            return isFolder;
+        });
         const sources = folders.flatMap(entry => definitionsIn(entry));
         const pickable = sources.filter(source => PICKABLE_FLAG.test(source));
         const types = pickable.map(source => questionerTypeOf(source));
         const named = types.filter(Boolean);
-        return named.toSorted(byCodeUnit);
+        const sortedTypes = named.toSorted(byCodeUnit);
+        return sortedTypes;
     };
 
     const categorisedBanks = () => {
-        const declaring = REGISTERED_QUESTIONER_TYPES.filter(type => QuestionerFactory.create(type).categories);
-        return declaring.toSorted(byCodeUnit);
+        const declaring = REGISTERED_QUESTIONER_TYPES.filter((type) => {
+            const { categories } = QuestionerFactory.create(type);
+            return categories;
+        });
+        const sortedBanks = declaring.toSorted(byCodeUnit);
+        return sortedBanks;
     };
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         const banks = categorisedBanks();
-        const converted = banks.filter(type => !UNDER_CONVERSION.has(type));
+        const converted = banks.filter((type) => {
+            const isUnderConversion = UNDER_CONVERSION.has(type);
+            return !isUnderConversion;
+        });
         const pickable = pickableInTheInterface();
         expect(pickable).toEqual(converted);
     });

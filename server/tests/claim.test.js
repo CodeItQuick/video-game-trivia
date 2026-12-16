@@ -30,7 +30,8 @@ afterEach(() => vi.unstubAllEnvs());
 
 const answeredStore = () => {
     const answeredQuestions = require('../src/answered-questions');
-    return answeredQuestions.createAnsweredQuestions();
+    const store = answeredQuestions.createAnsweredQuestions();
+    return store;
 };
 
 /**

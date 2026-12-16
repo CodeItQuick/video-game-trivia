@@ -4,5 +4,6 @@ Orders strings as `Array#sort` with no compare function does: by UTF-16 code uni
 export const byCodeUnit = (left, right) => {
     const isAfter = left > right;
     const isBefore = left < right;
-    return Number(isAfter) - Number(isBefore);
+    const order = Number(isAfter) - Number(isBefore);
+    return order;
 };

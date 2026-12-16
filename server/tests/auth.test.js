@@ -30,7 +30,8 @@ const token = async ({
     jwt.setAudience(audience);
     jwt.setIssuedAt();
     jwt.setExpirationTime(expiresIn);
-    return jwt.sign(key);
+    const signedToken = jwt.sign(key);
+    return signedToken;
 };
 
 /**
@@ -43,7 +44,8 @@ const localVerifier = () => createTokenVerifier({ verify: verifyLocally });
 const request = ({ headers = {}, query = {} } = {}) => ({ headers, query });
 const withToken = (value, query = {}) => {
     const headers = { authorization: `Bearer ${value}` };
-    return request({ headers, query });
+    const tokenRequest = request({ headers, query });
+    return tokenRequest;
 };
 
 describe('reading the bearer token off a request', () => {

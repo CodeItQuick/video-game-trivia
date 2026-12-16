@@ -56,7 +56,8 @@ export async function sitQuestions(app, query, count, answerIndex = 1) {
         const answerPayload = JSON.parse(result.body);
         answers.push(answerPayload);
     }
-    return { start, asked, answers, lastAnswer: answers.at(-1) };
+    const lastAnswer = answers.at(-1);
+    return { start, asked, answers, lastAnswer };
 }
 
 /**
@@ -93,7 +94,8 @@ The JSON body of a GET to `url`.
 */
 export async function getJson(app, url) {
     const response = await app.inject({ method: 'GET', url });
-    return JSON.parse(response.body);
+    const body = JSON.parse(response.body);
+    return body;
 }
 
 const MAX_BRANCH_QUESTIONS = 40;

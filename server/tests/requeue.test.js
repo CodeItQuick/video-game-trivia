@@ -32,14 +32,20 @@ why `domain/src/question-key.ts` hashes the answers as well.
 function easyQuestions(count) {
     const questioner = QuestionerFactory.create(QUIZ);
     const bank = bankQuestions(QUIZ);
-    const stems = bank.map(question => question.message());
+    const stems = bank.map((question) => {
+        const stem = question.message();
+        return stem;
+    });
     const isUnique = (question) => {
         const stem = question.message();
-        return stems.filter(other => other === stem).length === 1;
+        const sameStems = stems.filter(other => other === stem);
+        const isOnce = sameStems.length === 1;
+        return isOnce;
     };
 
     const unique = questioner.easy.filter(question => isUnique(question));
-    return unique.slice(0, count);
+    const firstUnique = unique.slice(0, count);
+    return firstUnique;
 }
 
 // A fresh app and a new player for each test, read through this holder.
@@ -57,7 +63,8 @@ Marks these questions as asked and answered wrongly, without playing.
 */
 const alreadyGotWrong = (questions) => {
     const keys = questions.map(question => questionKey(question));
-    return recordWrongAnswers(answeredStore, state.player, QUIZ, keys);
+    const recording = recordWrongAnswers(answeredStore, state.player, QUIZ, keys);
+    return recording;
 };
 
 /**
@@ -68,7 +75,8 @@ async function sitThisQuiz(count, answerIndex = 1) {
     const query = `questioner_type=${QUIZ}&player_id=${state.player}`;
     const { asked, lastAnswer } = await sitQuestions(state.app, query, count, answerIndex);
     // The payload's question is the stem followed by its answers.
-    return { asked: asked.map(payload => payload.question[0]), lastAnswer };
+    const askedStems = asked.map(payload => payload.question[0]);
+    return { asked: askedStems, lastAnswer };
 }
 
 describe('a question answered wrongly', () => {
@@ -141,7 +149,10 @@ describe('a question answered wrongly', () => {
 
         const { asked } = await sitThisQuiz(10);
 
-        const missedMessages = missed.map(question => question.message());
+        const missedMessages = missed.map((question) => {
+            const stem = question.message();
+            return stem;
+        });
         const missedStems = new Set(missedMessages);
         const seenBefore = asked.filter(stem => missedStems.has(stem));
         expect(seenBefore.length).toBeLessThanOrEqual(REQUEUE_LIMIT);

@@ -28,7 +28,8 @@ const passedTopics = async playerId => {
     const track = await getJson(server.app, trackUrl);
     const agenticCoding = track.branches.find(branch => branch.id === 'agentic-coding');
     const passed = agenticCoding.topics.filter(topic => topic.passed);
-    return passed.map(topic => topic.title);
+    const titles = passed.map(topic => topic.title);
+    return titles;
 };
 
 describe('GET /api/track topic passes', () => {

@@ -46,7 +46,8 @@ Starts a quiz as this player and answers `count` questions.
 const sitFor = async (playerId, questionerType, count) => {
     const query = `questioner_type=${questionerType}&player_id=${playerId}`;
     const sitting = await sitQuestions(state.handler.fastify, query, count);
-    return sittingSummary(sitting);
+    const summary = sittingSummary(sitting);
+    return summary;
 };
 
 /**
@@ -55,7 +56,8 @@ string "null", which the server would read as a player id like any other.
 */
 const sitAnonymously = async (count) => {
     const sitting = await sitQuestions(state.handler.fastify, 'questioner_type=frontend', count);
-    return sittingSummary(sitting);
+    const summary = sittingSummary(sitting);
+    return summary;
 };
 
 describe('a player who comes back', () => {
@@ -166,24 +168,32 @@ QUIZ-076. The map is a view over the history above: coverage across every
 sitting, with the accuracy of the current one beside it.
 */
 const FRONTEND = bankQuestions('frontend');
-const FRONTEND_QUESTION_TAGS = FRONTEND.map(question => question.tags());
+const FRONTEND_QUESTION_TAGS = FRONTEND.map((question) => {
+    const questionTags = question.tags();
+    return questionTags;
+});
 const FRONTEND_TAG_LIST = FRONTEND_QUESTION_TAGS.flat();
 const FRONTEND_TAG_SET = new Set(FRONTEND_TAG_LIST);
 const FRONTEND_UNIQUE_TAGS = [...FRONTEND_TAG_SET];
 const FRONTEND_TAGS = FRONTEND_UNIQUE_TAGS.toSorted(byCodeUnit);
 const questionsHolding = (tag) => {
-    const holders = FRONTEND_QUESTION_TAGS.filter(questionTags => questionTags.includes(tag));
+    const holders = FRONTEND_QUESTION_TAGS.filter((questionTags) => {
+        const isHolding = questionTags.includes(tag);
+        return isHolding;
+    });
     return holders.length;
 };
 const tagNames = (tags) => {
     const names = tags.map(tag => tag.tag);
-    return names.toSorted(byCodeUnit);
+    const sortedNames = names.toSorted(byCodeUnit);
+    return sortedNames;
 };
 
 async function masteryMap(sessionId) {
     const statisticsRequest = { method: 'GET', url: `/api/statistics?session_id=${sessionId}` };
     const response = await state.handler.fastify.inject(statisticsRequest);
-    return JSON.parse(response.body).tagMastery;
+    const { tagMastery } = JSON.parse(response.body);
+    return tagMastery;
 }
 
 describe('the per-tag mastery map', () => {
@@ -258,7 +268,8 @@ function labelFor(questionerType, tier) {
     const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
     const questioner = QuestionerFactory.create(questionerType);
     questioner.resumeAt(tier);
-    return questioner.displayCategory();
+    const label = questioner.displayCategory();
+    return label;
 }
 
 describe('a player who reached a tier', () => {
@@ -266,7 +277,10 @@ describe('a player who reached a tier', () => {
     // comes from whichever tier the draw picked rather than always from easy.
     const EVERY_TIER = ['easy', 'medium', 'hard', 'extreme'];
     const EVERY_LABEL = EVERY_TIER
-        .map(tier => labelFor('frontend', tier));
+        .map((tier) => {
+            const label = labelFor('frontend', tier);
+            return label;
+        });
 
     it('starts a branch sitting at whichever tier the draw picked', async () => {
         const first = await sitFor(state.player, 'frontend', 1);

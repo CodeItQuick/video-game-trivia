@@ -15,10 +15,11 @@ A Postgres store pointed at nothing, with its fallback logging silenced.
 */
 function snapshotsWithoutADatabase() {
     const silent = { error: () => {} };
-    return new PostgresSessionSnapshots({
+    const snapshots = new PostgresSessionSnapshots({
         connectionString: UNREACHABLE,
         logger: silent
     });
+    return snapshots;
 }
 
 afterEach(() => vi.unstubAllEnvs());

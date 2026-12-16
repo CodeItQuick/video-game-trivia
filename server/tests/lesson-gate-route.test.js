@@ -33,7 +33,8 @@ const passTheQuiz = () => sitAllRightRepeatedly(server.app, PLAYER, SITTINGS_PAS
 const agentsBranch = async () => {
     const trackUrl = `/api/track?track=ai-assisted-developer&player_id=${PLAYER}`;
     const track = await getJson(server.app, trackUrl);
-    return track.branches.find(branch => branch.id === 'agentic-coding');
+    const agenticCoding = track.branches.find(branch => branch.id === 'agentic-coding');
+    return agenticCoding;
 };
 
 describe('GET /api/track lesson gate', () => {

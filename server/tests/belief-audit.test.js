@@ -29,7 +29,8 @@ afterEach(() => vi.restoreAllMocks());
 const statisticsOf = async (sessionId) => {
     const statisticsRequest = { method: 'GET', url: `/api/statistics?session_id=${sessionId}` };
     const response = await server.app.inject(statisticsRequest);
-    return JSON.parse(response.body);
+    const statistics = JSON.parse(response.body);
+    return statistics;
 };
 
 describe('the belief audit', () => {
