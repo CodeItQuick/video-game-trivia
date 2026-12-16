@@ -51,7 +51,11 @@ const itemCount = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.toggl
 
 const badgeTextsOf = (row: DOMWrapper<Element>) => {
   const parts = row.findAll('.table-badge span');
-  return parts.map(part => part.text());
+  const badgeTexts = parts.map(part => {
+    const partText = part.text();
+    return partText;
+  });
+  return badgeTexts;
 };
 
 const waitForDrawnSvg = (wrapper: ReturnType<typeof mount>) => vi.waitFor(() => {
@@ -96,7 +100,10 @@ describe('ToggleGraphic', () => {
     };
     const wrapper = mount(ToggleGraphic, { props: { graphic: marked } });
     const items = wrapper.findAll('.toggle-item');
-    const itemTexts = items.map(item => item.text());
+    const itemTexts = items.map(item => {
+      const itemText = item.text();
+      return itemText;
+    });
     expect(itemTexts).toEqual(['! x', '+ y']);
   });
 });
@@ -106,8 +113,14 @@ describe('TableGraphic', () => {
     const wrapper = mount(TableGraphic, { props: { graphic: { kind: 'table', columns: ['Tool', 'Job'], rows: [['grep', 'search'], ['cat', 'read']] } } });
     const headers = wrapper.findAll('th[scope="col"]');
     const cells = wrapper.findAll('td');
-    const headerTexts = headers.map(cell => cell.text());
-    const cellTexts = cells.map(cell => cell.text());
+    const headerTexts = headers.map(cell => {
+      const cellText = cell.text();
+      return cellText;
+    });
+    const cellTexts = cells.map(cell => {
+      const cellText = cell.text();
+      return cellText;
+    });
     expect(headerTexts).toEqual(['Tool', 'Job']);
     const classes = wrapper.classes();
     expect(cellTexts).toEqual(['grep', 'search', 'cat', 'read']);
@@ -208,7 +221,10 @@ describe('FlowGraphic', () => {
       expect(text).toContain('Flow alt text');
     });
     const items = wrapper.findAll('li');
-    const itemTexts = items.map(item => item.text());
+    const itemTexts = items.map(item => {
+      const itemText = item.text();
+      return itemText;
+    });
     expect(itemTexts).toEqual(['Task', 'The "filter"']);
   });
 

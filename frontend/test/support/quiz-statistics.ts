@@ -90,5 +90,6 @@ prop, so the folklore, grade-the-claim and tiered specs mount them one way.
 */
 export const mountStatistics = (component: Component, overrides: Partial<StatisticsData> = {}) => {
   const stats = makeStats(overrides);
-  return mount(component, { props: { stats } });
+  const wrapper = mount(component, { props: { stats } });
+  return wrapper;
 };

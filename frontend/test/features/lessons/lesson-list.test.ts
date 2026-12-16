@@ -85,9 +85,13 @@ describe('LessonList', () => {
     const groupSections = wrapper.findAll('.lesson-group');
     const groups = groupSections.map(group => {
       const rowTitles = group.findAll('.lesson-row-title');
-      const titles = rowTitles.map(title => title.text());
+      const titles = rowTitles.map(title => {
+        const titleText = title.text();
+        return titleText;
+      });
       const groupTitle = group.find('.lesson-group-title');
-      return [groupTitle.text(), titles];
+      const groupTitleText = groupTitle.text();
+      return [groupTitleText, titles];
     });
     expect(groups)
       .toEqual([['Chain of thought', ['How an agent chooses a tool']], ['Personas & tone', ['Another lesson']]]);
@@ -165,7 +169,8 @@ describe('LessonList', () => {
     const primaryButtonWrappers = wrapper.findAll('.app-button--primary');
     const primaryButtons = primaryButtonWrappers.map(button => {
       const label = button.text();
-      return [label, button.attributes('href')];
+      const href = button.attributes('href');
+      return [label, href];
     });
     expect(primaryButtons)
       .toEqual([['Continue: Another lesson →', '?lesson=other']]);
@@ -252,7 +257,8 @@ describe('LessonList', () => {
       const titleLine = row.find('.lesson-row-title');
       const title = titleLine.text();
       const minutesLine = row.find('.lesson-list-minutes');
-      return [title, minutesLine.text()];
+      const minutes = minutesLine.text();
+      return [title, minutes];
     });
     expect(rows)
       .toEqual([['How an agent chooses a tool', '4 min'], ['Another lesson', '5 min']]);
@@ -262,8 +268,15 @@ describe('LessonList', () => {
 // The start request a click sent, if any.
 const startUrl = () => {
   const fetchCalls = vi.mocked(fetch).mock.calls;
-  const urls = fetchCalls.map(call => String(call[0]));
-  return urls.find(url => url.includes('/api/?'));
+  const urls = fetchCalls.map(call => {
+    const url = String(call[0]);
+    return url;
+  });
+  const startRequestUrl = urls.find(url => {
+    const isStartRequest = url.includes('/api/?');
+    return isStartRequest;
+  });
+  return startRequestUrl;
 };
 
 /**
@@ -291,7 +304,8 @@ describe('LessonList as a chapter', () => {
   const STARTED = { gameInstanceMade: true, sessionId: 'sitting-9' };
   const mountChapter = (start: Record<string, unknown> = STARTED) => {
     mockFetchByPath({ '/api/track': { branches: [BRANCH] }, '/api/?': start }, GROUPED);
-    return mountLessonList();
+    const mounting = mountLessonList();
+    return mounting;
   };
 
   it('shows the lesson count and the quiz percentage in the header', async () => {
@@ -314,7 +328,8 @@ describe('LessonList as a chapter', () => {
     const groupSections = wrapper.findAll('.lesson-group');
     const soonShown = groupSections.map(group => {
       const soon = group.find('.lesson-group-soon');
-      return soon.exists();
+      const isSoonShown = soon.exists();
+      return isSoonShown;
     });
     expect(soonShown).toEqual([false, true]);
     const text = textAt(wrapper, '.lesson-group-soon');
@@ -339,7 +354,10 @@ describe('LessonList as a chapter', () => {
     const wrapper = await mountChapter();
 
     const quizButtons = wrapper.findAll('.lesson-group-quiz');
-    const quizLabels = quizButtons.map(button => button.attributes('aria-label'));
+    const quizLabels = quizButtons.map(button => {
+      const ariaLabel = button.attributes('aria-label');
+      return ariaLabel;
+    });
     expect(quizLabels)
       .toEqual(['Quiz this topic: Agent loops & tools', 'Quiz this topic: Sandboxing']);
   });
@@ -392,7 +410,8 @@ describe('LessonList as a chapter', () => {
       const passedLine = group.find('.lesson-group-passed');
       const passed = passedLine.exists();
       const quizButton = group.find('.lesson-group-quiz');
-      return [passed, quizButton.text()];
+      const quizLabel = quizButton.text();
+      return [passed, quizLabel];
     });
     expect(topics)
       .toEqual([[true, 'Quiz again'], [false, 'Quiz this topic']]);

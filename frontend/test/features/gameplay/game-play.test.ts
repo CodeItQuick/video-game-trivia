@@ -39,17 +39,19 @@ const gameplayProperties = ({
 
 const mountGamePlay = (options: MountOptions = {}) => {
   const properties = gameplayProperties(options);
-  return mount(GamePlay, { props: properties });
+  const wrapper = mount(GamePlay, { props: properties });
+  return wrapper;
 };
 
 const isAnswerCall = ([url]: unknown[]) => {
   const urlText = String(url);
-  return urlText.includes('/api/answer-question');
+  const isAnswerUrl = urlText.includes('/api/answer-question');
+  return isAnswerUrl;
 };
 
 const emitAnswer = (wrapper: ReturnType<typeof mount>, answerIndex: string) => {
   const group = wrapper.findComponent({ name: 'ButtonGroup' });
-  return group.vm.$emit('buttonClick', answerIndex);
+  group.vm.$emit('buttonClick', answerIndex);
 };
 
 // A minimal ask-question response that causes the question UI to appear
@@ -90,7 +92,8 @@ const mountGamePlayAndFlush = async (
   const askResponse = makeAskResponse(ask);
   mockFetchSequence(askResponse);
   const properties = gameplayProperties(options);
-  return mountAndFlush(GamePlay, properties);
+  const wrapper = await mountAndFlush(GamePlay, properties);
+  return wrapper;
 };
 
 // ---------------------------------------------------------------------------

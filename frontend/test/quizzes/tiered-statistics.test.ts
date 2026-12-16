@@ -28,7 +28,8 @@ const defaultPanelContents = [
 
 const panelText = (...mountArguments: Parameters<typeof mountStatistics>) => {
   const wrapper = mountStatistics(...mountArguments);
-  return wrapper.text();
+  const text = wrapper.text();
+  return text;
 };
 
 for (const quiz of tieredStatistics) {

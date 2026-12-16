@@ -9,14 +9,17 @@ export const fakeAuth = (overrides: Partial<Auth0Vue> = {}): Auth0Vue => {
   const alice = { name: 'Alice', email: 'alice@example.com' };
   const getAccessTokenSilently = vi.fn();
   getAccessTokenSilently.mockResolvedValue('a-token');
-  return {
+  const loginWithRedirect = vi.fn();
+  const logout = vi.fn();
+  const auth = {
     isAuthenticated: { value: true },
     user: { value: alice },
-    loginWithRedirect: vi.fn(),
-    logout: vi.fn(),
+    loginWithRedirect,
+    logout,
     getAccessTokenSilently,
     ...overrides,
   };
+  return auth;
 };
 
 /**
@@ -26,3 +29,8 @@ export const LOGGED_OUT: Partial<Auth0Vue> = {
   isAuthenticated: { value: false },
   user: { value: undefined },
 };
+
+/**
+An Auth0 hook that answers a fresh logged-out `fakeAuth` on each call.
+*/
+export const loggedOutAuth = () => fakeAuth(LOGGED_OUT);

@@ -16,7 +16,11 @@ const SHIP_IT: ShipIt = {
 
 const optionNamed = (wrapper: ReturnType<typeof mount>, text: string) => {
   const options = wrapper.findAll('.ship-it-option');
-  return options.find(option => option.text() === text)!;
+  const named = options.find(option => {
+    const optionText = option.text();
+    return optionText === text;
+  })!;
+  return named;
 };
 
 const pick = async (wrapper: ReturnType<typeof mount>, text: string) => {
@@ -29,7 +33,10 @@ describe('ShipItGame', () => {
     const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT } });
 
     const options = wrapper.findAll('.ship-it-option');
-    const optionTexts = options.map(option => option.text());
+    const optionTexts = options.map(option => {
+      const optionText = option.text();
+      return optionText;
+    });
 
     expect(optionTexts).toEqual(['Run a few wordings.', 'Ship it now.']);
   });
@@ -41,8 +48,14 @@ describe('ShipItGame', () => {
 
     const feedbacks = wrapper.findAll('.ship-it-feedback');
     const options = wrapper.findAll('.ship-it-option');
-    const feedbackTexts = feedbacks.map(feedback => feedback.text());
-    const disabled = options.map(option => option.attributes('disabled'));
+    const feedbackTexts = feedbacks.map(feedback => {
+      const feedbackText = feedback.text();
+      return feedbackText;
+    });
+    const disabled = options.map(option => {
+      const disabledAttribute = option.attributes('disabled');
+      return disabledAttribute;
+    });
 
     expect(feedbackTexts).toEqual(['The worst wording cannot be predicted.']);
     const results = wrapper.findAll('.ship-it-result');
@@ -101,7 +114,10 @@ describe('ShipItGame', () => {
     await pick(wrapper, 'Run a few wordings.');
 
     const parts = wrapper.findAll('.ship-it-result p');
-    const partTexts = parts.map(part => part.text());
+    const partTexts = parts.map(part => {
+      const partText = part.text();
+      return partText;
+    });
     expect(partTexts).toEqual([
       'Shipped, after 1 wrong call.',
       'Our conclusion from the findings above. No study tested it directly.',
@@ -127,7 +143,10 @@ describe('ShipItGame in two parts', () => {
     const wrapper = mount(ShipItGame, { props: { shipIt: SHIP_IT, part: 'payoff' } });
 
     const lines = wrapper.findAll('.ship-it-recall, .ship-it-scenario');
-    const lineTexts = lines.map(line => line.text());
+    const lineTexts = lines.map(line => {
+      const lineText = line.text();
+      return lineText;
+    });
 
     expect(lineTexts)
       .toEqual(['Back to the question from the start', 'The prompt changed.']);

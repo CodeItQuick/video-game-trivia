@@ -26,8 +26,14 @@ describe('FolkloreList', () => {
 
     const claims = wrapper.findAll('.folklore-claim');
     const boundaries = wrapper.findAll('.folklore-boundary');
-    const claimTexts = claims.map(c => c.text());
-    const boundaryTexts = boundaries.map(c => c.text());
+    const claimTexts = claims.map(claim => {
+      const claimText = claim.text();
+      return claimText;
+    });
+    const boundaryTexts = boundaries.map(boundary => {
+      const boundaryText = boundary.text();
+      return boundaryText;
+    });
 
     expect(claimTexts).toEqual(['Longer is better', 'Rules files always help']);
     expect(boundaryTexts).toEqual(['Contradicted in 2026', 'Not measured']);

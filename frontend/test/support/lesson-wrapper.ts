@@ -8,20 +8,27 @@ so the reads live in one place. `get` fails loudly when the element is missing.
 */
 export const textAt = (wrapper: Wrapper, selector: string) => {
   const element = wrapper.get(selector);
-  return element.text();
+  const text = element.text();
+  return text;
 };
 
 export const textsAt = (wrapper: Wrapper, selector: string) => {
   const elements = wrapper.findAll(selector);
-  return elements.map(element => element.text());
+  const texts = elements.map(element => {
+    const text = element.text();
+    return text;
+  });
+  return texts;
 };
 
 export const hrefAt = (wrapper: Wrapper, selector: string) => {
   const element = wrapper.get(selector);
-  return element.attributes('href');
+  const href = element.attributes('href');
+  return href;
 };
 
 export const classesAt = (wrapper: Wrapper, selector: string) => {
   const element = wrapper.get(selector);
-  return element.classes();
+  const classes = element.classes();
+  return classes;
 };

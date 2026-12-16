@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { mount } from '@vue/test-utils';
 import Navbar from '../../src/components/Navbar.vue';
 import { setAuth0Hook } from '../../src/auth';
-import { fakeAuth, LOGGED_OUT } from '../support/auth';
+import { fakeAuth, LOGGED_OUT, loggedOutAuth } from '../support/auth';
 import { noAuth0Hook } from '../fixtures/auth.json';
 
 /**
@@ -13,7 +13,9 @@ const ITEMS = [{ id: 'developer-quiz', label: 'Developer Quizzes' }];
 const mountNavbar = () => mount(Navbar, { props: { items: ITEMS, activeItem: 'developer-quiz' } });
 
 
-afterEach(() => setAuth0Hook(noAuth0Hook));
+afterEach(() => {
+  setAuth0Hook(noAuth0Hook);
+});
 
 describe('Navbar – with no tenant configured', () => {
   it('offers no log in control, because there is nothing to log in to', () => {
@@ -34,7 +36,7 @@ describe('Navbar – with no tenant configured', () => {
 
 describe('Navbar – logged out', () => {
   it('offers a log in control', () => {
-    setAuth0Hook(() => fakeAuth(LOGGED_OUT));
+    setAuth0Hook(loggedOutAuth);
 
     const wrapper = mountNavbar();
     const logIn = wrapper.find('#log-in');
@@ -55,7 +57,7 @@ describe('Navbar – logged out', () => {
   });
 
   it('shows no account name', () => {
-    setAuth0Hook(() => fakeAuth(LOGGED_OUT));
+    setAuth0Hook(loggedOutAuth);
 
     const wrapper = mountNavbar();
     const accountName = wrapper.find('[data-testid="account-name"]');

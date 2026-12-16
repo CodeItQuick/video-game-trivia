@@ -61,7 +61,10 @@ describe('DetectiveCase', () => {
     await secondClue.trigger('click');
 
     const clues = wrapper.findAll('.detective-clue-text');
-    const clueTexts = clues.map(clue => clue.text());
+    const clueTexts = clues.map(clue => {
+      const clueText = clue.text();
+      return clueText;
+    });
     expect(clueTexts).toEqual(['Wording moves scores.']);
   });
 
@@ -76,7 +79,10 @@ describe('DetectiveCase', () => {
     await secondSuspect.trigger('click');
 
     const parts = wrapper.findAll('.detective-verdict p');
-    const partTexts = parts.map(part => part.text());
+    const partTexts = parts.map(part => {
+      const partText = part.text();
+      return partText;
+    });
     expect(partTexts)
       .toEqual(['Right. The culprit is “The new wording”.', 'The wording.', 'You opened 1 of 2 clues.']);
   });
@@ -92,7 +98,10 @@ describe('DetectiveCase', () => {
     const verdictLine = wrapper.find('.detective-verdict p');
     const verdict = verdictLine.text();
     const labels = wrapper.findAll('.detective-answer-label');
-    const labelTexts = labels.map(label => label.text());
+    const labelTexts = labels.map(label => {
+      const labelText = label.text();
+      return labelText;
+    });
 
     expect(verdict).toBe('Wrong. The culprit is “The new wording”.');
     expect(labelTexts).toEqual(['Your answer', 'Correct answer']);

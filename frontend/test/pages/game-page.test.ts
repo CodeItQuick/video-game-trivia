@@ -88,24 +88,27 @@ GamePage reads `?track=` once, when it mounts. No param opens the first track.
 const mountMain = (search = '?track=backend-developer') => {
   const path = `/${search}`;
   globalThis.history.replaceState(noHistoryState,'', path);
-  return mount(Main, { props: { msg: 'Developer Knowledge Quiz', hostAddress: 'http://localhost:3000' } });
+  const wrapper = mount(Main, { props: { msg: 'Developer Knowledge Quiz', hostAddress: 'http://localhost:3000' } });
+  return wrapper;
 };
 
 const childNamed = (wrapper: ReturnType<typeof mountMain>, name: string) => wrapper.findComponent({ name });
 
 const isShown = (wrapper: ReturnType<typeof mountMain>, name: string) => {
   const child = childNamed(wrapper, name);
-  return child.exists();
+  const isChildShown = child.exists();
+  return isChildShown;
 };
 
 const propertyOf = (wrapper: ReturnType<typeof mountMain>, name: string, property: string) => {
   const child = childNamed(wrapper, name);
-  return child.props(property);
+  const propertyValue = child.props(property);
+  return propertyValue;
 };
 
 const emitFrom = (wrapper: ReturnType<typeof mountMain>, name: string, event: string, ...eventArguments: unknown[]) => {
   const child = childNamed(wrapper, name);
-  return child.vm.$emit(event, ...eventArguments);
+  child.vm.$emit(event, ...eventArguments);
 };
 
 const mockedStartQuiz = vi.mocked(startQuiz);

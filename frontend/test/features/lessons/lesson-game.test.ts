@@ -22,12 +22,14 @@ const options = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.game-op
 
 const pickGameOption = (wrapper: ReturnType<typeof mount>, index: number) => {
   const option = options(wrapper)[index]!;
-  return option.trigger('click');
+  const clicked = option.trigger('click');
+  return clicked;
 };
 
 const pressGameNext = (wrapper: ReturnType<typeof mount>) => {
   const next = wrapper.find('.game-next');
-  return next.trigger('click');
+  const clicked = next.trigger('click');
+  return clicked;
 };
 
 describe('LessonGame', () => {
@@ -73,7 +75,10 @@ describe('LessonGame', () => {
     const answerLabels = textsAt(wrapper, '.game-answer-label');
     expect(answerLabels).toEqual(['Your answer', 'Correct answer']);
     const optionButtons = options(wrapper);
-    const pressed = optionButtons.map(option => option.attributes('aria-pressed'));
+    const pressed = optionButtons.map(option => {
+      const ariaPressed = option.attributes('aria-pressed');
+      return ariaPressed;
+    });
     expect(pressed).toEqual([undefined, undefined]);
   });
 

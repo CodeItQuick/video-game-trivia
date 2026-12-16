@@ -75,7 +75,8 @@ const topic = (title: string, lessonCount: number, lessonsCompleted: number, isP
 
 const mountWith = (...branches: object[]) => {
   mockFetchJson({ ...TRACK, branches });
-  return mountTrack();
+  const mounting = mountTrack();
+  return mounting;
 };
 
 describe('RoleTrack branch card', () => {
@@ -116,7 +117,8 @@ describe('RoleTrack branch card', () => {
     const segments = wrapper.findAll('#branch-prompting .branch__segment');
     const segmentsDone = segments.map(segment => {
       const classes = segment.classes();
-      return classes.includes('branch__segment--done');
+      const isDone = classes.includes('branch__segment--done');
+      return isDone;
     });
 
     expect(segmentsDone).toEqual([true, false, true]);
@@ -302,7 +304,10 @@ describe('RoleTrack', () => {
     const wrapper = await mountTrack();
 
     const listedBranches = wrapper.findAll('ol.track-list > .branch');
-    const listedIds = listedBranches.map(node => node.attributes('id'));
+    const listedIds = listedBranches.map(node => {
+      const id = node.attributes('id');
+      return id;
+    });
     expect(listedIds).toEqual([
       'branch-fundamentals',
       'branch-concurrency',
@@ -477,7 +482,11 @@ describe('RoleTrack', () => {
 
 const nextSteps = (wrapper: Awaited<ReturnType<typeof mountTrack>>) => {
   const nextBranches = wrapper.findAll('.branch--next');
-  return nextBranches.map(node => node.attributes('id'));
+  const nextIds = nextBranches.map(node => {
+    const id = node.attributes('id');
+    return id;
+  });
+  return nextIds;
 };
 
 describe('RoleTrack – the next step', () => {

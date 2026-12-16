@@ -11,17 +11,20 @@ const SCORES: LeadershipScores = { DF: 12, AU: 8, TP: -4, SC: 0 };
 
 const mountLeadership = (personalityType?: string, personalityScores?: LeadershipScores) => {
   const stats = makeStats({ personalityType, personalityScores });
-  return mount(LeadershipStatistics, { props: { stats } });
+  const wrapper = mount(LeadershipStatistics, { props: { stats } });
+  return wrapper;
 };
 
 const mountProfiled = () => mountLeadership('DATS', SCORES);
 const profiledText = () => {
   const wrapper = mountProfiled();
-  return wrapper.text();
+  const text = wrapper.text();
+  return text;
 };
 const unprofiledText = (personalityType: string) => {
   const wrapper = mountLeadership(personalityType, undefined);
-  return wrapper.text();
+  const text = wrapper.text();
+  return text;
 };
 
 describe('leadership statistics – no profile', () => {
@@ -64,7 +67,10 @@ describe('leadership statistics – the style', () => {
     const sections = wrapper.findAll('section');
     const lettersSection = sections[2];
     const letters = lettersSection.findAll('span');
-    const letterTexts = letters.map(letter => letter.text());
+    const letterTexts = letters.map(letter => {
+      const letterText = letter.text();
+      return letterText;
+    });
     expect(letterTexts).toEqual([
       'D · Directive',
       'A · Analytical',
@@ -89,7 +95,10 @@ describe('leadership statistics – the leanings', () => {
     const sections = wrapper.findAll('section');
     const leaningsSection = sections[0];
     const poles = leaningsSection.findAll('span.text-sm.text-text-primary');
-    const poleNames = poles.map(pole => pole.text());
+    const poleNames = poles.map(pole => {
+      const poleText = pole.text();
+      return poleText;
+    });
     expect(poleNames).toEqual([
       'Directive',
       'Analytical',
@@ -110,7 +119,10 @@ describe('leadership statistics – the leanings', () => {
     const sections = wrapper.findAll('section');
     const leaningsSection = sections[0];
     const strengths = leaningsSection.findAll('.border-amber');
-    const strengthLabels = strengths.map(strength => strength.text());
+    const strengthLabels = strengths.map(strength => {
+      const strengthText = strength.text();
+      return strengthText;
+    });
     expect(strengthLabels).toEqual([
       'Strong',
       'Clear',

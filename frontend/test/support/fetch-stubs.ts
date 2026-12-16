@@ -44,7 +44,8 @@ export const mockFetchHolding = (responses: Record<string, unknown>[], held: num
     const body = responses[index];
     if (call === held) {await gate;}
     call++;
-    return okResponse(body);
+    const response = okResponse(body);
+    return response;
   });
   vi.stubGlobal('fetch', fetchStub);
   return () => release();
@@ -68,10 +69,12 @@ export const mockFetchRejectingPath = (failingPath: string, body: Record<string,
     const isFailingPath = url.includes(failingPath);
     if (isFailingPath) {
       const failure = new Error('network down');
-      return Promise.reject(failure);
+      const refusal = Promise.reject(failure);
+      return refusal;
     }
     const response = okResponse(body);
-    return Promise.resolve(response);
+    const answered = Promise.resolve(response);
+    return answered;
   };
   const fetchStub = vi.fn(answer);
   vi.stubGlobal('fetch', fetchStub);
@@ -89,7 +92,8 @@ export const mockFetchSequence = (...responses: Record<string, unknown>[]) => {
     const body = responses[index];
     call++;
     const response = okResponse(body);
-    return Promise.resolve(response);
+    const answered = Promise.resolve(response);
+    return answered;
   });
   vi.stubGlobal('fetch', fetchStub);
 };
@@ -108,7 +112,8 @@ export const mockFetchByPath = (
     const match = paths.find((path) => url.includes(path));
     const body = match === undefined ? otherwise : bodies[match];
     const response = okResponse(body);
-    return Promise.resolve(response);
+    const answered = Promise.resolve(response);
+    return answered;
   });
   vi.stubGlobal('fetch', fetchStub);
 };

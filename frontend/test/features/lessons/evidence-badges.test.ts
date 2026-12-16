@@ -44,7 +44,10 @@ describe('EvidenceBadges', () => {
     const wrapper = mountBadges([{ claimId: 'p-1', label: 'One' }, { claimId: 'p-2', label: 'Two' }]);
 
     const boundaries = wrapper.findAll('details .badge-boundary');
-    const boundaryTexts = boundaries.map(boundary => boundary.text());
+    const boundaryTexts = boundaries.map(boundary => {
+      const boundaryText = boundary.text();
+      return boundaryText;
+    });
     const secondBadge = wrapper.findAll('.evidence-badge')[1]!;
     const secondBadgeSources = secondBadge.findAll('.badge-source');
 
@@ -58,7 +61,10 @@ describe('EvidenceBadges', () => {
   it('skips a badge whose claim the lesson view does not carry', () => {
     const wrapper = mountBadges([{ claimId: 'missing', label: 'Ghost' }, { claimId: 'p-1', label: 'One' }]);
     const labels = wrapper.findAll('.badge-label');
-    const labelTexts = labels.map(label => label.text());
+    const labelTexts = labels.map(label => {
+      const labelText = label.text();
+      return labelText;
+    });
 
     expect(labelTexts).toEqual(['One']);
   });

@@ -70,17 +70,23 @@ const mountLesson = (step = 1) => mountAndFlush(LessonPage, { hostAddress: HOST,
 
 const isProgress = (url: unknown) => {
   const address = String(url);
-  return address.includes('/progress');
+  const isProgressUrl = address.includes('/progress');
+  return isProgressUrl;
 };
 
 const progressPosts = () => {
   const calls = vi.mocked(fetch).mock.calls;
-  return calls.filter(([url]) => isProgress(url));
+  const posts = calls.filter(([url]) => {
+    const isProgressCall = isProgress(url);
+    return isProgressCall;
+  });
+  return posts;
 };
 
 const progressBodies = () => {
   const posts = progressPosts();
-  return posts.map(([, init]) => init?.body);
+  const bodies = posts.map(([, init]) => init?.body);
+  return bodies;
 };
 
 const guessOnStepTwo = async (wrapper: Awaited<ReturnType<typeof mountLesson>>, guess: number) => {
@@ -288,7 +294,10 @@ describe('LessonPage', () => {
     expect(stepCount).toBe('Step 2 of 8');
     expect(gameValues).toEqual(['(1%)', '(2%)']);
     const fetchCalls = vi.mocked(fetch).mock.calls;
-    const pageLoads = fetchCalls.filter(([url]) => !isProgress(url));
+    const pageLoads = fetchCalls.filter(([url]) => {
+      const isProgressCall = isProgress(url);
+      return !isProgressCall;
+    });
     expect(pageLoads).toHaveLength(1);
   });
 
@@ -625,7 +634,10 @@ describe('LessonPage findings', () => {
     const wrapper = await mountLesson(2);
 
     const findingParts = wrapper.findAll('.lesson-finding > *');
-    const firstClasses = findingParts.map(part => part.classes()[0]);
+    const firstClasses = findingParts.map(part => {
+      const classes = part.classes();
+      return classes[0];
+    });
     const aside = textsAt(wrapper, '.finding-aside h2, .finding-aside p');
     expect(firstClasses).toEqual(['finding-text', 'finding-aside', 'truth-check', 'evidence-badges']);
     expect(aside).toEqual(['A Tangent', 'Off the main line.']);

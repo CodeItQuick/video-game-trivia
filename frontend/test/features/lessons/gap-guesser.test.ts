@@ -21,7 +21,8 @@ const guessAndLock = async (wrapper: ReturnType<typeof mount>, guess: number) =>
 
 const pressGapNext = (wrapper: ReturnType<typeof mount>) => {
   const next = wrapper.find('.gap-next');
-  return next.trigger('click');
+  const clicked = next.trigger('click');
+  return clicked;
 };
 
 describe('GapGuesser', () => {

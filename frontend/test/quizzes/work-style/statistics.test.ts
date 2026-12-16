@@ -19,7 +19,8 @@ const PROFILE: Record<string, number> = {
 
 const mountWorkStyle = (personalityScores?: Record<string, number>) => {
   const stats = makeStats({ personalityScores });
-  return mount(WorkStyleStatistics, { props: { stats } });
+  const wrapper = mount(WorkStyleStatistics, { props: { stats } });
+  return wrapper;
 };
 
 const listAt = (index: number) => {
@@ -27,7 +28,11 @@ const listAt = (index: number) => {
   const lists = wrapper.findAll('ul');
   const list = lists[index];
   const rows = list.findAll('li');
-  return rows.map(row => row.text());
+  const rowTexts = rows.map(row => {
+    const rowText = row.text();
+    return rowText;
+  });
+  return rowTexts;
 };
 
 describe('work style statistics – the nine-factor profile', () => {
@@ -36,7 +41,10 @@ describe('work style statistics – the nine-factor profile', () => {
     const sections = wrapper.findAll('section');
     const profile = sections[0];
     const labels = profile.findAll('span.text-sm.text-text-primary');
-    const labelTexts = labels.map(label => label.text());
+    const labelTexts = labels.map(label => {
+      const labelText = label.text();
+      return labelText;
+    });
     expect(labelTexts).toEqual([
       'Patience',
       'Good Communication Skills',

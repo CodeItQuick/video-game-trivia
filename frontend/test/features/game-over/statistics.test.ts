@@ -28,7 +28,8 @@ const statisticsProperties = ({
 
 const mountStats = (options: MountOptions = {}) => {
   const properties = statisticsProperties(options);
-  return mount(Statistics, { props: properties });
+  const wrapper = mount(Statistics, { props: properties });
+  return wrapper;
 };
 
 const makeDeveloperStats = (overrides: Record<string, unknown> = {}) => ({
@@ -68,7 +69,8 @@ const makeMBTIStats = (overrides: Record<string, unknown> = {}) => ({
 const mountStatsAndFlush = async (options: MountOptions = {}, stats: Record<string, unknown> = makeDeveloperStats()) => {
   mockFetchJson(stats);
   const properties = statisticsProperties(options);
-  return mountAndFlush(Statistics, properties);
+  const wrapper = await mountAndFlush(Statistics, properties);
+  return wrapper;
 };
 
 // ---------------------------------------------------------------------------

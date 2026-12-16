@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { mount } from '@vue/test-utils';
 import GameOver from '../../src/quizzes/backend-developer/GameOver.vue';
 import { setAuth0Hook } from '../../src/auth';
-import { fakeAuth, LOGGED_OUT } from '../support/auth';
+import { fakeAuth, LOGGED_OUT, loggedOutAuth } from '../support/auth';
 import { noAuth0Hook } from '../fixtures/auth.json';
 
 /**
@@ -13,7 +13,9 @@ first and the prompt second, and declining costs one click.
 const mountGameOver = () => mount(GameOver, { props: { finalMmr: 2600 } });
 
 
-afterEach(() => setAuth0Hook(noAuth0Hook));
+afterEach(() => {
+  setAuth0Hook(noAuth0Hook);
+});
 
 describe('the role test result', () => {
   it('names the rating for the whole role', () => {
@@ -31,7 +33,7 @@ describe('the role test result', () => {
 
 describe('offering the account at the end of the role test', () => {
   it('asks a logged-out visitor to keep the result', () => {
-    setAuth0Hook(() => fakeAuth(LOGGED_OUT));
+    setAuth0Hook(loggedOutAuth);
 
     const wrapper = mountGameOver();
     const keepResult = wrapper.find('#keep-result');
@@ -40,7 +42,7 @@ describe('offering the account at the end of the role test', () => {
   });
 
   it('says what an account is for, not just that it exists', () => {
-    setAuth0Hook(() => fakeAuth(LOGGED_OUT));
+    setAuth0Hook(loggedOutAuth);
 
     const wrapper = mountGameOver();
     const text = wrapper.text();
@@ -59,7 +61,7 @@ describe('offering the account at the end of the role test', () => {
   });
 
   it('takes no for an answer in one click', async () => {
-    setAuth0Hook(() => fakeAuth(LOGGED_OUT));
+    setAuth0Hook(loggedOutAuth);
     const wrapper = mountGameOver();
 
     const decline = wrapper.find('#decline-account');
@@ -71,7 +73,7 @@ describe('offering the account at the end of the role test', () => {
   });
 
   it('still shows the score after the prompt is declined', async () => {
-    setAuth0Hook(() => fakeAuth(LOGGED_OUT));
+    setAuth0Hook(loggedOutAuth);
     const wrapper = mountGameOver();
 
     const decline = wrapper.find('#decline-account');

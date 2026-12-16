@@ -16,7 +16,10 @@ const LINEUP = {
 const mountLineup = () => mount(LineupGraphic, { props: { graphic: LINEUP } });
 const sort = async (wrapper: ReturnType<typeof mount>, label: string, bin: number) => {
   const cards = wrapper.findAll('.lineup-card');
-  const picked = cards.find(card => card.text() === label)!;
+  const picked = cards.find(card => {
+    const cardText = card.text();
+    return cardText === label;
+  })!;
   await picked.trigger('click');
   const binTarget = wrapper.findAll('.lineup-bin-target')[bin]!;
   await binTarget.trigger('click');
@@ -27,7 +30,10 @@ describe('LineupGraphic', () => {
     const wrapper = mountLineup();
 
     const cards = wrapper.findAll('.lineup-card');
-    const cardTexts = cards.map(card => card.text());
+    const cardTexts = cards.map(card => {
+      const cardText = card.text();
+      return cardText;
+    });
     const placedCards = wrapper.findAll('.lineup-placed');
     expect(cardTexts).toEqual(['Larger models', 'Clinical models']);
     expect(placedCards).toHaveLength(0);
@@ -53,7 +59,10 @@ describe('LineupGraphic', () => {
     const resultLine = placed.find('.lineup-result');
     const result = resultLine.text();
     const cards = wrapper.findAll('.lineup-card');
-    const cardTexts = cards.map(card => card.text());
+    const cardTexts = cards.map(card => {
+      const cardText = card.text();
+      return cardText;
+    });
     const placedClasses = placed.classes();
     const belongsLines = placed.findAll('.lineup-belongs');
     expect(result).toBe('More stable, 2024.');

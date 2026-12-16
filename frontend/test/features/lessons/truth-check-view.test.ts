@@ -11,8 +11,12 @@ const mountCheck = () => mount(TruthCheckView, { props: { checks: CHECKS } });
 const choose = (wrapper: ReturnType<typeof mount>, item: number, verdict: string) => {
   const items = wrapper.findAll('.truth-item');
   const choices = items[item]!.findAll('.truth-choice');
-  const picked = choices.find(choice => choice.text() === verdict)!;
-  return picked.trigger('click');
+  const picked = choices.find(choice => {
+    const choiceText = choice.text();
+    return choiceText === verdict;
+  })!;
+  const clicked = picked.trigger('click');
+  return clicked;
 };
 
 describe('TruthCheckView', () => {
@@ -62,7 +66,10 @@ describe('TruthCheckView', () => {
     const wrapper = mountCheck();
 
     const statements = wrapper.findAll('.truth-statement');
-    const statementTexts = statements.map(statement => statement.text());
+    const statementTexts = statements.map(statement => {
+      const statementText = statement.text();
+      return statementText;
+    });
 
     expect(statementTexts).toEqual([
       '“Two wordings can differ by 40 points.”',

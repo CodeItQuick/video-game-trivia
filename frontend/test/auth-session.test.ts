@@ -30,6 +30,8 @@ const sessionFrom = (): AuthSession => {
   return captured;
 };
 
+const emailOnlyAuth = () => fakeAuth({ user: { value: { email: 'alice@example.com' } } });
+
 afterEach(() => {
   setAuth0Hook(noAuth0Hook);
   vi.unstubAllGlobals();
@@ -84,7 +86,7 @@ describe('useAuthSession — with a tenant and a session', () => {
   });
 
   it('falls back to the email when there is no name', () => {
-    setAuth0Hook(() => fakeAuth({ user: { value: { email: 'alice@example.com' } } }));
+    setAuth0Hook(emailOnlyAuth);
     const session = sessionFrom();
     expect(session.name.value).toBe('alice@example.com');
   });
@@ -100,7 +102,8 @@ describe('useAuthSession — with a tenant and a session', () => {
     const refreshError = new Error('login required');
     const refreshMock = vi.fn();
     const refreshThatFails = refreshMock.mockRejectedValue(refreshError);
-    setAuth0Hook(() => fakeAuth({ getAccessTokenSilently: refreshThatFails }));
+    const expiredAuth = () => fakeAuth({ getAccessTokenSilently: refreshThatFails });
+    setAuth0Hook(expiredAuth);
     const session = sessionFrom();
     const token = await session.token();
     expect(token).toBeNull();

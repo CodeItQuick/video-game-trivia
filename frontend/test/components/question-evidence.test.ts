@@ -28,7 +28,11 @@ const mountEvidence = (evidence: InstanceType<typeof QuestionEvidence>['$props']
 
 const linksOf = (wrapper: ReturnType<typeof mount>) => {
   const links = wrapper.findAll('a[href^="?lesson="]');
-  return links.map((link) => link.attributes('href'));
+  const hrefs = links.map((link) => {
+    const href = link.attributes('href');
+    return href;
+  });
+  return hrefs;
 };
 
 describe('QuestionEvidence lessons', () => {

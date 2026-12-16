@@ -9,7 +9,11 @@ const mountFor = (questionerType: string) =>
 
 const buttonNamed = (wrapper: ReturnType<typeof mountFor>, label: string) => {
   const buttons = wrapper.findAll('button');
-  return buttons.filter(button => button.text() === label);
+  const namedButtons = buttons.filter(button => {
+    const buttonText = button.text();
+    return buttonText === label;
+  });
+  return namedButtons;
 };
 
 describe('GameOver right answers', () => {

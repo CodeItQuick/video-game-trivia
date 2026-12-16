@@ -6,13 +6,18 @@ import type { LessonView } from '../../../src/features/lessons/lesson-types';
 const ORDERED_LESSON = 'how-much-format-moves-a-model';
 const stepKeys = (lesson: (typeof allLessons)[number]) => {
   const steps = lessonSteps(lesson as unknown as LessonView);
-  return steps.map(step => step.key);
+  const keys = steps.map(step => step.key);
+  return keys;
 };
 // `findings:0`, `findings:1` and so on are the pages of the one `findings` key.
 const pagesOf = (lesson: (typeof allLessons)[number]) => {
   const keys = stepKeys(lesson);
-  const pageNames = keys.map(key => key.split(':', 1)[0]);
-  return [...new Set(pageNames)];
+  const pageNames = keys.map(key => {
+    const keyParts = key.split(':', 1);
+    return keyParts[0];
+  });
+  const pages = new Set(pageNames);
+  return [...pages];
 };
 const stepKeysEntry = (lesson: (typeof allLessons)[number]): [string, string[]] => [lesson.id, stepKeys(lesson)];
 

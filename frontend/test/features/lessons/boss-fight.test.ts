@@ -33,15 +33,18 @@ const answerAndGoOn = async (wrapper: ReturnType<typeof mount>, option: number) 
 };
 const isFullSegment = (segment: DOMWrapper<Element>) => {
   const classes = segment.classes();
-  return classes.includes('bg-text-primary');
+  const isFull = classes.includes('bg-text-primary');
+  return isFull;
 };
 const fullSegments = (wrapper: ReturnType<typeof mount>) => {
   const segments = wrapper.findAll('.boss-segment');
-  return segments.filter(segment => isFullSegment(segment)).length;
+  const full = segments.filter(segment => isFullSegment(segment));
+  return full.length;
 };
 const heartsLabel = (wrapper: ReturnType<typeof mount>) => {
   const hearts = wrapper.find('.boss-hearts');
-  return hearts.attributes('aria-label');
+  const label = hearts.attributes('aria-label');
+  return label;
 };
 const mountOneQuestionFight = () => mount(BossFight, { props: { questions: ONE_QUESTION } });
 
@@ -132,7 +135,10 @@ describe('BossFight', () => {
     await answerAndGoOn(wrapper, 1);
 
     const lines = wrapper.findAll('.boss-won p');
-    const lineTexts = lines.map(line => line.text());
+    const lineTexts = lines.map(line => {
+      const lineText = line.text();
+      return lineText;
+    });
     const retryButtons = wrapper.findAll('.boss-won .boss-retry');
     expect(lineTexts).toEqual([
       'Boss defeated.',
@@ -150,7 +156,10 @@ describe('BossFight', () => {
     await answerAndGoOn(wrapper, 1);
 
     const lines = wrapper.findAll('.boss-won p');
-    const lineTexts = lines.map(line => line.text());
+    const lineTexts = lines.map(line => {
+      const lineText = line.text();
+      return lineText;
+    });
     expect(lineTexts).toEqual([
       'You survived.',
       'Score: 3 of 4, with 2 hearts left. The boss has 1 hit left.',

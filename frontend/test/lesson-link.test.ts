@@ -16,7 +16,8 @@ describe('lessonLinkFromLocation', () => {
     const steps = ['0', '-2', '1.5', 'x'];
     const links = steps.map(step => {
       const search = `?lesson=a&step=${step}`;
-      return lessonLinkFromLocation(search);
+      const link = lessonLinkFromLocation(search);
+      return link;
     });
     const firstStep = { kind: 'lesson', id: 'a', step: 1 };
     expect(links).toEqual([firstStep, firstStep, firstStep, firstStep]);
