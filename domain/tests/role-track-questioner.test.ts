@@ -44,7 +44,7 @@ class SpyQuestioner implements IQuestioner {
         return { resetCorrect: true, resetWrong: false };
     }
 
-    getCurrentQuestion() {
+    getCurrentQuestion(): undefined {
         return;
     }
 

@@ -70,7 +70,7 @@ describe('llm_fundamentals lessons', () => {
     it('uses no contested or retired row as a claim or a myth', () => {
         const leftRows = ['37', '64', '01', '02', '03', '04', '05'];
         const leftClaimIds = leftRows.map(n => `llm_fundamentals-${n}`);
-        const left = new Set(leftClaimIds);
+        const left = new Set<string | undefined>(leftClaimIds);
         const used = fundamentals.flatMap(lesson => [...lesson.claimIds, lesson.myth?.claimId]);
 
         const leftUsed = used.filter(claimId => left.has(claimId));
