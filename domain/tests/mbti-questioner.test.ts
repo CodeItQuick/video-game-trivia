@@ -10,7 +10,8 @@ const mbtiScoreFor = (guess: number) => {
     const questioner = new MBTIQuestioner();
     questioner.displayQuestionAndAnswers();
     questioner.answer(guess);
-    return questioner.getMBTIScores().EI;
+    const scores = questioner.getMBTIScores();
+    return scores.EI;
 };
 
 /**
@@ -19,7 +20,8 @@ The result of a first answer.
 const mbtiResultFor = (guess: number) => {
     const questioner = new MBTIQuestioner();
     questioner.displayQuestionAndAnswers();
-    return questioner.answer(guess);
+    const result = questioner.answer(guess);
+    return result;
 };
 
 describe('MBTI Questioner', () => {
@@ -171,8 +173,14 @@ describe('MBTI Questioner', () => {
 
         const pairs = categories.map(category => mbtiDimensionPair(category));
         const extraversionIntroversionPairs = pairs.filter(pair => pair === 'E/I');
-        const extraversionCategories = categories.filter(category => category.includes('Extraversion'));
-        const introversionCategories = categories.filter(category => category.includes('Introversion'));
+        const extraversionCategories = categories.filter(category => {
+            const isExtraversion = category.includes('Extraversion');
+            return isExtraversion;
+        });
+        const introversionCategories = categories.filter(category => {
+            const isIntroversion = category.includes('Introversion');
+            return isIntroversion;
+        });
 
         expect(extraversionIntroversionPairs).toHaveLength(6);
         expect(extraversionCategories).toHaveLength(3);

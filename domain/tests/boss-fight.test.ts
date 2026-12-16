@@ -74,7 +74,10 @@ const canHoldBossFight = (shipped: Lesson) => bossQuestions(shipped, citationsBy
 
 describe('the shipped game lessons with a close', () => {
     it('each has fewer than three boss questions', () => {
-        const gameLessons = allLessons.filter(shipped => pickedGames(shipped).length > 0);
+        const gameLessons = allLessons.filter(shipped => {
+            const games = pickedGames(shipped);
+            return games.length > 0;
+        });
         const closeLessons = gameLessons.filter(shipped => shipped.close);
         const bossReady = closeLessons.filter(shipped => canHoldBossFight(shipped));
         const bossReadyIds = bossReady.map(shipped => shipped.id);

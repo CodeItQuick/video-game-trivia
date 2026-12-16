@@ -39,8 +39,9 @@ describe('the Software Testing bank', () => {
         const unknown = bank.filter(
             question => {
                 const category = categoryOf(question);
+                const isKnown = TESTING_CATEGORIES.includes(category as never);
 
-                return !TESTING_CATEGORIES.includes(category as never);
+                return !isKnown;
             },
         );
 
@@ -51,7 +52,11 @@ describe('the Software Testing bank', () => {
 
     it('uses a category nowhere but the first tag', () => {
         const misplaced = bank.filter(
-            question => TESTING_CATEGORIES.includes(question.tags[1] as never),
+            question => {
+                const isCategory = TESTING_CATEGORIES.includes(question.tags[1] as never);
+
+                return isCategory;
+            },
         );
 
         const misplacedQuestions = misplaced.map(question => question.question);
@@ -64,7 +69,11 @@ describe('the Software Testing bank', () => {
         const used = new Set(categories);
 
         const allCategories = [...TESTING_CATEGORIES];
-        const unused = allCategories.filter(category => !used.has(category));
+        const unused = allCategories.filter(category => {
+            const isUsed = used.has(category);
+
+            return !isUsed;
+        });
 
         expect(unused).toEqual([]);
     });
@@ -88,7 +97,11 @@ describe('the floor under each Testing category', () => {
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = TESTING_CATEGORIES.filter(
-            category => countIn(bank, category) < QUESTIONS_PER_CATEGORY,
+            category => {
+                const questionCount = countIn(bank, category);
+
+                return questionCount < QUESTIONS_PER_CATEGORY;
+            },
         );
 
         expect(short).toEqual([]);
@@ -100,7 +113,11 @@ describe('the floor under each Testing category', () => {
         const thin = TESTING_CATEGORIES.filter(category => {
             const tierQuestions = Object.values(tiersByName);
             const stockedTiers = tierQuestions
-                .filter(questions => countIn(questions, category) > 0);
+                .filter(questions => {
+                    const questionCount = countIn(questions, category);
+
+                    return questionCount > 0;
+                });
 
             return stockedTiers.length < TIERS_PER_CATEGORY;
         });

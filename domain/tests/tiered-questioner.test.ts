@@ -41,13 +41,14 @@ function makeQuestioner() {
     const mediumStubs = makeStubs(20, 200);
     const hardStubs = makeStubs(20, 300);
     const extremeStubs = makeStubs(20, 400);
-    return new TieredQuestioner(
+    const questioner = new TieredQuestioner(
         easyStubs,
         mediumStubs,
         hardStubs,
         extremeStubs,
         labels
     );
+    return questioner;
 }
 
 describe('TieredQuestioner', () => {
@@ -145,7 +146,8 @@ describe('TieredQuestioner', () => {
         const draws = Array.from({ length: 20 }, () => {
             const displayed = q.displayQuestionAndAnswers();
             const displayedAnswers = displayed.slice(1, 5);
-            return sortedCopy(displayedAnswers, byCodeUnit);
+            const sortedAnswers = sortedCopy(displayedAnswers, byCodeUnit);
+            return sortedAnswers;
         });
 
         const theFourAnswersPerDraw = draws.map(() => ['correct', 'wrong1', 'wrong2', 'wrong3']);
@@ -160,7 +162,10 @@ describe('TieredQuestioner', () => {
         const table = orderingTable();
 
         expect(table).toHaveLength(24);
-        const sortedRows = table.map(row => sortedCopy(row, ascending));
+        const sortedRows = table.map(row => {
+            const sortedRow = sortedCopy(row, ascending);
+            return sortedRow;
+        });
         const theFourSlotsPerRow = table.map(() => [0, 1, 2, 4]);
         expect(sortedRows).toEqual(theFourSlotsPerRow);
     });
@@ -182,7 +187,10 @@ describe('TieredQuestioner', () => {
         const extreme = q.displayQuestionAndAnswers()[0];
 
         const stemsByTier = [easy, medium, hard, extreme];
-        const tierWords = stemsByTier.map(stem => stem.split(' ', 1)[0]);
+        const tierWords = stemsByTier.map(stem => {
+            const [firstWord] = stem.split(' ', 1);
+            return firstWord;
+        });
 
         expect(tierWords).toEqual(['easy', 'medium', 'hard', 'extreme']);
     });
@@ -424,7 +432,10 @@ describe('TieredQuestioner asking a requeued question first', () => {
         questioner.prioritise(requeued);
         const drawn = drawStems(questioner, 3);
 
-        const requeuedStems = requeued.map(question => question.message());
+        const requeuedStems = requeued.map(question => {
+            const stem = question.message();
+            return stem;
+        });
         const firstTwoDrawn = drawn.slice(0, 2);
 
         const sortedFirstTwoDrawn = sortedCopy(firstTwoDrawn, byCodeUnit);
@@ -582,7 +593,10 @@ describe('TieredQuestioner listing and narrowing its bank', () => {
         const questioner = questionerWithNamedTiers(1);
 
         const questions = questioner.allQuestions();
-        const stems = questions.map(question => question.message());
+        const stems = questions.map(question => {
+            const stem = question.message();
+            return stem;
+        });
         expect(stems).toEqual([
             'easy question 0?', 'medium question 0?', 'hard question 0?', 'extreme question 0?',
         ]);
@@ -593,11 +607,15 @@ describe('TieredQuestioner listing and narrowing its bank', () => {
 
         questioner.keepOnly(question => {
             const stem = question.message();
-            return stem.endsWith('1?');
+            const isSecond = stem.endsWith('1?');
+            return isSecond;
         });
 
         const questions = questioner.allQuestions();
-        const stems = questions.map(question => question.message());
+        const stems = questions.map(question => {
+            const stem = question.message();
+            return stem;
+        });
         expect(stems).toEqual([
             'easy question 1?', 'medium question 1?', 'hard question 1?', 'extreme question 1?',
         ]);

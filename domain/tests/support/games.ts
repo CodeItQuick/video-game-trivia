@@ -84,7 +84,8 @@ Every answer index below `count` except `index`.
 */
 export function indicesOtherThan(index: number, count: number): number[] {
     const allIndices = Array.from({ length: count }, (_, candidate) => candidate);
-    return allIndices.filter(candidate => candidate !== index);
+    const otherIndices = allIndices.filter(candidate => candidate !== index);
+    return otherIndices;
 }
 
 /**
@@ -101,7 +102,8 @@ A prompter that reads its answers in order, then offers none. The 0 it falls
 back to is the answer that ends `GameRunner.takeTurnsIn`.
 */
 export function prompterOffering(answers: number[]) {
-    return { promptAnswer: () => answers.shift() ?? 0 };
+    const prompter = { promptAnswer: () => answers.shift() ?? 0 };
+    return prompter;
 }
 
 /**

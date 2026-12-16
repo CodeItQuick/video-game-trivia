@@ -17,7 +17,8 @@ export const record = (statistics: Statistics, over: Attempt = {}) => {
     const correct = over.correct ?? true;
     const mmrChange = over.mmrChange ?? 0;
     const questionMmr = over.questionMmr ?? 0;
-    return statistics.recordAttempt(question, category, tags, correct, mmrChange, questionMmr);
+    const recorded = statistics.recordAttempt(question, category, tags, correct, mmrChange, questionMmr);
+    return recorded;
 };
 
 /**

@@ -25,14 +25,24 @@ describe('the claims behind the folklore hunt', () => {
         const supportedIn = (area: string) => {
             const claimsForArea = gradedClaims();
             const inArea = claimsForArea.filter(claim => claim.area === area);
-            return inArea.filter(claim => supportedGrades.has(claim.grade)).length;
+            const supported = inArea.filter(claim => {
+                const isSupported = supportedGrades.has(claim.grade);
+                return isSupported;
+            });
+            return supported.length;
         };
         const claims = gradedClaims();
         const folklore = claims.filter(claim => claim.grade === 'folklore');
-        const withCompany = folklore.filter(claim => supportedIn(claim.area) >= 3);
+        const withCompany = folklore.filter(claim => {
+            const supportedCount = supportedIn(claim.area);
+            return supportedCount >= 3;
+        });
 
         const questions = folkloreQuestions();
-        const answers = questions.map(question => question.answer(2));
+        const answers = questions.map(question => {
+            const answer = question.answer(2);
+            return answer;
+        });
 
         const companyClaims = withCompany.map(claim => claim.claim);
         expect(answers).toEqual(companyClaims);
@@ -45,8 +55,14 @@ describe('the claims behind the folklore hunt', () => {
         const folkloreClaims = new Set(folkloreTexts);
 
         const questions = folkloreQuestions();
-        const answers = questions.map(question => question.answer(2));
-        const notFolklore = answers.filter(claim => !folkloreClaims.has(claim));
+        const answers = questions.map(question => {
+            const answer = question.answer(2);
+            return answer;
+        });
+        const notFolklore = answers.filter(claim => {
+            const isFolklore = folkloreClaims.has(claim);
+            return !isFolklore;
+        });
 
         expect(notFolklore).toEqual([]);
     });
@@ -61,7 +77,8 @@ describe('the claims behind the folklore hunt', () => {
         const areasPerQuestion = questions.map(question => {
             const answers = shownSlots.map(slot => question.answer(slot));
             const areas = answers.map(answer => areaOf.get(answer));
-            return new Set(areas).size;
+            const distinctAreas = new Set(areas);
+            return distinctAreas.size;
         });
 
         const oneAreaEach = areasPerQuestion.map(() => 1);
@@ -123,7 +140,8 @@ describe('FolkloreQuestioner', () => {
         const hunted = Array.from({ length: 10 }, () => {
             questioner.displayQuestionAndAnswers();
             const current = questioner.getCurrentQuestion()!;
-            return current.answer(2);
+            const answer = current.answer(2);
+            return answer;
         });
 
         const distinctHunted = new Set(hunted).size;
@@ -135,7 +153,8 @@ describe('FolkloreQuestioner', () => {
 
         const areas = Array.from({ length: 10 }, () => {
             questioner.displayQuestionAndAnswers();
-            return questioner.getCurrentCategory();
+            const area = questioner.getCurrentCategory();
+            return area;
         });
 
         // The stems differ only by area, and a repeated stem reads as the same

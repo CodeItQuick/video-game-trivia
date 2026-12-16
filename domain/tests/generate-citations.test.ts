@@ -7,7 +7,8 @@ const frontendSource = (n: number) => {
     const allCitations = citationsPerStem.flat();
     const frontendCitations = allCitations.filter(citation => citation.area === 'frontend');
     const sources = frontendCitations.flatMap(citation => citation.sources);
-    return sources.find(source => source.n === n);
+    const source = sources.find(candidate => candidate.n === n);
+    return source;
 };
 
 describe('the generated citation sources', () => {

@@ -16,7 +16,8 @@ export function questionsPerFactor(): Record<string, number> {
         const inFactor = workStyleBank.filter(q => q.factor === factor);
         return [factor, inFactor.length] as const;
     });
-    return Object.fromEntries(counts);
+    const countByFactor = Object.fromEntries(counts);
+    return countByFactor;
 }
 
 /**
@@ -26,7 +27,11 @@ export function unknownFactorTags(): string[] {
     const factors = workStyleBank.map(q => q.factor);
     const factorTags = new Set(factors);
     const distinctTags = [...factorTags];
-    return distinctTags.filter(factor => !WORK_STYLE_FACTORS.includes(factor));
+    const unknownTags = distinctTags.filter(factor => {
+        const isKnown = WORK_STYLE_FACTORS.includes(factor);
+        return !isKnown;
+    });
+    return unknownTags;
 }
 
 /**
@@ -37,7 +42,8 @@ export function reverseScoredPerFactor(): Record<string, number> {
         const reverseScored = workStyleBank.filter(q => q.factor === factor && q.reverseScored);
         return [factor, reverseScored.length] as const;
     });
-    return Object.fromEntries(counts);
+    const countByFactor = Object.fromEntries(counts);
+    return countByFactor;
 }
 
 /**
@@ -53,5 +59,6 @@ export function factorsWithTooFewReverseScored(): string[] {
     const reverseEntries = Object.entries(reverseCounts);
     const tooFew = reverseEntries
         .filter(([, count]) => count > 0 && count < 3);
-    return tooFew.map(([factor, count]) => `${factor} (${count})`);
+    const offenders = tooFew.map(([factor, count]) => `${factor} (${count})`);
+    return offenders;
 }

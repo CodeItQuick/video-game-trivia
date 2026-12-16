@@ -1,10 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import {describe, expect, it} from 'vitest';
 import codeReviewerQuestions from '../src/code-quality-questions/code-reviewer.js';
 import cleanCoderQuestions from '../src/code-quality-questions/clean-coder.js';
 import softwareCraftspersonQuestions from '../src/code-quality-questions/software-craftsperson.js';
 import principalEngineerQuestions from '../src/code-quality-questions/principal-engineer.js';
-import { CODE_QUALITY_CATEGORIES } from '../src/code-quality-questions/code-quality-categories.js';
-import { categoryOf, countIn } from './support/categories.js';
+import {CODE_QUALITY_CATEGORIES} from '../src/code-quality-questions/code-quality-categories.js';
+import {categoryOf, countIn} from './support/categories.js';
 
 /**
 QUIZ-211. The code quality bank is the fourth one grouped into subcategories
@@ -42,8 +42,9 @@ describe('the Code Quality bank', () => {
         const unknown = bank.filter(
             question => {
                 const category = categoryOf(question);
+                const isKnown = CODE_QUALITY_CATEGORIES.includes(category as never);
 
-                return !CODE_QUALITY_CATEGORIES.includes(category as never);
+                return !isKnown;
             },
         );
 
@@ -54,7 +55,9 @@ describe('the Code Quality bank', () => {
 
     it('uses a category nowhere but the first tag', () => {
         const misplaced = bank.filter(
-            question => CODE_QUALITY_CATEGORIES.includes(question.tags[1] as never),
+            question => {
+                return CODE_QUALITY_CATEGORIES.includes(question.tags[1] as never);
+            },
         );
 
         const misplacedQuestions = misplaced.map(question => question.question);
@@ -67,7 +70,11 @@ describe('the Code Quality bank', () => {
         const used = new Set(categories);
 
         const allCategories = [...CODE_QUALITY_CATEGORIES];
-        const unused = allCategories.filter(category => !used.has(category));
+        const unused = allCategories.filter(category => {
+            const isUsed = used.has(category);
+
+            return !isUsed;
+        });
 
         expect(unused).toEqual([]);
     });
@@ -96,7 +103,11 @@ describe('the floor under each Code Quality category', () => {
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = CODE_QUALITY_CATEGORIES.filter(
-            category => countIn(bank, category) < QUESTIONS_PER_CATEGORY,
+            category => {
+                const questionCount = countIn(bank, category);
+
+                return questionCount < QUESTIONS_PER_CATEGORY;
+            },
         );
 
         expect(short).toEqual([]);
@@ -111,7 +122,11 @@ describe('the floor under each Code Quality category', () => {
         const missing = CODE_QUALITY_CATEGORIES.flatMap(category => {
             const tierEntries = Object.entries(tiersByName);
             const emptyTiers = tierEntries
-                .filter(([, questions]) => countIn(questions, category) === 0);
+                .filter(([, questions]) => {
+                    const questionCount = countIn(questions, category);
+
+                    return questionCount === 0;
+                });
 
             return emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
         });

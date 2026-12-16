@@ -459,7 +459,10 @@ describe('lessonProblems ship it', () => {
 describe('lessonProblems game lesson', () => {
     it('accepts a game lesson far below the word floor', () => {
         const problems = lessonProblems([{ ...valid, idea: 'Short.', findings: [{ ...finding, text: 'Short.' }], myth: undefined, applyIntro: 'Short.', close: 'Short.' }], citations);
-        const wordProblems = problems.filter(problem => problem.includes('words'));
+        const wordProblems = problems.filter(problem => {
+            const isAboutWords = problem.includes('words');
+            return isAboutWords;
+        });
         expect(wordProblems).toEqual([]);
     });
 
@@ -526,7 +529,10 @@ describe('lessonProblems groups', () => {
 
         const groups = groupsOf([valid.id, 'ghost'], [valid.id]);
         const problems = lessonProblems([valid, other], citations, groups);
-        const groupProblems = problems.filter(p => p.includes('group'));
+        const groupProblems = problems.filter(p => {
+            const isAboutGroups = p.includes('group');
+            return isAboutGroups;
+        });
         expect(groupProblems)
             .toEqual(['other: in no a group', 'valid: in two a groups', 'a groups: unknown lesson ghost']);
     });

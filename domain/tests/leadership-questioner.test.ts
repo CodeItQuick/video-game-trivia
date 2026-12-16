@@ -10,7 +10,8 @@ const leadershipScoreFor = (guess: number) => {
     const questioner = new LeadershipQuestioner();
     questioner.displayQuestionAndAnswers();
     questioner.answer(guess);
-    return questioner.getStyleScores().DF;
+    const scores = questioner.getStyleScores();
+    return scores.DF;
 };
 
 /**
@@ -19,7 +20,8 @@ The result of a first answer.
 const leadershipResultFor = (guess: number) => {
     const questioner = new LeadershipQuestioner();
     questioner.displayQuestionAndAnswers();
-    return questioner.answer(guess);
+    const result = questioner.answer(guess);
+    return result;
 };
 
 describe('LeadershipQuestioner', () => {
@@ -234,7 +236,8 @@ describe('LeadershipQuestioner', () => {
         // first question identical.
         const firstStems = Array.from({ length: 20 }, () => {
             const fresh = new LeadershipQuestioner();
-            return fresh.displayQuestionAndAnswers()[0];
+            const [stem] = fresh.displayQuestionAndAnswers();
+            return stem;
         });
 
         const distinctFirstStems = new Set(firstStems);

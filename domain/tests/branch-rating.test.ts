@@ -131,7 +131,10 @@ describe('branchRating', () => {
 
     it('climbs with progress, so a level can be compared across branches', () => {
         const progressPerBranch = [0, 700, 1300, 1900];
-        const levels = progressPerBranch.map(progress => after(progress).level);
+        const levels = progressPerBranch.map(progress => {
+            const rating = after(progress);
+            return rating.level;
+        });
 
         expect(levels).toEqual([1, 2, 3, 4]);
     });

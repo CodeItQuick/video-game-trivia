@@ -85,7 +85,8 @@ const inOrder = (branches: SampledBranch[]) => branches;
 
 const sampler = (types: string[]) => {
     const branches = types.map(spyBranch);
-    return new RoleTrackQuestioner(branches, inOrder);
+    const questioner = new RoleTrackQuestioner(branches, inOrder);
+    return questioner;
 };
 
 describe('RoleTrackQuestioner — rotating across branches', () => {
@@ -116,7 +117,8 @@ describe('RoleTrackQuestioner — rotating across branches', () => {
 
         const asked = Array.from({ length: 10 }, () => {
             questioner.displayQuestionAndAnswers();
-            return questioner.currentQuestionerType();
+            const questionerType = questioner.currentQuestionerType();
+            return questionerType;
         });
 
         const distinctBranches = new Set(asked).size;
@@ -302,7 +304,10 @@ describe('the backend-developer sitting the factory builds', () => {
     it('serves ten questions without running dry', () => {
         const questioner = QuestionerFactory.create('backend-developer');
 
-        const stems = Array.from({ length: 10 }, () => questioner.displayQuestionAndAnswers()[0]);
+        const stems = Array.from({ length: 10 }, () => {
+            const [stem] = questioner.displayQuestionAndAnswers();
+            return stem;
+        });
         const nonEmptyStems = stems.filter(stem => stem.length > 0);
 
         expect(nonEmptyStems).toHaveLength(10);

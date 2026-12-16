@@ -53,7 +53,10 @@ describe('llm_fundamentals lessons', () => {
     });
 
     it('gives each lesson a full boss fight from the area bank', () => {
-        const counts = fundamentals.map(lesson => bossQuestions(lesson, citationsByStem, lessonBanks['llm_fundamentals']!).length);
+        const counts = fundamentals.map(lesson => {
+            const bossFight = bossQuestions(lesson, citationsByStem, lessonBanks['llm_fundamentals']!);
+            return bossFight.length;
+        });
 
         expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
@@ -97,7 +100,10 @@ describe('context_retrieval lessons', () => {
     });
 
     it('gives each lesson a full boss fight from the area bank', () => {
-        const counts = retrieval.map(lesson => bossQuestions(lesson, citationsByStem, lessonBanks['context_retrieval']!).length);
+        const counts = retrieval.map(lesson => {
+            const bossFight = bossQuestions(lesson, citationsByStem, lessonBanks['context_retrieval']!);
+            return bossFight.length;
+        });
 
         expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
@@ -130,7 +136,10 @@ describe('vibe_coding lessons', () => {
     });
 
     it('gives each lesson a full boss fight from the area bank', () => {
-        const counts = vibe.map(lesson => bossQuestions(lesson, citationsByStem, lessonBanks['vibe_coding']!).length);
+        const counts = vibe.map(lesson => {
+            const bossFight = bossQuestions(lesson, citationsByStem, lessonBanks['vibe_coding']!);
+            return bossFight.length;
+        });
 
         expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
@@ -163,7 +172,10 @@ describe('agent_specs lessons', () => {
     });
 
     it('gives each lesson a full boss fight from the area bank', () => {
-        const counts = specs.map(lesson => bossQuestions(lesson, citationsByStem, lessonBanks['agent_specs']!).length);
+        const counts = specs.map(lesson => {
+            const bossFight = bossQuestions(lesson, citationsByStem, lessonBanks['agent_specs']!);
+            return bossFight.length;
+        });
 
         expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
@@ -196,7 +208,10 @@ describe('llm_apis lessons', () => {
     });
 
     it('gives each lesson a full boss fight from the area bank', () => {
-        const counts = apis.map(lesson => bossQuestions(lesson, citationsByStem, lessonBanks['llm_apis']!).length);
+        const counts = apis.map(lesson => {
+            const bossFight = bossQuestions(lesson, citationsByStem, lessonBanks['llm_apis']!);
+            return bossFight.length;
+        });
 
         expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
@@ -229,7 +244,10 @@ describe('ai_workflow lessons', () => {
     });
 
     it('gives each lesson a full boss fight from the area bank', () => {
-        const counts = workflow.map(lesson => bossQuestions(lesson, citationsByStem, lessonBanks['ai_workflow']!).length);
+        const counts = workflow.map(lesson => {
+            const bossFight = bossQuestions(lesson, citationsByStem, lessonBanks['ai_workflow']!);
+            return bossFight.length;
+        });
 
         expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
@@ -262,7 +280,10 @@ describe('ai_code_review lessons', () => {
     });
 
     it('gives each lesson a full boss fight from the area bank', () => {
-        const counts = review.map(lesson => bossQuestions(lesson, citationsByStem, lessonBanks['ai_code_review']!).length);
+        const counts = review.map(lesson => {
+            const bossFight = bossQuestions(lesson, citationsByStem, lessonBanks['ai_code_review']!);
+            return bossFight.length;
+        });
 
         expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });

@@ -11,7 +11,10 @@ describe('folkloreFor', () => {
         const claims = folkloreFor('agentic_coding');
 
         expect(claims).toHaveLength(23);
-        const unkeyed = claims.filter(c => !keyed.has(c.claimId));
+        const unkeyed = claims.filter(c => {
+            const isKeyed = keyed.has(c.claimId);
+            return !isKeyed;
+        });
         const unkeyedIds = unkeyed.map(c => c.claimId);
         expect(unkeyedIds).toEqual([
             'agentic_coding-135', 'agentic_coding-142', 'agentic_coding-146',
@@ -52,7 +55,8 @@ describe('folkloreFor', () => {
         const text = claims.map(c => c.claim + c.boundary);
 
         const quoting = text.filter(t => {
-            return stems.some(stem => t.includes(stem));
+            const hasStem = stems.some(stem => t.includes(stem));
+            return hasStem;
         });
 
         expect(quoting).toEqual([]);

@@ -41,8 +41,9 @@ describe('the databases bank', () => {
         const unknown = bank.filter(
             question => {
                 const category = categoryOf(question);
+                const isKnown = DATABASES_CATEGORIES.includes(category as never);
 
-                return !DATABASES_CATEGORIES.includes(category as never);
+                return !isKnown;
             },
         );
 
@@ -53,7 +54,11 @@ describe('the databases bank', () => {
 
     it('uses a category nowhere but the first tag', () => {
         const misplaced = bank.filter(
-            question => DATABASES_CATEGORIES.includes(question.tags[1] as never),
+            question => {
+                const isCategory = DATABASES_CATEGORIES.includes(question.tags[1] as never);
+
+                return isCategory;
+            },
         );
 
         const misplacedQuestions = misplaced.map(question => question.question);
@@ -66,7 +71,11 @@ describe('the databases bank', () => {
         const used = new Set(categories);
 
         const allCategories = [...DATABASES_CATEGORIES];
-        const unused = allCategories.filter(category => !used.has(category));
+        const unused = allCategories.filter(category => {
+            const isUsed = used.has(category);
+
+            return !isUsed;
+        });
 
         expect(unused).toEqual([]);
     });
@@ -84,7 +93,11 @@ describe('the floor under each databases category', () => {
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = DATABASES_CATEGORIES.filter(
-            category => countIn(bank, category) < QUESTIONS_PER_CATEGORY,
+            category => {
+                const questionCount = countIn(bank, category);
+
+                return questionCount < QUESTIONS_PER_CATEGORY;
+            },
         );
 
         expect(short).toEqual([]);
@@ -103,9 +116,15 @@ describe('the floor under each databases category', () => {
         const missing = DATABASES_CATEGORIES.flatMap(category => {
             const tiers = Object.entries(tiersByName);
             const emptyTiers = tiers
-                .filter(([, questions]) => countIn(questions, category) === 0);
+                .filter(([, questions]) => {
+                    const questionCount = countIn(questions, category);
 
-            return emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
+                    return questionCount === 0;
+                });
+
+            const missingTiers = emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
+
+            return missingTiers;
         });
 
         expect(missing).toEqual([]);

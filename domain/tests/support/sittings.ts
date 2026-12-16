@@ -56,7 +56,10 @@ const MBTI_PAIRS: ReadonlyArray<[string, string, string]> = [
 The dimension pair a displayed MBTI category belongs to.
 */
 export function mbtiDimensionPair(category: string): string {
-    const pair = MBTI_PAIRS.find(([one, other]) => category.includes(one) || category.includes(other));
+    const pair = MBTI_PAIRS.find(([one, other]) => {
+        const isInPair = category.includes(one) || category.includes(other);
+        return isInPair;
+    });
     return pair ? pair[2] : 'unknown';
 }
 
@@ -100,11 +103,12 @@ export function mbtiStems(questioner: {
     displayQuestionAndAnswers(ordering?: number): (string | undefined)[];
     answer(guess: number): unknown;
 }, count: number): string[] {
-    return Array.from({ length: count }, () => {
+    const stems = Array.from({ length: count }, () => {
         const shown = questioner.displayQuestionAndAnswers(0)[0] as string;
         questioner.answer(MBTI_MOSTLY_AGREE);
         return shown;
     });
+    return stems;
 }
 
 // ── Work Style ────────────────────────────────────────────────────────────
@@ -116,7 +120,8 @@ Every factor a sitting scores, all at the same value.
 */
 export function everyFactorAt(score: number): Record<string, number> {
     const scores = WORK_STYLE_FACTORS.map(factor => [factor, score]);
-    return Object.fromEntries(scores);
+    const scoreByFactor = Object.fromEntries(scores);
+    return scoreByFactor;
 }
 
 /**
@@ -151,5 +156,7 @@ export const belowTheScale: AnswerStrategy<WorkStyleQuestioner> =
 export const favourPatienceOnly: AnswerStrategy<WorkStyleQuestioner> =
     q => {
         const isPatience = q.getCurrentFactor() === 'patience';
-        return isPatience ? favourTheFactor(q) : opposeTheFactor(q);
+        const strategy = isPatience ? favourTheFactor : opposeTheFactor;
+        const choice = strategy(q);
+        return choice;
     };

@@ -43,8 +43,14 @@ describe('the claims offered for grading', () => {
         const offered = new Set(['strong', 'moderate', 'contested', 'folklore']);
 
         const questions = gradeQuestions();
-        const grades = questions.map(question => question.citations()[0]!.grade);
-        const outside = grades.filter(grade => !offered.has(grade));
+        const grades = questions.map(question => {
+            const [citation] = question.citations();
+            return citation!.grade;
+        });
+        const outside = grades.filter(grade => {
+            const isOffered = offered.has(grade);
+            return !isOffered;
+        });
 
         expect(outside).toEqual([]);
     });
@@ -61,7 +67,10 @@ describe('the claims offered for grading', () => {
 
     it('names the grade and its boundary in the reveal', () => {
         const questions = gradeQuestions();
-        const bounded = questions.find(question => question.citations()[0]!.boundary);
+        const bounded = questions.find(question => {
+            const [citation] = question.citations();
+            return citation!.boundary;
+        });
 
         const explanation = bounded!.explanation();
         expect(explanation).toContain('Graded');
@@ -75,7 +84,8 @@ describe('the claims offered for grading', () => {
         const slots = [0, 1, 2, 4];
         const gradesPerQuestion = firstTwenty.map(question => {
             const grades = slots.map(slot => question.answer(slot));
-            return new Set(grades).size;
+            const distinctGrades = new Set(grades);
+            return distinctGrades.size;
         });
 
         expect(gradesPerQuestion).toEqual([4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]);
@@ -119,7 +129,11 @@ describe('GradeTheClaimQuestioner', () => {
         const slots = [0, 1, 2, 3];
         const creditsPerQuestion = Array.from({ length: 10 }, () => {
             questioner.displayQuestionAndAnswers();
-            return slots.map(slot => questioner.answer(slot).partialCredit);
+            const credits = slots.map(slot => {
+                const outcome = questioner.answer(slot);
+                return outcome.partialCredit;
+            });
+            return credits;
         });
         const credits = creditsPerQuestion.flat();
 
@@ -131,7 +145,8 @@ describe('GradeTheClaimQuestioner', () => {
 
         const areas = Array.from({ length: 10 }, () => {
             questioner.displayQuestionAndAnswers();
-            return questioner.getCurrentCategory();
+            const area = questioner.getCurrentCategory();
+            return area;
         });
 
         const repeats = areas.filter((area, index) => area === areas[index - 1]);

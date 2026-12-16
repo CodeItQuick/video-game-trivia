@@ -46,13 +46,16 @@ const runner = {
         return runner.names;
     },
     promptNumber(){
-        return runner.numPlayers.shift() || 1;
+        const playerCount = runner.numPlayers.shift();
+        return playerCount || 1;
     },
     promptAnswer(){
-        return runner.answers.shift() || 3;
+        const answer = runner.answers.shift();
+        return answer || 3;
     },
     promptQuestion() {
-        return new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
+        const question = new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
+        return question;
     }
 };
 
