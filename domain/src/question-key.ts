@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { hash } from 'node:crypto';
 import type { Question } from './question.js';
 
 const ANSWER_SLOTS = [0, 1, 2, 3, 4, 5];
@@ -20,7 +20,7 @@ export function questionKey(question: Pick<Question, 'message' | 'answer'>): str
     const answers = ANSWER_SLOTS.map(slot => question.answer(slot));
     const parts = [message, ...answers];
     const text = parts.join(' ');
-    const digest = createHash('sha1').update(text).digest('base64');
+    const digest = hash('sha1', text, 'base64');
     const shortDigest = digest.slice(0, 12);
     return shortDigest;
 }
