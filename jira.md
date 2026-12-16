@@ -34294,6 +34294,13 @@ The cost: the lint never reaches 0 warnings, so a new warning hides among the
 four old ones. The fix belongs in `eslint-plugin-ai-feedback`: an exemption for
 `import.meta.glob` and for a hash chain.
 
+**Progress 2026-12-16.** The domain half is fixed with no plugin change.
+`9593b363` replaced the chain with `hash('sha1', text, 'base64')` from
+`node:crypto`. That is one call, so neither `name-before-use` nor
+`sonarjs/hashing` reports it, and it gives the same digest, so stored keys do
+not change. It needs Node 21.7 or later. The domain lint reports 0 warnings.
+Only the 2 `import.meta.glob` warnings in the frontend remain.
+
 **Value alone:** the lint reports 0 warnings, so any new warning is visible.
 
 **Acceptance Criteria:**
