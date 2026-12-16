@@ -43,10 +43,10 @@ const session = useAuthSession();
  * thing it guards.
  */
 const removeAccount = async () => {
-  if (!window.confirm('Delete your account and every result kept against it? This cannot be undone.')) return;
+  if (!window.confirm('Delete your account and every result kept against it? This cannot be undone.')) {return;}
 
   const deleted = await didDeleteAccount(props.hostAddress, await session.token());
-  if (deleted) session.logOut();
+  if (deleted) {session.logOut();}
 };
 </script>
 

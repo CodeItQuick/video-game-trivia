@@ -24,7 +24,7 @@ const binColumns = computed(() => ({ '--bin-columns': `repeat(${props.graphic.bi
 const inBin = (bin: number) => props.graphic.cards.filter((_, index) => placed.value[index] === bin);
 
 const place = (bin: number) => {
-  if (selected.value === null) return;
+  if (selected.value === null) {return;}
   const card = props.graphic.cards[selected.value]!;
   placed.value[selected.value] = bin;
   selected.value = null;

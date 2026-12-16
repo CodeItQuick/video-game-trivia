@@ -18,7 +18,7 @@ const load = async () => {
   error.value = null;
   try {
     const response = await fetch(`${props.hostAddress}/api/folklore?area=${encodeURIComponent(props.area)}`);
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
     listing.value = await response.json();
   } catch {
     error.value = 'Failed to load the folklore.';

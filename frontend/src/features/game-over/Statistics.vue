@@ -27,7 +27,7 @@ const fetchStatistics = async () => {
   try {
     loading.value = true;
     const response = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`);
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
     stats.value = await response.json();
   } catch (e) {
     error.value = 'Failed to load statistics. Please try again.';
@@ -51,21 +51,21 @@ const dialog = ref<HTMLDialogElement | null>(null);
 watch(() => props.show, async (show) => {
   await nextTick();
   const el = dialog.value;
-  if (!el) return;
-  if (show && !el.open) el.showModal?.();
-  if (!show && el.open) el.close?.();
+  if (!el) {return;}
+  if (show && !el.open) {el.showModal?.();}
+  if (!show && el.open) {el.close?.();}
 });
 
 // Escape and any other native dismissal route back through the parent's state.
 // Guarded on props.show so closing from the parent does not emit a second time.
 const closeFromNative = () => {
-  if (props.show) emit('close');
+  if (props.show) {emit('close');}
 };
 
 // On a <dialog> the backdrop is the element itself, so a click that lands on
 // it rather than on the content is a click outside.
 const closeFromBackdrop = (event: MouseEvent) => {
-  if (event.target === dialog.value) emit('close');
+  if (event.target === dialog.value) {emit('close');}
 };
 </script>
 

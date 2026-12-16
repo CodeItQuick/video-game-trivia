@@ -19,9 +19,9 @@ watch(shipped, done => emit('finished', done), { immediate: true });
 const isAnswer = (option: ShipItOption) => !option.claimId;
 
 const pick = (option: ShipItOption) => {
-  if (shipped.value || ruledOut.value.includes(option.text)) return;
-  if (isAnswer(option)) shipped.value = true;
-  else ruledOut.value.push(option.text);
+  if (shipped.value || ruledOut.value.includes(option.text)) {return;}
+  if (isAnswer(option)) {shipped.value = true;}
+  else {ruledOut.value.push(option.text);}
   announcement.value = shipped.value ? resultText.value : `Wrong call: ${option.text}`;
   // QUIZ-701. A picked option is disabled and loses the focus, so the focus moves to the feedback the pick opened.
   const item = options.value.indexOf(option);

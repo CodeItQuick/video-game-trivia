@@ -209,7 +209,7 @@ const load = async () => {
       `${props.hostAddress}/api/track?track=${encodeURIComponent(id)}&player_id=${playerId()}`,
       ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
     );
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
     track.value = await response.json();
     document.title = pageTitle(track.value!.label);
   } catch {
@@ -245,7 +245,7 @@ const starting = ref<string | null>(null);
  */
 const nextStepId = computed<string | undefined>(() => {
   const branches = track.value?.branches ?? [];
-  if (!branches.some(branch => (branch.rating?.level ?? 0) > 0)) return undefined;
+  if (!branches.some(branch => (branch.rating?.level ?? 0) > 0)) {return undefined;}
   return branches.find(branch => branch.built && !branch.progress?.complete)?.id;
 });
 
@@ -281,8 +281,8 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   starting.value = startingId;
   try {
     const started = await startQuiz(props.hostAddress, questionerType, tags, await session.token());
-    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType, started.notice);
-    else error.value = started.error;
+    if (started.sessionId) {emit('gameCreated', started.sessionId, questionerType, started.notice);}
+    else {error.value = started.error;}
   } finally {
     starting.value = null;
   }

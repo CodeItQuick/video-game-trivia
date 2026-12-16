@@ -14,9 +14,9 @@ const error = ref<string | null>(null);
 const hasProfile = computed(() => factors.value.length > 0);
 
 const barClass = (score: number): string => {
-  if (score >= 75) return 'bg-sage';
-  if (score >= 55) return 'bg-grade-strong';
-  if (score >= 45) return 'bg-amber';
+  if (score >= 75) {return 'bg-sage';}
+  if (score >= 55) {return 'bg-grade-strong';}
+  if (score >= 45) {return 'bg-amber';}
   return 'bg-rose-text';
 };
 
@@ -24,7 +24,7 @@ const fetchProfile = async () => {
   error.value = null;
   try {
     const response = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`);
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
     const stats = await response.json();
     factors.value = toFactorScores(stats.personalityScores);
     topFactor.value = stats.personalityType ?? '';

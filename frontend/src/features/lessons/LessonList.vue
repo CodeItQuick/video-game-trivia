@@ -35,7 +35,7 @@ const load = async () => {
       `${props.hostAddress}/api/lessons?area=${encodeURIComponent(props.area)}&player_id=${playerId()}`,
       ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
     );
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
     listing.value = await response.json();
     // QUIZ-889. Awaited, so the sections do not change from groups to topics after the page draws.
     await loadBranchLabel();
@@ -61,14 +61,14 @@ const branch = ref<Branch | null>(null);
 const branchLabel = computed(() => branch.value?.label ?? null);
 const loadBranchLabel = async () => {
   const { branchId, trackId } = listing.value ?? {};
-  if (!branchId || !trackId) return;
+  if (!branchId || !trackId) {return;}
   try {
     const token = await session.token();
     const response = await fetch(
       `${props.hostAddress}/api/track?track=${encodeURIComponent(trackId)}&player_id=${playerId()}`,
       ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
     );
-    if (!response.ok) return;
+    if (!response.ok) {return;}
     const track: { branches?: Branch[] } = await response.json();
     branch.value = track.branches?.find(candidate => candidate.id === branchId) ?? null;
   } catch {
@@ -87,7 +87,7 @@ const scrollToLinkedGroup = async () => {
   } catch {
     return;
   }
-  if (!wanted) return;
+  if (!wanted) {return;}
   await nextTick();
   // The data attribute holds the bank category as sent, because the heading shows it in sentence case. QUIZ-689.
   const heading = [...(root.value?.querySelectorAll<HTMLElement>('.lesson-group-title') ?? [])].find(h => h.dataset.group === wanted);
@@ -105,12 +105,12 @@ onMounted(async () => {
 const sections = computed(() => {
   const lessons = listing.value?.lessons ?? [];
   const topics = branch.value?.topics;
-  if (topics?.length) return topics.map(topic => ({ title: topic.title as string | null, passed: topic.passed === true, lessons: lessons.filter(lesson => lesson.group === topic.title) }));
+  if (topics?.length) {return topics.map(topic => ({ title: topic.title as string | null, passed: topic.passed === true, lessons: lessons.filter(lesson => lesson.group === topic.title) }));}
   const result: { title: string | null; passed: boolean; lessons: Summary[] }[] = [];
   for (const lesson of lessons) {
     const last = result[result.length - 1];
-    if (last && last.title === lesson.group) last.lessons.push(lesson);
-    else result.push({ title: lesson.group, passed: false, lessons: [lesson] });
+    if (last && last.title === lesson.group) {last.lessons.push(lesson);}
+    else {result.push({ title: lesson.group, passed: false, lessons: [lesson] });}
   }
   return result;
 });
@@ -120,7 +120,7 @@ const lessonHref = (lesson: Summary) =>
   lesson.status === 'started' && rememberedStep(lesson.id) > 1 ? `?lesson=${lesson.id}&step=${rememberedStep(lesson.id)}` : `?lesson=${lesson.id}`;
 // QUIZ-705. The tab names the branch once the track says what it is called.
 watchEffect(() => {
-  if (listing.value) document.title = pageTitle(branchLabel.value ? `${branchLabel.value} lessons` : 'Lessons');
+  if (listing.value) {document.title = pageTitle(branchLabel.value ? `${branchLabel.value} lessons` : 'Lessons');}
 });
 onUnmounted(() => {
   document.title = SITE_TITLE;
@@ -139,7 +139,7 @@ const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId
 /** QUIZ-887, QUIZ-889. The same figure as the branch card: rounded down, capped at 100. */
 const quizPercent = computed(() => {
   const rating = branch.value?.rating;
-  if (!rating || rating.level === 0) return null;
+  if (!rating || rating.level === 0) {return null;}
   return Math.min(100, Math.floor((rating.progress / rating.threshold) * 100));
 });
 
@@ -151,13 +151,13 @@ const topicQuizLabel = (section: { title: string | null; passed: boolean }) =>
   starting.value === section.title ? 'Starting…' : section.passed ? 'Quiz again' : 'Quiz this topic';
 const startTopicQuiz = async (topic: string | null) => {
   const questionerType = branch.value?.questionerType;
-  if (!questionerType) return;
+  if (!questionerType) {return;}
   quizError.value = null;
   starting.value = topic ?? '';
   try {
     const started = await startQuiz(props.hostAddress, questionerType, topic ? [topic] : [], await session.token());
-    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType, started.notice, topic ?? undefined);
-    else quizError.value = started.error;
+    if (started.sessionId) {emit('gameCreated', started.sessionId, questionerType, started.notice, topic ?? undefined);}
+    else {quizError.value = started.error;}
   } finally {
     starting.value = null;
   }

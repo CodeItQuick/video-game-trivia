@@ -32,7 +32,7 @@ const judged = computed(() => picks.value.filter(pick => pick !== null).length);
 watch(judged, count => emit('finished', count === props.checks.length), { immediate: true });
 
 const pick = (index: number, verdict: Verdict) => {
-  if (picks.value[index] !== null) return;
+  if (picks.value[index] !== null) {return;}
   picks.value[index] = verdict;
   // Named by its number, so two results in the same words still change the region.
   announcement.value = `Statement ${index + 1}: ${resultText(index)}`;
@@ -42,7 +42,7 @@ const pick = (index: number, verdict: Verdict) => {
 
 const dotClass = (index: number) => {
   const chosen = picks.value[index];
-  if (chosen === null) return 'border-border-control';
+  if (chosen === null) {return 'border-border-control';}
   return chosen === props.checks[index]!.verdict ? 'bg-correct border-correct' : 'bg-incorrect border-incorrect';
 };
 </script>

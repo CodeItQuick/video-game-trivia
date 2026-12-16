@@ -49,8 +49,8 @@ const getVariantClasses = (variant?: string) => {
 // 'grid' lays the buttons out two across, collapsing to one column on narrow
 // screens where two would leave each button too cramped to read.
 const getLayoutClasses = () => {
-  if (props.direction === 'grid') return 'grid grid-cols-1 sm:grid-cols-2';
-  if (props.direction === 'vertical') return 'flex flex-col';
+  if (props.direction === 'grid') {return 'grid grid-cols-1 sm:grid-cols-2';}
+  if (props.direction === 'vertical') {return 'flex flex-col';}
   return 'flex flex-row flex-wrap';
 };
 

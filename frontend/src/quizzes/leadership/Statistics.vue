@@ -20,7 +20,7 @@ const readableName = computed(() => styleName(style.value));
 /** Each dimension with the pole it leaned to and how far, strongest first. */
 const leanings = computed(() => {
   const current = scores.value;
-  if (!current) return [];
+  if (!current) {return [];}
 
   return leadershipDimensions
     .map(dimension => {

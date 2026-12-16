@@ -39,7 +39,7 @@ const askQuestion = async () => {
   questionError.value = null;
   try {
     const response = await fetch(`${props.hostAddress}/api/ask-question?session_id=${props.sessionId}`);
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
     const askQuestionResponse = await response.json();
     console.log(askQuestionResponse);
     currentCategory.value = askQuestionResponse?.category || '';
@@ -53,12 +53,12 @@ const askQuestion = async () => {
 };
 
 const answerQuestion = async (answerIdx: number) => {
-  if (answering.value) return;
+  if (answering.value) {return;}
   answering.value = true;
   actionError.value = null;
   try {
     const response = await fetch(`${props.hostAddress}/api/answer-question?answer_idx=${answerIdx}&session_id=${props.sessionId}`);
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
     const answerQuestionResponse = await response.json();
     console.log(answerQuestionResponse);
 
@@ -88,7 +88,7 @@ const endTurn = async () => {
     // The rotated-player payload is no longer rendered anywhere, so the call is
     // made for its server-side effect and the body is discarded.
     const response = await fetch(`${props.hostAddress}/api/end-turn?session_id=${props.sessionId}`);
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
   } catch (e) {
     // Deliberately not shown. There is no turn-advance control, so "try again"
     // named an action the player cannot take, and the next question loads

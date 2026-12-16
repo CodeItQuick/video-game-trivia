@@ -35,7 +35,7 @@ const fetchMBTIType = async () => {
   error.value = null;
   try {
     const response = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`);
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
     const stats = await response.json();
     if (stats.personalityType) {
       mbtiType.value = stats.personalityType;

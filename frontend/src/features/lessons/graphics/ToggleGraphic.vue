@@ -10,7 +10,7 @@ const state = computed(() => props.graphic.states[Number(open.value)]!);
 
 // An empty value means the reader clicked the open control. Keep the open state.
 const select = (value: unknown) => {
-  if (typeof value === 'string' && value !== '') open.value = value;
+  if (typeof value === 'string' && value !== '') {open.value = value;}
 };
 </script>
 

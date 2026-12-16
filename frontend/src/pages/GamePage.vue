@@ -119,8 +119,8 @@ const onReplay = async () => {
 // The open track returns to its page. Another track is a new URL, since the
 // track is read once at boot.
 const handleNavClick = (trackId: string) => {
-  if (trackId === requestedTrack) currentPage.value = 'role-track';
-  else window.location.assign(`?track=${trackId}`);
+  if (trackId === requestedTrack) {currentPage.value = 'role-track';}
+  else {window.location.assign(`?track=${trackId}`);}
 };
 
 // Handle back button from UserProfile

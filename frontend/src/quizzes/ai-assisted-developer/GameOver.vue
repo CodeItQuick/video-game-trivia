@@ -25,11 +25,11 @@ const declined = ref(false);
  * being told the same thing twice rather than two different things.
  */
 const getRankName = (mmr: number): string => {
-  if (mmr < 2000) return 'Aspiring AI-Assisted Developer';
-  if (mmr < 2500) return 'Junior AI-Assisted Developer';
-  if (mmr < 3000) return 'AI-Assisted Developer';
-  if (mmr < 3500) return 'Senior AI-Assisted Developer';
-  if (mmr < 4000) return 'Staff AI-Assisted Developer';
+  if (mmr < 2000) {return 'Aspiring AI-Assisted Developer';}
+  if (mmr < 2500) {return 'Junior AI-Assisted Developer';}
+  if (mmr < 3000) {return 'AI-Assisted Developer';}
+  if (mmr < 3500) {return 'Senior AI-Assisted Developer';}
+  if (mmr < 4000) {return 'Staff AI-Assisted Developer';}
   return '🏆 Principal AI-Assisted Developer';
 };
 </script>

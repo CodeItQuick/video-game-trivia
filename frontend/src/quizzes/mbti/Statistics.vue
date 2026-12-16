@@ -10,7 +10,7 @@ const props = defineProps<{
 const calculatedMBTIType = computed(() => props.stats.personalityType ?? '');
 
 const mbtiDimensionData = computed(() => {
-  if (!props.stats.personalityScores) return [];
+  if (!props.stats.personalityScores) {return [];}
   const scores = props.stats.personalityScores as unknown as MBTIScores;
 
   return [

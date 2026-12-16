@@ -36,9 +36,9 @@ const resultText = computed(() =>
 const announcement = computed(() => (picked.value === null ? '' : resultText.value));
 
 const pick = (option: number) => {
-  if (picked.value !== null) return;
+  if (picked.value !== null) {return;}
   picked.value = option;
-  if (option === winner.value) score.value++;
+  if (option === winner.value) {score.value++;}
   focus(() => nextButton.value);
 };
 
@@ -54,8 +54,8 @@ const next = () => {
 };
 
 const optionClass = (option: number) => {
-  if (picked.value === null) return 'border-border-control hover:bg-bg';
-  if (option === winner.value) return 'border-correct text-correct font-semibold';
+  if (picked.value === null) {return 'border-border-control hover:bg-bg';}
+  if (option === winner.value) {return 'border-correct text-correct font-semibold';}
   return option === picked.value ? 'border-incorrect text-incorrect' : 'border-border-control';
 };
 </script>

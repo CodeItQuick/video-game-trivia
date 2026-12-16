@@ -19,10 +19,10 @@ const fetchLeadershipStyle = async () => {
   error.value = null;
   try {
     const response = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`);
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
     const stats = await response.json();
-    if (stats.personalityType) style.value = stats.personalityType;
-    if (stats.personalityScores) scores.value = stats.personalityScores;
+    if (stats.personalityType) {style.value = stats.personalityType;}
+    if (stats.personalityScores) {scores.value = stats.personalityScores;}
   } catch {
     error.value = 'Failed to load your leadership style. Please try again.';
   }

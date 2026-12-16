@@ -4,14 +4,14 @@ const props = defineProps<{
 }>();
 
 const getRankName = (mmr: number): string => {
-  if (mmr < 2000) return 'Learning the Basics';
-  if (mmr < 2500) return 'Junior Developer';
-  if (mmr < 3000) return 'Mid-Level Developer';
-  if (mmr < 3500) return 'Senior Developer';
-  if (mmr < 4000) return 'Staff Engineer';
-  if (mmr < 4500) return 'Principal Engineer';
-  if (mmr < 5000) return 'Distinguished Engineer';
-  if (mmr < 5500) return 'Technical Fellow';
+  if (mmr < 2000) {return 'Learning the Basics';}
+  if (mmr < 2500) {return 'Junior Developer';}
+  if (mmr < 3000) {return 'Mid-Level Developer';}
+  if (mmr < 3500) {return 'Senior Developer';}
+  if (mmr < 4000) {return 'Staff Engineer';}
+  if (mmr < 4500) {return 'Principal Engineer';}
+  if (mmr < 5000) {return 'Distinguished Engineer';}
+  if (mmr < 5500) {return 'Technical Fellow';}
   return '🏆 Tech Legend';
 };
 </script>

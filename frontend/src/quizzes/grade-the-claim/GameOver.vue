@@ -8,10 +8,10 @@ const props = defineProps<{
  * claim, which is the only thing this mode asks about.
  */
 const getRankName = (mmr: number): string => {
-  if (mmr < 2000) return 'Takes It On Faith';
-  if (mmr < 2500) return 'Spots The Weak Ones';
-  if (mmr < 3000) return 'Weighs The Evidence';
-  if (mmr < 3500) return 'Reads The Boundary';
+  if (mmr < 2000) {return 'Takes It On Faith';}
+  if (mmr < 2500) {return 'Spots The Weak Ones';}
+  if (mmr < 3000) {return 'Weighs The Evidence';}
+  if (mmr < 3500) {return 'Reads The Boundary';}
   return '🏆 Grades It Like The Ledger';
 };
 </script>

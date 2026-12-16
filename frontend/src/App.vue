@@ -14,7 +14,7 @@ const session = useAuthSession();
 watch(
   session.isAuthenticated,
   async loggedIn => {
-    if (loggedIn) await didClaimHistory(hostAddress, await session.token());
+    if (loggedIn) {await didClaimHistory(hostAddress, await session.token());}
   },
   { immediate: true },
 );

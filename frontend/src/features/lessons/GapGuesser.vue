@@ -58,8 +58,8 @@ const announcement = computed(() => (locked.value ? resultText.value : ''));
 
 const lock = () => {
   locked.value = true;
-  if (deferred.value) emit('guessed', round.value.claimId, guess.value);
-  else total.value += score.value;
+  if (deferred.value) {emit('guessed', round.value.claimId, guess.value);}
+  else {total.value += score.value;}
   focus(() => nextButton.value);
 };
 

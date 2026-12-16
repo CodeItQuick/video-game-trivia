@@ -41,7 +41,7 @@ const load = async () => {
       notFound.value = true;
       return;
     }
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
     lesson.value = await response.json();
     void loadSeeLessonTitle();
     void recordProgress(stepIndex.value === steps.value.length - 1);
@@ -83,10 +83,10 @@ onMounted(load);
 const seeLessonTitle = ref<string | null>(null);
 const loadSeeLessonTitle = async () => {
   const seeLessonId = lesson.value?.bossFight?.seeLessonId;
-  if (!seeLessonId || seeLessonId === lesson.value?.nextLesson?.id) return;
+  if (!seeLessonId || seeLessonId === lesson.value?.nextLesson?.id) {return;}
   try {
     const response = await fetch(`${props.hostAddress}/api/lessons?area=${encodeURIComponent(lesson.value!.area)}`);
-    if (!response.ok) return;
+    if (!response.ok) {return;}
     const listing: { lessons: { id: string; title: string }[] } = await response.json();
     seeLessonTitle.value = listing.lessons.find(candidate => candidate.id === seeLessonId)?.title ?? null;
   } catch {
@@ -116,7 +116,7 @@ const guessLine = (claimId: string) => {
 // QUIZ-729. A table row that names a claim carries the badge of the finding on that claim.
 const rowBadges = computed(() => {
   const graphic = lesson.value?.show.graphic;
-  if (graphic?.kind !== 'table' || !graphic.claimIds) return undefined;
+  if (graphic?.kind !== 'table' || !graphic.claimIds) {return undefined;}
   return graphic.claimIds.map(claimId => {
     const label = lesson.value?.findings?.find(finding => finding.claimId === claimId)?.badge;
     const grade = lesson.value?.claims.find(claim => claim.claimId === claimId)?.grade;
@@ -154,7 +154,7 @@ const showStep = async (step: number) => {
   pageTop.value?.focus();
 };
 const goToStep = (event: MouseEvent, index: number) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {return;}
   event.preventDefault();
   window.history.pushState(null, '', stepHref(index));
   void showStep(index + 1);
@@ -162,14 +162,14 @@ const goToStep = (event: MouseEvent, index: number) => {
 };
 const onPopState = () => {
   const link = lessonLinkFromLocation(window.location.search);
-  if (link.kind === 'lesson' && link.id === props.lessonId) void showStep(link.step);
+  if (link.kind === 'lesson' && link.id === props.lessonId) {void showStep(link.step);}
 };
 onMounted(() => window.addEventListener('popstate', onPopState));
 onUnmounted(() => window.removeEventListener('popstate', onPopState));
 
 // QUIZ-705. The tab names the step and the lesson, so a screen reader hears where a step change went.
 watch([lesson, stepIndex], () => {
-  if (lesson.value) document.title = pageTitle(`Step ${stepIndex.value + 1} of ${steps.value.length}`, lesson.value.title);
+  if (lesson.value) {document.title = pageTitle(`Step ${stepIndex.value + 1} of ${steps.value.length}`, lesson.value.title);}
 });
 onUnmounted(() => {
   document.title = SITE_TITLE;

@@ -20,7 +20,7 @@ const topic = ref<string | null>(null);
 
 const getJson = async (path: string) => {
   const response = await fetch(`${props.hostAddress}${path}`);
-  if (!response.ok) throw new Error(`Server error: ${response.status}`);
+  if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
   return response.json();
 };
 

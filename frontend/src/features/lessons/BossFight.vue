@@ -42,10 +42,10 @@ const resultText = computed(() => {
 const announcement = computed(() => (picked.value === null ? '' : `${resultText.value}${defeated.value ? ' Out of hearts.' : ''}`));
 
 const pick = (option: number) => {
-  if (picked.value !== null) return;
+  if (picked.value !== null) {return;}
   picked.value = option;
-  if (option === question.value.answer) hits.value++;
-  else hearts.value--;
+  if (option === question.value.answer) {hits.value++;}
+  else {hearts.value--;}
   focus('.boss-next, .boss-lost .boss-retry');
 };
 
@@ -64,8 +64,8 @@ const retry = () => {
 };
 
 const optionClass = (option: number) => {
-  if (picked.value === null) return 'border-border-control hover:bg-bg';
-  if (option === question.value.answer) return 'border-correct text-correct font-semibold';
+  if (picked.value === null) {return 'border-border-control hover:bg-bg';}
+  if (option === question.value.answer) {return 'border-correct text-correct font-semibold';}
   return option === picked.value ? 'border-incorrect text-incorrect' : 'border-border-control';
 };
 </script>

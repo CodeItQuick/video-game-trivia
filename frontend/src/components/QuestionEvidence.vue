@@ -13,7 +13,7 @@ const props = defineProps<{
 const lessons = computed(() => {
   const byId = new Map<string, { id: string; title: string }>();
   for (const citation of props.review.citations ?? []) {
-    for (const lesson of props.lessonIndex?.[citation.claimId] ?? []) byId.set(lesson.id, lesson);
+    for (const lesson of props.lessonIndex?.[citation.claimId] ?? []) {byId.set(lesson.id, lesson);}
   }
   return [...byId.values()];
 });

@@ -18,16 +18,16 @@ const resultText = computed(() =>
 const announcement = computed(() => (accused.value === null ? '' : `${resultText.value} ${props.detective.solution}`));
 
 const open = (clue: number) => {
-  if (!opened.value.includes(clue)) opened.value.push(clue);
+  if (!opened.value.includes(clue)) {opened.value.push(clue);}
 };
 
 const accuse = (suspect: number) => {
-  if (accused.value === null) accused.value = suspect;
+  if (accused.value === null) {accused.value = suspect;}
 };
 
 const suspectClass = (suspect: number) => {
-  if (accused.value === null) return 'border-border-control hover:bg-bg';
-  if (suspect === props.detective.culprit) return 'border-correct text-correct font-semibold';
+  if (accused.value === null) {return 'border-border-control hover:bg-bg';}
+  if (suspect === props.detective.culprit) {return 'border-correct text-correct font-semibold';}
   return suspect === accused.value ? 'border-incorrect text-incorrect' : 'border-border-control';
 };
 </script>

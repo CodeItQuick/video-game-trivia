@@ -8,10 +8,10 @@ const props = defineProps<{
  * folklore, which is the only thing this mode asks about.
  */
 const getRankName = (mmr: number): string => {
-  if (mmr < 2000) return 'Repeats What It Heard';
-  if (mmr < 2500) return 'Checks Sometimes';
-  if (mmr < 3000) return 'Asks For The Study';
-  if (mmr < 3500) return 'Reads The Study';
+  if (mmr < 2000) {return 'Repeats What It Heard';}
+  if (mmr < 2500) {return 'Checks Sometimes';}
+  if (mmr < 3000) {return 'Asks For The Study';}
+  if (mmr < 3500) {return 'Reads The Study';}
   return '🏆 Knows What Was Measured';
 };
 </script>
