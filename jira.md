@@ -34019,6 +34019,8 @@ did not record as a pass.
 
 ## E64 — Readability Warning Fixes
 
+**E64 is complete, 2026-12-16.** The readability warnings that `eslint-plugin-ai-feedback` 1.2.0 added are at 0 in domain, server and frontend, and QUIZ-907 type-checks the domain tests in the build. The full suite passes: domain 1005, server 374, frontend 1400, e2e 48. The `adversarial-pr-review` of E64 to E66 ran 8 hunters and 4 refuters, and 2 of 4 findings survived. QUIZ-922 (a blank page with Auth0 configured) is fixed, and QUIZ-923 holds the minor one.
+
 Filed on 2026-12-07. `eslint-plugin-ai-feedback` 1.2.0 added two rules,
 `max-expression-depth` and `no-chained-array-method`. Its commit `698008e` put
 them in a `readability` config, and the domain, server and frontend lint configs
@@ -34400,6 +34402,8 @@ The cost: small. Nothing loads `server/.env` during `npm test`, so the gap opens
 ---
 
 ## E66 — Server and Frontend Lint Warning Fixes
+
+**E66 is complete, 2026-12-16.** The server and frontend lint report 0 errors and 0 warnings, except the 2 `import.meta.glob` warnings that QUIZ-913 holds. The `adversarial-pr-review` of E64 to E66 ran 8 hunters and 4 refuters, and 2 of 4 findings survived. QUIZ-922 (a blank page with Auth0 configured) is fixed, and QUIZ-923 holds the minor one.
 
 Filed on 2026-12-16. The domain lint reached 0 errors and 0 warnings that day
 (`4320e415` to `95d37dd6`). The server and frontend lint report 0 errors but
