@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build --emptyOutDir",
+    "build": "vue-tsc -b && vite build --emptyOutDir && npm run typecheck:tests",
+    "typecheck:tests": "vue-tsc --noEmit -p tsconfig.test.json",
     "preview": "vite preview",
     "test": "vitest run --environment jsdom",
     "check:tokens": "node scripts/check-tokens.mjs",
