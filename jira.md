@@ -34385,7 +34385,8 @@ The cost: every build with an Auth0 tenant shows a blank page. The committed `se
 ---
 
 ### QUIZ-923 · A role-test crediting test reads the tier from the store that wrote it
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-16. The test records the tier through one `tiers()` call and reads it through another (`fc543bb7`). The lint of `server/tests` reports 0 problems, and the 374 server tests pass.
 
 **Discovered by:** the adversarial review of E64 to E66 on 2026-12-16. A hunter found it, and a refuter confirmed it with a condition.
 
@@ -35436,4 +35437,4 @@ QUIZ-913 cases.
 | QUIZ-920 | Readability warnings in the frontend source | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
 | QUIZ-921 | Name before use warnings in the frontend tests | E66 Server and Frontend Lint Warning Fixes | P3 | Yes |
 | QUIZ-922 | A configured Auth0 tenant leaves the page blank | E65 Name Before Use Warning Fixes | P1 | Yes |
-| QUIZ-923 | A role-test crediting test reads the tier from the store that wrote it | E65 Name Before Use Warning Fixes | P3 | No |
+| QUIZ-923 | A role-test crediting test reads the tier from the store that wrote it | E65 Name Before Use Warning Fixes | P3 | Yes |
