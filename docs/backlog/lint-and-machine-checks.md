@@ -1101,7 +1101,7 @@ Limits:
 - `--fail-on-flaky-tests` is not added, because the config sets no retries.
 
 ### QUIZ-928 · Lint rules for a skipped, focused or empty test
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 5 of the note.
 `eslint-plugin-ai-feedback` checks the shape of a test. No rule in the lint
 reports a skipped test, a focused test, a test with no `expect`, or a
@@ -1125,6 +1125,53 @@ to make a suite pass.
 - A rule with no equal is on at `error` for `frontend/test/` and `e2e/`. This ticket records the count for each rule
 - A rule with 30 reports or fewer is fixed here, after `writing-tests` is loaded. A rule with more gets a fix story
 - The lint reports 0 errors, and the frontend tests pass
+
+**Shipped:** 2026-12-17, commit bc1ad308 on `quiz-928-frontend-lint`, merged
+in b5d47b8a, and commit f56d2b8e.
+
+Peer dependencies, against ESLint 10.15.0, Vitest 4.0.16 and TypeScript 5.9.3:
+- `@vitest/eslint-plugin` 1.6.28 needs `typescript >=6.0.0`, and `npm install` failed with `ERESOLVE`. 1.6.27 needs `typescript >=5.0.0`, so it is pinned at exactly 1.6.27. The pin can go when the frontend moves to TypeScript 6.
+- `eslint-plugin-playwright` 2.12.3 needs `eslint >=8.40.0`. It is installed as `^2.12.3`.
+
+Each rule against the `writing-tests` config of `eslint-plugin-ai-feedback`
+1.3.0, from probe snippets:
+
+| Rule | ai-feedback rule | Forms that ai-feedback misses | Result |
+|------|------------------|-------------------------------|--------|
+| `no-focused-tests` | `no-focused-test` | `it.only.each`, `it.concurrent.only`, `test.describe.serial.only`, `test.describe.parallel.only` | on, both plugins |
+| `no-disabled-tests` | none | all skip forms | on, both plugins |
+| `no-commented-out-tests` | none | `// it(` | on, both plugins |
+| `expect-expect` | `require-assertion` | none | left out, equal |
+| `valid-expect` | `no-unawaited-async-assertion`, the await half only | no matcher, a matcher not called, `expect()` | on, both plugins |
+| `missing-playwright-await` | `no-unawaited-async-assertion` | `test.step` with no await | on |
+| `no-wait-for-timeout` | `no-fixed-sleep` | inside `test.beforeEach`, and in `e2e/support/*.ts` | on |
+| `no-force-option` | none | `click({ force: true })` | on |
+
+All rules are at `error`. Reports for each rule, before the fixes:
+- `vitest/no-focused-tests`, `no-disabled-tests`, `no-commented-out-tests`: 0 each.
+- `vitest/valid-expect`: 1, `expect(distinctCount, typeList)` in `frontend/test/quiz-registry/resolves-its-own-views.test.ts`. Vitest takes a message as the second argument, so the rule has the option `maxArgs: 2`. Then 0.
+- `playwright/no-focused-test`, `no-commented-out-tests`, `valid-expect`, `no-wait-for-timeout`, `missing-playwright-await`: 0 each.
+- `playwright/no-skipped-test`: 1, the conditional skip in `e2e/journeys.spec.ts`. The rule has the options `allowConditional: true` and `disallowFixme: true`. Then 0.
+- `playwright/no-force-option`: 1, the forced second click of `doubleClickFirstOption`. Commit f56d2b8e makes it a mouse click at the center of the option. Then 0.
+
+Proof for the click change: `e2e/double-click.spec.ts` passed 6 of 6 with
+`--repeat-each 3`. With both answer guards in `GamePlay.vue` turned off, the
+test that counts answers failed with `Expected: 1` and `Received: 2`.
+
+Before this ticket no script linted `e2e/`. `npm run lint:e2e` in `frontend/`
+runs `frontend/eslint.e2e.config.mjs`, and `npm run lint` there runs it too.
+Seeded defects in two probe files gave 6 errors in the frontend and 7 in the
+e2e config. `npm run lint` in `frontend/` reports 0 errors. The frontend tests
+pass, 1,400.
+
+Facts that the probes found:
+- `sonarjs/no-skipped-tests` and `sonarjs/no-exclusive-tests` already reported `it.skip` and `it.only` in the frontend. They miss the `.each` forms, so the premise of this ticket was partly wrong.
+- `test.skip(true, 'reason')` passes `playwright/no-skipped-test`, and `it.todo` passes `vitest/no-disabled-tests`.
+- `includePageLocatorMethods` stays off, because it reports a DOM call inside `page.evaluate`. A `page.click()` with no `await` is thus not reported. Typed lint reports it.
+
+Filed from this ticket: QUIZ-938 (the full rule set on `e2e/`), QUIZ-939 (the
+forms that ai-feedback misses), QUIZ-940 (a build with no `.env.local`) and
+QUIZ-941 (the snapshot line endings).
 
 ### QUIZ-929 · Test files that an agent cannot edit while it writes production code
 **Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
@@ -1399,6 +1446,70 @@ reports 48 passed and 1 skipped in 4.9 minutes. The frontend build renamed its
 output files with no source change. QUIZ-936 holds that defect, and the
 committed output is restored.
 
+### QUIZ-937 · Three Vue layout rules report 1,136 warnings in the frontend
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** QUIZ-931 on 2026-12-17, when it loaded the recommended
+config of `eslint-plugin-vue`.
+Three rules have more than 30 reports, so QUIZ-931 left them at `warn`:
+
+| Rule | Reports | Files |
+|------|---------|-------|
+| `vue/max-attributes-per-line` | 445 | 43 |
+| `vue/singleline-html-element-content-newline` | 434 | 44 |
+| `vue/html-indent` | 257 | 8 |
+
+`eslint --fix` can fix about 990 of them. A fix of the two newline rules adds
+white space inside an element that starts or ends with literal text. A browser
+collapses that white space in most places, and it shows in a `pre` or an
+inline flex item.
+
+The cost: the frontend lint prints 1,146 warnings, so a new warning is hard to
+see.
+
+**Value alone:** the frontend lint prints no warning from these three rules.
+
+**Acceptance Criteria:**
+- The three rules report 0, with no rule off and no `eslint-disable` comment
+- Each element whose text gets new white space is listed, and each is checked in the browser or in a snapshot
+- The frontend tests and build pass, and `interface-review` runs on the change
+
+### QUIZ-938 · The e2e specs are not under the frontend rule set
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** QUIZ-928 on 2026-12-17. Before it, no script linted `e2e/`.
+QUIZ-928 added `frontend/eslint.e2e.config.mjs` with the `writing-tests` config
+and seven Playwright rules only. The full rule set of
+`frontend/eslint.config.mjs` reports 90 errors and 197 warnings on `e2e/`, for
+example 28 `unicorn/no-asterisk-prefix-in-documentation-comments`, 17
+`unicorn/isolated-functions` and 160 `name-before-use`.
+
+The cost: the e2e code follows other rules than the code that it tests, and a
+SonarJS or Unicorn defect in `e2e/` is not reported.
+
+**Value alone:** `npm run lint:e2e` applies the SonarJS and Unicorn rules to `e2e/`.
+
+**Acceptance Criteria:**
+- The e2e config adds the SonarJS and Unicorn configs that `frontend/eslint.config.mjs` uses
+- This ticket records the count for each rule. A rule with 30 reports or fewer is fixed here. A rule with more stays at `warn`, with a fix story
+- `npm run lint:e2e` reports 0 errors, and `npm run e2e` passes
+
+### QUIZ-939 · Two test-shape rules of eslint-plugin-ai-feedback miss some forms
+**Type:** Bug | **Priority:** P4
+**Discovered by:** QUIZ-928 on 2026-12-17, in its probe of each rule against
+the `writing-tests` config of `eslint-plugin-ai-feedback` 1.3.0.
+- `no-focused-test` does not report `it.only.each`, `it.concurrent.only`, `test.describe.serial.only` or `test.describe.parallel.only`.
+- `no-fixed-sleep` does not report `waitForTimeout` inside `test.beforeEach`, or in a file that does not end in `.spec.ts`, such as `e2e/support/*.ts`.
+
+`vitest/no-focused-tests`, `playwright/no-focused-test` and
+`playwright/no-wait-for-timeout` now report each form in this repository, so
+the cost here is low. The cost is to other users of the plugin, which
+CodeItQuick owns.
+
+**Value alone:** the plugin reports each form, with no second plugin.
+
+**Acceptance Criteria:**
+- A test in the plugin covers each form above, and it fails before the fix
+- The plugin release that has the fix is installed here, and the frontend lint reports 0 errors
+
 ---
 
 ## Summary Table
@@ -1455,10 +1566,13 @@ committed output is restored.
 | QUIZ-925 | Stryker incremental mode and the TypeScript checker in the domain package | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-926 | A Stop hook that holds a turn on a red domain type check | E67 Machine Checks for Agent Code              | P2 | No |
 | QUIZ-927 | Repeat a changed e2e spec before the suite trusts it | E67 Machine Checks for Agent Code              | P3 | Yes |
-| QUIZ-928 | Lint rules for a skipped, focused or empty test | E67 Machine Checks for Agent Code              | P3 | No |
+| QUIZ-928 | Lint rules for a skipped, focused or empty test | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-929 | Test files that an agent cannot edit while it writes production code | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-930 | Vitest 5.1 and Stryker 10.1.1 in the domain package | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-931 | Vue rules in the frontend lint | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-932 | A type check for the server JavaScript | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-933 | Find the skills that never fire | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-934 | The root package pins TypeScript 5.8.3 and the packages use 5.9.3 | E67 Machine Checks for Agent Code              | P4 | Yes |
+| QUIZ-937 | Three Vue layout rules report 1,136 warnings in the frontend | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-938 | The e2e specs are not under the frontend rule set | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-939 | Two test-shape rules of eslint-plugin-ai-feedback miss some forms | E67 Machine Checks for Agent Code              | P4 | No |

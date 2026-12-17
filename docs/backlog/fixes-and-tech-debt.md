@@ -2692,6 +2692,44 @@ restored the committed output by hand.
 - A build with no change to `frontend/src/` leaves `git status server/public` empty on this machine
 - The frontend tests and the frontend build pass
 
+### QUIZ-940 · A frontend build with no .env.local drops the Auth0 tenant with no message
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-928 on 2026-12-17, in a fresh git worktree.
+`frontend/.env.local` is ignored by git, so a new worktree or a new clone has
+none. `npm run build` in `frontend/` then passes, and the output in
+`server/public/` has no Auth0 tenant. The agent saw the difference only when
+it compared the bundle with the committed one.
+
+The cost: the output is committed. A rebuild from a worktree, which this team
+does for each parallel batch, can ship an app with no sign-in, and nothing
+fails.
+
+**Value alone:** a build that would drop the tenant fails with a message that names the file.
+
+**Acceptance Criteria:**
+- `npm run build` in `frontend/` fails with no Auth0 domain and audience, and the message names `frontend/.env.local`
+- A test or a script proves that the check fails with no value and passes with both values
+- The build passes in the main checkout
+
+### QUIZ-941 · The frontend tests rewrite the line endings of a committed snapshot
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** QUIZ-928 on 2026-12-17, and seen in the main checkout the
+same day.
+After `npm test` in `frontend/`,
+`frontend/test/features/lessons/__snapshots__/lesson-steps.test.ts.snap` shows
+as modified, and `git diff` for it is empty apart from a line ending warning.
+Vitest writes the snapshot with LF, and the checkout has CRLF
+(`core.autocrlf=true`). QUIZ-935 and QUIZ-936 are the same class of defect.
+
+The cost: each test run leaves a changed file, and the file must be left out
+of each commit by hand.
+
+**Value alone:** `npm test` in `frontend/` leaves `git status` clean.
+
+**Acceptance Criteria:**
+- After `npm test` in `frontend/`, `git status` shows no snapshot file
+- The frontend tests pass
+
 ---
 
 ## E61 — Domain Scripts
@@ -3027,3 +3065,5 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain                | P3 | Yes       |
 | QUIZ-935 | The citation check fails on a checkout with CRLF line endings | E2 Tech Debt | P3 | Yes |
 | QUIZ-936 | A frontend build on a CRLF checkout renames its output files | E2 Tech Debt | P4 | No |
+| QUIZ-940 | A frontend build with no .env.local drops the Auth0 tenant with no message | E2 Tech Debt | P3 | No |
+| QUIZ-941 | The frontend tests rewrite the line endings of a committed snapshot | E2 Tech Debt | P4 | No |
