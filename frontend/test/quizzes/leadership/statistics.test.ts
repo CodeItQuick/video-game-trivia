@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
-import LeadershipStatistics from '../../../src/quizzes/leadership/Statistics.vue';
+import LeadershipStatistics from '../../../src/quizzes/leadership/QuizStatistics.vue';
 import type { LeadershipScores } from '../../../src/quizzes/statistics-types';
 import { makeStats } from '../../support/quiz-statistics';
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import Statistics from './Statistics.vue';
+import Statistics from './QuizStatistics.vue';
 import QuestionHistory from './QuestionHistory.vue';
 import WeakestTopicLessons from './WeakestTopicLessons.vue';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';

@@ -71,7 +71,7 @@ vi.mock('../../src/features/user-profile/UserProfile.vue', () => ({
   },
 }));
 
-vi.mock('../../src/components/Navbar.vue', () => ({
+vi.mock('../../src/components/TheNavbar.vue', () => ({
   default: {
     name: 'Navbar',
     props: ['items', 'activeItem'],

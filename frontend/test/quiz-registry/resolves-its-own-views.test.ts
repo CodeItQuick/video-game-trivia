@@ -4,10 +4,10 @@ import { quizDefinitionFor, quizRegistry, type QuizDefinition } from '../../src/
 import TieredStatistics from '../../src/components/TieredStatistics.vue';
 
 // Each quiz folder holds one definition beside its own GameOver.vue and
-// Statistics.vue. The folder is found by the definition's id, because the id
+// QuizStatistics.vue. The folder is found by the definition's id, because the id
 // and the folder name differ for `frontend` (frontend-specialisation).
 const definitions = import.meta.glob<Record<string, QuizDefinition>>('../../src/quizzes/*/*.definition.ts', { eager: true });
-const views = import.meta.glob<Component>('../../src/quizzes/*/{GameOver,Statistics}.vue', { eager: true, import: 'default' });
+const views = import.meta.glob<Component>('../../src/quizzes/*/{GameOver,QuizStatistics}.vue', { eager: true, import: 'default' });
 const definitionEntries = Object.entries(definitions);
 const folderEntries = definitionEntries.map(([path, module]) => {
   const { id } = Object.values(module)[0]!;
@@ -41,8 +41,8 @@ describe('every quiz resolves its own views', () => {
   });
 
   for (const quiz of quizRegistry) {
-    // QUIZ-717: a folder with no Statistics.vue of its own uses the shared panel.
-    const ownStatistics = views[`${folderOf[quiz.id]}/Statistics.vue`];
+    // QUIZ-717: a folder with no QuizStatistics.vue of its own uses the shared panel.
+    const ownStatistics = views[`${folderOf[quiz.id]}/QuizStatistics.vue`];
     const statistics = ownStatistics === undefined
       ? { name: 'the shared statistics panel', component: TieredStatistics }
       : { name: 'its own statistics panel', component: ownStatistics };

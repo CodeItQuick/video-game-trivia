@@ -129,9 +129,9 @@ function checkQuiz(symbol) {
     }
     if (!/gameOverComponent:/.test(source)) failures.push(`${path.basename(definition)} sets no gameOverComponent`);
     if (!/statisticsComponent:/.test(source)) failures.push(`${path.basename(definition)} sets no statisticsComponent`);
-    const statistics = read(path.join(dir, 'Statistics.vue')) ?? '';
+    const statistics = read(path.join(dir, 'QuizStatistics.vue')) ?? '';
     if (/interface\s+(TagPerformance|StatisticsData|CategoryPerformance)\b/.test(statistics)) {
-        failures.push(`${relative}/Statistics.vue redeclares a type that belongs in quizzes/statistics-types.ts`);
+        failures.push(`${relative}/QuizStatistics.vue redeclares a type that belongs in quizzes/statistics-types.ts`);
     }
 
     const questionerType = field(source, 'questionerType');
