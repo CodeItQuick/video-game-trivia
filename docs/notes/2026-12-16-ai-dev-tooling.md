@@ -68,7 +68,7 @@ The grades are **peer-reviewed**, **practitioner report** and **vendor claim**. 
 - The root `package.json` pins TypeScript 5.8.3. The three packages use 5.9.3.
 - `@typescript-eslint/no-explicit-any` is `off` in `domain/eslint.config.js`.
 
-QUIZ-934 holds the first, and QUIZ-924 holds the second. The ten candidates are QUIZ-924 to QUIZ-933 in E67 of `jira.md`, in the row order of the table.
+QUIZ-934 holds the first, and QUIZ-924 holds the second. The ten candidates are QUIZ-924 to QUIZ-933 in E67 of `docs/backlog/`, in the row order of the table.
 
 ## Sources to read again
 

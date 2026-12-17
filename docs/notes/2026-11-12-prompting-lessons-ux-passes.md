@@ -1,6 +1,6 @@
 # Prompting lessons: UX skill passes
 
-Nine read-only passes on 2026-11-12, one subagent per skill, over `?lessons=prompting` and the step pages of `?lesson=how-much-format-moves-a-model`. E48 in `jira.md` files the merged findings. Each pass got the brief below.
+Nine read-only passes on 2026-11-12, one subagent per skill, over `?lessons=prompting` and the step pages of `?lesson=how-much-format-moves-a-model`. E48 in `docs/backlog/` files the merged findings. Each pass got the brief below.
 
 
 ---

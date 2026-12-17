@@ -271,6 +271,6 @@ Each heading below is a component name. The Scope of Analysis block in `reverse-
 - **Depends on**: `server/src/domain/dist`.
 
 ### Backlog Validator
-- **Location**: `.claude/skills/maintaining-the-backlog/SKILL.md`, `scripts/validate-backlog.mjs`, `jira.md`, `NOW.md`
-- **Responsibility**: checks that `jira.md` tickets and the summary table agree on status, and that dependencies resolve.
-- **Depends on**: `jira.md`.
+- **Location**: `.claude/skills/maintaining-the-backlog/SKILL.md`, `scripts/validate-backlog.mjs`, `docs/backlog/`, `NOW.md`
+- **Responsibility**: checks that `docs/backlog/` tickets and the summary table agree on status, and that dependencies resolve.
+- **Depends on**: `docs/backlog/`.

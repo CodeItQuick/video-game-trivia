@@ -17,7 +17,7 @@ What changed from the ideas when applied:
 
 Sources are the two graded ledgers, `docs/research/practice/software_testing.md`
 and `docs/research/practice/code_quality.md`, plus `CONTEXT.md`,
-`e2e/README.md`, `jira.md` and the root `CLAUDE.md`. A claim ID with its grade
+`e2e/README.md`, `docs/backlog/` and the root `CLAUDE.md`. A claim ID with its grade
 follows each idea.
 
 ## The deferral trigger fired

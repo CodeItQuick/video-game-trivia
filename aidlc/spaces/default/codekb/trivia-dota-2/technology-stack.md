@@ -10,7 +10,7 @@ Versions are the ranges in each `package.json`. The scan did not read the lock f
 | JavaScript (CommonJS) | `server/` | Requires the compiled domain from `server/src/domain/dist` |
 | JavaScript (ESM) | `scripts/`, root `package.json` (`"type": "module"`) | Build and check scripts |
 | SQL | `server/migrations/` | Postgres |
-| Markdown | `docs/`, `jira.md`, `NOW.md` | Ledgers are machine-read by `generate-citations.mjs` |
+| Markdown | `docs/` (the backlog is in `docs/backlog/`), `NOW.md` | Ledgers are machine-read by `generate-citations.mjs` |
 
 ## Runtime and Hosting
 
