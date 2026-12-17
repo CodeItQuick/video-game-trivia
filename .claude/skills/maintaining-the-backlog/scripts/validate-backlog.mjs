@@ -11,11 +11,11 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const TICKET_HEADING = /^### (QUIZ-\d{3}) · (.+?)\s*$/;
+const TICKET_HEADING = /^### (QUIZ-\d{3,}) · (.+?)\s*$/;
 const META_LINE = /^\*\*Type:\*\*/;
 const STATUS_FIELD = /\*\*Status:\*\*\s*(?:[^\s|]+\s*)?(Done|Skipped)/i;
 const DEPENDS_LINE = /^\*\*Depends on:\*\*\s*(.+?)\s*$/;
-const TABLE_ROW = /^\|\s*(QUIZ-\d{3})\s*\|(.+)\|\s*$/;
+const TABLE_ROW = /^\|\s*(QUIZ-\d{3,})\s*\|(.+)\|\s*$/;
 
 /** The body tickets: id, title, declared status, dependencies. */
 export function parseTickets(text) {
@@ -41,7 +41,7 @@ export function parseTickets(text) {
             }
             const depends = lines[j].match(DEPENDS_LINE);
             if (depends) {
-                ticket.dependsOn = [...depends[1].matchAll(/QUIZ-\d{3}/g)].map(m => m[0]);
+                ticket.dependsOn = [...depends[1].matchAll(/QUIZ-\d{3,}/g)].map(m => m[0]);
             }
             if (/^\*\*Shipped:\*\*/.test(lines[j])) ticket.hasShipped = true;
         }
