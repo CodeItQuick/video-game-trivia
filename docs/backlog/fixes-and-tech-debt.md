@@ -2632,7 +2632,7 @@ e2e suite did not run, because the served data is identical.
 ---
 
 ### QUIZ-935 · The citation check fails on a checkout with CRLF line endings
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 
 `node scripts/generate-citations.mjs --check` in `domain/` reports all 23 generated
 files as stale when the working copy has CRLF line endings. The check compares
@@ -2657,6 +2657,14 @@ report means a stale file.
 - The check passes on a working copy with CRLF line endings and on one with LF
 - The check still fails when one area file changes by hand
 - The tests, the TypeScript build and `npm run lint:domain` pass
+
+**Shipped:** 2026-12-17, commit a64fc7e2. `checkFiles` in
+`domain/scripts/generate-citations.mjs` replaces CRLF with LF in the text of each
+file on disk before the comparison. The check passes on the CRLF working copy,
+and with `agile.ts` as LF. It reports `agile.ts` as stale after a hand edit, and
+a stray `removed-area.ts` as stale. Domain tests: 1005 passed. `npm run build`
+in `domain/` and `npm run lint:domain` pass. The server, frontend and e2e
+suites did not run again, because they load no code that changed.
 
 ---
 
@@ -2991,4 +2999,4 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-884 | Move player-questioner.js into domain/src/questioners                                                                          | E62 Player Questioner In Domain                | P3 | Yes        |
 | QUIZ-885 | Let TieredQuestioner filter its own bank                                                                                       | E62 Player Questioner In Domain                | P3 | Yes        |
 | QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain                | P3 | Yes       |
-| QUIZ-935 | The citation check fails on a checkout with CRLF line endings | E2 Tech Debt | P3 | No |
+| QUIZ-935 | The citation check fails on a checkout with CRLF line endings | E2 Tech Debt | P3 | Yes |
