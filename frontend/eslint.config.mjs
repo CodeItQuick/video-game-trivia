@@ -39,9 +39,6 @@ export default [
     files: ['**/*.vue'],
     rules: {
       'unicorn/filename-case': ['error', { case: 'pascalCase', checkDirectories: false }],
-      // ponytail: warn, not error. The 8 reports are Navbar.vue and seven Statistics.vue. A rename
-      // of Statistics.vue must also change the adding-a-quiz validator. Raise it to error with that rename.
-      'vue/multi-word-component-names': 'warn',
     },
   },
 ];
