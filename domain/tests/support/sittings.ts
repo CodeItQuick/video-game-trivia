@@ -119,7 +119,7 @@ const SITTING = 99;
 Every factor a sitting scores, all at the same value.
 */
 export function everyFactorAt(score: number): Record<string, number> {
-    const scores = WORK_STYLE_FACTORS.map(factor => [factor, score]);
+    const scores = WORK_STYLE_FACTORS.map((factor): [string, number] => [factor, score]);
     const scoreByFactor = Object.fromEntries(scores);
     return scoreByFactor;
 }
