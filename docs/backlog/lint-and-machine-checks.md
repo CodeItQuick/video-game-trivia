@@ -1028,7 +1028,7 @@ it. It is slower, so it is not installed. QUIZ-946 holds a run on
 `branch-rating.ts` that did not exit.
 
 ### QUIZ-926 · A Stop hook that holds a turn on a red domain type check
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 3 of the note.
 `.claude/settings.json` has one `Stop` hook, `aidlc engine hook
 continue-workflow`. No hook runs a type check or a test at the end of a turn,
@@ -1106,6 +1106,12 @@ Results by hand, with the hook input on stdin:
 Criteria that are not met:
 - The second `Stop` entry is not in `.claude/settings.json`.
 - No live turn was held by the hook. The results above are from the script run by hand.
+
+**Shipped:** 2026-12-17. The user added the second `Stop` entry to
+`.claude/settings.json`, which runs `scripts/hooks/stop-domain-typecheck.mjs`.
+A probe file `domain/src/zz-stop-hook-probe.ts` with a type error held a live
+turn. The hook reported `src/zz-stop-hook-probe.ts(2,14): error TS2322: Type
+'string' is not assignable to type 'number'.` The probe is deleted.
 
 ### QUIZ-927 · Repeat a changed e2e spec before the suite trusts it
 **Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
@@ -1862,7 +1868,7 @@ The cost: one warning that no fix can clear, and the rule cannot be raised to
 | QUIZ-923 | A role-test crediting test reads the tier from the store that wrote it | E65 Name Before Use Warning Fixes              | P3 | Yes |
 | QUIZ-924 | Typed lint in the domain package | E67 Machine Checks for Agent Code              | P2 | Yes |
 | QUIZ-925 | Stryker incremental mode and the TypeScript checker in the domain package | E67 Machine Checks for Agent Code              | P3 | Yes |
-| QUIZ-926 | A Stop hook that holds a turn on a red domain type check | E67 Machine Checks for Agent Code              | P2 | No |
+| QUIZ-926 | A Stop hook that holds a turn on a red domain type check | E67 Machine Checks for Agent Code              | P2 | Yes |
 | QUIZ-927 | Repeat a changed e2e spec before the suite trusts it | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-928 | Lint rules for a skipped, focused or empty test | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-929 | Test files that an agent cannot edit while it writes production code | E67 Machine Checks for Agent Code              | P3 | Yes |
