@@ -42,14 +42,14 @@ const runner = {
     names: [] as string[],
     numPlayers: [] as number[],
     answers: [] as number[],
-    async promptNames(){
+    promptNames(){
         return runner.names;
     },
-    async promptNumber(){
+    promptNumber(){
         const playerCount = runner.numPlayers.shift();
         return playerCount || 1;
     },
-    async promptAnswer(){
+    promptAnswer(){
         const answer = runner.answers.shift();
         return answer || 3;
     },

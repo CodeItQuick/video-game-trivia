@@ -61,7 +61,7 @@ interface Prompter {
 export class GameRunner {
     public static async main({ consoleWrapper = console, runner = gamePrompter }: {
         consoleWrapper?: ConsoleWrapper | typeof console,
-        runner?: typeof gamePrompter,
+        runner?: Prompter,
     } = {}): Promise<[Prompter, Game]> {
         const { Questioner } = await import('./questioners/questioner.js');
         const questioner = new Questioner();
