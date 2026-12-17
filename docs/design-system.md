@@ -2,7 +2,7 @@
 
 This document describes the design system of the frontend as it is on
 2026-11-12. It has three parts: an audit, the current tokens and patterns, and
-the extensions that E49 in `jira.md` plans.
+the extensions that E49 in `docs/backlog/lesson-system-and-ui.md` plans.
 
 The source of truth for every value is `frontend/src/style.css`. Its `@theme`
 block registers each token as a CSS variable and as a Tailwind utility, so
@@ -245,5 +245,5 @@ card shows "✓ Complete" and "Next step". Never show a state by color only.
 4. Say each state in words.
 5. Keep one full-accent element on a page.
 
-E49 in `jira.md` adds the missing tokens, a button component and a check that
+E49 in `docs/backlog/lesson-system-and-ui.md` adds the missing tokens, a button component and a check that
 stops new hard-coded values.

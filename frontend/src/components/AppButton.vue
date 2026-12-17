@@ -4,7 +4,7 @@ QUIZ-719. The three button patterns of docs/design-system.md, each with a
 focus ring, a 44 px touch target and a disabled state. An href makes it a
 link, because a control that navigates is a link to a screen reader.
 */
-const { variant = 'primary', href, disabled } = defineProps<{
+const { variant = 'primary', href = '', disabled } = defineProps<{
   variant?: 'primary' | 'secondary' | 'text';
   href?: string;
   disabled?: boolean;

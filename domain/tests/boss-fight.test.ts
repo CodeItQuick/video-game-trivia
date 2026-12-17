@@ -45,7 +45,7 @@ describe('bossQuestions', () => {
 
     it('stops at five questions', () => {
         const stems = ['Q1?', 'Q2?', 'Q3?', 'Q4?', 'Q5?', 'Q6?'];
-        const citationEntries = stems.map(stem => {
+        const citationEntries = stems.map((stem): [string, PracticeCitation[]] => {
             const cited = [cite('a-1')];
             return [stem, cited];
         });

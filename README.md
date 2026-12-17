@@ -54,4 +54,4 @@ Do not edit `server/src/dist/`. Edit `domain/src/` and run the domain build.
 
 Use Arlo's Commit Notation for commit messages. `CLAUDE.md` and `.gitmessage` contain the details.
 
-The backlog is in `jira.md`. The current goal is in `NOW.md`.
+The backlog is in `docs/backlog/`. The current goal is in `NOW.md`.

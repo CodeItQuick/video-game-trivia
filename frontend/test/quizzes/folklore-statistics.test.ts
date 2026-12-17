@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import FolkloreStatistics from '../../src/quizzes/folklore/Statistics.vue';
+import FolkloreStatistics from '../../src/quizzes/folklore/QuizStatistics.vue';
 import { mountStatistics } from '../support/quiz-statistics';
 
 // QUIZ-080. The folklore hunt has no tiers, so its panel is the shared one with

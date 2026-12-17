@@ -172,8 +172,8 @@ export class TieredQuestioner implements IQuestioner {
             // second attempt to chance. Narrowing the draw to the tiers holding
             // one keeps the requeue a promise rather than a lottery.
             const holdingRequeued = stocked.filter(([, questions]) => {
-                const holdsRequeued = questions.some(question => this.prioritised.includes(question));
-                return holdsRequeued;
+                const hasRequeued = questions.some(question => this.prioritised.includes(question));
+                return hasRequeued;
             });
             const pool = holdingRequeued.length > 0 ? holdingRequeued : stocked;
 

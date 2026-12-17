@@ -17,7 +17,7 @@ Run test → build after any change.
 
 ```
 src/
-  components/     # Reusable primitives (ButtonGroup, Navbar, SimpleCard, SimpleForm)
+  components/     # Reusable primitives (ButtonGroup, TheNavbar, SimpleCard, SimpleForm)
   features/       # Full-page feature components — see features/AGENTS.md
   quizzes/        # Per-quiz views and definitions — see quizzes/AGENTS.md
   quiz-registry/  # Dynamic quiz type lookup

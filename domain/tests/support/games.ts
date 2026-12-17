@@ -1,3 +1,4 @@
+import type { Interface } from 'node:readline';
 import { ConsoleWrapper } from '../../src/console-wrapper.js';
 import { Game } from '../../src/game.js';
 import { GameRunner } from '../../src/game-runner.js';
@@ -104,6 +105,23 @@ back to is the answer that ends `GameRunner.takeTurnsIn`.
 export function prompterOffering(answers: number[]) {
     const prompter = { promptAnswer: () => answers.shift() ?? 0 };
     return prompter;
+}
+
+/**
+A readline interface for a player who types `lines` in order. It records each
+question in `asked`. After the last line it types an empty line, which the
+prompts read as 0.
+*/
+export function consoleTyping(lines: string[], asked: string[]) {
+    const typist = {
+        question(query: string, answer: (line: string) => void) {
+            asked.push(query);
+            const line = lines.shift() ?? '';
+            answer(line);
+        },
+        close() {},
+    };
+    return typist as unknown as Interface;
 }
 
 /**

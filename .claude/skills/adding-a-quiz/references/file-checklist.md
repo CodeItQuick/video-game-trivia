@@ -62,7 +62,7 @@ of extending `TieredQuestioner`, re-exports its banks through an
 ```
 frontend/src/quizzes/<topic>/<topic>-quiz.definition.ts
 frontend/src/quizzes/<topic>/GameOver.vue               only if not tiered; see The views
-frontend/src/quizzes/<topic>/Statistics.vue             only if not tiered; see The views
+frontend/src/quizzes/<topic>/QuizStatistics.vue         only if not tiered; see The views
 frontend/src/quiz-registry/quiz-registry.ts             import + array entry
 frontend/test/features/game-over/statistics.test.ts     questionerType union
 ```
@@ -89,7 +89,7 @@ server/public/assets/*, server/src/dist/*         rebuilt frontend bundle
 
 `work-style-factors.ts` in `dfefe54` is the fourth file
 `frontend/src/quizzes/CLAUDE.md` never mentions. It exists because both
-`GameOver.vue` and `Statistics.vue` needed the same nine labels and the same
+`GameOver.vue` and `QuizStatistics.vue` needed the same nine labels and the same
 display order, and neither view is the natural owner. Any quiz whose two views
 share a category vocabulary needs the same file.
 
@@ -128,14 +128,14 @@ export const topicQuizDefinition: QuizDefinition = {
 existing quizzes do not keep them equal: `frontend-specialisation/` holds
 `frontend-quiz.definition.ts` exporting `id: 'frontend'`. `questionerType` is the
 one that must match the domain, because it is what the factory switches on and
-what `GamePlay.vue`, `GameOver.vue` and `Statistics.vue` look up the definition
+what `GamePlay.vue`, `GameOver.vue` and `QuizStatistics.vue` look up the definition
 by.
 
 ## The views
 
 Both are presentational and receive results as props. A tiered quiz uses the
 shared `frontend/src/components/TieredStatistics.vue` and writes no
-`Statistics.vue` (QUIZ-717). It also builds its results screen with
+`QuizStatistics.vue` (QUIZ-717). It also builds its results screen with
 `rankedGameOver` and writes no `GameOver.vue` (QUIZ-718). Only a quiz whose
 screen or panel differs, such as `leadership/`, `mbti/` or `work-style/`, keeps
 its own file.

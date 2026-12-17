@@ -6,7 +6,7 @@ Each subdirectory is a single full-page feature component. Features represent on
 role-track/     → RoleTrack.vue       (the page the app opens on)
 gameplay/       → GamePlay.vue        (question/answer loop)
 game-over/      → GameOver.vue        (results summary)
-                → Statistics.vue      (per-category breakdown)
+                → QuizStatistics.vue  (per-category breakdown)
 user-profile/   → UserProfile.vue     (player history, no way in yet: QUIZ-041)
 ```
 

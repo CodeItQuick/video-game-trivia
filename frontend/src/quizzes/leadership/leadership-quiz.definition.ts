@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import LeadershipGameOver from './GameOver.vue';
-import LeadershipStatistics from './Statistics.vue';
+import LeadershipStatistics from './QuizStatistics.vue';
 
 export const leadershipQuizDefinition: QuizDefinition = {
   id: 'leadership',

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
-import WorkStyleStatistics from '../../../src/quizzes/work-style/Statistics.vue';
+import WorkStyleStatistics from '../../../src/quizzes/work-style/QuizStatistics.vue';
 import { makeStats } from '../../support/quiz-statistics';
 
 // Nine distinct scores in a deliberately unsorted payload, so the panel's

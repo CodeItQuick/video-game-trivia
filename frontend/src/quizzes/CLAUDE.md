@@ -8,7 +8,7 @@ Each subdirectory bundles everything specific to one quiz type: its UI views and
 <topic>/
   <topic>-quiz.definition.ts   # Quiz metadata, question mappings, scoring config
   GameOver.vue                  # Only if the screen differs; a tiered quiz uses rankedGameOver() from components/
-  Statistics.vue                # Only if the panel differs; a tiered quiz uses components/TieredStatistics.vue
+  QuizStatistics.vue            # Only if the panel differs; a tiered quiz uses components/TieredStatistics.vue
 ```
 
 Shared stat types are defined in `statistics-types.ts` at this directory level — import from there, do not duplicate.
@@ -30,6 +30,6 @@ Gate it with
 
 ## Conventions
 
-- `GameOver.vue` and `Statistics.vue` receive quiz results as props — keep them presentational.
+- `GameOver.vue` and `QuizStatistics.vue` receive quiz results as props — keep them presentational.
 - The `.definition.ts` file is the single source of truth for quiz labels, categories, and scoring rules for this topic.
 - Do not put generic shared logic here; it belongs in `features/game-over/` or `components/`.

@@ -335,17 +335,17 @@ onUnmounted(() => {
       <section v-if="mounted('apply')" v-show="isVisible('apply')" class="lesson-apply mb-6">
         <p class="mb-3">{{ lesson.applyIntro }}</p>
         <ul class="space-y-3 list-disc pl-5">
-          <li v-for="step in gradedSteps" :key="step.text" :class="{ 'list-none -ml-5': step.headline }">
-            <details v-if="step.headline">
-              <summary class="font-semibold cursor-pointer">{{ step.headline }}</summary>
-              <p class="step-text mt-1 text-(length:--type-sm)">{{ step.text }}</p>
+          <li v-for="graded in gradedSteps" :key="graded.text" :class="{ 'list-none -ml-5': graded.headline }">
+            <details v-if="graded.headline">
+              <summary class="font-semibold cursor-pointer">{{ graded.headline }}</summary>
+              <p class="step-text mt-1 text-(length:--type-sm)">{{ graded.text }}</p>
             </details>
-            <template v-else>{{ step.text }}</template>
+            <template v-else>{{ graded.text }}</template>
           </li>
         </ul>
         <div v-if="takeaways.length > 0" class="lesson-takeaway mt-4 rounded border-2 border-sage p-4">
           <h3 class="font-semibold mb-2">So what do you do?</h3>
-          <p v-for="step in takeaways" :key="step.text" class="mb-2">{{ step.text }}</p>
+          <p v-for="takeaway in takeaways" :key="takeaway.text" class="mb-2">{{ takeaway.text }}</p>
           <p class="text-(length:--type-sm) italic">Our conclusion from the findings above. No study tested it directly.</p>
         </div>
       </section>
@@ -370,7 +370,9 @@ onUnmounted(() => {
           v-if="lesson.nextLesson"
           :href="`?lesson=${encodeURIComponent(lesson.nextLesson.id)}`"
           class="lesson-next-lesson"
-        >Next lesson: {{ lesson.nextLesson.title }} →</AppButton>
+        >
+          Next lesson: {{ lesson.nextLesson.title }} →
+        </AppButton>
         <!-- QUIZ-676. The last lesson ends the branch, so the way back is the filled button. -->
         <p v-if="!lesson.nextLesson" class="lesson-branch-finished">You finished the last lesson in this branch.</p>
         <component :is="lesson.nextLesson ? 'a' : AppButton" :href="backHref" class="lesson-back" :class="{ 'text-sage underline': lesson.nextLesson }">

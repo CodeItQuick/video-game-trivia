@@ -162,7 +162,7 @@ void askQuestion();
         <div
           class="h-full bg-sage transition-[width] duration-300"
           :style="{ width: `${(totalQuestionsAnswered / totalQuestionsNeeded) * 100}%` }"
-        ></div>
+        />
       </div>
     </div>
 
@@ -184,7 +184,9 @@ void askQuestion();
         <h3
           class="max-w-2xl mx-auto mb-8 text-center"
           :class="currentSetup ? 'text-base leading-relaxed text-text-secondary' : 'text-2xl font-semibold font-heading leading-snug'"
-        >{{ currentQuestion[0] }}</h3>
+        >
+          {{ currentQuestion[0] }}
+        </h3>
         <!-- A named group: the options carry only their answer text now, so
              this is what identifies the set, to a screen reader and to a test. -->
         <div class="flex justify-center" role="group" aria-label="Answer options">

@@ -19,7 +19,7 @@ Facts grounded in this repository. Every line cites at least one path.
   draws thirteen branches with dependency lines, and each branch is a quiz that
   rates the player on it (`domain/src/role-track.ts`,
   `frontend/src/features/role-track/RoleTrack.vue`). The shape is copied
-  deliberately from roadmap.sh and Pluralsight Role IQ (`jira.md`, epic E13). A
+  deliberately from roadmap.sh and Pluralsight Role IQ (`docs/backlog/`, epic E13). A
   fourteenth quiz, the Backend Developer Test, samples the whole role rather
   than one branch (`frontend/src/quizzes/backend-developer/`).
 - **What the score means:** A branch rating is the net MMR the player earned on
@@ -44,7 +44,7 @@ Facts grounded in this repository. Every line cites at least one path.
   and no tenancy. A player can delete their own account and rows through
   `DELETE /api/me` (`server/src/app.js`).
 - **Business model:** No billing code exists in any manifest or route. The stated
-  intent in `jira.md` is to license the evidence-graded banks to vendors (epic
+  intent in `docs/backlog/` is to license the evidence-graded banks to vendors (epic
   E12), and to keep the authoring pipeline in `.claude/skills/` rather than sell
   it. Nothing in E12 is built.
 - **Surfaces:** A Vue 3 SPA (`frontend/src`) and a Fastify JSON API of twelve
@@ -72,7 +72,7 @@ Facts grounded in this repository. Every line cites at least one path.
   check, so persistence and identity are now treated as load-bearing alongside
   the banks. Error handling is still thin, with `{ error }` bodies and mixed
   status codes, no error tracking and no structured logging (`server/src/app.js`,
-  QUIZ-141). The backlog in `jira.md` runs to fifteen epics, and `NOW.md` at the
+  QUIZ-141). The backlog in `docs/backlog/` runs to fifteen epics, and `NOW.md` at the
   root carries the current sequencing.
 
 ## Inferred
@@ -111,7 +111,7 @@ Facts the code cannot reveal. Roles must not assume these — treat each as
   product
 - Contractual commitments, SLAs, DPAs, certifications held
 - Pricing intent and packaging strategy
-- Roadmap priority beyond the ordering in `NOW.md` and `jira.md`
+- Roadmap priority beyond the ordering in `NOW.md` and `docs/backlog/`
 - Whether the branch threshold of six top-tier questions matches any external
   idea of what Junior, Mid-Level, Senior and Staff mean
 

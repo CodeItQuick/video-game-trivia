@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import FolkloreGameOver from './GameOver.vue';
-import FolkloreStatistics from './Statistics.vue';
+import FolkloreStatistics from './QuizStatistics.vue';
 
 export const folkloreQuizDefinition: QuizDefinition = {
   id: 'folklore',

@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import WorkStyleGameOver from './GameOver.vue';
-import WorkStyleStatistics from './Statistics.vue';
+import WorkStyleStatistics from './QuizStatistics.vue';
 
 export const workStyleQuizDefinition: QuizDefinition = {
   id: 'work-style',

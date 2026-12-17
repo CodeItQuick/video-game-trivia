@@ -65,10 +65,10 @@ const getRankName = (mmr: number): string => {
         until you clear it.
       </p>
       <div class="keep-result__actions">
-        <button type="button" id="keep-result" class="keep-result__yes" @click="session.logIn()">
+        <button id="keep-result" type="button" class="keep-result__yes" @click="session.logIn()">
           Create an account or log in
         </button>
-        <button type="button" id="decline-account" class="keep-result__no" @click="declined = true">
+        <button id="decline-account" type="button" class="keep-result__no" @click="declined = true">
           Not now
         </button>
       </div>

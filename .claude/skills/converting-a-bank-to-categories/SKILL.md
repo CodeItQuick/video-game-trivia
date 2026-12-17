@@ -197,7 +197,7 @@ Six files, taken from `git show --stat c128f72` and `2127a75`:
 - the four tier files, retagged to two tags each
 - `server/tests/support/under-conversion.js` — add the area to `UNDER_CONVERSION`, which `server/tests/drafted-topics.test.js` reads
 - `server/src/domain/dist/**` — by `npm run build` in `domain`, never by hand
-- `jira.md` — the ticket's `Shipped:` note, carrying the grid
+- `docs/backlog/` — the ticket's `Shipped:` note, carrying the grid
 
 **`topicsPickable` stays off here.** A category holding eight questions cannot
 fill a sitting of ten. The picker is a separate ticket and a separate sitting.
@@ -264,7 +264,7 @@ file is sorted by stem.
 
 Three files: `frontend/src/quizzes/<area>/<area>-quiz.definition.ts` gains
 `topicsPickable: true`, the area leaves `UNDER_CONVERSION` in
-`server/tests/support/under-conversion.js`, and `jira.md` records
+`server/tests/support/under-conversion.js`, and `docs/backlog/` records
 it. The picker has been one component shared by `GameLobby.vue` and
 `RoleTrack.vue` since QUIZ-162, so component work is a finding, not an
 expectation.

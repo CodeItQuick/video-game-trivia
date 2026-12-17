@@ -2,7 +2,6 @@
 interface Button {
   id: string;
   label: string;
-  icon?: string; // Optional icon (emoji or SVG string)
   disabled?: boolean;
   variant?: 'primary' | 'secondary' | 'danger' | 'success';
 }
@@ -75,7 +74,6 @@ const getGapClass = () => {
       ]"
       @click="handleClick(button)"
     >
-      <span v-if="button.icon" v-html="button.icon"></span>
       <span>{{ button.label }}</span>
     </button>
   </div>

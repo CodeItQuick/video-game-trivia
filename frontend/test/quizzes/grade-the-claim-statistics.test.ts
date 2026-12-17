@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import GradeTheClaimStatistics from '../../src/quizzes/grade-the-claim/Statistics.vue';
+import GradeTheClaimStatistics from '../../src/quizzes/grade-the-claim/QuizStatistics.vue';
 import { mountStatistics } from '../support/quiz-statistics';
 
 // QUIZ-081. Grading claims has no tiers, so the panel is the shared one with

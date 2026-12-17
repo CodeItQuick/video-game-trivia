@@ -327,7 +327,7 @@ This section is my call:
 
 ## The conflict with E38
 
-`jira.md` already has E38 Study Material, filed on 2026-11-01. This design conflicts
+`docs/backlog/` already has E38 Study Material, filed on 2026-11-01. This design conflicts
 with E38:
 
 - E38 says "The pages are generated, never written by a model". The reason is that
@@ -340,7 +340,7 @@ with E38:
 
 The decision on the E38 open risk is now made: question 1 below accepts it.
 
-You decided that lessons replace QUIZ-491. QUIZ-492 does not change. `jira.md` does
+You decided that lessons replace QUIZ-491. QUIZ-492 does not change. `docs/backlog/` does
 not show this decision yet. It changes when the new tickets are filed.
 
 E38's objection remains true for authored text. A model can draft a lesson through

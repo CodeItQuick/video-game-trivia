@@ -66,4 +66,4 @@ The glossary is `CONTEXT.md`. The main terms are quiz, bank, tier, MMR, category
 ## Users
 
 - Candidates, who sit quizzes and read lessons.
-- The project owner, who authors banks, ledgers and lessons with agent help, and keeps the backlog in `jira.md`.
+- The project owner, who authors banks, ledgers and lessons with agent help, and keeps the backlog in `docs/backlog/`.

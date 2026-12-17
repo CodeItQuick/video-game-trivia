@@ -56,10 +56,8 @@ being feedback about a sitting and becomes a label on a person. It is kept
 because the results screen still reports one sitting's own accuracy.
 */
 function accuracyOf(record) {
-    if (!record) {
-        return undefined;
-    }
-    if (record.answered <= 0) {
+    const hasNoAnswer = !record || record.answered <= 0;
+    if (hasNoAnswer) {
         return undefined;
     }
     const percentage = (record.correct / record.answered) * 100;
@@ -79,10 +77,8 @@ A branch whose threshold is unknown rates as unplayed rather than dividing by
 zero: an unreadable bank is not evidence about the player.
 */
 function branchRating(progress, threshold, isStarted) {
-    if (!isStarted) {
-        return exports.UNPLAYED;
-    }
-    if (threshold <= 0) {
+    const isUnplayed = !isStarted || threshold <= 0;
+    if (isUnplayed) {
         return exports.UNPLAYED;
     }
     const earned = Math.max(0, progress);

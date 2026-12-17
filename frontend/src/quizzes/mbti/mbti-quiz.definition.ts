@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import MbtiGameOver from './GameOver.vue';
-import MbtiStatistics from './Statistics.vue';
+import MbtiStatistics from './QuizStatistics.vue';
 
 export const mbtiQuizDefinition: QuizDefinition = {
   id: 'mbti',

@@ -1785,12 +1785,12 @@ Expected: all green.
 
 - [ ] **Step 5: Mark the stories done in the backlog**
 
-In `jira.md`, change the QUIZ-049 and QUIZ-050 summary-table rows from `No` to `Yes` in the `Complete?` column, and add `| **Status:** ✅ Done` to both story headers' metadata lines, matching the format used by QUIZ-011.
+In `docs/backlog/`, change the QUIZ-049 and QUIZ-050 summary-table rows from `No` to `Yes` in the `Complete?` column, and add `| **Status:** ✅ Done` to both story headers' metadata lines, matching the format used by QUIZ-011.
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add frontend/src/quizzes/work-style/Statistics.vue jira.md
+git add frontend/src/quizzes/work-style/Statistics.vue docs/backlog/
 git commit -m "feat(frontend): add work-style statistics breakdown
 
 Closes QUIZ-050.

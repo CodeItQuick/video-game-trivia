@@ -33,7 +33,7 @@ iterations produced false gaps, and each rule below closes one of them.
 - **A separate agent grades.** The session that wrote the graders knows the
   answers and reads them into ambiguous responses.
 - **No case reads its answer from a repository.** A case on real repo code
-  found its verdicts in `jira.md`. Every fixture here is a screen of
+  found its verdicts in `docs/backlog/`. Every fixture here is a screen of
   "Fieldnote", a fictional notes app, so no file in this repo describes it.
 
 ## The cases

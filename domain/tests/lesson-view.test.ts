@@ -138,18 +138,18 @@ describe('areAllLessonsCompleted', () => {
     const other = { ...toolSelection, id: 'other' };
 
     it('is false while one lesson of the area is not completed', () => {
-        const completed = areAllLessonsCompleted([toolSelection, other], 'agentic_coding', { 'tool-selection': 'completed', other: 'started' });
-        expect(completed).toBe(false);
+        const isCompleted = areAllLessonsCompleted([toolSelection, other], 'agentic_coding', { 'tool-selection': 'completed', other: 'started' });
+        expect(isCompleted).toBe(false);
     });
 
     it('is true once every lesson of the area is completed', () => {
-        const completed = areAllLessonsCompleted([toolSelection, other], 'agentic_coding', { 'tool-selection': 'completed', other: 'completed' });
-        expect(completed).toBe(true);
+        const isCompleted = areAllLessonsCompleted([toolSelection, other], 'agentic_coding', { 'tool-selection': 'completed', other: 'completed' });
+        expect(isCompleted).toBe(true);
     });
 
     it('is true for an area with no lessons', () => {
-        const completed = areAllLessonsCompleted([toolSelection], 'ai_security', {});
-        expect(completed).toBe(true);
+        const isCompleted = areAllLessonsCompleted([toolSelection], 'ai_security', {});
+        expect(isCompleted).toBe(true);
     });
 });
 

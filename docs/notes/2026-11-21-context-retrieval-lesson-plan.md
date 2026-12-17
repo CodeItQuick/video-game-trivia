@@ -289,7 +289,7 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-770-5. Question: what does lesson 15 link to? Choice: no `seeLessonId`. Reason: lesson 16 is in QUIZ-771 (log entry QUIZ-753-3).
 - QUIZ-770-6. Question: do the lessons keep the table recap? Choice: yes, for all three. Reason: the plan names no lineup for lessons 13 to 15.
 - QUIZ-770-7. Question: which short strings failed the read before the commit? Choice: I changed four.
-- QUIZ-771-1. Question: which commit line? Choice: `! C Add the chunk size and chunk structure lessons`, in the shape of batch 1 (971a86ca). Reason: the QUIZ-771 ticket in `jira.md` has no `**Commit:**` line.
+- QUIZ-771-1. Question: which commit line? Choice: `! C Add the chunk size and chunk structure lessons`, in the shape of batch 1 (971a86ca). Reason: the QUIZ-771 ticket in `docs/backlog/` has no `**Commit:**` line.
 - QUIZ-771-2. Question: how can the lineup of lesson 16 bin -35, a row with two directions? Choice: a third bin, "No size was best". Reason: the first clause of the row is "No chunk size is best".
 - QUIZ-771-3. Question: where does the 17.9 percent chunk-boundary figure of -35 go? Choice: in the aside of its finding. Reason: it is a figure from the boundary that the paragraph reads whole without.
 - QUIZ-771-4. Question: -35 ties small chunks to precision, and -64 ties single propositions to recall. Does the lesson show a contradiction? Choice: an aside on the -64 finding says that the two rows measure different setups. Reason: a reader can see the two findings as opposite results.

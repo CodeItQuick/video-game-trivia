@@ -149,7 +149,7 @@ describe('QuestionerFactory', () => {
 
     it('gives each of the four new banks a ten-question sitting', () => {
         const newBanks = ['databases', 'api-design', 'concurrency', 'observability'];
-        const lengthByBank = newBanks.map(type => {
+        const lengthByBank = newBanks.map((type): [string, number] => {
             const questioner = QuestionerFactory.create(type);
             return [type, questioner.totalQuestionsNeeded];
         });

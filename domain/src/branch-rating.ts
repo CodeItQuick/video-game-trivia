@@ -90,8 +90,8 @@ being feedback about a sitting and becomes a label on a person. It is kept
 because the results screen still reports one sitting's own accuracy.
 */
 export function accuracyOf(record: AnswerRecord | null | undefined): number | undefined {
-    if (!record) {return undefined;}
-    if (record.answered <= 0) {return undefined;}
+    const hasNoAnswer = !record || record.answered <= 0;
+    if (hasNoAnswer) {return undefined;}
 
     const percentage = (record.correct / record.answered) * 100;
     const roundedPercentage = Math.round(percentage);
@@ -116,8 +116,8 @@ export function branchRating(
     threshold: number,
     isStarted: boolean,
 ): BranchRating {
-    if (!isStarted) {return UNPLAYED;}
-    if (threshold <= 0) {return UNPLAYED;}
+    const isUnplayed = !isStarted || threshold <= 0;
+    if (isUnplayed) {return UNPLAYED;}
 
     const earned = Math.max(0, progress);
     const lastRung = RUNGS.length - 1;

@@ -119,7 +119,7 @@ const handleAuthorClick = (event: Event) => {
       >
         <slot name="footer-left">Read more</slot>
       </a>
-      <div v-else></div>
+      <div v-else />
 
       <div v-if="authorName" class="flex items-center">
         <img
@@ -142,7 +142,7 @@ const handleAuthorClick = (event: Event) => {
         </a>
       </div>
 
-      <slot name="footer-right"></slot>
+      <slot name="footer-right" />
     </div>
   </div>
 </template>

@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import { rankedGameOver } from '../../components/ranked-game-over';
-import SoftwareTestingStatistics from './Statistics.vue';
+import SoftwareTestingStatistics from './QuizStatistics.vue';
 
 export const softwareTestingQuizDefinition: QuizDefinition = {
   id: 'software-testing',

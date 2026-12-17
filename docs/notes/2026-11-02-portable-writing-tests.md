@@ -19,7 +19,7 @@ A scratch scanner counted repository references in the skill's 24 files
 | Ticket ids (`QUIZ-…`) | 33 | |
 | Commit hashes | 26 | references only |
 | Sibling skills | 15 | 12 in `SKILL.md` |
-| Repository docs (`CONTEXT.md`, `jira.md`) | 3 | `SKILL.md` |
+| Repository docs (`CONTEXT.md`, `docs/backlog/`) | 3 | `SKILL.md` |
 
 The counts mix two kinds of ties.
 
@@ -39,7 +39,7 @@ The counts mix two kinds of ties.
    repository's folders and commands. The note that the server tests load
    `server/src/domain/dist` is true only here.
 5. The seam with `adding-a-quiz`, and the pointers to `CONTEXT.md` and
-   `jira.md`, name files that do not exist elsewhere.
+   `docs/backlog/`, name files that do not exist elsewhere.
 
 **Ties that only mislead.** The skill still works, but the reader cannot
 check the claim.

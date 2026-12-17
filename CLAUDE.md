@@ -154,7 +154,7 @@ so it is always in context.
 
 **On the radar** is for tickets that are not scheduled but should be pulled
 forward when a condition is met, and it names that condition. It is not a
-wishlist: an entry with no trigger belongs in `jira.md` and nowhere else.
+wishlist: an entry with no trigger belongs in `docs/backlog/` and nowhere else.
 
 It deliberately does not track what is in flight. That field needs updating
 twice per task to stay true, and the session already knows what it is doing.
@@ -172,7 +172,7 @@ something false.
 
 ### The backlog moves with it
 
-`NOW.md` says what is being worked on; `jira.md` says what is owed. They drift
+`NOW.md` says what is being worked on; `docs/backlog/` says what is owed. They drift
 apart in opposite directions, so two things happen at fixed moments.
 
 **When a step finishes**, in the same edit that updates `NOW.md`:
@@ -181,7 +181,8 @@ apart in opposite directions, so two things happen at fixed moments.
 node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs
 ```
 
-Then mark the finished ticket done, in both the heading and the summary table,
+Then mark the finished ticket done, in both the heading and the summary table
+of its file in `docs/backlog/`,
 with a `**Shipped:**` note saying what landed. This is mechanical, takes a
 second, and is not optional.
 

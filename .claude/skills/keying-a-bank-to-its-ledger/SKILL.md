@@ -94,7 +94,7 @@ Check with
   and in no skill, which is why three runs nearly missed it.
 - **Detect the line ending, never assume it.** A scripted edit using the wrong
   ending matches nothing, rewrites the file unchanged, and reports success.
-  Ledgers are LF. `jira.md` was CRLF and is LF as of 2026-08-30, and Git
+  Ledgers are LF. The backlog was CRLF and is LF in Git as of 2026-08-30, and Git
   converts on checkout, so **both** assumptions have now caused a silent failure.
   Read an ending off the file before matching on one.
 - **One rung per run, so L1 and L2 are separate invocations.** A ticket targeting

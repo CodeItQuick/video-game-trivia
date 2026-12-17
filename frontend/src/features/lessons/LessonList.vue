@@ -262,7 +262,9 @@ const startTopicQuiz = async (topic: string | null) => {
             class="lesson-list-branch-quiz"
             :disabled="starting !== null"
             @click="startTopicQuiz(null)"
-          >{{ starting === '' ? 'Starting…' : 'Quiz the whole branch' }}</AppButton>
+          >
+            {{ starting === '' ? 'Starting…' : 'Quiz the whole branch' }}
+          </AppButton>
         </div>
         <div v-if="quizError" class="error-banner" role="alert">
           <span>{{ quizError }}</span>
@@ -294,7 +296,9 @@ const startTopicQuiz = async (topic: string | null) => {
                 :aria-label="`${topicQuizLabel(section)}: ${sentenceCase(section.title)}`"
                 :disabled="starting !== null"
                 @click="startTopicQuiz(section.title)"
-              >{{ topicQuizLabel(section) }}</AppButton>
+              >
+                {{ topicQuizLabel(section) }}
+              </AppButton>
             </div>
           </div>
           <p v-if="section.lessons.length === 0" class="lesson-group-soon text-text-secondary">Lessons coming soon</p>

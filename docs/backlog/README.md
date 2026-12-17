@@ -1,0 +1,145 @@
+# Backlog — HR Assessment Platform
+
+> **Product Vision:** Evidence-graded question banks, licensed to vendors, with a
+> public site that shows them off. The banks are the product; the authoring
+> pipeline in `.claude/skills/` is the thing that makes them cheap to produce and
+> expensive to copy, so it is kept rather than sold.
+>
+> **Revised 2026-08-30.** This previously read "a self-serve quiz platform for HR
+> teams to assess candidates". A grilling session on the project's purpose
+> replaced it: selling an assessment *service* requires durable persistence and
+> per-person records, which are deliberately not being built (see E11). What is
+> left is selling *content*, which needs neither. The HR-shaped tickets in E6, E7
+> and E8 are kept — a licensing buyer may well be building exactly that — but
+> they are no longer what this project is for.
+
+The backlog is split by theme. Each theme file holds the sections of its epics,
+then a summary table for the tickets in that file. This file is the index.
+
+---
+
+## Files
+
+| File | Holds | Epics |
+|------|-------|-------|
+| [fixes-and-tech-debt.md](fixes-and-tech-debt.md) | Bug fixes, tech debt and refactors of the domain | E1, E2, E61, E62 |
+| [quizzes-and-banks.md](quizzes-and-banks.md) | The first question banks, the quizzes, bank licensing and topic selection | E3, E4, E12, E15 |
+| [platform-and-accounts.md](platform-and-accounts.md) | Persistence, candidate and HR features, security, profile, infrastructure, replayability and accounts | E5, E6, E7, E8, E9, E10, E11, E14 |
+| [role-tracks.md](role-tracks.md) | Role tracks, the AI-Assisted Developer track and the track page | E13, E24, E25, E45, E47, E63 |
+| [bank-depth-backend.md](bank-depth-backend.md) | The backend banks at 400 questions each. All epics are complete | E16, E17, E18, E19, E20, E21, E22, E23 |
+| [bank-depth-ai.md](bank-depth-ai.md) | The twelve AI banks at 400 questions each. All epics are complete | E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E36, E37 |
+| [lesson-system-and-ui.md](lesson-system-and-ui.md) | The lesson format, games, progress and order, and the design system | E38, E40, E43, E44, E46, E48, E49, E50, E51 |
+| [lesson-content.md](lesson-content.md) | The lesson batches for each area, and their reading order | E39, E41, E42, E52, E53, E54, E55, E56, E57, E58, E59 |
+| [lint-and-machine-checks.md](lint-and-machine-checks.md) | Lint error and warning fixes, and machine checks for agent code | E60, E64, E65, E66, E67 |
+
+---
+
+## Epics
+
+| ID | Epic | Description | File |
+|----|------|-------------|------|
+| E1 | Bug Fixes | Correct broken or inconsistent behaviour in the existing codebase | [fixes-and-tech-debt.md](fixes-and-tech-debt.md) |
+| E2 | Tech Debt | Clean up leftover code, dead code, and structural inconsistencies | [fixes-and-tech-debt.md](fixes-and-tech-debt.md) |
+| E3 | Question Banks | Author and load questions for all planned quizzes | [quizzes-and-banks.md](quizzes-and-banks.md) |
+| E4 | New Quizzes | Build domain + frontend for the remaining 8 quiz types | [quizzes-and-banks.md](quizzes-and-banks.md) |
+| E5 | Persistence & Backend | Store results beyond the in-memory session | [platform-and-accounts.md](platform-and-accounts.md) |
+| E6 | Candidate Experience | Improve the flow a candidate goes through during assessment | [platform-and-accounts.md](platform-and-accounts.md) |
+| E7 | HR Dashboard | Give hiring managers a way to view, compare, and act on results | [platform-and-accounts.md](platform-and-accounts.md) |
+| E8 | Security & Anti-Cheat | Protect assessment integrity | [platform-and-accounts.md](platform-and-accounts.md) |
+| E9 | User Profile & History | Per-user historical scores and trends over time | [platform-and-accounts.md](platform-and-accounts.md) |
+| E10 | Infrastructure | Deployment, scalability, environment management | [platform-and-accounts.md](platform-and-accounts.md) |
+| E11 | Replayability | Give a returning player a reason to come back, without a durable store | [platform-and-accounts.md](platform-and-accounts.md) |
+| E12 | Bank Licensing | Deliver the question banks to a paying vendor | [quizzes-and-banks.md](quizzes-and-banks.md) |
+| E13 | Role Tracks | Group the banks under a job title and rate each branch from the tier a player reached | [role-tracks.md](role-tracks.md) |
+| E14 | Accounts | Give a player an identity that survives a cleared browser, without taking the anonymous path away | [platform-and-accounts.md](platform-and-accounts.md) |
+| E15 | Topic Selection | Let a player choose what a sitting covers, from subcategories worth choosing between | [quizzes-and-banks.md](quizzes-and-banks.md) |
+| E16 | Bank Depth | Grow a converted bank until a player can sit it many times without meeting the same question | [bank-depth-backend.md](bank-depth-backend.md) |
+| E17 | Architecture Bank Depth | Convert the architecture bank to categories, then take it to 400 the way E16 took Testing | [bank-depth-backend.md](bank-depth-backend.md) |
+| E18 | Observability Bank Depth | Open the observability ledger, convert the bank to categories, then take it to 400. Complete 2026-09-08 | [bank-depth-backend.md](bank-depth-backend.md) |
+| E19 | Code Quality Bank Depth | Convert the code quality bank to five categories, take its L2 ledger to L4, then take the bank to 400. Complete 2026-09-09 | [bank-depth-backend.md](bank-depth-backend.md) |
+| E20 | DevOps Bank Depth | Convert the DevOps bank to five categories, take its L2 ledger to L4, then take the bank to 400. Rewritten on 2026-09-10 after a grilling session found a category the observability bank already owned. Complete 2026-09-10 | [bank-depth-backend.md](bank-depth-backend.md) |
+| E21 | Agile Bank Depth | Convert the agile bank to six categories, take its L4 ledger to the gate, then take the bank to 400. Complete 2026-09-11 | [bank-depth-backend.md](bank-depth-backend.md) |
+| E22 | Databases Bank Depth | Open a databases ledger, convert the bank to six categories, then take it to 400. Complete 2026-09-13 | [bank-depth-backend.md](bank-depth-backend.md) |
+| E23 | Security Bank Depth | Convert the security bank to six categories, take its L2 ledger to the gate, then take the bank to 400. Complete 2026-09-15 | [bank-depth-backend.md](bank-depth-backend.md) |
+| E24 | AI-Assisted Developer Track | Open a second role track with ten branches on AI prompting and development, each with its own ledger and bank. Complete 2026-10-31 | [role-tracks.md](role-tracks.md) |
+| E25 | Vibe and Agentic Coding | Widen the AI-Assisted Developer track with a Vibe Coding branch and an Agent Specs & Planning branch, and take the agentic coding ledger to L3. Complete 2026-11-01 | [role-tracks.md](role-tracks.md) |
+| E26 | Prompting Bank Depth | Take the Prompting bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E27 | How LLMs Work Bank Depth | Take the How LLMs Work bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E28 | Context & Retrieval Bank Depth | Take the Context & Retrieval bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E29 | Evaluating LLM Output Bank Depth | Take the Evaluating LLM Output bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E30 | Building on LLM APIs Bank Depth | Take the Building on LLM APIs bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E31 | Reviewing AI-Generated Code Bank Depth | Take the Reviewing AI-Generated Code bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-01 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E32 | AI-Assisted Workflow Bank Depth | Take the AI-Assisted Workflow bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-09 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E33 | Responsible AI Bank Depth | Take the Responsible AI bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E34 | Agents & Tool Use Bank Depth | Take the Agents & Tool Use bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-08 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E35 | AI Security Bank Depth | Take the AI Security bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E36 | Vibe Coding Bank Depth | Take the Vibe Coding bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-12 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E37 | Agent Specs & Planning Bank Depth | Take the Agent Specs & Planning bank from 40 questions to 400 across declared categories, on an L4 ledger, as E23 did for security. Complete 2026-11-11 | [bank-depth-ai.md](bank-depth-ai.md) |
+| E38 | Study Material | Give a player something to learn from before a sitting, in lessons based on the ledgers that key the questions. Complete 2026-11-08 | [lesson-system-and-ui.md](lesson-system-and-ui.md) |
+| E39 | Prompting Lessons | Write a lesson for each Prompting claim that keys a question, in batches of three, as E38 did for Agents & Tool Use. Complete 2026-11-08 | [lesson-content.md](lesson-content.md) |
+| E40 | Lesson Cards | Show the lessons of a branch as cards that say what each lesson teaches and how long it takes. Complete 2026-11-08 | [lesson-system-and-ui.md](lesson-system-and-ui.md) |
+| E41 | Prompting Lesson Order | Group the Prompting lessons under their six categories, then put them in a reading order. Complete 2026-11-09 | [lesson-content.md](lesson-content.md) |
+| E42 | Agents & Tool Use Lesson Order | Group the Agents & Tool Use lessons under their six categories, then put them in a reading order, as E41 did for Prompting. Complete 2026-11-09 | [lesson-content.md](lesson-content.md) |
+| E43 | Lesson Games |  | [lesson-system-and-ui.md](lesson-system-and-ui.md) |
+| E44 | Lessons As Games |  | [lesson-system-and-ui.md](lesson-system-and-ui.md) |
+| E45 | Track Page Order |  | [role-tracks.md](role-tracks.md) |
+| E46 | Lesson Progress |  | [lesson-system-and-ui.md](lesson-system-and-ui.md) |
+| E47 | Track Page Polish |  | [role-tracks.md](role-tracks.md) |
+| E48 | Prompting Lessons UX |  | [lesson-system-and-ui.md](lesson-system-and-ui.md) |
+| E49 | Design System |  | [lesson-system-and-ui.md](lesson-system-and-ui.md) |
+| E50 | Lesson Order By Build |  | [lesson-system-and-ui.md](lesson-system-and-ui.md) |
+| E51 | All Lessons In The Build Order |  | [lesson-system-and-ui.md](lesson-system-and-ui.md) |
+| E52 | Evaluating LLM Output Lessons |  | [lesson-content.md](lesson-content.md) |
+| E53 | How LLMs Work Lessons |  | [lesson-content.md](lesson-content.md) |
+| E54 | Context & Retrieval Lessons |  | [lesson-content.md](lesson-content.md) |
+| E55 | Vibe Coding Lessons | Write a lesson for each Vibe Coding claim that keys a question, 84 claims in 26 lessons under five groups, as E54 did for Context & Retrieval. | [lesson-content.md](lesson-content.md) |
+| E56 | Agent Specs & Planning Lessons | Write a lesson for each Agent Specs & Planning claim that keys a question, 111 claims in 35 lessons under six groups, as E55 did for Vibe Coding. | [lesson-content.md](lesson-content.md) |
+| E57 | Building on LLM APIs Lessons | Write a lesson for each Building on LLM APIs claim that keys a question, 116 claims in 40 lessons under six groups, as E56 did for Agent Specs & Planning. | [lesson-content.md](lesson-content.md) |
+| E58 | AI-Assisted Workflow Lessons | Write a lesson for each AI-Assisted Workflow claim that keys a question, 113 claims in 35 lessons under five groups, as E57 did for Building on LLM APIs. | [lesson-content.md](lesson-content.md) |
+| E59 | Reviewing AI-Generated Code Lessons | Write a lesson for each Reviewing AI-Generated Code claim that keys a question, 97 claims in 35 lessons under six groups, as E58 did for AI-Assisted Workflow. | [lesson-content.md](lesson-content.md) |
+| E60 | Lint Error Fixes | Fix the 1,337 errors that the SonarJS and Unicorn recommended rules report in the domain, server and frontend lint, with no rule off and no behavior change. | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
+| E61 | Domain Scripts |  | [fixes-and-tech-debt.md](fixes-and-tech-debt.md) |
+| E62 | Player Questioner In Domain |  | [fixes-and-tech-debt.md](fixes-and-tech-debt.md) |
+| E63 | Lessons First Track Page |  | [role-tracks.md](role-tracks.md) |
+| E64 | Readability Warning Fixes | Fix the 1,022 warnings that the two readability rules of `eslint-plugin-ai-feedback` report in the domain, server and frontend lint, with no behavior change. | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
+| E65 | Name Before Use Warning Fixes | Fix the 2,803 warnings that `eslint-plugin-ai-feedback` 1.3.0 reports in the domain, server and frontend lint, with no behavior change. | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
+| E66 | Server and Frontend Lint Warning Fixes |  | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
+| E67 | Machine Checks for Agent Code | Add one machine check per story, in one package first, so that a defect class in agent code fails a command and not only a prose rule. | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
+
+---
+
+## How tickets are split
+
+Split by **value, not by activity**. Before filing, answer: what is usable,
+testable, or decided once *this ticket alone* is done? If the answer is "nothing
+until the next one lands", it is half a story.
+
+Use **SPIDR** to find the seam — Spike (answer a question), Path (one route
+through a workflow), Interface (one way in), Data (a subset), Rules (simplest
+case first). Aim for a thin vertical slice, not a component: slices should look
+iterative, not like puzzle pieces.
+
+The ten bank-then-quiz pairs in E3/E4 (QUIZ-010 with QUIZ-018, and so on) are a
+layer split. A bank with no quiz is unreachable and a quiz with no bank has
+nothing to serve, so neither half could be reviewed until both landed. They are
+kept as history, not as a template.
+
+See `.claude/skills/maintaining-the-backlog`, which carries the full rule and a
+validator that warns on the detectable shape.
+
+---
+
+## How to add a ticket
+
+1. Run `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs` from the repository root. Use the id on its `Next free id` line.
+2. Find the epic in the Epics table. Open its file.
+3. Write the ticket in the section of its epic.
+4. Add the summary row to the table at the end of the same file.
+5. Run the validator again.
+
+## How to add an epic
+
+1. Use the next free epic number.
+2. Put the `## E<n> — <name>` section in the theme file that fits, before `## Summary Table`.
+3. If no file fits, make a new theme file. Do the same if each epic in the file that fits is complete. Give the new file a `## Summary Table` section and a row in the Files table.
+4. Add a row to the Epics table that names the file. The validator fails if the row is missing.

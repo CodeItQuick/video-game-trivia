@@ -1,6 +1,6 @@
 ---
 paths:
-  - "jira.md"
+  - "docs/backlog/**"
   - "NOW.md"
 ---
 

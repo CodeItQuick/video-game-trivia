@@ -81,7 +81,7 @@ onMounted(fetchLeadershipStyle);
             <div
               class="absolute top-1/2 h-4 w-1 -translate-y-1/2 rounded bg-amber"
               :style="{ left: `${axisPosition(scores[dimension.key])}%` }"
-            ></div>
+            />
           </div>
         </div>
       </div>

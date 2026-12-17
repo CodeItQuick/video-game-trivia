@@ -1,3 +1,4 @@
+import readline from 'node:readline';
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {GameRunner} from '../src/game-runner.js';
 import {Game} from "../src/game.js";
@@ -15,6 +16,7 @@ import {
     answerWrongly,
     askUntilCited,
     CLIMB_TO_STAFF,
+    consoleTyping,
     indicesOtherThan,
     lastCategoryLogged,
     mmrOf,
@@ -42,14 +44,14 @@ const runner = {
     names: [] as string[],
     numPlayers: [] as number[],
     answers: [] as number[],
-    async promptNames(){
+    promptNames(){
         return runner.names;
     },
-    async promptNumber(){
+    promptNumber(){
         const playerCount = runner.numPlayers.shift();
         return playerCount || 1;
     },
-    async promptAnswer(){
+    promptAnswer(){
         const answer = runner.answers.shift();
         return answer || 3;
     },
@@ -126,7 +128,7 @@ describe('Game turns', () => {
         game.add("Pat");
         game.askQuestion();
         game.wrongAnswer();
-        const winner = game.currentPlayerWon()
+        const isWinner = game.currentPlayerWon()
 
         game.rotatePlayer();
 
@@ -135,7 +137,7 @@ describe('Game turns', () => {
         expect(verdict).to.eq("Question was incorrectly answered");
         expect(penalty).to.include("lost");
         expect(penalty).to.include("MMR");
-        expect(winner).to.eq(false);
+        expect(isWinner).to.eq(false);
     });
 
     it("logs the MMR lost on the second player's wrong answer, and no one has won", () => {
@@ -150,7 +152,7 @@ describe('Game turns', () => {
         game.rotatePlayer();
         game.askQuestion();
         game.wrongAnswer();
-        const winner = game.currentPlayerWon()
+        const isWinner = game.currentPlayerWon()
         game.rotatePlayer();
 
         const messages = consoleWrapper.getMessages();
@@ -158,7 +160,7 @@ describe('Game turns', () => {
         expect(verdict).to.eq("Question was incorrectly answered");
         expect(penalty).to.include("lost");
         expect(penalty).to.include("MMR");
-        expect(winner).to.eq(false);
+        expect(isWinner).to.eq(false);
     });
 
     it('logs the score after a correct answer in a one-player game', () => {
@@ -191,14 +193,14 @@ describe('Game turns', () => {
         game.askQuestion();
 
         game.correctAnswer();
-        const winner = game.currentPlayerWon()
+        const isWinner = game.currentPlayerWon()
 
         const messages = consoleWrapper.getMessages();
         const [verdict, score] = messages.slice(-2);
         expect(verdict).to.eq("Answer was correct!!!!");
         expect(score).to.include("Pat now has 1/1 correct answers");
         expect(score).to.include("MMR:");
-        expect(winner).to.eq(false);
+        expect(isWinner).to.eq(false);
     });
 
     it('ends a one-player game on the tenth answer, right or wrong', () => {
@@ -211,8 +213,8 @@ describe('Game turns', () => {
         const answersLeft = QUESTIONS_TO_WIN - 7;
         answerWrongly(game, answersLeft);
 
-        const winner = game.currentPlayerWon();
-        expect(winner).to.eq(true);
+        const isWinner = game.currentPlayerWon();
+        expect(isWinner).to.eq(true);
     });
 });
 
@@ -722,8 +724,8 @@ describe('Game without a player', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(questioner, consoleWrapper);
 
-        const won = game.currentPlayerWon();
-        expect(won).to.eq(false);
+        const hasWon = game.currentPlayerWon();
+        expect(hasWon).to.eq(false);
     });
 });
 
@@ -1146,9 +1148,9 @@ describe('GameRunner turn loop', () => {
         game.add("Chet");
 
         const prompter = prompterOffering([]);
-        const winner = await GameRunner.takeTurnsIn(game, prompter);
+        const isWinner = await GameRunner.takeTurnsIn(game, prompter);
 
-        expect(winner).to.eq(false);
+        expect(isWinner).to.eq(false);
         const statistics = game.getStatistics();
         const totalAttempts = statistics.getTotalAttempts();
         expect(totalAttempts).to.eq(0);
@@ -1194,10 +1196,56 @@ describe('GameRunner turn loop', () => {
         answerCorrectly(game, answersBeforeWin);
 
         const prompter = prompterOffering([1]);
-        const winner = await GameRunner.takeTurnsIn(game, prompter);
+        const isWinner = await GameRunner.takeTurnsIn(game, prompter);
 
-        expect(winner).to.eq(true);
+        expect(isWinner).to.eq(true);
         const playerName = game.currentPlayer()?.name;
         expect(playerName).to.eq("Chet");
+    });
+});
+
+describe('GameRunner console prompts', () => {
+    // The player types a string. A prompt asks again until the string is a
+    // number in range, and it returns that number (QUIZ-874).
+    afterEach(() => vi.restoreAllMocks());
+
+    it('asks for the answer again after a typed answer that is not a number', async () => {
+        const asked: string[] = [];
+        const typist = consoleTyping(['abc', '2'], asked);
+        const createInterface = vi.spyOn(readline, 'createInterface');
+        createInterface.mockImplementation(() => typist);
+        const consoleWrapper = new ConsoleWrapper();
+        const [prompter] = await GameRunner.main({ consoleWrapper });
+
+        await prompter.promptAnswer(0, 4, 'answer');
+
+        expect(asked).to.deep.eq([
+            'Which answers do you pick? from 0 to 4 supported: ',
+            'Which answers do you pick? from 0 to 4 supported: ',
+        ]);
+    });
+
+    it('returns the typed answer as a number', async () => {
+        const typist = consoleTyping(['2'], []);
+        const createInterface = vi.spyOn(readline, 'createInterface');
+        createInterface.mockImplementation(() => typist);
+        const consoleWrapper = new ConsoleWrapper();
+        const [prompter] = await GameRunner.main({ consoleWrapper });
+
+        const answer = await prompter.promptAnswer(0, 4, 'answer');
+
+        expect(answer).to.eq(2);
+    });
+
+    it('returns the player count as a number after a typed count that is not a number', async () => {
+        const typist = consoleTyping(['abc', '3'], []);
+        const createInterface = vi.spyOn(readline, 'createInterface');
+        createInterface.mockImplementation(() => typist);
+        const consoleWrapper = new ConsoleWrapper();
+        const [prompter] = await GameRunner.main({ consoleWrapper });
+
+        const playerCount = await prompter.promptNumber(0, 4, 'player');
+
+        expect(playerCount).to.eq(3);
     });
 });

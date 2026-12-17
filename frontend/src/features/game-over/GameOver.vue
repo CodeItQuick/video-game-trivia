@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import Statistics from './Statistics.vue';
+import Statistics from './QuizStatistics.vue';
 import QuestionHistory from './QuestionHistory.vue';
 import WeakestTopicLessons from './WeakestTopicLessons.vue';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
@@ -55,18 +55,22 @@ const heading = computed(() =>
       v-if="quizDefinition.answerStyle === 'multiple-choice'"
       id="right-answers"
       class="text-2xl font-semibold tabular-nums enter-step enter-step--1"
-    >{{ correctAnswers }} of {{ quizDefinition.totalQuestions }} right</p>
+    >
+      {{ correctAnswers }} of {{ quizDefinition.totalQuestions }} right
+    </p>
     <!-- QUIZ-890. A topic quiz says its pass mark, so a 7 does not read as a pass. -->
     <p
       v-if="topic && quizDefinition.answerStyle === 'multiple-choice'"
       id="topic-result"
       class="text-lg mt-1 enter-step enter-step--1"
       :class="topicPassed ? 'text-sage-hover font-semibold' : 'text-text-secondary'"
-    >{{ topicPassed ? 'Topic passed.' : `You need ${TOPIC_PASS_MARK} to pass this topic.` }}</p>
+    >
+      {{ topicPassed ? 'Topic passed.' : `You need ${TOPIC_PASS_MARK} to pass this topic.` }}
+    </p>
 
     <component
-      class="enter-step enter-step--2"
       :is="quizDefinition.gameOverComponent"
+      class="enter-step enter-step--2"
       :final-mmr="finalMmr"
       :session-id="sessionId"
       :host-address="hostAddress"
@@ -77,34 +81,34 @@ const heading = computed(() =>
     <div class="flex flex-col gap-3 mt-8 max-w-md mx-auto enter-step enter-step--3">
       <button
         type="button"
-        @click="showQuestionHistory = true"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-white bg-sage hover:bg-sage-hover"
+        @click="showQuestionHistory = true"
       >
         Review your answers
       </button>
 
       <button
         type="button"
-        @click="showStatistics = true"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
+        @click="showStatistics = true"
       >
         View detailed statistics
       </button>
 
       <button
         type="button"
-        @click="requestNewInstance"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
+        @click="requestNewInstance"
       >
         Back to the track
       </button>
 
       <!-- QUIZ-628. A new sitting of the same quiz, without the trip back. -->
       <button
-        type="button"
         id="play-again"
-        @click="emit('replay')"
+        type="button"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
+        @click="emit('replay')"
       >
         Play again
       </button>

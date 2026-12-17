@@ -91,8 +91,8 @@ State at commit 187e9661, after E58 (not read again on 2026-11-27):
 4. **The build depends on agent tooling.** `scripts/generate-citations.mjs` imports `parseLedger` from `.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs`.
 5. **Hand lists per area.** `index.ts`, `groups.ts` and `boss-fight.ts` each need an edit for a new lesson area, and the tests above hold literals. A missed `lessonBanks` entry gives an empty boss fight at runtime, because `app.js` reads `lessonBanks[lesson.area] ?? []`. The boss fight test catches it only when it runs.
 6. **Large generated file.** `domain/src/generated/practice-citations.ts` is 208,142 lines and compiles on every domain build. The domain lint also reads it.
-7. **Large backlog file.** `jira.md` is about 1.7 MB in one file.
-8. **Stray files.** `cpu_single_threaded.js`, `9-questions-example.md` and `domain/test-mbti-manual.js` are named only in `jira.md` and one plan in `docs/superpowers/plans/`. No code imports them. `domain/test-mbti-manual.js` is empty and fails unicorn/no-empty-file.
+7. **Large backlog file.** Resolved on 2026-12-17. `jira.md` was about 2 MB in one file. The backlog is now nine theme files in `docs/backlog/`, and the largest is about 430 KB.
+8. **Stray files.** `cpu_single_threaded.js`, `9-questions-example.md` and `domain/test-mbti-manual.js` are named only in `docs/backlog/` and one plan in `docs/superpowers/plans/`. No code imports them. `domain/test-mbti-manual.js` is empty and fails unicorn/no-empty-file.
 9. **Circular import.** `questioner-factory.ts` and `role-track.ts` import each other. It is documented and safe today (QUIZ-132).
 10. **Shared stems.** QUIZ-247 is open: 47 cited stems are shared between banks, so a question can show another bank's evidence. Lesson boss fights filter by `c.area === lesson.area`, so they are not affected.
 11. **Stale counts in the Vibe Coding area.** `vibe-coding-categories.ts:16` says that the ledger holds 29 keyable claims. It holds 84. Research log pass 8 in `docs/research/practice/vibe_coding.md` says "40 of 40 questions". The bank holds 400, all keyed. A plan must count from the ledger rows.

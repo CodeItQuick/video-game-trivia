@@ -10,7 +10,8 @@
     "test:frontend": "cd frontend && npm test",
     "generate:citations": "node ./domain/scripts/generate-citations.mjs",
     "check:citations": "node ./domain/scripts/generate-citations.mjs --check",
-    "e2e": "playwright test",
+    "e2e": "playwright test --forbid-only",
+    "e2e:changed": "playwright test --forbid-only --only-changed --repeat-each 3",
     "e2e:ui": "playwright test --ui",
     "lint:domain": "cd domain && npm run lint",
     "lint:server": "cd server && npm run lint",
@@ -23,6 +24,6 @@
   "devDependencies": {
     "@playwright/test": "^1.62.1",
     "@types/node": "20.11.17",
-    "typescript": "5.8.3"
+    "typescript": "~5.9.3"
   }
 }

@@ -3,7 +3,7 @@ import type { Component } from 'vue';
 import type { StatisticsData } from '../../src/quizzes/statistics-types';
 
 import TieredStatisticsPanel from '../../src/components/TieredStatistics.vue';
-import SoftwareTestingStatistics from '../../src/quizzes/software-testing/Statistics.vue';
+import SoftwareTestingStatistics from '../../src/quizzes/software-testing/QuizStatistics.vue';
 
 /**
 A statistics panel that breaks a sitting down by difficulty. Seven of the

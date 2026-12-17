@@ -410,7 +410,7 @@ The batches log each decision here, with the ticket id first.
   `folklore-questioner.test.ts`, "builds one question per folklore claim that
   has supported company", also failed on the limit, and alone it passed in
   1.6 s. The batch did not change the limit.
-  No ticket went into `jira.md`, because this batch does not own that file.
+  No ticket went into `docs/backlog/`, because this batch does not own that file.
 - QUIZ-798-12. Gap: the batch did not look at each page at 1280 px and 375 px.
   The lessons use the `table`, `lineup` and detective pages, which other areas
   draw. Plan Step 9 looks at every lesson of the area at both widths.
@@ -580,7 +580,7 @@ The batches log each decision here, with the ticket id first.
 - QUIZ-801-15. Gap: `the shipped lessons > have no problems` in
   `domain/tests/lesson-check.test.ts` failed on its 5000 ms timeout. It took
   16 s alone. The build ran the same check and printed no problem. The batch
-  did not change the test or its timeout. This needs a ticket in `jira.md`,
+  did not change the test or its timeout. This needs a ticket in `docs/backlog/`,
   which another piece of work owns in this folder, so the batch did not file
   it.
 - QUIZ-801-16. Gap: the batch did not look at each page at 1280 px and

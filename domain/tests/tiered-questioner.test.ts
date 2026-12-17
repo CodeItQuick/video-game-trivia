@@ -562,7 +562,8 @@ describe('TieredQuestioner drawing every tier at random', () => {
         questioner.drawEveryTierAtRandom();
 
         const drawn = drawStemsAndCategories(questioner, 5);
-        const hardStem = { stem: expect.stringMatching(/./), category: 'hard' };
+        const anyStem: unknown = expect.stringMatching(/./);
+        const hardStem = { stem: anyStem, category: 'hard' };
         const fiveHardStems = Array.from({ length: 5 }, () => hardStem);
 
         expect(drawn).toEqual(fiveHardStems);
