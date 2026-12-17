@@ -1,3 +1,4 @@
+import readline from 'node:readline';
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {GameRunner} from '../src/game-runner.js';
 import {Game} from "../src/game.js";
@@ -15,6 +16,7 @@ import {
     answerWrongly,
     askUntilCited,
     CLIMB_TO_STAFF,
+    consoleTyping,
     indicesOtherThan,
     lastCategoryLogged,
     mmrOf,
@@ -1199,5 +1201,51 @@ describe('GameRunner turn loop', () => {
         expect(winner).to.eq(true);
         const playerName = game.currentPlayer()?.name;
         expect(playerName).to.eq("Chet");
+    });
+});
+
+describe('GameRunner console prompts', () => {
+    // The player types a string. A prompt asks again until the string is a
+    // number in range, and it returns that number (QUIZ-874).
+    afterEach(() => vi.restoreAllMocks());
+
+    it('asks for the answer again after a typed answer that is not a number', async () => {
+        const asked: string[] = [];
+        const typist = consoleTyping(['abc', '2'], asked);
+        const createInterface = vi.spyOn(readline, 'createInterface');
+        createInterface.mockImplementation(() => typist);
+        const consoleWrapper = new ConsoleWrapper();
+        const [prompter] = await GameRunner.main({ consoleWrapper });
+
+        await prompter.promptAnswer(0, 4, 'answer');
+
+        expect(asked).to.deep.eq([
+            'Which answers do you pick? from 0 to 4 supported: ',
+            'Which answers do you pick? from 0 to 4 supported: ',
+        ]);
+    });
+
+    it('returns the typed answer as a number', async () => {
+        const typist = consoleTyping(['2'], []);
+        const createInterface = vi.spyOn(readline, 'createInterface');
+        createInterface.mockImplementation(() => typist);
+        const consoleWrapper = new ConsoleWrapper();
+        const [prompter] = await GameRunner.main({ consoleWrapper });
+
+        const answer = await prompter.promptAnswer(0, 4, 'answer');
+
+        expect(answer).to.eq(2);
+    });
+
+    it('returns the player count as a number after a typed count that is not a number', async () => {
+        const typist = consoleTyping(['abc', '3'], []);
+        const createInterface = vi.spyOn(readline, 'createInterface');
+        createInterface.mockImplementation(() => typist);
+        const consoleWrapper = new ConsoleWrapper();
+        const [prompter] = await GameRunner.main({ consoleWrapper });
+
+        const playerCount = await prompter.promptNumber(0, 4, 'player');
+
+        expect(playerCount).to.eq(3);
     });
 });
