@@ -245,7 +245,7 @@
           }
         ]
       }
-    ],
+    ],    
     "Stop": [
       {
         "matcher": "",
@@ -254,6 +254,16 @@
             "type": "command",
             "command": "aidlc engine hook continue-workflow",
             "timeout": 3600
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/hooks/stop-domain-typecheck.mjs\"",
+            "timeout": 60
           }
         ]
       }
