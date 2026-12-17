@@ -1762,6 +1762,52 @@ The cost: a rename or a typo in the path turns that check off with no message.
 - The validator fails, and names the path, when a quiz that has its own statistics panel has no `QuizStatistics.vue`
 - The validator gives the same result as today on the current tree
 
+### QUIZ-949 · No test types an empty line into the console prompts
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** the adversarial review of E67 on 2026-12-17. The finding
+survived its refutation.
+QUIZ-874 says that an empty typed line still reads as 0, and 0 ends the turn
+loop in `GameRunner.takeTurnsIn`. No test in `domain/tests/` types an empty
+line, so the `?? ''` fallback of `consoleTyping` in
+`domain/tests/support/games.ts` never runs. `Number('')` is 0, so the code is
+correct today, and nothing guards it.
+
+The review also found that the test "asks for the answer again after a typed
+answer that is not a number" passes on the code before QUIZ-874, because it
+asserts only the questions asked. Its two sibling tests assert the returned
+number and fail on the old code, so the suite guards the change.
+
+The cost: a change to the conversion, for example `parseInt`, makes an empty
+line `NaN`, and the prompt then asks again where it ended the turn loop. No
+test fails.
+
+**Value alone:** a test fails if an empty line stops reading as 0.
+
+**Acceptance Criteria:**
+- A test types `['']` into `promptAnswer` and expects the number 0
+- The test fails when the conversion is changed to `Number.parseInt`
+- The domain tests pass
+
+### QUIZ-950 · Decide the one vue/no-v-html report in FlowGraphic
+**Type:** Spike | **Priority:** P4
+**Discovered by:** QUIZ-931 on 2026-12-17, and raised again by the adversarial
+review of E67.
+`frontend/src/features/lessons/graphics/FlowGraphic.vue:60` renders the SVG
+text of `mermaid.render` with `v-html`, and `vue/no-v-html` reports it at
+`warn`. Mermaid runs with `securityLevel: 'strict'`, and the diagram source is
+lesson data in the repository. The only other way is to set `innerHTML`
+through a template ref, which hides the same thing from the rule. The E67 rules
+forbid an `eslint-disable` comment.
+
+The cost: one warning that no fix can clear, and the rule cannot be raised to
+`error` while it stays.
+
+**Value alone:** the report is either gone or accepted in writing, so a reader knows that it is deliberate.
+
+**Acceptance Criteria:**
+- The user picks one: accept the report, render the SVG another way, or set the rule `off` for this one file with a comment that names this ticket
+- The choice and its reason are recorded here, and the frontend lint reports 0 errors
+
 ---
 
 ## Summary Table
@@ -1835,3 +1881,5 @@ The cost: a rename or a typo in the path turns that check off with no message.
 | QUIZ-946 | A Stryker run on branch-rating.ts does not exit on Windows | E67 Machine Checks for Agent Code              | P4 | No |
 | QUIZ-947 | Node warns that two domain config files are ESM in a package with no type | E67 Machine Checks for Agent Code              | P4 | No |
 | QUIZ-948 | validate-quiz reads a missing statistics file as empty | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-949 | No test types an empty line into the console prompts | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-950 | Decide the one vue/no-v-html report in FlowGraphic | E67 Machine Checks for Agent Code              | P4 | No |
