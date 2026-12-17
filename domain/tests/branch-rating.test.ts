@@ -142,22 +142,22 @@ describe('branchRating', () => {
 
 describe('doesReachThreshold', () => {
     it('is reached exactly at the threshold', () => {
-        const reached = doesReachThreshold(THRESHOLD, THRESHOLD);
+        const isReached = doesReachThreshold(THRESHOLD, THRESHOLD);
 
-        expect(reached).toBe(true);
+        expect(isReached).toBe(true);
     });
 
     it('is not reached one short of it', () => {
         const oneShort = THRESHOLD - 1;
-        const reached = doesReachThreshold(oneShort, THRESHOLD);
+        const isReached = doesReachThreshold(oneShort, THRESHOLD);
 
-        expect(reached).toBe(false);
+        expect(isReached).toBe(false);
     });
 
     it('is never reached on a branch with no threshold', () => {
-        const reached = doesReachThreshold(5000, 0);
+        const isReached = doesReachThreshold(5000, 0);
 
-        expect(reached).toBe(false);
+        expect(isReached).toBe(false);
     });
 });
 

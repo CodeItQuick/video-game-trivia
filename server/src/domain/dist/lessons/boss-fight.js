@@ -67,14 +67,14 @@ gets one question before any claim gets a second. The options are sorted, so the
 which a bank always stores as `c`, does not sit in one place.
 */
 function bossQuestions(lesson, citations, bank) {
-    const keyed = (raw, claimId) => {
+    const isKeyedTo = (raw, claimId) => {
         const stemCitations = citations[raw.question] ?? [];
         const isKeyed = stemCitations.some(c => c.claimId === claimId && c.role === 'key' && c.area === lesson.area);
         return isKeyed;
     };
     const byClaim = lesson.claimIds.map(claimId => {
         const keyedToClaim = bank.filter(raw => {
-            const isKeyedToClaim = keyed(raw, claimId);
+            const isKeyedToClaim = isKeyedTo(raw, claimId);
             return isKeyedToClaim;
         });
         const claimQuestions = keyedToClaim.map(raw => ({ raw, claimId }));

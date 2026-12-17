@@ -70,11 +70,11 @@ class GameRunner {
         else {
             game.wrongAnswer();
         }
-        const winner = game.currentPlayerWon();
-        if (!winner) {
+        const isWinner = game.currentPlayerWon();
+        if (!isWinner) {
             game.rotatePlayer();
         }
-        return winner;
+        return isWinner;
     }
     static async takeTurnsIn(game, runner) {
         let isWinner = false;

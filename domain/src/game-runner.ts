@@ -83,11 +83,11 @@ export class GameRunner {
         } else {
             game.wrongAnswer();
         }
-        const winner = game.currentPlayerWon();
-        if (!winner) {
+        const isWinner = game.currentPlayerWon();
+        if (!isWinner) {
             game.rotatePlayer();
         }
-        return winner;
+        return isWinner;
     }
 
     public static async takeTurnsIn(game: Game, runner: Pick<Prompter, 'promptAnswer'>) {
