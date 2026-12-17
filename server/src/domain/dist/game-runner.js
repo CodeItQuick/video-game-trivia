@@ -6,13 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.GameRunner = exports.prompt = void 0;
 const node_readline_1 = __importDefault(require("node:readline"));
 const game_js_1 = require("./game.js");
-// prompt resolves a string, so this coerces it as the global isNaN did (QUIZ-874).
-const isNotANumber = (value) => {
-    const number = Number(value);
-    const isNotNumeric = Number.isNaN(number);
-    return isNotNumeric;
-};
-const isOutOfRange = (value, lowerBound, upperBound) => isNotANumber(value) || value < lowerBound || value > upperBound;
+const isOutOfRange = (value, lowerBound, upperBound) => Number.isNaN(value) || value < lowerBound || value > upperBound;
 const gamePrompter = {
     async promptNames(numberOfPlayers) {
         const playerNames = [];
@@ -29,7 +23,8 @@ const gamePrompter = {
         let numberPrompt = NaN;
         while (isOutOfRange(numberPrompt, lowerBound, upperBound)) {
             const question = `How many ${queryName}s in the game? Up to ${upperBound} ${queryName}s supported: `;
-            numberPrompt = await (0, exports.prompt)(question);
+            const typed = await (0, exports.prompt)(question);
+            numberPrompt = Number(typed);
         }
         return numberPrompt;
     },
@@ -37,7 +32,8 @@ const gamePrompter = {
         let numberPrompt = NaN;
         while (isOutOfRange(numberPrompt, lowerBound, upperBound)) {
             const question = `Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `;
-            numberPrompt = await (0, exports.prompt)(question);
+            const typed = await (0, exports.prompt)(question);
+            numberPrompt = Number(typed);
         }
         return numberPrompt;
     }

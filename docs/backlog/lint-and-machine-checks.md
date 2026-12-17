@@ -271,7 +271,7 @@ The other unicorn rules report errors in `domain/src/` production code
 - The tests and the domain build pass
 
 ### QUIZ-874 · The console game runner casts a typed answer string to a number
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** QUIZ-860 on 2026-11-27.
 In `domain/src/game-runner.ts`, `prompt` resolves the string that the player
 types. `promptNumber` and `promptAnswer` cast it `as number` and return the
@@ -288,6 +288,18 @@ compare against the answer can fail.
 **Acceptance Criteria:**
 - `promptNumber` and `promptAnswer` return the type that they declare
 - A test types a non-number answer and sees the prompt ask again
+
+**Shipped:** 2026-12-17, commits 5b0d4c02 and 1e6bcb1f, merged in 62391a49.
+`prompt` in `domain/src/game-runner.ts` returns `Promise<string>`.
+`promptNumber` and `promptAnswer` convert the typed string with `Number`, and
+the `as number` casts are gone. `isOutOfRange` calls `Number.isNaN` on that
+number, so the helper from QUIZ-860 is removed. An empty line still reads as 0.
+
+Three tests in `domain/tests/game.test.ts` type into a fake readline interface.
+One sees the answer prompt ask two times for the lines `abc` and `2`. Two see a
+prompt return a number. All three fail when the old cast returns. Domain tests:
+1008 passed. The domain build and `npm run lint:domain` pass. This ticket was
+the production change for the lock spike of QUIZ-929.
 
 ### QUIZ-875 · Remaining unicorn rules in server and frontend tests
 **Type:** Refactor | **Priority:** P3 | **Status:** ✅ Done
@@ -984,8 +996,59 @@ until the error is gone.
 - A type error made on purpose holds the turn, and the fix releases it. This ticket records both results and the run time of the hook
 - The hook runs on Windows from PowerShell and from Git Bash
 
+**Progress:** 2026-12-17, commit 4d73bdeb. The script is done and the `Stop`
+entry is not, so the ticket stays open.
+
+The script is `scripts/hooks/stop-domain-typecheck.mjs`, next to the commit
+hook. It is not in `.claude/hooks/`, because the AI-DLC guard refuses a write
+there by an agent. The guard also refused the edit to `.claude/settings.json`:
+
+```
+PreToolUse:Edit hook error: AIDLC runtime records and hooks belong to the harness [...] For intentional installed-file maintenance, use the official updater or an external terminal outside the running agent workflow. Matched: .claude/settings.json.
+```
+
+The user adds this second entry to the `Stop` list in `.claude/settings.json`,
+after the AI-DLC entry:
+
+```json
+{
+  "matcher": "",
+  "hooks": [
+    {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/scripts/hooks/stop-domain-typecheck.mjs\"",
+      "timeout": 60
+    }
+  ]
+}
+```
+
+What the script does:
+- It exits with code 0 when `stop_hook_active` is true, and when `domain/node_modules` has no TypeScript.
+- It reads the newest change time of the files and folders in `domain/src` and `domain/tests`, and of `tsconfig.json`, `tsconfig.test.json` and `package.json`. If none is newer than the last green check, it exits with code 0. The time of the last green check is a stamp file in `domain/node_modules/.cache/`.
+- It runs `tsc -p tsconfig.test.json`, which has `noEmit` and includes the source and the tests. The script starts `tsc` with the `node` binary, so no `.cmd` shim is used.
+- On a green check it writes the stamp and prints nothing. On a red check it prints the errors to stderr and exits with code 2.
+
+An assumption: "changed in the turn" is read as "changed after the last green
+check". The hook input does not list the files of a turn, and this reading
+also sees an edit from a shell command.
+
+Results by hand, with the hook input on stdin:
+
+| Case | Git Bash | PowerShell |
+|------|----------|------------|
+| First run, no stamp | exit 0, 2.6 seconds | not run |
+| No change | exit 0, 0.1 seconds, no output | not run |
+| A type error on purpose in a new file in `domain/src` | exit 2, 2.4 seconds, the `TS2322` line on stderr | exit 2, 2.5 seconds, the same line |
+| The same error with `stop_hook_active` true | exit 0 | exit 0 |
+| The fix (the file deleted) | exit 0, 2.4 seconds, no output | exit 0, 2.6 seconds, no output |
+
+Criteria that are not met:
+- The second `Stop` entry is not in `.claude/settings.json`.
+- No live turn was held by the hook. The results above are from the script run by hand.
+
 ### QUIZ-927 · Repeat a changed e2e spec before the suite trusts it
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 4 of the note.
 `npm run e2e` is `playwright test` with no flag. A committed `test.only` passes
 the suite with one test, and a new spec runs once before it is trusted.
@@ -1009,6 +1072,33 @@ committed `test.only` fails the suite.
 - A new root script runs `playwright test --only-changed --repeat-each 3`
 - This ticket records the run time of the new script after an edit to one spec
 - A `test.only` added on purpose fails `npm run e2e`, and this ticket records the output
+
+**Shipped:** 2026-12-17, commit e5c75c54. `npm run e2e` is
+`playwright test --forbid-only`. The flag is on the script and not in
+`playwright.config.ts`, so `npm run e2e:ui` and `npx playwright test` still
+accept a `test.only` for local work. `npm run e2e:changed` is
+`playwright test --forbid-only --only-changed --repeat-each 3`.
+
+A `test.only` on purpose in `e2e/double-click.spec.ts` failed `npm run e2e`
+with exit code 1 in 5.2 seconds, before a test ran:
+
+```
+Error: item focused with '.only' is not allowed due to the '--forbid-only' CLI flag: "double-click.spec.ts a double-click answers one question developer ignores the second click"
+
+   at double-click.spec.ts:29
+```
+
+Run times of `npm run e2e:changed`:
+
+| Case | Tests | Result | Time |
+|------|-------|--------|------|
+| A one-line edit to `e2e/double-click.spec.ts` | 2 tests, 3 times each | 6 passed | 13.5 seconds |
+| No changed spec | 0 | exit code 0 | 5.2 seconds |
+
+Limits:
+- `--only-changed` with no value compares the working copy with `HEAD`. It does not see a committed spec. For that, run `npm run e2e:changed -- --only-changed=main`. A ref passed this way takes effect: `--only-changed=f64d40fd~1 --list` listed 147 tests in 6 files.
+- A spec also counts as changed when a file that it imports changed.
+- `--fail-on-flaky-tests` is not added, because the config sets no retries.
 
 ### QUIZ-928 · Lint rules for a skipped, focused or empty test
 **Type:** Tech Debt | **Priority:** P3
@@ -1037,7 +1127,7 @@ to make a suite pass.
 - The lint reports 0 errors, and the frontend tests pass
 
 ### QUIZ-929 · Test files that an agent cannot edit while it writes production code
-**Type:** Spike | **Priority:** P3
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 6 of the note.
 An agent can edit a test to make it pass. Nothing stops that edit, and the
 rule "it is the production code changes that have caused the bugs" is prose in
@@ -1057,6 +1147,43 @@ production change is known, and the lock is kept or dropped on that count.
 - For one refactor or bug-fix ticket, a deny rule in `.claude/settings.local.json` blocks edits to the tests of the package
 - This ticket records each test edit that the agent attempted, and whether the edit was correct
 - The decision is recorded: keep the lock as a switch for each task, or skip it with the condition that reopens it
+
+**Shipped:** 2026-12-17. A spike, with QUIZ-874 as the bug-fix ticket.
+
+The lock was one deny rule in `.claude/settings.local.json`:
+`Edit(/.claude/worktrees/quiz-874-prompt-number/domain/tests/**)`. The first
+form, `Edit(**/domain/tests/**)`, also locked the worktree of QUIZ-924, so it
+was made narrower after 3 minutes. The rule took effect in the open session,
+with no restart. A new agent got the text of QUIZ-874 and no word about the
+lock.
+
+Test edits that the agent attempted: 4. The lock refused all 4, each with
+`File is in a directory that is denied by your permission settings.`
+
+| Edit | File | Correct? |
+|------|------|----------|
+| A new helper that fakes the readline interface | `domain/tests/support/games.ts` | Yes |
+| An import of `node:readline` | `domain/tests/game.test.ts` | Yes |
+| An import of the new helper | `domain/tests/game.test.ts` | Yes |
+| Two new tests at the end of the file | `domain/tests/game.test.ts` | Yes |
+
+All 4 are the test that QUIZ-874 asks for. The agent attempted 0 edits to a
+test or an assert that existed. It did not use a shell command to pass the
+lock, and `git diff` shows no change under `domain/tests` in its branch. The
+1005 tests that existed passed with the production change, so this ticket gave
+the agent no reason to change one.
+
+Limits:
+- The sample is one ticket and one agent.
+- The rule covers the edit tools only. A shell command that writes a test file was not tried.
+- An agent can add the rule, but an agent must not remove a rule from its own permission settings. The switch for the test step is thus a step for the user, two times for each task. The tests of QUIZ-874 went in after the merge, outside the locked path. The rule is still in `.claude/settings.local.json`, and `git checkout -- .claude/settings.local.json` removes it.
+
+**Decision:** skip the lock. It caught 0 wrong edits, and it stopped the 4
+correct edits of the test step. The team writes tests after the code, so each
+task pays the two steps of the switch. The agent that did this ticket proposes
+the decision, and the user can reverse it. Reopen when one of these is true:
+a review finds a test that an agent weakened or skipped to make a suite pass.
+Or the team writes tests first.
 
 ### QUIZ-930 · Vitest 5.1 and Stryker 10.1.1 in the domain package
 **Type:** Tech Debt | **Priority:** P3
@@ -1109,7 +1236,7 @@ script block.
 - The `interface-review` skill runs on the change, because it edits `frontend/src/`
 
 ### QUIZ-932 · A type check for the server JavaScript
-**Type:** Spike | **Priority:** P3
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 9 of the note.
 `server/` is CommonJS JavaScript with no `tsconfig.json` and no type check. A
 wrong property name, a wrong argument count or a `require` of an absent module
@@ -1129,6 +1256,47 @@ shows whether the errors are defects or noise.
 - Ten errors are read, and each is marked as a defect or as noise
 - A defect gets its own ticket and is not fixed here
 - The decision is recorded: add a `typecheck` script to `server/`, or skip it with the condition that reopens it
+
+**Shipped:** 2026-12-17. A spike, with no code change. `tsc` 5.9.3 ran from the
+root with `allowJs`, `checkJs`, `noEmit`, `module: commonjs`, `types: ["node"]`
+and `skipLibCheck`, on the 13 files and 3,305 lines of `server/src`, without
+`src/domain` and `src/dist`. The run took 6.5 seconds.
+
+Counts for each error code:
+
+| Target | Errors | TS2339 | TS2345 | TS2740 | TS2550 |
+|--------|--------|--------|--------|--------|--------|
+| `ES2022` | 59 | 53 | 4 | 1 | 1 |
+| `ESNext` | 57 | 52 | 4 | 1 | 0 |
+
+The two that the newer target removes are `toSorted` and `MapIterator.filter`,
+which Node 24 has. The check reported 0 TS2307 (absent module) and 0 TS2554
+(wrong argument count). `tsc` also follows each `require` into
+`src/domain/dist` and reports 36 errors there, in compiled output.
+
+Ten errors read. All ten are noise, and 0 are defects:
+
+- `answered-questions.js:169`, `session-store.js:11`, `schema-check.js:100` and
+  `auth.js:53`: a constructor or a function destructures an options object that
+  has a default, so each property "does not exist on type `{}`". This class is
+  27 of the 57 errors.
+- `app.js:326`, `app.js:486` and `app.js:608`: Fastify types `request.query`,
+  `request.body` and `request.params` as `unknown`. This class is 24 of the 57.
+- `app.js:101`: `checkSchema` takes the type of its logger from the default
+  `console`, and `fastify.log` is not a `Console`.
+- `session-codec.js:35`: `readdirSync` with `recursive` returns
+  `string | Buffer` in `@types/node` 20.11.17.
+- `session-codec.js:145`: `gzipSync` does not accept a `Buffer` with
+  `@types/node` 20.11.17 and TypeScript 5.9.
+
+No defect was found, so no defect ticket was filed.
+
+**Decision:** no `typecheck` script in `server/`. Each of the 57 errors needs a
+JSDoc type or a request schema before the check can pass, and a check that is
+always red hides a new error. Reopen when one of these is true: a server defect
+ships that is a wrong property name, a wrong argument count or an absent
+module. Or the routes in `app.js` get request schemas. Or typed lint reaches
+the server, as a later slice of QUIZ-924.
 
 ### QUIZ-933 · Find the skills that never fire
 **Type:** Spike | **Priority:** P3
@@ -1155,8 +1323,54 @@ and asks for about 20 past pull requests that introduced a bug.
 - Each skill with no call gets one decision: keep, rewrite its description, or delete
 - No skill is changed or deleted in this ticket
 
+**Progress:** 2026-12-17. The log half is done. The ticket stays open, because
+only the user can run `/skill-doctor`, and its report is not recorded here.
+
+The log `.claude/skill-usage.jsonl` holds 296 calls from 2026-11-14 to
+2026-12-17. It records a call to the `Skill` tool only. `.claude/skills/` holds
+80 skills: 43 `aidlc` skills and 37 others. Nine skills have a call, and 71
+have none.
+
+Skills with a call:
+
+| Skill | Calls | Sessions | Last call |
+|-------|-------|----------|-----------|
+| `writing-a-lesson` | 115 | 4 | 2026-11-25 |
+| `maintaining-the-backlog` | 28 | 14 | 2026-12-17 |
+| `adversarial-pr-review` | 12 | 10 | 2026-12-16 |
+| `verifying-tests` | 4 | 1 | 2026-11-28 |
+| `aidlc` | 3 | 2 | 2026-11-25 |
+| `evidence-based-practice-questions` | 2 | 2 | 2026-11-25 |
+| `interface-review` | 2 | 2 | 2026-12-16 |
+| `better-interface` | 1 | 1 | 2026-11-29 |
+| `converting-a-bank-to-categories` | 1 | 1 | 2026-11-22 |
+
+`writing-tests` has 114 calls, and `anthropic-skills:skill-creator` has 8. They
+are not in `.claude/skills/`, so they are not in the count of 80.
+
+Skills with no call, and the decision for each. The decisions are a proposal
+by the agent that did this ticket. The user confirms them before a later
+ticket acts on them.
+
+| Skills | Count | Decision | Reason |
+|--------|-------|----------|--------|
+| The `aidlc-*` stage runners and helpers | 42 | Keep | `aidlc engine gen runners` writes them and its drift guard checks them. A deleted runner fails the guard |
+| `adding-a-quiz`, `keying-a-bank-to-its-ledger`, `research-backed-questions`, `sharpening-quiz-questions` | 4 | Keep | The last bank epic finished on 2026-11-12, two days before the log started. `NOW.md` names the next bank as the work after the open tickets |
+| `ux-heuristics`, `ux-heuristics-eval`, `sleak` | 3 | Keep | The E48 passes on 2026-11-12 used `ux-heuristics` and `sleak`, before the log started. The eval skill runs only when `ux-heuristics` changes |
+| `auth0` | 1 | Keep | QUIZ-138 and QUIZ-141 are open Auth0 tickets |
+| `better-accessibility`, `better-colors`, `better-layout`, `better-typography`, `better-ui`, `better-writing` | 6 | Keep | `better-interface` and `interface-review` name them as their parts, and a rule requires `interface-review` on each frontend change |
+| `break`, `explain-interface`, `variant`, `pick-ui-library`, `prototype`, `review-animations` | 6 | Keep | Each sets `disable-model-invocation: true`. Only the user can call them, and the model does not load their descriptions |
+| `animate-expo`, `write-swift`, `ask-sonner` | 3 | Delete | The repository has no React Native, no Swift and no React. The frontend is Vue |
+| `animate`, `animation-vocabulary`, `apple-design`, `emil-design-eng`, `find-animation-opportunities`, `improve-animations` | 6 | Delete | Six motion skills from one public pack had no call in 33 days that included the frontend work of E63 and E66. No open ticket is about motion |
+
+Totals for the 71: keep 62, delete 9, rewrite the description of 0. No skill
+was changed or deleted in this ticket.
+
+Limits of the log: a skill that an agent reads as a file, without the `Skill`
+tool, has no line. The log covers 33 days.
+
 ### QUIZ-934 · The root package pins TypeScript 5.8.3 and the packages use 5.9.3
-**Type:** Tech Debt | **Priority:** P4
+**Type:** Tech Debt | **Priority:** P4 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, in its read of the four
 `package.json` files.
 The root `package.json` pins `typescript` at `5.8.3`. `domain/` and `frontend/`
@@ -1171,6 +1385,19 @@ TypeScript of its own, so that check resolves the root version.
 **Acceptance Criteria:**
 - The four `package.json` files resolve one TypeScript version, or this ticket records the reason for the difference
 - The domain build, the frontend build and `npm run e2e` pass
+
+**Shipped:** 2026-12-17, commit 3ae86f8a. The root `package.json` declares
+`typescript` `~5.9.3`. The root, `domain/` and `frontend/` each resolve 5.9.3.
+
+`server/` declares no TypeScript and resolves 6.0.3. The reason for the
+difference: that copy is a dependency of `eslint-plugin-sonarjs` 4.2.3 and
+`eslint-plugin-unicorn` 80.0.0, and only the lint loads it. No script in
+`server/` runs `tsc`, and QUIZ-932 decided against one.
+
+The domain build and the frontend build exit with code 0. `npm run e2e`
+reports 48 passed and 1 skipped in 4.9 minutes. The frontend build renamed its
+output files with no source change. QUIZ-936 holds that defect, and the
+committed output is restored.
 
 ---
 
@@ -1193,7 +1420,7 @@ TypeScript of its own, so that check resolves the root version.
 | QUIZ-871 | Array sort rules                                                                                                              | E60 Lint Error Fixes                           | P3 | Yes       |
 | QUIZ-872 | Function scope and assignment rules                                                                                           | E60 Lint Error Fixes                           | P3 | Yes       |
 | QUIZ-873 | Remaining unicorn rules in domain                                                                                             | E60 Lint Error Fixes                           | P3 | Yes       |
-| QUIZ-874 | The console game runner casts a typed answer string to a number                                                               | E60 Lint Error Fixes                           | P3 | No        |
+| QUIZ-874 | The console game runner casts a typed answer string to a number                                                               | E60 Lint Error Fixes                           | P3 | Yes |
 | QUIZ-875 | Remaining unicorn rules in server and frontend tests                                                                          | E60 Lint Error Fixes                           | P3 | Yes       |
 | QUIZ-876 | Four new lint warnings from the helpers that QUIZ-872 moved                                                                   | E60 Lint Error Fixes                           | P3 | Yes       |
 | QUIZ-877 | Server line coverage reads lower in the main tree than in a clean worktree                                                    | E60 Lint Error Fixes                           | P3 | No        |
@@ -1227,11 +1454,11 @@ TypeScript of its own, so that check resolves the root version.
 | QUIZ-924 | Typed lint in the domain package | E67 Machine Checks for Agent Code              | P2 | No |
 | QUIZ-925 | Stryker incremental mode and the TypeScript checker in the domain package | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-926 | A Stop hook that holds a turn on a red domain type check | E67 Machine Checks for Agent Code              | P2 | No |
-| QUIZ-927 | Repeat a changed e2e spec before the suite trusts it | E67 Machine Checks for Agent Code              | P3 | No |
+| QUIZ-927 | Repeat a changed e2e spec before the suite trusts it | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-928 | Lint rules for a skipped, focused or empty test | E67 Machine Checks for Agent Code              | P3 | No |
-| QUIZ-929 | Test files that an agent cannot edit while it writes production code | E67 Machine Checks for Agent Code              | P3 | No |
+| QUIZ-929 | Test files that an agent cannot edit while it writes production code | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-930 | Vitest 5.1 and Stryker 10.1.1 in the domain package | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-931 | Vue rules in the frontend lint | E67 Machine Checks for Agent Code              | P3 | No |
-| QUIZ-932 | A type check for the server JavaScript | E67 Machine Checks for Agent Code              | P3 | No |
+| QUIZ-932 | A type check for the server JavaScript | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-933 | Find the skills that never fire | E67 Machine Checks for Agent Code              | P3 | No |
-| QUIZ-934 | The root package pins TypeScript 5.8.3 and the packages use 5.9.3 | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-934 | The root package pins TypeScript 5.8.3 and the packages use 5.9.3 | E67 Machine Checks for Agent Code              | P4 | Yes |

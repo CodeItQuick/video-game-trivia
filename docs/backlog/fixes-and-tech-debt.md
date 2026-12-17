@@ -2666,6 +2666,32 @@ a stray `removed-area.ts` as stale. Domain tests: 1005 passed. `npm run build`
 in `domain/` and `npm run lint:domain` pass. The server, frontend and e2e
 suites did not run again, because they load no code that changed.
 
+### QUIZ-936 · A frontend build on a CRLF checkout renames its output files
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** QUIZ-934 on 2026-12-17, in its frontend build.
+`npm run build` in `frontend/` changed 61 files in `server/public/` with no
+change to `frontend/src/`: 59 files in `assets/` got a new hash in the name,
+and `index.html` points at the new names. With the hashes and the line endings
+set equal, 54 of the 59 pairs have the same text. The others differ in the
+scoped style ids of Vue, for example `data-v-f246dad7` against
+`data-v-0c866b21` in `LessonPage`, and in a keyframe name in `index.css`.
+
+The probable cause, which is not confirmed: Vue makes a scoped id from the
+path and the source text of a component, and the working copy has CRLF
+(`core.autocrlf=true`). The committed output came from LF text. QUIZ-935 is
+the same class of defect in the citation check.
+
+The cost: the output is committed, so each build on this machine shows 61
+changed files, and a reviewer cannot tell them from a real change. QUIZ-934
+restored the committed output by hand.
+
+**Value alone:** a build with no source change leaves `server/public/` clean.
+
+**Acceptance Criteria:**
+- This ticket records the cause, from one build on LF text and one on CRLF text
+- A build with no change to `frontend/src/` leaves `git status server/public` empty on this machine
+- The frontend tests and the frontend build pass
+
 ---
 
 ## E61 — Domain Scripts
@@ -3000,3 +3026,4 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-885 | Let TieredQuestioner filter its own bank                                                                                       | E62 Player Questioner In Domain                | P3 | Yes        |
 | QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain                | P3 | Yes       |
 | QUIZ-935 | The citation check fails on a checkout with CRLF line endings | E2 Tech Debt | P3 | Yes |
+| QUIZ-936 | A frontend build on a CRLF checkout renames its output files | E2 Tech Debt | P4 | No |

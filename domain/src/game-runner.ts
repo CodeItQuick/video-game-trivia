@@ -3,15 +3,8 @@ import readline from 'node:readline';
 import {Game} from './game.js';
 import {ConsoleWrapper} from "./console-wrapper";
 
-// prompt resolves a string, so this coerces it as the global isNaN did (QUIZ-874).
-const isNotANumber = (value: unknown) => {
-    const number = Number(value);
-    const isNotNumeric = Number.isNaN(number);
-    return isNotNumeric;
-};
-
 const isOutOfRange = (value: number, lowerBound: number, upperBound: number) =>
-    isNotANumber(value) || value < lowerBound || value > upperBound;
+    Number.isNaN(value) || value < lowerBound || value > upperBound;
 
 const gamePrompter = {
     async promptNames(numberOfPlayers: number) {
@@ -19,7 +12,7 @@ const gamePrompter = {
         let playerIndex = 0;
         while (playerNames.length < numberOfPlayers) {
             const question = `What is the name of the ${playerIndex + 1} player? `;
-            const playerName = await prompt(question) as string;
+            const playerName = await prompt(question);
             playerNames.push(playerName);
             playerIndex++;
         }
@@ -29,7 +22,8 @@ const gamePrompter = {
         let numberPrompt: number = NaN;
         while (isOutOfRange(numberPrompt, lowerBound, upperBound)) {
             const question = `How many ${queryName}s in the game? Up to ${upperBound} ${queryName}s supported: `;
-            numberPrompt = await prompt(question) as number;
+            const typed = await prompt(question);
+            numberPrompt = Number(typed);
         }
         return numberPrompt;
     },
@@ -37,14 +31,15 @@ const gamePrompter = {
         let numberPrompt: number = NaN;
         while (isOutOfRange(numberPrompt, lowerBound, upperBound)) {
             const question = `Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `;
-            numberPrompt = await prompt(question) as number;
+            const typed = await prompt(question);
+            numberPrompt = Number(typed);
         }
         return numberPrompt;
     }
 }
 
 export const prompt = (query: string) =>
-    new Promise((resolve) => {
+    new Promise<string>((resolve) => {
         const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
         rl.question(query, (ans) => { rl.close(); resolve(ans); });
     });
