@@ -58,7 +58,6 @@ const removeAccount = async () => {
         :key="item.id"
         type="button"
         :aria-current="activeItem === item.id ? 'page' : undefined"
-        @click="handleClick(item)"
         :class="[
           'transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap',
           'border-b-2',
@@ -66,6 +65,7 @@ const removeAccount = async () => {
             ? 'text-text-primary border-sage'
             : 'border-transparent hover:text-text-primary hover:border-sage'
         ]"
+        @click="handleClick(item)"
       >
         <svg
           v-if="item.icon"
@@ -86,8 +86,8 @@ const removeAccount = async () => {
 
         <button
           v-if="session.isAuthenticated.value"
-          type="button"
           id="delete-account"
+          type="button"
           class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap text-sm underline border-b-2 border-transparent hover:text-text-primary"
           @click="removeAccount"
         >
@@ -96,8 +96,8 @@ const removeAccount = async () => {
 
         <button
           v-if="session.isAuthenticated.value"
-          type="button"
           id="log-out"
+          type="button"
           class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-text-primary hover:border-sage"
           @click="session.logOut()"
         >
@@ -106,8 +106,8 @@ const removeAccount = async () => {
 
         <button
           v-else
-          type="button"
           id="log-in"
+          type="button"
           class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 border-transparent hover:text-text-primary hover:border-sage"
           @click="session.logIn()"
         >

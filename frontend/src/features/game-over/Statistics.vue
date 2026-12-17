@@ -81,8 +81,8 @@ const closeFromBackdrop = (event: MouseEvent) => {
 
 <template>
   <dialog
-    ref="dialog"
     id="statistics-overlay"
+    ref="dialog"
     aria-labelledby="statistics-title"
     class="hidden open:flex fixed inset-0 m-0 w-full h-full max-w-none max-h-none items-center justify-center border-0 bg-transparent p-4 backdrop:bg-black/50"
     @close="closeFromNative"
@@ -99,7 +99,9 @@ const closeFromBackdrop = (event: MouseEvent) => {
         class="absolute top-4 right-4 bg-border hover:bg-border-control border-none text-text-primary text-2xl w-10 h-10 rounded-full cursor-pointer transition-colors duration-200"
         aria-label="Close"
         @click="emit('close')"
-      ><span aria-hidden="true">✕</span></button>
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
 
       <!-- QUIZ-632. Light surface and app tokens, so the dialog reads as the
            same product as the screen behind it. -->

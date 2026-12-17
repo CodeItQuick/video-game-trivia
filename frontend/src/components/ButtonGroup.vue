@@ -75,7 +75,7 @@ const getGapClass = () => {
       ]"
       @click="handleClick(button)"
     >
-      <span v-if="button.icon" v-html="button.icon"></span>
+      <span v-if="button.icon" v-html="button.icon" />
       <span>{{ button.label }}</span>
     </button>
   </div>

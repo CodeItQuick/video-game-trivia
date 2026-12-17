@@ -2,7 +2,7 @@
   <div class="track-page">
     <header class="track-header">
       <h1 class="track-title">{{ track?.label ?? 'Role track' }}</h1>
-      <div class="track-title-bar" aria-hidden="true"></div>
+      <div class="track-title-bar" aria-hidden="true" />
       <p class="track-subtitle">
         Every branch of the role, in a recommended order. Each one tests what you know of one subject.
       </p>
@@ -62,6 +62,7 @@
       <ol class="track-list">
           <li
             v-for="branch in track.branches"
+            :id="`branch-${branch.id}`"
             :key="branch.id"
             class="branch"
             :class="{
@@ -69,7 +70,6 @@
               'branch--complete': branch.progress?.complete,
               'branch--next': branch.id === nextStepId,
             }"
-            :id="`branch-${branch.id}`"
           >
             <!-- QUIZ-888. The whole card is one link to the branch's lessons, the
                  chapter, so the track reads as a table of contents. The card

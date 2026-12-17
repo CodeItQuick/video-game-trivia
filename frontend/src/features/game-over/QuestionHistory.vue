@@ -93,8 +93,8 @@ const closeFromBackdrop = (event: MouseEvent) => {
 
 <template>
   <dialog
-    ref="dialog"
     id="question-history-overlay"
+    ref="dialog"
     aria-labelledby="question-history-title"
     class="hidden open:flex fixed inset-0 m-0 w-full h-full max-w-none max-h-none items-center justify-center border-0 bg-transparent p-4 backdrop:bg-black/80"
     @close="closeFromNative"
@@ -111,7 +111,9 @@ const closeFromBackdrop = (event: MouseEvent) => {
         class="absolute top-4 right-4 bg-black/5 hover:bg-black/10 border-none text-text-primary text-2xl w-10 h-10 rounded-full cursor-pointer transition-colors duration-200"
         aria-label="Close"
         @click="emit('close')"
-      ><span aria-hidden="true">✕</span></button>
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
 
       <h2 id="question-history-title" class="mt-0 mb-6 text-sage text-2xl">📝 Your Answers</h2>
 
