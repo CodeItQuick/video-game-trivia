@@ -913,7 +913,7 @@ checkout on Windows, its counts are in the ticket, and the tests and build of
 the package pass.
 
 ### QUIZ-924 · Typed lint in the domain package
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 1 of the note.
 `domain/eslint.config.js` loads `plugin:@typescript-eslint/recommended` with no
 type information, because no config sets `parserOptions.projectService`. The
@@ -939,8 +939,47 @@ most, and the count for each rule sizes the frontend and server slices.
 - A rule with 30 reports or fewer is fixed here. A rule with more stays at `warn`, and a fix story is filed for it
 - `npm run lint` in `domain/` reports 0 errors, and the domain tests and build pass
 
+**Shipped:** 2026-12-17, commits 3810aea9 to f0f096df on
+`quiz-924-domain-checks`, merged in 2f1aa5b4. `domain/eslint.config.js` loads
+`flat/recommended-type-checked` with `projectService: true`, and it no longer
+uses `FlatCompat`. `no-explicit-any` is `error` from that config, because the
+`off` line is gone. `no-non-null-assertion` is `warn`, and
+`reportUnusedDisableDirectives` is `error`. `no-floating-promises` is on and
+reports 0.
+
+`src/` uses `tsconfig.json`, `scripts/` uses `scripts/tsconfig.json`, and
+`tests/` uses the new `domain/tests/tsconfig.json`, because the project service
+takes only a file named `tsconfig.json`. Three JavaScript files get no typed
+rule: `eslint.config.js`, `vitest.config.js` and
+`scripts/generate-citations.mjs`.
+
+New reports, 201 in all, from a baseline of 0 errors and 0 warnings:
+
+| Rule | Reports | Outcome |
+|------|---------|---------|
+| `no-non-null-assertion` | 78 | `warn`, QUIZ-942 |
+| `no-unnecessary-type-assertion` | 71 | `warn`, QUIZ-943 |
+| `unicorn/consistent-boolean-name`, which reports more with types | 24 | fixed |
+| `no-unsafe-assignment` | 9 | fixed |
+| `no-explicit-any`, `no-unsafe-call`, `no-unsafe-member-access`, `no-unsafe-argument`, `require-await` | 3 each | fixed |
+| `unicorn/prefer-combined-guards` | 2 | fixed |
+| `unicorn/no-unnecessary-array-flat-map`, `no-unsafe-return` | 1 each | fixed |
+
+Run time of `npm run lint` in `domain/`: 16.6 to 21.3 seconds before, 24.1 to
+28.1 seconds after.
+
+The first typed run reported 8,972 errors, because `eslint-plugin-ai-feedback`
+parses neighbor files with the project service. Commit 3810aea9 sets
+`TSESTREE_SINGLE_RUN` to `false` as a workaround, and QUIZ-944 holds the fix in
+the plugin. QUIZ-945 holds a disagreement between two rules that this ticket
+found.
+
+After the merge: `npm run lint` in `domain/` reports 0 errors and 149
+warnings. Domain tests: 1008 passed. The domain build passes, and the server
+tests pass, 374.
+
 ### QUIZ-925 · Stryker incremental mode and the TypeScript checker in the domain package
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 2 of the note.
 The `verifying-tests` skill already reads the survivors of a mutation run and
 writes the missing tests. Two Stryker features that make that step cheap are
@@ -966,6 +1005,27 @@ survivor step of `verifying-tests` can follow each feature.
 - `@stryker-mutator/typescript-checker` is tried on the same file. This ticket records the mutants that it removes and the run time, and the checker stays only if the run is not slower
 - `verifying-tests` names the incremental command and the `--force` case
 - The mutation score of the file is the same with and without incremental mode
+
+**Shipped:** 2026-12-17, commits 61b78d1a and 1214b7ad, merged in 2f1aa5b4.
+`domain/stryker.config.json` sets `"incremental": true`. The results file is
+`domain/reports/stryker-incremental.json`, which the `reports/` line of the
+root `.gitignore` already holds. `verifying-tests` names
+`npm run mutate -- <file>` and says when to add `--force`.
+
+| File | Mutants | First run | Second run | Reused |
+|------|---------|-----------|------------|--------|
+| `src/track-rating.ts` | 27 | 7.9 seconds | 6.9 and 7.8 seconds | 27 of 27 |
+| `src/questioners/work-style-questioner.ts` | 134 | 57.3 seconds | 16.5 seconds | 132 of 134 |
+
+The score is the same with and without incremental mode: 92.59% and 85.09%.
+On a small file the dry run is most of the time, so incremental mode gains
+nothing there.
+
+`@stryker-mutator/typescript-checker` 10.0.0 was tried on `track-rating.ts`.
+It removed 6 mutants as compile errors, and the score went from 92.59% to
+90.48%. Forced runs took 32.2 and 32.8 seconds against 10.1 seconds without
+it. It is slower, so it is not installed. QUIZ-946 holds a run on
+`branch-rating.ts` that did not exit.
 
 ### QUIZ-926 · A Stop hook that holds a turn on a red domain type check
 **Type:** Tech Debt | **Priority:** P2
@@ -1233,7 +1293,7 @@ a review finds a test that an agent weakened or skipped to make a suite pass.
 Or the team writes tests first.
 
 ### QUIZ-930 · Vitest 5.1 and Stryker 10.1.1 in the domain package
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 7 of the note.
 `domain/` pins Vitest 4.0.16. In Vitest 4, a `resolves`, a `rejects` or a
 `toMatchFileSnapshot` with no `await` passes. Vitest 5.0 (2026-09-03) fails
@@ -1256,6 +1316,30 @@ of such tests is known for the frontend and server slices.
 - Each such test is fixed, after `writing-tests` is loaded. A test keeps its cases and its expected values
 - `npm test`, `npm run build`, `npm run coverage` and `npm run mutate -- <file>` work in `domain/`
 - `expect.requireAssertions` is on if Vitest 5.1 has it. If not, this ticket records that
+
+**Shipped:** 2026-12-17, commits a8e12652 and 7dc42ba6, merged in 2f1aa5b4.
+The registry had `vitest` 5.1.0 to 5.1.2 and `@stryker-mutator/core` 10.1.1.
+`domain/` has `vitest` and `@vitest/coverage-v8` at exactly 5.1.2, and the two
+Stryker packages at `^10.1.1`.
+
+Changes in the Vitest 5 migration guide that apply here:
+- Node 22.12 or later and Vite 6.4 or later. Node is 24.23.0, and npm installed Vite 8.4.4 as the new peer dependency.
+- `clearMocks` is `true` by default. No test failed.
+- An unawaited `resolves`, `rejects` or `toMatchFileSnapshot` fails. The one such call in the tests is awaited.
+- `test.each` titles use `pretty-format`. No test depends on a title.
+
+Tests that failed after the upgrade: 0 of 1008, with no test file changed.
+`npm test`, `npm run build`, `npm run coverage` (95.42% of statements) and
+`npm run mutate -- src/track-rating.ts --force` (92.59%, 9.4 seconds) work.
+
+`vitest.config.js` sets `expect.requireAssertions`. A probe test with no
+assertion failed, and a probe with an unawaited `resolves` failed. QUIZ-947
+holds the module warning that each run prints.
+
+One domain run during the work failed one test of 1008, at 9.9 seconds of test
+time against the usual 3.2, while other agents loaded the machine. Fifteen
+later runs passed. The probable cause is the 5 second limit that QUIZ-810
+holds, which is an assumption.
 
 ### QUIZ-931 · Vue rules in the frontend lint
 **Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
@@ -1554,6 +1638,130 @@ CodeItQuick owns.
 - A test in the plugin covers each form above, and it fails before the fix
 - The plugin release that has the fix is installed here, and the frontend lint reports 0 errors
 
+### QUIZ-942 · The domain has 78 non-null assertions
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** QUIZ-924 on 2026-12-17, when it turned on typed lint in `domain/`.
+`@typescript-eslint/no-non-null-assertion` reports 78 uses of `!` in
+`domain/`. The rule has more than 30 reports, so it stays at `warn`.
+
+The cost: each `!` tells the compiler that a value is present with no check,
+and a wrong one fails at run time with a message that does not name the value.
+
+**Value alone:** the domain lint prints no `no-non-null-assertion` warning.
+
+**Acceptance Criteria:**
+- The rule reports 0 in `domain/`, with no `eslint-disable` comment, and it is at `error`
+- Each removed `!` is replaced by a check or a type that proves the value, not by a cast
+- The domain tests, build and lint pass
+
+### QUIZ-943 · The domain has 71 type assertions that change no type
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** QUIZ-924 on 2026-12-17, when it turned on typed lint in `domain/`.
+`@typescript-eslint/no-unnecessary-type-assertion` reports 71 casts in
+`domain/` that the compiler already infers. The rule has more than 30 reports,
+so it stays at `warn`. All 71 have an automatic fix.
+
+The cost: a cast that changes nothing reads as if it does, and a reader looks
+for a reason that is not there.
+
+**Value alone:** the domain lint prints no `no-unnecessary-type-assertion` warning.
+
+**Acceptance Criteria:**
+- The rule reports 0 in `domain/` and is at `error`
+- The domain tests, build and lint pass, and the rebuilt `server/src/domain/dist` is committed
+
+### QUIZ-944 · eslint-plugin-ai-feedback parses neighbor files with the project service
+**Type:** Bug | **Priority:** P2
+**Discovered by:** QUIZ-924 on 2026-12-17. Its first typed lint run in
+`domain/` reported 8,972 errors against a true count of 201.
+`parseFile` in `lib/files.js` of `eslint-plugin-ai-feedback` parses each
+neighbor file with the parser options of the linted file, `projectService`
+included. In single-run mode, typescript-eslint then gives the later real
+parse of that file an isolated program with no types, and each typed rule
+reports false errors.
+
+`domain/eslint.config.js` sets `process.env.TSESTREE_SINGLE_RUN = 'false'` as
+a workaround (commit 3810aea9). The plugin head, `8ad5926e`, has no fix.
+
+The cost: typed lint is false in each package that uses the plugin. The
+frontend and server slices of typed lint hit it, and the workaround costs some
+lint time.
+
+**Value alone:** typed lint gives true counts with no workaround.
+
+**Acceptance Criteria:**
+- The plugin parses neighbor files without `projectService`, and a test in the plugin fails before the fix
+- The workaround line is removed from `domain/eslint.config.js`, and the domain lint gives the same counts as with it
+
+### QUIZ-945 · prefer-combined-guards and name-before-use disagree on a combined guard
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** QUIZ-924 on 2026-12-17.
+`unicorn/prefer-combined-guards` (error) asks that two guards with the same
+body become one guard with `a || b`. `ai-feedback/readability/name-before-use`
+(warn) then reports the inline condition. A named const satisfies both, and
+neither rule says so.
+
+The cost: an agent that fixes the error gets a new warning, and a fix loop can
+turn between the two.
+
+**Value alone:** a fix of one rule does not make a report from the other.
+
+**Acceptance Criteria:**
+- The message of one rule, or a line in the `writing-tests` or readability notes, names the const form
+- Or `name-before-use` accepts a two-term `||` condition. The choice and its reason are in this ticket
+
+### QUIZ-946 · A Stryker run on branch-rating.ts does not exit on Windows
+**Type:** Bug | **Priority:** P4
+**Discovered by:** QUIZ-925 on 2026-12-17.
+`npm run mutate -- src/branch-rating.ts` in `domain/`, on Stryker 10.0.0,
+printed `Done in 34 seconds` with 12 timeouts, then
+`Failed to delete stryker temp directory`. One worker process stayed alive
+until it was stopped by its process id. The run was not repeated on 10.1.1.
+
+The cost: a mutation run that does not exit holds a terminal or an agent turn,
+and a stray worker holds files in `.stryker-tmp`.
+
+**Value alone:** a mutation run on any domain file exits by itself.
+
+**Acceptance Criteria:**
+- This ticket records a run on Stryker 10.1.1. If it exits, the ticket closes with the output
+- If it does not, the cause is recorded (the 12 timeouts are the first lead), and the run exits after the fix
+
+### QUIZ-947 · Node warns that two domain config files are ESM in a package with no type
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** QUIZ-930 on 2026-12-17.
+Each Vitest run and each lint run in `domain/` prints
+`[MODULE_TYPELESS_PACKAGE_JSON] Warning`, because `vitest.config.js` and
+`eslint.config.js` use `import` in a package with no `"type"`. Also,
+`@eslint/eslintrc` in `domain/package.json` has no user since QUIZ-924 removed
+`FlatCompat`.
+
+The cost: four lines of noise in each run, and an unused dependency.
+
+**Value alone:** the domain test and lint runs print no module warning, and the package has no unused dependency.
+
+**Acceptance Criteria:**
+- The two config files load with no warning, for example as `.mjs`
+- `@eslint/eslintrc` is removed from `domain/package.json`
+- The domain tests, build, lint and `npm run mutate` work
+
+### QUIZ-948 · validate-quiz reads a missing statistics file as empty
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the QUIZ-931 rename on 2026-12-17.
+`.claude/skills/adding-a-quiz/scripts/validate-quiz.mjs` reads
+`QuizStatistics.vue` with `read(...) ?? ''`. If the file is missing or renamed,
+the type check on it reads an empty string and passes. The rename of
+`Statistics.vue` gave the same result before and after, so the run could not
+show whether the validator reads the new files.
+
+The cost: a rename or a typo in the path turns that check off with no message.
+
+**Value alone:** a quiz folder with a statistics panel that the validator cannot read fails the validator.
+
+**Acceptance Criteria:**
+- The validator fails, and names the path, when a quiz that has its own statistics panel has no `QuizStatistics.vue`
+- The validator gives the same result as today on the current tree
+
 ---
 
 ## Summary Table
@@ -1606,13 +1814,13 @@ CodeItQuick owns.
 | QUIZ-921 | Name before use warnings in the frontend tests | E66 Server and Frontend Lint Warning Fixes     | P3 | Yes |
 | QUIZ-922 | A configured Auth0 tenant leaves the page blank | E65 Name Before Use Warning Fixes              | P1 | Yes |
 | QUIZ-923 | A role-test crediting test reads the tier from the store that wrote it | E65 Name Before Use Warning Fixes              | P3 | Yes |
-| QUIZ-924 | Typed lint in the domain package | E67 Machine Checks for Agent Code              | P2 | No |
-| QUIZ-925 | Stryker incremental mode and the TypeScript checker in the domain package | E67 Machine Checks for Agent Code              | P3 | No |
+| QUIZ-924 | Typed lint in the domain package | E67 Machine Checks for Agent Code              | P2 | Yes |
+| QUIZ-925 | Stryker incremental mode and the TypeScript checker in the domain package | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-926 | A Stop hook that holds a turn on a red domain type check | E67 Machine Checks for Agent Code              | P2 | No |
 | QUIZ-927 | Repeat a changed e2e spec before the suite trusts it | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-928 | Lint rules for a skipped, focused or empty test | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-929 | Test files that an agent cannot edit while it writes production code | E67 Machine Checks for Agent Code              | P3 | Yes |
-| QUIZ-930 | Vitest 5.1 and Stryker 10.1.1 in the domain package | E67 Machine Checks for Agent Code              | P3 | No |
+| QUIZ-930 | Vitest 5.1 and Stryker 10.1.1 in the domain package | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-931 | Vue rules in the frontend lint | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-932 | A type check for the server JavaScript | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-933 | Find the skills that never fire | E67 Machine Checks for Agent Code              | P3 | No |
@@ -1620,3 +1828,10 @@ CodeItQuick owns.
 | QUIZ-937 | Three Vue layout rules report 1,136 warnings in the frontend | E67 Machine Checks for Agent Code              | P4 | No |
 | QUIZ-938 | The e2e specs are not under the frontend rule set | E67 Machine Checks for Agent Code              | P4 | No |
 | QUIZ-939 | Two test-shape rules of eslint-plugin-ai-feedback miss some forms | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-942 | The domain has 78 non-null assertions | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-943 | The domain has 71 type assertions that change no type | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-944 | eslint-plugin-ai-feedback parses neighbor files with the project service | E67 Machine Checks for Agent Code              | P2 | No |
+| QUIZ-945 | prefer-combined-guards and name-before-use disagree on a combined guard | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-946 | A Stryker run on branch-rating.ts does not exit on Windows | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-947 | Node warns that two domain config files are ESM in a package with no type | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-948 | validate-quiz reads a missing statistics file as empty | E67 Machine Checks for Agent Code              | P4 | No |
