@@ -104,7 +104,7 @@ then a summary table for the tickets in that file. This file is the index.
 | E64 | Readability Warning Fixes | Fix the 1,022 warnings that the two readability rules of `eslint-plugin-ai-feedback` report in the domain, server and frontend lint, with no behavior change. | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
 | E65 | Name Before Use Warning Fixes | Fix the 2,803 warnings that `eslint-plugin-ai-feedback` 1.3.0 reports in the domain, server and frontend lint, with no behavior change. | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
 | E66 | Server and Frontend Lint Warning Fixes |  | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
-| E67 | Machine Checks for Agent Code |  | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
+| E67 | Machine Checks for Agent Code | Add one machine check per story, in one package first, so that a defect class in agent code fails a command and not only a prose rule. | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
 
 ---
 
