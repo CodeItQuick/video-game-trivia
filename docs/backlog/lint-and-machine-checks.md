@@ -1258,7 +1258,7 @@ of such tests is known for the frontend and server slices.
 - `expect.requireAssertions` is on if Vitest 5.1 has it. If not, this ticket records that
 
 ### QUIZ-931 · Vue rules in the frontend lint
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 8 of the note.
 QUIZ-915 made the lint read the `.vue` files, through `vue-eslint-parser`.
 `frontend/eslint.config.mjs` applies no Vue rule to them, because
@@ -1281,6 +1281,50 @@ script block.
 - A rule with 30 reports or fewer is fixed here. A rule with more stays at `warn`, and a fix story is filed for it
 - `npm run lint` in `frontend/` reports 0 errors, and the frontend tests and build pass
 - The `interface-review` skill runs on the change, because it edits `frontend/src/`
+
+**Shipped:** 2026-12-17. `frontend/eslint.config.mjs` loads
+`flat/recommended` of `eslint-plugin-vue` 10.13.0 for `**/*.vue`. Its peer
+dependencies match ESLint 10 and `vue-eslint-parser` 10.5.1. Commits 6ed7ac34
+to 21cc2db2 on `quiz-928-frontend-lint`, merged in b5d47b8a, commit 12f4c244,
+and commits 693d5786 and 118d2f29 on `quiz-931-component-names`, merged in
+edea575b.
+
+| Rule | Reports | Outcome |
+|------|---------|---------|
+| `vue/max-attributes-per-line` | 445 in 43 files | `warn`, QUIZ-937 |
+| `vue/singleline-html-element-content-newline` | 434 in 44 files | `warn`, QUIZ-937 |
+| `vue/html-indent` | 251 in 8 files, 257 after the fixes | `warn`, QUIZ-937 |
+| `vue/attributes-order` | 26 | fixed |
+| `vue/html-self-closing` | 21 | fixed |
+| `vue/multiline-html-element-content-newline` | 16 | fixed |
+| `vue/multi-word-component-names` | 8 errors | fixed: `Navbar.vue` is `TheNavbar.vue`, and the seven `Statistics.vue` files are `QuizStatistics.vue`. The rule is at `error` |
+| `vue/require-default-prop` | 3 | fixed |
+| `vue/no-template-shadow` | 2 | fixed |
+| `vue/no-v-html` | 3 | 2 fixed, 1 kept |
+
+The `vue/no-v-html` report that stays is
+`frontend/src/features/lessons/graphics/FlowGraphic.vue:60`. It renders the
+SVG text that `mermaid.render` returns, with `securityLevel: 'strict'`, and the
+diagram source is lesson data in the repository. The only other way is to set
+`innerHTML`, which hides the same thing from the rule. The rule stays at its
+recommended level, `warn`, with no `eslint-disable` comment. This is the one
+place where the ticket keeps a report of a rule with 30 reports or fewer. The
+other two reports rendered an `icon` prop that no caller passed, so commit
+12f4c244 removes the prop.
+
+`npm run lint` in `frontend/` reports 0 errors and 1,138 warnings. The
+frontend tests pass, 1,400, and `vue-tsc -b` passes. The renames changed the
+`adding-a-quiz` skill and its validator to the new file names.
+
+`interface-review` ran two times: on 6ed7ac34..21cc2db2, Approve, with no
+`aria-`, `role`, focus or text signal removed, and on 12f4c244, Approve. Two
+elements render new white space that a browser collapses: the
+`#right-answers` line and the next-lesson button. No check in a browser was
+done.
+
+The committed output in `server/public/` is from 21cc2db2. It does not hold
+12f4c244 or the renames, which change no behavior. A rebuild on this checkout
+renames every asset, which QUIZ-936 holds.
 
 ### QUIZ-932 · A type check for the server JavaScript
 **Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
@@ -1569,7 +1613,7 @@ CodeItQuick owns.
 | QUIZ-928 | Lint rules for a skipped, focused or empty test | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-929 | Test files that an agent cannot edit while it writes production code | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-930 | Vitest 5.1 and Stryker 10.1.1 in the domain package | E67 Machine Checks for Agent Code              | P3 | No |
-| QUIZ-931 | Vue rules in the frontend lint | E67 Machine Checks for Agent Code              | P3 | No |
+| QUIZ-931 | Vue rules in the frontend lint | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-932 | A type check for the server JavaScript | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-933 | Find the skills that never fire | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-934 | The root package pins TypeScript 5.8.3 and the packages use 5.9.3 | E67 Machine Checks for Agent Code              | P4 | Yes |
