@@ -1574,6 +1574,9 @@ The two counts agree on the project skills. The decisions in the table above
 are still a proposal, and the user confirms them before a later ticket deletes
 a skill. The user and plugin skills are outside this repository.
 
+**Decided:** 2026-12-17. The user skipped the deletion of the nine skills.
+All 80 project skills stay, and no ticket deletes a skill.
+
 ### QUIZ-934 · The root package pins TypeScript 5.8.3 and the packages use 5.9.3
 **Type:** Tech Debt | **Priority:** P4 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, in its read of the four
