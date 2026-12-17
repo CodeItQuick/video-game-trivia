@@ -174,7 +174,7 @@ const getMBTIDescription = (mbtiType: string): string => {
                 class="absolute top-1/2 translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5"
                 :style="{ right: `${getScalePosition(dimension.score)}%` }"
               >
-                <div class="w-4 h-4 bg-sage rounded-full border-2 border-surface shadow-sm"></div>
+                <div class="w-4 h-4 bg-sage rounded-full border-2 border-surface shadow-sm" />
                 <div class="text-xs font-bold text-sage-hover mt-1">{{ dimension.letter }}</div>
               </div>
             </div>
@@ -195,7 +195,7 @@ const getMBTIDescription = (mbtiType: string): string => {
           <span class="text-[0.85rem] text-text-secondary">{{ topic.correct }}/{{ topic.total }}</span>
         </div>
         <div class="h-[6px] bg-border rounded-[5px] overflow-hidden">
-          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-sage-hover" :style="{ width: `${topic.percentage}%` }"></div>
+          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-sage-hover" :style="{ width: `${topic.percentage}%` }" />
         </div>
         <span class="text-[0.8rem] text-text-secondary text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>
@@ -216,7 +216,7 @@ const getMBTIDescription = (mbtiType: string): string => {
             class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out"
             :class="getPerformanceFillClass(topic.percentage)"
             :style="{ width: `${topic.percentage}%` }"
-          ></div>
+          />
         </div>
         <span class="text-[0.8rem] text-text-secondary text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>

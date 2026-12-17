@@ -49,7 +49,7 @@ below already report.
           <span class="text-[0.85rem] text-text-secondary">{{ topic.correct }}/{{ topic.total }}</span>
         </div>
         <div class="h-[6px] bg-border rounded-[5px] overflow-hidden">
-          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-sage-hover" :style="{ width: `${topic.percentage}%` }"></div>
+          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-sage-hover" :style="{ width: `${topic.percentage}%` }" />
         </div>
         <span class="text-[0.8rem] text-text-secondary text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>
@@ -70,7 +70,7 @@ below already report.
             class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out"
             :class="getPerformanceFillClass(topic.percentage)"
             :style="{ width: `${topic.percentage}%` }"
-          ></div>
+          />
         </div>
         <span class="text-[0.8rem] text-text-secondary text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>

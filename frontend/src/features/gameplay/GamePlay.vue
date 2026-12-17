@@ -162,7 +162,7 @@ void askQuestion();
         <div
           class="h-full bg-sage transition-[width] duration-300"
           :style="{ width: `${(totalQuestionsAnswered / totalQuestionsNeeded) * 100}%` }"
-        ></div>
+        />
       </div>
     </div>
 

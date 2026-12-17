@@ -84,11 +84,11 @@ const mostBalanced = computed(() => {
             <span>{{ lean.dimension.positive.label }}</span>
           </div>
           <div class="relative w-full h-2 bg-border rounded">
-            <div class="absolute left-1/2 top-0 h-2 w-px bg-border-control"></div>
+            <div class="absolute left-1/2 top-0 h-2 w-px bg-border-control" />
             <div
               class="absolute top-1/2 h-4 w-1 -translate-y-1/2 rounded bg-amber"
               :style="{ left: `${lean.position}%` }"
-            ></div>
+            />
           </div>
         </div>
       </div>
