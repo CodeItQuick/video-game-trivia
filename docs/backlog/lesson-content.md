@@ -2541,6 +2541,13 @@ flake can be fixed or tied to QUIZ-301.
 
 **Commit:** `. t Name the flaky branch play-through in role-track.spec.ts`
 
+**Seen again:** 2026-12-17, in the E67 review run, 2 of 48 failed, while six
+review agents loaded the machine: "a branch is startable from its lessons and
+the track shows it rated" and "llm-apis reaches its own results screen". Both
+timed out in `waitForNextQuestion`, the second at `Question 10 of 10`. On a
+quiet machine, `npx playwright test e2e/role-track.spec.ts --repeat-each 2`
+passed 60 of 60.
+
 ---
 
 ## E56 — Agent Specs & Planning Lessons
