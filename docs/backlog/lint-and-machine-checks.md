@@ -1480,7 +1480,7 @@ module. Or the routes in `app.js` get request schemas. Or typed lint reaches
 the server, as a later slice of QUIZ-924.
 
 ### QUIZ-933 · Find the skills that never fire
-**Type:** Spike | **Priority:** P3
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 10 of the note.
 The repository has about 40 project skills. Since 2026-11-14,
 `.claude/hooks/log-skill.mjs` logs each `Skill` call to
@@ -1549,6 +1549,30 @@ was changed or deleted in this ticket.
 
 Limits of the log: a skill that an agent reads as a file, without the `Skill`
 tool, has no line. The log covers 33 days.
+
+**Shipped:** 2026-12-17. The user ran `/skill-doctor`. Its report:
+
+- 37 user and project skills are loaded and have no use on this machine. 16
+  plugin skills from `pdf-viewer`, `cowork-plugin-management`, `memsearch` and
+  `ponytail` also have no use. The `swe-assistant` plugin had its last use 194
+  days ago.
+- The project skills with no use are the `aidlc-*` runners and helpers,
+  `animate-expo`, `animation-vocabulary`, `apple-design`, `ask-sonner`,
+  `auth0`, `emil-design-eng`, `ux-heuristics-eval`, `write-swift` and the six
+  skills that only the user can call.
+- The report counts uses from all sessions, not only since 2026-11-14. It shows
+  a use for three skills that the log does not have: `animate` (1, 108 days
+  ago), `find-animation-opportunities` (2, 35 days ago) and
+  `improve-animations` (1, 34 days ago). Each use is older than the log. The
+  Delete decision for the six motion skills stays, because none has a use in
+  the last 33 days.
+- The skills with the most context cost and recent use are
+  `adversarial-pr-review`, `writing-tests`, `maintaining-the-backlog` and
+  `anthropic-skills:skill-creator`.
+
+The two counts agree on the project skills. The decisions in the table above
+are still a proposal, and the user confirms them before a later ticket deletes
+a skill. The user and plugin skills are outside this repository.
 
 ### QUIZ-934 · The root package pins TypeScript 5.8.3 and the packages use 5.9.3
 **Type:** Tech Debt | **Priority:** P4 | **Status:** ✅ Done
@@ -1875,7 +1899,7 @@ The cost: one warning that no fix can clear, and the rule cannot be raised to
 | QUIZ-930 | Vitest 5.1 and Stryker 10.1.1 in the domain package | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-931 | Vue rules in the frontend lint | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-932 | A type check for the server JavaScript | E67 Machine Checks for Agent Code              | P3 | Yes |
-| QUIZ-933 | Find the skills that never fire | E67 Machine Checks for Agent Code              | P3 | No |
+| QUIZ-933 | Find the skills that never fire | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-934 | The root package pins TypeScript 5.8.3 and the packages use 5.9.3 | E67 Machine Checks for Agent Code              | P4 | Yes |
 | QUIZ-937 | Three Vue layout rules report 1,136 warnings in the frontend | E67 Machine Checks for Agent Code              | P4 | No |
 | QUIZ-938 | The e2e specs are not under the frontend rule set | E67 Machine Checks for Agent Code              | P4 | No |
