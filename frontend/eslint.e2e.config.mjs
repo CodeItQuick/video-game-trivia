@@ -23,9 +23,7 @@ export default [
       'playwright/valid-expect': 'error',
       'playwright/missing-playwright-await': 'error',
       'playwright/no-wait-for-timeout': 'error',
-      // ponytail: warn, not error. The one report is the forced second click of
-      // doubleClickFirstOption (QUIZ-053). Raise it to error with the fix of that helper.
-      'playwright/no-force-option': 'warn',
+      'playwright/no-force-option': 'error',
     },
   },
 ];

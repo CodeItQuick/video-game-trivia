@@ -146,11 +146,14 @@ export async function doubleClickFirstOption(page: Page) {
     await expect(option).toBeVisible();
     const firstQuestion = await questionHeading(page).textContent();
 
+    const box = await option.boundingBox();
+    expect(box).not.toBeNull();
+    const { x, y, width, height } = box ?? { x: 0, y: 0, width: 0, height: 0 };
+
     await option.click({ noWaitAfter: true });
-    await option.click({ force: true, noWaitAfter: true }).catch(() => {
-        // The guard disables the button, so Playwright may refuse the
-        // second click. That is the fix working, not a failure.
-    });
+    // The second click is a mouse click at the same spot. A click on the
+    // locator waits until the button is enabled, and a hand does not wait.
+    await page.mouse.click(x + width / 2, y + height / 2);
 
     // Let the app settle on whichever question it landed on.
     await expect(async () => {
