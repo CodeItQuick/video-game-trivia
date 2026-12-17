@@ -1196,6 +1196,52 @@ and asks for about 20 past pull requests that introduced a bug.
 - Each skill with no call gets one decision: keep, rewrite its description, or delete
 - No skill is changed or deleted in this ticket
 
+**Progress:** 2026-12-17. The log half is done. The ticket stays open, because
+only the user can run `/skill-doctor`, and its report is not recorded here.
+
+The log `.claude/skill-usage.jsonl` holds 296 calls from 2026-11-14 to
+2026-12-17. It records a call to the `Skill` tool only. `.claude/skills/` holds
+80 skills: 43 `aidlc` skills and 37 others. Nine skills have a call, and 71
+have none.
+
+Skills with a call:
+
+| Skill | Calls | Sessions | Last call |
+|-------|-------|----------|-----------|
+| `writing-a-lesson` | 115 | 4 | 2026-11-25 |
+| `maintaining-the-backlog` | 28 | 14 | 2026-12-17 |
+| `adversarial-pr-review` | 12 | 10 | 2026-12-16 |
+| `verifying-tests` | 4 | 1 | 2026-11-28 |
+| `aidlc` | 3 | 2 | 2026-11-25 |
+| `evidence-based-practice-questions` | 2 | 2 | 2026-11-25 |
+| `interface-review` | 2 | 2 | 2026-12-16 |
+| `better-interface` | 1 | 1 | 2026-11-29 |
+| `converting-a-bank-to-categories` | 1 | 1 | 2026-11-22 |
+
+`writing-tests` has 114 calls, and `anthropic-skills:skill-creator` has 8. They
+are not in `.claude/skills/`, so they are not in the count of 80.
+
+Skills with no call, and the decision for each. The decisions are a proposal
+by the agent that did this ticket. The user confirms them before a later
+ticket acts on them.
+
+| Skills | Count | Decision | Reason |
+|--------|-------|----------|--------|
+| The `aidlc-*` stage runners and helpers | 42 | Keep | `aidlc engine gen runners` writes them and its drift guard checks them. A deleted runner fails the guard |
+| `adding-a-quiz`, `keying-a-bank-to-its-ledger`, `research-backed-questions`, `sharpening-quiz-questions` | 4 | Keep | The last bank epic finished on 2026-11-12, two days before the log started. `NOW.md` names the next bank as the work after the open tickets |
+| `ux-heuristics`, `ux-heuristics-eval`, `sleak` | 3 | Keep | The E48 passes on 2026-11-12 used `ux-heuristics` and `sleak`, before the log started. The eval skill runs only when `ux-heuristics` changes |
+| `auth0` | 1 | Keep | QUIZ-138 and QUIZ-141 are open Auth0 tickets |
+| `better-accessibility`, `better-colors`, `better-layout`, `better-typography`, `better-ui`, `better-writing` | 6 | Keep | `better-interface` and `interface-review` name them as their parts, and a rule requires `interface-review` on each frontend change |
+| `break`, `explain-interface`, `variant`, `pick-ui-library`, `prototype`, `review-animations` | 6 | Keep | Each sets `disable-model-invocation: true`. Only the user can call them, and the model does not load their descriptions |
+| `animate-expo`, `write-swift`, `ask-sonner` | 3 | Delete | The repository has no React Native, no Swift and no React. The frontend is Vue |
+| `animate`, `animation-vocabulary`, `apple-design`, `emil-design-eng`, `find-animation-opportunities`, `improve-animations` | 6 | Delete | Six motion skills from one public pack had no call in 33 days that included the frontend work of E63 and E66. No open ticket is about motion |
+
+Totals for the 71: keep 62, delete 9, rewrite the description of 0. No skill
+was changed or deleted in this ticket.
+
+Limits of the log: a skill that an agent reads as a file, without the `Skill`
+tool, has no line. The log covers 33 days.
+
 ### QUIZ-934 · The root package pins TypeScript 5.8.3 and the packages use 5.9.3
 **Type:** Tech Debt | **Priority:** P4
 **Discovered by:** the tooling survey on 2026-12-16, in its read of the four
