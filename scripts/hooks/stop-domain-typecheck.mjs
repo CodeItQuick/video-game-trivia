@@ -4,7 +4,7 @@
 // turn and sends stderr to the agent.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, utimesSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 const WATCHED = ['src', 'tests', 'tsconfig.json', 'tsconfig.test.json', 'package.json'];
 
@@ -32,7 +32,8 @@ const input = readInput();
 if (input.stop_hook_active) process.exit(0);
 
 const projectDir = process.env.CLAUDE_PROJECT_DIR || input.cwd || '.';
-const domain = join(projectDir, 'domain');
+// tsc runs with domain as its cwd, so a relative path would resolve twice.
+const domain = resolve(projectDir, 'domain');
 const tsc = join(domain, 'node_modules', 'typescript', 'bin', 'tsc');
 // No install, no check. A checkout without node_modules must not hold a turn.
 if (!existsSync(tsc)) process.exit(0);
