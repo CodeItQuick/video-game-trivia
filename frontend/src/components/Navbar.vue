@@ -5,7 +5,6 @@ import { didDeleteAccount } from '../delete-account';
 interface NavItem {
   id: string;
   label: string;
-  icon?: string;
 }
 
 interface Properties {
@@ -67,14 +66,7 @@ const removeAccount = async () => {
         ]"
         @click="handleClick(item)"
       >
-        <svg
-          v-if="item.icon"
-          class="w-5 h-5 fill-current"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-          v-html="item.icon"
-        />
-        <span v-else>{{ item.label }}</span>
+        <span>{{ item.label }}</span>
       </button>
 
       <template v-if="session.available">
