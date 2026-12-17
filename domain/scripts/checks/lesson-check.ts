@@ -43,8 +43,8 @@ function gameLessonProblems(lesson: Lesson): string[] {
     const apply = lesson.apply ?? [];
     const graded = apply.filter(step => step.claimId);
     const problems: string[] = [];
-    const headlinesComplete = graded.every(step => step.headline);
-    if (!headlinesComplete) {
+    const areHeadlinesComplete = graded.every(step => step.headline);
+    if (!areHeadlinesComplete) {
         const message = `${id}: game lesson has graded apply steps without headlines`;
         problems.push(message);
     }
@@ -65,11 +65,11 @@ function gameLessonProblems(lesson: Lesson): string[] {
 The pages a lesson has. Its `order` names each of them once. A finding can carry the myth. QUIZ-725, QUIZ-726.
 */
 export function stepKeysOf(lesson: Lesson): StepKey[] {
-    const mythOnFinding = lesson.findings.some(finding => finding.withMyth);
+    const hasMythOnFinding = lesson.findings.some(finding => finding.withMyth);
     const keys: (StepKey | false)[] = [
         'idea', Boolean(lesson.game) && 'game', 'show', Boolean(lesson.gapGuesser) && 'gapGuesser',
         'findings', Boolean(lesson.detective) && 'detective',
-        Boolean(lesson.myth) && !mythOnFinding && 'myth', Boolean(lesson.apply) && 'apply', Boolean(lesson.shipIt) && 'shipIt', 'close', 'sources',
+        Boolean(lesson.myth) && !hasMythOnFinding && 'myth', Boolean(lesson.apply) && 'apply', Boolean(lesson.shipIt) && 'shipIt', 'close', 'sources',
     ];
     const stepKeys = keys.filter((key): key is StepKey => key !== false);
     return stepKeys;
@@ -350,8 +350,8 @@ function stemProblems(lesson: Lesson, stems: readonly string[]): string[] {
     const lessonStrings = stringsIn(lesson);
     const quoted = stems.filter(stem => {
         const isQuoted = lessonStrings.some(s => {
-            const containsStem = s.includes(stem);
-            return containsStem;
+            const hasStem = s.includes(stem);
+            return hasStem;
         });
         return isQuoted;
     });
@@ -449,8 +449,8 @@ function findingProblems(lesson: Lesson): string[] {
     const { id } = lesson;
     const { findings } = lesson;
     const problems: string[] = [];
-    const mythMissing = findings.some(finding => finding.withMyth) && !lesson.myth;
-    if (mythMissing) {
+    const isMythMissing = findings.some(finding => finding.withMyth) && !lesson.myth;
+    if (isMythMissing) {
         const message = `${id}: a finding shows a myth that the lesson does not have`;
         problems.push(message);
     }
@@ -493,8 +493,8 @@ function gameProblems(id: string, game: Game, claimText: string | undefined): st
             const message = `${id}: game round ${index + 1} is a tie`;
             problems.push(message);
         }
-        const skipsValueCheck = claimText === undefined || game.illustrative;
-        if (skipsValueCheck) {continue;}
+        const shouldSkipValueCheck = claimText === undefined || game.illustrative;
+        if (shouldSkipValueCheck) {continue;}
         for (const option of round.options) {
             if (hasValue(claimText, option.value)) {continue;}
             const message = `${id}: game value ${option.value} is not in the text of ${game.claimId}`;

@@ -64,7 +64,7 @@ export function paragraphsOf(lesson: Lesson): string[] {
 The text of each aside on a finding. A box, so it is not a paragraph of 3 to 5 sentences. QUIZ-730.
 */
 export function asidesOf(lesson: Lesson): string[] {
-    const asideTexts = lesson.findings.flatMap(finding => (finding.aside ? [finding.aside.text] : []));
+    const asideTexts = lesson.findings.flatMap(finding => (finding.aside ? finding.aside.text : []));
     return asideTexts;
 }
 

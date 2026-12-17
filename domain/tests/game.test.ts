@@ -44,14 +44,14 @@ const runner = {
     names: [] as string[],
     numPlayers: [] as number[],
     answers: [] as number[],
-    async promptNames(){
+    promptNames(){
         return runner.names;
     },
-    async promptNumber(){
+    promptNumber(){
         const playerCount = runner.numPlayers.shift();
         return playerCount || 1;
     },
-    async promptAnswer(){
+    promptAnswer(){
         const answer = runner.answers.shift();
         return answer || 3;
     },
@@ -128,7 +128,7 @@ describe('Game turns', () => {
         game.add("Pat");
         game.askQuestion();
         game.wrongAnswer();
-        const winner = game.currentPlayerWon()
+        const isWinner = game.currentPlayerWon()
 
         game.rotatePlayer();
 
@@ -137,7 +137,7 @@ describe('Game turns', () => {
         expect(verdict).to.eq("Question was incorrectly answered");
         expect(penalty).to.include("lost");
         expect(penalty).to.include("MMR");
-        expect(winner).to.eq(false);
+        expect(isWinner).to.eq(false);
     });
 
     it("logs the MMR lost on the second player's wrong answer, and no one has won", () => {
@@ -152,7 +152,7 @@ describe('Game turns', () => {
         game.rotatePlayer();
         game.askQuestion();
         game.wrongAnswer();
-        const winner = game.currentPlayerWon()
+        const isWinner = game.currentPlayerWon()
         game.rotatePlayer();
 
         const messages = consoleWrapper.getMessages();
@@ -160,7 +160,7 @@ describe('Game turns', () => {
         expect(verdict).to.eq("Question was incorrectly answered");
         expect(penalty).to.include("lost");
         expect(penalty).to.include("MMR");
-        expect(winner).to.eq(false);
+        expect(isWinner).to.eq(false);
     });
 
     it('logs the score after a correct answer in a one-player game', () => {
@@ -193,14 +193,14 @@ describe('Game turns', () => {
         game.askQuestion();
 
         game.correctAnswer();
-        const winner = game.currentPlayerWon()
+        const isWinner = game.currentPlayerWon()
 
         const messages = consoleWrapper.getMessages();
         const [verdict, score] = messages.slice(-2);
         expect(verdict).to.eq("Answer was correct!!!!");
         expect(score).to.include("Pat now has 1/1 correct answers");
         expect(score).to.include("MMR:");
-        expect(winner).to.eq(false);
+        expect(isWinner).to.eq(false);
     });
 
     it('ends a one-player game on the tenth answer, right or wrong', () => {
@@ -213,8 +213,8 @@ describe('Game turns', () => {
         const answersLeft = QUESTIONS_TO_WIN - 7;
         answerWrongly(game, answersLeft);
 
-        const winner = game.currentPlayerWon();
-        expect(winner).to.eq(true);
+        const isWinner = game.currentPlayerWon();
+        expect(isWinner).to.eq(true);
     });
 });
 
@@ -724,8 +724,8 @@ describe('Game without a player', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(questioner, consoleWrapper);
 
-        const won = game.currentPlayerWon();
-        expect(won).to.eq(false);
+        const hasWon = game.currentPlayerWon();
+        expect(hasWon).to.eq(false);
     });
 });
 
@@ -1148,9 +1148,9 @@ describe('GameRunner turn loop', () => {
         game.add("Chet");
 
         const prompter = prompterOffering([]);
-        const winner = await GameRunner.takeTurnsIn(game, prompter);
+        const isWinner = await GameRunner.takeTurnsIn(game, prompter);
 
-        expect(winner).to.eq(false);
+        expect(isWinner).to.eq(false);
         const statistics = game.getStatistics();
         const totalAttempts = statistics.getTotalAttempts();
         expect(totalAttempts).to.eq(0);
@@ -1196,9 +1196,9 @@ describe('GameRunner turn loop', () => {
         answerCorrectly(game, answersBeforeWin);
 
         const prompter = prompterOffering([1]);
-        const winner = await GameRunner.takeTurnsIn(game, prompter);
+        const isWinner = await GameRunner.takeTurnsIn(game, prompter);
 
-        expect(winner).to.eq(true);
+        expect(isWinner).to.eq(true);
         const playerName = game.currentPlayer()?.name;
         expect(playerName).to.eq("Chet");
     });

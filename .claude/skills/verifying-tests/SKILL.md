@@ -162,6 +162,20 @@ node ../.claude/skills/verifying-tests/scripts/weakest-covered.mjs domain
 cd domain && npx stryker run --mutate src/<file>.ts --buildCommand "" --reporters clear-text
 ```
 
+**`domain` runs in incremental mode** (QUIZ-925). `cd domain && npm run mutate -- src/<file>.ts`
+keeps its results in `reports/stryker-incremental.json`, which is gitignored. A
+second run reuses the result of each mutant whose source file and tests did not
+change, so the survivor step can follow each feature. Measured on 2026-12-17:
+`work-style-questioner.ts` took 57 seconds on the first run and 17 on the
+second, with the same score. A file of 27 mutants took 8 seconds both times,
+because the dry run is most of that time.
+
+Add `--force` when something changed that is not the mutated file or a test
+file: a module that the file imports, a test support module, a dependency or
+the config. Incremental mode does not see those changes and reuses a stale
+result. `npm run mutate -- src/<file>.ts --force` runs each mutant of that file
+again and writes the new results.
+
 **Three traps, all hit on a first run here.**
 
 `buildCommand` in `stryker.config.json` is `npm run build`, which is

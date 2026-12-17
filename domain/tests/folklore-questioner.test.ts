@@ -125,11 +125,11 @@ describe('FolkloreQuestioner', () => {
         const ordering = questioner.getCurrentAnswerOrdering();
         const folkloreSlot = ordering.indexOf(2);
 
-        const folkloreIsCorrect = questioner.answer(folkloreSlot).isCorrect;
-        expect(folkloreIsCorrect).toBe(true);
+        const isFolkloreCorrect = questioner.answer(folkloreSlot).isCorrect;
+        expect(isFolkloreCorrect).toBe(true);
         const nextSlot = (folkloreSlot + 1) % 4;
-        const nextIsCorrect = questioner.answer(nextSlot).isCorrect;
-        expect(nextIsCorrect).toBe(false);
+        const isNextCorrect = questioner.answer(nextSlot).isCorrect;
+        expect(isNextCorrect).toBe(false);
     });
 
     it('hunts a different folklore claim each time, rather than repeating one', () => {

@@ -14,10 +14,10 @@ export const record = (statistics: Statistics, over: Attempt = {}) => {
     const question = over.question ?? 'A question';
     const category = over.category ?? 'junior';
     const tags = over.tags ?? [];
-    const correct = over.correct ?? true;
+    const isCorrect = over.correct ?? true;
     const mmrChange = over.mmrChange ?? 0;
     const questionMmr = over.questionMmr ?? 0;
-    const recorded = statistics.recordAttempt(question, category, tags, correct, mmrChange, questionMmr);
+    const recorded = statistics.recordAttempt(question, category, tags, isCorrect, mmrChange, questionMmr);
     return recorded;
 };
 

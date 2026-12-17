@@ -44,18 +44,27 @@ export const prompt = (query: string) =>
         rl.question(query, (ans) => { rl.close(); resolve(ans); });
     });
 
+/**
+What GameRunner reads from a prompter. A test prompter can answer with no promise.
+*/
+interface Prompter {
+    promptNames(numberOfPlayers: number): string[] | Promise<string[]>;
+    promptNumber(lowerBound: number, upperBound: number, queryName: string): number | Promise<number>;
+    promptAnswer(lowerBound: number, upperBound: number, queryName: string): number | Promise<number>;
+}
+
 export class GameRunner {
     public static async main({ consoleWrapper = console, runner = gamePrompter }: {
         consoleWrapper?: ConsoleWrapper | typeof console,
-        runner?: typeof gamePrompter,
-    } = {}): Promise<[any, Game]> {
+        runner?: Prompter,
+    } = {}): Promise<[Prompter, Game]> {
         const { Questioner } = await import('./questioners/questioner.js');
         const questioner = new Questioner();
         const game = new Game(questioner, consoleWrapper);
         return [runner, game];
     }
 
-    static async createNewGame(runner: any, game: Game) {
+    static async createNewGame(runner: Prompter, game: Game) {
         const numberOfPlayers = await runner.promptNumber(0, 4, `player`);
         const playerNames = await runner.promptNames(numberOfPlayers);
         for (const player of playerNames) {
@@ -74,14 +83,14 @@ export class GameRunner {
         } else {
             game.wrongAnswer();
         }
-        const winner = game.currentPlayerWon();
-        if (!winner) {
+        const isWinner = game.currentPlayerWon();
+        if (!isWinner) {
             game.rotatePlayer();
         }
-        return winner;
+        return isWinner;
     }
 
-    public static async takeTurnsIn(game: Game, runner: any) {
+    public static async takeTurnsIn(game: Game, runner: Pick<Prompter, 'promptAnswer'>) {
         let isWinner: boolean = false;
         while (!isWinner) {
             const answerIndex = await runner.promptAnswer(0, 4, "answer");
