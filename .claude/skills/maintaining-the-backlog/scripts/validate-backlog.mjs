@@ -1,16 +1,23 @@
 #!/usr/bin/env node
-// Checks jira.md's internal consistency: every ticket appears in both the body
-// and the summary table, with the same status, and every dependency resolves.
+// Checks the backlog's internal consistency: every ticket appears in both the
+// body and the summary table of its file, with the same status, and every
+// dependency resolves, in the same file or another one.
 //
-//   node validate-backlog.mjs [jira.md]
+//   node validate-backlog.mjs [folder-or-file]
+//
+// Run it from the repository root. A folder is read as one backlog: every .md
+// file in it except README.md, which is the index of epics.
 //
 // It cannot check a status against the code — that is the judgment half, and it
 // is where the backlog actually goes wrong. This only catches the half that is
 // countable: a ticket updated in one place and not the other.
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+const POINTER_FILE = 'jira.md';
+const EPIC_HEADING = /^## (E\d+) — /;
 const TICKET_HEADING = /^### (QUIZ-\d{3,}) · (.+?)\s*$/;
 const META_LINE = /^\*\*Type:\*\*/;
 const STATUS_FIELD = /\*\*Status:\*\*\s*(?:[^\s|]+\s*)?(Done|Skipped)/i;
@@ -102,16 +109,66 @@ function expectedCell(status) {
 }
 
 export function checkBacklog(text) {
+    return checkParsed(parseTickets(text), parseTable(text));
+}
+
+/** A folder of backlog files as [{ name, text }]. README.md is the index, not a backlog file. */
+export function readFolder(path) {
+    return readdirSync(path)
+        .filter(name => name.endsWith('.md') && name !== 'README.md')
+        .sort()
+        .map(name => ({ name, text: readFileSync(join(path, name), 'utf8') }));
+}
+
+/**
+ * The checks of one file, run across all the files, plus the three that only a
+ * folder can fail: a ticket whose summary row is in another file, an epic that
+ * the README index does not map to its file, and a ticket filed in the pointer
+ * file that the old single backlog left behind.
+ */
+export function checkFolder(files, readme = '', pointer = '') {
+    const parsed = files.map(({ name, text }) => ({
+        name,
+        text,
+        tickets: parseTickets(text).map(ticket => ({ ...ticket, file: name })),
+        rows: parseTable(text),
+    }));
+    const result = checkParsed(parsed.flatMap(file => file.tickets), parsed.flatMap(file => file.rows));
+
+    const rowFile = new Map();
+    for (const { name, rows } of parsed) for (const row of rows) rowFile.set(row.id, name);
+
+    const indexLines = readme.split(/\r?\n/);
+    for (const { name, text, tickets } of parsed) {
+        for (const ticket of tickets) {
+            if (rowFile.has(ticket.id) && rowFile.get(ticket.id) !== name) {
+                result.failures.push(`${ticket.id}: ticket is in ${name}, summary row is in ${rowFile.get(ticket.id)}`);
+            }
+        }
+        for (const line of text.split(/\r?\n/)) {
+            const epic = line.match(EPIC_HEADING);
+            if (epic && !indexLines.some(row => row.startsWith(`| ${epic[1]} |`) && row.includes(name))) {
+                result.failures.push(`${epic[1]}: no README.md row names ${name} as its file`);
+            }
+        }
+    }
+
+    if (pointer.split(/\r?\n/).some(line => TICKET_HEADING.test(line))) {
+        result.failures.push(`${POINTER_FILE}: holds a ticket, but it is only a pointer. File the ticket in the backlog folder`);
+    }
+
+    return result;
+}
+
+function checkParsed(tickets, rows) {
     const failures = [];
     const warnings = [];
-
-    const tickets = parseTickets(text);
-    const rows = parseTable(text);
+    const where = ticket => (ticket.file ? `${ticket.file}:${ticket.line}` : `line ${ticket.line}`);
 
     const byId = new Map();
     for (const ticket of tickets) {
         if (byId.has(ticket.id)) {
-            failures.push(`${ticket.id}: defined twice (lines ${byId.get(ticket.id).line} and ${ticket.line})`);
+            failures.push(`${ticket.id}: defined twice (${where(byId.get(ticket.id))} and ${where(ticket)})`);
         }
         byId.set(ticket.id, ticket);
     }
@@ -169,8 +226,10 @@ export function nextId(tickets) {
 
 export function main(argv) {
     const path = argv[2] ?? 'jira.md';
-    const text = readFileSync(path, 'utf8');
-    const { failures, warnings, tickets } = checkBacklog(text);
+    const read = file => (existsSync(file) ? readFileSync(file, 'utf8') : '');
+    const { failures, warnings, tickets } = statSync(path).isDirectory()
+        ? checkFolder(readFolder(path), read(join(path, 'README.md')), read(POINTER_FILE))
+        : checkBacklog(readFileSync(path, 'utf8'));
 
     const counts = { Done: 0, Skipped: 0, No: 0 };
     for (const ticket of tickets) counts[ticket.status]++;
