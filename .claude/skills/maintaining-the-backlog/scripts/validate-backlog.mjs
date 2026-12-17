@@ -225,7 +225,7 @@ export function nextId(tickets) {
 }
 
 export function main(argv) {
-    const path = argv[2] ?? 'jira.md';
+    const path = argv[2] ?? 'docs/backlog';
     const read = file => (existsSync(file) ? readFileSync(file, 'utf8') : '');
     const { failures, warnings, tickets } = statSync(path).isDirectory()
         ? checkFolder(readFolder(path), read(join(path, 'README.md')), read(POINTER_FILE))
