@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 import {defineAsyncComponent, ref} from "vue";
-import Navbar from '../components/Navbar.vue';
+import Navbar from '../components/TheNavbar.vue';
 import GamePlay from '../features/gameplay/GamePlay.vue';
 import GameOver from '../features/game-over/GameOver.vue';
 import UserProfile from '../features/user-profile/UserProfile.vue';

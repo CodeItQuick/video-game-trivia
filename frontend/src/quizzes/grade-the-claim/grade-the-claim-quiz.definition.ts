@@ -1,6 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 import GradeTheClaimGameOver from './GameOver.vue';
-import GradeTheClaimStatistics from './Statistics.vue';
+import GradeTheClaimStatistics from './QuizStatistics.vue';
 
 export const gradeTheClaimQuizDefinition: QuizDefinition = {
   id: 'grade-the-claim',

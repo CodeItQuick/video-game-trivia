@@ -23,7 +23,7 @@ That split is the failure this skill closes. A quiz whose frontend half is
 merged without its domain half is still startable, as soon as a branch of a
 role track names it. It then falls through
 `QuestionerFactory.create`'s default and serves developer questions, and
-`GameOver.vue` and `Statistics.vue` both resolve their definition with
+`GameOver.vue` and `QuizStatistics.vue` both resolve their definition with
 `quizRegistry.find(...) ?? quizRegistry[0]!`, so the results screens silently
 render the *developer* quiz's. Nothing throws. Nothing is red.
 
@@ -106,7 +106,7 @@ files through to the built `server/src/domain/dist/` output.
 
 **Done:** QUIZ-717 drew the 25 identical statistics panels from
 `frontend/src/components/TieredStatistics.vue`. A new tiered quiz points its
-`statisticsComponent` at that file and writes no `Statistics.vue` of its own.
+`statisticsComponent` at that file and writes no `QuizStatistics.vue` of its own.
 QUIZ-718 did the same for the results screen: a tiered quiz sets
 `gameOverComponent: rankedGameOver({ quizName, ranks })` from
 `frontend/src/components/ranked-game-over.ts` and writes no `GameOver.vue`.
@@ -225,7 +225,7 @@ unreviewable one. Say which ones are failing and let that be its own change.
   usually are.** `frontend-specialisation/frontend-quiz.definition.ts` exports
   `id: 'frontend'`. Only `questionerType` has to match anything, and it has to
   match the factory.
-- **Copying a `Statistics.vue` for a tiered quiz.** 25 copies had the same
+- **Copying a `QuizStatistics.vue` for a tiered quiz.** 25 copies had the same
   bytes until QUIZ-717, so a style fix reached one of them. Use
   `TieredStatistics.vue`. A quiz with its own panel imports its types from
   `statistics-types.ts`, because a copy that inlines them rots separately.

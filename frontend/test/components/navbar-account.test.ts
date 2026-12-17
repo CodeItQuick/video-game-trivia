@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { mount } from '@vue/test-utils';
-import Navbar from '../../src/components/Navbar.vue';
+import Navbar from '../../src/components/TheNavbar.vue';
 import { setAuth0Hook } from '../../src/auth';
 import { fakeAuth, LOGGED_OUT, loggedOutAuth } from '../support/auth';
 import { noAuth0Hook } from '../fixtures/auth.json';
