@@ -7,6 +7,9 @@
       "Bash(npm test *)",
       "Bash(npm run *)",
       "mcp__claude_ai_Consensus__search"
+    ],
+    "deny": [
+      "Edit(/.claude/worktrees/quiz-874-prompt-number/domain/tests/**)"
     ]
   }
 }
