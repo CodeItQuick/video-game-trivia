@@ -107,12 +107,12 @@ const getButtonAlignmentClass = () => {
             :placeholder="field.placeholder"
             :required="field.required"
             :value="formData[field.id]"
-            @input="handleFieldChange(field.id, ($event.target as HTMLInputElement).value)"
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
               'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
               'bg-surface text-text-primary border-border-control'
             ]"
+            @input="handleFieldChange(field.id, ($event.target as HTMLInputElement).value)"
           >
 
           <!-- Textarea -->
@@ -123,12 +123,12 @@ const getButtonAlignmentClass = () => {
             :required="field.required"
             :rows="field.rows || 4"
             :value="formData[field.id]"
-            @input="handleFieldChange(field.id, ($event.target as HTMLTextAreaElement).value)"
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
               'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
               'bg-surface text-text-primary border-border-control'
             ]"
+            @input="handleFieldChange(field.id, ($event.target as HTMLTextAreaElement).value)"
           />
 
           <!-- Select -->
@@ -137,12 +137,12 @@ const getButtonAlignmentClass = () => {
             :id="field.id"
             :required="field.required"
             :value="formData[field.id]"
-            @change="handleFieldChange(field.id, ($event.target as HTMLSelectElement).value)"
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
               'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
               'bg-surface text-text-primary border-border-control'
             ]"
+            @change="handleFieldChange(field.id, ($event.target as HTMLSelectElement).value)"
           >
             <option value="">{{ field.placeholder || 'Select an option' }}</option>
             <option
@@ -160,8 +160,8 @@ const getButtonAlignmentClass = () => {
         <button
           v-if="showCancelButton"
           type="button"
-          @click="handleCancel"
           class="px-8 py-2.5 leading-5 text-text-primary transition-colors duration-200 bg-surface border border-border rounded-md hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+          @click="handleCancel"
         >
           {{ cancelButtonText }}
         </button>

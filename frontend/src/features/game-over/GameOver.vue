@@ -65,8 +65,8 @@ const heading = computed(() =>
     >{{ topicPassed ? 'Topic passed.' : `You need ${TOPIC_PASS_MARK} to pass this topic.` }}</p>
 
     <component
-      class="enter-step enter-step--2"
       :is="quizDefinition.gameOverComponent"
+      class="enter-step enter-step--2"
       :final-mmr="finalMmr"
       :session-id="sessionId"
       :host-address="hostAddress"
@@ -77,34 +77,34 @@ const heading = computed(() =>
     <div class="flex flex-col gap-3 mt-8 max-w-md mx-auto enter-step enter-step--3">
       <button
         type="button"
-        @click="showQuestionHistory = true"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-white bg-sage hover:bg-sage-hover"
+        @click="showQuestionHistory = true"
       >
         Review your answers
       </button>
 
       <button
         type="button"
-        @click="showStatistics = true"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
+        @click="showStatistics = true"
       >
         View detailed statistics
       </button>
 
       <button
         type="button"
-        @click="requestNewInstance"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
+        @click="requestNewInstance"
       >
         Back to the track
       </button>
 
       <!-- QUIZ-628. A new sitting of the same quiz, without the trip back. -->
       <button
-        type="button"
         id="play-again"
-        @click="emit('replay')"
+        type="button"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
+        @click="emit('replay')"
       >
         Play again
       </button>

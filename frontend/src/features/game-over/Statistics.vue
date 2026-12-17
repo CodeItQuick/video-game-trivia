@@ -81,8 +81,8 @@ const closeFromBackdrop = (event: MouseEvent) => {
 
 <template>
   <dialog
-    ref="dialog"
     id="statistics-overlay"
+    ref="dialog"
     aria-labelledby="statistics-title"
     class="hidden open:flex fixed inset-0 m-0 w-full h-full max-w-none max-h-none items-center justify-center border-0 bg-transparent p-4 backdrop:bg-black/50"
     @close="closeFromNative"

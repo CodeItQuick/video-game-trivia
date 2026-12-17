@@ -105,8 +105,8 @@ const getDifficultyLabel = difficultyLabel;
     <div class="flex flex-wrap gap-2">
       <div
         v-for="topic in stats.tagPerformance"
-        :key="topic.tag"
         :id="`topic-chip-${topic.tag}`"
+        :key="topic.tag"
         class="flex items-center gap-[0.4rem] px-3 py-[0.3rem] rounded-full text-[0.8rem] font-medium"
         :class="getPerformanceChipClass(topic.percentage)"
       >

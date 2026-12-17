@@ -32,8 +32,8 @@ const untouched = computed(() => {
     <div class="flex flex-wrap gap-2">
       <div
         v-for="tag in mastery"
-        :key="tag.tag"
         :id="`mastery-chip-${tag.tag}`"
+        :key="tag.tag"
         class="flex items-center gap-[0.4rem] px-3 py-[0.3rem] rounded-full text-[0.8rem] font-medium"
         :class="tag.untouched
           ? 'border border-dashed border-border-control text-text-secondary'
