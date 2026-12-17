@@ -581,7 +581,9 @@ function checkFiles(files, stray, cited) {
         if (!existsSync(file)) {
             return true;
         }
-        const written = readFileSync(file, 'utf8');
+        // Git can check the files out with CRLF. The generated text has LF.
+        const onDisk = readFileSync(file, 'utf8');
+        const written = onDisk.replaceAll('\r\n', '\n');
         return written !== text;
     });
     const stale = staleEntries.map(([file]) => file);
