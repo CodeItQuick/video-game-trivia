@@ -2631,6 +2631,35 @@ e2e suite did not run, because the served data is identical.
 
 ---
 
+### QUIZ-935 · The citation check fails on a checkout with CRLF line endings
+**Type:** Bug | **Priority:** P3
+
+`node scripts/generate-citations.mjs --check` in `domain/` reports all 23 generated
+files as stale when the working copy has CRLF line endings. The check compares
+each file on disk with the generated text, byte for byte (`written !== text`),
+and the generated text has LF. Git has `core.autocrlf=true` on this machine, and
+`.gitattributes` pins LF only for `scripts/hooks/*`, `.gitmessage` and
+`server/src/domain/dist/**`.
+
+Found on 2026-12-17, in the build run after the backlog moved to
+`docs/backlog/`. That work changed no ledger, no bank and no generated file.
+`git ls-files --eol` shows `i/lf w/crlf` for
+`domain/src/generated/citations/agile.ts`.
+
+The cost: `npm run build` in `domain/` stops at its first step, so `tsc`,
+`check-lessons` and `typecheck:tests` do not run. A real stale file is hidden
+among 23 false reports.
+
+**Value alone:** the domain build passes on a Windows checkout, and a stale
+report means a stale file.
+
+**Acceptance Criteria:**
+- The check passes on a working copy with CRLF line endings and on one with LF
+- The check still fails when one area file changes by hand
+- The tests, the TypeScript build and `npm run lint:domain` pass
+
+---
+
 ## E61 — Domain Scripts
 
 **E61 is complete, 2026-11-29.** The root `scripts/` folder holds only `hooks/`. `domain/scripts/` holds `generate-citations.mjs`, `check-lessons.ts`, `claims-without-lesson.ts` and `checks/lesson-check.ts`, and the check scripts run with `ts-node` on `domain/src`. The shipped dist holds no `lesson-check.js`. The full suite passes: domain 988, server 358, frontend 1391, e2e 46. The domain lint reports 0 errors and 11 warnings, apart from the coverage report (QUIZ-882). The `adversarial-pr-review` proposed 5 findings, and all 5 survived refutation. Each has its own fix commit, `84ab0e3f` to `c8f8afb5`: a source URL with parentheses, a Banks value on the next line, the order of two ref errors, and two stale sentences in `writing-a-lesson`. QUIZ-882 came from the run and stays open in E60. The domain build now prints a `DEP0180` warning from `ts-node`.
@@ -2962,3 +2991,4 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-884 | Move player-questioner.js into domain/src/questioners                                                                          | E62 Player Questioner In Domain                | P3 | Yes        |
 | QUIZ-885 | Let TieredQuestioner filter its own bank                                                                                       | E62 Player Questioner In Domain                | P3 | Yes        |
 | QUIZ-886 | The three-player GameRunner test fails when the draw gives no correct answer                                                  | E62 Player Questioner In Domain                | P3 | Yes       |
+| QUIZ-935 | The citation check fails on a checkout with CRLF line endings | E2 Tech Debt | P3 | No |
