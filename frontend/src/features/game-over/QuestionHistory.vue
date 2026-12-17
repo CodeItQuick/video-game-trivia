@@ -111,7 +111,9 @@ const closeFromBackdrop = (event: MouseEvent) => {
         class="absolute top-4 right-4 bg-black/5 hover:bg-black/10 border-none text-text-primary text-2xl w-10 h-10 rounded-full cursor-pointer transition-colors duration-200"
         aria-label="Close"
         @click="emit('close')"
-      ><span aria-hidden="true">✕</span></button>
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
 
       <h2 id="question-history-title" class="mt-0 mb-6 text-sage text-2xl">📝 Your Answers</h2>
 

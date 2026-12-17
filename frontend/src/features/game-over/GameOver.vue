@@ -55,14 +55,18 @@ const heading = computed(() =>
       v-if="quizDefinition.answerStyle === 'multiple-choice'"
       id="right-answers"
       class="text-2xl font-semibold tabular-nums enter-step enter-step--1"
-    >{{ correctAnswers }} of {{ quizDefinition.totalQuestions }} right</p>
+    >
+      {{ correctAnswers }} of {{ quizDefinition.totalQuestions }} right
+    </p>
     <!-- QUIZ-890. A topic quiz says its pass mark, so a 7 does not read as a pass. -->
     <p
       v-if="topic && quizDefinition.answerStyle === 'multiple-choice'"
       id="topic-result"
       class="text-lg mt-1 enter-step enter-step--1"
       :class="topicPassed ? 'text-sage-hover font-semibold' : 'text-text-secondary'"
-    >{{ topicPassed ? 'Topic passed.' : `You need ${TOPIC_PASS_MARK} to pass this topic.` }}</p>
+    >
+      {{ topicPassed ? 'Topic passed.' : `You need ${TOPIC_PASS_MARK} to pass this topic.` }}
+    </p>
 
     <component
       :is="quizDefinition.gameOverComponent"
