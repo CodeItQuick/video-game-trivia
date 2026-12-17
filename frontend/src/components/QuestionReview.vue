@@ -6,10 +6,10 @@ import type { LessonIndex } from '../features/lessons/lesson-types';
 
 const {
   review,
-  heading,
+  heading = '',
   whyAfterAnswers = false,
   collapsibleWhy = false,
-  lessonIndex,
+  lessonIndex = {},
 } = defineProps<{
   review: QuestionReviewData;
   // Shown above the question. Omitted in a list, where the position is the heading.
