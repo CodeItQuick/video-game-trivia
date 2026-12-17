@@ -984,8 +984,59 @@ until the error is gone.
 - A type error made on purpose holds the turn, and the fix releases it. This ticket records both results and the run time of the hook
 - The hook runs on Windows from PowerShell and from Git Bash
 
+**Progress:** 2026-12-17, commit 4d73bdeb. The script is done and the `Stop`
+entry is not, so the ticket stays open.
+
+The script is `scripts/hooks/stop-domain-typecheck.mjs`, next to the commit
+hook. It is not in `.claude/hooks/`, because the AI-DLC guard refuses a write
+there by an agent. The guard also refused the edit to `.claude/settings.json`:
+
+```
+PreToolUse:Edit hook error: AIDLC runtime records and hooks belong to the harness [...] For intentional installed-file maintenance, use the official updater or an external terminal outside the running agent workflow. Matched: .claude/settings.json.
+```
+
+The user adds this second entry to the `Stop` list in `.claude/settings.json`,
+after the AI-DLC entry:
+
+```json
+{
+  "matcher": "",
+  "hooks": [
+    {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/scripts/hooks/stop-domain-typecheck.mjs\"",
+      "timeout": 60
+    }
+  ]
+}
+```
+
+What the script does:
+- It exits with code 0 when `stop_hook_active` is true, and when `domain/node_modules` has no TypeScript.
+- It reads the newest change time of the files and folders in `domain/src` and `domain/tests`, and of `tsconfig.json`, `tsconfig.test.json` and `package.json`. If none is newer than the last green check, it exits with code 0. The time of the last green check is a stamp file in `domain/node_modules/.cache/`.
+- It runs `tsc -p tsconfig.test.json`, which has `noEmit` and includes the source and the tests. The script starts `tsc` with the `node` binary, so no `.cmd` shim is used.
+- On a green check it writes the stamp and prints nothing. On a red check it prints the errors to stderr and exits with code 2.
+
+An assumption: "changed in the turn" is read as "changed after the last green
+check". The hook input does not list the files of a turn, and this reading
+also sees an edit from a shell command.
+
+Results by hand, with the hook input on stdin:
+
+| Case | Git Bash | PowerShell |
+|------|----------|------------|
+| First run, no stamp | exit 0, 2.6 seconds | not run |
+| No change | exit 0, 0.1 seconds, no output | not run |
+| A type error on purpose in a new file in `domain/src` | exit 2, 2.4 seconds, the `TS2322` line on stderr | exit 2, 2.5 seconds, the same line |
+| The same error with `stop_hook_active` true | exit 0 | exit 0 |
+| The fix (the file deleted) | exit 0, 2.4 seconds, no output | exit 0, 2.6 seconds, no output |
+
+Criteria that are not met:
+- The second `Stop` entry is not in `.claude/settings.json`.
+- No live turn was held by the hook. The results above are from the script run by hand.
+
 ### QUIZ-927 · Repeat a changed e2e spec before the suite trusts it
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 4 of the note.
 `npm run e2e` is `playwright test` with no flag. A committed `test.only` passes
 the suite with one test, and a new spec runs once before it is trusted.
@@ -1009,6 +1060,33 @@ committed `test.only` fails the suite.
 - A new root script runs `playwright test --only-changed --repeat-each 3`
 - This ticket records the run time of the new script after an edit to one spec
 - A `test.only` added on purpose fails `npm run e2e`, and this ticket records the output
+
+**Shipped:** 2026-12-17, commit e5c75c54. `npm run e2e` is
+`playwright test --forbid-only`. The flag is on the script and not in
+`playwright.config.ts`, so `npm run e2e:ui` and `npx playwright test` still
+accept a `test.only` for local work. `npm run e2e:changed` is
+`playwright test --forbid-only --only-changed --repeat-each 3`.
+
+A `test.only` on purpose in `e2e/double-click.spec.ts` failed `npm run e2e`
+with exit code 1 in 5.2 seconds, before a test ran:
+
+```
+Error: item focused with '.only' is not allowed due to the '--forbid-only' CLI flag: "double-click.spec.ts a double-click answers one question developer ignores the second click"
+
+   at double-click.spec.ts:29
+```
+
+Run times of `npm run e2e:changed`:
+
+| Case | Tests | Result | Time |
+|------|-------|--------|------|
+| A one-line edit to `e2e/double-click.spec.ts` | 2 tests, 3 times each | 6 passed | 13.5 seconds |
+| No changed spec | 0 | exit code 0 | 5.2 seconds |
+
+Limits:
+- `--only-changed` with no value compares the working copy with `HEAD`. It does not see a committed spec. For that, run `npm run e2e:changed -- --only-changed=main`. A ref passed this way takes effect: `--only-changed=f64d40fd~1 --list` listed 147 tests in 6 files.
+- A spec also counts as changed when a file that it imports changed.
+- `--fail-on-flaky-tests` is not added, because the config sets no retries.
 
 ### QUIZ-928 · Lint rules for a skipped, focused or empty test
 **Type:** Tech Debt | **Priority:** P3
@@ -1243,7 +1321,7 @@ Limits of the log: a skill that an agent reads as a file, without the `Skill`
 tool, has no line. The log covers 33 days.
 
 ### QUIZ-934 · The root package pins TypeScript 5.8.3 and the packages use 5.9.3
-**Type:** Tech Debt | **Priority:** P4
+**Type:** Tech Debt | **Priority:** P4 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, in its read of the four
 `package.json` files.
 The root `package.json` pins `typescript` at `5.8.3`. `domain/` and `frontend/`
@@ -1258,6 +1336,19 @@ TypeScript of its own, so that check resolves the root version.
 **Acceptance Criteria:**
 - The four `package.json` files resolve one TypeScript version, or this ticket records the reason for the difference
 - The domain build, the frontend build and `npm run e2e` pass
+
+**Shipped:** 2026-12-17, commit 3ae86f8a. The root `package.json` declares
+`typescript` `~5.9.3`. The root, `domain/` and `frontend/` each resolve 5.9.3.
+
+`server/` declares no TypeScript and resolves 6.0.3. The reason for the
+difference: that copy is a dependency of `eslint-plugin-sonarjs` 4.2.3 and
+`eslint-plugin-unicorn` 80.0.0, and only the lint loads it. No script in
+`server/` runs `tsc`, and QUIZ-932 decided against one.
+
+The domain build and the frontend build exit with code 0. `npm run e2e`
+reports 48 passed and 1 skipped in 4.9 minutes. The frontend build renamed its
+output files with no source change. QUIZ-936 holds that defect, and the
+committed output is restored.
 
 ---
 
@@ -1314,11 +1405,11 @@ TypeScript of its own, so that check resolves the root version.
 | QUIZ-924 | Typed lint in the domain package | E67 Machine Checks for Agent Code              | P2 | No |
 | QUIZ-925 | Stryker incremental mode and the TypeScript checker in the domain package | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-926 | A Stop hook that holds a turn on a red domain type check | E67 Machine Checks for Agent Code              | P2 | No |
-| QUIZ-927 | Repeat a changed e2e spec before the suite trusts it | E67 Machine Checks for Agent Code              | P3 | No |
+| QUIZ-927 | Repeat a changed e2e spec before the suite trusts it | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-928 | Lint rules for a skipped, focused or empty test | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-929 | Test files that an agent cannot edit while it writes production code | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-930 | Vitest 5.1 and Stryker 10.1.1 in the domain package | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-931 | Vue rules in the frontend lint | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-932 | A type check for the server JavaScript | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-933 | Find the skills that never fire | E67 Machine Checks for Agent Code              | P3 | No |
-| QUIZ-934 | The root package pins TypeScript 5.8.3 and the packages use 5.9.3 | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-934 | The root package pins TypeScript 5.8.3 and the packages use 5.9.3 | E67 Machine Checks for Agent Code              | P4 | Yes |
