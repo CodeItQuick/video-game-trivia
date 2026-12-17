@@ -1109,7 +1109,7 @@ script block.
 - The `interface-review` skill runs on the change, because it edits `frontend/src/`
 
 ### QUIZ-932 · A type check for the server JavaScript
-**Type:** Spike | **Priority:** P3
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the tooling survey on 2026-12-16, row 9 of the note.
 `server/` is CommonJS JavaScript with no `tsconfig.json` and no type check. A
 wrong property name, a wrong argument count or a `require` of an absent module
@@ -1129,6 +1129,47 @@ shows whether the errors are defects or noise.
 - Ten errors are read, and each is marked as a defect or as noise
 - A defect gets its own ticket and is not fixed here
 - The decision is recorded: add a `typecheck` script to `server/`, or skip it with the condition that reopens it
+
+**Shipped:** 2026-12-17. A spike, with no code change. `tsc` 5.9.3 ran from the
+root with `allowJs`, `checkJs`, `noEmit`, `module: commonjs`, `types: ["node"]`
+and `skipLibCheck`, on the 13 files and 3,305 lines of `server/src`, without
+`src/domain` and `src/dist`. The run took 6.5 seconds.
+
+Counts for each error code:
+
+| Target | Errors | TS2339 | TS2345 | TS2740 | TS2550 |
+|--------|--------|--------|--------|--------|--------|
+| `ES2022` | 59 | 53 | 4 | 1 | 1 |
+| `ESNext` | 57 | 52 | 4 | 1 | 0 |
+
+The two that the newer target removes are `toSorted` and `MapIterator.filter`,
+which Node 24 has. The check reported 0 TS2307 (absent module) and 0 TS2554
+(wrong argument count). `tsc` also follows each `require` into
+`src/domain/dist` and reports 36 errors there, in compiled output.
+
+Ten errors read. All ten are noise, and 0 are defects:
+
+- `answered-questions.js:169`, `session-store.js:11`, `schema-check.js:100` and
+  `auth.js:53`: a constructor or a function destructures an options object that
+  has a default, so each property "does not exist on type `{}`". This class is
+  27 of the 57 errors.
+- `app.js:326`, `app.js:486` and `app.js:608`: Fastify types `request.query`,
+  `request.body` and `request.params` as `unknown`. This class is 24 of the 57.
+- `app.js:101`: `checkSchema` takes the type of its logger from the default
+  `console`, and `fastify.log` is not a `Console`.
+- `session-codec.js:35`: `readdirSync` with `recursive` returns
+  `string | Buffer` in `@types/node` 20.11.17.
+- `session-codec.js:145`: `gzipSync` does not accept a `Buffer` with
+  `@types/node` 20.11.17 and TypeScript 5.9.
+
+No defect was found, so no defect ticket was filed.
+
+**Decision:** no `typecheck` script in `server/`. Each of the 57 errors needs a
+JSDoc type or a request schema before the check can pass, and a check that is
+always red hides a new error. Reopen when one of these is true: a server defect
+ships that is a wrong property name, a wrong argument count or an absent
+module. Or the routes in `app.js` get request schemas. Or typed lint reaches
+the server, as a later slice of QUIZ-924.
 
 ### QUIZ-933 · Find the skills that never fire
 **Type:** Spike | **Priority:** P3
@@ -1232,6 +1273,6 @@ TypeScript of its own, so that check resolves the root version.
 | QUIZ-929 | Test files that an agent cannot edit while it writes production code | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-930 | Vitest 5.1 and Stryker 10.1.1 in the domain package | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-931 | Vue rules in the frontend lint | E67 Machine Checks for Agent Code              | P3 | No |
-| QUIZ-932 | A type check for the server JavaScript | E67 Machine Checks for Agent Code              | P3 | No |
+| QUIZ-932 | A type check for the server JavaScript | E67 Machine Checks for Agent Code              | P3 | Yes |
 | QUIZ-933 | Find the skills that never fire | E67 Machine Checks for Agent Code              | P3 | No |
 | QUIZ-934 | The root package pins TypeScript 5.8.3 and the packages use 5.9.3 | E67 Machine Checks for Agent Code              | P4 | No |
