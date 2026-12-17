@@ -82,9 +82,9 @@
 
 - ALWAYS run the tests, the TypeScript build and the linter (`npm run lint:domain`) after a task. [root `CLAUDE.md`, General Guidelines rule 4] (affirmed 2026-11-21)
 
-- ALWAYS update `NOW.md` and mark the ticket done in `jira.md` in the same change when a step finishes. [root `CLAUDE.md`, NOW.md section] (affirmed 2026-11-21)
+- ALWAYS update `NOW.md` and mark the ticket done in `docs/backlog/` in the same change when a step finishes. [root `CLAUDE.md`, NOW.md section] (affirmed 2026-11-21)
 
-- ALWAYS file a ticket in `jira.md` at the moment a defect or a missing capability is found mid-task. [root `CLAUDE.md`, NOW.md section] (affirmed 2026-11-21)
+- ALWAYS file a ticket in `docs/backlog/` at the moment a defect or a missing capability is found mid-task. [root `CLAUDE.md`, NOW.md section] (affirmed 2026-11-21)
 
 - ALWAYS run the `adversarial-pr-review` skill on the epic diff before an epic is marked complete. [`.claude/rules/adversarial-pr-review.md`] (affirmed 2026-11-21)
 
@@ -94,7 +94,7 @@
 
 - ALWAYS load the `writing-tests` skill before a file in `domain/tests/`, `frontend/test/`, `server/tests/` or `e2e/` is edited. [`.claude/rules/writing-tests.md`] (affirmed 2026-11-21)
 
-- ALWAYS load the `maintaining-the-backlog` skill before `jira.md` is edited. [`.claude/rules/maintaining-the-backlog.md`] (affirmed 2026-11-21)
+- ALWAYS load the `maintaining-the-backlog` skill before `docs/backlog/` is edited. [`.claude/rules/maintaining-the-backlog.md`] (affirmed 2026-11-21)
 
 ## Corrections
 

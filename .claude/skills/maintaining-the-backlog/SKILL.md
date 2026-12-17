@@ -1,14 +1,14 @@
 ---
 name: maintaining-the-backlog
-description: Use when jira.md needs work rather than the code — reconciling a ticket status against what is actually on disk, filing a ticket for a defect or need found mid-task, marking something done or skipped, or answering "what is left". Also use when a ticket claims Done and the code disagrees, or when planning off the backlog and its statuses cannot be trusted.
+description: Use when the backlog in docs/backlog/ (formerly jira.md) needs work rather than the code — reconciling a ticket status against what is actually on disk, filing a ticket for a defect or need found mid-task, marking something done or skipped, or answering "what is left". Also use when a ticket claims Done and the code disagrees, or when planning off the backlog and its statuses cannot be trusted.
 ---
 
 # Maintaining the Backlog
 
 ## Overview
 
-`jira.md` is the only description of what this project still owes, and it drifts
-in both directions. Four tickets were marked open while fully shipped —
+The backlog in `docs/backlog/` is the only description of what this project
+still owes, and it drifts in both directions. Four tickets were marked open while fully shipped —
 QUIZ-016, QUIZ-024, QUIZ-047 and QUIZ-048 each had a complete bank, a registered
 questioner and a passing quiz on disk. QUIZ-010 was marked done while failing its
 own acceptance criterion, with seven single-tag questions against a rule that
@@ -16,8 +16,8 @@ says two. Planning off the table without checking would have rebuilt two quizzes
 that already existed.
 
 The drift is structural, not careless. Every ticket is written in two places —
-a heading with `**Status:**` and a row in the summary table — and nothing keeps
-them together.
+a heading with `**Status:**` and a row in the summary table at the end of the
+same file — and nothing keeps them together.
 
 **Confirmed baseline:** `scripts/validate-backlog.mjs` reports **11 of 52
 tickets disagreeing with their own summary row** (QUIZ-001 through QUIZ-010 and
@@ -25,10 +25,29 @@ QUIZ-018, all marked `Yes` in the table with no `Status:` on the ticket), and 12
 done tickets with no record of what shipped. Assume the two halves disagree until
 the script says otherwise.
 
-**What the script cannot check.** It compares the file against itself. Whether a
-status matches the *code* is the judgment half, and it is where the backlog
+**What the script cannot check.** It compares the backlog against itself. Whether
+a status matches the *code* is the judgment half, and it is where the backlog
 actually goes wrong — every one of the four mis-marked tickets was internally
 consistent and wrong.
+
+## Where the backlog is
+
+The backlog was one file, `jira.md`, until 2026-12-17. At about 35,700 lines no
+tool could read it in one call, so it was split by theme.
+
+- `docs/backlog/README.md` is the index. Its Files table says what each theme
+  file holds. Its Epics table maps each epic to its file. Start there.
+- Each theme file holds the `## E<n> — <name>` sections of its epics, then one
+  `## Summary Table` with the rows for the tickets in that file.
+- `jira.md` at the repository root is a pointer. It holds no tickets, and the
+  validator fails if one is filed there.
+
+Find a ticket with a search, not by reading a whole file. The two bank depth
+files are about 7,500 lines each.
+
+```bash
+grep -n "^### QUIZ-141 " docs/backlog/*.md
+```
 
 ## When to Use
 
@@ -46,7 +65,7 @@ and a ticket field looks permanent.
 | This skill | `adding-a-quiz` |
 |---|---|
 | Is the ticket's status true? | Is the quiz wired end to end? |
-| `jira.md` only | `domain/`, `frontend/`, `server/` |
+| `docs/backlog/` only | `domain/`, `frontend/`, `server/` |
 | Reads the code to check a claim | Changes the code |
 | `scripts/validate-backlog.mjs` | `.claude/skills/adding-a-quiz/scripts/validate-quiz.mjs` |
 
@@ -55,7 +74,7 @@ owns everything else: reconciling tickets nobody updated, and filing new ones.
 
 ## Scope
 
-**In:** `jira.md` — ticket status, new tickets, statuses verified against the
+**In:** `docs/backlog/` — ticket status, new tickets, statuses verified against the
 code, and the `Shipped:` and skip notes that make a status readable later.
 
 **Out:** doing the work a ticket describes, and priority ordering across the
@@ -81,8 +100,11 @@ mechanical to be worth parsing; today that check is step 2, done by reading.
 
 Check with `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs`.
 
-- **Every ticket exists in both the heading and the summary table, agreeing.**
+- **Every ticket exists in both the heading and the summary table of its file, agreeing.**
   This is the drift that produced the baseline above. Change both or neither.
+  A row in a different file from its ticket fails the validator.
+- **Every epic has a row in the README index that names its file.** The index is
+  the only map from an epic to a theme file, so the validator fails without it.
 - **A status is a claim about the code and is verified against it.** Never
   promoted from a memory, a commit message, or a plan that said it would be done.
   Four tickets were wrong precisely because nobody looked.
@@ -91,7 +113,7 @@ Check with `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog
   skills reference IDs. Take the id from the script's `Next free id` line.
 - **A ticket is filed, not fixed, when it is found mid-task.** Folding an
   unrelated fix into the current change is how a reviewable diff stops being one.
-- **`jira.md` is not the only file a status change touches.** Skipping QUIZ-044
+- **The backlog is not the only place a status change touches.** Skipping QUIZ-044
   also required amending the sequencing that had it as step one. A status change
   that contradicts a written plan invalidates the plan. `NOW.md` is the file that
   most often needs the matching edit, and CLAUDE.md requires it in the same task
@@ -193,13 +215,21 @@ as done**: a ticket whose criteria are unmet is open, whatever landed.
 For a reconciliation: update the heading and the table row together, and add a
 `Shipped:` note recording what is on disk.
 
-For a new ticket: take the next free id, place it in the epic it belongs to, and
-append the summary row at the end of the table. Give it **provenance** — what
+For a new ticket: take the next free id, find the file of its epic in
+`docs/backlog/README.md`, place the ticket in that epic, and append the summary
+row at the end of the table in the same file. Give it **provenance** — what
 found it, and what it costs. QUIZ-051 is worth acting on because it says a
 Likert quiz that skips one line renders blank with no error, and that this was
 found building QUIZ-025. Without that it reads as a preference.
 
-**Detect the line ending, never assume it.** `jira.md` was CRLF and is **LF as
+For a new epic: put its `## E<n> — <name>` section in the theme file that fits,
+before `## Summary Table`, and add its row to the Epics table in the README. Make
+a new theme file when no file fits, or when each epic in the file that fits is
+complete. A complete file is an archive, and an archive that grows is how one
+file reached 35,700 lines. A new file needs a `## Summary Table` section and a
+row in the Files table.
+
+**Detect the line ending, never assume it.** The backlog was CRLF and is **LF in Git as
 of 2026-08-30**. Git is configured to convert on checkout, so what is on disk
 depends on the machine, and a rule naming either ending will be wrong somewhere.
 A multi-line pattern with the wrong ending matches nothing and exits 0, so the
@@ -207,7 +237,7 @@ edit looks applied and is not. Single-line table rows are safe either way;
 ticket headings are not.
 
 The failure this replaces is real and recent: a ticket filed on 2026-08-30 was
-written with `\r\n` because this file still said `jira.md` is CRLF, leaving 74
+written with `\r\n` because this file still said the backlog is CRLF, leaving 74
 mixed-ending lines in an LF file. The validator passed, because it reads content
 and not bytes. Either read a line off the file first, or normalise the whole
 file and write it back consistently.
@@ -233,9 +263,12 @@ outcome is a corrected backlog and nothing else.
   it.
 - **Updating the heading and forgetting the row, or the reverse.** The exact
   cause of the baseline. The validator catches it; run it.
-- **Hard-coding either line ending for `jira.md`.** It was CRLF, it is now LF,
+- **Hard-coding either line ending for a backlog file.** It was CRLF, it is now LF,
   and Git converts on checkout, so both directions have now been wrong. The
   pattern fails silently and exits 0, so the edit looks applied and is not.
+- **Filing a ticket in `jira.md`.** It is a pointer to `docs/backlog/`. An
+  instruction that names it is stale, so correct that instruction in the same
+  task, or tell the user which file holds it.
 - **Filing a ticket with no provenance.** "Refactor the payload" invites an
   argument. "A Likert quiz that skips this line renders blank, found building
   QUIZ-025" ends one.

@@ -164,7 +164,7 @@ If you do not know whether the test or the production code is wrong, follow
 
 ## For `writing-test-heuristics`
 
-- **Backlog:** `jira.md`. File a ticket with the `maintaining-the-backlog`
+- **Backlog:** `docs/backlog/`. File a ticket with the `maintaining-the-backlog`
   skill, and check it with
   `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs`.
 - **Ledger:** `docs/research/practice/software_testing.md` and

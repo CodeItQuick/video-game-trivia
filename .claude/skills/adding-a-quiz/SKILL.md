@@ -88,7 +88,7 @@ pass can still be unreachable because nothing registered it.
 | This skill | `maintaining-the-backlog` |
 |---|---|
 | Is the quiz wired end to end? | Is the ticket's status true? |
-| `domain/`, `frontend/`, `server/` | `jira.md` only |
+| `domain/`, `frontend/`, `server/` | `docs/backlog/` only |
 | Changes the code | Reads the code to check a claim |
 | `scripts/validate-quiz.mjs` | `.claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs` |
 

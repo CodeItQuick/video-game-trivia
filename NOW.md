@@ -1,6 +1,6 @@
 # Now
 
-**Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
+**Goal:** finish the backlog in `docs/backlog/`, extracting a process skill whenever a task repeats a third time.
 
 **Next:** QUIZ-141, so a rejected session stops reading as a broken server. QUIZ-086, the expiring certification, is unblocked by QUIZ-110. QUIZ-301 is small and removes a flake that reads as a product bug.
 

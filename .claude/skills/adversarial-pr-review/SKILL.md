@@ -1,6 +1,6 @@
 ---
 name: adversarial-pr-review
-description: Use when an epic is about to be marked complete in jira.md or NOW.md, or when the user asks for an adversarial, hostile or skeptical review of a pull request, a branch or an epic diff. Runs a review in fresh agents that hunt for defects in small chunks, then makes a second set of fresh agents try to refute each finding, and reports only the findings that survive. Also use when a change was written by an agent and the only check so far is a green test suite, a merged pull request or the author's own summary.
+description: Use when an epic is about to be marked complete in the backlog (docs/backlog/) or NOW.md, or when the user asks for an adversarial, hostile or skeptical review of a pull request, a branch or an epic diff. Runs a review in fresh agents that hunt for defects in small chunks, then makes a second set of fresh agents try to refute each finding, and reports only the findings that survive. Also use when a change was written by an agent and the only check so far is a green test suite, a merged pull request or the author's own summary.
 ---
 
 # Adversarial PR Review
@@ -81,14 +81,15 @@ Exclude these paths from the hunt, and name each exclusion in the report:
 - `domain/src/*-questions/*.ts` and `domain/src/lessons/**`. Their keys and
   claims have their own reviews in `keying-a-bank-to-its-ledger` and
   `writing-a-lesson`. Name them once in the report and move on.
-- `docs/research/**` and `jira.md`. These are documents, not code.
+- `docs/research/**` and `docs/backlog/**`. These are documents, not code.
 
 If only excluded paths remain, report that the epic has no code to review and
 stop.
 
 ## Step 2: Write the expectations
 
-Read the epic heading and its tickets in `jira.md`. Do not read the diff, the
+Read the epic heading and its tickets in `docs/backlog/`. `docs/backlog/README.md`
+names the file of each epic. Do not read the diff, the
 commit messages or the author's summary yet.
 
 Write a short list of behaviors that the change must show, and of behaviors

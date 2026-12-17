@@ -239,7 +239,7 @@ rules from the log:
 
 ### 4. Write the lesson in the blog voice
 
-The lesson prose follows the voice in the QUIZ-550 ticket in `jira.md`, not
+The lesson prose follows the voice in the QUIZ-550 ticket in `docs/backlog/lesson-system-and-ui.md`, not
 ASD-STE100. The voice has these features:
 
 - The author writes as "we" to peers, and asks "you" a direct question to open a point.
