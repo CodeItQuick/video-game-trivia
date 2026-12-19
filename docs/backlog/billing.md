@@ -441,6 +441,178 @@ login, the rejection is not handled, and the button does nothing.
 
 ---
 
+### QUIZ-967 · The e2e suite locks the paid branches
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+`npm run start:server` loads `server/.env`, which holds the Stripe test keys. Under `npm run e2e`, 23 of 52 specs fail: each one shows "This branch needs a subscription. The first branch of each track is free." in place of the answer options.
+
+**Value alone:** the e2e suite tests the app again, not the paywall.
+
+**Acceptance Criteria:**
+- `npm run e2e` passes with the Stripe keys in `server/.env`.
+
+---
+
+### QUIZ-968 · A failed database read lets a subscriber pay twice
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+`PostgresUsers.isEntitled` in `server/src/users.js` returns false when the read fails (QUIZ-960). `POST /api/checkout` in `server/src/app.js` uses that value for its 409 check, so a subscriber passes it. `customerOf` also returns nothing, and Stripe makes a new customer and a second subscription. A probe in the review printed `isEntitled false` and `customerOf null` for a throwing `sql`.
+
+**Value alone:** a database failure cannot charge a subscriber twice.
+
+**Acceptance Criteria:**
+- `POST /api/checkout` answers 503, not a Checkout URL, when the account read fails.
+- A failed read still locks paid content.
+
+---
+
+### QUIZ-969 · Two live subscriptions lock an account that still pays
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+`isOtherSubscriptionEnding` in `server/src/users.js` skips only an end event for another subscription. An `active` event for a second subscription replaces the stored id. When that second one ends, the account locks while the first still bills. Two Checkouts in two tabs reach this state, because the 409 check runs before either webhook lands. A probe in the review printed `entitled false`.
+
+**Value alone:** an account that pays for a subscription keeps its access.
+
+**Acceptance Criteria:**
+- With sub_A active, sub_B active, then sub_B canceled, the account is entitled.
+
+---
+
+### QUIZ-970 · A past-due subscriber can start a second subscription
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+The 409 check in `POST /api/checkout` refuses only `active` and `trialing`. A `past_due` or `unpaid` account passes, and Checkout reuses its customer, so Stripe makes a second subscription next to the live one. The track page shows "Subscribe" to that player and no "Manage subscription" button, where the player could fix the card.
+
+**Value alone:** a player with a failed payment fixes the card and does not pay twice.
+
+**Acceptance Criteria:**
+- `POST /api/checkout` answers 409 for every status that Stripe still bills.
+- The track page offers "Manage subscription" to a `past_due` account.
+
+---
+
+### QUIZ-971 · A subscription event after an account deletion makes the users row again
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+After `DELETE /api/me`, Stripe sends `customer.subscription.deleted`. `applyEvent` in `server/src/stripe.js` calls `recordSubscription`, which runs `INSERT ... ON CONFLICT`, so the row comes back with the Auth0 subject and the Stripe ids. It gives no access, but it breaks the deletion promise, and a returning subject reuses the old customer. A probe in the review printed "applied true customer after deletion: cus_1".
+
+**Value alone:** a deleted account leaves no users row behind.
+
+**Acceptance Criteria:**
+- An end event for an account with no users row writes nothing.
+
+---
+
+### QUIZ-972 · A subscriber with an expired login sees the price and "Subscribe" on the track page
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+QUIZ-961 adds the expired-login banner to `frontend/src/features/role-track/RoleTrack.vue`, but the billing block still shows `SUBSCRIPTION_OFFER` and a "Subscribe" button. The lesson page shows "Log in again" in that state. A test in `role-track.test.ts` asserts the "Subscribe" label for `expiredAuth()`.
+
+**Value alone:** a subscriber whose login expired is not asked to pay again.
+
+**Acceptance Criteria:**
+- With an expired login, the track page shows "Log in again" and no price.
+
+---
+
+### QUIZ-973 · The expired-login banner shows when billing is off
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+`RoleTrack.vue` sets `LOGIN_EXPIRED` when there is no token and the session is authenticated, and does not check `billing.enabled`. With billing off, the billing block is hidden, and the navbar offers no login to a player it thinks is logged in.
+
+**Value alone:** a deployment with no Stripe keys shows no billing message.
+
+**Acceptance Criteria:**
+- With billing off and an expired login, the track page shows no expired-login banner.
+
+---
+
+### QUIZ-974 · "Log in to subscribe" stays on "Opening…" with no Auth0 tenant
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+`billing.enabled` comes from the server keys only. The frontend tenant comes from `VITE_AUTH0_DOMAIN` and `VITE_AUTH0_CLIENT_ID`. With keys and no tenant, `loggedOut().logIn` in `frontend/src/auth-session.ts` resolves, and `startLogin` turns the button back on only in its `catch`.
+
+**Value alone:** a misconfigured deployment shows a message, not a stuck button.
+
+**Acceptance Criteria:**
+- With no Auth0 tenant, "Log in to subscribe" shows "The login page did not open. Try again."
+
+---
+
+### QUIZ-975 · A refused token makes a free lesson fail
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+The lesson route in `server/src/app.js` answers 401 for a refused token before its paid check. Before E68 the route checked no identity, and the page sent no token. Now a stale token on a free lesson shows the connection error.
+
+**Value alone:** a free lesson opens whatever the token.
+
+**Acceptance Criteria:**
+- A free lesson request with a refused token answers 200.
+
+---
+
+### QUIZ-976 · No route test covers the webhook 500, the checkout 409 or the return address
+**Type:** Test | **Priority:** P3
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+`server/tests/billing-route.test.js` has six cases. None covers a failed webhook write giving 5xx, the 409 for an entitled account, or `returnUrlOf` with `APP_URL` and `?track=`. `app.js` builds `users` and `tokens` at module scope, so a route test cannot make an account entitled or a write fail.
+
+**Value alone:** the three billing route behaviors fail a test when they break.
+
+**Acceptance Criteria:**
+- A route test covers each of the three behaviors.
+
+---
+
+### QUIZ-977 · No test covers the pending state of the lesson page "Log in again" button
+**Type:** Test | **Priority:** P4
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+The two `#lesson-log-in` tests in `frontend/test/features/lessons/lesson-page.test.ts` check the alert text and the call count. With `isLoggingIn.value = false;` deleted from `LessonPage.vue`, all 56 tests passed.
+
+**Value alone:** the button leaving "Opening…" fails a test when it breaks.
+
+**Acceptance Criteria:**
+- A test fails when the button stays disabled after a refused login.
+
+---
+
+### QUIZ-978 · The checkout return address breaks on a list in x-forwarded-proto
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+`returnUrlOf` in `server/src/app.js` reads `x-forwarded-proto` raw. `new URL('https,http://quiz.example/')` throws, so checkout answers 502. A missing Host gives `http://undefined/`. This happens only when `APP_URL` is not set, and no doc names `APP_URL`.
+
+**Value alone:** a deployment with no `APP_URL` still builds a valid return address.
+
+**Acceptance Criteria:**
+- `returnUrlOf` uses the first value of a comma list.
+- QUIZ-955 names `APP_URL` as a required setting.
+
+---
+
+### QUIZ-979 · No test covers a track with no branches in the paid-branch rule
+**Type:** Test | **Priority:** P4
+**Discovered by:** the second adversarial review of E68 on 2026-12-19.
+
+Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some` changed to `.every` on `slice(0, 1)`. Only an empty track tells them apart.
+
+**Value alone:** the free-branch rule is pinned for every track shape.
+
+**Acceptance Criteria:**
+- The mutant at `paid-branch.ts:11` is killed.
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -461,3 +633,16 @@ login, the rejection is not handled, and the button does nothing.
 | QUIZ-964 | The checkout return notice repeats and opens the default track | E68 Stripe Payments | P4 | Yes |
 | QUIZ-965 | No test covers the subscriber side of the track page | E68 Stripe Payments | P4 | Yes |
 | QUIZ-966 | "Log in to subscribe" fails with no message when the login does not start | E68 Stripe Payments | P4 | Yes |
+| QUIZ-967 | The e2e suite locks the paid branches | E68 Stripe Payments | P2 | No |
+| QUIZ-968 | A failed database read lets a subscriber pay twice | E68 Stripe Payments | P2 | No |
+| QUIZ-969 | Two live subscriptions lock an account that still pays | E68 Stripe Payments | P2 | No |
+| QUIZ-970 | A past-due subscriber can start a second subscription | E68 Stripe Payments | P2 | No |
+| QUIZ-971 | A subscription event after an account deletion makes the users row again | E68 Stripe Payments | P2 | No |
+| QUIZ-972 | A subscriber with an expired login sees the price and "Subscribe" on the track page | E68 Stripe Payments | P2 | No |
+| QUIZ-973 | The expired-login banner shows when billing is off | E68 Stripe Payments | P3 | No |
+| QUIZ-974 | "Log in to subscribe" stays on "Opening…" with no Auth0 tenant | E68 Stripe Payments | P3 | No |
+| QUIZ-975 | A refused token makes a free lesson fail | E68 Stripe Payments | P3 | No |
+| QUIZ-976 | No route test covers the webhook 500, the checkout 409 or the return address | E68 Stripe Payments | P3 | No |
+| QUIZ-977 | No test covers the pending state of the lesson page "Log in again" button | E68 Stripe Payments | P4 | No |
+| QUIZ-978 | The checkout return address breaks on a list in x-forwarded-proto | E68 Stripe Payments | P4 | No |
+| QUIZ-979 | No test covers a track with no branches in the paid-branch rule | E68 Stripe Payments | P4 | No |
