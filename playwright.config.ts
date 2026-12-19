@@ -39,6 +39,9 @@ export default defineConfig({
             // If the port is busy, that should fail loudly rather than silently
             // test something else.
             command: 'npm run start:server',
+            // A set variable beats server/.env, so these keep billing off.
+            // With the Stripe keys on, every paid branch locks (QUIZ-967).
+            env: { STRIPE_SECRET_KEY: '', STRIPE_WEBHOOK_SECRET: '', STRIPE_PRICE_ID: '' },
             url: 'http://localhost:3000/api/',
             reuseExistingServer: false,
             timeout: 60_000,

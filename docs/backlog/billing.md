@@ -442,7 +442,7 @@ login, the rejection is not handled, and the button does nothing.
 ---
 
 ### QUIZ-967 · The e2e suite locks the paid branches
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 `npm run start:server` loads `server/.env`, which holds the Stripe test keys. Under `npm run e2e`, 23 of 52 specs fail: each one shows "This branch needs a subscription. The first branch of each track is free." in place of the answer options.
@@ -451,6 +451,8 @@ login, the rejection is not handled, and the button does nothing.
 
 **Acceptance Criteria:**
 - `npm run e2e` passes with the Stripe keys in `server/.env`.
+
+**Shipped:** 2026-12-19. The API server entry in `playwright.config.ts` sets the three `STRIPE_*` variables to empty strings. A set variable beats `server/.env`, so billing is off under e2e. `npm run e2e` reports 51 passed and 1 skipped with the keys in `server/.env`.
 
 ---
 
@@ -633,7 +635,7 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 | QUIZ-964 | The checkout return notice repeats and opens the default track | E68 Stripe Payments | P4 | Yes |
 | QUIZ-965 | No test covers the subscriber side of the track page | E68 Stripe Payments | P4 | Yes |
 | QUIZ-966 | "Log in to subscribe" fails with no message when the login does not start | E68 Stripe Payments | P4 | Yes |
-| QUIZ-967 | The e2e suite locks the paid branches | E68 Stripe Payments | P2 | No |
+| QUIZ-967 | The e2e suite locks the paid branches | E68 Stripe Payments | P2 | Yes |
 | QUIZ-968 | A failed database read lets a subscriber pay twice | E68 Stripe Payments | P2 | No |
 | QUIZ-969 | Two live subscriptions lock an account that still pays | E68 Stripe Payments | P2 | No |
 | QUIZ-970 | A past-due subscriber can start a second subscription | E68 Stripe Payments | P2 | No |
