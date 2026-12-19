@@ -2831,6 +2831,8 @@ did not record as a pass.
 
 ## E69 — Forward Deployment Engineer Track
 
+**Closed 2026-12-19.** QUIZ-980 to QUIZ-993 are done. The adversarial review of the epic code kept three of four findings, all missing tests, and each is fixed in its own commit (`8a0b9b9e`, `4e08cc38`, `be241c2a`). The fourth was QUIZ-994. QUIZ-994, QUIZ-1009 and QUIZ-1010 stay open.
+
 Filed on 2026-12-19 from a planning session. The user asked for a third role
 track, "Forward Deployment Engineer" (FDE). An FDE works with a customer on
 site: they find the problem, scope a solution, integrate it with the customer
