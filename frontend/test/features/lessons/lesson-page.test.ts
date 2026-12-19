@@ -7,6 +7,9 @@ import { mountAndFlush } from '../../support/mounting';
 import { classesAt, hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
 import { lastLesson } from '../../fixtures/api.json';
 import { noHistoryState } from '../../fixtures/browser.json';
+import { setAuth0Hook } from '../../../src/auth';
+import { expiredAuth } from '../../support/auth';
+import { noAuth0Hook } from '../../fixtures/auth.json';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -770,5 +773,31 @@ describe('LessonPage on a locked branch', () => {
 
     const lockedText = wrapper.get('#lesson-locked p').text();
     expect(lockedText).toBe('This branch needs a subscription. The first branch of each track is free.');
+  });
+});
+
+// QUIZ-961. A subscriber whose login expired gets a 402 for a paid lesson.
+describe('LessonPage with an expired login', () => {
+  afterEach(() => setAuth0Hook(noAuth0Hook));
+
+  it('says that the login expired', async () => {
+    setAuth0Hook(expiredAuth);
+    mockFetchStatus(402);
+
+    const wrapper = await mountLesson();
+
+    const lockedText = wrapper.get('#lesson-locked p').text();
+    expect(lockedText).toBe('Your login expired. Log in again to continue.');
+  });
+
+  it('starts a new login from its button', async () => {
+    const auth = expiredAuth();
+    setAuth0Hook(() => auth);
+    mockFetchStatus(402);
+    const wrapper = await mountLesson();
+
+    await wrapper.get('#lesson-log-in').trigger('click');
+
+    expect(auth.loginWithRedirect).toHaveBeenCalledTimes(1);
   });
 });

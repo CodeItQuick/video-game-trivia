@@ -17,7 +17,7 @@ import { DEFAULT_TRACK } from '../../track-link';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
-import { SUBSCRIPTION_REQUIRED } from '../../billing';
+import { LOGIN_EXPIRED, SUBSCRIPTION_REQUIRED } from '../../billing';
 import absentValues from '../../absent.json';
 
 const { absent } = absentValues;
@@ -36,6 +36,7 @@ const locked = ref(false);
 const error = ref<string>();
 
 const session = useAuthSession();
+const isLoginExpired = ref(false);
 
 const load = async () => {
   loading.value = true;
@@ -55,6 +56,8 @@ const load = async () => {
     }
     if (response.status === 402) {
       locked.value = true;
+      // QUIZ-961. A subscriber whose login expired is not asked to pay again.
+      isLoginExpired.value = !token && session.isAuthenticated.value;
       return;
     }
     if (!response.ok) {
@@ -282,8 +285,14 @@ onUnmounted(() => {
 
     <section v-else-if="locked" id="lesson-locked" class="rounded border border-border-control bg-surface p-4">
       <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">Subscribers only</h1>
-      <p class="mb-4">{{ SUBSCRIPTION_REQUIRED }}</p>
-      <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline">Subscribe on the {{ DEFAULT_TRACK.label }} track</a>
+      <template v-if="isLoginExpired">
+        <p class="mb-4">{{ LOGIN_EXPIRED }}</p>
+        <AppButton id="lesson-log-in" @click="session.logIn()">Log in again</AppButton>
+      </template>
+      <template v-else>
+        <p class="mb-4">{{ SUBSCRIPTION_REQUIRED }}</p>
+        <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline">Subscribe on the {{ DEFAULT_TRACK.label }} track</a>
+      </template>
     </section>
 
     <div v-else-if="!lesson" class="error-banner" role="alert">

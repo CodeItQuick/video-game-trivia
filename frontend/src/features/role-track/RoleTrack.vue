@@ -273,6 +273,10 @@ const load = async () => {
     }
     track.value = await response.json();
     document.title = pageTitle(track.value!.label);
+    // QUIZ-961. Without its token a subscriber sees every paid branch locked,
+    // so the page says why. A new login starts from the Subscribe button, not
+    // here: a login that Auth0 cannot refresh would loop on every load.
+    if (!token && session.isAuthenticated.value) {error.value = LOGIN_EXPIRED;}
   } catch {
     error.value = 'Failed to load the track.';
   } finally {

@@ -6,7 +6,7 @@ import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support
 import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
 import { unbuiltBranchStanding } from '../../fixtures/api.json';
 import { setAuth0Hook } from '../../../src/auth';
-import { fakeAuth } from '../../support/auth';
+import { expiredAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
 
 /**
@@ -640,14 +640,6 @@ describe('RoleTrack with billing on', () => {
 });
 
 // QUIZ-953. The page shows a login, but Auth0 gives no token for it.
-/**
-A login that Auth0 can no longer refresh. Its getAccessTokenSilently rejects.
-*/
-const expiredAuth = () => {
-  const getAccessTokenSilently = vi.fn();
-  getAccessTokenSilently.mockRejectedValue(new Error('login_required'));
-  return fakeAuth({ getAccessTokenSilently });
-};
 
 describe('RoleTrack with an expired login', () => {
   const BILLED_TRACK = { ...TRACK, billing: { enabled: true, subscribed: false } };
@@ -665,6 +657,26 @@ describe('RoleTrack with an expired login', () => {
 
     const errorText = wrapper.get('.error-banner span').text();
     expect(errorText).toBe('Your login expired. Log in again to continue.');
+  });
+
+  it('says on load that the login expired', async () => {
+    setAuth0Hook(expiredAuth);
+    mockFetchJson(BILLED_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('Your login expired. Log in again to continue.');
+  });
+
+  it('does not start a login on load', async () => {
+    const auth = expiredAuth();
+    setAuth0Hook(() => auth);
+    mockFetchJson(BILLED_TRACK);
+
+    await mountTrack();
+
+    expect(auth.loginWithRedirect).not.toHaveBeenCalled();
   });
 
   it('starts a new login', async () => {
