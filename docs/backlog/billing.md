@@ -642,6 +642,193 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 
 ---
 
+### QUIZ-995 · A late subscription event brings back a deleted account
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`recordSubscription` in `server/src/users.js` creates a row for any status but an ended one. `forget` deletes the row and its `last_event_at`, so a late or retried `customer.subscription.updated` (active) after a deletion makes a new entitled row. The probe: `updated(active, 100)`, `forget`, `deleted(200)`, then `updated(active, 150)` gives `isEntitled` true with the customer id. An end event that `subscriptionToRecord` swaps to another live subscription is also no longer an end event, so it can make a row too. A person who signs up again with the same Auth0 subject gets the old entitlement.
+
+**Value alone:** a deleted account stays deleted, whatever Stripe sends later.
+
+**Acceptance Criteria:**
+- A subscription event never creates a `users` row. Only a Checkout event creates one.
+- A test replays a late active event after `forget` and expects no entitlement.
+
+---
+
+### QUIZ-996 · A webhook discards Stripe's answer that the event's own subscription is live
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`subscriptionToRecord` in `server/src/stripe.js` asks Stripe for a live subscription when an event is not entitled, but uses the answer only when its id differs from the event's. Two events of one subscription in the same second apply in arrival order, so `updated active t=100` then `created incomplete t=100` records `incomplete`, and a paying customer stays locked until the next event.
+
+**Value alone:** a paying customer is not locked by a stale event that Stripe already contradicts.
+
+**Acceptance Criteria:**
+- When Stripe lists the event's own subscription as live, the record takes the live status.
+- A test replays the reversed same-second pair and expects the account entitled.
+
+---
+
+### QUIZ-997 · With billing off, a failed account read blocks an account deletion
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`didEndBilling` in `server/src/app.js` reads the `users` store even when no Stripe keys are set. A read that throws (a database down, or no `users` table before migration 012) makes `DELETE /api/me` answer 502 "The subscription could not be cancelled" for an account with no subscription. A leftover customer row with billing off blocks the deletion too. Before E68 this deletion succeeded.
+
+**Value alone:** an account deletion with billing off works as it did before E68.
+
+**Acceptance Criteria:**
+- With no Stripe keys, `DELETE /api/me` does not read the `users` store for a cancellation.
+
+---
+
+### QUIZ-998 · A past-due second subscription is ignored when the other one ends
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`liveSubscriptionOf` in `server/src/stripe.js` and `isOtherSubscriptionEnding` in `server/src/users.js` (and its SQL) count only active and trialing. With one subscription past_due and the other ending, the row becomes canceled: Checkout opens again although Stripe still bills, and "Manage subscription" goes away.
+
+**Value alone:** a customer whom Stripe still bills is never offered a second subscription.
+
+**Acceptance Criteria:**
+- The lookup and the guard use `BILLED_STATUSES`. A Checkout event still opens an account only for an entitled subscription.
+
+---
+
+### QUIZ-999 · Two subscription events in the same second can leave a cancelled account open
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`isOlder` in `server/src/users.js` and the Postgres `>=` apply events of the same `created` second in arrival order. `deleted(300)` then `updated(active, 300)` leaves the account entitled with no end. The comment above `isOlder` documents the gap.
+
+**Value alone:** a cancellation locks the account in every arrival order.
+
+**Acceptance Criteria:**
+- At an equal `created` time, an ended status wins over a live one.
+
+---
+
+### QUIZ-1000 · No route test covers the checkout 503 or the billing portal
+**Type:** Test | **Priority:** P3
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+No test in `server/tests/` covers `POST /api/checkout` answering 503 or `POST /api/billing-portal` at all. The 409 test in `billing-account-route.test.js` checks only the status: a probe that called `createCheckoutUrl` before the 409 still passed 428 of 428.
+
+**Value alone:** a Checkout that bills a subscriber twice fails a test.
+
+**Acceptance Criteria:**
+- The 409 test asserts that no Stripe call was made.
+- Route tests cover the checkout 503, a portal URL for a customer and the portal 404.
+
+---
+
+### QUIZ-1001 · The billing portal says "No subscription" when the account read fails
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`customerOf` in `server/src/users.js` catches a database error and returns the in-memory fallback, which is empty on a fresh serverless instance. `POST /api/billing-portal` then answers 404 "No subscription to manage" to a paying player. Checkout uses a read that throws for this reason (QUIZ-968).
+
+**Value alone:** a database outage reads as an outage, not as a lost subscription.
+
+**Acceptance Criteria:**
+- The portal route answers 503 when the account read fails.
+
+---
+
+### QUIZ-1002 · A returning subscriber stays locked until the subscription event arrives
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`recordCheckout` in `server/src/users.js` keeps a stored `canceled` status, although `applyEvent` first confirmed a live subscription with Stripe. The `subscription.created` event repairs the row a few seconds later, so the player can see "Payment received" next to locked branches.
+
+**Value alone:** a returning subscriber opens the paid branches on the Checkout event.
+
+**Acceptance Criteria:**
+- A Checkout event with a live subscription replaces an ended status.
+
+---
+
+### QUIZ-1003 · The lesson list asks a subscriber with an expired login to pay
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`startQuiz` in `frontend/src/start-quiz.ts` maps every 402 to "This branch needs a subscription". On `LessonList.vue` a subscriber whose login expired starts a branch quiz with no token, gets 402 and is asked to pay again. The track page and the lesson page handle this case (QUIZ-961), the lesson list does not.
+
+**Value alone:** a subscriber is told to log in again on every page that starts a paid quiz.
+
+**Acceptance Criteria:**
+- `LessonList.vue` shows the expired-login message for a 402 when the session is logged in with no token.
+
+---
+
+### QUIZ-1004 · A 409 from checkout asks the player to try again
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`stripeSessionUrl` in `frontend/src/billing.ts` turns every non-2xx answer into null, so a 409 (the account already has a subscription) shows "The billing page did not open. Try again." A retry gets 409 again. Only a reload, which shows "Manage subscription", ends it.
+
+**Value alone:** a player who already pays is told to reload, not to retry.
+
+**Acceptance Criteria:**
+- A 409 from `/api/checkout` shows a reload message.
+
+---
+
+### QUIZ-1005 · Log in again on a lesson page returns the player to the track page
+**Type:** Bug | **Priority:** P4
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`logIn` in `frontend/src/auth-session.ts` passes no `appState`, and `redirect_uri` is the bare origin, so after the Auth0 callback the address is `/` and `?lesson=` is lost. The cause existed before E68 (the navbar login), but E68 adds the lesson page "Log in again" button.
+
+**Value alone:** a login from a lesson returns to that lesson.
+
+**Acceptance Criteria:**
+- `logIn` passes the current path and query as `appState.target`.
+
+---
+
+### QUIZ-1006 · The paid-branch rule repeats the branch-to-area mapping
+**Type:** Refactor | **Priority:** P4
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`isPaidArea` in `domain/src/paid-branch.ts` maps a branch id to an area inline with `replaceAll('-', '_')`. `areaOf` in `domain/src/lessons/lesson-view.ts` already does this, and the server passes an `areaOf` result into `isPaidArea`. If one copy changes, the paywall and the lesson area disagree.
+
+**Value alone:** the mapping has one owner.
+
+**Acceptance Criteria:**
+- `isPaidArea` uses `areaOf`.
+
+---
+
+### QUIZ-1007 · GET /api/billing has no caller and lacks paymentDue
+**Type:** Refactor | **Priority:** P4
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+`GET /api/billing` in `server/src/app.js` answers `{ enabled, subscribed }`. No frontend, e2e or test code calls it, and it lacks the `paymentDue` field that the track response carries.
+
+**Value alone:** no route answers a billing shape that the frontend does not use.
+
+**Acceptance Criteria:**
+- The route is deleted, or it returns `billingStatusOf` with `enabled`.
+
+---
+
+### QUIZ-1008 · Three track page billing behaviors have no test that fails
+**Type:** Test | **Priority:** P4
+**Discovered by:** the third adversarial review of E68 on 2026-12-19.
+
+In `frontend/test/features/role-track/role-track.test.ts`: with the "Payment received" note set to `v-if="false"` all 71 tests pass, two expired-login tests pass with the `#log-in-again` click handler removed, and with the no-token message in `goToStripe` removed all 71 pass.
+
+**Value alone:** each of the three behaviors fails a test when it breaks.
+
+**Acceptance Criteria:**
+- A test shows "Payment received" after a return from Checkout.
+- The expired-login click tests depend on the click.
+- A test covers a token that fails at click time.
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -675,3 +862,17 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 | QUIZ-977 | No test covers the pending state of the lesson page "Log in again" button | E68 Stripe Payments | P4 | Yes |
 | QUIZ-978 | The checkout return address breaks on a list in x-forwarded-proto | E68 Stripe Payments | P4 | Yes |
 | QUIZ-979 | No test covers a track with no branches in the paid-branch rule | E68 Stripe Payments | P4 | Yes |
+| QUIZ-995 | A late subscription event brings back a deleted account | E68 Stripe Payments | P2 | No |
+| QUIZ-996 | A webhook discards Stripe's answer that the event's own subscription is live | E68 Stripe Payments | P2 | No |
+| QUIZ-997 | With billing off, a failed account read blocks an account deletion | E68 Stripe Payments | P3 | No |
+| QUIZ-998 | A past-due second subscription is ignored when the other one ends | E68 Stripe Payments | P3 | No |
+| QUIZ-999 | Two subscription events in the same second can leave a cancelled account open | E68 Stripe Payments | P3 | No |
+| QUIZ-1000 | No route test covers the checkout 503 or the billing portal | E68 Stripe Payments | P3 | No |
+| QUIZ-1001 | The billing portal says "No subscription" when the account read fails | E68 Stripe Payments | P4 | No |
+| QUIZ-1002 | A returning subscriber stays locked until the subscription event arrives | E68 Stripe Payments | P4 | No |
+| QUIZ-1003 | The lesson list asks a subscriber with an expired login to pay | E68 Stripe Payments | P4 | No |
+| QUIZ-1004 | A 409 from checkout asks the player to try again | E68 Stripe Payments | P4 | No |
+| QUIZ-1005 | Log in again on a lesson page returns the player to the track page | E68 Stripe Payments | P4 | No |
+| QUIZ-1006 | The paid-branch rule repeats the branch-to-area mapping | E68 Stripe Payments | P4 | No |
+| QUIZ-1007 | GET /api/billing has no caller and lacks paymentDue | E68 Stripe Payments | P4 | No |
+| QUIZ-1008 | Three track page billing behaviors have no test that fails | E68 Stripe Payments | P4 | No |
