@@ -71,6 +71,19 @@ describe('the Forward Deployment Engineer track, E69', () => {
         expect(isPaid).toBe(true);
     });
 
+    // A reused bank first on this track would become free on every track (isPaidWhere).
+    it.each(['context-retrieval', 'llm-evaluation', 'agentic-coding', 'security', 'observability'])('still charges for %s, a reused bank it places later', questionerType => {
+        const isPaid = isPaidQuestionerType(roleTracks, questionerType);
+
+        expect(isPaid).toBe(true);
+    });
+
+    it('frees the Customer Discovery bank, its first branch', () => {
+        const isPaid = isPaidQuestionerType(roleTracks, 'customer-discovery');
+
+        expect(isPaid).toBe(false);
+    });
+
     it('frees the Customer Discovery lessons, its first branch', () => {
         const isPaid = isPaidArea(roleTracks, 'customer_discovery');
 
