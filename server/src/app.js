@@ -16,7 +16,7 @@ const { createLessonProgress } = require('./lesson-progress');
 const { createTopicPasses, TOPIC_PASS_MARK } = require('./topic-pass');
 const { checkSchema } = require('./schema-check');
 const { createUsers } = require('./users');
-const { stripeConfig, createCheckoutUrl, createPortalUrl, verifiedEvent, applyEvent } = require('./stripe');
+const { stripeConfig, createCheckoutUrl, createPortalUrl, didCancelSubscriptions, verifiedEvent, applyEvent } = require('./stripe');
 const {
     questionerForPlayer,
     roleTrackForPlayer,
@@ -552,6 +552,23 @@ fastify.post('/api/claim', async function (request, reply) {
 });
 
 /**
+QUIZ-956. Cancels the subscription of an account, then forgets its billing
+row. True when nothing is left billing. False keeps the row, so the customer
+can still be cancelled.
+*/
+async function didEndBilling(account) {
+    const customerId = await users.customerOf(account);
+    if (!customerId) {
+        await users.forget(account);
+        return true;
+    }
+    const config = stripeConfig();
+    const isCancelled = config ? await didCancelSubscriptions(config, customerId) : false;
+    if (isCancelled) {await users.forget(account);}
+    return isCancelled;
+}
+
+/**
 Deletes an account and everything keyed to it. QUIZ-138.
 
 An account that cannot be deleted is a one-way door, and QUIZ-131 promises a
@@ -581,11 +598,15 @@ fastify.delete('/api/me', async function (request, reply) {
     ];
     await Promise.all(deletions);
 
+    // QUIZ-956. A deleted account must stop paying. The users row goes only
+    // after Stripe confirms, or the customer id that cancels it is lost.
+    const billingEnded = await didEndBilling(account);
+
     // False when no management application is configured. The player is told,
     // rather than being left to believe an email can be reused when it cannot.
     const auth0Deleted = await deleteAuth0User(account);
 
-    reply.send({ deleted: true, auth0Deleted });
+    reply.send({ deleted: true, auth0Deleted, billingEnded });
 });
 
 /**

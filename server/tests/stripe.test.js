@@ -4,7 +4,7 @@ import { WEBHOOK_SECRET as SECRET, signatureFor } from './support/stripe.js';
 
 const thisModuleUrl = import.meta.url;
 const require = createRequire(thisModuleUrl);
-const { verifiedEvent, applyEvent, createCheckoutUrl, stripeConfig } = require('../src/stripe');
+const { verifiedEvent, applyEvent, createCheckoutUrl, didCancelSubscriptions, stripeConfig } = require('../src/stripe');
 const { InMemoryUsers } = require('../src/users');
 
 /**
@@ -20,6 +20,17 @@ A fetch that answers a session URL and keeps each request it was given.
 const recordingFetch = requests => async (url, request) => {
     requests.push({ url, fields: Object.fromEntries(request.body) });
     return { ok: true, json: async () => ({ url: 'https://checkout.stripe.test/session' }) };
+};
+
+/**
+A Stripe that lists one live and one cancelled subscription, and answers each
+cancellation with `isCancelAccepted`. It keeps each request it was given.
+*/
+const stripeWithSubscriptions = (requests, isCancelAccepted) => async (url, request = {}) => {
+    requests.push({ url, method: request.method ?? 'GET' });
+    if (request.method === 'DELETE') {return { ok: isCancelAccepted, json: async () => ({}) };}
+    const data = [{ id: 'sub_live', status: 'active' }, { id: 'sub_old', status: 'canceled' }];
+    return { ok: true, json: async () => ({ data }) };
 };
 
 /**
@@ -174,6 +185,28 @@ describe('createCheckoutUrl', () => {
         const checkout = createCheckoutUrl(config, { playerId: ACCOUNT, returnUrl: 'https://quiz.test/' }, refusingFetch);
 
         await expect(checkout).rejects.toThrow('Stripe refused /checkout/sessions: No such price');
+    });
+});
+
+describe('didCancelSubscriptions', () => {
+    const CONFIG = { secretKey: 'sk_test_fake', webhookSecret: SECRET, priceId: 'price_9' };
+
+    it('cancels each live subscription of the customer', async () => {
+        const requests = [];
+        const fetchImpl = stripeWithSubscriptions(requests, true);
+
+        await didCancelSubscriptions(CONFIG, 'cus_1', fetchImpl);
+
+        const cancelled = requests.filter(request => request.method === 'DELETE').map(request => request.url);
+        expect(cancelled).toEqual(['https://api.stripe.com/v1/subscriptions/sub_live']);
+    });
+
+    it('is false when Stripe refuses a cancellation', async () => {
+        const fetchImpl = stripeWithSubscriptions([], false);
+
+        const isCancelled = await didCancelSubscriptions(CONFIG, 'cus_1', fetchImpl);
+
+        expect(isCancelled).toBe(false);
     });
 });
 

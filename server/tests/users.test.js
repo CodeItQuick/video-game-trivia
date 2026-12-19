@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 
 const thisModuleUrl = import.meta.url;
 const require = createRequire(thisModuleUrl);
-const { PostgresUsers } = require('../src/users');
+const { InMemoryUsers, PostgresUsers } = require('../src/users');
 
 /**
 QUIZ-952. A database that is down must not lose a payment for the process.
@@ -30,5 +30,17 @@ describe('PostgresUsers', () => {
         const entitled = await users.isEntitled('auth0|payer');
 
         expect(entitled).toBe(false);
+    });
+});
+
+describe('InMemoryUsers.forget', () => {
+    it('removes the billing state of the account', async () => {
+        const users = new InMemoryUsers();
+        await users.recordCheckout('auth0|payer', 'cus_1');
+
+        await users.forget('auth0|payer');
+
+        const customerId = await users.customerOf('auth0|payer');
+        expect(customerId).toBeNull();
     });
 });

@@ -81,6 +81,32 @@ async function createPortalUrl(config, { customerId, returnUrl }, fetchImpl = fe
 }
 
 /**
+QUIZ-956. Cancels every live subscription of a customer at once. Answers
+true only when Stripe confirmed each one, so the caller keeps the customer id
+when it did not, and the player can still cancel later.
+*/
+async function didCancelSubscriptions(config, customerId, fetchImpl = fetch) {
+    const authorization = { Authorization: `Bearer ${config.secretKey}` };
+    try {
+        const encodedCustomer = encodeURIComponent(customerId);
+        const listUrl = `${STRIPE_API}/subscriptions?customer=${encodedCustomer}&status=all&limit=100`;
+        const listed = await fetchImpl(listUrl, { headers: authorization });
+        if (!listed.ok) {return false;}
+        const { data: subscriptions = [] } = await listed.json();
+        const live = subscriptions.filter(subscription => subscription.status !== 'canceled');
+        const cancellations = live.map(subscription => {
+            const cancelUrl = `${STRIPE_API}/subscriptions/${encodeURIComponent(subscription.id)}`;
+            return fetchImpl(cancelUrl, { method: 'DELETE', headers: authorization });
+        });
+        const responses = await Promise.all(cancellations);
+        const isEveryCancelled = responses.every(response => response.ok);
+        return isEveryCancelled;
+    } catch {
+        return false;
+    }
+}
+
+/**
 The event in a webhook body, or undefined when the signature does not verify.
 
 The signature is an HMAC of `<timestamp>.<raw body>`, so this must see the
@@ -161,6 +187,7 @@ module.exports = {
     stripeConfig,
     createCheckoutUrl,
     createPortalUrl,
+    didCancelSubscriptions,
     verifiedEvent,
     applyEvent,
 };

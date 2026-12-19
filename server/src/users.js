@@ -51,6 +51,10 @@ class InMemoryUsers {
         const knownCustomerId = customerId ?? row.customerId;
         this.#rows.set(playerId, { customerId: knownCustomerId, status, currentPeriodEnd });
     }
+
+    async forget(playerId) {
+        this.#rows.delete(playerId);
+    }
 }
 
 /**
@@ -126,6 +130,16 @@ class PostgresUsers {
             `;
         } catch (error) {
             const failure = `[users] subscription write fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
+        }
+    }
+
+    async forget(playerId) {
+        await this.#fallback.forget(playerId);
+        try {
+            await this.#sql`DELETE FROM users WHERE player_id = ${playerId}`;
+        } catch (error) {
+            const failure = `[users] forget failed: ${error.message}`;
             this.#logger.error(failure);
         }
     }

@@ -166,7 +166,7 @@ subscription" to a subscriber. Open on the test-mode cancellation, which
 needs the same setup as QUIZ-952.
 
 ### QUIZ-956 · Deleting an account leaves its subscription billing
-**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-952
 **Discovered by:** building QUIZ-952 on 2026-12-19.
 
@@ -182,6 +182,14 @@ place on a deletion.
 - Deleting an account with an active subscription cancels it in Stripe
 - The `users` row goes only after Stripe confirms the cancellation
 - An account with no subscription deletes as it does today
+
+**Shipped:** 2026-12-19. `didCancelSubscriptions` in `server/src/stripe.js`
+lists the subscriptions of the customer and cancels each live one.
+`didEndBilling` in `server/src/app.js` forgets the `users` row only when
+Stripe confirmed each cancellation, and `DELETE /api/me` answers
+`billingEnded`. An account with no customer loses its row at once. Tested
+with a fake Stripe in `server/tests/stripe.test.js` and
+`server/tests/users.test.js`, not yet in Stripe test mode.
 
 ### QUIZ-955 · Take live payments in production
 **Type:** Infrastructure | **Priority:** P3 | **Status:** Open
@@ -214,4 +222,4 @@ account.
 | QUIZ-953 | Paid content is locked without an entitlement | E68 Stripe Payments | P2 | No |
 | QUIZ-954 | A paying player cancels or changes the card | E68 Stripe Payments | P3 | No |
 | QUIZ-955 | Take live payments in production | E68 Stripe Payments | P3 | No |
-| QUIZ-956 | Deleting an account leaves its subscription billing | E68 Stripe Payments | P2 | No |
+| QUIZ-956 | Deleting an account leaves its subscription billing | E68 Stripe Payments | P2 | Yes |
