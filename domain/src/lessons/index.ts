@@ -32,6 +32,7 @@ import { quiz828Lessons, quiz829Lessons, quiz830Lessons, quiz831Lessons, quiz832
 import { quiz844Lessons, quiz845Lessons, quiz846Lessons, quiz847Lessons, quiz848Lessons, quiz849Lessons, quiz850Lessons, quiz851Lessons, quiz852Lessons, quiz853Lessons, quiz854Lessons, quiz855Lessons } from './ai-code-review.js';
 import { customerDiscoveryLessons } from './customer-discovery.js';
 import { quiz992Lessons } from './pilot-delivery.js';
+import { quiz990Lessons } from './solution-scoping.js';
 
 export const allLessons: readonly Lesson[] = [
     toolSelection, laterTurnBreaks, groupOfAgents, whatDrivesAgentResult, whyAgentsFail, agentLoopCost,
@@ -113,4 +114,5 @@ export const allLessons: readonly Lesson[] = [
     ...quiz855Lessons,
     ...customerDiscoveryLessons,
     ...quiz992Lessons,
+    ...quiz990Lessons,
 ];

@@ -49,6 +49,10 @@ import juniorPilot from '../pilot-delivery-questions/junior.js';
 import midPilot from '../pilot-delivery-questions/mid.js';
 import seniorPilot from '../pilot-delivery-questions/senior.js';
 import staffPilot from '../pilot-delivery-questions/staff.js';
+import juniorScoping from '../solution-scoping-questions/junior.js';
+import midScoping from '../solution-scoping-questions/mid.js';
+import seniorScoping from '../solution-scoping-questions/senior.js';
+import staffScoping from '../solution-scoping-questions/staff.js';
 
 /**
 A bank question as the boss fight shows it. `answer` indexes `options`. QUIZ-600.
@@ -80,6 +84,7 @@ export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
     ai_code_review: [...juniorReview, ...midReview, ...seniorReview, ...staffReview],
     customer_discovery: [...juniorDiscovery, ...midDiscovery, ...seniorDiscovery, ...staffDiscovery],
     pilot_delivery: [...juniorPilot, ...midPilot, ...seniorPilot, ...staffPilot],
+    solution_scoping: [...juniorScoping, ...midScoping, ...seniorScoping, ...staffScoping],
 };
 
 /**
