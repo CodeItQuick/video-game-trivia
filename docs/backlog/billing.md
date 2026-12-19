@@ -105,6 +105,14 @@ open on its first criterion, which needs the person's Stripe test keys:
 4. Run `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
 5. Pay with the Stripe test card while logged in, then check the `users` row.
 
+**Checked 2026-12-19 in Stripe test mode.** `createCheckoutUrl` made a
+subscription Checkout on `checkout.stripe.com` with the test key. The
+`STRIPE_PRICE_ID` in `server/.env` holds a product id (`prod_…`), which
+Stripe refuses as "No such price". The price of that product is
+`price_1UoIxaJnhumdhkcLrYgPzhOI`, 900 a month in CAD, not the USD that
+QUIZ-951 records. `server/.env` has no `AUTH0_DOMAIN` or `AUTH0_AUDIENCE`, so
+a local server cannot verify a login, and the Stripe CLI is not installed.
+
 On Vercel, `@vercel/node` can read the request body before Fastify sees it.
 If the first preview webhook gets a 400 for a good signature, that is the
 cause.
