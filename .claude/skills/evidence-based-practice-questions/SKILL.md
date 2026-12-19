@@ -139,6 +139,30 @@ as `prompting` does, because a new track starts every player at the entry tier.
   during the run stays with `agentic_coding`, and the wording of one prompt stays
   with `prompting`. The general ability of a model to plan is not graded here.
 
+**`customer_discovery` was added on 2026-12-19 by QUIZ-981**, for the first
+branch of the Forward Deployment Engineer track (E69). It owns what an engineer
+on a customer site does before a solution exists: problem interviews,
+requirement elicitation with a customer, finding the real user and the real
+stakeholders, and the cost of a wrong problem statement. Its people are human.
+An LLM that runs or helps an elicitation stays with `agent_specs`.
+
+Two lines bound it, under ADR 0003:
+
+- **Against `agile`.** The `agile` ledger owns what happens inside the delivery
+  cycle: user stories and their quality (`agile-109`, `agile-110`), estimation,
+  sprints, retrospectives, early and frequent user feedback during iterations
+  (`agile-113`), and the agile requirements risks of `agile-08`. This ledger
+  stops at the first build. It never grades a backlog, a story or a sprint
+  practice.
+- **Against leadership.** The `leadership` bank measures style: decision style,
+  assertion against collaboration, direction against facilitation, and task
+  against people. This ledger never grades how an engineer leads, persuades,
+  negotiates with or manages stakeholders. It grades who the stakeholders are
+  and what the engineer learns from them.
+
+Definitional facts stay out, as in `security`. What a persona or a JAD session
+is, is not an empirical claim.
+
 **`security` was moved in on 2026-08-30 by QUIZ-092**, and its bank splits the
 same way. Most of it is definitional: what SAST stands for, what a salt is, the
 difference between authentication and authorisation. None of that is an empirical
