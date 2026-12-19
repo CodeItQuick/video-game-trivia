@@ -753,6 +753,7 @@ describe('RoleTrack after a Checkout', () => {
 describe('RoleTrack for a logged-in player', () => {
   const OPEN_TRACK = { ...TRACK, billing: { enabled: true, subscribed: false } };
   const PAID_TRACK = { ...TRACK, billing: { enabled: true, subscribed: true } };
+  const PAYMENT_DUE_TRACK = { ...TRACK, billing: { enabled: true, subscribed: false, paymentDue: true } };
 
   afterEach(() => setAuth0Hook(noAuth0Hook));
 
@@ -764,6 +765,26 @@ describe('RoleTrack for a logged-in player', () => {
 
     const label = wrapper.get('#manage-subscription').text();
     expect(label).toBe('Manage subscription');
+  });
+
+  it('offers Manage subscription to a player whose payment failed', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchJson(PAYMENT_DUE_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const label = wrapper.get('#manage-subscription').text();
+    expect(label).toBe('Manage subscription');
+  });
+
+  it('tells a player whose payment failed to update the card', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchJson(PAYMENT_DUE_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const note = wrapper.get('.track-billing__note[role="status"]').text();
+    expect(note).toBe('Your last payment failed. Update your card to open the paid branches again.');
   });
 
   it('offers Subscribe to a player who is not subscribed', async () => {

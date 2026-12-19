@@ -16,6 +16,7 @@ const downDatabase = async () => {
 };
 const canceledDatabase = async () => [{ subscription_status: 'canceled' }];
 const subscriberDatabase = async () => [{ stripe_customer_id: 'cus_1', subscription_status: 'active' }];
+const pastDueDatabase = async () => [{ stripe_customer_id: 'cus_1', subscription_status: 'past_due' }];
 
 describe('PostgresUsers', () => {
     it('throws when the Checkout write fails', async () => {
@@ -71,7 +72,31 @@ describe('PostgresUsers', () => {
 
         const state = await users.checkoutState('auth0|payer');
 
-        expect(state).toEqual({ isEntitled: true, customerId: 'cus_1' });
+        expect(state).toEqual({ isBilled: true, customerId: 'cus_1' });
+    });
+
+    it('refuses a Checkout for a past-due subscription', async () => {
+        const users = new PostgresUsers({ sql: pastDueDatabase, logger: silentLogger });
+
+        const state = await users.checkoutState('auth0|payer');
+
+        expect(state).toEqual({ isBilled: true, customerId: 'cus_1' });
+    });
+
+    it('reports a past-due subscription as payment due and not subscribed', async () => {
+        const users = new PostgresUsers({ sql: pastDueDatabase, logger: silentLogger });
+
+        const status = await users.billingStatusOf('auth0|payer');
+
+        expect(status).toEqual({ subscribed: false, paymentDue: true });
+    });
+
+    it('reports neither when the billing status read fails', async () => {
+        const users = new PostgresUsers({ sql: downDatabase, logger: silentLogger });
+
+        const status = await users.billingStatusOf('auth0|payer');
+
+        expect(status).toEqual({ subscribed: false, paymentDue: false });
     });
 
     it('reads the status from the database', async () => {
