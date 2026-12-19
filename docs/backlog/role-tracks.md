@@ -2891,7 +2891,7 @@ them. The navbar does not name the track yet.
 ---
 
 ### QUIZ-981 · Open a Customer Discovery evidence ledger at L2
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** planning E69 on 2026-12-19.
 
 The ledger for the `customer-discovery` branch. It covers problem interviews,
@@ -2910,6 +2910,8 @@ an engineer on site, useful whether or not a question is ever written from it.
 - No citation appears that did not come back from a tool call
 - `validate-ledger.mjs` passes on the ledger
 - No questions are authored in this ticket
+
+**Shipped:** 2026-12-19, in a parallel worktree. `docs/research/practice/customer_discovery.md` at Maturity L2 after two passes and 18 queries, 54 claims: 4 strong, 36 moderate, 2 contested, 11 folklore, 1 unsupported. The evidence skill **Scope** names `customer_discovery`. `validate-ledger.mjs` passes (`c55ebf4e`).
 
 ---
 
@@ -2932,7 +2934,7 @@ evidence.
 ---
 
 ### QUIZ-983 · Open a Solution Scoping evidence ledger at L2
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** planning E69 on 2026-12-19.
 
 The ledger for the `solution-scoping` branch. It covers estimates, scope
@@ -2951,6 +2953,8 @@ solution.
 - No citation appears that did not come back from a tool call
 - `validate-ledger.mjs` passes on the ledger
 - No questions are authored in this ticket
+
+**Shipped:** 2026-12-19, in a parallel worktree. `docs/research/practice/solution_scoping.md` at Maturity L2 after two passes and 16 queries, 56 claims: 3 strong, 40 moderate, 3 contested, 9 folklore, 1 unsupported. `agile` keeps how an estimate is made, and this ledger keeps the estimate once it is a price or a contract. `validate-ledger.mjs` passes (`18e29286`).
 
 ---
 
@@ -2972,7 +2976,7 @@ solution.
 ---
 
 ### QUIZ-985 · Open a Systems Integration evidence ledger at L2
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** planning E69 on 2026-12-19.
 
 The ledger for the `systems-integration` branch. It covers integration with
@@ -2991,6 +2995,8 @@ customer system.
 - No citation appears that did not come back from a tool call
 - `validate-ledger.mjs` passes on the ledger
 - No questions are authored in this ticket
+
+**Shipped:** 2026-12-19, in a parallel worktree. `docs/research/practice/systems_integration.md` at Maturity L2 after two passes and 16 queries, 69 claims: 5 strong, 51 moderate, 2 contested, 10 folklore, 1 unsupported. `api_design` keeps the interface you publish, and this ledger keeps the interface you consume and cannot change. `validate-ledger.mjs` passes (`83f4ea4c`).
 
 ---
 
@@ -3012,7 +3018,7 @@ customer system.
 ---
 
 ### QUIZ-987 · Open a Pilots & Handover evidence ledger at L2
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** planning E69 on 2026-12-19.
 
 The ledger for the `pilot-delivery` branch. It covers pilot success criteria,
@@ -3031,6 +3037,8 @@ over a customer pilot.
 - No citation appears that did not come back from a tool call
 - `validate-ledger.mjs` passes on the ledger
 - No questions are authored in this ticket
+
+**Shipped:** 2026-12-19, in a parallel worktree. `docs/research/practice/pilot_delivery.md` at Maturity L2 after two passes and 14 queries, 50 claims: 5 strong, 35 moderate, 1 contested, 9 folklore. No study names the forward deployment engineer role, so the claims come from pilot, handover and ML-to-production research. `validate-ledger.mjs` passes (`bd07d143`).
 
 ---
 
@@ -3235,13 +3243,13 @@ Developer track. The player leaves the track they chose.
 | QUIZ-896 | Close the test gaps that the E63 review found | E63 Lessons First Track Page                   | P3 | No |
 | QUIZ-897 | Tidy two leftovers of the E63 change | E63 Lessons First Track Page                   | P3 | No |
 | QUIZ-980 | Open the Forward Deployment Engineer track, unlisted | E69 Forward Deployment Engineer Track | P2 | No |
-| QUIZ-981 | Open a Customer Discovery evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-981 | Open a Customer Discovery evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-982 | Add the Customer Discovery branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
-| QUIZ-983 | Open a Solution Scoping evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-983 | Open a Solution Scoping evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-984 | Add the Solution Scoping branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
-| QUIZ-985 | Open a Systems Integration evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-985 | Open a Systems Integration evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-986 | Add the Systems Integration branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
-| QUIZ-987 | Open a Pilots & Handover evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-987 | Open a Pilots & Handover evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-988 | Add the Pilots & Handover branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
 | QUIZ-989 | Write the Customer Discovery lessons | E69 Forward Deployment Engineer Track | P2 | No |
 | QUIZ-990 | Write the Solution Scoping lessons | E69 Forward Deployment Engineer Track | P2 | No |
