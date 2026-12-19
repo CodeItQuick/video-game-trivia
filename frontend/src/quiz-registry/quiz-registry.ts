@@ -30,6 +30,7 @@ import { vibeCodingQuizDefinition } from '../quizzes/vibe-coding/vibe-coding-qui
 import { agentSpecsQuizDefinition } from '../quizzes/agent-specs/agent-specs-quiz.definition';
 import { aISecurityQuizDefinition } from '../quizzes/ai-security/ai-security-quiz.definition';
 import { aiAssistedDeveloperQuizDefinition } from '../quizzes/ai-assisted-developer/ai-assisted-developer-quiz.definition';
+import { forwardDeploymentEngineerQuizDefinition } from '../quizzes/forward-deployment-engineer/forward-deployment-engineer-quiz.definition';
 
 export interface QuizDefinition {
   id: string;
@@ -114,6 +115,7 @@ export const quizRegistry: QuizDefinition[] = [
   vibeCodingQuizDefinition,
   agentSpecsQuizDefinition,
   aiAssistedDeveloperQuizDefinition,
+  forwardDeploymentEngineerQuizDefinition,
 ];
 
 /**
