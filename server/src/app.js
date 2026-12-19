@@ -561,7 +561,11 @@ before billing, and a failed forget is only logged (QUIZ-997).
 async function didEndBilling(account) {
     const config = stripeConfig();
     if (!config) {
-        await users.forget(account).catch(error => fastify.log.error(`[billing] forget failed: ${error.message}`));
+        try {
+            await users.forget(account);
+        } catch (error) {
+            fastify.log.error(`[billing] forget failed: ${error.message}`);
+        }
         return true;
     }
     try {
