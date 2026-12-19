@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { mount } from '@vue/test-utils';
-import GameOver from '../../src/quizzes/backend-developer/GameOver.vue';
+import GameOver from '../../src/components/RoleTestGameOver.vue';
+import { forwardDeploymentEngineerQuizDefinition } from '../../src/quizzes/forward-deployment-engineer/forward-deployment-engineer-quiz.definition';
 import { setAuth0Hook } from '../../src/auth';
 import { fakeAuth, LOGGED_OUT, loggedOutAuth } from '../support/auth';
 import { noAuth0Hook } from '../fixtures/auth.json';
@@ -10,7 +11,7 @@ QUIZ-137. The end of the role test is the only moment the visitor has
 something to lose, so it is where the account is asked for. The score comes
 first and the prompt second, and declining costs one click.
 */
-const mountGameOver = () => mount(GameOver, { props: { finalMmr: 2600 } });
+const mountGameOver = () => mount(GameOver, { props: { finalMmr: 2600, roleName: 'Backend Developer' } });
 
 
 afterEach(() => {
@@ -18,6 +19,13 @@ afterEach(() => {
 });
 
 describe('the role test result', () => {
+  // QUIZ-1009. Each role test binds its own role name to the shared screen.
+  it('ranks a Forward Deployment Engineer sitting in its own role', () => {
+    const wrapper = mount(forwardDeploymentEngineerQuizDefinition.gameOverComponent, { props: { finalMmr: 3200 } });
+    const rank = wrapper.find('.text-2xl').text();
+    expect(rank).toBe('Senior Forward Deployment Engineer');
+  });
+
   it('names the rating for the whole role', () => {
     const wrapper = mountGameOver();
     const text = wrapper.text();

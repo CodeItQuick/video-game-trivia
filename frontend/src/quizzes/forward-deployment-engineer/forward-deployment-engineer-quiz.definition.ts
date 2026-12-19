@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import forwardDeploymentEngineerGameOver from './GameOver.vue';
+import { roleTestGameOver } from '../../components/role-test-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 /**
@@ -18,6 +18,6 @@ export const forwardDeploymentEngineerQuizDefinition: QuizDefinition = {
   questionerType: 'forward-deployment-engineer',
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: forwardDeploymentEngineerGameOver,
+  gameOverComponent: roleTestGameOver('Forward Deployment Engineer'),
   statisticsComponent: TieredStatistics,
 };

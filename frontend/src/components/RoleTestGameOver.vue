@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useAuthSession } from '../../auth-session';
+import { useAuthSession } from '../auth-session';
 
-defineProps<{
+const { roleName } = defineProps<{
   finalMmr: number;
+  roleName: string;
 }>();
 
 /**
+QUIZ-1009. The results screen of every role test. The three copies differed
+only in the role name, so a fix reached one of them.
+
 QUIZ-137. The account is asked for here because this is the only moment the
 visitor has something to lose. Asking before the test trades a score nobody
 has yet for a sign-up form.
@@ -21,22 +25,22 @@ const declined = ref(false);
 The rating this sitting earns for the whole role, not for one bank. QUIZ-132.
 
 The bands match the four tiers the branch banks are written to, so a player
-who reads "Senior Backend Developer" here and "Senior" on a branch node is
+who reads "Senior <role>" here and "Senior" on a branch node is
 being told the same thing twice rather than two different things.
 */
 const getRankName = (mmr: number): string => {
-  if (mmr < 2000) {return 'Aspiring Backend Developer';}
-  if (mmr < 2500) {return 'Junior Backend Developer';}
-  if (mmr < 3000) {return 'Backend Developer';}
-  if (mmr < 3500) {return 'Senior Backend Developer';}
-  if (mmr < 4000) {return 'Staff Backend Developer';}
-  return '🏆 Principal Backend Developer';
+  if (mmr < 2000) {return `Aspiring ${roleName}`;}
+  if (mmr < 2500) {return `Junior ${roleName}`;}
+  if (mmr < 3000) {return roleName;}
+  if (mmr < 3500) {return `Senior ${roleName}`;}
+  if (mmr < 4000) {return `Staff ${roleName}`;}
+  return `🏆 Principal ${roleName}`;
 };
 </script>
 
 <template>
   <div>
-    <p class="text-xl my-4">You completed the Backend Developer Test by answering 10 questions across the whole role!</p>
+    <p class="text-xl my-4">You completed the {{ roleName }} Test by answering 10 questions across the whole role!</p>
 
     <div class="my-8 p-6 max-w-md mx-auto bg-surface border border-border rounded-xl">
       <p class="text-base text-text-secondary mb-2">Your rating:</p>
