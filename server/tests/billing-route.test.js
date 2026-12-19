@@ -73,6 +73,23 @@ describe('the paywall', () => {
         expect(status).toBe(402);
     });
 
+    // QUIZ-975. A stale token used to answer 401 before the paid check.
+    it('opens a free lesson for a token the tenant refuses', async () => {
+        enableBilling();
+        vi.stubEnv('AUTH0_DOMAIN', 'tenant.test');
+        vi.stubEnv('AUTH0_AUDIENCE', 'https://api.test');
+        const { fastify } = await readyApp();
+        const listResponse = await fastify.inject({ url: '/api/lessons?area=llm_fundamentals' });
+        const { lessons } = listResponse.json();
+
+        const response = await fastify.inject({
+            url: `/api/lessons/${lessons[0].id}`,
+            headers: { authorization: 'Bearer not-a-jwt' },
+        });
+
+        expect(response.statusCode).toBe(200);
+    });
+
     it('marks the paid branches of the track as locked', async () => {
         enableBilling();
         const response = await state.app.inject({ url: `/api/track?track=ai-assisted-developer&player_id=${PLAYER}` });
