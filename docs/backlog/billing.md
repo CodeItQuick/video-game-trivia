@@ -488,7 +488,7 @@ login, the rejection is not handled, and the button does nothing.
 ---
 
 ### QUIZ-970 · A past-due subscriber can start a second subscription
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 The 409 check in `POST /api/checkout` refuses only `active` and `trialing`. A `past_due` or `unpaid` account passes, and Checkout reuses its customer, so Stripe makes a second subscription next to the live one. The track page shows "Subscribe" to that player and no "Manage subscription" button, where the player could fix the card.
@@ -498,6 +498,8 @@ The 409 check in `POST /api/checkout` refuses only `active` and `trialing`. A `p
 **Acceptance Criteria:**
 - `POST /api/checkout` answers 409 for every status that Stripe still bills.
 - The track page offers "Manage subscription" to a `past_due` account.
+
+**Shipped:** 2026-12-19. `checkoutState` in `server/src/users.js` reports `isBilled` for `active`, `trialing`, `past_due` and `unpaid`, and `POST /api/checkout` answers 409 for each. The track response carries `billing.paymentDue` from `billingStatusOf`. For a past-due account, `RoleTrack.vue` shows "Manage subscription" and the note "Your last payment failed. Update your card to open the paid branches again." The paid branches stay locked. Tests in `server/tests/users.test.js` and `frontend/test/features/role-track/role-track.test.ts` cover it. No route test covers the 409 (QUIZ-976). The interface review found no actionable finding.
 
 ---
 
@@ -642,7 +644,7 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 | QUIZ-967 | The e2e suite locks the paid branches | E68 Stripe Payments | P2 | Yes |
 | QUIZ-968 | A failed database read lets a subscriber pay twice | E68 Stripe Payments | P2 | Yes |
 | QUIZ-969 | Two live subscriptions lock an account that still pays | E68 Stripe Payments | P2 | Yes |
-| QUIZ-970 | A past-due subscriber can start a second subscription | E68 Stripe Payments | P2 | No |
+| QUIZ-970 | A past-due subscriber can start a second subscription | E68 Stripe Payments | P2 | Yes |
 | QUIZ-971 | A subscription event after an account deletion makes the users row again | E68 Stripe Payments | P2 | No |
 | QUIZ-972 | A subscriber with an expired login sees the price and "Subscribe" on the track page | E68 Stripe Payments | P2 | No |
 | QUIZ-973 | The expired-login banner shows when billing is off | E68 Stripe Payments | P3 | No |
