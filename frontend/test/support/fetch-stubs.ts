@@ -117,3 +117,27 @@ export const mockFetchByPath = (
   });
   vi.stubGlobal('fetch', fetchStub);
 };
+
+/**
+Answers like `mockFetchByPath`, except that the URL that contains
+`refusedPath` gets `status` with no body. QUIZ-1003.
+*/
+export const mockFetchByPathRefusing = (
+  bodies: Record<string, Record<string, unknown>>,
+  otherwise: Record<string, unknown>,
+  refusedPath: string,
+  status: number,
+) => {
+  const paths = Object.keys(bodies);
+  const answer = (url: string) => {
+    if (url.includes(refusedPath)) {
+      const refusal = Promise.resolve({ ok: false, status });
+      return refusal;
+    }
+    const match = paths.find((path) => url.includes(path));
+    const body = match === undefined ? otherwise : bodies[match];
+    const answered = Promise.resolve(okResponse(body));
+    return answered;
+  };
+  vi.stubGlobal('fetch', vi.fn(answer));
+};
