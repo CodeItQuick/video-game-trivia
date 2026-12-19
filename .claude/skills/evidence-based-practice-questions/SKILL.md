@@ -181,6 +181,28 @@ Two lines bound it, under ADR 0003:
 Definitional facts stay out, as in `security`. What a persona or a JAD session
 is, is not an empirical claim.
 
+**`systems_integration` was added on 2026-12-19 by QUIZ-985**, for the
+`systems-integration` branch of the Forward Deployment Engineer track (E69). It
+owns what happens when a forward deployment engineer connects to customer
+systems that the engineer does not own: dependence on a provider API and its
+change, data contracts and data exchanged across an organization boundary,
+legacy system integration, authentication across an organization boundary, and
+failure at an integration point. ADR 0003 sets three lines:
+
+- **Against `api_design`.** `api_design` owns the interface that you design and
+  publish: HTTP semantics, status codes, how you version and deprecate your own
+  API, how you classify a change to your own contract, and the names of the
+  patterns that protect your own service. `systems_integration` owns the
+  interface that you consume and cannot change: what a provider measurably does
+  to its clients, and what goes wrong at the connection.
+- **Against `security`.** `security` owns vulnerabilities, multi-factor
+  authentication, token handling and every attack on a sign-in protocol.
+  `systems_integration` owns the adoption, the agreements and the conformance
+  gaps of identity federation between two organizations.
+- **Against `databases` and `system_design`.** Schema evolution inside one owned
+  database stays with `databases`. The outcome of a migration to microservices
+  stays with `system_design`.
+
 **`security` was moved in on 2026-08-30 by QUIZ-092**, and its bank splits the
 same way. Most of it is definitional: what SAST stands for, what a salt is, the
 difference between authentication and authorisation. None of that is an empirical
