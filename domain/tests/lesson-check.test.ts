@@ -512,10 +512,11 @@ describe('claimsWithoutLesson', () => {
 });
 
 describe('the shipped lessons', () => {
+    // QUIZ-810. This check reads every lesson against every citation. Past 400 lessons it takes about 4 s alone and more under a full run, so it has its own timeout.
     it('have no problems', () => {
         const problems = lessonProblems(allLessons, citationsByStem);
         expect(problems).toEqual([]);
-    });
+    }, 30_000);
 });
 
 const groupsOf = (...lessonIds: string[][]) => {
