@@ -6,7 +6,7 @@ import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support
 import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
 import { unbuiltBranchStanding } from '../../fixtures/api.json';
 import { setAuth0Hook } from '../../../src/auth';
-import { expiredAuth } from '../../support/auth';
+import { expiredAuth, fakeAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
 import { noHistoryState } from '../../fixtures/browser.json';
 
@@ -746,5 +746,58 @@ describe('RoleTrack after a Checkout', () => {
 
     const notices = remounted.findAll('.track-billing__note[role="status"]');
     expect(notices).toHaveLength(0);
+  });
+});
+
+// QUIZ-965. The paid path for a logged-in player.
+describe('RoleTrack for a logged-in player', () => {
+  const OPEN_TRACK = { ...TRACK, billing: { enabled: true, subscribed: false } };
+  const PAID_TRACK = { ...TRACK, billing: { enabled: true, subscribed: true } };
+
+  afterEach(() => setAuth0Hook(noAuth0Hook));
+
+  it('offers Manage subscription to a subscriber', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchJson(PAID_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const label = wrapper.get('#manage-subscription').text();
+    expect(label).toBe('Manage subscription');
+  });
+
+  it('offers Subscribe to a player who is not subscribed', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchJson(OPEN_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const label = wrapper.get('#subscribe').text();
+    expect(label).toBe('Subscribe');
+  });
+
+  it('goes to the Checkout page', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchByPath({ '/api/checkout': { url: 'https://checkout.stripe.test/session' } }, OPEN_TRACK);
+    const assign = vi.fn();
+    vi.stubGlobal('location', { search: '', href: 'http://localhost:3000/', assign });
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    expect(assign).toHaveBeenCalledWith('https://checkout.stripe.test/session');
+  });
+
+  it('says that the billing page did not open', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchByPath({ '/api/checkout': {} }, OPEN_TRACK);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('The billing page did not open. Try again.');
   });
 });
