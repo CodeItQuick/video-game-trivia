@@ -32,6 +32,12 @@ export const CHECKOUT_RETURNED =
   'Payment received. If a branch still shows as locked, reload the page in a moment.';
 
 /**
+QUIZ-970. What the track page says to a player whose last payment failed.
+Stripe retries the card, and the paid branches open again when one pays.
+*/
+export const PAYMENT_DUE = 'Your last payment failed. Update your card to open the paid branches again.';
+
+/**
 QUIZ-963. Auth0 refused to start a login, for example with a configuration error.
 */
 export const LOGIN_NOT_STARTED = 'The login page did not open. Try again.';
@@ -58,9 +64,10 @@ export const withoutCheckout = (href: string): string => {
 };
 
 /**
-Whether billing is on, and whether this account is subscribed.
+Whether billing is on, whether this account is subscribed, and whether its
+last payment failed (QUIZ-970).
 */
-export type BillingStatus = { enabled: boolean; subscribed: boolean };
+export type BillingStatus = { enabled: boolean; subscribed: boolean; paymentDue?: boolean };
 
 /**
 The URL of a Stripe session from `path`, or null when the server refused.

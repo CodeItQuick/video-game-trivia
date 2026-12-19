@@ -42,7 +42,8 @@
     <!-- QUIZ-953, QUIZ-954. Shown only where billing is configured. -->
     <div v-if="!loading && track?.billing?.enabled" class="track-billing">
       <p v-if="isReturnFromCheckout" class="track-billing__note" role="status">{{ CHECKOUT_RETURNED }}</p>
-      <template v-if="track.billing.subscribed">
+      <template v-if="track.billing.subscribed || track.billing.paymentDue">
+        <p v-if="track.billing.paymentDue" class="track-billing__note" role="status">{{ PAYMENT_DUE }}</p>
         <AppButton id="manage-subscription" variant="secondary" :disabled="redirecting" @click="openPortal">
           {{ redirecting ? 'Opening…' : 'Manage subscription' }}
         </AppButton>
@@ -150,6 +151,7 @@ import {
   CHECKOUT_RETURNED,
   LOGIN_EXPIRED,
   LOGIN_NOT_STARTED,
+  PAYMENT_DUE,
   SUBSCRIPTION_OFFER,
   checkoutUrl,
   isCheckoutReturn,
