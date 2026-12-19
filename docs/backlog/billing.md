@@ -504,7 +504,7 @@ The 409 check in `POST /api/checkout` refuses only `active` and `trialing`. A `p
 ---
 
 ### QUIZ-971 · A subscription event after an account deletion makes the users row again
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 After `DELETE /api/me`, Stripe sends `customer.subscription.deleted`. `applyEvent` in `server/src/stripe.js` calls `recordSubscription`, which runs `INSERT ... ON CONFLICT`, so the row comes back with the Auth0 subject and the Stripe ids. It gives no access, but it breaks the deletion promise, and a returning subject reuses the old customer. A probe in the review printed "applied true customer after deletion: cus_1".
@@ -513,6 +513,8 @@ After `DELETE /api/me`, Stripe sends `customer.subscription.deleted`. `applyEven
 
 **Acceptance Criteria:**
 - An end event for an account with no users row writes nothing.
+
+**Shipped:** 2026-12-19. In `server/src/users.js`, an event with the status `canceled` or `incomplete_expired` runs an `UPDATE` and never an `INSERT`, in Postgres and in memory. The SQL ran against the database in `server/.env` for an unused id and wrote no row. A cancellation that arrives before its Checkout event now writes no row. To keep that case locked, `applyEvent` in `server/src/stripe.js` opens an account on `checkout.session.completed` only when Stripe lists a live subscription for the customer. Tests in `server/tests/stripe.test.js` cover the deleted account, the unknown account and the Checkout with no live subscription.
 
 ---
 
@@ -645,7 +647,7 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 | QUIZ-968 | A failed database read lets a subscriber pay twice | E68 Stripe Payments | P2 | Yes |
 | QUIZ-969 | Two live subscriptions lock an account that still pays | E68 Stripe Payments | P2 | Yes |
 | QUIZ-970 | A past-due subscriber can start a second subscription | E68 Stripe Payments | P2 | Yes |
-| QUIZ-971 | A subscription event after an account deletion makes the users row again | E68 Stripe Payments | P2 | No |
+| QUIZ-971 | A subscription event after an account deletion makes the users row again | E68 Stripe Payments | P2 | Yes |
 | QUIZ-972 | A subscriber with an expired login sees the price and "Subscribe" on the track page | E68 Stripe Payments | P2 | No |
 | QUIZ-973 | The expired-login banner shows when billing is off | E68 Stripe Payments | P3 | No |
 | QUIZ-974 | "Log in to subscribe" stays on "Opening…" with no Auth0 tenant | E68 Stripe Payments | P3 | No |
