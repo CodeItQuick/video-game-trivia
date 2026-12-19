@@ -26,7 +26,7 @@ the Stripe signature on the raw body before it reads the event.
 handles them. Turn them on there when they are needed.
 
 ### QUIZ-951 · Decide what a player pays for
-**Type:** Spike | **Priority:** P2 | **Status:** Open
+**Type:** Spike | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the monetization question on 2026-12-19.
 
 Nothing says which content is paid, at what price, or whether a payment is a
@@ -46,12 +46,29 @@ before a route or a table exists.
 - The ticket records whether the QUIZ-139 decision changes, and why
 - The product vision in `README.md` agrees with the decision
 
+**Decided 2026-12-19 by the user:**
+
+- **Paid line.** The first branch of each track is free, with its quiz and
+  its lessons. Every other branch needs an entitlement. The role test and the
+  quizzes that no track places stay free, because they are not branches.
+- **Billing model.** A monthly subscription, so QUIZ-954 stays in scope.
+- **Price.** $9 USD a month. The person creates the price in the Stripe
+  dashboard, and the server reads its id from `STRIPE_PRICE_ID`.
+- **QUIZ-139.** Reopened. A `users` table holds the billing state, keyed by
+  the Auth0 `sub`.
+- **An unconfigured deployment.** With no Stripe keys, nothing is locked, as
+  a deployment with no Auth0 tenant stays anonymous.
+
+**Shipped:** the decision above, in this ticket, in QUIZ-139 and in the
+product vision of `README.md`.
+
 ### QUIZ-952 · A signed-in player pays, and the server records it
 **Type:** Feature | **Priority:** P2 | **Status:** Open
 **Depends on:** QUIZ-951
 **Discovered by:** the monetization question on 2026-12-19.
 
-Add migration `012_entitlement.sql`: one row for each `sub`, with the Stripe
+Add migration `012_users.sql` (renamed from `012_entitlement.sql` when
+QUIZ-951 reopened QUIZ-139): one row for each `sub`, with the Stripe
 customer id, the status and the end of the paid period. Add
 `POST /api/checkout`, which creates a Checkout Session with
 `client_reference_id` set to the `sub` and returns its URL. Add
@@ -69,6 +86,28 @@ upserts the entitlement. A repeated event must leave the same row.
 - The same event sent twice leaves one row
 - An anonymous player cannot start a Checkout
 - `npm run check:schema` in `server/` knows migration 012
+
+**Built 2026-12-19, not yet run against Stripe.** `server/src/users.js`,
+`server/src/stripe.js`, migration `012_users.sql` and three routes in
+`server/src/app.js`: `POST /api/checkout`, `POST /api/stripe/webhook` and
+`GET /api/billing`. No Stripe SDK: three form POSTs and an HMAC check through
+`fetch` and `node:crypto`. The webhook reads its JSON as a raw string in a
+scoped Fastify parser. `server/tests/stripe.test.js`,
+`server/tests/users.test.js` and `server/tests/billing-route.test.js` cover a
+bad signature, an old signature, a repeated event, an out-of-order event, a
+past-due status, an anonymous Checkout and the schema check. The ticket stays
+open on its first criterion, which needs the person's Stripe test keys:
+
+1. Create a $9 monthly price in Stripe test mode.
+2. Put `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` and `STRIPE_WEBHOOK_SECRET` in
+   `server/.env`.
+3. Run `npm run migrate -- 012` in `server/`.
+4. Run `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
+5. Pay with the Stripe test card while logged in, then check the `users` row.
+
+On Vercel, `@vercel/node` can read the request body before Fastify sees it.
+If the first preview webhook gets a 400 for a good signature, that is the
+cause.
 
 ### QUIZ-953 · Paid content is locked without an entitlement
 **Type:** Feature | **Priority:** P2 | **Status:** Open
@@ -90,6 +129,16 @@ test payment unlocks the paid content.
 - The free content works for an anonymous player as it does today
 - An e2e spec covers the locked view and the upgrade button
 
+**Built 2026-12-19.** `domain/src/paid-branch.ts` holds the rule.
+`GET /api/` and `GET /api/lessons/:id` answer 402 to a paid branch without a
+subscription, and `GET /api/track` marks each branch `locked`. The track page
+shows "Subscribers only" and a Subscribe button, and a locked lesson says
+why. `LessonPage.vue` now sends the token, or a subscriber would be locked
+out of every paid lesson. `e2e/billing.spec.ts` covers the locked view and
+the button. The ticket stays open on its second criterion: no test has a
+verified Auth0 token, so the subscriber path is covered only through
+`users.isEntitled` in the unit tests. The QUIZ-952 test-mode run closes it.
+
 ### QUIZ-954 · A paying player cancels or changes the card
 **Type:** Feature | **Priority:** P3 | **Status:** Open
 **Depends on:** QUIZ-953
@@ -108,6 +157,31 @@ paid content again.
 - A signed-in player with a customer id gets a portal URL
 - A player with no customer id gets a 404
 - A test-mode cancellation keeps access until the period end, then removes it
+
+**Built 2026-12-19.** `POST /api/billing-portal` answers a portal URL, or 404
+with no customer. The webhook writes `customer.subscription.updated` and
+`customer.subscription.deleted`, so a cancellation at the period end stays
+`active` until Stripe deletes the subscription. The track page shows "Manage
+subscription" to a subscriber. Open on the test-mode cancellation, which
+needs the same setup as QUIZ-952.
+
+### QUIZ-956 · Deleting an account leaves its subscription billing
+**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Depends on:** QUIZ-952
+**Discovered by:** building QUIZ-952 on 2026-12-19.
+
+`DELETE /api/me` (QUIZ-138) deletes every row keyed to the account, but it
+does not cancel the Stripe subscription. If it deletes the `users` row, the
+server forgets which customer pays, and Stripe keeps charging $9 a month with
+no way to log in and cancel. QUIZ-952 therefore leaves the `users` row in
+place on a deletion.
+
+**Value alone:** a player who deletes the account stops paying for it.
+
+**Acceptance Criteria:**
+- Deleting an account with an active subscription cancels it in Stripe
+- The `users` row goes only after Stripe confirms the cancellation
+- An account with no subscription deletes as it does today
 
 ### QUIZ-955 · Take live payments in production
 **Type:** Infrastructure | **Priority:** P3 | **Status:** Open
@@ -135,8 +209,9 @@ account.
 
 | ID | Title | Epic | Priority | Complete? |
 |----|-------|------|----------|-----------|
-| QUIZ-951 | Decide what a player pays for | E68 Stripe Payments | P2 | No |
+| QUIZ-951 | Decide what a player pays for | E68 Stripe Payments | P2 | Yes |
 | QUIZ-952 | A signed-in player pays, and the server records it | E68 Stripe Payments | P2 | No |
 | QUIZ-953 | Paid content is locked without an entitlement | E68 Stripe Payments | P2 | No |
 | QUIZ-954 | A paying player cancels or changes the card | E68 Stripe Payments | P3 | No |
 | QUIZ-955 | Take live payments in production | E68 Stripe Payments | P3 | No |
+| QUIZ-956 | Deleting an account leaves its subscription billing | E68 Stripe Payments | P2 | No |

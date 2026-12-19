@@ -12,6 +12,11 @@
 > left is selling *content*, which needs neither. The HR-shaped tickets in E6, E7
 > and E8 are kept — a licensing buyer may well be building exactly that — but
 > they are no longer what this project is for.
+>
+> **Revised 2026-12-19.** Players can also pay for the site itself (E68). The
+> first branch of each track stays free, and a $9 monthly subscription opens
+> the other branches. Vendor licensing (E12) stays a second way to sell the
+> same banks.
 
 The backlog is split by theme. Each theme file holds the sections of its epics,
 then a summary table for the tickets in that file. This file is the index.
