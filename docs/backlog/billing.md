@@ -423,7 +423,7 @@ for a subscriber, the "Subscribe" label for a logged-in player, the
 **Shipped:** 2026-12-19, in commit `2b2563cc`. Four tests in `frontend/test/features/role-track/role-track.test.ts` cover Manage subscription, Subscribe, the redirect to Checkout and the billing page message, each with a literal.
 
 ### QUIZ-966 · "Log in to subscribe" fails with no message when the login does not start
-**Type:** Bug | **Priority:** P4
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
 **Depends on:** QUIZ-963
 **Discovered by:** the interface review of QUIZ-961 and QUIZ-963 on 2026-12-19.
 
@@ -436,6 +436,8 @@ login, the rejection is not handled, and the button does nothing.
 
 **Acceptance Criteria:**
 - A rejected login on "Log in to subscribe" shows "The login page did not open. Try again."
+
+**Shipped:** 2026-12-19. `RoleTrack.vue` sends both login paths through `startLogin`, which turns the button back on and shows `LOGIN_NOT_STARTED` when Auth0 refuses. A test in `frontend/test/features/role-track/role-track.test.ts` covers the logged-out path. The interface review approved it.
 
 ---
 
@@ -458,4 +460,4 @@ login, the rejection is not handled, and the button does nothing.
 | QUIZ-963 | The billing button stays on "Opening…" when a new login fails | E68 Stripe Payments | P4 | Yes |
 | QUIZ-964 | The checkout return notice repeats and opens the default track | E68 Stripe Payments | P4 | Yes |
 | QUIZ-965 | No test covers the subscriber side of the track page | E68 Stripe Payments | P4 | Yes |
-| QUIZ-966 | "Log in to subscribe" fails with no message when the login does not start | E68 Stripe Payments | P4 | No |
+| QUIZ-966 | "Log in to subscribe" fails with no message when the login does not start | E68 Stripe Payments | P4 | Yes |
