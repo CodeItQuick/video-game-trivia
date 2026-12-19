@@ -707,3 +707,11 @@ QUIZ-762-1. Question: the plan's Overlap section names two lessons of one group 
 QUIZ-762-2. Question: a detective case names a suspect that a claim of the lesson supports, such as distraction by irrelevant text (`-113`), but that is not the culprit. Can that claim be a clue? Choice: yes, when another clue rules that suspect out (here, a prompt with the question alone). Reason: the case stays solvable from the clues, and the claim gets a page in the game without a culprit that its row does not state.
 
 QUIZ-779-1. Question: a source read for a missing year or model also shows a figure in the row that is wider than the source states. Change only the year, or the figure too? Choice: the figure too. Nishisako et al. give 0 and 6 percent on the questions that the curated source covers, and about 40 percent for the chatbots with no retrieval, not for GPT-4 alone. Reason: the ticket allows a change that the source requires, and the lesson states the row.
+
+QUIZ-991-1. Question: the systems_integration bank has no categories file and the plan has no lesson plan note. How are 40 claims grouped? Choice: 13 lessons of three claims (the last has four), one per mechanism, in the ledger subject order, with no entry in `groups.ts`. Reason: each claim keys one question, so three claims is the floor for a boss fight.
+
+QUIZ-991-2. Question: no folklore row of the ledger keys a question. Can a lesson carry a myth? Choice: no myth in any lesson. Reason: the build reads a myth claim from the question citations, so a folklore row with no question fails as unknown.
+
+QUIZ-991-3. Question: four lessons have no claim with a digit in its text (`-69` says "five"). Which games? Choice: a detective case and a ship-it for three of them, and a lineup and a ship-it for the EDI lesson, whose three rows each state a direction. Reason: a gap guesser value must be in the claim text as digits.
+
+QUIZ-991-4. Question: the server per-area count literal and the built `server/src/domain/dist` output. Choice: leave both. Reason: `role-track.test.js` counts only the AI track, and the person rebuilds the dist after the merge.
