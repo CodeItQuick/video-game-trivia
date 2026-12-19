@@ -11,6 +11,9 @@ const agent_specs_js_1 = require("./agent-specs.js");
 const llm_apis_js_1 = require("./llm-apis.js");
 const ai_workflow_js_1 = require("./ai-workflow.js");
 const ai_code_review_js_1 = require("./ai-code-review.js");
+const customer_discovery_js_1 = require("./customer-discovery.js");
+const pilot_delivery_js_1 = require("./pilot-delivery.js");
+const solution_scoping_js_1 = require("./solution-scoping.js");
 exports.allLessons = [
     agentic_coding_js_1.toolSelection, agentic_coding_js_1.laterTurnBreaks, agentic_coding_js_1.groupOfAgents, agentic_coding_js_1.whatDrivesAgentResult, agentic_coding_js_1.whyAgentsFail, agentic_coding_js_1.agentLoopCost,
     agentic_coding_js_1.toolReturnsAndServerClaims, agentic_coding_js_1.benchmarkScoreHides, agentic_coding_js_1.auditingAgentBenchmark, agentic_coding_js_1.gamingTheVerifier, agentic_coding_js_1.agentSaysDone,
@@ -89,4 +92,7 @@ exports.allLessons = [
     ...ai_code_review_js_1.quiz853Lessons,
     ...ai_code_review_js_1.quiz854Lessons,
     ...ai_code_review_js_1.quiz855Lessons,
+    ...customer_discovery_js_1.customerDiscoveryLessons,
+    ...pilot_delivery_js_1.quiz992Lessons,
+    ...solution_scoping_js_1.quiz990Lessons,
 ];

@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.isPaidQuestionerType = isPaidQuestionerType;
 exports.isPaidArea = isPaidArea;
+const lesson_view_js_1 = require("./lessons/lesson-view.js");
 /**
 QUIZ-951. The first branch of each track is free, with its quiz and its
 lessons. Every other branch needs a subscription.
@@ -28,6 +29,6 @@ function isPaidQuestionerType(tracks, questionerType) {
 True when the lessons of this area need a subscription. An area is a branch id in snake case.
 */
 function isPaidArea(tracks, area) {
-    const isPaid = isPaidWhere(tracks, branch => branch.id.replaceAll('-', '_') === area);
+    const isPaid = isPaidWhere(tracks, branch => (0, lesson_view_js_1.areaOf)(branch.id) === area);
     return isPaid;
 }

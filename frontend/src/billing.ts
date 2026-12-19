@@ -49,6 +49,13 @@ token for it. The page then starts a new login.
 export const LOGIN_EXPIRED = 'Your login expired. Log in again to continue.';
 
 /**
+QUIZ-1004. What a Stripe session answers when the account already has a
+subscription, and what the track page then says. A retry cannot fix it.
+*/
+export const ALREADY_SUBSCRIBED = 'already-subscribed';
+export const ALREADY_SUBSCRIBED_MESSAGE = 'You already have a subscription. Reload the page to manage it.';
+
+/**
 True when the address is the one Stripe sends the player back to after a payment.
 */
 export const isCheckoutReturn = (search: string): boolean => new URLSearchParams(search).get('checkout') === 'success';
@@ -70,7 +77,8 @@ last payment failed (QUIZ-970).
 export type BillingStatus = { enabled: boolean; subscribed: boolean; paymentDue?: boolean };
 
 /**
-The URL of a Stripe session from `path`, or null when the server refused.
+The URL of a Stripe session from `path`, ALREADY_SUBSCRIBED on a 409, or null
+when the server refused.
 */
 async function stripeSessionUrl(hostAddress: string, path: string, token: string | null): Promise<string | null> {
   if (!token) {return absent;}
@@ -78,6 +86,7 @@ async function stripeSessionUrl(hostAddress: string, path: string, token: string
     const sessionUrl = `${hostAddress}${path}`;
     const sessionRequest = { method: 'POST', headers: { Authorization: `Bearer ${token}` } };
     const response = await fetch(sessionUrl, sessionRequest);
+    if (response.status === 409) {return ALREADY_SUBSCRIBED;}
     if (!response.ok) {return absent;}
     const { url } = await response.json();
     return url ?? absent;

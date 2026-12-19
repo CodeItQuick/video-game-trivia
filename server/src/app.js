@@ -555,12 +555,22 @@ fastify.post('/api/claim', async function (request, reply) {
 QUIZ-956. Cancels the subscription of an account, then forgets its billing
 row. True when nothing is left billing. False keeps the row, so the customer
 can still be cancelled. A database that fails also answers false.
+With billing off nothing can be cancelled, so the deletion goes on as it did
+before billing, and a failed forget is only logged (QUIZ-997).
 */
 async function didEndBilling(account) {
+    const config = stripeConfig();
+    if (!config) {
+        try {
+            await users.forget(account);
+        } catch (error) {
+            fastify.log.error(`[billing] forget failed: ${error.message}`);
+        }
+        return true;
+    }
     try {
         const customerId = await users.customerToCancel(account);
-        const config = stripeConfig();
-        const isCancelled = customerId ? Boolean(config) && await didCancelSubscriptions(config, customerId) : true;
+        const isCancelled = customerId ? await didCancelSubscriptions(config, customerId) : true;
         if (isCancelled) {await users.forget(account);}
         return isCancelled;
     } catch {
@@ -1236,21 +1246,6 @@ async function requireBillingAccount(request, reply) {
 }
 
 /**
-QUIZ-953. Whether billing is on, and whether this account is subscribed.
-*/
-fastify.get('/api/billing', async function (request, reply) {
-    const identity = await resolvePlayer(request, tokens);
-    if (identity.refused) {
-        reply.code(401);
-        reply.send({ error: 'Invalid token' });
-        return;
-    }
-    const isBillingEnabled = Boolean(stripeConfig());
-    const subscribed = isBillingEnabled ? await isSubscribed(request, identity) : false;
-    reply.send({ enabled: isBillingEnabled, subscribed });
-});
-
-/**
 QUIZ-952. A Stripe Checkout for the monthly price. Only an account can pay,
 because a GUID is lost with the browser and the subscription would be too.
 */
@@ -1291,7 +1286,16 @@ QUIZ-954. A Stripe Customer Portal session, to cancel or change the card.
 fastify.post('/api/billing-portal', async function (request, reply) {
     const account = await requireBillingAccount(request, reply);
     if (!account) {return;}
-    const customerId = await users.customerOf(account);
+    // QUIZ-1001. A read that fails is an outage, not a missing subscription.
+    let customerId;
+    try {
+        customerId = await users.customerToCancel(account);
+    } catch (error) {
+        fastify.log.error(`[billing] account read failed: ${error.message}`);
+        reply.code(503);
+        reply.send({ error: 'The billing portal is not available. Try again.' });
+        return;
+    }
     if (!customerId) {
         reply.code(404);
         reply.send({ error: 'No subscription to manage' });

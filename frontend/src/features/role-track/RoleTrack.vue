@@ -165,6 +165,8 @@ import {
   withoutCheckout,
   portalUrl,
   type BillingStatus,
+  ALREADY_SUBSCRIBED,
+  ALREADY_SUBSCRIBED_MESSAGE,
 } from '../../billing';
 import absentValues from '../../absent.json';
 
@@ -413,6 +415,11 @@ const goToStripe = async (sessionUrlFor: typeof checkoutUrl) => {
     return;
   }
   const url = await sessionUrlFor(properties.hostAddress, token, track.value!.id);
+  if (url === ALREADY_SUBSCRIBED) {
+    redirecting.value = false;
+    error.value = ALREADY_SUBSCRIBED_MESSAGE;
+    return;
+  }
   if (url) {
     globalThis.location.assign(url);
     return;

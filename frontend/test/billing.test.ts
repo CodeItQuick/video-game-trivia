@@ -44,6 +44,17 @@ describe('checkoutUrl', () => {
   });
 });
 
+// QUIZ-1004. A retry cannot fix a 409, so the page must tell it apart.
+describe('checkoutUrl for an account that already pays', () => {
+  it('answers that the account already has a subscription', async () => {
+    mockFetchStatus(409);
+
+    const url = await checkoutUrl(HOST, 'a-token', 'ai-assisted-developer');
+
+    expect(url).toBe('already-subscribed');
+  });
+});
+
 describe('portalUrl', () => {
   it('answers null when the server has no subscription to manage', async () => {
     mockFetchStatus(404);

@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import RoleTrack from '../../../src/features/role-track/RoleTrack.vue';
 import { HOST } from '../../support/api';
-import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
+import { mockFetchByPath, mockFetchByPathRefusing, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
 import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
 import { unbuiltBranchStanding } from '../../fixtures/api.json';
 import { setAuth0Hook } from '../../../src/auth';
@@ -658,19 +658,6 @@ describe('RoleTrack with an expired login', () => {
 
   afterEach(() => setAuth0Hook(noAuth0Hook));
 
-  it('says that the login expired', async () => {
-    const auth = expiredAuth();
-    setAuth0Hook(() => auth);
-    mockFetchJson(BILLED_TRACK);
-    const wrapper = await mountTrack();
-
-    await wrapper.get('#log-in-again').trigger('click');
-    await flushPromises();
-
-    const errorText = wrapper.get('.error-banner span').text();
-    expect(errorText).toBe('Your login expired. Log in again to continue.');
-  });
-
   it('says on load that the login expired', async () => {
     setAuth0Hook(expiredAuth);
     mockFetchJson(BILLED_TRACK);
@@ -711,6 +698,8 @@ describe('RoleTrack with an expired login', () => {
     await wrapper.get('#log-in-again').trigger('click');
     await flushPromises();
 
+    // QUIZ-1008. The button only comes back on after a login that started.
+    expect(auth.loginWithRedirect).toHaveBeenCalledOnce();
     const button = wrapper.get('#log-in-again');
     expect([button.text(), button.attributes('disabled')]).toEqual(['Log in again', undefined]);
   });
@@ -741,6 +730,21 @@ describe('RoleTrack with an expired login', () => {
     expect(auth.loginWithRedirect).toHaveBeenCalledTimes(1);
   });
 
+  // QUIZ-1008. The page loaded with a token, and the token failed later.
+  it('says that the login expired when the token fails at the click', async () => {
+    const getAccessTokenSilently = vi.fn();
+    getAccessTokenSilently.mockResolvedValueOnce('a-token').mockRejectedValue(new Error('login_required'));
+    setAuth0Hook(() => fakeAuth({ getAccessTokenSilently }));
+    mockFetchJson(BILLED_TRACK);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('Your login expired. Log in again to continue.');
+  });
+
   it('shows no price to a player whose login expired', async () => {
     setAuth0Hook(expiredAuth);
     mockFetchJson(BILLED_TRACK);
@@ -757,6 +761,17 @@ describe('RoleTrack after a Checkout', () => {
   const BILLED_TRACK = { ...TRACK, billing: { enabled: true, subscribed: true } };
 
   afterEach(() => globalThis.history.replaceState(noHistoryState, '', '/'));
+
+  // QUIZ-1008.
+  it('says that the payment was received', async () => {
+    globalThis.history.replaceState(noHistoryState, '', '/?track=backend-developer&checkout=success');
+    mockFetchJson(BILLED_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const note = wrapper.get('.track-billing__note[role="status"]').text();
+    expect(note).toBe('Payment received. If a branch still shows as locked, reload the page in a moment.');
+  });
 
   it('removes the checkout parameter from the address', async () => {
     globalThis.history.replaceState(noHistoryState, '', '/?track=backend-developer&checkout=success');
@@ -839,6 +854,19 @@ describe('RoleTrack for a logged-in player', () => {
     await flushPromises();
 
     expect(assign).toHaveBeenCalledWith('https://checkout.stripe.test/session');
+  });
+
+  // QUIZ-1004. The webhook landed after the page loaded.
+  it('tells a player who already pays to reload the page', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchByPathRefusing({}, OPEN_TRACK, '/api/checkout', 409);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('You already have a subscription. Reload the page to manage it.');
   });
 
   it('says that the billing page did not open', async () => {

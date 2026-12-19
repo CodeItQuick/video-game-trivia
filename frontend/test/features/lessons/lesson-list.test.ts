@@ -2,13 +2,17 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { flushPromises } from '@vue/test-utils';
 import LessonList from '../../../src/features/lessons/LessonList.vue';
 import { HOST } from '../../support/api';
-import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
+import { mockFetchByPath, mockFetchByPathRefusing, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
+import { setAuth0Hook } from '../../../src/auth';
+import { expiredAuth } from '../../support/auth';
+import { noAuth0Hook } from '../../fixtures/auth.json';
 import { mountAndFlush } from '../../support/mounting';
 import { hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
 import { ungroupedLessons, unstartedLesson, unknownAreaListing } from '../../fixtures/api.json';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  setAuth0Hook(noAuth0Hook);
   // QUIZ-629. jsdom has no scrollIntoView, so the scroll test adds one.
   delete (Element.prototype as Partial<Element>).scrollIntoView;
   globalThis.location.hash = '';
@@ -384,6 +388,20 @@ describe('LessonList as a chapter', () => {
 
     const url = startUrl();
     expect(url).toMatch(/\?questioner_type=agentic-coding&player_id=[^&]+$/);
+  });
+
+  // QUIZ-1003. The server answers 402 to a request with no token.
+  it('tells a subscriber whose login expired to log in again, not to pay', async () => {
+    setAuth0Hook(expiredAuth);
+    mockFetchByPathRefusing({ '/api/track': { branches: [BRANCH] } }, GROUPED, '/api/?', 402);
+    const wrapper = await mountLessonList();
+
+    const branchQuiz = wrapper.find('.lesson-list-branch-quiz');
+    await branchQuiz.trigger('click');
+    await flushPromises();
+
+    const text = textAt(wrapper, '.error-banner span');
+    expect(text).toBe('Your login expired. Log in again to continue.');
   });
 
   it('says why a sitting did not start, and stays on the page', async () => {

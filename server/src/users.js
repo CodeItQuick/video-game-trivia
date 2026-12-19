@@ -24,7 +24,7 @@ const BILLED_STATUSES = ENTITLED_STATUSES.union(PAYMENT_DUE_STATUSES);
 /**
 True when an event time is strictly before the stored one. An unknown time on
 either side is not older, so a row from before migration 013 still updates.
-Two events in the same second both apply, in arrival order.
+Two events in the same second both apply, unless isTieLost says otherwise.
 */
 function isOlder(eventAt, lastEventAt) {
     const isKnown = Boolean(eventAt) && Boolean(lastEventAt);
@@ -32,12 +32,25 @@ function isOlder(eventAt, lastEventAt) {
 }
 
 /**
+QUIZ-999. The statuses that end a subscription for good. At an equal event
+time one of them wins over a live status, so a cancellation locks the account
+in either arrival order.
+*/
+const ENDED_STATUSES = new Set(['canceled', 'incomplete_expired']);
+
+function isTieLost(row, { status, eventAt }) {
+    const isSameTime = Boolean(eventAt) && Boolean(row.lastEventAt) && new Date(eventAt).getTime() === new Date(row.lastEventAt).getTime();
+    return isSameTime && ENDED_STATUSES.has(row.status) && !ENDED_STATUSES.has(status);
+}
+
+/**
 True when an event ends a subscription other than the one that opens the
-account (QUIZ-959). That event must not lock an account that still pays.
+account (QUIZ-959). That event must not lock an account that Stripe still
+bills, a past-due one included (QUIZ-998).
 */
 function isOtherSubscriptionEnding(row, { subscriptionId, status }) {
     const isOther = Boolean(row.subscriptionId) && Boolean(subscriptionId) && row.subscriptionId !== subscriptionId;
-    return isOther && ENTITLED_STATUSES.has(row.status) && !ENTITLED_STATUSES.has(status);
+    return isOther && BILLED_STATUSES.has(row.status) && !ENTITLED_STATUSES.has(status);
 }
 
 class InMemoryUsers {
@@ -76,11 +89,13 @@ class InMemoryUsers {
 
     /**
     A finished Checkout. It names the customer and opens the account, unless a
-    subscription event already set a status.
+    subscription event already set a live status. Stripe confirmed a live
+    subscription first, so an ended status gives way (QUIZ-1002).
     */
     async recordCheckout(playerId, customerId) {
         const row = this.#row(playerId);
-        const status = row.status ?? 'active';
+        const isLive = Boolean(row.status) && !ENDED_STATUSES.has(row.status);
+        const status = isLive ? row.status : 'active';
         this.#rows.set(playerId, { ...row, customerId, status });
     }
 
@@ -92,7 +107,7 @@ class InMemoryUsers {
     async recordSubscription(playerId, { customerId, subscriptionId, status, currentPeriodEnd, eventAt }) {
         if (!this.#rows.has(playerId)) {return;}
         const row = this.#row(playerId);
-        const isStale = isOlder(eventAt, row.lastEventAt) || isOtherSubscriptionEnding(row, { subscriptionId, status });
+        const isStale = isOlder(eventAt, row.lastEventAt) || isTieLost(row, { status, eventAt }) || isOtherSubscriptionEnding(row, { subscriptionId, status });
         if (isStale) {return;}
         const knownCustomerId = customerId ?? row.customerId;
         const knownSubscriptionId = subscriptionId ?? row.subscriptionId;
@@ -191,7 +206,10 @@ class PostgresUsers {
                 VALUES (${playerId}, ${customerId}, 'active')
                 ON CONFLICT (player_id) DO UPDATE
                     SET stripe_customer_id = EXCLUDED.stripe_customer_id,
-                        subscription_status = COALESCE(users.subscription_status, 'active'),
+                        subscription_status = CASE
+                            WHEN users.subscription_status IN ('canceled', 'incomplete_expired') THEN 'active'
+                            ELSE COALESCE(users.subscription_status, 'active')
+                        END,
                         updated_at = now()
             `;
         } catch (error) {
@@ -217,10 +235,13 @@ class PostgresUsers {
                   AND (last_event_at IS NULL
                        OR ${eventAt}::timestamptz IS NULL
                        OR ${eventAt}::timestamptz >= last_event_at)
+                  AND NOT (${eventAt}::timestamptz = last_event_at
+                           AND subscription_status IN ('canceled', 'incomplete_expired')
+                           AND ${status}::text NOT IN ('canceled', 'incomplete_expired'))
                   AND NOT (subscription_id IS NOT NULL
                            AND ${subscriptionId}::text IS NOT NULL
                            AND subscription_id <> ${subscriptionId}::text
-                           AND subscription_status IN ('active', 'trialing')
+                           AND subscription_status IN ('active', 'trialing', 'past_due', 'unpaid')
                            AND ${status}::text NOT IN ('active', 'trialing'))
             `;
         } catch (error) {
@@ -263,4 +284,5 @@ module.exports = {
     PostgresUsers,
     createUsers,
     ENTITLED_STATUSES,
+    BILLED_STATUSES,
 };

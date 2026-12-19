@@ -78,7 +78,12 @@ export function useAuthSession(): AuthSession {
     available: true,
     isAuthenticated,
     name,
-    logIn: () => auth.loginWithRedirect(),
+    // QUIZ-1005. Auth0 returns to the bare origin, and the SDK restores the
+    // address from appState.target, so a lesson login comes back to the lesson.
+    logIn: () => {
+      const target = globalThis.location.pathname + globalThis.location.search;
+      return auth.loginWithRedirect({ appState: { target } });
+    },
     logOut: () => auth.logout({ logoutParams: { returnTo: globalThis.location.origin } }),
     token: async () => {
       try {
