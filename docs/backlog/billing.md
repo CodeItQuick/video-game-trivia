@@ -564,7 +564,7 @@ QUIZ-961 adds the expired-login banner to `frontend/src/features/role-track/Role
 ---
 
 ### QUIZ-975 · A refused token makes a free lesson fail
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 The lesson route in `server/src/app.js` answers 401 for a refused token before its paid check. Before E68 the route checked no identity, and the page sent no token. Now a stale token on a free lesson shows the connection error.
@@ -573,6 +573,8 @@ The lesson route in `server/src/app.js` answers 401 for a refused token before i
 
 **Acceptance Criteria:**
 - A free lesson request with a refused token answers 200.
+
+**Shipped:** 2026-12-19. `GET /api/lessons/:id` in `server/src/app.js` reads the token only for a paid lesson while billing is on. A paid lesson with a refused token still answers 401. A route test in `server/tests/billing-route.test.js` sends `Bearer not-a-jwt` to a free lesson with a tenant and billing set, and gets 200.
 
 ---
 
@@ -657,7 +659,7 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 | QUIZ-972 | A subscriber with an expired login sees the price and "Subscribe" on the track page | E68 Stripe Payments | P2 | Yes |
 | QUIZ-973 | The expired-login banner shows when billing is off | E68 Stripe Payments | P3 | Yes |
 | QUIZ-974 | "Log in to subscribe" stays on "Opening…" with no Auth0 tenant | E68 Stripe Payments | P3 | Yes |
-| QUIZ-975 | A refused token makes a free lesson fail | E68 Stripe Payments | P3 | No |
+| QUIZ-975 | A refused token makes a free lesson fail | E68 Stripe Payments | P3 | Yes |
 | QUIZ-976 | No route test covers the webhook 500, the checkout 409 or the return address | E68 Stripe Payments | P3 | No |
 | QUIZ-977 | No test covers the pending state of the lesson page "Log in again" button | E68 Stripe Payments | P4 | No |
 | QUIZ-978 | The checkout return address breaks on a list in x-forwarded-proto | E68 Stripe Payments | P4 | No |
