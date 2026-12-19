@@ -832,10 +832,22 @@ fastify.get('/api/track', async function (request, reply) {
     });
 })
 /**
-The role track with a branch in `area`, or undefined.
+QUIZ-994. The role tracks with the one the player came from first, so a
+branch that two tracks share links back to that one. An id that names no
+track leaves the order as it is.
 */
-function trackOfArea(area) {
-    const track = roleTracks.find(candidate => {
+function tracksPreferring(trackId) {
+    const preferred = roleTracks.filter(track => track.id === trackId);
+    const others = roleTracks.filter(track => track.id !== trackId);
+    return [...preferred, ...others];
+}
+
+/**
+The role track with a branch in `area`, or undefined. QUIZ-994: the track
+named by `trackId` wins when it holds the area.
+*/
+function trackOfArea(area, trackId) {
+    const track = tracksPreferring(trackId).find(candidate => {
         const hasArea = candidate.branches.some(branch => {
             const isInArea = areaOf(branch.id) === area;
             return isInArea;
@@ -852,7 +864,7 @@ An unknown area gives an empty list and nulls.
 fastify.get('/api/lessons', async function (request, reply) {
     const areaParameter = request.query.area ?? '';
     const area = String(areaParameter);
-    const track = trackOfArea(area);
+    const track = trackOfArea(area, request.query.track);
     const branch = track?.branches.find(candidate => {
         const isInArea = areaOf(candidate.id) === area;
         return isInArea;
@@ -884,7 +896,7 @@ QUIZ-492. The folklore claims of one AI area, from the ledger. No question text.
 fastify.get('/api/folklore', async function (request, reply) {
     const areaParameter = request.query.area ?? '';
     const area = String(areaParameter);
-    const track = trackOfArea(area);
+    const track = trackOfArea(area, request.query.track);
     const folklore = { claims: folkloreFor(area), trackId: track?.id ?? absent };
     reply.send(folklore);
 })
@@ -928,7 +940,7 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
         : {};
     // QUIZ-657, QUIZ-676. The next lesson in the reading order, or null for the last.
     const nextLesson = nextLessonOf(allLessons, lesson) ?? absent;
-    const view = buildLessonView(lesson, citationsByStem, roleTracks);
+    const view = buildLessonView(lesson, citationsByStem, tracksPreferring(request.query.track));
     const lessonPage = { ...view, branchId: view.branchId ?? absent, trackId: view.trackId ?? absent, ...bossFight, nextLesson };
     reply.send(lessonPage);
 })
