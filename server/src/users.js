@@ -89,11 +89,13 @@ class InMemoryUsers {
 
     /**
     A finished Checkout. It names the customer and opens the account, unless a
-    subscription event already set a status.
+    subscription event already set a live status. Stripe confirmed a live
+    subscription first, so an ended status gives way (QUIZ-1002).
     */
     async recordCheckout(playerId, customerId) {
         const row = this.#row(playerId);
-        const status = row.status ?? 'active';
+        const isLive = Boolean(row.status) && !ENDED_STATUSES.has(row.status);
+        const status = isLive ? row.status : 'active';
         this.#rows.set(playerId, { ...row, customerId, status });
     }
 
@@ -204,7 +206,10 @@ class PostgresUsers {
                 VALUES (${playerId}, ${customerId}, 'active')
                 ON CONFLICT (player_id) DO UPDATE
                     SET stripe_customer_id = EXCLUDED.stripe_customer_id,
-                        subscription_status = COALESCE(users.subscription_status, 'active'),
+                        subscription_status = CASE
+                            WHEN users.subscription_status IN ('canceled', 'incomplete_expired') THEN 'active'
+                            ELSE COALESCE(users.subscription_status, 'active')
+                        END,
                         updated_at = now()
             `;
         } catch (error) {
