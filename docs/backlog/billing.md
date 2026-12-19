@@ -131,7 +131,7 @@ If the first preview webhook gets a 400 for a good signature, that is the
 cause.
 
 ### QUIZ-953 · Paid content is locked without an entitlement
-**Type:** Feature | **Priority:** P2 | **Status:** Open
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-952
 **Discovered by:** the monetization question on 2026-12-19.
 
@@ -159,6 +159,13 @@ out of every paid lesson. `e2e/billing.spec.ts` covers the locked view and
 the button. The ticket stays open on its second criterion: no test has a
 verified Auth0 token, so the subscriber path is covered only through
 `users.isEntitled` in the unit tests. The QUIZ-952 test-mode run closes it.
+
+**Shipped:** 2026-12-19, in commits `2e0f8719`, `934dc1d6`, `992e8fe9` and
+`656ee4e4`. After the QUIZ-952 payment, the user reported that a paid branch
+opens on `localhost:3000` while logged in. This is the subscriber criterion,
+checked by hand and not by a test. `656ee4e4` made the track page say "Your
+login expired" and start a new login when Auth0 gives no token, which was the
+first failure of the run.
 
 ### QUIZ-954 · A paying player cancels or changes the card
 **Type:** Feature | **Priority:** P3 | **Status:** Open
@@ -240,7 +247,7 @@ account.
 |----|-------|------|----------|-----------|
 | QUIZ-951 | Decide what a player pays for | E68 Stripe Payments | P2 | Yes |
 | QUIZ-952 | A signed-in player pays, and the server records it | E68 Stripe Payments | P2 | Yes |
-| QUIZ-953 | Paid content is locked without an entitlement | E68 Stripe Payments | P2 | No |
+| QUIZ-953 | Paid content is locked without an entitlement | E68 Stripe Payments | P2 | Yes |
 | QUIZ-954 | A paying player cancels or changes the card | E68 Stripe Payments | P3 | No |
 | QUIZ-955 | Take live payments in production | E68 Stripe Payments | P3 | No |
 | QUIZ-956 | Deleting an account leaves its subscription billing | E68 Stripe Payments | P2 | Yes |
