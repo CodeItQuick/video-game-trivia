@@ -6,6 +6,7 @@ import { setAuth0Hook } from '../src/auth';
 import { fakeAuth } from './support/auth';
 import { mockFetchJson } from './support/fetch-stubs';
 import { noAuth0Hook } from './fixtures/auth.json';
+import { noHistoryState } from './fixtures/browser.json';
 
 /**
 QUIZ-134. A checkout with no tenant must run the site, so every function here
@@ -35,7 +36,7 @@ const emailOnlyAuth = () => fakeAuth({ user: { value: { email: 'alice@example.co
 afterEach(() => {
   setAuth0Hook(noAuth0Hook);
   vi.unstubAllGlobals();
-  globalThis.history.replaceState(null, '', '/');
+  globalThis.history.replaceState(noHistoryState, '', '/');
 });
 
 describe('useAuthSession — with no tenant configured', () => {
@@ -75,7 +76,7 @@ describe('useAuthSession — with a tenant and a session', () => {
   it('logs in with the current address as the place to come back to', async () => {
     const auth = fakeAuth();
     setAuth0Hook(() => auth);
-    globalThis.history.replaceState(null, '', '/?lesson=tool-selection&step=3');
+    globalThis.history.replaceState(noHistoryState, '', '/?lesson=tool-selection&step=3');
     const session = sessionFrom();
 
     await session.logIn();

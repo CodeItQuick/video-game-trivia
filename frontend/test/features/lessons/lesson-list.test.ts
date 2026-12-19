@@ -5,13 +5,14 @@ import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchByPathRefusing, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
 import { setAuth0Hook } from '../../../src/auth';
 import { expiredAuth } from '../../support/auth';
+import { noAuth0Hook } from '../../fixtures/auth.json';
 import { mountAndFlush } from '../../support/mounting';
 import { hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
 import { ungroupedLessons, unstartedLesson, unknownAreaListing } from '../../fixtures/api.json';
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  setAuth0Hook(null);
+  setAuth0Hook(noAuth0Hook);
   // QUIZ-629. jsdom has no scrollIntoView, so the scroll test adds one.
   delete (Element.prototype as Partial<Element>).scrollIntoView;
   globalThis.location.hash = '';
