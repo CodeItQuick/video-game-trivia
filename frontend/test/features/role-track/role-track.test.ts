@@ -630,6 +630,17 @@ describe('RoleTrack with billing on', () => {
     expect(chipText).toBe('Subscribers only');
   });
 
+  it('says that the login page did not open when no Auth0 tenant is set', async () => {
+    mockFetchJson(LOCKED_TRACK);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('The login page did not open. Try again.');
+  });
+
   it('asks a logged-out player to log in to subscribe', async () => {
     mockFetchJson(LOCKED_TRACK);
 

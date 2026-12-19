@@ -59,10 +59,13 @@ describe('useAuthSession — with no tenant configured', () => {
     expect(token).toBeNull();
   });
 
-  it('does not throw when the log in control is somehow reached', () => {
+  // QUIZ-974. The caller catches the rejection and says the login did not open.
+  it('rejects a login, because none can start', async () => {
     const session = sessionFrom();
-    const logIn = () => session.logIn();
-    expect(logIn).not.toThrow();
+
+    const loggingIn = session.logIn();
+
+    await expect(loggingIn).rejects.toThrow('No Auth0 tenant is configured');
   });
 });
 
