@@ -64,14 +64,19 @@ its metadata, so a subscription event that arrives before the Checkout event
 still finds its account.
 */
 async function createCheckoutUrl(config, { playerId, customerId, returnUrl }, fetchImpl = fetch) {
+    const returnWith = outcome => {
+        const address = new URL(returnUrl);
+        address.searchParams.set('checkout', outcome);
+        return address.href;
+    };
     const fields = {
         mode: 'subscription',
         'line_items[0][price]': config.priceId,
         'line_items[0][quantity]': '1',
         client_reference_id: playerId,
         'subscription_data[metadata][player_id]': playerId,
-        success_url: `${returnUrl}?checkout=success`,
-        cancel_url: `${returnUrl}?checkout=cancelled`,
+        success_url: returnWith('success'),
+        cancel_url: returnWith('cancelled'),
         ...(customerId && { customer: customerId }),
     };
     const url = await postForStripeUrl(config, '/checkout/sessions', fields, fetchImpl);

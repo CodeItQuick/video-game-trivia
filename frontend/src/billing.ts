@@ -48,6 +48,16 @@ True when the address is the one Stripe sends the player back to after a payment
 export const isCheckoutReturn = (search: string): boolean => new URLSearchParams(search).get('checkout') === 'success';
 
 /**
+QUIZ-964. The address without its `checkout` parameter, so a reload or the
+next sitting does not show the payment notice again.
+*/
+export const withoutCheckout = (href: string): string => {
+  const address = new URL(href);
+  address.searchParams.delete('checkout');
+  return address.href;
+};
+
+/**
 Whether billing is on, and whether this account is subscribed.
 */
 export type BillingStatus = { enabled: boolean; subscribed: boolean };
@@ -70,13 +80,14 @@ async function stripeSessionUrl(hostAddress: string, path: string, token: string
 }
 
 /**
-A Checkout URL for the monthly subscription, or null.
+A Checkout URL for the monthly subscription, or null. Stripe sends the player
+back to `trackId` (QUIZ-964).
 */
-export const checkoutUrl = (hostAddress: string, token: string | null): Promise<string | null> =>
-  stripeSessionUrl(hostAddress, '/api/checkout', token);
+export const checkoutUrl = (hostAddress: string, token: string | null, trackId: string): Promise<string | null> =>
+  stripeSessionUrl(hostAddress, `/api/checkout?track=${encodeURIComponent(trackId)}`, token);
 
 /**
 A Customer Portal URL, where a player cancels or changes the card, or null.
 */
-export const portalUrl = (hostAddress: string, token: string | null): Promise<string | null> =>
-  stripeSessionUrl(hostAddress, '/api/billing-portal', token);
+export const portalUrl = (hostAddress: string, token: string | null, trackId: string): Promise<string | null> =>
+  stripeSessionUrl(hostAddress, `/api/billing-portal?track=${encodeURIComponent(trackId)}`, token);

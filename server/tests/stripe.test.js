@@ -231,6 +231,18 @@ describe('createCheckoutUrl', () => {
         }]);
     });
 
+    it('keeps the track of the return address', async () => {
+        const requests = [];
+        const fetchImpl = recordingFetch(requests);
+        const config = { secretKey: 'sk_test_fake', webhookSecret: SECRET, priceId: 'price_9' };
+        const returnUrl = 'https://quiz.test/?track=ai-assisted-developer';
+
+        await createCheckoutUrl(config, { playerId: ACCOUNT, returnUrl }, fetchImpl);
+
+        const { success_url: successUrl } = requests[0].fields;
+        expect(successUrl).toBe('https://quiz.test/?track=ai-assisted-developer&checkout=success');
+    });
+
     it('throws when Stripe refuses', async () => {
         const config = { secretKey: 'sk_test_fake', webhookSecret: SECRET, priceId: 'price_missing' };
 

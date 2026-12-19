@@ -8,6 +8,7 @@ import { unbuiltBranchStanding } from '../../fixtures/api.json';
 import { setAuth0Hook } from '../../../src/auth';
 import { expiredAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
+import { noHistoryState } from '../../fixtures/browser.json';
 
 /**
 QUIZ-118. The page draws the role graph the server sends. It computes only
@@ -717,5 +718,33 @@ describe('RoleTrack with an expired login', () => {
     await flushPromises();
 
     expect(auth.loginWithRedirect).toHaveBeenCalledTimes(1);
+  });
+});
+
+// QUIZ-964. Stripe sends the payer back with ?checkout=success.
+describe('RoleTrack after a Checkout', () => {
+  const BILLED_TRACK = { ...TRACK, billing: { enabled: true, subscribed: true } };
+
+  afterEach(() => globalThis.history.replaceState(noHistoryState, '', '/'));
+
+  it('removes the checkout parameter from the address', async () => {
+    globalThis.history.replaceState(noHistoryState, '', '/?track=backend-developer&checkout=success');
+    mockFetchJson(BILLED_TRACK);
+
+    await mountTrack();
+
+    expect(globalThis.location.search).toBe('?track=backend-developer');
+  });
+
+  it('does not say again that the payment was received', async () => {
+    globalThis.history.replaceState(noHistoryState, '', '/?track=backend-developer&checkout=success');
+    mockFetchJson(BILLED_TRACK);
+    const first = await mountTrack();
+    first.unmount();
+
+    const remounted = await mountTrack();
+
+    const notices = remounted.findAll('.track-billing__note[role="status"]');
+    expect(notices).toHaveLength(0);
   });
 });

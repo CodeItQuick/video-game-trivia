@@ -1195,12 +1195,16 @@ fastify.get('/api/question-history', async function (request, reply) {
 
 /**
 Where Stripe sends the player back. APP_URL wins, so a proxy cannot choose it.
+QUIZ-964. A known track id in ?track= comes back with the player, so the
+app opens the track that the player left.
 */
 function returnUrlOf(request) {
     const configured = (process.env.APP_URL ?? '').trim();
-    if (configured) {return configured;}
     const protocol = request.headers['x-forwarded-proto'] ?? request.protocol;
-    return `${protocol}://${request.headers.host}/`;
+    const address = new URL(configured || `${protocol}://${request.headers.host}/`);
+    const track = request.query?.track;
+    if (typeof track === 'string' && trackById(track)) {address.searchParams.set('track', track);}
+    return address.href;
 }
 
 /**

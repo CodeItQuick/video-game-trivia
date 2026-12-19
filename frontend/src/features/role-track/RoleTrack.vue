@@ -153,6 +153,7 @@ import {
   SUBSCRIPTION_OFFER,
   checkoutUrl,
   isCheckoutReturn,
+  withoutCheckout,
   portalUrl,
   type BillingStatus,
 } from '../../billing';
@@ -364,6 +365,9 @@ const redirecting = ref(false);
 
 // QUIZ-952. Read once: Stripe sends the player back with ?checkout=success.
 const isReturnFromCheckout = isCheckoutReturn(globalThis.location.search);
+if (globalThis.location.search.includes('checkout=')) {
+  globalThis.history.replaceState(globalThis.history.state, '', withoutCheckout(globalThis.location.href));
+}
 
 /**
 Goes to a Stripe page, or says that it could not open.
@@ -385,7 +389,7 @@ const goToStripe = async (sessionUrlFor: typeof checkoutUrl) => {
     }
     return;
   }
-  const url = await sessionUrlFor(properties.hostAddress, token);
+  const url = await sessionUrlFor(properties.hostAddress, token, track.value!.id);
   if (url) {
     globalThis.location.assign(url);
     return;

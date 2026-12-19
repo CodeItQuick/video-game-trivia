@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { checkoutUrl, isCheckoutReturn, portalUrl } from '../src/billing';
+import { checkoutUrl, isCheckoutReturn, portalUrl, withoutCheckout } from '../src/billing';
 import { startQuiz } from '../src/start-quiz';
 import { HOST } from './support/api';
 import { mockFetchJson, mockFetchStatus } from './support/fetch-stubs';
@@ -17,10 +17,10 @@ describe('checkoutUrl', () => {
   it('asks the server for a Checkout with the token', async () => {
     mockFetchJson({ url: 'https://checkout.stripe.test/session' });
 
-    await checkoutUrl(HOST, 'a-token');
+    await checkoutUrl(HOST, 'a-token', 'ai-assisted-developer');
 
     const fetchStub = vi.mocked(fetch);
-    expect(fetchStub).toHaveBeenCalledWith('http://localhost:3000/api/checkout', {
+    expect(fetchStub).toHaveBeenCalledWith('http://localhost:3000/api/checkout?track=ai-assisted-developer', {
       method: 'POST',
       headers: { Authorization: 'Bearer a-token' },
     });
@@ -29,7 +29,7 @@ describe('checkoutUrl', () => {
   it('answers the URL of the Checkout', async () => {
     mockFetchJson({ url: 'https://checkout.stripe.test/session' });
 
-    const url = await checkoutUrl(HOST, 'a-token');
+    const url = await checkoutUrl(HOST, 'a-token', 'ai-assisted-developer');
 
     expect(url).toBe('https://checkout.stripe.test/session');
   });
@@ -37,7 +37,7 @@ describe('checkoutUrl', () => {
   it('asks nothing without a session, because only an account can pay', async () => {
     mockFetchJson({ url: 'https://checkout.stripe.test/session' });
 
-    await checkoutUrl(HOST, signedOutToken);
+    await checkoutUrl(HOST, signedOutToken, 'ai-assisted-developer');
 
     const fetchStub = vi.mocked(fetch);
     expect(fetchStub).not.toHaveBeenCalled();
@@ -48,7 +48,7 @@ describe('portalUrl', () => {
   it('answers null when the server has no subscription to manage', async () => {
     mockFetchStatus(404);
 
-    const url = await portalUrl(HOST, 'a-token');
+    const url = await portalUrl(HOST, 'a-token', 'ai-assisted-developer');
 
     expect(url).toBeNull();
   });
@@ -75,5 +75,13 @@ describe('isCheckoutReturn', () => {
     const isReturn = isCheckoutReturn('?checkout=cancelled');
 
     expect(isReturn).toBe(false);
+  });
+});
+
+describe('withoutCheckout', () => {
+  it('removes the checkout parameter and keeps the track', () => {
+    const address = withoutCheckout('http://localhost:3000/?track=ai-assisted-developer&checkout=success');
+
+    expect(address).toBe('http://localhost:3000/?track=ai-assisted-developer');
   });
 });
