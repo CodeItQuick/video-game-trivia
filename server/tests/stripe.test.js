@@ -236,6 +236,17 @@ describe('applyEvent', () => {
         expect(applied).toBe(false);
     });
 
+    // QUIZ-999. Stripe times events to the second, so two can tie.
+    it('keeps a cancellation when an update of the same second arrives after it', async () => {
+        const users = await subscribedUsers();
+        await applyEvent(subscriptionEvent('customer.subscription.deleted', 'active', 300), users);
+
+        await applyEvent(subscriptionEvent('customer.subscription.updated', 'active', 300), users);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(false);
+    });
+
     it('keeps a cancellation when an older update arrives after it', async () => {
         const users = await subscribedUsers();
         await applyEvent(subscriptionEvent('customer.subscription.updated', 'active', 100), users);
