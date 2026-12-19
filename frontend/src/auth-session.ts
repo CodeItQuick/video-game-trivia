@@ -21,7 +21,10 @@ export interface AuthSession {
   The name Auth0 holds, or the email, or null.
   */
   name: ComputedRef<string | null>;
-  logIn: () => void;
+  /**
+  Resolves when the browser leaves for Auth0. Rejects when the login cannot start.
+  */
+  logIn: () => Promise<void>;
   logOut: () => void;
   /**
   The access token for the API, or null when there is no session.
@@ -36,7 +39,7 @@ const loggedOut = (): AuthSession => {
     available: false,
     isAuthenticated,
     name,
-    logIn: () => {},
+    logIn: async () => {},
     logOut: () => {},
     token: async () => absent,
   };

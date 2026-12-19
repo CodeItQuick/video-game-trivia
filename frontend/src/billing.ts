@@ -35,6 +35,11 @@ export const CHECKOUT_RETURNED =
 What the track page says when the page shows a login but Auth0 gives no
 token for it. The page then starts a new login.
 */
+/**
+QUIZ-963. Auth0 refused to start a login, for example with a configuration error.
+*/
+export const LOGIN_NOT_STARTED = 'The login page did not open. Try again.';
+
 export const LOGIN_EXPIRED = 'Your login expired. Log in again to continue.';
 
 /**

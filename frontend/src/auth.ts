@@ -39,7 +39,7 @@ The shape `auth-session.ts` uses. Narrower than the SDK's, on purpose.
 export type Auth0Vue = {
   isAuthenticated: { value: boolean };
   user: { value: { name?: string; email?: string; sub?: string } | undefined };
-  loginWithRedirect: () => void;
+  loginWithRedirect: () => Promise<void>;
   logout: (options: { logoutParams: { returnTo: string } }) => void;
   getAccessTokenSilently: () => Promise<string>;
 };

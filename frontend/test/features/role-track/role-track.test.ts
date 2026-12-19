@@ -679,6 +679,34 @@ describe('RoleTrack with an expired login', () => {
     expect(auth.loginWithRedirect).not.toHaveBeenCalled();
   });
 
+  it('turns the button back on when the login does not start', async () => {
+    const auth = expiredAuth();
+    vi.mocked(auth.loginWithRedirect).mockRejectedValue(new Error('bad configuration'));
+    setAuth0Hook(() => auth);
+    mockFetchJson(BILLED_TRACK);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const button = wrapper.get('#subscribe');
+    expect([button.text(), button.attributes('disabled')]).toEqual(['Subscribe', undefined]);
+  });
+
+  it('says that the login page did not open', async () => {
+    const auth = expiredAuth();
+    vi.mocked(auth.loginWithRedirect).mockRejectedValue(new Error('bad configuration'));
+    setAuth0Hook(() => auth);
+    mockFetchJson(BILLED_TRACK);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('The login page did not open. Try again.');
+  });
+
   it('starts a new login', async () => {
     const auth = expiredAuth();
     setAuth0Hook(() => auth);

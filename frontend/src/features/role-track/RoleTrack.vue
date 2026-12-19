@@ -149,6 +149,7 @@ import { quizRegistry } from '../../quiz-registry/quiz-registry';
 import {
   CHECKOUT_RETURNED,
   LOGIN_EXPIRED,
+  LOGIN_NOT_STARTED,
   SUBSCRIPTION_OFFER,
   checkoutUrl,
   isCheckoutReturn,
@@ -375,7 +376,13 @@ const goToStripe = async (sessionUrlFor: typeof checkoutUrl) => {
   // login can fix that, so the player is told and sent to one.
   if (!token) {
     error.value = LOGIN_EXPIRED;
-    session.logIn();
+    try {
+      await session.logIn();
+    } catch {
+      // QUIZ-963. The browser stays here, so the button works again.
+      redirecting.value = false;
+      error.value = LOGIN_NOT_STARTED;
+    }
     return;
   }
   const url = await sessionUrlFor(properties.hostAddress, token);
