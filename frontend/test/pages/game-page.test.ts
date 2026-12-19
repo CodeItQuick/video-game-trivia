@@ -476,8 +476,7 @@ describe('GamePage - the track link', () => {
   });
 
   // QUIZ-892: `/` opens the first listed track, and an unlisted track still opens
-  // from its link. E69: Forward Deployment Engineer is unlisted until its FDE
-  // branches have lessons.
+  // from its link.
   it.each([
     { search: '', opened: 'ai-assisted-developer' },
     { search: '?track=backend-developer', opened: 'backend-developer' },
@@ -507,6 +506,7 @@ describe('GamePage - navbar', () => {
     const items = propertyOf(wrapper, 'Navbar', 'items');
     expect(items).toEqual([
       { id: 'ai-assisted-developer', label: 'AI-Assisted Developer' },
+      { id: 'forward-deployment-engineer', label: 'Forward Deployment Engineer' },
     ]);
   });
 
