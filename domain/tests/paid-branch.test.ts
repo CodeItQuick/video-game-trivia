@@ -30,6 +30,15 @@ describe('isPaidQuestionerType', () => {
         expect(isPaid).toBe(true);
     });
 
+    // QUIZ-979. A track with no branches has no first branch to free.
+    it('still charges for a later branch when another track has no branches', () => {
+        const emptyTrack: RoleTrack = { id: 'empty', label: 'Empty', branches: [] };
+
+        const isPaid = isPaidQuestionerType([emptyTrack, firstTrack], 'paid-bank');
+
+        expect(isPaid).toBe(true);
+    });
+
     it('frees a bank that no track places', () => {
         const isPaid = isPaidQuestionerType(tracks, 'unplaced-bank');
 
