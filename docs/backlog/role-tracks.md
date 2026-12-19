@@ -3071,7 +3071,7 @@ and every branch of the track has a bank.
 ---
 
 ### QUIZ-989 · Write the Customer Discovery lessons
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-982
 **Discovered by:** planning E69 on 2026-12-19.
 
@@ -3085,10 +3085,12 @@ and every branch of the track has a bank.
 - `check-lessons.ts` reports no claim with no lesson for the area
 - Tests, build and linter pass
 
+**Shipped:** 2026-12-19, batch in a parallel worktree. `domain/src/lessons/customer-discovery.ts` holds 12 lessons that cover all 40 keyed claims, with boss fights of 3 or 4 questions and no groups. A fresh read against the ledger corrected six sentences. check-lessons reports 0 claims with no lesson (`5e563a03`, `86b665c5`).
+
 ---
 
 ### QUIZ-990 · Write the Solution Scoping lessons
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-984
 **Discovered by:** planning E69 on 2026-12-19.
 
@@ -3102,10 +3104,12 @@ and every branch of the track has a bank.
 - `check-lessons.ts` reports no claim with no lesson for the area
 - Tests, build and linter pass
 
+**Shipped:** 2026-12-19, batch in a parallel worktree. `domain/src/lessons/solution-scoping.ts` holds 13 lessons that cover all 40 keyed claims, and `adding-people-to-a-late-project` keeps a `close` paragraph for its one finding. A fresh read corrected nine strings. check-lessons reports 0 claims with no lesson (`b7db6f35`, `d73d7363`).
+
 ---
 
 ### QUIZ-991 · Write the Systems Integration lessons
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-986
 **Discovered by:** planning E69 on 2026-12-19.
 
@@ -3119,10 +3123,12 @@ and every branch of the track has a bank.
 - `check-lessons.ts` reports no claim with no lesson for the area
 - Tests, build and linter pass
 
+**Shipped:** 2026-12-19, batch in a parallel worktree. `domain/src/lessons/systems-integration.ts` holds 13 lessons that cover all 40 keyed claims, with no myths, because no folklore row keys a question. A fresh read corrected seven strings. check-lessons reports 0 claims with no lesson (`767f85f5`, `87a2f80a`).
+
 ---
 
 ### QUIZ-992 · Write the Pilots & Handover lessons
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-988
 **Discovered by:** planning E69 on 2026-12-19.
 
@@ -3136,10 +3142,12 @@ and every branch of the track has a bank.
 - `check-lessons.ts` reports no claim with no lesson for the area
 - Tests, build and linter pass
 
+**Shipped:** 2026-12-19, batch in a parallel worktree. `domain/src/lessons/pilot-delivery.ts` holds 13 lessons that cover all 40 keyed claims, with eight myths. A fresh read corrected eight strings. check-lessons reports 0 claims with no lesson (`dd1746fb`, `682032ec`).
+
 ---
 
 ### QUIZ-993 · List the FDE track in the navbar
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-989, QUIZ-990, QUIZ-991, QUIZ-992
 **Discovered by:** planning E69 on 2026-12-19.
 
@@ -3149,6 +3157,8 @@ and every branch of the track has a bank.
 - `LINKABLE_TRACKS` names the track with `listed: true`
 - The navbar tests and the e2e specs that read the navbar expect it
 - Tests, build and linter pass, and `interface-review` passes on the change
+
+**Shipped:** 2026-12-19. `frontend/src/track-link.ts` lists Forward Deployment Engineer, so the navbar names it beside AI-Assisted Developer, and the navbar test in `game-page.test.ts` expects both. The interface review approved the change. Frontend 1513 tests pass (`9d50d45d`, `dbafc9fe`).
 
 ---
 
@@ -3191,6 +3201,16 @@ others. QUIZ-718 removed the same kind of copy for the branch quizzes with
 - Tests, build and linter pass, and `interface-review` passes on the change
 
 ---
+
+### QUIZ-1010 · Ledger row solution_scoping-48 states the prototype risk backwards
+**Type:** Defect | **Priority:** P3
+**Discovered by:** the fresh read of the Solution Scoping lessons on 2026-12-19, during E69. The row says "Using production code as a prototype puts product quality at risk". Its own evidence column says that [60] measured lower robustness in prototype code, and the lesson reads it that way: prototype code that ships as the product.
+
+The cost: the bank question and the lesson key on the row, so a reader who checks the row against the lesson finds them reversed.
+
+**Acceptance Criteria:**
+- The claim text of `solution_scoping-48` matches its sources, read against [60] and [61]
+- The lesson and the bank question that cite the row still agree with it
 
 ## Summary Table
 
@@ -3282,10 +3302,11 @@ others. QUIZ-718 removed the same kind of copy for the branch quizzes with
 | QUIZ-986 | Add the Systems Integration branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-987 | Open a Pilots & Handover evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-988 | Add the Pilots & Handover branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | Yes |
-| QUIZ-989 | Write the Customer Discovery lessons | E69 Forward Deployment Engineer Track | P2 | No |
-| QUIZ-990 | Write the Solution Scoping lessons | E69 Forward Deployment Engineer Track | P2 | No |
-| QUIZ-991 | Write the Systems Integration lessons | E69 Forward Deployment Engineer Track | P2 | No |
-| QUIZ-992 | Write the Pilots & Handover lessons | E69 Forward Deployment Engineer Track | P2 | No |
-| QUIZ-993 | List the FDE track in the navbar | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-989 | Write the Customer Discovery lessons | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-990 | Write the Solution Scoping lessons | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-991 | Write the Systems Integration lessons | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-992 | Write the Pilots & Handover lessons | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-993 | List the FDE track in the navbar | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-994 | A lesson of a shared branch links back to the first track that holds it | E69 Forward Deployment Engineer Track | P3 | No |
 | QUIZ-1009 | Draw the three role-test results screens from one component | E69 Forward Deployment Engineer Track | P3 | No |
+| QUIZ-1010 | Ledger row solution_scoping-48 states the prototype risk backwards | E69 Forward Deployment Engineer Track | P3 | No |
