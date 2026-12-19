@@ -457,7 +457,7 @@ login, the rejection is not handled, and the button does nothing.
 ---
 
 ### QUIZ-968 · A failed database read lets a subscriber pay twice
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 `PostgresUsers.isEntitled` in `server/src/users.js` returns false when the read fails (QUIZ-960). `POST /api/checkout` in `server/src/app.js` uses that value for its 409 check, so a subscriber passes it. `customerOf` also returns nothing, and Stripe makes a new customer and a second subscription. A probe in the review printed `isEntitled false` and `customerOf null` for a throwing `sql`.
@@ -467,6 +467,8 @@ login, the rejection is not handled, and the button does nothing.
 **Acceptance Criteria:**
 - `POST /api/checkout` answers 503, not a Checkout URL, when the account read fails.
 - A failed read still locks paid content.
+
+**Shipped:** 2026-12-19. `checkoutState` in `server/src/users.js` reads the status and the customer in one query and throws when the read fails. `POST /api/checkout` answers 503 on that throw, before the 409 check and before Stripe. `isEntitled` still answers false on a failed read, so paid content stays locked. Two tests in `server/tests/users.test.js` cover the read. No route test covers the 503, because `app.js` has no way to inject a failing store (QUIZ-976).
 
 ---
 
@@ -636,7 +638,7 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 | QUIZ-965 | No test covers the subscriber side of the track page | E68 Stripe Payments | P4 | Yes |
 | QUIZ-966 | "Log in to subscribe" fails with no message when the login does not start | E68 Stripe Payments | P4 | Yes |
 | QUIZ-967 | The e2e suite locks the paid branches | E68 Stripe Payments | P2 | Yes |
-| QUIZ-968 | A failed database read lets a subscriber pay twice | E68 Stripe Payments | P2 | No |
+| QUIZ-968 | A failed database read lets a subscriber pay twice | E68 Stripe Payments | P2 | Yes |
 | QUIZ-969 | Two live subscriptions lock an account that still pays | E68 Stripe Payments | P2 | No |
 | QUIZ-970 | A past-due subscriber can start a second subscription | E68 Stripe Payments | P2 | No |
 | QUIZ-971 | A subscription event after an account deletion makes the users row again | E68 Stripe Payments | P2 | No |
