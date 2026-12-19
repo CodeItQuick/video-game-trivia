@@ -203,6 +203,23 @@ failure at an integration point. ADR 0003 sets three lines:
   database stays with `databases`. The outcome of a migration to microservices
   stays with `system_design`.
 
+**`solution_scoping` was added on 2026-12-19 by QUIZ-983**, for the Solution
+Scoping branch of the Forward Deployment Engineer track (E69). It owns the
+commitment that an engineer makes to a customer about a software solution:
+software estimates as a commitment and their overrun risk, the contract and
+bidding process, scope negotiation with a customer, build-or-buy choices, and
+proofs of concept against production builds. Two neighbours bound it (ADR 0003):
+
+- **`agile` keeps how an estimate is produced inside a team.** Estimation
+  techniques, story points and velocity, expert judgment against models, and the
+  biases of the estimator (anchoring, optimism, the Cone of Uncertainty) stay in
+  `docs/research/practice/agile.md` (`agile-17` to `-23`, `-60`, `-61`, `-71` to
+  `-76`, `-102` to `-108`), and so does sprint-level story selection. This ledger
+  grades what happens to the estimate after it becomes a price or a promise.
+- **`customer_discovery` keeps problem interviews and requirement elicitation.**
+  This ledger starts when a requirement exists and its cost, priority or change
+  is negotiated.
+
 **`security` was moved in on 2026-08-30 by QUIZ-092**, and its bank splits the
 same way. Most of it is definitional: what SAST stands for, what a salt is, the
 difference between authentication and authorisation. None of that is an empirical
