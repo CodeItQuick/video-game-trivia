@@ -64,7 +64,7 @@ before a route or a table exists.
 product vision of `README.md`.
 
 ### QUIZ-952 · A signed-in player pays, and the server records it
-**Type:** Feature | **Priority:** P2 | **Status:** Open
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-951
 **Discovered by:** the monetization question on 2026-12-19.
 
@@ -103,7 +103,9 @@ open on its first criterion, which needs the person's Stripe test keys:
 2. Put `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` and `STRIPE_WEBHOOK_SECRET` in
    `server/.env`.
 3. Run `npm run migrate -- 012` in `server/`.
-4. Run `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
+4. Run `stripe listen --events checkout.session.completed,customer.subscription.created,customer.subscription.updated,customer.subscription.deleted --forward-to localhost:3000/api/stripe/webhook`.
+   Stripe CLI 1.57 refuses `stripe listen` without `--events`. Put the
+   `whsec_` secret that it prints in `STRIPE_WEBHOOK_SECRET`.
 5. Pay with the Stripe test card while logged in, then check the `users` row.
 
 **Checked 2026-12-19 in Stripe test mode.** `createCheckoutUrl` made a
@@ -112,8 +114,17 @@ subscription Checkout on `checkout.stripe.com` with the test key. The
 Stripe refused as "No such price". It now holds the price of that product,
 `price_1UoIxaJnhumdhkcLrYgPzhOI`, 900 a month in CAD, and a Checkout from the
 file works. `server/.env` now has `AUTH0_DOMAIN` and `AUTH0_AUDIENCE`, copied
-from `frontend/.env.local`. Steps 4 and 5 are left: the Stripe CLI is not
-installed, and a payment needs a person to log in.
+from `frontend/.env.local`.
+
+**Shipped:** 2026-12-19, in commits `934dc1d6` and `8b71a1df`. The user paid
+in Stripe test mode with the test card while logged in. `stripe listen`
+forwarded `checkout.session.completed`, `customer.subscription.created` and
+`customer.subscription.updated`, and the webhook answered 200 to each. The
+`users` table holds one row for the account, with a customer id, the status
+`active` and a period end of 2027-01-19. The route that reports it is
+`GET /api/billing`, not the `GET /api/entitlement` that the value line names.
+Migrations 011 and 012 are applied to the database in `server/.env`, and
+`npm run check:schema` reports it up to date.
 
 On Vercel, `@vercel/node` can read the request body before Fastify sees it.
 If the first preview webhook gets a 400 for a good signature, that is the
@@ -228,7 +239,7 @@ account.
 | ID | Title | Epic | Priority | Complete? |
 |----|-------|------|----------|-----------|
 | QUIZ-951 | Decide what a player pays for | E68 Stripe Payments | P2 | Yes |
-| QUIZ-952 | A signed-in player pays, and the server records it | E68 Stripe Payments | P2 | No |
+| QUIZ-952 | A signed-in player pays, and the server records it | E68 Stripe Payments | P2 | Yes |
 | QUIZ-953 | Paid content is locked without an entitlement | E68 Stripe Payments | P2 | No |
 | QUIZ-954 | A paying player cancels or changes the card | E68 Stripe Payments | P3 | No |
 | QUIZ-955 | Take live payments in production | E68 Stripe Payments | P3 | No |
