@@ -20,13 +20,13 @@ export const pilotsThatDoNotScale: Lesson = {
     idea: 'Suppose that your pilot at one customer site went well. The users liked it, the numbers looked good, and the sponsor wants to roll it out to every site next quarter. It is tempting to read the pilot as a small rehearsal of the full rollout. What does a good pilot tell you about the rollout? This lesson looks at pilots in health and care technology and in software engineering, in studies from 2010 to 2026.',
     show: {
         illustrative: false,
-        alt: 'Many technology pilots do not scale up, spread or last, in health and care technology studies followed for up to three years. A pilot is not a small version of a full implementation: it has its own problems of scope, technical faults and user commitment, in two health information system pilots in Denmark and Australia. Industry practitioners want company-specific pilot projects before a company-wide roll-out more than academic empirical evaluation, in one 2023 survey on technology transfer in software engineering.',
+        alt: 'Many technology pilots do not scale up, spread or last, in health and care technology studies that include six programs followed for up to three years. A pilot is not a small version of a full implementation: it has its own problems of scope, technical faults and user commitment, in two health information system pilots in Denmark and Australia. Industry practitioners want company-specific pilot projects before a company-wide roll-out more than academic empirical evaluation, in one 2023 survey on technology transfer in software engineering.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Setting and year'],
             // QUIZ-992. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['A pilot that worked against a service that lasted', 'Many pilots do not scale up, spread or last, and complex programs rarely, if ever, became routine service', 'Health and care technology, up to three years'],
+                ['A pilot that worked against a service that lasted', 'Many pilots do not scale up, spread or last, and complex programs rarely, if ever, became routine service', 'Health and care technology programs and reviews'],
                 ['A pilot against a small full rollout', 'A pilot has its own problems of scope, technical faults and user commitment', 'Two health information system pilots'],
                 ['Pilot projects against academic evaluation', 'Practitioners want company-specific pilots before a company-wide roll-out', 'One 2023 survey, software engineering'],
             ],
@@ -40,7 +40,7 @@ export const pilotsThatDoNotScale: Lesson = {
             text: 'Does a pilot that works go on to scale up? Many technology pilots do not scale up, spread or last, and programs with complexity in several domains rarely, if ever, became part of routine service. The row comes from health and care technology: six programs followed for up to three years, a 2026 review of 19 East African studies in which no intervention met its scale-up criteria, and a national registry that needed seven years of pilots to reach scale. You must judge for yourself how far this transfers to a software engagement.',
             claimId: 'pilot_delivery-01',
             check: { statement: 'In health and care technology, programs complex in several domains rarely, if ever, became routine service.', verdict: 'True' },
-            badge: 'Health and care technology, up to three years',
+            badge: 'Health and care technology programs and reviews',
             withMyth: true,
         },
         {
@@ -73,7 +73,7 @@ export const pilotsThatDoNotScale: Lesson = {
             { label: 'The pilot team', text: 'At the pilot site, two engineers from the project team sat with the users each week. At the other sites, no one from the team was there.' },
             {
                 label: 'The scale-up studies', claimId: 'pilot_delivery-01',
-                text: 'In health and care technology, many technology pilots did not scale up, spread or last, in programs followed for up to three years.',
+                text: 'In health and care technology, many technology pilots did not scale up, spread or last. The studies include six programs followed for up to three years.',
             },
         ],
         suspects: ['A defect in the release for the new sites', 'A smaller budget for each site', 'The pilot had a project team on site, and the rollout did not'],
@@ -247,7 +247,7 @@ export const proofsOfConceptThatStall: Lesson = {
             heading: 'Proof of concept against production, for generative AI',
             text: 'How many enterprise generative AI projects get past the proof of concept? Most enterprise generative AI projects stay at the proof-of-concept stage. The row draws on 31 projects with first-hand access in 2025 and a 2026 synthesis of field studies, a preprint. The selection was not systematic, and the row gives no exact share.',
             claimId: 'pilot_delivery-44',
-            check: { statement: 'In 31 enterprise projects studied in 2025, most generative AI projects stayed at the proof-of-concept stage.', verdict: 'True' },
+            check: { statement: 'Two sources from 2025 and 2026 found that most enterprise generative AI projects stay at proof of concept.', verdict: 'True' },
             badge: '31 projects in 2025, a 2026 preprint',
             withMyth: true,
         },
@@ -542,7 +542,7 @@ export const bringingTheReceiversInEarly: Lesson = {
     idea: 'Suppose that you build a system for a customer, and their own team will maintain it after you leave. The users are busy, the maintainers are on another project, and the plan is to meet both at the handover. Who should be in the room while you build? This lesson looks at the people who receive a system, in studies from 1984 to 2014.',
     show: {
         illustrative: false,
-        alt: 'User participation in development has a small to moderate positive effect on system success, stronger on attitudes and satisfaction than on productivity, in meta-analyses of 25 and 82 studies and a review of 87 studies. Including the maintenance staff in the development process improves a software handover, in 30 agile teams in 2013 and one ABB case. In a handover, receiving teams find the largest gaps in the usefulness of design and requirements documentation, in the same 30 agile teams and one ABB case.',
+        alt: 'User participation in development has a small to moderate positive effect on system success, stronger on attitudes and satisfaction than on productivity, in meta-analyses of 25 and 82 studies and a review of 87 studies. Including the maintenance staff in the development process improves a software handover, in 30 agile teams in 2013 and one ABB case. In a handover, receiving teams find the largest gaps in the usefulness of design and requirements documentation, in the same 30 agile teams, and one ABB case found the transferred documentation lacking.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Setting and year'],
@@ -668,7 +668,7 @@ export const whatAHandoverLoses: Lesson = {
             heading: 'Five core problems of a handover',
             text: 'What goes wrong when a system changes hands? The core problems of a software handover are insufficient system knowledge, missing domain knowledge, insufficient communication, inadequate documentation and changes that are hard to track. The row draws on five IT organizations in 2010, extended to 61 companies by the same group. One ABB case adds that maintenance was not planned for.',
             claimId: 'pilot_delivery-15',
-            check: { statement: 'Studies from 2010 named missing domain knowledge as a core problem of a software handover.', verdict: 'True' },
+            check: { statement: 'A 2010 study of five IT organizations named missing domain knowledge as a core problem of a software handover.', verdict: 'True' },
             badge: 'Five organizations 2010, then 61 companies',
         },
         {
@@ -701,7 +701,7 @@ export const whatAHandoverLoses: Lesson = {
         ],
         suspects: ['The customer team lacks the skills', 'The system has poor test coverage', 'Changes that are hard to track'],
         culprit: 2,
-        solution: 'Changes that are hard to track. The customer team had the same training, which rules out skill, and the tests catch each break, which rules out coverage. The late changes carry no reason and no ticket. Studies from 2010 named changes that are hard to track as a core problem of a software handover.',
+        solution: 'Changes that are hard to track. The customer team had the same training, which rules out skill, and the tests catch each break, which rules out coverage. The late changes carry no reason and no ticket. A 2010 study of five IT organizations, extended to 61 companies, named changes that are hard to track as a core problem of a software handover.',
     },
     shipIt: {
         heading: 'Ship it',
