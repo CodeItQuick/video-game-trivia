@@ -289,7 +289,8 @@ const load = async () => {
     // QUIZ-961. Without its token a subscriber sees every paid branch locked,
     // so the page says why. A new login starts from the Subscribe button, not
     // here: a login that Auth0 cannot refresh would loop on every load.
-    if (!token && session.isAuthenticated.value) {
+    // QUIZ-973. With billing off the page has no login to offer, so it says nothing.
+    if (!token && session.isAuthenticated.value && track.value?.billing?.enabled) {
       error.value = LOGIN_EXPIRED;
       isLoginExpired.value = true;
     }
