@@ -608,3 +608,30 @@ describe('RoleTrack – the 10-question role test', () => {
     expect(fetchMock).not.toHaveBeenCalledWith(aTaggedRequest);
   });
 });
+
+// QUIZ-953. Billing is on and the player has no subscription.
+describe('RoleTrack with billing on', () => {
+  const LOCKED_TRACK = {
+    ...TRACK,
+    billing: { enabled: true, subscribed: false },
+    branches: [branch('fundamentals', 'Fundamentals', 'developer'), { ...SENIOR_CONCURRENCY, locked: true }],
+  };
+
+  it('marks a locked branch in words', async () => {
+    mockFetchJson(LOCKED_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const chipText = wrapper.get('#branch-concurrency .chip').text();
+    expect(chipText).toBe('Subscribers only');
+  });
+
+  it('asks a logged-out player to log in to subscribe', async () => {
+    mockFetchJson(LOCKED_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const buttonText = wrapper.get('#subscribe').text();
+    expect(buttonText).toBe('Log in to subscribe');
+  });
+});

@@ -760,3 +760,15 @@ describe('LessonPage ship-it hook', () => {
     expect(stepCount).toBe('Step 5 of 7');
   });
 });
+
+// QUIZ-953. A lesson of a paid branch, for a player with no subscription.
+describe('LessonPage on a locked branch', () => {
+  it('says that the lesson needs a subscription', async () => {
+    mockFetchStatus(402);
+
+    const wrapper = await mountLesson();
+
+    const lockedText = wrapper.get('#lesson-locked p').text();
+    expect(lockedText).toBe('This branch needs a subscription. The first branch of each track is free.');
+  });
+});

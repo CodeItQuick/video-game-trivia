@@ -1,5 +1,6 @@
 import { playerId } from './player-identity';
 import absentValues from './absent.json';
+import { SUBSCRIPTION_REQUIRED } from './billing';
 
 const { absent } = absentValues;
 
@@ -47,6 +48,11 @@ export async function startQuiz(
     const startUrl = `${hostAddress}/api/?questioner_type=${questionerType}&player_id=${playerId()}${tags}`;
     const authOptions = token ? [{ headers: { Authorization: `Bearer ${token}` } }] : [];
     const response = await fetch(startUrl, ...authOptions);
+    // QUIZ-953. A later branch needs a subscription.
+    if (response.status === 402) {
+      const locked = refused(SUBSCRIPTION_REQUIRED);
+      return locked;
+    }
     if (!response.ok) {
       const message = `Server error: ${response.status}`;
       throw new Error(message);

@@ -39,6 +39,22 @@
       </p>
     </div>
 
+    <!-- QUIZ-953, QUIZ-954. Shown only where billing is configured. -->
+    <div v-if="!loading && track?.billing?.enabled" class="track-billing">
+      <p v-if="isReturnFromCheckout" class="track-billing__note" role="status">{{ CHECKOUT_RETURNED }}</p>
+      <template v-if="track.billing.subscribed">
+        <AppButton id="manage-subscription" variant="secondary" :disabled="redirecting" @click="openPortal">
+          {{ redirecting ? 'Opening…' : 'Manage subscription' }}
+        </AppButton>
+      </template>
+      <template v-else>
+        <p class="track-billing__note">{{ SUBSCRIPTION_OFFER }}</p>
+        <AppButton id="subscribe" variant="secondary" :disabled="redirecting" @click="subscribe">
+          {{ redirecting ? 'Opening…' : session.isAuthenticated.value ? 'Subscribe' : 'Log in to subscribe' }}
+        </AppButton>
+      </template>
+    </div>
+
     <p v-if="loading" class="track-status">Loading the track…</p>
 
     <div v-else-if="!track" class="error-banner" role="alert">
@@ -88,6 +104,8 @@
                 After {{ branch.dependsOn.map(labelFor).join(' and ') }}
               </p>
               <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
+              <!-- QUIZ-953. Said in words, so the lock is not an icon alone. -->
+              <span v-if="branch.locked" class="chip chip--unbuilt">Subscribers only</span>
               <!-- QUIZ-152. Complete says so in words, not by the border alone. -->
               <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
 
@@ -128,6 +146,14 @@ import AppButton from '../../components/AppButton.vue';
 import { useAuthSession } from '../../auth-session';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
+import {
+  CHECKOUT_RETURNED,
+  SUBSCRIPTION_OFFER,
+  checkoutUrl,
+  isCheckoutReturn,
+  portalUrl,
+  type BillingStatus,
+} from '../../billing';
 import absentValues from '../../absent.json';
 
 const { absent } = absentValues;
@@ -193,6 +219,10 @@ interface TrackBranch {
   Null on a branch with no bank. QUIZ-150.
   */
   progress: { progress: number; complete: boolean } | null;
+  /**
+  QUIZ-953. The branch needs a subscription that this player does not have.
+  */
+  locked?: boolean;
 }
 
 interface TrackScore {
@@ -212,6 +242,7 @@ interface Track {
   label: string;
   rating: TrackScore;
   branches: TrackBranch[];
+  billing?: BillingStatus;
 }
 
 const session = useAuthSession();
@@ -323,6 +354,40 @@ branch while still reporting itself as a sitting across the role.
 */
 const startRoleTest = () => startType(ROLE_TEST, ROLE_TEST, []);
 
+const redirecting = ref(false);
+
+// QUIZ-952. Read once: Stripe sends the player back with ?checkout=success.
+const isReturnFromCheckout = isCheckoutReturn(globalThis.location.search);
+
+/**
+Goes to a Stripe page, or says that it could not open.
+*/
+const goToStripe = async (sessionUrlFor: typeof checkoutUrl) => {
+  error.value = absent;
+  redirecting.value = true;
+  const token = await session.token();
+  const url = await sessionUrlFor(properties.hostAddress, token);
+  if (url) {
+    globalThis.location.assign(url);
+    return;
+  }
+  redirecting.value = false;
+  error.value = 'The billing page did not open. Try again.';
+};
+
+/**
+QUIZ-952. A player with no account logs in first, because a GUID cannot pay.
+*/
+const subscribe = async () => {
+  if (!session.isAuthenticated.value) {
+    session.logIn();
+    return;
+  }
+  await goToStripe(checkoutUrl);
+};
+
+const openPortal = () => goToStripe(portalUrl);
+
 const startType = async (startingId: string, questionerType: string, tags: string[]) => {
   error.value = absent;
   starting.value = startingId;
@@ -433,6 +498,21 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .track-test__note {
   margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: var(--type-sm);
+  color: var(--color-text-secondary);
+}
+
+.track-billing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.track-billing__note {
   font-family: var(--font-body);
   font-size: var(--type-sm);
   color: var(--color-text-secondary);

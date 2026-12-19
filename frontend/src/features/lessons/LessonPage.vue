@@ -17,6 +17,7 @@ import { DEFAULT_TRACK } from '../../track-link';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
+import { SUBSCRIPTION_REQUIRED } from '../../billing';
 import absentValues from '../../absent.json';
 
 const { absent } = absentValues;
@@ -30,6 +31,8 @@ const { hostAddress, lessonId, step: initialStep = 1 } = defineProps<{
 const lesson = ref<LessonView>();
 const loading = ref(true);
 const notFound = ref(false);
+// QUIZ-953. The lesson belongs to a branch that needs a subscription.
+const locked = ref(false);
 const error = ref<string>();
 
 const session = useAuthSession();
@@ -38,12 +41,20 @@ const load = async () => {
   loading.value = true;
   error.value = undefined;
   notFound.value = false;
+  locked.value = false;
   try {
     const encodedLessonId = encodeURIComponent(lessonId);
     const lessonUrl = `${hostAddress}/api/lessons/${encodedLessonId}`;
-    const response = await fetch(lessonUrl);
+    // QUIZ-953. The token opens a paid lesson for a subscriber.
+    const token = await session.token();
+    const authorization = token ? [{ headers: { Authorization: `Bearer ${token}` } }] : [];
+    const response = await fetch(lessonUrl, ...authorization);
     if (response.status === 404) {
       notFound.value = true;
+      return;
+    }
+    if (response.status === 402) {
+      locked.value = true;
       return;
     }
     if (!response.ok) {
@@ -267,6 +278,12 @@ onUnmounted(() => {
       <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">Lesson not found</h1>
       <!-- QUIZ-677. An unknown id names no branch, so the way out is the track the app opens on. -->
       <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline lesson-not-found-track">Go to the {{ DEFAULT_TRACK.label }} track</a>
+    </section>
+
+    <section v-else-if="locked" id="lesson-locked" class="rounded border border-border-control bg-surface p-4">
+      <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">Subscribers only</h1>
+      <p class="mb-4">{{ SUBSCRIPTION_REQUIRED }}</p>
+      <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline">Subscribe on the {{ DEFAULT_TRACK.label }} track</a>
     </section>
 
     <div v-else-if="!lesson" class="error-banner" role="alert">
