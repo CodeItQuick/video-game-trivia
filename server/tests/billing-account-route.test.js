@@ -34,8 +34,8 @@ afterEach(() => {
 const jsonResponse = body => Response.json(body);
 
 /**
-The tenant's key set and a Stripe that answers a Checkout URL. Every other
-address fails, as a database that is down does.
+The tenant's key set and a Stripe that answers a Checkout URL and lists one
+live subscription. Every other address fails, as a database that is down does.
 */
 const stubNetwork = () => {
     vi.stubGlobal('fetch', async (url, request = {}) => {
@@ -45,6 +45,7 @@ const stubNetwork = () => {
             state.stripeBodies.push(Object.fromEntries(request.body));
             return jsonResponse({ url: 'https://checkout.stripe.test/session' });
         }
+        if (address.startsWith('https://api.stripe.com/v1/subscriptions?')) {return jsonResponse({ data: [{ id: 'sub_1', status: 'active' }] });}
         throw new Error(`no network in tests: ${address}`);
     });
 };
@@ -76,6 +77,12 @@ const activeSubscriptionEvent = subject => JSON.stringify({
     data: { object: { id: 'sub_1', customer: 'cus_1', status: 'active', metadata: { player_id: subject } } },
 });
 
+const checkoutCompletedEvent = subject => JSON.stringify({
+    type: 'checkout.session.completed',
+    created: NOW_SECONDS,
+    data: { object: { mode: 'subscription', client_reference_id: subject, customer: 'cus_1' } },
+});
+
 const postWebhook = (fastify, body) => fastify.inject({
     method: 'POST',
     url: '/api/stripe/webhook',
@@ -92,7 +99,7 @@ describe('POST /api/checkout for a verified account', () => {
     it('answers 409 for an account that already pays', async () => {
         configure();
         const { fastify } = await readyApp();
-        await postWebhook(fastify, activeSubscriptionEvent('auth0|already-pays'));
+        await postWebhook(fastify, checkoutCompletedEvent('auth0|already-pays'));
 
         const response = await postCheckout(fastify, 'auth0|already-pays');
 

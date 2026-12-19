@@ -63,6 +63,16 @@ A Stripe lookup that finds sub_1 still live. QUIZ-969.
 const findFirstSubscription = async () => ({ id: 'sub_1', status: 'active' });
 
 /**
+A store that holds one account opened by a Checkout, as every subscriber is
+(QUIZ-995).
+*/
+const subscribedUsers = async () => {
+    const users = new InMemoryUsers();
+    await applyEvent(checkoutCompleted, users, findFirstSubscription);
+    return users;
+};
+
+/**
 A subscription event for one named subscription. QUIZ-959.
 */
 const eventFor = (subscriptionId, type) => {
@@ -181,8 +191,18 @@ describe('applyEvent', () => {
         expect(customerId).toBe(absent);
     });
 
+    it('keeps a deleted account deleted when a late update arrives', async () => {
+        const users = await subscribedUsers();
+        await users.forget(ACCOUNT);
+
+        await applyEvent(subscriptionEvent('customer.subscription.updated', 'active', 150), users);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(false);
+    });
+
     it('keeps a cancellation when an older update arrives after it', async () => {
-        const users = new InMemoryUsers();
+        const users = await subscribedUsers();
         await applyEvent(subscriptionEvent('customer.subscription.updated', 'active', 100), users);
         await applyEvent(subscriptionEvent('customer.subscription.deleted', 'active', 300), users);
 
@@ -193,7 +213,7 @@ describe('applyEvent', () => {
     });
 
     it('applies an update that is newer than the stored one', async () => {
-        const users = new InMemoryUsers();
+        const users = await subscribedUsers();
         await applyEvent(subscriptionEvent('customer.subscription.updated', 'past_due', 100), users);
 
         await applyEvent(subscriptionEvent('customer.subscription.updated', 'active', 200), users);
@@ -203,7 +223,7 @@ describe('applyEvent', () => {
     });
 
     it('keeps the account open when a second subscription ends', async () => {
-        const users = new InMemoryUsers();
+        const users = await subscribedUsers();
         await applyEvent(eventFor('sub_1', 'customer.subscription.created'), users);
         await applyEvent(eventFor('sub_2', 'customer.subscription.created'), users);
 
@@ -214,7 +234,7 @@ describe('applyEvent', () => {
     });
 
     it('keeps the account open when the subscription it follows ends and another still pays', async () => {
-        const users = new InMemoryUsers();
+        const users = await subscribedUsers();
         await applyEvent(eventFor('sub_1', 'customer.subscription.created'), users);
         await applyEvent(eventFor('sub_2', 'customer.subscription.created'), users);
 
@@ -225,7 +245,7 @@ describe('applyEvent', () => {
     });
 
     it('locks the account when the subscription it follows ends', async () => {
-        const users = new InMemoryUsers();
+        const users = await subscribedUsers();
         await applyEvent(eventFor('sub_1', 'customer.subscription.created'), users);
 
         await applyEvent(eventFor('sub_1', 'customer.subscription.deleted'), users);
@@ -235,7 +255,7 @@ describe('applyEvent', () => {
     });
 
     it('locks a past-due subscription', async () => {
-        const users = new InMemoryUsers();
+        const users = await subscribedUsers();
 
         await applyEvent(subscriptionEvent('customer.subscription.updated', 'past_due'), users);
 
