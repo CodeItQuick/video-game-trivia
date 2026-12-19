@@ -308,7 +308,7 @@ const whatClientDevelopersAskAbout: Lesson = {
         apply: 'Starting With a New API',
         close: 'Boss fight',
     },
-    idea: 'Suppose that you start an integration with a web API that you have never used. Where will the questions and the pain come from? You can guess from your last project, or you can look at what thousands of client developers asked and rated. This lesson looks at forum questions and surveys of web API consumers.',
+    idea: 'Suppose that you start an integration with a web API that you have never used. Where will the questions and the pain come from? You can guess from your last project, or you can look at what client developers asked and rated. This lesson looks at forum questions and surveys of web API consumers.',
     show: {
         illustrative: false,
         alt: 'About five dominant topics cover at least half of the questions that client developers ask about each web API, over 32 web APIs. Authorization is one of the main topics of questions from developers who build on web services, and authorization error is one of the issue types that web API users meet. The problems that web API consumers rate most critical are changes from API evolution and documentation that is missing or poor.',
@@ -504,7 +504,7 @@ const badDataAtTheBoundary: Lesson = {
         apply: 'Checking Data at the Boundary',
         close: 'Boss fight',
     },
-    idea: 'Suppose that an integration starts to fail after launch, and the error log fills up. Is the provider broken, or is the fault on your side of the boundary? And when data flows on into a pipeline, which kind of fault comes first? This lesson looks at faults in the API traffic of a payment provider and in data pipelines.',
+    idea: 'Suppose that an integration starts to fail after launch, and the error log fills up. Is the provider broken, or is the fault on your side of the boundary? And when data flows on into a pipeline, which kind of fault is most common? This lesson looks at faults in the API traffic of a payment provider and in data pipelines.',
     show: {
         illustrative: false,
         alt: 'In 2.43 million API error responses at a payment provider, most integration faults trace to invalid or missing request data from the consumer. Incorrect data types are the leading root cause of data-related issues in data pipelines, at 33 percent, and data integration and ingestion are the most frequent topic of developer questions, at 47 percent. Compatibility issues form a separate problem area in data pipelines.',
@@ -531,7 +531,7 @@ const badDataAtTheBoundary: Lesson = {
         },
         {
             heading: 'Data types against other root causes',
-            text: 'Once the data is inside a pipeline, what goes wrong first? Incorrect data types are the leading root cause of data-related issues in data pipelines, at 33 percent. Data integration and ingestion are the most frequent topic of developer questions, at 47 percent. The row draws on GitHub projects and Stack Overflow posts.',
+            text: 'Once the data is inside a pipeline, what goes wrong most often? Incorrect data types are the leading root cause of data-related issues in data pipelines, at 33 percent. Data integration and ingestion are the most frequent topic of developer questions, at 47 percent. The row draws on GitHub projects and Stack Overflow posts.',
             claimId: 'systems_integration-21',
             check: { statement: 'Incorrect data types were the leading root cause of data-related issues in data pipelines.', verdict: 'True' },
             badge: 'GitHub projects and Stack Overflow posts',
@@ -630,7 +630,7 @@ const aSharedStandardIsNotEnough: Lesson = {
         },
         {
             heading: 'A common data model across two organizations',
-            text: 'What about a common data model? A common data model did not give patient-level interoperability between two organizations. They had no uniform patient identifiers, used different vocabularies and mapped source data differently. The row covers five patients in two organizations, and a separate study reports patient matching as a barrier in 58 percent of hospitals.',
+            text: 'What about a common data model? A common data model did not give patient-level interoperability between two organizations. They had no uniform patient identifiers, used different vocabularies and mapped source data differently. The row covers five patients in two organizations, and a separate study reports patient matching as a barrier in 58 percent of hospitals in one state.',
             claimId: 'systems_integration-24',
             check: { statement: 'A common data model gave two organizations patient-level interoperability with no uniform patient identifiers.', verdict: 'False' },
             badge: 'Five patients, two organizations',
@@ -980,7 +980,7 @@ const signOnAcrossAnOrganizationBoundary: Lesson = {
             columns: ['Finding', 'Result', 'Scope'],
             // QUIZ-991. The recap after the findings, in their order, and each row carries the badge of its claim.
             rows: [
-                ['Predicted adoption against actual adoption', 'Far below the predicted adoption for a decade, with mature technology', 'Several studies, Norwegian oil and gas'],
+                ['Predicted adoption against actual adoption', 'Far below the predicted adoption for a decade, with mature technology', 'Several studies, some in Norwegian oil and gas'],
                 ['Trust and contracts against technology', 'Trust, the cost of contracts, liability and complexity are the main barriers', 'Same studies'],
                 ['Standards against what providers implement', 'An average OAuth provider leaves 34 percent of the security specifications unimplemented, and 7 of 14 fully comply with the native-app best practice', 'Conformance only'],
             ],
@@ -994,7 +994,7 @@ const signOnAcrossAnOrganizationBoundary: Lesson = {
             text: 'How widely did federated identity between organizations spread? It stayed far below the adoption that was predicted for a decade, although the technology was mature. The row draws on surveys, a literature review and interview studies, several in the Norwegian oil and gas industry. The ledger grades it strong.',
             claimId: 'systems_integration-54',
             check: { statement: 'Federated identity between organizations stayed far below its predicted adoption, although the technology was mature.', verdict: 'True' },
-            badge: 'Several studies, Norwegian oil and gas',
+            badge: 'Several studies, some in Norwegian oil and gas',
         },
         {
             heading: 'Trust and contracts against technology',
@@ -1032,7 +1032,7 @@ const signOnAcrossAnOrganizationBoundary: Lesson = {
         hook: true,
         options: [
             {
-                text: 'Expect the federation to go in fast, because the technology is mature.',
+                text: 'Expect partners to adopt the federation readily, because the technology is mature.',
                 claimId: 'systems_integration-54',
                 feedback: 'The finding "Predicted adoption against actual adoption" rules this out.',
             },
