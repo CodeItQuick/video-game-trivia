@@ -31,6 +31,7 @@ import { quiz811Lessons, quiz812Lessons, quiz813Lessons, quiz814Lessons, quiz815
 import { quiz828Lessons, quiz829Lessons, quiz830Lessons, quiz831Lessons, quiz832Lessons, quiz833Lessons, quiz834Lessons, quiz835Lessons, quiz836Lessons, quiz837Lessons, quiz838Lessons, quiz839Lessons } from './ai-workflow.js';
 import { quiz844Lessons, quiz845Lessons, quiz846Lessons, quiz847Lessons, quiz848Lessons, quiz849Lessons, quiz850Lessons, quiz851Lessons, quiz852Lessons, quiz853Lessons, quiz854Lessons, quiz855Lessons } from './ai-code-review.js';
 import { customerDiscoveryLessons } from './customer-discovery.js';
+import { quiz992Lessons } from './pilot-delivery.js';
 
 export const allLessons: readonly Lesson[] = [
     toolSelection, laterTurnBreaks, groupOfAgents, whatDrivesAgentResult, whyAgentsFail, agentLoopCost,
@@ -111,4 +112,5 @@ export const allLessons: readonly Lesson[] = [
     ...quiz854Lessons,
     ...quiz855Lessons,
     ...customerDiscoveryLessons,
+    ...quiz992Lessons,
 ];
