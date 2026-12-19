@@ -59,7 +59,7 @@ export const howOftenProjectsFail: Lesson = {
     myth: {
         claimId: 'solution_scoping-08',
         heading: 'The myth of the 70 percent failure rate',
-        text: 'The belief goes like this: about 70 percent of software projects fail, as the CHAOS reports show. We searched the research for this belief and found it contradicted. One review traces the belief to one source. Three critiques find the CHAOS method biased toward failed projects, and its figures much higher than other surveys report.',
+        text: 'The belief goes like this: about 70 percent of software projects fail, as the CHAOS reports show. We searched the research for this belief and found it contradicted. One article traces the belief to one source. Three sources find the CHAOS method biased toward failed projects, and its figures much higher than other surveys report.',
     },
     shipIt: {
         heading: 'Ship it',
@@ -88,7 +88,7 @@ export const howOftenProjectsFail: Lesson = {
         ],
     },
     bossFight: {
-        notCovered: 'This lesson does not cover whether a cancelled project is a failed project, which no study has measured.',
+        notCovered: 'This lesson does not cover whether a cancelled project is a failed project, where the ledger holds only a commentary, not a measurement.',
         seeLessonId: 'how-far-it-projects-overrun',
     },
     order: ['idea', 'findings', 'show', 'shipIt', 'close', 'sources'],
@@ -139,7 +139,7 @@ export const howFarItProjectsOverrun: Lesson = {
         },
         {
             heading: 'The CHAOS average against other surveys',
-            text: 'What about the figure that many slides still quote? The 1994 CHAOS report gave an average cost overrun of 189 percent. That is far higher than other estimation surveys report, and its sample was probably biased toward failed projects. Three independent critiques agree on this. None of them supplies a replacement figure for all projects.',
+            text: 'What about the famous CHAOS figure? The 1994 CHAOS report gave an average cost overrun of 189 percent. That is far higher than other estimation surveys report, and its sample was probably biased toward failed projects. Three independent critiques agree on this. None of them supplies a replacement figure for all projects.',
             claimId: 'solution_scoping-10',
             check: { statement: 'Three independent critiques found the 1994 CHAOS overrun figure in line with other surveys.', verdict: 'False' },
             badge: 'Three independent critiques agree',
@@ -207,7 +207,7 @@ export const whenRequirementsMove: Lesson = {
     idea: 'Suppose that halfway through a project the customer asks for one more screen, then a change to a report, then a new rule for the data. Each request is small, and each one feels fair. What do changes like these do to a project, and does a late fix cost a fortune? This lesson looks at requirements that move, and at the cost of an issue found late.',
     show: {
         illustrative: false,
-        alt: 'Requirements volatility significantly increases schedule and cost overrun, in survey-based studies. Scope creep factors are negatively associated with project success, in a survey of software SMEs. Client change requests correlate with defects, and late design changes relate to high-severity defects, in four e-commerce projects. Across 171 projects from 2006 to 2014, a later fix did not consistently take substantially more effort.',
+        alt: 'Requirements volatility significantly increases schedule and cost overrun, in survey-based studies. Scope creep factors are negatively associated with project success, in a survey of software SMEs. Client change requests correlate with defects, and late design changes relate to high-severity defects, in four e-commerce projects. Across 171 projects from 2006 to 2014, the effort to resolve an issue in a later phase was not consistently or substantially greater.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Evidence'],
@@ -355,7 +355,7 @@ export const addingPeopleToLateProject: Lesson = {
     myth: {
         claimId: 'solution_scoping-54',
         heading: 'The myth of the late project that always gets later',
-        text: 'The belief goes like this: adding people to a late software project always makes it later. We searched the research for this belief and found it contradicted. Simulations find that the effect depends on when people are added and on task constraints. One review finds very few empirical studies of the law.',
+        text: 'The belief goes like this: adding people to a late software project always makes it later. We searched the research for this belief and found it contradicted. Simulations find that the effect depends on when people are added and on task constraints. One paper finds very few empirical studies of the law.',
     },
     detective: {
         heading: 'Detective case',
@@ -472,7 +472,7 @@ export const fixedPriceAndOverrunRisk: Lesson = {
                 feedback: 'The finding "A matched contract type against a mismatched one" rules this out.',
             },
             {
-                text: 'Tell the customer that a fixed price will cost them less than hourly pay.',
+                text: 'Tell the customer that a fixed price is sure to cost them less than hourly pay.',
                 claimId: 'solution_scoping-22',
                 feedback: 'The finding "Hourly pay against fixed price, in a field experiment" rules this out.',
             },
@@ -1036,7 +1036,7 @@ export const whatABoughtComponentCosts: Lesson = {
             { label: 'The defect count', text: 'The defect count of the system is no higher than it was before the component went in.' },
             { label: 'The team', text: 'The same team integrated an open-source library of the same size last year, on time.' },
             {
-                label: 'The integration surveys', claimId: 'solution_scoping-36',
+                label: 'The integration evidence', claimId: 'solution_scoping-36',
                 text: 'The integration effort for off-the-shelf components is commonly underestimated, in a survey of 133 projects, and commercial products seldom fit without adaptation.',
             },
             {
@@ -1280,7 +1280,7 @@ export const goodEnoughForNow: Lesson = {
         ],
     },
     bossFight: {
-        notCovered: 'This lesson does not cover whether debt in a prototype costs nothing if the product fails, which no study has tested.',
+        notCovered: 'This lesson does not cover whether debt in a prototype costs nothing if the product fails, which no study in the ledger tested.',
     },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
