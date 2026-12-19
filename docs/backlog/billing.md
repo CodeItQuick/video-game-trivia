@@ -473,7 +473,7 @@ login, the rejection is not handled, and the button does nothing.
 ---
 
 ### QUIZ-969 · Two live subscriptions lock an account that still pays
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 `isOtherSubscriptionEnding` in `server/src/users.js` skips only an end event for another subscription. An `active` event for a second subscription replaces the stored id. When that second one ends, the account locks while the first still bills. Two Checkouts in two tabs reach this state, because the 409 check runs before either webhook lands. A probe in the review printed `entitled false`.
@@ -482,6 +482,8 @@ login, the rejection is not handled, and the button does nothing.
 
 **Acceptance Criteria:**
 - With sub_A active, sub_B active, then sub_B canceled, the account is entitled.
+
+**Shipped:** 2026-12-19. Before an event that ends a subscription locks an account, the webhook asks Stripe for a live subscription of the same customer (`liveSubscriptionOf` in `server/src/stripe.js`). If one exists, the store records it in place of the ended one. A refused Stripe list throws, so the webhook answers 500 and Stripe sends the event again. Tests in `server/tests/stripe.test.js` cover the case in the criterion and the lookup. Both orders of cancellation now keep the account open. The second order was already covered by QUIZ-959.
 
 ---
 
@@ -639,7 +641,7 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 | QUIZ-966 | "Log in to subscribe" fails with no message when the login does not start | E68 Stripe Payments | P4 | Yes |
 | QUIZ-967 | The e2e suite locks the paid branches | E68 Stripe Payments | P2 | Yes |
 | QUIZ-968 | A failed database read lets a subscriber pay twice | E68 Stripe Payments | P2 | Yes |
-| QUIZ-969 | Two live subscriptions lock an account that still pays | E68 Stripe Payments | P2 | No |
+| QUIZ-969 | Two live subscriptions lock an account that still pays | E68 Stripe Payments | P2 | Yes |
 | QUIZ-970 | A past-due subscriber can start a second subscription | E68 Stripe Payments | P2 | No |
 | QUIZ-971 | A subscription event after an account deletion makes the users row again | E68 Stripe Payments | P2 | No |
 | QUIZ-972 | A subscriber with an expired login sees the price and "Subscribe" on the track page | E68 Stripe Payments | P2 | No |
