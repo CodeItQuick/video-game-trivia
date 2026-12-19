@@ -2869,7 +2869,7 @@ and `pilot-delivery` against `devops`.
 ---
 
 ### QUIZ-980 · Open the Forward Deployment Engineer track, unlisted
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** planning E69 on 2026-12-19.
 
 **Value alone:** a player who opens `?track=forward-deployment-engineer` sees
@@ -2887,6 +2887,8 @@ them. The navbar does not name the track yet.
 - No reused bank becomes free: a test in `domain/tests/paid-branch.test.ts` says so
 - `server/src/domain/dist` and `server/public` are rebuilt
 - Tests, build and linter pass
+
+**Shipped:** 2026-12-19. `forwardDeploymentEngineerTrack` in `domain/src/role-track.ts` draws eleven branches, and the four FDE branches carry `NO_BANK`. The factory answers `forward-deployment-engineer` with a role test over the seven reused banks. `LINKABLE_TRACKS` names the track with `listed: false`, and `frontend/src/quizzes/forward-deployment-engineer/` holds its role test. `paid-branch.test.ts` shows that `llm-apis` and `api-design` stay paid. `e2e/support/quiz-catalog.ts` lists a shared branch once. Domain 1026, server 431, frontend 1441 and Playwright 51 pass (`96ac1bac`, `7ae24222`).
 
 ---
 
@@ -3161,6 +3163,27 @@ Developer track. The player leaves the track they chose.
 
 ---
 
+### QUIZ-1009 · Draw the three role-test results screens from one component
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** QUIZ-980 on 2026-12-19. The FDE role test needed a third
+copy of `GameOver.vue`.
+
+`frontend/src/quizzes/backend-developer/GameOver.vue`,
+`ai-assisted-developer/GameOver.vue` and
+`forward-deployment-engineer/GameOver.vue` differ only in the role name. A
+fix to the account ask or to the rank colors reaches one copy and not the
+others. QUIZ-718 removed the same kind of copy for the branch quizzes with
+`rankedGameOver`.
+
+**Value alone:** a change to the role-test results screen reaches every track.
+
+**Acceptance Criteria:**
+- One component draws the role-test results screen, given the role name
+- The three role-test definitions use it, and the three copies are deleted
+- Tests, build and linter pass, and `interface-review` passes on the change
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                           | Priority | Complete? |
@@ -3242,7 +3265,7 @@ Developer track. The player leaves the track they chose.
 | QUIZ-895 | Give the topic pass mark one source | E63 Lessons First Track Page                   | P3 | No |
 | QUIZ-896 | Close the test gaps that the E63 review found | E63 Lessons First Track Page                   | P3 | No |
 | QUIZ-897 | Tidy two leftovers of the E63 change | E63 Lessons First Track Page                   | P3 | No |
-| QUIZ-980 | Open the Forward Deployment Engineer track, unlisted | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-980 | Open the Forward Deployment Engineer track, unlisted | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-981 | Open a Customer Discovery evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-982 | Add the Customer Discovery branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
 | QUIZ-983 | Open a Solution Scoping evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
@@ -3257,3 +3280,4 @@ Developer track. The player leaves the track they chose.
 | QUIZ-992 | Write the Pilots & Handover lessons | E69 Forward Deployment Engineer Track | P2 | No |
 | QUIZ-993 | List the FDE track in the navbar | E69 Forward Deployment Engineer Track | P2 | No |
 | QUIZ-994 | A lesson of a shared branch links back to the first track that holds it | E69 Forward Deployment Engineer Track | P3 | No |
+| QUIZ-1009 | Draw the three role-test results screens from one component | E69 Forward Deployment Engineer Track | P3 | No |
