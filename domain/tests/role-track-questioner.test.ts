@@ -338,11 +338,12 @@ describe('the forward-deployment-engineer sitting the factory builds, E69', () =
         expect(questioner).toBeInstanceOf(RoleTrackQuestioner);
     });
 
-    it('draws from all eleven branches, each with a bank as of QUIZ-988', () => {
+    // The Backend Developer track also has eleven built branches, so a count alone cannot tell the two apart.
+    it('draws from its own eleven banks, each built as of QUIZ-988', () => {
         const questioner = QuestionerFactory.create('forward-deployment-engineer') as RoleTrackQuestioner;
 
-        const branches = questioner.branches();
+        const types = new Set(questioner.branches().map(branch => branch.questionerType));
 
-        expect(branches).toHaveLength(11);
+        expect(types).toEqual(new Set(['agentic-coding', 'api-design', 'context-retrieval', 'customer-discovery', 'llm-apis', 'llm-evaluation', 'observability', 'pilot-delivery', 'security', 'solution-scoping', 'systems-integration']));
     });
 });
