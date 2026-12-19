@@ -100,6 +100,16 @@ const guessOnStepTwo = async (wrapper: Awaited<ReturnType<typeof mountLesson>>, 
 };
 
 describe('LessonPage', () => {
+  // QUIZ-994. The track in the page URL reaches the API, so a shared branch links back to it.
+  it('asks for the lesson with the track the player came from', async () => {
+    mockFetchJson(LESSON);
+
+    await mountAndFlush(LessonPage, { hostAddress: HOST, lessonId: 'tool-selection', track: 'forward-deployment-engineer' });
+
+    const lessonUrl = vi.mocked(fetch).mock.calls[0]?.[0];
+    expect(lessonUrl).toBe(`${HOST}/api/lessons/tool-selection?track=forward-deployment-engineer`);
+  });
+
   it('lists the graded steps, then shows the step without a claim as the takeaway', async () => {
     mockFetchJson(LESSON);
 
@@ -149,7 +159,7 @@ describe('LessonPage', () => {
     const notCoveredHref = hrefAt(wrapper, '.lesson-not-covered a');
     expect(bossQuestion).toBe('Which tool?');
     expect(notCovered).toBe('This lesson does not cover memory. Read that lesson');
-    expect(notCoveredHref).toBe('?lesson=agent-memory');
+    expect(notCoveredHref).toBe('?lesson=agent-memory&track=ai-assisted-developer');
   });
 
   // QUIZ-706.
@@ -258,8 +268,8 @@ describe('LessonPage', () => {
 
     const backHref = hrefAt(wrapper, '.lesson-step-back');
     const nextHref = hrefAt(wrapper, '.lesson-step-next');
-    expect(backHref).toBe('?lesson=tool-selection&step=1');
-    expect(nextHref).toBe('?lesson=tool-selection&step=3');
+    expect(backHref).toBe('?lesson=tool-selection&step=1&track=ai-assisted-developer');
+    expect(nextHref).toBe('?lesson=tool-selection&step=3&track=ai-assisted-developer');
   });
 
   // QUIZ-672. One filled button: the game's own until it shows its finding, then the page's.
@@ -291,7 +301,7 @@ describe('LessonPage', () => {
     const stepBack = wrapper.find('.lesson-step-back');
     await stepBack.trigger('click', { button: 0 });
 
-    expect(globalThis.location.search).toBe('?lesson=tool-selection&step=2');
+    expect(globalThis.location.search).toBe('?lesson=tool-selection&step=2&track=ai-assisted-developer');
     const stepCount = textAt(wrapper, '.lesson-step-count');
     const gameValues = textsAt(wrapper, '.game-value');
     expect(stepCount).toBe('Step 2 of 8');
@@ -349,7 +359,7 @@ describe('LessonPage', () => {
     const link = wrapper.find('.lesson-next-lesson');
     const linkHref = link.attributes('href');
     const linkText = link.text();
-    expect(linkHref).toBe('?lesson=tool-returns-and-server-claims');
+    expect(linkHref).toBe('?lesson=tool-returns-and-server-claims&track=ai-assisted-developer');
     expect(linkText).toBe('Next lesson: What a tool returns →');
   });
 
@@ -541,7 +551,7 @@ describe('LessonPage', () => {
     const wrapper = await mountLesson(3);
 
     const listHref = hrefAt(wrapper, '.lesson-list-link');
-    expect(listHref).toBe('?lessons=agentic_coding');
+    expect(listHref).toBe('?lessons=agentic_coding&track=ai-assisted-developer');
   });
 
   // QUIZ-892. The track the app opens on is AI-Assisted Developer.

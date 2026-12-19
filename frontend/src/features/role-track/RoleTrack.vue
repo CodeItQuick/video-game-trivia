@@ -99,7 +99,7 @@
                  chapter, so the track reads as a table of contents. The card
                  holds no other control: a button inside a link breaks the
                  keyboard and the screen reader. -->
-            <a class="branch__main branch__link" :href="`?lessons=${areaOf(branch)}`">
+            <a class="branch__main branch__link" :href="withTrack(`?lessons=${areaOf(branch)}`, properties.trackId)">
               <!-- QUIZ-656, QUIZ-888. Said in words, so the accent is not the message. -->
               <span v-if="branch.id === nextStepId" class="branch__next">Next step</span>
               <div class="branch__head">
@@ -169,6 +169,7 @@ import {
   ALREADY_SUBSCRIBED_MESSAGE,
 } from '../../billing';
 import absentValues from '../../absent.json';
+import { withTrack } from '../../lesson-link';
 
 const { absent } = absentValues;
 

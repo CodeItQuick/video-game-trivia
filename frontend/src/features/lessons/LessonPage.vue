@@ -12,7 +12,7 @@ import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
 import { lessonSteps, rememberStep } from './lesson-steps';
 import type { LessonView } from './lesson-types';
-import { lessonLinkFromLocation } from '../../lesson-link';
+import { lessonLinkFromLocation, withTrack } from '../../lesson-link';
 import { DEFAULT_TRACK } from '../../track-link';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { playerId } from '../../player-identity';
@@ -22,10 +22,11 @@ import absentValues from '../../absent.json';
 
 const { absent } = absentValues;
 
-const { hostAddress, lessonId, step: initialStep = 1 } = defineProps<{
+const { hostAddress, lessonId, step: initialStep = 1, track } = defineProps<{
   hostAddress: string;
   lessonId: string;
   step?: number;
+  track?: string;
 }>();
 
 const lesson = ref<LessonView>();
@@ -61,7 +62,7 @@ const load = async () => {
   locked.value = false;
   try {
     const encodedLessonId = encodeURIComponent(lessonId);
-    const lessonUrl = `${hostAddress}/api/lessons/${encodedLessonId}`;
+    const lessonUrl = withTrack(`${hostAddress}/api/lessons/${encodedLessonId}`, track);
     // QUIZ-953. The token opens a paid lesson for a subscriber.
     const token = await session.token();
     const authorization = token ? [{ headers: { Authorization: `Bearer ${token}` } }] : [];
@@ -131,7 +132,7 @@ const loadSeeLessonTitle = async () => {
   if (!seeLessonId || isNextLesson) {return;}
   try {
     const encodedArea = encodeURIComponent(lesson.value!.area);
-    const listingUrl = `${hostAddress}/api/lessons?area=${encodedArea}`;
+    const listingUrl = withTrack(`${hostAddress}/api/lessons?area=${encodedArea}`, track);
     const response = await fetch(listingUrl);
     if (!response.ok) {return;}
     const listing: { lessons: { id: string; title: string }[] } = await response.json();
@@ -228,7 +229,7 @@ watch(() => finishedByStep.close, isDone => {
   if (!isDone) {return;}
   void recordProgress(true);
 });
-const stepHref = (index: number) => `?lesson=${encodeURIComponent(lessonId)}&step=${index + 1}`;
+const stepHref = (index: number) => withTrack(`?lesson=${encodeURIComponent(lessonId)}&step=${index + 1}`, lesson.value?.trackId);
 
 // QUIZ-673. A step change is a history entry, not a page load. A modified click still opens a new tab.
 const pageTop = ref<HTMLElement>();
@@ -322,7 +323,7 @@ onUnmounted(() => {
 
     <template v-else>
       <!-- QUIZ-677. Every step has a way out to the list of its branch. -->
-      <a :href="`?lessons=${lesson.area}`" class="lesson-list-link inline-block text-(length:--type-sm) text-sage underline mb-2">All lessons</a>
+      <a :href="withTrack(`?lessons=${lesson.area}`, lesson.trackId)" class="lesson-list-link inline-block text-(length:--type-sm) text-sage underline mb-2">All lessons</a>
       <!-- QUIZ-682. The step heading is the main heading. The lesson title and the
            counter sit above it, small, and the counter is not styled as a content label. -->
       <p class="lesson-title font-semibold">{{ lesson.title }}</p>
@@ -403,7 +404,7 @@ onUnmounted(() => {
           <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" @finished="finishedByStep.close = $event" />
           <p class="lesson-not-covered text-(length:--type-sm) mt-3">
             {{ lesson.bossFight.notCovered }}
-            <a v-if="showSeeLesson" :href="`?lesson=${lesson.bossFight.seeLessonId}`" class="text-sage underline" @click="recordProgress(true)">{{ seeLessonTitle ? `Read “${seeLessonTitle}”` : 'Read that lesson' }}</a>
+            <a v-if="showSeeLesson" :href="withTrack(`?lesson=${lesson.bossFight.seeLessonId}`, lesson.trackId)" class="text-sage underline" @click="recordProgress(true)">{{ seeLessonTitle ? `Read “${seeLessonTitle}”` : 'Read that lesson' }}</a>
           </p>
         </template>
         <p v-else>{{ lesson.close }}</p>
@@ -414,7 +415,7 @@ onUnmounted(() => {
       <div class="lesson-finish flex flex-col items-start gap-3 mb-8">
         <AppButton
           v-if="lesson.nextLesson"
-          :href="`?lesson=${encodeURIComponent(lesson.nextLesson.id)}`"
+          :href="withTrack(`?lesson=${encodeURIComponent(lesson.nextLesson.id)}`, lesson.trackId)"
           class="lesson-next-lesson"
         >
           Next lesson: {{ lesson.nextLesson.title }} →

@@ -36,7 +36,7 @@ describe('LessonList', () => {
     const wrapper = await mountLessonList();
 
     const href = hrefAt(wrapper, '.lesson-list-title');
-    expect(href).toBe('?lesson=tool-selection&step=6');
+    expect(href).toBe('?lesson=tool-selection&step=6&track=ai-assisted-developer');
   });
 
   it('opens a completed lesson on its first step', async () => {
@@ -46,7 +46,7 @@ describe('LessonList', () => {
     const wrapper = await mountLessonList();
 
     const href = hrefAt(wrapper, '.lesson-list-title');
-    expect(href).toBe('?lesson=tool-selection');
+    expect(href).toBe('?lesson=tool-selection&track=ai-assisted-developer');
   });
 
   it('links each title to its lesson', async () => {
@@ -55,7 +55,7 @@ describe('LessonList', () => {
     const wrapper = await mountLessonList();
 
     const href = hrefAt(wrapper, '.lesson-list-title');
-    expect(href).toBe('?lesson=tool-selection');
+    expect(href).toBe('?lesson=tool-selection&track=ai-assisted-developer');
   });
 
   it('centers the list in the column of a lesson page', async () => {
@@ -177,7 +177,7 @@ describe('LessonList', () => {
       return [label, href];
     });
     expect(primaryButtons)
-      .toEqual([['Continue: Another lesson →', '?lesson=other']]);
+      .toEqual([['Continue: Another lesson →', '?lesson=other&track=ai-assisted-developer']]);
     const text = textAt(wrapper, '.lesson-list-completed');
     expect(text).toBe('Lessons 1 of 2');
   });

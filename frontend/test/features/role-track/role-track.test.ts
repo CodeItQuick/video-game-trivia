@@ -108,6 +108,17 @@ describe('RoleTrack branch card', () => {
     expect(agenticCodingLinkAttribute).toBe('?lessons=agentic_coding');
   });
 
+  // QUIZ-994. A branch two tracks share links back to the track it was opened from.
+  it('names its own track in the link to the lessons', async () => {
+    mockFetchJson({ ...TRACK, branches: [PROMPTING] });
+    const wrapper = mount(RoleTrack, { props: { hostAddress: HOST, trackId: 'forward-deployment-engineer' } });
+    await flushPromises();
+
+    const promptingLink = wrapper.find('#branch-prompting a.branch__link');
+    const promptingLinkAttribute = promptingLink.attributes('href');
+    expect(promptingLinkAttribute).toBe('?lessons=prompting&track=forward-deployment-engineer');
+  });
+
   it('holds no button or link inside the card link', async () => {
     const wrapper = await mountWith(PROMPTING);
 

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import { withTrack } from '../../lesson-link';
 
 const properties = defineProps<{
   hostAddress: string;
   area: string;
+  track?: string;
 }>();
 
 type Claim = { claimId: string; claim: string; boundary: string };
@@ -18,7 +20,7 @@ const load = async () => {
   error.value = undefined;
   try {
     const area = encodeURIComponent(properties.area);
-    const url = `${properties.hostAddress}/api/folklore?area=${area}`;
+    const url = withTrack(`${properties.hostAddress}/api/folklore?area=${area}`, properties.track);
     const response = await fetch(url);
     if (!response.ok) {
       const message = `Server error: ${response.status}`;
