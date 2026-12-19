@@ -148,6 +148,7 @@ import { SITE_TITLE, pageTitle } from '../../page-title';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 import {
   CHECKOUT_RETURNED,
+  LOGIN_EXPIRED,
   SUBSCRIPTION_OFFER,
   checkoutUrl,
   isCheckoutReturn,
@@ -366,6 +367,13 @@ const goToStripe = async (sessionUrlFor: typeof checkoutUrl) => {
   error.value = absent;
   redirecting.value = true;
   const token = await session.token();
+  // The page still shows a login, but Auth0 gave no token for it. Only a new
+  // login can fix that, so the player is told and sent to one.
+  if (!token) {
+    error.value = LOGIN_EXPIRED;
+    session.logIn();
+    return;
+  }
   const url = await sessionUrlFor(properties.hostAddress, token);
   if (url) {
     globalThis.location.assign(url);

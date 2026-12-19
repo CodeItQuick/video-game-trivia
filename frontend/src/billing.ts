@@ -32,6 +32,12 @@ export const CHECKOUT_RETURNED =
   'Payment received. If a branch still shows as locked, reload the page in a moment.';
 
 /**
+What the track page says when the page shows a login but Auth0 gives no
+token for it. The page then starts a new login.
+*/
+export const LOGIN_EXPIRED = 'Your login expired. Log in again to continue.';
+
+/**
 True when the address is the one Stripe sends the player back to after a payment.
 */
 export const isCheckoutReturn = (search: string): boolean => new URLSearchParams(search).get('checkout') === 'success';
