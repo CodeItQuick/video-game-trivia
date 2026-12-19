@@ -17,6 +17,12 @@ minutes, which stops a captured event from being replayed later.
 const SIGNATURE_TOLERANCE_SECONDS = 300;
 
 /**
+How long one Stripe call may take. QUIZ-957: a call that hangs held the
+account deletion open after its local rows were gone.
+*/
+const STRIPE_TIMEOUT_MS = 10_000;
+
+/**
 The keys, or undefined when billing is not configured. A deployment with no
 keys locks nothing, as a deployment with no Auth0 tenant stays anonymous.
 */
@@ -41,6 +47,7 @@ async function postForStripeUrl(config, path, fields, fetchImpl) {
             'Content-Type': 'application/x-www-form-urlencoded',
         },
         body,
+        signal: AbortSignal.timeout(STRIPE_TIMEOUT_MS),
     };
     const response = await fetchImpl(`${STRIPE_API}${path}`, request);
     const answer = await response.json();
@@ -90,13 +97,13 @@ async function didCancelSubscriptions(config, customerId, fetchImpl = fetch) {
     try {
         const encodedCustomer = encodeURIComponent(customerId);
         const listUrl = `${STRIPE_API}/subscriptions?customer=${encodedCustomer}&status=all&limit=100`;
-        const listed = await fetchImpl(listUrl, { headers: authorization });
+        const listed = await fetchImpl(listUrl, { headers: authorization, signal: AbortSignal.timeout(STRIPE_TIMEOUT_MS) });
         if (!listed.ok) {return false;}
         const { data: subscriptions = [] } = await listed.json();
         const live = subscriptions.filter(subscription => subscription.status !== 'canceled');
         const cancellations = live.map(subscription => {
             const cancelUrl = `${STRIPE_API}/subscriptions/${encodeURIComponent(subscription.id)}`;
-            return fetchImpl(cancelUrl, { method: 'DELETE', headers: authorization });
+            return fetchImpl(cancelUrl, { method: 'DELETE', headers: authorization, signal: AbortSignal.timeout(STRIPE_TIMEOUT_MS) });
         });
         const responses = await Promise.all(cancellations);
         const isEveryCancelled = responses.every(response => response.ok);

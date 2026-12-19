@@ -588,6 +588,17 @@ fastify.delete('/api/me', async function (request, reply) {
     }
 
     const account = identity.playerId;
+
+    // QUIZ-956 and QUIZ-957. A deleted account must stop paying, so billing
+    // ends first. When it does not, nothing is deleted: the player keeps the
+    // login that is the only way to cancel the subscription.
+    const billingEnded = await didEndBilling(account);
+    if (!billingEnded) {
+        reply.code(502);
+        reply.send({ error: 'The subscription could not be cancelled', deleted: false });
+        return;
+    }
+
     const deletions = [
         answered.forget(account),
         progress.forget(account),
@@ -597,10 +608,6 @@ fastify.delete('/api/me', async function (request, reply) {
         topicPasses.forget(account),
     ];
     await Promise.all(deletions);
-
-    // QUIZ-956. A deleted account must stop paying. The users row goes only
-    // after Stripe confirms, or the customer id that cancels it is lost.
-    const billingEnded = await didEndBilling(account);
 
     // False when no management application is configured. The player is told,
     // rather than being left to believe an email can be reused when it cannot.

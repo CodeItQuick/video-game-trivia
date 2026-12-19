@@ -201,6 +201,18 @@ describe('didCancelSubscriptions', () => {
         expect(cancelled).toEqual(['https://api.stripe.com/v1/subscriptions/sub_live']);
     });
 
+    it('gives each Stripe call a time limit', async () => {
+        const signals = [];
+        const fetchImpl = async (url, request) => {
+            signals.push(request.signal instanceof AbortSignal);
+            return stripeWithSubscriptions([], true)(url, request);
+        };
+
+        await didCancelSubscriptions(CONFIG, 'cus_1', fetchImpl);
+
+        expect(signals).toEqual([true, true]);
+    });
+
     it('is false when Stripe refuses a cancellation', async () => {
         const fetchImpl = stripeWithSubscriptions([], false);
 
