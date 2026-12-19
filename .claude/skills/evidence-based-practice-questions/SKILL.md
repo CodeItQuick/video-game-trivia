@@ -139,6 +139,24 @@ as `prompting` does, because a new track starts every player at the entry tier.
   during the run stays with `agentic_coding`, and the wording of one prompt stays
   with `prompting`. The general ability of a model to plan is not graded here.
 
+**`pilot_delivery` was added on 2026-12-19 by QUIZ-987**, for the Pilots &
+Handover branch of the Forward Deployment Engineer track (E69). It owns what a
+forward deployment engineer does at the end of a customer engagement: the
+success criteria of a pilot, the move from a pilot or proof of concept to
+production use, the handover to a customer team, and the knowledge transfer and
+documentation that a customer team uses after the handover. It lists all four
+tiers, as `prompting` does. Three bounds apply (ADR 0003):
+
+- **`devops` keeps** deployment and release practice: continuous delivery and
+  deployment, release cadence, feature toggles, canary and gradual rollout,
+  change approval and build pipelines (`devops-01` to `-93`). This ledger grades
+  whether a pilot becomes a system that a customer uses and owns. How the
+  release is shipped is not graded here.
+- **`solution_scoping` keeps** estimates, scope negotiation and build-or-buy
+  decisions, in its own ledger. This ledger starts after the scope is agreed.
+- **`code_quality` keeps** code comments and readability (`code_quality-26`,
+  `-53` to `-56`). This ledger grades documents that a receiving team uses.
+
 **`security` was moved in on 2026-08-30 by QUIZ-092**, and its bank splits the
 same way. Most of it is definitional: what SAST stands for, what a salt is, the
 difference between authentication and authorisation. None of that is an empirical
