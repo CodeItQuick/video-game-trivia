@@ -58,8 +58,8 @@ class InMemoryUsers {
 }
 
 /**
-The durable store. A write that fails lands in memory, so a payment is not
-lost for the process. A read that fails answers from memory.
+The durable store. A write that fails throws, so the webhook answers 500 and
+Stripe sends the event again. A read that fails answers from memory.
 */
 class PostgresUsers {
     #sql;
@@ -111,8 +111,9 @@ class PostgresUsers {
                         updated_at = now()
             `;
         } catch (error) {
-            const failure = `[users] checkout write fell back to memory: ${error.message}`;
+            const failure = `[users] checkout write failed: ${error.message}`;
             this.#logger.error(failure);
+            throw error;
         }
     }
 
@@ -129,8 +130,9 @@ class PostgresUsers {
                         updated_at = now()
             `;
         } catch (error) {
-            const failure = `[users] subscription write fell back to memory: ${error.message}`;
+            const failure = `[users] subscription write failed: ${error.message}`;
             this.#logger.error(failure);
+            throw error;
         }
     }
 

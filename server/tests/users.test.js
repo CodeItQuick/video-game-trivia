@@ -4,9 +4,11 @@ import { createRequire } from 'node:module';
 const thisModuleUrl = import.meta.url;
 const require = createRequire(thisModuleUrl);
 const { InMemoryUsers, PostgresUsers } = require('../src/users');
+const { absent } = require('../src/absent.json');
 
 /**
-QUIZ-952. A database that is down must not lose a payment for the process.
+QUIZ-952. A database that is down must not lose a payment: the write throws,
+so the webhook answers 500 and Stripe sends the event again.
 */
 const silentLogger = { error: () => {}, warn: () => {} };
 const downDatabase = async () => {
@@ -15,13 +17,20 @@ const downDatabase = async () => {
 const canceledDatabase = async () => [{ subscription_status: 'canceled' }];
 
 describe('PostgresUsers', () => {
-    it('keeps a finished Checkout in memory when the write fails', async () => {
+    it('throws when the Checkout write fails', async () => {
         const users = new PostgresUsers({ sql: downDatabase, logger: silentLogger });
-        await users.recordCheckout('auth0|payer', 'cus_1');
 
-        const entitled = await users.isEntitled('auth0|payer');
+        const writing = users.recordCheckout('auth0|payer', 'cus_1');
 
-        expect(entitled).toBe(true);
+        await expect(writing).rejects.toThrow('connection refused');
+    });
+
+    it('throws when the subscription write fails', async () => {
+        const users = new PostgresUsers({ sql: downDatabase, logger: silentLogger });
+
+        const writing = users.recordSubscription('auth0|payer', { customerId: 'cus_1', status: 'active', currentPeriodEnd: absent });
+
+        await expect(writing).rejects.toThrow('connection refused');
     });
 
     it('reads the status from the database', async () => {
