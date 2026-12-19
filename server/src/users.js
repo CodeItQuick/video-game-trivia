@@ -88,7 +88,7 @@ class InMemoryUsers {
 
 /**
 The durable store. A write that fails throws, so the webhook answers 500 and
-Stripe sends the event again. A read that fails answers from memory.
+Stripe sends the event again. An entitlement read that fails answers locked.
 */
 class PostgresUsers {
     #sql;
@@ -131,10 +131,11 @@ class PostgresUsers {
             const hasEntitlement = ENTITLED_STATUSES.has(status);
             return hasEntitlement;
         } catch (error) {
-            const failure = `[users] entitlement read fell back to memory: ${error.message}`;
+            // QUIZ-960. Memory can still hold "active" after another instance
+            // wrote the cancellation, so a failed read locks.
+            const failure = `[users] entitlement read failed, so the account is locked: ${error.message}`;
             this.#logger.error(failure);
-            const remembered = await this.#fallback.isEntitled(playerId);
-            return remembered;
+            return false;
         }
     }
 

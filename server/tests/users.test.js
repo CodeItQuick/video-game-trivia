@@ -49,6 +49,14 @@ describe('PostgresUsers', () => {
         await expect(forgetting).rejects.toThrow('connection refused');
     });
 
+    it('locks the account when the entitlement read fails', async () => {
+        const users = new PostgresUsers({ sql: downDatabase, logger: silentLogger });
+
+        const entitled = await users.isEntitled('auth0|payer');
+
+        expect(entitled).toBe(false);
+    });
+
     it('reads the status from the database', async () => {
         const users = new PostgresUsers({ sql: canceledDatabase, logger: silentLogger });
 
