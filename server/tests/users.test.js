@@ -33,6 +33,22 @@ describe('PostgresUsers', () => {
         await expect(writing).rejects.toThrow('connection refused');
     });
 
+    it('throws when the read for a deletion fails', async () => {
+        const users = new PostgresUsers({ sql: downDatabase, logger: silentLogger });
+
+        const reading = users.customerToCancel('auth0|payer');
+
+        await expect(reading).rejects.toThrow('connection refused');
+    });
+
+    it('throws when the delete fails', async () => {
+        const users = new PostgresUsers({ sql: downDatabase, logger: silentLogger });
+
+        const forgetting = users.forget('auth0|payer');
+
+        await expect(forgetting).rejects.toThrow('connection refused');
+    });
+
     it('reads the status from the database', async () => {
         const users = new PostgresUsers({ sql: canceledDatabase, logger: silentLogger });
 

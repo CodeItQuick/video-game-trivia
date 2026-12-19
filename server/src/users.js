@@ -27,6 +27,11 @@ class InMemoryUsers {
         return customerId;
     }
 
+    async customerToCancel(playerId) {
+        const customerId = await this.customerOf(playerId);
+        return customerId;
+    }
+
     async isEntitled(playerId) {
         const status = this.#rows.get(playerId)?.status;
         const hasEntitlement = ENTITLED_STATUSES.has(status);
@@ -83,6 +88,16 @@ class PostgresUsers {
             const remembered = await this.#fallback.customerOf(playerId);
             return remembered;
         }
+    }
+
+    /**
+    The customer for an account deletion. Unlike customerOf it throws when the
+    read fails, because an empty answer there forgets a customer that still pays.
+    */
+    async customerToCancel(playerId) {
+        const rows = await this.#sql`SELECT stripe_customer_id FROM users WHERE player_id = ${playerId}`;
+        const customerId = rows[0]?.stripe_customer_id ?? absent;
+        return customerId;
     }
 
     async isEntitled(playerId) {
@@ -143,6 +158,7 @@ class PostgresUsers {
         } catch (error) {
             const failure = `[users] forget failed: ${error.message}`;
             this.#logger.error(failure);
+            throw error;
         }
     }
 }
