@@ -715,3 +715,11 @@ QUIZ-992-2. Question: the bank has no categories file. Add a groups.ts entry? Ch
 QUIZ-992-3. Question: only -08 (18.5) and -33 (over 3,000) carry a number in the claim text. Which games do the other eleven lessons take? Choice: a detective case and a ship-it each, with illustrative cases. Reason: a gap guesser value must be in the claim text, and a roulette needs two values in each of three rounds.
 
 QUIZ-992-4. Question: -07 (most IT projects fail) is folklore but keys no question. Use it as the myth of what-counts-as-success? Choice: no myth there. Reason: a myth must key a distractor (QUIZ-826).
+
+QUIZ-991-1. Question: the systems_integration bank has no categories file and the plan has no lesson plan note. How are 40 claims grouped? Choice: 13 lessons of three claims (the last has four), one per mechanism, in the ledger subject order, with no entry in `groups.ts`. Reason: each claim keys one question, so three claims is the floor for a boss fight.
+
+QUIZ-991-2. Question: no folklore row of the ledger keys a question. Can a lesson carry a myth? Choice: no myth in any lesson. Reason: the build reads a myth claim from the question citations, so a folklore row with no question fails as unknown.
+
+QUIZ-991-3. Question: four lessons have no claim with a digit in its text (`-69` says "five"). Which games? Choice: a detective case and a ship-it for three of them, and a lineup and a ship-it for the EDI lesson, whose three rows each state a direction. Reason: a gap guesser value must be in the claim text as digits.
+
+QUIZ-991-4. Question: the server per-area count literal and the built `server/src/domain/dist` output. Choice: leave both. Reason: `role-track.test.js` counts only the AI track, and the person rebuilds the dist after the merge.
