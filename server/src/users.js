@@ -14,6 +14,16 @@ is locked while Stripe retries the card, and opens again when a retry pays.
 */
 const ENTITLED_STATUSES = new Set(['active', 'trialing']);
 
+/**
+True when an event time is strictly before the stored one. An unknown time on
+either side is not older, so a row from before migration 013 still updates.
+Two events in the same second both apply, in arrival order.
+*/
+function isOlder(eventAt, lastEventAt) {
+    const isKnown = Boolean(eventAt) && Boolean(lastEventAt);
+    return isKnown && new Date(eventAt) < new Date(lastEventAt);
+}
+
 class InMemoryUsers {
     #rows = new Map();
 
@@ -49,12 +59,15 @@ class InMemoryUsers {
     }
 
     /**
-    A subscription event. The latest status replaces the stored one.
+    A subscription event. Its status replaces the stored one, unless the event
+    is older than the last one applied (QUIZ-958).
     */
-    async recordSubscription(playerId, { customerId, status, currentPeriodEnd }) {
+    async recordSubscription(playerId, { customerId, status, currentPeriodEnd, eventAt }) {
         const row = this.#row(playerId);
+        if (isOlder(eventAt, row.lastEventAt)) {return;}
         const knownCustomerId = customerId ?? row.customerId;
-        this.#rows.set(playerId, { customerId: knownCustomerId, status, currentPeriodEnd });
+        const lastEventAt = eventAt ?? row.lastEventAt;
+        this.#rows.set(playerId, { customerId: knownCustomerId, status, currentPeriodEnd, lastEventAt });
     }
 
     async forget(playerId) {
@@ -132,17 +145,21 @@ class PostgresUsers {
         }
     }
 
-    async recordSubscription(playerId, { customerId, status, currentPeriodEnd }) {
-        await this.#fallback.recordSubscription(playerId, { customerId, status, currentPeriodEnd });
+    async recordSubscription(playerId, { customerId, status, currentPeriodEnd, eventAt }) {
+        await this.#fallback.recordSubscription(playerId, { customerId, status, currentPeriodEnd, eventAt });
         try {
             await this.#sql`
-                INSERT INTO users (player_id, stripe_customer_id, subscription_status, current_period_end)
-                VALUES (${playerId}, ${customerId}, ${status}, ${currentPeriodEnd})
+                INSERT INTO users (player_id, stripe_customer_id, subscription_status, current_period_end, last_event_at)
+                VALUES (${playerId}, ${customerId}, ${status}, ${currentPeriodEnd}, ${eventAt})
                 ON CONFLICT (player_id) DO UPDATE
                     SET stripe_customer_id = COALESCE(EXCLUDED.stripe_customer_id, users.stripe_customer_id),
                         subscription_status = EXCLUDED.subscription_status,
                         current_period_end = EXCLUDED.current_period_end,
+                        last_event_at = COALESCE(EXCLUDED.last_event_at, users.last_event_at),
                         updated_at = now()
+                    WHERE users.last_event_at IS NULL
+                       OR EXCLUDED.last_event_at IS NULL
+                       OR EXCLUDED.last_event_at >= users.last_event_at
             `;
         } catch (error) {
             const failure = `[users] subscription write failed: ${error.message}`;

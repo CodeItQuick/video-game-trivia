@@ -43,8 +43,9 @@ const checkoutCompleted = {
     data: { object: { mode: 'subscription', client_reference_id: ACCOUNT, customer: 'cus_1' } },
 };
 
-const subscriptionEvent = (type, status) => ({
+const subscriptionEvent = (type, status, created) => ({
     type,
+    created,
     data: {
         object: {
             customer: 'cus_1',
@@ -135,6 +136,27 @@ describe('applyEvent', () => {
 
         const entitled = await users.isEntitled(ACCOUNT);
         expect(entitled).toBe(false);
+    });
+
+    it('keeps a cancellation when an older update arrives after it', async () => {
+        const users = new InMemoryUsers();
+        await applyEvent(subscriptionEvent('customer.subscription.updated', 'active', 100), users);
+        await applyEvent(subscriptionEvent('customer.subscription.deleted', 'active', 300), users);
+
+        await applyEvent(subscriptionEvent('customer.subscription.updated', 'active', 200), users);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(false);
+    });
+
+    it('applies an update that is newer than the stored one', async () => {
+        const users = new InMemoryUsers();
+        await applyEvent(subscriptionEvent('customer.subscription.updated', 'past_due', 100), users);
+
+        await applyEvent(subscriptionEvent('customer.subscription.updated', 'active', 200), users);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(true);
     });
 
     it('locks a past-due subscription', async () => {
