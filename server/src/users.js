@@ -24,6 +24,15 @@ function isOlder(eventAt, lastEventAt) {
     return isKnown && new Date(eventAt) < new Date(lastEventAt);
 }
 
+/**
+True when an event ends a subscription other than the one that opens the
+account (QUIZ-959). That event must not lock an account that still pays.
+*/
+function isOtherSubscriptionEnding(row, { subscriptionId, status }) {
+    const isOther = Boolean(row.subscriptionId) && Boolean(subscriptionId) && row.subscriptionId !== subscriptionId;
+    return isOther && ENTITLED_STATUSES.has(row.status) && !ENTITLED_STATUSES.has(status);
+}
+
 class InMemoryUsers {
     #rows = new Map();
 
@@ -62,12 +71,14 @@ class InMemoryUsers {
     A subscription event. Its status replaces the stored one, unless the event
     is older than the last one applied (QUIZ-958).
     */
-    async recordSubscription(playerId, { customerId, status, currentPeriodEnd, eventAt }) {
+    async recordSubscription(playerId, { customerId, subscriptionId, status, currentPeriodEnd, eventAt }) {
         const row = this.#row(playerId);
-        if (isOlder(eventAt, row.lastEventAt)) {return;}
+        const isStale = isOlder(eventAt, row.lastEventAt) || isOtherSubscriptionEnding(row, { subscriptionId, status });
+        if (isStale) {return;}
         const knownCustomerId = customerId ?? row.customerId;
+        const knownSubscriptionId = subscriptionId ?? row.subscriptionId;
         const lastEventAt = eventAt ?? row.lastEventAt;
-        this.#rows.set(playerId, { customerId: knownCustomerId, status, currentPeriodEnd, lastEventAt });
+        this.#rows.set(playerId, { customerId: knownCustomerId, subscriptionId: knownSubscriptionId, status, currentPeriodEnd, lastEventAt });
     }
 
     async forget(playerId) {
@@ -145,21 +156,28 @@ class PostgresUsers {
         }
     }
 
-    async recordSubscription(playerId, { customerId, status, currentPeriodEnd, eventAt }) {
-        await this.#fallback.recordSubscription(playerId, { customerId, status, currentPeriodEnd, eventAt });
+    async recordSubscription(playerId, subscription) {
+        const { customerId, subscriptionId, status, currentPeriodEnd, eventAt } = subscription;
+        await this.#fallback.recordSubscription(playerId, subscription);
         try {
             await this.#sql`
-                INSERT INTO users (player_id, stripe_customer_id, subscription_status, current_period_end, last_event_at)
-                VALUES (${playerId}, ${customerId}, ${status}, ${currentPeriodEnd}, ${eventAt})
+                INSERT INTO users (player_id, stripe_customer_id, subscription_id, subscription_status, current_period_end, last_event_at)
+                VALUES (${playerId}, ${customerId}, ${subscriptionId}, ${status}, ${currentPeriodEnd}, ${eventAt})
                 ON CONFLICT (player_id) DO UPDATE
                     SET stripe_customer_id = COALESCE(EXCLUDED.stripe_customer_id, users.stripe_customer_id),
+                        subscription_id = COALESCE(EXCLUDED.subscription_id, users.subscription_id),
                         subscription_status = EXCLUDED.subscription_status,
                         current_period_end = EXCLUDED.current_period_end,
                         last_event_at = COALESCE(EXCLUDED.last_event_at, users.last_event_at),
                         updated_at = now()
-                    WHERE users.last_event_at IS NULL
-                       OR EXCLUDED.last_event_at IS NULL
-                       OR EXCLUDED.last_event_at >= users.last_event_at
+                    WHERE (users.last_event_at IS NULL
+                           OR EXCLUDED.last_event_at IS NULL
+                           OR EXCLUDED.last_event_at >= users.last_event_at)
+                      AND NOT (users.subscription_id IS NOT NULL
+                               AND EXCLUDED.subscription_id IS NOT NULL
+                               AND users.subscription_id <> EXCLUDED.subscription_id
+                               AND users.subscription_status IN ('active', 'trialing')
+                               AND EXCLUDED.subscription_status NOT IN ('active', 'trialing'))
             `;
         } catch (error) {
             const failure = `[users] subscription write failed: ${error.message}`;

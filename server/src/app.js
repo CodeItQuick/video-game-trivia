@@ -1244,6 +1244,12 @@ because a GUID is lost with the browser and the subscription would be too.
 fastify.post('/api/checkout', async function (request, reply) {
     const account = await requireBillingAccount(request, reply);
     if (!account) {return;}
+    // QUIZ-959. A second Checkout would make a second subscription that bills.
+    if (await users.isEntitled(account)) {
+        reply.code(409);
+        reply.send({ error: 'The account already has a subscription' });
+        return;
+    }
     try {
         const customerId = await users.customerOf(account);
         const returnUrl = returnUrlOf(request);

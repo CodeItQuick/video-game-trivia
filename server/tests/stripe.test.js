@@ -56,6 +56,15 @@ const subscriptionEvent = (type, status, created) => ({
     },
 });
 
+/**
+A subscription event for one named subscription. QUIZ-959.
+*/
+const eventFor = (subscriptionId, type) => {
+    const event = subscriptionEvent(type, 'active');
+    event.data.object.id = subscriptionId;
+    return event;
+};
+
 describe('verifiedEvent', () => {
     it('answers the event of a body signed with the webhook secret', () => {
         const body = '{"type":"ping"}';
@@ -157,6 +166,27 @@ describe('applyEvent', () => {
 
         const entitled = await users.isEntitled(ACCOUNT);
         expect(entitled).toBe(true);
+    });
+
+    it('keeps the account open when a second subscription ends', async () => {
+        const users = new InMemoryUsers();
+        await applyEvent(eventFor('sub_1', 'customer.subscription.created'), users);
+        await applyEvent(eventFor('sub_2', 'customer.subscription.created'), users);
+
+        await applyEvent(eventFor('sub_1', 'customer.subscription.deleted'), users);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(true);
+    });
+
+    it('locks the account when the subscription it follows ends', async () => {
+        const users = new InMemoryUsers();
+        await applyEvent(eventFor('sub_1', 'customer.subscription.created'), users);
+
+        await applyEvent(eventFor('sub_1', 'customer.subscription.deleted'), users);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(false);
     });
 
     it('locks a past-due subscription', async () => {

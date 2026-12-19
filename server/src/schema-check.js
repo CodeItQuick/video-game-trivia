@@ -45,7 +45,8 @@ const EXPECTED = {
     },
     users: {
         '012_users.sql': ['player_id', 'stripe_customer_id', 'subscription_status', 'current_period_end', 'created_at', 'updated_at'],
-        '013_users_last_event.sql': ['last_event_at']
+        '013_users_last_event.sql': ['last_event_at'],
+        '014_users_subscription_id.sql': ['subscription_id']
     }
 };
 

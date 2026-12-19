@@ -183,7 +183,13 @@ async function applyEvent(event, users) {
         const isDeleted = event.type === 'customer.subscription.deleted';
         const status = isDeleted ? 'canceled' : object.status;
         const eventAt = typeof event.created === 'number' ? new Date(event.created * 1000).toISOString() : absent;
-        const subscription = { customerId: object.customer ?? absent, status, currentPeriodEnd: periodEndOf(object), eventAt };
+        const subscription = {
+            customerId: object.customer ?? absent,
+            subscriptionId: object.id ?? absent,
+            status,
+            currentPeriodEnd: periodEndOf(object),
+            eventAt,
+        };
         await users.recordSubscription(playerId, subscription);
         return true;
     }
