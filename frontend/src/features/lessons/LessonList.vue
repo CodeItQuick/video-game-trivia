@@ -6,6 +6,7 @@ import { useAuthSession } from '../../auth-session';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { rememberedStep } from './lesson-steps';
 import { startQuiz } from '../../start-quiz';
+import { LOGIN_EXPIRED, SUBSCRIPTION_REQUIRED } from '../../billing';
 import absentValues from '../../absent.json';
 
 const { absent } = absentValues;
@@ -212,7 +213,12 @@ const startTopicQuiz = async (topic: string | null) => {
       const startedTopic = topic ?? undefined;
       emit('gameCreated', started.sessionId, questionerType, started.notice, startedTopic);
     }
-    else {quizError.value = started.error;}
+    else {
+      // QUIZ-1003. A subscriber whose login expired is anonymous to the server,
+      // so the 402 is told as an expired login, not as a price.
+      const isLoginExpired = !token && session.isAuthenticated.value && started.error === SUBSCRIPTION_REQUIRED;
+      quizError.value = isLoginExpired ? LOGIN_EXPIRED : started.error;
+    }
   } finally {
     starting.value = absent;
   }
