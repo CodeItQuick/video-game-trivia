@@ -6,6 +6,7 @@ const thisModuleUrl = import.meta.url;
 const require = createRequire(thisModuleUrl);
 const { verifiedEvent, applyEvent, createCheckoutUrl, didCancelSubscriptions, liveSubscriptionOf, stripeConfig } = require('../src/stripe');
 const { InMemoryUsers } = require('../src/users');
+const { absent } = require('../src/absent.json');
 
 /**
 QUIZ-952 to QUIZ-954. The Stripe signature check, the events that change an
@@ -117,7 +118,7 @@ describe('applyEvent', () => {
     it('opens the account of a finished Checkout', async () => {
         const users = new InMemoryUsers();
 
-        await applyEvent(checkoutCompleted, users);
+        await applyEvent(checkoutCompleted, users, findFirstSubscription);
 
         const entitled = await users.isEntitled(ACCOUNT);
         expect(entitled).toBe(true);
@@ -126,7 +127,7 @@ describe('applyEvent', () => {
     it('records the customer of a finished Checkout', async () => {
         const users = new InMemoryUsers();
 
-        await applyEvent(checkoutCompleted, users);
+        await applyEvent(checkoutCompleted, users, findFirstSubscription);
 
         const customerId = await users.customerOf(ACCOUNT);
         expect(customerId).toBe('cus_1');
@@ -134,7 +135,7 @@ describe('applyEvent', () => {
 
     it('locks the account when its subscription is deleted', async () => {
         const users = new InMemoryUsers();
-        await applyEvent(checkoutCompleted, users);
+        await applyEvent(checkoutCompleted, users, findFirstSubscription);
 
         await applyEvent(subscriptionEvent('customer.subscription.deleted', 'active'), users);
 
@@ -150,6 +151,34 @@ describe('applyEvent', () => {
 
         const entitled = await users.isEntitled(ACCOUNT);
         expect(entitled).toBe(false);
+    });
+
+    it('does not open a Checkout whose subscription Stripe no longer has live', async () => {
+        const users = new InMemoryUsers();
+
+        const applied = await applyEvent(checkoutCompleted, users);
+
+        expect(applied).toBe(false);
+    });
+
+    it('writes no row for a cancellation of an account it does not know', async () => {
+        const users = new InMemoryUsers();
+
+        await applyEvent(subscriptionEvent('customer.subscription.deleted', 'active'), users);
+
+        const customerId = await users.customerOf(ACCOUNT);
+        expect(customerId).toBe(absent);
+    });
+
+    it('keeps a deleted account deleted when its cancellation arrives', async () => {
+        const users = new InMemoryUsers();
+        await applyEvent(checkoutCompleted, users, findFirstSubscription);
+        await users.forget(ACCOUNT);
+
+        await applyEvent(subscriptionEvent('customer.subscription.deleted', 'active'), users);
+
+        const customerId = await users.customerOf(ACCOUNT);
+        expect(customerId).toBe(absent);
     });
 
     it('keeps a cancellation when an older update arrives after it', async () => {
