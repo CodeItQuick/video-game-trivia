@@ -1242,21 +1242,6 @@ async function requireBillingAccount(request, reply) {
 }
 
 /**
-QUIZ-953. Whether billing is on, and whether this account is subscribed.
-*/
-fastify.get('/api/billing', async function (request, reply) {
-    const identity = await resolvePlayer(request, tokens);
-    if (identity.refused) {
-        reply.code(401);
-        reply.send({ error: 'Invalid token' });
-        return;
-    }
-    const isBillingEnabled = Boolean(stripeConfig());
-    const subscribed = isBillingEnabled ? await isSubscribed(request, identity) : false;
-    reply.send({ enabled: isBillingEnabled, subscribed });
-});
-
-/**
 QUIZ-952. A Stripe Checkout for the monthly price. Only an account can pay,
 because a GUID is lost with the browser and the subscription would be too.
 */
