@@ -35,6 +35,11 @@ const stripeWithSubscriptions = (requests, isCancelAccepted) => async (url, requ
 };
 
 /**
+A Stripe that lists one cancelled and one past-due subscription. QUIZ-998.
+*/
+const pastDueListing = async () => ({ ok: true, json: async () => ({ data: [{ id: 'sub_old', status: 'canceled' }, { id: 'sub_due', status: 'past_due' }] }) });
+
+/**
 A fetch that answers Stripe's refusal of an unknown price.
 */
 const refusingFetch = async () => ({ ok: false, status: 400, json: async () => ({ error: { message: 'No such price' } }) });
@@ -387,9 +392,7 @@ describe('liveSubscriptionOf', () => {
 
     // QUIZ-998. Stripe still bills a past-due subscription.
     it('answers a past-due subscription when none is active', async () => {
-        const listing = async () => ({ ok: true, json: async () => ({ data: [{ id: 'sub_old', status: 'canceled' }, { id: 'sub_due', status: 'past_due' }] }) });
-
-        const live = await liveSubscriptionOf(CONFIG, 'cus_1', listing);
+        const live = await liveSubscriptionOf(CONFIG, 'cus_1', pastDueListing);
 
         expect(live).toEqual({ id: 'sub_due', status: 'past_due' });
     });
