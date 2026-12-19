@@ -31,6 +31,7 @@ then a summary table for the tickets in that file. This file is the index.
 | [lesson-system-and-ui.md](lesson-system-and-ui.md) | The lesson format, games, progress and order, and the design system | E38, E40, E43, E44, E46, E48, E49, E50, E51 |
 | [lesson-content.md](lesson-content.md) | The lesson batches for each area, and their reading order | E39, E41, E42, E52, E53, E54, E55, E56, E57, E58, E59 |
 | [lint-and-machine-checks.md](lint-and-machine-checks.md) | Lint error and warning fixes, and machine checks for agent code | E60, E64, E65, E66, E67 |
+| [billing.md](billing.md) | Payments through Stripe | E68 |
 
 ---
 
@@ -105,6 +106,7 @@ then a summary table for the tickets in that file. This file is the index.
 | E65 | Name Before Use Warning Fixes | Fix the 2,803 warnings that `eslint-plugin-ai-feedback` 1.3.0 reports in the domain, server and frontend lint, with no behavior change. | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
 | E66 | Server and Frontend Lint Warning Fixes |  | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
 | E67 | Machine Checks for Agent Code | Add one machine check per story, in one package first, so that a defect class in agent code fails a command and not only a prose rule. | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
+| E68 | Stripe Payments | Let a signed-in player pay through Stripe for the content that QUIZ-951 names, with an entitlement for each Auth0 `sub`. | [billing.md](billing.md) |
 
 ---
 
