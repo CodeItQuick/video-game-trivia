@@ -896,17 +896,20 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
         reply.send({ error: 'Lesson not available' });
         return;
     }
-    // QUIZ-953. The lessons of a later branch need a subscription.
-    const identity = await resolvePlayer(request, tokens);
-    if (identity.refused) {
-        reply.code(401);
-        reply.send({ error: 'Invalid token' });
-        return;
-    }
+    // QUIZ-953. The lessons of a later branch need a subscription. QUIZ-975:
+    // only those read the token, so a stale one cannot fail a free lesson.
     const isPaid = isPaidArea(roleTracks, lesson.area);
-    if (await isLocked(request, identity, isPaid)) {
-        sendSubscriptionRequired(reply);
-        return;
+    if (isPaid && stripeConfig()) {
+        const identity = await resolvePlayer(request, tokens);
+        if (identity.refused) {
+            reply.code(401);
+            reply.send({ error: 'Invalid token' });
+            return;
+        }
+        if (await isLocked(request, identity, isPaid)) {
+            sendSubscriptionRequired(reply);
+            return;
+        }
     }
     // QUIZ-600. A lesson with a boss fight carries its bank questions.
     const areaBank = lessonBanks[lesson.area] ?? [];
