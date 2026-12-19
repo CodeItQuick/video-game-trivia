@@ -314,7 +314,7 @@ deleted, the account locks while the other one still bills.
 **Shipped:** 2026-12-19, in commit `7ec43b68`. `POST /api/checkout` answers 409 for an entitled account. Migration `014_users_subscription_id.sql` adds `users.subscription_id`, and an event that ends a subscription other than the stored one does not lock an account that pays. Two tests in `server/tests/stripe.test.js` cover it. The 409 has no route test, because no test has a verified Auth0 token. If the stored subscription ends while an older second one still bills, the account locks: the 409 makes that case rare.
 
 ### QUIZ-960 · A failed read can open paid content after a cancellation
-**Type:** Bug | **Priority:** P3 | **Status:** Open
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-952
 **Discovered by:** the E68 adversarial review on 2026-12-19.
 
@@ -328,8 +328,10 @@ cancellation, a failed read here answers "active".
 **Acceptance Criteria:**
 - A failed entitlement read answers locked, and the failure is logged
 
+**Shipped:** 2026-12-19, in commit `d52d0fbd`. `PostgresUsers.isEntitled` in `server/src/users.js` answers false when the read fails, in place of the memory copy. A test in `server/tests/users.test.js` covers it.
+
 ### QUIZ-961 · A subscriber with an expired login sees the paywall
-**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-953
 **Discovered by:** the E68 adversarial review on 2026-12-19.
 
@@ -347,8 +349,10 @@ says that the login expired.
   new login when the player is logged in but Auth0 gives no token
 - A unit test covers each page
 
+**Shipped:** 2026-12-19, in commit `995a780c`. `RoleTrack.vue` shows `LOGIN_EXPIRED` in its banner when a logged-in page loads with no token. `LessonPage.vue` shows a Log in again panel in place of the subscribe link on a 402. Neither starts a login on load. Commit `68a077b4` gave the lesson button a pending state and a failure message after the interface review. Tests are in `role-track.test.ts` and `lesson-page.test.ts`.
+
 ### QUIZ-962 · No test checks that a lesson request carries the token
-**Type:** Test | **Priority:** P3 | **Status:** Open
+**Type:** Test | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-953
 **Discovered by:** the E68 adversarial review on 2026-12-19.
 
@@ -363,8 +367,10 @@ whatever its headers.
 - A test in `frontend/test/features/lessons/lesson-page.test.ts` asserts the
   Authorization header of the lesson request
 
+**Shipped:** 2026-12-19, in commit `0dc69893`. A test in `frontend/test/features/lessons/lesson-page.test.ts` checks that the lesson request sends `Authorization: Bearer a-token`. Commit `48d57cd1` fixed its type.
+
 ### QUIZ-963 · The billing button stays on "Opening…" when a new login fails
-**Type:** Bug | **Priority:** P4 | **Status:** Open
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
 **Depends on:** QUIZ-953
 **Discovered by:** the E68 adversarial review on 2026-12-19.
 
@@ -379,8 +385,10 @@ rejection is unhandled.
 - `redirecting` goes back to false when the login does not start
 - The rejection is caught and shown
 
+**Shipped:** 2026-12-19, in commit `9ec3bf4a`. `logIn` in `frontend/src/auth-session.ts` returns the SDK promise. On a rejection the billing button leaves Opening and the banner shows `LOGIN_NOT_STARTED`. Two tests in `role-track.test.ts` cover it. The logged-out Log in to subscribe path still does not catch a rejection.
+
 ### QUIZ-964 · The checkout return notice repeats and opens the default track
-**Type:** Bug | **Priority:** P4 | **Status:** Open
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
 **Depends on:** QUIZ-953
 **Discovered by:** the E68 adversarial review on 2026-12-19.
 
@@ -395,8 +403,10 @@ has no `?track=`, so the app opens the default track.
 - The page removes `checkout` from the address after it reads it
 - The success and cancel URLs carry the track of the player
 
+**Shipped:** 2026-12-19, in commit `c11ea6f3`. `RoleTrack.vue` removes `checkout` from the address with `history.replaceState` after it reads it. The billing calls send `?track=`, and `returnUrlOf` in `server/src/app.js` adds a known track id to the Stripe return URLs. Tests are in `billing.test.ts`, `role-track.test.ts` and `server/tests/stripe.test.js`. The route itself has no test, because no test has a verified Auth0 token.
+
 ### QUIZ-965 · No test covers the subscriber side of the track page
-**Type:** Test | **Priority:** P4 | **Status:** Open
+**Type:** Test | **Priority:** P4 | **Status:** ✅ Done
 **Depends on:** QUIZ-953
 **Discovered by:** the E68 adversarial review on 2026-12-19.
 
@@ -409,6 +419,23 @@ for a subscriber, the "Subscribe" label for a logged-in player, the
 
 **Acceptance Criteria:**
 - One test for each of the four behaviors, with the expected text as a literal
+
+**Shipped:** 2026-12-19, in commit `2b2563cc`. Four tests in `frontend/test/features/role-track/role-track.test.ts` cover Manage subscription, Subscribe, the redirect to Checkout and the billing page message, each with a literal.
+
+### QUIZ-966 · "Log in to subscribe" fails with no message when the login does not start
+**Type:** Bug | **Priority:** P4
+**Depends on:** QUIZ-963
+**Discovered by:** the interface review of QUIZ-961 and QUIZ-963 on 2026-12-19.
+
+`subscribe()` in `frontend/src/features/role-track/RoleTrack.vue` calls
+`session.logIn()` for a logged-out player with no `await` and no `catch`.
+Since QUIZ-963, `logIn` returns the SDK promise. If Auth0 refuses to start the
+login, the rejection is not handled, and the button does nothing.
+
+**Value alone:** a logged-out player who cannot log in is told so.
+
+**Acceptance Criteria:**
+- A rejected login on "Log in to subscribe" shows "The login page did not open. Try again."
 
 ---
 
@@ -425,9 +452,10 @@ for a subscriber, the "Subscribe" label for a logged-in player, the
 | QUIZ-957 | An account deletion removes the login while the subscription still bills | E68 Stripe Payments | P2 | Yes |
 | QUIZ-958 | A late subscription event opens a cancelled account again | E68 Stripe Payments | P2 | Yes |
 | QUIZ-959 | One account can hold two subscriptions | E68 Stripe Payments | P2 | Yes |
-| QUIZ-960 | A failed read can open paid content after a cancellation | E68 Stripe Payments | P3 | No |
-| QUIZ-961 | A subscriber with an expired login sees the paywall | E68 Stripe Payments | P2 | No |
-| QUIZ-962 | No test checks that a lesson request carries the token | E68 Stripe Payments | P3 | No |
-| QUIZ-963 | The billing button stays on "Opening…" when a new login fails | E68 Stripe Payments | P4 | No |
-| QUIZ-964 | The checkout return notice repeats and opens the default track | E68 Stripe Payments | P4 | No |
-| QUIZ-965 | No test covers the subscriber side of the track page | E68 Stripe Payments | P4 | No |
+| QUIZ-960 | A failed read can open paid content after a cancellation | E68 Stripe Payments | P3 | Yes |
+| QUIZ-961 | A subscriber with an expired login sees the paywall | E68 Stripe Payments | P2 | Yes |
+| QUIZ-962 | No test checks that a lesson request carries the token | E68 Stripe Payments | P3 | Yes |
+| QUIZ-963 | The billing button stays on "Opening…" when a new login fails | E68 Stripe Payments | P4 | Yes |
+| QUIZ-964 | The checkout return notice repeats and opens the default track | E68 Stripe Payments | P4 | Yes |
+| QUIZ-965 | No test covers the subscriber side of the track page | E68 Stripe Payments | P4 | Yes |
+| QUIZ-966 | "Log in to subscribe" fails with no message when the login does not start | E68 Stripe Payments | P4 | No |
