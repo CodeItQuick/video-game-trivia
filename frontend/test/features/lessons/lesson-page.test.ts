@@ -790,6 +790,20 @@ describe('LessonPage with an expired login', () => {
     expect(lockedText).toBe('Your login expired. Log in again to continue.');
   });
 
+  it('says that the login page did not open', async () => {
+    const auth = expiredAuth();
+    vi.mocked(auth.loginWithRedirect).mockRejectedValue(new Error('bad configuration'));
+    setAuth0Hook(() => auth);
+    mockFetchStatus(402);
+    const wrapper = await mountLesson();
+
+    await wrapper.get('#lesson-log-in').trigger('click');
+    await flushPromises();
+
+    const alertText = wrapper.get('#lesson-locked [role="alert"]').text();
+    expect(alertText).toBe('The login page did not open. Try again.');
+  });
+
   it('starts a new login from its button', async () => {
     const auth = expiredAuth();
     setAuth0Hook(() => auth);

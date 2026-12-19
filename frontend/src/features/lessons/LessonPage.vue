@@ -17,7 +17,7 @@ import { DEFAULT_TRACK } from '../../track-link';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
-import { LOGIN_EXPIRED, SUBSCRIPTION_REQUIRED } from '../../billing';
+import { LOGIN_EXPIRED, LOGIN_NOT_STARTED, SUBSCRIPTION_REQUIRED } from '../../billing';
 import absentValues from '../../absent.json';
 
 const { absent } = absentValues;
@@ -37,6 +37,22 @@ const error = ref<string>();
 
 const session = useAuthSession();
 const isLoginExpired = ref(false);
+const isLoggingIn = ref(false);
+const loginError = ref<string>();
+
+/**
+QUIZ-963. A login that does not start turns the button back on and says so.
+*/
+const logInAgain = async () => {
+  isLoggingIn.value = true;
+  loginError.value = undefined;
+  try {
+    await session.logIn();
+  } catch {
+    isLoggingIn.value = false;
+    loginError.value = LOGIN_NOT_STARTED;
+  }
+};
 
 const load = async () => {
   loading.value = true;
@@ -284,12 +300,16 @@ onUnmounted(() => {
     </section>
 
     <section v-else-if="locked" id="lesson-locked" class="rounded border border-border-control bg-surface p-4">
-      <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">Subscribers only</h1>
       <template v-if="isLoginExpired">
+        <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">Log in again</h1>
         <p class="mb-4">{{ LOGIN_EXPIRED }}</p>
-        <AppButton id="lesson-log-in" @click="session.logIn()">Log in again</AppButton>
+        <p v-if="loginError" class="mb-4" role="alert">{{ loginError }}</p>
+        <AppButton id="lesson-log-in" :disabled="isLoggingIn" @click="logInAgain">
+          {{ isLoggingIn ? 'Opening…' : 'Log in again' }}
+        </AppButton>
       </template>
       <template v-else>
+        <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">Subscribers only</h1>
         <p class="mb-4">{{ SUBSCRIPTION_REQUIRED }}</p>
         <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline">Subscribe on the {{ DEFAULT_TRACK.label }} track</a>
       </template>
