@@ -42,7 +42,14 @@
     <!-- QUIZ-953, QUIZ-954. Shown only where billing is configured. -->
     <div v-if="!loading && track?.billing?.enabled" class="track-billing">
       <p v-if="isReturnFromCheckout" class="track-billing__note" role="status">{{ CHECKOUT_RETURNED }}</p>
-      <template v-if="track.billing.subscribed || track.billing.paymentDue">
+      <!-- QUIZ-972. With no token the server cannot see the subscription, so the
+           page offers the login, not the price. -->
+      <template v-if="isLoginExpired">
+        <AppButton id="log-in-again" variant="secondary" :disabled="redirecting" @click="startLogin">
+          {{ redirecting ? 'Opening…' : 'Log in again' }}
+        </AppButton>
+      </template>
+      <template v-else-if="track.billing.subscribed || track.billing.paymentDue">
         <p v-if="track.billing.paymentDue" class="track-billing__note" role="status">{{ PAYMENT_DUE }}</p>
         <AppButton id="manage-subscription" variant="secondary" :disabled="redirecting" @click="openPortal">
           {{ redirecting ? 'Opening…' : 'Manage subscription' }}
@@ -255,10 +262,12 @@ const session = useAuthSession();
 const track = ref<Track>();
 const loading = ref(true);
 const error = ref<string | null>(absent);
+const isLoginExpired = ref(false);
 
 const load = async () => {
   loading.value = true;
   error.value = absent;
+  isLoginExpired.value = false;
   try {
     const id = properties.trackId ?? 'backend-developer';
     // The same localStorage GUID the lobby sends when it starts a sitting. It is
@@ -280,7 +289,10 @@ const load = async () => {
     // QUIZ-961. Without its token a subscriber sees every paid branch locked,
     // so the page says why. A new login starts from the Subscribe button, not
     // here: a login that Auth0 cannot refresh would loop on every load.
-    if (!token && session.isAuthenticated.value) {error.value = LOGIN_EXPIRED;}
+    if (!token && session.isAuthenticated.value) {
+      error.value = LOGIN_EXPIRED;
+      isLoginExpired.value = true;
+    }
   } catch {
     error.value = 'Failed to load the track.';
   } finally {
