@@ -14,7 +14,7 @@
 > they are no longer what this project is for.
 >
 > **Revised 2026-12-19.** Players can also pay for the site itself (E68). The
-> first branch of each track stays free, and a $9 monthly subscription opens
+> first branch of each track stays free, and a 9 CAD monthly subscription opens
 > the other branches. Vendor licensing (E12) stays a second way to sell the
 > same banks.
 

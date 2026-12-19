@@ -52,7 +52,8 @@ before a route or a table exists.
   its lessons. Every other branch needs an entitlement. The role test and the
   quizzes that no track places stay free, because they are not branches.
 - **Billing model.** A monthly subscription, so QUIZ-954 stays in scope.
-- **Price.** $9 USD a month. The person creates the price in the Stripe
+- **Price.** 9 CAD a month, changed from $9 USD by the user on 2026-12-19,
+  when the Stripe price turned out to be in CAD. The person creates the price in the Stripe
   dashboard, and the server reads its id from `STRIPE_PRICE_ID`.
 - **QUIZ-139.** Reopened. A `users` table holds the billing state, keyed by
   the Auth0 `sub`.
@@ -98,7 +99,7 @@ bad signature, an old signature, a repeated event, an out-of-order event, a
 past-due status, an anonymous Checkout and the schema check. The ticket stays
 open on its first criterion, which needs the person's Stripe test keys:
 
-1. Create a $9 monthly price in Stripe test mode.
+1. Create a 9 CAD monthly price in Stripe test mode. Done: `price_1UoIxaJnhumdhkcLrYgPzhOI`.
 2. Put `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` and `STRIPE_WEBHOOK_SECRET` in
    `server/.env`.
 3. Run `npm run migrate -- 012` in `server/`.
@@ -107,11 +108,12 @@ open on its first criterion, which needs the person's Stripe test keys:
 
 **Checked 2026-12-19 in Stripe test mode.** `createCheckoutUrl` made a
 subscription Checkout on `checkout.stripe.com` with the test key. The
-`STRIPE_PRICE_ID` in `server/.env` holds a product id (`prod_…`), which
-Stripe refuses as "No such price". The price of that product is
-`price_1UoIxaJnhumdhkcLrYgPzhOI`, 900 a month in CAD, not the USD that
-QUIZ-951 records. `server/.env` has no `AUTH0_DOMAIN` or `AUTH0_AUDIENCE`, so
-a local server cannot verify a login, and the Stripe CLI is not installed.
+`STRIPE_PRICE_ID` in `server/.env` held a product id (`prod_…`), which
+Stripe refused as "No such price". It now holds the price of that product,
+`price_1UoIxaJnhumdhkcLrYgPzhOI`, 900 a month in CAD, and a Checkout from the
+file works. `server/.env` now has `AUTH0_DOMAIN` and `AUTH0_AUDIENCE`, copied
+from `frontend/.env.local`. Steps 4 and 5 are left: the Stripe CLI is not
+installed, and a payment needs a person to log in.
 
 On Vercel, `@vercel/node` can read the request body before Fastify sees it.
 If the first preview webhook gets a 400 for a good signature, that is the
@@ -180,7 +182,7 @@ needs the same setup as QUIZ-952.
 
 `DELETE /api/me` (QUIZ-138) deletes every row keyed to the account, but it
 does not cancel the Stripe subscription. If it deletes the `users` row, the
-server forgets which customer pays, and Stripe keeps charging $9 a month with
+server forgets which customer pays, and Stripe keeps charging 9 CAD a month with
 no way to log in and cancel. QUIZ-952 therefore leaves the `users` row in
 place on a deletion.
 

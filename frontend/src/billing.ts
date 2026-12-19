@@ -17,11 +17,11 @@ export const SUBSCRIPTION_REQUIRED =
   'This branch needs a subscription. The first branch of each track is free.';
 
 /**
-What the track page says the subscription costs. QUIZ-951 set $9 a month.
+What the track page says the subscription costs. QUIZ-951 set 9 CAD a month.
 The Stripe price decides the charge, so a new price in the dashboard needs
 this line changed too.
 */
-export const SUBSCRIPTION_OFFER = 'The first branch is free. Every other branch is $9 a month.';
+export const SUBSCRIPTION_OFFER = 'The first branch is free. Every other branch is 9 CAD a month.';
 
 /**
 What the track page says when Stripe sends the player back after a payment.
