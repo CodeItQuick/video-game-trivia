@@ -186,7 +186,9 @@ function periodEndOf(subscription) {
 /**
 The subscription state that one subscription event leaves. An event that ends
 one subscription records another live one of the same customer in its place,
-so the account stays open while it pays (QUIZ-969).
+so the account stays open while it pays (QUIZ-969). When Stripe lists the
+event's own subscription as live, its live status wins over a stale event of
+the same second (QUIZ-996).
 */
 async function subscriptionToRecord(event, findLiveSubscription) {
     const object = event.data.object;
@@ -195,12 +197,11 @@ async function subscriptionToRecord(event, findLiveSubscription) {
     const eventAt = typeof event.created === 'number' ? new Date(event.created * 1000).toISOString() : absent;
     const isEnding = !ENTITLED_STATUSES.has(status) && Boolean(object.customer);
     const live = isEnding ? await findLiveSubscription(object.customer) : absent;
-    const isOtherLive = Boolean(live) && live.id !== object.id;
-    const source = isOtherLive ? live : object;
+    const source = live ?? object;
     return {
         customerId: object.customer ?? absent,
         subscriptionId: source.id ?? absent,
-        status: isOtherLive ? live.status : status,
+        status: live ? live.status : status,
         currentPeriodEnd: periodEndOf(source),
         eventAt,
     };
