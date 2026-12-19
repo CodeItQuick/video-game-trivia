@@ -2905,7 +2905,7 @@ an engineer on site, useful whether or not a question is ever written from it.
 - `evidence-based-practice-questions`' **Scope** section names `customer_discovery`,
   with its bounds against `leadership` and `agile`
 - `docs/research/practice/customer_discovery.md` exists at Maturity L2, with
-  `Banks:` naming `domain/src/customer_discovery_questions/{junior,mid,senior,staff}.ts`
+  `Banks:` naming `domain/src/customer-discovery-questions/{junior,mid,senior,staff}.ts`
 - At least one pass aims at practitioner belief, so folklore rows are earned
 - No citation appears that did not come back from a tool call
 - `validate-ledger.mjs` passes on the ledger
@@ -2924,7 +2924,7 @@ an engineer on site, useful whether or not a question is ever written from it.
 evidence.
 
 **Acceptance Criteria:**
-- `domain/src/customer_discovery_questions/{junior,mid,senior,staff}.ts` hold
+- `domain/src/customer-discovery-questions/{junior,mid,senior,staff}.ts` hold
   10 questions a tier, each keyed to an L2 claim per `keying-a-bank-to-its-ledger`
 - The quiz is wired per `adding-a-quiz`, and the branch names its type
 - No stem matches a stem in another bank, while QUIZ-247 is open
@@ -2948,7 +2948,7 @@ solution.
 - The evidence skill **Scope** names `solution_scoping`, with its bounds against
   `agile` and `customer_discovery`
 - `docs/research/practice/solution_scoping.md` exists at Maturity L2, with
-  `Banks:` naming `domain/src/solution_scoping_questions/{junior,mid,senior,staff}.ts`
+  `Banks:` naming `domain/src/solution-scoping-questions/{junior,mid,senior,staff}.ts`
 - At least one pass aims at practitioner belief
 - No citation appears that did not come back from a tool call
 - `validate-ledger.mjs` passes on the ledger
@@ -2966,7 +2966,7 @@ solution.
 **Value alone:** a player on the FDE track can sit the Solution Scoping branch.
 
 **Acceptance Criteria:**
-- `domain/src/solution_scoping_questions/{junior,mid,senior,staff}.ts` hold
+- `domain/src/solution-scoping-questions/{junior,mid,senior,staff}.ts` hold
   10 questions a tier, each keyed to an L2 claim
 - The quiz is wired per `adding-a-quiz`, and the branch names its type
 - No stem matches a stem in another bank
@@ -2990,7 +2990,7 @@ customer system.
 - The evidence skill **Scope** names `systems_integration`, with its bounds
   against `api_design` and `security`
 - `docs/research/practice/systems_integration.md` exists at Maturity L2, with
-  `Banks:` naming `domain/src/systems_integration_questions/{junior,mid,senior,staff}.ts`
+  `Banks:` naming `domain/src/systems-integration-questions/{junior,mid,senior,staff}.ts`
 - At least one pass aims at practitioner belief
 - No citation appears that did not come back from a tool call
 - `validate-ledger.mjs` passes on the ledger
@@ -3008,7 +3008,7 @@ customer system.
 **Value alone:** a player on the FDE track can sit the Systems Integration branch.
 
 **Acceptance Criteria:**
-- `domain/src/systems_integration_questions/{junior,mid,senior,staff}.ts` hold
+- `domain/src/systems-integration-questions/{junior,mid,senior,staff}.ts` hold
   10 questions a tier, each keyed to an L2 claim
 - The quiz is wired per `adding-a-quiz`, and the branch names its type
 - No stem matches a stem in another bank
@@ -3032,7 +3032,7 @@ over a customer pilot.
 - The evidence skill **Scope** names `pilot_delivery`, with its bounds against
   `devops` and `solution_scoping`
 - `docs/research/practice/pilot_delivery.md` exists at Maturity L2, with
-  `Banks:` naming `domain/src/pilot_delivery_questions/{junior,mid,senior,staff}.ts`
+  `Banks:` naming `domain/src/pilot-delivery-questions/{junior,mid,senior,staff}.ts`
 - At least one pass aims at practitioner belief
 - No citation appears that did not come back from a tool call
 - `validate-ledger.mjs` passes on the ledger
@@ -3051,7 +3051,7 @@ over a customer pilot.
 and every branch of the track has a bank.
 
 **Acceptance Criteria:**
-- `domain/src/pilot_delivery_questions/{junior,mid,senior,staff}.ts` hold
+- `domain/src/pilot-delivery-questions/{junior,mid,senior,staff}.ts` hold
   10 questions a tier, each keyed to an L2 claim
 - The quiz is wired per `adding-a-quiz`, and the branch names its type
 - No stem matches a stem in another bank

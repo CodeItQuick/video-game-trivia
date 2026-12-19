@@ -1,7 +1,7 @@
 # Systems Integration: Practice Evidence
 
 - **Area:** `systems_integration`
-- **Banks:** `domain/src/systems_integration_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/systems-integration-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L2
 - **Passes:** 2
 - **Last researched:** 2026-12-19

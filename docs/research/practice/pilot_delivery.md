@@ -1,7 +1,7 @@
 # Pilots & Handover: Practice Evidence
 
 - **Area:** `pilot_delivery`
-- **Banks:** `domain/src/pilot_delivery_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/pilot-delivery-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L2
 - **Passes:** 2
 - **Last researched:** 2026-12-19

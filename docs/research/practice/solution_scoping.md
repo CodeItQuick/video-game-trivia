@@ -1,7 +1,7 @@
 # Solution Scoping: Practice Evidence
 
 - **Area:** `solution_scoping`
-- **Banks:** `domain/src/solution_scoping_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/solution-scoping-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L2
 - **Passes:** 2
 - **Last researched:** 2026-12-19

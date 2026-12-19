@@ -1,7 +1,7 @@
 # Customer Discovery: Practice Evidence
 
 - **Area:** `customer_discovery`
-- **Banks:** `domain/src/customer_discovery_questions/{junior,mid,senior,staff}.ts`
+- **Banks:** `domain/src/customer-discovery-questions/{junior,mid,senior,staff}.ts`
 - **Maturity:** L2
 - **Passes:** 2
 - **Last researched:** 2026-12-19
@@ -216,7 +216,7 @@ Agile requirements practice, user story quality and backlog work belong to
 elicitation and app-review mining returned results, but they do not fit work
 on one customer site, so this ledger left them out.
 
-No bank exists yet. `domain/src/customer_discovery_questions/` is the target of
+No bank exists yet. `domain/src/customer-discovery-questions/` is the target of
 a later ticket. The ledger holds 40 keyable claims for its 40 questions.
 
 ## Sources
