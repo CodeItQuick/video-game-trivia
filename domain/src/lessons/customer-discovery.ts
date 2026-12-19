@@ -151,7 +151,7 @@ export const whatUsersSayAndWhatTheyDo: Lesson = {
         },
         {
             heading: 'What users say they will do against what they do',
-            text: 'What about a user who says they will use the tool? Stated intentions only partly predict behavior. A medium-to-large change in intention produces a small-to-medium change in behavior. So a yes in an interview tells you only part of what the user will do.',
+            text: 'What about a user who says they will use the tool? Stated intentions only partly predict behavior. A medium-to-large change in intention produces a small-to-medium change in behavior. So a stated yes predicts only part of what a person will do.',
             claimId: 'customer_discovery-43',
             check: { statement: 'A medium-to-large change in intention produces a medium-to-large change in behavior.', verdict: 'False' },
             badge: 'Intentions only partly predict behavior',
@@ -266,7 +266,7 @@ export const howMuchUserInvolvementHelps: Lesson = {
         },
         {
             heading: 'Attitudes against productivity',
-            text: 'How big is the benefit? The benefit of user participation is minimal to moderate. It is stronger on attitudes and satisfaction than on productivity. Users who take part tend to feel better about the result, and the row shows no large gain in output.',
+            text: 'How big is the benefit? The benefit of user participation is minimal to moderate. It is stronger on attitudes and satisfaction than on productivity. The gain shows more in attitudes and satisfaction, and the row shows no large gain in productivity.',
             claimId: 'customer_discovery-31',
             check: { statement: 'The benefit of user participation is stronger on productivity than on satisfaction.', verdict: 'False' },
             badge: 'Minimal to moderate, stronger on satisfaction',
@@ -595,7 +595,7 @@ export const interviewMistakesAndTraining: Lesson = {
         },
         {
             heading: 'What analysts recall against what they write',
-            text: 'Does the report hold everything the analyst learned? Analysts recall much more than they write down. Domain elements become substantially more visible when analysts are asked directly than when they write a report. A written report can leave out much of what the interview found.',
+            text: 'Does the report hold everything the analyst learned? Analysts recall much more than they write down. Domain elements become substantially more visible when analysts are asked directly than when they write a report. A written report can leave out much of what the analyst recalls.',
             claimId: 'customer_discovery-15',
             check: { statement: 'Domain elements are more visible in a written report than when analysts are asked directly.', verdict: 'False' },
             badge: 'Analysts recall more than they write',
@@ -703,7 +703,7 @@ export const experienceAndDomainKnowledge: Lesson = {
         },
         {
             heading: 'The interviewee against the analyst\'s knowledge',
-            text: 'Who in the room matters most? The interviewee has a larger influence on elicitation effectiveness than the analyst\'s domain knowledge. General requirements training and interview experience also help. So the choice of who you interview can weigh more than what you know of the domain.',
+            text: 'Who in the room matters most? The interviewee has a larger influence on elicitation effectiveness than the analyst\'s domain knowledge. General requirements training and interview experience also help. So the person you interview can weigh more than what you know of the domain.',
             claimId: 'customer_discovery-19',
             check: { statement: 'The analyst\'s domain knowledge influences elicitation effectiveness more than the interviewee does.', verdict: 'False' },
             badge: 'Interviewee outweighs analyst domain knowledge',
@@ -764,7 +764,7 @@ export const experienceAndDomainKnowledge: Lesson = {
                 feedback: 'The finding "Domain knowledge as help against domain knowledge as a trap" rules this out.',
             },
             {
-                text: 'Choose the interviewees with care, value training and interview experience over years, and ask the obvious questions anyway.',
+                text: 'Choose the interviewees with care, value requirements training over years, and ask the obvious questions anyway.',
                 feedback: 'This answers each finding. It is our advice, not a tested recipe.',
             },
         ],
@@ -814,7 +814,7 @@ export const findingTheAmbiguities: Lesson = {
         },
         {
             heading: 'The analyst against a second reviewer',
-            text: 'Does it matter who reviews? The analyst and a second reviewer find different ambiguities in the same interview. In an exploratory study, their finds overlapped by only 26 percent. Two readers of one interview saw mostly different gaps.',
+            text: 'Does it matter who reviews? The analyst and a second reviewer find different ambiguities in the same interview. In an exploratory study, their finds overlapped by only 26 percent. Two readers of one interview saw mostly different ambiguities.',
             claimId: 'customer_discovery-13',
             check: { statement: 'The analyst and a second reviewer found nearly the same ambiguities in one interview.', verdict: 'False' },
             badge: '26 percent overlap, an exploratory study',
