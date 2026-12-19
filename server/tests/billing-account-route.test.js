@@ -164,3 +164,17 @@ describe('DELETE /api/me with billing off and a database that is down', () => {
         expect(response.statusCode).toBe(200);
     });
 });
+
+// QUIZ-1001. A read that fails is an outage, not a missing subscription.
+describe('POST /api/billing-portal with a database that is down', () => {
+    it('answers 503', async () => {
+        configure();
+        vi.stubEnv('DATABASE_URL', 'postgresql://user:secret@db.test/quiz');
+        const { fastify } = await readyApp();
+        const token = await tokenFor('auth0|portal-outage');
+
+        const response = await fastify.inject({ method: 'POST', url: '/api/billing-portal', headers: { authorization: `Bearer ${token}` } });
+
+        expect(response.statusCode).toBe(503);
+    });
+});
