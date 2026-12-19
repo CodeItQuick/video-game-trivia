@@ -249,6 +249,161 @@ account.
   from the dashboard reverses it
 - `NOW.md` records the migration 012 deploy rule under "On the radar"
 
+### QUIZ-957 · An account deletion removes the login while the subscription still bills
+**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Depends on:** QUIZ-956
+**Discovered by:** the E68 adversarial review on 2026-12-19.
+
+When Stripe refuses or fails the cancellation, `didEndBilling` keeps the
+`users` row, but `DELETE /api/me` in `server/src/app.js` still deletes the
+Auth0 user and answers `deleted: true`. No client reads `billingEnded`, and
+nothing tries the cancellation again. The player cannot log in to cancel, and
+Stripe keeps charging. The Stripe calls in `server/src/stripe.js` have no
+timeout, so a Stripe call that hangs holds the request after the local rows
+are gone.
+
+**Value alone:** an account is deleted only when nothing still bills it.
+
+**Acceptance Criteria:**
+- When the cancellation fails, `DELETE /api/me` answers 502 and deletes nothing
+- Each Stripe call stops after a timeout, and the route answers 502
+- An account with no subscription deletes as it does today
+
+### QUIZ-958 · A late subscription event opens a cancelled account again
+**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Depends on:** QUIZ-952
+**Discovered by:** the E68 adversarial review on 2026-12-19.
+
+`applyEvent` in `server/src/stripe.js` and `recordSubscription` in
+`server/src/users.js` write the status of each event over the stored one, with
+no check of the event time. Stripe does not deliver events in order. A
+`customer.subscription.updated` (active) that arrives after
+`customer.subscription.deleted` opens the paid branches again for nothing. A
+script that sends updated (created 100), deleted (created 300), then updated
+(created 200) leaves the account entitled.
+
+**Value alone:** a cancellation stays a cancellation, whatever the delivery
+order.
+
+**Acceptance Criteria:**
+- The row stores the `created` time of the last event that it applied
+- An event older than the stored time changes nothing
+- A migration adds the column, and `npm run check:schema` knows it
+
+### QUIZ-959 · One account can hold two subscriptions
+**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Depends on:** QUIZ-952
+**Discovered by:** the E68 adversarial review on 2026-12-19.
+
+`POST /api/checkout` does not refuse an account that already pays, so two
+tabs or a direct POST make a second subscription on the same customer. The
+`users` row holds no subscription id. When one of the two subscriptions is
+deleted, the account locks while the other one still bills.
+
+**Value alone:** a player pays once, and access follows what Stripe bills.
+
+**Acceptance Criteria:**
+- `POST /api/checkout` answers 409 for an account that is entitled
+- An event for a subscription other than the stored one does not lock the
+  account while the stored one is active
+
+### QUIZ-960 · A failed read can open paid content after a cancellation
+**Type:** Bug | **Priority:** P3 | **Status:** Open
+**Depends on:** QUIZ-952
+**Discovered by:** the E68 adversarial review on 2026-12-19.
+
+`PostgresUsers.isEntitled` in `server/src/users.js` answers from local memory
+when the read fails. Each instance fills that memory from the events that it
+took. If this instance saw the Checkout and another instance wrote the
+cancellation, a failed read here answers "active".
+
+**Value alone:** a database outage never opens paid content.
+
+**Acceptance Criteria:**
+- A failed entitlement read answers locked, and the failure is logged
+
+### QUIZ-961 · A subscriber with an expired login sees the paywall
+**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Depends on:** QUIZ-953
+**Discovered by:** the E68 adversarial review on 2026-12-19.
+
+When Auth0 gives no token while `isAuthenticated` stays true, `load()` in
+`frontend/src/features/role-track/RoleTrack.vue` sends the track request with
+no token. The server answers every paid branch locked, so a paying subscriber
+sees "Subscribers only" and a Subscribe button. `LessonPage.vue` shows
+"Subscribers only" in the same state. Only the Subscribe click (`656ee4e4`)
+says that the login expired.
+
+**Value alone:** a subscriber is told to log in again, not to pay again.
+
+**Acceptance Criteria:**
+- The track page and the lesson page say that the login expired and start a
+  new login when the player is logged in but Auth0 gives no token
+- A unit test covers each page
+
+### QUIZ-962 · No test checks that a lesson request carries the token
+**Type:** Test | **Priority:** P3 | **Status:** Open
+**Depends on:** QUIZ-953
+**Discovered by:** the E68 adversarial review on 2026-12-19.
+
+`LessonPage.vue` sends the Authorization header, or a subscriber is locked out
+of every paid lesson. With the header removed in memory, all 1412 frontend
+tests still pass. `e2e/billing.spec.ts` stubs every lesson request to 402,
+whatever its headers.
+
+**Value alone:** a change that drops the token fails a test.
+
+**Acceptance Criteria:**
+- A test in `frontend/test/features/lessons/lesson-page.test.ts` asserts the
+  Authorization header of the lesson request
+
+### QUIZ-963 · The billing button stays on "Opening…" when a new login fails
+**Type:** Bug | **Priority:** P4 | **Status:** Open
+**Depends on:** QUIZ-953
+**Discovered by:** the E68 adversarial review on 2026-12-19.
+
+On the expired-login path, `goToStripe` in `RoleTrack.vue` returns with
+`redirecting` still true and drops the promise of `session.logIn()`. If
+`loginWithRedirect` rejects, the button stays disabled until a reload, and the
+rejection is unhandled.
+
+**Value alone:** the player can try again without a reload.
+
+**Acceptance Criteria:**
+- `redirecting` goes back to false when the login does not start
+- The rejection is caught and shown
+
+### QUIZ-964 · The checkout return notice repeats and opens the default track
+**Type:** Bug | **Priority:** P4 | **Status:** Open
+**Depends on:** QUIZ-953
+**Discovered by:** the E68 adversarial review on 2026-12-19.
+
+Stripe returns the player to `/?checkout=success`. Nothing removes the
+parameter, and `GamePage.vue` mounts `RoleTrack` again after each sitting, so
+"Payment received" shows after every sitting and every reload. The return URL
+has no `?track=`, so the app opens the default track.
+
+**Value alone:** the notice shows once, on the track that the player left.
+
+**Acceptance Criteria:**
+- The page removes `checkout` from the address after it reads it
+- The success and cancel URLs carry the track of the player
+
+### QUIZ-965 · No test covers the subscriber side of the track page
+**Type:** Test | **Priority:** P4 | **Status:** Open
+**Depends on:** QUIZ-953
+**Discovered by:** the E68 adversarial review on 2026-12-19.
+
+`frontend/test/features/role-track/role-track.test.ts` covers the chip, "Log
+in to subscribe" and the expired login. Nothing covers "Manage subscription"
+for a subscriber, the "Subscribe" label for a logged-in player, the
+`location.assign` redirect, or "The billing page did not open."
+
+**Value alone:** a break in the paid path fails a test.
+
+**Acceptance Criteria:**
+- One test for each of the four behaviors, with the expected text as a literal
+
 ---
 
 ## Summary Table
@@ -261,3 +416,12 @@ account.
 | QUIZ-954 | A paying player cancels or changes the card | E68 Stripe Payments | P3 | Yes |
 | QUIZ-955 | Take live payments in production | E68 Stripe Payments | P3 | No |
 | QUIZ-956 | Deleting an account leaves its subscription billing | E68 Stripe Payments | P2 | Yes |
+| QUIZ-957 | An account deletion removes the login while the subscription still bills | E68 Stripe Payments | P2 | No |
+| QUIZ-958 | A late subscription event opens a cancelled account again | E68 Stripe Payments | P2 | No |
+| QUIZ-959 | One account can hold two subscriptions | E68 Stripe Payments | P2 | No |
+| QUIZ-960 | A failed read can open paid content after a cancellation | E68 Stripe Payments | P3 | No |
+| QUIZ-961 | A subscriber with an expired login sees the paywall | E68 Stripe Payments | P2 | No |
+| QUIZ-962 | No test checks that a lesson request carries the token | E68 Stripe Payments | P3 | No |
+| QUIZ-963 | The billing button stays on "Opening…" when a new login fails | E68 Stripe Payments | P4 | No |
+| QUIZ-964 | The checkout return notice repeats and opens the default track | E68 Stripe Payments | P4 | No |
+| QUIZ-965 | No test covers the subscriber side of the track page | E68 Stripe Payments | P4 | No |
