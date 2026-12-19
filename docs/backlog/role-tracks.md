@@ -2831,7 +2831,7 @@ did not record as a pass.
 
 ## E69 — Forward Deployment Engineer Track
 
-**Closed 2026-12-19.** QUIZ-980 to QUIZ-993 are done. The adversarial review of the epic code kept three of four findings, all missing tests, and each is fixed in its own commit (`8a0b9b9e`, `4e08cc38`, `be241c2a`). The fourth was QUIZ-994. QUIZ-994, QUIZ-1009 and QUIZ-1010 stay open.
+**Closed 2026-12-19.** QUIZ-980 to QUIZ-993 are done. The adversarial review of the epic code kept three of four findings, all missing tests, and each is fixed in its own commit (`8a0b9b9e`, `4e08cc38`, `be241c2a`). The fourth was QUIZ-994. QUIZ-994, QUIZ-1009 and QUIZ-1010 closed the same day.
 
 Filed on 2026-12-19 from a planning session. The user asked for a third role
 track, "Forward Deployment Engineer" (FDE). An FDE works with a customer on
@@ -3165,7 +3165,7 @@ and every branch of the track has a bank.
 ---
 
 ### QUIZ-994 · A lesson of a shared branch links back to the first track that holds it
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** planning E69 on 2026-12-19. The FDE track is the first track
 that shares branches with another track.
 
@@ -3181,10 +3181,12 @@ Developer track. The player leaves the track they chose.
 - A test covers a branch that two tracks share
 - Tests, build and linter pass
 
+**Shipped:** 2026-12-19. The lessons, folklore and lesson routes in `server/src/app.js` take an optional `track` and prefer that track when it holds the area. A lesson link keeps `?track=`, and `lesson-link.ts` adds `lessonTrackFromLocation` and `withTrack`. The track page, the lesson list and the lesson page carry it through every lesson link. `server/tests/lessons.test.js` covers Agents & Tool Use, which the AI-Assisted Developer and FDE tracks share. Checked in the browser: a lesson opened from FDE links back to FDE (`7e39e228`, `a165bbf6`).
+
 ---
 
 ### QUIZ-1009 · Draw the three role-test results screens from one component
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** QUIZ-980 on 2026-12-19. The FDE role test needed a third
 copy of `GameOver.vue`.
 
@@ -3202,10 +3204,12 @@ others. QUIZ-718 removed the same kind of copy for the branch quizzes with
 - The three role-test definitions use it, and the three copies are deleted
 - Tests, build and linter pass, and `interface-review` passes on the change
 
+**Shipped:** 2026-12-19. `frontend/src/components/RoleTestGameOver.vue` takes the role name, and `roleTestGameOver` in `role-test-game-over.ts` binds it in each role-test definition. The three `GameOver.vue` copies are deleted. `test/quizzes/role-test-game-over.test.ts` checks the FDE rank name (`5a15fe0c`).
+
 ---
 
 ### QUIZ-1010 · Ledger row solution_scoping-48 states the prototype risk backwards
-**Type:** Defect | **Priority:** P3
+**Type:** Defect | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the fresh read of the Solution Scoping lessons on 2026-12-19, during E69. The row says "Using production code as a prototype puts product quality at risk". Its own evidence column says that [60] measured lower robustness in prototype code, and the lesson reads it that way: prototype code that ships as the product.
 
 The cost: the bank question and the lesson key on the row, so a reader who checks the row against the lesson finds them reversed.
@@ -3309,6 +3313,8 @@ The cost: the bank question and the lesson key on the row, so a reader who check
 | QUIZ-991 | Write the Systems Integration lessons | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-992 | Write the Pilots & Handover lessons | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-993 | List the FDE track in the navbar | E69 Forward Deployment Engineer Track | P2 | Yes |
-| QUIZ-994 | A lesson of a shared branch links back to the first track that holds it | E69 Forward Deployment Engineer Track | P3 | No |
-| QUIZ-1009 | Draw the three role-test results screens from one component | E69 Forward Deployment Engineer Track | P3 | No |
-| QUIZ-1010 | Ledger row solution_scoping-48 states the prototype risk backwards | E69 Forward Deployment Engineer Track | P3 | No |
+| QUIZ-994 | A lesson of a shared branch links back to the first track that holds it | E69 Forward Deployment Engineer Track | P3 | Yes |
+| QUIZ-1009 | Draw the three role-test results screens from one component | E69 Forward Deployment Engineer Track | P3 | Yes |
+| QUIZ-1010 | Ledger row solution_scoping-48 states the prototype risk backwards | E69 Forward Deployment Engineer Track | P3 | Yes |
+**Shipped:** 2026-12-19. Row `solution_scoping-48` now reads "Using prototype code as production code", as its sources [60] and [61] describe. The bank explanation in `senior.ts` and two lesson strings carried the same reversed wording and now match the row. The citations are regenerated (`d26c342d`).
+
