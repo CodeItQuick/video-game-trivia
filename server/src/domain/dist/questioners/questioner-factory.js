@@ -73,6 +73,7 @@ const QUESTIONERS = {
     // QUIZ-132. A role test is keyed by its track id.
     'backend-developer': () => roleTest(role_track_js_1.backendDeveloperTrack),
     'ai-assisted-developer': () => roleTest(role_track_js_1.aiAssistedDeveloperTrack),
+    'forward-deployment-engineer': () => roleTest(role_track_js_1.forwardDeploymentEngineerTrack),
 };
 /**
 Ten questions across the whole role, built from the branches that have a

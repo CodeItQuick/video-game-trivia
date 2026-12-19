@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
     aiAssistedDeveloperTrack,
     backendDeveloperTrack,
+    forwardDeploymentEngineerTrack,
     isBuilt,
     roleTracks,
     trackById,
@@ -162,6 +163,45 @@ describe('the AI-Assisted Developer track, E24', () => {
             'ai-security',
             'ai-governance',
         ]);
+    });
+});
+
+describe('the Forward Deployment Engineer track, E69', () => {
+    it('is sound while its branches are being built', () => {
+        const problems = trackProblems(forwardDeploymentEngineerTrack);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('holds its branches in the recommended order', () => {
+        const branchIds = forwardDeploymentEngineerTrack.branches.map(branch => branch.id);
+
+        expect(branchIds).toEqual([
+            'customer-discovery',
+            'api-design',
+            'llm-apis',
+            'solution-scoping',
+            'systems-integration',
+            'context-retrieval',
+            'llm-evaluation',
+            'agentic-coding',
+            'security',
+            'observability',
+            'pilot-delivery',
+        ]);
+    });
+
+    it('leaves the four FDE branches unbuilt until their banks exist', () => {
+        const unbuilt = forwardDeploymentEngineerTrack.branches.filter(branch => !isBuilt(branch));
+
+        const unbuiltIds = unbuilt.map(branch => branch.id);
+        expect(unbuiltIds).toEqual(['customer-discovery', 'solution-scoping', 'systems-integration', 'pilot-delivery']);
+    });
+
+    it('is found by its id', () => {
+        const track = trackById('forward-deployment-engineer');
+
+        expect(track).toBe(forwardDeploymentEngineerTrack);
     });
 });
 

@@ -330,3 +330,19 @@ describe('the ai-assisted-developer sitting the factory builds, E24', () => {
         expect(branches).toHaveLength(builtBranches.length);
     });
 });
+
+describe('the forward-deployment-engineer sitting the factory builds, E69', () => {
+    it('is a role track questioner of its own, not the developer fallback', () => {
+        const questioner = QuestionerFactory.create('forward-deployment-engineer');
+
+        expect(questioner).toBeInstanceOf(RoleTrackQuestioner);
+    });
+
+    it('draws from the seven reused branches while the FDE banks do not exist', () => {
+        const questioner = QuestionerFactory.create('forward-deployment-engineer') as RoleTrackQuestioner;
+
+        const branches = questioner.branches();
+
+        expect(branches).toHaveLength(7);
+    });
+});

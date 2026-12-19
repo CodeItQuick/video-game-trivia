@@ -58,6 +58,26 @@ describe('isPaidQuestionerType', () => {
     });
 });
 
+describe('the Forward Deployment Engineer track, E69', () => {
+    it('still charges for Building on LLM APIs, a reused bank it places third', () => {
+        const isPaid = isPaidQuestionerType(roleTracks, 'llm-apis');
+
+        expect(isPaid).toBe(true);
+    });
+
+    it('still charges for APIs & HTTP, a reused bank it places second', () => {
+        const isPaid = isPaidQuestionerType(roleTracks, 'api-design');
+
+        expect(isPaid).toBe(true);
+    });
+
+    it('frees the Customer Discovery lessons, its first branch', () => {
+        const isPaid = isPaidArea(roleTracks, 'customer_discovery');
+
+        expect(isPaid).toBe(false);
+    });
+});
+
 describe('isPaidArea', () => {
     it('frees the lessons of a first branch', () => {
         const isPaid = isPaidArea(tracks, 'free_start');

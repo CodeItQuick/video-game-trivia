@@ -33,7 +33,7 @@ import { AISecurityQuestioner } from './ai-security-questioner.js';
 // track's branches. Both uses sit inside function bodies, so neither runs while
 // the modules are still loading.
 import { RoleTrackQuestioner } from './role-track-questioner.js';
-import { aiAssistedDeveloperTrack, backendDeveloperTrack, isBuilt, type RoleTrack } from '../role-track.js';
+import { aiAssistedDeveloperTrack, backendDeveloperTrack, forwardDeploymentEngineerTrack, isBuilt, type RoleTrack } from '../role-track.js';
 
 // Constructors rather than instances, so a bank is only loaded when a sitting
 // asks for it. An unlisted type still falls through to the developer bank, and
@@ -72,6 +72,7 @@ const QUESTIONERS: Record<string, () => IQuestioner> = {
     // QUIZ-132. A role test is keyed by its track id.
     'backend-developer': () => roleTest(backendDeveloperTrack),
     'ai-assisted-developer': () => roleTest(aiAssistedDeveloperTrack),
+    'forward-deployment-engineer': () => roleTest(forwardDeploymentEngineerTrack),
 };
 
 /**
