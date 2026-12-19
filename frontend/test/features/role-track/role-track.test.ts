@@ -6,7 +6,7 @@ import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support
 import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
 import { unbuiltBranchStanding } from '../../fixtures/api.json';
 import { setAuth0Hook } from '../../../src/auth';
-import { expiredAuth, fakeAuth } from '../../support/auth';
+import { LOGGED_OUT, expiredAuth, fakeAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
 import { noHistoryState } from '../../fixtures/browser.json';
 
@@ -799,5 +799,24 @@ describe('RoleTrack for a logged-in player', () => {
 
     const errorText = wrapper.get('.error-banner span').text();
     expect(errorText).toBe('The billing page did not open. Try again.');
+  });
+});
+
+// QUIZ-966. A logged-out player whose login does not start.
+describe('RoleTrack for a logged-out player', () => {
+  afterEach(() => setAuth0Hook(noAuth0Hook));
+
+  it('says that the login page did not open', async () => {
+    const auth = fakeAuth(LOGGED_OUT);
+    vi.mocked(auth.loginWithRedirect).mockRejectedValue(new Error('bad configuration'));
+    setAuth0Hook(() => auth);
+    mockFetchJson({ ...TRACK, billing: { enabled: true, subscribed: false } });
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('The login page did not open. Try again.');
   });
 });

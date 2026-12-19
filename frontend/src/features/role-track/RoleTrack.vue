@@ -370,6 +370,20 @@ if (globalThis.location.search.includes('checkout=')) {
 }
 
 /**
+Sends the player to Auth0. QUIZ-963, QUIZ-966: when the login does not start,
+the browser stays here, so the button works again and the page says so.
+*/
+const startLogin = async () => {
+  redirecting.value = true;
+  try {
+    await session.logIn();
+  } catch {
+    redirecting.value = false;
+    error.value = LOGIN_NOT_STARTED;
+  }
+};
+
+/**
 Goes to a Stripe page, or says that it could not open.
 */
 const goToStripe = async (sessionUrlFor: typeof checkoutUrl) => {
@@ -380,13 +394,7 @@ const goToStripe = async (sessionUrlFor: typeof checkoutUrl) => {
   // login can fix that, so the player is told and sent to one.
   if (!token) {
     error.value = LOGIN_EXPIRED;
-    try {
-      await session.logIn();
-    } catch {
-      // QUIZ-963. The browser stays here, so the button works again.
-      redirecting.value = false;
-      error.value = LOGIN_NOT_STARTED;
-    }
+    await startLogin();
     return;
   }
   const url = await sessionUrlFor(properties.hostAddress, token, track.value!.id);
@@ -403,7 +411,8 @@ QUIZ-952. A player with no account logs in first, because a GUID cannot pay.
 */
 const subscribe = async () => {
   if (!session.isAuthenticated.value) {
-    session.logIn();
+    error.value = absent;
+    await startLogin();
     return;
   }
   await goToStripe(checkoutUrl);
