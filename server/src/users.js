@@ -22,6 +22,12 @@ const PAYMENT_DUE_STATUSES = new Set(['past_due', 'unpaid']);
 const BILLED_STATUSES = ENTITLED_STATUSES.union(PAYMENT_DUE_STATUSES);
 
 /**
+QUIZ-971. The statuses that end a subscription for good. An event with one of
+them updates a row and never makes one, so a deleted account stays deleted.
+*/
+const ENDED_STATUSES = new Set(['canceled', 'incomplete_expired']);
+
+/**
 True when an event time is strictly before the stored one. An unknown time on
 either side is not older, so a row from before migration 013 still updates.
 Two events in the same second both apply, in arrival order.
@@ -89,6 +95,7 @@ class InMemoryUsers {
     is older than the last one applied (QUIZ-958).
     */
     async recordSubscription(playerId, { customerId, subscriptionId, status, currentPeriodEnd, eventAt }) {
+        if (ENDED_STATUSES.has(status) && !this.#rows.has(playerId)) {return;}
         const row = this.#row(playerId);
         const isStale = isOlder(eventAt, row.lastEventAt) || isOtherSubscriptionEnding(row, { subscriptionId, status });
         if (isStale) {return;}
@@ -203,6 +210,26 @@ class PostgresUsers {
         const { customerId, subscriptionId, status, currentPeriodEnd, eventAt } = subscription;
         await this.#fallback.recordSubscription(playerId, subscription);
         try {
+            if (ENDED_STATUSES.has(status)) {
+                await this.#sql`
+                    UPDATE users
+                    SET stripe_customer_id = COALESCE(${customerId}::text, stripe_customer_id),
+                        subscription_id = COALESCE(${subscriptionId}::text, subscription_id),
+                        subscription_status = ${status},
+                        current_period_end = ${currentPeriodEnd}::timestamptz,
+                        last_event_at = COALESCE(${eventAt}::timestamptz, last_event_at),
+                        updated_at = now()
+                    WHERE player_id = ${playerId}
+                      AND (last_event_at IS NULL
+                           OR ${eventAt}::timestamptz IS NULL
+                           OR ${eventAt}::timestamptz >= last_event_at)
+                      AND NOT (subscription_id IS NOT NULL
+                               AND ${subscriptionId}::text IS NOT NULL
+                               AND subscription_id <> ${subscriptionId}::text
+                               AND subscription_status IN ('active', 'trialing'))
+                `;
+                return;
+            }
             await this.#sql`
                 INSERT INTO users (player_id, stripe_customer_id, subscription_id, subscription_status, current_period_end, last_event_at)
                 VALUES (${playerId}, ${customerId}, ${subscriptionId}, ${status}, ${currentPeriodEnd}, ${eventAt})

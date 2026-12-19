@@ -217,6 +217,10 @@ async function applyEvent(event, users, findLiveSubscription = async () => absen
         const playerId = object.client_reference_id;
         const isSubscription = object.mode === 'subscription';
         if (!isSubscription || !playerId || !object.customer) {return false;}
+        // QUIZ-971. An end event before this one writes no row, so Stripe says
+        // whether the subscription is still live.
+        const live = await findLiveSubscription(object.customer);
+        if (!live) {return false;}
         await users.recordCheckout(playerId, object.customer);
         return true;
     }
