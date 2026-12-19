@@ -1,6 +1,6 @@
 const crypto = require('node:crypto');
 const { absent } = require('./absent.json');
-const { ENTITLED_STATUSES } = require('./users');
+const { ENTITLED_STATUSES, BILLED_STATUSES } = require('./users');
 
 /**
 Stripe, through its HTTP API. QUIZ-952 to QUIZ-954.
@@ -120,8 +120,9 @@ async function didCancelSubscriptions(config, customerId, fetchImpl = fetch) {
 }
 
 /**
-QUIZ-969. The customer's subscription that opens the paid branches, or absent.
-Throws when Stripe refuses, so the webhook answers 500 and Stripe retries.
+QUIZ-969. The customer's subscription that opens the paid branches, else one
+that Stripe still bills (QUIZ-998), or absent. Throws when Stripe refuses, so
+the webhook answers 500 and Stripe retries.
 */
 async function liveSubscriptionOf(config, customerId, fetchImpl = fetch) {
     const encodedCustomer = encodeURIComponent(customerId);
@@ -130,8 +131,9 @@ async function liveSubscriptionOf(config, customerId, fetchImpl = fetch) {
     const listed = await fetchImpl(listUrl, { headers: authorization, signal: AbortSignal.timeout(STRIPE_TIMEOUT_MS) });
     if (!listed.ok) {throw new Error(`Stripe refused the subscription list: status ${listed.status}`);}
     const { data: subscriptions = [] } = await listed.json();
-    const live = subscriptions.find(subscription => ENTITLED_STATUSES.has(subscription.status)) ?? absent;
-    return live;
+    const entitled = subscriptions.find(subscription => ENTITLED_STATUSES.has(subscription.status));
+    const billed = subscriptions.find(subscription => BILLED_STATUSES.has(subscription.status));
+    return entitled ?? billed ?? absent;
 }
 
 /**
@@ -221,7 +223,7 @@ async function applyEvent(event, users, findLiveSubscription = async () => absen
         // QUIZ-971. An end event before this one writes no row, so Stripe says
         // whether the subscription is still live.
         const live = await findLiveSubscription(object.customer);
-        if (!live) {return false;}
+        if (!ENTITLED_STATUSES.has(live?.status)) {return false;}
         await users.recordCheckout(playerId, object.customer);
         return true;
     }

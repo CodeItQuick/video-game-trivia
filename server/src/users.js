@@ -33,11 +33,12 @@ function isOlder(eventAt, lastEventAt) {
 
 /**
 True when an event ends a subscription other than the one that opens the
-account (QUIZ-959). That event must not lock an account that still pays.
+account (QUIZ-959). That event must not lock an account that Stripe still
+bills, a past-due one included (QUIZ-998).
 */
 function isOtherSubscriptionEnding(row, { subscriptionId, status }) {
     const isOther = Boolean(row.subscriptionId) && Boolean(subscriptionId) && row.subscriptionId !== subscriptionId;
-    return isOther && ENTITLED_STATUSES.has(row.status) && !ENTITLED_STATUSES.has(status);
+    return isOther && BILLED_STATUSES.has(row.status) && !ENTITLED_STATUSES.has(status);
 }
 
 class InMemoryUsers {
@@ -220,7 +221,7 @@ class PostgresUsers {
                   AND NOT (subscription_id IS NOT NULL
                            AND ${subscriptionId}::text IS NOT NULL
                            AND subscription_id <> ${subscriptionId}::text
-                           AND subscription_status IN ('active', 'trialing')
+                           AND subscription_status IN ('active', 'trialing', 'past_due', 'unpaid')
                            AND ${status}::text NOT IN ('active', 'trialing'))
             `;
         } catch (error) {
@@ -263,4 +264,5 @@ module.exports = {
     PostgresUsers,
     createUsers,
     ENTITLED_STATUSES,
+    BILLED_STATUSES,
 };
