@@ -534,7 +534,7 @@ QUIZ-961 adds the expired-login banner to `frontend/src/features/role-track/Role
 ---
 
 ### QUIZ-973 · The expired-login banner shows when billing is off
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 `RoleTrack.vue` sets `LOGIN_EXPIRED` when there is no token and the session is authenticated, and does not check `billing.enabled`. With billing off, the billing block is hidden, and the navbar offers no login to a player it thinks is logged in.
@@ -543,6 +543,8 @@ QUIZ-961 adds the expired-login banner to `frontend/src/features/role-track/Role
 
 **Acceptance Criteria:**
 - With billing off and an expired login, the track page shows no expired-login banner.
+
+**Shipped:** 2026-12-19. `RoleTrack.vue` sets the expired-login banner only when `track.billing.enabled` is true. A test in `frontend/test/features/role-track/role-track.test.ts` covers billing off.
 
 ---
 
@@ -651,7 +653,7 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 | QUIZ-970 | A past-due subscriber can start a second subscription | E68 Stripe Payments | P2 | Yes |
 | QUIZ-971 | A subscription event after an account deletion makes the users row again | E68 Stripe Payments | P2 | Yes |
 | QUIZ-972 | A subscriber with an expired login sees the price and "Subscribe" on the track page | E68 Stripe Payments | P2 | Yes |
-| QUIZ-973 | The expired-login banner shows when billing is off | E68 Stripe Payments | P3 | No |
+| QUIZ-973 | The expired-login banner shows when billing is off | E68 Stripe Payments | P3 | Yes |
 | QUIZ-974 | "Log in to subscribe" stays on "Opening…" with no Auth0 tenant | E68 Stripe Payments | P3 | No |
 | QUIZ-975 | A refused token makes a free lesson fail | E68 Stripe Payments | P3 | No |
 | QUIZ-976 | No route test covers the webhook 500, the checkout 409 or the return address | E68 Stripe Payments | P3 | No |
