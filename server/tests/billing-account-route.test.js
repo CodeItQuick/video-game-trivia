@@ -34,8 +34,8 @@ afterEach(() => {
 const jsonResponse = body => Response.json(body);
 
 /**
-The tenant's key set and a Stripe that answers a Checkout URL and lists one
-live subscription. Every other address fails, as a database that is down does.
+The tenant's key set and a Stripe that answers a Checkout URL and a portal
+URL, and lists one live subscription. Every other address fails, as a database that is down does.
 */
 const stubNetwork = () => {
     vi.stubGlobal('fetch', async (url, request = {}) => {
@@ -45,6 +45,7 @@ const stubNetwork = () => {
             state.stripeBodies.push(Object.fromEntries(request.body));
             return jsonResponse({ url: 'https://checkout.stripe.test/session' });
         }
+        if (address === 'https://api.stripe.com/v1/billing_portal/sessions') {return jsonResponse({ url: 'https://billing.stripe.test/session' });}
         if (address.startsWith('https://api.stripe.com/v1/subscriptions?')) {return jsonResponse({ data: [{ id: 'sub_1', status: 'active' }] });}
         throw new Error(`no network in tests: ${address}`);
     });
@@ -104,6 +105,27 @@ describe('POST /api/checkout for a verified account', () => {
         const response = await postCheckout(fastify, 'auth0|already-pays');
 
         expect(response.statusCode).toBe(409);
+    });
+
+    // QUIZ-1000. A second Checkout would bill the subscriber twice.
+    it('asks Stripe for no Checkout for an account that already pays', async () => {
+        configure();
+        const { fastify } = await readyApp();
+        await postWebhook(fastify, checkoutCompletedEvent('auth0|pays-once'));
+
+        await postCheckout(fastify, 'auth0|pays-once');
+
+        expect(state.stripeBodies).toEqual([]);
+    });
+
+    it('answers 503 when the account read fails', async () => {
+        configure();
+        vi.stubEnv('DATABASE_URL', 'postgresql://user:secret@db.test/quiz');
+        const { fastify } = await readyApp();
+
+        const response = await postCheckout(fastify, 'auth0|checkout-outage');
+
+        expect(response.statusCode).toBe(503);
     });
 
     it('sends Stripe a return address on APP_URL with the track', async () => {
@@ -176,5 +198,27 @@ describe('POST /api/billing-portal with a database that is down', () => {
         const response = await fastify.inject({ method: 'POST', url: '/api/billing-portal', headers: { authorization: `Bearer ${token}` } });
 
         expect(response.statusCode).toBe(503);
+    });
+});
+
+// QUIZ-1000. The portal opens for a customer and answers 404 for anyone else.
+describe('POST /api/billing-portal for a verified account', () => {
+    it('answers the portal address for a subscriber', async () => {
+        configure();
+        const { fastify } = await readyApp();
+        await postWebhook(fastify, checkoutCompletedEvent('auth0|portal-payer'));
+
+        const response = await postCheckout(fastify, 'auth0|portal-payer', { url: '/api/billing-portal' });
+
+        expect(response.json()).toEqual({ url: 'https://billing.stripe.test/session' });
+    });
+
+    it('answers 404 for an account with no customer', async () => {
+        configure();
+        const { fastify } = await readyApp();
+
+        const response = await postCheckout(fastify, 'auth0|portal-stranger', { url: '/api/billing-portal' });
+
+        expect(response.statusCode).toBe(404);
     });
 });
