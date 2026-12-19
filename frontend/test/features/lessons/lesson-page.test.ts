@@ -804,6 +804,33 @@ describe('LessonPage with an expired login', () => {
     expect(alertText).toBe('The login page did not open. Try again.');
   });
 
+  // QUIZ-977. The button leaves "Opening…" when the login does not start.
+  it('turns its button back on when the login does not start', async () => {
+    const auth = expiredAuth();
+    vi.mocked(auth.loginWithRedirect).mockRejectedValue(new Error('bad configuration'));
+    setAuth0Hook(() => auth);
+    mockFetchStatus(402);
+    const wrapper = await mountLesson();
+
+    await wrapper.get('#lesson-log-in').trigger('click');
+    await flushPromises();
+
+    const button = wrapper.get('#lesson-log-in');
+    expect([button.text(), button.attributes('disabled')]).toEqual(['Log in again', undefined]);
+  });
+
+  it('shows "Opening…" on its button while the login starts', async () => {
+    const auth = expiredAuth();
+    setAuth0Hook(() => auth);
+    mockFetchStatus(402);
+    const wrapper = await mountLesson();
+
+    await wrapper.get('#lesson-log-in').trigger('click');
+
+    const button = wrapper.get('#lesson-log-in');
+    expect([button.text(), button.attributes('disabled')]).toEqual(['Opening…', '']);
+  });
+
   it('starts a new login from its button', async () => {
     const auth = expiredAuth();
     setAuth0Hook(() => auth);
