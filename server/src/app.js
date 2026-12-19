@@ -555,12 +555,18 @@ fastify.post('/api/claim', async function (request, reply) {
 QUIZ-956. Cancels the subscription of an account, then forgets its billing
 row. True when nothing is left billing. False keeps the row, so the customer
 can still be cancelled. A database that fails also answers false.
+With billing off nothing can be cancelled, so the deletion goes on as it did
+before billing, and a failed forget is only logged (QUIZ-997).
 */
 async function didEndBilling(account) {
+    const config = stripeConfig();
+    if (!config) {
+        await users.forget(account).catch(error => fastify.log.error(`[billing] forget failed: ${error.message}`));
+        return true;
+    }
     try {
         const customerId = await users.customerToCancel(account);
-        const config = stripeConfig();
-        const isCancelled = customerId ? Boolean(config) && await didCancelSubscriptions(config, customerId) : true;
+        const isCancelled = customerId ? await didCancelSubscriptions(config, customerId) : true;
         if (isCancelled) {await users.forget(account);}
         return isCancelled;
     } catch {
