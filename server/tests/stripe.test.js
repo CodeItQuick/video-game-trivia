@@ -215,6 +215,27 @@ describe('applyEvent', () => {
         expect(entitled).toBe(true);
     });
 
+    // QUIZ-998. Stripe still bills the past-due subscription.
+    it('keeps a past-due account billed when another subscription ends', async () => {
+        const users = await subscribedUsers();
+        const pastDue = subscriptionEvent('customer.subscription.updated', 'past_due');
+        pastDue.data.object.id = 'sub_1';
+        await applyEvent(pastDue, users);
+
+        await applyEvent(eventFor('sub_2', 'customer.subscription.deleted'), users);
+
+        const state = await users.checkoutState(ACCOUNT);
+        expect(state.isBilled).toBe(true);
+    });
+
+    it('does not open a Checkout whose only subscription is past due', async () => {
+        const users = new InMemoryUsers();
+
+        const applied = await applyEvent(checkoutCompleted, users, async () => ({ id: 'sub_1', status: 'past_due' }));
+
+        expect(applied).toBe(false);
+    });
+
     it('keeps a cancellation when an older update arrives after it', async () => {
         const users = await subscribedUsers();
         await applyEvent(subscriptionEvent('customer.subscription.updated', 'active', 100), users);
@@ -340,6 +361,15 @@ describe('liveSubscriptionOf', () => {
         const live = await liveSubscriptionOf(CONFIG, 'cus_1', fetchImpl);
 
         expect(live).toEqual({ id: 'sub_live', status: 'active' });
+    });
+
+    // QUIZ-998. Stripe still bills a past-due subscription.
+    it('answers a past-due subscription when none is active', async () => {
+        const listing = async () => ({ ok: true, json: async () => ({ data: [{ id: 'sub_old', status: 'canceled' }, { id: 'sub_due', status: 'past_due' }] }) });
+
+        const live = await liveSubscriptionOf(CONFIG, 'cus_1', listing);
+
+        expect(live).toEqual({ id: 'sub_due', status: 'past_due' });
     });
 
     it('throws when Stripe refuses the list', async () => {
