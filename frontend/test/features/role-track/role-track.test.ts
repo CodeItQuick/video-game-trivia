@@ -670,6 +670,16 @@ describe('RoleTrack with an expired login', () => {
     expect(errorText).toBe('Your login expired. Log in again to continue.');
   });
 
+  it('says nothing about the login when billing is off', async () => {
+    setAuth0Hook(expiredAuth);
+    mockFetchJson({ ...TRACK, billing: { enabled: false, subscribed: false } });
+
+    const wrapper = await mountTrack();
+
+    const banner = wrapper.find('.error-banner');
+    expect(banner.exists()).toBe(false);
+  });
+
   it('does not start a login on load', async () => {
     const auth = expiredAuth();
     setAuth0Hook(() => auth);
