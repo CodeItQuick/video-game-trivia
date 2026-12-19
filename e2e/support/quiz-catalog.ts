@@ -149,6 +149,9 @@ function loadTrackBranches(): TrackBranch[] {
         for (const call of source.slice(from, to).matchAll(/branch\(\s*'([^']+)',\s*'[^']*',\s*(?:'([^']+)'|null)/g)) {
             // An unbuilt branch names no questioner type and starts nothing.
             if (call[2] === undefined) continue;
+            // E69. A branch two tracks share plays the same quiz on both, so it is
+            // listed once, on the first track that holds it.
+            if (branches.some(listed => listed.branchId === call[1])) continue;
 
             const quiz = byQuestionerType.get(call[2]);
             if (!quiz) {
