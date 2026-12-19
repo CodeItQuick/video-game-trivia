@@ -4,7 +4,7 @@ import { WEBHOOK_SECRET as SECRET, signatureFor } from './support/stripe.js';
 
 const thisModuleUrl = import.meta.url;
 const require = createRequire(thisModuleUrl);
-const { verifiedEvent, applyEvent, createCheckoutUrl, didCancelSubscriptions, stripeConfig } = require('../src/stripe');
+const { verifiedEvent, applyEvent, createCheckoutUrl, didCancelSubscriptions, liveSubscriptionOf, stripeConfig } = require('../src/stripe');
 const { InMemoryUsers } = require('../src/users');
 
 /**
@@ -55,6 +55,11 @@ const subscriptionEvent = (type, status, created) => ({
         },
     },
 });
+
+/**
+A Stripe lookup that finds sub_1 still live. QUIZ-969.
+*/
+const findFirstSubscription = async () => ({ id: 'sub_1', status: 'active' });
 
 /**
 A subscription event for one named subscription. QUIZ-959.
@@ -179,6 +184,17 @@ describe('applyEvent', () => {
         expect(entitled).toBe(true);
     });
 
+    it('keeps the account open when the subscription it follows ends and another still pays', async () => {
+        const users = new InMemoryUsers();
+        await applyEvent(eventFor('sub_1', 'customer.subscription.created'), users);
+        await applyEvent(eventFor('sub_2', 'customer.subscription.created'), users);
+
+        await applyEvent(eventFor('sub_2', 'customer.subscription.deleted'), users, findFirstSubscription);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(true);
+    });
+
     it('locks the account when the subscription it follows ends', async () => {
         const users = new InMemoryUsers();
         await applyEvent(eventFor('sub_1', 'customer.subscription.created'), users);
@@ -249,6 +265,24 @@ describe('createCheckoutUrl', () => {
         const checkout = createCheckoutUrl(config, { playerId: ACCOUNT, returnUrl: 'https://quiz.test/' }, refusingFetch);
 
         await expect(checkout).rejects.toThrow('Stripe refused /checkout/sessions: No such price');
+    });
+});
+
+describe('liveSubscriptionOf', () => {
+    const CONFIG = { secretKey: 'sk_test_fake', webhookSecret: SECRET, priceId: 'price_9' };
+
+    it('answers the live subscription of the customer', async () => {
+        const fetchImpl = stripeWithSubscriptions([], true);
+
+        const live = await liveSubscriptionOf(CONFIG, 'cus_1', fetchImpl);
+
+        expect(live).toEqual({ id: 'sub_live', status: 'active' });
+    });
+
+    it('throws when Stripe refuses the list', async () => {
+        const reading = liveSubscriptionOf(CONFIG, 'cus_1', refusingFetch);
+
+        await expect(reading).rejects.toThrow('Stripe refused the subscription list: status 400');
     });
 });
 
