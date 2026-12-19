@@ -234,4 +234,5 @@ module.exports = {
     InMemoryUsers,
     PostgresUsers,
     createUsers,
+    ENTITLED_STATUSES,
 };

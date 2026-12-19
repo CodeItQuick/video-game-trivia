@@ -1,5 +1,6 @@
 const crypto = require('node:crypto');
 const { absent } = require('./absent.json');
+const { ENTITLED_STATUSES } = require('./users');
 
 /**
 Stripe, through its HTTP API. QUIZ-952 to QUIZ-954.
@@ -119,6 +120,21 @@ async function didCancelSubscriptions(config, customerId, fetchImpl = fetch) {
 }
 
 /**
+QUIZ-969. The customer's subscription that opens the paid branches, or absent.
+Throws when Stripe refuses, so the webhook answers 500 and Stripe retries.
+*/
+async function liveSubscriptionOf(config, customerId, fetchImpl = fetch) {
+    const encodedCustomer = encodeURIComponent(customerId);
+    const listUrl = `${STRIPE_API}/subscriptions?customer=${encodedCustomer}&status=all&limit=100`;
+    const authorization = { Authorization: `Bearer ${config.secretKey}` };
+    const listed = await fetchImpl(listUrl, { headers: authorization, signal: AbortSignal.timeout(STRIPE_TIMEOUT_MS) });
+    if (!listed.ok) {throw new Error(`Stripe refused the subscription list: status ${listed.status}`);}
+    const { data: subscriptions = [] } = await listed.json();
+    const live = subscriptions.find(subscription => ENTITLED_STATUSES.has(subscription.status)) ?? absent;
+    return live;
+}
+
+/**
 The event in a webhook body, or undefined when the signature does not verify.
 
 The signature is an HMAC of `<timestamp>.<raw body>`, so this must see the
@@ -168,10 +184,33 @@ function periodEndOf(subscription) {
 }
 
 /**
+The subscription state that one subscription event leaves. An event that ends
+one subscription records another live one of the same customer in its place,
+so the account stays open while it pays (QUIZ-969).
+*/
+async function subscriptionToRecord(event, findLiveSubscription) {
+    const object = event.data.object;
+    const isDeleted = event.type === 'customer.subscription.deleted';
+    const status = isDeleted ? 'canceled' : object.status;
+    const eventAt = typeof event.created === 'number' ? new Date(event.created * 1000).toISOString() : absent;
+    const isEnding = !ENTITLED_STATUSES.has(status) && Boolean(object.customer);
+    const live = isEnding ? await findLiveSubscription(object.customer) : absent;
+    const isOtherLive = Boolean(live) && live.id !== object.id;
+    const source = isOtherLive ? live : object;
+    return {
+        customerId: object.customer ?? absent,
+        subscriptionId: source.id ?? absent,
+        status: isOtherLive ? live.status : status,
+        currentPeriodEnd: periodEndOf(source),
+        eventAt,
+    };
+}
+
+/**
 Writes one verified event to the users store. Answers true when the event
 changed an account. Applying the same event twice leaves the same row.
 */
-async function applyEvent(event, users) {
+async function applyEvent(event, users, findLiveSubscription = async () => absent) {
     const object = event?.data?.object ?? {};
 
     if (event?.type === 'checkout.session.completed') {
@@ -185,16 +224,7 @@ async function applyEvent(event, users) {
     if (SUBSCRIPTION_EVENTS.has(event?.type)) {
         const playerId = object.metadata?.player_id;
         if (!playerId) {return false;}
-        const isDeleted = event.type === 'customer.subscription.deleted';
-        const status = isDeleted ? 'canceled' : object.status;
-        const eventAt = typeof event.created === 'number' ? new Date(event.created * 1000).toISOString() : absent;
-        const subscription = {
-            customerId: object.customer ?? absent,
-            subscriptionId: object.id ?? absent,
-            status,
-            currentPeriodEnd: periodEndOf(object),
-            eventAt,
-        };
+        const subscription = await subscriptionToRecord(event, findLiveSubscription);
         await users.recordSubscription(playerId, subscription);
         return true;
     }
@@ -207,6 +237,7 @@ module.exports = {
     createCheckoutUrl,
     createPortalUrl,
     didCancelSubscriptions,
+    liveSubscriptionOf,
     verifiedEvent,
     applyEvent,
 };

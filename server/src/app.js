@@ -16,7 +16,7 @@ const { createLessonProgress } = require('./lesson-progress');
 const { createTopicPasses, TOPIC_PASS_MARK } = require('./topic-pass');
 const { checkSchema } = require('./schema-check');
 const { createUsers } = require('./users');
-const { stripeConfig, createCheckoutUrl, createPortalUrl, didCancelSubscriptions, verifiedEvent, applyEvent } = require('./stripe');
+const { stripeConfig, createCheckoutUrl, createPortalUrl, didCancelSubscriptions, liveSubscriptionOf, verifiedEvent, applyEvent } = require('./stripe');
 const {
     questionerForPlayer,
     roleTrackForPlayer,
@@ -1322,7 +1322,8 @@ fastify.register(async function stripeWebhook(instance) {
             reply.send({ error: 'Invalid signature' });
             return;
         }
-        const applied = await applyEvent(event, users);
+        const findLiveSubscription = customerId => liveSubscriptionOf(config, customerId);
+        const applied = await applyEvent(event, users, findLiveSubscription);
         reply.send({ received: true, applied });
     });
 });
