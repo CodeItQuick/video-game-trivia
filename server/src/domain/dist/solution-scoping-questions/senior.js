@@ -114,7 +114,7 @@ const seniorQuestions = [
         e: 'Brand risk',
         mmr: 100,
         tags: ['Prototypes', 'Prototype to Production'],
-        explanation: 'Using production code as a prototype puts scalability, security and robustness at risk. It can also ' +
+        explanation: 'Using prototype code as production code puts scalability, security and robustness at risk. It can also ' +
             'give stakeholders an overly positive view that pushes an early release. An early experiment measured lower ' +
             'robustness in prototyped products.'
     },

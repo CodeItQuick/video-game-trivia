@@ -1100,7 +1100,7 @@ export const prototypeOrProductionBuild: Lesson = {
     idea: 'Suppose that you built a quick prototype for a customer, and the demo went well. Now the customer asks why they should pay for a production build when the prototype already works. What do you tell them? This lesson looks at what prototyping trades away, what happens when prototype code ships, and what the research knows about proofs of concept.',
     show: {
         illustrative: false,
-        alt: 'In a 1984 seven-team experiment, prototyping produced about 40 percent less code with 45 percent less effort than specifying, with lower functionality and robustness but higher ease of use. Using production code as a prototype puts product quality at risk and can push an early release. Proofs of concept are conceptually underdefined, and the literature rarely describes their process.',
+        alt: 'In a 1984 seven-team experiment, prototyping produced about 40 percent less code with 45 percent less effort than specifying, with lower functionality and robustness but higher ease of use. Using prototype code as production code puts product quality at risk and can push an early release. Proofs of concept are conceptually underdefined, and the literature rarely describes their process.',
         graphic: {
             kind: 'table',
             columns: ['Finding', 'Result', 'Evidence'],
@@ -1124,9 +1124,9 @@ export const prototypeOrProductionBuild: Lesson = {
         },
         {
             heading: 'Prototype code as production code',
-            text: 'What happens if the prototype becomes the product? Using production code as a prototype puts product quality at risk, in scalability, security and robustness. It can also give stakeholders an overly positive view that pushes an early release. One source reports this from earlier research, and the 1984 experiment measured lower robustness in prototyped products.',
+            text: 'What happens if the prototype becomes the product? Using prototype code as production code puts product quality at risk, in scalability, security and robustness. It can also give stakeholders an overly positive view that pushes an early release. One source reports this from earlier research, and the 1984 experiment measured lower robustness in prototyped products.',
             claimId: 'solution_scoping-48',
-            check: { statement: 'Using production code as a prototype can push stakeholders toward an early release.', verdict: 'True' },
+            check: { statement: 'Using prototype code as production code can push stakeholders toward an early release.', verdict: 'True' },
             badge: 'Earlier research and one 1984 experiment',
         },
         {

@@ -810,7 +810,7 @@ exports.citations = {
         {
             "area": "solution_scoping",
             "claimId": "solution_scoping-48",
-            "claim": "Using production code as a prototype puts product quality at risk (scalability, security, robustness) and can give stakeholders an overly positive view that pushes an early release",
+            "claim": "Using prototype code as production code puts product quality at risk (scalability, security, robustness) and can give stakeholders an overly positive view that pushes an early release",
             "grade": "moderate",
             "boundary": "[61] reports this from earlier research. [60] measured lower robustness in prototyped products",
             "role": "key",
