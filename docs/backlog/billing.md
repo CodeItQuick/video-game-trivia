@@ -519,7 +519,7 @@ After `DELETE /api/me`, Stripe sends `customer.subscription.deleted`. `applyEven
 ---
 
 ### QUIZ-972 · A subscriber with an expired login sees the price and "Subscribe" on the track page
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 QUIZ-961 adds the expired-login banner to `frontend/src/features/role-track/RoleTrack.vue`, but the billing block still shows `SUBSCRIPTION_OFFER` and a "Subscribe" button. The lesson page shows "Log in again" in that state. A test in `role-track.test.ts` asserts the "Subscribe" label for `expiredAuth()`.
@@ -528,6 +528,8 @@ QUIZ-961 adds the expired-login banner to `frontend/src/features/role-track/Role
 
 **Acceptance Criteria:**
 - With an expired login, the track page shows "Log in again" and no price.
+
+**Shipped:** 2026-12-19. `RoleTrack.vue` sets `isLoginExpired` with the expired-login banner, and the billing block then shows only a "Log in again" button, which starts a new login. The tests in the expired-login block of `frontend/test/features/role-track/role-track.test.ts` click that button, and a new test checks that the billing block holds no price. The interface review found no actionable finding.
 
 ---
 
@@ -648,7 +650,7 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 | QUIZ-969 | Two live subscriptions lock an account that still pays | E68 Stripe Payments | P2 | Yes |
 | QUIZ-970 | A past-due subscriber can start a second subscription | E68 Stripe Payments | P2 | Yes |
 | QUIZ-971 | A subscription event after an account deletion makes the users row again | E68 Stripe Payments | P2 | Yes |
-| QUIZ-972 | A subscriber with an expired login sees the price and "Subscribe" on the track page | E68 Stripe Payments | P2 | No |
+| QUIZ-972 | A subscriber with an expired login sees the price and "Subscribe" on the track page | E68 Stripe Payments | P2 | Yes |
 | QUIZ-973 | The expired-login banner shows when billing is off | E68 Stripe Payments | P3 | No |
 | QUIZ-974 | "Log in to subscribe" stays on "Opening…" with no Auth0 tenant | E68 Stripe Payments | P3 | No |
 | QUIZ-975 | A refused token makes a free lesson fail | E68 Stripe Payments | P3 | No |
