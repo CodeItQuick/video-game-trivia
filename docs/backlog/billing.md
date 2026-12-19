@@ -643,7 +643,7 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 ---
 
 ### QUIZ-995 · A late subscription event brings back a deleted account
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the third adversarial review of E68 on 2026-12-19.
 
 `recordSubscription` in `server/src/users.js` creates a row for any status but an ended one. `forget` deletes the row and its `last_event_at`, so a late or retried `customer.subscription.updated` (active) after a deletion makes a new entitled row. The probe: `updated(active, 100)`, `forget`, `deleted(200)`, then `updated(active, 150)` gives `isEntitled` true with the customer id. An end event that `subscriptionToRecord` swaps to another live subscription is also no longer an end event, so it can make a row too. A person who signs up again with the same Auth0 subject gets the old entitlement.
@@ -654,10 +654,12 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 - A subscription event never creates a `users` row. Only a Checkout event creates one.
 - A test replays a late active event after `forget` and expects no entitlement.
 
+**Shipped:** 2026-12-19. `recordSubscription` in `server/src/users.js` updates an existing row and never makes one, in memory and in Postgres (one guarded `UPDATE`). The SQL ran against the database in `server/.env` for an unused id with no error and no row. A test in `server/tests/stripe.test.js` replays a late active update after `forget` and expects no entitlement. It fails without the fix.
+
 ---
 
 ### QUIZ-996 · A webhook discards Stripe's answer that the event's own subscription is live
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the third adversarial review of E68 on 2026-12-19.
 
 `subscriptionToRecord` in `server/src/stripe.js` asks Stripe for a live subscription when an event is not entitled, but uses the answer only when its id differs from the event's. Two events of one subscription in the same second apply in arrival order, so `updated active t=100` then `created incomplete t=100` records `incomplete`, and a paying customer stays locked until the next event.
@@ -667,6 +669,8 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 **Acceptance Criteria:**
 - When Stripe lists the event's own subscription as live, the record takes the live status.
 - A test replays the reversed same-second pair and expects the account entitled.
+
+**Shipped:** 2026-12-19. `subscriptionToRecord` in `server/src/stripe.js` takes the live status whenever Stripe lists a live subscription, the event's own included. A test in `server/tests/stripe.test.js` replays `updated active` then `created incomplete` in the same second and expects the account entitled. It fails without the fix.
 
 ---
 
@@ -862,8 +866,8 @@ In `frontend/test/features/role-track/role-track.test.ts`: with the "Payment rec
 | QUIZ-977 | No test covers the pending state of the lesson page "Log in again" button | E68 Stripe Payments | P4 | Yes |
 | QUIZ-978 | The checkout return address breaks on a list in x-forwarded-proto | E68 Stripe Payments | P4 | Yes |
 | QUIZ-979 | No test covers a track with no branches in the paid-branch rule | E68 Stripe Payments | P4 | Yes |
-| QUIZ-995 | A late subscription event brings back a deleted account | E68 Stripe Payments | P2 | No |
-| QUIZ-996 | A webhook discards Stripe's answer that the event's own subscription is live | E68 Stripe Payments | P2 | No |
+| QUIZ-995 | A late subscription event brings back a deleted account | E68 Stripe Payments | P2 | Yes |
+| QUIZ-996 | A webhook discards Stripe's answer that the event's own subscription is live | E68 Stripe Payments | P2 | Yes |
 | QUIZ-997 | With billing off, a failed account read blocks an account deletion | E68 Stripe Payments | P3 | No |
 | QUIZ-998 | A past-due second subscription is ignored when the other one ends | E68 Stripe Payments | P3 | No |
 | QUIZ-999 | Two subscription events in the same second can leave a cancelled account open | E68 Stripe Payments | P3 | No |
