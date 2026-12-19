@@ -8,7 +8,7 @@ import { classesAt, hrefAt, textAt, textsAt } from '../../support/lesson-wrapper
 import { lastLesson } from '../../fixtures/api.json';
 import { noHistoryState } from '../../fixtures/browser.json';
 import { setAuth0Hook } from '../../../src/auth';
-import { expiredAuth } from '../../support/auth';
+import { expiredAuth, fakeAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
 
 afterEach(() => {
@@ -799,5 +799,20 @@ describe('LessonPage with an expired login', () => {
     await wrapper.get('#lesson-log-in').trigger('click');
 
     expect(auth.loginWithRedirect).toHaveBeenCalledTimes(1);
+  });
+});
+
+// QUIZ-962. A subscriber opens a paid lesson only with the token.
+describe('LessonPage for a logged-in player', () => {
+  afterEach(() => setAuth0Hook(noAuth0Hook));
+
+  it('sends the token with the lesson request', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchStatus(402);
+
+    await mountLesson();
+
+    const [, lessonRequest] = vi.mocked(fetch).mock.calls[0];
+    expect(lessonRequest).toEqual({ headers: { Authorization: 'Bearer a-token' } });
   });
 });
