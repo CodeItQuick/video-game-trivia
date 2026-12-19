@@ -1,4 +1,5 @@
 import type { Branch, RoleTrack } from './role-track.js';
+import { areaOf } from './lessons/lesson-view.js';
 
 /**
 QUIZ-951. The first branch of each track is free, with its quiz and its
@@ -26,6 +27,6 @@ export function isPaidQuestionerType(tracks: readonly RoleTrack[], questionerTyp
 True when the lessons of this area need a subscription. An area is a branch id in snake case.
 */
 export function isPaidArea(tracks: readonly RoleTrack[], area: string): boolean {
-    const isPaid = isPaidWhere(tracks, branch => branch.id.replaceAll('-', '_') === area);
+    const isPaid = isPaidWhere(tracks, branch => areaOf(branch.id) === area);
     return isPaid;
 }
