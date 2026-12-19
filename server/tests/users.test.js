@@ -15,6 +15,7 @@ const downDatabase = async () => {
     throw new Error('connection refused');
 };
 const canceledDatabase = async () => [{ subscription_status: 'canceled' }];
+const subscriberDatabase = async () => [{ stripe_customer_id: 'cus_1', subscription_status: 'active' }];
 
 describe('PostgresUsers', () => {
     it('throws when the Checkout write fails', async () => {
@@ -55,6 +56,22 @@ describe('PostgresUsers', () => {
         const entitled = await users.isEntitled('auth0|payer');
 
         expect(entitled).toBe(false);
+    });
+
+    it('throws when the read for a Checkout fails', async () => {
+        const users = new PostgresUsers({ sql: downDatabase, logger: silentLogger });
+
+        const reading = users.checkoutState('auth0|payer');
+
+        await expect(reading).rejects.toThrow('connection refused');
+    });
+
+    it('reads a subscriber for a Checkout from the database', async () => {
+        const users = new PostgresUsers({ sql: subscriberDatabase, logger: silentLogger });
+
+        const state = await users.checkoutState('auth0|payer');
+
+        expect(state).toEqual({ isEntitled: true, customerId: 'cus_1' });
     });
 
     it('reads the status from the database', async () => {
