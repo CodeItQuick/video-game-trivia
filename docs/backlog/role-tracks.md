@@ -2918,7 +2918,7 @@ an engineer on site, useful whether or not a question is ever written from it.
 ---
 
 ### QUIZ-982 · Add the Customer Discovery branch to the FDE track
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-981, QUIZ-980
 **Discovered by:** planning E69 on 2026-12-19.
 
@@ -2932,6 +2932,8 @@ evidence.
 - No stem matches a stem in another bank, while QUIZ-247 is open
 - `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
 - Tests, build and linter pass
+
+**Shipped:** 2026-12-19, bank in a parallel worktree. `domain/src/customer-discovery-questions/` holds 40 questions, one for each of the 40 keyable claims, and 15 folklore distractor references. `CustomerDiscoveryQuestioner`, the factory entry, the branch type and `frontend/src/quizzes/customer-discovery/` wire it, and `ENABLED_AREAS` names `customer_discovery`. `validate-quiz.mjs` passes. Domain 1034, server 431, frontend 1457 pass, and Playwright 54 of 55, the one failure being QUIZ-796 (`0003f7d4`, `b5cfb083`).
 
 ---
 
@@ -2961,7 +2963,7 @@ solution.
 ---
 
 ### QUIZ-984 · Add the Solution Scoping branch to the FDE track
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-983, QUIZ-982
 **Discovered by:** planning E69 on 2026-12-19.
 
@@ -2974,6 +2976,8 @@ solution.
 - No stem matches a stem in another bank
 - `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
 - Tests, build and linter pass
+
+**Shipped:** 2026-12-19, bank in a parallel worktree. `domain/src/solution-scoping-questions/` holds 40 questions keyed to 40 claims, with 7 folklore distractor references and `-52` unused. Wired as QUIZ-982 was, and `ENABLED_AREAS` names `solution_scoping`. `validate-quiz.mjs` passes, and the same suites pass (`831e477c`, `b5cfb083`).
 
 ---
 
@@ -3003,7 +3007,7 @@ customer system.
 ---
 
 ### QUIZ-986 · Add the Systems Integration branch to the FDE track
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-985, QUIZ-980
 **Discovered by:** planning E69 on 2026-12-19.
 
@@ -3016,6 +3020,8 @@ customer system.
 - No stem matches a stem in another bank
 - `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
 - Tests, build and linter pass
+
+**Shipped:** 2026-12-19, bank in a parallel worktree. `domain/src/systems-integration-questions/` holds 40 questions keyed to 40 of 56 keyable claims. Wired as QUIZ-982 was, and `ENABLED_AREAS` names `systems_integration`. `validate-quiz.mjs` passes, and the same suites pass (`a355e98f`, `b5cfb083`).
 
 ---
 
@@ -3045,7 +3051,7 @@ over a customer pilot.
 ---
 
 ### QUIZ-988 · Add the Pilots & Handover branch to the FDE track
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-987, QUIZ-984, QUIZ-986
 **Discovered by:** planning E69 on 2026-12-19.
 
@@ -3059,6 +3065,8 @@ and every branch of the track has a bank.
 - No stem matches a stem in another bank
 - `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
 - Tests, build and linter pass
+
+**Shipped:** 2026-12-19, bank in a parallel worktree. `domain/src/pilot-delivery-questions/` holds 40 questions keyed to the 40 keyable claims, with 11 folklore distractor references. Wired as QUIZ-982 was, and `ENABLED_AREAS` names `pilot_delivery`. Source 26 of the ledger was moved into one trailer so the generator reads it. Every branch of the track now has a bank. `validate-quiz.mjs` passes, and the same suites pass (`88f90155`, `0032117e`, `b5cfb083`).
 
 ---
 
@@ -3267,13 +3275,13 @@ others. QUIZ-718 removed the same kind of copy for the branch quizzes with
 | QUIZ-897 | Tidy two leftovers of the E63 change | E63 Lessons First Track Page                   | P3 | No |
 | QUIZ-980 | Open the Forward Deployment Engineer track, unlisted | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-981 | Open a Customer Discovery evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
-| QUIZ-982 | Add the Customer Discovery branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-982 | Add the Customer Discovery branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-983 | Open a Solution Scoping evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
-| QUIZ-984 | Add the Solution Scoping branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-984 | Add the Solution Scoping branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-985 | Open a Systems Integration evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
-| QUIZ-986 | Add the Systems Integration branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-986 | Add the Systems Integration branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-987 | Open a Pilots & Handover evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
-| QUIZ-988 | Add the Pilots & Handover branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-988 | Add the Pilots & Handover branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | Yes |
 | QUIZ-989 | Write the Customer Discovery lessons | E69 Forward Deployment Engineer Track | P2 | No |
 | QUIZ-990 | Write the Solution Scoping lessons | E69 Forward Deployment Engineer Track | P2 | No |
 | QUIZ-991 | Write the Systems Integration lessons | E69 Forward Deployment Engineer Track | P2 | No |
