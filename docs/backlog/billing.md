@@ -549,7 +549,7 @@ QUIZ-961 adds the expired-login banner to `frontend/src/features/role-track/Role
 ---
 
 ### QUIZ-974 · "Log in to subscribe" stays on "Opening…" with no Auth0 tenant
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 `billing.enabled` comes from the server keys only. The frontend tenant comes from `VITE_AUTH0_DOMAIN` and `VITE_AUTH0_CLIENT_ID`. With keys and no tenant, `loggedOut().logIn` in `frontend/src/auth-session.ts` resolves, and `startLogin` turns the button back on only in its `catch`.
@@ -558,6 +558,8 @@ QUIZ-961 adds the expired-login banner to `frontend/src/features/role-track/Role
 
 **Acceptance Criteria:**
 - With no Auth0 tenant, "Log in to subscribe" shows "The login page did not open. Try again."
+
+**Shipped:** 2026-12-19. `loggedOut().logIn` in `frontend/src/auth-session.ts` rejects with "No Auth0 tenant is configured", so `startLogin` turns the button back on and shows `LOGIN_NOT_STARTED`. The navbar and the result screens show their login only when a tenant exists, and the lesson page catches the rejection. Tests in `frontend/test/auth-session.test.ts` and `frontend/test/features/role-track/role-track.test.ts` cover it.
 
 ---
 
@@ -654,7 +656,7 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 | QUIZ-971 | A subscription event after an account deletion makes the users row again | E68 Stripe Payments | P2 | Yes |
 | QUIZ-972 | A subscriber with an expired login sees the price and "Subscribe" on the track page | E68 Stripe Payments | P2 | Yes |
 | QUIZ-973 | The expired-login banner shows when billing is off | E68 Stripe Payments | P3 | Yes |
-| QUIZ-974 | "Log in to subscribe" stays on "Opening…" with no Auth0 tenant | E68 Stripe Payments | P3 | No |
+| QUIZ-974 | "Log in to subscribe" stays on "Opening…" with no Auth0 tenant | E68 Stripe Payments | P3 | Yes |
 | QUIZ-975 | A refused token makes a free lesson fail | E68 Stripe Payments | P3 | No |
 | QUIZ-976 | No route test covers the webhook 500, the checkout 409 or the return address | E68 Stripe Payments | P3 | No |
 | QUIZ-977 | No test covers the pending state of the lesson page "Log in again" button | E68 Stripe Payments | P4 | No |
