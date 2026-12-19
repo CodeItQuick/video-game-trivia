@@ -168,7 +168,7 @@ login expired" and start a new login when Auth0 gives no token, which was the
 first failure of the run.
 
 ### QUIZ-954 · A paying player cancels or changes the card
-**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-953
 **Discovered by:** the monetization question on 2026-12-19.
 
@@ -192,6 +192,16 @@ with no customer. The webhook writes `customer.subscription.updated` and
 `active` until Stripe deletes the subscription. The track page shows "Manage
 subscription" to a subscriber. Open on the test-mode cancellation, which
 needs the same setup as QUIZ-952.
+
+**Shipped:** 2026-12-19, in commits `934dc1d6` and `992e8fe9`. In Stripe test
+mode, the user opened the portal from "Manage subscription" and cancelled.
+Stripe set `cancel_at_period_end`, the webhook answered 200 to two
+`customer.subscription.updated` events, and the `users` row stayed `active`
+until 2027-01-19. The agent then cancelled the test subscription at once with
+`stripe subscriptions cancel`, to stand in for the end of the period, and the
+webhook wrote `canceled` within four seconds. The 404 for a player with no
+customer id is checked by reading `POST /api/billing-portal` only. No test
+covers it, because no test has a verified Auth0 token.
 
 ### QUIZ-956 · Deleting an account leaves its subscription billing
 **Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
@@ -248,6 +258,6 @@ account.
 | QUIZ-951 | Decide what a player pays for | E68 Stripe Payments | P2 | Yes |
 | QUIZ-952 | A signed-in player pays, and the server records it | E68 Stripe Payments | P2 | Yes |
 | QUIZ-953 | Paid content is locked without an entitlement | E68 Stripe Payments | P2 | Yes |
-| QUIZ-954 | A paying player cancels or changes the card | E68 Stripe Payments | P3 | No |
+| QUIZ-954 | A paying player cancels or changes the card | E68 Stripe Payments | P3 | Yes |
 | QUIZ-955 | Take live payments in production | E68 Stripe Payments | P3 | No |
 | QUIZ-956 | Deleting an account leaves its subscription billing | E68 Stripe Payments | P2 | Yes |
