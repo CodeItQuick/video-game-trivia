@@ -15,6 +15,13 @@ is locked while Stripe retries the card, and opens again when a retry pays.
 const ENTITLED_STATUSES = new Set(['active', 'trialing']);
 
 /**
+QUIZ-970. The statuses that Stripe still bills. A new Checkout for one of them
+makes a second subscription, so a past-due player fixes the card instead.
+*/
+const PAYMENT_DUE_STATUSES = new Set(['past_due', 'unpaid']);
+const BILLED_STATUSES = ENTITLED_STATUSES.union(PAYMENT_DUE_STATUSES);
+
+/**
 True when an event time is strictly before the stored one. An unknown time on
 either side is not older, so a row from before migration 013 still updates.
 Two events in the same second both apply, in arrival order.
@@ -53,7 +60,12 @@ class InMemoryUsers {
 
     async checkoutState(playerId) {
         const row = this.#row(playerId);
-        return { isEntitled: ENTITLED_STATUSES.has(row.status), customerId: row.customerId ?? absent };
+        return { isBilled: BILLED_STATUSES.has(row.status), customerId: row.customerId ?? absent };
+    }
+
+    async billingStatusOf(playerId) {
+        const { status } = this.#row(playerId);
+        return { subscribed: ENTITLED_STATUSES.has(status), paymentDue: PAYMENT_DUE_STATUSES.has(status) };
     }
 
     async isEntitled(playerId) {
@@ -135,8 +147,23 @@ class PostgresUsers {
     */
     async checkoutState(playerId) {
         const rows = await this.#sql`SELECT stripe_customer_id, subscription_status FROM users WHERE player_id = ${playerId}`;
-        const isEntitled = ENTITLED_STATUSES.has(rows[0]?.subscription_status);
-        return { isEntitled, customerId: rows[0]?.stripe_customer_id ?? absent };
+        const isBilled = BILLED_STATUSES.has(rows[0]?.subscription_status);
+        return { isBilled, customerId: rows[0]?.stripe_customer_id ?? absent };
+    }
+
+    /**
+    What the track page shows. A failed read shows neither, as isEntitled locks.
+    */
+    async billingStatusOf(playerId) {
+        try {
+            const rows = await this.#sql`SELECT subscription_status FROM users WHERE player_id = ${playerId}`;
+            const status = rows[0]?.subscription_status;
+            return { subscribed: ENTITLED_STATUSES.has(status), paymentDue: PAYMENT_DUE_STATUSES.has(status) };
+        } catch (error) {
+            const failure = `[users] billing status read failed: ${error.message}`;
+            this.#logger.error(failure);
+            return { subscribed: false, paymentDue: false };
+        }
     }
 
     async isEntitled(playerId) {

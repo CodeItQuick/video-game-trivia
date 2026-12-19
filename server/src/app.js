@@ -726,7 +726,11 @@ fastify.get('/api/track', async function (request, reply) {
     const [, accuracy, earned, lessonStatuses, passes] = await Promise.all(playerReads);
     // QUIZ-953. The page shows a lock on a paid branch, and the server refuses it.
     const isBillingEnabled = Boolean(stripeConfig());
-    const subscribed = isBillingEnabled ? await isSubscribed(request, identity) : false;
+    const billingAccount = isBillingEnabled ? accountOf(request, identity) : absent;
+    // QUIZ-970. A past-due account is locked, and the page offers it the portal.
+    const { subscribed, paymentDue } = billingAccount
+        ? await users.billingStatusOf(billingAccount)
+        : { subscribed: false, paymentDue: false };
 
     const branches = track.branches.map(branch => {
         const area = areaOf(branch.id);
@@ -814,7 +818,7 @@ fastify.get('/api/track', async function (request, reply) {
         label: track.label,
         rating,
         branches,
-        billing: { enabled: isBillingEnabled, subscribed }
+        billing: { enabled: isBillingEnabled, subscribed, paymentDue }
     });
 })
 /**
@@ -1258,8 +1262,8 @@ fastify.post('/api/checkout', async function (request, reply) {
         reply.send({ error: 'Checkout is not available. Try again.' });
         return;
     }
-    // QUIZ-959. A second Checkout would make a second subscription that bills.
-    if (state.isEntitled) {
+    // QUIZ-959, QUIZ-970. A second Checkout would make a second subscription that bills.
+    if (state.isBilled) {
         reply.code(409);
         reply.send({ error: 'The account already has a subscription' });
         return;
