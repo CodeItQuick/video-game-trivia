@@ -153,6 +153,17 @@ describe('applyEvent', () => {
         expect(entitled).toBe(false);
     });
 
+    // QUIZ-1002. A returning subscriber opens on the Checkout event.
+    it('opens a returning subscriber on the Checkout event', async () => {
+        const users = await subscribedUsers();
+        await applyEvent(subscriptionEvent('customer.subscription.deleted', 'active'), users);
+
+        await applyEvent(checkoutCompleted, users, findFirstSubscription);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(true);
+    });
+
     it('keeps a cancellation when the Checkout event arrives after it', async () => {
         const users = new InMemoryUsers();
         await applyEvent(subscriptionEvent('customer.subscription.updated', 'canceled'), users);
