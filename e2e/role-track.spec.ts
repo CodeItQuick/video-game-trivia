@@ -55,6 +55,8 @@ test('the navbar does not name the unlisted track', async ({ page }) => {
 
     await expect(page.locator('nav').getByRole('button', { name: 'AI-Assisted Developer' })).toHaveCount(1);
     await expect(page.locator('nav').getByRole('button', { name: 'Backend Developer' })).toHaveCount(0);
+    // QUIZ-993. Forward Deployment Engineer is listed.
+    await expect(page.locator('nav').getByRole('button', { name: 'Forward Deployment Engineer' })).toHaveCount(1);
 });
 
 // QUIZ-889. The chapter starts a quiz on one topic, through the same start as a branch.
