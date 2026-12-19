@@ -1297,7 +1297,16 @@ QUIZ-954. A Stripe Customer Portal session, to cancel or change the card.
 fastify.post('/api/billing-portal', async function (request, reply) {
     const account = await requireBillingAccount(request, reply);
     if (!account) {return;}
-    const customerId = await users.customerOf(account);
+    // QUIZ-1001. A read that fails is an outage, not a missing subscription.
+    let customerId;
+    try {
+        customerId = await users.customerToCancel(account);
+    } catch (error) {
+        fastify.log.error(`[billing] account read failed: ${error.message}`);
+        reply.code(503);
+        reply.send({ error: 'The billing portal is not available. Try again.' });
+        return;
+    }
     if (!customerId) {
         reply.code(404);
         reply.send({ error: 'No subscription to manage' });
