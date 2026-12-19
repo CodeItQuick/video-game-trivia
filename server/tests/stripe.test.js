@@ -201,6 +201,20 @@ describe('applyEvent', () => {
         expect(entitled).toBe(false);
     });
 
+    it('keeps a paid account open when a stale event of the same second arrives', async () => {
+        const users = await subscribedUsers();
+        const paid = subscriptionEvent('customer.subscription.updated', 'active', 100);
+        paid.data.object.id = 'sub_1';
+        const stale = subscriptionEvent('customer.subscription.created', 'incomplete', 100);
+        stale.data.object.id = 'sub_1';
+        await applyEvent(paid, users);
+
+        await applyEvent(stale, users, findFirstSubscription);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(true);
+    });
+
     it('keeps a cancellation when an older update arrives after it', async () => {
         const users = await subscribedUsers();
         await applyEvent(subscriptionEvent('customer.subscription.updated', 'active', 100), users);
