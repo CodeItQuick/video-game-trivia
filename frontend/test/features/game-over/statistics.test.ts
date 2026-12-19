@@ -16,7 +16,7 @@ interface MountOptions {
   show?: boolean;
   sessionId?: string;
   hostAddress?: string;
-  questionerType?: 'developer' | 'mbti' | 'system-design' | 'devops' | 'agile' | 'security' | 'frontend' | 'code-quality' | 'software-testing' | 'work-style' | 'leadership' | 'folklore' | 'grade-the-claim' | 'databases' | 'api-design' | 'concurrency' | 'observability' | 'llm-fundamentals' | 'ai-workflow' | 'prompting' | 'context-retrieval' | 'llm-evaluation' | 'llm-apis' | 'ai-code-review' | 'ai-governance' | 'agentic-coding' | 'ai-security' | 'vibe-coding' | 'agent-specs';
+  questionerType?: 'developer' | 'mbti' | 'system-design' | 'devops' | 'agile' | 'security' | 'frontend' | 'code-quality' | 'software-testing' | 'work-style' | 'leadership' | 'folklore' | 'grade-the-claim' | 'databases' | 'api-design' | 'concurrency' | 'observability' | 'llm-fundamentals' | 'ai-workflow' | 'prompting' | 'context-retrieval' | 'llm-evaluation' | 'llm-apis' | 'ai-code-review' | 'ai-governance' | 'agentic-coding' | 'ai-security' | 'vibe-coding' | 'agent-specs' | 'systems-integration' | 'customer-discovery' | 'solution-scoping' | 'pilot-delivery';
 }
 
 const statisticsProperties = ({

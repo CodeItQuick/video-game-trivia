@@ -2,7 +2,7 @@
 // Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs, systems_integration, customer_discovery, solution_scoping, pilot_delivery
 
 import { citations as software_testing } from './citations/software-testing.js';
 import { citations as security } from './citations/security.js';
@@ -25,6 +25,10 @@ import { citations as agentic_coding } from './citations/agentic-coding.js';
 import { citations as ai_security } from './citations/ai-security.js';
 import { citations as vibe_coding } from './citations/vibe-coding.js';
 import { citations as agent_specs } from './citations/agent-specs.js';
+import { citations as systems_integration } from './citations/systems-integration.js';
+import { citations as customer_discovery } from './citations/customer-discovery.js';
+import { citations as solution_scoping } from './citations/solution-scoping.js';
+import { citations as pilot_delivery } from './citations/pilot-delivery.js';
 
 export type EvidenceGrade =
     | 'strong'
@@ -88,6 +92,10 @@ const entriesByStem = Object.entries({
     ...ai_security,
     ...vibe_coding,
     ...agent_specs,
+    ...systems_integration,
+    ...customer_discovery,
+    ...solution_scoping,
+    ...pilot_delivery,
 });
 entriesByStem.sort(([a], [b]) => {
     const order = a.localeCompare(b);

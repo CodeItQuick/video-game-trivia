@@ -30,6 +30,10 @@ import { vibeCodingQuizDefinition } from '../quizzes/vibe-coding/vibe-coding-qui
 import { agentSpecsQuizDefinition } from '../quizzes/agent-specs/agent-specs-quiz.definition';
 import { aISecurityQuizDefinition } from '../quizzes/ai-security/ai-security-quiz.definition';
 import { aiAssistedDeveloperQuizDefinition } from '../quizzes/ai-assisted-developer/ai-assisted-developer-quiz.definition';
+import { systemsIntegrationQuizDefinition } from '../quizzes/systems-integration/systems-integration-quiz.definition';
+import { customerDiscoveryQuizDefinition } from '../quizzes/customer-discovery/customer-discovery-quiz.definition';
+import { solutionScopingQuizDefinition } from '../quizzes/solution-scoping/solution-scoping-quiz.definition';
+import { pilotDeliveryQuizDefinition } from '../quizzes/pilot-delivery/pilot-delivery-quiz.definition';
 import { forwardDeploymentEngineerQuizDefinition } from '../quizzes/forward-deployment-engineer/forward-deployment-engineer-quiz.definition';
 
 export interface QuizDefinition {
@@ -115,6 +119,10 @@ export const quizRegistry: QuizDefinition[] = [
   vibeCodingQuizDefinition,
   agentSpecsQuizDefinition,
   aiAssistedDeveloperQuizDefinition,
+  systemsIntegrationQuizDefinition,
+  customerDiscoveryQuizDefinition,
+  solutionScopingQuizDefinition,
+  pilotDeliveryQuizDefinition,
   forwardDeploymentEngineerQuizDefinition,
 ];
 

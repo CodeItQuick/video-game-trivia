@@ -97,8 +97,8 @@ describe('GET /api/track', () => {
         expect(foreign).toEqual([]);
     });
 
-    // E69. The four FDE branches go out as unbuilt, with a null type.
-    it('serves the Forward Deployment Engineer track with its four FDE branches unbuilt', async () => {
+    // E69. Every branch has a bank as of QUIZ-988.
+    it('serves the Forward Deployment Engineer track with every branch built', async () => {
         const response = await track('?track=forward-deployment-engineer');
         const { label, branches } = JSON.parse(response.body);
 
@@ -107,7 +107,7 @@ describe('GET /api/track', () => {
         expect({ label, count: branches.length, unbuiltTypes }).toEqual({
             label: 'Forward Deployment Engineer',
             count: 11,
-            unbuiltTypes: [['customer-discovery', null], ['solution-scoping', null], ['systems-integration', null], ['pilot-delivery', null]],
+            unbuiltTypes: [],
         });
     });
 

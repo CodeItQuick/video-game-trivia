@@ -1,7 +1,7 @@
 // GENERATED FILE - DO NOT EDIT.
 // Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // Edit the ledger and regenerate: npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs, systems_integration, customer_discovery, solution_scoping, pilot_delivery
 
 export type FolkloreClaim = {
     claimId: string;
@@ -1666,6 +1666,209 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
             "claimId": "agent_specs-123",
             "claim": "Telling a coding agent to follow test-driven development makes it break less existing code",
             "boundary": "Searched for and contradicted. A 2026 study tested TDD procedural instructions as an intervention: without targeted test context they raised regressions from 6.08 to 9.94 percent, worse than no intervention, while a test-to-code map cut them to 1.82 percent. Qwen3-Coder 30B, SWE-bench Verified. One source; the belief is documented as the intervention it tests, not in a survey. Read with `agent_specs-41`"
+        }
+    ],
+    "systems_integration": [
+        {
+            "claimId": "systems_integration-03",
+            "claim": "A dependency that follows semantic versioning will not break its client in a minor or patch upgrade",
+            "boundary": "Searched for and contradicted by [1], [5] and [6]. A systematic review names the failure of semantic versioning as a trust mechanism as an open challenge [7]"
+        },
+        {
+            "claimId": "systems_integration-08",
+            "claim": "A popular, actively maintained dependency breaks its clients less often than an obscure one",
+            "boundary": "Searched for and contradicted by [3], which found the opposite association"
+        },
+        {
+            "claimId": "systems_integration-19",
+            "claim": "The documentation of a customer or vendor API is an accurate account of how the system behaves",
+            "boundary": "Searched for and contradicted by [17], [16] and [6]"
+        },
+        {
+            "claimId": "systems_integration-25",
+            "claim": "When two organizations adopt a common standard such as HL7 FHIR or a shared data model, their systems interoperate",
+            "boundary": "Searched for and contradicted by [60], [62], [64] and [65]"
+        },
+        {
+            "claimId": "systems_integration-31",
+            "claim": "The organization that runs a legacy system regards it as a low-value burden that waits for replacement",
+            "boundary": "Searched for and contradicted by [20]"
+        },
+        {
+            "claimId": "systems_integration-36",
+            "claim": "An incremental migration always carries less risk than a single cutover",
+            "boundary": "Searched for in pass 2. The support returned was assertion, not measurement. A case report describes a single cutover with no unplanned outage [69], and a review model finds that a controlled full cutover can carry lower risk [70]"
+        },
+        {
+            "claimId": "systems_integration-40",
+            "claim": "Integration is mainly a technical problem that the right middleware or integration tool solves",
+            "boundary": "Searched for and contradicted by [27], [28], [29] and [20]"
+        },
+        {
+            "claimId": "systems_integration-48",
+            "claim": "A dominant customer can make an integration succeed by an order to its partners to adopt it",
+            "boundary": "Searched for and contradicted by [52] and [53]"
+        },
+        {
+            "claimId": "systems_integration-56",
+            "claim": "When both organizations support a standard federation protocol, sign-on across the boundary is only a configuration task",
+            "boundary": "Searched for and contradicted by [34], [38], [40] and [41]"
+        },
+        {
+            "claimId": "systems_integration-67",
+            "claim": "More retries on calls to a dependency always make an integration more reliable",
+            "boundary": "Searched for and contradicted. A preprint simulation found that naive retries under correlated failure lowered the success rate below no retries [47], and retry is named as a driver of metastable failure [49]"
+        }
+    ],
+    "customer_discovery": [
+        {
+            "claimId": "customer_discovery-17",
+            "claim": "More years of experience make an analyst a more effective elicitor",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-25",
+            "claim": "The stakeholders are obvious: they are the direct users and the development team",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-27",
+            "claim": "The customer who commissions the system can speak for the people who will use it",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-29",
+            "claim": "Asking users what they want is enough to get the requirements",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-33",
+            "claim": "More user involvement always gives a better system",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-37",
+            "claim": "A requirements defect costs about 100 times more to correct once the system is in production",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-41",
+            "claim": "The cause of a problem is usually clear before it is formally investigated",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-44",
+            "claim": "A prospective user who says they would use or buy the product will use or buy it",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-50",
+            "claim": "Asking why five times reliably finds the root cause of a problem",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-52",
+            "claim": "Unstructured open conversation is the most effective way to elicit requirements",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-53",
+            "claim": "A novice interviewer improves with practice alone",
+            "boundary": ""
+        }
+    ],
+    "solution_scoping": [
+        {
+            "claimId": "solution_scoping-06",
+            "claim": "A requirement or design issue that is found late costs about 100 times more to fix than the same issue found early",
+            "boundary": "Recorded as a common belief in [41]. The largest test, 171 projects in [40], found no consistent delayed-issue effect"
+        },
+        {
+            "claimId": "solution_scoping-08",
+            "claim": "About 70 percent of software projects fail, as the CHAOS reports show",
+            "boundary": "[20] traces the belief to one source. [17], [18] and [19] find the CHAOS method biased toward failed projects and the figures much higher than other surveys"
+        },
+        {
+            "claimId": "solution_scoping-11",
+            "claim": "A cancelled software project is a failed project",
+            "boundary": "[21] argues that many projects are correctly stopped when their original assumptions change. This is a commentary, not a measurement"
+        },
+        {
+            "claimId": "solution_scoping-16",
+            "claim": "A fixed-price contract protects the client, because the provider carries the cost risk",
+            "boundary": "[9] relates fixed price to a higher failure risk, and [16] relates more provider risk to less successful projects"
+        },
+        {
+            "claimId": "solution_scoping-27",
+            "claim": "The lowest bid gives the client the best value",
+            "boundary": "[32] and [31] find that low-price selection raises failure risk and selects less skilled or more over-optimistic providers"
+        },
+        {
+            "claimId": "solution_scoping-35",
+            "claim": "Third-party components lower the quality of the system that integrates them",
+            "boundary": "[52] names this as the common expectation and finds that it does not hold"
+        },
+        {
+            "claimId": "solution_scoping-37",
+            "claim": "A bought component plugs in, so buying removes the integration work",
+            "boundary": "[55] reports a case that grew from two people for six months to five people for two years. [56] and [52] contradict it. [54] states related figures as hypotheses only"
+        },
+        {
+            "claimId": "solution_scoping-46",
+            "claim": "About two thirds of the features in a typical software system are rarely or never used, as research has shown",
+            "boundary": "Asserted in [58] and in [59]. No measurement of a typical system came back. The direction is not contradicted, so a distractor must target the confident figure and its claimed research basis"
+        },
+        {
+            "claimId": "solution_scoping-54",
+            "claim": "Adding people to a late software project always makes it later",
+            "boundary": "Simulations in [25] and [26] find that the effect depends on when people are added and on task constraints. [30] finds very few empirical studies of the law"
+        }
+    ],
+    "pilot_delivery": [
+        {
+            "claimId": "pilot_delivery-03",
+            "claim": "A pilot that succeeds predicts that the same system will succeed at full scale",
+            "boundary": "Searched for and contradicted. Pilots that showed benefit did not reach sustained scale in a 2026 review [33], the extra support and the non-critical setup of a pilot enlarged its effects in a 2023 case [2], and the NASSS work found that complexity, not pilot results, decided mainstreaming [29]"
+        },
+        {
+            "claimId": "pilot_delivery-07",
+            "claim": "Most IT projects fail",
+            "boundary": "Searched for and contradicted. A 2024 survey found high levels of success when objective post-project criteria were used, and named the narrow criteria and samples of the well-known failure reports as a source of bias"
+        },
+        {
+            "claimId": "pilot_delivery-09",
+            "claim": "Go-live is the end of a delivery, and the project team can leave once the system is live",
+            "boundary": "Searched for and contradicted. Benefits took 18.5 months on average [41], post-implementation effort predicted performance [42], users kept learning after go-live [43], and support teams stayed dependent on the project team long after the project closed [6]"
+        },
+        {
+            "claimId": "pilot_delivery-13",
+            "claim": "Extensive user participation is enough by itself to make a system succeed",
+            "boundary": "Searched for and contradicted. Participation alone is not sufficient [36], it is a double-edged sword that causes problems when it is not managed [35], and a 1984 review found its benefits not convincingly shown [37]"
+        },
+        {
+            "claimId": "pilot_delivery-20",
+            "claim": "A complete handover document is enough to transfer a system to a new team",
+            "boundary": "Searched for and contradicted. Software knowledge came from guided tasks [5], a manual was the weakest mechanism tested [23], support teams stayed dependent on the project team despite documents [6], and a 2021 model treats documents and personal interaction as co-agents [28]"
+        },
+        {
+            "claimId": "pilot_delivery-29",
+            "claim": "Agile teams do not need documentation, because face-to-face conversation replaces it",
+            "boundary": "Searched for and contradicted. Over half of 79 agile practitioners found documentation important and did not agree with the face-to-face principle [26], 58 practitioners described deliberate documentation strategies [27], and 19 agile teams used 55 artefacts [58]"
+        },
+        {
+            "claimId": "pilot_delivery-34",
+            "claim": "Documentation that is out of date is useless and is worse than none",
+            "boundary": "Searched for and contradicted for human readers. Out-of-date documentation remained useful in many circumstances [16], and practitioners said not-so-up-to-date documents were still an effective resource [17]. `agent_specs-52` grades the different case of a model that reads wrong documentation"
+        },
+        {
+            "claimId": "pilot_delivery-43",
+            "claim": "Turning a working prototype into a production system is mostly a cleanup of its code",
+            "boundary": "Searched for and contradicted. Much of the work is new infrastructure that replaces the oversight the notebook gave [44], and problems arise at every deployment stage [12]"
+        },
+        {
+            "claimId": "pilot_delivery-45",
+            "claim": "95 percent of enterprise generative AI pilots fail",
+            "boundary": "Widely repeated. Every returned paper traces the figure to one industry field report that the search did not return, and that report measured profit-and-loss impact, not failure [38][40]. Another 2026 preprint cites a different figure, fewer than 20 percent reaching production [61]"
         }
     ],
 };

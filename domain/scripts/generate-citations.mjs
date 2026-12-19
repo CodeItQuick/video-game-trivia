@@ -44,7 +44,7 @@ const MAX_LINES = 20_000;
 
 // Areas whose citations reach players. Adding one here is the only code change
 // needed to roll out an area; everything else is derived from its ledger.
-const ENABLED_AREAS = ['software_testing', 'security', 'system_design', 'agile', 'devops', 'code_quality', 'frontend', 'observability', 'databases', 'llm_fundamentals', 'ai_workflow', 'prompting', 'context_retrieval', 'llm_evaluation', 'llm_apis', 'ai_code_review', 'ai_governance', 'agentic_coding', 'ai_security', 'vibe_coding', 'agent_specs'];
+const ENABLED_AREAS = ['software_testing', 'security', 'system_design', 'agile', 'devops', 'code_quality', 'frontend', 'observability', 'databases', 'llm_fundamentals', 'ai_workflow', 'prompting', 'context_retrieval', 'llm_evaluation', 'llm_apis', 'ai_code_review', 'ai_governance', 'agentic_coding', 'ai_security', 'vibe_coding', 'agent_specs', 'systems_integration', 'customer_discovery', 'solution_scoping', 'pilot_delivery'];
 
 // Roles worth showing. `d` is the partial-credit slot, which is no longer
 // displayed or scored, so a `d` link would cite an answer nobody can pick.

@@ -27,6 +27,10 @@ import { AIGovernanceQuestioner } from './ai-governance-questioner.js';
 import { AgenticCodingQuestioner } from './agentic-coding-questioner.js';
 import { VibeCodingQuestioner } from './vibe-coding-questioner.js';
 import { AgentSpecsQuestioner } from './agent-specs-questioner.js';
+import { PilotDeliveryQuestioner } from './pilot-delivery-questioner.js';
+import { SolutionScopingQuestioner } from './solution-scoping-questioner.js';
+import { CustomerDiscoveryQuestioner } from './customer-discovery-questioner.js';
+import { SystemsIntegrationQuestioner } from './systems-integration-questioner.js';
 import { AISecurityQuestioner } from './ai-security-questioner.js';
 // QUIZ-132. This and `role-track.js` import each other: the track names the
 // types the factory dispatches, and the factory builds a sitting out of the
@@ -69,6 +73,10 @@ const QUESTIONERS: Record<string, () => IQuestioner> = {
     'ai-security': () => new AISecurityQuestioner(),
     'vibe-coding': () => new VibeCodingQuestioner(),
     'agent-specs': () => new AgentSpecsQuestioner(),
+    'pilot-delivery': () => new PilotDeliveryQuestioner(),
+    'solution-scoping': () => new SolutionScopingQuestioner(),
+    'customer-discovery': () => new CustomerDiscoveryQuestioner(),
+    'systems-integration': () => new SystemsIntegrationQuestioner(),
     // QUIZ-132. A role test is keyed by its track id.
     'backend-developer': () => roleTest(backendDeveloperTrack),
     'ai-assisted-developer': () => roleTest(aiAssistedDeveloperTrack),

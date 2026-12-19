@@ -44,59 +44,59 @@ names its population, so that a reader can see where it stops.
 
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
-| customer_discovery-01 | Interviews, preferably structured ones, are among the most effective elicitation techniques, and card sorting, ranking and thinking aloud tend to be less effective than interviews | moderate | — | [1][2] | — |
-| customer_discovery-02 | The studies aggregated found no significant positive effect from intermediate representations, such as models or diagrams, used during elicitation | moderate | — | [1] | — |
-| customer_discovery-03 | No single elicitation technique suits every situation: effectiveness depends on the product, the stakeholders and the type of information, and practitioners use several techniques in one project | moderate | — | [3][4] | — |
-| customer_discovery-04 | In a family of experiments with 167 subjects, paper prototyping elicited the most functional requirements, JAD suited non-functional requirements best, and unstructured interviews were fastest but gave the poorest quality | moderate | — | [5][6] | — |
-| customer_discovery-05 | A structured, guided interview method elicited usability requirements more effectively than unstructured interviews, with no loss of efficiency and no change in user satisfaction | moderate | — | [7] | — |
-| customer_discovery-06 | Procedural prompts that counter an analyst's cognitive limits produce more meaningful requirements than simple interrogatory prompts | moderate | — | [8] | — |
-| customer_discovery-07 | Group techniques such as meetings and workshops are the elicitation techniques that practitioners use most, except in small projects | moderate | — | [4] | — |
-| customer_discovery-08 | Requirements are co-created rather than collected: only 30 to 38 percent of the requirements written after interviews trace fully to the customer's initial ideas | moderate | — | [9] | — |
-| customer_discovery-09 | A review of similar products after the interviews adds features: up to 42 percent of the requirements that app-store analysis inspired were new compared with the interview results | moderate | — | [9] | — |
-| customer_discovery-10 | Novice interviewers make the most mistakes in question formulation, question omission and interview order, and they did not improve over three interviews without targeted feedback | moderate | — | [10][11][12] | — |
-| customer_discovery-11 | Training that combines role-play, peer review and self-assessment significantly reduces the mistakes that student analysts make in elicitation interviews | moderate | — | [13][10] | — |
-| customer_discovery-12 | A review of the interview recording finds most ambiguities: reviewers found 68 percent of all ambiguities discovered, against 32 percent found during the interviews | moderate | — | [14][15] | — |
-| customer_discovery-13 | The analyst and a second reviewer find different ambiguities in the same interview, with only 26 percent overlap in an exploratory study | moderate | — | [15][14] | — |
-| customer_discovery-14 | An ambiguity that appears in an elicitation interview is often a resource that discloses tacit knowledge, not only an obstacle | moderate | — | [16][14] | — |
-| customer_discovery-15 | Analysts recall much more than they write down: domain elements become substantially more visible when analysts are asked directly than when they write a report | moderate | — | [17] | — |
-| customer_discovery-16 | In an unfamiliar domain, no type of experience relates to elicitation effectiveness, and in a familiar domain interview experience helps while professional experience has a moderate negative effect | moderate | — | [18][1] | — |
-| customer_discovery-17 | More years of experience make an analyst a more effective elicitor | folklore | — | — | — |
-| customer_discovery-18 | Analyst domain knowledge has a small but statistically significant positive effect on elicitation effectiveness | moderate | — | [19][20] | — |
-| customer_discovery-19 | The interviewee has a larger influence on elicitation effectiveness than the analyst's domain knowledge, and general requirements training and interview experience also help | moderate | — | [19] | — |
-| customer_discovery-20 | Domain knowledge works in both directions: it helps communication with the customer, but it also leads the analyst to tacit assumptions and to skip issues that seem obvious | moderate | — | [20][21][22] | — |
+| customer_discovery-01 | Interviews, preferably structured ones, are among the most effective elicitation techniques, and card sorting, ranking and thinking aloud tend to be less effective than interviews | moderate | — | [1][2] | `junior.ts#1:key` |
+| customer_discovery-02 | The studies aggregated found no significant positive effect from intermediate representations, such as models or diagrams, used during elicitation | moderate | — | [1] | `senior.ts#1:key` |
+| customer_discovery-03 | No single elicitation technique suits every situation: effectiveness depends on the product, the stakeholders and the type of information, and practitioners use several techniques in one project | moderate | — | [3][4] | `senior.ts#2:key` |
+| customer_discovery-04 | In a family of experiments with 167 subjects, paper prototyping elicited the most functional requirements, JAD suited non-functional requirements best, and unstructured interviews were fastest but gave the poorest quality | moderate | — | [5][6] | `mid.ts#1:key` |
+| customer_discovery-05 | A structured, guided interview method elicited usability requirements more effectively than unstructured interviews, with no loss of efficiency and no change in user satisfaction | moderate | — | [7] | `mid.ts#2:key` |
+| customer_discovery-06 | Procedural prompts that counter an analyst's cognitive limits produce more meaningful requirements than simple interrogatory prompts | moderate | — | [8] | `senior.ts#3:key` |
+| customer_discovery-07 | Group techniques such as meetings and workshops are the elicitation techniques that practitioners use most, except in small projects | moderate | — | [4] | `mid.ts#3:key` |
+| customer_discovery-08 | Requirements are co-created rather than collected: only 30 to 38 percent of the requirements written after interviews trace fully to the customer's initial ideas | moderate | — | [9] | `mid.ts#4:key` |
+| customer_discovery-09 | A review of similar products after the interviews adds features: up to 42 percent of the requirements that app-store analysis inspired were new compared with the interview results | moderate | — | [9] | `mid.ts#5:key` |
+| customer_discovery-10 | Novice interviewers make the most mistakes in question formulation, question omission and interview order, and they did not improve over three interviews without targeted feedback | moderate | — | [10][11][12] | `junior.ts#6:key` |
+| customer_discovery-11 | Training that combines role-play, peer review and self-assessment significantly reduces the mistakes that student analysts make in elicitation interviews | moderate | — | [13][10] | `mid.ts#6:key` |
+| customer_discovery-12 | A review of the interview recording finds most ambiguities: reviewers found 68 percent of all ambiguities discovered, against 32 percent found during the interviews | moderate | — | [14][15] | `junior.ts#7:key` |
+| customer_discovery-13 | The analyst and a second reviewer find different ambiguities in the same interview, with only 26 percent overlap in an exploratory study | moderate | — | [15][14] | `mid.ts#7:key` |
+| customer_discovery-14 | An ambiguity that appears in an elicitation interview is often a resource that discloses tacit knowledge, not only an obstacle | moderate | — | [16][14] | `mid.ts#8:key` |
+| customer_discovery-15 | Analysts recall much more than they write down: domain elements become substantially more visible when analysts are asked directly than when they write a report | moderate | — | [17] | `junior.ts#8:key` |
+| customer_discovery-16 | In an unfamiliar domain, no type of experience relates to elicitation effectiveness, and in a familiar domain interview experience helps while professional experience has a moderate negative effect | moderate | — | [18][1] | `staff.ts#1:key` |
+| customer_discovery-17 | More years of experience make an analyst a more effective elicitor | folklore | — | — | `senior.ts#5:distractor`, `staff.ts#1:distractor` |
+| customer_discovery-18 | Analyst domain knowledge has a small but statistically significant positive effect on elicitation effectiveness | moderate | — | [19][20] | `senior.ts#4:key` |
+| customer_discovery-19 | The interviewee has a larger influence on elicitation effectiveness than the analyst's domain knowledge, and general requirements training and interview experience also help | moderate | — | [19] | `senior.ts#5:key` |
+| customer_discovery-20 | Domain knowledge works in both directions: it helps communication with the customer, but it also leads the analyst to tacit assumptions and to skip issues that seem obvious | moderate | — | [20][21][22] | `senior.ts#6:key` |
 | customer_discovery-21 | Adding domain-ignorant analysts to a team of domain-aware analysts makes the team better at generating requirement ideas | contested | — | [21][22] | — |
-| customer_discovery-22 | Stakeholder identification gets little attention in practice: no validated baseline method exists, and practitioners rely on intuition | moderate | — | [23][24] | — |
-| customer_discovery-23 | Missing stakeholders produce missing requirements, late requirements from critical stakeholders, and rising project costs | moderate | — | [25][24][23] | — |
-| customer_discovery-24 | The choice of stakeholders by role, knowledge and communication skill has a significant effect on the elicitation phase, and the elicitation phase has a significant effect on requirements quality | moderate | — | [26] | — |
-| customer_discovery-25 | The stakeholders are obvious: they are the direct users and the development team | folklore | — | — | — |
-| customer_discovery-26 | Business representatives and developers who stand in for end users misjudge end-user needs, and end users present early improve the fit of the software to their routine | moderate | — | [27][28] | — |
-| customer_discovery-27 | The customer who commissions the system can speak for the people who will use it | folklore | — | — | — |
-| customer_discovery-28 | Stakeholders often cannot articulate their own needs: 42 percent of practitioners in one interview study named it as a challenge, and it is among the issues practitioners discuss most | moderate | — | [4][29] | — |
-| customer_discovery-29 | Asking users what they want is enough to get the requirements | folklore | — | — | — |
-| customer_discovery-30 | User involvement contributes positively to system success in most studies: 52 of 87 studies were positive, 12 negative and 23 uncertain | strong | — | [30][31][32] | — |
-| customer_discovery-31 | The benefit of user participation is minimal to moderate, and it is stronger on attitudes and satisfaction than on productivity | strong | — | [33][31] | — |
-| customer_discovery-32 | Psychological involvement of users correlates with system success more strongly than their formal participation does | moderate | — | [31][34] | — |
-| customer_discovery-33 | More user involvement always gives a better system | folklore | — | — | — |
-| customer_discovery-34 | Observation of work in place reveals practice that differs from how people describe it, and it changed designs that interviews and meetings had produced | moderate | — | [35][36] | — |
-| customer_discovery-35 | Ethnography is most useful for collaborative systems, critical systems, cross-domain projects, high-budget projects, and projects where the analyst lacks domain expertise | moderate | — | [37] | — |
+| customer_discovery-22 | Stakeholder identification gets little attention in practice: no validated baseline method exists, and practitioners rely on intuition | moderate | — | [23][24] | `mid.ts#9:key` |
+| customer_discovery-23 | Missing stakeholders produce missing requirements, late requirements from critical stakeholders, and rising project costs | moderate | — | [25][24][23] | `junior.ts#9:key` |
+| customer_discovery-24 | The choice of stakeholders by role, knowledge and communication skill has a significant effect on the elicitation phase, and the elicitation phase has a significant effect on requirements quality | moderate | — | [26] | `senior.ts#7:key` |
+| customer_discovery-25 | The stakeholders are obvious: they are the direct users and the development team | folklore | — | — | `junior.ts#9:distractor`, `mid.ts#9:distractor` |
+| customer_discovery-26 | Business representatives and developers who stand in for end users misjudge end-user needs, and end users present early improve the fit of the software to their routine | moderate | — | [27][28] | `junior.ts#4:key` |
+| customer_discovery-27 | The customer who commissions the system can speak for the people who will use it | folklore | — | — | `junior.ts#4:distractor` |
+| customer_discovery-28 | Stakeholders often cannot articulate their own needs: 42 percent of practitioners in one interview study named it as a challenge, and it is among the issues practitioners discuss most | moderate | — | [4][29] | `junior.ts#2:key` |
+| customer_discovery-29 | Asking users what they want is enough to get the requirements | folklore | — | — | `junior.ts#2:distractor` |
+| customer_discovery-30 | User involvement contributes positively to system success in most studies: 52 of 87 studies were positive, 12 negative and 23 uncertain | strong | — | [30][31][32] | `staff.ts#2:key` |
+| customer_discovery-31 | The benefit of user participation is minimal to moderate, and it is stronger on attitudes and satisfaction than on productivity | strong | — | [33][31] | `staff.ts#3:key` |
+| customer_discovery-32 | Psychological involvement of users correlates with system success more strongly than their formal participation does | moderate | — | [31][34] | `staff.ts#4:key` |
+| customer_discovery-33 | More user involvement always gives a better system | folklore | — | — | `staff.ts#2:distractor` |
+| customer_discovery-34 | Observation of work in place reveals practice that differs from how people describe it, and it changed designs that interviews and meetings had produced | moderate | — | [35][36] | `junior.ts#5:key` |
+| customer_discovery-35 | Ethnography is most useful for collaborative systems, critical systems, cross-domain projects, high-budget projects, and projects where the analyst lacks domain expertise | moderate | — | [37] | `senior.ts#8:key` |
 | customer_discovery-36 | A requirements defect costs more to correct the later it is found | contested | — | [38][39][40][41][42] | — |
-| customer_discovery-37 | A requirements defect costs about 100 times more to correct once the system is in production | folklore | — | — | — |
-| customer_discovery-38 | Across 171 software projects, the effort to resolve an issue in a later phase was not consistently or substantially greater than soon after its introduction | moderate | — | [41] | — |
-| customer_discovery-39 | Solution jumping and dominance bias relate negatively to problem formulation performance, and managers routinely overlook relevant causes when they formulate a problem | moderate | — | [43][44] | — |
-| customer_discovery-40 | Epistemic motivation together with an abstract thinking style makes problem formulation more comprehensive | moderate | — | [44] | — |
-| customer_discovery-41 | The cause of a problem is usually clear before it is formally investigated | folklore | — | — | — |
-| customer_discovery-42 | Incomplete requirements, communication flaws and moving targets are common elicitation problems with critical consequences, project failure included | moderate | — | [45][4] | — |
-| customer_discovery-43 | Stated intentions only partly predict behavior: a medium-to-large change in intention produces a small-to-medium change in behavior | strong | — | [46][47][48] | — |
-| customer_discovery-44 | A prospective user who says they would use or buy the product will use or buy it | folklore | — | — | — |
-| customer_discovery-45 | Training entrepreneurs to state hypotheses and test them rigorously improved performance and raised idea termination and pivots, in randomized trials with 116 and 759 firms | strong | — | [49][50][51] | — |
-| customer_discovery-46 | Scientifically trained entrepreneurs terminate projects because they recognize project value more accurately, and over five years the control group catches up on terminations | moderate | — | [51] | — |
-| customer_discovery-47 | A theory-and-evidence approach gave higher economic performance than an evidence-only approach in a field experiment | moderate | — | [52] | — |
-| customer_discovery-48 | Lean startup practice works as its model predicts: hypothesis formulation, probing and idea convergence link up, and lean startup capability relates to performance | moderate | — | [53][54] | — |
-| customer_discovery-49 | A starting value that the analyst suggests during elicitation biases the preferences that a stakeholder states, and counter-anchors or no anchors reduce the bias | moderate | — | [55][56] | — |
-| customer_discovery-50 | Asking why five times reliably finds the root cause of a problem | folklore | — | — | — |
-| customer_discovery-51 | In 91 industrial 5 Whys cases, 22 percent failed to identify a root cause, 48 percent lacked a proper cause-and-effect chain, and only 40 percent eliminated the root cause | moderate | — | [57][58] | — |
-| customer_discovery-52 | Unstructured open conversation is the most effective way to elicit requirements | folklore | — | — | — |
-| customer_discovery-53 | A novice interviewer improves with practice alone | folklore | — | — | — |
+| customer_discovery-37 | A requirements defect costs about 100 times more to correct once the system is in production | folklore | — | — | `staff.ts#5:distractor` |
+| customer_discovery-38 | Across 171 software projects, the effort to resolve an issue in a later phase was not consistently or substantially greater than soon after its introduction | moderate | — | [41] | `staff.ts#5:key` |
+| customer_discovery-39 | Solution jumping and dominance bias relate negatively to problem formulation performance, and managers routinely overlook relevant causes when they formulate a problem | moderate | — | [43][44] | `senior.ts#9:key` |
+| customer_discovery-40 | Epistemic motivation together with an abstract thinking style makes problem formulation more comprehensive | moderate | — | [44] | `staff.ts#6:key` |
+| customer_discovery-41 | The cause of a problem is usually clear before it is formally investigated | folklore | — | — | `senior.ts#9:distractor` |
+| customer_discovery-42 | Incomplete requirements, communication flaws and moving targets are common elicitation problems with critical consequences, project failure included | moderate | — | [45][4] | `senior.ts#10:key` |
+| customer_discovery-43 | Stated intentions only partly predict behavior: a medium-to-large change in intention produces a small-to-medium change in behavior | strong | — | [46][47][48] | `junior.ts#3:key` |
+| customer_discovery-44 | A prospective user who says they would use or buy the product will use or buy it | folklore | — | — | `junior.ts#3:distractor` |
+| customer_discovery-45 | Training entrepreneurs to state hypotheses and test them rigorously improved performance and raised idea termination and pivots, in randomized trials with 116 and 759 firms | strong | — | [49][50][51] | `staff.ts#7:key` |
+| customer_discovery-46 | Scientifically trained entrepreneurs terminate projects because they recognize project value more accurately, and over five years the control group catches up on terminations | moderate | — | [51] | `staff.ts#8:key` |
+| customer_discovery-47 | A theory-and-evidence approach gave higher economic performance than an evidence-only approach in a field experiment | moderate | — | [52] | `staff.ts#9:key` |
+| customer_discovery-48 | Lean startup practice works as its model predicts: hypothesis formulation, probing and idea convergence link up, and lean startup capability relates to performance | moderate | — | [53][54] | `staff.ts#10:key` |
+| customer_discovery-49 | A starting value that the analyst suggests during elicitation biases the preferences that a stakeholder states, and counter-anchors or no anchors reduce the bias | moderate | — | [55][56] | `mid.ts#10:key` |
+| customer_discovery-50 | Asking why five times reliably finds the root cause of a problem | folklore | — | — | `junior.ts#10:distractor` |
+| customer_discovery-51 | In 91 industrial 5 Whys cases, 22 percent failed to identify a root cause, 48 percent lacked a proper cause-and-effect chain, and only 40 percent eliminated the root cause | moderate | — | [57][58] | `junior.ts#10:key` |
+| customer_discovery-52 | Unstructured open conversation is the most effective way to elicit requirements | folklore | — | — | `junior.ts#1:distractor`, `mid.ts#2:distractor` |
+| customer_discovery-53 | A novice interviewer improves with practice alone | folklore | — | — | `junior.ts#6:distractor`, `mid.ts#6:distractor` |
 | customer_discovery-54 | The number of validation interviews a startup runs predicts its performance | unsupported | — | — | — |
 
 ## Research log

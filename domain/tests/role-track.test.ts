@@ -191,11 +191,10 @@ describe('the Forward Deployment Engineer track, E69', () => {
         ]);
     });
 
-    it('leaves the four FDE branches unbuilt until their banks exist', () => {
+    it('has a bank behind every branch as of QUIZ-988', () => {
         const unbuilt = forwardDeploymentEngineerTrack.branches.filter(branch => !isBuilt(branch));
 
-        const unbuiltIds = unbuilt.map(branch => branch.id);
-        expect(unbuiltIds).toEqual(['customer-discovery', 'solution-scoping', 'systems-integration', 'pilot-delivery']);
+        expect(unbuilt).toEqual([]);
     });
 
     it('is found by its id', () => {

@@ -338,11 +338,11 @@ describe('the forward-deployment-engineer sitting the factory builds, E69', () =
         expect(questioner).toBeInstanceOf(RoleTrackQuestioner);
     });
 
-    it('draws from the seven reused branches while the FDE banks do not exist', () => {
+    it('draws from all eleven branches, each with a bank as of QUIZ-988', () => {
         const questioner = QuestionerFactory.create('forward-deployment-engineer') as RoleTrackQuestioner;
 
         const branches = questioner.branches();
 
-        expect(branches).toHaveLength(7);
+        expect(branches).toHaveLength(11);
     });
 });
