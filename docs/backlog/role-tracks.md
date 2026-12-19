@@ -2829,6 +2829,330 @@ did not record as a pass.
 
 ---
 
+## E69 — Forward Deployment Engineer Track
+
+Filed on 2026-12-19 from a planning session. The user asked for a third role
+track, "Forward Deployment Engineer" (FDE). An FDE works with a customer on
+site: they find the problem, scope a solution, integrate it with the customer
+systems, and deliver a pilot.
+
+**Decisions (2026-12-19):**
+- The track mixes banks. Seven branches reuse banks that exist. Four branches
+  get new banks, each from a ledger at L2, as E24 did.
+- The track ships with `listed: false` in `LINKABLE_TRACKS`. It is listed when
+  its new branches have lessons, the QUIZ-892 rule.
+- The first branch is `customer-discovery`, a new bank. `isPaidWhere` in
+  `domain/src/paid-branch.ts` makes a bank free on every track when it is first
+  on any track. A reused bank in first place would become free on the
+  AI-Assisted Developer track too. Until its bank exists, the first branch
+  carries a `null` questionerType, which matches no bank.
+
+| Branch | Label | Bank | Depends on |
+|---|---|---|---|
+| `customer-discovery` | Customer Discovery | new | — |
+| `api-design` | APIs & HTTP | reused | — |
+| `llm-apis` | Building on LLM APIs | reused | — |
+| `solution-scoping` | Solution Scoping | new | `customer-discovery` |
+| `systems-integration` | Systems Integration | new | `api-design` |
+| `context-retrieval` | Context & Retrieval | reused | `llm-apis` |
+| `llm-evaluation` | Evaluating LLM Output | reused | `llm-apis` |
+| `agentic-coding` | Agents & Tool Use | reused | `llm-apis`, `context-retrieval` |
+| `security` | Security | reused | `systems-integration` |
+| `observability` | Observability | reused | `systems-integration` |
+| `pilot-delivery` | Pilots & Handover | new | `solution-scoping`, `systems-integration` |
+
+**Two banks may not own one subject (ADR 0003).** Each ledger ticket settles its
+lines before it grades a claim: `customer-discovery` and `solution-scoping`
+against `leadership` and `agile`, `systems-integration` against `api-design`,
+and `pilot-delivery` against `devops`.
+
+---
+
+### QUIZ-980 · Open the Forward Deployment Engineer track, unlisted
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player who opens `?track=forward-deployment-engineer` sees
+the whole FDE graph, sits the seven reused branches, and sits a role test across
+them. The navbar does not name the track yet.
+
+**Acceptance Criteria:**
+- `forwardDeploymentEngineerTrack` in `domain/src/role-track.ts` draws the eleven
+  branches above, in that order. The four new branches carry `null`
+- `trackProblems` returns an empty list for it
+- The factory answers `forward-deployment-engineer` with a role test
+- `LINKABLE_TRACKS` names the track with `listed: false`
+- A role-test quiz folder exists in `frontend/src/quizzes/forward-deployment-engineer/`,
+  and `quiz-registry.ts` registers it
+- No reused bank becomes free: a test in `domain/tests/paid-branch.test.ts` says so
+- `server/src/domain/dist` and `server/public` are rebuilt
+- Tests, build and linter pass
+
+---
+
+### QUIZ-981 · Open a Customer Discovery evidence ledger at L2
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E69 on 2026-12-19.
+
+The ledger for the `customer-discovery` branch. It covers problem interviews,
+requirement elicitation with a customer, finding the real user, and the cost of
+a wrong problem statement.
+
+**Value alone:** a graded answer to what is known about customer discovery for
+an engineer on site, useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `customer_discovery`,
+  with its bounds against `leadership` and `agile`
+- `docs/research/practice/customer_discovery.md` exists at Maturity L2, with
+  `Banks:` naming `domain/src/customer_discovery_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- No citation appears that did not come back from a tool call
+- `validate-ledger.mjs` passes on the ledger
+- No questions are authored in this ticket
+
+---
+
+### QUIZ-982 · Add the Customer Discovery branch to the FDE track
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-981, QUIZ-980
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** the free first branch of the FDE track plays a quiz keyed to
+evidence.
+
+**Acceptance Criteria:**
+- `domain/src/customer_discovery_questions/{junior,mid,senior,staff}.ts` hold
+  10 questions a tier, each keyed to an L2 claim per `keying-a-bank-to-its-ledger`
+- The quiz is wired per `adding-a-quiz`, and the branch names its type
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
+- Tests, build and linter pass
+
+---
+
+### QUIZ-983 · Open a Solution Scoping evidence ledger at L2
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E69 on 2026-12-19.
+
+The ledger for the `solution-scoping` branch. It covers estimates, scope
+negotiation, build-or-buy choices, and proofs of concept against production
+builds.
+
+**Value alone:** a graded answer to what is known about scoping a customer
+solution.
+
+**Acceptance Criteria:**
+- The evidence skill **Scope** names `solution_scoping`, with its bounds against
+  `agile` and `customer_discovery`
+- `docs/research/practice/solution_scoping.md` exists at Maturity L2, with
+  `Banks:` naming `domain/src/solution_scoping_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief
+- No citation appears that did not come back from a tool call
+- `validate-ledger.mjs` passes on the ledger
+- No questions are authored in this ticket
+
+---
+
+### QUIZ-984 · Add the Solution Scoping branch to the FDE track
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-983, QUIZ-982
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player on the FDE track can sit the Solution Scoping branch.
+
+**Acceptance Criteria:**
+- `domain/src/solution_scoping_questions/{junior,mid,senior,staff}.ts` hold
+  10 questions a tier, each keyed to an L2 claim
+- The quiz is wired per `adding-a-quiz`, and the branch names its type
+- No stem matches a stem in another bank
+- `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
+- Tests, build and linter pass
+
+---
+
+### QUIZ-985 · Open a Systems Integration evidence ledger at L2
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E69 on 2026-12-19.
+
+The ledger for the `systems-integration` branch. It covers integration with
+customer systems you do not own: data contracts, legacy systems, authentication
+across an organization boundary, and failure at an integration point.
+
+**Value alone:** a graded answer to what is known about integration with a
+customer system.
+
+**Acceptance Criteria:**
+- The evidence skill **Scope** names `systems_integration`, with its bounds
+  against `api_design` and `security`
+- `docs/research/practice/systems_integration.md` exists at Maturity L2, with
+  `Banks:` naming `domain/src/systems_integration_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief
+- No citation appears that did not come back from a tool call
+- `validate-ledger.mjs` passes on the ledger
+- No questions are authored in this ticket
+
+---
+
+### QUIZ-986 · Add the Systems Integration branch to the FDE track
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-985, QUIZ-980
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player on the FDE track can sit the Systems Integration branch.
+
+**Acceptance Criteria:**
+- `domain/src/systems_integration_questions/{junior,mid,senior,staff}.ts` hold
+  10 questions a tier, each keyed to an L2 claim
+- The quiz is wired per `adding-a-quiz`, and the branch names its type
+- No stem matches a stem in another bank
+- `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
+- Tests, build and linter pass
+
+---
+
+### QUIZ-987 · Open a Pilots & Handover evidence ledger at L2
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E69 on 2026-12-19.
+
+The ledger for the `pilot-delivery` branch. It covers pilot success criteria,
+moving a pilot to production, handover to a customer team, and documentation
+that a customer team uses.
+
+**Value alone:** a graded answer to what is known about delivering and handing
+over a customer pilot.
+
+**Acceptance Criteria:**
+- The evidence skill **Scope** names `pilot_delivery`, with its bounds against
+  `devops` and `solution_scoping`
+- `docs/research/practice/pilot_delivery.md` exists at Maturity L2, with
+  `Banks:` naming `domain/src/pilot_delivery_questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief
+- No citation appears that did not come back from a tool call
+- `validate-ledger.mjs` passes on the ledger
+- No questions are authored in this ticket
+
+---
+
+### QUIZ-988 · Add the Pilots & Handover branch to the FDE track
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-987, QUIZ-984, QUIZ-986
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player on the FDE track can sit the Pilots & Handover branch,
+and every branch of the track has a bank.
+
+**Acceptance Criteria:**
+- `domain/src/pilot_delivery_questions/{junior,mid,senior,staff}.ts` hold
+  10 questions a tier, each keyed to an L2 claim
+- The quiz is wired per `adding-a-quiz`, and the branch names its type
+- No stem matches a stem in another bank
+- `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
+- Tests, build and linter pass
+
+---
+
+### QUIZ-989 · Write the Customer Discovery lessons
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-982
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player can read before a Customer Discovery sitting.
+
+**Acceptance Criteria:**
+- `domain/src/lessons/customer-discovery.ts` holds a lesson for each claim that
+  keys a question, per `writing-a-lesson`, with groups in `groups.ts`
+- `index.ts` and `boss-fight.ts` name the area, and `domain/tests/lessons.test.ts`
+  carries its literals
+- `check-lessons.ts` reports no claim with no lesson for the area
+- Tests, build and linter pass
+
+---
+
+### QUIZ-990 · Write the Solution Scoping lessons
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-984
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player can read before a Solution Scoping sitting.
+
+**Acceptance Criteria:**
+- `domain/src/lessons/solution-scoping.ts` holds a lesson for each claim that
+  keys a question, per `writing-a-lesson`, with groups in `groups.ts`
+- `index.ts` and `boss-fight.ts` name the area, and `domain/tests/lessons.test.ts`
+  carries its literals
+- `check-lessons.ts` reports no claim with no lesson for the area
+- Tests, build and linter pass
+
+---
+
+### QUIZ-991 · Write the Systems Integration lessons
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-986
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player can read before a Systems Integration sitting.
+
+**Acceptance Criteria:**
+- `domain/src/lessons/systems-integration.ts` holds a lesson for each claim that
+  keys a question, per `writing-a-lesson`, with groups in `groups.ts`
+- `index.ts` and `boss-fight.ts` name the area, and `domain/tests/lessons.test.ts`
+  carries its literals
+- `check-lessons.ts` reports no claim with no lesson for the area
+- Tests, build and linter pass
+
+---
+
+### QUIZ-992 · Write the Pilots & Handover lessons
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-988
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player can read before a Pilots & Handover sitting.
+
+**Acceptance Criteria:**
+- `domain/src/lessons/pilot-delivery.ts` holds a lesson for each claim that
+  keys a question, per `writing-a-lesson`, with groups in `groups.ts`
+- `index.ts` and `boss-fight.ts` name the area, and `domain/tests/lessons.test.ts`
+  carries its literals
+- `check-lessons.ts` reports no claim with no lesson for the area
+- Tests, build and linter pass
+
+---
+
+### QUIZ-993 · List the FDE track in the navbar
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-989, QUIZ-990, QUIZ-991, QUIZ-992
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player finds the FDE track from the navbar, without its link.
+
+**Acceptance Criteria:**
+- `LINKABLE_TRACKS` names the track with `listed: true`
+- The navbar tests and the e2e specs that read the navbar expect it
+- Tests, build and linter pass, and `interface-review` passes on the change
+
+---
+
+### QUIZ-994 · A lesson of a shared branch links back to the first track that holds it
+**Type:** Bug | **Priority:** P3
+**Discovered by:** planning E69 on 2026-12-19. The FDE track is the first track
+that shares branches with another track.
+
+`lessonView` in `domain/src/lessons/lesson-view.ts` sets `trackId` from the
+first track in `roleTracks` that holds the area. A player who opens a Building
+on LLM APIs lesson from the FDE track gets a link back to the AI-Assisted
+Developer track. The player leaves the track they chose.
+
+**Value alone:** a lesson link returns the player to the track they came from.
+
+**Acceptance Criteria:**
+- A lesson opened from a track links back to that track
+- A test covers a branch that two tracks share
+- Tests, build and linter pass
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                           | Priority | Complete? |
@@ -2910,3 +3234,18 @@ did not record as a pass.
 | QUIZ-895 | Give the topic pass mark one source | E63 Lessons First Track Page                   | P3 | No |
 | QUIZ-896 | Close the test gaps that the E63 review found | E63 Lessons First Track Page                   | P3 | No |
 | QUIZ-897 | Tidy two leftovers of the E63 change | E63 Lessons First Track Page                   | P3 | No |
+| QUIZ-980 | Open the Forward Deployment Engineer track, unlisted | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-981 | Open a Customer Discovery evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-982 | Add the Customer Discovery branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-983 | Open a Solution Scoping evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-984 | Add the Solution Scoping branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-985 | Open a Systems Integration evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-986 | Add the Systems Integration branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-987 | Open a Pilots & Handover evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-988 | Add the Pilots & Handover branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-989 | Write the Customer Discovery lessons | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-990 | Write the Solution Scoping lessons | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-991 | Write the Systems Integration lessons | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-992 | Write the Pilots & Handover lessons | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-993 | List the FDE track in the navbar | E69 Forward Deployment Engineer Track | P2 | No |
+| QUIZ-994 | A lesson of a shared branch links back to the first track that holds it | E69 Forward Deployment Engineer Track | P3 | No |
