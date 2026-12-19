@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import RoleTrack from '../../../src/features/role-track/RoleTrack.vue';
 import { HOST } from '../../support/api';
-import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
+import { mockFetchByPath, mockFetchByPathRefusing, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
 import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
 import { unbuiltBranchStanding } from '../../fixtures/api.json';
 import { setAuth0Hook } from '../../../src/auth';
@@ -839,6 +839,19 @@ describe('RoleTrack for a logged-in player', () => {
     await flushPromises();
 
     expect(assign).toHaveBeenCalledWith('https://checkout.stripe.test/session');
+  });
+
+  // QUIZ-1004. The webhook landed after the page loaded.
+  it('tells a player who already pays to reload the page', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchByPathRefusing({}, OPEN_TRACK, '/api/checkout', 409);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('You already have a subscription. Reload the page to manage it.');
   });
 
   it('says that the billing page did not open', async () => {
