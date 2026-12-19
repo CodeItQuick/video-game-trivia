@@ -51,6 +51,11 @@ class InMemoryUsers {
         return customerId;
     }
 
+    async checkoutState(playerId) {
+        const row = this.#row(playerId);
+        return { isEntitled: ENTITLED_STATUSES.has(row.status), customerId: row.customerId ?? absent };
+    }
+
     async isEntitled(playerId) {
         const status = this.#rows.get(playerId)?.status;
         const hasEntitlement = ENTITLED_STATUSES.has(status);
@@ -122,6 +127,16 @@ class PostgresUsers {
         const rows = await this.#sql`SELECT stripe_customer_id FROM users WHERE player_id = ${playerId}`;
         const customerId = rows[0]?.stripe_customer_id ?? absent;
         return customerId;
+    }
+
+    /**
+    The state a Checkout needs. Unlike isEntitled and customerOf it throws when
+    the read fails, because a false "not subscribed" there bills twice (QUIZ-968).
+    */
+    async checkoutState(playerId) {
+        const rows = await this.#sql`SELECT stripe_customer_id, subscription_status FROM users WHERE player_id = ${playerId}`;
+        const isEntitled = ENTITLED_STATUSES.has(rows[0]?.subscription_status);
+        return { isEntitled, customerId: rows[0]?.stripe_customer_id ?? absent };
     }
 
     async isEntitled(playerId) {

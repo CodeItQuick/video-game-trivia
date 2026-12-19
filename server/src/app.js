@@ -1248,14 +1248,24 @@ because a GUID is lost with the browser and the subscription would be too.
 fastify.post('/api/checkout', async function (request, reply) {
     const account = await requireBillingAccount(request, reply);
     if (!account) {return;}
+    let state;
+    try {
+        state = await users.checkoutState(account);
+    } catch (error) {
+        // QUIZ-968. Without the account row, a Checkout can bill a subscriber twice.
+        fastify.log.error(`[billing] account read failed: ${error.message}`);
+        reply.code(503);
+        reply.send({ error: 'Checkout is not available. Try again.' });
+        return;
+    }
     // QUIZ-959. A second Checkout would make a second subscription that bills.
-    if (await users.isEntitled(account)) {
+    if (state.isEntitled) {
         reply.code(409);
         reply.send({ error: 'The account already has a subscription' });
         return;
     }
     try {
-        const customerId = await users.customerOf(account);
+        const { customerId } = state;
         const returnUrl = returnUrlOf(request);
         const url = await createCheckoutUrl(stripeConfig(), { playerId: account, customerId, returnUrl });
         reply.send({ url });
