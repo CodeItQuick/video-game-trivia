@@ -812,7 +812,7 @@ describe('LessonPage for a logged-in player', () => {
 
     await mountLesson();
 
-    const [, lessonRequest] = vi.mocked(fetch).mock.calls[0];
+    const lessonRequest = vi.mocked(fetch).mock.calls[0]?.[1];
     expect(lessonRequest).toEqual({ headers: { Authorization: 'Bearer a-token' } });
   });
 });
