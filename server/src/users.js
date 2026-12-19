@@ -24,11 +24,23 @@ const BILLED_STATUSES = ENTITLED_STATUSES.union(PAYMENT_DUE_STATUSES);
 /**
 True when an event time is strictly before the stored one. An unknown time on
 either side is not older, so a row from before migration 013 still updates.
-Two events in the same second both apply, in arrival order.
+Two events in the same second both apply, unless isTieLost says otherwise.
 */
 function isOlder(eventAt, lastEventAt) {
     const isKnown = Boolean(eventAt) && Boolean(lastEventAt);
     return isKnown && new Date(eventAt) < new Date(lastEventAt);
+}
+
+/**
+QUIZ-999. The statuses that end a subscription for good. At an equal event
+time one of them wins over a live status, so a cancellation locks the account
+in either arrival order.
+*/
+const ENDED_STATUSES = new Set(['canceled', 'incomplete_expired']);
+
+function isTieLost(row, { status, eventAt }) {
+    const isSameTime = Boolean(eventAt) && Boolean(row.lastEventAt) && new Date(eventAt).getTime() === new Date(row.lastEventAt).getTime();
+    return isSameTime && ENDED_STATUSES.has(row.status) && !ENDED_STATUSES.has(status);
 }
 
 /**
@@ -93,7 +105,7 @@ class InMemoryUsers {
     async recordSubscription(playerId, { customerId, subscriptionId, status, currentPeriodEnd, eventAt }) {
         if (!this.#rows.has(playerId)) {return;}
         const row = this.#row(playerId);
-        const isStale = isOlder(eventAt, row.lastEventAt) || isOtherSubscriptionEnding(row, { subscriptionId, status });
+        const isStale = isOlder(eventAt, row.lastEventAt) || isTieLost(row, { status, eventAt }) || isOtherSubscriptionEnding(row, { subscriptionId, status });
         if (isStale) {return;}
         const knownCustomerId = customerId ?? row.customerId;
         const knownSubscriptionId = subscriptionId ?? row.subscriptionId;
@@ -218,6 +230,9 @@ class PostgresUsers {
                   AND (last_event_at IS NULL
                        OR ${eventAt}::timestamptz IS NULL
                        OR ${eventAt}::timestamptz >= last_event_at)
+                  AND NOT (${eventAt}::timestamptz = last_event_at
+                           AND subscription_status IN ('canceled', 'incomplete_expired')
+                           AND ${status}::text NOT IN ('canceled', 'incomplete_expired'))
                   AND NOT (subscription_id IS NOT NULL
                            AND ${subscriptionId}::text IS NOT NULL
                            AND subscription_id <> ${subscriptionId}::text
