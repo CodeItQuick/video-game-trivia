@@ -250,7 +250,7 @@ account.
 - `NOW.md` records the migration 012 deploy rule under "On the radar"
 
 ### QUIZ-957 · An account deletion removes the login while the subscription still bills
-**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-956
 **Discovered by:** the E68 adversarial review on 2026-12-19.
 
@@ -269,8 +269,10 @@ are gone.
 - Each Stripe call stops after a timeout, and the route answers 502
 - An account with no subscription deletes as it does today
 
+**Shipped:** 2026-12-19, in commit `6cd2d4c6`. `DELETE /api/me` in `server/src/app.js` now calls `didEndBilling` before it deletes anything, and answers 502 with `deleted: false` when billing does not end. Each Stripe call in `server/src/stripe.js` carries `AbortSignal.timeout(10_000)`, checked by a test in `server/tests/stripe.test.js`. The route itself has no test, because no test has a verified Auth0 token.
+
 ### QUIZ-958 · A late subscription event opens a cancelled account again
-**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-952
 **Discovered by:** the E68 adversarial review on 2026-12-19.
 
@@ -290,8 +292,10 @@ order.
 - An event older than the stored time changes nothing
 - A migration adds the column, and `npm run check:schema` knows it
 
+**Shipped:** 2026-12-19, in commit `39138dc3`. Migration `013_users_last_event.sql` adds `users.last_event_at`. `applyEvent` passes the `created` time of each subscription event, and both stores skip an event that is strictly older than the stored one. Two tests in `server/tests/stripe.test.js` cover a late update after a deletion and a newer update. The SQL guard has no test against a real Postgres. Two events in the same second both apply, in arrival order.
+
 ### QUIZ-959 · One account can hold two subscriptions
-**Type:** Bug | **Priority:** P2 | **Status:** Open
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-952
 **Discovered by:** the E68 adversarial review on 2026-12-19.
 
@@ -306,6 +310,8 @@ deleted, the account locks while the other one still bills.
 - `POST /api/checkout` answers 409 for an account that is entitled
 - An event for a subscription other than the stored one does not lock the
   account while the stored one is active
+
+**Shipped:** 2026-12-19, in commit `7ec43b68`. `POST /api/checkout` answers 409 for an entitled account. Migration `014_users_subscription_id.sql` adds `users.subscription_id`, and an event that ends a subscription other than the stored one does not lock an account that pays. Two tests in `server/tests/stripe.test.js` cover it. The 409 has no route test, because no test has a verified Auth0 token. If the stored subscription ends while an older second one still bills, the account locks: the 409 makes that case rare.
 
 ### QUIZ-960 · A failed read can open paid content after a cancellation
 **Type:** Bug | **Priority:** P3 | **Status:** Open
@@ -416,9 +422,9 @@ for a subscriber, the "Subscribe" label for a logged-in player, the
 | QUIZ-954 | A paying player cancels or changes the card | E68 Stripe Payments | P3 | Yes |
 | QUIZ-955 | Take live payments in production | E68 Stripe Payments | P3 | No |
 | QUIZ-956 | Deleting an account leaves its subscription billing | E68 Stripe Payments | P2 | Yes |
-| QUIZ-957 | An account deletion removes the login while the subscription still bills | E68 Stripe Payments | P2 | No |
-| QUIZ-958 | A late subscription event opens a cancelled account again | E68 Stripe Payments | P2 | No |
-| QUIZ-959 | One account can hold two subscriptions | E68 Stripe Payments | P2 | No |
+| QUIZ-957 | An account deletion removes the login while the subscription still bills | E68 Stripe Payments | P2 | Yes |
+| QUIZ-958 | A late subscription event opens a cancelled account again | E68 Stripe Payments | P2 | Yes |
+| QUIZ-959 | One account can hold two subscriptions | E68 Stripe Payments | P2 | Yes |
 | QUIZ-960 | A failed read can open paid content after a cancellation | E68 Stripe Payments | P3 | No |
 | QUIZ-961 | A subscriber with an expired login sees the paywall | E68 Stripe Payments | P2 | No |
 | QUIZ-962 | No test checks that a lesson request carries the token | E68 Stripe Payments | P3 | No |
