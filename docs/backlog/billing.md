@@ -238,7 +238,9 @@ The person sets the live `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and the
 price id in the Vercel production environment, and registers the production
 webhook endpoint in Stripe. Preview deploys keep the test keys. Each preview
 alias needs its own test-mode webhook endpoint, as each needs its own Auth0
-callback. The deploy runs `npm run migrate -- 012` first.
+callback. The deploy runs `npm run migrate` through 014 first. It also sets
+`APP_URL` to the production address, so Stripe sends a player back there and
+not to an address built from request headers (QUIZ-978).
 
 **Value alone:** a real player can pay, and the money reaches the Stripe
 account.
@@ -248,6 +250,7 @@ account.
 - One live payment of the lowest price ends in an entitlement row, and a refund
   from the dashboard reverses it
 - `NOW.md` records the migration 012 deploy rule under "On the radar"
+- `APP_URL` is set in the Vercel production environment
 
 ### QUIZ-957 · An account deletion removes the login while the subscription still bills
 **Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
@@ -579,7 +582,7 @@ The lesson route in `server/src/app.js` answers 401 for a refused token before i
 ---
 
 ### QUIZ-976 · No route test covers the webhook 500, the checkout 409 or the return address
-**Type:** Test | **Priority:** P3
+**Type:** Test | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 `server/tests/billing-route.test.js` has six cases. None covers a failed webhook write giving 5xx, the 409 for an entitled account, or `returnUrlOf` with `APP_URL` and `?track=`. `app.js` builds `users` and `tokens` at module scope, so a route test cannot make an account entitled or a write fail.
@@ -589,10 +592,12 @@ The lesson route in `server/src/app.js` answers 401 for a refused token before i
 **Acceptance Criteria:**
 - A route test covers each of the three behaviors.
 
+**Shipped:** 2026-12-19. `server/tests/billing-account-route.test.js` signs a token with a local key and stubs `fetch` to serve that key as the tenant's and to answer as Stripe. It covers the 409 for an account that a signed webhook made active, the 500 for a webhook write with a `DATABASE_URL` that cannot connect, and `returnUrlOf` with `APP_URL` and a known, an unknown and no `?track=`. No change to `app.js` was needed for injection.
+
 ---
 
 ### QUIZ-977 · No test covers the pending state of the lesson page "Log in again" button
-**Type:** Test | **Priority:** P4
+**Type:** Test | **Priority:** P4 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 The two `#lesson-log-in` tests in `frontend/test/features/lessons/lesson-page.test.ts` check the alert text and the call count. With `isLoggingIn.value = false;` deleted from `LessonPage.vue`, all 56 tests passed.
@@ -602,10 +607,12 @@ The two `#lesson-log-in` tests in `frontend/test/features/lessons/lesson-page.te
 **Acceptance Criteria:**
 - A test fails when the button stays disabled after a refused login.
 
+**Shipped:** 2026-12-19. Two tests in `frontend/test/features/lessons/lesson-page.test.ts` check "Opening…" while the login starts and the enabled "Log in again" after a refused login. With `isLoggingIn.value = false;` deleted from `LessonPage.vue`, the second test fails.
+
 ---
 
 ### QUIZ-978 · The checkout return address breaks on a list in x-forwarded-proto
-**Type:** Bug | **Priority:** P4
+**Type:** Bug | **Priority:** P4 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 `returnUrlOf` in `server/src/app.js` reads `x-forwarded-proto` raw. `new URL('https,http://quiz.example/')` throws, so checkout answers 502. A missing Host gives `http://undefined/`. This happens only when `APP_URL` is not set, and no doc names `APP_URL`.
@@ -616,10 +623,12 @@ The two `#lesson-log-in` tests in `frontend/test/features/lessons/lesson-page.te
 - `returnUrlOf` uses the first value of a comma list.
 - QUIZ-955 names `APP_URL` as a required setting.
 
+**Shipped:** 2026-12-19. `returnUrlOf` in `server/src/app.js` takes the first value of `x-forwarded-proto` and falls back to `request.hostname` with no Host header. A route test in `server/tests/billing-account-route.test.js` sends `https,http` and gets `https://quiz.example/?checkout=success`. QUIZ-955 now names `APP_URL` as a production setting.
+
 ---
 
 ### QUIZ-979 · No test covers a track with no branches in the paid-branch rule
-**Type:** Test | **Priority:** P4
+**Type:** Test | **Priority:** P4 | **Status:** ✅ Done
 **Discovered by:** the second adversarial review of E68 on 2026-12-19.
 
 Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some` changed to `.every` on `slice(0, 1)`. Only an empty track tells them apart.
@@ -628,6 +637,8 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 
 **Acceptance Criteria:**
 - The mutant at `paid-branch.ts:11` is killed.
+
+**Shipped:** 2026-12-19. A test in `domain/tests/paid-branch.test.ts` puts a track with no branches next to one with a paid branch. `npm run mutate -- src/paid-branch.ts` reports 26 killed and 0 survived.
 
 ---
 
@@ -660,7 +671,7 @@ Stryker on `domain/src/paid-branch.ts` leaves one mutant alive at 11:51: `.some`
 | QUIZ-973 | The expired-login banner shows when billing is off | E68 Stripe Payments | P3 | Yes |
 | QUIZ-974 | "Log in to subscribe" stays on "Opening…" with no Auth0 tenant | E68 Stripe Payments | P3 | Yes |
 | QUIZ-975 | A refused token makes a free lesson fail | E68 Stripe Payments | P3 | Yes |
-| QUIZ-976 | No route test covers the webhook 500, the checkout 409 or the return address | E68 Stripe Payments | P3 | No |
-| QUIZ-977 | No test covers the pending state of the lesson page "Log in again" button | E68 Stripe Payments | P4 | No |
-| QUIZ-978 | The checkout return address breaks on a list in x-forwarded-proto | E68 Stripe Payments | P4 | No |
-| QUIZ-979 | No test covers a track with no branches in the paid-branch rule | E68 Stripe Payments | P4 | No |
+| QUIZ-976 | No route test covers the webhook 500, the checkout 409 or the return address | E68 Stripe Payments | P3 | Yes |
+| QUIZ-977 | No test covers the pending state of the lesson page "Log in again" button | E68 Stripe Payments | P4 | Yes |
+| QUIZ-978 | The checkout return address breaks on a list in x-forwarded-proto | E68 Stripe Payments | P4 | Yes |
+| QUIZ-979 | No test covers a track with no branches in the paid-branch rule | E68 Stripe Payments | P4 | Yes |
