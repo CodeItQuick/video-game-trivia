@@ -148,3 +148,19 @@ describe('POST /api/stripe/webhook with a database that is down', () => {
         expect(response.statusCode).toBe(500);
     });
 });
+
+// QUIZ-997. With billing off a deletion cancels nothing, so a store that fails
+// does not hold it back, as before billing.
+describe('DELETE /api/me with billing off and a database that is down', () => {
+    it('deletes the account', async () => {
+        configure();
+        vi.stubEnv('STRIPE_SECRET_KEY', '');
+        vi.stubEnv('DATABASE_URL', 'postgresql://user:secret@db.test/quiz');
+        const { fastify } = await readyApp();
+        const token = await tokenFor('auth0|no-billing');
+
+        const response = await fastify.inject({ method: 'DELETE', url: '/api/me', headers: { authorization: `Bearer ${token}` } });
+
+        expect(response.statusCode).toBe(200);
+    });
+});
