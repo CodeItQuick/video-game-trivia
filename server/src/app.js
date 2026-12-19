@@ -1207,8 +1207,10 @@ app opens the track that the player left.
 */
 function returnUrlOf(request) {
     const configured = (process.env.APP_URL ?? '').trim();
-    const protocol = request.headers['x-forwarded-proto'] ?? request.protocol;
-    const address = new URL(configured || `${protocol}://${request.headers.host}/`);
+    // QUIZ-978. A proxy chain sends "https,http", and the first value is the client's.
+    const forwarded = request.headers['x-forwarded-proto'] ?? request.protocol;
+    const protocol = String(forwarded).split(',', 1)[0].trim();
+    const address = new URL(configured || `${protocol}://${request.headers.host ?? request.hostname}/`);
     const track = request.query?.track;
     if (typeof track === 'string' && trackById(track)) {address.searchParams.set('track', track);}
     return address.href;
