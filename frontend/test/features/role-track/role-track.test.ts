@@ -653,7 +653,7 @@ describe('RoleTrack with an expired login', () => {
     mockFetchJson(BILLED_TRACK);
     const wrapper = await mountTrack();
 
-    await wrapper.get('#subscribe').trigger('click');
+    await wrapper.get('#log-in-again').trigger('click');
     await flushPromises();
 
     const errorText = wrapper.get('.error-banner span').text();
@@ -687,11 +687,11 @@ describe('RoleTrack with an expired login', () => {
     mockFetchJson(BILLED_TRACK);
     const wrapper = await mountTrack();
 
-    await wrapper.get('#subscribe').trigger('click');
+    await wrapper.get('#log-in-again').trigger('click');
     await flushPromises();
 
-    const button = wrapper.get('#subscribe');
-    expect([button.text(), button.attributes('disabled')]).toEqual(['Subscribe', undefined]);
+    const button = wrapper.get('#log-in-again');
+    expect([button.text(), button.attributes('disabled')]).toEqual(['Log in again', undefined]);
   });
 
   it('says that the login page did not open', async () => {
@@ -701,7 +701,7 @@ describe('RoleTrack with an expired login', () => {
     mockFetchJson(BILLED_TRACK);
     const wrapper = await mountTrack();
 
-    await wrapper.get('#subscribe').trigger('click');
+    await wrapper.get('#log-in-again').trigger('click');
     await flushPromises();
 
     const errorText = wrapper.get('.error-banner span').text();
@@ -714,10 +714,20 @@ describe('RoleTrack with an expired login', () => {
     mockFetchJson(BILLED_TRACK);
     const wrapper = await mountTrack();
 
-    await wrapper.get('#subscribe').trigger('click');
+    await wrapper.get('#log-in-again').trigger('click');
     await flushPromises();
 
     expect(auth.loginWithRedirect).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows no price to a player whose login expired', async () => {
+    setAuth0Hook(expiredAuth);
+    mockFetchJson(BILLED_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const billingText = wrapper.get('.track-billing').text();
+    expect(billingText).toBe('Log in again');
   });
 });
 
