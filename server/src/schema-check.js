@@ -42,6 +42,9 @@ const EXPECTED = {
     },
     topic_pass: {
         '011_topic_pass.sql': ['player_id', 'questioner_type', 'topic', 'passed_at']
+    },
+    users: {
+        '012_users.sql': ['player_id', 'stripe_customer_id', 'subscription_status', 'current_period_end', 'created_at', 'updated_at']
     }
 };
 

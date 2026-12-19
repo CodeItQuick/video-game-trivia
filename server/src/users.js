@@ -1,0 +1,154 @@
+const { neon } = require('@neondatabase/serverless');
+const { absent } = require('./absent.json');
+
+/**
+The billing state of each account. QUIZ-952.
+
+Keyed by the Auth0 subject. A browser GUID never gets a row, because only a
+verified account can start a Checkout. QUIZ-139 reopened for this table.
+*/
+
+/**
+The Stripe statuses that open the paid branches. A `past_due` subscription
+is locked while Stripe retries the card, and opens again when a retry pays.
+*/
+const ENTITLED_STATUSES = new Set(['active', 'trialing']);
+
+class InMemoryUsers {
+    #rows = new Map();
+
+    #row(playerId) {
+        const row = this.#rows.get(playerId) ?? { customerId: absent, status: absent, currentPeriodEnd: absent };
+        return row;
+    }
+
+    async customerOf(playerId) {
+        const customerId = this.#rows.get(playerId)?.customerId ?? absent;
+        return customerId;
+    }
+
+    async isEntitled(playerId) {
+        const status = this.#rows.get(playerId)?.status;
+        const hasEntitlement = ENTITLED_STATUSES.has(status);
+        return hasEntitlement;
+    }
+
+    /**
+    A finished Checkout. It names the customer and opens the account, unless a
+    subscription event already set a status.
+    */
+    async recordCheckout(playerId, customerId) {
+        const row = this.#row(playerId);
+        const status = row.status ?? 'active';
+        this.#rows.set(playerId, { ...row, customerId, status });
+    }
+
+    /**
+    A subscription event. The latest status replaces the stored one.
+    */
+    async recordSubscription(playerId, { customerId, status, currentPeriodEnd }) {
+        const row = this.#row(playerId);
+        const knownCustomerId = customerId ?? row.customerId;
+        this.#rows.set(playerId, { customerId: knownCustomerId, status, currentPeriodEnd });
+    }
+}
+
+/**
+The durable store. A write that fails lands in memory, so a payment is not
+lost for the process. A read that fails answers from memory.
+*/
+class PostgresUsers {
+    #sql;
+    #fallback = new InMemoryUsers();
+    #logger;
+
+    constructor({ connectionString, logger, sql } = {}) {
+        const databaseUrl = connectionString ?? process.env.DATABASE_URL;
+        this.#sql = sql ?? neon(databaseUrl);
+        this.#logger = logger ?? console;
+    }
+
+    async customerOf(playerId) {
+        try {
+            const rows = await this.#sql`SELECT stripe_customer_id FROM users WHERE player_id = ${playerId}`;
+            const customerId = rows[0]?.stripe_customer_id ?? absent;
+            return customerId;
+        } catch (error) {
+            const failure = `[users] customer read fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
+            const remembered = await this.#fallback.customerOf(playerId);
+            return remembered;
+        }
+    }
+
+    async isEntitled(playerId) {
+        try {
+            const rows = await this.#sql`SELECT subscription_status FROM users WHERE player_id = ${playerId}`;
+            const status = rows[0]?.subscription_status;
+            const hasEntitlement = ENTITLED_STATUSES.has(status);
+            return hasEntitlement;
+        } catch (error) {
+            const failure = `[users] entitlement read fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
+            const remembered = await this.#fallback.isEntitled(playerId);
+            return remembered;
+        }
+    }
+
+    async recordCheckout(playerId, customerId) {
+        await this.#fallback.recordCheckout(playerId, customerId);
+        try {
+            await this.#sql`
+                INSERT INTO users (player_id, stripe_customer_id, subscription_status)
+                VALUES (${playerId}, ${customerId}, 'active')
+                ON CONFLICT (player_id) DO UPDATE
+                    SET stripe_customer_id = EXCLUDED.stripe_customer_id,
+                        subscription_status = COALESCE(users.subscription_status, 'active'),
+                        updated_at = now()
+            `;
+        } catch (error) {
+            const failure = `[users] checkout write fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
+        }
+    }
+
+    async recordSubscription(playerId, { customerId, status, currentPeriodEnd }) {
+        await this.#fallback.recordSubscription(playerId, { customerId, status, currentPeriodEnd });
+        try {
+            await this.#sql`
+                INSERT INTO users (player_id, stripe_customer_id, subscription_status, current_period_end)
+                VALUES (${playerId}, ${customerId}, ${status}, ${currentPeriodEnd})
+                ON CONFLICT (player_id) DO UPDATE
+                    SET stripe_customer_id = COALESCE(EXCLUDED.stripe_customer_id, users.stripe_customer_id),
+                        subscription_status = EXCLUDED.subscription_status,
+                        current_period_end = EXCLUDED.current_period_end,
+                        updated_at = now()
+            `;
+        } catch (error) {
+            const failure = `[users] subscription write fell back to memory: ${error.message}`;
+            this.#logger.error(failure);
+        }
+    }
+}
+
+// One per process, not one per app, for the reason answered-questions.js gives.
+const sharedMemory = new InMemoryUsers();
+
+/**
+Postgres when DATABASE_URL names one, memory otherwise, said out loud.
+*/
+function createUsers({ logger } = {}) {
+    if (process.env.DATABASE_URL) {
+        const postgresUsers = new PostgresUsers({ logger });
+        return postgresUsers;
+    }
+    const warningLogger = logger ?? console;
+    warningLogger.warn('[users] DATABASE_URL is not set, so subscriptions are in memory and are lost at restart');
+    return sharedMemory;
+}
+
+module.exports = {
+    InMemoryUsers,
+    PostgresUsers,
+    createUsers,
+};

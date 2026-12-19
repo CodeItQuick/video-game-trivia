@@ -1,0 +1,188 @@
+import { describe, it, expect } from 'vitest';
+import { createRequire } from 'node:module';
+import { WEBHOOK_SECRET as SECRET, signatureFor } from './support/stripe.js';
+
+const thisModuleUrl = import.meta.url;
+const require = createRequire(thisModuleUrl);
+const { verifiedEvent, applyEvent, createCheckoutUrl, stripeConfig } = require('../src/stripe');
+const { InMemoryUsers } = require('../src/users');
+
+/**
+QUIZ-952 to QUIZ-954. The Stripe signature check, the events that change an
+account, and the Checkout request. No test reaches Stripe.
+*/
+const NOW = 1_766_000_000;
+const ACCOUNT = 'auth0|payer';
+
+/**
+A fetch that answers a session URL and keeps each request it was given.
+*/
+const recordingFetch = requests => async (url, request) => {
+    requests.push({ url, fields: Object.fromEntries(request.body) });
+    return { ok: true, json: async () => ({ url: 'https://checkout.stripe.test/session' }) };
+};
+
+/**
+A fetch that answers Stripe's refusal of an unknown price.
+*/
+const refusingFetch = async () => ({ ok: false, status: 400, json: async () => ({ error: { message: 'No such price' } }) });
+
+const checkoutCompleted = {
+    type: 'checkout.session.completed',
+    data: { object: { mode: 'subscription', client_reference_id: ACCOUNT, customer: 'cus_1' } },
+};
+
+const subscriptionEvent = (type, status) => ({
+    type,
+    data: {
+        object: {
+            customer: 'cus_1',
+            status,
+            metadata: { player_id: ACCOUNT },
+            items: { data: [{ current_period_end: 1_768_000_000 }] },
+        },
+    },
+});
+
+describe('verifiedEvent', () => {
+    it('answers the event of a body signed with the webhook secret', () => {
+        const body = '{"type":"ping"}';
+        const header = signatureFor(body, NOW);
+
+        const event = verifiedEvent(body, header, SECRET, NOW);
+
+        expect(event).toEqual({ type: 'ping' });
+    });
+
+    it('refuses a body signed with another secret', () => {
+        const body = '{"type":"ping"}';
+        const header = signatureFor(body, NOW, 'whsec_other');
+
+        const event = verifiedEvent(body, header, SECRET, NOW);
+
+        expect(event).toBeUndefined();
+    });
+
+    it('refuses a body changed after it was signed', () => {
+        const header = signatureFor('{"type":"ping"}', NOW);
+
+        const event = verifiedEvent('{"type":"pong"}', header, SECRET, NOW);
+
+        expect(event).toBeUndefined();
+    });
+
+    it('refuses a signature older than five minutes', () => {
+        const body = '{"type":"ping"}';
+        const header = signatureFor(body, NOW - 301);
+
+        const event = verifiedEvent(body, header, SECRET, NOW);
+
+        expect(event).toBeUndefined();
+    });
+
+    it('refuses a request with no signature header', () => {
+        const event = verifiedEvent('{"type":"ping"}', undefined, SECRET, NOW);
+
+        expect(event).toBeUndefined();
+    });
+});
+
+describe('applyEvent', () => {
+    it('opens the account of a finished Checkout', async () => {
+        const users = new InMemoryUsers();
+
+        await applyEvent(checkoutCompleted, users);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(true);
+    });
+
+    it('records the customer of a finished Checkout', async () => {
+        const users = new InMemoryUsers();
+
+        await applyEvent(checkoutCompleted, users);
+
+        const customerId = await users.customerOf(ACCOUNT);
+        expect(customerId).toBe('cus_1');
+    });
+
+    it('locks the account when its subscription is deleted', async () => {
+        const users = new InMemoryUsers();
+        await applyEvent(checkoutCompleted, users);
+
+        await applyEvent(subscriptionEvent('customer.subscription.deleted', 'active'), users);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(false);
+    });
+
+    it('keeps a cancellation when the Checkout event arrives after it', async () => {
+        const users = new InMemoryUsers();
+        await applyEvent(subscriptionEvent('customer.subscription.updated', 'canceled'), users);
+
+        await applyEvent(checkoutCompleted, users);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(false);
+    });
+
+    it('locks a past-due subscription', async () => {
+        const users = new InMemoryUsers();
+
+        await applyEvent(subscriptionEvent('customer.subscription.updated', 'past_due'), users);
+
+        const entitled = await users.isEntitled(ACCOUNT);
+        expect(entitled).toBe(false);
+    });
+
+    it('ignores a subscription event that names no account', async () => {
+        const users = new InMemoryUsers();
+        const event = subscriptionEvent('customer.subscription.updated', 'active');
+        event.data.object.metadata = {};
+
+        const applied = await applyEvent(event, users);
+
+        expect(applied).toBe(false);
+    });
+});
+
+describe('createCheckoutUrl', () => {
+    it('asks Stripe for a subscription Checkout that carries the account', async () => {
+        const requests = [];
+        const fetchImpl = recordingFetch(requests);
+        const config = { secretKey: 'sk_test_fake', webhookSecret: SECRET, priceId: 'price_9' };
+
+        await createCheckoutUrl(config, { playerId: ACCOUNT, returnUrl: 'https://quiz.test/' }, fetchImpl);
+
+        expect(requests).toEqual([{
+            url: 'https://api.stripe.com/v1/checkout/sessions',
+            fields: {
+                mode: 'subscription',
+                'line_items[0][price]': 'price_9',
+                'line_items[0][quantity]': '1',
+                client_reference_id: ACCOUNT,
+                'subscription_data[metadata][player_id]': ACCOUNT,
+                success_url: 'https://quiz.test/?checkout=success',
+                cancel_url: 'https://quiz.test/?checkout=cancelled',
+            },
+        }]);
+    });
+
+    it('throws when Stripe refuses', async () => {
+        const config = { secretKey: 'sk_test_fake', webhookSecret: SECRET, priceId: 'price_missing' };
+
+        const checkout = createCheckoutUrl(config, { playerId: ACCOUNT, returnUrl: 'https://quiz.test/' }, refusingFetch);
+
+        await expect(checkout).rejects.toThrow('Stripe refused /checkout/sessions: No such price');
+    });
+});
+
+describe('stripeConfig', () => {
+    it('is off when one of the three keys is missing', () => {
+        const environment = { STRIPE_SECRET_KEY: 'sk_test_fake', STRIPE_WEBHOOK_SECRET: SECRET };
+
+        const config = stripeConfig(environment);
+
+        expect(config).toBeUndefined();
+    });
+});

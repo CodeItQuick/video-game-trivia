@@ -15,6 +15,8 @@ const { createBranchProgress, progressDelta } = require('./branch-progress');
 const { createLessonProgress } = require('./lesson-progress');
 const { createTopicPasses, TOPIC_PASS_MARK } = require('./topic-pass');
 const { checkSchema } = require('./schema-check');
+const { createUsers } = require('./users');
+const { stripeConfig, createCheckoutUrl, createPortalUrl, verifiedEvent, applyEvent } = require('./stripe');
 const {
     questionerForPlayer,
     roleTrackForPlayer,
@@ -38,6 +40,7 @@ const { folkloreFor } = require('./domain/dist/folklore');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
 const { branchRating, thresholdFor, doesReachThreshold } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
+const { isPaidQuestionerType, isPaidArea } = require('./domain/dist/paid-branch');
 const { absent } = require('./absent.json');
 
 const fastify = Fastify({
@@ -89,6 +92,8 @@ const progress = createBranchProgress({ logger: fastify.log });
 // QUIZ-658. Which lessons each player has completed, keyed the same way.
 const lessonProgress = createLessonProgress({ logger: fastify.log });
 const topicPasses = createTopicPasses({ logger: fastify.log });
+// QUIZ-952. The billing state of each account, keyed by the Auth0 subject.
+const users = createUsers({ logger: fastify.log });
 
 // QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
 // caller typed, and an account would be addressable by anyone who guessed it.
@@ -316,6 +321,39 @@ async function requireSession(request, reply) {
     return session;
 }
 
+/**
+The verified account of a request, or undefined. A GUID is not an account.
+*/
+function accountOf(request, identity) {
+    const isVerified = tokens.configured && Boolean(bearerToken(request)) && !identity.refused;
+    return isVerified ? identity.playerId : undefined;
+}
+
+/**
+QUIZ-953. True when the account of the request has a subscription that opens
+the paid branches. False with no account.
+*/
+async function isSubscribed(request, identity) {
+    const account = accountOf(request, identity);
+    const subscribed = account ? await users.isEntitled(account) : false;
+    return subscribed;
+}
+
+/**
+QUIZ-953. True when paid content must be refused. A deployment with no Stripe
+keys locks nothing.
+*/
+async function isLocked(request, identity, isPaid) {
+    if (!isPaid || !stripeConfig()) {return false;}
+    const subscribed = await isSubscribed(request, identity);
+    return !subscribed;
+}
+
+const sendSubscriptionRequired = reply => {
+    reply.code(402);
+    reply.send({ error: 'A subscription is required', subscriptionRequired: true });
+};
+
 // QUIZ-108. Hiding the card is not enough: a saved URL carries the type. The
 // list is here as well as in the frontend registry, because this is the side a
 // player cannot edit.
@@ -337,6 +375,12 @@ fastify.get('/api/', async function (request, reply) {
     if (identity.refused) {
         reply.code(401);
         reply.send({ error: 'Invalid token' });
+        return;
+    }
+    // QUIZ-953. A later branch needs a subscription.
+    const isPaid = isPaidQuestionerType(roleTracks, questionerType);
+    if (await isLocked(request, identity, isPaid)) {
+        sendSubscriptionRequired(reply);
         return;
     }
     const playerId = identity.playerId;
@@ -652,6 +696,9 @@ fastify.get('/api/track', async function (request, reply) {
         ]
         : [{}, {}, {}, {}, {}];
     const [, accuracy, earned, lessonStatuses, passes] = await Promise.all(playerReads);
+    // QUIZ-953. The page shows a lock on a paid branch, and the server refuses it.
+    const isBillingEnabled = Boolean(stripeConfig());
+    const subscribed = isBillingEnabled ? await isSubscribed(request, identity) : false;
 
     const branches = track.branches.map(branch => {
         const area = areaOf(branch.id);
@@ -707,7 +754,8 @@ fastify.get('/api/track', async function (request, reply) {
             lessonsCompleted: completedLessons.length,
             topics,
             rating,
-            progress: branchProgress
+            progress: branchProgress,
+            locked: isBillingEnabled && !subscribed && isPaidArea(roleTracks, area)
         };
     });
 
@@ -737,7 +785,8 @@ fastify.get('/api/track', async function (request, reply) {
         id: track.id,
         label: track.label,
         rating,
-        branches
+        branches,
+        billing: { enabled: isBillingEnabled, subscribed }
     });
 })
 /**
@@ -813,6 +862,18 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
     if (!lesson) {
         reply.code(404);
         reply.send({ error: 'Lesson not available' });
+        return;
+    }
+    // QUIZ-953. The lessons of a later branch need a subscription.
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401);
+        reply.send({ error: 'Invalid token' });
+        return;
+    }
+    const isPaid = isPaidArea(roleTracks, lesson.area);
+    if (await isLocked(request, identity, isPaid)) {
+        sendSubscriptionRequired(reply);
         return;
     }
     // QUIZ-600. A lesson with a boss fight carries its bank questions.
@@ -1102,6 +1163,120 @@ fastify.get('/api/question-history', async function (request, reply) {
     if (!session) {return;}
 
     reply.send({ reviews: session.reviews });
+});
+
+/**
+Where Stripe sends the player back. APP_URL wins, so a proxy cannot choose it.
+*/
+function returnUrlOf(request) {
+    const configured = (process.env.APP_URL ?? '').trim();
+    if (configured) {return configured;}
+    const protocol = request.headers['x-forwarded-proto'] ?? request.protocol;
+    return `${protocol}://${request.headers.host}/`;
+}
+
+/**
+The account of a billing request, or undefined after a 401 or 404 is sent.
+*/
+async function requireBillingAccount(request, reply) {
+    if (!stripeConfig()) {
+        reply.code(404);
+        reply.send({ error: 'Billing is not configured' });
+        return;
+    }
+    const identity = await resolvePlayer(request, tokens);
+    const account = accountOf(request, identity);
+    if (!account) {
+        reply.code(401);
+        reply.send({ error: 'An account is required' });
+        return;
+    }
+    return account;
+}
+
+/**
+QUIZ-953. Whether billing is on, and whether this account is subscribed.
+*/
+fastify.get('/api/billing', async function (request, reply) {
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401);
+        reply.send({ error: 'Invalid token' });
+        return;
+    }
+    const isBillingEnabled = Boolean(stripeConfig());
+    const subscribed = isBillingEnabled ? await isSubscribed(request, identity) : false;
+    reply.send({ enabled: isBillingEnabled, subscribed });
+});
+
+/**
+QUIZ-952. A Stripe Checkout for the monthly price. Only an account can pay,
+because a GUID is lost with the browser and the subscription would be too.
+*/
+fastify.post('/api/checkout', async function (request, reply) {
+    const account = await requireBillingAccount(request, reply);
+    if (!account) {return;}
+    try {
+        const customerId = await users.customerOf(account);
+        const returnUrl = returnUrlOf(request);
+        const url = await createCheckoutUrl(stripeConfig(), { playerId: account, customerId, returnUrl });
+        reply.send({ url });
+    } catch (error) {
+        fastify.log.error(`[billing] checkout failed: ${error.message}`);
+        reply.code(502);
+        reply.send({ error: 'Checkout could not start' });
+    }
+});
+
+/**
+QUIZ-954. A Stripe Customer Portal session, to cancel or change the card.
+*/
+fastify.post('/api/billing-portal', async function (request, reply) {
+    const account = await requireBillingAccount(request, reply);
+    if (!account) {return;}
+    const customerId = await users.customerOf(account);
+    if (!customerId) {
+        reply.code(404);
+        reply.send({ error: 'No subscription to manage' });
+        return;
+    }
+    try {
+        const returnUrl = returnUrlOf(request);
+        const url = await createPortalUrl(stripeConfig(), { customerId, returnUrl });
+        reply.send({ url });
+    } catch (error) {
+        fastify.log.error(`[billing] portal failed: ${error.message}`);
+        reply.code(502);
+        reply.send({ error: 'The billing portal could not open' });
+    }
+});
+
+/**
+QUIZ-952. Stripe events. The signature is checked on the raw body, so this
+route reads its JSON as a string. The parser is scoped to this route alone.
+*/
+fastify.register(async function stripeWebhook(instance) {
+    instance.addContentTypeParser('application/json', { parseAs: 'string' }, (request, body, done) => {
+        done(absent, body);
+    });
+    instance.post('/api/stripe/webhook', async function (request, reply) {
+        const config = stripeConfig();
+        if (!config) {
+            reply.code(404);
+            reply.send({ error: 'Billing is not configured' });
+            return;
+        }
+        const rawBody = typeof request.body === 'string' ? request.body : '';
+        const signature = request.headers['stripe-signature'];
+        const event = verifiedEvent(rawBody, signature, config.webhookSecret);
+        if (!event) {
+            reply.code(400);
+            reply.send({ error: 'Invalid signature' });
+            return;
+        }
+        const applied = await applyEvent(event, users);
+        reply.send({ received: true, applied });
+    });
 });
 
 const handler = async function handler(request, response) {
