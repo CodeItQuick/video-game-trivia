@@ -53,6 +53,9 @@ const decodeEntities = (text: string): string =>
 function gameOverSentenceOf(dir: string, definition: string): string | undefined {
     const quizName = field(definition, 'quizName');
     if (quizName) return `You completed the ${quizName} by answering 10 questions!`;
+    // QUIZ-1009. A role test binds its role name to the shared RoleTestGameOver.vue.
+    const roleName = definition.match(/roleTestGameOver\('([^']*)'\)/)?.[1];
+    if (roleName) return `You completed the ${roleName} Test by answering 10 questions across the whole role!`;
 
     const path = join(QUIZZES_DIR, dir, 'GameOver.vue');
     const found = readFileSync(path, 'utf8').match(/>(You completed[^<]*)</);
