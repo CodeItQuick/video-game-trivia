@@ -39,7 +39,11 @@ const loggedOut = (): AuthSession => {
     available: false,
     isAuthenticated,
     name,
-    logIn: async () => {},
+    // QUIZ-974. The server can bill with no tenant here, so a login that
+    // cannot start rejects, and the caller says so instead of waiting.
+    logIn: async () => {
+      throw new Error('No Auth0 tenant is configured');
+    },
     logOut: () => {},
     token: async () => absent,
   };
