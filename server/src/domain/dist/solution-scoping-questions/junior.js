@@ -872,7 +872,7 @@ const juniorQuestions = [
         question: 'How many surveyed projects finished without such changes?',
         a: 'Nearly all',
         b: 'Most',
-        c: 'Few projects',
+        c: 'A minority',
         e: 'Exactly half',
         mmr: 100,
         tags: ['Scope Change & Prioritization', 'Project Changes'],

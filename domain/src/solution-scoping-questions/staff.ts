@@ -345,7 +345,7 @@ const staffQuestions = [
         question: 'What did simulations predict for that schedule?',
         a: 'Long delay',
         b: 'Short delay',
-        c: 'On schedule',
+        c: 'No delay',
         e: 'Cancellation',
         mmr: 400,
         tags: ['Overruns & Failure Rates', 'Early Staffing'],
