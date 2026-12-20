@@ -1,0 +1,1691 @@
+# Backlog — Bank Depth, The Last Seven Banks
+
+> Epics: E70, E71, E72, E73, E74, E75, E76. The index of all epics and the rules are in [README.md](README.md).
+
+---
+
+## E70 — Customer Discovery Bank Depth
+
+Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/customer-discovery-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. The rules of E26 apply.
+
+Measured on 2026-12-20, before any change:
+
+| | Customer Discovery today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger | `docs/research/practice/customer_discovery.md`, L2, 54 rows |
+| Track | Forward Deployment Engineer |
+
+This bank is the free first branch on the Forward Deployment Engineer track (`isPaidWhere` in `domain/src/paid-branch.ts`). No ticket here may change which branch is free. Run this epic first. The bank already has lessons (QUIZ-989 to QUIZ-992). Growth keys claims that no lesson teaches. `domain/scripts/check-lessons.ts` only reports them, so the build stays green. The closing note of this epic names a lesson epic for those claims.
+
+---
+
+### QUIZ-1011 · Group the Customer Discovery bank into categories
+**Type:** Feature | **Priority:** P2
+**Depends on:** none
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Declare the categories in `customer-discovery-categories.ts` with `converting-a-bank-to-categories`, as QUIZ-332 did. Each of the 40 questions carries its category first and a descriptive tag second.
+
+**Acceptance Criteria:**
+- The categories file declares the lines and the rejected ones
+- Every question carries the category as its first tag
+- `bank-grid.mjs` prints the grid
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1012 · Hold the Customer Discovery tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-1011
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the tier-level guard and the per-category floor, as QUIZ-333 did.
+
+**Acceptance Criteria:**
+- A test fails when the tiers differ by more than a tenth
+- A test fails when a category falls below the floor
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1013 · Take the Customer Discovery ledger to L3
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1011
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
+
+**Acceptance Criteria:**
+- The ledger is at L3 and `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1014 · Harvest the folklore the Customer Discovery distractors need
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1013
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the folklore rows that the distractors of the later rounds need, as QUIZ-335 did.
+
+**Acceptance Criteria:**
+- Each new folklore row cites the source that shows the belief is common
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1015 · Evidence for the thinnest Customer Discovery categories
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1013
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the categories with the fewest keyable claims, as QUIZ-336 did.
+
+**Acceptance Criteria:**
+- Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
+
+---
+
+### QUIZ-1016 · Take the remaining Customer Discovery categories to the gate
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1015
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the other categories to the same gate, as QUIZ-337 did.
+
+**Acceptance Criteria:**
+- Every category passes the gate
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1017 · Map the Customer Discovery ledger to the bank at L4
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1014, QUIZ-1016
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Map every keyable claim to the bank and list the uncovered claims that the rounds will key, as QUIZ-338 did, with `keying-a-bank-to-its-ledger`.
+
+**Acceptance Criteria:**
+- The ledger is at L4
+- The uncovered-claim list exists for the rounds
+
+---
+
+### QUIZ-1018 · Grow the Customer Discovery bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1012, QUIZ-1017
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 fills the empty cells and takes every category past ten questions, so the picker can open.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in this diff
+- The floor is ratcheted to the new minimum
+- `answer-length-stats.mjs` is clean per tier file
+- The citation entry diff reads 72 added, 0 changed, 0 removed
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1019 · Offer the Customer Discovery topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1018
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Turn on `topicsPickable` for the bank, as QUIZ-340 did.
+
+**Acceptance Criteria:**
+- The lobby offers the categories of the bank
+- `server/tests/drafted-topics.test.js` covers the bank
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1020 · Grow the Customer Discovery bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1018
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
+
+**Acceptance Criteria:**
+- The bank holds about 184 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1021 · Grow the Customer Discovery bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1020
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
+
+**Acceptance Criteria:**
+- The bank holds about 256 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1022 · Grow the Customer Discovery bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1021
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
+
+**Acceptance Criteria:**
+- The bank holds about 328 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1023 · Grow the Customer Discovery bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1022
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic with `adversarial-pr-review` and write the closing note.
+
+**Acceptance Criteria:**
+- The bank holds 400 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+## E71 — Solution Scoping Bank Depth
+
+Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/solution-scoping-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. The rules of E26 apply.
+
+Measured on 2026-12-20, before any change:
+
+| | Solution Scoping today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger | `docs/research/practice/solution_scoping.md`, L2, 56 rows |
+| Track | Forward Deployment Engineer |
+
+This epic can run in a parallel worktree beside E72 and E73 once E70 is complete. The bank already has lessons (QUIZ-989 to QUIZ-992). Growth keys claims that no lesson teaches. `domain/scripts/check-lessons.ts` only reports them, so the build stays green. The closing note of this epic names a lesson epic for those claims.
+
+---
+
+### QUIZ-1024 · Group the Solution Scoping bank into categories
+**Type:** Feature | **Priority:** P2
+**Depends on:** none
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Declare the categories in `solution-scoping-categories.ts` with `converting-a-bank-to-categories`, as QUIZ-332 did. Each of the 40 questions carries its category first and a descriptive tag second.
+
+**Acceptance Criteria:**
+- The categories file declares the lines and the rejected ones
+- Every question carries the category as its first tag
+- `bank-grid.mjs` prints the grid
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1025 · Hold the Solution Scoping tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-1024
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the tier-level guard and the per-category floor, as QUIZ-333 did.
+
+**Acceptance Criteria:**
+- A test fails when the tiers differ by more than a tenth
+- A test fails when a category falls below the floor
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1026 · Take the Solution Scoping ledger to L3
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1024
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
+
+**Acceptance Criteria:**
+- The ledger is at L3 and `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1027 · Harvest the folklore the Solution Scoping distractors need
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1026
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the folklore rows that the distractors of the later rounds need, as QUIZ-335 did.
+
+**Acceptance Criteria:**
+- Each new folklore row cites the source that shows the belief is common
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1028 · Evidence for the thinnest Solution Scoping categories
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1026
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the categories with the fewest keyable claims, as QUIZ-336 did.
+
+**Acceptance Criteria:**
+- Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
+
+---
+
+### QUIZ-1029 · Take the remaining Solution Scoping categories to the gate
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1028
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the other categories to the same gate, as QUIZ-337 did.
+
+**Acceptance Criteria:**
+- Every category passes the gate
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1030 · Map the Solution Scoping ledger to the bank at L4
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1027, QUIZ-1029
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Map every keyable claim to the bank and list the uncovered claims that the rounds will key, as QUIZ-338 did, with `keying-a-bank-to-its-ledger`.
+
+**Acceptance Criteria:**
+- The ledger is at L4
+- The uncovered-claim list exists for the rounds
+
+---
+
+### QUIZ-1031 · Grow the Solution Scoping bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1025, QUIZ-1030
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 fills the empty cells and takes every category past ten questions, so the picker can open.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in this diff
+- The floor is ratcheted to the new minimum
+- `answer-length-stats.mjs` is clean per tier file
+- The citation entry diff reads 72 added, 0 changed, 0 removed
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1032 · Offer the Solution Scoping topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1031
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Turn on `topicsPickable` for the bank, as QUIZ-340 did.
+
+**Acceptance Criteria:**
+- The lobby offers the categories of the bank
+- `server/tests/drafted-topics.test.js` covers the bank
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1033 · Grow the Solution Scoping bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1031
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
+
+**Acceptance Criteria:**
+- The bank holds about 184 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1034 · Grow the Solution Scoping bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1033
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
+
+**Acceptance Criteria:**
+- The bank holds about 256 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1035 · Grow the Solution Scoping bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1034
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
+
+**Acceptance Criteria:**
+- The bank holds about 328 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1036 · Grow the Solution Scoping bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1035
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic with `adversarial-pr-review` and write the closing note.
+
+**Acceptance Criteria:**
+- The bank holds 400 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+## E72 — Systems Integration Bank Depth
+
+Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/systems-integration-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. The rules of E26 apply.
+
+Measured on 2026-12-20, before any change:
+
+| | Systems Integration today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger | `docs/research/practice/systems_integration.md`, L2, 69 rows |
+| Track | Forward Deployment Engineer |
+
+This epic can run in a parallel worktree beside E71 and E73 once E70 is complete. The bank already has lessons (QUIZ-989 to QUIZ-992). Growth keys claims that no lesson teaches. `domain/scripts/check-lessons.ts` only reports them, so the build stays green. The closing note of this epic names a lesson epic for those claims.
+
+---
+
+### QUIZ-1037 · Group the Systems Integration bank into categories
+**Type:** Feature | **Priority:** P2
+**Depends on:** none
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Declare the categories in `systems-integration-categories.ts` with `converting-a-bank-to-categories`, as QUIZ-332 did. Each of the 40 questions carries its category first and a descriptive tag second.
+
+**Acceptance Criteria:**
+- The categories file declares the lines and the rejected ones
+- Every question carries the category as its first tag
+- `bank-grid.mjs` prints the grid
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1038 · Hold the Systems Integration tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-1037
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the tier-level guard and the per-category floor, as QUIZ-333 did.
+
+**Acceptance Criteria:**
+- A test fails when the tiers differ by more than a tenth
+- A test fails when a category falls below the floor
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1039 · Take the Systems Integration ledger to L3
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1037
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
+
+**Acceptance Criteria:**
+- The ledger is at L3 and `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1040 · Harvest the folklore the Systems Integration distractors need
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1039
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the folklore rows that the distractors of the later rounds need, as QUIZ-335 did.
+
+**Acceptance Criteria:**
+- Each new folklore row cites the source that shows the belief is common
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1041 · Evidence for the thinnest Systems Integration categories
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1039
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the categories with the fewest keyable claims, as QUIZ-336 did.
+
+**Acceptance Criteria:**
+- Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
+
+---
+
+### QUIZ-1042 · Take the remaining Systems Integration categories to the gate
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1041
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the other categories to the same gate, as QUIZ-337 did.
+
+**Acceptance Criteria:**
+- Every category passes the gate
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1043 · Map the Systems Integration ledger to the bank at L4
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1040, QUIZ-1042
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Map every keyable claim to the bank and list the uncovered claims that the rounds will key, as QUIZ-338 did, with `keying-a-bank-to-its-ledger`.
+
+**Acceptance Criteria:**
+- The ledger is at L4
+- The uncovered-claim list exists for the rounds
+
+---
+
+### QUIZ-1044 · Grow the Systems Integration bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1038, QUIZ-1043
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 fills the empty cells and takes every category past ten questions, so the picker can open.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in this diff
+- The floor is ratcheted to the new minimum
+- `answer-length-stats.mjs` is clean per tier file
+- The citation entry diff reads 72 added, 0 changed, 0 removed
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1045 · Offer the Systems Integration topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1044
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Turn on `topicsPickable` for the bank, as QUIZ-340 did.
+
+**Acceptance Criteria:**
+- The lobby offers the categories of the bank
+- `server/tests/drafted-topics.test.js` covers the bank
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1046 · Grow the Systems Integration bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1044
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
+
+**Acceptance Criteria:**
+- The bank holds about 184 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1047 · Grow the Systems Integration bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1046
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
+
+**Acceptance Criteria:**
+- The bank holds about 256 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1048 · Grow the Systems Integration bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1047
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
+
+**Acceptance Criteria:**
+- The bank holds about 328 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1049 · Grow the Systems Integration bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1048
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic with `adversarial-pr-review` and write the closing note.
+
+**Acceptance Criteria:**
+- The bank holds 400 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+## E73 — Pilots & Handover Bank Depth
+
+Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/pilot-delivery-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. The rules of E26 apply.
+
+Measured on 2026-12-20, before any change:
+
+| | Pilots & Handover today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger | `docs/research/practice/pilot_delivery.md`, L2, 50 rows |
+| Track | Forward Deployment Engineer |
+
+This epic can run in a parallel worktree beside E71 and E72 once E70 is complete. The bank already has lessons (QUIZ-989 to QUIZ-992). Growth keys claims that no lesson teaches. `domain/scripts/check-lessons.ts` only reports them, so the build stays green. The closing note of this epic names a lesson epic for those claims.
+
+---
+
+### QUIZ-1050 · Group the Pilots & Handover bank into categories
+**Type:** Feature | **Priority:** P2
+**Depends on:** none
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Declare the categories in `pilot-delivery-categories.ts` with `converting-a-bank-to-categories`, as QUIZ-332 did. Each of the 40 questions carries its category first and a descriptive tag second.
+
+**Acceptance Criteria:**
+- The categories file declares the lines and the rejected ones
+- Every question carries the category as its first tag
+- `bank-grid.mjs` prints the grid
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1051 · Hold the Pilots & Handover tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-1050
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the tier-level guard and the per-category floor, as QUIZ-333 did.
+
+**Acceptance Criteria:**
+- A test fails when the tiers differ by more than a tenth
+- A test fails when a category falls below the floor
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1052 · Take the Pilots & Handover ledger to L3
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1050
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
+
+**Acceptance Criteria:**
+- The ledger is at L3 and `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1053 · Harvest the folklore the Pilots & Handover distractors need
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1052
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the folklore rows that the distractors of the later rounds need, as QUIZ-335 did.
+
+**Acceptance Criteria:**
+- Each new folklore row cites the source that shows the belief is common
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1054 · Evidence for the thinnest Pilots & Handover categories
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1052
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the categories with the fewest keyable claims, as QUIZ-336 did.
+
+**Acceptance Criteria:**
+- Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
+
+---
+
+### QUIZ-1055 · Take the remaining Pilots & Handover categories to the gate
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1054
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the other categories to the same gate, as QUIZ-337 did.
+
+**Acceptance Criteria:**
+- Every category passes the gate
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1056 · Map the Pilots & Handover ledger to the bank at L4
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1053, QUIZ-1055
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Map every keyable claim to the bank and list the uncovered claims that the rounds will key, as QUIZ-338 did, with `keying-a-bank-to-its-ledger`.
+
+**Acceptance Criteria:**
+- The ledger is at L4
+- The uncovered-claim list exists for the rounds
+
+---
+
+### QUIZ-1057 · Grow the Pilots & Handover bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1051, QUIZ-1056
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 fills the empty cells and takes every category past ten questions, so the picker can open.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in this diff
+- The floor is ratcheted to the new minimum
+- `answer-length-stats.mjs` is clean per tier file
+- The citation entry diff reads 72 added, 0 changed, 0 removed
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1058 · Offer the Pilots & Handover topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1057
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Turn on `topicsPickable` for the bank, as QUIZ-340 did.
+
+**Acceptance Criteria:**
+- The lobby offers the categories of the bank
+- `server/tests/drafted-topics.test.js` covers the bank
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1059 · Grow the Pilots & Handover bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1057
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
+
+**Acceptance Criteria:**
+- The bank holds about 184 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1060 · Grow the Pilots & Handover bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1059
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
+
+**Acceptance Criteria:**
+- The bank holds about 256 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1061 · Grow the Pilots & Handover bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1060
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
+
+**Acceptance Criteria:**
+- The bank holds about 328 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1062 · Grow the Pilots & Handover bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1061
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic with `adversarial-pr-review` and write the closing note.
+
+**Acceptance Criteria:**
+- The bank holds 400 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+## E74 — APIs & HTTP Bank Depth
+
+Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/api-design-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. E22 is the template for the first ticket, which opens the ledger. The rules of E26 apply.
+
+Measured on 2026-12-20, before any change:
+
+| | APIs & HTTP today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger | **none** |
+| Track | Backend Developer and Forward Deployment Engineer |
+
+The bank sits on two tracks. Each round ticket runs `server/tests/role-track.test.js` and the e2e branch play-through for both tracks. This epic can run beside E71 to E73.
+
+---
+
+### QUIZ-1063 · Open a APIs & HTTP evidence ledger and take it to L2
+**Type:** Content | **Priority:** P2
+**Depends on:** none
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Open `docs/research/practice/api_design.md` with `evidence-based-practice-questions` and take it to L2, as QUIZ-266 did for databases. Settle the ADR 0003 lines against `system_design` and `systems_integration` before any row is written. Then key the 40 questions to the ledger with `keying-a-bank-to-its-ledger`.
+
+**Acceptance Criteria:**
+- The ledger exists at L2 and `validate-ledger.mjs` passes
+- Every one of the 40 questions keys a `strong` or `moderate` claim
+- The ADR 0003 lines are written in the ledger scope
+- The citations regenerate, and the entry diff reads 0 added, 0 changed, 0 removed
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1064 · Group the APIs & HTTP bank into categories
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1063
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Declare the categories in `api-design-categories.ts` with `converting-a-bank-to-categories`, as QUIZ-332 did. Each of the 40 questions carries its category first and a descriptive tag second.
+
+**Acceptance Criteria:**
+- The categories file declares the lines and the rejected ones
+- Every question carries the category as its first tag
+- `bank-grid.mjs` prints the grid
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1065 · Hold the APIs & HTTP tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-1064
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the tier-level guard and the per-category floor, as QUIZ-333 did.
+
+**Acceptance Criteria:**
+- A test fails when the tiers differ by more than a tenth
+- A test fails when a category falls below the floor
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1066 · Take the APIs & HTTP ledger to L3
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1064
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
+
+**Acceptance Criteria:**
+- The ledger is at L3 and `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1067 · Harvest the folklore the APIs & HTTP distractors need
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1066
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the folklore rows that the distractors of the later rounds need, as QUIZ-335 did.
+
+**Acceptance Criteria:**
+- Each new folklore row cites the source that shows the belief is common
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1068 · Evidence for the thinnest APIs & HTTP categories
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1066
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the categories with the fewest keyable claims, as QUIZ-336 did.
+
+**Acceptance Criteria:**
+- Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
+
+---
+
+### QUIZ-1069 · Take the remaining APIs & HTTP categories to the gate
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1068
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the other categories to the same gate, as QUIZ-337 did.
+
+**Acceptance Criteria:**
+- Every category passes the gate
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1070 · Map the APIs & HTTP ledger to the bank at L4
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1067, QUIZ-1069
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Map every keyable claim to the bank and list the uncovered claims that the rounds will key, as QUIZ-338 did, with `keying-a-bank-to-its-ledger`.
+
+**Acceptance Criteria:**
+- The ledger is at L4
+- The uncovered-claim list exists for the rounds
+
+---
+
+### QUIZ-1071 · Grow the APIs & HTTP bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1065, QUIZ-1070
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 fills the empty cells and takes every category past ten questions, so the picker can open.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in this diff
+- The floor is ratcheted to the new minimum
+- `answer-length-stats.mjs` is clean per tier file
+- The citation entry diff reads 72 added, 0 changed, 0 removed
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1072 · Offer the APIs & HTTP topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1071
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Turn on `topicsPickable` for the bank, as QUIZ-340 did.
+
+**Acceptance Criteria:**
+- The lobby offers the categories of the bank
+- `server/tests/drafted-topics.test.js` covers the bank
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1073 · Grow the APIs & HTTP bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1071
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
+
+**Acceptance Criteria:**
+- The bank holds about 184 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1074 · Grow the APIs & HTTP bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1073
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
+
+**Acceptance Criteria:**
+- The bank holds about 256 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1075 · Grow the APIs & HTTP bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1074
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
+
+**Acceptance Criteria:**
+- The bank holds about 328 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1076 · Grow the APIs & HTTP bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1075
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic with `adversarial-pr-review` and write the closing note.
+
+**Acceptance Criteria:**
+- The bank holds 400 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+## E75 — Concurrency Bank Depth
+
+Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/concurrency-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. E22 is the template for the first ticket, which opens the ledger. The rules of E26 apply.
+
+Measured on 2026-12-20, before any change:
+
+| | Concurrency today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger | **none** |
+| Track | Backend Developer |
+
+This epic can run beside E71 to E74.
+
+---
+
+### QUIZ-1077 · Open a Concurrency evidence ledger and take it to L2
+**Type:** Content | **Priority:** P2
+**Depends on:** none
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Open `docs/research/practice/concurrency.md` with `evidence-based-practice-questions` and take it to L2, as QUIZ-266 did for databases. Settle the ADR 0003 lines against `system_design` and `databases` before any row is written. Then key the 40 questions to the ledger with `keying-a-bank-to-its-ledger`.
+
+**Acceptance Criteria:**
+- The ledger exists at L2 and `validate-ledger.mjs` passes
+- Every one of the 40 questions keys a `strong` or `moderate` claim
+- The ADR 0003 lines are written in the ledger scope
+- The citations regenerate, and the entry diff reads 0 added, 0 changed, 0 removed
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1078 · Group the Concurrency bank into categories
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1077
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Declare the categories in `concurrency-categories.ts` with `converting-a-bank-to-categories`, as QUIZ-332 did. Each of the 40 questions carries its category first and a descriptive tag second.
+
+**Acceptance Criteria:**
+- The categories file declares the lines and the rejected ones
+- Every question carries the category as its first tag
+- `bank-grid.mjs` prints the grid
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1079 · Hold the Concurrency tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-1078
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the tier-level guard and the per-category floor, as QUIZ-333 did.
+
+**Acceptance Criteria:**
+- A test fails when the tiers differ by more than a tenth
+- A test fails when a category falls below the floor
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1080 · Take the Concurrency ledger to L3
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1078
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
+
+**Acceptance Criteria:**
+- The ledger is at L3 and `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1081 · Harvest the folklore the Concurrency distractors need
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1080
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the folklore rows that the distractors of the later rounds need, as QUIZ-335 did.
+
+**Acceptance Criteria:**
+- Each new folklore row cites the source that shows the belief is common
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1082 · Evidence for the thinnest Concurrency categories
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1080
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the categories with the fewest keyable claims, as QUIZ-336 did.
+
+**Acceptance Criteria:**
+- Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
+
+---
+
+### QUIZ-1083 · Take the remaining Concurrency categories to the gate
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1082
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the other categories to the same gate, as QUIZ-337 did.
+
+**Acceptance Criteria:**
+- Every category passes the gate
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1084 · Map the Concurrency ledger to the bank at L4
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1081, QUIZ-1083
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Map every keyable claim to the bank and list the uncovered claims that the rounds will key, as QUIZ-338 did, with `keying-a-bank-to-its-ledger`.
+
+**Acceptance Criteria:**
+- The ledger is at L4
+- The uncovered-claim list exists for the rounds
+
+---
+
+### QUIZ-1085 · Grow the Concurrency bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1079, QUIZ-1084
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 fills the empty cells and takes every category past ten questions, so the picker can open.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in this diff
+- The floor is ratcheted to the new minimum
+- `answer-length-stats.mjs` is clean per tier file
+- The citation entry diff reads 72 added, 0 changed, 0 removed
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1086 · Offer the Concurrency topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1085
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Turn on `topicsPickable` for the bank, as QUIZ-340 did.
+
+**Acceptance Criteria:**
+- The lobby offers the categories of the bank
+- `server/tests/drafted-topics.test.js` covers the bank
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1087 · Grow the Concurrency bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1085
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
+
+**Acceptance Criteria:**
+- The bank holds about 184 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1088 · Grow the Concurrency bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1087
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
+
+**Acceptance Criteria:**
+- The bank holds about 256 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1089 · Grow the Concurrency bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1088
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
+
+**Acceptance Criteria:**
+- The bank holds about 328 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1090 · Grow the Concurrency bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1089
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic with `adversarial-pr-review` and write the closing note.
+
+**Acceptance Criteria:**
+- The bank holds 400 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+## E76 — Frontend Bank Depth
+
+Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/frontend-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. The rules of E26 apply.
+
+Measured on 2026-12-20, before any change:
+
+| | Frontend today |
+|---|---|
+| Questions | **40**, 10 a tier |
+| Categories | **none**, free tags, picker off |
+| Ledger | `docs/research/practice/frontend.md`, L2, 29 rows |
+| Track | none (a standalone quiz) |
+
+The tier files are `ui-developer.ts`, `frontend-developer.ts`, `senior-frontend.ts` and `principal-frontend.ts`, not `junior.ts` to `staff.ts`. The first ticket checks that `bank-grid.mjs`, the floor guard and the append script accept these names before any regrouping. Run this epic last, because no track carries the bank.
+
+---
+
+### QUIZ-1091 · Group the Frontend bank into categories
+**Type:** Feature | **Priority:** P2
+**Depends on:** none
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Declare the categories in `frontend-categories.ts` with `converting-a-bank-to-categories`, as QUIZ-332 did. Each of the 40 questions carries its category first and a descriptive tag second.
+
+**Acceptance Criteria:**
+- The categories file declares the lines and the rejected ones
+- Every question carries the category as its first tag
+- `bank-grid.mjs` prints the grid
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1092 · Hold the Frontend tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2
+**Depends on:** QUIZ-1091
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the tier-level guard and the per-category floor, as QUIZ-333 did.
+
+**Acceptance Criteria:**
+- A test fails when the tiers differ by more than a tenth
+- A test fails when a category falls below the floor
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1093 · Take the Frontend ledger to L3
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1091
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
+
+**Acceptance Criteria:**
+- The ledger is at L3 and `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1094 · Harvest the folklore the Frontend distractors need
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1093
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Add the folklore rows that the distractors of the later rounds need, as QUIZ-335 did.
+
+**Acceptance Criteria:**
+- Each new folklore row cites the source that shows the belief is common
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1095 · Evidence for the thinnest Frontend categories
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1093
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the categories with the fewest keyable claims, as QUIZ-336 did.
+
+**Acceptance Criteria:**
+- Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
+
+---
+
+### QUIZ-1096 · Take the remaining Frontend categories to the gate
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1095
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Research the other categories to the same gate, as QUIZ-337 did.
+
+**Acceptance Criteria:**
+- Every category passes the gate
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-1097 · Map the Frontend ledger to the bank at L4
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1094, QUIZ-1096
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Map every keyable claim to the bank and list the uncovered claims that the rounds will key, as QUIZ-338 did, with `keying-a-bank-to-its-ledger`.
+
+**Acceptance Criteria:**
+- The ledger is at L4
+- The uncovered-claim list exists for the rounds
+
+---
+
+### QUIZ-1098 · Grow the Frontend bank, round 1 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1092, QUIZ-1097
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 fills the empty cells and takes every category past ten questions, so the picker can open.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions, and the tiers stay within a tenth
+- No category-by-tier cell is empty, and the no-empty-cell guard ships in this diff
+- The floor is ratcheted to the new minimum
+- `answer-length-stats.mjs` is clean per tier file
+- The citation entry diff reads 72 added, 0 changed, 0 removed
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1099 · Offer the Frontend topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1098
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+Turn on `topicsPickable` for the bank, as QUIZ-340 did.
+
+**Acceptance Criteria:**
+- The lobby offers the categories of the bank
+- `server/tests/drafted-topics.test.js` covers the bank
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1100 · Grow the Frontend bank, round 2 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1098
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
+
+**Acceptance Criteria:**
+- The bank holds about 184 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1101 · Grow the Frontend bank, round 3 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1100
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
+
+**Acceptance Criteria:**
+- The bank holds about 256 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1102 · Grow the Frontend bank, round 4 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1101
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
+
+**Acceptance Criteria:**
+- The bank holds about 328 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+### QUIZ-1103 · Grow the Frontend bank, round 5 of five
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-1102
+
+**Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
+
+About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic with `adversarial-pr-review` and write the closing note.
+
+**Acceptance Criteria:**
+- The bank holds 400 questions, and the tiers stay within a tenth
+- The floor is ratcheted to the new minimum
+- No claim carries more than five questions
+- `answer-length-stats.mjs` is clean per tier file
+- Every question is appended, none inserted (QUIZ-226)
+- Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+---
+
+## Summary Table
+
+| ID | Title | Epic | Priority | Complete? |
+|----|-------|------|----------|-----------|
+| QUIZ-1011 | Group the Customer Discovery bank into categories | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1012 | Hold the Customer Discovery tiers level and ratchet a per-category floor | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1013 | Take the Customer Discovery ledger to L3 | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1014 | Harvest the folklore the Customer Discovery distractors need | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1015 | Evidence for the thinnest Customer Discovery categories | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1016 | Take the remaining Customer Discovery categories to the gate | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1017 | Map the Customer Discovery ledger to the bank at L4 | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1018 | Grow the Customer Discovery bank, round 1 of five | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1019 | Offer the Customer Discovery topics in the picker | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1020 | Grow the Customer Discovery bank, round 2 of five | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1021 | Grow the Customer Discovery bank, round 3 of five | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1022 | Grow the Customer Discovery bank, round 4 of five | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1023 | Grow the Customer Discovery bank, round 5 of five | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1024 | Group the Solution Scoping bank into categories | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1025 | Hold the Solution Scoping tiers level and ratchet a per-category floor | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1026 | Take the Solution Scoping ledger to L3 | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1027 | Harvest the folklore the Solution Scoping distractors need | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1028 | Evidence for the thinnest Solution Scoping categories | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1029 | Take the remaining Solution Scoping categories to the gate | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1030 | Map the Solution Scoping ledger to the bank at L4 | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1031 | Grow the Solution Scoping bank, round 1 of five | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1032 | Offer the Solution Scoping topics in the picker | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1033 | Grow the Solution Scoping bank, round 2 of five | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1034 | Grow the Solution Scoping bank, round 3 of five | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1035 | Grow the Solution Scoping bank, round 4 of five | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1036 | Grow the Solution Scoping bank, round 5 of five | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1037 | Group the Systems Integration bank into categories | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1038 | Hold the Systems Integration tiers level and ratchet a per-category floor | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1039 | Take the Systems Integration ledger to L3 | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1040 | Harvest the folklore the Systems Integration distractors need | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1041 | Evidence for the thinnest Systems Integration categories | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1042 | Take the remaining Systems Integration categories to the gate | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1043 | Map the Systems Integration ledger to the bank at L4 | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1044 | Grow the Systems Integration bank, round 1 of five | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1045 | Offer the Systems Integration topics in the picker | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1046 | Grow the Systems Integration bank, round 2 of five | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1047 | Grow the Systems Integration bank, round 3 of five | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1048 | Grow the Systems Integration bank, round 4 of five | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1049 | Grow the Systems Integration bank, round 5 of five | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1050 | Group the Pilots & Handover bank into categories | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1051 | Hold the Pilots & Handover tiers level and ratchet a per-category floor | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1052 | Take the Pilots & Handover ledger to L3 | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1053 | Harvest the folklore the Pilots & Handover distractors need | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1054 | Evidence for the thinnest Pilots & Handover categories | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1055 | Take the remaining Pilots & Handover categories to the gate | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1056 | Map the Pilots & Handover ledger to the bank at L4 | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1057 | Grow the Pilots & Handover bank, round 1 of five | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1058 | Offer the Pilots & Handover topics in the picker | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1059 | Grow the Pilots & Handover bank, round 2 of five | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1060 | Grow the Pilots & Handover bank, round 3 of five | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1061 | Grow the Pilots & Handover bank, round 4 of five | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1062 | Grow the Pilots & Handover bank, round 5 of five | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1063 | Open a APIs & HTTP evidence ledger and take it to L2 | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1064 | Group the APIs & HTTP bank into categories | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1065 | Hold the APIs & HTTP tiers level and ratchet a per-category floor | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1066 | Take the APIs & HTTP ledger to L3 | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1067 | Harvest the folklore the APIs & HTTP distractors need | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1068 | Evidence for the thinnest APIs & HTTP categories | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1069 | Take the remaining APIs & HTTP categories to the gate | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1070 | Map the APIs & HTTP ledger to the bank at L4 | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1071 | Grow the APIs & HTTP bank, round 1 of five | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1072 | Offer the APIs & HTTP topics in the picker | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1073 | Grow the APIs & HTTP bank, round 2 of five | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1074 | Grow the APIs & HTTP bank, round 3 of five | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1075 | Grow the APIs & HTTP bank, round 4 of five | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1076 | Grow the APIs & HTTP bank, round 5 of five | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1077 | Open a Concurrency evidence ledger and take it to L2 | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1078 | Group the Concurrency bank into categories | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1079 | Hold the Concurrency tiers level and ratchet a per-category floor | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1080 | Take the Concurrency ledger to L3 | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1081 | Harvest the folklore the Concurrency distractors need | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1082 | Evidence for the thinnest Concurrency categories | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1083 | Take the remaining Concurrency categories to the gate | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1084 | Map the Concurrency ledger to the bank at L4 | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1085 | Grow the Concurrency bank, round 1 of five | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1086 | Offer the Concurrency topics in the picker | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1087 | Grow the Concurrency bank, round 2 of five | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1088 | Grow the Concurrency bank, round 3 of five | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1089 | Grow the Concurrency bank, round 4 of five | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1090 | Grow the Concurrency bank, round 5 of five | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1091 | Group the Frontend bank into categories | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1092 | Hold the Frontend tiers level and ratchet a per-category floor | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1093 | Take the Frontend ledger to L3 | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1094 | Harvest the folklore the Frontend distractors need | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1095 | Evidence for the thinnest Frontend categories | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1096 | Take the remaining Frontend categories to the gate | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1097 | Map the Frontend ledger to the bank at L4 | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1098 | Grow the Frontend bank, round 1 of five | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1099 | Offer the Frontend topics in the picker | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1100 | Grow the Frontend bank, round 2 of five | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1101 | Grow the Frontend bank, round 3 of five | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1102 | Grow the Frontend bank, round 4 of five | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1103 | Grow the Frontend bank, round 5 of five | E76 Frontend Bank Depth | P2 | No |

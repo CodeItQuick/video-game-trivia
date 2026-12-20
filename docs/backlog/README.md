@@ -37,6 +37,7 @@ then a summary table for the tickets in that file. This file is the index.
 | [lesson-content.md](lesson-content.md) | The lesson batches for each area, and their reading order | E39, E41, E42, E52, E53, E54, E55, E56, E57, E58, E59 |
 | [lint-and-machine-checks.md](lint-and-machine-checks.md) | Lint error and warning fixes, and machine checks for agent code | E60, E64, E65, E66, E67 |
 | [billing.md](billing.md) | Payments through Stripe | E68 |
+| [bank-depth-remaining.md](bank-depth-remaining.md) | The last seven 40-question banks, taken to 400 each | E70, E71, E72, E73, E74, E75, E76 |
 
 ---
 
@@ -113,6 +114,13 @@ then a summary table for the tickets in that file. This file is the index.
 | E67 | Machine Checks for Agent Code | Add one machine check per story, in one package first, so that a defect class in agent code fails a command and not only a prose rule. | [lint-and-machine-checks.md](lint-and-machine-checks.md) |
 | E68 | Stripe Payments | Let a signed-in player pay through Stripe for the content that QUIZ-951 names, with an entitlement for each Auth0 `sub`. | [billing.md](billing.md) |
 | E69 | Forward Deployment Engineer Track | Open a third role track for the Forward Deployment Engineer, with seven reused banks and four new banks on L2 ledgers. | [role-tracks.md](role-tracks.md) |
+| E70 | Customer Discovery Bank Depth | Take the Customer Discovery bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
+| E71 | Solution Scoping Bank Depth | Take the Solution Scoping bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
+| E72 | Systems Integration Bank Depth | Take the Systems Integration bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
+| E73 | Pilots & Handover Bank Depth | Take the Pilots & Handover bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
+| E74 | APIs & HTTP Bank Depth | Take the APIs & HTTP bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
+| E75 | Concurrency Bank Depth | Take the Concurrency bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
+| E76 | Frontend Bank Depth | Take the Frontend bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
 
 ---
 
