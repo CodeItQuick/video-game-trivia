@@ -184,7 +184,7 @@ const juniorQuestions = [
         e: 'Inversely',
         mmr: 100,
         tags: ['Validating Demand', 'Stated Intentions'],
-        explanation: 'Meta-analyses found that stated intentions only partly predict behavior. A large change in intention gives a small-to-medium change in behavior. The studies cover consumers and health, not enterprise buyers.'
+        explanation: 'Meta-analyses found that stated intentions only partly predict behavior. A medium-to-large change in intention gives a small-to-medium change in behavior. The studies cover consumers and health, not enterprise buyers.'
     },
     {
         setup: 'You start work for a new client. A teammate says the technique that worked on the last client will work here too.',
@@ -401,7 +401,7 @@ const juniorQuestions = [
         a: 'Ideal features',
         b: 'Price tolerance',
         c: 'Past behavior',
-        e: 'Future plans',
+        e: 'Brand loyalty',
         mmr: 100,
         tags: ['Validating Demand', 'Past Behavior'],
         explanation: 'Research found that how often a person did something in the past predicts future behavior beyond a stated intention. For a new product, ask about past behavior on the problem, not about the product.'
@@ -972,7 +972,7 @@ const juniorQuestions = [
         question: 'What does job experience predict about interview quality?',
         a: 'Strong gains',
         b: 'Modest gains',
-        c: 'Inconsistent gains',
+        c: 'No relation',
         e: 'Large losses',
         mmr: 100,
         tags: ['Interviewing & Analyst Skill', 'Experience'],
@@ -1082,7 +1082,7 @@ const juniorQuestions = [
         question: 'Which team produced more creative results?',
         a: 'Fixed team',
         b: 'Neither team',
-        c: 'Reshuffled team',
+        c: 'Shifting team',
         e: 'Both equally',
         mmr: 100,
         tags: ['Problem Framing', 'Framing Change'],

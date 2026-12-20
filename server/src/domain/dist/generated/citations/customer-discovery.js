@@ -1436,15 +1436,6 @@ exports.citations = {
                     "year": 2022
                 }
             ]
-        },
-        {
-            "area": "customer_discovery",
-            "claimId": "customer_discovery-41",
-            "claim": "The cause of a problem is usually clear before it is formally investigated",
-            "grade": "folklore",
-            "boundary": "Folklore row. The belief was documented among innovation managers in [59].",
-            "role": "distractor",
-            "sources": []
         }
     ],
     "How does executive backing affect implementation success?": [
@@ -2784,23 +2775,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:fea33132-701b-4563-8c80-3e07d00f246b/?utm_source=claude_desktop",
                     "authors": "Øivind Klungseth Zahlsen et al.",
                     "year": 2022
-                }
-            ]
-        },
-        {
-            "area": "customer_discovery",
-            "claimId": "customer_discovery-127",
-            "claim": "Users who champion the system are a fair sample of all its users.",
-            "grade": "folklore",
-            "boundary": "",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 165,
-                    "title": "Selecting users for participation in IT projects: Trading a representative sample for advocates and champions?",
-                    "url": "https://consensus.app/papers/details/w:ac5410bc-dbe9-47d6-b925-d9dd73dd4945/?utm_source=claude_desktop",
-                    "authors": "Rasmus Ole Rasmussen et al.",
-                    "year": 2011
                 }
             ]
         }
@@ -4479,37 +4453,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:69c6584b-c908-4b13-a734-5132c13875cd/?utm_source=claude_desktop",
                     "authors": "Martine B. Powell",
                     "year": 2008
-                }
-            ]
-        },
-        {
-            "area": "customer_discovery",
-            "claimId": "customer_discovery-102",
-            "claim": "Years of interviewing on the job make an interviewer ask better, more open questions.",
-            "grade": "folklore",
-            "boundary": "",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 134,
-                    "title": "The relationship between investigative interviewing experience and open-ended question usage",
-                    "url": "https://consensus.app/papers/details/w:016ef059-c272-4dc8-9f87-b26a6e504478/?utm_source=claude_desktop",
-                    "authors": "Martine B. Powell et al.",
-                    "year": 2012
-                },
-                {
-                    "n": 135,
-                    "title": "Experience and Long‐Term Training Effects in Simulated Child Sexual Abuse Interviews",
-                    "url": "https://consensus.app/papers/details/w:f5329ff6-8073-4256-9eb5-33c71cedf8e4/?utm_source=claude_desktop",
-                    "authors": "Francesco Pompedda et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 128,
-                    "title": "Evaluation of a police training programme designed to enhance open-ended questions with adult witnesses",
-                    "url": "https://consensus.app/papers/details/w:b2d488fe-d43a-4831-a5a7-bd5ce7ecb85d/?utm_source=claude_desktop",
-                    "authors": "Hamida Zekiroski et al.",
-                    "year": 2024
                 }
             ]
         }
@@ -7972,15 +7915,6 @@ exports.citations = {
                     "year": 2023
                 }
             ]
-        },
-        {
-            "area": "customer_discovery",
-            "claimId": "customer_discovery-29",
-            "claim": "Asking users what they want is enough to get the requirements",
-            "grade": "folklore",
-            "boundary": "Folklore row. It fails most for novel systems and for routine work that users perform without thinking about it.",
-            "role": "distractor",
-            "sources": []
         }
     ],
     "What share of 5 Whys cases eliminated the root cause?": [
@@ -10480,15 +10414,6 @@ exports.citations = {
                     "year": 2008
                 }
             ]
-        },
-        {
-            "area": "customer_discovery",
-            "claimId": "customer_discovery-44",
-            "claim": "A prospective user who says they would use or buy the product will use or buy it",
-            "grade": "folklore",
-            "boundary": "Folklore row. No boundary needed. The correction holds wherever -43 holds, and the B2B buying center evidence adds that one person's yes does not commit the organization.",
-            "role": "distractor",
-            "sources": []
         }
     ],
     "Which question carries the largest interviewer effect?": [
