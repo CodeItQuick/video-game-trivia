@@ -129,6 +129,204 @@ const midQuestions = [
             'rate of contracted software work. A related study names agile practices as part of why contract types ' +
             'differ in outcome.'
     },
+    {
+        setup: 'You price a fixed bid. A colleague says overruns cluster tightly around the average.',
+        question: 'How are IT cost overruns distributed?',
+        a: 'Bell curve',
+        b: 'Uniform spread',
+        c: 'Fat tail',
+        e: 'Fixed ceiling',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Overrun Distribution'],
+        explanation: 'Across 5,392 projects, IT cost overruns followed a power law. Most projects overrun a little, and a fat tail overrun by extreme amounts.'
+    },
+    {
+        setup: 'A client says fixed price will rescue a troubled program, because the provider then carries the cost risk.',
+        question: 'What explains outcomes better than the contract type?',
+        a: 'Risk transfer',
+        b: 'Contract length',
+        c: 'Provider selection',
+        e: 'Payment currency',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Contract Outcomes'],
+        explanation: 'A study of Norwegian public-sector projects found that outcome differences came from how the provider was selected, how the client took part, agile practices and benefit management. The contract type alone did not explain them.'
+    },
+    {
+        setup: 'Your team wants steadier requirements on a client project that keeps changing.',
+        question: 'Which practice went with more stable requirements?',
+        a: 'Longer documents',
+        b: 'Fewer meetings',
+        c: 'Frequent communication',
+        e: 'Stricter contracts',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Requirements Volatility'],
+        explanation: 'The surveys that linked requirements volatility to overruns also found that frequent communication between users and developers went with more stable requirements. This is an association from survey data.'
+    },
+    {
+        setup: 'A case survey covered 22 industrial sourcing decisions. People judged each final decision afterwards.',
+        question: 'How many final sourcing decisions were perceived negatively?',
+        a: 'None',
+        b: 'Two',
+        c: 'Nine',
+        e: 'Twenty',
+        mmr: 200,
+        tags: ['Build or Buy', 'Decision Outcomes'],
+        explanation: 'In 22 industrial cases, the final component sourcing decision was perceived negatively in nine and positively in seven. The rest were neither. It is a case survey, so it reports perceptions.'
+    },
+    {
+        setup: 'Seven small teams built one product. Some prototyped it and some specified it first.',
+        question: 'Which quality did the prototyped products score higher on?',
+        a: 'Robustness',
+        b: 'Features',
+        c: 'Usability',
+        e: 'Integration',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Prototype Quality'],
+        explanation: 'The prototyped products scored higher on ease of use but lower on functionality and robustness. The specified designs were more coherent and easier to integrate. The experiment used small teams and one small product.'
+    },
+    {
+        setup: 'A client compares IT project risk with road and building projects.',
+        question: 'How does the IT overrun tail compare?',
+        a: 'Thinner tail',
+        b: 'Equal tail',
+        c: 'Fatter tail',
+        e: 'No tail',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Overrun Tails'],
+        explanation: 'IT projects had a fatter cost-overrun tail than any of 22 other project types. The finding comes from one research group across two papers.'
+    },
+    {
+        setup: 'A target-price contract caps the overrun the provider shares. The client wants to remove the cap.',
+        question: 'How does the provider\'s focus on client benefit change?',
+        a: 'It rises',
+        b: 'It holds',
+        c: 'It drops',
+        e: 'It alternates',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Risk Sharing'],
+        explanation: 'When a contract puts more overrun risk on the provider, the provider focuses less on client benefit and projects are less successful. The finding comes from 24 professionals who compared target-price contracts with and without a cap.'
+    },
+    {
+        setup: 'In a waterfall project, the client files change requests to fill in incomplete requirements.',
+        question: 'What effect did requests for incomplete requirements show?',
+        a: 'More defects',
+        b: 'More effort',
+        c: 'Flat results',
+        e: 'Fewer defects',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Change Causes'],
+        explanation: 'In 49 waterfall projects at one CMMI level 5 organization, change requests for incomplete requirements had no measurable effect. Requests for new requirements raised effort and defects, and requests for incorrect requirements raised defects.'
+    },
+    {
+        setup: 'A client asks for research proving that open source is cheaper than building in-house.',
+        question: 'What does the research on component origin offer?',
+        a: 'Open source wins',
+        b: 'In-house wins',
+        c: 'Little evidence',
+        e: 'Outsourcing wins',
+        mmr: 200,
+        tags: ['Build or Buy', 'Evidence Base'],
+        explanation: 'A review of 24 primary studies found little evidence on how component origin changes cost, time or quality. It is a statement about the evidence, not a verdict on any option.'
+    },
+    {
+        setup: 'After a polished prototype demo, the client\'s managers push for an early release date.',
+        question: 'What view can a convincing prototype give stakeholders?',
+        a: 'Too skeptical',
+        b: 'Less interested',
+        c: 'Too optimistic',
+        e: 'Well calibrated',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Stakeholder Views'],
+        explanation: 'A prototype can give stakeholders an overly positive view that pushes an early release. This is reported from earlier work, not measured in a new sample.'
+    },
+    {
+        setup: 'A client wants to plan around the CHAOS average overrun of 189 percent.',
+        question: 'What replacement figure do the critiques offer?',
+        a: 'Half',
+        b: 'All',
+        c: 'None',
+        e: 'Fifth',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'CHAOS Figures'],
+        explanation: 'Three critiques agree that the 189 percent figure is too high and its sample was probably biased toward failed projects. None of them supplies a replacement figure for all projects.'
+    },
+    {
+        setup: 'An offshore vendor runs both fixed-price and time-and-materials projects for one large client.',
+        question: 'Which projects did the vendor staff with better-trained people?',
+        a: 'Time-and-materials ones',
+        b: 'Neither type',
+        c: 'Fixed-price ones',
+        e: 'Internal ones',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Vendor Staffing'],
+        explanation: 'At one offshore vendor, fixed-price projects were staffed with better-trained people and delivered higher technical quality. The quality advantage held for technical measures, not for every measure of quality.'
+    },
+    {
+        setup: 'A change request adds a brand new requirement to a waterfall project.',
+        question: 'What did new-requirement change requests increase?',
+        a: 'Effort',
+        b: 'Defects',
+        c: 'Both',
+        e: 'Neither',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'New Requirements'],
+        explanation: 'In 49 waterfall projects at one organization, change requests for new requirements increased both effort and injected defects. The study separated change requests by cause, so other causes behaved differently.'
+    },
+    {
+        setup: 'Two customer projects ran side by side. One used commercial components, the other open-source components.',
+        question: 'Which projects struggled more to estimate selection effort?',
+        a: 'Open-source ones',
+        b: 'In-house ones',
+        c: 'Commercial ones',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Build or Buy', 'Commercial vs Open'],
+        explanation: 'A study of 115 projects in Norway, Italy and Germany found that projects with commercial components had more difficulty estimating selection effort than projects with open-source components.'
+    },
+    {
+        setup: 'Two consultants on a client site use the term proof of concept to mean different things.',
+        question: 'Why do proof of concept meanings vary so much?',
+        a: 'Strict standards',
+        b: 'Vendor contracts',
+        c: 'Underdefined concept',
+        e: 'Regional legislation',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Proof of Concept'],
+        explanation: 'Proofs of concept are conceptually underdefined in the literature. The finding comes from one research group, and one of its papers is a preprint.'
+    },
+    {
+        setup: 'Your firm can split a large IT contract into medium-sized projects.',
+        question: 'Which project size succeeds more often?',
+        a: 'Large',
+        b: 'Equal',
+        c: 'Medium',
+        e: 'Unpredictable',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Contract Splitting'],
+        explanation: 'Large IT projects succeed less often than medium-sized ones. The finding is about success as a category, not about percent cost overrun.'
+    },
+    {
+        setup: 'A teammate proposes a fixed-price contract for work with very uncertain requirements.',
+        question: 'How does a mismatched contract type affect budget overruns?',
+        a: 'Less likely',
+        b: 'No effect',
+        c: 'More likely',
+        e: 'Fully prevented',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Contract Fit'],
+        explanation: 'Contracts whose type matched the transaction were less likely to overrun budget than contracts that did not match. Time-and-materials suits uncertain requirements. The evidence comes from application service provider contracts.'
+    },
+    {
+        setup: 'A developer keeps adding features beyond what the customer asked for.',
+        question: 'What did a survey of 307 developers link this to?',
+        a: 'Customer pressure',
+        b: 'Deadline pressure',
+        c: 'Emotional attachment',
+        e: 'Tool limits',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Gold Plating'],
+        explanation: 'A survey of 307 developers found that emotional attachment drives development beyond customer needs. The traits and behavior were self-reported.'
+    },
 ];
 
 export default midQuestions;
