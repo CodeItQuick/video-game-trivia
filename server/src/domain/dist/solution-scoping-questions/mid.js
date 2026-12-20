@@ -8,7 +8,7 @@ const midQuestions = [
         b: 'Unrelated success',
         c: 'Lower success',
         e: 'Faster success',
-        mmr: 100,
+        mmr: 200,
         tags: ['Scope Change & Prioritization', 'Scope Creep'],
         explanation: 'A survey of software companies, analysed with structural equation modelling, found that the ' +
             'factors that cause scope creep are negatively associated with project success. It is a survey of small and ' +
@@ -21,7 +21,7 @@ const midQuestions = [
         b: 'Cosmetic defects',
         c: 'Severe defects',
         e: 'Faster releases',
-        mmr: 100,
+        mmr: 200,
         tags: ['Scope Change & Prioritization', 'Change Requests'],
         explanation: 'In four e-commerce projects with 30 releases, change requests from the client correlated with ' +
             'defects. Design changes made during coding, testing or after release related to high-severity defects. It ' +
@@ -34,7 +34,7 @@ const midQuestions = [
         b: 'Longest term',
         c: 'Right type',
         e: 'Frozen scope',
-        mmr: 100,
+        mmr: 200,
         tags: ['Contracts & Bidding', 'Contract Fit'],
         explanation: 'Contracts whose type matched the transaction were less likely to overrun budget than contracts ' +
             'that did not match. For uncertain requirements, the match is a time-and-materials contract. The finding ' +
@@ -47,7 +47,7 @@ const midQuestions = [
         b: 'Same success',
         c: 'Lower success',
         e: 'Guaranteed success',
-        mmr: 100,
+        mmr: 200,
         tags: ['Contracts & Bidding', 'Risk Sharing'],
         explanation: 'When a contract puts more overrun risk on the provider, projects are less successful. The provider ' +
             'focuses less on client benefit, and the client spends more effort on administration. Fixed price as client ' +
@@ -60,7 +60,7 @@ const midQuestions = [
         b: 'Bonus pay',
         c: 'Hourly pay',
         e: 'Equity stake',
-        mmr: 100,
+        mmr: 200,
         tags: ['Contracts & Bidding', 'Payment Terms'],
         explanation: 'In a randomized field experiment with 16 small projects, freelancers paid by the hour delivered at ' +
             'lower cost than freelancers on fixed price, with no better process or product. A two-hour work-sample test ' +
@@ -73,7 +73,7 @@ const midQuestions = [
         b: 'Slightly lower',
         c: 'Much higher',
         e: 'Slightly higher',
-        mmr: 100,
+        mmr: 200,
         tags: ['Contracts & Bidding', 'Early Estimates'],
         explanation: 'In one real bidding round with 35 companies, those that gave an early price indication from a brief ' +
             'description later bid about 70 percent higher on the full specification. An early number from thin ' +
@@ -86,7 +86,7 @@ const midQuestions = [
         b: 'About 5%',
         c: 'About 40%',
         e: 'Nearly all',
-        mmr: 100,
+        mmr: 200,
         tags: ['Build or Buy', 'Library Migration'],
         explanation: 'About 41 percent of the projects removed at least one library, and 8 to 25 percent replaced one ' +
             'with another. Migrations cluster in logging, JSON, testing and web-service libraries. A library you pick ' +
@@ -99,7 +99,7 @@ const midQuestions = [
         b: 'Size',
         c: 'Cost',
         e: 'Branding',
-        mmr: 100,
+        mmr: 200,
         tags: ['Build or Buy', 'Component Selection'],
         explanation: 'Practitioners ranked cost as the most important attribute when they select a component, and some ' +
             'still treated in-house development as the only option. Larger organizations with mature products were ' +
@@ -112,7 +112,7 @@ const midQuestions = [
         b: 'Fully frozen',
         c: 'More stable',
         e: 'Less clear',
-        mmr: 100,
+        mmr: 200,
         tags: ['Scope Change & Prioritization', 'Client Knowledge'],
         explanation: 'A survey of 205 US managers of outsourced IT projects found that client knowledge of the ' +
             'technologies went with more stable requirements. Stable requirements in turn improved client satisfaction ' +
@@ -125,7 +125,7 @@ const midQuestions = [
         b: 'Same success',
         c: 'Higher success',
         e: 'Halved success',
-        mmr: 100,
+        mmr: 200,
         tags: ['Scope Change & Prioritization', 'Flexible Scope'],
         explanation: 'In 35 Norwegian public-sector projects, flexible scope and frequent delivery raised the success ' +
             'rate of contracted software work. A related study names agile practices as part of why contract types ' +

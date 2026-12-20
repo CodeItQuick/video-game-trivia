@@ -6,7 +6,7 @@ const staffQuestions = [
         b: 'In-house wins',
         c: 'Little evidence',
         e: 'Outsource wins',
-        mmr: 100,
+        mmr: 400,
         tags: ['Build or Buy', 'Evidence Base'],
         explanation: 'A literature review of 24 primary studies found little evidence on how the component origin ' +
             'changes cost, time or quality. It is a statement about the evidence, not a verdict on any option.'
@@ -18,7 +18,7 @@ const staffQuestions = [
         b: 'Vendor rankings',
         c: 'Expert judgment',
         e: 'Random draws',
-        mmr: 100,
+        mmr: 400,
         tags: ['Build or Buy', 'Sourcing Decisions'],
         explanation: 'A survey with 188 responses and a case survey of 22 industrial cases found that component sourcing ' +
             'decisions rest mainly on expert judgment. The optimization methods from research are rarely used.'
@@ -30,7 +30,7 @@ const staffQuestions = [
         b: 'Over half positive',
         c: 'Roughly split',
         e: 'All negative',
-        mmr: 100,
+        mmr: 400,
         tags: ['Build or Buy', 'Decision Outcomes'],
         explanation: 'Of the 22 cases, the final decision was perceived negatively in nine and positively in seven. ' +
             'Confident sourcing choices often look worse in hindsight.'
@@ -42,7 +42,7 @@ const staffQuestions = [
         b: 'Benchmark trials',
         c: 'First fit',
         e: 'Vendor advice',
-        mmr: 100,
+        mmr: 400,
         tags: ['Build or Buy', 'Library Selection'],
         explanation: 'Interviews and surveys across Norwegian companies, practitioners and open-source projects agree: ' +
             'developers select open-source components by first fit, not best fit, in an ad hoc way. They seldom use ' +
@@ -55,7 +55,7 @@ const staffQuestions = [
         b: 'Longer fixes',
         c: 'Fewer defects',
         e: 'Unchanged defects',
-        mmr: 100,
+        mmr: 400,
         tags: ['Build or Buy', 'Software Reuse'],
         explanation: 'Systematic reuse related to lower defect density and less effort to correct problems. The studies ' +
             'were observational and combined by vote counting, and productivity gains appeared in only three of them.'
@@ -67,7 +67,7 @@ const staffQuestions = [
         b: 'Widely adopted',
         c: 'Rarely field-tested',
         e: 'Legally required',
-        mmr: 100,
+        mmr: 400,
         tags: ['Scope Change & Prioritization', 'Technique Evidence'],
         explanation: 'Two literature reviews of 73 and 102 papers found that most proposed prioritization techniques lack ' +
             'evaluation in real industrial settings. Scalability is their main limit.'
@@ -79,7 +79,7 @@ const staffQuestions = [
         b: 'Fixed timelines',
         c: 'Little guidance',
         e: 'Required metrics',
-        mmr: 100,
+        mmr: 400,
         tags: ['Proofs of Concept & Prototypes', 'Proof of Concept'],
         explanation: 'Proofs of concept are conceptually underdefined. The literature describes their outcomes but rarely ' +
             'their process. This comes from one research group, and one of its papers is a preprint.'
@@ -91,7 +91,7 @@ const staffQuestions = [
         b: 'Weak skills',
         c: 'Deliberate trade-off',
         e: 'Investor rules',
-        mmr: 100,
+        mmr: 400,
         tags: ['Proofs of Concept & Prototypes', 'Startups'],
         explanation: 'Startups take on technical debt on purpose to reach a good-enough level. They trade speed to market ' +
             'against restructuring later. The finding comes from interview and grounded-theory studies.'
@@ -103,7 +103,7 @@ const staffQuestions = [
         b: 'System design',
         c: 'Test code',
         e: 'Package versions',
-        mmr: 100,
+        mmr: 400,
         tags: ['Proofs of Concept & Prototypes', 'Debt Location'],
         explanation: 'Across 86 startup cases, most technical debt accumulated in testing, and larger startup teams ' +
             'accumulated more of it.'
@@ -115,7 +115,7 @@ const staffQuestions = [
         b: 'Sales alone',
         c: 'Joint decision',
         e: 'Fixed policy',
-        mmr: 100,
+        mmr: 400,
         tags: ['Proofs of Concept & Prototypes', 'Experiment Objects'],
         explanation: 'In eight companies, the choice of experiment object was a collaborative decision oriented to the ' +
             'customer. No single role or fixed rule made it.'
