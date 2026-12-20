@@ -290,7 +290,7 @@ Declare the categories in `solution-scoping-categories.ts` with `converting-a-ba
 ---
 
 ### QUIZ-1025 · Hold the Solution Scoping tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1024
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -301,6 +301,8 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 - A test fails when the tiers differ by more than a tenth
 - A test fails when a category falls below the floor
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20 in `32439bbf`. `domain/tests/solution-scoping-bank.test.ts` holds six tests, copied from the E70 guard: two tags a question, a known category first, a category only in the first tag, no unused category, a per-category floor, and the tiers within a tenth. The floor is 6, the whole of Proofs of Concept & Prototypes. A floor of 7 fails and 6 passes. The no-empty-cell guard ships with round 1, because 5 cells are empty today. Domain 1122 and server 446 tests pass, and the domain linter reports 0 errors.
 
 ---
 
@@ -1640,7 +1642,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1022 | Grow the Customer Discovery bank, round 4 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1023 | Grow the Customer Discovery bank, round 5 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1024 | Group the Solution Scoping bank into categories | E71 Solution Scoping Bank Depth | P2 | Yes |
-| QUIZ-1025 | Hold the Solution Scoping tiers level and ratchet a per-category floor | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1025 | Hold the Solution Scoping tiers level and ratchet a per-category floor | E71 Solution Scoping Bank Depth | P2 | Yes |
 | QUIZ-1026 | Take the Solution Scoping ledger to L3 | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1027 | Harvest the folklore the Solution Scoping distractors need | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1028 | Evidence for the thinnest Solution Scoping categories | E71 Solution Scoping Bank Depth | P2 | No |
