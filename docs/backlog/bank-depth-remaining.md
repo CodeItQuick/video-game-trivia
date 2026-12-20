@@ -909,7 +909,7 @@ The bank sits on two tracks. Each round ticket runs `server/tests/role-track.tes
 
 ---
 
-### QUIZ-1063 · Open a APIs & HTTP evidence ledger and take it to L2
+### QUIZ-1063 · Open an APIs & HTTP evidence ledger and take it to L2
 **Type:** Content | **Priority:** P2
 **Depends on:** none
 
@@ -1648,7 +1648,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1060 | Grow the Pilots & Handover bank, round 3 of five | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1061 | Grow the Pilots & Handover bank, round 4 of five | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1062 | Grow the Pilots & Handover bank, round 5 of five | E73 Pilots & Handover Bank Depth | P2 | No |
-| QUIZ-1063 | Open a APIs & HTTP evidence ledger and take it to L2 | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1063 | Open an APIs & HTTP evidence ledger and take it to L2 | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1064 | Group the APIs & HTTP bank into categories | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1065 | Hold the APIs & HTTP tiers level and ratchet a per-category floor | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1066 | Take the APIs & HTTP ledger to L3 | E74 APIs & HTTP Bank Depth | P2 | No |
