@@ -656,7 +656,7 @@ About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 
 ---
 
 ### QUIZ-1045 · Offer the Systems Integration topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1044
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -667,6 +667,8 @@ Turn on `topicsPickable` for the bank, as QUIZ-340 did.
 - The lobby offers the categories of the bank
 - `server/tests/drafted-topics.test.js` covers the bank
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20. `systems-integration-quiz.definition.ts` sets `topicsPickable: true`, and `systems-integration` leaves `UNDER_CONVERSION`, which is empty again. Every line holds 17 or more questions and no cell is empty, so each pick fills a sitting. `drafted-topics.test.js` passes 18 tests. Frontend 1518 tests pass, the build passes and the frontend lint reports 0 errors. The interface review found no actionable finding: the picker is shared, and its longest label (29 characters) is shorter than labels it already shows.
 
 ---
 
@@ -1702,7 +1704,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1042 | Take the remaining Systems Integration categories to the gate | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1043 | Map the Systems Integration ledger to the bank at L4 | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1044 | Grow the Systems Integration bank, round 1 of five | E72 Systems Integration Bank Depth | P2 | Yes |
-| QUIZ-1045 | Offer the Systems Integration topics in the picker | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1045 | Offer the Systems Integration topics in the picker | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1046 | Grow the Systems Integration bank, round 2 of five | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1047 | Grow the Systems Integration bank, round 3 of five | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1048 | Grow the Systems Integration bank, round 4 of five | E72 Systems Integration Bank Depth | P2 | No |

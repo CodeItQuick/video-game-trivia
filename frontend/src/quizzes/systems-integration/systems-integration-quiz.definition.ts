@@ -13,6 +13,7 @@ export const systemsIntegrationQuizDefinition: QuizDefinition = {
   questionerType: 'systems-integration',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: rankedGameOver({
     quizName: 'Systems Integration Quiz',
     ranks: [
