@@ -1742,6 +1742,8 @@ exists for the e2e suite.
 stem is also a system design stem, so the draw resolves to the other bank's
 claim. That is QUIZ-247, and the fix for this ticket likely waits on it.
 
+**Seen again 2026-12-20**, once in the first full run of the E72 close and once in three later domain runs on an unchanged tree. The other two runs and the next full run passed.
+
 **Acceptance Criteria:**
 - The cause is found and written in the Shipped note, for example a citation
   lookup by stem that misses, or a draw that returns no question
