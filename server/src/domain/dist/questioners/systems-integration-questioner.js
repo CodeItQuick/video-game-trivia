@@ -9,7 +9,9 @@ const junior_js_1 = __importDefault(require("../systems-integration-questions/ju
 const mid_js_1 = __importDefault(require("../systems-integration-questions/mid.js"));
 const senior_js_1 = __importDefault(require("../systems-integration-questions/senior.js"));
 const staff_js_1 = __importDefault(require("../systems-integration-questions/staff.js"));
+const systems_integration_categories_js_1 = require("../systems-integration-questions/systems-integration-categories.js");
 class SystemsIntegrationQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = systems_integration_categories_js_1.SYSTEMS_INTEGRATION_CATEGORIES;
     constructor() {
         super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
             easy: 'The category is Systems Integration (Junior Integration Engineer)',

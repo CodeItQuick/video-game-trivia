@@ -9,7 +9,7 @@ const staffQuestions = [
         c: 'Organization and governance',
         e: 'Data volume',
         mmr: 400,
-        tags: ['Organization', 'Governance'],
+        tags: ['Organizations & Partners', 'Governance'],
         explanation: 'Qualitative studies, among them a 20-year ERP case and interviews with integration professionals, found most integration challenges to be social and organizational. Management and governance problems affected integrations from design through maintenance.'
     },
     {
@@ -20,7 +20,7 @@ const staffQuestions = [
         c: 'Trust and investment',
         e: 'Strict deadlines',
         mmr: 400,
-        tags: ['Partnerships', 'Power and Trust'],
+        tags: ['Organizations & Partners', 'Power and Trust'],
         explanation: 'Surveys of EDI, electronic data interchange, between buyers and suppliers found that coercive power did not raise use of the system. Trust and reciprocal investment by the stronger partner did. The data comes from EDI research of the 1990s and 2000s.'
     },
     {
@@ -31,7 +31,7 @@ const staffQuestions = [
         c: 'Pressure and readiness',
         e: 'Vendor reputation',
         mmr: 400,
-        tags: ['Partnerships', 'Adoption'],
+        tags: ['Organizations & Partners', 'Adoption'],
         explanation: 'Survey studies found that external pressure and organizational readiness predicted the intent to adopt EDI more strongly than perceived benefits. Institutional pressures also influenced that intent.'
     },
     {
@@ -42,7 +42,7 @@ const staffQuestions = [
         c: 'Self-initiated firms',
         e: 'Both equally',
         mmr: 400,
-        tags: ['Partnerships', 'Adoption'],
+        tags: ['Organizations & Partners', 'Adoption'],
         explanation: 'In 201 firms, those that adopted on their own initiative integrated the exchanged data into their internal applications better than those that adopted under partner pressure. A firm that is pushed onto the link connects it, but leaves the data outside its own systems.'
     },
     {
@@ -53,7 +53,7 @@ const staffQuestions = [
         c: 'Far below',
         e: 'Slightly above',
         mmr: 400,
-        tags: ['Identity Federation', 'Adoption'],
+        tags: ['Standards & Data Exchange', 'Adoption'],
         explanation: 'Surveys, a literature review and interview studies found that federated identity between organizations stayed far below the predicted adoption for a decade, although the technology was mature. Several studies come from the Norwegian oil and gas industry.'
     },
     {
@@ -64,7 +64,7 @@ const staffQuestions = [
         c: 'Trust and contracts',
         e: 'Browser support',
         mmr: 400,
-        tags: ['Identity Federation', 'Barriers'],
+        tags: ['Standards & Data Exchange', 'Barriers'],
         explanation: 'Studies named trust between partners, the cost of contracts, liability and complexity as the main barriers to federated identity between organizations. Some benefits of adoption were offset by these challenges. The protocol was the easy part.'
     },
     {
@@ -75,7 +75,7 @@ const staffQuestions = [
         c: 'About a third',
         e: 'All of it',
         mmr: 400,
-        tags: ['Identity Federation', 'Conformance'],
+        tags: ['Standards & Data Exchange', 'Conformance'],
         explanation: 'An average OAuth provider left 34 percent of the security specifications unimplemented, and 7 of 14 providers fully complied with the native-app best practice. Test the provider that you have, not the standard that it names.'
     },
     {
@@ -86,7 +86,7 @@ const staffQuestions = [
         c: 'Very high',
         e: 'Neutral',
         mmr: 400,
-        tags: ['Legacy Systems', 'Perceived Value'],
+        tags: ['Legacy Modernization', 'Perceived Value'],
         explanation: 'In 26 interviews and 198 survey responses, practitioners valued their legacy systems highly. The modernization challenges that they reported were business and organizational as well as technical.'
     },
     {
@@ -97,7 +97,7 @@ const staffQuestions = [
         c: 'Rarely',
         e: 'Perfectly',
         mmr: 400,
-        tags: ['Legacy Systems', 'Modernization Methods'],
+        tags: ['Legacy Modernization', 'Modernization Methods'],
         explanation: 'One study judged 97 percent of academic methods for legacy modernization unfit for industrial purposes, and a mapping study found that the literature lacks empirical studies of their benefits.'
     },
     {
@@ -108,7 +108,7 @@ const staffQuestions = [
         c: 'Benefits and downsides',
         e: 'Only downsides',
         mmr: 400,
-        tags: ['Organization', 'Integration Value'],
+        tags: ['Organizations & Partners', 'Integration Value'],
         explanation: 'In 51 interviews and 926 survey responses across three organizations, practitioners reported downsides of application integration as well as benefits. The value of integration was usually assumed with no evidence.'
     },
 ];

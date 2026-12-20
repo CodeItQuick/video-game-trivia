@@ -12,4 +12,4 @@ QUIZ-474 and QUIZ-482.
 `ai-security` sat here between QUIZ-448 and QUIZ-456, and `customer-discovery`
 between QUIZ-1011 and QUIZ-1019.
 */
-export const UNDER_CONVERSION = new Set(['solution-scoping']);
+export const UNDER_CONVERSION = new Set(['solution-scoping', 'systems-integration']);

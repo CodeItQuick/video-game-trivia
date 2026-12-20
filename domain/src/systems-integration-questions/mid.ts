@@ -7,7 +7,7 @@ const midQuestions = [
         c: 'Roughly a sixth',
         e: 'None at all',
         mmr: 200,
-        tags: ['Provider APIs', 'Versioning'],
+        tags: ['Provider APIs & Documentation', 'Versioning'],
         explanation: 'Of 3,075 web APIs that use semantic versioning, 517 consistently released a major version for a breaking change, and 1,970 sometimes broke clients in a minor or patch version. The data comes from open-source OpenAPI descriptions.'
     },
     {
@@ -18,7 +18,7 @@ const midQuestions = [
         c: 'Almost never',
         e: 'Most times',
         mmr: 200,
-        tags: ['Provider APIs', 'Deprecation'],
+        tags: ['Provider APIs & Documentation', 'Deprecation'],
         explanation: 'Of 41,627 OpenAPI APIs, 0.6 percent deprecated operations before they removed them, and 24.6 percent removed operations with no warning. Do not rely on a deprecation notice to give you time.'
     },
     {
@@ -29,7 +29,7 @@ const midQuestions = [
         c: 'About 5 percent',
         e: 'About 30 percent',
         mmr: 200,
-        tags: ['Provider APIs', 'Deprecation'],
+        tags: ['Provider APIs & Documentation', 'Deprecation'],
         explanation: 'In the same collection of OpenAPI descriptions, only 5.2 percent of explicitly deprecated operations ended with a removal. A deprecation flag says little about when, or if, the operation goes.'
     },
     {
@@ -40,7 +40,7 @@ const midQuestions = [
         c: 'Provider shutdown',
         e: 'Compiler errors',
         mmr: 200,
-        tags: ['Provider APIs', 'Forced Migration'],
+        tags: ['Provider APIs & Documentation', 'Forced Migration'],
         explanation: 'Studies of popular web APIs found that the provider often stops serving the old version, so the client cannot stay on it. Unlike a library, you cannot pin a web API that you do not host.'
     },
     {
@@ -51,7 +51,7 @@ const midQuestions = [
         c: 'The provider',
         e: 'End users',
         mmr: 200,
-        tags: ['Provider APIs', 'Forced Migration'],
+        tags: ['Provider APIs & Documentation', 'Forced Migration'],
         explanation: 'Interviewed developers and a national developer survey report that the provider sets the pace of change and the client developers must follow it. Plan capacity for changes that you did not choose.'
     },
     {
@@ -62,7 +62,7 @@ const midQuestions = [
         c: 'Ambiguity and errors',
         e: 'Long pages',
         mmr: 200,
-        tags: ['Documentation', 'Doc Defects'],
+        tags: ['Provider APIs & Documentation', 'Doc Defects'],
         explanation: 'Two surveys found ambiguity, incompleteness and incorrectness to be the most severe documentation problems. Some developers changed to another API because of them. Presentation problems ranked lower.'
     },
     {
@@ -73,7 +73,7 @@ const midQuestions = [
         c: 'Inadequately',
         e: 'Always fully',
         mmr: 200,
-        tags: ['Documentation', 'Behavioral Changes'],
+        tags: ['Provider APIs & Documentation', 'Behavioral Changes'],
         explanation: 'In Java and Maven, library developers did not adequately document the exceptions that precondition violations threw in behavioral breaking changes. A client usually learns about them from a failing test or from production.'
     },
     {
@@ -84,7 +84,7 @@ const midQuestions = [
         c: 'Compatibility issues',
         e: 'Unit naming',
         mmr: 200,
-        tags: ['Data Exchange', 'Compatibility'],
+        tags: ['Standards & Data Exchange', 'Compatibility'],
         explanation: 'The study found that compatibility issues form a separate problem area, in addition to the usual processing stages of a pipeline. Data from another system brings its own kind of failure.'
     },
     {
@@ -95,7 +95,7 @@ const midQuestions = [
         c: 'Missing timeouts',
         e: 'Large payloads',
         mmr: 200,
-        tags: ['Integration Failure', 'Timeouts'],
+        tags: ['Integration Failures', 'Timeouts'],
         explanation: 'The root causes found in 11 cloud server systems were misused timeouts, missing timeouts, incorrect timeout handling, unnecessary timeouts and clock drift. A call with no timeout at all is one of them.'
     },
     {
@@ -106,7 +106,7 @@ const midQuestions = [
         c: 'Opposite directions',
         e: 'Both unchanged',
         mmr: 200,
-        tags: ['Integration Failure', 'Retries'],
+        tags: ['Integration Failures', 'Retries'],
         explanation: 'In a controlled experiment over 125 configurations, larger retry parameters reduced response time but increased execution time, and the effect grew as the failure rate grew. The experiment covered two libraries.'
     },
 ];

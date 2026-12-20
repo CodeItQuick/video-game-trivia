@@ -9,7 +9,7 @@ const juniorQuestions = [
         c: 'Poor documentation',
         e: 'Network access',
         mmr: 100,
-        tags: ['Documentation', 'API Learning'],
+        tags: ['Provider APIs & Documentation', 'API Learning'],
         explanation: 'Field studies of over 440 Microsoft developers and a survey of 323 developers found that the most severe obstacles to learning a new API concern its documentation and other learning resources. Tools and language features ranked lower.'
     },
     {
@@ -20,7 +20,7 @@ const juniorQuestions = [
         c: 'Undocumented behavior',
         e: 'Strict rate limits',
         mmr: 100,
-        tags: ['Documentation', 'Hidden Behavior'],
+        tags: ['Provider APIs & Documentation', 'Hidden Behavior'],
         explanation: 'Developers at Microsoft named API behavior that the documentation does not explain as a distinct obstacle. Other surveys found ambiguity, gaps and errors in API documentation. Treat the documentation of a system you do not own as a claim to test, not as an exact account of how it behaves.'
     },
     {
@@ -31,7 +31,7 @@ const juniorQuestions = [
         c: 'Bad request data',
         e: 'Server bugs',
         mmr: 100,
-        tags: ['Provider APIs', 'Error Recovery'],
+        tags: ['Integration Failures', 'Error Recovery'],
         explanation: 'Most integration faults traced to invalid or missing request data that the consumer sent. Consumers also named missing guidance on how to recover from errors as a main challenge. The study covers one payment provider only.'
     },
     {
@@ -42,7 +42,7 @@ const juniorQuestions = [
         c: 'Authorization',
         e: 'Compression',
         mmr: 100,
-        tags: ['Provider APIs', 'Authorization'],
+        tags: ['Provider APIs & Documentation', 'Authorization'],
         explanation: 'Studies of Stack Overflow posts found authorization to be one of the main topics of questions about web services, and authorization errors one of the issue types that web API users meet. Budget time for credentials and permissions.'
     },
     {
@@ -53,7 +53,7 @@ const juniorQuestions = [
         c: 'Wrong data types',
         e: 'Slow queries',
         mmr: 100,
-        tags: ['Data Exchange', 'Pipeline Faults'],
+        tags: ['Standards & Data Exchange', 'Pipeline Faults'],
         explanation: 'A study of GitHub projects and Stack Overflow posts found incorrect data types to be the leading root cause of data issues in pipelines, at 33 percent. Data integration and ingestion was the most frequent topic of developer questions, at 47 percent.'
     },
     {
@@ -64,7 +64,7 @@ const juniorQuestions = [
         c: 'About 60 percent',
         e: 'Every time',
         mmr: 100,
-        tags: ['Integration Failure', 'Timeouts'],
+        tags: ['Integration Failures', 'Timeouts'],
         explanation: 'In 11 open-source cloud server systems, 60 percent of timeout bugs produced no error message, and 12 percent produced a misleading one. Do not expect a timeout to announce itself in the logs.'
     },
     {
@@ -75,7 +75,7 @@ const juniorQuestions = [
         c: 'Often defective',
         e: 'Always safe',
         mmr: 100,
-        tags: ['Integration Failure', 'Retries'],
+        tags: ['Integration Failures', 'Retries'],
         explanation: 'A study of retry issues in large systems found retry logic difficult to implement and test, and its ad hoc versions carried real defects. More retries also do not always make an integration more reliable, because retries can add load to a dependency that is already failing.'
     },
     {
@@ -86,7 +86,7 @@ const juniorQuestions = [
         c: 'Almost half',
         e: 'About 5 percent',
         mmr: 100,
-        tags: ['Provider APIs', 'Versioning'],
+        tags: ['Provider APIs & Documentation', 'Versioning'],
         explanation: 'For Maven clients, almost half of the breaking changes that hit clients arrived in minor or patch updates, and so did most behavioral breaks that failed client tests. A version number that follows semantic versioning does not guarantee a safe upgrade. The data covers Java and Maven only.'
     },
     {
@@ -97,7 +97,7 @@ const juniorQuestions = [
         c: 'Changes and docs',
         e: 'Format and size',
         mmr: 100,
-        tags: ['Provider APIs', 'Consumer Problems'],
+        tags: ['Provider APIs & Documentation', 'Consumer Problems'],
         explanation: 'Consumers rated changes from API evolution and documentation that is missing or poor as the most critical problems. A case study of evolving web APIs reports the same pair.'
     },
     {
@@ -108,7 +108,7 @@ const juniorQuestions = [
         c: 'About five',
         e: 'About two hundred',
         mmr: 100,
-        tags: ['Provider APIs', 'Developer Questions'],
+        tags: ['Provider APIs & Documentation', 'Developer Questions'],
         explanation: 'About five dominant topics covered at least half of the questions that client developers asked about each web API. A short list of known trouble spots covers most of the work.'
     },
 ];

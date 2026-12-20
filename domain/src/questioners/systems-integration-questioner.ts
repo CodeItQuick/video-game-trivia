@@ -3,8 +3,11 @@ import juniorQuestions from '../systems-integration-questions/junior.js';
 import midQuestions from '../systems-integration-questions/mid.js';
 import seniorQuestions from '../systems-integration-questions/senior.js';
 import staffQuestions from '../systems-integration-questions/staff.js';
+import { SYSTEMS_INTEGRATION_CATEGORIES } from '../systems-integration-questions/systems-integration-categories.js';
 
 export class SystemsIntegrationQuestioner extends TieredQuestioner {
+    readonly categories: readonly string[] = SYSTEMS_INTEGRATION_CATEGORIES;
+
     constructor() {
         super(juniorQuestions, midQuestions, seniorQuestions, staffQuestions, {
             easy:    'The category is Systems Integration (Junior Integration Engineer)',
