@@ -329,5 +329,203 @@ const juniorQuestions = [
         tags: ['Stakeholders & Users', 'Executive Support'],
         explanation: 'Meta-analyses found that top management support has a significant, moderate positive effect on the success of information system implementations. Success here means use, satisfaction and net benefits. The size of the effect changes with how success is measured.'
     },
+    {
+        setup: 'Your senior architect says that experts never copy a sample design. A lab study gave faculty and students one example.',
+        question: 'How did faculty fixation compare with novice fixation?',
+        a: 'Far lower',
+        b: 'Slightly lower',
+        c: 'About equal',
+        e: 'Far higher',
+        mmr: 100,
+        tags: ['Problem Framing', 'Design Fixation'],
+        explanation: 'Engineering design faculty fixated on a provided example about as much as novice designers did. The study used US mechanical engineering faculty and students on lab tasks, not software engineers.'
+    },
+    {
+        setup: 'After each price question in your survey, you ask respondents how sure they are about their answer.',
+        question: 'What does the certainty follow-up do to hypothetical bias?',
+        a: 'Raises it',
+        b: 'No effect',
+        c: 'Reduces it',
+        e: 'Doubles it',
+        mmr: 100,
+        tags: ['Validating Demand', 'Certainty Follow-up'],
+        explanation: 'Studies found that a follow-up question about certainty reduces hypothetical bias in stated willingness to pay. The fix is for hypothetical questions only. In real-payment settings it distorted demand estimates.'
+    },
+    {
+        setup: 'You have budget for ten user conversations about a billing tool. You can run them one to one or in groups.',
+        question: 'Which format gives more distinct ideas per person?',
+        a: 'Focus groups',
+        b: 'Panel debates',
+        c: 'Individual interviews',
+        e: 'Town halls',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Interviews vs Groups'],
+        explanation: 'Per person, individual interviews produced more distinct ideas than focus groups, with more depth and detail. The evidence comes from health and market research, not from requirements work. One group session and one interview produced similar counts.'
+    },
+    {
+        setup: 'You plan to skip the recording and rely on the notes that you take during the interview.',
+        question: 'What do live interview notes tend to miss?',
+        a: 'Nothing much',
+        b: 'Only opinions',
+        c: 'Many details',
+        e: 'Only names',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Interview Notes'],
+        explanation: 'Notes taken during an interview, even by trained and experienced interviewers, left out a large share of the details. They also seldom recorded the questions asked. This evidence comes from forensic interviewers.'
+    },
+    {
+        setup: 'Clerks on the client site refuse to use the new scheduling screen. A teammate says people resist change by nature.',
+        question: 'What is your best first move with this resistance?',
+        a: 'Mandate usage',
+        b: 'Ignore it',
+        c: 'Investigate complaints',
+        e: 'Escalate upward',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'User Resistance'],
+        explanation: 'Case studies found that user resistance is often functional. It signals real problems with the system or its effects. Implementers who fix those problems respond differently from those who try to talk users out of it. The evidence covers implementation after the build.'
+    },
+    {
+        setup: 'You show a client team a sample dashboard and warn them that its layout has a flaw.',
+        question: 'What do designers do with flaws after a warning?',
+        a: 'Avoid them',
+        b: 'Report them',
+        c: 'Copy them',
+        e: 'Fix them',
+        mmr: 100,
+        tags: ['Problem Framing', 'Example Copying'],
+        explanation: 'Designers copy the flawed features of an example into their own designs even after a warning. The studies used engineering students, and warnings did work for unfamiliar features in one study.'
+    },
+    {
+        setup: 'You want to know whether a warehouse team will use a new scanning app.',
+        question: 'Which question best predicts their future scanning behavior?',
+        a: 'Ideal features',
+        b: 'Price tolerance',
+        c: 'Past behavior',
+        e: 'Future plans',
+        mmr: 100,
+        tags: ['Validating Demand', 'Past Behavior'],
+        explanation: 'Research found that how often a person did something in the past predicts future behavior beyond a stated intention. For a new product, ask about past behavior on the problem, not about the product.'
+    },
+    {
+        setup: 'A client manager says ten people brainstorming together will produce more ideas than ten people working alone.',
+        question: 'Which way do ten people yield the most ideas?',
+        a: 'One big group',
+        b: 'Three small groups',
+        c: 'Everyone alone',
+        e: 'Pairs together',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Solo vs Group'],
+        explanation: 'People who generate ideas alone and then pool them produce more ideas, and often better ones, than the same number in an interacting group. The loss grows with group size. This is lab research, mostly with students.'
+    },
+    {
+        setup: 'Untrained police interviewers were recorded, and each of their questions was coded as open or closed.',
+        question: 'What share of the police questions were open?',
+        a: 'About half',
+        b: 'Most of them',
+        c: 'Under a fifth',
+        e: 'Nearly all',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Question Types'],
+        explanation: 'Without training, interviewers asked few open questions. In one police sample, only 6 to 18 percent of questions were open. Police and child protection interviewers were measured, not software analysts.'
+    },
+    {
+        setup: 'A client says its departments all share the goals of the new system, so conflict will not come up.',
+        question: 'How common are conflicts in system projects?',
+        a: 'Rare',
+        b: 'Occasional',
+        c: 'Pervasive',
+        e: 'Unusual',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'Stakeholder Conflict'],
+        explanation: 'A synthesis of published cases and a practitioner interview study found conflicts pervasive in information system projects. Requirement conflicts come from social causes as well as technical ones. The samples are small.'
+    },
+    {
+        setup: 'Before a design workshop, you hand the client team several example screens.',
+        question: 'What happened to the variety of ideas with examples?',
+        a: 'Rose',
+        b: 'Unchanged',
+        c: 'Fell',
+        e: 'Vanished',
+        mmr: 100,
+        tags: ['Problem Framing', 'Examples'],
+        explanation: 'Across 43 design studies, examples led designers to produce fewer categories of ideas. The ideas that they did produce were more novel. Most participants were students.'
+    },
+    {
+        setup: 'You ask users face to face whether they like the prototype. A web survey asks the same question.',
+        question: 'Where will users give more flattering prototype answers?',
+        a: 'Web survey',
+        b: 'Both equally',
+        c: 'In person',
+        e: 'Paper survey',
+        mmr: 100,
+        tags: ['Validating Demand', 'Interview Mode'],
+        explanation: 'Respondents give more socially desirable answers to an interviewer than in a self-administered or web survey. The effect is for sensitive and evaluative topics. No study of product concept interviews returned.'
+    },
+    {
+        setup: 'Your workshop of eight produced fewer ideas than the same eight people would produce alone.',
+        question: 'What explains most of that workshop idea loss?',
+        a: 'Free riding',
+        b: 'Fear of judgment',
+        c: 'Turn taking',
+        e: 'Low expertise',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Group Idea Loss'],
+        explanation: 'Lab experiments found that most of the loss comes from production blocking: members can speak only one at a time. Free riding and fear of judgment explained less of the loss. These are social psychology experiments, not requirements workshops.'
+    },
+    {
+        setup: 'Your firm wants analysts to ask more open questions. One option is repeated practice with expert feedback.',
+        question: 'What did such training do to open question use?',
+        a: 'Reduced it',
+        b: 'Stopped it',
+        c: 'Raised it',
+        e: 'Froze it',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Training'],
+        explanation: 'Interview training with repeated practice and expert feedback raised the use of open questions, and the gain carried over to real interviews. The evidence comes from police and child protection interviewers.'
+    },
+    {
+        setup: 'Requirements on your pilot change every week. A teammate says the changes cost nothing because the team is agile.',
+        question: 'What do volatile requirements do to schedule and cost?',
+        a: 'Reduce overruns',
+        b: 'No effect',
+        c: 'Increase overruns',
+        e: 'Halve costs',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'Requirements Volatility'],
+        explanation: 'Survey data on software projects found that requirements volatility significantly increases schedule and cost overruns. Frequent communication between users and developers went with more stable requirements. The data show correlation, not cause.'
+    },
+    {
+        setup: 'You brainstorm alone for thirty minutes, and you sketch one concept early.',
+        question: 'What can beginners fixate on besides given examples?',
+        a: 'Client budget',
+        b: 'Team rules',
+        c: 'Own concept',
+        e: 'Tool limits',
+        mmr: 100,
+        tags: ['Problem Framing', 'Design Fixation'],
+        explanation: 'Beginning engineers fixated on their own first concept, not only on examples from someone else. The evidence comes from individual 30-minute brainstorming sessions.'
+    },
+    {
+        setup: 'A founder says that involving customers early has no downside, so every team must do it.',
+        question: 'What did early customer involvement cost founders?',
+        a: 'Lost revenue',
+        b: 'Nothing',
+        c: 'Delayed launch',
+        e: 'Smaller market',
+        mmr: 100,
+        tags: ['Validating Demand', 'Early Involvement'],
+        explanation: 'A panel study of US founders found that early customer involvement helps build offerings that customers pay for. It also delays launch. The study did not cover enterprise buyers.'
+    },
+    {
+        setup: 'After a group brainstorm, the client team says it was their most productive session ever.',
+        question: 'How do groups rate their own idea output?',
+        a: 'About right',
+        b: 'Too low',
+        c: 'Too high',
+        e: 'At random',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Self-Assessment'],
+        explanation: 'Members of interacting groups rate their idea output more favorably than people who worked alone, although they produced fewer ideas. Lab and corporate studies found this. A good feeling after a session is not evidence of more ideas.'
+    },
 ];
 exports.default = juniorQuestions;

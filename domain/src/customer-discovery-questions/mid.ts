@@ -327,6 +327,204 @@ const midQuestions = [
         tags: ['Stakeholders & Users', 'User Proxies'],
         explanation: 'Studies of agile lean inception projects found that business representatives and developers who stand in for end users misjudge end-user needs. End users present early improve the fit of the software. The gap shrinks when the buyer is also the daily user.'
     },
+    {
+        setup: 'Your pilot keeps slipping because the client changes its priorities every sprint.',
+        question: 'How did practitioners rate the consequences of moving targets?',
+        a: 'Trivial',
+        b: 'Cosmetic',
+        c: 'Critical',
+        e: 'Beneficial',
+        mmr: 200,
+        tags: ['Problem Framing', 'Moving Targets'],
+        explanation: 'Practitioners reported moving targets, incomplete requirements and communication flaws as common, with critical consequences, project failure included. These consequences are perceived, not measured.'
+    },
+    {
+        setup: 'An I-Corps science team states hypotheses, probes customers, then narrows its idea.',
+        question: 'How do these lean steps relate in studies?',
+        a: 'Conflict',
+        b: 'Unrelated',
+        c: 'Linked',
+        e: 'Random',
+        mmr: 200,
+        tags: ['Validating Demand', 'Lean Startup'],
+        explanation: 'Studies of NSF I-Corps teams found that hypothesis formulation, probing and idea convergence link up as the lean model predicts. Lean capability also related to performance in surveyed startups.'
+    },
+    {
+        setup: 'You must gather usability requirements for a graphical interface from client users.',
+        question: 'Which interview style elicited usability needs better?',
+        a: 'Free conversation',
+        b: 'Email exchange',
+        c: 'Guided method',
+        e: 'Phone chat',
+        mmr: 200,
+        tags: ['Elicitation Techniques', 'Usability Requirements'],
+        explanation: 'An experiment found that a structured, guided interview method elicited usability requirements better than unstructured interviews. It cost no efficiency and did not change user satisfaction. It was not tested on other requirement types.'
+    },
+    {
+        setup: 'Several analysts run the same script with client staff. Some questions ask facts and some ask attitudes.',
+        question: 'Which questions vary most with who asks them?',
+        a: 'Factual questions',
+        b: 'Opening questions',
+        c: 'Attitude questions',
+        e: 'Short questions',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Interviewer Effects'],
+        explanation: 'Attitude questions and other non-factual questions were more prone to interviewer effects than factual ones, and so were questions asked later. The evidence comes from scripted face-to-face surveys in 28 European countries.'
+    },
+    {
+        setup: 'A client doubts that user involvement helps, and cites one project where it hurt.',
+        question: 'Of 87 involvement studies, how many found positive effects?',
+        a: 'Almost none',
+        b: 'All of them',
+        c: 'Over half',
+        e: 'About a tenth',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'User Involvement'],
+        explanation: 'Of 87 studies, 52 were positive, 12 negative and 23 uncertain. Involvement helps in most studies but not in all. The base is mostly organizational systems from 1980 to 2012.'
+    },
+    {
+        setup: 'Your team runs 5 Whys on a recurring outage. In a 91-case study, many analyses broke down.',
+        question: 'What share lacked a proper cause-and-effect chain?',
+        a: 'About 5 percent',
+        b: 'About 20 percent',
+        c: 'About 48 percent',
+        e: 'About 95 percent',
+        mmr: 200,
+        tags: ['Problem Framing', '5 Whys'],
+        explanation: 'In 91 industrial 5 Whys cases, 48 percent lacked a proper cause-and-effect chain. Only 40 percent eliminated the root cause. The cases were manufacturing defects in a lean six sigma setting.'
+    },
+    {
+        setup: 'Your client prices a service from a hypothetical payment survey.',
+        question: 'How consistent is the stated payment gap across meta-analyses?',
+        a: 'Always zero',
+        b: 'Always triple',
+        c: 'Widely varied',
+        e: 'Always tiny',
+        mmr: 200,
+        tags: ['Validating Demand', 'Hypothetical Bias'],
+        explanation: 'Meta-analyses put hypothetical willingness to pay above real willingness to pay, with estimates from about 21 percent to about three times. The size varies widely by study.'
+    },
+    {
+        setup: 'After interviews, you trace each written requirement back to the first ideas of the customer.',
+        question: 'What share traces fully to the customer ideas?',
+        a: 'Nearly all',
+        b: 'About 70 percent',
+        c: 'About a third',
+        e: 'Under 5 percent',
+        mmr: 200,
+        tags: ['Elicitation Techniques', 'Co-Creation'],
+        explanation: 'In one study, only 30 to 38 percent of the requirements written after interviews traced fully to the initial ideas of the customer. Requirements are co-created, not collected. The study used 30 subjects and a fictional customer.'
+    },
+    {
+        setup: 'A client wants details of a site incident. You switch from a standard interview to a cognitive interview.',
+        question: 'What happens to the accuracy rate of the account?',
+        a: 'Drops sharply',
+        b: 'Rises sharply',
+        c: 'Stays similar',
+        e: 'Becomes perfect',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Cognitive Interview'],
+        explanation: 'The cognitive interview drew out many more correct details with only a small rise in errors. The accuracy rate therefore stayed about the same. These were lab studies of witnesses to staged or filmed events.'
+    },
+    {
+        setup: 'Users attend every workshop you run, but none of them sees the system as their own.',
+        question: 'What predicts system success better than attendance?',
+        a: 'Meeting count',
+        b: 'Job title',
+        c: 'Psychological involvement',
+        e: 'Formal sign-off',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Engagement'],
+        explanation: 'Research found that psychological involvement, where users see the system as important and personally relevant, correlates with success more strongly than formal participation. Involvement also mediates the link from participation to use. The finding fits organizational systems.'
+    },
+    {
+        setup: 'Your principal engineer insists that her seniority protects her from copying a sample design.',
+        question: 'How well did faculty perceive their own fixation?',
+        a: 'Fully',
+        b: 'Not at all',
+        c: 'Only partly',
+        e: 'Better than students',
+        mmr: 200,
+        tags: ['Problem Framing', 'Fixation Awareness'],
+        explanation: 'Engineering design faculty fixated as much as novices and only partly perceived that they were fixated. The study used one provided example in lab tasks with US mechanical engineers.'
+    },
+    {
+        setup: 'A survey asks stated prices for an expensive specialty instrument and for a cheap staple.',
+        question: 'How does product value affect hypothetical bias?',
+        a: 'Shrinks it',
+        b: 'No effect',
+        c: 'Grows it',
+        e: 'Reverses it',
+        mmr: 200,
+        tags: ['Validating Demand', 'Hypothetical Bias'],
+        explanation: 'A meta-analysis of 77 marketing studies found larger hypothetical bias for higher-valued products and specialty goods. The evidence covers consumer goods.'
+    },
+    {
+        setup: 'You need detailed accounts of how client dispatchers handle a failed delivery.',
+        question: 'Which format gives more depth per dispatcher?',
+        a: 'Focus groups',
+        b: 'Online polls',
+        c: 'Individual interviews',
+        e: 'Group demos',
+        mmr: 200,
+        tags: ['Elicitation Techniques', 'Interview Depth'],
+        explanation: 'Individual interviews produce more distinct ideas per person than focus groups, and they give more depth and detail. The sources are health and market research. At the session level, one group and one interview gave similar counts.'
+    },
+    {
+        setup: 'Your manager says one interview per stakeholder is enough, because a second one only repeats the first.',
+        question: 'What does a second interview usually add?',
+        a: 'Only repeats',
+        b: 'Mostly errors',
+        c: 'New details',
+        e: 'Less detail',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Repeat Interviews'],
+        explanation: 'A second interview recovered new details that the first missed, and they were almost as accurate as details given twice. The studies used adult mock witnesses interviewed twice within nine days, not requirements interviews.'
+    },
+    {
+        setup: 'Your pilot sponsor asks how much executive support matters, according to the meta-analyses.',
+        question: 'How large is the executive support effect?',
+        a: 'Zero',
+        b: 'Negative',
+        c: 'Moderate',
+        e: 'Total',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Executive Support'],
+        explanation: 'Meta-analyses found a significant, moderate positive effect of top management support on implementation success. The measures are use, satisfaction and net benefits. Common method variance and the success measure change the size.'
+    },
+    {
+        setup: 'Your student design team copies a flawed feature from an example, even after your warning.',
+        question: 'What reduced copying of the example\'s flaws?',
+        a: 'Repeating warnings',
+        b: 'Extending deadlines',
+        c: 'Building models',
+        e: 'Enlarging teams',
+        mmr: 200,
+        tags: ['Problem Framing', 'Example Copying'],
+        explanation: 'Designers copied flawed example features even when warned. Building and testing a physical model reduced the copying. Warnings worked only for unfamiliar features in one study.'
+    },
+    {
+        setup: 'A teammate wants to drop the question about how certain respondents feel from your price survey.',
+        question: 'What does the certainty question do for stated payment?',
+        a: 'Adds bias',
+        b: 'Nothing',
+        c: 'Cuts bias',
+        e: 'Hides bias',
+        mmr: 200,
+        tags: ['Validating Demand', 'Certainty Follow-up'],
+        explanation: 'A follow-up question about certainty reduces hypothetical bias in stated willingness to pay. The evidence covers consumer and public goods, and the fix applies to hypothetical questions only.'
+    },
+    {
+        setup: 'A retail client wants its trained staff to brainstorm service ideas in groups instead of alone.',
+        question: 'What did a corporate study find for group output?',
+        a: 'Twice the ideas',
+        b: 'As many ideas',
+        c: 'Half the ideas',
+        e: 'Triple the ideas',
+        mmr: 200,
+        tags: ['Elicitation Techniques', 'Corporate Brainstorms'],
+        explanation: 'Trained employees who brainstormed a job issue in groups produced about half as many ideas as the same number working alone. A marketing study of service ideas agreed. Neither study was a software requirements workshop.'
+    },
 ];
 
 export default midQuestions;

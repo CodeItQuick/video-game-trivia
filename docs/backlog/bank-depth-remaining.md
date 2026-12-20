@@ -173,7 +173,7 @@ Turn on `topicsPickable` for the bank, as QUIZ-340 did.
 ---
 
 ### QUIZ-1020 · Grow the Customer Discovery bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1018
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -187,6 +187,8 @@ About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20. **72 questions appended, 18 a tier, taking the bank from 112 to 184.** The floor is ratcheted to 33. Grid: Elicitation Techniques 43, Interviewing & Analyst Skill 39, Stakeholders & Users 36, Problem Framing 33, Validating Demand 33, with 0 empty cells and tier spread 1.00x. The gates caught four length flags, four `c` keys whose opening shape stood out and one pair of identical option sets. All were levelled or reworded with the key kept. Length, friction and opening shape read 0 on the new questions. The boss-fight counts and the bank size in `lessons.test.ts` moved with the round. Entry diff **72 added, 0 changed, 0 removed**. Domain 1116 and server 446 tests pass, and the domain linter reports 0 errors.
 
 ---
 
@@ -1623,7 +1625,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1017 | Map the Customer Discovery ledger to the bank at L4 | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1018 | Grow the Customer Discovery bank, round 1 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1019 | Offer the Customer Discovery topics in the picker | E70 Customer Discovery Bank Depth | P2 | Yes |
-| QUIZ-1020 | Grow the Customer Discovery bank, round 2 of five | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1020 | Grow the Customer Discovery bank, round 2 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1021 | Grow the Customer Discovery bank, round 3 of five | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1022 | Grow the Customer Discovery bank, round 4 of five | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1023 | Grow the Customer Discovery bank, round 5 of five | E70 Customer Discovery Bank Depth | P2 | No |

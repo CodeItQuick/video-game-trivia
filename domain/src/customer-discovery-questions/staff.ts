@@ -327,6 +327,204 @@ const staffQuestions = [
         tags: ['Stakeholders & Users', 'Expert Users'],
         explanation: 'Research found that self-described functional experts reject a system without substantive influence on its design. The outcome was acceptance, measured in a lab experiment and a field survey, not requirements quality.'
     },
+    {
+        setup: 'Mechanical engineering faculty and students both fixated on one example in a lab study.',
+        question: 'Which population did that fixation study not test?',
+        a: 'US faculty',
+        b: 'US students',
+        c: 'Software engineers',
+        e: 'Mechanical engineers',
+        mmr: 400,
+        tags: ['Problem Framing', 'Evidence Limits'],
+        explanation: 'The study tested US mechanical engineering faculty and students on lab idea-generation tasks with one example. It did not test software engineers or requirements work.'
+    },
+    {
+        setup: 'Incentive-aligned conjoint, a trade-off survey with a real purchase at stake, beat hypothetical conjoint on hit rate.',
+        question: 'By roughly how much did hit rate improve?',
+        a: 'About 1 percent',
+        b: 'About 50 percent',
+        c: 'About 12 percent',
+        e: 'About 90 percent',
+        mmr: 400,
+        tags: ['Validating Demand', 'Incentive Alignment'],
+        explanation: 'Incentive-aligned conjoint predicted actual choices better by about 12 percent in hit rate. The gain was larger for durable goods and services. The studies cover consumers, not business buyers.'
+    },
+    {
+        setup: 'A study found 30 to 38 percent of requirements traced fully to customer ideas. A client wants that ratio as a target.',
+        question: 'What did the trace ratio depend on?',
+        a: 'The customer',
+        b: 'The domain',
+        c: 'The analyst',
+        e: 'The tooling',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Trace Ratio'],
+        explanation: 'The 30 to 38 percent figure came from 30 subjects acting as analysts with a fictional customer. The percentages depend on the analyst and were not measured with paying customers.'
+    },
+    {
+        setup: 'A police study found that only 6 to 18 percent of untrained interviewers\' questions were open.',
+        question: 'Which group did that police sample not measure?',
+        a: 'Police officers',
+        b: 'Untrained officers',
+        c: 'Software analysts',
+        e: 'Child protection staff',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Evidence Limits'],
+        explanation: 'Without training, interviewers asked few open questions. The samples were police and child protection interviewers. Software analysts were not measured, although novice student analysts also make many question mistakes.'
+    },
+    {
+        setup: 'A colleague applies a 19-month field finding on user influence to the surgeons at your client.',
+        question: 'Which users did that field experiment study?',
+        a: 'Surgeons',
+        b: 'Executives',
+        c: 'Clerks',
+        e: 'Developers',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'User Influence'],
+        explanation: 'The field experiment followed 516 clerical users of one accounting application for 19 months. Real influence raised attitude and performance, while voice alone raised attitude only. It did not study professionals or executives.'
+    },
+    {
+        setup: 'Across 43 design studies, examples traded one idea measure against another.',
+        question: 'What did examples cost in exchange for novelty?',
+        a: 'Idea speed',
+        b: 'Idea cost',
+        c: 'Idea variety',
+        e: 'Idea length',
+        mmr: 400,
+        tags: ['Problem Framing', 'Trade-offs'],
+        explanation: 'Examples made designers produce fewer categories of ideas, but the ideas were more novel. The benefit grew with fewer and less common examples. Most participants were students.'
+    },
+    {
+        setup: 'Real-consequence choices beat hypothetical ones for grocery purchases. Your client sells enterprise software.',
+        question: 'What evidence covers business purchases for this finding?',
+        a: 'Strong evidence',
+        b: 'Mixed evidence',
+        c: 'Absent evidence',
+        e: 'Negative evidence',
+        mmr: 400,
+        tags: ['Validating Demand', 'Real Consequences'],
+        explanation: 'Preference questions with real consequences predicted purchases better for grocery products and in a consumer field experiment. No study of a business purchase returned.'
+    },
+    {
+        setup: 'You will observe client dispatchers for a week. Your lead warns about a cost beyond time.',
+        question: 'What can observation change in those dispatchers?',
+        a: 'Their schedules',
+        b: 'Their tools',
+        c: 'Their behavior',
+        e: 'Their roles',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Observation Costs'],
+        explanation: 'Observation reveals practice that differs from description, but it costs time and depends on luck. It can also change behavior through the Hawthorne effect. It helps most where developers and users are far apart.'
+    },
+    {
+        setup: 'A manager says that a low share of open questions is a student trait that professionals outgrow.',
+        question: 'What did samples of police interviewers show?',
+        a: 'Mostly open questions',
+        b: 'About half open',
+        c: 'Few open questions',
+        e: 'Only open questions',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Open Questions'],
+        explanation: 'Untrained police interviewers asked few open questions, only 6 to 18 percent in one sample. The low baseline is not only a student trait. Training with practice and feedback, not years on the job, raised it.'
+    },
+    {
+        setup: 'The champions chosen by the project manager give glowing usability feedback on your pilot.',
+        question: 'How much usability variation did personal traits explain?',
+        a: 'Up to 2%',
+        b: 'Up to 90%',
+        c: 'Up to 31%',
+        e: 'Up to 60%',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'Participant Selection'],
+        explanation: 'Project managers tend to select champions, not a representative cross-section. Personal traits explained up to 31 percent of the variation in how users experienced usability, so a champion panel can miss a large share of user experience.'
+    },
+    {
+        setup: 'Your client CFO wants failure rates for software projects surveyed from 1994 to 2007.',
+        question: 'Which source overstated failure rates through sampling bias?',
+        a: 'Independent surveys',
+        b: 'Academic audits',
+        c: 'CHAOS reports',
+        e: 'Vendor case studies',
+        mmr: 400,
+        tags: ['Problem Framing', 'Failure Rates'],
+        explanation: 'Critics showed that the CHAOS sample was biased toward failed projects, and independent surveys found lower failure rates. This row grades only the failure rate and its method.'
+    },
+    {
+        setup: 'Lab and online studies found that hypothetical price questions understate price sensitivity. You set a launch price from such a survey.',
+        question: 'Which way will your launch price tend to err?',
+        a: 'Too low',
+        b: 'Exactly right',
+        c: 'Too high',
+        e: 'Unpredictably',
+        mmr: 400,
+        tags: ['Validating Demand', 'Price Sensitivity'],
+        explanation: 'Hypothetical questions understate price sensitivity, so a survey makes buyers look more tolerant of a high price than they are. The evidence covers consumer products in lab and online settings.'
+    },
+    {
+        setup: 'A review lists project types where ethnography helps most. Your client asks how outcomes were measured.',
+        question: 'What does that ethnography guidance rest on?',
+        a: 'Controlled trials',
+        b: 'Cost audits',
+        c: 'Reported factors',
+        e: 'Field metrics',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Ethnography Evidence'],
+        explanation: 'The guidance comes from a literature review of reported factors, not from measured outcomes. Practitioners seldom know or use ethnography, so field data stays thin.'
+    },
+    {
+        setup: 'A stakeholder rates your listening poorly after you disagree with her plan in a workshop.',
+        question: 'What does her low rating most likely reflect?',
+        a: 'Your listening',
+        b: 'Her fatigue',
+        c: 'Her disagreement',
+        e: 'Room acoustics',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Listening'],
+        explanation: 'Speakers judged a listener who disagreed with them as a worse listener, even when the listening behavior was the same. The evidence comes from adults in lab and online conversations.'
+    },
+    {
+        setup: 'Your client wants a firm rule on who designs report screens, based on the presentation-input finding.',
+        question: 'How many studies back the presentation-input finding?',
+        a: 'Dozens',
+        b: 'A meta-analysis',
+        c: 'One study',
+        e: 'Five replications',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'Participation Scope'],
+        explanation: 'The finding that general business users harm outcomes through presentation requirements, unless they are experienced middle managers, comes from one US cross-industry survey. It is a single study.'
+    },
+    {
+        setup: 'Your client builds business software with an on-site customer. A team cites the Bosch 61 percent share.',
+        question: 'How far does the Bosch 61 percent share generalize?',
+        a: 'All software projects',
+        b: 'All automotive software',
+        c: 'One project only',
+        e: 'Most embedded projects',
+        mmr: 400,
+        tags: ['Problem Framing', 'Evidence Limits'],
+        explanation: 'The 61 percent share came from one embedded automotive project at one company. The share can differ in business software or with an on-site customer.'
+    },
+    {
+        setup: 'Two consumer experiments, each with a survey and a field study, found closed payment questions beat open ones.',
+        question: 'Which markets does the closed-question advantage cover?',
+        a: 'All markets',
+        b: 'Enterprise proven',
+        c: 'Consumer tested',
+        e: 'Services only',
+        mmr: 400,
+        tags: ['Validating Demand', 'Question Format'],
+        explanation: 'Closed questions estimated real willingness to pay for a new innovation more accurately than open questions. The evidence is two consumer experiments, and open questions worked for category experts.'
+    },
+    {
+        setup: 'You compare one focus group of eight with one individual interview on the same topic.',
+        question: 'How do unique items compare per single session?',
+        a: 'Group far ahead',
+        b: 'Interview far ahead',
+        c: 'Neither far ahead',
+        e: 'Neither produced',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Session Counts'],
+        explanation: 'Per person, interviews give more distinct ideas than focus groups. At the session level, one focus group and one interview produced similar numbers of unique items. The sources are health and market research.'
+    },
 ];
 
 export default staffQuestions;

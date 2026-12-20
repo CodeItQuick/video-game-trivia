@@ -328,5 +328,203 @@ const seniorQuestions = [
         tags: ['Stakeholders & Users', 'Executive Support'],
         explanation: 'Meta-analyses found that top management support has a significant, moderate positive effect on information system implementation success. Success means use, satisfaction and net benefits. The effect size depends on how success is measured.'
     },
+    {
+        setup: 'You choose who leads a design session, a design professor or a student. Both see one example.',
+        question: 'Who fixated more on the provided example?',
+        a: 'The student',
+        b: 'The professor',
+        c: 'Both equally',
+        e: 'Neither one',
+        mmr: 300,
+        tags: ['Problem Framing', 'Design Fixation'],
+        explanation: 'Faculty fixated on a provided example to about the same extent as novices. The study used lab idea-generation tasks with one example and US mechanical engineers.'
+    },
+    {
+        setup: 'Your team gathers piles of pilot data but never states what it expects to find.',
+        question: 'Which addition raised performance in a field experiment?',
+        a: 'A dataset',
+        b: 'A bigger sample',
+        c: 'A theory',
+        e: 'A faster sprint',
+        mmr: 300,
+        tags: ['Validating Demand', 'Theory and Evidence'],
+        explanation: 'A field experiment found higher economic performance for a theory-and-evidence approach than for evidence alone. It is one experiment with startup founders, not engineers on a customer site.'
+    },
+    {
+        setup: 'Your requirements document after interviews holds many items the customer never stated at the start.',
+        question: 'What does that pattern show about requirements work?',
+        a: 'Analyst error',
+        b: 'Customer deception',
+        c: 'Joint creation',
+        e: 'Scope creep',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'Co-Creation'],
+        explanation: 'A study found that only 30 to 38 percent of requirements written after interviews traced fully to the initial ideas of the customer. Requirements are co-created rather than collected. The share depends on the analyst.'
+    },
+    {
+        setup: 'You can train analysts in general requirements work, or spend the budget on something else.',
+        question: 'Besides the interviewee, what else improved effectiveness?',
+        a: 'Longer interviews',
+        b: 'Larger teams',
+        c: 'Requirements training',
+        e: 'Written questionnaires',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Analyst Training'],
+        explanation: 'The interviewee had a larger influence on elicitation effectiveness than the analyst\'s domain knowledge. General requirements training and interview experience also helped. The experiment used postgraduate students and open interviews.'
+    },
+    {
+        setup: 'A service redesign needs a bold idea. You can ask ordinary users or users who know the technology.',
+        question: 'Who tends to offer the more radical ideas?',
+        a: 'Ordinary users',
+        b: 'Neither group',
+        c: 'Technical users',
+        e: 'Newest users',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'Idea Sources'],
+        explanation: 'Studies found that users with more knowledge of the technology contribute more radical ideas, while ordinary users tend to give incremental ones. The finding covers ideation for technology-based services, not operational enterprise systems.'
+    },
+    {
+        setup: 'You warn client designers about a flaw in an example, but they still copy it.',
+        question: 'When did warnings reduce copying of the flaws?',
+        a: 'Familiar features',
+        b: 'Larger design teams',
+        c: 'Unfamiliar features',
+        e: 'Longer projects',
+        mmr: 300,
+        tags: ['Problem Framing', 'Example Copying'],
+        explanation: 'Designers copied flawed features despite warnings. In one study, warnings did work for unfamiliar features, so familiarity decides. Building and testing a physical model also reduced copying.'
+    },
+    {
+        setup: 'An I-Corps team writes hypotheses about its customers. Next it must narrow its idea.',
+        question: 'Which lean step links hypotheses to idea convergence?',
+        a: 'Advertising',
+        b: 'Fundraising',
+        c: 'Probing',
+        e: 'Hiring',
+        mmr: 300,
+        tags: ['Validating Demand', 'Lean Startup'],
+        explanation: 'Studies of I-Corps teams found that hypothesis formulation, probing and idea convergence link up as the lean model predicts. Business-educated members resisted the method.'
+    },
+    {
+        setup: 'Your client builds a first-of-its-kind tool for nuclear fuel tracking, with no comparable products.',
+        question: 'What can a product review add for this client?',
+        a: 'Many new features',
+        b: 'Usability ideas',
+        c: 'Little or nothing',
+        e: 'Clear user goals',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'Product Review Limits'],
+        explanation: 'Review of similar products added up to 42 percent new requirements after interviews in one study. It applies only where comparable products exist. With no comparable product, there is nothing to review.'
+    },
+    {
+        setup: 'You open with "Most users accept a ten second wait, how about you?" before you ask for a target.',
+        question: 'How can you reduce the bias this opening creates?',
+        a: 'Repeat the number',
+        b: 'Ask experts only',
+        c: 'Use counter-anchors',
+        e: 'Raise the number',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Anchoring'],
+        explanation: 'A starting value that the analyst suggests biases the preferences a stakeholder states. Counter-anchors or no anchors reduce the bias. Topic knowledge reduces anchoring but does not remove it, so asking only experts does not solve it.'
+    },
+    {
+        setup: 'Lead users meet a need early and build their own fixes. You can ask internal or external ones.',
+        question: 'Whose ideas tend to score highest?',
+        a: 'Internal lead users',
+        b: 'Ordinary staff',
+        c: 'External lead users',
+        e: 'Ordinary users',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'Lead Users'],
+        explanation: 'A home appliance study found that ideas from employees who are lead users beat ideas from ordinary staff and ordinary users, but fell short of ideas from external lead users. It is one industry, and idea quality was the outcome.'
+    },
+    {
+        setup: 'You plan to show examples before a client ideation session, and you want the most benefit.',
+        question: 'Which example set gave the largest novelty benefit?',
+        a: 'Many common',
+        b: 'Many unusual',
+        c: 'Few unusual',
+        e: 'Few common',
+        mmr: 300,
+        tags: ['Problem Framing', 'Example Choice'],
+        explanation: 'Across 43 studies, examples raised novelty but cut the number of idea categories. The benefit grew when fewer and less common examples were shown.'
+    },
+    {
+        setup: 'One meta-analysis of stated payment found a median ratio of 1.35, with a strong right skew.',
+        question: 'What does the skew mean for one study?',
+        a: 'Always small',
+        b: 'Always zero',
+        c: 'Varies widely',
+        e: 'Always triple',
+        mmr: 300,
+        tags: ['Validating Demand', 'Hypothetical Bias'],
+        explanation: 'Meta-analyses found estimates of hypothetical bias from about 21 percent to about three times. The median ratio was only 1.35 with a strong right skew, so the size varies widely by study.'
+    },
+    {
+        setup: 'You weigh ethnography, long-term observation of work in place, for several client projects.',
+        question: 'Which project gains most from ethnography?',
+        a: 'Simple internal form',
+        b: 'Familiar-domain tool',
+        c: 'Safety-critical system',
+        e: 'Quick cosmetic rewrite',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'Ethnography Fit'],
+        explanation: 'A literature review found ethnography most useful for collaborative, critical, cross-domain and high-budget projects, and where the analyst lacks domain expertise. This comes from reported factors, not measured outcomes.'
+    },
+    {
+        setup: 'A colleague cites research that suggestive questions change what interviewees later report.',
+        question: 'For which kind of report is this shown?',
+        a: 'Stated preferences',
+        b: 'Future plans',
+        c: 'Recalled events',
+        e: 'Price estimates',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Suggestive Questions'],
+        explanation: 'Suggestive questions changed later reports, and adults accepted about half of such suggestions. The studies tested memory for witnessed events after a week or more. They did not test stated preferences.'
+    },
+    {
+        setup: 'Nurses who see themselves as novices with the software had no say in its design.',
+        question: 'How do self-described non-experts respond to the system?',
+        a: 'Reject it',
+        b: 'Delay it',
+        c: 'Accept it',
+        e: 'Rebuild it',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'Expert Users'],
+        explanation: 'Research found that users who see themselves as non-experts accept a system regardless of their influence on it. Users who see themselves as functional experts reject it without substantive influence. The studies are organizational systems from the 1990s.'
+    },
+    {
+        setup: 'An engineer brainstorms alone, and nobody shows her any example at all.',
+        question: 'What source of fixation remains without examples?',
+        a: 'No source',
+        b: 'Team pressure',
+        c: 'Own concept',
+        e: 'Tool defaults',
+        mmr: 300,
+        tags: ['Problem Framing', 'Self-Fixation'],
+        explanation: 'Designers fixate on their own first concept, not only on examples from others. The evidence comes from beginning engineers in 30-minute individual sessions.'
+    },
+    {
+        setup: 'A client sells high-end specialty lab gear. It plans to set prices from a stated-payment survey.',
+        question: 'How far will the survey figures overshoot here?',
+        a: 'Less than usual',
+        b: 'Not at all',
+        c: 'More than usual',
+        e: 'Below real',
+        mmr: 300,
+        tags: ['Validating Demand', 'Hypothetical Bias'],
+        explanation: 'Hypothetical bias was larger for higher-valued products and specialty goods in a meta-analysis of 77 studies. The studies cover consumer goods, so a business buyer is outside the evidence.'
+    },
+    {
+        setup: 'You can put twelve client staff in one workshop, or have them write ideas alone and pool them.',
+        question: 'How does the group idea gap change with size?',
+        a: 'Shrinks',
+        b: 'Stays fixed',
+        c: 'Grows',
+        e: 'Reverses',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'Group Size'],
+        explanation: 'People who generate ideas alone and pool them outproduce the same number in an interacting group. The loss is larger in larger groups. No returned study measured this in a requirements workshop with a customer.'
+    },
 ];
 exports.default = seniorQuestions;

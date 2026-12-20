@@ -321,7 +321,7 @@ describe('customer_discovery lessons', () => {
             return bossFight.length;
         });
 
-        expect(counts).toEqual([5, 5, 5, 5, 5, 4, 5, 5, 3, 5, 5, 5]);
+        expect(counts).toEqual([5, 5, 5, 5, 5, 4, 5, 5, 5, 5, 5, 5]);
     });
 
     it('maps the Customer Discovery branch to the area', () => {
@@ -331,7 +331,7 @@ describe('customer_discovery lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['customer_discovery']).toHaveLength(112);
+        expect(lessonBanks['customer_discovery']).toHaveLength(184);
     });
 });
 

@@ -7,6 +7,51 @@
 import type { PracticeCitation } from '../practice-citations.js';
 
 export const citations: Readonly<Record<string, PracticeCitation[]>> = {
+    "Besides the interviewee, what else improved effectiveness?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-19",
+            "claim": "The interviewee has a larger influence on elicitation effectiveness than the analyst's domain knowledge, and general requirements training and interview experience also help",
+            "grade": "moderate",
+            "boundary": "Same experiment as customer_discovery-18: postgraduate students and open interviews.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Effect of Domain Knowledge on Elicitation Effectiveness: An Internally Replicated Controlled Experiment",
+                    "url": "https://consensus.app/papers/details/w:8cdee851-2987-4222-a1e6-0c1c3d4ba354/?utm_source=claude_desktop",
+                    "authors": "Alejandrina M. Aranda",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "By roughly how much did hit rate improve?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-164",
+            "claim": "Incentive-aligned conjoint, where a choice can lead to a real purchase, predicts actual choices better than hypothetical conjoint, by about 12 percent in hit rate.",
+            "grade": "strong",
+            "boundary": "Consumer goods and services. The gain is larger for durable goods and services and when the payout probability rises.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 252,
+                    "title": "Incentive alignment in conjoint analysis: a meta-analysis on predictive validity",
+                    "url": "https://consensus.app/papers/details/w:4c4cf85e-1693-4db0-88e5-b630674cb0ed/?utm_source=claude_desktop",
+                    "authors": "Schramm",
+                    "year": 2025
+                },
+                {
+                    "n": 253,
+                    "title": "How Should Consumers’ Willingness to Pay be Measured? An Empirical Comparison of State-of-the-Art Approaches",
+                    "url": "https://consensus.app/papers/details/w:bf5d9e05-a887-48ed-a4d5-4f9cd6c3e1b9/?utm_source=claude_desktop",
+                    "authors": "Miller et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
     "Compared with a standard interview, what does it yield?": [
         {
             "area": "customer_discovery",
@@ -48,6 +93,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:40056ee2-d27f-4c63-8913-591a8938f3fc/?utm_source=claude_desktop",
                     "authors": "Alejandrina M. Aranda",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "For which kind of report is this shown?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-79",
+            "claim": "A question that suggests a detail the interviewee did not give can change what the interviewee later reports, and adults accept about half of such suggestions.",
+            "grade": "strong",
+            "boundary": "Adults who recall a witnessed event, in lab studies with a delay of one week or more. Memory for events, not stated preferences.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "Adults are just as susceptible to memory suggestibility when reporting about single and repeated events",
+                    "url": "https://consensus.app/papers/details/w:9f177669-4d25-4790-9ac9-ea33c4eb314a/?utm_source=claude_desktop",
+                    "authors": "Natali Dilevski et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 111,
+                    "title": "Suggestive questions reduce the accuracy of adults’ reports about one episode of a repeated event",
+                    "url": "https://consensus.app/papers/details/w:e7f350d3-f09e-4be3-9a4d-dfbd16b63931/?utm_source=claude_desktop",
+                    "authors": "Stefanie J. Sharman et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 112,
+                    "title": "A Comparison of Adult Witnesses' Suggestibility Across Various Types of Leading Questions",
+                    "url": "https://consensus.app/papers/details/w:9db132a2-7677-4802-b395-6453d110e92d/?utm_source=claude_desktop",
+                    "authors": "Stefanie J. Sharman et al.",
+                    "year": 2011
                 }
             ]
         }
@@ -102,6 +180,153 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How can you reduce the bias this opening creates?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-49",
+            "claim": "A starting value that the analyst suggests during elicitation biases the preferences that a stakeholder states, and counter-anchors or no anchors reduce the bias",
+            "grade": "moderate",
+            "boundary": "Value function elicitation in multiattribute value theory with lay respondents. Knowledge of the topic reduces anchoring but does not remove it (Smith et al. 2012, Kaustia et al. 2008).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "Anchoring Bias in Value Function Elicitation Within Multiattribute Value Theory",
+                    "url": "https://consensus.app/papers/details/w:35f93817-1701-4b7d-a461-0145e938c1e9/?utm_source=claude_desktop",
+                    "authors": "Geqie Sun",
+                    "year": 2025
+                },
+                {
+                    "n": 56,
+                    "title": "Anchoring Bias in the Tradeoff Procedure Within Multi‐Attribute Value Theory",
+                    "url": "https://consensus.app/papers/details/w:000a4d50-f9ac-4022-9bf8-0d1984052727/?utm_source=claude_desktop",
+                    "authors": "Geqie Sun",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-101",
+            "claim": "An expert stakeholder is not swayed by a number that the analyst suggests.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "How Much Does Expertise Reduce Behavioral Biases? The Case of Anchoring Effects in Stock Return Estimates",
+                    "url": "https://consensus.app/papers/details/w:211a3004-1afe-48f8-a27c-74863a8f34b0/?utm_source=claude_desktop",
+                    "authors": "Markku Kaustia et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 152,
+                    "title": "Moody experts,  How mood and expertise influence judgmental anchoring",
+                    "url": "https://consensus.app/papers/details/w:5bd63ae2-21bb-463b-acc0-a1cb489816ee/?utm_source=claude_desktop",
+                    "authors": "Birte Englich et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 153,
+                    "title": "The Anchoring Effect in Real Estate Decisions",
+                    "url": "https://consensus.app/papers/details/w:e4f1b14f-8752-4d53-aebf-d596e50bf89d/?utm_source=claude_desktop",
+                    "authors": "Jan K. Kazak et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 154,
+                    "title": "Anchoring effect in legal decision-making: A meta-analysis.",
+                    "url": "https://consensus.app/papers/details/w:62250e16-50bc-45f5-91d4-8c1d02298dbf/?utm_source=claude_desktop",
+                    "authors": "Piotr Bystranowski et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How common are conflicts in system projects?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-114",
+            "claim": "Conflicts are pervasive in information system projects, many shift from one type to another over time, and requirement conflicts arise from social as well as technical causes and from scope left too undefined.",
+            "grade": "moderate",
+            "boundary": "A synthesis of 11 published IS conflict cases and an interview study of 11 practitioners in eight companies. Small samples.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 174,
+                    "title": "Information system conflicts: causes and types",
+                    "url": "https://consensus.app/papers/details/w:d58d3e5d-1170-445f-838b-757dcefd6106/?utm_source=claude_desktop",
+                    "authors": "Albert Boonstra et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 175,
+                    "title": "Not All Conflicts are the Same: An Empirical Study of Requirement Conflicts in Practice",
+                    "url": "https://consensus.app/papers/details/w:fdfb4d22-4284-4c47-8b9f-389f096c5eec/?utm_source=claude_desktop",
+                    "authors": "Antonia Welzel et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-128",
+            "claim": "Stakeholders in an organization share the goals of a new system, so conflict is unlikely if the system is technically sound.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 174,
+                    "title": "Information system conflicts: causes and types",
+                    "url": "https://consensus.app/papers/details/w:d58d3e5d-1170-445f-838b-757dcefd6106/?utm_source=claude_desktop",
+                    "authors": "Albert Boonstra et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How consistent is the stated payment gap across meta-analyses?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-159",
+            "claim": "Across meta-analyses, hypothetical willingness to pay exceeds real willingness to pay on average, with estimates that run from about 21 percent to about three times.",
+            "grade": "strong",
+            "boundary": "Consumer goods, environmental goods and health services. Murphy et al. found a median ratio of only 1.35 with a strong right skew, so the size varies widely by study. No meta-analysis of business buyers returned.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 243,
+                    "title": "Accurately measuring willingness to pay for consumer goods: a meta-analysis of the hypothetical bias",
+                    "url": "https://consensus.app/papers/details/w:dfb01137-c333-448b-98b1-9c1bd8b1503c/?utm_source=claude_desktop",
+                    "authors": "Schmidt and Bijmolt",
+                    "year": 2019
+                },
+                {
+                    "n": 244,
+                    "title": "A Meta-analysis of Hypothetical Bias in Stated Preference Valuation",
+                    "url": "https://consensus.app/papers/details/w:608a5a06-a3e5-4b98-9cbd-a3dcd79fd897/?utm_source=claude_desktop",
+                    "authors": "Murphy et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 245,
+                    "title": "What Experimental Protocol Influence Disparities Between Actual and Hypothetical Stated Values?",
+                    "url": "https://consensus.app/papers/details/w:174a7e62-4e4f-4597-96b0-fce6ae096ac4/?utm_source=claude_desktop",
+                    "authors": "List and Gallet",
+                    "year": 2001
+                },
+                {
+                    "n": 246,
+                    "title": "The criterion validity of willingness to pay methods: A systematic review and meta-analysis of the evidence",
+                    "url": "https://consensus.app/papers/details/w:9f84488c-c7c7-4029-9eb0-a13e362c211f/?utm_source=claude_desktop",
+                    "authors": "Kanya et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "How did business-educated members respond to lean probing?": [
         {
             "area": "customer_discovery",
@@ -128,6 +353,49 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did faculty fixation compare with novice fixation?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-129",
+            "claim": "Engineering design faculty fixated on a provided example to about the same extent as novice designers, and the faculty only partly perceived that they were fixated.",
+            "grade": "moderate",
+            "boundary": "Lab idea-generation tasks with a single provided example, mechanical engineering faculty and students in the US. Not tested with software engineers or with requirements work.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 194,
+                    "title": "A Study of Design Fixation, Its Mitigation and Perception in Engineering Design Faculty",
+                    "url": "https://consensus.app/papers/details/w:967f25f9-546f-44e3-afb0-8dec470538ee/?utm_source=claude_desktop",
+                    "authors": "Julie Linsey et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 195,
+                    "title": "Design Fixation and Its Mitigation: A Study on the Role of Expertise",
+                    "url": "https://consensus.app/papers/details/w:dab60a42-4121-4b14-8809-2d6a70714cbf/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2013
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-156",
+            "claim": "Experienced designers can tell when an example is fixating them.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 194,
+                    "title": "A Study of Design Fixation, Its Mitigation and Perception in Engineering Design Faculty",
+                    "url": "https://consensus.app/papers/details/w:967f25f9-546f-44e3-afb0-8dec470538ee/?utm_source=claude_desktop",
+                    "authors": "Julie Linsey et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
     "How did open questions change the accuracy of reports?": [
         {
             "area": "customer_discovery",
@@ -150,6 +418,72 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:89fa0cd9-4fa9-49d5-ba79-af7658fe9d19/?utm_source=claude_desktop",
                     "authors": "Aldert Vrij et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "How did practitioners rate the consequences of moving targets?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-42",
+            "claim": "Incomplete requirements, communication flaws and moving targets are common elicitation problems with critical consequences, project failure included",
+            "grade": "moderate",
+            "boundary": "The problems are practitioner-reported in surveys and interviews, mostly from agile organizations and 12 elicitation companies. The consequences, project failure included, are perceived consequences, not measured outcomes.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Agile Requirements Engineering in Practice: Status Quo and Critical Problems",
+                    "url": "https://consensus.app/papers/details/w:30e3bdb2-e4cf-496a-8ecd-f906de43ca4b/?utm_source=claude_desktop",
+                    "authors": "Stefan Wagner",
+                    "year": 2018
+                },
+                {
+                    "n": 4,
+                    "title": "The state-of-practice in requirements elicitation: an extended interview study at 12 companies",
+                    "url": "https://consensus.app/papers/details/w:cdfc0ef7-e35b-4bf5-976a-000d9c9fd1ef/?utm_source=claude_desktop",
+                    "authors": "Cristina Palomares",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How do groups rate their own idea output?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-59",
+            "claim": "Members of interacting groups rate their own idea output more favorably than people who worked alone, although they produced fewer ideas.",
+            "grade": "strong",
+            "boundary": "Lab and corporate idea generation studies. The effect extended to a convergent rule induction task in one study.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Perception of Performance in Group Brainstorming: The Illusion of Group Productivity",
+                    "url": "https://consensus.app/papers/details/w:29badd11-1835-40e8-83b2-7432b2ec0f61/?utm_source=claude_desktop",
+                    "authors": "Paul B. Paulus et al.",
+                    "year": 1993
+                },
+                {
+                    "n": 74,
+                    "title": "The illusion of group productivity: a reduction of failures explanation",
+                    "url": "https://consensus.app/papers/details/w:869de20e-3994-44c9-ace6-ab2a8d977cbf/?utm_source=claude_desktop",
+                    "authors": "Bernard A. Nijstad et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 75,
+                    "title": "The Illusion of Group Effectivity",
+                    "url": "https://consensus.app/papers/details/w:c07cf63d-ebdc-47ce-b193-6367435d3a70/?utm_source=claude_desktop",
+                    "authors": "Wolfgang Stroebe et al.",
+                    "year": 1992
+                },
+                {
+                    "n": 71,
+                    "title": "Performance and Perceptions of Brainstormers in an Organizational Setting",
+                    "url": "https://consensus.app/papers/details/w:84e92b96-7362-4ec0-a623-96427f485e21/?utm_source=claude_desktop",
+                    "authors": "Paul B. Paulus et al.",
+                    "year": 1995
                 }
             ]
         }
@@ -187,6 +521,91 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "Folklore row. The belief matters most where buyer, operator and affected parties differ, as in public sector, health and enterprise systems.",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How do self-described non-experts respond to the system?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-107",
+            "claim": "Users who see themselves as functional experts reject a system unless they had substantive influence on its design, while users who see themselves as non-experts accept it regardless of their influence.",
+            "grade": "moderate",
+            "boundary": "Organizational IS from the 1990s, measured with a lab experiment and a field survey. Acceptance is the outcome, not requirements quality.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "An Empirical Test of the Contingency Approach to User Participation in Information Systems Development",
+                    "url": "https://consensus.app/papers/details/w:76df64d7-eb9d-425e-99c3-09757b99b89d/?utm_source=claude_desktop",
+                    "authors": "Naveed Saleem",
+                    "year": 1996
+                }
+            ]
+        }
+    ],
+    "How do these lean steps relate in studies?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-48",
+            "claim": "Lean startup practice works as its model predicts: hypothesis formulation, probing and idea convergence link up, and lean startup capability relates to performance",
+            "grade": "moderate",
+            "boundary": "The populations are NSF I-Corps science teams and surveyed startups. MBA members resisted the method (Leatherbee and Katila 2020). Writing a business plan also correlated with performance in 120 US entrepreneurs (Welter et al. 2021), so lean practice is not the only practice linked to performance.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "The lean startup method: Early‐stage teams and hypothesis‐based probing of business ideas",
+                    "url": "https://consensus.app/papers/details/w:a438fc42-35d3-428b-8d86-c44410191db2/?utm_source=claude_desktop",
+                    "authors": "Michael Leatherbee and Riitta Katila",
+                    "year": 2020
+                },
+                {
+                    "n": 54,
+                    "title": "Lean Startup: Operationalizing Lean Startup Capability and testing its performance implications",
+                    "url": "https://consensus.app/papers/details/w:20210f07-a89f-43d0-8f45-bb8c99d65757/?utm_source=claude_desktop",
+                    "authors": "Rainer Harms and Mario Schwery",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "How do unique items compare per single session?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-55",
+            "claim": "Per person, individual interviews produce more distinct ideas than focus groups, and they give more depth and detail.",
+            "grade": "strong",
+            "boundary": "Sources come from health research and market research, not requirements elicitation. At the event level, one focus group and one interview produced similar numbers of unique items.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Comparing focus groups and individual interviews: findings from a randomized study",
+                    "url": "https://consensus.app/papers/details/w:dae20ad7-3976-461d-a4e9-d521dd83593c/?utm_source=claude_desktop",
+                    "authors": "Greg Guest et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 62,
+                    "title": "The Use of Focus Groups for Idea Generation: The Effects of Group Size, Acquaintanceship, and Moderator on Response Quantity and Quality",
+                    "url": "https://consensus.app/papers/details/w:be13ec96-6eea-4883-bfbd-8631b804c4ec/?utm_source=claude_desktop",
+                    "authors": "Edward F. Fern",
+                    "year": 1982
+                },
+                {
+                    "n": 63,
+                    "title": "Methodology or “methodolatry”? An evaluation of focus groups and depth interviews",
+                    "url": "https://consensus.app/papers/details/w:2dcbfd5f-3377-45af-b779-a20e6e8daeb3/?utm_source=claude_desktop",
+                    "authors": "David Stokes et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 64,
+                    "title": "Flawed Tools: The Efficacy of Group Research Methods to Generate Customer Ideas",
+                    "url": "https://consensus.app/papers/details/w:6c931c7c-fb59-4ed4-9932-d1529fe24114/?utm_source=claude_desktop",
+                    "authors": "Gary R. Schirr",
+                    "year": 2012
+                }
+            ]
         }
     ],
     "How do you surface what she knows?": [
@@ -379,6 +798,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "How does product value affect hypothetical bias?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-161",
+            "claim": "Hypothetical bias in willingness to pay is larger for higher-valued products and specialty goods.",
+            "grade": "moderate",
+            "boundary": "Consumer goods in marketing studies. One meta-analysis of 77 studies.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 243,
+                    "title": "Accurately measuring willingness to pay for consumer goods: a meta-analysis of the hypothetical bias",
+                    "url": "https://consensus.app/papers/details/w:dfb01137-c333-448b-98b1-9c1bd8b1503c/?utm_source=claude_desktop",
+                    "authors": "Schmidt and Bijmolt",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "How does research suggest you treat this ambiguity?": [
         {
             "area": "customer_discovery",
@@ -445,6 +883,53 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How does the group idea gap change with size?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-56",
+            "claim": "People who generate ideas alone and pool them (a nominal group) produce more ideas, and often better ideas, than the same number of people in an interacting group.",
+            "grade": "strong",
+            "boundary": "Lab research on idea generation, mostly with students. The loss is larger in larger groups. No returned study measured it in a requirements workshop with a customer.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Productivity Loss in Brainstorming Groups: A Meta-Analytic Integration",
+                    "url": "https://consensus.app/papers/details/w:f8baf347-bc15-4143-83c1-9484f1300fee/?utm_source=claude_desktop",
+                    "authors": "Brian R. Mullen et al.",
+                    "year": 1991
+                },
+                {
+                    "n": 66,
+                    "title": "Productivity loss in brainstorming groups: Toward the solution of a riddle.",
+                    "url": "https://consensus.app/papers/details/w:6b46feac-87c1-49a7-8d44-9c63609178c3/?utm_source=claude_desktop",
+                    "authors": "Michael Diehl et al.",
+                    "year": 1987
+                },
+                {
+                    "n": 67,
+                    "title": "Size, performance, and potential in brainstorming groups.",
+                    "url": "https://consensus.app/papers/details/w:39cfc084-588f-4a4a-b9ca-c6cc00077fb8/?utm_source=claude_desktop",
+                    "authors": "Thomas J. Bouchard et al.",
+                    "year": 1970
+                },
+                {
+                    "n": 68,
+                    "title": "Group versus individual performance on tasks requiring ideational proficiency (brainstorming): A review",
+                    "url": "https://consensus.app/papers/details/w:a56ef66e-0ffa-44f7-9313-82261578f2fc/?utm_source=claude_desktop",
+                    "authors": "Helmut Lamm et al.",
+                    "year": 1973
+                },
+                {
+                    "n": 69,
+                    "title": "Brainstorming, Brainstorming Rules and Decision Making",
+                    "url": "https://consensus.app/papers/details/w:7774e223-82e3-4f4a-94af-20d9e8d02b94/?utm_source=claude_desktop",
+                    "authors": "Vicky L. Putman et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
     "How far do stated intentions predict actual use?": [
         {
             "area": "customer_discovery",
@@ -487,6 +972,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "How far does the Bosch 61 percent share generalize?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-138",
+            "claim": "In a five-year automotive project at Bosch, 61 percent of 588 requirements defects came from incorrect or incomplete requirements, and incompleteness and inconsistency were the most costly to fix.",
+            "grade": "moderate",
+            "boundary": "One embedded automotive project at one company. The share may differ in business software or in projects with an on-site customer.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 212,
+                    "title": "Requirements Defects over a Project Lifetime: An Empirical Analysis of Defect Data from a 5-Year Automotive Project at Bosch",
+                    "url": "https://consensus.app/papers/details/w:14dcfb86-5a5a-40ae-a4fb-624f989db81d/?utm_source=claude_desktop",
+                    "authors": "Vincent Langenfeld et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "How far does the radical-ideas finding extend here?": [
         {
             "area": "customer_discovery",
@@ -513,6 +1017,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How far will the survey figures overshoot here?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-161",
+            "claim": "Hypothetical bias in willingness to pay is larger for higher-valued products and specialty goods.",
+            "grade": "moderate",
+            "boundary": "Consumer goods in marketing studies. One meta-analysis of 77 studies.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 243,
+                    "title": "Accurately measuring willingness to pay for consumer goods: a meta-analysis of the hypothetical bias",
+                    "url": "https://consensus.app/papers/details/w:dfb01137-c333-448b-98b1-9c1bd8b1503c/?utm_source=claude_desktop",
+                    "authors": "Schmidt and Bijmolt",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "How large is the effect of that domain knowledge?": [
         {
             "area": "customer_discovery",
@@ -535,6 +1058,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:c47be3ef-8bc2-4079-b3fb-0c0b07694749/?utm_source=claude_desktop",
                     "authors": "Irit Hadar",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "How large is the executive support effect?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-103",
+            "claim": "Top management support has a significant, moderate positive effect on information system implementation success across meta-analyses.",
+            "grade": "strong",
+            "boundary": "Organizational IS and enterprise system implementations. Success measures are use, satisfaction and net benefits. Common method variance and the success measure change the effect size (Hwang 2019).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "Disentangling the Effect of Top Management Support and Training on Systems Implementation Success: A Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/w:60f08625-b4ac-4b52-b7b2-3b9a747326dc/?utm_source=claude_desktop",
+                    "authors": "Mark I. Hwang",
+                    "year": 2014
+                },
+                {
+                    "n": 156,
+                    "title": "Top management support and information systems implementation success: a meta-analytical replication",
+                    "url": "https://consensus.app/papers/details/w:89d6f458-727a-4dcc-a3cf-28db37a011fe/?utm_source=claude_desktop",
+                    "authors": "Mark I. Hwang",
+                    "year": 2019
+                },
+                {
+                    "n": 157,
+                    "title": "The Contingent Effects of Management Support and Task Interdependence on Successful Information Systems Implementation1",
+                    "url": "https://consensus.app/papers/details/w:14420a27-bf14-4d34-ada7-1e8dec1d95a5/?utm_source=claude_desktop",
+                    "authors": "Rajeev Sharma et al.",
+                    "year": 2003
                 }
             ]
         }
@@ -584,6 +1140,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many studies back the presentation-input finding?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-110",
+            "claim": "Business user participation in functional requirements benefits project outcome, but participation by general business users in presentation requirements harms it unless the user is an experienced middle manager.",
+            "grade": "moderate",
+            "boundary": "A US cross-industry survey. One study.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "Business user impact on information system projects",
+                    "url": "https://consensus.app/papers/details/w:8c98b0ff-b3bb-4033-8c29-8c7e7b92c0b4/?utm_source=claude_desktop",
+                    "authors": "Bradford R. Eichhorn et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "How much did that choice matter in one study?": [
         {
             "area": "customer_discovery",
@@ -599,6 +1174,49 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:cddafaf4-03d1-4a00-8061-4d07cb5802b8/?utm_source=claude_desktop",
                     "authors": "Fares Anwar and Rozilawati Razali",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "How much usability variation did personal traits explain?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-109",
+            "claim": "Project managers tend to select participating users who can advocate and champion the system rather than a representative cross-section, although personal traits explained up to 31 percent of the variation in how users experienced a system's usability.",
+            "grade": "moderate",
+            "boundary": "Danish development and customer organizations, and a Norwegian health record project. Organizational systems with large user groups.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Selecting users for participation in IT projects: Trading a representative sample for advocates and champions?",
+                    "url": "https://consensus.app/papers/details/w:ac5410bc-dbe9-47d6-b925-d9dd73dd4945/?utm_source=claude_desktop",
+                    "authors": "Rasmus Ole Rasmussen et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 166,
+                    "title": "Representative Participation in a Large-Scale Health IT Project",
+                    "url": "https://consensus.app/papers/details/w:fea33132-701b-4563-8c80-3e07d00f246b/?utm_source=claude_desktop",
+                    "authors": "Øivind Klungseth Zahlsen et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-127",
+            "claim": "Users who champion the system are a fair sample of all its users.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Selecting users for participation in IT projects: Trading a representative sample for advocates and champions?",
+                    "url": "https://consensus.app/papers/details/w:ac5410bc-dbe9-47d6-b925-d9dd73dd4945/?utm_source=claude_desktop",
+                    "authors": "Rasmus Ole Rasmussen et al.",
+                    "year": 2011
                 }
             ]
         }
@@ -857,6 +1475,49 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "How well did faculty perceive their own fixation?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-129",
+            "claim": "Engineering design faculty fixated on a provided example to about the same extent as novice designers, and the faculty only partly perceived that they were fixated.",
+            "grade": "moderate",
+            "boundary": "Lab idea-generation tasks with a single provided example, mechanical engineering faculty and students in the US. Not tested with software engineers or with requirements work.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 194,
+                    "title": "A Study of Design Fixation, Its Mitigation and Perception in Engineering Design Faculty",
+                    "url": "https://consensus.app/papers/details/w:967f25f9-546f-44e3-afb0-8dec470538ee/?utm_source=claude_desktop",
+                    "authors": "Julie Linsey et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 195,
+                    "title": "Design Fixation and Its Mitigation: A Study on the Role of Expertise",
+                    "url": "https://consensus.app/papers/details/w:dab60a42-4121-4b14-8809-2d6a70714cbf/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2013
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-156",
+            "claim": "Experienced designers can tell when an example is fixating them.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 194,
+                    "title": "A Study of Design Fixation, Its Mitigation and Perception in Engineering Design Faculty",
+                    "url": "https://consensus.app/papers/details/w:967f25f9-546f-44e3-afb0-8dec470538ee/?utm_source=claude_desktop",
+                    "authors": "Julie Linsey et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
     "How well do developer stand-ins judge end-user needs?": [
         {
             "area": "customer_discovery",
@@ -979,6 +1640,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Of 87 involvement studies, how many found positive effects?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-30",
+            "claim": "User involvement contributes positively to system success in most studies: 52 of 87 studies were positive, 12 negative and 23 uncertain",
+            "grade": "strong",
+            "boundary": "The base is 87 studies from 1980 to 2012, mostly organizational information systems, with many attitudinal measures. The effect depends on task and system complexity (Guimaraes and McKeen, 151 projects. Tait and Vessey, 42 systems). Post-2015 evidence on embedded, on-site work is thin and split: one case found better mutual learning when developers moved in with users (Bakke and Bratteteig 2015), and one interview study found low productivity and quality for on-site developers under a dual hierarchy (Koseoglu and Chouseinoglou 2019). In 339 service firms, customer involvement and innovation performance were not linearly related (Li Pira et al. 2025).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "A systematic review on the relationship between user involvement and system success",
+                    "url": "https://consensus.app/papers/details/w:06835ba4-139d-495f-b810-3411cee8d907/?utm_source=claude_desktop",
+                    "authors": "Muneera Bano and Didar Zowghi",
+                    "year": 2014
+                },
+                {
+                    "n": 31,
+                    "title": "The effect of user engagement on system success: A meta-analytical integration of research findings",
+                    "url": "https://consensus.app/papers/details/w:0a3f43c5-2d13-4e5e-b741-0b35cea95519/?utm_source=claude_desktop",
+                    "authors": "Mark I. Hwang and Ron G. Thorn",
+                    "year": 1999
+                },
+                {
+                    "n": 32,
+                    "title": "Understanding the Influence of User Participation and Involvement on System Success – a Systematic Mapping Study",
+                    "url": "https://consensus.app/papers/details/w:c3eaf7e0-50a0-49be-aa63-55e4ba59d49f/?utm_source=claude_desktop",
+                    "authors": "Ulrike Abelein and Barbara Paech",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "Through which phase does selection affect requirements quality?": [
         {
             "area": "customer_discovery",
@@ -994,6 +1688,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:cddafaf4-03d1-4a00-8061-4d07cb5802b8/?utm_source=claude_desktop",
                     "authors": "Fares Anwar and Rozilawati Razali",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What can a product review add for this client?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-09",
+            "claim": "A review of similar products after the interviews adds features: up to 42 percent of the requirements that app-store analysis inspired were new compared with the interview results",
+            "grade": "moderate",
+            "boundary": "Same study, with a fictional customer and a consumer app domain. It applies only where comparable products exist. Review of similar products adds solutions (how), while interviews give goals (why).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "How do requirements evolve during elicitation? An empirical study combining interviews and app store analysis",
+                    "url": "https://consensus.app/papers/details/w:52e7a6c5-5882-4472-862b-6d0b78b6eac6/?utm_source=claude_desktop",
+                    "authors": "Alessio Ferrari",
+                    "year": 2022
                 }
             ]
         }
@@ -1027,6 +1740,58 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:9db132a2-7677-4802-b395-6453d110e92d/?utm_source=claude_desktop",
                     "authors": "Stefanie J. Sharman et al.",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "What can beginners fixate on besides given examples?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-132",
+            "claim": "Designers fixate on their own first concept, not only on examples that someone else gives them.",
+            "grade": "moderate",
+            "boundary": "Beginning engineers in individual 30-minute brainstorming sessions. A design ideation tool reduced the fixation in a second session.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 198,
+                    "title": "Design Fixation From Initial Examples: Provided Versus Self-Generated Ideas",
+                    "url": "https://consensus.app/papers/details/w:40e92479-e345-40a5-96dd-d2ab4c751304/?utm_source=claude_desktop",
+                    "authors": "Keelin Leahy et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 200,
+                    "title": "A study on the effects of example familiarity and modality on design fixation",
+                    "url": "https://consensus.app/papers/details/w:20a5d064-8458-450b-a312-da888e90ad21/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What can observation change in those dispatchers?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-34",
+            "claim": "Observation of work in place reveals practice that differs from how people describe it, and it changed designs that interviews and meetings had produced",
+            "grade": "moderate",
+            "boundary": "Rests on experience reports from single organizations with expert users, such as maritime surveyors. Observation costs time, depends on luck to find new requirements, and can change behavior through the Hawthorne effect. It helps most where the gap between developers and users is large.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Using ethnography in contextural design",
+                    "url": "https://consensus.app/papers/details/w:f26c13b5-1200-485b-a8b4-b542ea2189ce/?utm_source=claude_desktop",
+                    "authors": "Jesper Simonsen and Finn Kensing",
+                    "year": 1997
+                },
+                {
+                    "n": 36,
+                    "title": "Knowns and Unknowns: An Experience Report on Discovering Tacit Knowledge of Maritime Surveyors",
+                    "url": "https://consensus.app/papers/details/w:a634c743-84b0-45c5-8205-af2dcb96e1d9/?utm_source=claude_desktop",
+                    "authors": "Tor Thorsrud Sporsem",
+                    "year": 2023
                 }
             ]
         }
@@ -1094,6 +1859,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did a corporate study find for group output?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-58",
+            "claim": "The productivity loss of group idea generation also appears outside the lab: trained employees who brainstormed a job-relevant issue in groups produced about half as many ideas as the same number working alone.",
+            "grade": "moderate",
+            "boundary": "One corporate study with a small sample, and one marketing study of customer service ideas. Neither was a software requirements workshop.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "Performance and Perceptions of Brainstormers in an Organizational Setting",
+                    "url": "https://consensus.app/papers/details/w:84e92b96-7362-4ec0-a623-96427f485e21/?utm_source=claude_desktop",
+                    "authors": "Paul B. Paulus et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 72,
+                    "title": "Focus versus nominal group interviews: a comparative analysis",
+                    "url": "https://consensus.app/papers/details/w:48496e04-060b-45a1-9c0b-d4e45aa3d42d/?utm_source=claude_desktop",
+                    "authors": "Ko de Ruyter",
+                    "year": 1996
+                }
+            ]
+        }
+    ],
     "What did data from 171 projects show?": [
         {
             "area": "customer_discovery",
@@ -1120,6 +1911,61 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "Folklore row. No study returned a measured 100-times ratio for any population.",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did early customer involvement cost founders?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-172",
+            "claim": "Involving customers early in a startup helps founders build offerings that customers will pay for, but it delays launch, and both effects grow with innovativeness.",
+            "grade": "moderate",
+            "boundary": "US nascent entrepreneurs in the PSED II panel. Not enterprise buyers.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 267,
+                    "title": "To get out of the building or not? That is the question: The benefits (and costs) of customer involvement during the startup process",
+                    "url": "https://consensus.app/papers/details/w:a216e0f7-85c7-4173-a93f-84b395dfbeb5/?utm_source=claude_desktop",
+                    "authors": "Newbert et al.",
+                    "year": 2020
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-185",
+            "claim": "Talking to customers before building has benefits and no real cost.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 267,
+                    "title": "To get out of the building or not? That is the question: The benefits (and costs) of customer involvement during the startup process",
+                    "url": "https://consensus.app/papers/details/w:a216e0f7-85c7-4173-a93f-84b395dfbeb5/?utm_source=claude_desktop",
+                    "authors": "Newbert et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did examples cost in exchange for novelty?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-131",
+            "claim": "Across 43 design studies, giving designers examples made them produce fewer categories of ideas, but the ideas they produced were more novel.",
+            "grade": "strong",
+            "boundary": "Idea-generation tasks in design research, mostly students. The benefit grew when fewer and less common examples were shown.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 199,
+                    "title": "Fixation or inspiration? A meta-analytic review of the role of examples on design processes",
+                    "url": "https://consensus.app/papers/details/w:595f9628-49fd-4eb6-8cc8-9e71d5f1d3ca/?utm_source=claude_desktop",
+                    "authors": "Ut Na Sio et al.",
+                    "year": 2015
+                }
+            ]
         }
     ],
     "What did five-year data show about the training effect?": [
@@ -1268,6 +2114,103 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did samples of police interviewers show?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-88",
+            "claim": "Without training, interviewers ask few open questions: in one police sample only 6 to 18 percent of questions were open.",
+            "grade": "moderate",
+            "boundary": "Police and child protection interviewers. Software analysts were not measured.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Evaluation of a police training programme designed to enhance open-ended questions with adult witnesses",
+                    "url": "https://consensus.app/papers/details/w:b2d488fe-d43a-4831-a5a7-bd5ce7ecb85d/?utm_source=claude_desktop",
+                    "authors": "Hamida Zekiroski et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 129,
+                    "title": "Designing Effective Training Programs for Investigative Interviewers of Children",
+                    "url": "https://consensus.app/papers/details/w:69c6584b-c908-4b13-a734-5132c13875cd/?utm_source=claude_desktop",
+                    "authors": "Martine B. Powell",
+                    "year": 2008
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-102",
+            "claim": "Years of interviewing on the job make an interviewer ask better, more open questions.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 134,
+                    "title": "The relationship between investigative interviewing experience and open-ended question usage",
+                    "url": "https://consensus.app/papers/details/w:016ef059-c272-4dc8-9f87-b26a6e504478/?utm_source=claude_desktop",
+                    "authors": "Martine B. Powell et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 135,
+                    "title": "Experience and Long‐Term Training Effects in Simulated Child Sexual Abuse Interviews",
+                    "url": "https://consensus.app/papers/details/w:f5329ff6-8073-4256-9eb5-33c71cedf8e4/?utm_source=claude_desktop",
+                    "authors": "Francesco Pompedda et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 128,
+                    "title": "Evaluation of a police training programme designed to enhance open-ended questions with adult witnesses",
+                    "url": "https://consensus.app/papers/details/w:b2d488fe-d43a-4831-a5a7-bd5ce7ecb85d/?utm_source=claude_desktop",
+                    "authors": "Hamida Zekiroski et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did such training do to open question use?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-89",
+            "claim": "Interview training with repeated practice and expert feedback raises the use of open questions, and the gain carries over to real interviews.",
+            "grade": "strong",
+            "boundary": "Police and child protection interviewers. Short courses improve basic skills more than question selection and rapport.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Evaluation of a police training programme designed to enhance open-ended questions with adult witnesses",
+                    "url": "https://consensus.app/papers/details/w:b2d488fe-d43a-4831-a5a7-bd5ce7ecb85d/?utm_source=claude_desktop",
+                    "authors": "Hamida Zekiroski et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 130,
+                    "title": "Transfer of Avatar Training Effects to Investigative Field Interviews of Children Conducted by Police Officers",
+                    "url": "https://consensus.app/papers/details/w:f0c0c987-dcb7-48ba-8cb4-718a415fe0d4/?utm_source=claude_desktop",
+                    "authors": "Kristjan Kask et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 131,
+                    "title": "Evaluation of a comprehensive interactive training system for investigative interviewers of children.",
+                    "url": "https://consensus.app/papers/details/w:98700687-cc45-441a-9e07-8f2677e3f30f/?utm_source=claude_desktop",
+                    "authors": "Mairi S. Benson et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 132,
+                    "title": "Assessing the efficacy of investigative interviewing training courses: A systematic review",
+                    "url": "https://consensus.app/papers/details/w:f5c567a1-a06f-45d5-9050-287ca28bcaef/?utm_source=claude_desktop",
+                    "authors": "Davut Akca et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What did that 91-case study compare 5 Whys against?": [
         {
             "area": "customer_discovery",
@@ -1290,6 +2233,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:b32ceb9d-adde-4e2f-8170-9da9ce5fe4b4/?utm_source=claude_desktop",
                     "authors": "Alan J. Card",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What did the trace ratio depend on?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-08",
+            "claim": "Requirements are co-created rather than collected: only 30 to 38 percent of the requirements written after interviews trace fully to the customer's initial ideas",
+            "grade": "moderate",
+            "boundary": "One study with 30 subjects who acted as analysts with a fictional customer. The percentages depend on the analyst and were not measured with paying customers.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "How do requirements evolve during elicitation? An empirical study combining interviews and app store analysis",
+                    "url": "https://consensus.app/papers/details/w:52e7a6c5-5882-4472-862b-6d0b78b6eac6/?utm_source=claude_desktop",
+                    "authors": "Alessio Ferrari",
+                    "year": 2022
                 }
             ]
         }
@@ -1372,6 +2334,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do designers do with flaws after a warning?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-130",
+            "claim": "Designers copy the flawed features of an example solution into their own designs even when they are warned about the flaws.",
+            "grade": "moderate",
+            "boundary": "Engineering students in design projects with pictorial examples. Warnings did work for unfamiliar features in one study, so familiarity decides. Building and testing a physical model reduced the copying.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 196,
+                    "title": "A study on the role of physical models in the mitigation of design fixation",
+                    "url": "https://consensus.app/papers/details/w:1003ad03-67e7-464a-a938-041236b0fe25/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 197,
+                    "title": "Designing with examples: a study on the role of familiarity, warnings and physical modelling",
+                    "url": "https://consensus.app/papers/details/w:9ba39b38-88e9-4c26-88c1-4313c57c2947/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 198,
+                    "title": "Design Fixation From Initial Examples: Provided Versus Self-Generated Ideas",
+                    "url": "https://consensus.app/papers/details/w:40e92479-e345-40a5-96dd-d2ab4c751304/?utm_source=claude_desktop",
+                    "authors": "Keelin Leahy et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What do expert analysts do across a project?": [
         {
             "area": "customer_discovery",
@@ -1394,6 +2389,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:cdfc0ef7-e35b-4bf5-976a-000d9c9fd1ef/?utm_source=claude_desktop",
                     "authors": "Cristina Palomares",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What do live interview notes tend to miss?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-86",
+            "claim": "Notes taken during an interview, even by trained and experienced interviewers, omit a large share of the details and seldom record the questions that were asked.",
+            "grade": "moderate",
+            "boundary": "Forensic interviewers. A study of qualitative research interviews found that notes written up right after the interview matched transcripts in detail.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 123,
+                    "title": "A controlled analysis of professionals’ contemporaneous notes of interviews about alleged child abuse",
+                    "url": "https://consensus.app/papers/details/w:735b83ef-a49b-4bbf-ac91-f680dccd126d/?utm_source=claude_desktop",
+                    "authors": "Rita T. Cauchi et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 124,
+                    "title": "From Verbal Account to Written Evidence: Do Written Statements Generated by Officers Accurately Represent What Witnesses Say?",
+                    "url": "https://consensus.app/papers/details/w:aa146ac9-726c-4cba-84ca-3cb8dcde6413/?utm_source=claude_desktop",
+                    "authors": "Rebecca Jane Milne et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -1446,6 +2467,101 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:5f7e10ca-8bd0-47d2-8434-536c6d4a6625/?utm_source=claude_desktop",
                     "authors": "Fahim Muhammad Khan",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What do volatile requirements do to schedule and cost?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-116",
+            "claim": "Requirements volatility significantly increases schedule and cost overruns, and frequent communication between users and developers goes with more stable requirements.",
+            "grade": "moderate",
+            "boundary": "Survey data on software projects from before 2010. Correlation, not cause.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 177,
+                    "title": "A study of the impact of requirements volatility on software project performance",
+                    "url": "https://consensus.app/papers/details/w:4a4e6082-1141-48fc-b4c9-df0f01d295cf/?utm_source=claude_desktop",
+                    "authors": "Didar Zowghi et al.",
+                    "year": 2003
+                },
+                {
+                    "n": 178,
+                    "title": "Reducing the risk of requirements volatility: findings from an empirical survey",
+                    "url": "https://consensus.app/papers/details/w:f1fe03bb-3bea-4221-a659-041986735e67/?utm_source=claude_desktop",
+                    "authors": "Susan Ferreira et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
+    "What does a second interview usually add?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-84",
+            "claim": "A second interview recovers new details that the first interview missed, and those new details are almost as accurate as the details given twice.",
+            "grade": "moderate",
+            "boundary": "Adult mock witnesses interviewed twice within nine days. Not tested on requirements.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Are Two Interviews Better Than One? Eyewitness Memory across Repeated Cognitive Interviews",
+                    "url": "https://consensus.app/papers/details/w:79a94e58-e0b9-4c46-9227-093c66dce628/?utm_source=claude_desktop",
+                    "authors": "Geralda Odinot et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 120,
+                    "title": "Consistency across Repeated Eyewitness Interviews: Contrasting Police Detectives’ Beliefs with Actual Eyewitness Performance",
+                    "url": "https://consensus.app/papers/details/w:a6dfbbea-6309-4e67-9891-6e39f28e5132/?utm_source=claude_desktop",
+                    "authors": "Alana C. Krix et al.",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-100",
+            "claim": "A detail that an interviewee adds in a later interview is probably wrong.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "Consistency across Repeated Eyewitness Interviews: Contrasting Police Detectives’ Beliefs with Actual Eyewitness Performance",
+                    "url": "https://consensus.app/papers/details/w:a6dfbbea-6309-4e67-9891-6e39f28e5132/?utm_source=claude_desktop",
+                    "authors": "Alana C. Krix et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 119,
+                    "title": "Are Two Interviews Better Than One? Eyewitness Memory across Repeated Cognitive Interviews",
+                    "url": "https://consensus.app/papers/details/w:79a94e58-e0b9-4c46-9227-093c66dce628/?utm_source=claude_desktop",
+                    "authors": "Geralda Odinot et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What does her low rating most likely reflect?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-94",
+            "claim": "Speakers judge a listener who disagrees with them as a worse listener even when the listening behavior is the same.",
+            "grade": "moderate",
+            "boundary": "Adults in lab and online conversations.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "Disagreement Gets Mistaken for Bad Listening",
+                    "url": "https://consensus.app/papers/details/w:e1d2ef4f-2fb0-4d81-b311-6b11ba7898d4/?utm_source=claude_desktop",
+                    "authors": "Zhiying Ren et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -1546,6 +2662,124 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What does that ethnography guidance rest on?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-35",
+            "claim": "Ethnography is most useful for collaborative systems, critical systems, cross-domain projects, high-budget projects, and projects where the analyst lacks domain expertise",
+            "grade": "moderate",
+            "boundary": "Derived from a literature review of reported factors, not from measured outcomes. Practitioners seldom know or use ethnography, so field data stays thin.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Identifying Key Factors for Using Ethnography in Software Requirements Elicitation: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/w:fbc8867d-4a3d-4e01-aadc-d2163157c9bc/?utm_source=claude_desktop",
+                    "authors": "Midguet Arturo García-Torres",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does that pattern show about requirements work?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-08",
+            "claim": "Requirements are co-created rather than collected: only 30 to 38 percent of the requirements written after interviews trace fully to the customer's initial ideas",
+            "grade": "moderate",
+            "boundary": "One study with 30 subjects who acted as analysts with a fictional customer. The percentages depend on the analyst and were not measured with paying customers.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "How do requirements evolve during elicitation? An empirical study combining interviews and app store analysis",
+                    "url": "https://consensus.app/papers/details/w:52e7a6c5-5882-4472-862b-6d0b78b6eac6/?utm_source=claude_desktop",
+                    "authors": "Alessio Ferrari",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the certainty follow-up do to hypothetical bias?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-162",
+            "claim": "A follow-up question about how certain the respondent is reduces hypothetical bias in stated willingness to pay.",
+            "grade": "strong",
+            "boundary": "Consumer and public goods. In an incentive-compatible real-payment setting, certainty adjustment distorted demand estimates (Chopra and Vossler 2026), so the fix is for hypothetical questions only.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 248,
+                    "title": "Are We Doing More Harm than Good? Using Hypothetical Bias Reduction Techniques in Consequential Decision Settings",
+                    "url": "https://consensus.app/papers/details/w:de500775-684d-42fb-83c2-ff58790df9ae/?utm_source=claude_desktop",
+                    "authors": "Chopra and Vossler",
+                    "year": 2026
+                },
+                {
+                    "n": 249,
+                    "title": "Eliciting Willingness to Pay Without Bias: Evidence from a Field Experiment",
+                    "url": "https://consensus.app/papers/details/w:91f3c8da-81d4-44b9-ad2b-3f34f2853ae7/?utm_source=claude_desktop",
+                    "authors": "Blumenschein et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 247,
+                    "title": "Understanding Hypothetical Bias: An Enhanced Meta‐Analysis",
+                    "url": "https://consensus.app/papers/details/w:d9f846fa-2bfe-4fe4-8685-a3f98ee71977/?utm_source=claude_desktop",
+                    "authors": "Penn and Hu",
+                    "year": 2018
+                },
+                {
+                    "n": 250,
+                    "title": "Reducing the Hypothetical Bias in Measuring Willingness to Pay for Mobile Communication Products",
+                    "url": "https://consensus.app/papers/details/w:fa762db6-9f6e-465a-b79a-0b7c05db8ce1/?utm_source=claude_desktop",
+                    "authors": "Ebert et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does the certainty question do for stated payment?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-162",
+            "claim": "A follow-up question about how certain the respondent is reduces hypothetical bias in stated willingness to pay.",
+            "grade": "strong",
+            "boundary": "Consumer and public goods. In an incentive-compatible real-payment setting, certainty adjustment distorted demand estimates (Chopra and Vossler 2026), so the fix is for hypothetical questions only.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 248,
+                    "title": "Are We Doing More Harm than Good? Using Hypothetical Bias Reduction Techniques in Consequential Decision Settings",
+                    "url": "https://consensus.app/papers/details/w:de500775-684d-42fb-83c2-ff58790df9ae/?utm_source=claude_desktop",
+                    "authors": "Chopra and Vossler",
+                    "year": 2026
+                },
+                {
+                    "n": 249,
+                    "title": "Eliciting Willingness to Pay Without Bias: Evidence from a Field Experiment",
+                    "url": "https://consensus.app/papers/details/w:91f3c8da-81d4-44b9-ad2b-3f34f2853ae7/?utm_source=claude_desktop",
+                    "authors": "Blumenschein et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 247,
+                    "title": "Understanding Hypothetical Bias: An Enhanced Meta‐Analysis",
+                    "url": "https://consensus.app/papers/details/w:d9f846fa-2bfe-4fe4-8685-a3f98ee71977/?utm_source=claude_desktop",
+                    "authors": "Penn and Hu",
+                    "year": 2018
+                },
+                {
+                    "n": 250,
+                    "title": "Reducing the Hypothetical Bias in Measuring Willingness to Pay for Mobile Communication Products",
+                    "url": "https://consensus.app/papers/details/w:fa762db6-9f6e-465a-b79a-0b7c05db8ce1/?utm_source=claude_desktop",
+                    "authors": "Ebert et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does the guided method result say about security?": [
         {
             "area": "customer_discovery",
@@ -1639,6 +2873,46 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:2b2b2bfc-1713-4944-9e13-4febd7082059/?utm_source=claude_desktop",
                     "authors": "Paola Spoletini",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does the skew mean for one study?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-159",
+            "claim": "Across meta-analyses, hypothetical willingness to pay exceeds real willingness to pay on average, with estimates that run from about 21 percent to about three times.",
+            "grade": "strong",
+            "boundary": "Consumer goods, environmental goods and health services. Murphy et al. found a median ratio of only 1.35 with a strong right skew, so the size varies widely by study. No meta-analysis of business buyers returned.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 243,
+                    "title": "Accurately measuring willingness to pay for consumer goods: a meta-analysis of the hypothetical bias",
+                    "url": "https://consensus.app/papers/details/w:dfb01137-c333-448b-98b1-9c1bd8b1503c/?utm_source=claude_desktop",
+                    "authors": "Schmidt and Bijmolt",
+                    "year": 2019
+                },
+                {
+                    "n": 244,
+                    "title": "A Meta-analysis of Hypothetical Bias in Stated Preference Valuation",
+                    "url": "https://consensus.app/papers/details/w:608a5a06-a3e5-4b98-9cbd-a3dcd79fd897/?utm_source=claude_desktop",
+                    "authors": "Murphy et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 245,
+                    "title": "What Experimental Protocol Influence Disparities Between Actual and Hypothetical Stated Values?",
+                    "url": "https://consensus.app/papers/details/w:174a7e62-4e4f-4597-96b0-fce6ae096ac4/?utm_source=claude_desktop",
+                    "authors": "List and Gallet",
+                    "year": 2001
+                },
+                {
+                    "n": 246,
+                    "title": "The criterion validity of willingness to pay methods: A systematic review and meta-analysis of the evidence",
+                    "url": "https://consensus.app/papers/details/w:9f84488c-c7c7-4029-9eb0-a13e362c211f/?utm_source=claude_desktop",
+                    "authors": "Kanya et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -1951,6 +3225,58 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What evidence covers business purchases for this finding?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-165",
+            "claim": "Preference questions with real consequences predict actual purchases better than hypothetical choice questions.",
+            "grade": "moderate",
+            "boundary": "Grocery products and a consumer field experiment. No business purchase returned.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 254,
+                    "title": "How Closely Do Hypothetical Surveys and Laboratory Experiments Predict Field Behavior?",
+                    "url": "https://consensus.app/papers/details/w:e65e2257-9ae0-4818-b8c5-97be50c6e7ed/?utm_source=claude_desktop",
+                    "authors": "Chang et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 255,
+                    "title": "Preference Learning and Demand Forecast",
+                    "url": "https://consensus.app/papers/details/w:45b2f448-d59d-4cfb-b6d5-01c807214cff/?utm_source=claude_desktop",
+                    "authors": "Cao and Zhang",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What explains most of that workshop idea loss?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-57",
+            "claim": "Most of the productivity loss in group idea generation comes from production blocking, because group members can speak only one at a time.",
+            "grade": "moderate",
+            "boundary": "Lab experiments in social psychology. Free riding and evaluation apprehension explained less of the loss in these studies.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Productivity loss in brainstorming groups: Toward the solution of a riddle.",
+                    "url": "https://consensus.app/papers/details/w:6b46feac-87c1-49a7-8d44-9c63609178c3/?utm_source=claude_desktop",
+                    "authors": "Michael Diehl et al.",
+                    "year": 1987
+                },
+                {
+                    "n": 70,
+                    "title": "Why Groups are less Effective than their Members: On Productivity Losses in Idea-generating Groups",
+                    "url": "https://consensus.app/papers/details/w:04a91e3d-4af9-444f-84e6-4c8a7550fe9f/?utm_source=claude_desktop",
+                    "authors": "Wolfgang Stroebe et al.",
+                    "year": 1994
+                }
+            ]
+        }
+    ],
     "What follows a big change in stated intention?": [
         {
             "area": "customer_discovery",
@@ -2045,6 +3371,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happened to the variety of ideas with examples?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-131",
+            "claim": "Across 43 design studies, giving designers examples made them produce fewer categories of ideas, but the ideas they produced were more novel.",
+            "grade": "strong",
+            "boundary": "Idea-generation tasks in design research, mostly students. The benefit grew when fewer and less common examples were shown.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 199,
+                    "title": "Fixation or inspiration? A meta-analytic review of the role of examples on design processes",
+                    "url": "https://consensus.app/papers/details/w:595f9628-49fd-4eb6-8cc8-9e71d5f1d3ca/?utm_source=claude_desktop",
+                    "authors": "Ut Na Sio et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What happens to the accuracy rate of the account?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-83",
+            "claim": "The cognitive interview elicits many more correct details than a standard interview with only a small rise in errors, so the accuracy rate stays about the same.",
+            "grade": "strong",
+            "boundary": "Lab studies of witnesses to staged or filmed events. The effect is larger when interviewees took part in the event.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "The cognitive interview: A meta-analysis",
+                    "url": "https://consensus.app/papers/details/w:85b7def5-26f1-4e15-aecc-fe07527d7bb9/?utm_source=claude_desktop",
+                    "authors": "Günter Köhnken et al.",
+                    "year": 1999
+                },
+                {
+                    "n": 118,
+                    "title": "The Cognitive Interview: A meta-analytic review and study space analysis of the past 25 years.",
+                    "url": "https://consensus.app/papers/details/w:109d3f42-32d9-4a76-b34e-fb343da49f90/?utm_source=claude_desktop",
+                    "authors": "Amina Memon et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
     "What happens when a project misses a stakeholder?": [
         {
             "area": "customer_discovery",
@@ -2087,6 +3458,115 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What is your best first move with this resistance?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-112",
+            "claim": "User resistance can be functional: it often signals real problems with the system or its effects, and implementers who rectify those problems respond differently from those who dissuade.",
+            "grade": "moderate",
+            "boundary": "IT implementation after the build, from published case descriptions.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 170,
+                    "title": "Information Technology Implementers’ Responses to User Resistance: Nature And Effects1",
+                    "url": "https://consensus.app/papers/details/w:47e59182-ba23-4864-94b4-d7b45757d4fe/?utm_source=claude_desktop",
+                    "authors": "Suzanne Rivard et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 171,
+                    "title": "User resistance in IT: A literature review",
+                    "url": "https://consensus.app/papers/details/w:6ca261a0-2f61-44ab-a2ad-9ba5010e7761/?utm_source=claude_desktop",
+                    "authors": "Mahmood Asad Moh'd Ali et al.",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-126",
+            "claim": "Users resist a new system mainly because people resist change by nature.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 192,
+                    "title": "Power, politics, and MIS implementation",
+                    "url": "https://consensus.app/papers/details/w:4f9d2548-fd4b-4242-8128-5a957bf59c92/?utm_source=claude_desktop",
+                    "authors": "M. Lynne Markus",
+                    "year": 1983
+                },
+                {
+                    "n": 193,
+                    "title": "User Personality and Resistance to Mandatory Information Systems in Organizations: A Theoretical Model and Empirical Test of Dispositional Resistance to Change",
+                    "url": "https://consensus.app/papers/details/w:afd41772-e3fd-49f3-8e09-dc9aa183b5d5/?utm_source=claude_desktop",
+                    "authors": "Sven Laumer et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What predicts system success better than attendance?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-32",
+            "claim": "Psychological involvement of users correlates with system success more strongly than their formal participation does",
+            "grade": "moderate",
+            "boundary": "The meta-analytic base is mostly before 2000. Hartwick and Barki 1994 found that involvement mediates the link from participation to use, and that the roles differ for mandatory and voluntary use. The finding applies to organizational systems with known user groups, not to consumer products.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "The effect of user engagement on system success: A meta-analytical integration of research findings",
+                    "url": "https://consensus.app/papers/details/w:0a3f43c5-2d13-4e5e-b741-0b35cea95519/?utm_source=claude_desktop",
+                    "authors": "Mark I. Hwang and Ron G. Thorn",
+                    "year": 1999
+                },
+                {
+                    "n": 34,
+                    "title": "Factors affecting the success of management support systems: analysis and meta-analysis",
+                    "url": "https://consensus.app/papers/details/w:3fa38dc1-7eda-4b8a-9da3-6f3f1f1401b7/?utm_source=claude_desktop",
+                    "authors": "Maarten Gelderman",
+                    "year": 1995
+                }
+            ]
+        }
+    ],
+    "What reduced copying of the example's flaws?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-130",
+            "claim": "Designers copy the flawed features of an example solution into their own designs even when they are warned about the flaws.",
+            "grade": "moderate",
+            "boundary": "Engineering students in design projects with pictorial examples. Warnings did work for unfamiliar features in one study, so familiarity decides. Building and testing a physical model reduced the copying.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 196,
+                    "title": "A study on the role of physical models in the mitigation of design fixation",
+                    "url": "https://consensus.app/papers/details/w:1003ad03-67e7-464a-a938-041236b0fe25/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 197,
+                    "title": "Designing with examples: a study on the role of familiarity, warnings and physical modelling",
+                    "url": "https://consensus.app/papers/details/w:9ba39b38-88e9-4c26-88c1-4313c57c2947/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 198,
+                    "title": "Design Fixation From Initial Examples: Provided Versus Self-Generated Ideas",
+                    "url": "https://consensus.app/papers/details/w:40e92479-e345-40a5-96dd-d2ab4c751304/?utm_source=claude_desktop",
+                    "authors": "Keelin Leahy et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What risk does that domain knowledge bring?": [
         {
             "area": "customer_discovery",
@@ -2115,6 +3595,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "The impact of domain knowledge on the effectiveness of requirements engineering activities",
                     "url": "https://consensus.app/papers/details/w:5de1d125-bc38-4efd-b527-d65718243b94/?utm_source=claude_desktop",
                     "authors": "Ali Niknafs and Daniel M. Berry",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What share lacked a proper cause-and-effect chain?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-51",
+            "claim": "In 91 industrial 5 Whys cases, 22 percent failed to identify a root cause, 48 percent lacked a proper cause-and-effect chain, and only 40 percent eliminated the root cause",
+            "grade": "moderate",
+            "boundary": "One descriptive study of 91 manufacturing defect cases solved by employees in a lean six sigma setting. It does not cover software defects, knowledge work or problem framing with a customer. It reports failure rates, not a comparison against another technique.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Unlocking insights: evaluating 5Whys methodology for root cause analysis and employee problem-solving skills in 91 case studies",
+                    "url": "https://consensus.app/papers/details/w:6d35ac23-a942-4dd4-b600-e65b6e60fcdd/?utm_source=claude_desktop",
+                    "authors": "Mohammad Al-Rifai",
+                    "year": 2025
+                },
+                {
+                    "n": 58,
+                    "title": "The problem with ‘5 whys’",
+                    "url": "https://consensus.app/papers/details/w:b32ceb9d-adde-4e2f-8170-9da9ce5fe4b4/?utm_source=claude_desktop",
+                    "authors": "Alan J. Card",
                     "year": 2016
                 }
             ]
@@ -2207,6 +3713,77 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share of the police questions were open?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-88",
+            "claim": "Without training, interviewers ask few open questions: in one police sample only 6 to 18 percent of questions were open.",
+            "grade": "moderate",
+            "boundary": "Police and child protection interviewers. Software analysts were not measured.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Evaluation of a police training programme designed to enhance open-ended questions with adult witnesses",
+                    "url": "https://consensus.app/papers/details/w:b2d488fe-d43a-4831-a5a7-bd5ce7ecb85d/?utm_source=claude_desktop",
+                    "authors": "Hamida Zekiroski et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 129,
+                    "title": "Designing Effective Training Programs for Investigative Interviewers of Children",
+                    "url": "https://consensus.app/papers/details/w:69c6584b-c908-4b13-a734-5132c13875cd/?utm_source=claude_desktop",
+                    "authors": "Martine B. Powell",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
+    "What share traces fully to the customer ideas?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-08",
+            "claim": "Requirements are co-created rather than collected: only 30 to 38 percent of the requirements written after interviews trace fully to the customer's initial ideas",
+            "grade": "moderate",
+            "boundary": "One study with 30 subjects who acted as analysts with a fictional customer. The percentages depend on the analyst and were not measured with paying customers.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "How do requirements evolve during elicitation? An empirical study combining interviews and app store analysis",
+                    "url": "https://consensus.app/papers/details/w:52e7a6c5-5882-4472-862b-6d0b78b6eac6/?utm_source=claude_desktop",
+                    "authors": "Alessio Ferrari",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What source of fixation remains without examples?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-132",
+            "claim": "Designers fixate on their own first concept, not only on examples that someone else gives them.",
+            "grade": "moderate",
+            "boundary": "Beginning engineers in individual 30-minute brainstorming sessions. A design ideation tool reduced the fixation in a second session.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 198,
+                    "title": "Design Fixation From Initial Examples: Provided Versus Self-Generated Ideas",
+                    "url": "https://consensus.app/papers/details/w:40e92479-e345-40a5-96dd-d2ab4c751304/?utm_source=claude_desktop",
+                    "authors": "Keelin Leahy et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 200,
+                    "title": "A study on the effects of example familiarity and modality on design fixation",
+                    "url": "https://consensus.app/papers/details/w:20a5d064-8458-450b-a312-da888e90ad21/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What standard method for finding stakeholders exists?": [
         {
             "area": "customer_discovery",
@@ -2262,6 +3839,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:450e84a1-5ab6-41d3-b184-f08ffeacf003/?utm_source=claude_desktop",
                     "authors": "Carla Pacheco and Iván García",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "When did warnings reduce copying of the flaws?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-130",
+            "claim": "Designers copy the flawed features of an example solution into their own designs even when they are warned about the flaws.",
+            "grade": "moderate",
+            "boundary": "Engineering students in design projects with pictorial examples. Warnings did work for unfamiliar features in one study, so familiarity decides. Building and testing a physical model reduced the copying.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 196,
+                    "title": "A study on the role of physical models in the mitigation of design fixation",
+                    "url": "https://consensus.app/papers/details/w:1003ad03-67e7-464a-a938-041236b0fe25/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 197,
+                    "title": "Designing with examples: a study on the role of familiarity, warnings and physical modelling",
+                    "url": "https://consensus.app/papers/details/w:9ba39b38-88e9-4c26-88c1-4313c57c2947/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 198,
+                    "title": "Design Fixation From Initial Examples: Provided Versus Self-Generated Ideas",
+                    "url": "https://consensus.app/papers/details/w:40e92479-e345-40a5-96dd-d2ab4c751304/?utm_source=claude_desktop",
+                    "authors": "Keelin Leahy et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -2417,6 +4027,58 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where will users give more flattering prototype answers?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-170",
+            "claim": "Respondents give more socially desirable answers to an interviewer than in a self-administered or web survey.",
+            "grade": "strong",
+            "boundary": "Sensitive and evaluative topics in general surveys. Non-sensitive measures showed no mode effect (Rickwood and Coleman-Rose). No study of product concept interviews returned.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 263,
+                    "title": "Sensitive questions in surveys.",
+                    "url": "https://consensus.app/papers/details/w:9b7d7f20-c190-4bb2-86bc-287739c96cae/?utm_source=claude_desktop",
+                    "authors": "Tourangeau and Yan",
+                    "year": 2007
+                },
+                {
+                    "n": 264,
+                    "title": "Mode effects on socially desirable responding in web surveys compared to face-to-face and telephone surveys",
+                    "url": "https://consensus.app/papers/details/w:e9a4a978-ba28-4c10-8e2f-599fceb0a32d/?utm_source=claude_desktop",
+                    "authors": "Berzelak and Vehovar",
+                    "year": 2024
+                },
+                {
+                    "n": 265,
+                    "title": "The effect of survey administration mode on youth mental health measures: Social desirability bias and sensitive questions",
+                    "url": "https://consensus.app/papers/details/w:493defa5-2c4e-48de-85e7-a4663c2a893c/?utm_source=claude_desktop",
+                    "authors": "Rickwood and Coleman-Rose",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which addition raised performance in a field experiment?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-47",
+            "claim": "A theory-and-evidence approach gave higher economic performance than an evidence-only approach in a field experiment",
+            "grade": "moderate",
+            "boundary": "One field experiment with startup founders. The comparison is theory plus evidence against evidence alone, not against no validation at all. No study of engineers on a customer site returned.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Does a Theory-of-Value Add Value? Evidence from a Randomized Control Trial with Tanzanian Entrepreneurs",
+                    "url": "https://consensus.app/papers/details/w:4d970830-7fd4-400c-82ed-de72b6905771/?utm_source=claude_desktop",
+                    "authors": "Rajshree Agarwal",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which approach raised economic performance in a field experiment?": [
         {
             "area": "customer_discovery",
@@ -2523,6 +4185,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which example set gave the largest novelty benefit?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-131",
+            "claim": "Across 43 design studies, giving designers examples made them produce fewer categories of ideas, but the ideas they produced were more novel.",
+            "grade": "strong",
+            "boundary": "Idea-generation tasks in design research, mostly students. The benefit grew when fewer and less common examples were shown.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 199,
+                    "title": "Fixation or inspiration? A meta-analytic review of the role of examples on design processes",
+                    "url": "https://consensus.app/papers/details/w:595f9628-49fd-4eb6-8cc8-9e71d5f1d3ca/?utm_source=claude_desktop",
+                    "authors": "Ut Na Sio et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "Which experience helped elicitation in a familiar domain?": [
         {
             "area": "customer_discovery",
@@ -2577,6 +4258,86 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "Which format gives more depth per dispatcher?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-55",
+            "claim": "Per person, individual interviews produce more distinct ideas than focus groups, and they give more depth and detail.",
+            "grade": "strong",
+            "boundary": "Sources come from health research and market research, not requirements elicitation. At the event level, one focus group and one interview produced similar numbers of unique items.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Comparing focus groups and individual interviews: findings from a randomized study",
+                    "url": "https://consensus.app/papers/details/w:dae20ad7-3976-461d-a4e9-d521dd83593c/?utm_source=claude_desktop",
+                    "authors": "Greg Guest et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 62,
+                    "title": "The Use of Focus Groups for Idea Generation: The Effects of Group Size, Acquaintanceship, and Moderator on Response Quantity and Quality",
+                    "url": "https://consensus.app/papers/details/w:be13ec96-6eea-4883-bfbd-8631b804c4ec/?utm_source=claude_desktop",
+                    "authors": "Edward F. Fern",
+                    "year": 1982
+                },
+                {
+                    "n": 63,
+                    "title": "Methodology or “methodolatry”? An evaluation of focus groups and depth interviews",
+                    "url": "https://consensus.app/papers/details/w:2dcbfd5f-3377-45af-b779-a20e6e8daeb3/?utm_source=claude_desktop",
+                    "authors": "David Stokes et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 64,
+                    "title": "Flawed Tools: The Efficacy of Group Research Methods to Generate Customer Ideas",
+                    "url": "https://consensus.app/papers/details/w:6c931c7c-fb59-4ed4-9932-d1529fe24114/?utm_source=claude_desktop",
+                    "authors": "Gary R. Schirr",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "Which format gives more distinct ideas per person?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-55",
+            "claim": "Per person, individual interviews produce more distinct ideas than focus groups, and they give more depth and detail.",
+            "grade": "strong",
+            "boundary": "Sources come from health research and market research, not requirements elicitation. At the event level, one focus group and one interview produced similar numbers of unique items.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Comparing focus groups and individual interviews: findings from a randomized study",
+                    "url": "https://consensus.app/papers/details/w:dae20ad7-3976-461d-a4e9-d521dd83593c/?utm_source=claude_desktop",
+                    "authors": "Greg Guest et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 62,
+                    "title": "The Use of Focus Groups for Idea Generation: The Effects of Group Size, Acquaintanceship, and Moderator on Response Quantity and Quality",
+                    "url": "https://consensus.app/papers/details/w:be13ec96-6eea-4883-bfbd-8631b804c4ec/?utm_source=claude_desktop",
+                    "authors": "Edward F. Fern",
+                    "year": 1982
+                },
+                {
+                    "n": 63,
+                    "title": "Methodology or “methodolatry”? An evaluation of focus groups and depth interviews",
+                    "url": "https://consensus.app/papers/details/w:2dcbfd5f-3377-45af-b779-a20e6e8daeb3/?utm_source=claude_desktop",
+                    "authors": "David Stokes et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 64,
+                    "title": "Flawed Tools: The Efficacy of Group Research Methods to Generate Customer Ideas",
+                    "url": "https://consensus.app/papers/details/w:6c931c7c-fb59-4ed4-9932-d1529fe24114/?utm_source=claude_desktop",
+                    "authors": "Gary R. Schirr",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "Which framing predicted the richest answers in studies?": [
         {
             "area": "customer_discovery",
@@ -2592,6 +4353,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:426dfff4-7198-4fce-a03a-a506ae5e6a8c/?utm_source=claude_desktop",
                     "authors": "Jane Ogden et al.",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "Which group did that police sample not measure?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-88",
+            "claim": "Without training, interviewers ask few open questions: in one police sample only 6 to 18 percent of questions were open.",
+            "grade": "moderate",
+            "boundary": "Police and child protection interviewers. Software analysts were not measured.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Evaluation of a police training programme designed to enhance open-ended questions with adult witnesses",
+                    "url": "https://consensus.app/papers/details/w:b2d488fe-d43a-4831-a5a7-bd5ce7ecb85d/?utm_source=claude_desktop",
+                    "authors": "Hamida Zekiroski et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 129,
+                    "title": "Designing Effective Training Programs for Investigative Interviewers of Children",
+                    "url": "https://consensus.app/papers/details/w:69c6584b-c908-4b13-a734-5132c13875cd/?utm_source=claude_desktop",
+                    "authors": "Martine B. Powell",
+                    "year": 2008
                 }
             ]
         }
@@ -2669,6 +4456,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "Which interview style elicited usability needs better?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-05",
+            "claim": "A structured, guided interview method elicited usability requirements more effectively than unstructured interviews, with no loss of efficiency and no change in user satisfaction",
+            "grade": "moderate",
+            "boundary": "One experiment on usability requirements for graphical interfaces. It was not tested on other requirement types or with real customers on site.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "An empirical experiment of a usability requirements elicitation method to design GUIs based on interviews",
+                    "url": "https://consensus.app/papers/details/w:20c23900-88a7-4de3-9be5-35afb9241091/?utm_source=claude_desktop",
+                    "authors": "Yeshica Isela Ormeño",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which kind came out on top, outside small projects?": [
         {
             "area": "customer_discovery",
@@ -2703,6 +4509,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:cdfc0ef7-e35b-4bf5-976a-000d9c9fd1ef/?utm_source=claude_desktop",
                     "authors": "Cristina Palomares",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which lean step links hypotheses to idea convergence?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-48",
+            "claim": "Lean startup practice works as its model predicts: hypothesis formulation, probing and idea convergence link up, and lean startup capability relates to performance",
+            "grade": "moderate",
+            "boundary": "The populations are NSF I-Corps science teams and surveyed startups. MBA members resisted the method (Leatherbee and Katila 2020). Writing a business plan also correlated with performance in 120 US entrepreneurs (Welter et al. 2021), so lean practice is not the only practice linked to performance.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "The lean startup method: Early‐stage teams and hypothesis‐based probing of business ideas",
+                    "url": "https://consensus.app/papers/details/w:a438fc42-35d3-428b-8d86-c44410191db2/?utm_source=claude_desktop",
+                    "authors": "Michael Leatherbee and Riitta Katila",
+                    "year": 2020
+                },
+                {
+                    "n": 54,
+                    "title": "Lean Startup: Operationalizing Lean Startup Capability and testing its performance implications",
+                    "url": "https://consensus.app/papers/details/w:20210f07-a89f-43d0-8f45-bb8c99d65757/?utm_source=claude_desktop",
+                    "authors": "Rainer Harms and Mario Schwery",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which markets does the closed-question advantage cover?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-167",
+            "claim": "For an innovation that does not exist yet, closed willingness-to-pay questions estimate real willingness to pay more accurately than open questions.",
+            "grade": "moderate",
+            "boundary": "Two consumer experiments, each with a survey and a field study. Open questions worked for customers with very high category knowledge.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 257,
+                    "title": "Hitting the bullseye: Accurately measuring willingness to pay for innovations with open and closed direct questions",
+                    "url": "https://consensus.app/papers/details/w:9fefb2d2-ae5f-4099-bcae-7de96321cda8/?utm_source=claude_desktop",
+                    "authors": "Schmidt et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -2778,6 +4629,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which population did that fixation study not test?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-129",
+            "claim": "Engineering design faculty fixated on a provided example to about the same extent as novice designers, and the faculty only partly perceived that they were fixated.",
+            "grade": "moderate",
+            "boundary": "Lab idea-generation tasks with a single provided example, mechanical engineering faculty and students in the US. Not tested with software engineers or with requirements work.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 194,
+                    "title": "A Study of Design Fixation, Its Mitigation and Perception in Engineering Design Faculty",
+                    "url": "https://consensus.app/papers/details/w:967f25f9-546f-44e3-afb0-8dec470538ee/?utm_source=claude_desktop",
+                    "authors": "Julie Linsey et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 195,
+                    "title": "Design Fixation and Its Mitigation: A Study on the Role of Expertise",
+                    "url": "https://consensus.app/papers/details/w:dab60a42-4121-4b14-8809-2d6a70714cbf/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "Which problems were common, with critical consequences?": [
         {
             "area": "customer_discovery",
@@ -2842,6 +4719,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which project gains most from ethnography?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-35",
+            "claim": "Ethnography is most useful for collaborative systems, critical systems, cross-domain projects, high-budget projects, and projects where the analyst lacks domain expertise",
+            "grade": "moderate",
+            "boundary": "Derived from a literature review of reported factors, not from measured outcomes. Practitioners seldom know or use ethnography, so field data stays thin.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Identifying Key Factors for Using Ethnography in Software Requirements Elicitation: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/w:fbc8867d-4a3d-4e01-aadc-d2163157c9bc/?utm_source=claude_desktop",
+                    "authors": "Midguet Arturo García-Torres",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which projects showed no consistent late-fix escalation?": [
         {
             "area": "customer_discovery",
@@ -2880,6 +4776,48 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which question best predicts their future scanning behavior?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-169",
+            "claim": "How often a person did something in the past predicts future behavior beyond their stated intention, and for habits in stable settings it predicts better than the intention.",
+            "grade": "strong",
+            "boundary": "General behavior research, not purchases of new products. For behavior that is new or done in unstable settings, intentions guide behavior (Ouellette and Wood). A new product has no past purchases, so the evidence supports asking about past behavior on the problem, not about the product.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 260,
+                    "title": "Habit and intention in everyday life: The multiple processes by which past behavior predicts future behavior.",
+                    "url": "https://consensus.app/papers/details/w:394b5428-8e4e-46dc-bc23-a17a496b0989/?utm_source=claude_desktop",
+                    "authors": "Ouellette and Wood",
+                    "year": 1998
+                },
+                {
+                    "n": 261,
+                    "title": "Residual Effects of Past on Later Behavior: Habituation and Reasoned Action Perspectives",
+                    "url": "https://consensus.app/papers/details/w:6aad1b8e-e07f-4de9-9779-10594843f761/?utm_source=claude_desktop",
+                    "authors": "Ajzen",
+                    "year": 2002
+                },
+                {
+                    "n": 262,
+                    "title": "Habit vs. intention in the prediction of future behaviour: The role of frequency, context stability and mental accessibility of past behaviour",
+                    "url": "https://consensus.app/papers/details/w:b4872984-28de-4b74-9f33-239f6ea2cd5f/?utm_source=claude_desktop",
+                    "authors": "Danner et al.",
+                    "year": 2008
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-44",
+            "claim": "A prospective user who says they would use or buy the product will use or buy it",
+            "grade": "folklore",
+            "boundary": "Folklore row. No boundary needed. The correction holds wherever -43 holds, and the B2B buying center evidence adds that one person's yes does not commit the organization.",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "Which question carries the largest interviewer effect?": [
         {
             "area": "customer_discovery",
@@ -2895,6 +4833,58 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:b3e3f0b4-be14-4eb7-8a5f-4fe5ebf54474/?utm_source=claude_desktop",
                     "authors": "Ádám Stefkovics et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which questions vary most with who asks them?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-82",
+            "claim": "Attitude questions and other non-factual questions are more prone to interviewer effects than factual questions, and so are questions asked later in the interview.",
+            "grade": "moderate",
+            "boundary": "Face-to-face survey interviews in 28 European countries. Trained survey interviewers who read a fixed script.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 116,
+                    "title": "What Types of Survey Questions are Prone to Interviewer Effects? Evidence Based on 29,000 Intra-Interviewer Correlations From 28 Countries of the European Social Survey",
+                    "url": "https://consensus.app/papers/details/w:b3e3f0b4-be14-4eb7-8a5f-4fe5ebf54474/?utm_source=claude_desktop",
+                    "authors": "Ádám Stefkovics et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which source overstated failure rates through sampling bias?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-137",
+            "claim": "Independent surveys found lower software project cancellation and overrun rates than the Standish CHAOS reports, and critics showed that the CHAOS sample was biased toward failed projects.",
+            "grade": "strong",
+            "boundary": "IT and software projects surveyed from 1994 to 2007. The CHAOS cost overrun figure itself belongs to solution_scoping, so this row grades only the failure rate and its method.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 209,
+                    "title": "A Replicated Survey of IT Software Project Failures",
+                    "url": "https://consensus.app/papers/details/w:39b9d095-77a7-4755-8d61-fe100f0e525e/?utm_source=claude_desktop",
+                    "authors": "Khaled El Emam et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 210,
+                    "title": "How large are software cost overruns? A review of the 1994 CHAOS report",
+                    "url": "https://consensus.app/papers/details/w:1f5d350b-815d-40d3-90c9-5ca3d0221902/?utm_source=claude_desktop",
+                    "authors": "Magne Jørgensen et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 211,
+                    "title": "The rise and fall of the Chaos report figures",
+                    "url": "https://consensus.app/papers/details/w:5f4a011a-9eba-47b0-a197-e20a5c64d248/?utm_source=claude_desktop",
+                    "authors": "J.L. Eveleens et al.",
+                    "year": 2009
                 }
             ]
         }
@@ -3053,6 +5043,221 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:998e4ec0-4e23-4143-b084-c937dfa1c20f/?utm_source=claude_desktop",
                     "authors": "Chan Hyung Park and Markus Baer",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which users did that field experiment study?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-108",
+            "claim": "Participation in which users have real influence on the decision raises their involvement, attitude and performance most, while voice without influence improves attitude but not performance.",
+            "grade": "moderate",
+            "boundary": "One accounting application, 516 clerical users, 19 months. Clerical users, not professionals or executives.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "Effects of User Participation in Systems Development: A Longitudinal Field Experiment1",
+                    "url": "https://consensus.app/papers/details/w:ded9d18e-d9df-4db4-bf37-c8044b9c8d15/?utm_source=claude_desktop",
+                    "authors": "James E. Hunton et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 33,
+                    "title": "The Role of User Participation in Information Systems Development: Implications from a Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/w:a25c9e3f-c0b4-4f27-81c2-5618ef7e3ed0/?utm_source=claude_desktop",
+                    "authors": "Jun He and William Richard King",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
+    "Which way do ten people yield the most ideas?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-56",
+            "claim": "People who generate ideas alone and pool them (a nominal group) produce more ideas, and often better ideas, than the same number of people in an interacting group.",
+            "grade": "strong",
+            "boundary": "Lab research on idea generation, mostly with students. The loss is larger in larger groups. No returned study measured it in a requirements workshop with a customer.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Productivity Loss in Brainstorming Groups: A Meta-Analytic Integration",
+                    "url": "https://consensus.app/papers/details/w:f8baf347-bc15-4143-83c1-9484f1300fee/?utm_source=claude_desktop",
+                    "authors": "Brian R. Mullen et al.",
+                    "year": 1991
+                },
+                {
+                    "n": 66,
+                    "title": "Productivity loss in brainstorming groups: Toward the solution of a riddle.",
+                    "url": "https://consensus.app/papers/details/w:6b46feac-87c1-49a7-8d44-9c63609178c3/?utm_source=claude_desktop",
+                    "authors": "Michael Diehl et al.",
+                    "year": 1987
+                },
+                {
+                    "n": 67,
+                    "title": "Size, performance, and potential in brainstorming groups.",
+                    "url": "https://consensus.app/papers/details/w:39cfc084-588f-4a4a-b9ca-c6cc00077fb8/?utm_source=claude_desktop",
+                    "authors": "Thomas J. Bouchard et al.",
+                    "year": 1970
+                },
+                {
+                    "n": 68,
+                    "title": "Group versus individual performance on tasks requiring ideational proficiency (brainstorming): A review",
+                    "url": "https://consensus.app/papers/details/w:a56ef66e-0ffa-44f7-9313-82261578f2fc/?utm_source=claude_desktop",
+                    "authors": "Helmut Lamm et al.",
+                    "year": 1973
+                },
+                {
+                    "n": 69,
+                    "title": "Brainstorming, Brainstorming Rules and Decision Making",
+                    "url": "https://consensus.app/papers/details/w:7774e223-82e3-4f4a-94af-20d9e8d02b94/?utm_source=claude_desktop",
+                    "authors": "Vicky L. Putman et al.",
+                    "year": 2009
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-73",
+            "claim": "Group idea generation produces more ideas than the same people produce when they work alone.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Perception of Performance in Group Brainstorming: The Illusion of Group Productivity",
+                    "url": "https://consensus.app/papers/details/w:29badd11-1835-40e8-83b2-7432b2ec0f61/?utm_source=claude_desktop",
+                    "authors": "Paul B. Paulus et al.",
+                    "year": 1993
+                },
+                {
+                    "n": 74,
+                    "title": "The illusion of group productivity: a reduction of failures explanation",
+                    "url": "https://consensus.app/papers/details/w:869de20e-3994-44c9-ace6-ab2a8d977cbf/?utm_source=claude_desktop",
+                    "authors": "Bernard A. Nijstad et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 99,
+                    "title": "The Brainstorming Myth",
+                    "url": "https://consensus.app/papers/details/w:9aff7502-5d4d-41a1-8914-f70d7230c2a6/?utm_source=claude_desktop",
+                    "authors": "Adrian F Furnham",
+                    "year": 2000
+                },
+                {
+                    "n": 66,
+                    "title": "Productivity loss in brainstorming groups: Toward the solution of a riddle.",
+                    "url": "https://consensus.app/papers/details/w:6b46feac-87c1-49a7-8d44-9c63609178c3/?utm_source=claude_desktop",
+                    "authors": "Michael Diehl et al.",
+                    "year": 1987
+                },
+                {
+                    "n": 100,
+                    "title": "Electronic Brainstorming: The Illusion of Productivity",
+                    "url": "https://consensus.app/papers/details/w:79e9843f-b8a7-46d5-89ba-cd2003e7d975/?utm_source=claude_desktop",
+                    "authors": "Alain Pinsonneault et al.",
+                    "year": 1999
+                }
+            ]
+        }
+    ],
+    "Which way will your launch price tend to err?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-166",
+            "claim": "Hypothetical price questions understate how sensitive buyers are to price.",
+            "grade": "moderate",
+            "boundary": "Consumer products, online questionnaires and lab settings.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 256,
+                    "title": "Effectiveness of measures assessing response to price information",
+                    "url": "https://consensus.app/papers/details/w:a0b881da-3947-4631-9a13-44db3dbf0ab7/?utm_source=claude_desktop",
+                    "authors": "Desmet",
+                    "year": 2016
+                },
+                {
+                    "n": 253,
+                    "title": "How Should Consumers’ Willingness to Pay be Measured? An Empirical Comparison of State-of-the-Art Approaches",
+                    "url": "https://consensus.app/papers/details/w:bf5d9e05-a887-48ed-a4d5-4f9cd6c3e1b9/?utm_source=claude_desktop",
+                    "authors": "Miller et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "Who fixated more on the provided example?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-129",
+            "claim": "Engineering design faculty fixated on a provided example to about the same extent as novice designers, and the faculty only partly perceived that they were fixated.",
+            "grade": "moderate",
+            "boundary": "Lab idea-generation tasks with a single provided example, mechanical engineering faculty and students in the US. Not tested with software engineers or with requirements work.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 194,
+                    "title": "A Study of Design Fixation, Its Mitigation and Perception in Engineering Design Faculty",
+                    "url": "https://consensus.app/papers/details/w:967f25f9-546f-44e3-afb0-8dec470538ee/?utm_source=claude_desktop",
+                    "authors": "Julie Linsey et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 195,
+                    "title": "Design Fixation and Its Mitigation: A Study on the Role of Expertise",
+                    "url": "https://consensus.app/papers/details/w:dab60a42-4121-4b14-8809-2d6a70714cbf/?utm_source=claude_desktop",
+                    "authors": "Vimal Kumar Viswanathan et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "Who tends to offer the more radical ideas?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-105",
+            "claim": "Ordinary users who lack technical knowledge tend to contribute incremental ideas, while users with more knowledge of the technology contribute more radical ideas.",
+            "grade": "moderate",
+            "boundary": "Ideation for technology-based services and novel products. Not tested for operational enterprise systems.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "Exploring the Contributions of Involving Ordinary Users in Ideation of Technology‐Based Services *",
+                    "url": "https://consensus.app/papers/details/w:0cca9312-5314-47a1-a7a7-4cf200d8d9aa/?utm_source=claude_desktop",
+                    "authors": "Peter Magnusson",
+                    "year": 2009
+                },
+                {
+                    "n": 161,
+                    "title": "Lead Users: A Source of Novel Product Concepts",
+                    "url": "https://consensus.app/papers/details/w:e7ad0279-5068-4e7f-8a30-708b219a1a70/?utm_source=claude_desktop",
+                    "authors": "Eric von Hippel",
+                    "year": 1986
+                }
+            ]
+        }
+    ],
+    "Whose ideas tend to score highest?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-106",
+            "claim": "Ideas from employees who are themselves lead users beat ideas from ordinary employees and ordinary users, but fall short of ideas from external lead users.",
+            "grade": "moderate",
+            "boundary": "One industry (home appliances) and idea quality as the outcome. Not tested on requirements for a custom system.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "Comparing internal and external lead users as sources of innovation",
+                    "url": "https://consensus.app/papers/details/w:0ad2bef8-9066-438d-9430-653d613e5c08/?utm_source=claude_desktop",
+                    "authors": "Tim G. Schweisfurth",
+                    "year": 2016
                 }
             ]
         }
