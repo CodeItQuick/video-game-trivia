@@ -543,7 +543,7 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 ---
 
 ### QUIZ-1039 · Take the Systems Integration ledger to L3
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1037
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -553,10 +553,12 @@ Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
 **Acceptance Criteria:**
 - The ledger is at L3 and `validate-ledger.mjs` passes
 
+**Shipped:** 2026-12-20 in `290648bf`, one pass for QUIZ-1039 to QUIZ-1042. Five research agents, one a category, ran 73 Consensus queries. 131 claims added: 103 keyable, 24 folklore and 3 unsupported among them. 19 existing boundaries narrowed. Keyable claims by line: Provider APIs & Documentation 33, Standards & Data Exchange 33, Legacy Modernization 31, Organizations & Partners 37, Integration Failures 25. Every line is past the gate of 16. `validate-ledger.mjs` passes.
+
 ---
 
 ### QUIZ-1040 · Harvest the folklore the Systems Integration distractors need
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1039
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -567,10 +569,12 @@ Add the folklore rows that the distractors of the later rounds need, as QUIZ-335
 - Each new folklore row cites the source that shows the belief is common
 - `validate-ledger.mjs` passes
 
+**Shipped:** 2026-12-20 in `290648bf`, one pass for QUIZ-1039 to QUIZ-1042. Five research agents, one a category, ran 73 Consensus queries. 131 claims added: 103 keyable, 24 folklore and 3 unsupported among them. 19 existing boundaries narrowed. Keyable claims by line: Provider APIs & Documentation 33, Standards & Data Exchange 33, Legacy Modernization 31, Organizations & Partners 37, Integration Failures 25. Every line is past the gate of 16. `validate-ledger.mjs` passes.
+
 ---
 
 ### QUIZ-1041 · Evidence for the thinnest Systems Integration categories
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1039
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -580,10 +584,12 @@ Research the categories with the fewest keyable claims, as QUIZ-336 did.
 **Acceptance Criteria:**
 - Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
 
+**Shipped:** 2026-12-20 in `290648bf`, one pass for QUIZ-1039 to QUIZ-1042. Five research agents, one a category, ran 73 Consensus queries. 131 claims added: 103 keyable, 24 folklore and 3 unsupported among them. 19 existing boundaries narrowed. Keyable claims by line: Provider APIs & Documentation 33, Standards & Data Exchange 33, Legacy Modernization 31, Organizations & Partners 37, Integration Failures 25. Every line is past the gate of 16. `validate-ledger.mjs` passes.
+
 ---
 
 ### QUIZ-1042 · Take the remaining Systems Integration categories to the gate
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1041
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -593,6 +599,8 @@ Research the other categories to the same gate, as QUIZ-337 did.
 **Acceptance Criteria:**
 - Every category passes the gate
 - `validate-ledger.mjs` passes
+
+**Shipped:** 2026-12-20 in `290648bf`, one pass for QUIZ-1039 to QUIZ-1042. Five research agents, one a category, ran 73 Consensus queries. 131 claims added: 103 keyable, 24 folklore and 3 unsupported among them. 19 existing boundaries narrowed. Keyable claims by line: Provider APIs & Documentation 33, Standards & Data Exchange 33, Legacy Modernization 31, Organizations & Partners 37, Integration Failures 25. Every line is past the gate of 16. `validate-ledger.mjs` passes.
 
 ---
 
@@ -1670,10 +1678,10 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1036 | Grow the Solution Scoping bank, round 5 of five | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1037 | Group the Systems Integration bank into categories | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1038 | Hold the Systems Integration tiers level and ratchet a per-category floor | E72 Systems Integration Bank Depth | P2 | Yes |
-| QUIZ-1039 | Take the Systems Integration ledger to L3 | E72 Systems Integration Bank Depth | P2 | No |
-| QUIZ-1040 | Harvest the folklore the Systems Integration distractors need | E72 Systems Integration Bank Depth | P2 | No |
-| QUIZ-1041 | Evidence for the thinnest Systems Integration categories | E72 Systems Integration Bank Depth | P2 | No |
-| QUIZ-1042 | Take the remaining Systems Integration categories to the gate | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1039 | Take the Systems Integration ledger to L3 | E72 Systems Integration Bank Depth | P2 | Yes |
+| QUIZ-1040 | Harvest the folklore the Systems Integration distractors need | E72 Systems Integration Bank Depth | P2 | Yes |
+| QUIZ-1041 | Evidence for the thinnest Systems Integration categories | E72 Systems Integration Bank Depth | P2 | Yes |
+| QUIZ-1042 | Take the remaining Systems Integration categories to the gate | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1043 | Map the Systems Integration ledger to the bank at L4 | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1044 | Grow the Systems Integration bank, round 1 of five | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1045 | Offer the Systems Integration topics in the picker | E72 Systems Integration Bank Depth | P2 | No |
