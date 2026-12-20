@@ -119,7 +119,7 @@ Research the other categories to the same gate, as QUIZ-337 did.
 ---
 
 ### QUIZ-1017 · Map the Customer Discovery ledger to the bank at L4
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1014, QUIZ-1016
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -129,6 +129,8 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 **Acceptance Criteria:**
 - The ledger is at L4
 - The uncovered-claim list exists for the rounds
+
+**Shipped:** 2026-12-20 as pass 4. Maturity reads L4. All forty questions already keyed a `strong` or `moderate` claim and none keyed a folklore or contested row, so nothing was rewritten and no index moved. **101 keyable claims are uncovered** and listed by line in `## Open gaps`: Elicitation Techniques 18, Interviewing & Analyst Skill 19, Stakeholders & Users 19, Problem Framing 24, Validating Demand 21. `validate-ledger.mjs` and `validate-citation-wiring.mjs` pass. The entry diff reports four changed entries, and a field-by-field comparison shows that only their `boundary` changed, which is the L3 pass at work. The same commit repairs row `-27`, which the pass-3 merge had split in two and moved, and puts rows `-28` to `-54` back in order.
 
 ---
 
@@ -1614,7 +1616,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1014 | Harvest the folklore the Customer Discovery distractors need | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1015 | Evidence for the thinnest Customer Discovery categories | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1016 | Take the remaining Customer Discovery categories to the gate | E70 Customer Discovery Bank Depth | P2 | Yes |
-| QUIZ-1017 | Map the Customer Discovery ledger to the bank at L4 | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1017 | Map the Customer Discovery ledger to the bank at L4 | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1018 | Grow the Customer Discovery bank, round 1 of five | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1019 | Offer the Customer Discovery topics in the picker | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1020 | Grow the Customer Discovery bank, round 2 of five | E70 Customer Discovery Bank Depth | P2 | No |

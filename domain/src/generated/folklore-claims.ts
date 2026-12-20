@@ -1724,47 +1724,47 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
         {
             "claimId": "customer_discovery-17",
             "claim": "More years of experience make an analyst a more effective elicitor",
-            "boundary": ""
+            "boundary": "Folklore row. It is contradicted for analysts in lab quasi-experiments and for police interviewers in training studies (Powell et al. 2012, Pompedda et al. 2025)."
         },
         {
             "claimId": "customer_discovery-25",
             "claim": "The stakeholders are obvious: they are the direct users and the development team",
-            "boundary": ""
+            "boundary": "Folklore row. The belief matters most where buyer, operator and affected parties differ, as in public sector, health and enterprise systems."
         },
         {
             "claimId": "customer_discovery-27",
             "claim": "The customer who commissions the system can speak for the people who will use it",
-            "boundary": ""
+            "boundary": "Folklore row. The belief is most costly in B2B and public sector work, where the commissioning manager rarely does the work the system supports."
         },
         {
             "claimId": "customer_discovery-29",
             "claim": "Asking users what they want is enough to get the requirements",
-            "boundary": ""
+            "boundary": "Folklore row. It fails most for novel systems and for routine work that users perform without thinking about it."
         },
         {
             "claimId": "customer_discovery-33",
             "claim": "More user involvement always gives a better system",
-            "boundary": ""
+            "boundary": "Folklore row. Gallivan and Keil 2002 describe a project that failed despite high user involvement, because communication lapses hid why users avoided the system."
         },
         {
             "claimId": "customer_discovery-37",
             "claim": "A requirements defect costs about 100 times more to correct once the system is in production",
-            "boundary": ""
+            "boundary": "Folklore row. No study returned a measured 100-times ratio for any population."
         },
         {
             "claimId": "customer_discovery-41",
             "claim": "The cause of a problem is usually clear before it is formally investigated",
-            "boundary": ""
+            "boundary": "Folklore row. The belief was documented among innovation managers in [59]."
         },
         {
             "claimId": "customer_discovery-44",
             "claim": "A prospective user who says they would use or buy the product will use or buy it",
-            "boundary": ""
+            "boundary": "Folklore row. No boundary needed. The correction holds wherever -43 holds, and the B2B buying center evidence adds that one person's yes does not commit the organization."
         },
         {
             "claimId": "customer_discovery-50",
             "claim": "Asking why five times reliably finds the root cause of a problem",
-            "boundary": ""
+            "boundary": "Folklore row. The contradicting evidence comes from manufacturing and health care quality work."
         },
         {
             "claimId": "customer_discovery-52",
@@ -1774,6 +1774,126 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
         {
             "claimId": "customer_discovery-53",
             "claim": "A novice interviewer improves with practice alone",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-73",
+            "claim": "Group idea generation produces more ideas than the same people produce when they work alone.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-74",
+            "claim": "Sensitive topics must be explored in individual interviews, because people will not disclose them in a group.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-75",
+            "claim": "Requirements work needs face-to-face meetings, and remote groups produce worse results.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-76",
+            "claim": "The elicitation technique that worked on the last project is the right one for the next project.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-77",
+            "claim": "Observation of users at work costs more than it returns, so interviews are enough.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-99",
+            "claim": "If an interviewee's two accounts disagree, the interviewee's information is unreliable.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-100",
+            "claim": "A detail that an interviewee adds in a later interview is probably wrong.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-101",
+            "claim": "An expert stakeholder is not swayed by a number that the analyst suggests.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-102",
+            "claim": "Years of interviewing on the job make an interviewer ask better, more open questions.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-124",
+            "claim": "Top management support always has a positive effect on a system project.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-125",
+            "claim": "User resistance is an obstacle to overcome, not information about the system.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-126",
+            "claim": "Users resist a new system mainly because people resist change by nature.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-127",
+            "claim": "Users who champion the system are a fair sample of all its users.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-128",
+            "claim": "Stakeholders in an organization share the goals of a new system, so conflict is unlikely if the system is technically sound.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-153",
+            "claim": "About 70 percent of software projects fail.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-154",
+            "claim": "A failed software project usually has one main cause, most often poor requirements or poor problem definition.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-155",
+            "claim": "The problem is defined once at the start of a project and stays fixed while the solution is built.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-156",
+            "claim": "Experienced designers can tell when an example is fixating them.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-157",
+            "claim": "Most software failures trace back to requirements and other early lifecycle activities.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-184",
+            "claim": "The more times a startup pivots, the more likely it is to succeed.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-185",
+            "claim": "Talking to customers before building has benefits and no real cost.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-186",
+            "claim": "A small but dedicated group of early backers is enough proof that a market exists.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-187",
+            "claim": "A startup that validates its idea with customers does not need a business plan, because planning is wasted effort.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-188",
+            "claim": "Using an auction to elicit willingness to pay removes most of the hypothetical bias.",
             "boundary": ""
         }
     ],

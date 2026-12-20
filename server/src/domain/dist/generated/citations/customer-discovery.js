@@ -13,7 +13,7 @@ exports.citations = {
             "claimId": "customer_discovery-15",
             "claim": "Analysts recall much more than they write down: domain elements become substantially more visible when analysts are asked directly than when they write a report",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "14 quasi-experiments with 134 subjects, mostly students, in two problem domains. The gap appears when a written report is compared with direct questions.",
             "role": "key",
             "sources": [
                 {
@@ -32,7 +32,7 @@ exports.citations = {
             "claimId": "customer_discovery-22",
             "claim": "Stakeholder identification gets little attention in practice: no validated baseline method exists, and practitioners rely on intuition",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "The sources are two reviews of published identification methods (2012 and 2022). They describe the research literature, not measured practice. Field evidence on how practitioners choose participants (Rasmussen et al. 2011) shows selection by contribution and advocacy, not by a method. The claim is untested on a forward deployment with one paying customer.",
             "role": "key",
             "sources": [
                 {
@@ -56,7 +56,7 @@ exports.citations = {
             "claimId": "customer_discovery-25",
             "claim": "The stakeholders are obvious: they are the direct users and the development team",
             "grade": "folklore",
-            "boundary": "",
+            "boundary": "Folklore row. The belief matters most where buyer, operator and affected parties differ, as in public sector, health and enterprise systems.",
             "role": "distractor",
             "sources": []
         }
@@ -67,7 +67,7 @@ exports.citations = {
             "claimId": "customer_discovery-16",
             "claim": "In an unfamiliar domain, no type of experience relates to elicitation effectiveness, and in a familiar domain interview experience helps while professional experience has a moderate negative effect",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "12 quasi-experiments with 124 subjects using open interviews in lab domains. Professional business analysts at different seniority levels also collected requirements similarly (Babar et al. 2018).",
             "role": "key",
             "sources": [
                 {
@@ -91,7 +91,7 @@ exports.citations = {
             "claimId": "customer_discovery-17",
             "claim": "More years of experience make an analyst a more effective elicitor",
             "grade": "folklore",
-            "boundary": "",
+            "boundary": "Folklore row. It is contradicted for analysts in lab quasi-experiments and for police interviewers in training studies (Powell et al. 2012, Pompedda et al. 2025).",
             "role": "distractor",
             "sources": []
         }
@@ -102,7 +102,7 @@ exports.citations = {
             "claimId": "customer_discovery-48",
             "claim": "Lean startup practice works as its model predicts: hypothesis formulation, probing and idea convergence link up, and lean startup capability relates to performance",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "The populations are NSF I-Corps science teams and surveyed startups. MBA members resisted the method (Leatherbee and Katila 2020). Writing a business plan also correlated with performance in 120 US entrepreneurs (Welter et al. 2021), so lean practice is not the only practice linked to performance.",
             "role": "key",
             "sources": [
                 {
@@ -128,7 +128,7 @@ exports.citations = {
             "claimId": "customer_discovery-14",
             "claim": "An ambiguity that appears in an elicitation interview is often a resource that discloses tacit knowledge, not only an obstacle",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Qualitative and exploratory studies of student interviews. It describes how ambiguity can work, not how often it helps.",
             "role": "key",
             "sources": [
                 {
@@ -154,7 +154,7 @@ exports.citations = {
             "claimId": "customer_discovery-18",
             "claim": "Analyst domain knowledge has a small but statistically significant positive effect on elicitation effectiveness",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One internally replicated experiment with postgraduate students, four problem domains and the open interview technique. An earlier quasi-experiment found no effect of domain familiarity (Aranda et al. 2012).",
             "role": "key",
             "sources": [
                 {
@@ -180,7 +180,7 @@ exports.citations = {
             "claimId": "customer_discovery-31",
             "claim": "The benefit of user participation is minimal to moderate, and it is stronger on attitudes and satisfaction than on productivity",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "The meta-analysis covers 82 development studies up to 2008. The size of the gain depends on real influence. In a 19-month field experiment, users with instrumental voice gained in performance, while users with voice but no influence gained only in attitude (Hunton and Beeler 1997). Users who see themselves as functional experts accept a system only after substantive influence on its design (Saleem 1996).",
             "role": "key",
             "sources": [
                 {
@@ -206,7 +206,7 @@ exports.citations = {
             "claimId": "customer_discovery-08",
             "claim": "Requirements are co-created rather than collected: only 30 to 38 percent of the requirements written after interviews trace fully to the customer's initial ideas",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One study with 30 subjects who acted as analysts with a fictional customer. The percentages depend on the analyst and were not measured with paying customers.",
             "role": "key",
             "sources": [
                 {
@@ -225,7 +225,7 @@ exports.citations = {
             "claimId": "customer_discovery-24",
             "claim": "The choice of stakeholders by role, knowledge and communication skill has a significant effect on the elicitation phase, and the elicitation phase has a significant effect on requirements quality",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One survey-based model (Anwar and Razali 2016) supports it. Saleem 1996 adds that functional expertise changes how much influence a participant needs before acceptance. No study tested the selection criteria on a customer site with an external vendor.",
             "role": "key",
             "sources": [
                 {
@@ -244,7 +244,7 @@ exports.citations = {
             "claimId": "customer_discovery-13",
             "claim": "The analyst and a second reviewer find different ambiguities in the same interview, with only 26 percent overlap in an exploratory study",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One exploratory study with a small number of analyst and reviewer pairs, all students.",
             "role": "key",
             "sources": [
                 {
@@ -270,7 +270,7 @@ exports.citations = {
             "claimId": "customer_discovery-51",
             "claim": "In 91 industrial 5 Whys cases, 22 percent failed to identify a root cause, 48 percent lacked a proper cause-and-effect chain, and only 40 percent eliminated the root cause",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One descriptive study of 91 manufacturing defect cases solved by employees in a lean six sigma setting. It does not cover software defects, knowledge work or problem framing with a customer. It reports failure rates, not a comparison against another technique.",
             "role": "key",
             "sources": [
                 {
@@ -294,7 +294,7 @@ exports.citations = {
             "claimId": "customer_discovery-50",
             "claim": "Asking why five times reliably finds the root cause of a problem",
             "grade": "folklore",
-            "boundary": "",
+            "boundary": "Folklore row. The contradicting evidence comes from manufacturing and health care quality work.",
             "role": "distractor",
             "sources": []
         }
@@ -305,7 +305,7 @@ exports.citations = {
             "claimId": "customer_discovery-43",
             "claim": "Stated intentions only partly predict behavior: a medium-to-large change in intention produces a small-to-medium change in behavior",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "The meta-analyses cover consumer, health and entrepreneurial intentions, not enterprise buyers. No query returned a study of enterprise buyers or pilot customers that compared a stated intention with a later purchase. The gap is larger for really new products, where people cannot judge their own need (Hoeffler 2003). For a frequent behavior in a stable context, past behavior predicts beyond the intention (Ouellette and Wood 1998). In a business purchase, the buying center grows and one buyer's influence falls as the purchase gets more complex (Crow and Lindquist 1985), so one contact's intention does not stand for the organization.",
             "role": "key",
             "sources": [
                 {
@@ -336,7 +336,7 @@ exports.citations = {
             "claimId": "customer_discovery-44",
             "claim": "A prospective user who says they would use or buy the product will use or buy it",
             "grade": "folklore",
-            "boundary": "",
+            "boundary": "Folklore row. No boundary needed. The correction holds wherever -43 holds, and the B2B buying center evidence adds that one person's yes does not commit the organization.",
             "role": "distractor",
             "sources": []
         }
@@ -347,7 +347,7 @@ exports.citations = {
             "claimId": "customer_discovery-28",
             "claim": "Stakeholders often cannot articulate their own needs: 42 percent of practitioners in one interview study named it as a challenge, and it is among the issues practitioners discuss most",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "The sources are an interview study at 12 companies and Stack Exchange posts. The problem is strongest for novel products and tacit work. Von Hippel 1986 argues that typical users lack the experience to state needs for a novel product, and lead users state future needs better.",
             "role": "key",
             "sources": [
                 {
@@ -371,7 +371,7 @@ exports.citations = {
             "claimId": "customer_discovery-29",
             "claim": "Asking users what they want is enough to get the requirements",
             "grade": "folklore",
-            "boundary": "",
+            "boundary": "Folklore row. It fails most for novel systems and for routine work that users perform without thinking about it.",
             "role": "distractor",
             "sources": []
         }
@@ -382,7 +382,7 @@ exports.citations = {
             "claimId": "customer_discovery-38",
             "claim": "Across 171 software projects, the effort to resolve an issue in a later phase was not consistently or substantially greater than soon after its introduction",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "The 171 projects used the Team Software Process and were mostly small and medium projects. The finding does not cover very large or safety-critical systems, where [39] and [40] report escalation. It measures effort to resolve an issue, not the business cost of a wrong product.",
             "role": "key",
             "sources": [
                 {
@@ -399,7 +399,7 @@ exports.citations = {
             "claimId": "customer_discovery-37",
             "claim": "A requirements defect costs about 100 times more to correct once the system is in production",
             "grade": "folklore",
-            "boundary": "",
+            "boundary": "Folklore row. No study returned a measured 100-times ratio for any population.",
             "role": "distractor",
             "sources": []
         }
@@ -410,7 +410,7 @@ exports.citations = {
             "claimId": "customer_discovery-30",
             "claim": "User involvement contributes positively to system success in most studies: 52 of 87 studies were positive, 12 negative and 23 uncertain",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "The base is 87 studies from 1980 to 2012, mostly organizational information systems, with many attitudinal measures. The effect depends on task and system complexity (Guimaraes and McKeen, 151 projects. Tait and Vessey, 42 systems). Post-2015 evidence on embedded, on-site work is thin and split: one case found better mutual learning when developers moved in with users (Bakke and Bratteteig 2015), and one interview study found low productivity and quality for on-site developers under a dual hierarchy (Koseoglu and Chouseinoglou 2019). In 339 service firms, customer involvement and innovation performance were not linearly related (Li Pira et al. 2025).",
             "role": "key",
             "sources": [
                 {
@@ -441,7 +441,7 @@ exports.citations = {
             "claimId": "customer_discovery-33",
             "claim": "More user involvement always gives a better system",
             "grade": "folklore",
-            "boundary": "",
+            "boundary": "Folklore row. Gallivan and Keil 2002 describe a project that failed despite high user involvement, because communication lapses hid why users avoided the system.",
             "role": "distractor",
             "sources": []
         }
@@ -452,7 +452,7 @@ exports.citations = {
             "claimId": "customer_discovery-09",
             "claim": "A review of similar products after the interviews adds features: up to 42 percent of the requirements that app-store analysis inspired were new compared with the interview results",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Same study, with a fictional customer and a consumer app domain. It applies only where comparable products exist. Review of similar products adds solutions (how), while interviews give goals (why).",
             "role": "key",
             "sources": [
                 {
@@ -471,7 +471,7 @@ exports.citations = {
             "claimId": "customer_discovery-39",
             "claim": "Solution jumping and dominance bias relate negatively to problem formulation performance, and managers routinely overlook relevant causes when they formulate a problem",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Exploratory survey data from managers and teams in the US, China and Finland, with the problem as the unit of analysis. The problems were early-stage innovation and strategy problems. The sample did not include engineers on a customer site, and bias intensity was self-reported.",
             "role": "key",
             "sources": [
                 {
@@ -495,7 +495,7 @@ exports.citations = {
             "claimId": "customer_discovery-41",
             "claim": "The cause of a problem is usually clear before it is formally investigated",
             "grade": "folklore",
-            "boundary": "",
+            "boundary": "Folklore row. The belief was documented among innovation managers in [59].",
             "role": "distractor",
             "sources": []
         }
@@ -506,7 +506,7 @@ exports.citations = {
             "claimId": "customer_discovery-26",
             "claim": "Business representatives and developers who stand in for end users misjudge end-user needs, and end users present early improve the fit of the software to their routine",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "The sources are agile lean inception projects in Brazil and an aged care health software survey (a preprint). The gap is largest where the buyer is not the user. It is smaller when the buyer is also the daily user. Schweisfurth 2016 finds that internal staff who are lead users beat ordinary staff but still fall short of external lead users.",
             "role": "key",
             "sources": [
                 {
@@ -530,7 +530,7 @@ exports.citations = {
             "claimId": "customer_discovery-27",
             "claim": "The customer who commissions the system can speak for the people who will use it",
             "grade": "folklore",
-            "boundary": "",
+            "boundary": "Folklore row. The belief is most costly in B2B and public sector work, where the commissioning manager rarely does the work the system supports.",
             "role": "distractor",
             "sources": []
         }
@@ -541,7 +541,7 @@ exports.citations = {
             "claimId": "customer_discovery-49",
             "claim": "A starting value that the analyst suggests during elicitation biases the preferences that a stakeholder states, and counter-anchors or no anchors reduce the bias",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Value function elicitation in multiattribute value theory with lay respondents. Knowledge of the topic reduces anchoring but does not remove it (Smith et al. 2012, Kaustia et al. 2008).",
             "role": "key",
             "sources": [
                 {
@@ -567,7 +567,7 @@ exports.citations = {
             "claimId": "customer_discovery-03",
             "claim": "No single elicitation technique suits every situation: effectiveness depends on the product, the stakeholders and the type of information, and practitioners use several techniques in one project",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Rests on literature reviews and practitioner surveys in Sweden and Ukraine, plus interviews with expert analysts. It describes practice and expert judgment. No returned study compared projects that matched the technique to the situation against projects that did not.",
             "role": "key",
             "sources": [
                 {
@@ -593,7 +593,7 @@ exports.citations = {
             "claimId": "customer_discovery-34",
             "claim": "Observation of work in place reveals practice that differs from how people describe it, and it changed designs that interviews and meetings had produced",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Rests on experience reports from single organizations with expert users, such as maritime surveyors. Observation costs time, depends on luck to find new requirements, and can change behavior through the Hawthorne effect. It helps most where the gap between developers and users is large.",
             "role": "key",
             "sources": [
                 {
@@ -619,7 +619,7 @@ exports.citations = {
             "claimId": "customer_discovery-02",
             "claim": "The studies aggregated found no significant positive effect from intermediate representations, such as models or diagrams, used during elicitation",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Holds for aggregated lab studies of models used during elicitation. It says nothing about models used later for analysis or validation. Practitioners rarely build formal goal models, so field evidence either way is thin.",
             "role": "key",
             "sources": [
                 {
@@ -638,7 +638,7 @@ exports.citations = {
             "claimId": "customer_discovery-45",
             "claim": "Training entrepreneurs to state hypotheses and test them rigorously improved performance and raised idea termination and pivots, in randomized trials with 116 and 759 firms",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "The trials used early-stage startups in Italian and European training programs. The firms tested their own business ideas, not a solution for one paying customer. Team composition limits the method: business-educated members resisted hypothesis-based probing in 152 I-Corps teams (Leatherbee and Katila 2020). No study returned of enterprise buyers or pilot customers.",
             "role": "key",
             "sources": [
                 {
@@ -671,7 +671,7 @@ exports.citations = {
             "claimId": "customer_discovery-23",
             "claim": "Missing stakeholders produce missing requirements, late requirements from critical stakeholders, and rising project costs",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "The evidence comes from modeling papers and literature reviews, not from measured projects. It fits organizational systems with many stakeholder groups. In mass-market product work the selection question shifts to lead users against typical users, and this row does not cover it.",
             "role": "key",
             "sources": [
                 {
@@ -702,7 +702,7 @@ exports.citations = {
             "claimId": "customer_discovery-25",
             "claim": "The stakeholders are obvious: they are the direct users and the development team",
             "grade": "folklore",
-            "boundary": "",
+            "boundary": "Folklore row. The belief matters most where buyer, operator and affected parties differ, as in public sector, health and enterprise systems.",
             "role": "distractor",
             "sources": []
         }
@@ -713,7 +713,7 @@ exports.citations = {
             "claimId": "customer_discovery-20",
             "claim": "Domain knowledge works in both directions: it helps communication with the customer, but it also leads the analyst to tacit assumptions and to skip issues that seem obvious",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Exploratory and qualitative studies with small samples and student teams. It shows the two directions, not their size.",
             "role": "key",
             "sources": [
                 {
@@ -746,7 +746,7 @@ exports.citations = {
             "claimId": "customer_discovery-10",
             "claim": "Novice interviewers make the most mistakes in question formulation, question omission and interview order, and they did not improve over three interviews without targeted feedback",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Students in role-played interviews with a fictional customer (110 students in [11]). Professionals were not tested. Police interviewers also start with few open questions (Zekiroski et al. 2024), so the low baseline is not only a student trait.",
             "role": "key",
             "sources": [
                 {
@@ -788,7 +788,7 @@ exports.citations = {
             "claimId": "customer_discovery-12",
             "claim": "A review of the interview recording finds most ambiguities: reviewers found 68 percent of all ambiguities discovered, against 32 percent found during the interviews",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Lab studies with students and a role-played customer, and an interview recording to review. Contemporaneous notes cannot replace the recording: trained investigators' notes omitted 39 percent of key details (Cauchi et al. 2010).",
             "role": "key",
             "sources": [
                 {
@@ -814,7 +814,7 @@ exports.citations = {
             "claimId": "customer_discovery-11",
             "claim": "Training that combines role-play, peer review and self-assessment significantly reduces the mistakes that student analysts make in elicitation interviews",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Student analysts in a course. Forensic training research shows that practice with feedback also works for professionals. Peer reviewers rate an interview higher than experts do (Sharman and Danby 2025), so peer review alone misses faults.",
             "role": "key",
             "sources": [
                 {
@@ -849,7 +849,7 @@ exports.citations = {
             "claimId": "customer_discovery-32",
             "claim": "Psychological involvement of users correlates with system success more strongly than their formal participation does",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "The meta-analytic base is mostly before 2000. Hartwick and Barki 1994 found that involvement mediates the link from participation to use, and that the roles differ for mandatory and voluntary use. The finding applies to organizational systems with known user groups, not to consumer products.",
             "role": "key",
             "sources": [
                 {
@@ -875,7 +875,7 @@ exports.citations = {
             "claimId": "customer_discovery-19",
             "claim": "The interviewee has a larger influence on elicitation effectiveness than the analyst's domain knowledge, and general requirements training and interview experience also help",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Same experiment as customer_discovery-18: postgraduate students and open interviews.",
             "role": "key",
             "sources": [
                 {
@@ -892,7 +892,7 @@ exports.citations = {
             "claimId": "customer_discovery-17",
             "claim": "More years of experience make an analyst a more effective elicitor",
             "grade": "folklore",
-            "boundary": "",
+            "boundary": "Folklore row. It is contradicted for analysts in lab quasi-experiments and for police interviewers in training studies (Powell et al. 2012, Pompedda et al. 2025).",
             "role": "distractor",
             "sources": []
         }
@@ -903,7 +903,7 @@ exports.citations = {
             "claimId": "customer_discovery-47",
             "claim": "A theory-and-evidence approach gave higher economic performance than an evidence-only approach in a field experiment",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One field experiment with startup founders. The comparison is theory plus evidence against evidence alone, not against no validation at all. No study of engineers on a customer site returned.",
             "role": "key",
             "sources": [
                 {
@@ -922,7 +922,7 @@ exports.citations = {
             "claimId": "customer_discovery-05",
             "claim": "A structured, guided interview method elicited usability requirements more effectively than unstructured interviews, with no loss of efficiency and no change in user satisfaction",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One experiment on usability requirements for graphical interfaces. It was not tested on other requirement types or with real customers on site.",
             "role": "key",
             "sources": [
                 {
@@ -950,7 +950,7 @@ exports.citations = {
             "claimId": "customer_discovery-07",
             "claim": "Group techniques such as meetings and workshops are the elicitation techniques that practitioners use most, except in small projects",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Rests on interview surveys of 24 practitioners in Sweden and 20 in Pakistan. A survey of 21 practitioners found interviews and prototyping used most instead. Frequency of use is not effectiveness: interacting groups produce fewer ideas than the same people working alone.",
             "role": "key",
             "sources": [
                 {
@@ -969,7 +969,7 @@ exports.citations = {
             "claimId": "customer_discovery-42",
             "claim": "Incomplete requirements, communication flaws and moving targets are common elicitation problems with critical consequences, project failure included",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "The problems are practitioner-reported in surveys and interviews, mostly from agile organizations and 12 elicitation companies. The consequences, project failure included, are perceived consequences, not measured outcomes.",
             "role": "key",
             "sources": [
                 {
@@ -995,7 +995,7 @@ exports.citations = {
             "claimId": "customer_discovery-06",
             "claim": "Procedural prompts that counter an analyst's cognitive limits produce more meaningful requirements than simple interrogatory prompts",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One study. The returned abstract does not show that the effect holds for professional analysts on a real customer site.",
             "role": "key",
             "sources": [
                 {
@@ -1014,7 +1014,7 @@ exports.citations = {
             "claimId": "customer_discovery-35",
             "claim": "Ethnography is most useful for collaborative systems, critical systems, cross-domain projects, high-budget projects, and projects where the analyst lacks domain expertise",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Derived from a literature review of reported factors, not from measured outcomes. Practitioners seldom know or use ethnography, so field data stays thin.",
             "role": "key",
             "sources": [
                 {
@@ -1033,7 +1033,7 @@ exports.citations = {
             "claimId": "customer_discovery-01",
             "claim": "Interviews, preferably structured ones, are among the most effective elicitation techniques, and card sorting, ranking and thinking aloud tend to be less effective than interviews",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Holds for counts of elicited items in aggregated lab experiments, mostly with students and mostly not replicated. A field study at an IT consulting company agrees that interviews give the most distinct needs per participant per hour. In that study a large online survey still collected the most needs overall.",
             "role": "key",
             "sources": [
                 {
@@ -1068,7 +1068,7 @@ exports.citations = {
             "claimId": "customer_discovery-04",
             "claim": "In a family of experiments with 167 subjects, paper prototyping elicited the most functional requirements, JAD suited non-functional requirements best, and unstructured interviews were fastest but gave the poorest quality",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One family of lab experiments with 167 subjects and a role-played end user. The ranking is by count and time, not by later project outcome. No returned field study with professional analysts and paying customers repeated it.",
             "role": "key",
             "sources": [
                 {
@@ -1094,7 +1094,7 @@ exports.citations = {
             "claimId": "customer_discovery-40",
             "claim": "Epistemic motivation together with an abstract thinking style makes problem formulation more comprehensive",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Strategic problem formulation in management research. The study did not test software engineers or requirements work with a customer. The effect needs both epistemic motivation and an abstract thinking style, so neither alone carries it.",
             "role": "key",
             "sources": [
                 {
@@ -1113,7 +1113,7 @@ exports.citations = {
             "claimId": "customer_discovery-46",
             "claim": "Scientifically trained entrepreneurs terminate projects because they recognize project value more accurately, and over five years the control group catches up on terminations",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One study of Italian startups over five years. The control group catches up on terminations, so the effect is about timing, not the final rate. No replication outside that program returned.",
             "role": "key",
             "sources": [
                 {
