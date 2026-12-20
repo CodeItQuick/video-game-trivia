@@ -921,6 +921,204 @@ const seniorQuestions = [
         tags: ['Contracts & Bidding', 'Award Method'],
         explanation: 'In 2,081 projects by 91 repeat buyers, buyers with repeat interaction and satisfaction chose bilateral negotiation for the next project. Inexperienced or dissatisfied buyers chose an auction. The paper is a working-paper preprint.'
     },
+    {
+        setup: 'Your client must pick between a commercial feature, an innovation and internal quality work.',
+        question: 'Which do market-driven selections usually favor?',
+        a: 'The innovation',
+        b: 'Quality work',
+        c: 'Commercial feature',
+        e: 'None of them',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Market Selection'],
+        explanation: 'An experiment and an industrial case study found that commercial requirements are preferred over innovations and quality work. The value of the latter is more uncertain and seen as a higher business risk.'
+    },
+    {
+        setup: 'Your firm proposes systematic reuse across client builds. The sales lead promises big productivity gains.',
+        question: 'How many of eleven reuse studies found productivity gains?',
+        a: 'All eleven',
+        b: 'Ten',
+        c: 'Three',
+        e: 'None',
+        mmr: 300,
+        tags: ['Build or Buy', 'Reuse Productivity'],
+        explanation: 'Eleven observational industrial studies related reuse to lower defect density, but only three found productivity gains. The studies were combined by vote counting.'
+    },
+    {
+        setup: 'A startup client is trained to state ideas as hypotheses and to test them before it commits.',
+        question: 'What did hypothesis-trained entrepreneurs do more often?',
+        a: 'Raise prices',
+        b: 'Hire faster',
+        c: 'Drop ideas',
+        e: 'Skip tests',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'Hypothesis Testing'],
+        explanation: 'In randomized trials, entrepreneurs trained in hypothesis testing dropped more ideas and made a few strategic pivots. One replication covered 759 early-stage firms.'
+    },
+    {
+        setup: 'A teammate says failed government IT projects fail mainly from bad programming.',
+        question: 'How many of 37 root causes involved programming?',
+        a: 'About 30',
+        b: 'About 20',
+        c: 'Only one',
+        e: 'All 37',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Root Causes'],
+        explanation: 'In investigations of five large failed government IT projects, only one of 37 root causes related to programming. The sample is five Danish projects.'
+    },
+    {
+        setup: 'A client renews an IT maintenance contract with the same provider.',
+        question: 'How did first-term contracts compare on cost with repeats?',
+        a: 'Lower cost',
+        b: 'Same cost',
+        c: 'Higher cost',
+        e: 'Zero cost',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Repeat Contracts'],
+        explanation: 'In 48 IT support and maintenance contracts, first-term contracts cost more than repeat contracts. Competitive tendering went with better performance but not lower prices. The sample is small.'
+    },
+    {
+        setup: 'Your team treats release planning for the client as a clean optimization exercise.',
+        question: 'What does release planning behave like in practice?',
+        a: 'Linear problem',
+        b: 'Solved problem',
+        c: 'Wicked problem',
+        e: 'Sorting problem',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Release Planning'],
+        explanation: 'Studies found that release planning in practice behaves like a wicked problem, and a value-estimate-dependency model proved too simple. Optimization models are seldom validated in full-scale use.'
+    },
+    {
+        setup: 'A client changes requirements often. You weigh commercial against open-source components.',
+        question: 'Which made following requirement changes harder?',
+        a: 'Open-source ones',
+        b: 'In-house ones',
+        c: 'Commercial ones',
+        e: 'Neither type',
+        mmr: 300,
+        tags: ['Build or Buy', 'Requirement Changes'],
+        explanation: 'A study of 115 projects in three countries found that projects with commercial components had more difficulty following customer requirement changes than projects with open-source components.'
+    },
+    {
+        setup: 'In a lean startup program, some team members held business degrees.',
+        question: 'How did business-educated members first react to probing?',
+        a: 'Embraced it',
+        b: 'Ignored it',
+        c: 'Resisted it',
+        e: 'Led it',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'Lean Startup'],
+        explanation: 'Team members with business education resisted hypothesis-based probing in a lean startup program, although they valued it afterwards. The evidence is one longitudinal study of 152 teams.'
+    },
+    {
+        setup: 'A client asks how to realize the benefits a new system promised.',
+        question: 'Which practice relates to better benefit realization?',
+        a: 'More features',
+        b: 'Bigger budget',
+        c: 'Named owners',
+        e: 'Faster launch',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Benefits Management'],
+        explanation: 'Benefits management practices, such as planning realization and naming a person responsible for each benefit, relate to better benefit realization. The evidence is a review and public-sector case studies.'
+    },
+    {
+        setup: 'A client plans a bidding round for 30 vendors and asks how to sequence the scope requests.',
+        question: 'Which first scope request produced the cheaper winners?',
+        a: 'Trimmed spec',
+        b: 'Prototype only',
+        c: 'Complete spec',
+        e: 'Spoken brief',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Bid Format'],
+        explanation: 'A round that started from the full specification and then asked for a reduced one gave winning prices about 40 percent lower than a round that started from the reduced one. The study covered 30 companies in one project.'
+    },
+    {
+        setup: 'Your client cites a review of 87 studies on user involvement and system success.',
+        question: 'How many of those studies reported a positive contribution?',
+        a: 'Nearly all',
+        b: 'About a seventh',
+        c: 'About 60%',
+        e: 'None',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'User Involvement'],
+        explanation: 'Of 87 studies from 1980 to 2012, 52 reported a positive contribution, 12 a negative one and 23 were uncertain. The authors concluded that the relation is neither direct nor binary.'
+    },
+    {
+        setup: 'An ERP client says the package cannot handle its order process. The standard module seems to do it already.',
+        question: 'What is your first move before customizing?',
+        a: 'Start coding',
+        b: 'Switch vendors',
+        c: 'Check fit',
+        e: 'Buy add-ons',
+        mmr: 300,
+        tags: ['Build or Buy', 'Perceived Misfits'],
+        explanation: 'Studies of ERP projects found that part of the customization rebuilds functions the package already has, or answers misfits that are perceived rather than real. The evidence is qualitative, from a small number of projects.'
+    },
+    {
+        setup: 'Your team built a client\'s machine learning model on a laptop, apart from their production systems.',
+        question: 'Which recurring abandonment cause does this setup risk?',
+        a: 'High accuracy',
+        b: 'Low hosting cost',
+        c: 'Absent integration',
+        e: 'Fast training',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'ML Deployment'],
+        explanation: 'A model built apart from the production environment, for example one that cannot connect to legacy systems, is a recurring cause of abandonment. The evidence rests mainly on one survey of deployment case reports.'
+    },
+    {
+        setup: 'Requirements risk is high on your client\'s IT project. You add formal project controls.',
+        question: 'How does that risk change the controls\' effect?',
+        a: 'Strengthens it',
+        b: 'No change',
+        c: 'Weakens it',
+        e: 'Reverses it',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Project Controls'],
+        explanation: 'Studies of 63 and 128 completed IT projects found that requirements risk and user risk weaken the positive effect of formal and informal controls on process performance.'
+    },
+    {
+        setup: 'At a hospital, staff chose their own ward routine years ago. It now clashes with the ERP package.',
+        question: 'How are misfits from chosen practices mostly resolved?',
+        a: 'Package customization',
+        b: 'New package',
+        c: 'Organizational change',
+        e: 'Manual workarounds',
+        mmr: 300,
+        tags: ['Build or Buy', 'Chosen Practices'],
+        explanation: 'Studies of three hospitals and over 400 misalignments found that misfits from practices the organization chose are mostly resolved by changing the organization. Misfits imposed from outside are mostly resolved by customizing.'
+    },
+    {
+        setup: 'Interviews with 40 startups coded decisions as effectual, acting on the means at hand, or causal, which is plan-driven.',
+        question: 'Which logic did startups link to testing?',
+        a: 'Effectual',
+        b: 'Random',
+        c: 'Causal',
+        e: 'Intuitive',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'Startup Logic'],
+        explanation: 'Software startups associated testing with causal, plan-driven logic. They associated MVPs and technical debt with effectual logic. The data came from 40 startups coded into 621 events.'
+    },
+    {
+        setup: 'Your sponsor fears that scope, schedule and cost changes will mark the project a failure.',
+        question: 'How did such changes affect perceived project success?',
+        a: 'Sharp drop',
+        b: 'Sharp rise',
+        c: 'Unchanged success',
+        e: 'Total failure',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Perceived Success'],
+        explanation: 'A survey of 472 projects found that these changes are frequent and do not significantly affect perceived success. It measured perceived success, not measured benefit.'
+    },
+    {
+        setup: 'A public agency picks open source over a commercial suite. Its memo cites lower cost but shows no calculation.',
+        question: 'What role does cost often play in such procurement?',
+        a: 'Deciding factor',
+        b: 'Audited figure',
+        c: 'Supporting argument',
+        e: 'Legal limit',
+        mmr: 300,
+        tags: ['Build or Buy', 'Procurement Cost'],
+        explanation: 'Interviews with agencies and integrators found that total cost of ownership is calculated inconsistently or not at all, and cost often serves as an argument rather than as the deciding factor. The work comes from one research group.'
+    },
 ];
 
 export default seniorQuestions;

@@ -912,6 +912,204 @@ const staffQuestions = [
         tags: ['Contracts & Bidding', 'Design Flexibility'],
         explanation: 'In 270 contracts at one bank, more design flexibility went with less control and with more coordination, more trust, a longer duration and a higher price. Duration and price are estimates, not actual outcomes.'
     },
+    {
+        setup: 'A client expects user participation to raise team productivity above all else.',
+        question: 'Where are participation effects strongest in meta-analyses?',
+        a: 'Team productivity',
+        b: 'Project cost',
+        c: 'User attitudes',
+        e: 'Code quality',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Participation Effects'],
+        explanation: 'A meta-analysis of 82 studies found participation minimally to moderately beneficial, with stronger effects on attitudes and behavior than on productivity.'
+    },
+    {
+        setup: 'You budget a commercial component integration for a client. The vendor promises an out-of-the-box fit.',
+        question: 'Across 133 projects, what persisted about integration estimates?',
+        a: 'Overestimation',
+        b: 'Precision',
+        c: 'Underestimation',
+        e: 'Irrelevance',
+        mmr: 400,
+        tags: ['Build or Buy', 'Estimate Bias'],
+        explanation: 'A survey of 133 projects found that integration effort for off-the-shelf components is still commonly underestimated. Commercial products seldom fit without adaptation.'
+    },
+    {
+        setup: 'A client cites research that 80 to 95 percent of enterprise AI projects never reach production.',
+        question: 'What do ML deployment case reports actually show?',
+        a: 'Ninety percent fail',
+        b: 'No real problems',
+        c: 'Problems everywhere',
+        e: 'Only data issues',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'ML Deployment'],
+        explanation: 'Published deployment case reports show that machine learning projects meet problems at every stage of the workflow. They do not establish a failure rate. The 80 to 95 percent figure is not a research finding.'
+    },
+    {
+        setup: 'A cost model assumes a compressed schedule always needs more total hours.',
+        question: 'How many reviewed studies backed higher efficiency?',
+        a: 'Two of eleven',
+        b: 'No studies',
+        c: 'Nine of eleven',
+        e: 'All eleven',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Review Balance'],
+        explanation: 'A systematic review found nine studies for higher efficiency under time pressure and two against. Most cost models still assume compression needs more hours.'
+    },
+    {
+        setup: 'A strategic outsourcing contract relies on output controls, measures of delivered results.',
+        question: 'How do output controls affect satisfaction and vendor profit?',
+        a: 'Raise both',
+        b: 'Lower both',
+        c: 'Trade off',
+        e: 'Ignore both',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Contract Controls'],
+        explanation: 'In 390 strategic outsourcing contracts, output controls traded client satisfaction against vendor profitability. Activity controls and capability controls related positively to both.'
+    },
+    {
+        setup: 'A sponsor plans to rely on user participation alone to secure project success.',
+        question: 'What did 42,330 projects show participation to be?',
+        a: 'Sufficient by itself',
+        b: 'Actively harmful',
+        c: 'Needed but insufficient',
+        e: 'Fully irrelevant',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Necessary Condition'],
+        explanation: 'A meta-analytic model on 226 studies and 42,330 projects found user participation necessary but not sufficient. Its overall benefit is minimal to moderate.'
+    },
+    {
+        setup: 'Researchers coded 621 events from 40 startups as effectual, acting on the means at hand, or causal, which is plan-driven.',
+        question: 'Which logic did startups link to MVPs and debt?',
+        a: 'Causal',
+        b: 'Random',
+        c: 'Effectual',
+        e: 'Regulatory',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'Startup Logic'],
+        explanation: 'Software startups associated MVPs and technical debt with effectual logic, which acts on the means at hand. They associated testing with causal, plan-driven logic. The data came from interviews with 40 startups.'
+    },
+    {
+        setup: 'One firm\'s data showed a U shape for budget pressure and cycle time.',
+        question: 'Did schedule pressure show that U shape?',
+        a: 'Yes, stronger',
+        b: 'Yes, weaker',
+        c: 'Shape absent',
+        e: 'Yes, inverted',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Schedule Pressure'],
+        explanation: 'At that firm, budget pressure showed the U shape, but schedule pressure did not. The data comes from one large technology firm.'
+    },
+    {
+        setup: 'A client wants controls that serve both itself and your firm in a strategic outsourcing contract.',
+        question: 'Which controls raised satisfaction and vendor profitability together?',
+        a: 'Output controls',
+        b: 'Penalty controls',
+        c: 'Activity controls',
+        e: 'Price controls',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Contract Controls'],
+        explanation: 'In 390 strategic outsourcing contracts, activity controls and capability controls related positively to both client satisfaction and vendor profitability. Output controls traded one outcome against the other.'
+    },
+    {
+        setup: 'A client reads a review of 87 studies as proof that user involvement drives success.',
+        question: 'How did the review authors describe that relation?',
+        a: 'Strictly direct',
+        b: 'Always negative',
+        c: 'Indirect link',
+        e: 'Always positive',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Involvement Relation'],
+        explanation: 'Of 87 studies, 52 reported a positive contribution, 12 a negative one and 23 were uncertain. The authors concluded the relation is neither direct nor binary.'
+    },
+    {
+        setup: 'A client outsources its software build and adds tight controls over the vendor.',
+        question: 'How did controls change outsourced project performance?',
+        a: 'Strong gain',
+        b: 'Small gain',
+        c: 'Zero gain',
+        e: 'Double gain',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Outsourced Control'],
+        explanation: 'Clients attempt more control in outsourced projects, but the controls improved performance only in internal projects. Requirements volatility changed the relation.'
+    },
+    {
+        setup: 'An IS development project has a detailed legal contract and a strong partnership with the vendor.',
+        question: 'Through what do contract and partnership affect outcomes?',
+        a: 'Contract length',
+        b: 'Vendor size',
+        c: 'Perceived breach',
+        e: 'Price level',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Perceived Breach'],
+        explanation: 'In matched responses from client managers, vendor staff and users, the effects of the legal contract and of partnership quality on outcomes ran fully through the client\'s perception that the vendor breached its obligations.'
+    },
+    {
+        setup: 'A client wants MoSCoW, ranking features from Must to Won\'t Have, to replace effort estimation.',
+        question: 'What does the MoSCoW simulation treat flexible scope as?',
+        a: 'An estimate',
+        b: 'A guarantee',
+        c: 'A contingency',
+        e: 'A penalty',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Scope Contingency'],
+        explanation: 'The Monte Carlo study treats flexible scope as a contingency that protects Must Have delivery, not as a way to make the estimate. It assumes the MoSCoW effort shares and observes no real projects.'
+    },
+    {
+        setup: 'A bank offshores work that needs deep client-specific knowledge to a vendor in India.',
+        question: 'What happens to the client\'s extra coordination costs?',
+        a: 'Fall sharply',
+        b: 'Stay flat',
+        c: 'Rise sharply',
+        e: 'Fall slightly',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Offshoring Costs'],
+        explanation: 'Offshoring creates extra client costs in specification, transfer, control and coordination, and they are much higher for client-specific work. Vendor experience reduced them but did not offset them.'
+    },
+    {
+        setup: 'A teammate says a late-delivery penalty clause alone makes a vendor deliver on time.',
+        question: 'How much contract effect runs through perceived vendor breach?',
+        a: 'None of it',
+        b: 'About half',
+        c: 'All of it',
+        e: 'A little',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Perceived Breach'],
+        explanation: 'In IS development outsourcing, the effects of the explicit contract and of partnership quality on outcomes ran fully through the client\'s perception of vendor breach. A clause does not act on outcomes directly.'
+    },
+    {
+        setup: 'Your client adds a new requirement near the end of the project.',
+        question: 'What risk did a 2006 case study attach to that?',
+        a: 'Low risk',
+        b: 'No risk',
+        c: 'High risk',
+        e: 'Unknown risk',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Late Requirements'],
+        explanation: 'Case studies in one multi-site organization found volatility falls toward the end of a project. The 2006 study adds that new requirements added late carry high budget and schedule risk.'
+    },
+    {
+        setup: 'A client built a cost-benefit analysis for an IT project business case.',
+        question: 'What do organizations mainly use that analysis for?',
+        a: 'Tracking benefits',
+        b: 'Post-project review',
+        c: 'Getting approval',
+        e: 'Vendor selection',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Business Cases'],
+        explanation: 'Organizations mainly use the cost-benefit analysis to get the project approved. They seldom use it to manage or evaluate benefits later.'
+    },
+    {
+        setup: 'In road paving auctions, the contract changes after award. Economists estimated the cost of those adaptations.',
+        question: 'What share of the winning bid were adaptation costs?',
+        a: 'About 1%',
+        b: 'About 50%',
+        c: 'About 10%',
+        e: 'About 90%',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Bid Skewing'],
+        explanation: 'One study of US highway paving auctions estimated adaptation costs at about ten percent of the winning bid. Bidders who expect renegotiation also skew their itemized bids. The evidence is road construction, not software.'
+    },
 ];
 
 export default staffQuestions;

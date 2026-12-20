@@ -923,5 +923,203 @@ const midQuestions = [
         tags: ['Contracts & Bidding', 'Auction Design'],
         explanation: 'In industrial procurement studies, more bidders, higher stakes, less price visibility and procedural fairness went with a better buyer-supplier relationship. The relational effect of an auction depends on its design. The studies did not cover software services.'
     },
+    {
+        setup: 'Your client adopts agile requirements practices to cure its overscoping.',
+        question: 'What did overscoping do under agile practices?',
+        a: 'Vanished',
+        b: 'Doubled',
+        c: 'Persisted',
+        e: 'Reversed',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Agile Overscoping'],
+        explanation: 'At one case company, overscoping still occurred under agile practices. Continuous prioritization, gradual detailing and close cooperation made the overload more manageable and less wasteful, as perceived by staff.'
+    },
+    {
+        setup: 'A teammate wants to depend on a new Maven library. You check how long such libraries usually last.',
+        question: 'About how many Maven libraries die in their creation year?',
+        a: 'One in 1,000',
+        b: 'One in 100',
+        c: 'One in four',
+        e: 'Nine in ten',
+        mmr: 200,
+        tags: ['Build or Buy', 'Library Survival'],
+        explanation: 'A study of Maven found that about one in four libraries did not survive beyond their creation year. Abandonment is common across ecosystems, even for widely used packages.'
+    },
+    {
+        setup: 'Some practitioners in large organizations avoid prototyping on their projects.',
+        question: 'What reasons did those prototyping avoiders cite?',
+        a: 'Speed and flexibility',
+        b: 'Early user feedback',
+        c: 'Control and robustness',
+        e: 'Communication and buy-in',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Evolutionary Prototyping'],
+        explanation: 'Practitioners who avoid prototyping cite control and the robustness and maintainability of the result. Evolutionary prototyping projects were harder to control. All the studies predate agile methods.'
+    },
+    {
+        setup: 'A project manager is very confident in their own project management skill.',
+        question: 'How do such managers judge a troubled project\'s risk?',
+        a: 'Overestimate it',
+        b: 'Gauge it exactly',
+        c: 'Underestimate it',
+        e: 'Double-check it',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Manager Confidence'],
+        explanation: 'Experiments found that managers more confident in their own ability underestimate the risk of a troubled project and commit more to it. The effect was stronger with unfamiliar technology.'
+    },
+    {
+        setup: 'A client adds detailed change provisions to your service level agreement.',
+        question: 'How can SLA change provisions affect client trust?',
+        a: 'Raise it',
+        b: 'Guarantee it',
+        c: 'Dampen it',
+        e: 'Replace it',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Service Levels'],
+        explanation: 'Well-structured service level agreements raise trust and commitment, but the change provisions of an SLA can dampen them. The dampening concerns the change characteristics only. The surveys were mainly of South Korean IT executives.'
+    },
+    {
+        setup: 'A consultant proposes an optimization model to plan your client\'s releases.',
+        question: 'How often are such models validated in full industry use?',
+        a: 'Routinely',
+        b: 'Always',
+        c: 'Seldom',
+        e: 'Usually',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Release Planning'],
+        explanation: 'A review of 24 strategic release planning models found that optimization-based models are seldom validated in full-scale industry use. Release planning in practice behaves like a wicked problem.'
+    },
+    {
+        setup: 'You compare two candidate libraries for a client. One has ten times the downloads of the other.',
+        question: 'What does the download gap say about code quality?',
+        a: 'Popular one better',
+        b: 'Popular one worse',
+        c: 'Very little',
+        e: 'Tenfold better',
+        mmr: 200,
+        tags: ['Build or Buy', 'Usage vs Quality'],
+        explanation: 'A study of 2,406 Maven components across 55,191 projects found no link between how widely a library is used and its defect density. Judge the code, not the download count.'
+    },
+    {
+        setup: 'Your pilot succeeded at one client site. Nobody owns it for the wider rollout.',
+        question: 'What kind of scaling barrier is missing ownership?',
+        a: 'Technological',
+        b: 'Contractual',
+        c: 'Organizational',
+        e: 'Jurisdictional',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Pilot Scaling'],
+        explanation: 'Pilots that fail to scale fail mainly for organizational reasons such as unclear ownership, missing governance and poor integration. The studies cover manufacturing, pharmaceutical and construction firms.'
+    },
+    {
+        setup: 'A client compresses the schedule a little. A cost model says compression needs more total hours.',
+        question: 'What do most studies find for mild pressure?',
+        a: 'Lower efficiency',
+        b: 'Equal efficiency',
+        c: 'Higher efficiency',
+        e: 'Zero output',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Schedule Compression'],
+        explanation: 'Most empirical studies find that small to moderate time pressure raises efficiency, although most cost models assume the opposite. The evidence covers well-structured tasks.'
+    },
+    {
+        setup: 'A client says their new commercial CRM, a customer records system, will drop into place without changes.',
+        question: 'How often do commercial products fit without adaptation?',
+        a: 'Always',
+        b: 'Usually',
+        c: 'Seldom',
+        e: 'Never',
+        mmr: 200,
+        tags: ['Build or Buy', 'Product Fit'],
+        explanation: 'Studies found that commercial products seldom fit without adaptation, and integration effort for off-the-shelf components is commonly underestimated. Seldom is not never.'
+    },
+    {
+        setup: 'A manager says deadline debt always comes from developers who did not notice their shortcuts.',
+        question: 'How was much deadline debt taken on?',
+        a: 'By accident',
+        b: 'By vendors',
+        c: 'On purpose',
+        e: 'By auditors',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Debt Causes'],
+        explanation: 'Time pressure is the most cited cause of technical debt, and much of that debt is taken on intentionally to meet a deadline. The evidence includes 653 practitioners and a review of 38 agile studies.'
+    },
+    {
+        setup: 'A post-mortem of 70 failed projects counted failure factors per project.',
+        question: 'How many factors did each failed project show?',
+        a: 'Exactly one',
+        b: 'One or two',
+        c: '5 to 47',
+        e: 'Over 500',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Failure Factors'],
+        explanation: 'In 70 failed projects, each showed 5 to 47 failure factors. Failure usually has many interconnected causes, not one.'
+    },
+    {
+        setup: 'Three competitors of your client moved to the same software as a service suite last year.',
+        question: 'How does peer adoption affect software as a service uptake?',
+        a: 'Lowers it',
+        b: 'No effect',
+        c: 'Raises it',
+        e: 'Halts it',
+        mmr: 200,
+        tags: ['Build or Buy', 'Peer Influence'],
+        explanation: 'Large studies of small and medium firms and of German firms found that organizations adopt software as a service partly because peers and competitors adopt it. Peer adoption raises uptake beyond technical merit.'
+    },
+    {
+        setup: 'Randomized trials compared the strategic pivots of trained and untrained entrepreneurs.',
+        question: 'How many pivots did hypothesis-trained entrepreneurs make?',
+        a: 'None at all',
+        b: 'Very many',
+        c: 'Some pivots',
+        e: 'Exactly one',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Hypothesis Testing'],
+        explanation: 'Entrepreneurs trained to state ideas as hypotheses and test them made a few strategic pivots instead of none or many. They also dropped more ideas.'
+    },
+    {
+        setup: 'A contract-based project you joined was cancelled in its second year.',
+        question: 'Where did such cancellations often begin?',
+        a: 'During testing',
+        b: 'After launch',
+        c: 'During tendering',
+        e: 'In maintenance',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Tendering'],
+        explanation: 'Post-mortems of five cancelled contract projects found the cause in a mistake before the start, in tendering or negotiation, in four cases. All four were delivered to an external customer.'
+    },
+    {
+        setup: 'Your client is a startup with a small, unstable customer base and a product that is not modular.',
+        question: 'What happens to A/B testing gains there?',
+        a: 'They double',
+        b: 'They hold',
+        c: 'They weaken',
+        e: 'They triple',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'A/B Testing'],
+        explanation: 'A/B testing improves startup performance on average. The gain weakens or reverses when the customer base is small or unstable, the product is not modular, or customers differ widely.'
+    },
+    {
+        setup: 'A state oversight board audits the status of your client\'s IT project.',
+        question: 'What can external auditing create with the team?',
+        a: 'Instant trust',
+        b: 'Faster delivery',
+        c: 'Distrust cycle',
+        e: 'Lower costs',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'External Audits'],
+        explanation: 'A grounded theory study of nine state IT projects found that external status auditing can create a self-reinforcing cycle of distrust between team and auditors. It covers one state\'s agencies.'
+    },
+    {
+        setup: 'A client\'s data scientist says machine learning deployment problems only appear at the final release step.',
+        question: 'Where in the workflow did ML deployment problems appear?',
+        a: 'Only training',
+        b: 'Only release',
+        c: 'Throughout workflow',
+        e: 'Only data',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'ML Deployment'],
+        explanation: 'A survey of published deployment case reports found that machine learning projects meet deployment problems at every stage of the workflow. The evidence rests mainly on that one survey.'
+    },
 ];
 exports.default = midQuestions;

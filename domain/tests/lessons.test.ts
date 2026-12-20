@@ -399,7 +399,7 @@ describe('solution_scoping lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['solution_scoping']).toHaveLength(328);
+        expect(lessonBanks['solution_scoping']).toHaveLength(400);
     });
 });
 

@@ -920,6 +920,204 @@ const juniorQuestions = [
         tags: ['Contracts & Bidding', 'Sourcing Bids'],
         explanation: 'In 61 IT sourcing decisions, organizations that invited both internal and external bids achieved their expected cost savings more often. The study covered US and UK organizations from 1991 to 1995.'
     },
+    {
+        setup: 'In a distributed project, developers sometimes accept changes in chat instead of through the change board.',
+        question: 'How common were such informal changes in one case study?',
+        a: 'Very rare',
+        b: 'Fully blocked',
+        c: 'Very common',
+        e: 'Only urgent',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Informal Changes'],
+        explanation: 'One exploratory case study in a globally distributed project found that informal requirements changes were pervasive and unavoidable. An informal change process ran in parallel with the formal one. The study did not measure cost or schedule effects.'
+    },
+    {
+        setup: 'You ask a client team how they choose between candidate components for a new build.',
+        question: 'Which attribute do practitioners rank most important?',
+        a: 'Popularity',
+        b: 'Documentation',
+        c: 'Cost',
+        e: 'Brand',
+        mmr: 100,
+        tags: ['Build or Buy', 'Selection Criteria'],
+        explanation: 'Practitioners rank cost as the most important attribute when they select a component. Larger organizations with mature products were considerably more cost aware than smaller ones.'
+    },
+    {
+        setup: 'Your team plans a spike, a short time-boxed investigation, before it estimates a client user story.',
+        question: 'What main role did practitioners give spikes?',
+        a: 'Team bonding',
+        b: 'Code delivery',
+        c: 'Risk management',
+        e: 'Status reporting',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Spikes'],
+        explanation: 'Agile practitioners reported that the main role of a spike is risk management. The investigation reveals the uncertainty in a user story. The evidence comes from one research group.'
+    },
+    {
+        setup: 'A developer on your team knows the project is in trouble but stays silent.',
+        question: 'What most shapes whether bad news gets reported?',
+        a: 'Pay grade',
+        b: 'Team size',
+        c: 'Organizational climate',
+        e: 'Office layout',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Bad News'],
+        explanation: 'Experiments found that reporting bad news depends on the organizational climate, that is whether reporting is rewarded or punished. It also depends on whether the news can stay hidden.'
+    },
+    {
+        setup: 'A client weighs a short IT outsourcing contract against a ten-year one.',
+        question: 'Which contract length met expected savings more often?',
+        a: 'Long-term',
+        b: 'Open-ended',
+        c: 'Short-term',
+        e: 'No difference',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Contract Length'],
+        explanation: 'In 61 IT sourcing decisions, short-term contracts achieved expected cost savings more often than long-term contracts. Detailed fee-for-service contracts also did better than less detailed ones. The data is from 1991 to 1995.'
+    },
+    {
+        setup: 'Your client is very unsure what the new system must do.',
+        question: 'How much does user participation matter in this case?',
+        a: 'Less than usual',
+        b: 'Not at all',
+        c: 'More than usual',
+        e: 'Only at launch',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Uncertainty'],
+        explanation: 'Survey studies found that user participation contributes more to project outcomes when uncertainty is high than when it is low. The effects were on product performance and the requirements service.'
+    },
+    {
+        setup: 'A client asks how other firms decide where a component comes from: built, bought, open source or outsourced.',
+        question: 'What do most industrial sourcing decisions rest on?',
+        a: 'Optimization models',
+        b: 'Analyst rankings',
+        c: 'Expert judgment',
+        e: 'Cost formulas',
+        mmr: 100,
+        tags: ['Build or Buy', 'Sourcing Decisions'],
+        explanation: 'A survey with 188 responses and 22 industrial cases found that component sourcing decisions rest mainly on expert judgment. The optimization methods that research proposes are rarely used.'
+    },
+    {
+        setup: 'Your client\'s designers, developers and managers keep misunderstanding each other about a new feature.',
+        question: 'What can a shared prototype help bridge?',
+        a: 'Budget shortfalls',
+        b: 'Legal disputes',
+        c: 'Knowledge gaps',
+        e: 'Time zone gaps',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Shared Understanding'],
+        explanation: 'Prototypes act as boundary objects that bridge knowledge gaps between developers, designers, users, managers and external parties. The evidence comes from a few observed projects and startups.'
+    },
+    {
+        setup: 'In public road paving auctions, bidders expect renegotiation. They price each item of the bid separately.',
+        question: 'Which bid items get the higher markups?',
+        a: 'Stable items',
+        b: 'Every item',
+        c: 'Changing items',
+        e: 'Labor items',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Bid Skewing'],
+        explanation: 'Bidders who expect renegotiation skew their itemized bids, with higher markups on items likely to change and lower markups on the rest. The evidence comes from US road construction auctions, not software.'
+    },
+    {
+        setup: 'The client staff knows nothing about the technologies of your outsourced project.',
+        question: 'What tends to happen to requirements stability then?',
+        a: 'It rises',
+        b: 'No change',
+        c: 'It falls',
+        e: 'It freezes',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Client Knowledge'],
+        explanation: 'A survey of 205 US managers found that requirements are more stable when the client knows the technologies of an outsourced project. A client without that knowledge goes with less stable requirements.'
+    },
+    {
+        setup: 'A client moves to a multi-tenant cloud ERP, one codebase shared by many customers. They still want custom changes.',
+        question: 'Where does customization move in multi-tenant software?',
+        a: 'Vendor code',
+        b: 'Private forks',
+        c: 'Config settings',
+        e: 'Database patches',
+        mmr: 100,
+        tags: ['Build or Buy', 'Cloud Customization'],
+        explanation: 'With cloud and multi-tenant enterprise software, customers can no longer modify the vendor code. Customization moves to configuration, interfaces and integration.'
+    },
+    {
+        setup: 'A client asks for evolutionary prototyping, where the prototype grows into the final system.',
+        question: 'How does its control compare with a fixed spec?',
+        a: 'Easier',
+        b: 'Same',
+        c: 'Harder',
+        e: 'Irrelevant',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Evolutionary Prototyping'],
+        explanation: 'Evolutionary prototyping projects were harder to control than projects that followed a fixed specification. All three supporting studies predate agile methods.'
+    },
+    {
+        setup: 'Your client\'s purchasing team chooses between a flat monthly rate and pay-per-use for a support service.',
+        question: 'Which plan do experienced purchasers tend to prefer?',
+        a: 'Pay-per-use',
+        b: 'Hybrid plan',
+        c: 'Flat rate',
+        e: 'No plan',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Price Plans'],
+        explanation: 'Four experiments found that experienced purchasing professionals prefer flat-rate plans for business services, even when the flat rate costs more. The experiments did not cover software development contracts.'
+    },
+    {
+        setup: 'A client team refuses any outside component. Their lead says code from elsewhere is never as good as their own.',
+        question: 'What does the not-invented-here bias lower?',
+        a: 'Code quality',
+        b: 'Build speed',
+        c: 'External reuse',
+        e: 'Team size',
+        mmr: 100,
+        tags: ['Build or Buy', 'Not Invented Here'],
+        explanation: 'Studies of 142 developers and of German software projects found that the not-invented-here bias lowers the intention to adopt existing components and the degree of external reuse. Both come from one research group.'
+    },
+    {
+        setup: 'A client\'s pilot worked at one plant. The project lead says scaling it is just a technical step.',
+        question: 'What mainly stops successful pilots from scaling?',
+        a: 'Underpowered hardware',
+        b: 'Slow network links',
+        c: 'Organizational gaps',
+        e: 'Outdated software',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Pilot Scaling'],
+        explanation: 'A digital pilot that succeeds in one setting often fails to scale, mainly for organizational reasons such as unclear ownership and missing governance. Technical immaturity was not the main cause. The studies covered manufacturing, pharmaceutical and construction firms, not software projects.'
+    },
+    {
+        setup: 'A client must choose between competitive tendering and direct negotiation for an IT maintenance contract.',
+        question: 'What did tendering give compared with direct negotiation?',
+        a: 'Lower prices',
+        b: 'Faster award',
+        c: 'Better performance',
+        e: 'Fewer bidders',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Tendering'],
+        explanation: 'In 48 IT support and maintenance contracts, competitive tendering did not give lower prices than direct negotiation, but it went with better performance. The sample is small.'
+    },
+    {
+        setup: 'Your client asks why the code built for the last launch carries so much technical debt.',
+        question: 'What is the most cited cause of technical debt?',
+        a: 'Poor tool choices',
+        b: 'Junior developers',
+        c: 'Deadline pressure',
+        e: 'Legacy languages',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Debt Causes'],
+        explanation: 'Time pressure and deadlines are the most cited cause of technical debt. Much of that debt is taken on intentionally to meet a deadline. The evidence includes a survey of 653 practitioners in six countries.'
+    },
+    {
+        setup: 'A startup client is unsure about A/B testing, which compares two versions of a product on live users.',
+        question: 'What happened to startups that adopted A/B testing?',
+        a: 'Performance fell',
+        b: 'No change',
+        c: 'Performance rose',
+        e: 'They closed',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'A/B Testing'],
+        explanation: 'Startups that adopted A/B testing improved their performance on average. The gain weakened or reversed when the customer base was small or unstable, the product was not modular, or customers differed widely.'
+    },
 ];
 
 export default juniorQuestions;
