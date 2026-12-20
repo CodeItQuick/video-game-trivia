@@ -258,6 +258,8 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 
 Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/solution-scoping-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. The rules of E26 apply.
 
+**Closed:** 2026-12-20. The bank holds 400 questions, 80 in each of five categories and 20 in each cell, on an L4 ledger of 207 rows. A fresh read of all 360 authored keys before the append fixed two wrong keys and two distractor roles. The adversarial review found no defect in the code and two stale comments, fixed in `e7d5220d`. A fresh read of the 360 final keys found one wrong key and six weaker questions, five of them from levelling edits during the rounds, fixed in `6302092c`. Round 2 gave `adding-people-to-a-late-project` a boss fight in place of its close. QUIZ-984 had authored every tier at 100 points, fixed in `22c80bb1`. The new questions key 126 claims that no Solution Scoping lesson teaches yet. A follow-up lesson epic for those claims is not filed yet.
+
 Measured on 2026-12-20, before any change:
 
 | | Solution Scoping today |
