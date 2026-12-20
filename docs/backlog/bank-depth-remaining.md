@@ -57,7 +57,7 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 ---
 
 ### QUIZ-1013 · Take the Customer Discovery ledger to L3
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1011
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -67,10 +67,12 @@ Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
 **Acceptance Criteria:**
 - The ledger is at L3 and `validate-ledger.mjs` passes
 
+**Shipped:** 2026-12-20. Pass 3 took `customer_discovery.md` to L3. 52 of the 54 earlier rows now carry a boundary. The other two are folklore rows with no measured setting. The pass ran 68 queries in five parallel sets, one for each category of QUIZ-1011, all through the Consensus connector. `validate-ledger.mjs` passes.
+
 ---
 
 ### QUIZ-1014 · Harvest the folklore the Customer Discovery distractors need
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1013
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -81,10 +83,12 @@ Add the folklore rows that the distractors of the later rounds need, as QUIZ-335
 - Each new folklore row cites the source that shows the belief is common
 - `validate-ledger.mjs` passes
 
+**Shipped:** 2026-12-20. Pass 3 added 24 folklore rows, from 4 to 5 for each category, each with a source that records the belief or contradicts it. The ledger now holds 35 folklore rows for distractors.
+
 ---
 
 ### QUIZ-1015 · Evidence for the thinnest Customer Discovery categories
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1013
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -94,10 +98,12 @@ Research the categories with the fewest keyable claims, as QUIZ-336 did.
 **Acceptance Criteria:**
 - Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
 
+**Shipped:** 2026-12-20. Problem Framing and Validating Demand, the two thinnest lines at 5 keyable claims each, now hold 29 and 26 keyable claims. Two rows were dropped before the merge under ADR 0003: A/B testing as a firm practice goes to `agile`, and a duplicate willingness-to-pay row was cut.
+
 ---
 
 ### QUIZ-1016 · Take the remaining Customer Discovery categories to the gate
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1015
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -107,6 +113,8 @@ Research the other categories to the same gate, as QUIZ-337 did.
 **Acceptance Criteria:**
 - Every category passes the gate
 - `validate-ledger.mjs` passes
+
+**Shipped:** 2026-12-20. Elicitation Techniques holds 29 keyable claims, Interviewing & Analyst Skill 30 and Stakeholders & Users 27, so every line is past the gate of 16 and the aim of 22. The on-site customer row of XP was left to `agile`, and a lead-user row that repeats a Validating Demand row was cut. The ledger holds 188 claims: 26 strong, 115 moderate, 9 contested, 35 folklore and 3 unsupported. `## Open gaps` lists the claim ranges of each category.
 
 ---
 
@@ -1602,10 +1610,10 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 |----|-------|------|----------|-----------|
 | QUIZ-1011 | Group the Customer Discovery bank into categories | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1012 | Hold the Customer Discovery tiers level and ratchet a per-category floor | E70 Customer Discovery Bank Depth | P2 | Yes |
-| QUIZ-1013 | Take the Customer Discovery ledger to L3 | E70 Customer Discovery Bank Depth | P2 | No |
-| QUIZ-1014 | Harvest the folklore the Customer Discovery distractors need | E70 Customer Discovery Bank Depth | P2 | No |
-| QUIZ-1015 | Evidence for the thinnest Customer Discovery categories | E70 Customer Discovery Bank Depth | P2 | No |
-| QUIZ-1016 | Take the remaining Customer Discovery categories to the gate | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1013 | Take the Customer Discovery ledger to L3 | E70 Customer Discovery Bank Depth | P2 | Yes |
+| QUIZ-1014 | Harvest the folklore the Customer Discovery distractors need | E70 Customer Discovery Bank Depth | P2 | Yes |
+| QUIZ-1015 | Evidence for the thinnest Customer Discovery categories | E70 Customer Discovery Bank Depth | P2 | Yes |
+| QUIZ-1016 | Take the remaining Customer Discovery categories to the gate | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1017 | Map the Customer Discovery ledger to the bank at L4 | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1018 | Grow the Customer Discovery bank, round 1 of five | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1019 | Offer the Customer Discovery topics in the picker | E70 Customer Discovery Bank Depth | P2 | No |
