@@ -498,7 +498,7 @@ This epic can run in a parallel worktree beside E71 and E73 once E70 is complete
 ---
 
 ### QUIZ-1037 · Group the Systems Integration bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** none
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -510,6 +510,8 @@ Declare the categories in `systems-integration-categories.ts` with `converting-a
 - Every question carries the category as its first tag
 - `bank-grid.mjs` prints the grid
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20 in `9735b3ed`. `systems-integration-categories.ts` declares five lines: Provider APIs & Documentation, Standards & Data Exchange, Legacy Modernization, Organizations & Partners, Integration Failures. It records three merges and two rejected lines (Resilience Patterns and Authentication Attacks fail ADR 0003). Each question took the line of the claim it keys. Grid: 15, 8, 4, 5, 8, with 7 empty cells of 20. `systems-integration` sits in `UNDER_CONVERSION` until the picker ticket. Entry diff 0/0/0. Domain 1122 and server 446 tests pass, and the domain linter reports 0 errors.
 
 ---
 
@@ -1654,7 +1656,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1034 | Grow the Solution Scoping bank, round 3 of five | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1035 | Grow the Solution Scoping bank, round 4 of five | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1036 | Grow the Solution Scoping bank, round 5 of five | E71 Solution Scoping Bank Depth | P2 | No |
-| QUIZ-1037 | Group the Systems Integration bank into categories | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1037 | Group the Systems Integration bank into categories | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1038 | Hold the Systems Integration tiers level and ratchet a per-category floor | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1039 | Take the Systems Integration ledger to L3 | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1040 | Harvest the folklore the Systems Integration distractors need | E72 Systems Integration Bank Depth | P2 | No |
