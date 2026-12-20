@@ -723,6 +723,204 @@ const staffQuestions = [
         tags: ['Problem Framing', 'Problem Construction'],
         explanation: 'Higher problem construction ability predicted better and more original solutions, but the size of the link depended on the problem. The participants were university students.'
     },
+    {
+        setup: 'An incubator study of 142 Israeli tech ventures from the 1990s linked early sales to long survival.',
+        question: 'How far ahead did early sales predict survival?',
+        a: 'One year',
+        b: 'Five years',
+        c: 'Two decades',
+        e: 'Six months',
+        mmr: 400,
+        tags: ['Validating Demand', 'Early Traction'],
+        explanation: 'Early sales traction in the first years strongly predicted survival one and two decades later. The ventures came from one government incubator program.'
+    },
+    {
+        setup: 'Groups overrate their brainstorm output. Your client asks about tasks with one right answer, such as rule finding.',
+        question: 'Did the group overrating extend to that task?',
+        a: 'No, it reversed',
+        b: 'Not yet studied',
+        c: 'Yes, one study',
+        e: 'Yes, every study',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Illusion Scope'],
+        explanation: 'Interacting groups rate their own output above solo workers despite fewer ideas. One study extended the effect to a convergent rule induction task. That is a single result, not a general pattern.'
+    },
+    {
+        setup: 'Your course for analysts relies on peers to review each other\'s practice interviews. No expert reviews them.',
+        question: 'What do you add to catch missed faults?',
+        a: 'More peer review',
+        b: 'Longer role-play',
+        c: 'Expert review',
+        e: 'Self-ratings',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Peer Review'],
+        explanation: 'Training with role-play, peer review and self-assessment reduced student analysts\' mistakes. Peer reviewers rate an interview higher than experts do, so peer review alone misses faults.'
+    },
+    {
+        setup: 'A colleague says frequent user contact causes stable requirements, and cites the volatility surveys.',
+        question: 'What kind of link did the volatility surveys show?',
+        a: 'Proven cause',
+        b: 'No link',
+        c: 'Correlation only',
+        e: 'Reverse cause',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'Requirements Volatility'],
+        explanation: 'Survey data found that frequent user-developer communication goes with more stable requirements, and that volatility increases overruns. The data come from before 2010 and show correlation, not cause.'
+    },
+    {
+        setup: 'You compare problem finding tasks with divergent thinking tasks across 10 studies of originality.',
+        question: 'How large was the problem finding originality effect?',
+        a: 'Negligible',
+        b: 'Small',
+        c: 'Large',
+        e: 'Reversed',
+        mmr: 400,
+        tags: ['Problem Framing', 'Effect Size'],
+        explanation: 'Problem finding tasks produced more original responses than divergent thinking tasks, with a large effect across 10 studies. The tasks were psychometric tasks in general populations, not engineering work.'
+    },
+    {
+        setup: 'A study measured early scaling through a startup\'s first manager and sales job postings.',
+        question: 'What does that hiring measure not directly capture?',
+        a: 'Hiring timing',
+        b: 'Job counts',
+        c: 'Validated demand',
+        e: 'Posting dates',
+        mmr: 400,
+        tags: ['Validating Demand', 'Premature Scaling'],
+        explanation: 'Startups that scaled early by this measure were more likely to fail, with no gain in exits. The measure is hiring, not a direct measure of validated demand.'
+    },
+    {
+        setup: 'In one study, group work after solo writing raised one outcome but not the number of ideas.',
+        question: 'What did the later group phase raise there?',
+        a: 'Volume',
+        b: 'Speed',
+        c: 'Originality',
+        e: 'Consensus',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Hybrid Boundary'],
+        explanation: 'Hybrid processes produced more ideas and better best ideas in lab experiments. One related study found that group work after individual work raised originality but not the number of ideas.'
+    },
+    {
+        setup: 'In a familiar domain, the client insists that analysts with more professional years elicit better.',
+        question: 'What effect did professional experience show in experiments?',
+        a: 'Strong positive',
+        b: 'No effect',
+        c: 'Moderate negative',
+        e: 'Small positive',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Experience'],
+        explanation: 'In a familiar domain, interview experience helped, while professional experience had a moderate negative effect. In an unfamiliar domain, no type of experience related to effectiveness. These were lab quasi-experiments with open interviews.'
+    },
+    {
+        setup: 'A colleague wants a causal model of requirements change, built from the published empirical evidence.',
+        question: 'How many review papers held data on change causes?',
+        a: 'Over fifty',
+        b: 'About twenty',
+        c: 'Only five',
+        e: 'Over a hundred',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'Requirements Change'],
+        explanation: 'A systematic review found only five papers with empirical data on the causes of requirements change. Case studies point to customer needs, developer understanding and organization policy, but the base is thin.'
+    },
+    {
+        setup: 'Your Six Sigma client tracks definition time across 1,558 projects. Complexity and team experience vary.',
+        question: 'What weakened the U-shaped definition time effect?',
+        a: 'Project complexity',
+        b: 'Larger budgets',
+        c: 'Prior experience',
+        e: 'Senior sponsors',
+        mmr: 400,
+        tags: ['Problem Framing', 'Definition Time'],
+        explanation: 'Prior project experience weakened the U-shaped effect of definition time on duration, and project complexity strengthened it. The projects came from one company.'
+    },
+    {
+        setup: 'A teammate says a few dedicated backers giving large sums prove a market. Another campaign has many small backers.',
+        question: 'Which campaign feature predicted reaching market?',
+        a: 'Average pledge',
+        b: 'Campaign length',
+        c: 'Backer count',
+        e: 'Video quality',
+        mmr: 400,
+        tags: ['Validating Demand', 'Crowdfunding'],
+        explanation: 'The number of backers predicted market entry, and the average contribution did not. Backers and mainstream buyers are distinct markets, so a large crowd raised adoption but lowered satisfaction.'
+    },
+    {
+        setup: 'You compare online and face-to-face client focus groups on transcripts and idea counts.',
+        question: 'What do face-to-face focus groups produce more of?',
+        a: 'Ideas',
+        b: 'Unique ideas',
+        c: 'Words',
+        e: 'Participants',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Online Trade-off'],
+        explanation: 'Online and face-to-face focus groups produced about the same number of ideas, but face-to-face groups produced more words. Half of the reviewed studies also reported less interaction online.'
+    },
+    {
+        setup: 'Studies show that domain knowledge both eases talk with customers and causes skipped issues.',
+        question: 'What does the domain knowledge evidence leave unknown?',
+        a: 'Either direction',
+        b: 'The benefit',
+        c: 'Their sizes',
+        e: 'The harm',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Evidence Limits'],
+        explanation: 'Domain knowledge helps communication but also leads to tacit assumptions and skipped issues. The exploratory studies with small samples show the two directions, not their size.'
+    },
+    {
+        setup: 'A colleague uses the nonlinear customer involvement finding to predict the success of your system.',
+        question: 'What outcome did the 339-firm study measure?',
+        a: 'System success',
+        b: 'User satisfaction',
+        c: 'Innovation performance',
+        e: 'Defect rates',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'Customer Dependence'],
+        explanation: 'The study of 339 Italian knowledge-intensive service firms found a nonlinear link between customer involvement and innovation performance. It measured innovation performance, not system success.'
+    },
+    {
+        setup: 'A manager reads that experts spend more time on scoping, and mandates double scoping time.',
+        question: 'What is scoping time in the expertise evidence?',
+        a: 'Proven cause',
+        b: 'Expertise marker',
+        c: 'Wasted effort',
+        e: 'Novice habit',
+        mmr: 400,
+        tags: ['Problem Framing', 'Evidence Limits'],
+        explanation: 'Experts spend more time scoping a problem than novices. That time marks expertise, but it does not prove that more time alone causes better results.'
+    },
+    {
+        setup: 'Your pilot moves from a routine reorder to a novel, high-stakes platform purchase.',
+        question: 'What happens to your champion\'s share of influence?',
+        a: 'Rises',
+        b: 'Unchanged',
+        c: 'Falls',
+        e: 'Peaks',
+        mmr: 400,
+        tags: ['Validating Demand', 'Buying Center'],
+        explanation: 'As a purchase becomes more complex, novel or important, the buying center grows and the influence of any one buyer falls. Some cumulative findings are mixed, and most data predate 2000.'
+    },
+    {
+        setup: 'One case study ranked interviews, a survey and focus groups on explainability needs for one HR system.',
+        question: 'Which method ranked least efficient in that case?',
+        a: 'Interviews',
+        b: 'Online survey',
+        c: 'Focus groups',
+        e: 'None differed',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Focus Group Cost'],
+        explanation: 'Focus groups were the least efficient in that case study. Interviews gave the most distinct needs per participant per hour, and the survey gave the most needs in total. It covered one system with 18 interviews and two groups.'
+    },
+    {
+        setup: 'Your survey of client staff starts each value question with a suggested default figure.',
+        question: 'Which change reduces the bias from that figure?',
+        a: 'Bigger defaults',
+        b: 'Repeated defaults',
+        c: 'Remove defaults',
+        e: 'Rounded defaults',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Anchoring'],
+        explanation: 'A starting value suggested during elicitation biases the stated preferences, and counter-anchors or no anchors reduce the bias. The evidence comes from value function elicitation with lay respondents.'
+    },
 ];
 
 export default staffQuestions;

@@ -724,5 +724,203 @@ const seniorQuestions = [
         tags: ['Problem Framing', 'Research Method'],
         explanation: 'Critics showed that the CHAOS sample was biased toward failed projects. Independent surveys from 1994 to 2007 found lower failure rates.'
     },
+    {
+        setup: 'A survey predicts that buyers will barely react to a price increase.',
+        question: 'How will real buyers react, compared with the survey?',
+        a: 'Less strongly',
+        b: 'Identically',
+        c: 'More strongly',
+        e: 'Not at all',
+        mmr: 300,
+        tags: ['Validating Demand', 'Price Sensitivity'],
+        explanation: 'Hypothetical price questions understate how sensitive buyers are to price. The evidence covers consumer products in online questionnaires and lab settings.'
+    },
+    {
+        setup: 'A survey asked 33 Brazilian software practitioners about field techniques such as ethnography.',
+        question: 'How familiar were those practitioners with ethnography?',
+        a: 'Expert level',
+        b: 'Daily users',
+        c: 'Often unaware',
+        e: 'Formally trained',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'Ethnography Awareness'],
+        explanation: 'The survey found that many software practitioners do not know ethnography. Field researchers rate observation as most effective but use interviews more often. Both surveys are self-report.'
+    },
+    {
+        setup: 'Your analyst arrives sure that the client needs a new database, and starts the interview.',
+        question: 'Which questions will she likely ask more of?',
+        a: 'Open questions',
+        b: 'Follow-up questions',
+        c: 'Leading questions',
+        e: 'Clarifying questions',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Interviewer Bias'],
+        explanation: 'An interviewer with an assumption before the interview asked more non-recommended questions, such as leading ones, and was less likely to reach a correct conclusion. The evidence comes from forensic and mock suspect interviews.'
+    },
+    {
+        setup: 'A dispute over data ownership on your project later turns into a dispute between people.',
+        question: 'How do conflicts in system projects behave over time?',
+        a: 'Stay fixed',
+        b: 'Resolve themselves',
+        c: 'Shift type',
+        e: 'Always escalate',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'Stakeholder Conflict'],
+        explanation: 'A synthesis of 11 conflict cases found conflicts pervasive in information system projects, and many shifted from one type to another over time. Requirement conflicts also came from social causes and undefined scope. The samples are small.'
+    },
+    {
+        setup: 'You review fault data from two large, complex systems before a client pilot.',
+        question: 'Where did requirement faults rank among fault types?',
+        a: 'Rarest type',
+        b: 'Middle rank',
+        c: 'Top three',
+        e: 'Unmeasured',
+        mmr: 300,
+        tags: ['Problem Framing', 'Fault Types'],
+        explanation: 'In two large systems, requirement faults were among the three most common fault types, with coding faults and data problems. It is one study of two systems, not a general census.'
+    },
+    {
+        setup: 'You price a new concept with open payment questions. Most respondents have little category knowledge.',
+        question: 'Which respondents handled open payment questions well?',
+        a: 'Novices',
+        b: 'Casual buyers',
+        c: 'Category experts',
+        e: 'Price-sensitive buyers',
+        mmr: 300,
+        tags: ['Validating Demand', 'Question Format'],
+        explanation: 'Closed questions estimated real willingness to pay for a new innovation more accurately than open questions. Open questions worked for customers with very high category knowledge.'
+    },
+    {
+        setup: 'Your client proposes JAD, a joint user and developer workshop, for a large multi-team program.',
+        question: 'Where did field studies find JAD worked best?',
+        a: 'Large programs',
+        b: 'Legacy migrations',
+        c: 'Small projects',
+        e: 'Regulated programs',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'JAD Fit'],
+        explanation: 'Field studies found modest gains from JAD, and it worked best on small, focused projects. Designers rated it better than users did. The studies date from the 1990s.'
+    },
+    {
+        setup: 'Your client funds a two-day course on interviewing. Expert feedback is not included.',
+        question: 'Which skill do short interview courses improve most?',
+        a: 'Question selection',
+        b: 'Rapport building',
+        c: 'Basic skills',
+        e: 'Report writing',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Training'],
+        explanation: 'Repeated practice with expert feedback raised open question use in real interviews. Short courses improved basic skills more than question selection and rapport. The evidence comes from police and child protection interviewers.'
+    },
+    {
+        setup: 'After a reorganization, your stakeholders face a change in business goals or in their personal goals.',
+        question: 'Which change shifts their requirement priorities more?',
+        a: 'Business goals',
+        b: 'Vendor goals',
+        c: 'Personal goals',
+        e: 'Equal effect',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'Goal Alignment'],
+        explanation: 'A study found that a change in personal goals shifted stakeholder priorities more than a change in business goals. Stakeholders still agreed with business-aligned requirements that missed their personal goals. The study measured stated priorities.'
+    },
+    {
+        setup: 'A client wants a proven goal modeling method. You review 246 top-cited goal-oriented requirements papers.',
+        question: 'What did most goal-oriented requirements papers contribute?',
+        a: 'Controlled experiments',
+        b: 'Field trials',
+        c: 'New methods',
+        e: 'Replications',
+        mmr: 300,
+        tags: ['Problem Framing', 'Goal Modeling'],
+        explanation: 'Most goal-oriented requirements research proposes new methods, and controlled experiments that evaluate them are rare. The count covers top-cited papers up to 2015.'
+    },
+    {
+        setup: 'A client asks users whether they would adopt your new product. It has no purchase history yet.',
+        question: 'What past behavior can you ask about instead?',
+        a: 'Product purchases',
+        b: 'Brand loyalty',
+        c: 'Problem workarounds',
+        e: 'Future wishes',
+        mmr: 300,
+        tags: ['Validating Demand', 'Past Behavior'],
+        explanation: 'Past behavior predicts future behavior beyond intention, but a new product has no past purchases. The evidence supports asking about past behavior on the problem, not about the product.'
+    },
+    {
+        setup: 'Case studies show prototypes surfaced unknown requirements. A director wants prototypes to replace all interviews.',
+        question: 'What field evidence pits prototypes against interviews?',
+        a: 'Controlled trials',
+        b: 'Meta-analyses',
+        c: 'Absent comparisons',
+        e: 'Field surveys',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'Prototype Evidence'],
+        explanation: 'Industrial case studies found that early prototypes surfaced requirements nobody knew to ask about. No controlled field comparison against interviews was returned. The evidence supports prototypes as an addition, not as a proven replacement.'
+    },
+    {
+        setup: 'Your analysts\' interview skills faded after their training. You plan booster sessions to keep them up.',
+        question: 'What is known about the ideal booster schedule?',
+        a: 'Monthly',
+        b: 'Weekly',
+        c: 'Unknown',
+        e: 'Yearly',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Skill Decay'],
+        explanation: 'Interview skills declined without refresher training, and booster sessions kept them up. The evidence comes from police interviewers over six months. The ideal booster schedule is not known.'
+    },
+    {
+        setup: 'Your change log holds changes from customer needs, developer learning and the client\'s organizational vision.',
+        question: 'Which source of requirement change costs the most?',
+        a: 'Developer learning',
+        b: 'Formatting fixes',
+        c: 'Organizational vision',
+        e: 'Tool updates',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'Requirements Change'],
+        explanation: 'Industrial case studies found that changes from organizational and vision sources cost the most. Change comes mostly from customer needs, developer understanding and organization policy. Empirical data on causes of change is scarce.'
+    },
+    {
+        setup: 'Your client asks whether i* or KAOS, two goal modeling languages, produces better models.',
+        question: 'Which goal modeling language won in the experiments?',
+        a: 'i*',
+        b: 'KAOS',
+        c: 'Context-dependent',
+        e: 'Newest',
+        mmr: 300,
+        tags: ['Problem Framing', 'Goal Modeling'],
+        explanation: 'Neither language produced better models in general. Model quality depended on the language characteristics and the context. The experiments used students and came from one research group.'
+    },
+    {
+        setup: 'In a pilot review, you ask staff face to face about routine facts such as shift times.',
+        question: 'How much does interview mode bias these routine answers?',
+        a: 'Heavily',
+        b: 'Moderately',
+        c: 'Negligibly',
+        e: 'Inversely',
+        mmr: 300,
+        tags: ['Validating Demand', 'Interview Mode'],
+        explanation: 'Respondents give more socially desirable answers to an interviewer on sensitive and evaluative topics. Non-sensitive measures showed no mode effect.'
+    },
+    {
+        setup: 'Your team picks open interviews for every client, including data-heavy migrations.',
+        question: 'How is the open interview selected relative to need?',
+        a: 'Underused',
+        b: 'Appropriately',
+        c: 'Overused',
+        e: 'Rarely',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'Open Interviews'],
+        explanation: 'Expert interviews and a survey of 328 specialists found that analysts choose techniques by habit, and open interviews are selected more often than the situation calls for. The studies do not measure the cost of that choice.'
+    },
+    {
+        setup: 'You can train one interviewer in open questions. One candidate is a veteran and one is a newcomer.',
+        question: 'Who gained least from open-question training in studies?',
+        a: 'The newcomer',
+        b: 'Both equally',
+        c: 'The veteran',
+        e: 'Neither one',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Experience'],
+        explanation: 'Experienced interviewers gained the least from training in open questions, and job experience did not predict interview quality. The evidence comes from police officers, social workers and child protection workers.'
+    },
 ];
 exports.default = seniorQuestions;

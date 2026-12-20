@@ -723,6 +723,204 @@ const juniorQuestions = [
         tags: ['Problem Framing', 'Failure Rates'],
         explanation: 'Independent surveys found lower cancellation and overrun rates than the CHAOS reports. Critics showed that the CHAOS sample leaned toward failed projects. The surveys cover IT projects from 1994 to 2007.'
     },
+    {
+        setup: 'Your startup client wants to hire managers and salespeople before demand is proven.',
+        question: 'What did early scaling do to the failure risk?',
+        a: 'Lower risk',
+        b: 'Same risk',
+        c: 'Higher risk',
+        e: 'No data',
+        mmr: 100,
+        tags: ['Validating Demand', 'Premature Scaling'],
+        explanation: 'Startups that scaled early, measured by their first manager and sales job postings, were more likely to fail. They got no offsetting gain in successful exits. Hiring is a proxy, not a direct measure of demand.'
+    },
+    {
+        setup: 'Your client stakeholders work in four cities. A teammate says focus groups only work face to face.',
+        question: 'How do online focus groups compare on idea count?',
+        a: 'Far fewer',
+        b: 'Half as many',
+        c: 'About equal',
+        e: 'None useful',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Online Groups'],
+        explanation: 'Online focus groups produced about the same number of ideas as face-to-face groups, although face-to-face groups produced more words. The studies came from social science, health and hospitality. Half of them reported less interaction online.'
+    },
+    {
+        setup: 'Your analyst worked in logistics for ten years. Now she interviews a logistics client about its warehouse system.',
+        question: 'Which issues is the expert analyst likely to skip?',
+        a: 'Costly ones',
+        b: 'Unfamiliar ones',
+        c: 'Obvious ones',
+        e: 'Legal ones',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Domain Knowledge'],
+        explanation: 'Domain knowledge helps communication with the customer, but it also leads the analyst to tacit assumptions and to skip issues that seem obvious. Small exploratory studies show both directions, not their size.'
+    },
+    {
+        setup: 'You pick workshop participants by who is free on Tuesday afternoon.',
+        question: 'What does the choice of participants affect?',
+        a: 'Nothing measurable',
+        b: 'Only morale',
+        c: 'Requirements quality',
+        e: 'Only schedule',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'Participant Selection'],
+        explanation: 'One survey-based model found that choosing stakeholders by role, knowledge and communication skill has a significant effect on elicitation. Elicitation in turn affects requirements quality. No study tested these criteria on a customer site with an outside vendor.'
+    },
+    {
+        setup: 'On an automotive project at Bosch, the team logged 588 requirements defects over five years.',
+        question: 'Which defect source made up most of the 588?',
+        a: 'Formatting slips',
+        b: 'Tool configuration',
+        c: 'Faulty requirements',
+        e: 'Hardware changes',
+        mmr: 100,
+        tags: ['Problem Framing', 'Defect Sources'],
+        explanation: 'In that project, 61 percent of the requirements defects came from incorrect or incomplete requirements. It was one embedded automotive project at one company, so the share can differ elsewhere.'
+    },
+    {
+        setup: 'A client\'s IT manager says yes to your pilot. The purchase is large and new to the firm.',
+        question: 'How much does this one buyer\'s yes count?',
+        a: 'Decisive',
+        b: 'Unchanged',
+        c: 'Smaller',
+        e: 'Larger',
+        mmr: 100,
+        tags: ['Validating Demand', 'Buying Center'],
+        explanation: 'As a business purchase becomes more complex, novel or important, more people join the decision and the influence of any one buyer falls. Most of these studies come from the 1980s and 1990s.'
+    },
+    {
+        setup: 'At a consulting firm, you can interview staff, run focus groups, or send an online survey.',
+        question: 'Which gives the most distinct needs per person-hour?',
+        a: 'Focus groups',
+        b: 'Online survey',
+        c: 'Individual interviews',
+        e: 'Document review',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Field Efficiency'],
+        explanation: 'A field comparison at an IT consulting company found that interviews gave the most distinct needs per participant per hour. The survey gave the most needs in total, with the most repeats. It was one case study on one system.'
+    },
+    {
+        setup: 'A user tells a story twice, with a few details changed. A teammate says that her account is unreliable.',
+        question: 'How much does consistency predict accuracy?',
+        a: 'Almost fully',
+        b: 'About half',
+        c: 'Very little',
+        e: 'Perfectly',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Consistency'],
+        explanation: 'Consistency between two accounts of the same event explained little of their accuracy, at most about 10 percent of the variance. The studies used adult mock witnesses with no reason to lie. Deliberate deception is a different case.'
+    },
+    {
+        setup: 'The client offers two of its nurses to share design responsibility with your team.',
+        question: 'What does shared design responsibility do to outcomes?',
+        a: 'Worse outcomes',
+        b: 'No change',
+        c: 'Better outcomes',
+        e: 'Cancelled projects',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'Coproduction'],
+        explanation: 'A survey of 128 users in development teams found that coproduction, where users share responsibility with developers, improves project outcomes. Part of the gain comes from easier access to the user expertise the project needs. The outcome was perceived success.'
+    },
+    {
+        setup: 'You watch an expert and a novice on the same design task.',
+        question: 'Who spends more time defining the problem first?',
+        a: 'The novice',
+        b: 'Both equally',
+        c: 'The expert',
+        e: 'The fastest',
+        mmr: 100,
+        tags: ['Problem Framing', 'Expertise'],
+        explanation: 'Expert practitioners spend more time scoping and defining a problem than novices before they move to a solution. Time on the problem marks expertise, but it does not prove that more time alone causes better results.'
+    },
+    {
+        setup: 'A founder says that once you talk to customers, a business plan is wasted effort.',
+        question: 'Which practices did a survey link to venture performance?',
+        a: 'Plans alone',
+        b: 'Neither practice',
+        c: 'Both practices',
+        e: 'Talks alone',
+        mmr: 100,
+        tags: ['Validating Demand', 'Planning and Talking'],
+        explanation: 'A survey of 120 US entrepreneurs found that talking to customers, preorders and pivots on feedback correlate with performance. Writing a business plan correlated too. It is one cross-sectional survey.'
+    },
+    {
+        setup: 'You survey field researchers about which technique they rate as most effective.',
+        question: 'Which technique do field researchers rate most effective?',
+        a: 'Surveys',
+        b: 'Interviews',
+        c: 'Observation',
+        e: 'Card sorting',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Field Techniques'],
+        explanation: 'An international survey found that field researchers rate observation as the most effective technique, but they use interviews more often. Many software practitioners do not know ethnography. Both surveys are self-report.'
+    },
+    {
+        setup: 'Before the workshop, you already believe that the client wants a mobile app.',
+        question: 'How does that prior belief affect your questioning?',
+        a: 'Better questions',
+        b: 'No change',
+        c: 'Worse questions',
+        e: 'Fewer questions',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Interviewer Bias'],
+        explanation: 'An interviewer who holds an assumption before the interview asked more non-recommended questions and was less likely to reach a correct conclusion. The evidence comes from child forensic and mock suspect interviews.'
+    },
+    {
+        setup: 'Halfway through the pilot, the client\'s requirements start to shift.',
+        question: 'Where does requirements change mostly come from?',
+        a: 'Developer mistakes',
+        b: 'Random noise',
+        c: 'Customer needs',
+        e: 'Tool upgrades',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'Requirements Change'],
+        explanation: 'Industrial case studies found that requirements change comes mostly from changing customer needs, the developers\' growing understanding of the product and changes in organization policy. Few papers hold empirical data on the causes of change.'
+    },
+    {
+        setup: 'A new engineer writes a problem statement for a client billing issue.',
+        question: 'What do novice problem statements often omit?',
+        a: 'The budget',
+        b: 'The deadline',
+        c: 'The stakeholder',
+        e: 'The tech stack',
+        mmr: 100,
+        tags: ['Problem Framing', 'Problem Statements'],
+        explanation: 'Novice designers often leave out the primary stakeholder, or the obstacles that the stakeholder faces. A structured prompt raised the quality of their statements. The participants were students.'
+    },
+    {
+        setup: 'A founder says that the more pivots a startup makes, the better its odds.',
+        question: 'What shape links pivot count to startup revenue?',
+        a: 'Steady rise',
+        b: 'Flat line',
+        c: 'Inverted U',
+        e: 'Steady fall',
+        mmr: 100,
+        tags: ['Validating Demand', 'Pivots'],
+        explanation: 'Studies of Kauffman survey ventures found an inverted-U relationship between the number of pivots and revenue. Some pivots helped, and many pivots did not. A change of industry code stood in for a pivot.'
+    },
+    {
+        setup: 'Early in a pilot, you show users a rough prototype of the order screen.',
+        question: 'What does a rough early prototype often surface?',
+        a: 'Final costs',
+        b: 'Fewer needs',
+        c: 'Unasked needs',
+        e: 'Exact schedule',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Prototyping'],
+        explanation: 'Industrial case studies found that early prototypes shown to users surfaced requirements that nobody knew to ask about. A mix of prototype kinds improved the process. No controlled field comparison against interviews exists in the returned studies.'
+    },
+    {
+        setup: 'You run a course for junior analysts. They role-play interviews, review peers, and rate themselves.',
+        question: 'What did this training mix do to interview mistakes?',
+        a: 'Raised them',
+        b: 'Left them unchanged',
+        c: 'Reduced them',
+        e: 'Hid them',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Training'],
+        explanation: 'Training that combined role-play, peer review and self-assessment significantly reduced the mistakes that student analysts made in elicitation interviews. Peer review alone misses faults, because peers rate interviews higher than experts do.'
+    },
 ];
 
 export default juniorQuestions;

@@ -331,7 +331,7 @@ describe('customer_discovery lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['customer_discovery']).toHaveLength(256);
+        expect(lessonBanks['customer_discovery']).toHaveLength(328);
     });
 });
 

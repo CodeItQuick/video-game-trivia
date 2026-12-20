@@ -723,6 +723,204 @@ const midQuestions = [
         tags: ['Problem Framing', 'Prior Examples'],
         explanation: 'A poor example shown before the start slowed the team convergence and lowered design quality. A good example raised quality. The teams were student engineering teams in a lab.'
     },
+    {
+        setup: 'A client asks users whether they plan to log incidents daily. Logging is a routine habit for them.',
+        question: 'What predicts a stable habit better than intention?',
+        a: 'Stated plans',
+        b: 'Job title',
+        c: 'Past frequency',
+        e: 'Satisfaction score',
+        mmr: 200,
+        tags: ['Validating Demand', 'Past Behavior'],
+        explanation: 'For habits in stable settings, how often a person did something in the past predicts future behavior better than the intention. For new behavior in unstable settings, intentions guide behavior.'
+    },
+    {
+        setup: 'Your client team meets face to face weekly. You consider adding an asynchronous online discussion between meetings.',
+        question: 'What did combined groups produce in requirements experiments?',
+        a: 'Weaker output',
+        b: 'Same output',
+        c: 'Better output',
+        e: 'Slower output',
+        mmr: 200,
+        tags: ['Elicitation Techniques', 'Mixed Media'],
+        explanation: 'Requirements groups that combined face-to-face meetings with asynchronous computer discussion produced more creative and higher quality requirements than face-to-face groups alone. The teams were graduate students over two weeks.'
+    },
+    {
+        setup: 'Your recently trained analysts review each other\'s interview transcripts instead of an expert.',
+        question: 'How do peer ratings compare with expert ratings?',
+        a: 'Much harsher',
+        b: 'Identical scores',
+        c: 'More lenient',
+        e: 'Totally random',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Peer Review'],
+        explanation: 'Trained peers rated an interview as closer to best practice than experts did, and they identified fewer of its strengths and faults. The evidence comes from recently trained police officers who reviewed one transcript.'
+    },
+    {
+        setup: 'General business users want to define the business rules and also the layout of the report screens.',
+        question: 'Where does their participation help the outcome?',
+        a: 'Screen layout',
+        b: 'Both areas',
+        c: 'Functional requirements',
+        e: 'Neither area',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Participation Scope'],
+        explanation: 'A cross-industry survey found that business user participation in functional requirements benefits the outcome. Participation by general business users in presentation requirements harms it, unless the user is an experienced middle manager. It is one study.'
+    },
+    {
+        setup: 'Protocol studies recorded architects and product designers as they worked on real briefs.',
+        question: 'How did problem and solution develop in those studies?',
+        a: 'Problem',
+        b: 'Solution',
+        c: 'Together',
+        e: 'Separately',
+        mmr: 200,
+        tags: ['Problem Framing', 'Co-evolution'],
+        explanation: 'Expert designers framed and reframed the problem throughout, so problem and solution developed together. The studies are qualitative descriptions of practice, not outcome measures.'
+    },
+    {
+        setup: 'You run a sensitive satisfaction survey of client staff. You can interview them or use a web form.',
+        question: 'Which mode reduces socially desirable staff answers?',
+        a: 'Phone interview',
+        b: 'Group interview',
+        c: 'Web form',
+        e: 'Face to face',
+        mmr: 200,
+        tags: ['Validating Demand', 'Interview Mode'],
+        explanation: 'Respondents give more socially desirable answers to an interviewer than in a self-administered or web survey. The effect holds for sensitive and evaluative topics.'
+    },
+    {
+        setup: 'You plan JAD, a joint user and developer workshop. A colleague suggests silent solo idea writing first.',
+        question: 'What did adding solo writing to JAD improve?',
+        a: 'Session length',
+        b: 'Attendance',
+        c: 'Output quality',
+        e: 'Meeting cost',
+        mmr: 200,
+        tags: ['Elicitation Techniques', 'JAD Enhancement'],
+        explanation: 'A lab experiment found that adding the nominal group technique, silent solo idea writing and pooling, to a JAD session improved requirement quality. It also reduced the need for an expert facilitator. The problem was simulated.'
+    },
+    {
+        setup: 'In a workshop, you push back on a stakeholder\'s view but listen as closely as before.',
+        question: 'How will she likely rate your listening now?',
+        a: 'Better',
+        b: 'Unchanged',
+        c: 'Worse',
+        e: 'Perfect',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Listening'],
+        explanation: 'Speakers judged a listener who disagreed with them as a worse listener, even when the listening behavior was the same. The evidence comes from adults in lab and online conversations.'
+    },
+    {
+        setup: 'A teammate says the same participation steps work on every project.',
+        question: 'What does the benefit of participation depend on?',
+        a: 'Team size',
+        b: 'Nothing',
+        c: 'Task complexity',
+        e: 'Office location',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Contingency'],
+        explanation: 'Studies found that the benefit of user participation depends on task complexity and system complexity. Specific participative behaviors improved satisfaction only in some of those contexts. The projects date from the 1980s and 1990s.'
+    },
+    {
+        setup: 'You compare public design competition entries whose framing changed with entries whose framing stagnated.',
+        question: 'Which competition entries were judged more creative?',
+        a: 'Stagnant framing',
+        b: 'No difference',
+        c: 'Changing framing',
+        e: 'Shortest entries',
+        mmr: 200,
+        tags: ['Problem Framing', 'Framing Change'],
+        explanation: 'Entries and teams whose problem framing changed produced more creative results than those whose framing stagnated. The evidence is associational, not experimental.'
+    },
+    {
+        setup: 'You interview a client\'s customers inside the client\'s own offices.',
+        question: 'How do answers given on site compare with elsewhere?',
+        a: 'Less favorable',
+        b: 'Equally favorable',
+        c: 'More favorable',
+        e: 'Wildly mixed',
+        mmr: 200,
+        tags: ['Validating Demand', 'Interview Site'],
+        explanation: 'People interviewed at the provider\'s own site reported more favorable experiences than similar people interviewed elsewhere. The study covered family planning clients in Pakistan.'
+    },
+    {
+        setup: 'A client cannot say what its new inspection app needs. You can show a rough prototype early.',
+        question: 'Why show a prototype before the specification?',
+        a: 'Fix the costs',
+        b: 'Freeze the scope',
+        c: 'Find surprises',
+        e: 'Skip interviews',
+        mmr: 200,
+        tags: ['Elicitation Techniques', 'Early Prototypes'],
+        explanation: 'Industrial case studies found that early prototypes surfaced requirements that nobody had known to ask about. A mix of prototype kinds improved development. The evidence is case studies, not a controlled field comparison.'
+    },
+    {
+        setup: 'Your interview guide asks "What would you do if the system failed?" and "What did you do last time?"',
+        question: 'How closely do answers to these two correlate?',
+        a: 'About 0.95',
+        b: 'About 0.05',
+        c: 'About 0.40',
+        e: 'Exactly 1.0',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Question Types'],
+        explanation: 'Hypothetical questions and past-behavior questions written for the same attribute correlated only about 0.40, so they are not interchangeable. The evidence comes from structured employment interviews.'
+    },
+    {
+        setup: 'Your HR system replaces a tool that staff spent years mastering. Use of the new system is mandatory.',
+        question: 'What lowers staff resistance before go-live?',
+        a: 'Higher switching costs',
+        b: 'Stricter mandates',
+        c: 'Organizational support',
+        e: 'Hidden changes',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'User Resistance'],
+        explanation: 'Studies of enterprise and HR systems found that perceived value and organizational support for change reduce user resistance before go-live. Perceived switching costs raise it. The systems were mandatory to use.'
+    },
+    {
+        setup: 'A vendor quotes the CHAOS reports to say that most projects fail. Critics examined how CHAOS picked projects.',
+        question: 'What bias did critics find in the CHAOS sample?',
+        a: 'Toward successes',
+        b: 'Toward small projects',
+        c: 'Toward failures',
+        e: 'No bias',
+        mmr: 200,
+        tags: ['Problem Framing', 'Failure Rates'],
+        explanation: 'Critics showed that the CHAOS sample was biased toward failed projects. Independent surveys found lower cancellation and overrun rates. The surveys cover 1994 to 2007.'
+    },
+    {
+        setup: 'A startup involves customers from day one for a very innovative product.',
+        question: 'How does innovativeness change both early involvement effects?',
+        a: 'Shrinks both',
+        b: 'No change',
+        c: 'Grows both',
+        e: 'Reverses both',
+        mmr: 200,
+        tags: ['Validating Demand', 'Early Involvement'],
+        explanation: 'Early customer involvement helped founders build offerings that customers pay for, but it delayed launch. Both effects grew with innovativeness. The panel covered US nascent entrepreneurs.'
+    },
+    {
+        setup: 'You ask the requirements team of a client whether they build formal goal models.',
+        question: 'How do most practitioners handle stakeholder goals?',
+        a: 'Formal models',
+        b: 'Ignore them',
+        c: 'Informal use',
+        e: 'Contract clauses',
+        mmr: 200,
+        tags: ['Elicitation Techniques', 'Goal Practice'],
+        explanation: 'Surveys found that practitioners use goals informally and rarely build formal goal models, although research on goal models is large. Both surveys are self-report from experienced practitioners.'
+    },
+    {
+        setup: 'A teammate says an expert stakeholder will not be swayed by a number you suggest first.',
+        question: 'How does her expertise change the anchoring effect?',
+        a: 'Removes it',
+        b: 'Doubles it',
+        c: 'Reduces it',
+        e: 'Reverses it',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Anchoring'],
+        explanation: 'Respondents with more knowledge of the topic were less affected by a suggested number, but experts still showed a significant anchoring effect. The evidence comes from numeric judgments by students and finance professionals.'
+    },
 ];
 
 export default midQuestions;
