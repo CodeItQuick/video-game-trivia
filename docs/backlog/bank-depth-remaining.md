@@ -307,7 +307,7 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 ---
 
 ### QUIZ-1026 · Take the Solution Scoping ledger to L3
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1024
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -317,10 +317,12 @@ Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
 **Acceptance Criteria:**
 - The ledger is at L3 and `validate-ledger.mjs` passes
 
+**Shipped:** 2026-12-20 in `15ce5c24`, one pass for QUIZ-1026 to QUIZ-1029. Five research agents, one a category, ran 74 Consensus queries. 151 claims added: 123 keyable, 30 folklore in all, 9 contested and 2 unsupported in the ledger. 12 existing boundaries narrowed. Keyable claims by line: Overruns & Failure Rates 36, Contracts & Bidding 36, Scope Change & Prioritization 36, Build or Buy 32, Proofs of Concept & Prototypes 26. Every line is past the gate of 16. `validate-ledger.mjs` passes.
+
 ---
 
 ### QUIZ-1027 · Harvest the folklore the Solution Scoping distractors need
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1026
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -331,10 +333,12 @@ Add the folklore rows that the distractors of the later rounds need, as QUIZ-335
 - Each new folklore row cites the source that shows the belief is common
 - `validate-ledger.mjs` passes
 
+**Shipped:** 2026-12-20 in `15ce5c24`, one pass for QUIZ-1026 to QUIZ-1029. Five research agents, one a category, ran 74 Consensus queries. 151 claims added: 123 keyable, 30 folklore in all, 9 contested and 2 unsupported in the ledger. 12 existing boundaries narrowed. Keyable claims by line: Overruns & Failure Rates 36, Contracts & Bidding 36, Scope Change & Prioritization 36, Build or Buy 32, Proofs of Concept & Prototypes 26. Every line is past the gate of 16. `validate-ledger.mjs` passes.
+
 ---
 
 ### QUIZ-1028 · Evidence for the thinnest Solution Scoping categories
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1026
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -344,10 +348,12 @@ Research the categories with the fewest keyable claims, as QUIZ-336 did.
 **Acceptance Criteria:**
 - Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
 
+**Shipped:** 2026-12-20 in `15ce5c24`, one pass for QUIZ-1026 to QUIZ-1029. Five research agents, one a category, ran 74 Consensus queries. 151 claims added: 123 keyable, 30 folklore in all, 9 contested and 2 unsupported in the ledger. 12 existing boundaries narrowed. Keyable claims by line: Overruns & Failure Rates 36, Contracts & Bidding 36, Scope Change & Prioritization 36, Build or Buy 32, Proofs of Concept & Prototypes 26. Every line is past the gate of 16. `validate-ledger.mjs` passes.
+
 ---
 
 ### QUIZ-1029 · Take the remaining Solution Scoping categories to the gate
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1028
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -357,6 +363,8 @@ Research the other categories to the same gate, as QUIZ-337 did.
 **Acceptance Criteria:**
 - Every category passes the gate
 - `validate-ledger.mjs` passes
+
+**Shipped:** 2026-12-20 in `15ce5c24`, one pass for QUIZ-1026 to QUIZ-1029. Five research agents, one a category, ran 74 Consensus queries. 151 claims added: 123 keyable, 30 folklore in all, 9 contested and 2 unsupported in the ledger. 12 existing boundaries narrowed. Keyable claims by line: Overruns & Failure Rates 36, Contracts & Bidding 36, Scope Change & Prioritization 36, Build or Buy 32, Proofs of Concept & Prototypes 26. Every line is past the gate of 16. `validate-ledger.mjs` passes.
 
 ---
 
@@ -1647,10 +1655,10 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1023 | Grow the Customer Discovery bank, round 5 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1024 | Group the Solution Scoping bank into categories | E71 Solution Scoping Bank Depth | P2 | Yes |
 | QUIZ-1025 | Hold the Solution Scoping tiers level and ratchet a per-category floor | E71 Solution Scoping Bank Depth | P2 | Yes |
-| QUIZ-1026 | Take the Solution Scoping ledger to L3 | E71 Solution Scoping Bank Depth | P2 | No |
-| QUIZ-1027 | Harvest the folklore the Solution Scoping distractors need | E71 Solution Scoping Bank Depth | P2 | No |
-| QUIZ-1028 | Evidence for the thinnest Solution Scoping categories | E71 Solution Scoping Bank Depth | P2 | No |
-| QUIZ-1029 | Take the remaining Solution Scoping categories to the gate | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1026 | Take the Solution Scoping ledger to L3 | E71 Solution Scoping Bank Depth | P2 | Yes |
+| QUIZ-1027 | Harvest the folklore the Solution Scoping distractors need | E71 Solution Scoping Bank Depth | P2 | Yes |
+| QUIZ-1028 | Evidence for the thinnest Solution Scoping categories | E71 Solution Scoping Bank Depth | P2 | Yes |
+| QUIZ-1029 | Take the remaining Solution Scoping categories to the gate | E71 Solution Scoping Bank Depth | P2 | Yes |
 | QUIZ-1030 | Map the Solution Scoping ledger to the bank at L4 | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1031 | Grow the Solution Scoping bank, round 1 of five | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1032 | Offer the Solution Scoping topics in the picker | E71 Solution Scoping Bank Depth | P2 | No |
