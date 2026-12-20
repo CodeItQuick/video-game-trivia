@@ -68,7 +68,7 @@ const staffQuestions = [
         c: 'Rarely field-tested',
         e: 'Legally required',
         mmr: 100,
-        tags: ['Prioritization', 'Technique Evidence'],
+        tags: ['Scope Change & Prioritization', 'Technique Evidence'],
         explanation: 'Two literature reviews of 73 and 102 papers found that most proposed prioritization techniques lack ' +
             'evaluation in real industrial settings. Scalability is their main limit.'
     },
@@ -80,7 +80,7 @@ const staffQuestions = [
         c: 'Little guidance',
         e: 'Required metrics',
         mmr: 100,
-        tags: ['Prototypes', 'Proof of Concept'],
+        tags: ['Proofs of Concept & Prototypes', 'Proof of Concept'],
         explanation: 'Proofs of concept are conceptually underdefined. The literature describes their outcomes but rarely ' +
             'their process. This comes from one research group, and one of its papers is a preprint.'
     },
@@ -92,7 +92,7 @@ const staffQuestions = [
         c: 'Deliberate trade-off',
         e: 'Investor rules',
         mmr: 100,
-        tags: ['Technical Debt', 'Startups'],
+        tags: ['Proofs of Concept & Prototypes', 'Startups'],
         explanation: 'Startups take on technical debt on purpose to reach a good-enough level. They trade speed to market ' +
             'against restructuring later. The finding comes from interview and grounded-theory studies.'
     },
@@ -104,7 +104,7 @@ const staffQuestions = [
         c: 'Test code',
         e: 'Package versions',
         mmr: 100,
-        tags: ['Technical Debt', 'Debt Location'],
+        tags: ['Proofs of Concept & Prototypes', 'Debt Location'],
         explanation: 'Across 86 startup cases, most technical debt accumulated in testing, and larger startup teams ' +
             'accumulated more of it.'
     },
@@ -116,7 +116,7 @@ const staffQuestions = [
         c: 'Joint decision',
         e: 'Fixed policy',
         mmr: 100,
-        tags: ['Prototypes', 'Experiment Objects'],
+        tags: ['Proofs of Concept & Prototypes', 'Experiment Objects'],
         explanation: 'In eight companies, the choice of experiment object was a collaborative decision oriented to the ' +
             'customer. No single role or fixed rule made it.'
     },

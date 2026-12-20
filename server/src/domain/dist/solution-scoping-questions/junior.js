@@ -9,7 +9,7 @@ const juniorQuestions = [
         c: 'About the same',
         e: 'About fifty times',
         mmr: 100,
-        tags: ['Cost of Change', 'Delayed Issues'],
+        tags: ['Scope Change & Prioritization', 'Delayed Issues'],
         explanation: 'Across 171 projects from 2006 to 2014, the effort to resolve an issue in a later phase was not ' +
             'consistently or substantially greater than the effort soon after the issue appeared. The 100 times figure ' +
             'is a common belief, not a measured constant. The authors say the effect can still occur in some kinds of project.'
@@ -22,7 +22,7 @@ const juniorQuestions = [
         c: 'Most deliver',
         e: 'None fail',
         mmr: 100,
-        tags: ['Failure Rates', 'CHAOS Figures'],
+        tags: ['Overruns & Failure Rates', 'CHAOS Figures'],
         explanation: 'Independent surveys find that most software projects deliver. One survey of 320 projects found 48 ' +
             'percent successful and 7 percent failed, and cancellation rates sit well below the CHAOS figures. The 70 ' +
             'percent figure traces back to one source whose method favored failed projects. Failure is still common.'
@@ -35,7 +35,7 @@ const juniorQuestions = [
         c: 'They grow',
         e: 'Only quality',
         mmr: 100,
-        tags: ['Scope Change', 'Requirements Volatility'],
+        tags: ['Scope Change & Prioritization', 'Requirements Volatility'],
         explanation: 'Studies of software projects found that requirements volatility significantly increases both ' +
             'schedule overrun and cost overrun. The same work found that frequent communication between users and ' +
             'developers went with more stable requirements.'
@@ -74,7 +74,7 @@ const juniorQuestions = [
         c: 'Clear requirements',
         e: 'Tool choice',
         mmr: 100,
-        tags: ['Success Factors', 'Non-Technical Factors'],
+        tags: ['Overruns & Failure Rates', 'Non-Technical Factors'],
         explanation: 'Practitioners and reviews rank non-technical factors, such as clear requirements, client ' +
             'involvement and realistic schedules and budgets, above technical ones. In one review they made up 94 percent ' +
             'of the factors across 43 articles. These are perceived factors, not measured effects.'
@@ -87,7 +87,7 @@ const juniorQuestions = [
         c: 'Higher failure risk',
         e: 'Zero failure risk',
         mmr: 100,
-        tags: ['Bidding', 'Lowest Bid'],
+        tags: ['Contracts & Bidding', 'Lowest Bid'],
         explanation: 'Selecting the lowest bidder tends to select the most over-optimistic provider and raises the risk ' +
             'that the project fails. A marketplace dataset, a real bidding round, an outsourcing case and 5,434 public ' +
             'contracts all point the same way. The lowest bid is not the best value.'
@@ -100,7 +100,7 @@ const juniorQuestions = [
         c: 'Less often',
         e: 'Twice as often',
         mmr: 100,
-        tags: ['Failure Rates', 'Project Size'],
+        tags: ['Overruns & Failure Rates', 'Project Size'],
         explanation: 'Large IT projects succeed less often than medium-sized ones. One survey found success falls as size ' +
             'rises, and a cross-country study of military IT found medium projects did better than both small and large ones.'
     },
@@ -112,7 +112,7 @@ const juniorQuestions = [
         c: 'Sometimes later',
         e: 'Lower cost',
         mmr: 100,
-        tags: ['Staffing', 'Brooks Law'],
+        tags: ['Overruns & Failure Rates', 'Brooks Law'],
         explanation: 'Simulations found that added staff always raise cost, but they delay a late project only when they ' +
             'join after a certain point and when tasks must happen in sequence. These are simulations, not observations of ' +
             'real projects, and very few empirical studies of the law exist.'
@@ -125,7 +125,7 @@ const juniorQuestions = [
         c: 'Lower overruns',
         e: 'Only delays',
         mmr: 100,
-        tags: ['Client Collaboration', 'Outsourcing'],
+        tags: ['Scope Change & Prioritization', 'Outsourcing'],
         explanation: 'In studies of 155 offshore projects and 60 outsourced projects, information exchange, joint problem ' +
             'solving and joint decisions between client and provider reduced cost overruns and raised success. One study ' +
             'found that continuous analysis on its own had a negative effect.'

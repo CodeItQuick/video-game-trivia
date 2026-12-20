@@ -7,7 +7,7 @@ const seniorQuestions = [
         c: 'Fat tail',
         e: 'Single spike',
         mmr: 100,
-        tags: ['Overrun Risk', 'Power Law'],
+        tags: ['Overruns & Failure Rates', 'Power Law'],
         explanation: 'IT project cost overruns follow a power-law distribution: most projects overrun a little, and a fat ' +
             'tail overrun by extreme amounts. A plan that assumes a normal distribution underestimates the chance of a ' +
             'very large overrun.'
@@ -20,7 +20,7 @@ const seniorQuestions = [
         c: 'Fattest tail',
         e: 'Equal tail',
         mmr: 100,
-        tags: ['Overrun Risk', 'Project Types'],
+        tags: ['Overruns & Failure Rates', 'Project Types'],
         explanation: 'IT had a fatter overrun tail than any of the 22 other types, and its tail parameter implies an ' +
             'unbounded mean. The finding comes from one research group across two papers. The causes they name, ' +
             'bespoke work and fast decisions, are not proved by their data.'
@@ -33,7 +33,7 @@ const seniorQuestions = [
         c: 'Far higher',
         e: 'Slightly lower',
         mmr: 100,
-        tags: ['Failure Rates', 'CHAOS Figures'],
+        tags: ['Overruns & Failure Rates', 'CHAOS Figures'],
         explanation: 'Three independent critiques agree that the 189 percent figure is far higher than other estimation ' +
             'surveys report, and that its sample was probably biased toward failed projects. None of them gives a ' +
             'replacement figure for all projects.'
@@ -46,7 +46,7 @@ const seniorQuestions = [
         c: 'Rose somewhat',
         e: 'Fell slightly',
         mmr: 100,
-        tags: ['Bidding', 'Low Price'],
+        tags: ['Contracts & Bidding', 'Low Price'],
         explanation: 'Across 785,326 small marketplace projects, a bid 25 percent below average raised the failure ' +
             'frequency by 9 percent at the same provider skill. Clients who stressed low price also chose less skilled ' +
             'providers.'
@@ -59,7 +59,7 @@ const seniorQuestions = [
         c: 'Much lower',
         e: 'Much higher',
         mmr: 100,
-        tags: ['Bidding', 'Bid Format'],
+        tags: ['Contracts & Bidding', 'Bid Format'],
         explanation: 'With 30 outsourcing companies in one project, starting from the full specification and then ' +
             'reducing it produced winning prices about 40 percent lower. The format of the bidding round, not only the ' +
             'scope, moves the price.'
@@ -72,7 +72,7 @@ const seniorQuestions = [
         c: 'Project practices',
         e: 'Hourly rates',
         mmr: 100,
-        tags: ['Contracts', 'Contract Outcomes'],
+        tags: ['Contracts & Bidding', 'Contract Outcomes'],
         explanation: 'In Norwegian public-sector projects, the difference was explained by how the provider was selected, ' +
             'how the client took part, the use of agile practices and benefit management. The contract type alone did ' +
             'not explain it.'
@@ -85,7 +85,7 @@ const seniorQuestions = [
         c: 'Variable weight',
         e: 'Zero weight',
         mmr: 100,
-        tags: ['Prioritization', 'Decision Criteria'],
+        tags: ['Scope Change & Prioritization', 'Decision Criteria'],
         explanation: 'In one completed project with 11,110 requirements, the criteria that decided whether a requirement ' +
             'was implemented changed in importance as the requirement moved through development. A single fixed weighting ' +
             'misses that shift.'
@@ -111,7 +111,7 @@ const seniorQuestions = [
         c: 'Quality risk',
         e: 'Brand risk',
         mmr: 100,
-        tags: ['Prototypes', 'Prototype to Production'],
+        tags: ['Proofs of Concept & Prototypes', 'Prototype to Production'],
         explanation: 'Using prototype code as production code puts scalability, security and robustness at risk. It can also ' +
             'give stakeholders an overly positive view that pushes an early release. An early experiment measured lower ' +
             'robustness in prototyped products.'
@@ -124,7 +124,7 @@ const seniorQuestions = [
         c: 'Much less',
         e: 'Exactly equal',
         mmr: 100,
-        tags: ['Prototypes', 'Prototyping Effort'],
+        tags: ['Proofs of Concept & Prototypes', 'Prototyping Effort'],
         explanation: 'Prototyping produced about 40 percent less code with 45 percent less effort, with lower ' +
             'functionality and robustness but higher ease of use. The specifying teams made more coherent designs. It ' +
             'is one small experiment from 1984.'

@@ -7,7 +7,7 @@ const midQuestions = [
         c: 'Lower success',
         e: 'Faster success',
         mmr: 100,
-        tags: ['Scope Change', 'Scope Creep'],
+        tags: ['Scope Change & Prioritization', 'Scope Creep'],
         explanation: 'A survey of software companies, analysed with structural equation modelling, found that the ' +
             'factors that cause scope creep are negatively associated with project success. It is a survey of small and ' +
             'medium firms, so it shows an association, not a measured cause.'
@@ -20,7 +20,7 @@ const midQuestions = [
         c: 'Severe defects',
         e: 'Faster releases',
         mmr: 100,
-        tags: ['Scope Change', 'Change Requests'],
+        tags: ['Scope Change & Prioritization', 'Change Requests'],
         explanation: 'In four e-commerce projects with 30 releases, change requests from the client correlated with ' +
             'defects. Design changes made during coding, testing or after release related to high-severity defects. It ' +
             'is one study, so treat the size of the effect with care.'
@@ -33,7 +33,7 @@ const midQuestions = [
         c: 'Right type',
         e: 'Frozen scope',
         mmr: 100,
-        tags: ['Contracts', 'Contract Fit'],
+        tags: ['Contracts & Bidding', 'Contract Fit'],
         explanation: 'Contracts whose type matched the transaction were less likely to overrun budget than contracts ' +
             'that did not match. For uncertain requirements, the match is a time-and-materials contract. The finding ' +
             'comes from application service provider contracts.'
@@ -46,7 +46,7 @@ const midQuestions = [
         c: 'Lower success',
         e: 'Guaranteed success',
         mmr: 100,
-        tags: ['Contracts', 'Risk Sharing'],
+        tags: ['Contracts & Bidding', 'Risk Sharing'],
         explanation: 'When a contract puts more overrun risk on the provider, projects are less successful. The provider ' +
             'focuses less on client benefit, and the client spends more effort on administration. Fixed price as client ' +
             'protection is a belief the evidence does not back.'
@@ -59,7 +59,7 @@ const midQuestions = [
         c: 'Hourly pay',
         e: 'Equity stake',
         mmr: 100,
-        tags: ['Contracts', 'Payment Terms'],
+        tags: ['Contracts & Bidding', 'Payment Terms'],
         explanation: 'In a randomized field experiment with 16 small projects, freelancers paid by the hour delivered at ' +
             'lower cost than freelancers on fixed price, with no better process or product. A two-hour work-sample test ' +
             'did not predict how each freelancer performed.'
@@ -72,7 +72,7 @@ const midQuestions = [
         c: 'Much higher',
         e: 'Slightly higher',
         mmr: 100,
-        tags: ['Bidding', 'Early Estimates'],
+        tags: ['Contracts & Bidding', 'Early Estimates'],
         explanation: 'In one real bidding round with 35 companies, those that gave an early price indication from a brief ' +
             'description later bid about 70 percent higher on the full specification. An early number from thin ' +
             'requirements does not stay put.'
@@ -111,7 +111,7 @@ const midQuestions = [
         c: 'More stable',
         e: 'Less clear',
         mmr: 100,
-        tags: ['Client Collaboration', 'Client Knowledge'],
+        tags: ['Scope Change & Prioritization', 'Client Knowledge'],
         explanation: 'A survey of 205 US managers of outsourced IT projects found that client knowledge of the ' +
             'technologies went with more stable requirements. Stable requirements in turn improved client satisfaction ' +
             'and time performance.'
@@ -124,7 +124,7 @@ const midQuestions = [
         c: 'Higher success',
         e: 'Halved success',
         mmr: 100,
-        tags: ['Contracts', 'Flexible Scope'],
+        tags: ['Scope Change & Prioritization', 'Flexible Scope'],
         explanation: 'In 35 Norwegian public-sector projects, flexible scope and frequent delivery raised the success ' +
             'rate of contracted software work. A related study names agile practices as part of why contract types ' +
             'differ in outcome.'
