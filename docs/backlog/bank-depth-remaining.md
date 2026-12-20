@@ -272,7 +272,7 @@ This epic can run in a parallel worktree beside E72 and E73 once E70 is complete
 ---
 
 ### QUIZ-1024 · Group the Solution Scoping bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** none
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -284,6 +284,8 @@ Declare the categories in `solution-scoping-categories.ts` with `converting-a-ba
 - Every question carries the category as its first tag
 - `bank-grid.mjs` prints the grid
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20 in `fa5cf3b7`. `solution-scoping-categories.ts` declares five lines: Overruns & Failure Rates, Contracts & Bidding, Scope Change & Prioritization, Build or Buy, Proofs of Concept & Prototypes. It records three merges and three rejected lines (Technical Debt and Estimation fail ADR 0003, and Prototype to Production is a vibe_coding name). Each question took the line of the claim it keys. Grid: 7, 8, 9, 10, 6, with 5 empty cells of 20. `solution-scoping` sits in `UNDER_CONVERSION` until the picker ticket. Entry diff 0/0/0. Domain 1116 and server 446 tests pass, and the domain linter reports 0 errors.
 
 ---
 
@@ -1637,7 +1639,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1021 | Grow the Customer Discovery bank, round 3 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1022 | Grow the Customer Discovery bank, round 4 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1023 | Grow the Customer Discovery bank, round 5 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
-| QUIZ-1024 | Group the Solution Scoping bank into categories | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1024 | Group the Solution Scoping bank into categories | E71 Solution Scoping Bank Depth | P2 | Yes |
 | QUIZ-1025 | Hold the Solution Scoping tiers level and ratchet a per-category floor | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1026 | Take the Solution Scoping ledger to L3 | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1027 | Harvest the folklore the Solution Scoping distractors need | E71 Solution Scoping Bank Depth | P2 | No |
