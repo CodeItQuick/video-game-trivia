@@ -88,8 +88,9 @@ describe('the floor under each Solution Scoping category', () => {
     // QUIZ-1031 raised it to 18 with round 1.
     // QUIZ-1033 raised it to 34 with round 2.
     // QUIZ-1034 raised it to 46 with round 3.
+    // QUIZ-1035 raised it to 62 with round 4.
     // Each round raises it to the new minimum.
-    const QUESTIONS_PER_CATEGORY = 46;
+    const QUESTIONS_PER_CATEGORY = 62;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = SOLUTION_SCOPING_CATEGORIES.filter(

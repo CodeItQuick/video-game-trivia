@@ -723,6 +723,204 @@ const midQuestions = [
         tags: ['Build or Buy', 'Sourcing Choices'],
         explanation: 'Field data on actual business decisions found that firms decide build or buy and in-house or outsource together, because the two decisions interact. The work comes from one research group.'
     },
+    {
+        setup: 'Interviewed founders named their main difficulties in building a first MVP.',
+        question: 'Which MVP difficulty did founders name most?',
+        a: 'Office space',
+        b: 'Excess funding',
+        c: 'Little experience',
+        e: 'Strict regulation',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Founder Skills'],
+        explanation: 'Founders named lack of development experience and choice of technology as their main MVP difficulties. MVP development depends most on the founders\' experience and technical skills.'
+    },
+    {
+        setup: 'An IS audit survey asked how often projects show escalation of commitment, meaning continued investment despite bad signs.',
+        question: 'What share of IS projects showed escalation?',
+        a: 'Under 5%',
+        b: 'Over 90%',
+        c: 'About 35%',
+        e: 'About 75%',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Escalation Rate'],
+        explanation: 'A survey of IS audit professionals found that 30 to 40 percent of IS projects show some escalation. Outcomes were as perceived by the respondents.'
+    },
+    {
+        setup: 'An offshore project pairs a very specific contract with mechanistic governance, meaning formal rules and monitoring.',
+        question: 'How did formal monitoring change specificity\'s effect on cost?',
+        a: 'Weakened it',
+        b: 'Reversed it',
+        c: 'Strengthened it',
+        e: 'Removed it',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Formal Governance'],
+        explanation: 'In 160 offshore projects by Indian vendors, mechanistic governance strengthened the link between contract specificity and both cost and quality performance. The study is a field study of one vendor region.'
+    },
+    {
+        setup: 'A client requirement passes design and moves on into testing.',
+        question: 'What happens to the criteria that decide its fate?',
+        a: 'Fixed importance',
+        b: 'No importance',
+        c: 'Shifting importance',
+        e: 'Equal importance',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Shifting Criteria'],
+        explanation: 'An analysis of 32,139 prioritization decisions on 11,110 requirements found that the criteria change in importance as a requirement moves through development. The data comes from one completed project.'
+    },
+    {
+        setup: 'A client has never used cloud systems. The business case is strong, yet the decision keeps stalling.',
+        question: 'What holds back organizations that have not adopted cloud?',
+        a: 'Too little choice',
+        b: 'Low prices',
+        c: 'Status quo bias',
+        e: 'Fast networks',
+        mmr: 200,
+        tags: ['Build or Buy', 'Cloud Inertia'],
+        explanation: 'Studies of cloud adopters and non-adopters found that status quo bias, such as inertia and loss aversion, holds back organizations that have not yet adopted cloud systems.'
+    },
+    {
+        setup: 'One hackathon team has eight members and six technologies. Another has two members and one technology.',
+        question: 'Which hackathon team\'s code was likelier to be reused?',
+        a: 'Smaller team',
+        b: 'No difference',
+        c: 'Larger team',
+        e: 'Solo coder',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Hackathon Reuse'],
+        explanation: 'Reuse of hackathon code was more likely when the project had more participants and used more technologies. About a third of hackathon code was later reused.'
+    },
+    {
+        setup: 'Two failing client projects need funding. One is nearly finished, and the other just started.',
+        question: 'Which one gets more funding in experiments?',
+        a: 'Just started',
+        b: 'Equal funding',
+        c: 'Nearly finished',
+        e: 'Cheaper one',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Near Completion'],
+        explanation: 'Decision makers keep funding a failing IT project more readily when it is closer to completion and when more money is spent. The role-playing experiments repeated across cultures.'
+    },
+    {
+        setup: 'A client wants to strip flexibility and termination-for-convenience clauses from an outsourcing contract.',
+        question: 'What do those clauses go with in renegotiations?',
+        a: 'Vendor losses',
+        b: 'Mutual gains',
+        c: 'Client losses',
+        e: 'Legal disputes',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Renegotiation'],
+        explanation: 'In 141 IT outsourcing contracts, flexibility provisions, termination-for-convenience rights and vendor rights to reuse know-how went with renegotiations that improved value for both parties. The results held after checks for endogeneity.'
+    },
+    {
+        setup: 'A vendor pitches a new requirements prioritization technique from research papers.',
+        question: 'What do literature reviews say most such techniques lack?',
+        a: 'Academic citations',
+        b: 'Formal definitions',
+        c: 'Industrial evaluation',
+        e: 'Publication venues',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Prioritization Techniques'],
+        explanation: 'Two literature reviews of 73 and 102 papers found that most proposed prioritization techniques lack evaluation in real industrial settings. Scalability is their main limit.'
+    },
+    {
+        setup: 'A client executive says outsourcing always beats doing the work in-house.',
+        question: 'What does the outcome of outsourcing depend on?',
+        a: 'Vendor size',
+        b: 'Office location',
+        c: 'Situational fit',
+        e: 'Team headcount',
+        mmr: 200,
+        tags: ['Build or Buy', 'Outsourcing Outcomes'],
+        explanation: 'Studies of semiconductor firms and of outsourcing across firms found that neither outsourcing nor in-house work performs better by itself. The outcome depends on how well the choice fits the transaction and the firm. Neither study is about software alone.'
+    },
+    {
+        setup: 'A product owner asks why the team spends two days on a spike before it estimates.',
+        question: 'What does a spike reveal in a user story?',
+        a: 'Final price',
+        b: 'Team morale',
+        c: 'Hidden unknowns',
+        e: 'Code style',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Spikes'],
+        explanation: 'Practitioners reported that a spike manages risk through an investigation that reveals the uncertainty in a user story. The evidence comes from one research group.'
+    },
+    {
+        setup: 'A troubled software project keeps going, and the team will not stop it.',
+        question: 'Who most often reduces commitment to such projects?',
+        a: 'Project team',
+        b: 'Lead developer',
+        c: 'Outside parties',
+        e: 'Project manager',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'De-escalation'],
+        explanation: 'Commitment to a troubled software project is most often reduced by people outside the team, such as senior managers, auditors or consultants. External scrutiny and a change of leadership also help.'
+    },
+    {
+        setup: 'Your client signs a third contract with your firm. A teammate says trust means less contingency planning now.',
+        question: 'How does contingency planning change in repeat contracts?',
+        a: 'It decreases',
+        b: 'It stays level',
+        c: 'It increases',
+        e: 'It fluctuates',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Repeat Contracts'],
+        explanation: 'In 386 IT services contracts, firms that contracted repeatedly with the same provider put more contingency planning into later contracts, not less. Contingency planning and task description behaved as complements.'
+    },
+    {
+        setup: 'A public agency asks you to bid fixed scope with one big final delivery.',
+        question: 'Which contract term went with higher public-sector success?',
+        a: 'Fixed scope',
+        b: 'Single delivery',
+        c: 'Flexible scope',
+        e: 'Higher penalties',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Flexible Scope'],
+        explanation: 'A study of 35 Norwegian public-sector projects found that flexible scope and frequent delivery raised the success rate of contracted software projects.'
+    },
+    {
+        setup: 'A hospital ERP package clashes with a new government reporting rule.',
+        question: 'How are externally imposed misfits mostly resolved?',
+        a: 'Process change',
+        b: 'Manual workaround',
+        c: 'Package customization',
+        e: 'Vendor switch',
+        mmr: 200,
+        tags: ['Build or Buy', 'Imposed Misfits'],
+        explanation: 'Studies of three hospitals and over 400 misalignments found that misfits imposed from outside, such as regulation, are mostly resolved by customizing the package. Misfits from chosen practices are mostly resolved by changing the organization.'
+    },
+    {
+        setup: 'Researchers observed 46 meetings of a distributed agile project that used prototypes.',
+        question: 'What did the prototypes help those groups do?',
+        a: 'Skip meetings',
+        b: 'Cut budgets',
+        c: 'Bridge gaps',
+        e: 'Avoid users',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Shared Understanding'],
+        explanation: 'Prototypes acted as boundary objects that bridged knowledge gaps between groups. The evidence comes from one distributed agile project, one product case and five startups.'
+    },
+    {
+        setup: 'You set the first budget and schedule goals for a client project.',
+        question: 'Which goals limit escalation in the experiment?',
+        a: 'Vague easy goals',
+        b: 'No set goals',
+        c: 'Hard specific goals',
+        e: 'Flexible soft goals',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Goal Setting'],
+        explanation: 'A laboratory experiment with 349 IT professionals found that very difficult and very specific initial goals limit escalation. Goal commitment also changed escalation directly.'
+    },
+    {
+        setup: 'A teammate says reverse auctions always damage supplier relationships. Your client still plans one.',
+        question: 'Which auction design choice went with better relationships?',
+        a: 'No design helps',
+        b: 'Fewer bidders',
+        c: 'More bidders',
+        e: 'Open price display',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Auction Design'],
+        explanation: 'In industrial procurement studies, more bidders, higher stakes, less price visibility and procedural fairness went with a better buyer-supplier relationship. The relational effect of an auction depends on its design. The studies did not cover software services.'
+    },
 ];
 
 export default midQuestions;

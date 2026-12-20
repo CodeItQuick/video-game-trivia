@@ -716,5 +716,203 @@ const staffQuestions = [
         tags: ['Build or Buy', 'Platform Coverage'],
         explanation: 'A systematic review, and a review of 13 platforms it cites, found that no single MLOps tool covers the whole lifecycle. Organizations combine several tools.'
     },
+    {
+        setup: 'Two Finnish company cases followed debt that teams took on to meet deadlines.',
+        question: 'What later impact did some deadline debt have?',
+        a: 'Project collapse',
+        b: 'Total rewrite',
+        c: 'Little impact',
+        e: 'Legal action',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'Debt Causes'],
+        explanation: 'Deadlines are the most cited cause of technical debt, and much of it is intentional. One Finnish case found that some deadline debt had no major impact later.'
+    },
+    {
+        setup: 'The escalation rate of 30 to 40 percent comes from an IS audit survey.',
+        question: 'How were project outcomes measured in that survey?',
+        a: 'Audited accounts',
+        b: 'Repository data',
+        c: 'Respondent perception',
+        e: 'Client invoices',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Survey Method'],
+        explanation: 'The survey asked IS audit and control professionals, so outcomes were as perceived by the respondents. Escalated projects still reported significantly worse outcomes.'
+    },
+    {
+        setup: 'Your client wants an alternative agile contract instead of a fixed-scope one.',
+        question: 'Which risk did agile contract adopters report more of?',
+        a: 'Vendor lock-in',
+        b: 'Lower quality',
+        c: 'Scope creep',
+        e: 'Client dissatisfaction',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Agile Contracts'],
+        explanation: 'A review of 38 empirical studies found that alternative agile contracts went with higher client satisfaction and lower contractor risk. They also brought more risk of scope creep and extra effort. These are reported experiences, not measured outcomes.'
+    },
+    {
+        setup: 'A client wants to price features by usage metrics, citing two startup case studies.',
+        question: 'How firm is the usage metrics value evidence?',
+        a: 'Proven causal',
+        b: 'Meta-analytic',
+        c: 'Exploratory',
+        e: 'Disproven',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Evidence Strength'],
+        explanation: 'Feature usage metrics showed significant potential to estimate perceived value in two exploratory case studies at one startup. It is a promising signal, not a validated pricing method.'
+    },
+    {
+        setup: 'A client wants to replace its logging library. You check how library migrations in Java usually flow.',
+        question: 'Which way do most Java library migrations run?',
+        a: 'At random',
+        b: 'In cycles',
+        c: 'One direction',
+        e: 'Both directions',
+        mmr: 400,
+        tags: ['Build or Buy', 'Migration Direction'],
+        explanation: 'In 19,652 Java projects, migrations concentrated in a few library types and ran mostly in one direction. Studies of JavaScript and Python found the same pattern.'
+    },
+    {
+        setup: 'Four randomized trials covered 759 early-stage firms. A founder claims testing ideas just slows startups down.',
+        question: 'What pattern did hypothesis training show across those trials?',
+        a: 'Fewer dropped ideas',
+        b: 'Constant pivoting',
+        c: 'More dropped ideas',
+        e: 'No change',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'Hypothesis Testing'],
+        explanation: 'Entrepreneurs trained to state and test hypotheses dropped more ideas and made a few pivots instead of none or many. A separate trial in Tanzania found higher economic performance.'
+    },
+    {
+        setup: 'A sponsor argues that money already spent justifies more funding of a failing project.',
+        question: 'What did lab experiments show about this reasoning?',
+        a: 'Sound reasoning',
+        b: 'Rare quirk',
+        c: 'Common bias',
+        e: 'Student quirk',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Sunk Cost Reasoning'],
+        explanation: 'Role-playing experiments with students and managers, repeated across cultures, found people more willing to fund a failing project as spending rises. The pattern is a common bias, not a sound reason.'
+    },
+    {
+        setup: 'A client asks what organizations report after they used agile-friendly contracts.',
+        question: 'How did contractor risk change in reported experience?',
+        a: 'Higher',
+        b: 'Unchanged',
+        c: 'Lower',
+        e: 'Unreported',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Agile Contracts'],
+        explanation: 'A review of 38 studies found that alternative agile contracting approaches went with lower contractor risk and higher client satisfaction. They also brought more risk of scope creep. The evidence is reported experience, not measured outcomes.'
+    },
+    {
+        setup: 'Three case studies tracked which stakeholder groups shaped release decisions.',
+        question: 'Which group influenced requirements selection most?',
+        a: 'Software architects',
+        b: 'Test engineers',
+        c: 'Client base',
+        e: 'Junior developers',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Stakeholder Influence'],
+        explanation: 'In three case studies, the client and market base was the most influential group. Business and management criteria outweighed technical ones such as architecture and dependencies.'
+    },
+    {
+        setup: 'A client wants proof that reuse raises quality. A review of 30 industrial studies rates that evidence high.',
+        question: 'What weakens that high evidence rating?',
+        a: 'Single country',
+        b: 'Vendor funding',
+        c: 'Study quality',
+        e: 'Old data',
+        mmr: 400,
+        tags: ['Build or Buy', 'Evidence Quality'],
+        explanation: 'The review of 30 industrial studies rated the evidence for better quality and productivity from reuse as high. It also judged 20 percent of the studies low quality and 67 percent moderate quality.'
+    },
+    {
+        setup: 'Researchers tracked startups for a year after they adopted A/B testing.',
+        question: 'What performance gain range did A/B adopters show?',
+        a: '1 to 5%',
+        b: '5 to 10%',
+        c: '30 to 100%',
+        e: '200 to 500%',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'A/B Testing'],
+        explanation: 'Startups that adopted A/B testing improved performance by 30 to 100 percent after a year, but few startups adopted it. The gain weakens or reverses with a small customer base, a non-modular product or diverse customers.'
+    },
+    {
+        setup: 'A meta-analysis reviewed 15 published cases of large troubled IS projects.',
+        question: 'What most often reduced commitment there?',
+        a: 'Team overtime',
+        b: 'New tools',
+        c: 'External scrutiny',
+        e: 'Scope growth',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Case Meta-analysis'],
+        explanation: 'Across published cases, external scrutiny and a change of leadership reduced commitment to troubled IS projects. The evidence is qualitative.'
+    },
+    {
+        setup: 'A bank\'s software contracts give vendors more design flexibility than before.',
+        question: 'How did flexible contracts differ in estimated price?',
+        a: 'Lower price',
+        b: 'Same price',
+        c: 'Higher price',
+        e: 'Capped price',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Design Flexibility'],
+        explanation: 'In 270 software contracts at one bank, more design flexibility went with a higher price and a longer duration. These were contract estimates, not actual outcomes.'
+    },
+    {
+        setup: 'A release plan looks optimal in a spreadsheet that ignores links between requirements.',
+        question: 'What did post-release analyses show those links do?',
+        a: 'Barely matter',
+        b: 'Only help',
+        c: 'Strongly constrain',
+        e: 'Cancel out',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Plan Constraints'],
+        explanation: 'Simulations on real-life data and two industrial post-release analyses found that requirement dependencies strongly affect which requirements a release can include and the resulting plan.'
+    },
+    {
+        setup: 'A client plans heavy package adaptation to rescue a poor ERP fit.',
+        question: 'What did adaptation do to the fit effect?',
+        a: 'Erased',
+        b: 'Reversed',
+        c: 'Unaffected',
+        e: 'Doubled',
+        mmr: 400,
+        tags: ['Build or Buy', 'Adaptation Limits'],
+        explanation: 'A survey of top Taiwanese enterprises found that organizational fit significantly drives ERP success, and that adaptation did not moderate the effect. Adaptation is not a reliable rescue for poor fit.'
+    },
+    {
+        setup: 'Researchers followed 152 I-Corps teams over time. Business-educated members first resisted hypothesis probing.',
+        question: 'How did those members view probing afterwards?',
+        a: 'Still rejected',
+        b: 'Indifferent',
+        c: 'Valued it',
+        e: 'Forgot it',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'Lean Startup'],
+        explanation: 'Team members with business education resisted hypothesis-based probing but valued it afterwards. This is one longitudinal study of 152 teams.'
+    },
+    {
+        setup: 'Bad news about a client project can stay hidden, and the climate rewards silence.',
+        question: 'What did national culture change in those experiments?',
+        a: 'Effect direction',
+        b: 'Nothing',
+        c: 'Effect size',
+        e: 'Sample size',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Culture Effects'],
+        explanation: 'Climate and the chance to hide news shaped reporting in both the United States and Singapore. National culture changed the size of each effect.'
+    },
+    {
+        setup: 'A client grants a vendor wide design flexibility in a software development contract.',
+        question: 'Which pair rose with more design flexibility?',
+        a: 'Control and speed',
+        b: 'Control and trust',
+        c: 'Coordination and trust',
+        e: 'Speed and price',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Design Flexibility'],
+        explanation: 'In 270 contracts at one bank, more design flexibility went with less control and with more coordination, more trust, a longer duration and a higher price. Duration and price are estimates, not actual outcomes.'
+    },
 ];
 exports.default = staffQuestions;

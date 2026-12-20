@@ -116,6 +116,32 @@ exports.citations = {
             ]
         }
     ],
+    "How are externally imposed misfits mostly resolved?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-158",
+            "claim": "Misfits that come from structures imposed on the organization from outside, such as regulation, are mostly resolved by customizing the package, while misfits from practices the organization chose are mostly resolved by changing the organization.",
+            "grade": "moderate",
+            "boundary": "One research group. Three hospitals that implemented the same package [Soh and Sia 2004], and over 400 misalignments at three sites [Sia and Soh 2007].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 206,
+                    "title": "An institutional perspective on sources of ERP package, organisation misalignments",
+                    "url": "https://consensus.app/papers/details/w:c9c7e68c-67aa-40c1-8a75-635181dd1e54/?utm_source=claude_desktop",
+                    "authors": "Soh and Sia",
+                    "year": 2004
+                },
+                {
+                    "n": 205,
+                    "title": "An assessment of package, organisation misalignment: institutional and ontological structures",
+                    "url": "https://consensus.app/papers/details/w:089d6294-b838-4455-a97c-9afa94dc5662/?utm_source=claude_desktop",
+                    "authors": "Sia and Soh",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "How are IT cost overruns distributed?": [
         {
             "area": "solution_scoping",
@@ -138,6 +164,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:e23041ae-4919-475b-918f-5b551ec98a6e/?utm_source=claude_desktop",
                     "authors": "Bent Flyvbjerg",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How attractive is fixed-price compensation in that market?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-102",
+            "claim": "In large strategic outsourcing contracts, volatility and ambiguity in the client's business made fixed-price compensation less attractive and influenced the likelihood of renegotiation.",
+            "grade": "moderate",
+            "boundary": "Archival data on 455 strategic outsourcing contracts valued over 15 million dollars. Results held after controls for asset specificity, task complexity and relational factors.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Uncertainty and Compensation Design in Strategic Interfirm Contracts",
+                    "url": "https://consensus.app/papers/details/w:c667a951-daff-4ae2-8a3d-63efa280f882/?utm_source=claude_desktop",
+                    "authors": "Ranjani Krishnan et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -221,6 +266,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:fba2a306-7a63-4bf5-8f0d-9b06cde21d6b/?utm_source=claude_desktop",
                     "authors": "Canser Bilir and Elif Yafez",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How complete do firms make permanent outsourcing contracts?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-103",
+            "claim": "Firms write less complete IT outsourcing contracts when uncertainty is high, and more complete contracts when they see the outsourcing as permanent rather than temporary.",
+            "grade": "moderate",
+            "boundary": "IT outsourcing contracts. The abstract does not give the sample size.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "Determinants of contract completeness for information technology outsourcing",
+                    "url": "https://consensus.app/papers/details/w:5f700b60-c6e8-4c8d-bcdc-9dbe31d5d891/?utm_source=claude_desktop",
+                    "authors": "Benoit A. Aubert et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -334,6 +398,25 @@ exports.citations = {
             ]
         }
     ],
+    "How did contractor risk change in reported experience?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-109",
+            "claim": "Organizations that used alternative contracting approaches for agile software projects reported higher client satisfaction and lower contractor risk, but also more risk of scope creep and extra effort.",
+            "grade": "moderate",
+            "boundary": "Systematic review of 38 peer-reviewed empirical studies of real-life experience in private and public sectors. Reported experience, not measured outcomes.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "An overview of the use of alternative funding and contracting approaches relevant for agile software development: A systematic review of real-life experiences",
+                    "url": "https://consensus.app/papers/details/w:73fd60c2-f812-4a5e-b5ce-8b539439e688/?utm_source=claude_desktop",
+                    "authors": "Bertha Joseph Ngereja et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How did critics judge that report's sample?": [
         {
             "area": "solution_scoping",
@@ -382,6 +465,44 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:7558d328-86ff-460e-bfda-ba5767a3f122/?utm_source=claude_desktop",
                     "authors": "Magne Jørgensen and Jon Grov",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "How did flexible contracts differ in estimated price?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-110",
+            "claim": "In software development contracts, more design flexibility went with less control and with more coordination, more trust, a longer duration and a higher price.",
+            "grade": "moderate",
+            "boundary": "270 software development contracts of one international bank over three years. Duration and price are contract estimates, not actual outcomes.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "Aligning flexibility with uncertainty in software development arrangements through a contractual typology",
+                    "url": "https://consensus.app/papers/details/w:8f50db0f-7269-4d1a-818f-d6b7ef72dfe0/?utm_source=claude_desktop",
+                    "authors": "Lior Fink et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "How did formal monitoring change specificity's effect on cost?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-99",
+            "claim": "In offshore systems development, mechanistic governance strengthened the link between contract specificity and both cost and quality performance, and it substituted for relational governance on cost performance.",
+            "grade": "moderate",
+            "boundary": "Field study of 160 offshore information systems development projects by Indian vendors.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Contract Performance in Offshore Systems Development: Role of Control Mechanisms",
+                    "url": "https://consensus.app/papers/details/w:8a0e68d8-4fa9-4b78-8ab5-948b84d82aa1/?utm_source=claude_desktop",
+                    "authors": "Shirish Chandra Srivastava et al.",
+                    "year": 2012
                 }
             ]
         }
@@ -638,6 +759,51 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:f01f4a34-e207-491f-a612-338c64847b7b/?utm_source=claude_desktop",
                     "authors": "Zornitza Racheva et al.",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "How did those members view probing afterwards?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-200",
+            "claim": "Team members with business education resist hypothesis-based probing in a lean startup program, although they value it afterwards.",
+            "grade": "moderate",
+            "boundary": "152 NSF I-Corps teams, longitudinal data. One study.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 294,
+                    "title": "The lean startup method: Early‐stage teams and hypothesis‐based probing of business ideas",
+                    "url": "https://consensus.app/papers/details/w:a438fc42-35d3-428b-8d86-c44410191db2/?utm_source=claude_desktop",
+                    "authors": "Michael Leatherbee et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "How do benefit forecasts compare with results?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-78",
+            "claim": "Business cases for software projects overstate benefits, by about 26 to 70 percent across studies, and the accuracy of benefit forecasts has not improved over time.",
+            "grade": "strong",
+            "boundary": "[Holgeid 2021]: systematic review of 47 empirical studies, which found no drop in overstatement over the years. [van der Pas 2022]: 486 post-investment reviews at one large organization, no improvement in forecast accuracy over ten years. Preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "Benefits management in software development: A systematic review of empirical studies",
+                    "url": "https://consensus.app/papers/details/w:ca80b6ec-b2bd-4c17-af22-653ca41099c2/?utm_source=claude_desktop",
+                    "authors": "Knut Kjetil Holgeid et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 104,
+                    "title": "Improving the Predictability of it Business Value Using Reference Classes: Insights from Post Project Investment Reviews",
+                    "url": "https://consensus.app/papers/details/w:a3270b98-235f-4201-bde2-cd159a70acbb/?utm_source=claude_desktop",
+                    "authors": "Mark van der Pas et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -1040,6 +1206,32 @@ exports.citations = {
             ]
         }
     ],
+    "How do satisfied repeat buyers award the next project?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-108",
+            "claim": "On an online IT services marketplace, buyers with repeat interaction and satisfaction with a vendor chose bilateral negotiation for the next project, while inexperienced or dissatisfied buyers chose an auction.",
+            "grade": "moderate",
+            "boundary": "Longitudinal dataset of 2,081 IT projects by 91 repeat buyers over eight years. The paper is a working-paper preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Choosing between Auctions and Negotiations in Online B2B Markets for IT Services: The Effect of Prior Relationships and Performance",
+                    "url": "https://consensus.app/papers/details/w:f8b1fc7b-edb4-4cf5-87c2-f7a97c7d596e/?utm_source=claude_desktop",
+                    "authors": "Uladzimir Radkevitch et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 139,
+                    "title": "Online Reverse Auctions for Procurement of Services",
+                    "url": "https://consensus.app/papers/details/w:ffb2ff09-0cfc-4fa2-9bc7-f8ab44247172/?utm_source=claude_desktop",
+                    "authors": "Uladzimir Radkevitch",
+                    "year": 2001
+                }
+            ]
+        }
+    ],
     "How do scope creep factors relate to project success?": [
         {
             "area": "solution_scoping",
@@ -1055,6 +1247,49 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:82dbcd2f-bc7f-435e-a6c2-5b39f2649519/?utm_source=claude_desktop",
                     "authors": "Bakhtawar Komal",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "How do such changes affect perceived success?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-73",
+            "claim": "Most IS projects end with some change in scope, schedule or cost, and these changes do not significantly affect how successful the project is perceived to be.",
+            "grade": "moderate",
+            "boundary": "International survey covering 472 projects. Success as perceived by respondents.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Information systems project management success",
+                    "url": "https://consensus.app/papers/details/w:689da917-d5c6-49d4-b5f1-ff1f07d0db4f/?utm_source=claude_desktop",
+                    "authors": "João Eduardo Varajão et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-92",
+            "claim": "A software project that changes its scope, schedule or cost has failed.",
+            "grade": "folklore",
+            "boundary": "[Cerpa 2009] restates the CHAOS label of 'challenged' for any project with cost or time overruns or unmet requirements. [Varajao 2022] finds that such changes are frequent and do not significantly affect perceived success.",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Why did your project fail?",
+                    "url": "https://consensus.app/papers/details/w:71e6157c-1c37-43d0-96b9-20b5c07bf3a1/?utm_source=claude_desktop",
+                    "authors": "Narciso Cerpa et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 95,
+                    "title": "Information systems project management success",
+                    "url": "https://consensus.app/papers/details/w:689da917-d5c6-49d4-b5f1-ff1f07d0db4f/?utm_source=claude_desktop",
+                    "authors": "João Eduardo Varajão et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -1081,6 +1316,46 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:3161d8a3-65df-4d77-99a0-77cfee8b2a23/?utm_source=claude_desktop",
                     "authors": "Lena Karlsson et al.",
                     "year": 2006
+                }
+            ]
+        }
+    ],
+    "How do suppliers tend to view that buyer afterward?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-106",
+            "claim": "Online reverse auctions raise supplier suspicions that the buyer acts opportunistically, most in open-bid formats and after large price drops, and aggressive bidding sours the supplier's view of the relationship.",
+            "grade": "moderate",
+            "boundary": "Industrial sourcing: quasi-experiments with real auctions, a laboratory experiment and longitudinal surveys. Not software services specifically.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "An Exploratory Study of the Introduction of Online Reverse Auctions",
+                    "url": "https://consensus.app/papers/details/w:302a243b-0fc9-4a8f-afaa-4e9c1d5974e3/?utm_source=claude_desktop",
+                    "authors": "Sandy D. Jap",
+                    "year": 2003
+                },
+                {
+                    "n": 133,
+                    "title": "The Impact of Online Reverse Auction Design on Buyer, Supplier Relationships",
+                    "url": "https://consensus.app/papers/details/w:04b87a2d-dae1-4e31-8c4f-8644238796f1/?utm_source=claude_desktop",
+                    "authors": "Sandy D. Jap",
+                    "year": 2007
+                },
+                {
+                    "n": 134,
+                    "title": "Electronic reverse auction configuration and its impact on buyer price and supplier perceptions of opportunism: A laboratory experiment",
+                    "url": "https://consensus.app/papers/details/w:be859bbf-9c19-4d85-a9d8-e8f9e056b095/?utm_source=claude_desktop",
+                    "authors": "Craig R. Carter et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 135,
+                    "title": "Interorganizational Relationships and Bidding Behavior in Industrial Online Reverse Auctions",
+                    "url": "https://consensus.app/papers/details/w:9f7c6bd1-5e44-4305-bf9c-6c0a6945f192/?utm_source=claude_desktop",
+                    "authors": "Sandy D. Jap et al.",
+                    "year": 2008
                 }
             ]
         }
@@ -1126,6 +1401,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:9a36bda9-80e4-4bd9-94f2-c61094fa8024/?utm_source=claude_desktop",
                     "authors": "Anjana Susarla",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "How does contingency planning change in repeat contracts?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-104",
+            "claim": "Firms that contract repeatedly with the same IT services provider put more contingency planning into later contracts, not less.",
+            "grade": "moderate",
+            "boundary": "386 IT services contracts. Contingency planning and task description also behaved as complements.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "Complementarity and Evolution of Contractual Provisions: An Empirical Study of IT Services Contracts",
+                    "url": "https://consensus.app/papers/details/w:2295a788-e809-4385-a861-c3fb14a2e974/?utm_source=claude_desktop",
+                    "authors": "Nicholas Argyres et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 119,
+                    "title": "Do formal contracts and relational governance function as substitutes or complements?",
+                    "url": "https://consensus.app/papers/details/w:6c7ca670-6e72-45ab-ac73-c496930e03aa/?utm_source=claude_desktop",
+                    "authors": "Laura Poppo et al.",
+                    "year": 2002
                 }
             ]
         }
@@ -1340,6 +1641,82 @@ exports.citations = {
             ]
         }
     ],
+    "How firm is the usage metrics value evidence?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-137",
+            "claim": "Feature usage metrics have significant potential to estimate the value that customers perceive in a feature",
+            "grade": "moderate",
+            "boundary": "Two exploratory case studies in one startup by one research group",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "Exploring How Feature Usage Relates to Customer Perceived Value: A Case Study in a Startup Company",
+                    "url": "https://consensus.app/papers/details/w:065fab33-0a6c-45fa-9667-0c8e7b25618c/?utm_source=claude_desktop",
+                    "authors": "Šarūnas Marciuška et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 174,
+                    "title": "Feature Usage as a Value Indicator for Decision Making",
+                    "url": "https://consensus.app/papers/details/w:3044f1ea-87c2-430e-9c9f-957781994a1c/?utm_source=claude_desktop",
+                    "authors": "Šarūnas Marciuška et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "How large is the participation benefit in meta-analyses?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-142",
+            "claim": "User participation in information systems development is minimally to moderately beneficial, with stronger effects on attitudes and behavior than on productivity",
+            "grade": "strong",
+            "boundary": "[He 2008]: meta-analysis of 82 studies. [Schermann 2018]: meta-analytic SEM on 226 studies and 42,330 projects, where participation was necessary but not sufficient",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 182,
+                    "title": "The Role of User Participation in Information Systems Development: Implications from a Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/w:a25c9e3f-c0b4-4f27-81c2-5618ef7e3ed0/?utm_source=claude_desktop",
+                    "authors": "Jun He et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 183,
+                    "title": "User Participation in Information Systems Projects: Necessary But Not Sufficient",
+                    "url": "https://consensus.app/papers/details/w:0fdd6b64-b8e3-489c-b712-c08d81ece2d5/?utm_source=claude_desktop",
+                    "authors": "Michael Schermann et al.",
+                    "year": 2018
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-152",
+            "claim": "Involving users during development always leads to system success",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 184,
+                    "title": "A systematic review on the relationship between user involvement and system success",
+                    "url": "https://consensus.app/papers/details/w:06835ba4-139d-495f-b810-3411cee8d907/?utm_source=claude_desktop",
+                    "authors": "Muneera Bano et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 182,
+                    "title": "The Role of User Participation in Information Systems Development: Implications from a Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/w:a25c9e3f-c0b4-4f27-81c2-5618ef7e3ed0/?utm_source=claude_desktop",
+                    "authors": "Jun He et al.",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
     "How likely is delivery of every Must Have feature?": [
         {
             "area": "solution_scoping",
@@ -1490,6 +1867,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:b6bc827d-6d55-4b79-ae10-f4223434d447/?utm_source=claude_desktop",
                     "authors": "Lukas McIntosh et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "How many surveyed projects finished without such changes?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-147",
+            "claim": "Changes in scope, schedule or cost are frequent in information systems projects, only a minority end without them, and these changes do not significantly affect how successful the project is perceived to be",
+            "grade": "moderate",
+            "boundary": "International survey covering 472 projects. Perceived success, not measured benefit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Information systems project management success",
+                    "url": "https://consensus.app/papers/details/w:689da917-d5c6-49d4-b5f1-ff1f07d0db4f/?utm_source=claude_desktop",
+                    "authors": "João Eduardo Varajão et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -1648,6 +2044,25 @@ exports.citations = {
             ]
         }
     ],
+    "How much hackathon code was later reused elsewhere?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-191",
+            "claim": "About a third of the code created at a hackathon is later reused in other projects, and reuse is more likely when the project has more participants and uses more technologies.",
+            "grade": "moderate",
+            "boundary": "22,183 Devpost projects tracked through World of Code, with surveys of participants. Code created during the event was only about 9 percent of the code in hackathon repositories.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 274,
+                    "title": "One-off events? An empirical study of hackathon code creation and reuse",
+                    "url": "https://consensus.app/papers/details/w:112279be-c94e-48fd-9176-8533bccf9243/?utm_source=claude_desktop",
+                    "authors": "Ahmed Samir Imam Mahmoud et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "How much hackathon repository code came from the event?": [
         {
             "area": "solution_scoping",
@@ -1663,6 +2078,46 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:112279be-c94e-48fd-9176-8533bccf9243/?utm_source=claude_desktop",
                     "authors": "Ahmed Samir Imam Mahmoud et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How often do practitioners use such methods?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-32",
+            "claim": "Developers select open-source components by first fit, not best fit, in an ad hoc and situational way, and seldom use normative selection methods",
+            "grade": "strong",
+            "boundary": "Interviews in 16 Norwegian companies, 16 interviews and 115 survey responses, 188 survey responses, and five open-source projects. One more interview study of 23 practitioners in 20 companies [Ayala et al. 2010] found that the component repositories that the literature recommends are hardly used in practice.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "An empirical study on selection of Open Source Software - Preliminary results",
+                    "url": "https://consensus.app/papers/details/w:e23c2911-297c-4f8b-82ec-56fef364320c/?utm_source=claude_desktop",
+                    "authors": "Øyvind Hauge",
+                    "year": 2009
+                },
+                {
+                    "n": 47,
+                    "title": "Selecting third-party libraries: the practitioners’ perspective",
+                    "url": "https://consensus.app/papers/details/w:fdaafa9d-8e05-4ec8-ac8b-2dbd61674b7d/?utm_source=claude_desktop",
+                    "authors": "Enrique Larios Vargas",
+                    "year": 2020
+                },
+                {
+                    "n": 7,
+                    "title": "Selecting Software Component Sourcing Options : Detailed Survey Description and Analysis",
+                    "url": "https://consensus.app/papers/details/w:c2b55f1b-8a5e-4f52-a628-930fc588739e/?utm_source=claude_desktop",
+                    "authors": "Markus Borg",
+                    "year": 2018
+                },
+                {
+                    "n": 51,
+                    "title": "An Empirical Study on the Reuse of Third-Party Libraries in Open-Source Software Development",
+                    "url": "https://consensus.app/papers/details/w:f7452b5a-c1c4-4132-98b0-423852af06a1/?utm_source=claude_desktop",
+                    "authors": "Asimina Zaimi",
+                    "year": 2015
                 }
             ]
         }
@@ -1719,6 +2174,32 @@ exports.citations = {
             ]
         }
     ],
+    "How strong is the efficiency evidence for spikes?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-193",
+            "claim": "Agile practitioners report that the main role of a spike is risk management, through an investigation that reveals the uncertainty in a user story.",
+            "grade": "moderate",
+            "boundary": "One research group, mixed methods with expert interviews and surveys. Efficiency and effectiveness are self-reported.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 277,
+                    "title": "Spikes in Agile Software Development: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/w:77f4157b-c0d3-4ffe-aef8-876e523d674d/?utm_source=claude_desktop",
+                    "authors": "Hussein Al Hashimi et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 278,
+                    "title": "An Empirical Investigation of Spikes in Agile Software Development",
+                    "url": "https://consensus.app/papers/details/w:4f631791-aa82-4b74-bc92-f5441f37f04d/?utm_source=claude_desktop",
+                    "authors": "Hussein Al Hashimi et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "How was that choice made in practice?": [
         {
             "area": "solution_scoping",
@@ -1753,6 +2234,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:be14d9f5-6ffd-47ca-acf4-372430a7bcd5/?utm_source=claude_desktop",
                     "authors": "Yuri Borgianni",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "How were project outcomes measured in that survey?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-63",
+            "claim": "Between 30 and 40 percent of IS projects show some escalation of commitment, and escalated projects have significantly worse budget, schedule and implementation outcomes than projects that do not escalate.",
+            "grade": "moderate",
+            "boundary": "Survey of IS audit and control professionals, with outcomes as perceived by the respondents. [Robey 2001] restates the figure in a commentary.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Why Software Projects Escalate: An Empirical Analysis and Test of Four Theoretical Models1, 2",
+                    "url": "https://consensus.app/papers/details/w:781f877d-9262-4bda-9456-fc24d8a7af5e/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 2000
+                },
+                {
+                    "n": 77,
+                    "title": "Blowing the whistle on troubled software projects",
+                    "url": "https://consensus.app/papers/details/w:11e14a7e-4b03-4076-826c-0b0f4a3252f7/?utm_source=claude_desktop",
+                    "authors": "Daniel Robey",
+                    "year": 2001
                 }
             ]
         }
@@ -1798,6 +2305,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:15a9bf6a-d680-44e3-8c5e-b66780a49cf5/?utm_source=claude_desktop",
                     "authors": "Kai Petersen",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "On which contracts did quality raise vendor margins?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-100",
+            "claim": "At one offshore vendor, higher delivered quality went with higher profit margins for the vendor only on fixed-price projects, not on time-and-materials projects.",
+            "grade": "moderate",
+            "boundary": "100 software projects at one Indian vendor. Same source as solution_scoping-18, but a different finding.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "The Role of Contracts on Quality and Returns to Quality in Offshore Software Development Outsourcing",
+                    "url": "https://consensus.app/papers/details/w:5035283b-0084-4230-901a-2bcb41f0e72d/?utm_source=claude_desktop",
+                    "authors": "Anandasivam Gopal and Balaji R. Koka",
+                    "year": 2010
                 }
             ]
         }
@@ -1869,6 +2395,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:edb4785b-e0aa-412a-8fbe-a1888c852cbb/?utm_source=claude_desktop",
                     "authors": "Carmine Giardino",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What barrier did hackathon case studies name here?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-192",
+            "claim": "A corporate hackathon project continues after the event only when the organization commits resources to it, the team skills fit, and the project fits into company operations.",
+            "grade": "moderate",
+            "boundary": "Case studies at one multinational with presence in several African countries and in one corporate hackathon series. Prior commitments of the unit that had to take over the project were a barrier.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 275,
+                    "title": "Factors influencing post-hackathon project continuation in an African corporate setting",
+                    "url": "https://consensus.app/papers/details/w:49f6a80c-a5d4-479d-af30-7969d653b1c3/?utm_source=claude_desktop",
+                    "authors": "Zanele Ratsoga et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 276,
+                    "title": "Utilizing Hackathons to Foster Sustainable Product Innovation - The Case of a Corporate Hackathon Series",
+                    "url": "https://consensus.app/papers/details/w:a6992780-6e7f-447b-9acd-017877cfbca7/?utm_source=claude_desktop",
+                    "authors": "Alar Leemet et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -2208,6 +2760,39 @@ exports.citations = {
             ]
         }
     ],
+    "What did adaptation do to the fit effect?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-157",
+            "claim": "ERP implementation success depends significantly on the organizational fit between the package and the adopting organization.",
+            "grade": "strong",
+            "boundary": "A field survey of 34 organizations in Korea [Hong and Kim 2002], a survey of top 500 Taiwanese enterprises [Chen et al. 2009], and over 400 misalignments at three sites [Sia and Soh 2007]. Chen et al. found that adaptation did not moderate the effect.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 203,
+                    "title": "The critical success factors for ERP implementation: an organizational fit perspective",
+                    "url": "https://consensus.app/papers/details/w:11204ad3-778a-4ed7-ad83-5a8824933fbc/?utm_source=claude_desktop",
+                    "authors": "Hong and Kim",
+                    "year": 2002
+                },
+                {
+                    "n": 204,
+                    "title": "A Study of Successful ERP,  From the Organization Fit Perspective",
+                    "url": "https://consensus.app/papers/details/w:1913cfa0-6b36-4f7f-8c83-5e6dba4dcfe0/?utm_source=claude_desktop",
+                    "authors": "Chen et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 205,
+                    "title": "An assessment of package, organisation misalignment: institutional and ontological structures",
+                    "url": "https://consensus.app/papers/details/w:089d6294-b838-4455-a97c-9afa94dc5662/?utm_source=claude_desktop",
+                    "authors": "Sia and Soh",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "What did client change requests correlate with?": [
         {
             "area": "solution_scoping",
@@ -2535,6 +3120,122 @@ exports.citations = {
             ]
         }
     ],
+    "What did lab experiments show about this reasoning?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-64",
+            "claim": "Decision makers are more willing to keep funding a failing IT project when more money has already been spent on it and when the project is closer to completion.",
+            "grade": "strong",
+            "boundary": "Role-playing laboratory experiments with students and managers, repeated across cultures (Finland, the Netherlands, Singapore). The presence of an alternative course of action moderated the effect.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "The effects of sunk cost and project completion on information technology project escalation",
+                    "url": "https://consensus.app/papers/details/w:0814b932-b694-468c-80c5-778e7959237a/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 79,
+                    "title": "A Cross-Cultural Study on Escalation of Commitment Behavior in Software Projects1",
+                    "url": "https://consensus.app/papers/details/w:6e867359-9d56-47c8-8a1d-e1b606b2d622/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 2000
+                },
+                {
+                    "n": 80,
+                    "title": "Understanding Runaway Information Technology Projects: Results from an International Research Program Based on Escalation Theory",
+                    "url": "https://consensus.app/papers/details/w:e3a85d40-49ff-4d0b-a47d-7eeaf78d5715/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1994
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-89",
+            "claim": "Money already spent on a troubled IT project is a sound reason to keep funding it.",
+            "grade": "folklore",
+            "boundary": "[Keil 1995]: subjects justified continuation mostly by the sunk cost. The new escalation rows correct it: escalated projects had worse outcomes [Keil 2000 escalation survey].",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "The effects of sunk cost and project completion on information technology project escalation",
+                    "url": "https://consensus.app/papers/details/w:0814b932-b694-468c-80c5-778e7959237a/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 76,
+                    "title": "Why Software Projects Escalate: An Empirical Analysis and Test of Four Theoretical Models1, 2",
+                    "url": "https://consensus.app/papers/details/w:781f877d-9262-4bda-9456-fc24d8a7af5e/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 2000
+                }
+            ]
+        }
+    ],
+    "What did MVP development depend on most?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-189",
+            "claim": "MVP development in software startups depends most on the founders' experience and technical skills.",
+            "grade": "moderate",
+            "boundary": "13 Finnish startups and five support organizations [Tripathi], and interviews with founders who named lack of development experience and choice of technology as their main MVP difficulties [Matturro].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 271,
+                    "title": "Startup ecosystem effect on minimum viable product development in software startups",
+                    "url": "https://consensus.app/papers/details/w:b7f72c58-ebcc-45e2-9d02-716a0d86c0ab/?utm_source=claude_desktop",
+                    "authors": "Nirnaya Tripathi et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 272,
+                    "title": "Minimum Viable Product Creation and Validation in Software Startups",
+                    "url": "https://consensus.app/papers/details/w:aa34999b-98f2-45b2-ba40-50cff375aade/?utm_source=claude_desktop",
+                    "authors": "Gerardo Matturro et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did national culture change in those experiments?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-68",
+            "claim": "Whether people report bad news about a troubled software project depends on the organizational climate, that is, whether reporting is rewarded or punished, and on whether the bad news can stay hidden.",
+            "grade": "strong",
+            "boundary": "Role-playing experiments in the United States and Singapore [Tan 2003], with the climate of silence tested in [Park 2009] and agency constructs in [Keil 2004]. National culture changed the size of each effect.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Reporting bad news about software projects: impact of organizational climate and information asymmetry in an individualistic and a collectivistic culture",
+                    "url": "https://consensus.app/papers/details/w:a0098479-2927-4c67-964d-8c98ff040a8d/?utm_source=claude_desktop",
+                    "authors": "Bernard C. Y. Tan et al.",
+                    "year": 2003
+                },
+                {
+                    "n": 87,
+                    "title": "Organizational Silence and Whistle‐Blowing on IT Projects: An Integrated Model*",
+                    "url": "https://consensus.app/papers/details/w:d9ce2990-7877-4e7a-a4a3-a95cbb6778d6/?utm_source=claude_desktop",
+                    "authors": "ChongWoo Park et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 88,
+                    "title": "'Why didn't somebody tell me?': climate, information asymmetry, and bad news about troubled projects",
+                    "url": "https://consensus.app/papers/details/w:18c45a14-761f-4972-a729-1fb4f7fe33b2/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 2004
+                }
+            ]
+        }
+    ],
     "What did new-requirement change requests increase?": [
         {
             "area": "solution_scoping",
@@ -2609,6 +3310,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:1e814a1b-8386-41dc-8240-39a5409aa14a/?utm_source=claude_desktop",
                     "authors": "Steven P. Dow et al.",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "What did post-release analyses show those links do?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-141",
+            "claim": "Dependencies between requirements strongly affect which requirements can be selected for a release and the resulting project plan",
+            "grade": "moderate",
+            "boundary": "[Li 2010]: simulations on real-life data. [Karlsson 2006]: two industrial case studies of post-release analysis",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 180,
+                    "title": "An integrated approach for requirement selection and scheduling in software release planning",
+                    "url": "https://consensus.app/papers/details/w:9f92a0cb-55ca-4637-a8ec-06f2f5861e0f/?utm_source=claude_desktop",
+                    "authors": "Chen Li et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 181,
+                    "title": "CASE STUDIES IN PROCESS IMPROVEMENT THROUGH RETROSPECTIVE ANALYSIS OF RELEASE PLANNING DECISIONS",
+                    "url": "https://consensus.app/papers/details/w:3161d8a3-65df-4d77-99a0-77cfee8b2a23/?utm_source=claude_desktop",
+                    "authors": "Lena Karlsson et al.",
+                    "year": 2006
                 }
             ]
         }
@@ -2747,6 +3474,25 @@ exports.citations = {
             ]
         }
     ],
+    "What did that reference data do to scope overload?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-135",
+            "claim": "When people choose which features to include in a fixed-duration software project, they include more features than fit (scope overload), and reference information about past completion times reduces this but does not remove it",
+            "grade": "moderate",
+            "boundary": "Randomized experiment with four groups. The study also measured time underestimation, which belongs to agile under ADR 0003. Key only the scope decision",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 171,
+                    "title": "Can the outside‐view approach improve planning decisions in software development projects?",
+                    "url": "https://consensus.app/papers/details/w:4c9215e8-549c-4a0d-ba1a-0ac01817b698/?utm_source=claude_desktop",
+                    "authors": "Ofira Shmueli et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What did the partnership pairing strengthen?": [
         {
             "area": "solution_scoping",
@@ -2762,6 +3508,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:17516ea3-bf61-4119-ac9a-85a8e74a7c15/?utm_source=claude_desktop",
                     "authors": "Ilan Oshri et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What did the prototypes help those groups do?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-194",
+            "claim": "Prototypes act as boundary objects that bridge knowledge gaps between developers, designers, users, managers and external parties.",
+            "grade": "moderate",
+            "boundary": "One distributed agile project observed over 46 meetings [Huber], one new product development case with action research [Bogers], and five software startups that used MVPs to bridge gaps with investors and customers [Nguyen Duc].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 279,
+                    "title": "The use of prototypes to bridge knowledge boundaries in agile software development",
+                    "url": "https://consensus.app/papers/details/w:ed8e7349-b899-4f20-8149-ea39592857a5/?utm_source=claude_desktop",
+                    "authors": "Thomas Huber et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 280,
+                    "title": "Collaborative Prototyping: Cross‐Fertilization of Knowledge in Prototype‐Driven Problem Solving",
+                    "url": "https://consensus.app/papers/details/w:0c93dc16-005e-4143-8b3c-ff1d8ae245f1/?utm_source=claude_desktop",
+                    "authors": "Marcel L. A. M. Bogers et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 266,
+                    "title": "Minimum Viable Product or Multiple Facet Product? The Role of MVP in Software Startups",
+                    "url": "https://consensus.app/papers/details/w:086ec7bf-7f6a-403b-ba74-26a34170020c/?utm_source=claude_desktop",
+                    "authors": "Anh Nguyen Duc et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -3063,6 +3842,32 @@ exports.citations = {
             ]
         }
     ],
+    "What do literature reviews say most such techniques lack?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-41",
+            "claim": "Most proposed requirements prioritization techniques lack evaluation in real industrial settings, and scalability is their main limit",
+            "grade": "moderate",
+            "boundary": "Two literature reviews, 73 and 102 papers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "A systematic literature review of software requirements prioritization research",
+                    "url": "https://consensus.app/papers/details/w:8e6fde55-10e4-4383-950a-2bdd1c60f641/?utm_source=claude_desktop",
+                    "authors": "Philip Achimugu",
+                    "year": 2014
+                },
+                {
+                    "n": 43,
+                    "title": "A systematic literature review on requirement prioritization techniques and their empirical evaluation",
+                    "url": "https://consensus.app/papers/details/w:47a56203-1d30-4eeb-810b-ade653980a47/?utm_source=claude_desktop",
+                    "authors": "Faiza Allah Bukhsh",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What do people tend to do in that choice?": [
         {
             "area": "solution_scoping",
@@ -3106,6 +3911,41 @@ exports.citations = {
                     "year": 2022
                 }
             ]
+        }
+    ],
+    "What do project surveys show about bought-component quality impact?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-34",
+            "claim": "Off-the-shelf components normally do not lower the quality of the whole system",
+            "grade": "moderate",
+            "boundary": "[52]: 133 projects in three countries. [57]: systematic reuse related to lower defect density in industrial studies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "A State-of-the-Practice Survey of Risk Management in Development with Off-the-Shelf Software Components",
+                    "url": "https://consensus.app/papers/details/w:cb383402-aaa6-423c-9ad1-43bf39e5c815/?utm_source=claude_desktop",
+                    "authors": "Jingyue Li",
+                    "year": 2008
+                },
+                {
+                    "n": 57,
+                    "title": "Quality, productivity and economic benefits of software reuse: a review of industrial studies",
+                    "url": "https://consensus.app/papers/details/w:a4404a50-88b9-439b-b636-3070964ca5c6/?utm_source=claude_desktop",
+                    "authors": "Parastoo Mohagheghi and Reidar Conradi",
+                    "year": 2007
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-35",
+            "claim": "Third-party components lower the quality of the system that integrates them",
+            "grade": "folklore",
+            "boundary": "[52] names this as the common expectation and finds that it does not hold",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What do proof of concept reports rarely describe?": [
@@ -3276,6 +4116,25 @@ exports.citations = {
             ]
         }
     ],
+    "What do those clauses go with in renegotiations?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-101",
+            "claim": "In IT outsourcing contracts, flexibility provisions, termination-for-convenience rights and vendor rights to reuse know-how are associated with renegotiations that improve value for both parties.",
+            "grade": "moderate",
+            "boundary": "141 IT outsourcing contracts. Results held after checks for endogeneity and adverse selection.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Contractual Flexibility, Rent Seeking, and Renegotiation Design: An Empirical Analysis of Information Technology Outsourcing Contracts",
+                    "url": "https://consensus.app/papers/details/w:7dbf7a21-9fdd-420f-876d-ac419c7064a1/?utm_source=claude_desktop",
+                    "authors": "Anjana Susarla",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "What do well-structured SLAs do to client trust?": [
         {
             "area": "solution_scoping",
@@ -3298,6 +4157,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:fee03735-5eb1-4e7b-b70f-8471f8268d93/?utm_source=claude_desktop",
                     "authors": "Jahyun Goo et al.",
                     "year": 2008
+                }
+            ]
+        }
+    ],
+    "What does a spike reveal in a user story?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-193",
+            "claim": "Agile practitioners report that the main role of a spike is risk management, through an investigation that reveals the uncertainty in a user story.",
+            "grade": "moderate",
+            "boundary": "One research group, mixed methods with expert interviews and surveys. Efficiency and effectiveness are self-reported.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 277,
+                    "title": "Spikes in Agile Software Development: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/w:77f4157b-c0d3-4ffe-aef8-876e523d674d/?utm_source=claude_desktop",
+                    "authors": "Hussein Al Hashimi et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 278,
+                    "title": "An Empirical Investigation of Spikes in Agile Software Development",
+                    "url": "https://consensus.app/papers/details/w:4f631791-aa82-4b74-bc92-f5441f37f04d/?utm_source=claude_desktop",
+                    "authors": "Hussein Al Hashimi et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -3366,6 +4251,32 @@ exports.citations = {
             ]
         }
     ],
+    "What does extreme budget pressure do to cycle time?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-70",
+            "claim": "Budget pressure has a U-shaped relation with software development cycle time and effort: moderate pressure shortens them and extreme pressure lengthens them again.",
+            "grade": "moderate",
+            "boundary": "[Nan 2009]: projects at one large technology firm, where schedule pressure did not show the U shape. [Nan 2003]: U-shaped relation between time pressure and cycle time, with no effect on quality.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 91,
+                    "title": "Impact of Budget and Schedule Pressure on Software Development Cycle Time and Effort",
+                    "url": "https://consensus.app/papers/details/w:ecdfac82-bfb4-4fa1-817e-bfe2e8af9557/?utm_source=claude_desktop",
+                    "authors": "Ning Nan et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 92,
+                    "title": "THE IMPACT OF SCHEDULE PRESSURE ON SOFTWARE DEVELOPMENT: A BEHAVIORAL PERSPECTIVE",
+                    "url": "https://consensus.app/papers/details/w:451a4765-b3d6-48ed-a286-c726f936f217/?utm_source=claude_desktop",
+                    "authors": "Ning Nan et al.",
+                    "year": 2003
+                }
+            ]
+        }
+    ],
     "What does project evidence say about bought components and quality?": [
         {
             "area": "solution_scoping",
@@ -3423,6 +4334,56 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:ff8043ab-e1e4-4ec9-9c1b-48c29e6c9853/?utm_source=claude_desktop",
                     "authors": "Barry W. Boehm",
                     "year": 1984
+                }
+            ]
+        }
+    ],
+    "What does small time pressure usually do to efficiency?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-69",
+            "claim": "Small to moderate time pressure increases software development efficiency in most empirical studies, although most cost and process simulation models assume that a compressed schedule needs more total hours.",
+            "grade": "strong",
+            "boundary": "[Kuutila 2020]: systematic review of 102 papers, nine studies for and two against higher efficiency. [Mantyla 2014]: crossover experiment, 54 subjects, well-structured tasks.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Time pressure in software engineering: A systematic review",
+                    "url": "https://consensus.app/papers/details/w:19e4210c-e59d-4fc6-870a-d48acdfa4fe9/?utm_source=claude_desktop",
+                    "authors": "Miikka Kuutila et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 90,
+                    "title": "Time pressure: a controlled experiment of test case development and requirements review",
+                    "url": "https://consensus.app/papers/details/w:ad421ee9-ca05-4acd-b9a5-83579e530a27/?utm_source=claude_desktop",
+                    "authors": "Mika V. Mäntylä et al.",
+                    "year": 2014
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-90",
+            "claim": "Any schedule pressure lowers developer productivity, so a compressed schedule always needs more total effort.",
+            "grade": "folklore",
+            "boundary": "[Kuutila 2020] records the assumption in most cost estimation and process simulation models, and finds that nine of eleven quantitative studies report higher efficiency under small to medium pressure.",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Time pressure in software engineering: A systematic review",
+                    "url": "https://consensus.app/papers/details/w:19e4210c-e59d-4fc6-870a-d48acdfa4fe9/?utm_source=claude_desktop",
+                    "authors": "Miikka Kuutila et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 90,
+                    "title": "Time pressure: a controlled experiment of test case development and requirements review",
+                    "url": "https://consensus.app/papers/details/w:ad421ee9-ca05-4acd-b9a5-83579e530a27/?utm_source=claude_desktop",
+                    "authors": "Mika V. Mäntylä et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -3528,6 +4489,32 @@ exports.citations = {
             ]
         }
     ],
+    "What does the outcome of outsourcing depend on?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-166",
+            "claim": "Neither outsourcing nor doing the work in-house gives better performance by itself, and the outcome depends on how well the choice fits the transaction and the firm's situation.",
+            "grade": "moderate",
+            "boundary": "Semiconductor firms and technological performance [Leiblein et al. 2002]. Outsourcing of peripheral and near-core tasks across firms [Gilley and Rasheed 2000]. Neither study is about software sourcing alone.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 221,
+                    "title": "Do make or buy decisions matter? The influence of organizational governance on technological performance",
+                    "url": "https://consensus.app/papers/details/w:2d167d68-918a-48ec-a4fb-1a6350e65002/?utm_source=claude_desktop",
+                    "authors": "Leiblein et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 222,
+                    "title": "Making More by Doing Less: An Analysis of Outsourcing and its Effects on Firm Performance",
+                    "url": "https://consensus.app/papers/details/w:8d389421-2d48-4699-9aaf-eddc601a02ac/?utm_source=claude_desktop",
+                    "authors": "Gilley and Rasheed",
+                    "year": 2000
+                }
+            ]
+        }
+    ],
     "What does the outsourcing evidence actually support?": [
         {
             "area": "solution_scoping",
@@ -3614,6 +4601,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:33fa1254-36ad-478d-8f15-3ea742702188/?utm_source=claude_desktop",
                     "authors": "Kaushal Chari et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What else changed escalation directly there?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-66",
+            "claim": "Very difficult and very specific initial budget and schedule goals limit software project escalation.",
+            "grade": "moderate",
+            "boundary": "Laboratory experiment with 349 IT professionals. Commitment to the goal also changed escalation directly.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "The Effect of an Initial Budget and Schedule Goal on Software Project Escalation",
+                    "url": "https://consensus.app/papers/details/w:0d989cec-09ca-4856-a438-265f42ffdb46/?utm_source=claude_desktop",
+                    "authors": "Jong Seok Lee et al.",
+                    "year": 2012
                 }
             ]
         }
@@ -3911,6 +4917,46 @@ exports.citations = {
             ]
         }
     ],
+    "What happens to ERP support effort after go-live?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-155",
+            "claim": "The more an ERP system is customized, the more support and maintenance effort it needs after go-live, and heavy modification can make later upgrades too costly to do.",
+            "grade": "moderate",
+            "boundary": "One quantitative study of support calls at one ERP provider [Koch and Mitteregger 2014]. Case studies in Poland [Domagala et al. 2021] and the UK [Light 2001]. One simulation built on a case [Fryling 2010]. Only the first measures the effect statistically.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 197,
+                    "title": "Linking customisation of ERP systems to support effort: an empirical study",
+                    "url": "https://consensus.app/papers/details/w:96c64b77-ce6c-4865-a0c4-7606170f3df4/?utm_source=claude_desktop",
+                    "authors": "Koch and Mitteregger",
+                    "year": 2014
+                },
+                {
+                    "n": 198,
+                    "title": "Post-Implementation ERP Software Development: Upgrade or Reimplementation",
+                    "url": "https://consensus.app/papers/details/w:c923602f-eda9-49ec-83a1-583666931594/?utm_source=claude_desktop",
+                    "authors": "Domagała et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 199,
+                    "title": "The maintenance implications of the customization of ERP software",
+                    "url": "https://consensus.app/papers/details/w:31100033-ca55-4c16-9748-5c1cb83a41c7/?utm_source=claude_desktop",
+                    "authors": "Light",
+                    "year": 2001
+                },
+                {
+                    "n": 200,
+                    "title": "Estimating the impact of enterprise resource planning project management decisions on post-implementation maintenance costs: a case study using simulation modelling",
+                    "url": "https://consensus.app/papers/details/w:ac55d587-fd29-40b4-9799-a901ef6216d0/?utm_source=claude_desktop",
+                    "authors": "Fryling",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
     "What happens to failure frequency with the cheaper bid?": [
         {
             "area": "solution_scoping",
@@ -4071,6 +5117,25 @@ exports.citations = {
             ]
         }
     ],
+    "What happens to the criteria that decide its fate?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-42",
+            "claim": "The criteria that decide whether a requirement is implemented change in importance as the requirement moves through development",
+            "grade": "moderate",
+            "boundary": "32,139 prioritization decisions on 11,110 requirements in one completed project",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Not all requirements prioritization criteria are equal at all times: A quantitative analysis",
+                    "url": "https://consensus.app/papers/details/w:247e8692-d283-480e-b7ba-ef443013723f/?utm_source=claude_desktop",
+                    "authors": "Richard Berntsson Svensson and Richard Torkar",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What happens to the delivery date and budget?": [
         {
             "area": "solution_scoping",
@@ -4145,6 +5210,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:0b908826-782a-411b-b5f4-b828297ea285/?utm_source=claude_desktop",
                     "authors": "Jahyun Goo et al.",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "What holds back organizations that have not adopted cloud?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-161",
+            "claim": "Status quo bias, such as inertia and loss aversion, holds back organizations that have not yet adopted cloud systems.",
+            "grade": "moderate",
+            "boundary": "157 cloud-adopting and 24 non-adopting organizations [Shuraida and Titah 2023]. Leading Taiwanese manufacturing firms and cloud ERP [Fan et al. 2015]. Inertia affected non-adopters but not previous adopters.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 211,
+                    "title": "An examination of cloud computing adoption decisions: Rational choice or cognitive bias?",
+                    "url": "https://consensus.app/papers/details/w:0b199500-bce1-4fd1-a272-7dd740b2e719/?utm_source=claude_desktop",
+                    "authors": "Shuraida and Titah",
+                    "year": 2023
+                },
+                {
+                    "n": 212,
+                    "title": "The Effect of Status Quo Bias on Cloud System Adoption",
+                    "url": "https://consensus.app/papers/details/w:2a7cdc0a-4e3e-4a95-a51c-b8650d9cbdd6/?utm_source=claude_desktop",
+                    "authors": "Fan et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -4397,6 +5488,46 @@ exports.citations = {
             ]
         }
     ],
+    "What later impact did some deadline debt have?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-197",
+            "claim": "Time pressure and deadlines are the most cited cause of technical debt, and much of that debt is taken on intentionally to meet a deadline.",
+            "grade": "strong",
+            "boundary": "653 practitioners in six countries [Ramač], a review of 38 agile studies [Behutiye], and two Finnish company cases [Yli-Huumo, Lenarduzzi]. Lenarduzzi found that some deadline debt had no major impact later.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 288,
+                    "title": "Prevalence, common causes and effects of technical debt: Results from a family of surveys with the IT industry",
+                    "url": "https://consensus.app/papers/details/w:be3322b0-3a66-46a9-b463-e71150c75e0e/?utm_source=claude_desktop",
+                    "authors": "Robert Ramač et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 289,
+                    "title": "Analyzing the concept of technical debt in the context of agile software development: A systematic literature review",
+                    "url": "https://consensus.app/papers/details/w:3dd7f4d9-1d39-4cba-b371-900ce08a4f30/?utm_source=claude_desktop",
+                    "authors": "Woubshet Behutiye et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 290,
+                    "title": "The Sources and Approaches to Management of Technical Debt: A Case Study of Two Product Lines in a Middle-Size Finnish Software Company",
+                    "url": "https://consensus.app/papers/details/w:78107c1d-3236-4bb8-a18c-c2a891ebc6cd/?utm_source=claude_desktop",
+                    "authors": "Jesse Yli-Huumo et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 291,
+                    "title": "An Empirical Study on Technical Debt in a Finnish SME",
+                    "url": "https://consensus.app/papers/details/w:1e879f87-42b4-4de4-9122-55925f2f00e2/?utm_source=claude_desktop",
+                    "authors": "Valentina Lenarduzzi et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What limits applying those prototyping studies today?": [
         {
             "area": "solution_scoping",
@@ -4527,6 +5658,58 @@ exports.citations = {
             ]
         }
     ],
+    "What most often reduced commitment there?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-65",
+            "claim": "Commitment to a troubled software project is most often reduced by people outside the project team, such as senior managers, internal auditors or external consultants, and by external scrutiny or a change of leadership.",
+            "grade": "moderate",
+            "boundary": "[Keil 1999]: interviews with 42 IS auditors. [Berente 2022]: qualitative meta-analysis of 15 published cases of large IS projects.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Turning around Troubled Software Projects: An Exploratory Study of the Deescalation of Commitment to Failing Courses of Action",
+                    "url": "https://consensus.app/papers/details/w:a62684ba-6919-4287-a357-6061ae8ec514/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1999
+                },
+                {
+                    "n": 82,
+                    "title": "Rethinking Project Escalation: An Institutional Perspective on the Persistence of Failing Large-Scale Information System Projects",
+                    "url": "https://consensus.app/papers/details/w:1c7cffe7-005e-46b5-a8b5-18a3486baef3/?utm_source=claude_desktop",
+                    "authors": "Nicholas Berente et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What must the organization commit for the tool to continue?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-192",
+            "claim": "A corporate hackathon project continues after the event only when the organization commits resources to it, the team skills fit, and the project fits into company operations.",
+            "grade": "moderate",
+            "boundary": "Case studies at one multinational with presence in several African countries and in one corporate hackathon series. Prior commitments of the unit that had to take over the project were a barrier.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 275,
+                    "title": "Factors influencing post-hackathon project continuation in an African corporate setting",
+                    "url": "https://consensus.app/papers/details/w:49f6a80c-a5d4-479d-af30-7969d653b1c3/?utm_source=claude_desktop",
+                    "authors": "Zanele Ratsoga et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 276,
+                    "title": "Utilizing Hackathons to Foster Sustainable Product Innovation - The Case of a Corporate Hackathon Series",
+                    "url": "https://consensus.app/papers/details/w:a6992780-6e7f-447b-9acd-017877cfbca7/?utm_source=claude_desktop",
+                    "authors": "Alar Leemet et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What orientation guided that choice in eight companies?": [
         {
             "area": "solution_scoping",
@@ -4650,6 +5833,39 @@ exports.citations = {
             ]
         }
     ],
+    "What pattern did hypothesis training show across those trials?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-198",
+            "claim": "In randomized trials, entrepreneurs trained to state their ideas as hypotheses and test them before committing dropped more ideas and made a few strategic pivots instead of none or many.",
+            "grade": "moderate",
+            "boundary": "Four randomized trials with 759 early-stage firms in one replication [Camuffo]. A trial with Tanzanian entrepreneurs found higher economic performance [Agarwal]. 152 I-Corps teams showed that hypothesis formulation, probing and idea convergence link up [Leatherbee].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 292,
+                    "title": "A scientific approach to entrepreneurial decision‐making: Large‐scale replication and extension",
+                    "url": "https://consensus.app/papers/details/w:0cc44dd6-e0c5-464e-b7a9-067273c6be15/?utm_source=claude_desktop",
+                    "authors": "Arnaldo Camuffo et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 293,
+                    "title": "Does a Theory-of-Value Add Value? Evidence from a Randomized Control Trial with Tanzanian Entrepreneurs",
+                    "url": "https://consensus.app/papers/details/w:4d970830-7fd4-400c-82ed-de72b6905771/?utm_source=claude_desktop",
+                    "authors": "Rajshree Agarwal et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 294,
+                    "title": "The lean startup method: Early‐stage teams and hypothesis‐based probing of business ideas",
+                    "url": "https://consensus.app/papers/details/w:a438fc42-35d3-428b-8d86-c44410191db2/?utm_source=claude_desktop",
+                    "authors": "Michael Leatherbee et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What performance difference did the mechanical task show?": [
         {
             "area": "solution_scoping",
@@ -4686,6 +5902,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:1e814a1b-8386-41dc-8240-39a5409aa14a/?utm_source=claude_desktop",
                     "authors": "Steven P. Dow et al.",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "What performance gain range did A/B adopters show?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-199",
+            "claim": "Startups that adopt A/B testing improve their performance on average, but the gain weakens or reverses when the customer base is small or unstable, the product is not modular, or customers differ widely.",
+            "grade": "moderate",
+            "boundary": "Koning: adopters improved performance by 30 to 100 percent after a year, but few startups adopted. Howell is a conference abstract.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 295,
+                    "title": "Experimentation and Start-up Performance: Evidence from A/B Testing",
+                    "url": "https://consensus.app/papers/details/w:d12a60ed-4e53-4500-88e3-ccd9bb15db92/?utm_source=claude_desktop",
+                    "authors": "Rembrand Michael Koning et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 296,
+                    "title": "Controlled Experiments in Uncontrolled Environments: The Limits of A/B Testing in Startups",
+                    "url": "https://consensus.app/papers/details/w:7027bf69-7102-4017-9569-f9682a8d6b6a/?utm_source=claude_desktop",
+                    "authors": "Travis Howell et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -4742,6 +5984,25 @@ exports.citations = {
             ]
         }
     ],
+    "What problem did interviewees say this caused?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-133",
+            "claim": "Overscoping in a large market-driven software company was mainly caused by a fast, continuous inflow of requirements, weak awareness of overall goals and low developer involvement in early phases, and it led to quality issues, delays and unmet customer expectations",
+            "grade": "moderate",
+            "boundary": "Nine interviews at one large market-driven company, validated by six other practitioners",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 170,
+                    "title": "Are you biting off more than you can chew? A case study on causes and effects of overscoping in large-scale software engineering",
+                    "url": "https://consensus.app/papers/details/w:c8b2ee44-2a68-498d-a93b-09690fe41272/?utm_source=claude_desktop",
+                    "authors": "Elizabeth Bjarnason et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "What provider skill do price-focused clients end up choosing?": [
         {
             "area": "solution_scoping",
@@ -4783,6 +6044,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:edb4785b-e0aa-412a-8fbe-a1888c852cbb/?utm_source=claude_desktop",
                     "authors": "Carmine Giardino",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What raised the odds of reaching expected savings?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-111",
+            "claim": "Organizations that invited both internal and external bids achieved their expected IT outsourcing cost savings more often than organizations that only compared external bids with current IT costs.",
+            "grade": "moderate",
+            "boundary": "61 IT sourcing decisions in 40 US and UK organizations, 1991 to 1995, with 145 interviewees. Success means expected cost savings achieved.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "An Empirical Investigation of Information Technology Sourcing Practices: Lessons from Experience1",
+                    "url": "https://consensus.app/papers/details/w:7b727027-1ac3-4c7e-a351-face67288d17/?utm_source=claude_desktop",
+                    "authors": "Mary Cecelia Lacity et al.",
+                    "year": 1998
                 }
             ]
         }
@@ -4842,6 +6122,70 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:fba2a306-7a63-4bf5-8f0d-9b06cde21d6b/?utm_source=claude_desktop",
                     "authors": "Canser Bilir and Elif Yafez",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What ranks among top reasons for abandonment?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-76",
+            "claim": "Lack of top management involvement and other organizational factors rank among the most reported reasons that IT projects are abandoned or fail, ahead of technical reasons.",
+            "grade": "strong",
+            "boundary": "[Ewusi-Mensah 1991]: organizational and political factors dominated abandonment decisions. [Oz 2000]: lack of corporate leadership was a major factor for CIOs. [Whittaker 1999]: survey of leading Canadian institutions. [El Emam 2008]: senior management not involved was a top reason in 18 cancelled projects.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "On Information Systems Project Abandonment: An Exploratory Study of Organizational Practices",
+                    "url": "https://consensus.app/papers/details/w:880fbff9-c988-47b0-b86f-9d04e34f0d61/?utm_source=claude_desktop",
+                    "authors": "Kweku Ewusi-Mensah et al.",
+                    "year": 1991
+                },
+                {
+                    "n": 100,
+                    "title": "Why Information Systems Projects are Abandoned: A Leadership and Communication Theory and Exploratory Study",
+                    "url": "https://consensus.app/papers/details/w:63aa6838-009d-4f6f-b341-6337977b3e51/?utm_source=claude_desktop",
+                    "authors": "Effy Oz et al.",
+                    "year": 2000
+                },
+                {
+                    "n": 101,
+                    "title": "What went wrong? Unsuccessful information technology projects",
+                    "url": "https://consensus.app/papers/details/w:7637968b-28ff-40a9-8a38-54f30192be26/?utm_source=claude_desktop",
+                    "authors": "Brenda Whittaker",
+                    "year": 1999
+                },
+                {
+                    "n": 17,
+                    "title": "A Replicated Survey of IT Software Project Failures",
+                    "url": "https://consensus.app/papers/details/w:39b9d095-77a7-4755-8d61-fe100f0e525e/?utm_source=claude_desktop",
+                    "authors": "Khaled El Emam and A. Güneş Koru",
+                    "year": 2008
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-91",
+            "claim": "Most failed IT projects fail because of programming or other technical problems.",
+            "grade": "folklore",
+            "boundary": "[Lauesen 2020] calls it surprising that only one of 37 root causes was programming-related. [Verner 2008] found poor project management in all 70 failed projects. -13 records that non-technical factors are 94 percent of success factors.",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "IT Project Failures, Causes and Cures",
+                    "url": "https://consensus.app/papers/details/w:1db67566-3407-492c-8344-922f6e68790a/?utm_source=claude_desktop",
+                    "authors": "Søren Lauesen",
+                    "year": 2020
+                },
+                {
+                    "n": 96,
+                    "title": "What factors lead to software project failure?",
+                    "url": "https://consensus.app/papers/details/w:5a480d34-217c-4c99-8a20-9cd0bad7152a/?utm_source=claude_desktop",
+                    "authors": "June M. Verner et al.",
+                    "year": 2008
                 }
             ]
         }
@@ -5082,6 +6426,58 @@ exports.citations = {
             ]
         }
     ],
+    "What share of IS projects showed escalation?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-63",
+            "claim": "Between 30 and 40 percent of IS projects show some escalation of commitment, and escalated projects have significantly worse budget, schedule and implementation outcomes than projects that do not escalate.",
+            "grade": "moderate",
+            "boundary": "Survey of IS audit and control professionals, with outcomes as perceived by the respondents. [Robey 2001] restates the figure in a commentary.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Why Software Projects Escalate: An Empirical Analysis and Test of Four Theoretical Models1, 2",
+                    "url": "https://consensus.app/papers/details/w:781f877d-9262-4bda-9456-fc24d8a7af5e/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 2000
+                },
+                {
+                    "n": 77,
+                    "title": "Blowing the whistle on troubled software projects",
+                    "url": "https://consensus.app/papers/details/w:11e14a7e-4b03-4076-826c-0b0f4a3252f7/?utm_source=claude_desktop",
+                    "authors": "Daniel Robey",
+                    "year": 2001
+                }
+            ]
+        }
+    ],
+    "What share of Java projects removed a library?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-33",
+            "claim": "Library migration is common: 41 percent of 19,652 Java projects removed at least one library, and 8 to 25 percent replaced one with another",
+            "grade": "moderate",
+            "boundary": "Migrations concentrate in logging, JSON, testing and web-service libraries and run mostly in one direction. [50] finds the same pattern in Java, JavaScript and Python",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "A large-scale empirical study on Java library migrations: prevalence, trends, and rationales",
+                    "url": "https://consensus.app/papers/details/w:43ae4083-8d81-47e6-a05d-98f7c8a1b664/?utm_source=claude_desktop",
+                    "authors": "Hao He",
+                    "year": 2021
+                },
+                {
+                    "n": 50,
+                    "title": "Self-Admitted Library Migrations in Java, JavaScript, and Python Packaging Ecosystems: A Comparative Study",
+                    "url": "https://consensus.app/papers/details/w:d2cec4cd-68e3-459d-a4c1-bb20ff53ff6e/?utm_source=claude_desktop",
+                    "authors": "Haiqiao Gu",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What share of projects removed a library?": [
         {
             "area": "solution_scoping",
@@ -5172,6 +6568,25 @@ exports.citations = {
             ]
         }
     ],
+    "What share stayed active after six months?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-190",
+            "claim": "Only about 7 percent of hackathon projects showed any repository activity six months after the event.",
+            "grade": "moderate",
+            "boundary": "11,889 US student hackathon projects from 2018 and 2019 that had GitHub repositories. About 77 percent of all commits fell in the first week.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 273,
+                    "title": "Do Hackathon Projects Change the World? An Empirical Analysis of GitHub Repositories",
+                    "url": "https://consensus.app/papers/details/w:b6bc827d-6d55-4b79-ae10-f4223434d447/?utm_source=claude_desktop",
+                    "authors": "Lukas McIntosh et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What sign links scope creep factors to project success?": [
         {
             "area": "solution_scoping",
@@ -5255,6 +6670,25 @@ exports.citations = {
             ]
         }
     ],
+    "What weakens that high evidence rating?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-39",
+            "claim": "Systematic software reuse relates to lower defect density and less effort to correct problems in industrial studies",
+            "grade": "moderate",
+            "boundary": "Eleven observational industrial studies, combined by vote counting, found productivity gains in only three. A later review of 30 industrial primary studies [Chen et al. 2024] rates the evidence for better quality and higher productivity from reuse as high, but it judged 20 percent of those studies low quality and 67 percent moderate quality.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Quality, productivity and economic benefits of software reuse: a review of industrial studies",
+                    "url": "https://consensus.app/papers/details/w:a4404a50-88b9-439b-b636-3070964ca5c6/?utm_source=claude_desktop",
+                    "authors": "Parastoo Mohagheghi and Reidar Conradi",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "When did industrial case studies see the most volatility?": [
         {
             "area": "solution_scoping",
@@ -5296,6 +6730,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:0d858601-2760-4a2d-8db7-bdae839e0be0/?utm_source=claude_desktop",
                     "authors": "Miller et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "When was the overconfidence effect stronger?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-67",
+            "claim": "IT project managers who are more confident in their own project management ability underestimate the risk of a troubled project and commit more to continuing it.",
+            "grade": "moderate",
+            "boundary": "[Jani 2010]: simulated IT project experiment on self-efficacy. [Lee 2020]: three experiments with 351 IT project managers on a growth mindset about project management ability. The effect was stronger with unfamiliar technology.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Escalation of commitment in troubled IT projects: Influence of project risk factors and self-efficacy on the perception of risk and the commitment to a failing project",
+                    "url": "https://consensus.app/papers/details/w:58a690ba-b364-439e-a672-82f23423697f/?utm_source=claude_desktop",
+                    "authors": "Arpan Jani",
+                    "year": 2010
+                },
+                {
+                    "n": 85,
+                    "title": "When a growth mindset can backfire and cause escalation of commitment to a troubled information technology project",
+                    "url": "https://consensus.app/papers/details/w:9f617c4c-b019-478b-a408-4edf40588464/?utm_source=claude_desktop",
+                    "authors": "Jong Seok Lee et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -5499,6 +6959,63 @@ exports.citations = {
             ]
         }
     ],
+    "Which auction design choice went with better relationships?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-107",
+            "claim": "The relational effect of a reverse auction depends on its design and management: more bidders, higher stakes, less price visibility and procedural fairness go with a better buyer-supplier relationship.",
+            "grade": "moderate",
+            "boundary": "25 quasi-experiments with 125 suppliers, a field study of 179 procurement professionals, and a survey of 89 buyers and 54 suppliers. Industrial procurement.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "The Impact of Online Reverse Auction Design on Buyer, Supplier Relationships",
+                    "url": "https://consensus.app/papers/details/w:04b87a2d-dae1-4e31-8c4f-8644238796f1/?utm_source=claude_desktop",
+                    "authors": "Sandy D. Jap",
+                    "year": 2007
+                },
+                {
+                    "n": 136,
+                    "title": "The Use of Procedural Fairness in Electronic Reverse Auctions to Enhance Relationship Quality",
+                    "url": "https://consensus.app/papers/details/w:d1403665-b2ef-4a58-af76-b9be648758a7/?utm_source=claude_desktop",
+                    "authors": "Steve Muylle et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 137,
+                    "title": "E‐Reverse Auctions Revisited: An Analysis of Context, Buyer, Supplier Relations and Information Behavior",
+                    "url": "https://consensus.app/papers/details/w:ada82aeb-2763-4639-80aa-43e60ac1cb55/?utm_source=claude_desktop",
+                    "authors": "Andrea Lösch et al.",
+                    "year": 2007
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-120",
+            "claim": "A reverse auction always damages the buyer-supplier relationship.",
+            "grade": "folklore",
+            "boundary": "Industrial procurement. The error is the word always: auctions can raise opportunism suspicions, but design and management decide the effect.",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "E‐Reverse Auctions Revisited: An Analysis of Context, Buyer, Supplier Relations and Information Behavior",
+                    "url": "https://consensus.app/papers/details/w:ada82aeb-2763-4639-80aa-43e60ac1cb55/?utm_source=claude_desktop",
+                    "authors": "Andrea Lösch et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 154,
+                    "title": "Online reverse auctions and their role in buyer, supplier relationships",
+                    "url": "https://consensus.app/papers/details/w:28a664c3-f5c3-4bfa-b96e-8b70f0cd375e/?utm_source=claude_desktop",
+                    "authors": "Alan Smart et al.",
+                    "year": 2003
+                }
+            ]
+        }
+    ],
     "Which auction format raised supplier suspicion most?": [
         {
             "area": "solution_scoping",
@@ -5565,6 +7082,32 @@ exports.citations = {
             ]
         }
     ],
+    "Which benefits are realized more often?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-82",
+            "claim": "Internal benefits of public IT projects are realized more often than societal benefits or benefits that depend on beneficiaries outside the organization.",
+            "grade": "moderate",
+            "boundary": "[Holgeid 2022]: 10 Norwegian public IT projects. [Aaen 2026]: 252 target benefits in 51 Danish government IT projects, where financial explicitness did not protect benefits that depended on external beneficiaries.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "Realising benefits in public IT projects: A multiple case study",
+                    "url": "https://consensus.app/papers/details/w:46f64d7b-8ca9-41ab-9afa-6ab3ce660543/?utm_source=claude_desktop",
+                    "authors": "Knut Kjetil Holgeid et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 109,
+                    "title": "Benefit shortfalls in information technology projects: A configurational view of explicitness, organizational change, beneficiaries, and project size",
+                    "url": "https://consensus.app/papers/details/w:99c5a6a4-3a90-4d07-8ac6-b035f77b9a59/?utm_source=claude_desktop",
+                    "authors": "Jon Aaen et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which client factor did a Norwegian study link to outcomes?": [
         {
             "area": "solution_scoping",
@@ -5586,6 +7129,65 @@ exports.citations = {
                     "title": "What Contributes to the Success of IT Projects? Success Factors, Challenges and Lessons Learned from an Empirical Study of Software Projects in the Norwegian Public Sector",
                     "url": "https://consensus.app/papers/details/w:6a6beb7e-981d-48d3-bfa3-c98e1abda3ae/?utm_source=claude_desktop",
                     "authors": "Parastoo Mohagheghi and Magne Jørgensen",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which concern is common in cloud ERP adoption decisions?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-162",
+            "claim": "Fear of vendor lock-in is one of the most common factors in the decision to adopt cloud ERP and other cloud services.",
+            "grade": "moderate",
+            "boundary": "A systematic review of cloud ERP adoption studies [Christiansen et al. 2022], a survey analysis of cloud ERP intention [Ahn and Ahn 2020], and a survey of 114 participants on cloud migration [Opara-Martins et al. 2016].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 213,
+                    "title": "Factors Affecting Cloud ERP Adoption Decisions in Organizations",
+                    "url": "https://consensus.app/papers/details/w:7df243c1-6d05-45e7-aafb-ad71c322a7e9/?utm_source=claude_desktop",
+                    "authors": "Christiansen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 214,
+                    "title": "Factors Affecting Intention to Adopt Cloud-Based ERP from a Comprehensive Approach",
+                    "url": "https://consensus.app/papers/details/w:d0d3e27c-0002-4cdb-bb6b-22ac01b73aa5/?utm_source=claude_desktop",
+                    "authors": "Ahn and Ahn",
+                    "year": 2020
+                },
+                {
+                    "n": 215,
+                    "title": "Critical analysis of vendor lock-in and its impact on cloud computing migration: a business perspective",
+                    "url": "https://consensus.app/papers/details/w:29a3398c-3240-4d21-a911-a324c3a6e3fb/?utm_source=claude_desktop",
+                    "authors": "Opara-Martins et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which contract term went with higher public-sector success?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-43",
+            "claim": "Flexible scope and frequent delivery raised the success rate of contracted public-sector software projects",
+            "grade": "moderate",
+            "boundary": "[66]: 35 Norwegian public-sector projects. [9] names agile practices as part of the contract-type difference",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "What Contributes to the Success of IT Projects? Success Factors, Challenges and Lessons Learned from an Empirical Study of Software Projects in the Norwegian Public Sector",
+                    "url": "https://consensus.app/papers/details/w:6a6beb7e-981d-48d3-bfa3-c98e1abda3ae/?utm_source=claude_desktop",
+                    "authors": "Parastoo Mohagheghi and Magne Jørgensen",
+                    "year": 2017
+                },
+                {
+                    "n": 9,
+                    "title": "Direct and indirect connections between type of contract and software project outcome",
+                    "url": "https://consensus.app/papers/details/w:2c1c4ef0-cac0-4f17-9ac2-a4923c78e555/?utm_source=claude_desktop",
+                    "authors": "Magne Jørgensen",
                     "year": 2017
                 }
             ]
@@ -5632,6 +7234,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:2729195b-70c1-44b6-8ad6-7f7d44fc622d/?utm_source=claude_desktop",
                     "authors": "Lior Fink and Yossi Lichtenstein",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Which contract type do IT services firms prefer then?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-98",
+            "claim": "IT services firms prefer time-and-materials contracts when costs are hard to estimate in advance, when quality is costly to measure after delivery, and when the parties have a site-specific prior relationship.",
+            "grade": "moderate",
+            "boundary": "394 contracts from the IT services industry. This describes contract choice, not outcome.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 125,
+                    "title": "Relationships and Hybrid Contracts: An Analysis of Contract Choice in Information Technology",
+                    "url": "https://consensus.app/papers/details/w:0b0652b2-8def-4d21-8ff1-6696d901abbc/?utm_source=claude_desktop",
+                    "authors": "Arturs T. Kalnins",
+                    "year": 2004
                 }
             ]
         }
@@ -5930,6 +7551,32 @@ exports.citations = {
             ]
         }
     ],
+    "Which factors did corporate hackathon case studies name?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-192",
+            "claim": "A corporate hackathon project continues after the event only when the organization commits resources to it, the team skills fit, and the project fits into company operations.",
+            "grade": "moderate",
+            "boundary": "Case studies at one multinational with presence in several African countries and in one corporate hackathon series. Prior commitments of the unit that had to take over the project were a barrier.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 275,
+                    "title": "Factors influencing post-hackathon project continuation in an African corporate setting",
+                    "url": "https://consensus.app/papers/details/w:49f6a80c-a5d4-479d-af30-7969d653b1c3/?utm_source=claude_desktop",
+                    "authors": "Zanele Ratsoga et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 276,
+                    "title": "Utilizing Hackathons to Foster Sustainable Product Innovation - The Case of a Corporate Hackathon Series",
+                    "url": "https://consensus.app/papers/details/w:a6992780-6e7f-447b-9acd-017877cfbca7/?utm_source=claude_desktop",
+                    "authors": "Alar Leemet et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which factors explained more of that client satisfaction?": [
         {
             "area": "solution_scoping",
@@ -5975,6 +7622,103 @@ exports.citations = {
             ]
         }
     ],
+    "Which function did the MVP serve in those meetings?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-194",
+            "claim": "Prototypes act as boundary objects that bridge knowledge gaps between developers, designers, users, managers and external parties.",
+            "grade": "moderate",
+            "boundary": "One distributed agile project observed over 46 meetings [Huber], one new product development case with action research [Bogers], and five software startups that used MVPs to bridge gaps with investors and customers [Nguyen Duc].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 279,
+                    "title": "The use of prototypes to bridge knowledge boundaries in agile software development",
+                    "url": "https://consensus.app/papers/details/w:ed8e7349-b899-4f20-8149-ea39592857a5/?utm_source=claude_desktop",
+                    "authors": "Thomas Huber et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 280,
+                    "title": "Collaborative Prototyping: Cross‐Fertilization of Knowledge in Prototype‐Driven Problem Solving",
+                    "url": "https://consensus.app/papers/details/w:0c93dc16-005e-4143-8b3c-ff1d8ae245f1/?utm_source=claude_desktop",
+                    "authors": "Marcel L. A. M. Bogers et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 266,
+                    "title": "Minimum Viable Product or Multiple Facet Product? The Role of MVP in Software Startups",
+                    "url": "https://consensus.app/papers/details/w:086ec7bf-7f6a-403b-ba74-26a34170020c/?utm_source=claude_desktop",
+                    "authors": "Anh Nguyen Duc et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which goals limit escalation in the experiment?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-66",
+            "claim": "Very difficult and very specific initial budget and schedule goals limit software project escalation.",
+            "grade": "moderate",
+            "boundary": "Laboratory experiment with 349 IT professionals. Commitment to the goal also changed escalation directly.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "The Effect of an Initial Budget and Schedule Goal on Software Project Escalation",
+                    "url": "https://consensus.app/papers/details/w:0d989cec-09ca-4856-a438-265f42ffdb46/?utm_source=claude_desktop",
+                    "authors": "Jong Seok Lee et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "Which group influenced requirements selection most?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-138",
+            "claim": "When practitioners decide whether a requirement goes into a project or release, business-oriented and management-oriented criteria weigh more than technical concerns such as architecture, impact analysis, requirement dependencies and evolution",
+            "grade": "moderate",
+            "boundary": "[Wohlin 2005]: survey of decision criteria. [Barney 2008]: three case studies, where the client and market base was the most influential group",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 175,
+                    "title": "What is important when deciding to include a software requirement in a project or release?",
+                    "url": "https://consensus.app/papers/details/w:281f3e5a-be70-4674-b309-0926634cb5cb/?utm_source=claude_desktop",
+                    "authors": "Claes Wohlin et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 176,
+                    "title": "A product management challenge: Creating software product value through requirements selection",
+                    "url": "https://consensus.app/papers/details/w:fcf35be3-ebf6-4968-8840-ec02175885ad/?utm_source=claude_desktop",
+                    "authors": "Sebastian Barney et al.",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
+    "Which hackathon team's code was likelier to be reused?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-191",
+            "claim": "About a third of the code created at a hackathon is later reused in other projects, and reuse is more likely when the project has more participants and uses more technologies.",
+            "grade": "moderate",
+            "boundary": "22,183 Devpost projects tracked through World of Code, with surveys of participants. Code created during the event was only about 9 percent of the code in hackathon repositories.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 274,
+                    "title": "One-off events? An empirical study of hackathon code creation and reuse",
+                    "url": "https://consensus.app/papers/details/w:112279be-c94e-48fd-9176-8533bccf9243/?utm_source=claude_desktop",
+                    "authors": "Ahmed Samir Imam Mahmoud et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Which initiative type delivers more forecast value?": [
         {
             "area": "solution_scoping",
@@ -5997,6 +7741,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:a3270b98-235f-4201-bde2-cd159a70acbb/?utm_source=claude_desktop",
                     "authors": "Mark van der Pas et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which item do clients rank as a key selection factor?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-105",
+            "claim": "Clients rank cost saving, skilled people, infrastructure, product and service quality, relationship management and a track record of successful projects as the key factors when they select an offshore software vendor.",
+            "grade": "moderate",
+            "boundary": "Systematic literature review over 20 years of offshore software outsourcing studies. Infrastructure, cost saving and skilled people were common across Asia, North America and Europe.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Factors influencing clients in the selection of offshore software outsourcing vendors: An exploratory study using a systematic literature review",
+                    "url": "https://consensus.app/papers/details/w:2088495e-9129-4125-a47a-cbabe1b0f515/?utm_source=claude_desktop",
+                    "authors": "Siffat Ullah Khan et al.",
+                    "year": 2010
                 }
             ]
         }
@@ -6049,6 +7812,51 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:d2cec4cd-68e3-459d-a4c1-bb20ff53ff6e/?utm_source=claude_desktop",
                     "authors": "Haiqiao Gu",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which method suits Kano classification at design stage?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-132",
+            "claim": "The Kano questionnaire and direct classification are the only common methods that can classify Kano attributes at the design stage, and the importance grid is not recommended for Kano classification",
+            "grade": "moderate",
+            "boundary": "Critical review of five classification approaches with illustrative examples. Service and product quality, not software alone",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "A critical review of techniques for classifying quality attributes in the Kano model",
+                    "url": "https://consensus.app/papers/details/w:891370cf-6348-4593-8e68-466a76a1a700/?utm_source=claude_desktop",
+                    "authors": "Josip Mikulić et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "Which MVP difficulty did founders name most?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-189",
+            "claim": "MVP development in software startups depends most on the founders' experience and technical skills.",
+            "grade": "moderate",
+            "boundary": "13 Finnish startups and five support organizations [Tripathi], and interviews with founders who named lack of development experience and choice of technology as their main MVP difficulties [Matturro].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 271,
+                    "title": "Startup ecosystem effect on minimum viable product development in software startups",
+                    "url": "https://consensus.app/papers/details/w:b7f72c58-ebcc-45e2-9d02-716a0d86c0ab/?utm_source=claude_desktop",
+                    "authors": "Nirnaya Tripathi et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 272,
+                    "title": "Minimum Viable Product Creation and Validation in Software Startups",
+                    "url": "https://consensus.app/papers/details/w:aa34999b-98f2-45b2-ba40-50cff375aade/?utm_source=claude_desktop",
+                    "authors": "Gerardo Matturro et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -6112,6 +7920,58 @@ exports.citations = {
             ]
         }
     ],
+    "Which one gets more funding in experiments?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-64",
+            "claim": "Decision makers are more willing to keep funding a failing IT project when more money has already been spent on it and when the project is closer to completion.",
+            "grade": "strong",
+            "boundary": "Role-playing laboratory experiments with students and managers, repeated across cultures (Finland, the Netherlands, Singapore). The presence of an alternative course of action moderated the effect.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "The effects of sunk cost and project completion on information technology project escalation",
+                    "url": "https://consensus.app/papers/details/w:0814b932-b694-468c-80c5-778e7959237a/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 79,
+                    "title": "A Cross-Cultural Study on Escalation of Commitment Behavior in Software Projects1",
+                    "url": "https://consensus.app/papers/details/w:6e867359-9d56-47c8-8a1d-e1b606b2d622/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 2000
+                },
+                {
+                    "n": 80,
+                    "title": "Understanding Runaway Information Technology Projects: Results from an International Research Program Based on Escalation Theory",
+                    "url": "https://consensus.app/papers/details/w:e3a85d40-49ff-4d0b-a47d-7eeaf78d5715/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1994
+                }
+            ]
+        }
+    ],
+    "Which one is more cost aware in component selection?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-31",
+            "claim": "Practitioners rank cost as the most important attribute when they select a component, and some still treat in-house development as the only option",
+            "grade": "moderate",
+            "boundary": "Larger organizations with mature products were considerably more cost aware than smaller ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Component attributes and their importance in decisions and component selection",
+                    "url": "https://consensus.app/papers/details/w:1c2db87a-3d5a-4748-89fd-d7b91b489bfc/?utm_source=claude_desktop",
+                    "authors": "Panagiota Chatzipetrou",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Which other factor went with better supplier relations?": [
         {
             "area": "solution_scoping",
@@ -6167,6 +8027,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:aa34999b-98f2-45b2-ba40-50cff375aade/?utm_source=claude_desktop",
                     "authors": "Gerardo Matturro et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which pair rose with more design flexibility?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-110",
+            "claim": "In software development contracts, more design flexibility went with less control and with more coordination, more trust, a longer duration and a higher price.",
+            "grade": "moderate",
+            "boundary": "270 software development contracts of one international bank over three years. Duration and price are contract estimates, not actual outcomes.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "Aligning flexibility with uncertainty in software development arrangements through a contractual typology",
+                    "url": "https://consensus.app/papers/details/w:8f50db0f-7269-4d1a-818f-d6b7ef72dfe0/?utm_source=claude_desktop",
+                    "authors": "Lior Fink et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -6348,6 +8227,49 @@ exports.citations = {
             "sources": []
         }
     ],
+    "Which quality did consumers weigh more after use?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-146",
+            "claim": "Consumers give more weight to capability before use and more weight to usability after use, so they choose products with too many features that do not maximize their satisfaction in use (feature fatigue)",
+            "grade": "moderate",
+            "boundary": "Three consumer studies and an analytical model. Consumer products, not contracted software",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 189,
+                    "title": "Feature Fatigue: When Product Capabilities Become Too Much of a Good Thing",
+                    "url": "https://consensus.app/papers/details/w:e77c4799-90a4-4ed4-b12d-3b95b14c4234/?utm_source=claude_desktop",
+                    "authors": "Debora Viana Thompson et al.",
+                    "year": 2005
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-153",
+            "claim": "The more features a product has, the more satisfied its users are",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 189,
+                    "title": "Feature Fatigue: When Product Capabilities Become Too Much of a Good Thing",
+                    "url": "https://consensus.app/papers/details/w:e77c4799-90a4-4ed4-b12d-3b95b14c4234/?utm_source=claude_desktop",
+                    "authors": "Debora Viana Thompson et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 195,
+                    "title": "Defeating feature fatigue.",
+                    "url": "https://consensus.app/papers/details/w:c8a4a131-af90-4c5d-acf7-9be2e8da748c/?utm_source=claude_desktop",
+                    "authors": "Roland T Rust et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
     "Which quality did the prototyped products score higher on?": [
         {
             "area": "solution_scoping",
@@ -6382,6 +8304,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:3859f75e-c0f9-4aa6-97f3-a4af2941f915/?utm_source=claude_desktop",
                     "authors": "Magne Jørgensen",
                     "year": 2006
+                }
+            ]
+        }
+    ],
+    "Which risk did agile contract adopters report more of?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-109",
+            "claim": "Organizations that used alternative contracting approaches for agile software projects reported higher client satisfaction and lower contractor risk, but also more risk of scope creep and extra effort.",
+            "grade": "moderate",
+            "boundary": "Systematic review of 38 peer-reviewed empirical studies of real-life experience in private and public sectors. Reported experience, not measured outcomes.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "An overview of the use of alternative funding and contracting approaches relevant for agile software development: A systematic review of real-life experiences",
+                    "url": "https://consensus.app/papers/details/w:73fd60c2-f812-4a5e-b5ce-8b539439e688/?utm_source=claude_desktop",
+                    "authors": "Bertha Joseph Ngereja et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -6656,6 +8597,32 @@ exports.citations = {
             ]
         }
     ],
+    "Which way do most Java library migrations run?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-33",
+            "claim": "Library migration is common: 41 percent of 19,652 Java projects removed at least one library, and 8 to 25 percent replaced one with another",
+            "grade": "moderate",
+            "boundary": "Migrations concentrate in logging, JSON, testing and web-service libraries and run mostly in one direction. [50] finds the same pattern in Java, JavaScript and Python",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "A large-scale empirical study on Java library migrations: prevalence, trends, and rationales",
+                    "url": "https://consensus.app/papers/details/w:43ae4083-8d81-47e6-a05d-98f7c8a1b664/?utm_source=claude_desktop",
+                    "authors": "Hao He",
+                    "year": 2021
+                },
+                {
+                    "n": 50,
+                    "title": "Self-Admitted Library Migrations in Java, JavaScript, and Python Packaging Ecosystems: A Comparative Study",
+                    "url": "https://consensus.app/papers/details/w:d2cec4cd-68e3-459d-a4c1-bb20ff53ff6e/?utm_source=claude_desktop",
+                    "authors": "Haiqiao Gu",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Who chose the experiment format in the eight companies?": [
         {
             "area": "solution_scoping",
@@ -6671,6 +8638,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:f1b105d7-9477-4093-811c-d5541845745f/?utm_source=claude_desktop",
                     "authors": "Başak Amasya and Fabian Fagerholm",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Who most often reduces commitment to such projects?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-65",
+            "claim": "Commitment to a troubled software project is most often reduced by people outside the project team, such as senior managers, internal auditors or external consultants, and by external scrutiny or a change of leadership.",
+            "grade": "moderate",
+            "boundary": "[Keil 1999]: interviews with 42 IS auditors. [Berente 2022]: qualitative meta-analysis of 15 published cases of large IS projects.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Turning around Troubled Software Projects: An Exploratory Study of the Deescalation of Commitment to Failing Courses of Action",
+                    "url": "https://consensus.app/papers/details/w:a62684ba-6919-4287-a357-6061ae8ec514/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1999
+                },
+                {
+                    "n": 82,
+                    "title": "Rethinking Project Escalation: An Institutional Perspective on the Persistence of Failing Large-Scale Information System Projects",
+                    "url": "https://consensus.app/papers/details/w:1c7cffe7-005e-46b5-a8b5-18a3486baef3/?utm_source=claude_desktop",
+                    "authors": "Nicholas Berente et al.",
+                    "year": 2022
                 }
             ]
         }

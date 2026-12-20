@@ -725,5 +725,203 @@ const seniorQuestions = [
         tags: ['Build or Buy', 'Update Trade-offs'],
         explanation: 'A case study of 10 Norwegian clients found that vendor-imposed updates cause problems with size, timing and removed functions. Clients also saw an advantage: all users always have the same version.'
     },
+    {
+        setup: 'A client asks what decides whether its corporate hackathon winners become real projects.',
+        question: 'Which factors did corporate hackathon case studies name?',
+        a: 'Prize money size',
+        b: 'Demo slide polish',
+        c: 'Resources and fit',
+        e: 'Media coverage',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'Hackathon Follow-up'],
+        explanation: 'A corporate hackathon project continued only when the organization committed resources, the team skills fit, and the project fit company operations. The evidence comes from case studies at one multinational and one hackathon series.'
+    },
+    {
+        setup: 'In an experiment with 349 IT professionals, hard specific goals limited escalation.',
+        question: 'What else changed escalation directly there?',
+        a: 'Team size',
+        b: 'Office location',
+        c: 'Goal commitment',
+        e: 'Pay level',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Goal Commitment'],
+        explanation: 'In the same experiment, commitment to the goal also changed escalation directly. It is a laboratory study.'
+    },
+    {
+        setup: 'Your offshore firm delivers higher quality on several recent projects.',
+        question: 'On which contracts did quality raise vendor margins?',
+        a: 'Time-and-materials only',
+        b: 'Both types',
+        c: 'Fixed-price only',
+        e: 'Neither type',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Vendor Margins'],
+        explanation: 'At one Indian vendor, higher delivered quality went with higher profit margins only on fixed-price projects, not on time-and-materials projects. The data covers 100 projects at that vendor.'
+    },
+    {
+        setup: 'Your team wants to sort client features into Kano categories before anything is built.',
+        question: 'Which method suits Kano classification at design stage?',
+        a: 'Importance grid',
+        b: 'Sales history',
+        c: 'Kano questionnaire',
+        e: 'Defect counts',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Kano Classification'],
+        explanation: 'A critical review found that the Kano questionnaire and direct classification are the only common methods that can classify Kano attributes at the design stage. It does not recommend the importance grid.'
+    },
+    {
+        setup: 'You consult for a small startup and for a large firm with mature products.',
+        question: 'Which one is more cost aware in component selection?',
+        a: 'Small startup',
+        b: 'Outside vendor',
+        c: 'Large firm',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Build or Buy', 'Cost Awareness'],
+        explanation: 'Practitioners rank cost as the most important selection attribute. Larger organizations with mature products were considerably more cost aware than smaller ones, and some still treat in-house development as the only option.'
+    },
+    {
+        setup: 'A corporate hackathon tool has a sponsor and a budget. The unit that must run it is fully booked.',
+        question: 'What barrier did hackathon case studies name here?',
+        a: 'Excess funding',
+        b: 'Weak demo quality',
+        c: 'Prior commitments',
+        e: 'Brand reputation',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'Hackathon Follow-up'],
+        explanation: 'Prior commitments of the unit that had to take over the project were a barrier to continuation. Projects also needed resources, a skills fit and a fit with company operations.'
+    },
+    {
+        setup: 'Your project uses technology the team never used before. The manager is very self-confident.',
+        question: 'When was the overconfidence effect stronger?',
+        a: 'Familiar tech',
+        b: 'Small teams',
+        c: 'Unfamiliar tech',
+        e: 'Short projects',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Unfamiliar Technology'],
+        explanation: 'Confident IT project managers underestimate risk and commit more to troubled projects. The effect was stronger with unfamiliar technology.'
+    },
+    {
+        setup: 'A large strategic outsourcing client operates in a volatile, ambiguous market.',
+        question: 'How attractive is fixed-price compensation in that market?',
+        a: 'More attractive',
+        b: 'Equally attractive',
+        c: 'Less attractive',
+        e: 'Mandatory',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Business Volatility'],
+        explanation: 'In 455 strategic outsourcing contracts over 15 million dollars, volatility and ambiguity in the client\'s business made fixed-price compensation less attractive. It also influenced the likelihood of renegotiation.'
+    },
+    {
+        setup: 'At one large company, requirements flowed in fast and developers joined only in late phases.',
+        question: 'What problem did interviewees say this caused?',
+        a: 'Underscoping',
+        b: 'Idle teams',
+        c: 'Overscoping',
+        e: 'Overstaffing',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Overscoping Causes'],
+        explanation: 'Interviews at one large market-driven company named fast continuous requirements inflow, weak goal awareness and low early developer involvement as the main causes of overscoping.'
+    },
+    {
+        setup: 'Client architects want a normative selection method, a formal scoring process, to pick a library.',
+        question: 'How often do practitioners use such methods?',
+        a: 'Almost always',
+        b: 'Most times',
+        c: 'Rarely used',
+        e: 'Half the time',
+        mmr: 300,
+        tags: ['Build or Buy', 'Selection Methods'],
+        explanation: 'Interviews and surveys across many companies found that developers seldom use normative selection methods. They pick open-source components by first fit in an ad hoc way, and recommended component repositories are hardly used.'
+    },
+    {
+        setup: 'Practitioners reported that their spikes were efficient and effective.',
+        question: 'How strong is the efficiency evidence for spikes?',
+        a: 'Measured objectively',
+        b: 'Randomized trial',
+        c: 'Self-reported surveys',
+        e: 'Audited costs',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'Spikes'],
+        explanation: 'Practitioners named risk management as the main role of a spike. The efficiency and effectiveness of spikes are self-reported, and the evidence comes from one research group.'
+    },
+    {
+        setup: 'A public IT project promises internal savings and wider societal benefits.',
+        question: 'Which benefits are realized more often?',
+        a: 'Societal ones',
+        b: 'Equally both',
+        c: 'Internal ones',
+        e: 'Neither one',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Benefit Types'],
+        explanation: 'Internal benefits of public IT projects are realized more often than societal benefits or benefits that depend on outside beneficiaries. Financial explicitness did not protect the external ones.'
+    },
+    {
+        setup: 'A client sees its IT outsourcing deal as permanent, not temporary.',
+        question: 'How complete do firms make permanent outsourcing contracts?',
+        a: 'Looser terms',
+        b: 'Same detail',
+        c: 'More detailed',
+        e: 'Verbal only',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Contract Completeness'],
+        explanation: 'Firms write more complete IT outsourcing contracts when they see the outsourcing as permanent rather than temporary. They write less complete contracts when uncertainty is high. The sample size is not reported.'
+    },
+    {
+        setup: 'Before scoping a fixed-length project, the team reviews completion times of past features.',
+        question: 'What did that reference data do to scope overload?',
+        a: 'Removed it',
+        b: 'Raised it',
+        c: 'Reduced it',
+        e: 'No effect',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Reference Data'],
+        explanation: 'A randomized experiment found that reference information about past completion times reduces scope overload but does not remove it.'
+    },
+    {
+        setup: 'A client blames last quarter defects on its off-the-shelf components. They plan to rewrite them in-house.',
+        question: 'What do project surveys show about bought-component quality impact?',
+        a: 'Lowers quality',
+        b: 'Doubles defects',
+        c: 'Normally neutral',
+        e: 'Always improves',
+        mmr: 300,
+        tags: ['Build or Buy', 'Quality Blame'],
+        explanation: 'A study of 133 projects found that off-the-shelf components normally do not lower the quality of the whole system. Systematic reuse also related to lower defect density in industrial studies. A rewrite on this belief alone is not supported.'
+    },
+    {
+        setup: 'A startup used its MVP in pitch meetings with investors and in interviews with customers.',
+        question: 'Which function did the MVP serve in those meetings?',
+        a: 'Legal protection',
+        b: 'Tax documentation',
+        c: 'Knowledge bridge',
+        e: 'Hiring filter',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'Shared Understanding'],
+        explanation: 'Prototypes and MVPs act as boundary objects that bridge knowledge gaps with investors, customers and other parties. Five startups used MVPs this way.'
+    },
+    {
+        setup: 'A client cuts the budget hard to push the team faster.',
+        question: 'What does extreme budget pressure do to cycle time?',
+        a: 'Shortens it',
+        b: 'No effect',
+        c: 'Lengthens it',
+        e: 'Halves it',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Budget Pressure'],
+        explanation: 'Budget pressure has a U-shaped relation with cycle time and effort. Moderate pressure shortens them, and extreme pressure lengthens them again.'
+    },
+    {
+        setup: 'On an IT services marketplace, a buyer was satisfied with a vendor on past projects.',
+        question: 'How do satisfied repeat buyers award the next project?',
+        a: 'Open auction',
+        b: 'Sealed tender',
+        c: 'Bilateral negotiation',
+        e: 'Random draw',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Award Method'],
+        explanation: 'In 2,081 projects by 91 repeat buyers, buyers with repeat interaction and satisfaction chose bilateral negotiation for the next project. Inexperienced or dissatisfied buyers chose an auction. The paper is a working-paper preprint.'
+    },
 ];
 exports.default = seniorQuestions;

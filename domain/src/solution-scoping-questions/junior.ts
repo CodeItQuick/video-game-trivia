@@ -722,6 +722,204 @@ const juniorQuestions = [
         tags: ['Build or Buy', 'SaaS Opportunities'],
         explanation: 'A survey of 349 IT executives at German firms found that cost advantages are the strongest perceived opportunity of software as a service. Security threats are the dominant perceived risk.'
     },
+    {
+        setup: 'Researchers studied what shapes MVP development in 13 Finnish startups.',
+        question: 'What did MVP development depend on most?',
+        a: 'Office location',
+        b: 'Funding round',
+        c: 'Founder skills',
+        e: 'Market size',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Founder Skills'],
+        explanation: 'MVP development in software startups depended most on the founders\' experience and technical skills. The evidence comes from 13 Finnish startups and from founder interviews.'
+    },
+    {
+        setup: 'A teammate says IT projects get abandoned mainly because of bad code.',
+        question: 'What ranks among top reasons for abandonment?',
+        a: 'Bad code',
+        b: 'Slow servers',
+        c: 'Absent leadership',
+        e: 'Old tools',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Abandonment Reasons'],
+        explanation: 'Lack of top management involvement and other organizational factors rank among the most reported reasons that IT projects are abandoned or fail. Technical reasons rank lower.'
+    },
+    {
+        setup: 'A client cannot estimate the costs of the work in advance.',
+        question: 'Which contract type do IT services firms prefer then?',
+        a: 'Firm bid',
+        b: 'Shared gains',
+        c: 'Hourly charging',
+        e: 'Penalty clauses',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Contract Choice'],
+        explanation: 'In 394 IT services contracts, firms preferred time-and-materials when costs were hard to estimate in advance. Costly quality measurement and a prior on-site relationship pointed the same way. This describes contract choice, not outcome.'
+    },
+    {
+        setup: 'A client says that involving users during the build always makes the system succeed.',
+        question: 'How large is the participation benefit in meta-analyses?',
+        a: 'Very large',
+        b: 'Zero',
+        c: 'Modest',
+        e: 'Negative',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'User Participation'],
+        explanation: 'Meta-analyses found that user participation is minimally to moderately beneficial, with stronger effects on attitudes and behavior than on productivity. Participation was necessary but not sufficient for success.'
+    },
+    {
+        setup: 'A client weighs a move to cloud ERP. The board asks what usually worries firms in this decision.',
+        question: 'Which concern is common in cloud ERP adoption decisions?',
+        a: 'Office space',
+        b: 'Staff morale',
+        c: 'Vendor lock-in',
+        e: 'Brand image',
+        mmr: 100,
+        tags: ['Build or Buy', 'Vendor Lock-in'],
+        explanation: 'A systematic review and two surveys found that fear of vendor lock-in is one of the most common factors in the decision to adopt cloud ERP and other cloud services.'
+    },
+    {
+        setup: 'A client wants to turn hackathon projects into products. Researchers tracked 11,889 student hackathon repositories.',
+        question: 'What share stayed active after six months?',
+        a: 'About 50%',
+        b: 'About 30%',
+        c: 'About 7%',
+        e: 'About 90%',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Hackathon Survival'],
+        explanation: 'Only about 7 percent of US student hackathon projects showed any repository activity six months after the event. The sample covers projects from 2018 and 2019 that had GitHub repositories.'
+    },
+    {
+        setup: 'Your project changed scope and slipped two weeks. A colleague calls it a failure.',
+        question: 'How do such changes affect perceived success?',
+        a: 'Major harm',
+        b: 'Certain failure',
+        c: 'Little effect',
+        e: 'Total loss',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Scope Changes'],
+        explanation: 'Most IS projects end with some change in scope, schedule or cost. In a survey of 472 projects, these changes did not significantly affect perceived success.'
+    },
+    {
+        setup: 'A client compares three offshore vendors for a new build.',
+        question: 'Which item do clients rank as a key selection factor?',
+        a: 'Office size',
+        b: 'Website design',
+        c: 'Skilled people',
+        e: 'Founder age',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Vendor Selection'],
+        explanation: 'A review of 20 years of offshore outsourcing studies found that clients rank cost saving, skilled people, infrastructure, quality, relationship management and track record as key selection factors. Office size and website design are not on that list.'
+    },
+    {
+        setup: 'A client says that more features always make users happier.',
+        question: 'Which quality did consumers weigh more after use?',
+        a: 'Feature count',
+        b: 'Low price',
+        c: 'Easy use',
+        e: 'Brand name',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Feature Fatigue'],
+        explanation: 'Consumer studies found that people weigh capability before use and usability after use. So they choose products with too many features that do not maximize satisfaction. The studies cover consumer products, not contracted software.'
+    },
+    {
+        setup: 'A client asks you to modify their ERP package heavily so it matches every current process.',
+        question: 'What happens to ERP support effort after go-live?',
+        a: 'It drops',
+        b: 'It vanishes',
+        c: 'It rises',
+        e: 'It holds',
+        mmr: 100,
+        tags: ['Build or Buy', 'ERP Customization'],
+        explanation: 'A study of support calls at one ERP provider found that more customization goes with more support and maintenance effort after go-live. Case studies agree. Only that one study measured the effect statistically.'
+    },
+    {
+        setup: 'Researchers followed the code written at 22,183 hackathon projects.',
+        question: 'How much hackathon code was later reused elsewhere?',
+        a: 'About 1%',
+        b: 'About 90%',
+        c: 'About 33%',
+        e: 'About 70%',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Hackathon Reuse'],
+        explanation: 'About a third of the code created at a hackathon was later reused in other projects. The projects were tracked through World of Code, with participant surveys.'
+    },
+    {
+        setup: 'A teammate says any deadline pressure lowers developer productivity.',
+        question: 'What does small time pressure usually do to efficiency?',
+        a: 'Lowers it',
+        b: 'Halts it',
+        c: 'Raises it',
+        e: 'Halves it',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Time Pressure'],
+        explanation: 'Most empirical studies find that small to moderate time pressure increases development efficiency. The evidence covers well-structured tasks and does not extend to extreme pressure.'
+    },
+    {
+        setup: 'A client plans an open online reverse auction, where suppliers bid prices down live, for a supply contract.',
+        question: 'How do suppliers tend to view that buyer afterward?',
+        a: 'More trusting',
+        b: 'More loyal',
+        c: 'More suspicious',
+        e: 'Unchanged',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Reverse Auctions'],
+        explanation: 'Online reverse auctions raise supplier suspicions that the buyer acts opportunistically, most in open-bid formats and after large price drops. The evidence comes from industrial sourcing, not software services.'
+    },
+    {
+        setup: 'A sponsor fears that any change in scope, schedule or cost is rare and marks failure.',
+        question: 'How many surveyed projects finished without such changes?',
+        a: 'Nearly all',
+        b: 'Most',
+        c: 'Few projects',
+        e: 'Exactly half',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Project Changes'],
+        explanation: 'An international survey of 472 information systems projects found that changes in scope, schedule or cost are frequent, and only a minority end without them. The changes did not significantly affect perceived success.'
+    },
+    {
+        setup: 'A client asks whether teams really swap out libraries once a project is live.',
+        question: 'What share of Java projects removed a library?',
+        a: 'About 1%',
+        b: 'About 5%',
+        c: 'About 40%',
+        e: 'About 95%',
+        mmr: 100,
+        tags: ['Build or Buy', 'Library Migration'],
+        explanation: 'In 19,652 Java projects, 41 percent removed at least one library, and 8 to 25 percent replaced one with another. Library migration is common, mostly in logging, JSON, testing and web-service libraries.'
+    },
+    {
+        setup: 'Your client\'s corporate hackathon produced a promising tool. Nobody owns it yet.',
+        question: 'What must the organization commit for the tool to continue?',
+        a: 'Publicity',
+        b: 'Nothing',
+        c: 'Resources',
+        e: 'Branding',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Hackathon Follow-up'],
+        explanation: 'A corporate hackathon project continued only when the organization committed resources, the team skills fit, and the project fit company operations. The evidence comes from case studies at a small number of companies.'
+    },
+    {
+        setup: 'A client\'s business case forecasts large benefits from a new system.',
+        question: 'How do benefit forecasts compare with results?',
+        a: 'Usually understated',
+        b: 'Usually accurate',
+        c: 'Usually overstated',
+        e: 'Usually ignored',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Benefit Forecasts'],
+        explanation: 'Business cases for software projects overstate benefits, by about 26 to 70 percent across studies. The accuracy of benefit forecasts has not improved over time.'
+    },
+    {
+        setup: 'A client plans to outsource IT. They compare only external bids with their current IT costs.',
+        question: 'What raised the odds of reaching expected savings?',
+        a: 'Fewer external bids',
+        b: 'Longer contract terms',
+        c: 'More internal bids',
+        e: 'Only lowest bids',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Sourcing Bids'],
+        explanation: 'In 61 IT sourcing decisions, organizations that invited both internal and external bids achieved their expected cost savings more often. The study covered US and UK organizations from 1991 to 1995.'
+    },
 ];
 
 export default juniorQuestions;
