@@ -1682,7 +1682,7 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
         {
             "claimId": "systems_integration-19",
             "claim": "The documentation of a customer or vendor API is an accurate account of how the system behaves",
-            "boundary": "Searched for and contradicted by [17], [16] and [6]"
+            "boundary": "Searched for and contradicted by [17], [16] and [6]. Developer-written OpenAPI specifications for 15 open-source APIs missed 228 endpoint methods and 502 responses that the code implements (Huang et al. 2024)"
         },
         {
             "claimId": "systems_integration-25",
@@ -1697,7 +1697,7 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
         {
             "claimId": "systems_integration-36",
             "claim": "An incremental migration always carries less risk than a single cutover",
-            "boundary": "Searched for in pass 2. The support returned was assertion, not measurement. A case report describes a single cutover with no unplanned outage [69], and a review model finds that a controlled full cutover can carry lower risk [70]"
+            "boundary": "Contradicted by one ERP cutover case report with full rehearsal [69] and one review model [70]. A preprint simulation of staged traffic shifting found that staging cut expected loss for a defect that fails 5 percent of requests, but did worse than big bang below about 0.5 percent per request with alerts counted per stage. No real system was measured in the simulation."
         },
         {
             "claimId": "systems_integration-40",
@@ -1717,7 +1717,127 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
         {
             "claimId": "systems_integration-67",
             "claim": "More retries on calls to a dependency always make an integration more reliable",
-            "boundary": "Searched for and contradicted. A preprint simulation found that naive retries under correlated failure lowered the success rate below no retries [47], and retry is named as a driver of metastable failure [49]"
+            "boundary": "Contradicted by retry evidence from operators as well as by simulation. Retries and failover added for steady-state reliability caused a worst-case work amplification of over 100 times at one hyperscaler, and metastable failures caused at least 4 of 15 major AWS outages in a decade (see the new metastable rows). The 25 percent drop in success rate still rests on one preprint simulation."
+        },
+        {
+            "claimId": "systems_integration-87",
+            "claim": "When a provider marks an API element deprecated or announces a shutdown date, its clients move off the element before it is removed",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-88",
+            "claim": "Most dependency updates break the client, so it is safer not to update",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-89",
+            "claim": "Exponential backoff is an efficient retry strategy when many independent clients share one provider quota",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-90",
+            "claim": "A release note lists every breaking change in the release",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-111",
+            "claim": "A product certified to an exchange standard, or one that passes the certification test suite, will interoperate with partners in production.",
+            "boundary": "Searched for and contradicted"
+        },
+        {
+            "claimId": "systems_integration-112",
+            "claim": "Data that passes the schema or common data model conformance checks at the sending partner is correct when it arrives.",
+            "boundary": "Searched for and contradicted"
+        },
+        {
+            "claimId": "systems_integration-113",
+            "claim": "OpenID Connect is simpler than SAML, so OpenID Connect sign-on fails less often in production.",
+            "boundary": "Searched for and contradicted by one production dataset"
+        },
+        {
+            "claimId": "systems_integration-114",
+            "claim": "Once both firms adopt one EDI standard such as X12 or EDIFACT, they can exchange documents without partner-specific mapping or agreement.",
+            "boundary": "Searched for and contradicted"
+        },
+        {
+            "claimId": "systems_integration-115",
+            "claim": "Exact matching on name and date of birth is the safe way to link records from two organizations, because it does not miss true matches.",
+            "boundary": "Searched for and contradicted"
+        },
+        {
+            "claimId": "systems_integration-142",
+            "claim": "Wrapping a legacy system behind a thin service layer is a fast and cheap route that also gives good service interfaces.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-143",
+            "claim": "Most legacy data migration projects fail or run over budget, as the figure of 83 percent claims.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-144",
+            "claim": "A move of a legacy system to the public cloud reliably lowers its running cost.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-145",
+            "claim": "Automated translation of COBOL into a modern language solves the COBOL skills shortage.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-146",
+            "claim": "Mainframes and COBOL are obsolete and no longer run critical business applications.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-173",
+            "claim": "More supply chain integration always gives higher firm performance.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-174",
+            "claim": "Detailed formal contracts undermine trust between partners and invite the opportunism that they try to prevent.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-175",
+            "claim": "Digital connectivity between firms, such as a shared platform or a blockchain, can replace trust between partners.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-176",
+            "claim": "A formal requirements document is enough to give an outsourced vendor the client domain knowledge that the work needs.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-177",
+            "claim": "Studies show that sharing information across a whole multi-tier supply chain delivers measured benefits.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-195",
+            "claim": "The network between two systems is reliable, so a remote call either succeeds or fails cleanly.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-196",
+            "claim": "A popular third-party web API has stable availability and latency, so a client can treat its quality as constant.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-197",
+            "claim": "A provider sends each webhook once and in order, so the receiver can process every notification as it arrives.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-198",
+            "claim": "A message broker's exactly-once guarantee also makes the writes that a consumer sends to external systems exactly once.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-199",
+            "claim": "A failing dependency stops and returns an error, so a client only needs to handle the error response.",
+            "boundary": ""
         }
     ],
     "customer_discovery": [

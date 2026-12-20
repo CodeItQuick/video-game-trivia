@@ -60,7 +60,7 @@ exports.citations = {
             "claimId": "systems_integration-07",
             "claim": "Libraries with more frequent breaking changes are larger, more popular and more active",
             "grade": "moderate",
-            "boundary": "Same 317 Java libraries",
+            "boundary": "Java libraries. A Maven method-level study found no sign that popularity makes a method stable (Keshani et al. 2023), and popular APIs among 1,491 Java and Android APIs were more unstable than ordinary ones (de Lima and Hora 2019)",
             "role": "key",
             "sources": [
                 {
@@ -162,7 +162,7 @@ exports.citations = {
             "claimId": "systems_integration-02",
             "claim": "Almost half of the breaking changes that impact Maven clients arrive in non-major updates, and most behavioral breaking changes that fail client tests also arrive in non-major updates",
             "grade": "moderate",
-            "boundary": "Java and Maven only",
+            "boundary": "Java and Maven in the original sources. npm shows the same pattern: 44 percent of manifesting breaking changes arrived in minor or patch releases (Venturini et al. 2023). In Maven, 67 percent of 384 artifacts had at least one semantic versioning violation (Keshani et al. 2023)",
             "role": "key",
             "sources": [
                 {
@@ -226,7 +226,7 @@ exports.citations = {
             "claimId": "systems_integration-04",
             "claim": "Few web API providers deprecate an operation before they remove it: of 41,627 OpenAPI APIs, 0.6 percent deprecated operations first, and 24.6 percent removed operations with no warning",
             "grade": "moderate",
-            "boundary": "OpenAPI and Swagger descriptions in public repositories",
+            "boundary": "OpenAPI and Swagger descriptions in public repositories. A second dataset of 1,368 RESTful APIs in APIs.guru also found that most APIs do not follow the deprecate-then-remove protocol (Yasmin et al. 2020). In 26 Java libraries, many APIs were removed with no prior deprecation (Zhou and Walker 2016)",
             "role": "key",
             "sources": [
                 {
@@ -264,7 +264,7 @@ exports.citations = {
             "claimId": "systems_integration-05",
             "claim": "A deprecated web API operation is rarely removed: 5.2 percent of explicitly deprecated operations ended with a removal",
             "grade": "moderate",
-            "boundary": "Same dataset as `-04`",
+            "boundary": "Same dataset as -04. In 26 Java libraries, deprecated APIs were often un-deprecated and removed APIs were resurrected (Zhou and Walker 2016), so a deprecation is a weak signal of removal in libraries too",
             "role": "key",
             "sources": [
                 {
@@ -328,7 +328,7 @@ exports.citations = {
             "claimId": "systems_integration-24",
             "claim": "A common data model did not give patient-level interoperability between two organizations, because they had no uniform patient identifiers, used different vocabularies and mapped source data differently",
             "grade": "moderate",
-            "boundary": "Five patients, two organizations. [61] reports patient matching as a barrier in 58 percent of hospitals",
+            "boundary": "Two organizations with different systems and no shared patient identifier. Where two neighboring academic centers ran the same vendor's linkage tool, a six-month audit of 181,567 linkage attempts found no false positive matches and an extrapolated false negative rate of 2.97 percent (Ross et al. 2020, https://consensus.app/papers/details/w:5239bbde-3d9b-4dde-84d8-a07590abe97c/?utm_source=claude_desktop). The barrier is weaker inside one vendor's network.",
             "role": "key",
             "sources": [
                 {
@@ -527,7 +527,7 @@ exports.citations = {
             "claimId": "systems_integration-55",
             "claim": "The main barriers to federated identity between organizations are trust between partners, the cost of contracts, liability and complexity, and some benefits of adoption are offset by its challenges",
             "grade": "moderate",
-            "boundary": "Same studies as `-54`",
+            "boundary": "Same studies as -54, mostly enterprise federation. In research and education federations, more than half of the academic federations had joined eduGAIN by September 2013, but institutions joined more slowly. The reported cause was policy and data privacy, in particular the release of user attributes from one jurisdiction to another (Salaun and Hammerle 2013, https://consensus.app/papers/details/w:6e93870b-c22e-4c94-b35e-818e7a89a0d7/?utm_source=claude_desktop). A practitioner report, not a measured study.",
             "role": "key",
             "sources": [
                 {
@@ -586,7 +586,7 @@ exports.citations = {
             "claimId": "systems_integration-09",
             "claim": "A web API client often cannot stay on the old version, because the provider stops serving it, and web API migration has challenges that library migration does not have",
             "grade": "moderate",
-            "boundary": "Five popular web APIs in [2], four major providers in [4], one case study in [9]",
+            "boundary": "Web APIs in the original sources. Retired commercial LLM model versions show the same forced migration across 17,703 GitHub repositories (Kim 2026, preprint)",
             "role": "key",
             "sources": [
                 {
@@ -619,7 +619,7 @@ exports.citations = {
             "claimId": "systems_integration-49",
             "claim": "External pressure and organizational readiness predict the intent to adopt EDI more strongly than perceived benefits, and institutional pressures influence that intent",
             "grade": "strong",
-            "boundary": "Survey studies of purchasing managers and executives",
+            "boundary": "EDI adoption by purchasing managers and executives, and the diversity of e-business use in 294 US firms, where trading partner pressure was the strongest driver (Hsu et al. 2006, https://consensus.app/papers/details/w:b809c584-98aa-4750-b9b8-97e81b92492f/?utm_source=claude_desktop). Partner pressure had no significant effect on B2B e-commerce adoption in 315 manufacturing SMEs in Ghana (Ocloo et al. 2020, https://consensus.app/papers/details/w:7a498162-0892-427f-bc12-27cb62bf78c1/?utm_source=claude_desktop).",
             "role": "key",
             "sources": [
                 {
@@ -652,7 +652,7 @@ exports.citations = {
             "claimId": "systems_integration-47",
             "claim": "Coercive power that forces a trading partner onto an interorganizational system does not raise its use, while trust and reciprocal investment by the stronger partner do",
             "grade": "strong",
-            "boundary": "EDI between buyers and suppliers, survey data from 233 suppliers in [53]",
+            "boundary": "EDI between buyers and suppliers, with survey data from 233 suppliers in the 1990s and 2000s. The null effect of power on integration also held for 175 US firms in Web-enabled supply chains in 2019 (Mora-Monge et al. 2019, https://consensus.app/papers/details/w:fdb91758-d63d-443d-9bb9-fca288f7bd20/?utm_source=claude_desktop). No study tested it on public API partnerships.",
             "role": "key",
             "sources": [
                 {
@@ -685,7 +685,7 @@ exports.citations = {
             "claimId": "systems_integration-57",
             "claim": "Identity providers diverge from the standards that they implement: an average OAuth provider leaves 34 percent of the security specifications unimplemented, and 7 of 14 providers fully comply with the native-app best practice",
             "grade": "moderate",
-            "boundary": "Conformance only. What the gaps expose belongs to `security`",
+            "boundary": "Conformance only. What the gaps expose belongs to security. Compliance is not fixed: a two-year remeasurement of 100 OAuth implementations found that identity providers became more compliant, while a substantial number still lacked fundamental countermeasures (Philippaerts et al. 2023, https://consensus.app/papers/details/w:36a4ac21-96a6-46f2-9b54-dfba49d21c43/?utm_source=claude_desktop).",
             "role": "key",
             "sources": [
                 {
@@ -711,7 +711,7 @@ exports.citations = {
             "claimId": "systems_integration-06",
             "claim": "About 15 percent of API changes in 317 Java libraries break compatibility, the frequency of breaking changes rises over time, and about 2.5 percent of clients are impacted",
             "grade": "moderate",
-            "boundary": "Java libraries and their clients, not web APIs",
+            "boundary": "Java libraries and their clients, not web APIs. Maven Central shows about one third of releases with at least one breaking change (Raemaekers et al. 2016). An automated update of 142,355 Maven dependencies broke the client in 11.58 percent of updates (Jayasuriya et al. 2023)",
             "role": "key",
             "sources": [
                 {
@@ -730,7 +730,7 @@ exports.citations = {
             "claimId": "systems_integration-12",
             "claim": "In 2.43 million API error responses at a payment provider, most integration faults trace to invalid or missing request data from the consumer, and consumers name missing guidance on error recovery as a main challenge",
             "grade": "moderate",
-            "boundary": "One payment provider, with a survey of 40 consumers",
+            "boundary": "One payment provider (Adyen): 2.43 million API error responses and a survey of 40 of its API consumers. The faults are those of consumers that call a payment API, not of every web API.",
             "role": "key",
             "sources": [
                 {
@@ -749,7 +749,7 @@ exports.citations = {
             "claimId": "systems_integration-39",
             "claim": "Most challenges of enterprise systems integration are social and organizational, and management and governance problems affect an integration from design through maintenance",
             "grade": "strong",
-            "boundary": "Qualitative studies: a 20-year ERP case [28], nine integration professionals [29], a banking case [27], 35 interviews [32]",
+            "boundary": "Qualitative studies of enterprise integration professionals and cases. The same pattern appeared in supply chain collaboration: US managers in a survey and 51 case analyses named technology as a barrier but found people issues such as culture and trust more intractable (Fawcett et al. 2008, https://consensus.app/papers/details/w:5f33255a-731e-46fc-9695-af3a0acc0de9/?utm_source=claude_desktop).",
             "role": "key",
             "sources": [
                 {
@@ -846,7 +846,7 @@ exports.citations = {
             "claimId": "systems_integration-63",
             "claim": "User-facing services fail less often than the low-level infrastructure services under them",
             "grade": "moderate",
-            "boundary": "Failure reports from users and operators",
+            "boundary": "Failure reports from users and operators of cloud services, web services and online games, collected for the Cloud Uptime Archive. The authors attribute the lower failure rate of user-facing services to fault tolerance in those services, and they do not test that cause.",
             "role": "key",
             "sources": [
                 {

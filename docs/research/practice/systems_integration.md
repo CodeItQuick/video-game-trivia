@@ -2,8 +2,8 @@
 
 - **Area:** `systems_integration`
 - **Banks:** `domain/src/systems-integration-questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 3
+- **Maturity:** L4
+- **Passes:** 4
 - **Last researched:** 2026-12-20
 
 This area was opened on 2026-12-19 by QUIZ-985, for the `systems-integration`
@@ -260,6 +260,7 @@ stands for, what a webhook is, or what an ETL job does.
 | 1 | 2026-12-19 | L1 | 4 | Landscape over enterprise integration, web API evolution, legacy modernization and schema evolution. The schema query fell to `databases` |
 | 2 | 2026-12-19 | L2 | 12 | 69 claims graded: 5 strong, 51 moderate, 10 folklore, 2 contested, 1 unsupported. Three queries aimed at practitioner belief |
 | 3 | 2026-12-20 | L3 | 73 | QUIZ-1039 to QUIZ-1042. Aimed by the five categories (Provider APIs & Documentation, Standards & Data Exchange, Legacy Modernization, Organizations & Partners, Integration Failures), one query set a category. 131 claims added: 103 keyable, 24 folklore, 2 contested and 2 unsupported. 19 existing boundaries narrowed |
+| 4 | 2026-12-20 | L4 | 0 | QUIZ-1043. Mapping pass: all 40 keyed questions key a `strong` or `moderate` claim, none rests on folklore, and 119 keyable claims are listed as uncovered by line |
 
 ### Queries already run
 
@@ -386,7 +387,13 @@ Verbatim, so a later pass can target what these did not reach.
 
 ## Open gaps
 
-The L3 pass (QUIZ-1039 to QUIZ-1042) took each category past the gate of 16 keyable claims. The next pass is the L4 mapping.
+**Uncovered at L4 (QUIZ-1043).** 119 keyable claims carry no question yet. The growth rounds of the bank depth epic key them:
+
+- **Provider APIs & Documentation** (18): `-14`, `-18`, `-70`, `-71`, `-72`, `-73`, `-74`, `-75`, `-76`, `-77`, `-78`, `-79`, `-80`, `-81`, `-82`, `-83`, `-84`, `-85`
+- **Standards & Data Exchange** (25): `-27`, `-29`, `-58`, `-59`, `-60`, `-91`, `-92`, `-93`, `-94`, `-95`, `-96`, `-97`, `-98`, `-99`, `-100`, `-101`, `-102`, `-103`, `-104`, `-105`, `-106`, `-107`, `-108`, `-109`, `-110`
+- **Legacy Modernization** (27): `-35`, `-38`, `-117`, `-118`, `-119`, `-120`, `-121`, `-122`, `-123`, `-124`, `-125`, `-126`, `-127`, `-128`, `-129`, `-130`, `-131`, `-132`, `-133`, `-134`, `-135`, `-136`, `-137`, `-138`, `-139`, `-140`, `-141`
+- **Organizations & Partners** (32): `-41`, `-43`, `-44`, `-45`, `-46`, `-51`, `-52`, `-147`, `-148`, `-150`, `-151`, `-152`, `-153`, `-154`, `-155`, `-156`, `-157`, `-158`, `-159`, `-160`, `-161`, `-162`, `-163`, `-164`, `-165`, `-166`, `-167`, `-168`, `-169`, `-170`, `-171`, `-172`
+- **Integration Failures** (17): `-178`, `-179`, `-180`, `-181`, `-182`, `-183`, `-184`, `-185`, `-186`, `-187`, `-188`, `-189`, `-190`, `-191`, `-192`, `-193`, `-194`
 
 **The three belief-aimed queries** were the legacy misconceptions query, the
 big-bang query and the OAuth query. They earned `-31`, `-36` and `-56`. The

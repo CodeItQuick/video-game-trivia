@@ -605,7 +605,7 @@ Research the other categories to the same gate, as QUIZ-337 did.
 ---
 
 ### QUIZ-1043 · Map the Systems Integration ledger to the bank at L4
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1040, QUIZ-1042
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -615,6 +615,8 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 **Acceptance Criteria:**
 - The ledger is at L4
 - The uncovered-claim list exists for the rounds
+
+**Shipped:** 2026-12-20. Mapping pass, no queries. All 40 questions key a `strong` or `moderate` claim, and none rests on folklore. 119 keyable claims are uncovered: Provider APIs & Documentation 18, Standards & Data Exchange 25, Legacy Modernization 27, Organizations & Partners 32, Integration Failures 17. `## Open gaps` lists them by line. The ledger is L4 at pass 4, and `validate-ledger.mjs` passes.
 
 ---
 
@@ -1682,7 +1684,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1040 | Harvest the folklore the Systems Integration distractors need | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1041 | Evidence for the thinnest Systems Integration categories | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1042 | Take the remaining Systems Integration categories to the gate | E72 Systems Integration Bank Depth | P2 | Yes |
-| QUIZ-1043 | Map the Systems Integration ledger to the bank at L4 | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1043 | Map the Systems Integration ledger to the bank at L4 | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1044 | Grow the Systems Integration bank, round 1 of five | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1045 | Offer the Systems Integration topics in the picker | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1046 | Grow the Systems Integration bank, round 2 of five | E72 Systems Integration Bank Depth | P2 | No |
