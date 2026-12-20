@@ -9,7 +9,7 @@ const staffQuestions = [
         c: 'Unrelated',
         e: 'Strongly negative',
         mmr: 400,
-        tags: ['Analyst Knowledge', 'Experience'],
+        tags: ['Interviewing & Analyst Skill', 'Experience'],
         explanation: 'An experiment found that in an unfamiliar domain, no type of experience related to ' +
             'elicitation effectiveness. In a familiar domain, interview experience helped, while professional ' +
             'experience had a moderate negative effect. More years do not reliably make a better elicitor.'
@@ -22,7 +22,7 @@ const staffQuestions = [
         c: 'Mostly positive',
         e: 'Always positive',
         mmr: 400,
-        tags: ['User Involvement', 'Evidence Base'],
+        tags: ['Stakeholders & Users', 'Evidence Base'],
         explanation: 'Of the 87 studies, 52 were positive, 12 were negative and 23 were uncertain. User ' +
             'involvement helps in most studies, but not in all, and it causes problems when nobody manages it. The ' +
             'studies cover information systems from 1980 to 2012.'
@@ -35,7 +35,7 @@ const staffQuestions = [
         c: 'Minimal to moderate',
         e: 'Doubled productivity',
         mmr: 400,
-        tags: ['User Involvement', 'Effect Size'],
+        tags: ['Stakeholders & Users', 'Effect Size'],
         explanation: 'Meta-analyses found the benefit of user participation minimal to moderate. It was stronger ' +
             'on user attitudes and satisfaction than on productivity. Participation alone was not sufficient.'
     },
@@ -47,7 +47,7 @@ const staffQuestions = [
         c: 'Psychological involvement',
         e: 'Session count',
         mmr: 400,
-        tags: ['User Involvement', 'Engagement'],
+        tags: ['Stakeholders & Users', 'Engagement'],
         explanation: 'Research found that psychological involvement, where users see the system as important and ' +
             'personally relevant, correlates with system success more strongly than formal participation does. ' +
             'Attendance at meetings is not the same as care about the result.'
@@ -60,7 +60,7 @@ const staffQuestions = [
         c: 'Roughly flat',
         e: 'About 50 times',
         mmr: 400,
-        tags: ['Defect Cost', 'Evidence Base'],
+        tags: ['Problem Framing', 'Evidence Base'],
         explanation: 'Across 171 software projects, the effort to resolve an issue in a later phase was not ' +
             'consistently or substantially greater than soon after it was introduced. The 100-times figure traces ' +
             'to old reports, and no study found by the research measured it. In some project types, such as ' +
@@ -87,7 +87,7 @@ const staffQuestions = [
         c: 'Both rose',
         e: 'Costs rose',
         mmr: 400,
-        tags: ['Validation', 'Scientific Approach'],
+        tags: ['Validating Demand', 'Scientific Approach'],
         explanation: 'Two randomized trials with 116 and 759 firms found that the trained founders performed ' +
             'better, and also ended or changed more ideas. The firms were startups in Italy and Europe, not ' +
             'engineers on a customer site.'
@@ -100,7 +100,7 @@ const staffQuestions = [
         c: 'Judged value accurately',
         e: 'Investor orders',
         mmr: 400,
-        tags: ['Validation', 'Scientific Approach'],
+        tags: ['Validating Demand', 'Scientific Approach'],
         explanation: 'A follow-up study found that the trained founders ended projects because they recognized ' +
             'project value more accurately. Over five years, the control group caught up on the number of ' +
             'terminations.'
@@ -113,7 +113,7 @@ const staffQuestions = [
         c: 'Theory and evidence',
         e: 'Control group',
         mmr: 400,
-        tags: ['Validation', 'Theory and Evidence'],
+        tags: ['Validating Demand', 'Theory and Evidence'],
         explanation: 'A field experiment found higher economic performance for firms that used a ' +
             'theory-and-evidence approach than for firms that used evidence alone. More evidence without a theory ' +
             'to test did not give the same result.'
@@ -126,7 +126,7 @@ const staffQuestions = [
         c: 'Positively',
         e: 'Randomly',
         mmr: 400,
-        tags: ['Validation', 'Lean Startup'],
+        tags: ['Validating Demand', 'Lean Startup'],
         explanation: 'Studies found that lean startup practice works as its model predicts. Hypothesis ' +
             'formulation, probing and idea convergence link up, and lean startup capability relates to ' +
             'performance. These studies measured a relation, not a cause.'

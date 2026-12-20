@@ -11,4 +11,4 @@ QUIZ-384 and QUIZ-392, `llm-evaluation` between QUIZ-371 and QUIZ-379, and `agen
 QUIZ-474 and QUIZ-482.
 `ai-security` sat here between QUIZ-448 and QUIZ-456.
 */
-export const UNDER_CONVERSION = new Set();
+export const UNDER_CONVERSION = new Set(['customer-discovery']);

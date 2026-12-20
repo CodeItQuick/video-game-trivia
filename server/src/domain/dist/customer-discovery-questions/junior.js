@@ -9,7 +9,7 @@ const juniorQuestions = [
         c: 'Structured interviews',
         e: 'Thinking aloud',
         mmr: 100,
-        tags: ['Elicitation Technique', 'Interviews'],
+        tags: ['Elicitation Techniques', 'Interviews'],
         explanation: 'Systematic reviews of elicitation experiments found interviews among the most effective ' +
             'techniques, and structured interviews did best. Card sorting, ranking and thinking aloud tended to do ' +
             'worse than interviews. Most of these studies used students and a role-played customer.'
@@ -22,7 +22,7 @@ const juniorQuestions = [
         c: 'Unspoken needs',
         e: 'Interview fatigue',
         mmr: 100,
-        tags: ['Tacit Knowledge', 'Interviews'],
+        tags: ['Stakeholders & Users', 'Interviews'],
         explanation: 'In one interview study, 42 percent of practitioners named stakeholders who cannot put their ' +
             'needs into words as a challenge. It is among the elicitation issues that practitioners discuss most. ' +
             'Asking alone does not bring out what people do without thinking about it.'
@@ -35,7 +35,7 @@ const juniorQuestions = [
         c: 'Only partly',
         e: 'Very closely',
         mmr: 100,
-        tags: ['Validation', 'Stated Intentions'],
+        tags: ['Validating Demand', 'Stated Intentions'],
         explanation: 'Three meta-analyses agree that stated intentions only partly predict behavior. A ' +
             'medium-to-large change in intention produces only a small-to-medium change in what people do. These ' +
             'studies cover the general population, not software buyers in particular.'
@@ -48,7 +48,7 @@ const juniorQuestions = [
         c: 'Misjudged needs',
         e: 'Better than users',
         mmr: 100,
-        tags: ['Stakeholders', 'User Proxies'],
+        tags: ['Stakeholders & Users', 'User Proxies'],
         explanation: 'Studies found that business representatives and developers who stand in for end users ' +
             'misjudge what end users need. When end users take part early, the software fits their daily routine ' +
             'better. The person who pays for a system is often not the person who uses it.'
@@ -61,7 +61,7 @@ const juniorQuestions = [
         c: 'Different practice',
         e: 'Fewer users',
         mmr: 100,
-        tags: ['Observation', 'Tacit Knowledge'],
+        tags: ['Elicitation Techniques', 'Tacit Knowledge'],
         explanation: 'Observation studies found that work in place often differs from how people describe it. ' +
             'What analysts saw changed designs that interviews and meetings had already produced. People leave out ' +
             'steps that they no longer notice.'
@@ -74,7 +74,7 @@ const juniorQuestions = [
         c: 'Question wording',
         e: 'Room setup',
         mmr: 100,
-        tags: ['Interview Skill', 'Interviews'],
+        tags: ['Interviewing & Analyst Skill', 'Interviews'],
         explanation: 'Studies of student analysts found the most mistakes in how they worded questions, which ' +
             'questions they left out, and the order of the interview. They did not improve over three interviews ' +
             'without targeted feedback. Practice alone did not fix the mistakes.'
@@ -87,7 +87,7 @@ const juniorQuestions = [
         c: 'Playback review',
         e: 'Customer email',
         mmr: 100,
-        tags: ['Ambiguity', 'Interview Review'],
+        tags: ['Interviewing & Analyst Skill', 'Interview Review'],
         explanation: 'In a study of elicitation interviews, reviewers of the recordings found 68 percent of all ' +
             'ambiguities discovered. Only 32 percent came up during the interviews. Listening again catches what ' +
             'the interviewer missed in the moment.'
@@ -100,7 +100,7 @@ const juniorQuestions = [
         c: 'Much less',
         e: 'Much more',
         mmr: 100,
-        tags: ['Tacit Knowledge', 'Interview Review'],
+        tags: ['Interviewing & Analyst Skill', 'Interview Review'],
         explanation: 'A study found that analysts recall much more than they write down. Domain elements became ' +
             'much more visible when researchers asked the analysts directly than when the analysts wrote a report. ' +
             'Ask the analyst, not only the document.'
@@ -113,7 +113,7 @@ const juniorQuestions = [
         c: 'Missing requirements',
         e: 'Lower costs',
         mmr: 100,
-        tags: ['Stakeholders', 'Identification'],
+        tags: ['Stakeholders & Users', 'Identification'],
         explanation: 'Studies link missing stakeholders to missing requirements, to late requirements from ' +
             'critical stakeholders, and to rising project costs. Research also reports the belief that direct users ' +
             'and the development team are the only stakeholders. That belief is how people get missed.'

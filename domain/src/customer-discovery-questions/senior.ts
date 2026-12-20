@@ -7,7 +7,7 @@ const seniorQuestions = [
         c: 'Negligible effect',
         e: 'Large harm',
         mmr: 300,
-        tags: ['Elicitation Technique', 'Representations'],
+        tags: ['Elicitation Techniques', 'Representations'],
         explanation: 'A systematic review that aggregated elicitation experiments found no significant positive ' +
             'effect from intermediate representations, such as models or diagrams, used during elicitation. The ' +
             'drawing feels productive, but the studies did not show a gain.'
@@ -20,7 +20,7 @@ const seniorQuestions = [
         c: 'Mix by situation',
         e: 'Prototypes only',
         mmr: 300,
-        tags: ['Elicitation Technique', 'Technique Choice'],
+        tags: ['Elicitation Techniques', 'Technique Choice'],
         explanation: 'Reviews found that no single technique suits every situation. Effectiveness depends on the ' +
             'product, the stakeholders and the type of information. Practitioners use several techniques in one ' +
             'project.'
@@ -33,7 +33,7 @@ const seniorQuestions = [
         c: 'Procedural prompts',
         e: 'Fewer questions',
         mmr: 300,
-        tags: ['Interview Skill', 'Prompts'],
+        tags: ['Elicitation Techniques', 'Prompts'],
         explanation: 'Research on elicitation prompts found that procedural prompts, which work around the limits ' +
             'of human thinking, produce more meaningful requirements than simple interrogatory prompts such as who, ' +
             'what and why.'
@@ -46,7 +46,7 @@ const seniorQuestions = [
         c: 'Small but positive',
         e: 'Exactly zero',
         mmr: 300,
-        tags: ['Analyst Knowledge', 'Domain Knowledge'],
+        tags: ['Interviewing & Analyst Skill', 'Domain Knowledge'],
         explanation: 'Experiments found that analyst domain knowledge has a small but statistically significant ' +
             'positive effect on elicitation effectiveness. It is not the main factor: the interviewee had a larger ' +
             'influence.'
@@ -59,7 +59,7 @@ const seniorQuestions = [
         c: 'Interviewee',
         e: 'Interview length',
         mmr: 300,
-        tags: ['Stakeholders', 'Analyst Knowledge'],
+        tags: ['Interviewing & Analyst Skill', 'Analyst Knowledge'],
         explanation: 'An experiment found that the interviewee had a larger influence on elicitation effectiveness ' +
             'than the analyst\'s domain knowledge. General requirements training and interview experience also ' +
             'helped. Who you talk to matters more than what the analyst already knows.'
@@ -72,7 +72,7 @@ const seniorQuestions = [
         c: 'Unchecked assumptions',
         e: 'Too many questions',
         mmr: 300,
-        tags: ['Analyst Knowledge', 'Domain Knowledge'],
+        tags: ['Interviewing & Analyst Skill', 'Domain Knowledge'],
         explanation: 'Studies found that domain knowledge works in both directions. It helps communication with ' +
             'the customer. It also leads the analyst to tacit assumptions, and to skip issues that seem obvious.'
     },
@@ -84,7 +84,7 @@ const seniorQuestions = [
         c: 'Significant effect',
         e: 'Harmful effect',
         mmr: 300,
-        tags: ['Stakeholders', 'Selection'],
+        tags: ['Stakeholders & Users', 'Selection'],
         explanation: 'A study found that a choice of stakeholders by role, knowledge and communication skill has a ' +
             'significant effect on the elicitation phase. The elicitation phase in turn has a significant effect on ' +
             'requirements quality.'
@@ -97,7 +97,7 @@ const seniorQuestions = [
         c: 'Collaborative critical system',
         e: 'Solo utility script',
         mmr: 300,
-        tags: ['Observation', 'Technique Choice'],
+        tags: ['Elicitation Techniques', 'Technique Choice'],
         explanation: 'A study found ethnography most useful for collaborative systems, critical systems, ' +
             'cross-domain projects, high-budget projects, and projects where the analyst lacks domain expertise. A ' +
             'small, familiar, single-user tool is the weakest case for it.'
@@ -123,7 +123,7 @@ const seniorQuestions = [
         c: 'Incomplete requirements',
         e: 'Excess budget',
         mmr: 300,
-        tags: ['Requirements', 'Project Risk'],
+        tags: ['Problem Framing', 'Project Risk'],
         explanation: 'A large international survey found incomplete requirements, communication flaws and moving ' +
             'targets among the common elicitation problems. Their consequences were critical, and project failure ' +
             'was among them.'
