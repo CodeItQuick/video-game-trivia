@@ -435,7 +435,7 @@ describe('systems_integration lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['systems_integration']).toHaveLength(328);
+        expect(lessonBanks['systems_integration']).toHaveLength(400);
     });
 });
 

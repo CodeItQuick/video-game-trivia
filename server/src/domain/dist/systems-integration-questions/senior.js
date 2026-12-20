@@ -903,5 +903,203 @@ const seniorQuestions = [
         tags: ['Standards & Data Exchange', 'Hybrid Connections'],
         explanation: 'When sending and receiving systems for product data have different characteristics, the hybrid connection is less efficient than one between matching systems. The evidence is one field study of French retailers.'
     },
+    {
+        setup: 'During rule extraction at a port operator, the code and the design documents disagree on a fee rule.',
+        question: 'Which source do you trust for the fee rule?',
+        a: 'The documents',
+        b: 'A vote',
+        c: 'The code',
+        e: 'The newest memo',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Documentation Drift'],
+        explanation: 'When a legacy system is reverse engineered, its code is a more reliable source of its rules than its documentation. The documentation drifts as the system changes.'
+    },
+    {
+        setup: 'A small supplier of your client integrates with a powerful buyer through buyer-specific IT.',
+        question: 'How does the supplier secure its share of benefits?',
+        a: 'Social closeness',
+        b: 'Public pressure',
+        c: 'Buyer dependence',
+        e: 'Price discounts',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Power and Benefits'],
+        explanation: 'A survey of suppliers and Brazilian buyer-supplier cases found that a supplier got its share of integration benefits through the buyer\'s dependence on it. A close social relationship did not secure that share.'
+    },
+    {
+        setup: 'A test suite mocks a client\'s shipping API. The real API changed its error codes last month.',
+        question: 'Which mocking challenge does this case show?',
+        a: 'Slow mocks',
+        b: 'Mock naming',
+        c: 'Behavior compatibility',
+        e: 'Mock storage',
+        mmr: 300,
+        tags: ['Integration Failures', 'Mock Fidelity'],
+        explanation: 'Developers report that keeping the behavior of a mock compatible with the real dependency is one of the main challenges of mocking. A mock that keeps the old error codes passes while the real call fails.'
+    },
+    {
+        setup: 'A web API provider plans to deprecate an operation that your integration calls.',
+        question: 'Where do most providers announce such deprecations?',
+        a: 'Response headers',
+        b: 'Error codes',
+        c: 'Release notes',
+        e: 'Postal mail',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Deprecation Notices'],
+        explanation: 'Most web APIs announce deprecation in blogs or release notes rather than in the API response. Watch the provider channels, not only the responses. The data covers 1,368 RESTful APIs.'
+    },
+    {
+        setup: 'Your client exports bulk FHIR data from an Epic site. Bulk FHIR export is a certified standard API.',
+        question: 'How did Epic export speed compare with other vendors?',
+        a: 'Much faster',
+        b: 'About the same',
+        c: 'Much slower',
+        e: 'Not measured',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Bulk Export'],
+        explanation: 'Bulk FHIR export ran at 1,555 to 2,500 resources per minute at three Epic sites, over 8,000 at Oracle Cerner and 12,000 at a custom HIE build. The study covers five US sites in 2023.'
+    },
+    {
+        setup: 'A car leasing firm replaced a 6.4-million-line system. A client asks if the first try worked.',
+        question: 'What did such large replacements often have first?',
+        a: 'Quick wins',
+        b: 'No major issues',
+        c: 'Failed attempts',
+        e: 'Extra funding',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Failed Attempts'],
+        explanation: 'Case reports of large legacy replacements, including this one, record earlier failed attempts by redevelopment, automated conversion or a standard package. The evidence is three case reports.'
+    },
+    {
+        setup: 'A buyer with strong digital systems links to a small supplier. A teammate says the shared platform replaces trust.',
+        question: 'What protected small suppliers from buyer opportunism?',
+        a: 'Legal contracts',
+        b: 'Shared platform',
+        c: 'Relational governance',
+        e: 'Data audits',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Digital Asymmetry'],
+        explanation: 'A survey of 125 Korean SME suppliers found that a large gap in digital capability made the supplier more dependent and exposed to buyer opportunism. Only relational governance protected it, and legal contracts did not.'
+    },
+    {
+        setup: 'A client treats a big commercial API as bug-free. Researchers ran 15 days of black-box tests on such APIs.',
+        question: 'How many bugs did testing 13 industrial APIs find?',
+        a: 'About 2',
+        b: 'About 25',
+        c: 'About 254',
+        e: 'About 2540',
+        mmr: 300,
+        tags: ['Integration Failures', 'API Faults'],
+        explanation: 'Fifteen days of automated black-box testing of 13 industrial APIs gave 254 bugs. Faults were confirmed in the APIs of Amadeus, Foursquare, Yelp and YouTube.'
+    },
+    {
+        setup: 'A minor npm dependency update breaks the build of your partner adapter package.',
+        question: 'What share of dependent packages did such breaks affect?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'About 12 percent',
+        e: 'Under 1 percent',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Recovery'],
+        explanation: 'About 12 percent of dependent npm packages were affected by a breaking non-major update. Clients recovered from about half of those breaks without a code change.'
+    },
+    {
+        setup: 'A research program holds the same patients records in both FHIR and OMOP, another data standard.',
+        question: 'How many visit dates appeared in both sources?',
+        a: 'All of them',
+        b: 'About 90 percent',
+        c: 'About 16 percent',
+        e: 'None',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'FHIR and OMOP'],
+        explanation: 'For 29,512 participants with both FHIR and OMOP data, only 15.9 percent of visit dates appeared in both. The FHIR data came from patient-mediated pulls, so the two sources were gathered differently.'
+    },
+    {
+        setup: 'A bank client plans its cloud migration budget around compute and storage prices.',
+        question: 'Which cost did migrating banks underestimate most?',
+        a: 'Storage fees',
+        b: 'Compute time',
+        c: 'App dependencies',
+        e: 'Software licenses',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Application Dependencies'],
+        explanation: 'Ten international corporate banks exceeded their cloud migration budgets, and the management of dependencies between applications was the most underestimated cost. The study covers banks only.'
+    },
+    {
+        setup: 'A client blames last year\'s failed outsourcing deal on loose contract wording.',
+        question: 'What did a meta-analysis find mattered more than contracts?',
+        a: 'Vendor home location',
+        b: 'Total contract length',
+        c: 'Trust and communication',
+        e: 'Overall price level',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Outsourcing'],
+        explanation: 'A meta-analysis of 62 IT outsourcing studies found that relational factors such as trust, communication and knowledge sharing explained success more than contract terms did.'
+    },
+    {
+        setup: 'A fintech webhook platform switched to retries chosen by failure category.',
+        question: 'What happened to total retry load?',
+        a: 'Rose 68 percent',
+        b: 'Stayed flat',
+        c: 'Fell 68 percent',
+        e: 'Fell 5 percent',
+        mmr: 300,
+        tags: ['Integration Failures', 'Webhook Retries'],
+        explanation: 'In a replay of about one million webhook deliveries, retry behavior chosen by failure category cut total retry load by 68 percent. Delivery success held at 99.35 percent, and median recovery latency fell from 10 minutes to 1 minute.'
+    },
+    {
+        setup: 'A partner API has ambiguous and incomplete docs, and a rival vendor offers a similar API.',
+        question: 'What did surveyed developers say such doc problems caused?',
+        a: 'Faster learning',
+        b: 'Fewer tickets',
+        c: 'API abandonment',
+        e: 'Higher ratings',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Switching APIs'],
+        explanation: 'Developers named several documentation problems as blockers that made them change to another API. Ambiguity, incompleteness and incorrectness were the most severe problems.'
+    },
+    {
+        setup: 'The client wants mainframe functions exposed as APIs, a set of web calls, by its junior developers alone.',
+        question: 'Whose effort does mainframe API exposure take?',
+        a: 'Junior web developers',
+        b: 'Outside UX designers',
+        c: 'Senior mainframe staff',
+        e: 'Database admins only',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Mainframe APIs'],
+        explanation: 'Exposing mainframe functions as APIs took significant effort from experienced mainframe developers. Static analysis tools cut part of that work. The studies were written by IBM.'
+    },
+    {
+        setup: 'A client plans its first offshore integration project, and the tasks are complex.',
+        question: 'How does task complexity affect hidden cost underestimation?',
+        a: 'Shrinks it',
+        b: 'Leaves it',
+        c: 'Grows it',
+        e: 'Removes it',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Hidden Costs'],
+        explanation: 'Survey data found that the underestimation of hidden outsourcing costs grows with task complexity and shrinks with experience. A first complex project carries the largest risk.'
+    },
+    {
+        setup: 'On a joint infrastructure project, you spend hours to link the client team with the vendor team.',
+        question: 'Through what do such activities mainly raise performance?',
+        a: 'Lower costs',
+        b: 'Fewer meetings',
+        c: 'Better collaboration',
+        e: 'Stricter control',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Boundary Spanners'],
+        explanation: 'A study of 158 lead public managers in Dutch infrastructure projects found that boundary spanning raised project performance mainly through better collaboration. Global software project cases agreed.'
+    },
+    {
+        setup: 'You serve as the boundary spanner between three client groups on an integration.',
+        question: 'What helps a spanner integrate knowledge across groups?',
+        a: 'Holding senior rank',
+        b: 'Waiting for requests',
+        c: 'Knowing who knows',
+        e: 'Avoiding direct contact',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Boundary Spanners'],
+        explanation: 'Studies of engineering consultants and software teams found that a boundary spanner integrated knowledge better when the spanner knew who knows what in each group and acted proactively.'
+    },
 ];
 exports.default = seniorQuestions;

@@ -89,8 +89,9 @@ describe('the floor under each Systems Integration category', () => {
     // QUIZ-1046 raised it to 32 with round 2.
     // QUIZ-1047 raised it to 48 with round 3.
     // QUIZ-1048 raised it to 62 with round 4.
+    // QUIZ-1049 raised it to 80 with round 5.
     // Each round raises it to the new minimum.
-    const QUESTIONS_PER_CATEGORY = 62;
+    const QUESTIONS_PER_CATEGORY = 80;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = SYSTEMS_INTEGRATION_CATEGORIES.filter(

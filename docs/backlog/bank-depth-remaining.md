@@ -733,7 +733,7 @@ About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
 ---
 
 ### QUIZ-1049 · Grow the Systems Integration bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1048
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -747,6 +747,8 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20. **72 questions appended, 18 a tier, taking the bank from 328 to 400**, 100 a tier. Floor ratcheted to 80. Grid totals by line, in category order: 80 80 80 80 80 , with 0 empty cells. The gates caught three `c` keys whose shape stood out, all reworded with the key kept. Entry diff **72 added, 0 changed, 0 removed**. Domain 1131 and server 446 tests pass, and the domain linter reports 0 errors.
 
 ---
 
@@ -1714,7 +1716,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1046 | Grow the Systems Integration bank, round 2 of five | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1047 | Grow the Systems Integration bank, round 3 of five | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1048 | Grow the Systems Integration bank, round 4 of five | E72 Systems Integration Bank Depth | P2 | Yes |
-| QUIZ-1049 | Grow the Systems Integration bank, round 5 of five | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1049 | Grow the Systems Integration bank, round 5 of five | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1050 | Group the Pilots & Handover bank into categories | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1051 | Hold the Pilots & Handover tiers level and ratchet a per-category floor | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1052 | Take the Pilots & Handover ledger to L3 | E73 Pilots & Handover Bank Depth | P2 | No |

@@ -903,5 +903,203 @@ const juniorQuestions = [
         tags: ['Legacy Modernization', 'Record Migration'],
         explanation: 'In one migration of 13,000 patient records, most discordant charts came from missing or wrongly entered data. The study covers one genetics database moved between two commercial tools.'
     },
+    {
+        setup: 'On a joint project, you are the boundary spanner, the person who links your firm with the client team.',
+        question: 'What do boundary spanning activities like yours raise?',
+        a: 'Contract value',
+        b: 'Headcount',
+        c: 'Project performance',
+        e: 'Legal clarity',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Boundary Spanners'],
+        explanation: 'Studies of Dutch infrastructure projects and global software projects found that boundary spanning activities raised project performance. The effect came mainly through better collaboration.'
+    },
+    {
+        setup: 'A teammate says that a commercial API used by millions of applications has no bugs left.',
+        question: 'What did black-box testing of such APIs find?',
+        a: 'No bugs',
+        b: 'Only typos',
+        c: 'Real faults',
+        e: 'Speed gains',
+        mmr: 100,
+        tags: ['Integration Failures', 'API Faults'],
+        explanation: 'Automated black-box testing of 13 industrial APIs for 15 days gave 254 bugs, with confirmed faults in the APIs of Amadeus, Foursquare, Yelp and YouTube. Wide use does not make an API fault-free.'
+    },
+    {
+        setup: 'Your client and a supplier both use the EDIFACT standard for orders. A teammate expects zero mapping work.',
+        question: 'How do EDI partners usually settle the message format?',
+        a: 'Standard decides',
+        b: 'Random choice',
+        c: 'Per relationship',
+        e: 'Vendor default',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'EDI Agreements'],
+        explanation: 'Case and standards analyses found that each trading relationship negotiates its own subset and local meaning of the standard EDI message. The dominant partner usually decides it. The studies date from 1994 to 2000.'
+    },
+    {
+        setup: 'Public sector analysts write requirements for a new case system that replaces a legacy one.',
+        question: 'What do legacy replacement requirements often copy?',
+        a: 'Competitor products',
+        b: 'Vendor templates',
+        c: 'Legacy features',
+        e: 'Industry standards',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Replacement Requirements'],
+        explanation: 'Public sector practitioners reported that requirements for a replacement often copy legacy features and the processes that the legacy system shaped. The evidence comes from one survey and a series of interviews.'
+    },
+    {
+        setup: 'Your client wants to share production data with three partner firms, and the APIs are ready.',
+        question: 'What else commonly holds back data sharing between firms?',
+        a: 'Slow networks',
+        b: 'Time zones',
+        c: 'Unclear ownership',
+        e: 'Old hardware',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Data Sharing'],
+        explanation: 'Interviews and case studies found that unclear data ownership, unclear decision rights and commercial sensitivity hold back data sharing between organizations. Technical barriers are only part of the problem.'
+    },
+    {
+        setup: 'Your platform sends webhooks to customers and retries every failed delivery the same way.',
+        question: 'What retry approach cut load on one fintech platform?',
+        a: 'Fixed retries',
+        b: 'No retries',
+        c: 'Category-based retries',
+        e: 'Unlimited retries',
+        mmr: 100,
+        tags: ['Integration Failures', 'Webhook Retries'],
+        explanation: 'On one fintech webhook platform, retry behavior chosen by failure category kept delivery success at 99.35 percent and cut total retry load by 68 percent. The result comes from a replay simulation, and the sender controlled the retry policy.'
+    },
+    {
+        setup: 'Each partner in a research network checks its own data against the common model before it submits.',
+        question: 'What did central checks across partners find?',
+        a: 'Nothing new',
+        b: 'Only duplicates',
+        c: 'Missed issues',
+        e: 'Fewer rows',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Partner Data Quality'],
+        explanation: 'Central checks across all partners found problems that local conformance checks missed. In one network, 37 of 56 contributing sites showed issues. The evidence comes from US clinical research networks.'
+    },
+    {
+        setup: 'You must recover the business rules of a client legacy billing system. Its manuals are twenty years old.',
+        question: 'Which source of legacy business rules is more reliable?',
+        a: 'The manuals',
+        b: 'User memory',
+        c: 'The code',
+        e: 'Vendor brochures',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Rule Extraction'],
+        explanation: 'Industrial rule extraction work found the code a more reliable source of rules than the documentation. The documentation drifts as the system changes, and the code is what runs.'
+    },
+    {
+        setup: 'Your client debates whether to open a public API for third-party developers.',
+        question: 'How did firms with public APIs grow versus similar firms?',
+        a: 'Much slower',
+        b: 'Equally fast',
+        c: 'Notably faster',
+        e: 'Slightly slower',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Public APIs'],
+        explanation: 'A study of US public firms found that firms that opened public APIs grew notably more over 16 years than similar firms. Part of the work was funded by API vendors, and public APIs also raised data breach risk.'
+    },
+    {
+        setup: 'You track outages of a cloud service that your client uses. Its operators publish their own reports.',
+        question: 'What do user reports add to operator reports?',
+        a: 'Nothing new',
+        b: 'Only duplicates',
+        c: 'Extra failures',
+        e: 'Fewer details',
+        mmr: 100,
+        tags: ['Integration Failures', 'Failure Reports'],
+        explanation: 'For 12 cloud services over 16 months, user reports captured the major failures that operators reported. They also captured additional failures that operators did not report.'
+    },
+    {
+        setup: 'Your client consumer website will add a social sign-in button.',
+        question: 'Which providers dominate third-party sign-on on the web?',
+        a: 'Small startups',
+        b: 'Local banks',
+        c: 'Few giants',
+        e: 'Many equals',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Social Sign-In'],
+        explanation: 'Crawls of top websites found that 58 percent of the top 10,000 sites with a login accept Google, Facebook or Apple. Third-party sign-on is concentrated in a few large providers. This covers consumer sites, not enterprise federation.'
+    },
+    {
+        setup: 'A bank client says its cloud migration will cut running costs and stay well under budget.',
+        question: 'What happened to the budgets of migrating banks?',
+        a: 'Stayed under',
+        b: 'Matched exactly',
+        c: 'Were exceeded',
+        e: 'Were halved',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Cloud Budgets'],
+        explanation: 'Ten international corporate banks underestimated the cost of their cloud migrations and exceeded their budgets. The study covers banks only.'
+    },
+    {
+        setup: 'A client expects its new eBusiness portal alone to speed up its operations.',
+        question: 'Through what do eBusiness tools improve operations?',
+        a: 'Direct effect',
+        b: 'Lower prices',
+        c: 'Partner integration',
+        e: 'Staff cuts',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'eBusiness'],
+        explanation: 'One manufacturing survey found that eBusiness technologies gave no direct operational benefit. The benefit came through the supplier and customer integration that they supported.'
+    },
+    {
+        setup: 'A trauma registry wants to receive its data through FHIR, the health exchange standard.',
+        question: 'How much registry data did FHIR cover on average?',
+        a: 'None',
+        b: 'About a fifth',
+        c: 'About 80 percent',
+        e: 'All of it',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Registry Mapping'],
+        explanation: 'A mapping study found that on average about 80 percent of required registry data elements mapped to FHIR, at 71, 77 and 92 percent for three registries. The standard covered most fields, not all. It is one study.'
+    },
+    {
+        setup: 'A client asks why other organizations modernize their legacy systems.',
+        question: 'Which modernization reason do organizations give most often?',
+        a: 'Brand image',
+        b: 'Staff morale',
+        c: 'Lower cost',
+        e: 'Vendor pressure',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Modernization Drivers'],
+        explanation: 'A rapid review of 126 studies found that lower operating cost, better performance and scalability, and less complexity are the most common reasons for modernization. These are stated reasons, not measured results.'
+    },
+    {
+        setup: 'A client plans to let go of all its IT staff once the vendor takes over integration.',
+        question: 'Which firms gain more from IT outsourcing?',
+        a: 'Firms cutting staff',
+        b: 'Smaller firms',
+        c: 'Firms keeping staff',
+        e: 'Newer firms',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Client Capability'],
+        explanation: 'A meta-analysis and a panel of about 300 US firms found that client-side IT capability matters for outsourcing success. Firms that kept internal IT staff gained more from outsourcing.'
+    },
+    {
+        setup: 'A client starts an ERP rollout, a single business suite, to replace several older systems.',
+        question: 'Which challenge ranks among the top ten for ERP?',
+        a: 'Hardware shipping',
+        b: 'Office relocation',
+        c: 'Data migration',
+        e: 'Brand redesign',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'ERP Challenges'],
+        explanation: 'A systematic review of 53 studies ranked system integration and data conversion or migration among the ten most frequently reported ERP implementation challenges. Frequency of report is not the same as size of impact.'
+    },
+    {
+        setup: 'Your client merged with another bank and must combine their information systems.',
+        question: 'What helps post-merger systems integration succeed?',
+        a: 'Less communication',
+        b: 'Excluding users',
+        c: 'Good planning',
+        e: 'Junior team',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Mergers'],
+        explanation: 'Studies of US mergers and three Brazilian banks found that post-merger IS integration succeeded more often with good planning. Communication to the IS function, end-user involvement and an expert team also helped.'
+    },
 ];
 exports.default = juniorQuestions;

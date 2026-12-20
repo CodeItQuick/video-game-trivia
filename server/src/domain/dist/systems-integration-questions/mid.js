@@ -903,5 +903,203 @@ const midQuestions = [
         tags: ['Organizations & Partners', 'Commitment'],
         explanation: 'Surveys of US supply chain practitioners found that information sharing and relationship-specific investments built trust between partners. Trust in turn drove commitment.'
     },
+    {
+        setup: 'You review an Android app that calls a client API over a mobile network.',
+        question: 'How common are network defects in Android apps?',
+        a: 'Very rare',
+        b: 'About half',
+        c: 'Nearly all',
+        e: 'A quarter',
+        mmr: 200,
+        tags: ['Integration Failures', 'Mobile Networking'],
+        explanation: 'A static checker found network programming defects in 99 percent of 285 Android apps. Developers often ignored or misused the fault-tolerant APIs of network libraries. The finding covers Android apps only.'
+    },
+    {
+        setup: 'Your client joins a large retailer EDI network, where business documents move in a standard format.',
+        question: 'Who usually decides the message subset in that pairing?',
+        a: 'A regulator',
+        b: 'The smaller firm',
+        c: 'The dominant partner',
+        e: 'A random draw',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'EDI Power'],
+        explanation: 'Each EDI trading relationship negotiates its own subset and local meaning of the standard message, and the dominant partner usually decides it. The evidence is qualitative and dates from 1994 to 2000.'
+    },
+    {
+        setup: 'A project lead asks when data cleansing pays off on a customer migration.',
+        question: 'When does cleansing lower migration cost and risk?',
+        a: 'After go-live',
+        b: 'At no point',
+        c: 'Before migration',
+        e: 'During audits',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Data Cleansing'],
+        explanation: 'A survey of 25 large companies and business cases from practice found that data cleansing before the migration lowers its cost and risk. Data quality determined the success of the projects.'
+    },
+    {
+        setup: 'A buyer and its supplier join a collaborative integration program together.',
+        question: 'What do suppliers use information sharing to protect?',
+        a: 'Their prices',
+        b: 'Their brand',
+        c: 'Specific investments',
+        e: 'Their staff',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Buyer and Supplier'],
+        explanation: 'Separate surveys of buyers and suppliers found that the two sides value different things. Suppliers used information sharing and joint effort to safeguard their relationship-specific investments.'
+    },
+    {
+        setup: 'Your IoT client sends MQTT messages through a RabbitMQ broker. Robustness tests fed invalid input to both.',
+        question: 'Which part was the weakest link?',
+        a: 'Message broker',
+        b: 'Network stack',
+        c: 'Client library',
+        e: 'Disk storage',
+        mmr: 200,
+        tags: ['Integration Failures', 'Messaging Middleware'],
+        explanation: 'In robustness tests of ActiveMQ and RabbitMQ, the brokers were highly robust. The client libraries failed more often on invalid input, because they passed invalid messages to lower layers. The evidence is one study.'
+    },
+    {
+        setup: 'A research network finds hundreds of data quality issues in partner submissions to its common model.',
+        question: 'Where did most of those issues come from?',
+        a: 'Network servers',
+        b: 'Transformation code',
+        c: 'Source data',
+        e: 'Report tools',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Issue Sources'],
+        explanation: 'In a pediatric research network, 83 percent of data quality issues came from the source data and 9 percent from errors in the transformation into the common model. It is one network.'
+    },
+    {
+        setup: 'A hospital must check its migrated health records but cannot review every one.',
+        question: 'Which validation approach found no errors for 12 months?',
+        a: 'Manual browsing',
+        b: 'User reports',
+        c: 'Random sampling',
+        e: 'Vendor sign-off',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Migration Validation'],
+        explanation: 'One hospital validated its migrated records with a statistically sized random sample for each data type. No errors in the migrated data appeared during 12 months after go-live.'
+    },
+    {
+        setup: 'A client spends months on tighter contract terms for its new IT outsourcing vendor.',
+        question: 'What explains outsourcing success more than contract terms?',
+        a: 'Vendor size',
+        b: 'Low price',
+        c: 'Relational factors',
+        e: 'Contract length',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Outsourcing'],
+        explanation: 'A meta-analysis of 62 IT outsourcing studies and a survey of business process outsourcing ventures found that trust, communication and knowledge sharing explained success more than contract terms did.'
+    },
+    {
+        setup: 'Your microservices exchange events with a partner system, and the team posts questions online.',
+        question: 'Which problem do event-based developers often report?',
+        a: 'CSS layout',
+        b: 'Screen readers',
+        c: 'Event ordering',
+        e: 'Print styling',
+        mmr: 200,
+        tags: ['Integration Failures', 'Event Messaging'],
+        explanation: 'A study of over 8,000 Stack Overflow questions found that developers of event-based microservices meet problems with large payloads, event schemas, debugging event flows, and event dependencies and ordering.'
+    },
+    {
+        setup: 'A supplier sends product data by batch file. The retailer receiving system expects real-time messages.',
+        question: 'How did such mismatched connections perform in a field study?',
+        a: 'More efficient',
+        b: 'Equally efficient',
+        c: 'Less efficient',
+        e: 'Fully offline',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Hybrid Connections'],
+        explanation: 'A field study of product data flows to French retailers found that a hybrid connection, between sending and receiving systems with different characteristics, is less efficient than one between matching systems.'
+    },
+    {
+        setup: 'A government data migration team assumes that data quality is a purely technical job.',
+        question: 'Who took part in most data migration processes?',
+        a: 'Database admins',
+        b: 'Vendors only',
+        c: 'Governance roles',
+        e: 'External auditors',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Data Governance'],
+        explanation: 'In one central government case, non-technical data governance roles took part in 65 percent of the migration processes. Most data quality work in that migration was not technical.'
+    },
+    {
+        setup: 'Your client outsources its integration build and plans to drop its own technical knowledge.',
+        question: 'What helps an outsourced software project go better?',
+        a: 'Lower vendor price',
+        b: 'Fewer status meetings',
+        c: 'Retained client knowledge',
+        e: 'Bigger vendor firm',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Client Knowledge'],
+        explanation: 'Studies of outsourced IT projects found that projects went better when the client kept its own knowledge of the technologies. A fit of business and technical knowledge across client and vendor also helped.'
+    },
+    {
+        setup: 'A benchmark of popular web APIs ran from many regions in 2015 and again in 2018.',
+        question: 'How did API availability compare between the two years?',
+        a: 'Stayed same',
+        b: 'Stayed perfect',
+        c: 'Changed somewhat',
+        e: 'Hit zero',
+        mmr: 200,
+        tags: ['Integration Failures', 'API Quality'],
+        explanation: 'Two three-month geo-distributed benchmarks found that the availability and latency of popular web APIs varied between years. They also varied with client location and during one measurement period.'
+    },
+    {
+        setup: 'A government requires electronic invoices from its suppliers. A client expects firms to e-invoice each other next.',
+        question: 'What happened to e-invoicing between firms?',
+        a: 'Became universal',
+        b: 'Was banned',
+        c: 'Stayed low',
+        e: 'Replaced EDI',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'E-Invoicing'],
+        explanation: 'After a 2015 public-sector mandate in Slovenia, uptake between firms stayed low. In Sweden, 42 percent of firms sent e-invoices in 2016, more often firms with government clients. The mandate did not carry over by itself.'
+    },
+    {
+        setup: 'A vendor quotes the cost to reverse engineer a legacy system by the number of business rules.',
+        question: 'What drives the cost of reverse engineering?',
+        a: 'Rule count',
+        b: 'User count',
+        c: 'Code size',
+        e: 'Screen count',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Reengineering Cost'],
+        explanation: 'The cost to reverse engineer or reengineer a legacy system grows with the size and complexity of the code, not with the number of rules recovered. The evidence comes from one evaluation at BT and one cost framework.'
+    },
+    {
+        setup: 'A client says its requirements document gives the offshore vendor all the domain knowledge it needs.',
+        question: 'What drives the client extra coordination costs here?',
+        a: 'Vendor greed',
+        b: 'Tool licenses',
+        c: 'Knowledge gaps',
+        e: 'Exchange rates',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Knowledge Transfer'],
+        explanation: 'Six offshored projects at one German financial firm showed much higher client costs when the work needed knowledge of client processes and systems. The costs came from knowledge gaps, not vendor opportunism.'
+    },
+    {
+        setup: 'The board of a client fears a large legacy replacement and asks how such projects usually unfold.',
+        question: 'What do large legacy replacement case reports often record?',
+        a: 'Instant success',
+        b: 'No prior attempts',
+        c: 'Earlier failures',
+        e: 'Zero cost',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Replacement History'],
+        explanation: 'Several case reports of large legacy replacements record one or more failed attempts, by redevelopment, automated conversion or a standard package, before the approach that succeeded. The evidence is three case reports.'
+    },
+    {
+        setup: 'A platform owner copies a feature that your client sells on its marketplace.',
+        question: 'Which complementor response reduced dependence on the platform?',
+        a: 'Holding position',
+        b: 'Deeper commitment',
+        c: 'Diversifying away',
+        e: 'Price cuts',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Platform Dependence'],
+        explanation: 'A 14-year study of four enterprise software platform partnerships found that complementors that diversified after an adverse move reduced their dependence. Those that held their old position became more dependent.'
+    },
 ];
 exports.default = midQuestions;

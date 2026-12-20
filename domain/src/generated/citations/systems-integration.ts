@@ -220,6 +220,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Did user reports miss major operator-reported failures?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-194",
+            "claim": "User reports of cloud failures capture the major failures that operators report on their own, and they also capture additional failures that operators do not report.",
+            "grade": "moderate",
+            "boundary": "12 cloud services over 16 months in 2019 and 2020, user reports from one aggregator, compared with operator reports.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 254,
+                    "title": "Empirical Characterization of User Reports about Cloud Failures",
+                    "url": "https://consensus.app/papers/details/w:8aeca78c-a7eb-4e43-9bb2-f52d9b5cea11/?utm_source=claude_desktop",
+                    "authors": "Sacheendra Talluri et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 45,
+                    "title": "Cloud Uptime Archive: Open-Access Availability Data of Web, Cloud, and Gaming Services",
+                    "url": "https://consensus.app/papers/details/w:54e66a03-de26-4b41-914a-6e29ddbbe0b5/?utm_source=claude_desktop",
+                    "authors": "Sacheendra Talluri",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Do first and last names identify one person?": [
         {
             "area": "systems_integration",
@@ -414,6 +440,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How common are network defects in Android apps?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-188",
+            "claim": "Network programming defects are pervasive in Android apps: a static checker found them in 99 percent of 285 apps, and developers often ignore or misuse the fault-tolerant APIs of network libraries.",
+            "grade": "moderate",
+            "boundary": "Android apps only. One thesis with 90 studied defects and 285 checked apps, and one study of 50 open-source apps.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 245,
+                    "title": "Tooling and Language Support for Robust and Easy Network Programming of Mobile Applications",
+                    "url": "https://consensus.app/papers/details/w:29ca646f-1acd-4d9f-869e-6d9583c6de13/?utm_source=claude_desktop",
+                    "authors": "Xinxin Jin",
+                    "year": 2017
+                },
+                {
+                    "n": 246,
+                    "title": "Studying eventual connectivity issues in Android apps",
+                    "url": "https://consensus.app/papers/details/w:38866817-6569-4b5e-be74-e0a939f10fe5/?utm_source=claude_desktop",
+                    "authors": "Camilo Escobar-Velásquez et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "How common are timeout problems in cloud servers?": [
         {
             "area": "systems_integration",
@@ -533,6 +585,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:5c6746ae-2777-4d5a-8f71-8a248ec0d92e/?utm_source=claude_desktop",
                     "authors": "Jostein Jensen and Åsmund Ahlmann Nyre",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "How did API availability compare between the two years?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-189",
+            "claim": "The availability and latency of popular web APIs vary with the geographic location of the client, during one measurement period, and between years.",
+            "grade": "moderate",
+            "boundary": "Popular public web APIs, two three-month geo-distributed benchmarks in 2015 and 2018 by one team.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "Benchmarking Web API Quality,  Revisited",
+                    "url": "https://consensus.app/papers/details/w:1bd16b5c-7dc1-4fc6-8973-3122e5d6c9a3/?utm_source=claude_desktop",
+                    "authors": "David Bermbach et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 247,
+                    "title": "Benchmarking Web API Quality",
+                    "url": "https://consensus.app/papers/details/w:567262a5-13fd-4808-80b6-3d338ad8136f/?utm_source=claude_desktop",
+                    "authors": "David Bermbach et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -660,6 +738,63 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did Epic export speed compare with other vendors?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-107",
+            "claim": "The same certified standard API performed very differently across vendors: bulk FHIR export ran at 1,555 to 2,500 resources per minute at three Epic sites, over 8,000 at Oracle Cerner and 12,000 at a custom HIE build, and the Epic sites exported only a subset of the data.",
+            "grade": "moderate",
+            "boundary": "Five US sites, four hospitals on certified EHRs and one HIE, April to September 2023, six FHIR resource types",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 136,
+                    "title": "Real world performance of the 21st Century Cures Act population-level application programming interface",
+                    "url": "https://consensus.app/papers/details/w:78b6e95c-0897-4aaf-89a1-c86f20170c69/?utm_source=claude_desktop",
+                    "authors": "Jones et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did firms with public APIs grow versus similar firms?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-170",
+            "claim": "Public firms that opened public APIs to third parties grew about 38.7 percent more over 16 years than similar firms that did not, while APIs used only for internal productivity showed no significant effect.",
+            "grade": "moderate",
+            "boundary": "US public firms from 2005, with difference-in-differences and synthetic control analysis. Part of the work was funded by API vendors. Public APIs also raised data breach risk.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 223,
+                    "title": "How APIs Create Growth by Inverting the Firm",
+                    "url": "https://consensus.app/papers/details/w:3815f7ab-dbaf-4b8d-8c7d-75cb2522dee1/?utm_source=claude_desktop",
+                    "authors": "Seth G. Benzell et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How did issue range vary with API count?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-14",
+            "claim": "Developers who use more web APIs report a wider range of web API issue types",
+            "grade": "moderate",
+            "boundary": "Survey of 191 web API users",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Web APIs: Features, Issues, and Expectations – A Large-Scale Empirical Study of Web APIs From Two Publicly Accessible Registries Using Stack Overflow and a User Survey",
+                    "url": "https://consensus.app/papers/details/w:06da7be4-c5c8-434c-bf35-d4021b357e0f/?utm_source=claude_desktop",
+                    "authors": "Neng Zhang",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "How did markets react to such acquirers' deals?": [
         {
             "area": "systems_integration",
@@ -694,6 +829,56 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:12914fa7-17a6-4f3a-be92-b29f5e07280b/?utm_source=claude_desktop",
                     "authors": "Mohayeminul Islam et al.",
                     "year": 2024
+                },
+                {
+                    "n": 79,
+                    "title": "When the Model Retires: An Empirical Study of LLM Migration in Open-Source Applications",
+                    "url": "https://consensus.app/papers/details/w:bde228ae-903c-44a3-ba79-22e164b74ac2/?utm_source=claude_desktop",
+                    "authors": "Hyungjin Lukas Kim",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did most clients respond to deprecation tags?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-71",
+            "claim": "Most clients of a deprecated API element do not react to the deprecation and keep calling the deprecated element",
+            "grade": "moderate",
+            "boundary": "Java library clients on GitHub: 50 API consumers and 297,254 projects in the 2019 study, 25,357 clients of five Java APIs in the 2016 study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "To react, or not to react: Patterns of reaction to API deprecation",
+                    "url": "https://consensus.app/papers/details/w:28670ae1-064d-4b2b-86c2-6e456a01427d/?utm_source=claude_desktop",
+                    "authors": "Anand Ashok Sawant et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 78,
+                    "title": "On the Reaction to Deprecation of 25,357 Clients of 4+1 Popular Java APIs",
+                    "url": "https://consensus.app/papers/details/w:d01de296-0c7d-4cee-9861-e9c04fd38573/?utm_source=claude_desktop",
+                    "authors": "Anand Ashok Sawant et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-87",
+            "claim": "When a provider marks an API element deprecated or announces a shutdown date, its clients move off the element before it is removed",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "To react, or not to react: Patterns of reaction to API deprecation",
+                    "url": "https://consensus.app/papers/details/w:28670ae1-064d-4b2b-86c2-6e456a01427d/?utm_source=claude_desktop",
+                    "authors": "Anand Ashok Sawant et al.",
+                    "year": 2019
                 },
                 {
                     "n": 79,
@@ -758,6 +943,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:4275a7eb-153b-41bf-a797-a08f841dc31f/?utm_source=claude_desktop",
                     "authors": "Shrivastava et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "How did such mismatched connections perform in a field study?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-106",
+            "claim": "When a supplier and a retailer build sending and receiving systems with different characteristics for product data synchronization, the resulting hybrid connection is less efficient than a connection between systems with matching characteristics.",
+            "grade": "moderate",
+            "boundary": "Field study of product information flows from suppliers to French retailers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 135,
+                    "title": "From Ideal Data Synchronization to Hybrid Forms of Interconnections: Architectures, Processes, and Data",
+                    "url": "https://consensus.app/papers/details/w:b3cb919c-fc2e-4ee5-8a56-de78d9b1b86b/?utm_source=claude_desktop",
+                    "authors": "de Corbiere et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "How did the message brokers themselves perform?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-191",
+            "claim": "In robustness tests of IoT messaging middleware, the message brokers were highly robust, and the client libraries were the weakest link, failing more often on invalid input by passing invalid messages to lower layers.",
+            "grade": "moderate",
+            "boundary": "ActiveMQ Classic 6.1.5 and RabbitMQ 4.0.5 with MQTT 3.1.1, STOMP 1.2 and AMQP 1.0. One study.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 250,
+                    "title": "Testing the Robustness of IoT Messaging Middleware: A Case Study Using Rules and Large Language Models",
+                    "url": "https://consensus.app/papers/details/w:23af573f-44b9-4d7d-aa91-3ca3d33759cb/?utm_source=claude_desktop",
+                    "authors": "Bruno Jesus et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -1042,6 +1265,63 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How do EDI partners usually settle the message format?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-102",
+            "claim": "An EDI standard does not fix one message format: each trading relationship negotiates its own subset and local meaning of the standard message, and the dominant partner usually decides it.",
+            "grade": "moderate",
+            "boundary": "Qualitative case analyses and standards analyses of EDI and EDIFACT, 1994 to 2000",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Binary trading relations and the limits of EDI standards: the Procrustean bed of standards",
+                    "url": "https://consensus.app/papers/details/w:11fccaa6-b034-4eaf-aca0-c1200be9afb9/?utm_source=claude_desktop",
+                    "authors": "Damsgaard et al.",
+                    "year": 2000
+                },
+                {
+                    "n": 127,
+                    "title": "The pragmatics of electronic data interchange: The use of EDI will unify business procedures",
+                    "url": "https://consensus.app/papers/details/w:2e4f6ca8-a687-4711-9492-56e8876b266d/?utm_source=claude_desktop",
+                    "authors": "Horluck",
+                    "year": 1994
+                },
+                {
+                    "n": 128,
+                    "title": "Meta Messages in Electronic Data Interchange (EDI)",
+                    "url": "https://consensus.app/papers/details/w:1f0c06ad-8639-40b0-a79e-f07ff74080cd/?utm_source=claude_desktop",
+                    "authors": "Huemer et al.",
+                    "year": 1999
+                }
+            ]
+        },
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-114",
+            "claim": "Once both firms adopt one EDI standard such as X12 or EDIFACT, they can exchange documents without partner-specific mapping or agreement.",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Binary trading relations and the limits of EDI standards: the Procrustean bed of standards",
+                    "url": "https://consensus.app/papers/details/w:11fccaa6-b034-4eaf-aca0-c1200be9afb9/?utm_source=claude_desktop",
+                    "authors": "Damsgaard et al.",
+                    "year": 2000
+                },
+                {
+                    "n": 127,
+                    "title": "The pragmatics of electronic data interchange: The use of EDI will unify business procedures",
+                    "url": "https://consensus.app/papers/details/w:2e4f6ca8-a687-4711-9492-56e8876b266d/?utm_source=claude_desktop",
+                    "authors": "Horluck",
+                    "year": 1994
+                }
+            ]
+        }
+    ],
     "How do experts describe legacy cloud migration?": [
         {
             "area": "systems_integration",
@@ -1312,6 +1592,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How does task complexity affect hidden cost underestimation?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-166",
+            "claim": "Decision makers systematically underestimate the hidden implementation costs of outsourcing, and the error grows with task complexity and shrinks with experience.",
+            "grade": "strong",
+            "boundary": "Offshoring Research Network survey data, a survey of 50 outsourcing efforts, and one offshore pilot with a 181 percent cost deviation.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 214,
+                    "title": "Uncovering the hidden costs of offshoring: The interplay of complexity, organizational design, and experience",
+                    "url": "https://consensus.app/papers/details/w:9bc123b4-6b13-4d7a-8c61-7aa6b9eca8a2/?utm_source=claude_desktop",
+                    "authors": "Marcus Møller Larsen et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 215,
+                    "title": "The Hidden Costs of IT Outsourcing",
+                    "url": "https://consensus.app/papers/details/w:728947eb-44a2-4227-9c72-645cd845a875/?utm_source=claude_desktop",
+                    "authors": "Jérôme Barthélemy",
+                    "year": 2001
+                },
+                {
+                    "n": 216,
+                    "title": "Offshore Outsourcing Costs: Known or Still Hidden?",
+                    "url": "https://consensus.app/papers/details/w:3de3a4e0-49b3-4913-adb8-c05d81a77866/?utm_source=claude_desktop",
+                    "authors": "Darja Šmite et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "How does that goal change IT distance harm?": [
         {
             "area": "systems_integration",
@@ -1327,6 +1640,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:085f61b3-e8f2-4689-b563-2b4404581ca0/?utm_source=claude_desktop",
                     "authors": "Kyung-Hee Lee et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How does the supplier secure its share of benefits?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-159",
+            "claim": "A supplier gets its share of the benefits of an integration with a powerful buyer through the buyer's dependence on it, not through a close social relationship.",
+            "grade": "moderate",
+            "boundary": "A survey of suppliers that use relation-specific IT with powerful buyers, and in-depth buyer and supplier cases in personal care and cosmetics in Brazil.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 201,
+                    "title": "Leveraging IT resources, embeddedness, and dependence: A supplier's perspective on appropriating benefits with powerful buyers",
+                    "url": "https://consensus.app/papers/details/w:8473269d-5d3d-4da3-b1de-6d7e35738c53/?utm_source=claude_desktop",
+                    "authors": "Michael T. Lee et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 202,
+                    "title": "Power, Governance, and Value in Collaboration: Differences between Buyer and Supplier Perspectives",
+                    "url": "https://consensus.app/papers/details/w:10538d51-679e-479c-abba-89e00eaf6e75/?utm_source=claude_desktop",
+                    "authors": "Renata Peregrino de Brito et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -1452,6 +1791,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How large can extreme turnover knowledge loss be?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-139",
+            "claim": "Developer turnover leaves abandoned files that often stay in a system for long periods, and extreme knowledge loss from turnover can exceed three times the average loss.",
+            "grade": "moderate",
+            "boundary": "Eight open source projects plus a replication of an earlier Chromium and Avaya study.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 170,
+                    "title": "Revisiting Turnover-Induced Knowledge Loss in Software Projects",
+                    "url": "https://consensus.app/papers/details/w:92942d7e-69ca-4177-837d-c755fa96a388/?utm_source=claude_desktop",
+                    "authors": "Mathieu Nassif et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "How large did the bias in results grow?": [
         {
             "area": "systems_integration",
@@ -1500,6 +1858,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:3de3a4e0-49b3-4913-adb8-c05d81a77866/?utm_source=claude_desktop",
                     "authors": "Darja Šmite et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "How long do abandoned files tend to stay?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-139",
+            "claim": "Developer turnover leaves abandoned files that often stay in a system for long periods, and extreme knowledge loss from turnover can exceed three times the average loss.",
+            "grade": "moderate",
+            "boundary": "Eight open source projects plus a replication of an earlier Chromium and Avaya study.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 170,
+                    "title": "Revisiting Turnover-Induced Knowledge Loss in Software Projects",
+                    "url": "https://consensus.app/papers/details/w:92942d7e-69ca-4177-837d-c755fa96a388/?utm_source=claude_desktop",
+                    "authors": "Mathieu Nassif et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "How many bugs did testing 13 industrial APIs find?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-190",
+            "claim": "Commercial web APIs that millions of applications use carry faults that automated black-box testing finds: 15 days of testing 13 industrial APIs gave 254 bugs, with confirmed faults in the APIs of Amadeus, Foursquare, Yelp and YouTube.",
+            "grade": "moderate",
+            "boundary": "13 industrial APIs tested online for 15 days, and the Spotify and YouTube APIs tested with metamorphic relations.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 248,
+                    "title": "Online testing of RESTful APIs: promises and challenges",
+                    "url": "https://consensus.app/papers/details/w:59592946-2096-428a-b2f9-719139137e49/?utm_source=claude_desktop",
+                    "authors": "Alberto Martin-Lopez et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 249,
+                    "title": "Metamorphic Testing of RESTful Web APIs",
+                    "url": "https://consensus.app/papers/details/w:a3e9cfe8-63c2-4a22-a9aa-f0bad5088499/?utm_source=claude_desktop",
+                    "authors": "Sergio Segura et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -1752,6 +2155,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many required fields will FHIR likely miss?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-109",
+            "claim": "A data exchange standard covered most but not all of the fields that receivers needed: on average about 80 percent of required registry data elements mapped to FHIR (71, 77 and 92 percent for three registries).",
+            "grade": "moderate",
+            "boundary": "Systematic mapping of FHIR to the Trauma, Stroke and NSQIP registry data elements, one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Measuring the Coverage of the HL7® FHIR® Standard in Supporting Data Acquisition for 3 Public Health Registries",
+                    "url": "https://consensus.app/papers/details/w:956eab00-2cdb-4205-87e8-6ab9274c47c4/?utm_source=claude_desktop",
+                    "authors": "Bikkanuri et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How many services does one cloud outage often hit?": [
         {
             "area": "systems_integration",
@@ -1828,6 +2250,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many visit dates appeared in both sources?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-108",
+            "claim": "The same patients' records delivered through two standards differed widely: for 29,512 participants with both FHIR and OMOP data, only 15.9 percent of visit dates appeared in both, and 1.5 percent had encounters in FHIR against 97 percent in OMOP.",
+            "grade": "moderate",
+            "boundary": "All of Us Research Program, EHR data in OMOP from enrolled sites and FHIR from patient-mediated pulls",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "A comparison of Fast Healthcare Interoperability Resources and Observational Medical Mutcomes Partnership electronic health record data within the All of Us Research Program",
+                    "url": "https://consensus.app/papers/details/w:0296f618-a5e0-4231-9a21-8eb07771aef9/?utm_source=claude_desktop",
+                    "authors": "Patterson et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How much did refactoring effort fall with those tools?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-138",
+            "claim": "Exposing mainframe functions as APIs takes significant effort from experienced mainframe developers, and static analysis tools cut the API signature work from weeks to minutes and the refactoring effort by 15 to 50 percent.",
+            "grade": "moderate",
+            "boundary": "IBM-authored studies on GENAPP and industrial mainframe applications, with a qualitative survey of nine developers.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 168,
+                    "title": "Enabling Communication via APIs for Mainframe Applications",
+                    "url": "https://consensus.app/papers/details/w:643d2401-57d2-417e-96d4-b9eca4fe9cd7/?utm_source=claude_desktop",
+                    "authors": "Vini Kanvar et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 169,
+                    "title": "Pattern-Guided Static Analysis for APIfication of COBOL Monoliths",
+                    "url": "https://consensus.app/papers/details/w:39fbb2d5-be5e-4072-8fcd-44a917589fc1/?utm_source=claude_desktop",
+                    "authors": "Vini Kanvar et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much does client capability matter versus vendor capability?": [
         {
             "area": "systems_integration",
@@ -1876,6 +2343,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:93f751a4-9509-44e0-b329-dc699d4ec027/?utm_source=claude_desktop",
                     "authors": "Aqsa Kashaf et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "How much registry data did FHIR cover on average?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-109",
+            "claim": "A data exchange standard covered most but not all of the fields that receivers needed: on average about 80 percent of required registry data elements mapped to FHIR (71, 77 and 92 percent for three registries).",
+            "grade": "moderate",
+            "boundary": "Systematic mapping of FHIR to the Trauma, Stroke and NSQIP registry data elements, one study",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Measuring the Coverage of the HL7® FHIR® Standard in Supporting Data Acquisition for 3 Public Health Registries",
+                    "url": "https://consensus.app/papers/details/w:956eab00-2cdb-4205-87e8-6ab9274c47c4/?utm_source=claude_desktop",
+                    "authors": "Bikkanuri et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -2307,6 +2793,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:86cd2aad-5ca4-4fc6-b14a-18a91ffaed71/?utm_source=claude_desktop",
                     "authors": "Basney et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Through what do eBusiness tools improve operations?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-150",
+            "claim": "eBusiness technologies give no direct operational performance benefit, and their benefit comes through the supplier and customer integration that they support.",
+            "grade": "moderate",
+            "boundary": "One manufacturing survey with responses tied to one product, one major customer and one important supplier.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 187,
+                    "title": "Impact of eBusiness technologies on operational performance: The role of production information integration in the supply chain",
+                    "url": "https://consensus.app/papers/details/w:2b1aaa97-7e49-495f-beca-25223d0df249/?utm_source=claude_desktop",
+                    "authors": "Sarv Devaraj et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "Through what do such activities mainly raise performance?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-168",
+            "claim": "Boundary-spanning activities by the people who connect partner organizations raise project performance, mainly through better collaboration.",
+            "grade": "moderate",
+            "boundary": "158 lead public managers in Dutch national infrastructure projects, and four global software project cases with 16 interviews.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 219,
+                    "title": "The Impact of Boundary Spanning by Public Managers on Collaboration and Infrastructure Project Performance",
+                    "url": "https://consensus.app/papers/details/w:13a2d344-deb3-46da-b9f7-81579229d2ee/?utm_source=claude_desktop",
+                    "authors": "Shreya Anna Satheesh et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 220,
+                    "title": "On the Role of Boundary Spanners as Team Coordination Mechanisms in Organizationally Distributed Projects",
+                    "url": "https://consensus.app/papers/details/w:e7f231e6-4b94-4881-9692-754083eea824/?utm_source=claude_desktop",
+                    "authors": "Anh Nguyen‐Duc et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -2887,6 +3418,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did a meta-analysis find mattered more than contracts?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-162",
+            "claim": "In IT and business process outsourcing, relational factors such as trust, communication and knowledge sharing explain success more than contract terms do.",
+            "grade": "moderate",
+            "boundary": "A meta-analysis of 62 IT outsourcing studies and a survey of 335 business process outsourcing ventures from the client side. For joint innovation, a survey of 344 IT staff found that contract mechanisms mattered more.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 207,
+                    "title": "THE CONTRIBUTION OF GOVERNANCE AND CAPABILITIES TO IT OUTSOURCING SUCCESS: A META-ANALYTIC STUDY",
+                    "url": "https://consensus.app/papers/details/w:753ea7c3-150c-4fb8-bca9-a2366cfb81a8/?utm_source=claude_desktop",
+                    "authors": "Jason Cohen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 208,
+                    "title": "Hybrid Relational-Contractual Governance for Business Process Outsourcing",
+                    "url": "https://consensus.app/papers/details/w:7c719dc8-a8f9-4358-8fe5-2165c7bfc4e1/?utm_source=claude_desktop",
+                    "authors": "Arun Rai et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 209,
+                    "title": "Strategic innovation in IT outsourcing: Exploring the differential and interaction effects of contractual and relational governance mechanisms",
+                    "url": "https://consensus.app/papers/details/w:2491fe56-b386-4d00-bf44-8de19ae590b4/?utm_source=claude_desktop",
+                    "authors": "Johann J. Kranz",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What did a network study of 32 organizations find?": [
         {
             "area": "systems_integration",
@@ -3097,6 +3661,82 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did black-box testing of such APIs find?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-190",
+            "claim": "Commercial web APIs that millions of applications use carry faults that automated black-box testing finds: 15 days of testing 13 industrial APIs gave 254 bugs, with confirmed faults in the APIs of Amadeus, Foursquare, Yelp and YouTube.",
+            "grade": "moderate",
+            "boundary": "13 industrial APIs tested online for 15 days, and the Spotify and YouTube APIs tested with metamorphic relations.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 248,
+                    "title": "Online testing of RESTful APIs: promises and challenges",
+                    "url": "https://consensus.app/papers/details/w:59592946-2096-428a-b2f9-719139137e49/?utm_source=claude_desktop",
+                    "authors": "Alberto Martin-Lopez et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 249,
+                    "title": "Metamorphic Testing of RESTful Web APIs",
+                    "url": "https://consensus.app/papers/details/w:a3e9cfe8-63c2-4a22-a9aa-f0bad5088499/?utm_source=claude_desktop",
+                    "authors": "Sergio Segura et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What did central checks across partners find?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-103",
+            "claim": "Data that partners deliver in a common data model still varies in quality from site to site, and central checks across all partners find problems that each partner's local conformance checks miss: 37 of 56 contributing sites (66 percent) showed issues.",
+            "grade": "moderate",
+            "boundary": "US clinical research networks: N3C with 56 data partners and 4 common data models, and a PCORnet network with 13 sites in 8 states",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "Synergies between centralized and federated approaches to data quality: a report from the national COVID cohort collaborative",
+                    "url": "https://consensus.app/papers/details/w:0311f084-9bc6-497f-beaf-e2892e79a257/?utm_source=claude_desktop",
+                    "authors": "Pfaff et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 130,
+                    "title": "Electronic health record data quality variability across a multistate clinical research network",
+                    "url": "https://consensus.app/papers/details/w:e0eb7581-81a6-411f-9c35-8db74cb4face/?utm_source=claude_desktop",
+                    "authors": "Mohamed et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-112",
+            "claim": "Data that passes the schema or common data model conformance checks at the sending partner is correct when it arrives.",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "Synergies between centralized and federated approaches to data quality: a report from the national COVID cohort collaborative",
+                    "url": "https://consensus.app/papers/details/w:0311f084-9bc6-497f-beaf-e2892e79a257/?utm_source=claude_desktop",
+                    "authors": "Pfaff et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 131,
+                    "title": "A longitudinal analysis of data quality in a large pediatric data research network",
+                    "url": "https://consensus.app/papers/details/w:26ee8492-e0d9-4b58-ac3d-5675e8fd9635/?utm_source=claude_desktop",
+                    "authors": "Khare et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What did each system's own tests miss?": [
         {
             "area": "systems_integration",
@@ -3112,6 +3752,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:149940ee-57f4-4149-83bf-ebfbea28c7df/?utm_source=claude_desktop",
                     "authors": "Lilia Tang",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did expert interviews with API providers report?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-18",
+            "claim": "Providers of public web APIs do not know the needs of their consumers and find documentation costly to create and maintain",
+            "grade": "moderate",
+            "boundary": "13 expert interviews",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Challenges of API Documentation from a Provider Perspective and Best Practices for Examples in Public Web API Documentation",
+                    "url": "https://consensus.app/papers/details/w:4e6599cb-7610-48e3-98db-07f5daec34d4/?utm_source=claude_desktop",
+                    "authors": "Gloria Bondel",
+                    "year": 2022
                 }
             ]
         }
@@ -3462,6 +4121,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did such large replacements often have first?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-134",
+            "claim": "Several case reports of large legacy replacements record one or more earlier failed attempts, by redevelopment, automated conversion or a standard package, before the approach that succeeded.",
+            "grade": "moderate",
+            "boundary": "Three case reports: a newspaper delivery system, a car leasing system of 6.4 million lines and a state payroll system.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "COBOL to Java and Newspapers Still Get Delivered",
+                    "url": "https://consensus.app/papers/details/w:a4f8c67f-5953-4c11-b38c-05aadba45d7d/?utm_source=claude_desktop",
+                    "authors": "Alessandro De Marco et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 165,
+                    "title": "From COBOL to Business Rules, Extracting Business Rules from Legacy Code",
+                    "url": "https://consensus.app/papers/details/w:47def382-9d89-40f4-b438-f76b752a39a0/?utm_source=claude_desktop",
+                    "authors": "Harry Marsh Sneed et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 166,
+                    "title": "Cost‐driven software migration: An experience report",
+                    "url": "https://consensus.app/papers/details/w:9ccc18de-6a7e-43dd-97ef-e0a968394601/?utm_source=claude_desktop",
+                    "authors": "Harry Marsh Sneed et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What did supply chain managers find more intractable than technology?": [
         {
             "area": "systems_integration",
@@ -3509,6 +4201,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "Searched for and contradicted by [27], [28], [29] and [20]",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did surveyed developers say such doc problems caused?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-16",
+            "claim": "Ambiguity, incompleteness and incorrectness are the most severe problems in API documentation, and developers name several documentation problems as blockers that made them change to another API",
+            "grade": "moderate",
+            "boundary": "Two surveys with 323 developers and 179 documentation units",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "How API Documentation Fails",
+                    "url": "https://consensus.app/papers/details/w:1b22b65c-ac51-4824-beba-4c17ef4dfc55/?utm_source=claude_desktop",
+                    "authors": "Gias Uddin and Martin P. Robillard",
+                    "year": 2015
+                }
+            ]
         }
     ],
     "What did that survey find about compliance?": [
@@ -3670,6 +4381,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the user-report comparison actually cover?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-194",
+            "claim": "User reports of cloud failures capture the major failures that operators report on their own, and they also capture additional failures that operators do not report.",
+            "grade": "moderate",
+            "boundary": "12 cloud services over 16 months in 2019 and 2020, user reports from one aggregator, compared with operator reports.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 254,
+                    "title": "Empirical Characterization of User Reports about Cloud Failures",
+                    "url": "https://consensus.app/papers/details/w:8aeca78c-a7eb-4e43-9bb2-f52d9b5cea11/?utm_source=claude_desktop",
+                    "authors": "Sacheendra Talluri et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 45,
+                    "title": "Cloud Uptime Archive: Open-Access Availability Data of Web, Cloud, and Gaming Services",
+                    "url": "https://consensus.app/papers/details/w:54e66a03-de26-4b41-914a-6e29ddbbe0b5/?utm_source=claude_desktop",
+                    "authors": "Sacheendra Talluri",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did those integration tests cover?": [
         {
             "area": "systems_integration",
@@ -3704,6 +4441,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:3ddf9583-3b79-4617-a362-8dc6cf445843/?utm_source=claude_desktop",
                     "authors": "Ruward S. Karper",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What do boundary spanning activities like yours raise?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-168",
+            "claim": "Boundary-spanning activities by the people who connect partner organizations raise project performance, mainly through better collaboration.",
+            "grade": "moderate",
+            "boundary": "158 lead public managers in Dutch national infrastructure projects, and four global software project cases with 16 interviews.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 219,
+                    "title": "The Impact of Boundary Spanning by Public Managers on Collaboration and Infrastructure Project Performance",
+                    "url": "https://consensus.app/papers/details/w:13a2d344-deb3-46da-b9f7-81579229d2ee/?utm_source=claude_desktop",
+                    "authors": "Shreya Anna Satheesh et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 220,
+                    "title": "On the Role of Boundary Spanners as Team Coordination Mechanisms in Organizationally Distributed Projects",
+                    "url": "https://consensus.app/papers/details/w:e7f231e6-4b94-4881-9692-754083eea824/?utm_source=claude_desktop",
+                    "authors": "Anh Nguyen‐Duc et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -3760,6 +4523,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "Searched for and contradicted by [17], [16] and [6]. Developer-written OpenAPI specifications for 15 open-source APIs missed 228 endpoint methods and 502 responses that the code implements (Huang et al. 2024)",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What do developers name instead as the main reason?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-81",
+            "claim": "Developers name breaking changes and migration effort as their main reasons not to update a dependency",
+            "grade": "moderate",
+            "boundary": "Survey of 62 developers in [Mirhosseini], 25 interviews in [Pashchenko], and reasons reported in [Wang]. Open-source and enterprise library dependencies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Can automated pull requests encourage software developers to upgrade out-of-date dependencies?",
+                    "url": "https://consensus.app/papers/details/w:000d9430-38fa-4baf-b74f-bf39ab930370/?utm_source=claude_desktop",
+                    "authors": "Samim Mirhosseini et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 99,
+                    "title": "A Qualitative Study of Dependency Management and Its Security Implications",
+                    "url": "https://consensus.app/papers/details/w:77cb2cf5-2b30-43cb-8512-24ae231b5cd2/?utm_source=claude_desktop",
+                    "authors": "Пащенко Иван Николаевич et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 83,
+                    "title": "An Empirical Study of Usages, Updates and Risks of Third-Party Libraries in Java Projects",
+                    "url": "https://consensus.app/papers/details/w:8eac16c2-c962-4d68-9557-ca92265fd9c4/?utm_source=claude_desktop",
+                    "authors": "Ying Wang et al.",
+                    "year": 2020
+                }
+            ]
         }
     ],
     "What do developers rank as the worst learning obstacle?": [
@@ -3829,6 +4625,58 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:f9b3d70a-ab7a-4d0b-997f-52aa8251c896/?utm_source=claude_desktop",
                     "authors": "Olga Volkoff",
                     "year": 2005
+                }
+            ]
+        }
+    ],
+    "What do large legacy replacement case reports often record?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-134",
+            "claim": "Several case reports of large legacy replacements record one or more earlier failed attempts, by redevelopment, automated conversion or a standard package, before the approach that succeeded.",
+            "grade": "moderate",
+            "boundary": "Three case reports: a newspaper delivery system, a car leasing system of 6.4 million lines and a state payroll system.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "COBOL to Java and Newspapers Still Get Delivered",
+                    "url": "https://consensus.app/papers/details/w:a4f8c67f-5953-4c11-b38c-05aadba45d7d/?utm_source=claude_desktop",
+                    "authors": "Alessandro De Marco et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 165,
+                    "title": "From COBOL to Business Rules, Extracting Business Rules from Legacy Code",
+                    "url": "https://consensus.app/papers/details/w:47def382-9d89-40f4-b438-f76b752a39a0/?utm_source=claude_desktop",
+                    "authors": "Harry Marsh Sneed et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 166,
+                    "title": "Cost‐driven software migration: An experience report",
+                    "url": "https://consensus.app/papers/details/w:9ccc18de-6a7e-43dd-97ef-e0a968394601/?utm_source=claude_desktop",
+                    "authors": "Harry Marsh Sneed et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What do legacy replacement requirements often copy?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-131",
+            "claim": "Requirements for a system that replaces a legacy system often copy legacy features and the processes that the legacy system shaped, because analysts do little critical analysis and want to avoid the risk of organizational change.",
+            "grade": "moderate",
+            "boundary": "Public sector practitioners: one survey and a series of interviews in one dissertation.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 159,
+                    "title": "Digital Government Systems: Tackling The Legacy Problem Through A Game-Based Approach To Business Requirements Analysis",
+                    "url": "https://consensus.app/papers/details/w:4d2458b7-abbb-40d4-bcc4-8bda41339f84/?utm_source=claude_desktop",
+                    "authors": "Assia Alexandrova",
+                    "year": 2018
                 }
             ]
         }
@@ -4130,6 +4978,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do suppliers use information sharing to protect?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-158",
+            "claim": "Buyers and suppliers in the same collaborative relationship value different things: buyers focus on relationship outcomes, and suppliers use information sharing and joint effort to safeguard their specific investments.",
+            "grade": "moderate",
+            "boundary": "Two separate surveys, one of buyers and one of suppliers, compared with invariance testing.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 200,
+                    "title": "Examining supply chain relationships: Do buyer and supplier perspectives on collaborative relationships differ?",
+                    "url": "https://consensus.app/papers/details/w:33b3eb19-b2cd-4f81-b2e6-eabd53caca5d/?utm_source=claude_desktop",
+                    "authors": "Gilbert N. Nyaga et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What do user reports add to operator reports?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-194",
+            "claim": "User reports of cloud failures capture the major failures that operators report on their own, and they also capture additional failures that operators do not report.",
+            "grade": "moderate",
+            "boundary": "12 cloud services over 16 months in 2019 and 2020, user reports from one aggregator, compared with operator reports.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 254,
+                    "title": "Empirical Characterization of User Reports about Cloud Failures",
+                    "url": "https://consensus.app/papers/details/w:8aeca78c-a7eb-4e43-9bb2-f52d9b5cea11/?utm_source=claude_desktop",
+                    "authors": "Sacheendra Talluri et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 45,
+                    "title": "Cloud Uptime Archive: Open-Access Availability Data of Web, Cloud, and Gaming Services",
+                    "url": "https://consensus.app/papers/details/w:54e66a03-de26-4b41-914a-6e29ddbbe0b5/?utm_source=claude_desktop",
+                    "authors": "Sacheendra Talluri",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What documentation did such new exceptions usually get?": [
         {
             "area": "systems_integration",
@@ -4374,6 +5267,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What drives the client extra coordination costs here?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-165",
+            "claim": "The client's extra costs for requirements, knowledge transfer, control and coordination are much higher when the outsourced work needs knowledge of the client's own processes and systems, and these costs come from knowledge gaps rather than vendor opportunism.",
+            "grade": "moderate",
+            "boundary": "Six software projects offshored to Indian vendors by one large German financial services firm. Vendor experience with related client projects reduced the costs but did not offset them.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 213,
+                    "title": "Explaining Variations in Client Extra Costs between Software Projects Offshored to India1",
+                    "url": "https://consensus.app/papers/details/w:24dafc41-05b6-44cf-bb6a-f4a66440ea5e/?utm_source=claude_desktop",
+                    "authors": "Jens Dibbern et al.",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
+    "What drives the cost of reverse engineering?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-132",
+            "claim": "The cost to reverse engineer or reengineer a legacy system grows with the size and complexity of the code, not with the number of business rules that the work recovers.",
+            "grade": "moderate",
+            "boundary": "One business rule extraction evaluation at BT, and one cost framework built from practical experience.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "A method for the manual extraction of business rules from legacy source code",
+                    "url": "https://consensus.app/papers/details/w:51d0263d-ae8e-4038-9e9d-f484da8139f8/?utm_source=claude_desktop",
+                    "authors": "A.B. Earls et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 161,
+                    "title": "Economics of software re‐engineering",
+                    "url": "https://consensus.app/papers/details/w:dcd9fd42-e298-4de6-b16c-a3e887281d48/?utm_source=claude_desktop",
+                    "authors": "Harry Marsh Sneed",
+                    "year": 1991
+                }
+            ]
+        }
+    ],
     "What drives the decision about a legacy system future?": [
         {
             "area": "systems_integration",
@@ -4452,6 +5390,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What else commonly holds back data sharing between firms?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-172",
+            "claim": "Data sharing between organizations is held back by unclear data ownership, unclear responsibilities and decision rights, and the commercial sensitivity of the data, not only by technical barriers.",
+            "grade": "moderate",
+            "boundary": "14 expert interviews with a literature review, four cases of interorganizational data collaborations, and 16 firms in an automotive supply network.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 225,
+                    "title": "Barriers to Data Sharing among Private Sector Organizations",
+                    "url": "https://consensus.app/papers/details/w:1bf220e9-cc93-408c-8524-cedf03317d22/?utm_source=claude_desktop",
+                    "authors": "Marcel Fassnacht et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 226,
+                    "title": "Modes of Governance in Inter-Organizational Data Collaborations",
+                    "url": "https://consensus.app/papers/details/w:9b3899b1-44d2-4c25-bf65-b1623b7e05b8/?utm_source=claude_desktop",
+                    "authors": "Tijs Adriaan Van Den Broek et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 227,
+                    "title": "The data sharing conundrum: revisiting established theory in the age of digital transformation",
+                    "url": "https://consensus.app/papers/details/w:7f1c15f8-16b6-4ef2-8169-0a44d43c5cbd/?utm_source=claude_desktop",
+                    "authors": "Giovanna Culot et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What evidence type backs the data cleansing advice?": [
         {
             "area": "systems_integration",
@@ -4474,6 +5445,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:2befc2ab-5d44-4d4d-b274-b8d36502f475/?utm_source=claude_desktop",
                     "authors": "Delphine Clément et al.",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "What explains outsourcing success more than contract terms?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-162",
+            "claim": "In IT and business process outsourcing, relational factors such as trust, communication and knowledge sharing explain success more than contract terms do.",
+            "grade": "moderate",
+            "boundary": "A meta-analysis of 62 IT outsourcing studies and a survey of 335 business process outsourcing ventures from the client side. For joint innovation, a survey of 344 IT staff found that contract mechanisms mattered more.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 207,
+                    "title": "THE CONTRIBUTION OF GOVERNANCE AND CAPABILITIES TO IT OUTSOURCING SUCCESS: A META-ANALYTIC STUDY",
+                    "url": "https://consensus.app/papers/details/w:753ea7c3-150c-4fb8-bca9-a2366cfb81a8/?utm_source=claude_desktop",
+                    "authors": "Jason Cohen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 208,
+                    "title": "Hybrid Relational-Contractual Governance for Business Process Outsourcing",
+                    "url": "https://consensus.app/papers/details/w:7c719dc8-a8f9-4358-8fe5-2165c7bfc4e1/?utm_source=claude_desktop",
+                    "authors": "Arun Rai et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 209,
+                    "title": "Strategic innovation in IT outsourcing: Exploring the differential and interaction effects of contractual and relational governance mechanisms",
+                    "url": "https://consensus.app/papers/details/w:2491fe56-b386-4d00-bf44-8de19ae590b4/?utm_source=claude_desktop",
+                    "authors": "Johann J. Kranz",
+                    "year": 2021
                 }
             ]
         }
@@ -4634,6 +5638,134 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happened to development speed in those studied projects?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-167",
+            "claim": "Coordination between client and vendor raises the quality of outsourced software but not the speed of its development.",
+            "grade": "moderate",
+            "boundary": "83 projects from nine Indian software firms, and 96 projects in the Indian software industry.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 217,
+                    "title": "Coordination and Performance in Global Software Service Delivery: The Vendor's Perspective",
+                    "url": "https://consensus.app/papers/details/w:def82921-fbf8-4bf1-bb52-7808185e88bb/?utm_source=claude_desktop",
+                    "authors": "Anandasivam Gopal et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 218,
+                    "title": "Research Note, The Role of Organizational Controls and Boundary Spanning in Software Development Outsourcing: Implications for Project Performance",
+                    "url": "https://consensus.app/papers/details/w:cf728535-84d1-45fe-bbe7-d9c60bb9dbb7/?utm_source=claude_desktop",
+                    "authors": "Anandasivam Gopal et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What happened to e-invoicing between firms?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-110",
+            "claim": "A mandate for electronic invoicing with government did not carry over to exchange between firms: B2B uptake stayed low in Slovenia after a 2015 public-sector mandate, and in Sweden 42 percent of firms sent e-invoices in 2016, more often firms with government clients.",
+            "grade": "moderate",
+            "boundary": "Surveys of 284 Slovenian organizations and about 1,500 Swedish firms",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "E-invoicing: A Catalyst for Digitalization and Sustainability",
+                    "url": "https://consensus.app/papers/details/w:125e4a44-1d81-41f8-9a33-1a5d3afd32fc/?utm_source=claude_desktop",
+                    "authors": "Bojanc et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 140,
+                    "title": "Use and intensity of electronic invoices in firms: The example of Sweden",
+                    "url": "https://consensus.app/papers/details/w:f0875cff-5b96-4ed8-856f-7dd790cc26ed/?utm_source=claude_desktop",
+                    "authors": "Hagsten et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What happened to the budgets of migrating banks?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-136",
+            "claim": "Banks that moved systems to the cloud underestimated the migration cost and exceeded their budgets, and the management of dependencies between applications was the most underestimated cost.",
+            "grade": "moderate",
+            "boundary": "Ten international corporate banks.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "The Banking Industry Underestimates Costs of Cloud Migrations",
+                    "url": "https://consensus.app/papers/details/w:bb45d9d8-eaa4-41d0-a265-d4f8d28137e1/?utm_source=claude_desktop",
+                    "authors": "Fadime Kaya et al.",
+                    "year": 2020
+                }
+            ]
+        },
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-144",
+            "claim": "A move of a legacy system to the public cloud reliably lowers its running cost.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 176,
+                    "title": "Reducing Friction in Cloud Migration of Services",
+                    "url": "https://consensus.app/papers/details/w:dc90e524-03f5-45cf-9c3b-390eaae7993b/?utm_source=claude_desktop",
+                    "authors": "Anders Sundelin et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 73,
+                    "title": "The Banking Industry Underestimates Costs of Cloud Migrations",
+                    "url": "https://consensus.app/papers/details/w:bb45d9d8-eaa4-41d0-a265-d4f8d28137e1/?utm_source=claude_desktop",
+                    "authors": "Fadime Kaya et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 177,
+                    "title": "Cloud Migration: A Case Study of Migrating an Enterprise IT System to IaaS",
+                    "url": "https://consensus.app/papers/details/w:f91d04cb-c2f0-4838-806f-26f78dfb4888/?utm_source=claude_desktop",
+                    "authors": "Ali Khajeh‐Hosseini et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
+    "What happened to total retry load?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-192",
+            "claim": "On one fintech webhook platform, retry behavior chosen by failure category kept delivery success at 99.35 percent while cutting total retry load by 68 percent and median recovery latency from 10 minutes to 1 minute.",
+            "grade": "moderate",
+            "boundary": "One platform, a replay simulation from about one million anonymized production webhook deliveries. The sender controls the retry policy.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 251,
+                    "title": "Smarter Webhook Retries: Category-Aware Decision Logic for Large-Scale Delivery Platforms",
+                    "url": "https://consensus.app/papers/details/w:bf25920c-5064-4837-95aa-cdde2e49753f/?utm_source=claude_desktop",
+                    "authors": "Seema Shrikant",
+                    "year": 2026
+                },
+                {
+                    "n": 252,
+                    "title": "Enhancing Retry Policies for Webhook Delivery in Fintech Platforms",
+                    "url": "https://consensus.app/papers/details/w:0c2659a1-c39f-4d11-8a27-bdd00b8753b4/?utm_source=claude_desktop",
+                    "authors": "Seema Shrikant",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What happens if that provider goes down?": [
         {
             "area": "systems_integration",
@@ -4713,6 +5845,84 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:b084b598-49a7-4fc8-b807-8b56c184e5c4/?utm_source=claude_desktop",
                     "authors": "Carlos Mendes Aderaldo and Nabor C. Mendonça",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What helps a spanner integrate knowledge across groups?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-169",
+            "claim": "A boundary spanner integrates knowledge across groups better when the spanner knows who knows what in each group and acts proactively.",
+            "grade": "moderate",
+            "boundary": "457 engineering consultants in 22 business units of one organization, and 93 software project teams (496 people) in one Chinese technology firm. Both are groups inside one organization.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 221,
+                    "title": "From Boundary Spanning to Intergroup Knowledge Integration: The Role of Boundary Spanners’ Metaknowledge and Proactivity",
+                    "url": "https://consensus.app/papers/details/w:84f76186-f741-4a15-820a-02dc315a2f10/?utm_source=claude_desktop",
+                    "authors": "Julija N. Mell et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 222,
+                    "title": "Enhancing Team Improvisation Through Boundary Spanners’ Metaknowledge: Evidence From IT Project Teams",
+                    "url": "https://consensus.app/papers/details/w:24bad64a-231e-4344-b306-b4996149170a/?utm_source=claude_desktop",
+                    "authors": "Suyang Ye et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What helps an outsourced software project go better?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-164",
+            "claim": "An outsourced software project goes better when the client keeps its own knowledge of the technologies and when business and technical knowledge fit across client and vendor.",
+            "grade": "moderate",
+            "boundary": "205 US managers of outsourced IT projects, and 209 custom application development projects.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 211,
+                    "title": "Client Peripheral Knowledge and Outsourcing Project Outcomes",
+                    "url": "https://consensus.app/papers/details/w:4340862d-4e29-4b38-ad37-806c70fc4cf4/?utm_source=claude_desktop",
+                    "authors": "Akhilesh Bajaj et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 212,
+                    "title": "Beyond the Black Box: Knowledge Overlaps in Software Outsourcing",
+                    "url": "https://consensus.app/papers/details/w:0db1f9c6-3eb1-4dda-80d9-484d9313a315/?utm_source=claude_desktop",
+                    "authors": "Amrit Tiwana",
+                    "year": 2004
+                }
+            ]
+        }
+    ],
+    "What helps post-merger systems integration succeed?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-154",
+            "claim": "Post-merger information systems integration succeeds more often with good merger and integration planning, communication to the IS function, end-user involvement and an expert integration team.",
+            "grade": "moderate",
+            "boundary": "A survey of senior IS executives after US public mergers from 2004 to 2007, and a mixed-methods study of three large acquiring banks in Brazil.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 191,
+                    "title": "Post-Merger Technology Integration: Influential Organization and Information Systems Factors",
+                    "url": "https://consensus.app/papers/details/w:b649aa4a-4503-4221-ae85-aaad6bc0e0e3/?utm_source=claude_desktop",
+                    "authors": "Gianilda A. Morsell et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 192,
+                    "title": "Relevant Factors in The Post-Merger Systems Integration and Information Technology in Brazilian Banks",
+                    "url": "https://consensus.app/papers/details/w:13abb1b9-289c-465c-a4a5-d4b2158933a4/?utm_source=claude_desktop",
+                    "authors": "Marcel Ginotti Pires et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -4928,6 +6138,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:52d9cd3c-3496-4d0b-9923-21b285a04677/?utm_source=claude_desktop",
                     "authors": "Sandeep Hans et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What limits those mainframe API tool findings?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-138",
+            "claim": "Exposing mainframe functions as APIs takes significant effort from experienced mainframe developers, and static analysis tools cut the API signature work from weeks to minutes and the refactoring effort by 15 to 50 percent.",
+            "grade": "moderate",
+            "boundary": "IBM-authored studies on GENAPP and industrial mainframe applications, with a qualitative survey of nine developers.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 168,
+                    "title": "Enabling Communication via APIs for Mainframe Applications",
+                    "url": "https://consensus.app/papers/details/w:643d2401-57d2-417e-96d4-b9eca4fe9cd7/?utm_source=claude_desktop",
+                    "authors": "Vini Kanvar et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 169,
+                    "title": "Pattern-Guided Static Analysis for APIfication of COBOL Monoliths",
+                    "url": "https://consensus.app/papers/details/w:39fbb2d5-be5e-4072-8fcd-44a917589fc1/?utm_source=claude_desktop",
+                    "authors": "Vini Kanvar et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -5483,6 +6719,49 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What protected small suppliers from buyer opportunism?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-160",
+            "claim": "When a buyer has a much stronger digital capability than its small supplier, the supplier becomes more dependent and more exposed to buyer opportunism, and only relational governance protects it.",
+            "grade": "moderate",
+            "boundary": "Survey of 125 Korean SME suppliers. Legal contracts did not suppress this opportunism.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 203,
+                    "title": "The dark side of supply chain digitalisation: supplier-perceived digital capability asymmetry, buyer opportunism and governance",
+                    "url": "https://consensus.app/papers/details/w:89f11fe9-7289-462f-af95-5932e9aade71/?utm_source=claude_desktop",
+                    "authors": "Byung‐Gak Son et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-175",
+            "claim": "Digital connectivity between firms, such as a shared platform or a blockchain, can replace trust between partners.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 230,
+                    "title": "Strategic supplier relationships and supply chain resilience: Is digital transformation that precludes trust beneficial?",
+                    "url": "https://consensus.app/papers/details/w:e86ec9f3-b8e6-431b-b720-d7a5efd4de59/?utm_source=claude_desktop",
+                    "authors": "Murtaza Faruquee et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 231,
+                    "title": "The impact of a blockchain platform on trust in established relationships: a case study of wine supply chains",
+                    "url": "https://consensus.app/papers/details/w:5225deb5-17e7-48c7-b657-553269940c7a/?utm_source=claude_desktop",
+                    "authors": "Mike Brookbanks et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What raised supplier use of such systems in surveys?": [
         {
             "area": "systems_integration",
@@ -5601,6 +6880,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:c236a67f-ebe1-471a-9247-68ea75009a1a/?utm_source=claude_desktop",
                     "authors": "Rasool Lavaei Adaryani et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What retry approach cut load on one fintech platform?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-192",
+            "claim": "On one fintech webhook platform, retry behavior chosen by failure category kept delivery success at 99.35 percent while cutting total retry load by 68 percent and median recovery latency from 10 minutes to 1 minute.",
+            "grade": "moderate",
+            "boundary": "One platform, a replay simulation from about one million anonymized production webhook deliveries. The sender controls the retry policy.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 251,
+                    "title": "Smarter Webhook Retries: Category-Aware Decision Logic for Large-Scale Delivery Platforms",
+                    "url": "https://consensus.app/papers/details/w:bf25920c-5064-4837-95aa-cdde2e49753f/?utm_source=claude_desktop",
+                    "authors": "Seema Shrikant",
+                    "year": 2026
+                },
+                {
+                    "n": 252,
+                    "title": "Enhancing Retry Policies for Webhook Delivery in Fintech Platforms",
+                    "url": "https://consensus.app/papers/details/w:0c2659a1-c39f-4d11-8a27-bdd00b8753b4/?utm_source=claude_desktop",
+                    "authors": "Seema Shrikant",
+                    "year": 2025
                 }
             ]
         }
@@ -5844,6 +7149,63 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share of automated Maven updates broke the client?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-06",
+            "claim": "About 15 percent of API changes in 317 Java libraries break compatibility, the frequency of breaking changes rises over time, and about 2.5 percent of clients are impacted",
+            "grade": "moderate",
+            "boundary": "Java libraries and their clients, not web APIs. Maven Central shows about one third of releases with at least one breaking change (Raemaekers et al. 2016). An automated update of 142,355 Maven dependencies broke the client in 11.58 percent of updates (Jayasuriya et al. 2023)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Historical and impact analysis of API breaking changes: A large-scale study",
+                    "url": "https://consensus.app/papers/details/w:56446237-cf1f-4080-b46c-1a51997797f1/?utm_source=claude_desktop",
+                    "authors": "Laerte Xavier",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-88",
+            "claim": "Most dependency updates break the client, so it is safer not to update",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Understanding Breaking Changes in the Wild",
+                    "url": "https://consensus.app/papers/details/w:e91bd963-8c68-40e7-9623-b8a49a911221/?utm_source=claude_desktop",
+                    "authors": "Dhanushka Jayasuriya",
+                    "year": 2023
+                },
+                {
+                    "n": 6,
+                    "title": "Understanding the Impact of APIs Behavioral Breaking Changes on Client Applications",
+                    "url": "https://consensus.app/papers/details/w:fa284320-b2fa-4960-84da-9a6a7ee015bf/?utm_source=claude_desktop",
+                    "authors": "Dhanushka Jayasuriya",
+                    "year": 2024
+                },
+                {
+                    "n": 98,
+                    "title": "On the Use of Dependabot Security Pull Requests",
+                    "url": "https://consensus.app/papers/details/w:f457c568-145c-4b7c-9327-fb33b99ff3f8/?utm_source=claude_desktop",
+                    "authors": "Mahmoud Alfadel et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 87,
+                    "title": "An Empirical Analysis of Technical Lag in npm Package Dependencies",
+                    "url": "https://consensus.app/papers/details/w:d6dca29d-ac6e-462c-aa12-c1802f74669b/?utm_source=claude_desktop",
+                    "authors": "Ahmed Zerouali et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What share of clients did breaking changes actually impact?": [
         {
             "area": "systems_integration",
@@ -5859,6 +7221,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:56446237-cf1f-4080-b46c-1a51997797f1/?utm_source=claude_desktop",
                     "authors": "Laerte Xavier",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What share of dependent packages did such breaks affect?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-78",
+            "claim": "Clients recover from about half of the breaking changes that hit them without a code change, most often by moving to another version of the provider",
+            "grade": "moderate",
+            "boundary": "npm packages whose builds broke after a non-major dependency update. About 12 percent of dependent packages were affected",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "I Depended on You and You Broke Me: An Empirical Study of Manifesting Breaking Changes in Client Packages",
+                    "url": "https://consensus.app/papers/details/w:c55c2407-c46d-4c5c-9469-32eb5f043b2a/?utm_source=claude_desktop",
+                    "authors": "Daniel Venturini et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -6154,6 +7535,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:7ad670ad-650d-46b3-ba55-06e5dad85e99/?utm_source=claude_desktop",
                     "authors": "Bofei Xia et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What share of Swedish firms sent e-invoices?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-110",
+            "claim": "A mandate for electronic invoicing with government did not carry over to exchange between firms: B2B uptake stayed low in Slovenia after a 2015 public-sector mandate, and in Sweden 42 percent of firms sent e-invoices in 2016, more often firms with government clients.",
+            "grade": "moderate",
+            "boundary": "Surveys of 284 Slovenian organizations and about 1,500 Swedish firms",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "E-invoicing: A Catalyst for Digitalization and Sustainability",
+                    "url": "https://consensus.app/papers/details/w:125e4a44-1d81-41f8-9a33-1a5d3afd32fc/?utm_source=claude_desktop",
+                    "authors": "Bojanc et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 140,
+                    "title": "Use and intensity of electronic invoices in firms: The example of Sweden",
+                    "url": "https://consensus.app/papers/details/w:f0875cff-5b96-4ed8-856f-7dd790cc26ed/?utm_source=claude_desktop",
+                    "authors": "Hagsten et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -6926,6 +8333,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "When does cleansing lower migration cost and risk?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-126",
+            "claim": "Data quality determines the success of a data migration project, so data cleansing before the migration lowers its cost and risk.",
+            "grade": "moderate",
+            "boundary": "Survey of 25 large German and Swiss companies, plus business cases from practice.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "Without Data Quality, There Is No Data Migration",
+                    "url": "https://consensus.app/papers/details/w:9f559bd6-d3ce-434a-a6d9-b8567514c9ca/?utm_source=claude_desktop",
+                    "authors": "Otmane Azeroual et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 154,
+                    "title": "Data Quality as a Key Success Factor for Migration Projects",
+                    "url": "https://consensus.app/papers/details/w:2befc2ab-5d44-4d4d-b274-b8d36502f475/?utm_source=claude_desktop",
+                    "authors": "Delphine Clément et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
     "When does such a system improve process efficiency?": [
         {
             "area": "systems_integration",
@@ -6990,6 +8423,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where did most of those issues come from?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-104",
+            "claim": "Most data quality issues found in data submitted by network partners came from the source data itself (83 percent), not from errors in the transformation into the common model (9 percent).",
+            "grade": "moderate",
+            "boundary": "PEDSnet, a pediatric research network of children's hospitals, 850 annotated issues in one submission cycle, 2,182 issues over 18 months",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "A longitudinal analysis of data quality in a large pediatric data research network",
+                    "url": "https://consensus.app/papers/details/w:26ee8492-e0d9-4b58-ac3d-5675e8fd9635/?utm_source=claude_desktop",
+                    "authors": "Khare et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "Where do most enterprise integration challenges come from?": [
         {
             "area": "systems_integration",
@@ -7026,6 +8478,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:f6705ab5-ecf2-4f13-87f0-fa7e169ebbae/?utm_source=claude_desktop",
                     "authors": "Vahid Javidroozi",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "Where do most providers announce such deprecations?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-70",
+            "claim": "Deprecation notices often name no replacement: only 45 percent of web APIs with deprecations suggest an alternative for every deprecated operation, and most announce deprecation in blogs or release notes rather than in the API response",
+            "grade": "moderate",
+            "boundary": "1,368 RESTful APIs in APIs.guru. Library projects do better but not fully: a median of 66.7 percent (Java) and 77.8 percent (C#) of deprecated elements carry a replacement message",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "A First Look at the Deprecation of RESTful APIs: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/w:e3cabd6d-61bd-47d0-a96a-9d566f2607e7/?utm_source=claude_desktop",
+                    "authors": "Jerin Yasmin et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 75,
+                    "title": "On the use of replacement messages in API deprecation: An empirical study",
+                    "url": "https://consensus.app/papers/details/w:f5dd11a3-280b-45ed-81ef-c936a66451c0/?utm_source=claude_desktop",
+                    "authors": "Gleison Brito et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 76,
+                    "title": "API deprecation: a retrospective analysis and detection method for code examples on the web",
+                    "url": "https://consensus.app/papers/details/w:f2daed06-2992-4f47-a8a9-338721c1585f/?utm_source=claude_desktop",
+                    "authors": "Jing Zhou et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -7179,6 +8664,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which challenge ranks among the top ten for ERP?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-141",
+            "claim": "System integration and data conversion or migration rank among the ten most frequently reported challenges of an ERP implementation.",
+            "grade": "moderate",
+            "boundary": "Systematic review of 53 studies, 1999 to 2018.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 172,
+                    "title": "ERP issues and challenges: a research synthesis",
+                    "url": "https://consensus.app/papers/details/w:5b7cb4aa-f2d3-455d-8329-65dcad5d8ac0/?utm_source=claude_desktop",
+                    "authors": "Faisal Mahmood et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Which challenge type do all three roles agree on?": [
         {
             "area": "systems_integration",
@@ -7276,6 +8780,63 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which complementor response reduced dependence on the platform?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-171",
+            "claim": "Software complementors that diversify beyond a platform after an adverse move by the platform owner reduce their dependence on it, while complementors that insist on their old position become more dependent.",
+            "grade": "moderate",
+            "boundary": "A 14-year qualitative study of 21 move and response instances in four enterprise software platform partnerships.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 224,
+                    "title": "Responding to platform owner moves: A 14‐year qualitative study of four enterprise software complementors",
+                    "url": "https://consensus.app/papers/details/w:814e6959-da2c-455b-8a19-9951071a8591/?utm_source=claude_desktop",
+                    "authors": "Thomas Kude et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which component failed more often on invalid input?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-191",
+            "claim": "In robustness tests of IoT messaging middleware, the message brokers were highly robust, and the client libraries were the weakest link, failing more often on invalid input by passing invalid messages to lower layers.",
+            "grade": "moderate",
+            "boundary": "ActiveMQ Classic 6.1.5 and RabbitMQ 4.0.5 with MQTT 3.1.1, STOMP 1.2 and AMQP 1.0. One study.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 250,
+                    "title": "Testing the Robustness of IoT Messaging Middleware: A Case Study Using Rules and Large Language Models",
+                    "url": "https://consensus.app/papers/details/w:23af573f-44b9-4d7d-aa91-3ca3d33759cb/?utm_source=claude_desktop",
+                    "authors": "Bruno Jesus et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which cost did migrating banks underestimate most?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-136",
+            "claim": "Banks that moved systems to the cloud underestimated the migration cost and exceeded their budgets, and the management of dependencies between applications was the most underestimated cost.",
+            "grade": "moderate",
+            "boundary": "Ten international corporate banks.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "The Banking Industry Underestimates Costs of Cloud Migrations",
+                    "url": "https://consensus.app/papers/details/w:bb45d9d8-eaa4-41d0-a265-d4f8d28137e1/?utm_source=claude_desktop",
+                    "authors": "Fadime Kaya et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "Which documentation problems did they rate most severe?": [
         {
             "area": "systems_integration",
@@ -7368,6 +8929,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "Searched for and contradicted by [34], [38], [40] and [41]",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Which firms gain more from IT outsourcing?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-163",
+            "claim": "Client-side IT capability matters as much as vendor capability for IT outsourcing success, and firms that keep internal IT staff gain more from outsourcing.",
+            "grade": "moderate",
+            "boundary": "A meta-analysis of 62 IT outsourcing studies, and a panel of about 300 US firms from 1999 to 2003.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 207,
+                    "title": "THE CONTRIBUTION OF GOVERNANCE AND CAPABILITIES TO IT OUTSOURCING SUCCESS: A META-ANALYTIC STUDY",
+                    "url": "https://consensus.app/papers/details/w:753ea7c3-150c-4fb8-bca9-a2366cfb81a8/?utm_source=claude_desktop",
+                    "authors": "Jason Cohen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 210,
+                    "title": "Information Technology Outsourcing and Non-It Operating Costs: An Empirical Investigation1",
+                    "url": "https://consensus.app/papers/details/w:bb5656cf-6200-4510-b9fb-1527388dbada/?utm_source=claude_desktop",
+                    "authors": "Kunsoo Han et al.",
+                    "year": 2013
+                }
+            ]
         }
     ],
     "Which firms integrate the exchanged data internally better?": [
@@ -7788,6 +9375,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which mocking challenge does this case show?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-187",
+            "claim": "Developers report that keeping a mock's behavior compatible with the behavior of the real dependency is one of the main challenges of mocking.",
+            "grade": "moderate",
+            "boundary": "Three open-source projects and one industrial system, over 2,000 test dependencies, and a survey of more than 100 professionals.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 244,
+                    "title": "To Mock or Not to Mock? An Empirical Study on Mocking Practices",
+                    "url": "https://consensus.app/papers/details/w:283eb90a-aebe-4eb5-b2b4-545c866ace36/?utm_source=claude_desktop",
+                    "authors": "Davide Spadini et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which modernization reason do organizations give most often?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-137",
+            "claim": "The most common reasons that organizations give for a modernization of a legacy system are lower operating cost, better performance and scalability, and less complexity.",
+            "grade": "moderate",
+            "boundary": "Rapid review of 126 studies from about 2014 to 2024.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "Contemporary Software Modernization: Strategies, Driving Forces, and Research Opportunities",
+                    "url": "https://consensus.app/papers/details/w:56e1902b-f1ce-44fc-bb03-60ca06760fde/?utm_source=claude_desktop",
+                    "authors": "Wesley K. G. Assunção et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which obstacle do surveyed developers rate most severe?": [
         {
             "area": "systems_integration",
@@ -7899,6 +9524,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which part was the weakest link?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-191",
+            "claim": "In robustness tests of IoT messaging middleware, the message brokers were highly robust, and the client libraries were the weakest link, failing more often on invalid input by passing invalid messages to lower layers.",
+            "grade": "moderate",
+            "boundary": "ActiveMQ Classic 6.1.5 and RabbitMQ 4.0.5 with MQTT 3.1.1, STOMP 1.2 and AMQP 1.0. One study.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 250,
+                    "title": "Testing the Robustness of IoT Messaging Middleware: A Case Study Using Rules and Large Language Models",
+                    "url": "https://consensus.app/papers/details/w:23af573f-44b9-4d7d-aa91-3ca3d33759cb/?utm_source=claude_desktop",
+                    "authors": "Bruno Jesus et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which partner tends to give a stronger integration payoff?": [
         {
             "area": "systems_integration",
@@ -7937,6 +9581,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which payload problem do event-based developers report?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-193",
+            "claim": "Developers who build event-based communication between microservices meet problems with large event payloads, event schemas, debugging event flows, and event dependencies and ordering.",
+            "grade": "moderate",
+            "boundary": "Repository-mining study of over 8,000 Stack Overflow questions.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 253,
+                    "title": "An Empirical Study on Challenges of Event Management in Microservice Architectures",
+                    "url": "https://consensus.app/papers/details/w:695dcf8b-2980-4eaf-88b0-e837ee5c1be8/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Laigner et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which pipeline problem area does this belong to?": [
         {
             "area": "systems_integration",
@@ -7971,6 +9634,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:e93ba261-2b08-480d-961d-8b36adc52fac/?utm_source=claude_desktop",
                     "authors": "Harald Foidl",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which problem do event-based developers often report?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-193",
+            "claim": "Developers who build event-based communication between microservices meet problems with large event payloads, event schemas, debugging event flows, and event dependencies and ordering.",
+            "grade": "moderate",
+            "boundary": "Repository-mining study of over 8,000 Stack Overflow questions.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 253,
+                    "title": "An Empirical Study on Challenges of Event Management in Microservice Architectures",
+                    "url": "https://consensus.app/papers/details/w:695dcf8b-2980-4eaf-88b0-e837ee5c1be8/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Laigner et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -8047,6 +9729,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:86cd2aad-5ca4-4fc6-b14a-18a91ffaed71/?utm_source=claude_desktop",
                     "authors": "Basney et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which providers dominate third-party sign-on on the web?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-105",
+            "claim": "Third-party sign-on on the web is concentrated in a few large identity providers: 58 percent of the top 10,000 websites with a login accept Google, Facebook or Apple, and websites skew toward popular identity providers more than they do toward popular content providers.",
+            "grade": "moderate",
+            "boundary": "Consumer websites, large-scale crawls of top-ranked sites, 2014 to 2023. Not enterprise federation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "The Prevalence of Single Sign-On on the Web: Towards the Next Generation of Web Content Measurement",
+                    "url": "https://consensus.app/papers/details/w:91640423-5bda-4c99-bf39-3cafb0906d89/?utm_source=claude_desktop",
+                    "authors": "Ardi et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 133,
+                    "title": "Third-Party Identity Management Usage on the Web",
+                    "url": "https://consensus.app/papers/details/w:d4029a9e-ac04-4b04-a26f-da432faa4b41/?utm_source=claude_desktop",
+                    "authors": "Vapen et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 134,
+                    "title": "A Look at the Third-Party Identity Management Landscape",
+                    "url": "https://consensus.app/papers/details/w:35d36528-20e1-4431-881f-107511bb05c7/?utm_source=claude_desktop",
+                    "authors": "Vapen et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -8141,6 +9856,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which side set the retry policy there?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-192",
+            "claim": "On one fintech webhook platform, retry behavior chosen by failure category kept delivery success at 99.35 percent while cutting total retry load by 68 percent and median recovery latency from 10 minutes to 1 minute.",
+            "grade": "moderate",
+            "boundary": "One platform, a replay simulation from about one million anonymized production webhook deliveries. The sender controls the retry policy.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 251,
+                    "title": "Smarter Webhook Retries: Category-Aware Decision Logic for Large-Scale Delivery Platforms",
+                    "url": "https://consensus.app/papers/details/w:bf25920c-5064-4837-95aa-cdde2e49753f/?utm_source=claude_desktop",
+                    "authors": "Seema Shrikant",
+                    "year": 2026
+                },
+                {
+                    "n": 252,
+                    "title": "Enhancing Retry Policies for Webhook Delivery in Fintech Platforms",
+                    "url": "https://consensus.app/papers/details/w:0c2659a1-c39f-4d11-8a27-bdd00b8753b4/?utm_source=claude_desktop",
+                    "authors": "Seema Shrikant",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which sites did the 50-country study measure?": [
         {
             "area": "systems_integration",
@@ -8163,6 +9904,72 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:93f751a4-9509-44e0-b329-dc699d4ec027/?utm_source=claude_desktop",
                     "authors": "Aqsa Kashaf et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which source do you trust for the fee rule?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-133",
+            "claim": "When a legacy system is reverse engineered, its code is a more reliable source of its rules than its documentation, because the documentation drifts as the system changes.",
+            "grade": "moderate",
+            "boundary": "Industrial rule extraction work, a re-implementation method and one port operator modernization.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "Business rule extraction from legacy code",
+                    "url": "https://consensus.app/papers/details/w:2e17f477-f735-4f6f-a398-485b5932cc61/?utm_source=claude_desktop",
+                    "authors": "Hai Ping Huang et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 163,
+                    "title": "Re-implementing a legacy system",
+                    "url": "https://consensus.app/papers/details/w:a48dc0f9-f808-4e22-b8d5-ff6c5918dc8a/?utm_source=claude_desktop",
+                    "authors": "Harry Marsh Sneed et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 164,
+                    "title": "IP-Preserving Enterprise System Modernization via LLM-Driven Specification Extraction and Multi-target Code Generation",
+                    "url": "https://consensus.app/papers/details/w:82155577-27c5-4abc-abd1-03a1d9d6591b/?utm_source=claude_desktop",
+                    "authors": "Andreas Biesdorf et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which source of legacy business rules is more reliable?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-133",
+            "claim": "When a legacy system is reverse engineered, its code is a more reliable source of its rules than its documentation, because the documentation drifts as the system changes.",
+            "grade": "moderate",
+            "boundary": "Industrial rule extraction work, a re-implementation method and one port operator modernization.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "Business rule extraction from legacy code",
+                    "url": "https://consensus.app/papers/details/w:2e17f477-f735-4f6f-a398-485b5932cc61/?utm_source=claude_desktop",
+                    "authors": "Hai Ping Huang et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 163,
+                    "title": "Re-implementing a legacy system",
+                    "url": "https://consensus.app/papers/details/w:a48dc0f9-f808-4e22-b8d5-ff6c5918dc8a/?utm_source=claude_desktop",
+                    "authors": "Harry Marsh Sneed et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 164,
+                    "title": "IP-Preserving Enterprise System Modernization via LLM-Driven Specification Extraction and Multi-target Code Generation",
+                    "url": "https://consensus.app/papers/details/w:82155577-27c5-4abc-abd1-03a1d9d6591b/?utm_source=claude_desktop",
+                    "authors": "Andreas Biesdorf et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -8366,6 +10173,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which validation approach found no errors for 12 months?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-128",
+            "claim": "Validation of migrated records with a statistically sized random sample for each data type found no errors in the migrated data during 12 months after go-live.",
+            "grade": "moderate",
+            "boundary": "One hospital electronic health record conversion.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 156,
+                    "title": "A rational approach to legacy data validation when transitioning between electronic health record systems",
+                    "url": "https://consensus.app/papers/details/w:a5b5ef14-c520-4488-8ca7-8c6bef63fff0/?utm_source=claude_desktop",
+                    "authors": "Natalie M. Pageler et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "Who do client developers report controls the change pace?": [
         {
             "area": "systems_integration",
@@ -8433,6 +10259,84 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:06da7be4-c5c8-434c-bf35-d4021b357e0f/?utm_source=claude_desktop",
                     "authors": "Neng Zhang",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Who took part in most data migration processes?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-129",
+            "claim": "In a government data migration, non-technical data governance roles took part in 65 percent of the migration processes, so most data quality work in the migration was not technical.",
+            "grade": "moderate",
+            "boundary": "One central government case in Indonesia.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "The role of data governance in a high-level approach of data migration to open data",
+                    "url": "https://consensus.app/papers/details/w:b3974719-6a1c-4191-ac84-36be31d417d1/?utm_source=claude_desktop",
+                    "authors": "Alivia Yulfitri et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Who usually decides the message subset in that pairing?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-102",
+            "claim": "An EDI standard does not fix one message format: each trading relationship negotiates its own subset and local meaning of the standard message, and the dominant partner usually decides it.",
+            "grade": "moderate",
+            "boundary": "Qualitative case analyses and standards analyses of EDI and EDIFACT, 1994 to 2000",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Binary trading relations and the limits of EDI standards: the Procrustean bed of standards",
+                    "url": "https://consensus.app/papers/details/w:11fccaa6-b034-4eaf-aca0-c1200be9afb9/?utm_source=claude_desktop",
+                    "authors": "Damsgaard et al.",
+                    "year": 2000
+                },
+                {
+                    "n": 127,
+                    "title": "The pragmatics of electronic data interchange: The use of EDI will unify business procedures",
+                    "url": "https://consensus.app/papers/details/w:2e4f6ca8-a687-4711-9492-56e8876b266d/?utm_source=claude_desktop",
+                    "authors": "Horluck",
+                    "year": 1994
+                },
+                {
+                    "n": 128,
+                    "title": "Meta Messages in Electronic Data Interchange (EDI)",
+                    "url": "https://consensus.app/papers/details/w:1f0c06ad-8639-40b0-a79e-f07ff74080cd/?utm_source=claude_desktop",
+                    "authors": "Huemer et al.",
+                    "year": 1999
+                }
+            ]
+        }
+    ],
+    "Whose effort does mainframe API exposure take?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-138",
+            "claim": "Exposing mainframe functions as APIs takes significant effort from experienced mainframe developers, and static analysis tools cut the API signature work from weeks to minutes and the refactoring effort by 15 to 50 percent.",
+            "grade": "moderate",
+            "boundary": "IBM-authored studies on GENAPP and industrial mainframe applications, with a qualitative survey of nine developers.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 168,
+                    "title": "Enabling Communication via APIs for Mainframe Applications",
+                    "url": "https://consensus.app/papers/details/w:643d2401-57d2-417e-96d4-b9eca4fe9cd7/?utm_source=claude_desktop",
+                    "authors": "Vini Kanvar et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 169,
+                    "title": "Pattern-Guided Static Analysis for APIfication of COBOL Monoliths",
+                    "url": "https://consensus.app/papers/details/w:39fbb2d5-be5e-4072-8fcd-44a917589fc1/?utm_source=claude_desktop",
+                    "authors": "Vini Kanvar et al.",
+                    "year": 2026
                 }
             ]
         }

@@ -903,5 +903,203 @@ const staffQuestions = [
         tags: ['Standards & Data Exchange', 'FHIR and OMOP'],
         explanation: 'Only 1.5 percent of 29,512 participants had encounters in FHIR, against 97 percent in OMOP. The FHIR data came from patient-mediated pulls, so delivery path shaped what arrived.'
     },
+    {
+        setup: 'IBM studies on mainframe API work report gains from static analysis, a check that reads code without running it.',
+        question: 'How much did refactoring effort fall with those tools?',
+        a: '1-5 percent',
+        b: 'About 90 percent',
+        c: '15-50 percent',
+        e: 'Zero percent',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Static Analysis'],
+        explanation: 'The tools cut the API signature work from weeks to minutes and the refactoring effort by 15 to 50 percent. The studies are IBM-authored, with a survey of nine developers.'
+    },
+    {
+        setup: 'Your client adds structured coordination with the vendor on its outsourced software projects.',
+        question: 'What happened to development speed in those studied projects?',
+        a: 'Much faster',
+        b: 'Slightly faster',
+        c: 'Speed unchanged',
+        e: 'Twice as fast',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Coordination'],
+        explanation: 'Studies of 83 and 96 projects in the Indian software industry found that coordination raised software quality but not development speed. Expect better quality from coordination, not faster delivery.'
+    },
+    {
+        setup: 'In robustness tests, MQTT and AMQP client libraries passed invalid messages down to lower layers.',
+        question: 'How did the message brokers themselves perform?',
+        a: 'Crashed often',
+        b: 'Lost data',
+        c: 'Highly robust',
+        e: 'Rejected everything',
+        mmr: 400,
+        tags: ['Integration Failures', 'Messaging Middleware'],
+        explanation: 'In robustness tests of ActiveMQ Classic and RabbitMQ, the brokers were highly robust and the client libraries were the weakest link. The evidence is one study of specific versions and protocols.'
+    },
+    {
+        setup: 'Your platform team plans to retire an endpoint and trusts the deprecation tag to move clients off it.',
+        question: 'How did most clients respond to deprecation tags?',
+        a: 'Moved off quickly',
+        b: 'Opened issues',
+        c: 'Ignored them',
+        e: 'Complained publicly',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Deprecation'],
+        explanation: 'Studies of Java library clients, including 297,254 projects, found that most clients did not react to a deprecation and kept calling the element. A tag alone does not move clients.'
+    },
+    {
+        setup: 'A stroke registry maps its required data elements to FHIR before a client rollout.',
+        question: 'How many required fields will FHIR likely miss?',
+        a: 'None',
+        b: 'Most',
+        c: 'Some',
+        e: 'All',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Registry Mapping'],
+        explanation: 'About 80 percent of required registry data elements mapped to FHIR on average, from 71 to 92 percent across three registries. Plan for the remainder. It is one mapping study.'
+    },
+    {
+        setup: 'A vendor quotes IBM studies to promise fast mainframe API work at your client.',
+        question: 'What limits those mainframe API tool findings?',
+        a: 'Large trials',
+        b: 'Independent replication',
+        c: 'Vendor authorship',
+        e: 'Huge samples',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Vendor Evidence'],
+        explanation: 'The gains come from IBM-authored studies on GENAPP and industrial mainframe applications, with a qualitative survey of nine developers. No independent replication is reported.'
+    },
+    {
+        setup: 'A client plans to harden its RabbitMQ broker after a middleware robustness study.',
+        question: 'Which component failed more often on invalid input?',
+        a: 'Broker config',
+        b: 'Network hardware',
+        c: 'Client libraries',
+        e: 'Disk storage',
+        mmr: 400,
+        tags: ['Integration Failures', 'Messaging Middleware'],
+        explanation: 'In the study, the client libraries failed more often on invalid input than the brokers, because they passed invalid messages to lower layers. The brokers were highly robust. The evidence is one study.'
+    },
+    {
+        setup: 'A survey of 191 web API users compared people who use few web APIs with people who use many.',
+        question: 'How did issue range vary with API count?',
+        a: 'Narrower with more',
+        b: 'No difference',
+        c: 'Wider with more',
+        e: 'Random pattern',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Issue Range'],
+        explanation: 'Developers who use more web APIs reported a wider range of web API issue types. The evidence is one survey of reported issues.'
+    },
+    {
+        setup: 'Sweden surveyed about 1,500 firms on e-invoicing in 2016. Government clients were common among senders.',
+        question: 'What share of Swedish firms sent e-invoices?',
+        a: 'About 5 percent',
+        b: 'About 15 percent',
+        c: 'About 42 percent',
+        e: 'About 90 percent',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'E-Invoicing'],
+        explanation: 'In 2016, 42 percent of Swedish firms sent e-invoices, more often firms with government clients. In Slovenia, B2B uptake stayed low after a public-sector mandate. A mandate with government did not carry over to exchange between firms.'
+    },
+    {
+        setup: 'The legacy team of a client lost many developers in two years. Some files now have no active owner.',
+        question: 'How long do abandoned files tend to stay?',
+        a: 'A few days',
+        b: 'A few weeks',
+        c: 'Long periods',
+        e: 'Deleted quickly',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Abandoned Files'],
+        explanation: 'Developer turnover leaves abandoned files that often stay in a system for long periods. The evidence comes from eight open source projects plus one replication.'
+    },
+    {
+        setup: 'A receiver team wants the gains that category-based webhook retries gave one fintech platform.',
+        question: 'Which side set the retry policy there?',
+        a: 'The receiver',
+        b: 'A broker',
+        c: 'The sender',
+        e: 'The bank',
+        mmr: 400,
+        tags: ['Integration Failures', 'Webhook Retries'],
+        explanation: 'The fintech result comes from a replay of about one million webhook deliveries in which the sender controlled the retry policy. A receiver cannot apply that policy on its own side.'
+    },
+    {
+        setup: 'A partner API team says it knows what its consumers need and writes docs cheaply.',
+        question: 'What did expert interviews with API providers report?',
+        a: 'Docs cost little',
+        b: 'Needs well known',
+        c: 'Consumer needs unclear',
+        e: 'Docs unnecessary',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Provider View'],
+        explanation: 'Interviews with 13 experts found that providers of public web APIs do not know the needs of their consumers and find documentation costly to create and maintain.'
+    },
+    {
+        setup: 'You compare the knowledge loss from developer turnover across open source projects.',
+        question: 'How large can extreme turnover knowledge loss be?',
+        a: 'Half average',
+        b: 'Equal to average',
+        c: 'Over triple average',
+        e: 'Slightly above average',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Knowledge Loss'],
+        explanation: 'Extreme knowledge loss from turnover can exceed three times the average loss. The data comes from open source projects and one replication, not from legacy enterprise teams.'
+    },
+    {
+        setup: 'A team plans event-based messaging between its microservices and a client system.',
+        question: 'Which payload problem do event-based developers report?',
+        a: 'Tiny payloads',
+        b: 'Empty payloads',
+        c: 'Large payloads',
+        e: 'Encrypted payloads',
+        mmr: 400,
+        tags: ['Integration Failures', 'Event Messaging'],
+        explanation: 'A study of over 8,000 Stack Overflow questions found large event payloads among the problems developers meet. The others are event schemas, debugging event flows, and event dependencies and ordering.'
+    },
+    {
+        setup: 'A teammate says most dependency updates break the client, so updating is unsafe.',
+        question: 'What share of automated Maven updates broke the client?',
+        a: 'About 1 percent',
+        b: 'Over half',
+        c: 'About 12 percent',
+        e: 'Nearly all',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Automated Updates'],
+        explanation: 'An automated update of 142,355 Maven dependencies broke the client in 11.58 percent of updates. Breakage is real but far from the majority.'
+    },
+    {
+        setup: 'A client trusts only its provider\'s status page to count cloud failures.',
+        question: 'Did user reports miss major operator-reported failures?',
+        a: 'Missed most',
+        b: 'Missed half',
+        c: 'Captured them',
+        e: 'Missed all',
+        mmr: 400,
+        tags: ['Integration Failures', 'Failure Reports'],
+        explanation: 'For 12 cloud services over 16 months, user reports captured the major failures that operators reported. They also captured failures that operators did not report.'
+    },
+    {
+        setup: 'A client architect says teams skip dependency updates mainly because nobody notices new releases.',
+        question: 'What do developers name instead as the main reason?',
+        a: 'Slow networks',
+        b: 'License fees',
+        c: 'Breaking changes',
+        e: 'Missing changelogs',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Update Reluctance'],
+        explanation: 'Developers name breaking changes and migration effort as their main reasons not to update a dependency. The evidence covers open-source and enterprise library dependencies.'
+    },
+    {
+        setup: 'A teammate applies the user-report finding to every cloud service that ever ran.',
+        question: 'What did the user-report comparison actually cover?',
+        a: 'Every cloud service',
+        b: 'One service',
+        c: 'Twelve services',
+        e: 'Thousands of services',
+        mmr: 400,
+        tags: ['Integration Failures', 'Failure Reports'],
+        explanation: 'The comparison covered 12 cloud services over 16 months in 2019 and 2020, with user reports from one aggregator. It does not cover every cloud service.'
+    },
 ];
 exports.default = staffQuestions;
