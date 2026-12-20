@@ -309,5 +309,203 @@ const midQuestions = [
         tags: ['Legacy Modernization', 'Method Evidence'],
         explanation: 'A mapping study found that the literature on legacy modernization methods lacks empirical studies of their benefits. One dissertation also judged most academic methods unfit for industry.'
     },
+    {
+        setup: 'You ask the developers, QA leads and project managers which integration challenges they share.',
+        question: 'Which challenge type do all three roles agree on?',
+        a: 'Tool choice',
+        b: 'Test speed',
+        c: 'Shared responsibility',
+        e: 'Code style',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Role Perceptions'],
+        explanation: 'A study of nine practitioners in one company found that the three roles perceived integration challenges very differently. Responsibility, requirements and knowledge were the challenge types that they agreed on.'
+    },
+    {
+        setup: 'Failure reports show that user-facing services fail less often than the infrastructure under them.',
+        question: 'What cause did the authors leave untested?',
+        a: 'User count',
+        b: 'Data size',
+        c: 'Fault tolerance',
+        e: 'Code age',
+        mmr: 200,
+        tags: ['Integration Failures', 'Layered Services'],
+        explanation: 'The authors attribute the lower failure rate of user-facing services to fault tolerance in those services. They do not test that cause, so treat it as an explanation, not a finding.'
+    },
+    {
+        setup: 'A vendor API returns results in an order that its documentation never mentions.',
+        question: 'How do developers rate unexplained behavior when learning APIs?',
+        a: 'No obstacle',
+        b: 'Pure style issue',
+        c: 'Distinct obstacle',
+        e: 'Helpful shortcut',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Hidden Behavior'],
+        explanation: 'Microsoft developers named API behavior that the documentation does not explain as a distinct obstacle to learning an API. The finding comes from one company.'
+    },
+    {
+        setup: 'Developers build on a national health exchange platform and post their problems in one developer group.',
+        question: 'Besides terminology mapping, what else troubles these implementers?',
+        a: 'Disk space',
+        b: 'Code formatting',
+        c: 'Profile selection',
+        e: 'Font licenses',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Profile Choice'],
+        explanation: 'Messages from one developer group showed that choosing a profile, a constrained version of the standard, was a major pain point beside terminology mapping. The finding comes from one national platform.'
+    },
+    {
+        setup: 'Stakeholders approved the requirements for a legacy replacement at an energy company.',
+        question: 'What did those stakeholders still disagree on?',
+        a: 'Project budget',
+        b: 'Vendor choice',
+        c: 'Legacy mapping',
+        e: 'Go-live date',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Requirements Mapping'],
+        explanation: 'Stakeholder-centered requirements work produced requirements that stakeholders found correct. It did not produce agreement on how those requirements map to the legacy functions. This is one action research study.'
+    },
+    {
+        setup: 'A partner team changes an interface field by chat message, and nobody updates the specification.',
+        question: 'What does research link this practice to?',
+        a: 'Faster delivery',
+        b: 'Better morale',
+        c: 'Integration failures',
+        e: 'Lower costs',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Specification Drift'],
+        explanation: 'A literature review with an industrial survey named informal changes to specifications as one factor in integration failures in distributed development. Unclear interface assumptions and incompatible components were others.'
+    },
+    {
+        setup: 'A timeout bug in a cloud server writes an error message, but the message points elsewhere.',
+        question: 'What share of timeout bugs give misleading messages?',
+        a: 'About 50 percent',
+        b: 'About 1 percent',
+        c: 'About 12 percent',
+        e: 'About 90 percent',
+        mmr: 200,
+        tags: ['Integration Failures', 'Misleading Errors'],
+        explanation: 'In 11 open-source cloud server systems, 12 percent of timeout bugs produced a misleading error message and 60 percent produced none. The result comes from server systems, not client code.'
+    },
+    {
+        setup: 'Two engineers compare notes. One integrates three web APIs, and the other integrates twenty.',
+        question: 'Who likely reports the wider range of API issues?',
+        a: 'Three-API engineer',
+        b: 'Both equally',
+        c: 'Twenty-API engineer',
+        e: 'The newer hire',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Issue Range'],
+        explanation: 'A survey of 191 web API users found that developers who use more web APIs report a wider range of web API issue types. The survey measured reports, not failure counts.'
+    },
+    {
+        setup: 'Your client and a partner both run SAML, a standard sign-on protocol. Legal review of the federation takes months.',
+        question: 'Which federation barrier does this delay show?',
+        a: 'Config errors',
+        b: 'Slow servers',
+        c: 'Contract cost',
+        e: 'Browser limits',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Federation Barriers'],
+        explanation: 'Studies named trust between partners, the cost of contracts, liability and complexity as the main barriers to federated identity between organizations. The studies mostly cover enterprise federation.'
+    },
+    {
+        setup: 'A literature synthesis on legacy cloud migration was checked with 104 domain experts.',
+        question: 'Which challenge types did legacy cloud migration show?',
+        a: 'Only technical ones',
+        b: 'Only non-technical ones',
+        c: 'Technical and non-technical',
+        e: 'No real challenges',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Migration Challenges'],
+        explanation: 'The synthesis described legacy cloud migration as a difficult, high-cost process with both technical and non-technical challenges. Experts validated the list, but it does not rank the challenges by cost.'
+    },
+    {
+        setup: 'Your client testers check a system built from many vendor parts by manual exploration.',
+        question: 'How sure are practitioners such tests find interoperability issues?',
+        a: 'Highly confident',
+        b: 'Fairly confident',
+        c: 'Undecided overall',
+        e: 'Certain failure',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Interop Testing'],
+        explanation: 'A survey of practitioners who test heterogeneous systems found them undecided whether their techniques detect interoperability issues. Manual exploratory testing was the most used technique. The survey had 27 responses.'
+    },
+    {
+        setup: 'Two servers in a client cluster disagree on the time, and timeouts fire too early.',
+        question: 'Which timeout root cause fits these symptoms?',
+        a: 'Disk failure',
+        b: 'Large payload',
+        c: 'Clock drift',
+        e: 'DNS cache',
+        mmr: 200,
+        tags: ['Integration Failures', 'Timeout Causes'],
+        explanation: 'Clock drift is one of the root causes of timeout problems in cloud server systems. The others are misused, missing, unnecessary and incorrectly handled timeouts.'
+    },
+    {
+        setup: 'You build an FAQ for client developers who ask about your web API on forums.',
+        question: 'How many topics would cover half the forum questions?',
+        a: 'Just one',
+        b: 'About twenty',
+        c: 'About five',
+        e: 'About fifty',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Forum Topics'],
+        explanation: 'Across 32 web APIs and 92,471 discussions, about five dominant topics covered at least half of the questions about each API. A short FAQ on those topics answers much of the demand.'
+    },
+    {
+        setup: 'You survey websites that offer single sign-on, where one login works across many sites.',
+        question: 'What share integrate it through a third-party broker?',
+        a: 'Almost none',
+        b: 'About 5 percent',
+        c: 'About 25 percent',
+        e: 'Nearly all',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'SSO Brokers'],
+        explanation: 'One large web measurement found that about 25 percent of websites with single sign-on integrate it through a third-party broker. The finding comes from one measurement study.'
+    },
+    {
+        setup: 'A newspaper tried to redevelop its COBOL system and failed. It then used automated translation to Java.',
+        question: 'How did translation cost compare with the failed redevelopment?',
+        a: 'Much higher',
+        b: 'About equal',
+        c: 'Much lower',
+        e: 'Slightly higher',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Translation Cost'],
+        explanation: 'The automated translation of the two-million-line application cost much less than the earlier redevelopment that failed, and it stayed stable in production. It was still delivered later than planned.'
+    },
+    {
+        setup: 'A buyer threatens to drop suppliers that do not join its EDI network, an electronic data interchange.',
+        question: 'What effect did coercive power have on supplier use?',
+        a: 'Large increase',
+        b: 'Modest increase',
+        c: 'Null effect',
+        e: 'Doubled use',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Power and Trust'],
+        explanation: 'Surveys of 233 suppliers found that coercive power did not raise use of the interorganizational system. The null effect of power also held for US firms in Web-enabled supply chains in 2019.'
+    },
+    {
+        setup: 'You raise the backoff multiplier in a retry library for calls to a partner API.',
+        question: 'What happens to total execution time?',
+        a: 'It drops',
+        b: 'It holds',
+        c: 'It rises',
+        e: 'It halves',
+        mmr: 200,
+        tags: ['Integration Failures', 'Retry Tuning'],
+        explanation: 'Larger retry parameters reduced response time but increased execution time, and the effect grew with the failure rate. The evidence is one controlled experiment over 125 configurations in two libraries.'
+    },
+    {
+        setup: 'A partner deprecates three operations in your integration, and you look for the replacements.',
+        question: 'How often do web APIs name replacements for every deprecation?',
+        a: 'Nearly all',
+        b: 'Always',
+        c: 'Under half',
+        e: 'Almost never',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Deprecation'],
+        explanation: 'Only 45 percent of web APIs with deprecations suggested an alternative for every deprecated operation. The data comes from 1,368 RESTful APIs in APIs.guru.'
+    },
 ];
 exports.default = midQuestions;

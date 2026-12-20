@@ -419,7 +419,7 @@ describe('systems_integration lessons', () => {
             return bossFight.length;
         });
 
-        expect(counts).toEqual([5, 5, 5, 5, 4, 5, 5, 5, 5, 3, 5, 5, 4]);
+        expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
 
     it('lists the lessons under no group heading', () => {
@@ -435,7 +435,7 @@ describe('systems_integration lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['systems_integration']).toHaveLength(112);
+        expect(lessonBanks['systems_integration']).toHaveLength(184);
     });
 });
 

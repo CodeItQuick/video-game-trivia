@@ -309,5 +309,203 @@ const staffQuestions = [
         tags: ['Legacy Modernization', 'Forecast Limits'],
         explanation: 'The model showed that rare skill loss can be forecast and raises support cost enough to feed a business case. It was applied to one legacy control system only.'
     },
+    {
+        setup: 'One offshore pilot planned a fixed budget for its hidden implementation costs.',
+        question: 'How large was the reported cost deviation?',
+        a: 'About 5 percent',
+        b: 'About 20 percent',
+        c: 'About 181 percent',
+        e: 'About 500 percent',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Hidden Costs'],
+        explanation: 'One offshore pilot reported a 181 percent cost deviation. Survey data shows the same direction at scale: decision makers systematically underestimate hidden outsourcing costs, more so for complex tasks.'
+    },
+    {
+        setup: 'A client cites the 50-country study of third-party providers for its internal tools.',
+        question: 'Which sites did the 50-country study measure?',
+        a: 'Every website globally',
+        b: 'Company internal tools',
+        c: 'Regional top 500',
+        e: 'National government portals',
+        mmr: 400,
+        tags: ['Integration Failures', 'Regional Concentration'],
+        explanation: 'The study measured regional top 500 websites from vantage points in 50 countries, for DNS, CDN and certificate authority services only. Three providers served about 92 percent of those sites on average.'
+    },
+    {
+        setup: 'You quote a migration budget from the typical Python library migration of about 8 changed lines.',
+        question: 'What risk does that typical figure hide?',
+        a: 'Lower median',
+        b: 'Fixed cost',
+        c: 'Long tail',
+        e: 'Zero variance',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Migration Effort'],
+        explanation: 'A typical Python library migration changed about 8 lines, but some needed far larger changes. Budget for the tail, not only the median. The data covers 335 migrations in 311 repositories.'
+    },
+    {
+        setup: 'A European client hospital falls under regional privacy rules. A survey compared it with peers under national rules.',
+        question: 'How did regional rules change interoperability problem odds?',
+        a: 'Much lower',
+        b: 'Unchanged',
+        c: 'Much higher',
+        e: 'Slightly lower',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Privacy Rules'],
+        explanation: 'Hospitals under regional privacy regulations had 85 percent higher odds of semantic interoperability problems. The survey of 773 hospitals used propensity scores on observational data, so it shows association, not cause.'
+    },
+    {
+        setup: 'A study of 25 large German and Swiss firms links data quality to migration success.',
+        question: 'What evidence type backs the data cleansing advice?',
+        a: 'Randomized trial',
+        b: 'Lab experiment',
+        c: 'Practice survey',
+        e: 'Meta-analysis',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Cleansing Evidence'],
+        explanation: 'The advice to cleanse data before a migration rests on a survey of 25 companies and business cases from practice. It is not an experimental result.'
+    },
+    {
+        setup: 'A client compares vendor capability with its own IT capability in an outsourcing deal.',
+        question: 'How much does client capability matter versus vendor capability?',
+        a: 'Far less',
+        b: 'Not at all',
+        c: 'Equally much',
+        e: 'Somewhat less',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Client Capability'],
+        explanation: 'A meta-analysis of 62 IT outsourcing studies found that client-side IT capability matters as much as vendor capability. A panel of about 300 US firms found larger gains for firms that kept internal IT staff.'
+    },
+    {
+        setup: 'Retry load kept a service down after its trigger ended. The client calls it a one-off.',
+        question: 'In how many organizations were such failures found?',
+        a: '1 organization',
+        b: '3 organizations',
+        c: '11 organizations',
+        e: '200 organizations',
+        mmr: 400,
+        tags: ['Integration Failures', 'Metastable Failures'],
+        explanation: 'Public incident reports showed metastable failures in 11 organizations, from hyperscalers to small companies. They caused at least 4 of 15 major AWS outages in a decade.'
+    },
+    {
+        setup: 'A provider wants fewer clients to break when it retires hosted model versions.',
+        question: 'What share migrated late given a one-year notice?',
+        a: 'About 82 percent',
+        b: 'About 50 percent',
+        c: 'About 13 percent',
+        e: 'All of them',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Notice Period'],
+        explanation: 'Across all notices, an estimated 82 percent of migrations from retired models landed after the application started failing. The share fell to 13 percent for a one-year notice. The evidence is a preprint.'
+    },
+    {
+        setup: 'In a simulation, linkage error varied by hospital while analysts linked admissions to infections.',
+        question: 'How large did the bias in results grow?',
+        a: 'Under 1 percent',
+        b: 'About 10 percent',
+        c: 'Over 100 percent',
+        e: 'Zero',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Linkage Bias'],
+        explanation: 'In simulation, the bias reached 112 percent when linkage error varied by hospital. Error that differs between sources does the most harm. The data came from two hospitals plus simulation.'
+    },
+    {
+        setup: 'A client says a high-integrity record migration needs no chart review afterward.',
+        question: 'What did review find after a high-integrity migration?',
+        a: 'No errors found',
+        b: 'Only typos',
+        c: 'Some discordance',
+        e: 'Total corruption',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Post-Migration Review'],
+        explanation: 'A migration of 13,000 records judged high in integrity still left 7.8 percent of sampled charts discordant, mostly from missing or wrongly entered data. The study covers one database.'
+    },
+    {
+        setup: 'An acquisition seeks operational synergies, and the IT systems of the two firms differ widely.',
+        question: 'How does that goal change IT distance harm?',
+        a: 'Removes it',
+        b: 'Reverses it',
+        c: 'Increases it',
+        e: 'Halves it',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Acquisitions'],
+        explanation: 'A study of US acquisitions found that IT distance predicted worse acquirer performance, and more so when the deal sought operational synergies. IT distance was measured from each firm\'s IT systems portfolio.'
+    },
+    {
+        setup: 'A teammate says more retries always make a call more reliable, so he adds them everywhere.',
+        question: 'What can added retries cause under overload?',
+        a: 'More reliability',
+        b: 'Lower latency',
+        c: 'Retry storms',
+        e: 'Less load',
+        mmr: 400,
+        tags: ['Integration Failures', 'Retry Storms'],
+        explanation: 'Retries and failover improve reliability in the steady state, but they can create the feedback loop of a metastable failure. In one geo-distributed system they caused a worst-case work amplification of over 100 times.'
+    },
+    {
+        setup: 'You add an automated dependency update bot to the repositories of a client.',
+        question: 'What share of the bot pull requests got merged?',
+        a: 'Nearly all',
+        b: 'Almost none',
+        c: 'One third',
+        e: 'Exactly half',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Update Bots'],
+        explanation: 'Projects with automated update pull requests upgraded 1.6 times as often, but only one third of the pull requests were merged. A later study found 65 percent of Dependabot security pull requests accepted.'
+    },
+    {
+        setup: 'You link client records on first name, last name and date of birth.',
+        question: 'At worst, what share still matched another person?',
+        a: 'Exactly zero',
+        b: 'Over half',
+        c: 'About 15 percent',
+        e: 'All of them',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Identifier Sets'],
+        explanation: 'Across five US healthcare organizations, 0.16 to 15 percent of records shared first name, last name and date of birth with another person. The rate varies widely by organization.'
+    },
+    {
+        setup: 'A government migration mapped which roles took part in each migration process.',
+        question: 'What share of processes involved non-technical governance roles?',
+        a: 'About 10 percent',
+        b: 'About 30 percent',
+        c: 'About 65 percent',
+        e: 'About 95 percent',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Governance Roles'],
+        explanation: 'Non-technical data governance roles took part in 65 percent of the migration processes, so most data quality work was not technical. This is one central government case.'
+    },
+    {
+        setup: 'A client cites meta-analyses of 80 samples and 170 studies to justify a deeper supply chain link.',
+        question: 'Which industry do those integration meta-analyses cover?',
+        a: 'Software vendors',
+        b: 'Retail banking',
+        c: 'Factory production',
+        e: 'Public agencies',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Evidence Limits'],
+        explanation: 'The meta-analyses pooled survey studies of manufacturing supply chains. They show a positive correlation with firm performance, not a causal effect, and say nothing direct about software or public API partners.'
+    },
+    {
+        setup: 'A client cites an error-handling study to judge the handlers in its payment gateway.',
+        question: 'Which systems did the error-handling study cover?',
+        a: 'Payment gateway APIs',
+        b: 'Mobile banking apps',
+        c: 'Distributed data systems',
+        e: 'Desktop web browsers',
+        mmr: 400,
+        tags: ['Integration Failures', 'Error Handling'],
+        explanation: 'The study covered 198 user-reported failures in Cassandra, HBase, HDFS, Hadoop MapReduce and Redis. Most catastrophic failures came from faulty handling of signaled errors, inside those distributed data systems.'
+    },
+    {
+        setup: 'A client depends on a scientific web service that ran reliably for its first year.',
+        question: 'How did availability of such services change after year two?',
+        a: 'It rose',
+        b: 'It held',
+        c: 'It fell',
+        e: 'It vanished',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Service Decay'],
+        explanation: 'Availability of published scientific web services fell after the second year, and almost one third were offline. Public API catalogs show obsolescence that accelerated after 2018.'
+    },
 ];
 exports.default = staffQuestions;

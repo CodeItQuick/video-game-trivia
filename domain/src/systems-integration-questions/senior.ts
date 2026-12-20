@@ -307,6 +307,204 @@ const seniorQuestions = [
         tags: ['Legacy Modernization', 'Skills Shortage'],
         explanation: 'After the translation, new feature work still needed knowledge of COBOL idioms and mainframe concepts, and Java developers were hard to recruit. Automated translation did not solve the skills shortage in that one company.'
     },
+    {
+        setup: 'Two distributed teams each pass their own tests, but the joined product fails.',
+        question: 'What surfaces only when the components are joined?',
+        a: 'Style violations',
+        b: 'Unit failures',
+        c: 'Incompatible components',
+        e: 'Spelling errors',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Distributed Teams'],
+        explanation: 'A literature review with an industrial survey found that incompatible components that appear only at integration are one factor in integration failures in distributed development.'
+    },
+    {
+        setup: 'Your logs show nothing, yet a call to a cloud service hung for minutes.',
+        question: 'What do most timeout bugs fail to produce?',
+        a: 'Network traffic',
+        b: 'CPU load',
+        c: 'Error messages',
+        e: 'Disk writes',
+        mmr: 300,
+        tags: ['Integration Failures', 'Silent Timeouts'],
+        explanation: 'In 11 open-source cloud server systems, 60 percent of timeout bugs produced no error message and 12 percent produced a misleading one. Silent logs do not rule out a timeout bug.'
+    },
+    {
+        setup: 'A product lead asks whether app ratings say anything about the APIs that Android apps use.',
+        question: 'What did high-rated apps show compared with low-rated ones?',
+        a: 'More change-prone APIs',
+        b: 'Identical API stability',
+        c: 'Less change-prone APIs',
+        e: 'Newer API versions',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'App Ratings'],
+        explanation: 'Android apps with high ratings use APIs that are less change-prone and fault-prone than the APIs of low-rated apps. The study of 5,848 apps found a correlation, not a measured cause.'
+    },
+    {
+        setup: 'Your client compares 14 identity providers for a native mobile app login.',
+        question: 'How many fully met the native-app best practice?',
+        a: 'All 14',
+        b: '13 of 14',
+        c: '7 of 14',
+        e: 'None of them',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Native App Login'],
+        explanation: 'Seven of 14 providers fully complied with the native-app best practice, and an average OAuth provider left 34 percent of the security specifications unimplemented. The finding is about conformance only.'
+    },
+    {
+        setup: 'Researchers scored COBOL-to-Java translators on 326 small open source programs.',
+        question: 'What share of tests did the rule-based translator pass?',
+        a: 'About 40 percent',
+        b: 'About 60 percent',
+        c: 'About 86 percent',
+        e: '100 percent',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Translation Correctness'],
+        explanation: 'The rule-based translator passed 86.4 percent of tests, the highest of the tools, and LLM translators were less correct. Its output was verbose and hard to maintain, and enterprise programs were not tested.'
+    },
+    {
+        setup: 'A partner sees clear benefits in the EDI link of your client, but its staff and systems are not ready.',
+        question: 'What predicts this partner\'s intent to adopt more strongly?',
+        a: 'The benefits',
+        b: 'Link pricing',
+        c: 'Its readiness',
+        e: 'Vendor brand',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Adoption'],
+        explanation: 'Survey studies found that organizational readiness and external pressure predicted the intent to adopt EDI more strongly than perceived benefits. Clear benefits alone did not carry adoption.'
+    },
+    {
+        setup: 'A teammate adds a timeout to a fast local call that never blocks. Requests now fail at random.',
+        question: 'Which timeout root cause did the teammate introduce?',
+        a: 'Missing timeout',
+        b: 'Memory leak',
+        c: 'Unnecessary timeout',
+        e: 'Disk exhaustion',
+        mmr: 300,
+        tags: ['Integration Failures', 'Timeout Causes'],
+        explanation: 'Unnecessary timeouts are one of the root causes of timeout problems in cloud server systems. The others are misused, missing and incorrectly handled timeouts, and clock drift.'
+    },
+    {
+        setup: 'A Java dependency now throws a new exception when you pass a value that it used to accept.',
+        question: 'What documentation did such new exceptions usually get?',
+        a: 'Thorough coverage',
+        b: 'Migration guides',
+        c: 'Inadequate coverage',
+        e: 'Code samples',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Exceptions'],
+        explanation: 'Library developers did not adequately document the exceptions that precondition violations throw in behavioral breaking changes. The evidence covers Java and Maven.'
+    },
+    {
+        setup: 'A health ministry wants federated digital identifiers for patient records. One country reached 90 percent adoption.',
+        question: 'What model did that high-adoption country use?',
+        a: 'Opt-in consent',
+        b: 'Paid access',
+        c: 'Opt-out consent',
+        e: 'Hospital choice',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Patient Identifiers'],
+        explanation: 'A rapid review across 11 countries found adoption below 30 percent in most of them, and the one country with 90 percent adoption used an opt-out model. It is a rapid review, not a trial.'
+    },
+    {
+        setup: 'An ERP that replaced older systems looked successful at go-live. Problems surfaced a year later.',
+        question: 'When did many late ERP problems actually start?',
+        a: 'At year two',
+        b: 'After upgrades',
+        c: 'Earlier phases',
+        e: 'With new staff',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'ERP Success'],
+        explanation: 'A multi-company study found that ERP success depends on when it is measured. Many problems found in later phases started earlier but went unnoticed or uncorrected. The study was sponsored by an ERP vendor.'
+    },
+    {
+        setup: 'Two candidate partners have equal budgets. One runs systems and work processes like those of your client.',
+        question: 'Which partner will more likely implement EDI successfully?',
+        a: 'Either one',
+        b: 'The larger one',
+        c: 'The compatible one',
+        e: 'The newer one',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Compatibility'],
+        explanation: 'A study of 201 US firms found that technical and organizational compatibility predicted EDI implementation success. A partner whose systems and processes fit is the better bet.'
+    },
+    {
+        setup: 'Your partner API fails more often this month. Your retry settings stay the same.',
+        question: 'How does the timing effect of those settings change?',
+        a: 'It shrinks',
+        b: 'It vanishes',
+        c: 'It grows',
+        e: 'It reverses',
+        mmr: 300,
+        tags: ['Integration Failures', 'Retry Tuning'],
+        explanation: 'Larger retry parameters reduced response time and increased execution time, and the effect grew as the failure rate grew. The evidence is one controlled experiment over 125 configurations in two libraries.'
+    },
+    {
+        setup: 'A client says its web API follows semantic versioning, where a major version signals a breaking change.',
+        question: 'What share consistently bump major for breaking changes?',
+        a: 'About half',
+        b: 'About two thirds',
+        c: 'About a sixth',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Versioning'],
+        explanation: 'Of 3,075 web APIs that use semantic versioning, 517 consistently released a major version for a breaking change. That is about a sixth. The data comes from open-source OpenAPI descriptions on GitHub.'
+    },
+    {
+        setup: 'A client plans federation across hundreds of heterogeneous services. A manager picks the first standard that fits.',
+        question: 'Why does federation adoption slow in such infrastructures?',
+        a: 'Too few users',
+        b: 'Cheap hardware',
+        c: 'Standard shortcomings',
+        e: 'Fast networks',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Standard Gaps'],
+        explanation: 'A standards analysis found that existing federation standards share shortcomings that slow adoption in large heterogeneous service infrastructures. It is one analysis, supported by studies of the complexity barrier.'
+    },
+    {
+        setup: 'A government client wraps a 35-year-old COBOL system as web services for millions of users.',
+        question: 'What trade-off did wrapping show against reengineering?',
+        a: 'Costlier, better interfaces',
+        b: 'Slower, better interfaces',
+        c: 'Cheaper, weaker interfaces',
+        e: 'Costlier, weaker interfaces',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Wrapping Trade-off'],
+        explanation: 'Wrapping COBOL programs as web services was cheaper and faster than reengineering, but it produced service interfaces of lower quality. The results come from one research group on real COBOL systems.'
+    },
+    {
+        setup: 'Your client started an EDI system and expects equal gains for every trading partner.',
+        question: 'What did studies of buyer-initiated EDI find about gains?',
+        a: 'Equal gains',
+        b: 'Zero gains',
+        c: 'Unequal gains',
+        e: 'Fixed gains',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Shared Benefits'],
+        explanation: 'Two buyer-initiated EDI systems showed unequal and interdependent benefits. A study of 126 cross-border buyer-supplier dyads also found that relational learning affected the buyer and the supplier in different ways.'
+    },
+    {
+        setup: 'A team ships a custom retry wrapper without tests, because retry looks simple.',
+        question: 'What do studies of large systems find in retry wrappers?',
+        a: 'No issues',
+        b: 'Speed gains',
+        c: 'Real defects',
+        e: 'Lower costs',
+        mmr: 300,
+        tags: ['Integration Failures', 'Retry Defects'],
+        explanation: 'A study of real-world retry issues in large systems found retry logic difficult to implement and test. Ad hoc retry implementations carried real defects.'
+    },
+    {
+        setup: 'You audit 40,000 OpenAPI APIs for operations that vanished between versions.',
+        question: 'What share removed operations with no prior warning?',
+        a: 'Almost none',
+        b: 'Nearly all',
+        c: 'About a quarter',
+        e: 'About three quarters',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Removal Warnings'],
+        explanation: 'Of 41,627 OpenAPI APIs, 24.6 percent removed operations with no warning, and 0.6 percent deprecated operations first. The data covers public repositories.'
+    },
 ];
 
 export default seniorQuestions;

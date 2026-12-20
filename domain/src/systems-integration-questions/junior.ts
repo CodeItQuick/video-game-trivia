@@ -307,6 +307,204 @@ const juniorQuestions = [
         tags: ['Legacy Modernization', 'Academic Methods'],
         explanation: 'One dissertation judged 97 percent of academic methods for legacy modernization unfit for industrial purposes. A mapping study also found few empirical studies of their benefits.'
     },
+    {
+        setup: 'You connect the systems of two business units that work in very different ways.',
+        question: 'What did a long case study link integration problems to?',
+        a: 'Server age',
+        b: 'Data volume',
+        c: 'Unit differences',
+        e: 'Tool licenses',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Business Units'],
+        explanation: 'A three-year case study found that integration problems depended on the relationship between the integrated business units. Differences between the units contributed to the problems. It is one longitudinal case.'
+    },
+    {
+        setup: 'A teammate says that timeouts are rare edge cases in cloud server systems.',
+        question: 'How common are timeout problems in cloud servers?',
+        a: 'Very rare',
+        b: 'Test-only',
+        c: 'Widespread',
+        e: 'Nonexistent',
+        mmr: 100,
+        tags: ['Integration Failures', 'Timeout Bugs'],
+        explanation: 'A study of 11 open-source cloud server systems found timeout problems to be widespread. Most timeout bugs produced no error message, and some produced a misleading one.'
+    },
+    {
+        setup: 'A partner removes an operation that your integration calls, and you look for an earlier warning.',
+        question: 'Did the provider likely mark it deprecated first?',
+        a: 'Almost always',
+        b: 'Usually',
+        c: 'Rarely first',
+        e: 'Half the time',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Deprecation'],
+        explanation: 'Of 41,627 OpenAPI APIs, 0.6 percent deprecated operations before they removed them, and 24.6 percent removed operations with no warning. Other datasets of web APIs and Java libraries show the same pattern.'
+    },
+    {
+        setup: 'Your client hospital joined the state health information exchange last year. A manager says exchange problems are now solved.',
+        question: 'What barrier did most such hospitals still name?',
+        a: 'None remaining',
+        b: 'Slow internet',
+        c: 'Vendor differences',
+        e: 'Staff turnover',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Exchange Barriers'],
+        explanation: 'In one state, 82 percent of hospitals took part in exchange by 2020, and 65 percent still named adapting to different vendor platforms as a barrier. The data covers 69 hospitals in one state.'
+    },
+    {
+        setup: 'On a legacy replacement project, you run stakeholder workshops to write the requirements.',
+        question: 'What did stakeholder-centered requirements work achieve in one study?',
+        a: 'Full mapping agreement',
+        b: 'Faster project delivery',
+        c: 'Correct requirements',
+        e: 'Lower total cost',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Requirements Work'],
+        explanation: 'In one action research study at an energy company, stakeholders found the requirements correct. The work did not produce agreement on how those requirements map to the legacy functions.'
+    },
+    {
+        setup: 'On your client team, developers, QA managers and project managers each describe the integration challenges.',
+        question: 'How did these roles see integration challenges in one study?',
+        a: 'Very similarly',
+        b: 'Only technically',
+        c: 'Very differently',
+        e: 'Mostly irrelevant',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Role Perceptions'],
+        explanation: 'Interviews in one company found that developers, QA managers and project managers perceived integration challenges very differently. They agreed only on a few challenge types. The study covers nine practitioners.'
+    },
+    {
+        setup: 'A client integration hangs on every call to a slow endpoint. The code sets no time limit on the call.',
+        question: 'Which timeout root cause does this code show?',
+        a: 'Large payload',
+        b: 'Slow DNS',
+        c: 'Absent timeout',
+        e: 'Bad credentials',
+        mmr: 100,
+        tags: ['Integration Failures', 'Timeout Causes'],
+        explanation: 'The root causes of timeout problems in cloud server systems are misused timeouts, missing timeouts, incorrect timeout handling, unnecessary timeouts and clock drift. A call with no time limit is a missing timeout.'
+    },
+    {
+        setup: 'Your app depends on a free public web service that a research lab published years ago.',
+        question: 'What share of such published services were found offline?',
+        a: 'Almost none',
+        b: 'About 5 percent',
+        c: 'Nearly one third',
+        e: 'Nearly all',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Service Shutdown'],
+        explanation: 'Almost one third of 3,649 published scientific web services were offline, and the applications built on them failed with them. Other catalogs of public web APIs show the same decline over time.'
+    },
+    {
+        setup: 'You connect a client system to a national health exchange platform. Its developers discuss problems in a shared group.',
+        question: 'Which task did implementers name as a pain point?',
+        a: 'Log writing',
+        b: 'Port opening',
+        c: 'Terminology mapping',
+        e: 'File naming',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Terminology Mapping'],
+        explanation: 'Messages in a developer group for one national exchange platform showed that mapping local data to a standard terminology, and choosing a profile, were major pain points. The finding comes from one platform.'
+    },
+    {
+        setup: 'A client executive says a move of the legacy system to the cloud will be quick and easy.',
+        question: 'How do experts describe legacy cloud migration?',
+        a: 'Quick and cheap',
+        b: 'Mostly automatic',
+        c: 'Difficult and costly',
+        e: 'Entirely risk free',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Cloud Migration'],
+        explanation: 'A literature synthesis validated with 104 domain experts described legacy cloud migration as a difficult, high-cost process with technical and non-technical challenges. A separate study of ten banks found that their migration budgets were exceeded.'
+    },
+    {
+        setup: 'Two teams build components for a client in different cities. They meet only when the parts are joined.',
+        question: 'What is a known cause of integration failure here?',
+        a: 'Coding style',
+        b: 'Office layout',
+        c: 'Unclear interfaces',
+        e: 'Build duration',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Distributed Teams'],
+        explanation: 'A literature review with an industrial survey found that integration failures in distributed development come from many factors. Unclear assumptions about interfaces were one of them, with informal changes to specifications.'
+    },
+    {
+        setup: 'A teammate raises the maximum retries on a flaky call to a partner API.',
+        question: 'What happens to the call\'s response time?',
+        a: 'It rises',
+        b: 'It doubles',
+        c: 'It drops',
+        e: 'No change',
+        mmr: 100,
+        tags: ['Integration Failures', 'Retry Tuning'],
+        explanation: 'In a controlled experiment over 125 configurations, larger retry parameters reduced response time but increased execution time. The effect grew as the failure rate grew. The result comes from two retry libraries.'
+    },
+    {
+        setup: 'A Java library that a client project uses ships a new release today.',
+        question: 'When do half of projects adopt such a release?',
+        a: 'Same day',
+        b: 'Within a week',
+        c: 'After two months',
+        e: 'Within an hour',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Update Lag'],
+        explanation: 'Half of 806 Java projects updated a library more than 60 days after its release. Clients lag far behind in npm and other package managers too. This lag was measured for libraries, not for web APIs.'
+    },
+    {
+        setup: 'A client wants partner staff to sign in with their home company accounts. A teammate says every company does this now.',
+        question: 'Has federated identity between companies met predictions?',
+        a: 'Exceeded them',
+        b: 'Matched them',
+        c: 'Fell short',
+        e: 'Was abandoned',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Federation Adoption'],
+        explanation: 'Surveys, a literature review and interview studies found that federated identity between organizations stayed far below its predicted adoption for a decade, although the technology was mature. Several of the studies come from the Norwegian oil and gas industry.'
+    },
+    {
+        setup: 'A newspaper translated its two-million-line COBOL delivery system into Java with a vendor tool.',
+        question: 'How did the translated system behave in production?',
+        a: 'Failed at launch',
+        b: 'Rolled back',
+        c: 'Stayed stable',
+        e: 'Lost data',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Code Translation'],
+        explanation: 'The translated application reached functional equivalence and stayed stable for eight months in production, at much lower cost than an earlier redevelopment that failed. It was delivered later than planned, and it is one application.'
+    },
+    {
+        setup: 'A client asks how practitioners test systems built from many different technologies.',
+        question: 'Which testing technique do such practitioners use most often?',
+        a: 'Formal verification',
+        b: 'Model checking',
+        c: 'Exploratory testing',
+        e: 'Mutation testing',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Interop Testing'],
+        explanation: 'A survey of practitioners who test heterogeneous systems found manual exploratory testing to be the most used technique. The survey had 27 responses.'
+    },
+    {
+        setup: 'Your team writes its own retry loop for calls to a client API.',
+        question: 'What do studies find in ad hoc retry code?',
+        a: 'No defects',
+        b: 'Faster calls',
+        c: 'Real defects',
+        e: 'Less load',
+        mmr: 100,
+        tags: ['Integration Failures', 'Retry Defects'],
+        explanation: 'A study of real-world retry issues in large systems found retry logic difficult to implement and test. Ad hoc retry implementations carried real defects.'
+    },
+    {
+        setup: 'A teammate says clients stop using an API element as soon as the provider marks it deprecated.',
+        question: 'What do most clients of deprecated elements do?',
+        a: 'Migrate at once',
+        b: 'Fork the library',
+        c: 'Keep calling it',
+        e: 'Report a bug',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Deprecation'],
+        explanation: 'Studies of Java library clients on GitHub found that most clients do not react to a deprecation and keep calling the deprecated element. A deprecation tag alone does not move clients.'
+    },
 ];
 
 export default juniorQuestions;
