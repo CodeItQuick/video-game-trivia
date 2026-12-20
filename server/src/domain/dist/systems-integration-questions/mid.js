@@ -705,5 +705,203 @@ const midQuestions = [
         tags: ['Organizations & Partners', 'Relationship Quality'],
         explanation: 'A meta-analysis of 170 studies found that relationship quality and relationship age strengthened the link between supply chain integration and financial performance. It is one meta-analysis.'
     },
+    {
+        setup: 'A teammate adds failover and three retries to every call in a geo-distributed system.',
+        question: 'What can these reliability features create under stress?',
+        a: 'Lower latency',
+        b: 'Less work',
+        c: 'Feedback loops',
+        e: 'Clean failures',
+        mmr: 200,
+        tags: ['Integration Failures', 'Retry Storms'],
+        explanation: 'Retries and failover improve reliability in the steady state. They can also create the feedback loop of a metastable failure. In one geo-distributed system they caused a worst-case work amplification of over 100 times.'
+    },
+    {
+        setup: 'Your monitor in one region shows a public web API as fast. The client office reports it slow.',
+        question: 'How did API latency differ across client regions?',
+        a: 'Same everywhere',
+        b: 'Fixed over time',
+        c: 'Varies by location',
+        e: 'Always client-caused',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Latency'],
+        explanation: 'A three-month benchmark of popular web APIs from many locations found that availability and latency vary with the client location and over time. Measure from where the client runs.'
+    },
+    {
+        setup: 'You link two client registries. Sensitivity here means the share of true matches that the linkage finds.',
+        question: 'Which linkage method gives higher sensitivity?',
+        a: 'Deterministic',
+        b: 'Alphabetical',
+        c: 'Probabilistic',
+        e: 'Random sampling',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Linkage Methods'],
+        explanation: 'Deterministic linkage gives higher precision and probabilistic linkage gives higher sensitivity. Most of the evidence comes from simulation studies of health registry linkage.'
+    },
+    {
+        setup: 'The client wants a business case to replace a legacy control system that two experts keep alive.',
+        question: 'What can feed that legacy replacement business case?',
+        a: 'Executive gut feeling',
+        b: 'Code formatting style',
+        c: 'Skill-loss forecast',
+        e: 'User interface design',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Business Case'],
+        explanation: 'A forecast of rare skill loss showed a rise in the future cost to support the system that was large enough to feed a business case for replacement. The model was applied to one chemical plant system.'
+    },
+    {
+        setup: 'A client system shared with its suppliers, an interorganizational system, handles only purchase orders today.',
+        question: 'When does such a system improve process efficiency?',
+        a: 'At any scope',
+        b: 'With faster ordering',
+        c: 'Beyond procurement',
+        e: 'With more orders',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Integration Scope'],
+        explanation: 'A study of buyer-supplier dyads in manufacturing found that an interorganizational system improved process efficiency only when external integration went beyond simple procurement transactions.'
+    },
+    {
+        setup: 'Your data store signals an error, and nobody ever tested the handler code around it.',
+        question: 'What would have prevented most catastrophic failures here?',
+        a: 'More hardware',
+        b: 'Bigger clusters',
+        c: 'Simple tests',
+        e: 'Faster disks',
+        mmr: 200,
+        tags: ['Integration Failures', 'Error Handling'],
+        explanation: 'In five distributed data systems, most catastrophic failures came from faulty handling of errors that were already signaled. Simple tests of the error-handling code would have prevented the majority of them.'
+    },
+    {
+        setup: 'You enable a bot that opens pull requests for each new dependency version in a client repository.',
+        question: 'What happened in projects that used such update bots?',
+        a: 'Fewer upgrades',
+        b: 'No change',
+        c: 'More upgrades',
+        e: 'Every upgrade merged',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Update Bots'],
+        explanation: 'Projects with automated update pull requests upgraded 1.6 times as often as projects without them. Only a third of the pull requests were merged. The main study covers 7,470 GitHub projects in 2017.'
+    },
+    {
+        setup: 'Two client FHIR servers differ in how their teams work. One team runs validation tools every release.',
+        question: 'Which server was likely more spec compliant?',
+        a: 'Neither one',
+        b: 'The other one',
+        c: 'The tested one',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'FHIR Testing'],
+        explanation: 'FHIR servers whose developers used validation and testing tools regularly were more compliant with the FHIR specification. The data is correlational, from two testing tools.'
+    },
+    {
+        setup: 'The client needs its COBOL functions as web services soon and has a small budget.',
+        question: 'Which COBOL migration route is cheaper and faster?',
+        a: 'Full rewrite',
+        b: 'Reengineering',
+        c: 'Code wrapping',
+        e: 'Package swap',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Migration Routes'],
+        explanation: 'Direct migration by wrapping was cheaper and faster than indirect migration by reengineering. The trade-off was service interfaces of lower quality.'
+    },
+    {
+        setup: 'Your client plans a string of acquisitions and asks what predicts better results.',
+        question: 'Which acquirer capability raised returns from acquisitions?',
+        a: 'Brand strength',
+        b: 'Cash reserves',
+        c: 'Technology integration',
+        e: 'Legal staff',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Acquisitions'],
+        explanation: 'A study of 141 acquisitions by Fortune 1000 firms found that acquirers with a strong capability to integrate IT across business units earned higher announcement returns and higher long-run operating performance.'
+    },
+    {
+        setup: 'You review exception-handling bugs in cloud systems such as HDFS and ZooKeeper.',
+        question: 'What share of exception bugs hit availability or integrity?',
+        a: 'About 10 percent',
+        b: 'About 30 percent',
+        c: 'About 74 percent',
+        e: 'About 99 percent',
+        mmr: 200,
+        tags: ['Integration Failures', 'Exception Bugs'],
+        explanation: 'In 210 exception bugs in six cloud systems, 74 percent affected availability or data integrity. More than half were triggered by non-semantic conditions such as network errors.'
+    },
+    {
+        setup: 'A client picks a certified EHR vendor and asks for proof that it interoperates in production.',
+        question: 'What did the largest vendors testing reports lack?',
+        a: 'Nothing missing',
+        b: 'Vendor names',
+        c: 'Interoperability context',
+        e: 'Page numbers',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Real World Testing'],
+        explanation: 'None of the 10 largest inpatient and ambulatory developers presented their required Real World Testing results with the context needed to understand interoperability. The analysis covers US transitions-of-care reports.'
+    },
+    {
+        setup: 'An SOA provider, a firm that builds service-based systems, plans to migrate a client legacy system.',
+        question: 'Where does industrial SOA migration practice start?',
+        a: 'Code transformation',
+        b: 'Reverse engineering',
+        c: 'Requirements analysis',
+        e: 'Database schema',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'SOA Migration'],
+        explanation: 'Interviews in seven SOA solution providers found that industrial practice engineers forward from requirements and uses legacy code as a reference. Academic approaches mainly reverse engineer and transform the code. The interviews date from 2011.'
+    },
+    {
+        setup: 'A client buys a new data platform so that partners share more and better data.',
+        question: 'What predicted information sharing better than IT enablers?',
+        a: 'Shared data platform',
+        b: 'Total data volume',
+        c: 'Trust and vision',
+        e: 'Server response speed',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Information Sharing'],
+        explanation: 'A survey of 196 organizations found that IT enablers did not predict the amount or quality of shared information. Trust and shared vision did.'
+    },
+    {
+        setup: 'A top-level request to your service succeeds, but internal calls returned errors on the way.',
+        question: 'What did such hidden errors do at Uber?',
+        a: 'Saved compute',
+        b: 'Cut latency',
+        c: 'Inflated latency',
+        e: 'Changed nothing',
+        mmr: 200,
+        tags: ['Integration Failures', 'Hidden Errors'],
+        explanation: 'A study of 11 billion RPCs at Uber found that top-level requests often succeeded despite errors from the services they called. The time spent on these hidden errors inflated latency. The callees were internal services.'
+    },
+    {
+        setup: 'In 2025 an automated survey checked 10,000 OpenID Providers against the OpenID Connect specifications.',
+        question: 'What did that survey find about compliance?',
+        a: 'Universal',
+        b: 'Mostly perfect',
+        c: 'Widely lacking',
+        e: 'Not measured',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'OpenID Compliance'],
+        explanation: 'The automated survey found non-compliance prevalent among OpenID Providers, and the misconfiguration hampers interoperability. The study measured conformance only, not what the gaps expose.'
+    },
+    {
+        setup: 'A client exposes legacy functions as services but has no rules on who defines or maintains them.',
+        question: 'Which success factor do SOA migration cases share?',
+        a: 'Larger budgets',
+        b: 'Newer hardware',
+        c: 'Service governance',
+        e: 'Shorter sprints',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Service Governance'],
+        explanation: 'Across case studies of legacy-to-SOA migration, governance of the services, meaning policies to define, publish and maintain them, appeared as a success factor. The evidence is interview and case analysis only.'
+    },
+    {
+        setup: 'Your client wants a supplier to commit to a long integration program.',
+        question: 'What builds the trust that drives partner commitment?',
+        a: 'Strict audits',
+        b: 'Price cuts',
+        c: 'Information sharing',
+        e: 'Legal threats',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Commitment'],
+        explanation: 'Surveys of US supply chain practitioners found that information sharing and relationship-specific investments built trust between partners. Trust in turn drove commitment.'
+    },
 ];
 exports.default = midQuestions;

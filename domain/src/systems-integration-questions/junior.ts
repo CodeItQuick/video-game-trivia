@@ -703,6 +703,204 @@ const juniorQuestions = [
         tags: ['Organizations & Partners', 'Information Sharing'],
         explanation: 'Surveys of manufacturers and supply chain managers in three countries found that trust in a partner raised both the amount and the quality of the information shared. One network study found no direct effect of trust.'
     },
+    {
+        setup: 'A distributed data store crashed badly right after it logged a clear error.',
+        question: 'Where did most catastrophic failures in such stores start?',
+        a: 'Hardware faults',
+        b: 'Operator typos',
+        c: 'Error handling',
+        e: 'Kernel bugs',
+        mmr: 100,
+        tags: ['Integration Failures', 'Error Handling'],
+        explanation: 'In 198 user-reported failures in five distributed data systems, most catastrophic failures came from faulty handling of errors that the system had already signaled. Simple tests of the error-handling code would have prevented the majority.'
+    },
+    {
+        setup: 'You plan to keep your integration on version 1 of a client web API forever.',
+        question: 'Why does that plan often fail for web APIs?',
+        a: 'Compiler rejects it',
+        b: 'License expires',
+        c: 'Provider stops serving',
+        e: 'Tests slow down',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Forced Migration'],
+        explanation: 'A web API client often cannot stay on an old version, because the provider stops serving it. A library client can keep an old release, so web API migration has challenges that library migration does not have.'
+    },
+    {
+        setup: 'A teammate links client records on exact name and date of birth, and says the method never misses a match.',
+        question: 'Which linkage error is more common here?',
+        a: 'False matches',
+        b: 'No errors',
+        c: 'Missed matches',
+        e: 'Duplicate rows',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Linkage Errors'],
+        explanation: 'When records are linked on names and dates of birth, precision stays above 95 percent but recall is lower. Names are misspelled or change, so true matches are missed. The evidence comes from US health data.'
+    },
+    {
+        setup: 'The last engineers who know the control system of a client chemical plant will retire within five years.',
+        question: 'What did a forecasting model show about rare skill loss?',
+        a: 'Cuts cost',
+        b: 'No effect',
+        c: 'Raises cost',
+        e: 'Cannot forecast',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Skill Loss'],
+        explanation: 'One forecasting model showed that the loss of rare skills can be forecast, and that the loss raises the future cost to support the system. The model was tested on one legacy control system.'
+    },
+    {
+        setup: 'A client lead says a detailed contract with the partner will kill trust, so it must stay vague.',
+        question: 'How do formal contracts and relational governance relate?',
+        a: 'Opposing forces',
+        b: 'Substitutes',
+        c: 'Complements',
+        e: 'Unrelated',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Contracts and Trust'],
+        explanation: 'A meta-analysis of 149 studies found that formal contracts and relational governance complement each other. Contractual governance went with more trust and stronger relational norms. Setting, relationship type and length moderate the link.'
+    },
+    {
+        setup: 'A network partition cuts your client\'s message cluster into two groups that cannot talk.',
+        question: 'What effects do most partition failures have?',
+        a: 'Minor slowdowns',
+        b: 'No effect',
+        c: 'Catastrophic effects',
+        e: 'Log noise',
+        mmr: 100,
+        tags: ['Integration Failures', 'Network Partitions'],
+        explanation: 'In 136 failures across 25 open-source distributed systems, most failures caused by network partitions had catastrophic effects such as data loss or broken locks. Most could be triggered by isolating a single node.'
+    },
+    {
+        setup: 'You find a Stack Overflow answer that shows how to call the client API.',
+        question: 'How often are obsolete answers there ever updated?',
+        a: 'Almost always',
+        b: 'About half',
+        c: 'One in five',
+        e: 'Three in four',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Stale Answers'],
+        explanation: 'Only 20.5 percent of observed obsolete Stack Overflow answers were ever updated. Outdated snippets from answers also persist in GitHub projects. Check an answer against the current API before you copy it.'
+    },
+    {
+        setup: 'Your client builds a FHIR server and asks how to improve its conformance to the standard.',
+        question: 'What practice went with higher FHIR compliance?',
+        a: 'Bigger servers',
+        b: 'Fewer releases',
+        c: 'Test tooling',
+        e: 'More endpoints',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'FHIR Testing'],
+        explanation: 'FHIR servers whose developers used validation and testing tools regularly were more compliant with the specification. The data came from two testing tools, and the link is a correlation, not a proven cause.'
+    },
+    {
+        setup: 'A teammate says wrapping the client COBOL programs as web services is fast, cheap and gives clean interfaces.',
+        question: 'What weakness did wrapped COBOL services show?',
+        a: 'Higher cost',
+        b: 'Slower delivery',
+        c: 'Poorer interfaces',
+        e: 'More outages',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Wrapping'],
+        explanation: 'Direct migration of COBOL programs to web services by wrapping was cheaper and faster than reengineering, but it produced service interfaces of lower quality. The evidence comes from one research group.'
+    },
+    {
+        setup: 'Your client plans to outsource the integration work and has a cost estimate from its managers.',
+        question: 'How do decision makers judge hidden outsourcing costs?',
+        a: 'Overestimate them',
+        b: 'Exact estimate',
+        c: 'Underestimate them',
+        e: 'Random error',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Hidden Costs'],
+        explanation: 'Survey data found that decision makers systematically underestimate the hidden implementation costs of outsourcing. The error grows with task complexity and shrinks with experience.'
+    },
+    {
+        setup: 'Your tests use a mock of a client\'s billing API, a scripted stand-in for it.',
+        question: 'What main mocking challenge do developers report?',
+        a: 'Slow runs',
+        b: 'Naming rules',
+        c: 'Behavior drift',
+        e: 'Licensing costs',
+        mmr: 100,
+        tags: ['Integration Failures', 'Mock Fidelity'],
+        explanation: 'Developers report that keeping the behavior of a mock compatible with the behavior of the real dependency is one of the main challenges of mocking. The evidence covers four systems and a survey of more than 100 professionals.'
+    },
+    {
+        setup: 'A teammate says the partner OpenAPI file, a machine-readable API description, lists everything the API does.',
+        question: 'What do developer-written OpenAPI files typically miss?',
+        a: 'Nothing important',
+        b: 'Only examples',
+        c: 'Much behavior',
+        e: 'Only comments',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Spec Gaps'],
+        explanation: 'Across 15 open-source REST APIs, developer-written OpenAPI specifications missed 228 endpoint methods, 2,795 parameters and 502 responses. Treat a specification as a partial account of the API.'
+    },
+    {
+        setup: 'A research federation proxy logged sign-ons from over 250 identity providers for 30 months.',
+        question: 'How often did the proxy sign-ons fail?',
+        a: 'Very often',
+        b: 'About half',
+        c: 'Seldom failed',
+        e: 'Never',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Sign-On Failures'],
+        explanation: 'The proxy recorded nearly 3,000 failures against 447,428 successful authentications over 30 months. Failures were rare but not absent. The data comes from one research federation proxy.'
+    },
+    {
+        setup: 'Before a customer data migration, the project lead wants to skip data cleansing to save time.',
+        question: 'What determines the success of a data migration?',
+        a: 'Tool choice',
+        b: 'Team size',
+        c: 'Data quality',
+        e: 'Cutover date',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Data Quality'],
+        explanation: 'A survey of 25 large German and Swiss companies found that data quality determines the success of a data migration. Cleansing before the migration lowered its cost and risk in their business cases.'
+    },
+    {
+        setup: 'Your client wants more coordination meetings with its outsourced vendor so that the software arrives faster.',
+        question: 'What did more client and vendor coordination improve?',
+        a: 'Delivery speed',
+        b: 'Team size',
+        c: 'Software quality',
+        e: 'Contract price',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Coordination'],
+        explanation: 'Studies of projects in Indian software firms found that coordination between client and vendor raised the quality of outsourced software. It did not raise the speed of development.'
+    },
+    {
+        setup: 'A teammate says that a popular public API performs the same for every customer site.',
+        question: 'What makes the API\'s latency differ between sites?',
+        a: 'Account age',
+        b: 'Client language',
+        c: 'Client location',
+        e: 'Password length',
+        mmr: 100,
+        tags: ['Integration Failures', 'API Quality'],
+        explanation: 'Geo-distributed benchmarks of popular web APIs found that availability and latency vary with the geographic location of the client. They also varied during one measurement period and between years.'
+    },
+    {
+        setup: 'Your client uses an OpenID Connect provider for sign-on. A teammate assumes the provider follows the specification.',
+        question: 'How common is OpenID provider non-compliance?',
+        a: 'Unheard of',
+        b: 'Very rare',
+        c: 'Commonly found',
+        e: 'Only in tests',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'OpenID Compliance'],
+        explanation: 'An automated survey of 10,000 OpenID Providers in 2025 found non-compliance with the OpenID Connect specifications to be prevalent, and the misconfiguration hampers interoperability. The finding is about conformance only.'
+    },
+    {
+        setup: 'A clinic moved its patient records between two tools. A later review found charts that did not match the source.',
+        question: 'What caused most errors left after the record migration?',
+        a: 'Software bugs',
+        b: 'Network loss',
+        c: 'Data gaps',
+        e: 'Disk failure',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Record Migration'],
+        explanation: 'In one migration of 13,000 patient records, most discordant charts came from missing or wrongly entered data. The study covers one genetics database moved between two commercial tools.'
+    },
 ];
 
 export default juniorQuestions;

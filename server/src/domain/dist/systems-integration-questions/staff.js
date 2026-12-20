@@ -705,5 +705,203 @@ const staffQuestions = [
         tags: ['Organizations & Partners', 'Digital Asymmetry'],
         explanation: 'A survey of 125 Korean SME suppliers found that legal contracts did not suppress buyer opportunism in this situation. Only relational governance protected the supplier.'
     },
+    {
+        setup: 'A client relies on mocks of a partner API and no longer calls the real API in tests.',
+        question: 'What risk do developers name for such mocks?',
+        a: 'Slow builds',
+        b: 'High cost',
+        c: 'Behavior divergence',
+        e: 'Naming clashes',
+        mmr: 400,
+        tags: ['Integration Failures', 'Mock Fidelity'],
+        explanation: 'Developers report that keeping a mock compatible with the behavior of the real dependency is one of the main challenges of mocking. The evidence covers over 2,000 test dependencies and a survey of more than 100 professionals.'
+    },
+    {
+        setup: 'A tool compared developer-written OpenAPI specs with the running code of 15 open-source REST APIs.',
+        question: 'How many parameters were missing from those specs?',
+        a: 'About 28',
+        b: 'About 280',
+        c: 'About 2,800',
+        e: 'None',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Spec Gaps'],
+        explanation: 'The specifications missed 2,795 parameters, 228 endpoint methods and 502 responses. The study covers open-source REST APIs.'
+    },
+    {
+        setup: 'A pediatric research network annotated 850 data quality issues in one partner submission cycle.',
+        question: 'What share traced to transformation into the model?',
+        a: 'About 83 percent',
+        b: 'About half',
+        c: 'About 9 percent',
+        e: 'All of them',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Issue Sources'],
+        explanation: 'Only 9 percent of issues came from transformation errors, and 83 percent came from the source data itself. Fixing the ETL code does not fix most problems. It is one pediatric network.'
+    },
+    {
+        setup: 'A state payroll reimplementation was estimated from code size and the productivity of earlier migrations.',
+        question: 'How did the payroll project end against budget?',
+        a: 'Doubled in cost',
+        b: 'Over by half',
+        c: 'Within budget',
+        e: 'Cancelled',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Cost Estimation'],
+        explanation: 'The cost-bound reimplementation stayed within budget over four years. It is one state payroll migration.'
+    },
+    {
+        setup: 'Automotive suppliers of your client refuse to share production data, even with secure APIs in place.',
+        question: 'Which barrier besides ownership did studies name?',
+        a: 'Encryption cost',
+        b: 'Bandwidth limits',
+        c: 'Commercial sensitivity',
+        e: 'Screen resolution',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Data Sharing'],
+        explanation: 'Expert interviews, four data collaboration cases and 16 firms in an automotive supply network found unclear ownership, unclear decision rights and commercial sensitivity held back data sharing. Technology was not the only barrier.'
+    },
+    {
+        setup: 'A teammate applies the 99 percent Android network-defect rate to your server-side Java integration.',
+        question: 'Where does that network-defect finding apply?',
+        a: 'All server code',
+        b: 'Every language',
+        c: 'Android apps',
+        e: 'Web browsers',
+        mmr: 400,
+        tags: ['Integration Failures', 'Mobile Networking'],
+        explanation: 'The 99 percent figure comes from a static checker run on 285 Android apps. The finding covers Android apps only, not server-side code.'
+    },
+    {
+        setup: 'A client asks you to forecast library breaking changes by watching the bug fix commits of the library.',
+        question: 'What share of framework breaking changes were refactorings?',
+        a: 'Under 10 percent',
+        b: 'About a third',
+        c: 'Over 80 percent',
+        e: 'Almost none',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Refactoring Breaks'],
+        explanation: 'In four frameworks and one library, over 80 percent of the changes that broke clients were refactorings. Bug fix commits are a poor forecast of breakage.'
+    },
+    {
+        setup: 'Your client compares the identity providers top websites accept with the content providers they embed.',
+        question: 'Which kind skews more toward a few popular providers?',
+        a: 'Content providers',
+        b: 'Equal skew',
+        c: 'Identity providers',
+        e: 'No skew',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Provider Skew'],
+        explanation: 'Websites skew toward popular identity providers more than they do toward popular content providers. 58 percent of top sites with a login accept Google, Facebook or Apple. The data covers consumer sites from 2014 to 2023.'
+    },
+    {
+        setup: 'A client wants a cost-bound legacy reimplementation and also a fixed go-live date.',
+        question: 'What constraint did the payroll success case not have?',
+        a: 'A budget',
+        b: 'Code size',
+        c: 'A deadline',
+        e: 'Productivity data',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Fixed Deadlines'],
+        explanation: 'The state payroll migration stayed within budget over four years, but it was not bound by time. Its result does not show that a fixed cost and a fixed date can hold together.'
+    },
+    {
+        setup: 'You apply a finding about boundary spanners to a link between two separate companies.',
+        question: 'What groups did the boundary spanner studies actually cover?',
+        a: 'Separate firms',
+        b: 'Public agencies',
+        c: 'Internal groups',
+        e: 'Open communities',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Evidence Limits'],
+        explanation: 'The studies covered engineering consultants in one organization and software teams in one firm. Both were groups inside one organization, so a link between separate companies falls outside them.'
+    },
+    {
+        setup: 'A client sets one fixed latency budget for a popular API across all its regions.',
+        question: 'What did geo-distributed benchmarks find about API latency?',
+        a: 'Constant everywhere',
+        b: 'Always improving',
+        c: 'Location dependent',
+        e: 'Always degrading',
+        mmr: 400,
+        tags: ['Integration Failures', 'API Quality'],
+        explanation: 'Benchmarks of popular web APIs in 2015 and 2018 found that availability and latency vary with client location, during one measurement period, and between years. A budget fixed across regions assumes a constant that the data does not show.'
+    },
+    {
+        setup: 'A Python package removes a module, and you check whether its release notes mention it.',
+        question: 'How often did notes name module removals?',
+        a: 'About half',
+        b: 'About a quarter',
+        c: 'About 4 percent',
+        e: 'Nearly always',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Release Notes'],
+        explanation: 'A preprint on 49 Python audio packages found that release notes named an estimated 4.3 percent of module removals. Larger GitHub studies also found breaking changes to be the information notes most often miss.'
+    },
+    {
+        setup: 'Five US sites ran bulk FHIR export, the certified standard API. Three of them ran Epic.',
+        question: 'What did the Epic sites export compared with others?',
+        a: 'Extra data',
+        b: 'Same data',
+        c: 'Less data',
+        e: 'Raw tables',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Bulk Export'],
+        explanation: 'The Epic sites exported only a subset of the data, and at 1,555 to 2,500 resources per minute against over 8,000 elsewhere. The same certified API performed very differently by vendor. The study covers six resource types.'
+    },
+    {
+        setup: 'A rapid review of 126 modernization studies listed the reasons that organizations give.',
+        question: 'Besides cost, which modernization reason ranks among the most common?',
+        a: 'Brand refresh',
+        b: 'Vendor loyalty',
+        c: 'System scalability',
+        e: 'Office moves',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Stated Reasons'],
+        explanation: 'Lower operating cost, better performance and scalability, and less complexity are the most common stated reasons. The review covers about 2014 to 2024 and reports reasons, not results.'
+    },
+    {
+        setup: 'Your client is the buyer and its partner the supplier in a joint program.',
+        question: 'What do buyers in such relationships focus on?',
+        a: 'Investment safeguards',
+        b: 'Data volume',
+        c: 'Relationship outcomes',
+        e: 'Unit prices',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Buyer and Supplier'],
+        explanation: 'Separate surveys of buyers and suppliers found that buyers focus on relationship outcomes. Suppliers instead use information sharing and joint effort to safeguard their specific investments.'
+    },
+    {
+        setup: 'A client says that confirmed faults in YouTube and Yelp APIs mean every web API is broken.',
+        question: 'What did the industrial API testing actually show?',
+        a: 'Every API broken',
+        b: 'No faults found',
+        c: 'Confirmed faults exist',
+        e: 'Only tester errors',
+        mmr: 400,
+        tags: ['Integration Failures', 'API Faults'],
+        explanation: 'Testing 13 industrial APIs for 15 days gave 254 bugs, with confirmed faults in four named APIs. The study shows that widely used commercial APIs carry faults, not that every web API is broken.'
+    },
+    {
+        setup: 'Java library projects attach replacement messages to deprecated elements more often than web APIs do.',
+        question: 'What median share of Java deprecations carry one?',
+        a: 'About one tenth',
+        b: 'Every single one',
+        c: 'About two thirds',
+        e: 'About one half',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Library Deprecation'],
+        explanation: 'Java library projects attached a replacement message to a median of 66.7 percent of deprecated elements, and C# projects to 77.8 percent. Web APIs did worse, at 45 percent with a replacement for every deprecation.'
+    },
+    {
+        setup: 'The same patients records arrive through FHIR and through OMOP. 97 percent have encounters in OMOP.',
+        question: 'What share had encounters in FHIR?',
+        a: 'About 97 percent',
+        b: 'About half',
+        c: 'About 1.5 percent',
+        e: 'Exactly zero',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'FHIR and OMOP'],
+        explanation: 'Only 1.5 percent of 29,512 participants had encounters in FHIR, against 97 percent in OMOP. The FHIR data came from patient-mediated pulls, so delivery path shaped what arrived.'
+    },
 ];
 exports.default = staffQuestions;

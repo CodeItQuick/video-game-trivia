@@ -705,5 +705,203 @@ const seniorQuestions = [
         tags: ['Organizations & Partners', 'Acquisitions'],
         explanation: 'A study of US acquisitions over seven years found that a larger difference between the IT systems of acquirer and target predicted worse post-acquisition performance for the acquirer.'
     },
+    {
+        setup: 'A geo-distributed system retried and failed over during a partial outage at one hyperscaler.',
+        question: 'What worst-case work amplification did researchers measure?',
+        a: 'About 2x',
+        b: 'About 10x',
+        c: 'Over 100x',
+        e: 'Under 1x',
+        mmr: 300,
+        tags: ['Integration Failures', 'Retry Storms'],
+        explanation: 'Retries and failover created a metastable feedback loop with a worst-case work amplification of over 100 times. The evidence comes from production systems at one hyperscaler and a formal model of retry storms.'
+    },
+    {
+        setup: 'Your integration library deprecates a method that 300 client projects call. You add a warning and wait.',
+        question: 'What will most of those clients likely do?',
+        a: 'Migrate promptly',
+        b: 'Request extensions',
+        c: 'Ignore it',
+        e: 'Fork the library',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Deprecation'],
+        explanation: 'Most clients of a deprecated API element do not react to the deprecation and keep calling the element. The evidence covers Java library clients on GitHub.'
+    },
+    {
+        setup: 'The linking fields in your client registries have error rates well above 5 percent.',
+        question: 'Which linkage approach gives the better trade-off here?',
+        a: 'Deterministic matching',
+        b: 'First-name only',
+        c: 'Probabilistic matching',
+        e: 'Row order',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Linkage Trade-off'],
+        explanation: 'Probabilistic linkage gives the better trade-off unless the linking variables have very few errors, under about 5 percent. Most evidence comes from simulations of health registry linkage.'
+    },
+    {
+        setup: 'Your client wants a proven, peer-reviewed method for health record migration during a system change.',
+        question: 'How strong is published evidence on health record migration?',
+        a: 'Very strong',
+        b: 'Fairly strong',
+        c: 'Very thin',
+        e: 'Fully conclusive',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Health Records'],
+        explanation: 'A literature review to 2019 found very thin peer-reviewed empirical evidence on data migration during a change of health record system. No two sites reported the same approach.'
+    },
+    {
+        setup: 'An acquirer with a strong record of IT integration across business units announces a deal.',
+        question: 'How did markets react to such acquirers\' deals?',
+        a: 'Lower returns',
+        b: 'Equal returns',
+        c: 'Higher returns',
+        e: 'Halted trading',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Acquisitions'],
+        explanation: 'A study of 141 acquisitions by 86 Fortune 1000 firms found that acquirers with strong IT integration capability earned higher announcement returns. They also had higher long-run operating performance.'
+    },
+    {
+        setup: 'You study exception bugs in six cloud systems. Some fire on non-semantic conditions, such as network errors.',
+        question: 'What share of exception bugs had non-semantic triggers?',
+        a: 'About 5 percent',
+        b: 'About 20 percent',
+        c: 'About 54 percent',
+        e: 'About 95 percent',
+        mmr: 300,
+        tags: ['Integration Failures', 'Exception Bugs'],
+        explanation: 'In 210 exception bugs in six cloud systems, 54 percent were triggered by non-semantic conditions such as network errors. 74 percent affected availability or data integrity.'
+    },
+    {
+        setup: 'A partner release note describes four fixes and one new field, with no mention of removals.',
+        question: 'What failure do release note studies find most?',
+        a: 'False statements',
+        b: 'Wrong dates',
+        c: 'Omitted information',
+        e: 'Bad formatting',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Release Notes'],
+        explanation: 'Release notes are more likely to leave information out than to state it wrongly. Breaking changes are the information they most often miss. The evidence is over 3,000 release note issues on GitHub.'
+    },
+    {
+        setup: 'A research federation proxy offers SAML and OpenID Connect. A teammate says OpenID Connect is simpler, so it fails less.',
+        question: 'Which protocol failed at about double the rate?',
+        a: 'SAML',
+        b: 'Equal rates',
+        c: 'OpenID Connect',
+        e: 'No failures',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Protocol Failures'],
+        explanation: 'In a research federation proxy, OpenID Connect sign-on failed at about double the rate of SAML over 30 months. Failures were rare for both. The data comes from one proxy.'
+    },
+    {
+        setup: 'The replacement project of a public agency copies every legacy screen into the new requirements.',
+        question: 'What drives analysts to copy legacy features?',
+        a: 'Legal mandate',
+        b: 'User demand',
+        c: 'Change avoidance',
+        e: 'Vendor contract',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Requirements Copying'],
+        explanation: 'Public sector practitioners reported that analysts copy legacy features because they do little critical analysis and want to avoid the risk of organizational change. The evidence comes from one dissertation.'
+    },
+    {
+        setup: 'The merger team of your client plans the IS integration without a word to its own IS staff.',
+        question: 'Which success factor did this plan skip?',
+        a: 'Cost cutting',
+        b: 'Vendor choice',
+        c: 'IS communication',
+        e: 'Data deletion',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Mergers'],
+        explanation: 'Studies of post-merger IS integration found success more often with good planning, communication to the IS function, end-user involvement and an expert integration team.'
+    },
+    {
+        setup: 'You plan fault tests for a client\'s distributed lock service.',
+        question: 'What setup triggers most partition failures?',
+        a: 'Whole region down',
+        b: 'Full cluster split',
+        c: 'One isolated node',
+        e: 'All nodes restarted',
+        mmr: 300,
+        tags: ['Integration Failures', 'Network Partitions'],
+        explanation: 'In 136 partition failures across 25 open-source distributed systems, most could be triggered by isolating a single node. Most of these failures had catastrophic effects such as data loss or broken locks.'
+    },
+    {
+        setup: 'You generate client code from a hand-written partner OpenAPI spec and run it against the live API.',
+        question: 'What gap do tool studies of such specs report?',
+        a: 'None found',
+        b: 'Only typos',
+        c: 'Undocumented behavior',
+        e: 'Faster responses',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Spec Gaps'],
+        explanation: 'Developer-written OpenAPI specifications omit much of the behavior that their APIs implement. A second tool study found 6 to 27 discrepancies in each of four open-source APIs.'
+    },
+    {
+        setup: 'Each of 56 data partners passed its own conformance checks before it sent data to the network.',
+        question: 'What share showed issues in central checks?',
+        a: 'None of them',
+        b: 'About 5 percent',
+        c: 'About two thirds',
+        e: 'Every one',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Partner Data Quality'],
+        explanation: 'Central checks found issues at 37 of 56 contributing sites, 66 percent, that local conformance checks missed. Data in a common model still varied in quality by site. The evidence comes from US research networks.'
+    },
+    {
+        setup: 'Two legacy systems hold the same 200 business rules, but one has three times more code.',
+        question: 'Which of the two systems costs more to reengineer?',
+        a: 'The smaller one',
+        b: 'Both equal',
+        c: 'The larger one',
+        e: 'Neither one',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Code Size'],
+        explanation: 'Reengineering cost grows with the size and complexity of the code, not with the number of business rules recovered. The evidence is one evaluation at BT and one experience-based cost framework.'
+    },
+    {
+        setup: 'A partner pushes data through a modern API but leaves out key fields.',
+        question: 'What predicted both amount and quality of shared information?',
+        a: 'API version',
+        b: 'Message size',
+        c: 'Partner trust',
+        e: 'Contract age',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Information Sharing'],
+        explanation: 'Cross-sectional surveys in the US, China and Taiwan found that trust in a partner raised both the amount and the quality of shared information. A modern interface does not replace that trust.'
+    },
+    {
+        setup: 'Your service returns success to a client, though internal callees returned errors along the way.',
+        question: 'What tail latency cut came from fixing hidden errors?',
+        a: 'About 1 percent',
+        b: 'About 5 percent',
+        c: 'About 30 percent',
+        e: 'About 90 percent',
+        mmr: 300,
+        tags: ['Integration Failures', 'Hidden Errors'],
+        explanation: 'At Uber, fixing hidden errors cut the tail latency of one critical endpoint by 30 percent. The study covers one company and internal microservices, not third-party APIs.'
+    },
+    {
+        setup: 'A client security team asks why developers leave known vulnerable dependencies unpatched.',
+        question: 'Which reason do developers name most for skipping updates?',
+        a: 'Download size',
+        b: 'Disk space',
+        c: 'Migration effort',
+        e: 'Tool licensing',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Update Reluctance'],
+        explanation: 'Developers name breaking changes and migration effort as their main reasons not to update a dependency. The evidence is a survey of 62 developers, 25 interviews and reported reasons in a third study.'
+    },
+    {
+        setup: 'A supplier and a retailer each build their product data systems on their own terms.',
+        question: 'What did a field study find about hybrid connections?',
+        a: 'Most efficient',
+        b: 'Cheapest overall',
+        c: 'Less efficient',
+        e: 'Fully automated',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Hybrid Connections'],
+        explanation: 'When sending and receiving systems for product data have different characteristics, the hybrid connection is less efficient than one between matching systems. The evidence is one field study of French retailers.'
+    },
 ];
 exports.default = seniorQuestions;
