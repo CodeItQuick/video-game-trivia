@@ -525,6 +525,204 @@ const midQuestions = [
         tags: ['Elicitation Techniques', 'Corporate Brainstorms'],
         explanation: 'Trained employees who brainstormed a job issue in groups produced about half as many ideas as the same number working alone. A marketing study of service ideas agreed. Neither study was a software requirements workshop.'
     },
+    {
+        setup: 'A user gives two accounts of the same outage, and they agree almost perfectly.',
+        question: 'How much does that agreement tell you about accuracy?',
+        a: 'Almost everything',
+        b: 'About half',
+        c: 'Very little',
+        e: 'About three quarters',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Consistency'],
+        explanation: 'Consistency between two accounts explained at most about 10 percent of the variance in their accuracy. Agreement is weak evidence either way. The studies used adult mock witnesses with no reason to lie.'
+    },
+    {
+        setup: 'A client engineer meets needs early and builds their own fixes for the tool at home.',
+        question: 'How do their ideas compare with ordinary staff ideas?',
+        a: 'Worse',
+        b: 'Identical',
+        c: 'Better',
+        e: 'Unusable',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Lead Users'],
+        explanation: 'A study in home appliances found that ideas from employees who are lead users beat ideas from ordinary employees and ordinary users. They still fell short of ideas from external lead users. The outcome was idea quality, not requirements.'
+    },
+    {
+        setup: 'Across 43 design studies, researchers compared groups with examples and groups without them.',
+        question: 'How did examples change the novelty of ideas?',
+        a: 'Lowered it',
+        b: 'No change',
+        c: 'Raised it',
+        e: 'Erased it',
+        mmr: 200,
+        tags: ['Problem Framing', 'Examples'],
+        explanation: 'Groups given examples produced fewer categories of ideas, but the ideas were more novel. The benefit grew when fewer and less common examples were shown.'
+    },
+    {
+        setup: 'In incentive-aligned conjoint, a trade-off survey, a choice can lead to a real purchase.',
+        question: 'How does it predict choices against hypothetical conjoint?',
+        a: 'Worse',
+        b: 'Same',
+        c: 'Better',
+        e: 'Randomly',
+        mmr: 200,
+        tags: ['Validating Demand', 'Incentive Alignment'],
+        explanation: 'Incentive-aligned conjoint predicted actual choices better than hypothetical conjoint, by about 12 percent in hit rate. The studies cover consumer goods and services.'
+    },
+    {
+        setup: 'Your workshop plan has the group discuss first, then members write ideas alone.',
+        question: 'Which order of solo and group work wins?',
+        a: 'Group first',
+        b: 'Group only',
+        c: 'Solo first',
+        e: 'Order irrelevant',
+        mmr: 200,
+        tags: ['Elicitation Techniques', 'Hybrid Process'],
+        explanation: 'Lab experiments found that solo idea generation followed by group work produced more ideas and better best ideas than group work from the start. The subjects were students. One study found the group phase raised originality only.'
+    },
+    {
+        setup: 'An experienced colleague takes notes during interviews and never records them.',
+        question: 'What do in-interview notes seldom record?',
+        a: 'The location',
+        b: 'The date',
+        c: 'The questions',
+        e: 'The attendees',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Interview Notes'],
+        explanation: 'Notes taken during an interview, even by trained and experienced interviewers, omitted a large share of the details and seldom recorded the questions that were asked. The evidence comes from forensic interviewers.'
+    },
+    {
+        setup: 'Senior pharmacists see themselves as experts in their work. Your team designed the system without them.',
+        question: 'How are these pharmacists likely to respond?',
+        a: 'Accept it',
+        b: 'Champion it',
+        c: 'Reject it',
+        e: 'Redesign it',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Expert Users'],
+        explanation: 'Research found that users who see themselves as functional experts reject a system unless they had substantive influence on its design. Users who see themselves as non-experts accept it either way. Acceptance was the outcome measured.'
+    },
+    {
+        setup: 'Beginning engineers brainstormed alone, then used a design ideation tool in a second session.',
+        question: 'What did the ideation tool reduce in session two?',
+        a: 'Output',
+        b: 'Duration',
+        c: 'Fixation',
+        e: 'Conflict',
+        mmr: 200,
+        tags: ['Problem Framing', 'Ideation Tools'],
+        explanation: 'Beginning engineers fixated on their own first concept. A design ideation tool reduced that fixation in a second session. The sessions were individual and lasted 30 minutes.'
+    },
+    {
+        setup: 'A survey asks buyers how they would react to a 20 percent price rise.',
+        question: 'How do hypothetical questions gauge price sensitivity?',
+        a: 'Overstate it',
+        b: 'Match it',
+        c: 'Understate it',
+        e: 'Ignore it',
+        mmr: 200,
+        tags: ['Validating Demand', 'Price Sensitivity'],
+        explanation: 'Studies found that hypothetical price questions understate how sensitive buyers are to price. The evidence comes from consumer products, online questionnaires and lab settings.'
+    },
+    {
+        setup: 'After a focus group agreed on a priority, you interview each member alone.',
+        question: 'What did follow-up interviews after focus groups show?',
+        a: 'Same views',
+        b: 'Stronger agreement',
+        c: 'Different views',
+        e: 'No views',
+        mmr: 200,
+        tags: ['Elicitation Techniques', 'Group Consensus'],
+        explanation: 'A parallel market research study with follow-up interviews found that a focus group consensus may not match the individual views of its members. Group processes shape what the group says. A review of group methods agreed.'
+    },
+    {
+        setup: 'A teammate enters the interview sure that the client\'s real problem is staffing.',
+        question: 'How likely is she to reach a correct conclusion?',
+        a: 'More likely',
+        b: 'Equally likely',
+        c: 'Less likely',
+        e: 'Guaranteed',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Interviewer Bias'],
+        explanation: 'An interviewer who held an assumption before the interview asked more non-recommended questions and was less likely to reach a correct conclusion. The evidence comes from child forensic and mock suspect interviews.'
+    },
+    {
+        setup: 'Clerks give feedback in surveys, but nobody acts on their views.',
+        question: 'What does voice without influence improve?',
+        a: 'Performance only',
+        b: 'Both outcomes',
+        c: 'Attitude only',
+        e: 'Neither outcome',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'User Influence'],
+        explanation: 'A 19-month field experiment found that voice without influence improved attitude but not performance. Participation with real influence raised involvement, attitude and performance most. The users were clerical staff on one accounting application.'
+    },
+    {
+        setup: 'You prepare a workshop deck. One version shows five common examples, and the other shows two unusual ones.',
+        question: 'Which deck likely causes more design fixation?',
+        a: 'Two unusual',
+        b: 'Equal fixation',
+        c: 'Five common',
+        e: 'No fixation',
+        mmr: 200,
+        tags: ['Problem Framing', 'Example Choice'],
+        explanation: 'Common examples cause more fixation than unusual ones. The number of examples did not have the same effect, so commonness drives the result. The experiments used students.'
+    },
+    {
+        setup: 'You price a product that does not exist yet. You can ask open or closed payment questions.',
+        question: 'Which format estimated real payment for innovations more accurately?',
+        a: 'Open questions',
+        b: 'Both equal',
+        c: 'Closed questions',
+        e: 'Neither works',
+        mmr: 200,
+        tags: ['Validating Demand', 'Question Format'],
+        explanation: 'For an innovation that does not exist yet, closed willingness-to-pay questions estimated real willingness to pay more accurately than open questions. Open questions worked for customers with very high category knowledge.'
+    },
+    {
+        setup: 'In one field study, 188 staff answered an online survey and 18 gave interviews.',
+        question: 'What did the large survey yield against interviews?',
+        a: 'Fewest needs',
+        b: 'Deepest needs',
+        c: 'Most needs',
+        e: 'Same needs',
+        mmr: 200,
+        tags: ['Elicitation Techniques', 'Survey Yield'],
+        explanation: 'The online survey gave the most needs in total, with the most redundancy. Interviews gave the most distinct needs per participant per hour, and focus groups were least efficient. It was one case study on one system.'
+    },
+    {
+        setup: 'Your interview coach watches recordings of your practice interviews and gives you expert feedback each time.',
+        question: 'Where does the gain in open questions show up?',
+        a: 'Only in practice',
+        b: 'In real interviews',
+        c: 'Nowhere at all',
+        e: 'Only on tests',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Training'],
+        explanation: 'Training with repeated practice and expert feedback raised the use of open questions, and the gain carried over to real interviews. The evidence comes from police and child protection interviewers.'
+    },
+    {
+        setup: 'You ask the client\'s project manager to choose users for a usability panel.',
+        question: 'Whom do project managers tend to choose?',
+        a: 'Random users',
+        b: 'Newest users',
+        c: 'System champions',
+        e: 'Harshest critics',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Participant Selection'],
+        explanation: 'Field studies found that project managers tend to select users who can advocate and champion the system, not a representative cross-section. The studies cover organizational systems with large user groups.'
+    },
+    {
+        setup: 'A pilot team saw a weak example solution before it started its design.',
+        question: 'How did the weak example affect team convergence?',
+        a: 'Sped it up',
+        b: 'No effect',
+        c: 'Slowed it',
+        e: 'Stopped it',
+        mmr: 200,
+        tags: ['Problem Framing', 'Prior Examples'],
+        explanation: 'A poor example shown before the start slowed the team convergence and lowered design quality. A good example raised quality. The teams were student engineering teams in a lab.'
+    },
 ];
 
 export default midQuestions;

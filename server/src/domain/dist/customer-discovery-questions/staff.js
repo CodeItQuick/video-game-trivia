@@ -527,5 +527,203 @@ const staffQuestions = [
         tags: ['Elicitation Techniques', 'Session Counts'],
         explanation: 'Per person, interviews give more distinct ideas than focus groups. At the session level, one focus group and one interview produced similar numbers of unique items. The sources are health and market research.'
     },
+    {
+        setup: 'To save time, you swap past-behavior questions for hypothetical ones on the same topic.',
+        question: 'How interchangeable are the two question types?',
+        a: 'Fully interchangeable',
+        b: 'Completely unrelated',
+        c: 'Loosely related',
+        e: 'Inversely related',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Question Types'],
+        explanation: 'Hypothetical and past-behavior questions written for the same attribute correlated only about 0.40, so they are not interchangeable. The evidence comes from structured employment interviews, not elicitation.'
+    },
+    {
+        setup: 'A colleague cites participation studies from the 1980s to plan a modern cloud rollout.',
+        question: 'What decided whether participation helped in those studies?',
+        a: 'Budget',
+        b: 'Seniority',
+        c: 'Complexity',
+        e: 'Branding',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'Contingency'],
+        explanation: 'The studies found that the benefit of participation depends on task complexity and system complexity. Specific behaviors improved satisfaction only in some contexts. They cover organizational projects from the 1980s and 1990s.'
+    },
+    {
+        setup: 'A teammate claims that most software failures trace back to requirements and other early work.',
+        question: 'What did two large systems show about requirement faults?',
+        a: 'Most faults',
+        b: 'Almost none',
+        c: 'Top three',
+        e: 'Exactly half',
+        mmr: 400,
+        tags: ['Problem Framing', 'Fault Types'],
+        explanation: 'In two large systems, requirement faults were one of the three most common types, with coding faults and data problems. That does not make them the source of most failures, and it is not a general census.'
+    },
+    {
+        setup: 'At 3M, lead user projects, which draw on users ahead of the market, were compared with traditional projects.',
+        question: 'What did 3M lead user projects show eight times higher?',
+        a: 'Realized profit',
+        b: 'Actual sales',
+        c: 'Forecast sales',
+        e: 'Customer count',
+        mmr: 400,
+        tags: ['Validating Demand', 'Lead Users'],
+        explanation: 'At 3M, lead user projects had forecast sales more than eight times those of traditional projects. That is a forecast, not realized sales.'
+    },
+    {
+        setup: 'Lab work shows pooled solo ideas beat interacting groups. You plan a requirements workshop with a paying customer.',
+        question: 'What evidence covers customer requirements workshops directly?',
+        a: 'Many direct trials',
+        b: 'Mixed field trials',
+        c: 'Untested directly',
+        e: 'Reversed field results',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Evidence Gap'],
+        explanation: 'Nominal groups outproduce interacting groups in lab research, mostly with students. No returned study measured the effect in a requirements workshop with a customer. The direction is likely, but the size there is unknown.'
+    },
+    {
+        setup: 'A client\'s senior finance experts estimate a budget right after you mention a starting figure.',
+        question: 'How large is the experts\' anchoring effect?',
+        a: 'No effect',
+        b: 'Fully reversed',
+        c: 'Still significant',
+        e: 'Larger than novices',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Anchoring'],
+        explanation: 'Respondents with more topic knowledge were less affected by a suggested number, but experts still showed a significant anchoring effect. The evidence comes from numeric judgments by students and finance professionals.'
+    },
+    {
+        setup: 'A colleague cites the functional-resistance cases to plan discovery interviews before anything is built.',
+        question: 'Which project stage did the resistance cases describe?',
+        a: 'Early elicitation',
+        b: 'Vendor selection',
+        c: 'Post-build implementation',
+        e: 'Contract signing',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'User Resistance'],
+        explanation: 'The finding that resistance often signals real problems comes from published case descriptions of IT implementation after the build. It does not cover elicitation before a system exists.'
+    },
+    {
+        setup: 'A vendor says that goal modeling methods are well validated. You count controlled experiments in the top-cited literature.',
+        question: 'How common were controlled goal modeling experiments?',
+        a: 'Dominant',
+        b: 'Half',
+        c: 'Rare',
+        e: 'Universal',
+        mmr: 400,
+        tags: ['Problem Framing', 'Goal Modeling'],
+        explanation: 'Of 246 top-cited goal-oriented papers up to 2015, most proposed new methods, and controlled experiments were rare. Later work can change the count.'
+    },
+    {
+        setup: 'Pivot studies used Kauffman survey ventures and counted a change of industry code as a pivot.',
+        question: 'What limits how far these pivot findings reach?',
+        a: 'Huge samples',
+        b: 'Random assignment',
+        c: 'Proxy measure',
+        e: 'Many replications',
+        mmr: 400,
+        tags: ['Validating Demand', 'Pivots'],
+        explanation: 'The inverted-U link between pivots and revenue comes from Kauffman survey ventures, with a change of industry code as the proxy for a pivot. Both papers come from the same authors and data.'
+    },
+    {
+        setup: 'Your eight-person workshop lost ideas. You can change one thing before the next session.',
+        question: 'Which change targets the largest source of loss?',
+        a: 'Anonymous scoring',
+        b: 'Individual quotas',
+        c: 'Parallel writing',
+        e: 'Smaller rewards',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Blocking Remedy'],
+        explanation: 'Most of the loss comes from production blocking, because only one member can speak at a time. Parallel writing removes it. Free riding and fear of judgment, which quotas and anonymity target, explained less.'
+    },
+    {
+        setup: 'No recording of the interview exists, so you plan a playback review from your detailed notes instead.',
+        question: 'Why can notes not stand in for the recording?',
+        a: 'Excess detail',
+        b: 'Legal risk',
+        c: 'Lost details',
+        e: 'Reviewer bias',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Interview Review'],
+        explanation: 'A review of the recording found 68 percent of all ambiguities discovered. Notes cannot replace the recording, because trained investigators\' notes omitted 39 percent of key details.'
+    },
+    {
+        setup: 'Use of your system is voluntary, unlike the mandatory HR systems in the switching-cost studies.',
+        question: 'How directly does the switching-cost finding transfer?',
+        a: 'Fully transfers',
+        b: 'Reverses',
+        c: 'Unclear',
+        e: 'Doubles',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'User Resistance'],
+        explanation: 'Studies found that perceived switching costs raise resistance before go-live, and that value and support reduce it. They studied enterprise and HR systems with mandatory use in single organizations, so voluntary use is outside their range.'
+    },
+    {
+        setup: 'A client picks KAOS over i* because a paper ranked it higher. The experiments used students.',
+        question: 'What did goal model quality depend on there?',
+        a: 'Popularity',
+        b: 'Tool price',
+        c: 'Context',
+        e: 'Seniority',
+        mmr: 400,
+        tags: ['Problem Framing', 'Goal Modeling'],
+        explanation: 'In the i* and KAOS experiments, neither language won in general. Model quality depended on the language characteristics and the context. The experiments used students, not practitioners.'
+    },
+    {
+        setup: 'After negative feedback, two founders must rework their value proposition. One leads a large team, and one works alone.',
+        question: 'Which founder will change the value proposition more readily?',
+        a: 'Solo founder',
+        b: 'Neither one',
+        c: 'Large team',
+        e: 'Newer founder',
+        mmr: 400,
+        tags: ['Validating Demand', 'Value Proposition'],
+        explanation: 'Entrepreneurs resisted changes to the value proposition, and experience, mentoring and team size helped them change it. The studies cover early-stage ventures in business model experiments.'
+    },
+    {
+        setup: 'A corporate study found group brainstorming halved idea output. Your client asks if it covers software workshops.',
+        question: 'What did the out-of-lab brainstorm studies test?',
+        a: 'Software workshops',
+        b: 'Student labs',
+        c: 'Workplace issues',
+        e: 'Code reviews',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Field Scope'],
+        explanation: 'Outside the lab, trained employees brainstormed a job-relevant issue, and a marketing study used customer service ideas. Both found the group loss. Neither was a software requirements workshop, and the samples were small.'
+    },
+    {
+        setup: 'A colleague cites a 26 percent overlap between the ambiguities that an analyst and a reviewer found.',
+        question: 'What evidence base supports that overlap figure?',
+        a: 'Repeated field trials',
+        b: 'A large meta-analysis',
+        c: 'One exploratory study',
+        e: 'Industry surveys',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Evidence Limits'],
+        explanation: 'The analyst and a second reviewer found different ambiguities, with only 26 percent overlap. This comes from one exploratory study with a small number of student pairs, so the figure is a first estimate.'
+    },
+    {
+        setup: 'A client says requirement conflicts on your project are purely technical disputes.',
+        question: 'Which causes did the conflict studies also find?',
+        a: 'Hardware faults',
+        b: 'Network outages',
+        c: 'Social causes',
+        e: 'License fees',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'Stakeholder Conflict'],
+        explanation: 'A synthesis of cases and practitioner interviews found that requirement conflicts arise from social as well as technical causes, and from scope left too undefined. Many conflicts shifted type over time. The samples are small.'
+    },
+    {
+        setup: 'You hire for problem construction ability, and you expect the same payoff on every client problem.',
+        question: 'What did the size of the ability link depend on?',
+        a: 'Fixed everywhere',
+        b: 'The problem',
+        c: 'Team size',
+        e: 'Seniority',
+        mmr: 400,
+        tags: ['Problem Framing', 'Problem Construction'],
+        explanation: 'Higher problem construction ability predicted better and more original solutions, but the size of the link depended on the problem. The participants were university students.'
+    },
 ];
 exports.default = staffQuestions;

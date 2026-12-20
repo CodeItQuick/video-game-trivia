@@ -525,6 +525,204 @@ const juniorQuestions = [
         tags: ['Elicitation Techniques', 'Self-Assessment'],
         explanation: 'Members of interacting groups rate their idea output more favorably than people who worked alone, although they produced fewer ideas. Lab and corporate studies found this. A good feeling after a session is not evidence of more ideas.'
     },
+    {
+        setup: 'Your analysts finished interview training six months ago and have had no refresher since then.',
+        question: 'What happens to their interview skills without boosters?',
+        a: 'They improve',
+        b: 'They hold steady',
+        c: 'They decline',
+        e: 'They double',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Skill Decay'],
+        explanation: 'Interview skills declined without refresher training, and booster sessions kept them up. The evidence comes from police interviewers over six months. The ideal booster schedule is not known.'
+    },
+    {
+        setup: 'You reach the client\'s users only through formal tickets. A teammate says rapport with users is a soft extra.',
+        question: 'How does rapport with users relate to system success?',
+        a: 'Irrelevant',
+        b: 'Harmful',
+        c: 'Influential',
+        e: 'Accidental',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'User Relationship'],
+        explanation: 'An integration of over 140 information system studies found a good relationship between users and developers among the factors that consistently influence system success. It is a review, so it gives no effect size.'
+    },
+    {
+        setup: 'You can open a workshop with a common example or with an unusual one.',
+        question: 'Which example type causes more design fixation?',
+        a: 'Unusual ones',
+        b: 'Both equally',
+        c: 'Common ones',
+        e: 'Abstract ones',
+        mmr: 100,
+        tags: ['Problem Framing', 'Example Choice'],
+        explanation: 'Idea-generation experiments found that common examples cause more fixation than unusual ones. The number of examples shown did not have the same effect. The participants were students.'
+    },
+    {
+        setup: 'Your client wants its customers to join the ideation stage of a new product.',
+        question: 'How did ideation-stage participation affect financial performance?',
+        a: 'Hurt it',
+        b: 'No effect',
+        c: 'Improved it',
+        e: 'Halved it',
+        mmr: 100,
+        tags: ['Validating Demand', 'Customer Participation'],
+        explanation: 'Across firms, customer participation in the ideation and launch stages improved new product financial performance. Participation during development slowed time to market.'
+    },
+    {
+        setup: 'You plan a requirements workshop with the client team and want the most ideas from it.',
+        question: 'How should you open the idea session?',
+        a: 'Open discussion',
+        b: 'Manager speaks first',
+        c: 'Silent solo writing',
+        e: 'Vote on topics',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Workshop Design'],
+        explanation: 'A hybrid process, where people first generate ideas alone and then work as a group, produced more ideas and better best ideas than a group that worked together from the start. These were lab experiments with students.'
+    },
+    {
+        setup: 'A stakeholder seems tense when she explains her team\'s problems. You listen closely and do not judge what she says.',
+        question: 'What effect does that listening style tend to have?',
+        a: 'More anxiety',
+        b: 'Shorter answers',
+        c: 'Clearer views',
+        e: 'More hostility',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Listening'],
+        explanation: 'An attentive, non-judgmental listener reduced the speaker\'s social anxiety and led the speaker to explore and state views more clearly. These were lab conversations about attitudes and personal topics, not elicitation interviews.'
+    },
+    {
+        setup: 'Your team believes users find the new form easy to use. Nobody has asked the users yet.',
+        question: 'How do developers usually judge user satisfaction?',
+        a: 'Accurately',
+        b: 'Too low',
+        c: 'Too high',
+        e: 'At random',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'Perception Gap'],
+        explanation: 'Studies found that developers and users judge the same system differently. Developers tend to overestimate user satisfaction with qualities such as ease of use. The sources are organizational studies, one case and a preprint survey.'
+    },
+    {
+        setup: 'Before a design team starts, a manager shows them a poor example solution.',
+        question: 'What did a poor example do to design quality?',
+        a: 'Raised it',
+        b: 'No change',
+        c: 'Lowered it',
+        e: 'Doubled it',
+        mmr: 100,
+        tags: ['Problem Framing', 'Prior Examples'],
+        explanation: 'A poor example shown before a team started slowed its convergence and lowered its design quality. A good example raised quality, so the quality of the example decides the direction. The teams were student teams in a lab.'
+    },
+    {
+        setup: 'One user already built a workaround for a need that most of the market has not met yet.',
+        question: 'How attractive are ideas from users like this one?',
+        a: 'Less attractive',
+        b: 'Equally attractive',
+        c: 'More attractive',
+        e: 'Not attractive',
+        mmr: 100,
+        tags: ['Validating Demand', 'Lead Users'],
+        explanation: 'Ideas from lead users, who face a need ahead of the market, were more commercially attractive than ideas from typical customers. The studies come from fast-changing fields such as CAD and sports equipment.'
+    },
+    {
+        setup: 'On a health insurer project, a teammate says members will share sensitive details only one to one.',
+        question: 'What did a randomized study of the formats find?',
+        a: 'Interviews won',
+        b: 'No difference',
+        c: 'Groups won',
+        e: 'Nobody disclosed',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Sensitive Topics'],
+        explanation: 'In a randomized comparison, several kinds of sensitive personal disclosure were more likely in focus groups than in individual interviews. It was one study of 350 men on health care topics. Nobody repeated it with business stakeholders.'
+    },
+    {
+        setup: 'Novice analysts each ran three practice interviews with a role-played customer. Nobody gave them any feedback.',
+        question: 'How did their mistakes change across the three interviews?',
+        a: 'Fell sharply',
+        b: 'Rose sharply',
+        c: 'Held steady',
+        e: 'Halved quickly',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Novice Mistakes'],
+        explanation: 'Without targeted feedback, novice interviewers did not improve over three interviews. Their mistakes were mostly in question wording, omitted questions and interview order. The study used students and a fictional customer.'
+    },
+    {
+        setup: 'Staff must give up a tool they spent years learning, and move to your new system.',
+        question: 'What raises their resistance before go-live?',
+        a: 'Perceived value',
+        b: 'Change support',
+        c: 'Transition costs',
+        e: 'Vendor size',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'User Resistance'],
+        explanation: 'Studies of enterprise systems found that user resistance before go-live rises with the switching costs that users perceive. Perceived value and organizational support for change reduce it. The studies cover mandatory use in single organizations.'
+    },
+    {
+        setup: 'A client says that the problem is fixed at kickoff, and the build follows. You watch expert designers instead.',
+        question: 'When do expert designers reframe the problem?',
+        a: 'Never',
+        b: 'Initially',
+        c: 'Throughout',
+        e: 'Finally',
+        mmr: 100,
+        tags: ['Problem Framing', 'Reframing'],
+        explanation: 'Expert designers frame and reframe the problem through the whole project, so problem and solution develop together. The studies are qualitative and describe practice, not outcomes.'
+    },
+    {
+        setup: 'A client asks whether a tech venture\'s sales in its first years matter in the long run.',
+        question: 'How strongly do early sales predict long-term survival?',
+        a: 'Weakly',
+        b: 'Barely',
+        c: 'Strongly',
+        e: 'Negatively',
+        mmr: 100,
+        tags: ['Validating Demand', 'Early Traction'],
+        explanation: 'A study of 142 incubator ventures found that early sales traction strongly predicted survival one and two decades later. The ventures came from one Israeli program in the 1990s.'
+    },
+    {
+        setup: 'A focus group of six store managers agreed loudly that they want a new dashboard.',
+        question: 'What might that focus group consensus hide?',
+        a: 'Budget limits',
+        b: 'Technical debt',
+        c: 'Private views',
+        e: 'Vendor bias',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Group Consensus'],
+        explanation: 'Group processes shape the consensus a focus group expresses, so it may not match what each member thinks. A market research study with follow-up interviews found this. Check a group agreement with members one at a time.'
+    },
+    {
+        setup: 'A client uses the word "report" for two different things in one interview. A teammate calls it a waste of time.',
+        question: 'What can an ambiguous word like this reveal?',
+        a: 'Nothing useful',
+        b: 'Client dishonesty',
+        c: 'Hidden knowledge',
+        e: 'Bad recording',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Tacit Knowledge'],
+        explanation: 'An ambiguity in an elicitation interview is often a resource that discloses tacit knowledge, not only an obstacle. The studies were qualitative and exploratory. They show how ambiguity can help, not how often.'
+    },
+    {
+        setup: 'Your workshop list leaves out the billing team. A teammate says you can add them later.',
+        question: 'What does a missing stakeholder group usually cause?',
+        a: 'Faster delivery',
+        b: 'Lower costs',
+        c: 'Requirement gaps',
+        e: 'Better focus',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'Missing Stakeholders'],
+        explanation: 'Modeling papers and reviews link missing stakeholders to missing requirements, late requirements from critical stakeholders, and rising project costs. The evidence fits organizational systems with many stakeholder groups, not measured projects.'
+    },
+    {
+        setup: 'A slide says that about 70 percent of software projects fail, and cites the CHAOS reports.',
+        question: 'How did independent surveys compare with CHAOS failure rates?',
+        a: 'Higher',
+        b: 'Same',
+        c: 'Lower',
+        e: 'Near zero',
+        mmr: 100,
+        tags: ['Problem Framing', 'Failure Rates'],
+        explanation: 'Independent surveys found lower cancellation and overrun rates than the CHAOS reports. Critics showed that the CHAOS sample leaned toward failed projects. The surveys cover IT projects from 1994 to 2007.'
+    },
 ];
 
 export default juniorQuestions;

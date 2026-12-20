@@ -524,6 +524,204 @@ const seniorQuestions = [
         tags: ['Elicitation Techniques', 'Group Size'],
         explanation: 'People who generate ideas alone and pool them outproduce the same number in an interacting group. The loss is larger in larger groups. No returned study measured this in a requirements workshop with a customer.'
     },
+    {
+        setup: 'Your client\'s operators took part in the incident, not just watched it. You plan a cognitive interview.',
+        question: 'How does taking part change the method\'s gain?',
+        a: 'Removes it',
+        b: 'Reverses it',
+        c: 'Makes it larger',
+        e: 'Leaves it identical',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Cognitive Interview'],
+        explanation: 'The cognitive interview elicited many more correct details than a standard interview, with a stable accuracy rate. The effect was larger when interviewees took part in the event. The evidence comes from lab studies.'
+    },
+    {
+        setup: 'Clerks vote on the design options, and the team builds what they choose.',
+        question: 'What does real influence like this improve?',
+        a: 'Attitude alone',
+        b: 'Neither one',
+        c: 'Both together',
+        e: 'Performance alone',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'User Influence'],
+        explanation: 'A 19-month field experiment found that participation with real influence raised involvement, attitude and performance most. Voice without influence improved attitude only. The users were clerical staff on one accounting application.'
+    },
+    {
+        setup: 'You plan to show a pilot team one prior solution before it starts its design.',
+        question: 'What decides whether a prior example helps the team?',
+        a: 'Example count',
+        b: 'Team size',
+        c: 'Example quality',
+        e: 'Session length',
+        mmr: 300,
+        tags: ['Problem Framing', 'Prior Examples'],
+        explanation: 'A poor example slowed convergence and lowered quality, and a good example raised quality. So the quality of the example decides the direction. The teams were student teams in a lab.'
+    },
+    {
+        setup: 'A client runs a real-payment study where choices are binding. A teammate wants certainty adjustment there too.',
+        question: 'What did certainty adjustment do in real-payment settings?',
+        a: 'Removed bias',
+        b: 'No change',
+        c: 'Distorted demand',
+        e: 'Cut costs',
+        mmr: 300,
+        tags: ['Validating Demand', 'Certainty Follow-up'],
+        explanation: 'A certainty follow-up reduces bias in hypothetical questions. In an incentive-compatible real-payment setting, certainty adjustment distorted demand estimates, so the fix is for hypothetical questions only.'
+    },
+    {
+        setup: 'Two client teams generated ideas, one as a group and one alone. You ask each to rate its output.',
+        question: 'Which team will rate its own output higher?',
+        a: 'Solo workers',
+        b: 'Equal ratings',
+        c: 'Group members',
+        e: 'Manager only',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'Self-Assessment'],
+        explanation: 'Members of interacting groups rate their own idea output more favorably than solo workers, although they produced fewer ideas. Lab and corporate studies found this. Self-ratings do not measure output.'
+    },
+    {
+        setup: 'A stakeholder adds a new detail in your second interview, nine days after the first one.',
+        question: 'What do you do with that added detail?',
+        a: 'Discard it',
+        b: 'Record it',
+        c: 'Challenge her',
+        e: 'Restart interviews',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Repeat Interviews'],
+        explanation: 'New details from a second interview were almost as accurate as details given twice. Discarding them throws away good information. The studies used adult mock witnesses interviewed twice within nine days.'
+    },
+    {
+        setup: 'General business users want to design your report screens. So does an experienced middle manager.',
+        question: 'Whose screen design input avoids harming the outcome?',
+        a: 'The general users',
+        b: 'The whole group',
+        c: 'The manager',
+        e: 'The vendor',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'Participation Scope'],
+        explanation: 'A cross-industry survey found that general business user participation in presentation requirements harms the project outcome, unless the user is an experienced middle manager. Participation in functional requirements helps. It is a single study.'
+    },
+    {
+        setup: 'A client wants a frozen problem statement before any design work starts.',
+        question: 'What do studies of expert designers show instead?',
+        a: 'One fixed frame',
+        b: 'Late framing only',
+        c: 'Ongoing reframing',
+        e: 'No framing',
+        mmr: 300,
+        tags: ['Problem Framing', 'Reframing'],
+        explanation: 'Expert designers frame and reframe the problem throughout a project, so problem and solution develop together. The studies are qualitative and describe practice, not outcomes.'
+    },
+    {
+        setup: 'Incentive-aligned conjoint gives respondents a chance at a real purchase. You can raise that payout chance.',
+        question: 'What happens to the prediction gain as payout probability rises?',
+        a: 'Shrinks',
+        b: 'Vanishes',
+        c: 'Grows',
+        e: 'Reverses',
+        mmr: 300,
+        tags: ['Validating Demand', 'Incentive Alignment'],
+        explanation: 'Incentive-aligned conjoint beat hypothetical conjoint by about 12 percent in hit rate. The gain was larger for durable goods and services, and when the payout probability rose.'
+    },
+    {
+        setup: 'A randomized study found more sensitive disclosure in focus groups than interviews. You plan sessions on salary complaints.',
+        question: 'How far does the disclosure finding transfer here?',
+        a: 'Fully proven',
+        b: 'Disproven',
+        c: 'Untested',
+        e: 'Reversed',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'Disclosure Limits'],
+        explanation: 'One randomized study of 350 men on health care topics found several kinds of sensitive disclosure more likely in focus groups. It was not repeated with business stakeholders or requirements topics.'
+    },
+    {
+        setup: 'A consultant cites a finding that consistency between two accounts predicts little of their accuracy.',
+        question: 'When does this consistency finding not clearly apply?',
+        a: 'Adult witnesses',
+        b: 'Honest witnesses',
+        c: 'Deliberate lying',
+        e: 'Filmed events',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Consistency'],
+        explanation: 'Consistency explained at most about 10 percent of the variance in accuracy. The studies used adult mock witnesses with no reason to lie. Deliberate deception is a different case.'
+    },
+    {
+        setup: 'A participative practice raised user satisfaction on a simple payroll system.',
+        question: 'Will it raise satisfaction on a complex system?',
+        a: 'Always',
+        b: 'Never',
+        c: 'Depends',
+        e: 'Doubly',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'Contingency'],
+        explanation: 'Studies found that the benefit of participation depends on task and system complexity. Specific participative behaviors improved satisfaction only in some contexts. The evidence comes from projects of the 1980s and 1990s.'
+    },
+    {
+        setup: 'You manage a five-month design team. Its problem framing has not changed since week one.',
+        question: 'What did research associate stagnant framing with?',
+        a: 'More creativity',
+        b: 'Faster delivery',
+        c: 'Less creativity',
+        e: 'Lower cost',
+        mmr: 300,
+        tags: ['Problem Framing', 'Framing Change'],
+        explanation: 'Teams whose framing stagnated produced less creative results than teams whose framing changed. The evidence is associational, from student teams and public competitions.'
+    },
+    {
+        setup: 'For a price test with shoppers, you can make each choice binding or keep it hypothetical.',
+        question: 'Which format better forecasts what grocery shoppers buy?',
+        a: 'Hypothetical',
+        b: 'Open-ended',
+        c: 'Consequential',
+        e: 'Unpriced',
+        mmr: 300,
+        tags: ['Validating Demand', 'Real Consequences'],
+        explanation: 'Preference questions with real consequences predicted actual purchases better than hypothetical choice questions. The evidence covers grocery products and one consumer field experiment.'
+    },
+    {
+        setup: 'You move client focus groups online. The idea count holds steady across the switch.',
+        question: 'What do online focus groups often show less of?',
+        a: 'Unique ideas',
+        b: 'Participants',
+        c: 'Interaction',
+        e: 'Topics',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'Online Groups'],
+        explanation: 'Online focus groups produce about the same number of ideas as face-to-face groups. Half of the reviewed studies reported less interaction among participants online. Face-to-face groups also produced more words.'
+    },
+    {
+        setup: 'Your most experienced interviewer says her trained note-taking captures everything that the client says.',
+        question: 'What did studies of trained note-takers find?',
+        a: 'Complete records',
+        b: 'Minor gaps',
+        c: 'Large omissions',
+        e: 'Better than audio',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Interview Notes'],
+        explanation: 'Notes taken during an interview, even by trained and experienced interviewers, omitted a large share of the details. This applies to forensic interviewers. Notes written up right after a qualitative research interview matched transcripts in one study.'
+    },
+    {
+        setup: 'Users complain about the new triage screen. A teammate wants to talk them out of it, but you find a real flaw.',
+        question: 'Which response fits what resistance research found?',
+        a: 'Dissuade users',
+        b: 'Mandate use',
+        c: 'Fix the flaw',
+        e: 'Wait it out',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'User Resistance'],
+        explanation: 'Case studies found that user resistance often signals real problems with a system or its effects. Implementers who rectify the problems respond differently from those who dissuade. The cases describe implementation after the build.'
+    },
+    {
+        setup: 'A board deck says that 70 percent of software projects fail, and cites the CHAOS reports.',
+        question: 'What weakness did critics find in that CHAOS figure?',
+        a: 'Too few years',
+        b: 'Biased sample',
+        c: 'Wrong currency',
+        e: 'Small budgets',
+        mmr: 300,
+        tags: ['Problem Framing', 'Research Method'],
+        explanation: 'Critics showed that the CHAOS sample was biased toward failed projects. Independent surveys from 1994 to 2007 found lower failure rates.'
+    },
 ];
 
 export default seniorQuestions;
