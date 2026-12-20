@@ -111,5 +111,203 @@ const seniorQuestions = [
         tags: ['Legacy Modernization', 'Batch to Real-Time'],
         explanation: 'Interviews in government and large enterprises described many dispersed, fragile applications, and reported difficulty in a move from batch processing to near real-time. Expect the move to touch more than one system.'
     },
+    {
+        setup: 'A teammate picks a popular, very active Java library because popular libraries break their clients less.',
+        question: 'Which libraries broke clients more often in the study?',
+        a: 'Smaller, quieter ones',
+        b: 'Older ones',
+        c: 'Larger, active ones',
+        e: 'Newer ones',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Library Choice'],
+        explanation: 'Java libraries with more frequent breaking changes were larger, more popular and more active. A method-level Maven study found no sign that popularity makes a method stable.'
+    },
+    {
+        setup: 'Your team triages faults in a client data pipeline. A teammate blames the transformation logic first.',
+        question: 'What share of pipeline data issues trace to types?',
+        a: 'Almost none',
+        b: 'About 5 percent',
+        c: 'About a third',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Pipeline Faults'],
+        explanation: 'Incorrect data types were the leading root cause of data issues in pipelines, at 33 percent. The study drew on GitHub projects and Stack Overflow posts, so check types before logic.'
+    },
+    {
+        setup: 'A legacy insurance system is cheap to host, but nobody left on the team can read its code.',
+        question: 'What pairs with code comprehension as a main maintenance challenge?',
+        a: 'Hosting fees',
+        b: 'Slow networks',
+        c: 'Skills shortage',
+        e: 'User churn',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Legacy Skills'],
+        explanation: 'A survey of 33 professionals named difficulty in understanding the code and a shortage of people who know the technology as the main challenges. Maintenance cost drove the decision about the future of the system.'
+    },
+    {
+        setup: 'A vendor pitches an integration suite that it says will fix the stalled partner links of your client.',
+        question: 'What did supply chain managers find more intractable than technology?',
+        a: 'Data formats',
+        b: 'Tool licensing',
+        c: 'People issues',
+        e: 'Network capacity',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Social Factors'],
+        explanation: 'In a survey and case analyses, US supply chain managers named technology as a barrier but found people issues such as culture and trust more intractable. Integration studies show the same social and organizational pattern.'
+    },
+    {
+        setup: 'A client wants to blame its payment provider for failed calls. The error logs say otherwise.',
+        question: 'Whose side did most payment API faults trace to?',
+        a: 'Provider side',
+        b: 'Network carrier',
+        c: 'Consumer side',
+        e: 'Card issuer',
+        mmr: 300,
+        tags: ['Integration Failures', 'Consumer Faults'],
+        explanation: 'At one payment provider, most integration faults in 2.43 million error responses traced to invalid or missing request data from the consumer. The finding covers consumers of a payment API, not every web API.'
+    },
+    {
+        setup: 'A hosted model provider announces a retirement date. A teammate expects clients to migrate before that date.',
+        question: 'When did most migrations off retired models land?',
+        a: 'Months early',
+        b: 'On the date',
+        c: 'After shutdown',
+        e: 'Weeks early',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Model Retirement'],
+        explanation: 'An estimated 82 percent of migrations from retired LLM models were committed after the application had started failing. The evidence is a preprint on GitHub repositories from 2024 to 2026.'
+    },
+    {
+        setup: 'Two academic centers run the same vendor linkage tool across their patient records.',
+        question: 'How accurate was linkage with the shared tool?',
+        a: 'Mostly failed',
+        b: 'Half matched',
+        c: 'Few errors',
+        e: 'Never attempted',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Shared Vendor'],
+        explanation: 'Between two neighboring centers on one vendor tool, a six-month audit of 181,567 linkage attempts found no false positives and an extrapolated false negative rate of 2.97 percent. The identifier barrier is weaker inside one vendor network.'
+    },
+    {
+        setup: 'You inventory the legacy estate of a large enterprise and find hundreds of separate small applications.',
+        question: 'What property do practitioners report of dispersed legacy applications?',
+        a: 'Robust',
+        b: 'Flexible',
+        c: 'Fragile',
+        e: 'Self-healing',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Application Sprawl'],
+        explanation: 'Practitioners described large legacy landscapes as fragmented and inflexible, made of many dispersed and fragile applications. The evidence is 16 interviews in government and large enterprises.'
+    },
+    {
+        setup: 'A client executive asks you for proof that last year\'s integration program paid off.',
+        question: 'How is integration value usually established, per field research?',
+        a: 'Measured carefully',
+        b: 'Audited yearly',
+        c: 'Assumed, unproven',
+        e: 'Benchmarked externally',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Integration Value'],
+        explanation: 'Research with 51 interviews and 926 survey responses in three organizations found that the value of integration was usually assumed with no evidence. Practitioners also reported downsides.'
+    },
+    {
+        setup: 'Every service in a client cloud passed its own integration tests. An outage still crossed two of them.',
+        question: 'What did those integration tests cover?',
+        a: 'Both systems',
+        b: 'The network',
+        c: 'Each alone',
+        e: 'No code',
+        mmr: 300,
+        tags: ['Integration Failures', 'Interaction Failures'],
+        explanation: 'Integration tests inside each system did not find interaction failures, where each system behaves correctly by its own specification. The evidence covers 11 cloud incidents and 120 failure cases in seven open-source systems.'
+    },
+    {
+        setup: 'You estimate the effort to move a client codebase from one Python library to another.',
+        question: 'How many lines did a typical library migration change?',
+        a: 'About 80',
+        b: 'About 800',
+        c: 'About 8',
+        e: 'About 8,000',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Migration Effort'],
+        explanation: 'In 335 Python library migrations, a typical migration changed about 8 lines. Some migrations needed far larger changes, so the distribution has a long tail.'
+    },
+    {
+        setup: 'Federated identity tools between companies matured years ago. A vendor says adoption always follows maturity.',
+        question: 'What did a decade of studies find about adoption?',
+        a: 'Adoption soared',
+        b: 'Adoption matched',
+        c: 'Adoption lagged',
+        e: 'Tech failed',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Federation Adoption'],
+        explanation: 'Federated identity between organizations stayed far below predicted adoption for a decade, although the technology was mature. Maturity was not the constraint. Several studies come from one industry.'
+    },
+    {
+        setup: 'A newspaper translated COBOL to Java automatically. The result reached functional equivalence and ran stably in production.',
+        question: 'What went worse than planned on that translation?',
+        a: 'Equivalence',
+        b: 'Stability',
+        c: 'Schedule',
+        e: 'Total cost',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Translation Outcomes'],
+        explanation: 'The translation reached functional equivalence, stayed stable for eight months and cost much less than an earlier failed redevelopment. It was delivered later than planned.'
+    },
+    {
+        setup: 'You run a retro with developers, QA and project managers after a painful integration.',
+        question: 'Besides responsibility, which challenge types did the roles agree on?',
+        a: 'Tooling, hardware',
+        b: 'Budget, schedule',
+        c: 'Requirements, knowledge',
+        e: 'Style, naming',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Role Perceptions'],
+        explanation: 'A study of nine practitioners in one company found that the roles agreed on responsibility, requirements and knowledge as challenge types. On most other challenges, their perceptions differed.'
+    },
+    {
+        setup: 'A cloud outage at your provider also hurts the customers of its customers.',
+        question: 'What boundary can some outage impacts cross?',
+        a: 'Time zones',
+        b: 'File formats',
+        c: 'Organizational boundaries',
+        e: 'Programming languages',
+        mmr: 300,
+        tags: ['Integration Failures', 'Outage Spread'],
+        explanation: 'A 2013 study of a public outage database found that some cloud outage impacts cross organizational boundaries. Outages often affected several related services, and some cascaded during resolution.'
+    },
+    {
+        setup: 'A mobile app calls a partner service through the official client library of that partner.',
+        question: 'What do most such developers still want?',
+        a: 'Raw sockets',
+        b: 'Fewer endpoints',
+        c: 'Editable requests',
+        e: 'Offline mode',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Client Libraries'],
+        explanation: 'Mobile developers mostly call a web service through its official client library, but most of them still want to modify the requests that the library builds. The evidence is 500 Android apps and a survey of 51 developers.'
+    },
+    {
+        setup: 'Two universities in different countries federate sign-on through eduGAIN. Joining stalls at the institution level.',
+        question: 'What cause did a practitioner report give?',
+        a: 'Protocol bugs',
+        b: 'Server costs',
+        c: 'Attribute release',
+        e: 'Slow networks',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Attribute Release'],
+        explanation: 'Most academic federations joined eduGAIN by 2013, but institutions joined more slowly. A practitioner report named policy and data privacy, in particular the release of user attributes across jurisdictions. It is a report, not a measured study.'
+    },
+    {
+        setup: 'A client CIO plans to translate COBOL to Java because it will end the COBOL skills shortage.',
+        question: 'What did a newspaper find eight months after translation?',
+        a: 'Shortage fully solved',
+        b: 'Java hiring easy',
+        c: 'COBOL still needed',
+        e: 'Team fully retrained',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Skills Shortage'],
+        explanation: 'After the translation, new feature work still needed knowledge of COBOL idioms and mainframe concepts, and Java developers were hard to recruit. Automated translation did not solve the skills shortage in that one company.'
+    },
 ];
 exports.default = seniorQuestions;

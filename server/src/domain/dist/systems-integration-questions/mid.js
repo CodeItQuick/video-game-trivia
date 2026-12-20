@@ -111,5 +111,203 @@ const midQuestions = [
         tags: ['Integration Failures', 'Retries'],
         explanation: 'In a controlled experiment over 125 configurations, larger retry parameters reduced response time but increased execution time, and the effect grew as the failure rate grew. The experiment covered two libraries.'
     },
+    {
+        setup: 'Your Maven client breaks after a dependency update. A teammate says only a major version could do that.',
+        question: 'What share of those breaks came in non-major updates?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Almost half',
+        e: 'All of them',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Versioning'],
+        explanation: 'Almost half of the breaking changes that impact Maven clients arrive in non-major updates. Most behavioral breaking changes that fail client tests also arrive in non-major updates. npm shows the same pattern.'
+    },
+    {
+        setup: 'A partner feed passes every processing step in testing, then breaks the pipeline in production because the formats clash.',
+        question: 'Which pipeline problem area does this belong to?',
+        a: 'Ingestion speed',
+        b: 'Storage cost',
+        c: 'Version compatibility',
+        e: 'Job scheduling',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Compatibility'],
+        explanation: 'A study of data pipelines found compatibility issues to be a separate problem area, in addition to the usual processing stages. A feed can pass each stage and still fail at the seam between systems.'
+    },
+    {
+        setup: 'A client architect lists the obstacles to a modernization of their old order system.',
+        question: 'Besides technical issues, what modernization challenges do practitioners report?',
+        a: 'Legal only',
+        b: 'None at all',
+        c: 'Organizational issues',
+        e: 'Hardware faults',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Modernization Challenges'],
+        explanation: 'In 26 interviews and 198 survey responses, practitioners reported business and organizational challenges of modernization as well as technical ones. A plan that covers only the code misses part of the risk.'
+    },
+    {
+        setup: 'Your integration with a client ERP keeps stalling, and nobody owns decisions across its departments.',
+        question: 'Which problem type affects integrations from design to maintenance?',
+        a: 'Hardware faults',
+        b: 'Library bugs',
+        c: 'Governance problems',
+        e: 'Network latency',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Governance'],
+        explanation: 'Qualitative studies of enterprise integration found that management and governance problems affected an integration from design through maintenance. Most of the challenges were social and organizational.'
+    },
+    {
+        setup: 'Consumers of a payment API were surveyed about the problems in their integrations.',
+        question: 'What guidance did payment API consumers say was missing?',
+        a: 'Pricing tables',
+        b: 'Logo usage',
+        c: 'Error recovery',
+        e: 'Office hours',
+        mmr: 200,
+        tags: ['Integration Failures', 'Error Recovery'],
+        explanation: 'A survey of 40 consumers of one payment API found missing guidance on error recovery to be a main challenge. Most faults in the error responses also traced to invalid or missing request data from the consumer.'
+    },
+    {
+        setup: 'A partner marks an operation deprecated, and your lead wants to drop everything to migrate this sprint.',
+        question: 'What share of deprecated web API operations end up removed?',
+        a: 'About half',
+        b: 'Nearly all',
+        c: 'About 5 percent',
+        e: 'Every single one',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Deprecation'],
+        explanation: 'Only 5.2 percent of explicitly deprecated web API operations ended with a removal. A deprecation is a weak signal of removal. The data comes from OpenAPI descriptions in public repositories.'
+    },
+    {
+        setup: 'Two labs exchange results over HL7, and both use LOINC, the standard codes for lab tests.',
+        question: 'What did a case report find about the LOINC codes?',
+        a: 'Identical',
+        b: 'Missing entirely',
+        c: 'Discordant',
+        e: 'Auto-mapped',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Lab Codes'],
+        explanation: 'A case report on nine tests exchanged between two institutions found discordant LOINC codes, inconsistent units and a lost specimen source. A shared code system did not make the codes agree. It is one case report.'
+    },
+    {
+        setup: 'The client must decide whether to keep, rewrite or retire its legacy policy system.',
+        question: 'What drives the decision about a legacy system future?',
+        a: 'Source code age',
+        b: 'Team preference',
+        c: 'Maintenance cost',
+        e: 'Vendor marketing',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Retirement Decisions'],
+        explanation: 'In a survey of 33 professionals, maintenance cost drove the decision about the future of a legacy system. The sample is small.'
+    },
+    {
+        setup: 'Your client must connect a custom in-house application to its new integration platform.',
+        question: 'What work did one case find unavoidable here?',
+        a: 'Full rewrite',
+        b: 'Zero changes',
+        c: 'Custom adapters',
+        e: 'Hardware upgrade',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Custom Adapters'],
+        explanation: 'A financial services case found that some custom adapter work was unavoidable when custom applications had to connect. It is one case, so treat the finding as a likely cost, not a rule.'
+    },
+    {
+        setup: 'A teammate wants more unit tests in each service to catch a cloud incident that crosses systems.',
+        question: 'Why do per-system tests miss interaction failures?',
+        a: 'Tests too slow',
+        b: 'Each meets spec',
+        c: 'Bad test data',
+        e: 'Coverage too low',
+        mmr: 200,
+        tags: ['Integration Failures', 'Interaction Failures'],
+        explanation: 'In interaction failures, each system behaves correctly by its own specification, so the tests inside each system pass. The evidence covers 11 cloud incidents and 120 failure cases in seven open-source systems.'
+    },
+    {
+        setup: 'You maintain clients of many Java libraries and estimate your exposure to their breaking changes.',
+        question: 'What share of clients did breaking changes actually impact?',
+        a: 'About 25 percent',
+        b: 'About half',
+        c: 'About 2.5 percent',
+        e: 'Nearly all',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Breaking Changes'],
+        explanation: 'In 317 Java libraries, about 15 percent of API changes broke compatibility, but about 2.5 percent of clients were impacted. The study covers Java libraries, not web APIs.'
+    },
+    {
+        setup: 'Two hospitals with different systems load data into one common data model. A client expects patient-level queries to work.',
+        question: 'Besides identifiers, what else differed between the organizations?',
+        a: 'Server brands',
+        b: 'Time zones',
+        c: 'Data vocabularies',
+        e: 'Nothing else',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Vocabularies'],
+        explanation: 'A common data model did not give patient-level interoperability, because the two organizations had no uniform patient identifiers, used different vocabularies and mapped source data differently. The barrier is weaker inside one vendor network.'
+    },
+    {
+        setup: 'A government client runs its legacy applications on nightly batch jobs. Its leaders want near real-time data.',
+        question: 'What do practitioners report about the batch-to-real-time move?',
+        a: 'Easy',
+        b: 'Automatic',
+        c: 'Difficult',
+        e: 'Unnecessary',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Batch Processing'],
+        explanation: 'Practitioners in government and large enterprises reported difficulty in a move from batch processing to near real-time. The evidence comes from 16 interviews.'
+    },
+    {
+        setup: 'Your firm must integrate the systems of two client units that compete for the same budget.',
+        question: 'What do integration problems depend on, per one case?',
+        a: 'Code language',
+        b: 'Server count',
+        c: 'Unit relationship',
+        e: 'License type',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Business Units'],
+        explanation: 'A three-year longitudinal case found that integration problems depended on the relationship between the integrated business units. Differences between the units contributed to the problems.'
+    },
+    {
+        setup: 'During a cloud outage, the provider\'s fix triggers failures in related services.',
+        question: 'When do some outages cascade, per outage studies?',
+        a: 'Before detection',
+        b: 'After billing',
+        c: 'In resolution',
+        e: 'At deploy',
+        mmr: 200,
+        tags: ['Integration Failures', 'Outage Cascades'],
+        explanation: 'A 2013 study of a public outage database found that some cloud outages cascade during resolution. Outages often affected several related services, and some impacts crossed organizational boundaries.'
+    },
+    {
+        setup: 'Your team integrates with a vendor web API and wants it frozen until launch.',
+        question: 'Who do client developers report controls the change pace?',
+        a: 'Your team',
+        b: 'End users',
+        c: 'The vendor',
+        e: 'A standards body',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Pace of Change'],
+        explanation: 'Web API client developers report that the provider sets the pace of change and that they must follow it. The evidence is six interviews and one national developer survey.'
+    },
+    {
+        setup: 'By 2020, 82 percent of hospitals in one state took part in health information exchange.',
+        question: 'What share named vendor platforms as a barrier?',
+        a: 'Almost none',
+        b: 'About 10 percent',
+        c: 'About 65 percent',
+        e: 'All of them',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Exchange Barriers'],
+        explanation: 'In the same state, 65 percent of hospitals named adapting to different vendor platforms as a barrier. Joining an exchange did not remove the work of connecting different systems. The data covers 69 hospitals in one state.'
+    },
+    {
+        setup: 'Your lead wants proof that a published modernization method delivers benefits before you use it on site.',
+        question: 'What does the literature lack on modernization methods?',
+        a: 'Method names',
+        b: 'Case diagrams',
+        c: 'Empirical studies',
+        e: 'Formal definitions',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Method Evidence'],
+        explanation: 'A mapping study found that the literature on legacy modernization methods lacks empirical studies of their benefits. One dissertation also judged most academic methods unfit for industry.'
+    },
 ];
 exports.default = midQuestions;

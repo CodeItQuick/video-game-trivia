@@ -111,5 +111,203 @@ const staffQuestions = [
         tags: ['Organizations & Partners', 'Integration Value'],
         explanation: 'In 51 interviews and 926 survey responses across three organizations, practitioners reported downsides of application integration as well as benefits. The value of integration was usually assumed with no evidence.'
     },
+    {
+        setup: 'A teammate says npm packages break clients only in major versions, unlike Maven.',
+        question: 'What share of npm breaks shipped in minor or patch?',
+        a: 'About 4 percent',
+        b: 'About 90 percent',
+        c: 'About 44 percent',
+        e: 'Zero percent',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'npm Breaks'],
+        explanation: 'In npm, 44 percent of manifesting breaking changes arrived in minor or patch releases. Maven shows almost half. Version numbers do not protect a client in either ecosystem.'
+    },
+    {
+        setup: 'Your client hospital took part in the state exchange for years. A board member asks why integration still costs so much.',
+        question: 'What barrier remained after most hospitals joined?',
+        a: 'Low participation',
+        b: 'Missing internet',
+        c: 'Vendor differences',
+        e: 'No standards',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Exchange Barriers'],
+        explanation: 'In one state, participation reached 82 percent by 2020, and 65 percent of hospitals named adapting to different vendor platforms as a barrier. Participation was not the problem. The data covers 69 hospitals in one state.'
+    },
+    {
+        setup: 'A consultant cites an academic legacy modernization method as ready for industry.',
+        question: 'What share of academic methods were judged industrially unfit?',
+        a: 'About 10 percent',
+        b: 'About 50 percent',
+        c: '97 percent',
+        e: 'About 25 percent',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Method Fitness'],
+        explanation: 'One dissertation judged 97 percent of academic methods for legacy modernization unfit for industrial purposes. The literature also lacks empirical studies of their benefits.'
+    },
+    {
+        setup: 'Over 16 years, US public firms that opened public APIs were compared with similar firms.',
+        question: 'About how much more did API-opening firms grow?',
+        a: 'About 5 percent',
+        b: 'About 100 percent',
+        c: 'About 39 percent',
+        e: 'About 300 percent',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Public APIs'],
+        explanation: 'A difference-in-differences study found that firms with public APIs grew about 38.7 percent more over 16 years. Part of the work was funded by API vendors, and public APIs also raised data breach risk.'
+    },
+    {
+        setup: 'A client reads that user-facing services fail less than their infrastructure, and credits fault tolerance.',
+        question: 'What is the status of that fault-tolerance explanation?',
+        a: 'Proven causal',
+        b: 'Measured directly',
+        c: 'Untested attribution',
+        e: 'Fully refuted',
+        mmr: 400,
+        tags: ['Integration Failures', 'Layered Services'],
+        explanation: 'Failure reports showed user-facing services failing less often than the infrastructure under them. The authors attribute this to fault tolerance but do not test that cause.'
+    },
+    {
+        setup: 'A Java library marks a method deprecated, and your lead plans for its removal in the next release.',
+        question: 'What did library studies observe about such deprecations?',
+        a: 'Removal always follows',
+        b: 'Removed instantly',
+        c: 'Often reversed',
+        e: 'Never announced',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Library Deprecation'],
+        explanation: 'In 26 Java libraries, deprecated APIs were often un-deprecated and removed APIs came back. In web APIs, only 5.2 percent of deprecated operations were later removed. A deprecation is a weak signal of removal.'
+    },
+    {
+        setup: 'A federation promises cheaper partner logins. Your client weighs contracts, liability and complexity against that promise.',
+        question: 'What did studies find about the net benefit?',
+        a: 'Pure gain',
+        b: 'Pure loss',
+        c: 'Partly offset',
+        e: 'Not measurable',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Federation Benefits'],
+        explanation: 'Studies found that some benefits of federated identity were offset by its challenges: trust, contract cost, liability and complexity. The evidence is mostly enterprise federation.'
+    },
+    {
+        setup: 'A client CFO says a move of the legacy platform to the public cloud reliably lowers its cost.',
+        question: 'How do 104 experts rate legacy cloud migration cost?',
+        a: 'Low',
+        b: 'Negligible',
+        c: 'High',
+        e: 'Falling',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Migration Cost'],
+        explanation: 'A synthesis validated with 104 domain experts described legacy cloud migration as a difficult, high-cost process. A separate study of ten banks found exceeded budgets. Neither supports a reliable cost cut.'
+    },
+    {
+        setup: 'Your client builds APIs only for internal productivity, not for outside developers.',
+        question: 'What growth effect did internal-only APIs show?',
+        a: 'Large growth gain',
+        b: 'Modest growth gain',
+        c: 'Null growth effect',
+        e: 'Large growth loss',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Public APIs'],
+        explanation: 'The same study of US public firms found no significant growth effect for APIs used only for internal productivity. The growth effect appeared for public APIs opened to third parties.'
+    },
+    {
+        setup: 'A client site critically depends on one DNS provider, as defined in a study of top websites.',
+        question: 'What happens if that provider goes down?',
+        a: 'Pages slow',
+        b: 'Images fail',
+        c: 'Site down',
+        e: 'Costs rise',
+        mmr: 400,
+        tags: ['Integration Failures', 'Critical Dependence'],
+        explanation: 'In the study of the Alexa top 100,000 websites, critical dependence means that the site goes down if its one provider goes down. By that measure, 89 percent of sites critically depended on a third-party DNS, CDN or certificate authority.'
+    },
+    {
+        setup: 'A client asks if the lag in library updates also holds for the web APIs it calls.',
+        question: 'What does the lag evidence say about web APIs?',
+        a: 'Lag confirmed',
+        b: 'No lag',
+        c: 'Not measured',
+        e: 'Lag reversed',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Lag Boundary'],
+        explanation: 'Clients lag far behind library releases in Maven, npm and other package managers. The studies did not measure this lag for web APIs, so the finding stops at libraries.'
+    },
+    {
+        setup: 'Your client website will add single sign-on, and a teammate proposes a third-party broker to integrate it.',
+        question: 'How common is broker-based SSO among SSO websites?',
+        a: 'About 1 percent',
+        b: 'About half',
+        c: 'About a quarter',
+        e: 'About 90 percent',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'SSO Brokers'],
+        explanation: 'One large web measurement found that about 25 percent of websites with single sign-on use a third-party broker. A broker is a common choice, not a rare one. It is one measurement.'
+    },
+    {
+        setup: 'A vendor cites case reports that equivalence testing dominated the effort of past migrations.',
+        question: 'What limits the evidence for that migration effort claim?',
+        a: 'Huge samples',
+        b: 'Randomized trials',
+        c: 'Self-reported data',
+        e: 'Controlled labs',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Evidence Limits'],
+        explanation: 'Two case reports and one tool report found that equivalence testing took the largest share of migration effort. The effort figures are self-reported and the sample is small.'
+    },
+    {
+        setup: 'Your client offshores work that needs deep knowledge of its own processes and systems.',
+        question: 'How do client extra costs compare with simpler work?',
+        a: 'Slightly lower',
+        b: 'Equal cost',
+        c: 'Much higher',
+        e: 'Slightly higher',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Knowledge Transfer'],
+        explanation: 'Six offshored projects at one German financial firm showed much higher client costs for requirements, knowledge transfer, control and coordination on such work. Vendor experience reduced the costs but did not offset them.'
+    },
+    {
+        setup: 'A teammate applies a 25 times reach amplification from indirect provider dependencies to every vendor.',
+        question: 'How far does the 25x finding extend?',
+        a: 'All web APIs',
+        b: 'Payment providers',
+        c: 'DNS and CDN',
+        e: 'Cloud databases',
+        mmr: 400,
+        tags: ['Integration Failures', 'Indirect Dependencies'],
+        explanation: 'The up to 25 times amplification covers popular CDN and DNS providers, measured with certificate revocation services, for the Alexa top 100,000 websites. It says nothing about payment, database or other API vendors.'
+    },
+    {
+        setup: 'Two client apps must leave a retired model. One uses prompts only, the other a fine-tuned model.',
+        question: 'How did median migration size compare between them?',
+        a: 'Roughly equal',
+        b: 'Prompt-only larger',
+        c: 'Fine-tuned larger',
+        e: 'Both zero',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Model Migration'],
+        explanation: 'A preprint on LLM model retirements found a median of 6 added lines for prompt-only apps and nearly 700 for fine-tuned ones. Most migrations are small, but the tail is long.'
+    },
+    {
+        setup: 'A rapid review examined federated patient identifiers across 11 countries.',
+        question: 'What adoption did most of those countries reach?',
+        a: 'Over 90 percent',
+        b: 'About 60 percent',
+        c: 'Under 30 percent',
+        e: 'Exactly half',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Patient Identifiers'],
+        explanation: 'Adoption of federated digital identifiers for patient records stayed below 30 percent in most countries. The one country at 90 percent used an opt-out model. The review drew on 93 references.'
+    },
+    {
+        setup: 'A forecasting model of rare skill loss was built on the legacy control system of one chemical plant.',
+        question: 'How far does that skill-loss forecast generalize?',
+        a: 'Every industry broadly',
+        b: 'All chemical plants',
+        c: 'Untested beyond one',
+        e: 'All legacy software',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Forecast Limits'],
+        explanation: 'The model showed that rare skill loss can be forecast and raises support cost enough to feed a business case. It was applied to one legacy control system only.'
+    },
 ];
 exports.default = staffQuestions;

@@ -109,6 +109,204 @@ const juniorQuestions = [
         tags: ['Provider APIs & Documentation', 'Developer Questions'],
         explanation: 'About five dominant topics covered at least half of the questions that client developers asked about each web API. A short list of known trouble spots covers most of the work.'
     },
+    {
+        setup: 'Your manager asks what will slow you most as you learn a client payment API.',
+        question: 'Which obstacle do surveyed developers rate most severe?',
+        a: 'Unfamiliar programming language',
+        b: 'Slow test servers',
+        c: 'Scarce learning resources',
+        e: 'Too many features',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Learning Obstacles'],
+        explanation: 'Surveys of over 760 developers found that the most severe obstacles to learning a new API concern its documentation and other learning resources. The finding comes from developers who learn APIs, not from a measure of delivery time.'
+    },
+    {
+        setup: 'A partner sends a nightly data feed, and your team reads it into a reporting pipeline.',
+        question: 'What do pipeline developers ask about most often?',
+        a: 'Dashboards',
+        b: 'Test naming',
+        c: 'Data ingestion',
+        e: 'Code reviews',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Pipeline Questions'],
+        explanation: 'A study of GitHub projects and Stack Overflow posts found data integration and ingestion to be the most frequent topic of developer questions about pipelines, at 47 percent. The study covers open projects and public posts only.'
+    },
+    {
+        setup: 'A teammate says the client sees its old billing system as a burden that waits for replacement.',
+        question: 'How do practitioners rate their legacy systems?',
+        a: 'Low value',
+        b: 'Minor value',
+        c: 'High value',
+        e: 'Negative value',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'System Value'],
+        explanation: 'In 26 interviews and 198 survey responses, practitioners valued their legacy systems highly. The belief that owners see a legacy system as a low-value burden did not hold in that sample.'
+    },
+    {
+        setup: 'A teammate says the customer integration will go smoothly once you pick the right middleware tool.',
+        question: 'What kind of challenge dominates enterprise integration work?',
+        a: 'Middleware choice',
+        b: 'Network bandwidth',
+        c: 'Organizational issues',
+        e: 'Data volume',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Social Factors'],
+        explanation: 'Qualitative studies of integration professionals found most integration challenges to be social and organizational, not technical. Management and governance problems affected integrations from design through maintenance.'
+    },
+    {
+        setup: 'A client\'s payment calls keep failing, and a teammate blames the provider\'s servers.',
+        question: 'What causes most faults for payment API consumers?',
+        a: 'Provider bugs',
+        b: 'Network drops',
+        c: 'Invalid requests',
+        e: 'Rate limits',
+        mmr: 100,
+        tags: ['Integration Failures', 'Consumer Faults'],
+        explanation: 'At one payment provider, most of 2.43 million API error responses traced to invalid or missing request data from the consumer. The study covers consumers of one payment API, not every web API.'
+    },
+    {
+        setup: 'You plan the first week of a new partner API integration and pick where to expect trouble.',
+        question: 'Which issue type often meets web API users?',
+        a: 'Unicode bugs',
+        b: 'Clock drift',
+        c: 'Authorization errors',
+        e: 'Disk quotas',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Authorization'],
+        explanation: 'Studies of Stack Overflow posts found authorization to be a main topic of questions about web services, and authorization errors one of the issue types that web API users meet. The evidence comes from forum posts, not from a count of failed calls.'
+    },
+    {
+        setup: 'A teammate lists the stages of your pipeline as ingest, clean, transform and load. A partner feed breaks it anyway.',
+        question: 'Which separate problem area does that list miss?',
+        a: 'Disk quotas',
+        b: 'Log levels',
+        c: 'Version compatibility',
+        e: 'Variable names',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Compatibility'],
+        explanation: 'A study of data pipelines found that compatibility issues form their own problem area, in addition to the usual processing stages. Data from another system brings failures that no single stage owns.'
+    },
+    {
+        setup: 'The client keeps a legacy claims system alive. You ask the operations lead what makes its maintenance hard.',
+        question: 'What challenge do legacy system maintainers report most?',
+        a: 'Slow hardware',
+        b: 'License fees',
+        c: 'Scarce skills',
+        e: 'Weak security',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Maintenance Challenges'],
+        explanation: 'A survey of 33 professionals named difficulty in understanding the code and a shortage of people who know the technology as the main challenges. The survey is small, so treat it as one data point.'
+    },
+    {
+        setup: 'Your client wants to connect its billing and order systems with an integration platform next month.',
+        question: 'What must the project settle before the technology?',
+        a: 'Server sizing',
+        b: 'Vendor pricing',
+        c: 'Business integration',
+        e: 'Network layout',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Business First'],
+        explanation: 'A case study of an enterprise application integration project found that business integration had to come before technology integration. The evidence comes from one financial services case.'
+    },
+    {
+        setup: 'Your service and a partner system each pass all their own tests. Together, they fail in production.',
+        question: 'What did each system\'s own tests miss?',
+        a: 'Disk faults',
+        b: 'Memory leaks',
+        c: 'Interaction failures',
+        e: 'Syntax errors',
+        mmr: 100,
+        tags: ['Integration Failures', 'Interaction Failures'],
+        explanation: 'Studies of cloud incidents found many interaction failures, where each system behaves correctly by its own specification. The unit and integration tests inside each system did not find them. The evidence covers 11 incidents and 120 failure cases in seven open-source systems.'
+    },
+    {
+        setup: 'A client asks which problems web API consumers rate as most critical.',
+        question: 'Which pair do API consumers rate most critical?',
+        a: 'Pricing and quotas',
+        b: 'Latency and uptime',
+        c: 'Changes and documentation',
+        e: 'Syntax and tooling',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Consumer Problems'],
+        explanation: 'Web API consumers rated changes from API evolution and missing or poor documentation as their most critical problems. The evidence is one developer survey and one case study of evolving APIs.'
+    },
+    {
+        setup: 'Your client sends lab results to a partner hospital over a standard HL7 platform. A teammate expects the units to match.',
+        question: 'What did a case report find about the units?',
+        a: 'Always matched',
+        b: 'Auto-converted',
+        c: 'Often inconsistent',
+        e: 'Dropped entirely',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Lab Results'],
+        explanation: 'A case report on nine laboratory tests exchanged over a standard HL7 platform found inconsistent units and reference ranges, a lost specimen source and discordant LOINC codes. A shared standard did not make the data agree. It is one case, but a national FHIR rollout reported the same mapping problems.'
+    },
+    {
+        setup: 'You map the legacy landscape of a government client. The client wants its batch jobs to become near real-time feeds.',
+        question: 'How do practitioners characterize sprawling legacy landscapes?',
+        a: 'Unified and stable',
+        b: 'Small and simple',
+        c: 'Fragmented and fragile',
+        e: 'Modern and flexible',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Legacy Landscapes'],
+        explanation: 'In 16 interviews in government and large enterprises, practitioners described their legacy landscapes as fragmented and inflexible, made of many dispersed and fragile applications. They also reported difficulty in a move from batch processing to near real-time.'
+    },
+    {
+        setup: 'A manager says that a link between all of the client applications can only bring benefits.',
+        question: 'What do practitioners report about application integration?',
+        a: 'Only benefits',
+        b: 'Zero effect',
+        c: 'Downsides too',
+        e: 'Only costs',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Integration Value'],
+        explanation: 'Interviews and surveys in three organizations found that practitioners reported downsides of application integration as well as benefits. The value of integration was usually assumed with no evidence.'
+    },
+    {
+        setup: 'A cloud provider has an outage, and your customer\'s integration depends on that provider.',
+        question: 'How many services does one cloud outage often hit?',
+        a: 'Only one',
+        b: 'Zero services',
+        c: 'Several related',
+        e: 'All worldwide',
+        mmr: 100,
+        tags: ['Integration Failures', 'Outage Spread'],
+        explanation: 'A 2013 study of a public outage database found that cloud outages often affect several related services. Some outages cascade during resolution, and some impacts cross organizational boundaries.'
+    },
+    {
+        setup: 'A teammate says the client API uses semantic versioning, so a minor release cannot break your integration.',
+        question: 'How often do such APIs ship breaking minor releases?',
+        a: 'Never',
+        b: 'Rarely',
+        c: 'Commonly',
+        e: 'Every release',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Versioning'],
+        explanation: 'Of 3,075 web APIs that use semantic versioning, 1,970 sometimes released a breaking change in a minor or patch version. Only 517 consistently used a major version for a breaking change. The data comes from open-source OpenAPI descriptions on GitHub.'
+    },
+    {
+        setup: 'A client says every FHIR library reads valid input the same way. FHIR is a health data exchange standard.',
+        question: 'What did fuzzing find across seven FHIR parsers?',
+        a: 'No mismatches',
+        b: 'One mismatch',
+        c: 'Many mismatches',
+        e: 'Only crashes',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Parser Differences'],
+        explanation: 'A differential fuzzing study fed identical valid input to seven FHIR implementations and found 59 cases where they read it differently. It is one study, but it shows that the standard alone does not fix how a partner parses data.'
+    },
+    {
+        setup: 'A consultant proposes a modernization method from a recent academic paper for the client mainframe.',
+        question: 'How often do academic modernization methods suit industrial use?',
+        a: 'Almost always',
+        b: 'Usually',
+        c: 'Rarely fit',
+        e: 'Half the time',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Academic Methods'],
+        explanation: 'One dissertation judged 97 percent of academic methods for legacy modernization unfit for industrial purposes. A mapping study also found few empirical studies of their benefits.'
+    },
 ];
 
 export default juniorQuestions;

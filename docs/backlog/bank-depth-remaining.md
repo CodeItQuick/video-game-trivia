@@ -633,7 +633,7 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 ---
 
 ### QUIZ-1044 · Grow the Systems Integration bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1038, QUIZ-1043
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -648,6 +648,8 @@ About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 
 - The citation entry diff reads 72 added, 0 changed, 0 removed
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20. **72 questions appended, 18 a tier, taking the bank from 40 to 112.** A fresh agent read all 360 authored keys against their claims before the append. It found no wrong key, fixed eight distractor roles and two second right answers, and two stems were cut back to their claims. The floor is ratcheted to 17, and the no-empty-cell guard ships in this diff: seven of 20 cells were empty after the retag. Grid totals by line, in category order: 31 24 20 17 20 , with 0 empty cells and tier spread 1.00x. The gates caught six length flags and two `c` keys whose shape stood out, all levelled with the key kept. One pair stays at 55 percent shared wording: `junior.ts#13` and `staff.ts#8` key one claim on legacy value. Entry diff **72 added, 0 changed, 0 removed**. Domain 1131 and server 446 tests pass, and the domain linter reports 0 errors.
 
 ---
 
@@ -1697,7 +1699,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1041 | Evidence for the thinnest Systems Integration categories | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1042 | Take the remaining Systems Integration categories to the gate | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1043 | Map the Systems Integration ledger to the bank at L4 | E72 Systems Integration Bank Depth | P2 | Yes |
-| QUIZ-1044 | Grow the Systems Integration bank, round 1 of five | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1044 | Grow the Systems Integration bank, round 1 of five | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1045 | Offer the Systems Integration topics in the picker | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1046 | Grow the Systems Integration bank, round 2 of five | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1047 | Grow the Systems Integration bank, round 3 of five | E72 Systems Integration Bank Depth | P2 | No |
