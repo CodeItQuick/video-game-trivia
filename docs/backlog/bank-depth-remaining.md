@@ -22,7 +22,7 @@ This bank is the free first branch on the Forward Deployment Engineer track (`is
 ---
 
 ### QUIZ-1011 · Group the Customer Discovery bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** none
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -34,6 +34,8 @@ Declare the categories in `customer-discovery-categories.ts` with `converting-a-
 - Every question carries the category as its first tag
 - `bank-grid.mjs` prints the grid
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20. `customer-discovery-categories.ts` declares five lines and records the merged and rejected ones: Elicitation Techniques, Interviewing & Analyst Skill, Stakeholders & Users, Problem Framing and Validating Demand. The questioner exposes them, and all forty questions carry the category first and their old descriptive tag second. `'customer-discovery'` is in `UNDER_CONVERSION`. The grid from `bank-grid.mjs`: Elicitation Techniques 11, Interviewing & Analyst Skill 11, Stakeholders & Users 8, Problem Framing 5, Validating Demand 5, with 4 empty cells of 20, floor 5 and tier spread 1.00x. The citation entry diff reads 0 added, 0 changed, 0 removed, after a fix to `citation-entry-diff.mjs` for the per-area citation files. Domain 1109 and server 446 tests pass.
 
 ---
 
@@ -1596,7 +1598,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 
 | ID | Title | Epic | Priority | Complete? |
 |----|-------|------|----------|-----------|
-| QUIZ-1011 | Group the Customer Discovery bank into categories | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1011 | Group the Customer Discovery bank into categories | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1012 | Hold the Customer Discovery tiers level and ratchet a per-category floor | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1013 | Take the Customer Discovery ledger to L3 | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1014 | Harvest the folklore the Customer Discovery distractors need | E70 Customer Discovery Bank Depth | P2 | No |
