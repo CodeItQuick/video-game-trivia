@@ -923,5 +923,203 @@ const staffQuestions = [
         tags: ['Interviewing & Analyst Skill', 'Anchoring'],
         explanation: 'A starting value suggested during elicitation biases the stated preferences, and counter-anchors or no anchors reduce the bias. The evidence comes from value function elicitation with lay respondents.'
     },
+    {
+        setup: 'A survey found that coproduction raised project success, as judged by the users in the teams.',
+        question: 'What kind of success did the coproduction survey measure?',
+        a: 'Audited cost',
+        b: 'Defect counts',
+        c: 'Perceived success',
+        e: 'Market share',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'Coproduction'],
+        explanation: 'A survey of 128 users in development teams across industries found that coproduction improves outcomes. The outcome was perceived success, not an audited or objective measure.'
+    },
+    {
+        setup: 'Software design participants got the same client wishes, framed either as requirements or as ideas.',
+        question: 'What did requirement framing cost the designs?',
+        a: 'Practicality',
+        b: 'Originality',
+        c: 'Feasibility',
+        e: 'Readability',
+        mmr: 400,
+        tags: ['Problem Framing', 'Requirement Framing'],
+        explanation: 'Requirement framing produced less original but more practical designs than idea framing. The evidence is three randomized experiments of 34 to 42 participants, not professional teams.'
+    },
+    {
+        setup: 'In one study of 251 purchase decisions, expert power ranked strongest. Buying group size and time pressure varied.',
+        question: 'What changed the effect of each power base?',
+        a: 'Vendor brand',
+        b: 'Product color',
+        c: 'Team size',
+        e: 'Meeting room',
+        mmr: 400,
+        tags: ['Validating Demand', 'Buyer Influence'],
+        explanation: 'Expert power was the strongest source of influence in one field study. The effect of each power base varied with buying center size and time pressure.'
+    },
+    {
+        setup: 'Your client negotiates requirements. Stakeholders can post in a written thread at any time, and also meet live.',
+        question: 'Which order worked better for requirements negotiation?',
+        a: 'Meeting first',
+        b: 'Meeting only',
+        c: 'Thread first',
+        e: 'Thread only',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Negotiation Order'],
+        explanation: 'A related study found that negotiation worked better when an asynchronous structured discussion came before the synchronous meeting. Combined groups also produced more creative requirements. The teams were graduate students.'
+    },
+    {
+        setup: 'Two analysts both expect the client to want automation. One is skilled at open questions and one is not.',
+        question: 'In one study, who showed the assumption effect?',
+        a: 'The skilled one',
+        b: 'Both equally',
+        c: 'The unskilled one',
+        e: 'Neither one',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Interviewer Bias'],
+        explanation: 'Interviewers with a prior assumption asked more non-recommended questions and reached fewer correct conclusions. In one study, only interviewers who were poor at open questions showed the effect.'
+    },
+    {
+        setup: 'A colleague cites the aged care survey on developer and user judgment gaps as settled evidence.',
+        question: 'What is the status of that aged care survey?',
+        a: 'Meta-analysis',
+        b: 'Trial',
+        c: 'Preprint',
+        e: 'Retraction',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'Perception Gap'],
+        explanation: 'Developers tend to overestimate user satisfaction, per organizational studies and a single-project case. The aged care survey that also supports it is a preprint, so it has not passed peer review.'
+    },
+    {
+        setup: 'You frame the same pilot risk as hours saved or as hours lost when you brief the client engineers.',
+        question: 'Whose risk choices did gain or loss framing change?',
+        a: 'Only students',
+        b: 'Only managers',
+        c: 'Engineers too',
+        e: 'Nobody',
+        mmr: 400,
+        tags: ['Problem Framing', 'Risk Framing'],
+        explanation: 'Gain or loss framing of equivalent options changed the risk choices of software engineers and design engineers. The effect in engineers was not identical to the general one.'
+    },
+    {
+        setup: 'A survey of 120 entrepreneurs linked preorders and customer talks to performance.',
+        question: 'What study design limits a causal reading here?',
+        a: 'Randomized trial',
+        b: 'Long panel',
+        c: 'Cross-sectional survey',
+        e: 'Field experiment',
+        mmr: 400,
+        tags: ['Validating Demand', 'Preorders'],
+        explanation: 'The link between customer talks, preorders and performance comes from one cross-sectional survey of 120 US entrepreneurs. It shows correlation, not cause, and planning correlated too.'
+    },
+    {
+        setup: 'After a JAD project, a joint user and developer workshop, you survey designers and users separately.',
+        question: 'Who rated the JAD outcome more favorably?',
+        a: 'Users',
+        b: 'Sponsors',
+        c: 'Designers',
+        e: 'Neither group',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'JAD Ratings'],
+        explanation: 'A survey of 94 designer and user pairs from 57 projects found that designers rated JAD better than users did. Field studies found modest gains, best on small, focused projects. The data is from the 1990s.'
+    },
+    {
+        setup: 'A teammate cites research that closed questions make respondents stick to the offered answers.',
+        question: 'In which format was that restriction measured?',
+        a: 'Live interviews',
+        b: 'Focus groups',
+        c: 'Web surveys',
+        e: 'Field observation',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Evidence Limits'],
+        explanation: 'Closed questions led respondents to restrict themselves to the offered answers, while open questions gave more diverse but more missing answers. The evidence comes from web surveys and management surveys, not live elicitation interviews.'
+    },
+    {
+        setup: 'A colleague wants to apply the participation and scope change finding to every kind of firm.',
+        question: 'What sample did the scope change finding come from?',
+        a: 'Many industries',
+        b: 'Startups worldwide',
+        c: 'One manufacturer',
+        e: 'Public agencies',
+        mmr: 400,
+        tags: ['Stakeholders & Users', 'Scope Change'],
+        explanation: 'The finding comes from 117 complex projects at one Fortune 100 manufacturing firm over four years. The two sources report the same data set, so the base is narrow.'
+    },
+    {
+        setup: 'Under loss framing, most people seek risk. One study tested design engineers in the same way.',
+        question: 'How did those engineers behave under loss framing?',
+        a: 'Risk seeking',
+        b: 'Risk averse',
+        c: 'Risk neutral',
+        e: 'Indecisive',
+        mmr: 400,
+        tags: ['Problem Framing', 'Risk Framing'],
+        explanation: 'Framing changed engineers\' risk choices, but in one study engineers were risk neutral under loss framing, unlike other populations. The evidence comes from survey experiments and design scenarios.'
+    },
+    {
+        setup: 'Your client has no expert facilitator for its JAD workshop. You add silent solo idea writing first.',
+        question: 'What did solo writing in JAD reduce in experiments?',
+        a: 'Session count',
+        b: 'Attendance rate',
+        c: 'Facilitator need',
+        e: 'Requirement quality',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Facilitator Need'],
+        explanation: 'A lab experiment found that adding the nominal group technique to JAD improved requirement quality and reduced the need for an expert facilitator. The problem was simulated, and the same authors reported both papers.'
+    },
+    {
+        setup: 'A study found that novice interviewers did not improve over three interviews without feedback.',
+        question: 'Which group did the novice study leave untested?',
+        a: 'Students',
+        b: 'Novices',
+        c: 'Professionals',
+        e: 'Role-players',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Evidence Limits'],
+        explanation: 'Novice interviewers made many mistakes in wording, omission and order, and did not improve without feedback. The study used students with a fictional customer. Professionals were not tested, although police interviewers also start with few open questions.'
+    },
+    {
+        setup: 'Across 136 papers with about 30,000 participants, researchers pooled gain and loss framing of risky choices.',
+        question: 'How large was the pooled risky-choice framing effect?',
+        a: 'Negligible',
+        b: 'Overwhelming',
+        c: 'Modest',
+        e: 'Total',
+        mmr: 400,
+        tags: ['Problem Framing', 'Effect Size'],
+        explanation: 'Framing a risky choice as a gain or a loss had a small to moderate effect across 136 papers. The size depended on the research design and the response mode.'
+    },
+    {
+        setup: 'Studies show analysts pick open interviews by habit. Your client asks how much a poor choice costs.',
+        question: 'What do technique choice studies measure about cost?',
+        a: 'Savings',
+        b: 'Overruns',
+        c: 'Unmeasured',
+        e: 'Losses',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Choice Cost'],
+        explanation: 'The studies describe how analysts choose techniques, by habit and familiarity. They do not measure the cost of a poor choice. Any figure for that cost goes past the evidence.'
+    },
+    {
+        setup: 'A client lead asks how often interview ambiguities reveal tacit knowledge, the know-how people do not say aloud.',
+        question: 'How often does ambiguity help, per the evidence?',
+        a: 'Nearly always',
+        b: 'About half',
+        c: 'Unknown share',
+        e: 'Almost never',
+        mmr: 400,
+        tags: ['Interviewing & Analyst Skill', 'Evidence Limits'],
+        explanation: 'Qualitative and exploratory studies show that an ambiguity can disclose tacit knowledge. They describe how ambiguity can work, not how often it helps.'
+    },
+    {
+        setup: 'Surveys say practitioners rarely build formal goal models. A researcher asks how the data was gathered.',
+        question: 'What kind of data backs the goal model finding?',
+        a: 'Logs',
+        b: 'Audits',
+        c: 'Self-report',
+        e: 'Metrics',
+        mmr: 400,
+        tags: ['Elicitation Techniques', 'Goal Evidence'],
+        explanation: 'The finding rests on a questionnaire of experienced practitioners and a survey of 84 practitioners in Turkey. Both are self-report, so actual modeling practice was not observed.'
+    },
 ];
 exports.default = staffQuestions;

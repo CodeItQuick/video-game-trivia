@@ -170,6 +170,25 @@ exports.citations = {
             ]
         }
     ],
+    "For which tool is stated price bias larger?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-161",
+            "claim": "Hypothetical bias in willingness to pay is larger for higher-valued products and specialty goods.",
+            "grade": "moderate",
+            "boundary": "Consumer goods in marketing studies. One meta-analysis of 77 studies.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 243,
+                    "title": "Accurately measuring willingness to pay for consumer goods: a meta-analysis of the hypothetical bias",
+                    "url": "https://consensus.app/papers/details/w:dfb01137-c333-448b-98b1-9c1bd8b1503c/?utm_source=claude_desktop",
+                    "authors": "Schmidt and Bijmolt",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "How accurate were new details in repeat-interview studies?": [
         {
             "area": "customer_discovery",
@@ -701,6 +720,32 @@ exports.citations = {
             ]
         }
     ],
+    "How did preorders relate to venture performance?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-182",
+            "claim": "Talking to customers, collecting preorders and pivoting on customer feedback correlate with new venture performance, and so does writing a business plan.",
+            "grade": "moderate",
+            "boundary": "120 US entrepreneurs in one cross-sectional survey.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 286,
+                    "title": "The road to entrepreneurial success: business plans, lean startup, or both?",
+                    "url": "https://consensus.app/papers/details/w:53a096c3-8e39-4f05-8ab7-0fd93eaa90fa/?utm_source=claude_desktop",
+                    "authors": "Welter et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 54,
+                    "title": "Lean Startup: Operationalizing Lean Startup Capability and testing its performance implications",
+                    "url": "https://consensus.app/papers/details/w:20210f07-a89f-43d0-8f45-bb8c99d65757/?utm_source=claude_desktop",
+                    "authors": "Rainer Harms and Mario Schwery",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "How did problem and solution develop in those studies?": [
         {
             "area": "customer_discovery",
@@ -736,6 +781,32 @@ exports.citations = {
                     "title": "Problem Framing Expertise in Public and Social Innovation",
                     "url": "https://consensus.app/papers/details/w:42b957aa-5886-4369-9290-0caa41a44fdb/?utm_source=claude_desktop",
                     "authors": "Mieke van der Bijl-Brouwer",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "How did requirement framing change the designs?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-148",
+            "claim": "Software design participants who received desiderata framed as requirements produced less original but more practical designs than participants who received the same desiderata framed as ideas.",
+            "grade": "moderate",
+            "boundary": "Three randomized experiments with 34 to 42 participants each, from one research group. Not tested with professional teams on real projects.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 227,
+                    "title": "Requirements fixation",
+                    "url": "https://consensus.app/papers/details/w:fc0c97f2-b9e4-483e-ae11-6174dcc6ac76/?utm_source=claude_desktop",
+                    "authors": "Rahul Mohanani et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 228,
+                    "title": "Requirements Framing Affects Design Creativity",
+                    "url": "https://consensus.app/papers/details/w:8912c9c0-1e61-4a57-846f-54dbe0584da2/?utm_source=claude_desktop",
+                    "authors": "Rahul Mohanani et al.",
                     "year": 2019
                 }
             ]
@@ -796,6 +867,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:c1ef95ee-f96e-47d8-9418-db9e974bcc03/?utm_source=claude_desktop",
                     "authors": "Beatrice Donati",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "How did those engineers behave under loss framing?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-149",
+            "claim": "Gain or loss framing of equivalent options changes the risk choices of software engineers and design engineers.",
+            "grade": "moderate",
+            "boundary": "Survey experiments and design scenarios. Engineers in one study were risk neutral under loss framing, unlike other populations, so the effect is not identical to the general one.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 229,
+                    "title": "The Risk-Taking Software Engineer: A Framed Portrait",
+                    "url": "https://consensus.app/papers/details/w:5ec6cda6-0f75-4182-bd25-4ad0767789a1/?utm_source=claude_desktop",
+                    "authors": "Lorenz Graf‐Vlachy",
+                    "year": 2023
+                },
+                {
+                    "n": 230,
+                    "title": "A Study on Outcome Framing and Risk Attitude in Engineering Decisions Under Uncertainty",
+                    "url": "https://consensus.app/papers/details/w:9f364c4e-1fb6-4db1-a947-b54d63029818/?utm_source=claude_desktop",
+                    "authors": "Sean D. Vermillion et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -900,6 +997,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:236aa196-bb17-416d-89f5-009a6d45cfbd/?utm_source=claude_desktop",
                     "authors": "Kurt Linberg",
                     "year": 1999
+                }
+            ]
+        }
+    ],
+    "How do fixed options shape the answers people give?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-80",
+            "claim": "Closed questions lead respondents to restrict themselves to the offered answers, while open questions give a more diverse set of answers but more missing and inadequate ones.",
+            "grade": "moderate",
+            "boundary": "Self-administered web surveys and firm management surveys, not live elicitation interviews.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "Open-ended vs. close-ended questions in Web questionnaires",
+                    "url": "https://consensus.app/papers/details/w:ac961b30-ee59-4563-bf36-892ec23dbd16/?utm_source=claude_desktop",
+                    "authors": "Urša Reja et al.",
+                    "year": 2003
+                },
+                {
+                    "n": 114,
+                    "title": "International Data on Measuring Management Practices",
+                    "url": "https://consensus.app/papers/details/w:3c5e3d94-3b33-4b41-8887-e82e4631436e/?utm_source=claude_desktop",
+                    "authors": "Nicholas Bloom et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -1136,6 +1259,51 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:76df64d7-eb9d-425e-99c3-09757b99b89d/?utm_source=claude_desktop",
                     "authors": "Naveed Saleem",
                     "year": 1996
+                }
+            ]
+        }
+    ],
+    "How do the officers tend to rate these requirements?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-115",
+            "claim": "Stakeholders tend to agree with requirements from a business viewpoint even when the requirements do not match their personal goals, and a change in personal goals shifts their priorities more than a change in business goals.",
+            "grade": "moderate",
+            "boundary": "Police officers, students and financial consultants rating requirement lists. Stated priorities, not behavior after delivery.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 176,
+                    "title": "Shifts in foci and priorities. Different relevance of requirements to changing goals yields conflicting prioritizations and is viewpoint‐dependent",
+                    "url": "https://consensus.app/papers/details/w:3e0128b6-7b41-44f4-82cf-1a6e244b2e52/?utm_source=claude_desktop",
+                    "authors": "Johan F. Hoorn et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
+    "How do the two ease-of-use ratings usually compare?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-122",
+            "claim": "Developers and users judge the same system differently, and developers tend to overestimate user satisfaction with qualities such as ease of use.",
+            "grade": "moderate",
+            "boundary": "IS staff and users in organizations, a single-project case, and an aged care survey that is a preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 186,
+                    "title": "Perception differences of software success: provider and user views of system metrics",
+                    "url": "https://consensus.app/papers/details/w:b10f9b11-8221-4dad-a939-ab22ad60469b/?utm_source=claude_desktop",
+                    "authors": "James J. Jiang et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 187,
+                    "title": "Software developer perceptions about software project failure: a case study",
+                    "url": "https://consensus.app/papers/details/w:236aa196-bb17-416d-89f5-009a6d45cfbd/?utm_source=claude_desktop",
+                    "authors": "Kurt Linberg",
+                    "year": 1999
                 }
             ]
         }
@@ -1426,6 +1594,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:a216e0f7-85c7-4173-a93f-84b395dfbeb5/?utm_source=claude_desktop",
                     "authors": "Newbert et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "How does involvement relate to innovation performance?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-118",
+            "claim": "The relationship between customer involvement and innovation performance is not linear, because heavy involvement creates dependence on the customer.",
+            "grade": "moderate",
+            "boundary": "339 Italian knowledge-intensive business service firms. Innovation performance, not system success.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 181,
+                    "title": "When customer involvement promotes innovation performance: The moderating roles of coordination mechanisms with customers and external collaboration strategies",
+                    "url": "https://consensus.app/papers/details/w:6cee43c0-9cc3-42cb-a713-101540cc7d2f/?utm_source=claude_desktop",
+                    "authors": "Stefano Li Pira et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -2100,6 +2287,32 @@ exports.citations = {
             ]
         }
     ],
+    "How large is the ideation benefit in this setting?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-173",
+            "claim": "Customer participation in the ideation and launch stages improves new product financial performance, but participation during development slows time to market.",
+            "grade": "strong",
+            "boundary": "New product development across firms. The benefit is larger for business customers and small firms. Participation during development touches the agile line, so a question must key the ideation stage.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 268,
+                    "title": "The Effectiveness of Customer Participation in New Product Development: A Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/w:b937a305-66e1-45b2-8d53-9751563d5966/?utm_source=claude_desktop",
+                    "authors": "Chang and Taylor",
+                    "year": 2016
+                },
+                {
+                    "n": 269,
+                    "title": "Does Customer Interaction Enhance New Product Success?",
+                    "url": "https://consensus.app/papers/details/w:b4c12f8f-f88e-463e-b9e2-1ac16b9715ae/?utm_source=claude_desktop",
+                    "authors": "Gruner and Homburg",
+                    "year": 2000
+                }
+            ]
+        }
+    ],
     "How large is the measured benefit?": [
         {
             "area": "customer_discovery",
@@ -2122,6 +2335,51 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:0a3f43c5-2d13-4e5e-b741-0b35cea95519/?utm_source=claude_desktop",
                     "authors": "Mark I. Hwang and Ron G. Thorn",
                     "year": 1999
+                }
+            ]
+        }
+    ],
+    "How large is the typical benefit of participation?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-31",
+            "claim": "The benefit of user participation is minimal to moderate, and it is stronger on attitudes and satisfaction than on productivity",
+            "grade": "strong",
+            "boundary": "The meta-analysis covers 82 development studies up to 2008. The size of the gain depends on real influence. In a 19-month field experiment, users with instrumental voice gained in performance, while users with voice but no influence gained only in attitude (Hunton and Beeler 1997). Users who see themselves as functional experts accept a system only after substantive influence on its design (Saleem 1996).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "The Role of User Participation in Information Systems Development: Implications from a Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/w:a25c9e3f-c0b4-4f27-81c2-5618ef7e3ed0/?utm_source=claude_desktop",
+                    "authors": "Jun He and William Richard King",
+                    "year": 2008
+                },
+                {
+                    "n": 31,
+                    "title": "The effect of user engagement on system success: A meta-analytical integration of research findings",
+                    "url": "https://consensus.app/papers/details/w:0a3f43c5-2d13-4e5e-b741-0b35cea95519/?utm_source=claude_desktop",
+                    "authors": "Mark I. Hwang and Ron G. Thorn",
+                    "year": 1999
+                }
+            ]
+        }
+    ],
+    "How large was the pooled risky-choice framing effect?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-150",
+            "claim": "Across 136 papers with about 30,000 participants, framing a risky choice as a gain or a loss has a small to moderate effect on the choice.",
+            "grade": "strong",
+            "boundary": "General decision-making populations in psychology experiments. The size depends on the research design and the response mode.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 231,
+                    "title": "The Influence of Framing on Risky Decisions: A Meta-analysis",
+                    "url": "https://consensus.app/papers/details/w:94873794-18e2-4832-87c6-8cc3e7053d04/?utm_source=claude_desktop",
+                    "authors": "Anton Kühberger",
+                    "year": 1998
                 }
             ]
         }
@@ -2174,6 +2432,63 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:ad6d14c8-fcf1-4996-8737-5598b469ea40/?utm_source=claude_desktop",
                     "authors": "Martine B. Powell et al.",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "How many causes did failed projects usually have?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-151",
+            "claim": "A failed software project usually has many interacting causes, from 5 to 47 per project in one study, rather than one main cause.",
+            "grade": "strong",
+            "boundary": "Practitioner-reported failure factors in 70 failed projects and root cause analysis in four product companies. The causes are perceived causes.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 232,
+                    "title": "What factors lead to software project failure?",
+                    "url": "https://consensus.app/papers/details/w:5a480d34-217c-4c99-8a20-9cd0bad7152a/?utm_source=claude_desktop",
+                    "authors": "June M. Verner et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 233,
+                    "title": "Perceived causes of software project failures,  An analysis of their relationships",
+                    "url": "https://consensus.app/papers/details/w:68ea5024-b7e2-4fda-bf2c-3f3ba917db67/?utm_source=claude_desktop",
+                    "authors": "Timo O. A. Lehtinen et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 234,
+                    "title": "IT Project Failures, Causes and Cures",
+                    "url": "https://consensus.app/papers/details/w:1db67566-3407-492c-8344-922f6e68790a/?utm_source=claude_desktop",
+                    "authors": "Søren Lauesen",
+                    "year": 2020
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-154",
+            "claim": "A failed software project usually has one main cause, most often poor requirements or poor problem definition.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 238,
+                    "title": "Production Processes",
+                    "url": "https://consensus.app/papers/details/w:97eae4e4-1910-4d19-9eda-8feb0ba0d659/?utm_source=claude_desktop",
+                    "authors": "Fairchild Books",
+                    "year": 2018
+                },
+                {
+                    "n": 233,
+                    "title": "Perceived causes of software project failures,  An analysis of their relationships",
+                    "url": "https://consensus.app/papers/details/w:68ea5024-b7e2-4fda-bf2c-3f3ba917db67/?utm_source=claude_desktop",
+                    "authors": "Timo O. A. Lehtinen et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -2617,6 +2932,32 @@ exports.citations = {
             ]
         }
     ],
+    "How often does ambiguity help, per the evidence?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-14",
+            "claim": "An ambiguity that appears in an elicitation interview is often a resource that discloses tacit knowledge, not only an obstacle",
+            "grade": "moderate",
+            "boundary": "Qualitative and exploratory studies of student interviews. It describes how ambiguity can work, not how often it helps.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Ambiguity as a resource to disclose tacit knowledge",
+                    "url": "https://consensus.app/papers/details/w:faae6771-6f18-42c8-bd2d-6068108604bc/?utm_source=claude_desktop",
+                    "authors": "Alessio Ferrari",
+                    "year": 2015
+                },
+                {
+                    "n": 14,
+                    "title": "Interview Review: An Empirical Study on Detecting Ambiguities in Requirements Elicitation Interviews",
+                    "url": "https://consensus.app/papers/details/w:2b2b2bfc-1713-4944-9e13-4febd7082059/?utm_source=claude_desktop",
+                    "authors": "Paola Spoletini",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "How reliably does this remove the real root cause?": [
         {
             "area": "customer_discovery",
@@ -2999,6 +3340,65 @@ exports.citations = {
             ]
         }
     ],
+    "In one study, who showed the assumption effect?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-87",
+            "claim": "An interviewer who holds an assumption before the interview asks more non-recommended questions and is less likely to reach a correct conclusion.",
+            "grade": "moderate",
+            "boundary": "Child forensic and mock suspect interviews. In one study only interviewers who were poor at open questions showed the effect.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 125,
+                    "title": "Confirmation bias in simulated CSA interviews: How abuse assumption influences interviewing and decision-making processes?",
+                    "url": "https://consensus.app/papers/details/w:2bc19475-280d-4513-9403-a1995a4cce53/?utm_source=claude_desktop",
+                    "authors": "Yikang Zhang et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 126,
+                    "title": "The role of confirmation bias in suspect interviews: A systematic evaluation",
+                    "url": "https://consensus.app/papers/details/w:2ecc6ab4-86d0-4bdf-a32a-3b2628633025/?utm_source=claude_desktop",
+                    "authors": "Carole Hill et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 127,
+                    "title": "Skill in Interviewing Reduces Confirmation Bias",
+                    "url": "https://consensus.app/papers/details/w:ad6d14c8-fcf1-4996-8737-5598b469ea40/?utm_source=claude_desktop",
+                    "authors": "Martine B. Powell et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "In which format was that restriction measured?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-80",
+            "claim": "Closed questions lead respondents to restrict themselves to the offered answers, while open questions give a more diverse set of answers but more missing and inadequate ones.",
+            "grade": "moderate",
+            "boundary": "Self-administered web surveys and firm management surveys, not live elicitation interviews.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "Open-ended vs. close-ended questions in Web questionnaires",
+                    "url": "https://consensus.app/papers/details/w:ac961b30-ee59-4563-bf36-892ec23dbd16/?utm_source=claude_desktop",
+                    "authors": "Urša Reja et al.",
+                    "year": 2003
+                },
+                {
+                    "n": 114,
+                    "title": "International Data on Measuring Management Practices",
+                    "url": "https://consensus.app/papers/details/w:3c5e3d94-3b33-4b41-8887-e82e4631436e/?utm_source=claude_desktop",
+                    "authors": "Nicholas Bloom et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "Of 87 involvement studies, how many found positive effects?": [
         {
             "area": "customer_discovery",
@@ -3210,6 +3610,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:a634c743-84b0-45c5-8205-af2dcb96e1d9/?utm_source=claude_desktop",
                     "authors": "Tor Thorsrud Sporsem",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What changed the effect of each power base?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-181",
+            "claim": "In an organizational buying decision, expert power is the strongest source of a member's influence.",
+            "grade": "moderate",
+            "boundary": "One field study of 251 purchase decisions. The effect of each power base varies with buying center size and time pressure.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 285,
+                    "title": "Determinants of Influence in Organizational Buying: A Contingency Approach",
+                    "url": "https://consensus.app/papers/details/w:ad13b29c-be2d-4ad2-9d2a-8c6c509428d0/?utm_source=claude_desktop",
+                    "authors": "Kohli",
+                    "year": 1989
                 }
             ]
         }
@@ -3613,6 +4032,25 @@ exports.citations = {
             ]
         }
     ],
+    "What did early scaling add to successful exits?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-178",
+            "claim": "Startups that scale early, measured by their first manager and sales job postings, are more likely to fail, with no offsetting gain in successful exits.",
+            "grade": "moderate",
+            "boundary": "US startups in a job-postings data set. The measure is hiring, not a direct measure of validated demand.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 278,
+                    "title": "When do startups scale? Large‐scale evidence from job postings",
+                    "url": "https://consensus.app/papers/details/w:05d923d5-c1af-4f7d-b39e-458c2a15935d/?utm_source=claude_desktop",
+                    "authors": "Lee and Kim",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did early scaling do to the failure risk?": [
         {
             "area": "customer_discovery",
@@ -3718,6 +4156,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:5e2fa538-e925-4b20-9513-57e4ee570a34/?utm_source=claude_desktop",
                     "authors": "Raimundas Matulevičius et al.",
                     "year": 2006
+                }
+            ]
+        }
+    ],
+    "What did higher construction ability predict?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-143",
+            "claim": "People with higher problem construction ability produce higher quality and more original solutions to ill-defined problems.",
+            "grade": "moderate",
+            "boundary": "University students on everyday problems. The size of the link depended on the problem.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 217,
+                    "title": "Problem Construction and Creativity: The Role of Ability, Cue Consistency, and Active Processing",
+                    "url": "https://consensus.app/papers/details/w:139f1701-1882-4c85-b7d3-09400efe898d/?utm_source=claude_desktop",
+                    "authors": "Roni Reiter‐Palmon et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 220,
+                    "title": "The effect of problem construction creativity on solution creativity across multiple everyday problems.",
+                    "url": "https://consensus.app/papers/details/w:f82c7988-1bf9-4611-bf38-2a38f50172ed/?utm_source=claude_desktop",
+                    "authors": "Nicholas J. Arreola et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -3875,6 +4339,98 @@ exports.citations = {
             ]
         }
     ],
+    "What did problem construction instructions improve?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-142",
+            "claim": "Instructions or training to actively construct the problem before solving it make the solutions of individuals and teams more creative.",
+            "grade": "moderate",
+            "boundary": "Undergraduate students and student teams on everyday and real-world problems in the lab. Most studies come from one research group.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 217,
+                    "title": "Problem Construction and Creativity: The Role of Ability, Cue Consistency, and Active Processing",
+                    "url": "https://consensus.app/papers/details/w:139f1701-1882-4c85-b7d3-09400efe898d/?utm_source=claude_desktop",
+                    "authors": "Roni Reiter‐Palmon et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 218,
+                    "title": "Problem identification and construction: What do we know, what is the future?",
+                    "url": "https://consensus.app/papers/details/w:6d9cc7b9-cb85-4f8e-a9cd-bb7025f21fbb/?utm_source=claude_desktop",
+                    "authors": "Roni Reiter‐Palmon et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 219,
+                    "title": "The Effect of Problem Construction on Team Process and Creativity",
+                    "url": "https://consensus.app/papers/details/w:1309214c-b583-4735-acc4-bf6fde3933b6/?utm_source=claude_desktop",
+                    "authors": "Roni Reiter‐Palmon et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What did problem construction training do to creativity?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-142",
+            "claim": "Instructions or training to actively construct the problem before solving it make the solutions of individuals and teams more creative.",
+            "grade": "moderate",
+            "boundary": "Undergraduate students and student teams on everyday and real-world problems in the lab. Most studies come from one research group.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 217,
+                    "title": "Problem Construction and Creativity: The Role of Ability, Cue Consistency, and Active Processing",
+                    "url": "https://consensus.app/papers/details/w:139f1701-1882-4c85-b7d3-09400efe898d/?utm_source=claude_desktop",
+                    "authors": "Roni Reiter‐Palmon et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 218,
+                    "title": "Problem identification and construction: What do we know, what is the future?",
+                    "url": "https://consensus.app/papers/details/w:6d9cc7b9-cb85-4f8e-a9cd-bb7025f21fbb/?utm_source=claude_desktop",
+                    "authors": "Roni Reiter‐Palmon et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 219,
+                    "title": "The Effect of Problem Construction on Team Process and Creativity",
+                    "url": "https://consensus.app/papers/details/w:1309214c-b583-4735-acc4-bf6fde3933b6/?utm_source=claude_desktop",
+                    "authors": "Roni Reiter‐Palmon et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What did requirement framing cost the designs?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-148",
+            "claim": "Software design participants who received desiderata framed as requirements produced less original but more practical designs than participants who received the same desiderata framed as ideas.",
+            "grade": "moderate",
+            "boundary": "Three randomized experiments with 34 to 42 participants each, from one research group. Not tested with professional teams on real projects.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 227,
+                    "title": "Requirements fixation",
+                    "url": "https://consensus.app/papers/details/w:fc0c97f2-b9e4-483e-ae11-6174dcc6ac76/?utm_source=claude_desktop",
+                    "authors": "Rahul Mohanani et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 228,
+                    "title": "Requirements Framing Affects Design Creativity",
+                    "url": "https://consensus.app/papers/details/w:8912c9c0-1e61-4a57-846f-54dbe0584da2/?utm_source=claude_desktop",
+                    "authors": "Rahul Mohanani et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What did research associate stagnant framing with?": [
         {
             "area": "customer_discovery",
@@ -3954,6 +4510,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:b2d488fe-d43a-4831-a5a7-bd5ce7ecb85d/?utm_source=claude_desktop",
                     "authors": "Hamida Zekiroski et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did solo writing in JAD reduce in experiments?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-68",
+            "claim": "Adding the nominal group technique to a JAD session improved the quality of the requirements and reduced the need for an expert facilitator.",
+            "grade": "moderate",
+            "boundary": "One lab experiment with business professionals, managers and business students on a simulated problem, reported in two papers by the same authors.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "Integrating nominal group technique and joint application development for improved systems requirements determination",
+                    "url": "https://consensus.app/papers/details/w:d3faab72-24d7-4aa4-8c4b-cd546124e3a4/?utm_source=claude_desktop",
+                    "authors": "Evan W. Duggan et al.",
+                    "year": 2003
+                },
+                {
+                    "n": 89,
+                    "title": "Higher Quality Requirements: Supporting Joint Application Development with the Nominal Group Technique",
+                    "url": "https://consensus.app/papers/details/w:29fca205-7bbe-49e5-9e3f-92c57ccc36a5/?utm_source=claude_desktop",
+                    "authors": "Evan W. Duggan et al.",
+                    "year": 2003
                 }
             ]
         }
@@ -4169,6 +4751,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:f82c7988-1bf9-4611-bf38-2a38f50172ed/?utm_source=claude_desktop",
                     "authors": "Nicholas J. Arreola et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What did the structured problem prompt raise?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-147",
+            "claim": "Novice designers' problem statements often omit the primary stakeholder or the obstacles that the stakeholder faces, and a structured prompt raised the quality of the statements.",
+            "grade": "moderate",
+            "boundary": "Students in an introductory design course and an online between-subjects study of 73 participants.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 226,
+                    "title": "Framing Creative Work: Helping Novices Frame Better Problems through Interactive Scaffolding",
+                    "url": "https://consensus.app/papers/details/w:a8f492d4-aab5-4a41-ad93-50590e8b63e2/?utm_source=claude_desktop",
+                    "authors": "Stephen MacNeil et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -4644,6 +5245,46 @@ exports.citations = {
             ]
         }
     ],
+    "What do technique choice studies measure about cost?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-70",
+            "claim": "Analysts often choose an elicitation technique by habit or familiarity, and open interviews are selected more often than the situation calls for.",
+            "grade": "moderate",
+            "boundary": "Interviews with expert analysts, a survey of 328 Ukrainian specialists and literature analyses. It describes how techniques are chosen, not the cost of a poor choice.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "Elicitation technique selection: how do experts do it?",
+                    "url": "https://consensus.app/papers/details/w:e3b5b1d9-2b10-4d1e-888f-de3245145f45/?utm_source=claude_desktop",
+                    "authors": "Ann M. Hickey et al.",
+                    "year": 2003
+                },
+                {
+                    "n": 93,
+                    "title": "Systematizing requirements elicitation technique selection",
+                    "url": "https://consensus.app/papers/details/w:b4379cb4-1656-4cde-8e30-05e9691c34ae/?utm_source=claude_desktop",
+                    "authors": "Dante Carrizo et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 94,
+                    "title": "Association Rule Mining for Requirement Elicitation Techniques in IT Projects",
+                    "url": "https://consensus.app/papers/details/w:03e45f02-8c94-4564-8451-224e033dd38f/?utm_source=claude_desktop",
+                    "authors": "Denys Gobov et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 95,
+                    "title": "Requirement gathering technique: Bibliometric analysis",
+                    "url": "https://consensus.app/papers/details/w:c6b8a9d0-2d49-422b-a9a6-7bc5e4330887/?utm_source=claude_desktop",
+                    "authors": "Sheetal Kumar Moodbidri et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What do volatile requirements do to schedule and cost?": [
         {
             "area": "customer_discovery",
@@ -4779,6 +5420,25 @@ exports.citations = {
             ]
         }
     ],
+    "What does a review of similar apps tend to add?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-09",
+            "claim": "A review of similar products after the interviews adds features: up to 42 percent of the requirements that app-store analysis inspired were new compared with the interview results",
+            "grade": "moderate",
+            "boundary": "Same study, with a fictional customer and a consumer app domain. It applies only where comparable products exist. Review of similar products adds solutions (how), while interviews give goals (why).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "How do requirements evolve during elicitation? An empirical study combining interviews and app store analysis",
+                    "url": "https://consensus.app/papers/details/w:52e7a6c5-5882-4472-862b-6d0b78b6eac6/?utm_source=claude_desktop",
+                    "authors": "Alessio Ferrari",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What does a rough early prototype often surface?": [
         {
             "area": "customer_discovery",
@@ -4862,6 +5522,58 @@ exports.citations = {
             ]
         }
     ],
+    "What does crowdfunding success predict for the product?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-179",
+            "claim": "Successful crowdfunding predicts that a product reaches market, and the number of backers predicts market entry while the average contribution does not.",
+            "grade": "moderate",
+            "boundary": "Kickstarter video games and hardware gadgets. Zhang found that backers and mainstream buyers are distinct markets: a larger crowd raised adoption but lowered satisfaction.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 279,
+                    "title": "Navigating post-crowdfunding commercialization: Launch decision, market sales, and product survival",
+                    "url": "https://consensus.app/papers/details/w:12d295d2-643d-4210-a8a7-5b41e8ce24a0/?utm_source=claude_desktop",
+                    "authors": "Zhang",
+                    "year": 2025
+                },
+                {
+                    "n": 280,
+                    "title": "Prioritising Reach Over Contribution Size: On the Drivers of Market Entry After Crowdfunding Campaign Success",
+                    "url": "https://consensus.app/papers/details/w:376a93d5-7359-41d1-ae58-13870265ec62/?utm_source=claude_desktop",
+                    "authors": "van Teunenbroek et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does frequent user-developer communication go with?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-116",
+            "claim": "Requirements volatility significantly increases schedule and cost overruns, and frequent communication between users and developers goes with more stable requirements.",
+            "grade": "moderate",
+            "boundary": "Survey data on software projects from before 2010. Correlation, not cause.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 177,
+                    "title": "A study of the impact of requirements volatility on software project performance",
+                    "url": "https://consensus.app/papers/details/w:4a4e6082-1141-48fc-b4c9-df0f01d295cf/?utm_source=claude_desktop",
+                    "authors": "Didar Zowghi et al.",
+                    "year": 2003
+                },
+                {
+                    "n": 178,
+                    "title": "Reducing the risk of requirements volatility: findings from an empirical survey",
+                    "url": "https://consensus.app/papers/details/w:f1fe03bb-3bea-4221-a659-041986735e67/?utm_source=claude_desktop",
+                    "authors": "Susan Ferreira et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
     "What does her low rating most likely reflect?": [
         {
             "area": "customer_discovery",
@@ -4877,6 +5589,115 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:e1d2ef4f-2fb0-4d81-b311-6b11ba7898d4/?utm_source=claude_desktop",
                     "authors": "Zhiying Ren et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does job experience predict about interview quality?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-91",
+            "claim": "Job experience does not predict interview quality, and experienced interviewers gain the least from training in open questions.",
+            "grade": "moderate",
+            "boundary": "Police officers, social workers and child protection workers. Echoes customer_discovery-16 for analysts.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 134,
+                    "title": "The relationship between investigative interviewing experience and open-ended question usage",
+                    "url": "https://consensus.app/papers/details/w:016ef059-c272-4dc8-9f87-b26a6e504478/?utm_source=claude_desktop",
+                    "authors": "Martine B. Powell et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 135,
+                    "title": "Experience and Long‐Term Training Effects in Simulated Child Sexual Abuse Interviews",
+                    "url": "https://consensus.app/papers/details/w:f5329ff6-8073-4256-9eb5-33c71cedf8e4/?utm_source=claude_desktop",
+                    "authors": "Francesco Pompedda et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-102",
+            "claim": "Years of interviewing on the job make an interviewer ask better, more open questions.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 134,
+                    "title": "The relationship between investigative interviewing experience and open-ended question usage",
+                    "url": "https://consensus.app/papers/details/w:016ef059-c272-4dc8-9f87-b26a6e504478/?utm_source=claude_desktop",
+                    "authors": "Martine B. Powell et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 135,
+                    "title": "Experience and Long‐Term Training Effects in Simulated Child Sexual Abuse Interviews",
+                    "url": "https://consensus.app/papers/details/w:f5329ff6-8073-4256-9eb5-33c71cedf8e4/?utm_source=claude_desktop",
+                    "authors": "Francesco Pompedda et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 128,
+                    "title": "Evaluation of a police training programme designed to enhance open-ended questions with adult witnesses",
+                    "url": "https://consensus.app/papers/details/w:b2d488fe-d43a-4831-a5a7-bd5ce7ecb85d/?utm_source=claude_desktop",
+                    "authors": "Hamida Zekiroski et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does more participation tend to bring here?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-123",
+            "claim": "In complex software projects, more user participation goes with more scope change, and scope change hurts the planned schedule.",
+            "grade": "moderate",
+            "boundary": "117 projects at one Fortune 100 manufacturing firm over four years. The two sources report the same data set.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 188,
+                    "title": "Reexamining Software Project Success: The Perspectives of Developers and Users",
+                    "url": "https://consensus.app/papers/details/w:76dab822-1540-4425-97aa-0f369c8a00ce/?utm_source=claude_desktop",
+                    "authors": "Wooje Cho et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 189,
+                    "title": "User participation in software development projects",
+                    "url": "https://consensus.app/papers/details/w:88df36f1-f7cd-4289-b4c0-2a1b0a144674/?utm_source=claude_desktop",
+                    "authors": "Ramanath Subramanyam et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
+    "What does product review mostly add over interviews?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-72",
+            "claim": "Review of similar products and interviews give different kinds of requirements: interviews mostly give goals (why), and product review mostly gives solutions and usability ideas (how).",
+            "grade": "moderate",
+            "boundary": "Studies of app store-inspired elicitation with student analysts and a fictional customer. It applies only where comparable products exist.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "Strategies, Benefits and Challenges of App Store-inspired Requirements Elicitation",
+                    "url": "https://consensus.app/papers/details/w:b36984a6-cc27-438b-8a57-08e1e3715958/?utm_source=claude_desktop",
+                    "authors": "Alessio Ferrari et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 9,
+                    "title": "How do requirements evolve during elicitation? An empirical study combining interviews and app store analysis",
+                    "url": "https://consensus.app/papers/details/w:52e7a6c5-5882-4472-862b-6d0b78b6eac6/?utm_source=claude_desktop",
+                    "authors": "Alessio Ferrari",
+                    "year": 2022
                 }
             ]
         }
@@ -5244,6 +6065,25 @@ exports.citations = {
             ]
         }
     ],
+    "What does the founder give up for speed?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-172",
+            "claim": "Involving customers early in a startup helps founders build offerings that customers will pay for, but it delays launch, and both effects grow with innovativeness.",
+            "grade": "moderate",
+            "boundary": "US nascent entrepreneurs in the PSED II panel. Not enterprise buyers.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 267,
+                    "title": "To get out of the building or not? That is the question: The benefits (and costs) of customer involvement during the startup process",
+                    "url": "https://consensus.app/papers/details/w:a216e0f7-85c7-4173-a93f-84b395dfbeb5/?utm_source=claude_desktop",
+                    "authors": "Newbert et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What does the guided method result say about security?": [
         {
             "area": "customer_discovery",
@@ -5452,6 +6292,25 @@ exports.citations = {
             ]
         }
     ],
+    "What does very heavy customer involvement tend to create?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-118",
+            "claim": "The relationship between customer involvement and innovation performance is not linear, because heavy involvement creates dependence on the customer.",
+            "grade": "moderate",
+            "boundary": "339 Italian knowledge-intensive business service firms. Innovation performance, not system success.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 181,
+                    "title": "When customer involvement promotes innovation performance: The moderating roles of coordination mechanisms with customers and external collaboration strategies",
+                    "url": "https://consensus.app/papers/details/w:6cee43c0-9cc3-42cb-a713-101540cc7d2f/?utm_source=claude_desktop",
+                    "authors": "Stefano Li Pira et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does voice without influence improve?": [
         {
             "area": "customer_discovery",
@@ -5550,6 +6409,44 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:a634c743-84b0-45c5-8205-af2dcb96e1d9/?utm_source=claude_desktop",
                     "authors": "Tor Thorsrud Sporsem",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What drove these earlier project endings?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-46",
+            "claim": "Scientifically trained entrepreneurs terminate projects because they recognize project value more accurately, and over five years the control group catches up on terminations",
+            "grade": "moderate",
+            "boundary": "One study of Italian startups over five years. The control group catches up on terminations, so the effect is about timing, not the final rate. No replication outside that program returned.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Scientific decision-making, project selection and longer-term outcomes",
+                    "url": "https://consensus.app/papers/details/w:a737470d-22cd-4c28-972a-8a25e147dd2e/?utm_source=claude_desktop",
+                    "authors": "Andrea Coali",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What early signal strongly predicted survival decades later?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-177",
+            "claim": "Early sales traction in a high-technology venture's first years strongly predicts its survival one and two decades later.",
+            "grade": "moderate",
+            "boundary": "142 ventures from an Israeli government incubator program founded in the 1990s.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 277,
+                    "title": "Early Indicators of Very Long-Term Venture Performance: A 20-Year Panel Study",
+                    "url": "https://consensus.app/papers/details/w:fd8aded4-fd89-49d1-855b-943bf3fb0ed3/?utm_source=claude_desktop",
+                    "authors": "Gimmon and Levie",
+                    "year": 2020
                 }
             ]
         }
@@ -6047,6 +6944,25 @@ exports.citations = {
             ]
         }
     ],
+    "What happens to duration with minimal definition time?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-145",
+            "claim": "In 1,558 Six Sigma projects, the time spent on problem definition had a U-shaped relation with project duration, so both too little and too much definition time made projects longer.",
+            "grade": "moderate",
+            "boundary": "Six Sigma improvement projects in one company. Prior project experience weakened the effect and project complexity strengthened it.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 222,
+                    "title": "Defining Problems Fast and Slow: The U‐shaped Effect of Problem Definition Time on Project Duration",
+                    "url": "https://consensus.app/papers/details/w:18e7d1b2-d82d-414c-9a29-13a1dc15f7ab/?utm_source=claude_desktop",
+                    "authors": "Adrian S. Choo",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "What happens to the accuracy rate of the account?": [
         {
             "area": "customer_discovery",
@@ -6095,6 +7011,46 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:bf5d9e05-a887-48ed-a4d5-4f9cd6c3e1b9/?utm_source=claude_desktop",
                     "authors": "Miller et al.",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "What happens to the size of the buying group?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-180",
+            "claim": "As a business purchase becomes more complex, novel or important, more people join the buying decision and the influence of any one buyer falls.",
+            "grade": "strong",
+            "boundary": "Industrial and organizational purchasing, mostly from the 1980s and 1990s. Lewin and Donthu report that some cumulative findings are mixed.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 281,
+                    "title": "Impact of organizational and buyer characteristics on the buying center",
+                    "url": "https://consensus.app/papers/details/w:6a19c499-4ecb-40d4-b1fb-575ec70bbbeb/?utm_source=claude_desktop",
+                    "authors": "Crow and Lindquist",
+                    "year": 1985
+                },
+                {
+                    "n": 282,
+                    "title": "Determining buying center size",
+                    "url": "https://consensus.app/papers/details/w:3bc8dfc7-abb2-4dbe-af3a-4a9de8af9fb3/?utm_source=claude_desktop",
+                    "authors": "McWilliams et al.",
+                    "year": 1992
+                },
+                {
+                    "n": 283,
+                    "title": "Purchase-Related Factors and Buying Center Structure",
+                    "url": "https://consensus.app/papers/details/w:cb237570-a43b-49d9-8a49-43d122d3ecd8/?utm_source=claude_desktop",
+                    "authors": "Lau et al.",
+                    "year": 1999
+                },
+                {
+                    "n": 284,
+                    "title": "The influence of purchase situation on buying center structure and involvement: a select meta-analysis of organizational buying behavior research",
+                    "url": "https://consensus.app/papers/details/w:4d53e120-216c-479d-a786-9fd6ee6d0284/?utm_source=claude_desktop",
+                    "authors": "Lewin and Donthu",
+                    "year": 2004
                 }
             ]
         }
@@ -6280,6 +7236,32 @@ exports.citations = {
             ]
         }
     ],
+    "What is the status of that aged care survey?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-122",
+            "claim": "Developers and users judge the same system differently, and developers tend to overestimate user satisfaction with qualities such as ease of use.",
+            "grade": "moderate",
+            "boundary": "IS staff and users in organizations, a single-project case, and an aged care survey that is a preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 186,
+                    "title": "Perception differences of software success: provider and user views of system metrics",
+                    "url": "https://consensus.app/papers/details/w:b10f9b11-8221-4dad-a939-ab22ad60469b/?utm_source=claude_desktop",
+                    "authors": "James J. Jiang et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 187,
+                    "title": "Software developer perceptions about software project failure: a case study",
+                    "url": "https://consensus.app/papers/details/w:236aa196-bb17-416d-89f5-009a6d45cfbd/?utm_source=claude_desktop",
+                    "authors": "Kurt Linberg",
+                    "year": 1999
+                }
+            ]
+        }
+    ],
     "What is your best first move with this resistance?": [
         {
             "area": "customer_discovery",
@@ -6330,6 +7312,58 @@ exports.citations = {
             ]
         }
     ],
+    "What kind of data backs the goal model finding?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-71",
+            "claim": "Practitioners use goals informally and rarely build formal goal models, although research on goal models is large.",
+            "grade": "moderate",
+            "boundary": "A questionnaire of experienced requirements practitioners and a survey of 84 practitioners in Turkey. Both are self-report.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Does Goal-Oriented Requirements Engineering Achieve Its Goal?",
+                    "url": "https://consensus.app/papers/details/w:5ee760d6-d97c-4002-a6b6-fb777a26904e/?utm_source=claude_desktop",
+                    "authors": "Alistair Mavin et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 97,
+                    "title": "Practitioners’ Perspectives towards Requirements Engineering: A Survey",
+                    "url": "https://consensus.app/papers/details/w:c9160ccd-0409-401d-9fc4-958f0768291c/?utm_source=claude_desktop",
+                    "authors": "Mert Özkaya et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What kind of ideas do ordinary users tend to give?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-105",
+            "claim": "Ordinary users who lack technical knowledge tend to contribute incremental ideas, while users with more knowledge of the technology contribute more radical ideas.",
+            "grade": "moderate",
+            "boundary": "Ideation for technology-based services and novel products. Not tested for operational enterprise systems.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "Exploring the Contributions of Involving Ordinary Users in Ideation of Technology‐Based Services *",
+                    "url": "https://consensus.app/papers/details/w:0cca9312-5314-47a1-a7a7-4cf200d8d9aa/?utm_source=claude_desktop",
+                    "authors": "Peter Magnusson",
+                    "year": 2009
+                },
+                {
+                    "n": 161,
+                    "title": "Lead Users: A Source of Novel Product Concepts",
+                    "url": "https://consensus.app/papers/details/w:e7ad0279-5068-4e7f-8a30-708b219a1a70/?utm_source=claude_desktop",
+                    "authors": "Eric von Hippel",
+                    "year": 1986
+                }
+            ]
+        }
+    ],
     "What kind of link did the volatility surveys show?": [
         {
             "area": "customer_discovery",
@@ -6352,6 +7386,101 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:f1fe03bb-3bea-4221-a659-041986735e67/?utm_source=claude_desktop",
                     "authors": "Susan Ferreira et al.",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "What kind of requirement do interviews mostly give?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-72",
+            "claim": "Review of similar products and interviews give different kinds of requirements: interviews mostly give goals (why), and product review mostly gives solutions and usability ideas (how).",
+            "grade": "moderate",
+            "boundary": "Studies of app store-inspired elicitation with student analysts and a fictional customer. It applies only where comparable products exist.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "Strategies, Benefits and Challenges of App Store-inspired Requirements Elicitation",
+                    "url": "https://consensus.app/papers/details/w:b36984a6-cc27-438b-8a57-08e1e3715958/?utm_source=claude_desktop",
+                    "authors": "Alessio Ferrari et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 9,
+                    "title": "How do requirements evolve during elicitation? An empirical study combining interviews and app store analysis",
+                    "url": "https://consensus.app/papers/details/w:52e7a6c5-5882-4472-862b-6d0b78b6eac6/?utm_source=claude_desktop",
+                    "authors": "Alessio Ferrari",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What kind of sample do keen fans give?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-109",
+            "claim": "Project managers tend to select participating users who can advocate and champion the system rather than a representative cross-section, although personal traits explained up to 31 percent of the variation in how users experienced a system's usability.",
+            "grade": "moderate",
+            "boundary": "Danish development and customer organizations, and a Norwegian health record project. Organizational systems with large user groups.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Selecting users for participation in IT projects: Trading a representative sample for advocates and champions?",
+                    "url": "https://consensus.app/papers/details/w:ac5410bc-dbe9-47d6-b925-d9dd73dd4945/?utm_source=claude_desktop",
+                    "authors": "Rasmus Ole Rasmussen et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 166,
+                    "title": "Representative Participation in a Large-Scale Health IT Project",
+                    "url": "https://consensus.app/papers/details/w:fea33132-701b-4563-8c80-3e07d00f246b/?utm_source=claude_desktop",
+                    "authors": "Øivind Klungseth Zahlsen et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-127",
+            "claim": "Users who champion the system are a fair sample of all its users.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Selecting users for participation in IT projects: Trading a representative sample for advocates and champions?",
+                    "url": "https://consensus.app/papers/details/w:ac5410bc-dbe9-47d6-b925-d9dd73dd4945/?utm_source=claude_desktop",
+                    "authors": "Rasmus Ole Rasmussen et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "What kind of success did the coproduction survey measure?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-120",
+            "claim": "Coproduction, in which users share responsibility with developers, improves project outcomes, partly because it makes the needed user expertise easier to find and apply.",
+            "grade": "moderate",
+            "boundary": "A survey of 128 users in development teams across industries. Perceived success.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 184,
+                    "title": "Coproduction in successful software development projects",
+                    "url": "https://consensus.app/papers/details/w:a5e0ef40-5158-4750-8de2-47e087d0edc1/?utm_source=claude_desktop",
+                    "authors": "J.T. Shim et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 33,
+                    "title": "The Role of User Participation in Information Systems Development: Implications from a Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/w:a25c9e3f-c0b4-4f27-81c2-5618ef7e3ed0/?utm_source=claude_desktop",
+                    "authors": "Jun He and William Richard King",
+                    "year": 2008
                 }
             ]
         }
@@ -6430,6 +7559,46 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:6c931c7c-fb59-4ed4-9932-d1529fe24114/?utm_source=claude_desktop",
                     "authors": "Gary R. Schirr",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "What often drives an analyst to pick a technique?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-70",
+            "claim": "Analysts often choose an elicitation technique by habit or familiarity, and open interviews are selected more often than the situation calls for.",
+            "grade": "moderate",
+            "boundary": "Interviews with expert analysts, a survey of 328 Ukrainian specialists and literature analyses. It describes how techniques are chosen, not the cost of a poor choice.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "Elicitation technique selection: how do experts do it?",
+                    "url": "https://consensus.app/papers/details/w:e3b5b1d9-2b10-4d1e-888f-de3245145f45/?utm_source=claude_desktop",
+                    "authors": "Ann M. Hickey et al.",
+                    "year": 2003
+                },
+                {
+                    "n": 93,
+                    "title": "Systematizing requirements elicitation technique selection",
+                    "url": "https://consensus.app/papers/details/w:b4379cb4-1656-4cde-8e30-05e9691c34ae/?utm_source=claude_desktop",
+                    "authors": "Dante Carrizo et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 94,
+                    "title": "Association Rule Mining for Requirement Elicitation Techniques in IT Projects",
+                    "url": "https://consensus.app/papers/details/w:03e45f02-8c94-4564-8451-224e033dd38f/?utm_source=claude_desktop",
+                    "authors": "Denys Gobov et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 95,
+                    "title": "Requirement gathering technique: Bibliometric analysis",
+                    "url": "https://consensus.app/papers/details/w:c6b8a9d0-2d49-422b-a9a6-7bc5e4330887/?utm_source=claude_desktop",
+                    "authors": "Sheetal Kumar Moodbidri et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -6571,6 +7740,39 @@ exports.citations = {
             ]
         }
     ],
+    "What range of causes per failed project did it find?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-151",
+            "claim": "A failed software project usually has many interacting causes, from 5 to 47 per project in one study, rather than one main cause.",
+            "grade": "strong",
+            "boundary": "Practitioner-reported failure factors in 70 failed projects and root cause analysis in four product companies. The causes are perceived causes.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 232,
+                    "title": "What factors lead to software project failure?",
+                    "url": "https://consensus.app/papers/details/w:5a480d34-217c-4c99-8a20-9cd0bad7152a/?utm_source=claude_desktop",
+                    "authors": "June M. Verner et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 233,
+                    "title": "Perceived causes of software project failures,  An analysis of their relationships",
+                    "url": "https://consensus.app/papers/details/w:68ea5024-b7e2-4fda-bf2c-3f3ba917db67/?utm_source=claude_desktop",
+                    "authors": "Timo O. A. Lehtinen et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 234,
+                    "title": "IT Project Failures, Causes and Cures",
+                    "url": "https://consensus.app/papers/details/w:1db67566-3407-492c-8344-922f6e68790a/?utm_source=claude_desktop",
+                    "authors": "Søren Lauesen",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What reduced copying of the example's flaws?": [
         {
             "area": "customer_discovery",
@@ -6633,6 +7835,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:5de1d125-bc38-4efd-b527-d65718243b94/?utm_source=claude_desktop",
                     "authors": "Ali Niknafs and Daniel M. Berry",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What sample did the scope change finding come from?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-123",
+            "claim": "In complex software projects, more user participation goes with more scope change, and scope change hurts the planned schedule.",
+            "grade": "moderate",
+            "boundary": "117 projects at one Fortune 100 manufacturing firm over four years. The two sources report the same data set.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 188,
+                    "title": "Reexamining Software Project Success: The Perspectives of Developers and Users",
+                    "url": "https://consensus.app/papers/details/w:76dab822-1540-4425-97aa-0f369c8a00ce/?utm_source=claude_desktop",
+                    "authors": "Wooje Cho et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 189,
+                    "title": "User participation in software development projects",
+                    "url": "https://consensus.app/papers/details/w:88df36f1-f7cd-4289-b4c0-2a1b0a144674/?utm_source=claude_desktop",
+                    "authors": "Ramanath Subramanyam et al.",
+                    "year": 2010
                 }
             ]
         }
@@ -6781,6 +8009,39 @@ exports.citations = {
             ]
         }
     ],
+    "What share of 87 involvement studies found harm?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-30",
+            "claim": "User involvement contributes positively to system success in most studies: 52 of 87 studies were positive, 12 negative and 23 uncertain",
+            "grade": "strong",
+            "boundary": "The base is 87 studies from 1980 to 2012, mostly organizational information systems, with many attitudinal measures. The effect depends on task and system complexity (Guimaraes and McKeen, 151 projects. Tait and Vessey, 42 systems). Post-2015 evidence on embedded, on-site work is thin and split: one case found better mutual learning when developers moved in with users (Bakke and Bratteteig 2015), and one interview study found low productivity and quality for on-site developers under a dual hierarchy (Koseoglu and Chouseinoglou 2019). In 339 service firms, customer involvement and innovation performance were not linearly related (Li Pira et al. 2025).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "A systematic review on the relationship between user involvement and system success",
+                    "url": "https://consensus.app/papers/details/w:06835ba4-139d-495f-b810-3411cee8d907/?utm_source=claude_desktop",
+                    "authors": "Muneera Bano and Didar Zowghi",
+                    "year": 2014
+                },
+                {
+                    "n": 31,
+                    "title": "The effect of user engagement on system success: A meta-analytical integration of research findings",
+                    "url": "https://consensus.app/papers/details/w:0a3f43c5-2d13-4e5e-b741-0b35cea95519/?utm_source=claude_desktop",
+                    "authors": "Mark I. Hwang and Ron G. Thorn",
+                    "year": 1999
+                },
+                {
+                    "n": 32,
+                    "title": "Understanding the Influence of User Participation and Involvement on System Success – a Systematic Mapping Study",
+                    "url": "https://consensus.app/papers/details/w:c3eaf7e0-50a0-49be-aa63-55e4ba59d49f/?utm_source=claude_desktop",
+                    "authors": "Ulrike Abelein and Barbara Paech",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "What share of ambiguities did reviews find in studies?": [
         {
             "area": "customer_discovery",
@@ -6904,6 +8165,32 @@ exports.citations = {
             ]
         }
     ],
+    "What study design limits a causal reading here?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-182",
+            "claim": "Talking to customers, collecting preorders and pivoting on customer feedback correlate with new venture performance, and so does writing a business plan.",
+            "grade": "moderate",
+            "boundary": "120 US entrepreneurs in one cross-sectional survey.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 286,
+                    "title": "The road to entrepreneurial success: business plans, lean startup, or both?",
+                    "url": "https://consensus.app/papers/details/w:53a096c3-8e39-4f05-8ab7-0fd93eaa90fa/?utm_source=claude_desktop",
+                    "authors": "Welter et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 54,
+                    "title": "Lean Startup: Operationalizing Lean Startup Capability and testing its performance implications",
+                    "url": "https://consensus.app/papers/details/w:20210f07-a89f-43d0-8f45-bb8c99d65757/?utm_source=claude_desktop",
+                    "authors": "Rainer Harms and Mario Schwery",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What tends to happen to project cost then?": [
         {
             "area": "customer_discovery",
@@ -7013,6 +8300,25 @@ exports.citations = {
             ]
         }
     ],
+    "What will peer reviewers identify less often?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-92",
+            "claim": "Trained peers who review an interview rate it as closer to best practice than experts do and identify fewer of its strengths and faults.",
+            "grade": "moderate",
+            "boundary": "Recently trained police officers who review one transcript.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 136,
+                    "title": "Investigative Interviewers’ Peer Feedback On a Child Forensic Interview",
+                    "url": "https://consensus.app/papers/details/w:d6f5e321-aaac-479d-bb60-f7fa5a0cd19d/?utm_source=claude_desktop",
+                    "authors": "Stefanie J. Sharman et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "When did warnings reduce copying of the flaws?": [
         {
             "area": "customer_discovery",
@@ -7110,6 +8416,39 @@ exports.citations = {
             ]
         }
     ],
+    "When do the nurses' requirements tend to arrive?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-23",
+            "claim": "Missing stakeholders produce missing requirements, late requirements from critical stakeholders, and rising project costs",
+            "grade": "moderate",
+            "boundary": "The evidence comes from modeling papers and literature reviews, not from measured projects. It fits organizational systems with many stakeholder groups. In mass-market product work the selection question shifts to lead users against typical users, and this row does not cover it.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Requirements - Understanding project sociology by modeling stakeholders",
+                    "url": "https://consensus.app/papers/details/w:50c9d084-aa8a-4e7b-a7f7-52eb75cf50e2/?utm_source=claude_desktop",
+                    "authors": "Ian F. Alexander and Suzanne Robertson",
+                    "year": 2004
+                },
+                {
+                    "n": 24,
+                    "title": "A Comparative Systematic Analysis of Stakeholder’s Identification Methods in Requirements Elicitation",
+                    "url": "https://consensus.app/papers/details/w:5f7e10ca-8bd0-47d2-8434-536c6d4a6625/?utm_source=claude_desktop",
+                    "authors": "Fahim Muhammad Khan",
+                    "year": 2022
+                },
+                {
+                    "n": 23,
+                    "title": "A systematic literature review of stakeholder identification methods in requirements elicitation",
+                    "url": "https://consensus.app/papers/details/w:450e84a1-5ab6-41d3-b184-f08ffeacf003/?utm_source=claude_desktop",
+                    "authors": "Carla Pacheco and Iván García",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "When does this consistency finding not clearly apply?": [
         {
             "area": "customer_discovery",
@@ -7139,6 +8478,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:79a94e58-e0b9-4c46-9227-093c66dce628/?utm_source=claude_desktop",
                     "authors": "Geralda Odinot et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "Where did experts spend more time than novices?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-146",
+            "claim": "Expert practitioners spend more time scoping and defining a problem than novices before they move to a solution.",
+            "grade": "strong",
+            "boundary": "Engineering design, information problem solving and business simulation tasks in the lab. Time on the problem is a marker of expertise, not proof that more time alone causes better results.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 223,
+                    "title": "Engineering Design Processes: A Comparison of Students and Expert Practitioners",
+                    "url": "https://consensus.app/papers/details/w:65111e13-bc71-4ada-8b76-0958781522ba/?utm_source=claude_desktop",
+                    "authors": "Cynthia J. Atman et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 224,
+                    "title": "Information problem solving by experts and novices: analysis of a complex cognitive skill",
+                    "url": "https://consensus.app/papers/details/w:dbf20dd4-fabe-41b7-b1b4-1d9ea7811353/?utm_source=claude_desktop",
+                    "authors": "Saskia Brand‐Gruwel et al.",
+                    "year": 2004
+                },
+                {
+                    "n": 225,
+                    "title": "Comparing Business Experts and Novices in Complex Problem Solving",
+                    "url": "https://consensus.app/papers/details/w:e2302338-533b-4b6a-a916-aeff7da54795/?utm_source=claude_desktop",
+                    "authors": "Christoph Dominik Güss et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -7424,6 +8796,32 @@ exports.citations = {
             ]
         }
     ],
+    "Where will reported experiences sound more favorable?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-171",
+            "claim": "People interviewed at the provider's own site report more favorable experiences than the same kind of people interviewed elsewhere.",
+            "grade": "moderate",
+            "boundary": "Family planning clients in Pakistan, 2,807 interviews. The effect reversed in outreach camps for some measures.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 266,
+                    "title": "Does courtesy bias affect how clients report on objective and subjective measures of family planning service quality? A comparison between facility- and home-based interviews",
+                    "url": "https://consensus.app/papers/details/w:414c5ce5-88e5-408d-a27e-24e91772184b/?utm_source=claude_desktop",
+                    "authors": "Hameed et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 263,
+                    "title": "Sensitive questions in surveys.",
+                    "url": "https://consensus.app/papers/details/w:9b7d7f20-c190-4bb2-86bc-287739c96cae/?utm_source=claude_desktop",
+                    "authors": "Tourangeau and Yan",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "Where will users give more flattering prototype answers?": [
         {
             "area": "customer_discovery",
@@ -7528,6 +8926,32 @@ exports.citations = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Which business model part do founders resist changing most?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-176",
+            "claim": "After negative feedback, entrepreneurs resist changing their value proposition more than other parts of the business model, and experience, mentoring and team size help them change it.",
+            "grade": "moderate",
+            "boundary": "Early-stage ventures in business model experimentation. Kirtley and O'Mahony studied seven cleantech firms.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 275,
+                    "title": "Early-stage business model experimentation and pivoting",
+                    "url": "https://consensus.app/papers/details/w:96d582ef-1080-4f29-93d7-4b71f2534af2/?utm_source=claude_desktop",
+                    "authors": "Burnell et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 276,
+                    "title": "What is a pivot? Explaining when and how entrepreneurial firms decide to make strategic change and pivot",
+                    "url": "https://consensus.app/papers/details/w:2812a650-598d-413c-ac12-5ed5931deef7/?utm_source=claude_desktop",
+                    "authors": "Kirtley and O'Mahony",
+                    "year": 2020
+                }
+            ]
         }
     ],
     "Which campaign feature predicted reaching market?": [
@@ -7774,6 +9198,44 @@ exports.citations = {
             ]
         }
     ],
+    "Which defect types were most costly to fix?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-138",
+            "claim": "In a five-year automotive project at Bosch, 61 percent of 588 requirements defects came from incorrect or incomplete requirements, and incompleteness and inconsistency were the most costly to fix.",
+            "grade": "moderate",
+            "boundary": "One embedded automotive project at one company. The share may differ in business software or in projects with an on-site customer.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 212,
+                    "title": "Requirements Defects over a Project Lifetime: An Empirical Analysis of Defect Data from a 5-Year Automotive Project at Bosch",
+                    "url": "https://consensus.app/papers/details/w:14dcfb86-5a5a-40ae-a4fb-624f989db81d/?utm_source=claude_desktop",
+                    "authors": "Vincent Langenfeld et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which definition time gave the shortest projects?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-145",
+            "claim": "In 1,558 Six Sigma projects, the time spent on problem definition had a U-shaped relation with project duration, so both too little and too much definition time made projects longer.",
+            "grade": "moderate",
+            "boundary": "Six Sigma improvement projects in one company. Prior project experience weakened the effect and project complexity strengthened it.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 222,
+                    "title": "Defining Problems Fast and Slow: The U‐shaped Effect of Problem Definition Time on Project Duration",
+                    "url": "https://consensus.app/papers/details/w:18e7d1b2-d82d-414c-9a29-13a1dc15f7ab/?utm_source=claude_desktop",
+                    "authors": "Adrian S. Choo",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "Which elicitation problem did practitioners report as common?": [
         {
             "area": "customer_discovery",
@@ -7897,6 +9359,58 @@ exports.citations = {
             "boundary": "Folklore row. It is contradicted for analysts in lab quasi-experiments and for police interviewers in training studies (Powell et al. 2012, Pompedda et al. 2025).",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Which factor helped founders make that change?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-176",
+            "claim": "After negative feedback, entrepreneurs resist changing their value proposition more than other parts of the business model, and experience, mentoring and team size help them change it.",
+            "grade": "moderate",
+            "boundary": "Early-stage ventures in business model experimentation. Kirtley and O'Mahony studied seven cleantech firms.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 275,
+                    "title": "Early-stage business model experimentation and pivoting",
+                    "url": "https://consensus.app/papers/details/w:96d582ef-1080-4f29-93d7-4b71f2534af2/?utm_source=claude_desktop",
+                    "authors": "Burnell et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 276,
+                    "title": "What is a pivot? Explaining when and how entrepreneurial firms decide to make strategic change and pivot",
+                    "url": "https://consensus.app/papers/details/w:2812a650-598d-413c-ac12-5ed5931deef7/?utm_source=claude_desktop",
+                    "authors": "Kirtley and O'Mahony",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which factor predicted project success most strongly in surveys?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-152",
+            "claim": "In practitioner surveys, good requirements that are managed well were the strongest predictor of software project success.",
+            "grade": "moderate",
+            "boundary": "In-house development in US and Australian business organizations, and 320 Turkish projects that mixed IT and non-IT work. Self-reported data.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 235,
+                    "title": "Requirements Engineering and Software Project Success: an industrial survey in Australia and the U.S",
+                    "url": "https://consensus.app/papers/details/w:dae5459e-6da6-4b22-98c7-e540eac3c505/?utm_source=claude_desktop",
+                    "authors": "June M. Verner et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 236,
+                    "title": "Project success/failure rates in Turkey",
+                    "url": "https://consensus.app/papers/details/w:fba2a306-7a63-4bf5-8f0d-9b06cde21d6b/?utm_source=claude_desktop",
+                    "authors": "Canser Bilir et al.",
+                    "year": 2022
+                }
+            ]
         }
     ],
     "Which format better forecasts what grocery shoppers buy?": [
@@ -8140,6 +9654,39 @@ exports.citations = {
             ]
         }
     ],
+    "Which group did the novice study leave untested?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-10",
+            "claim": "Novice interviewers make the most mistakes in question formulation, question omission and interview order, and they did not improve over three interviews without targeted feedback",
+            "grade": "moderate",
+            "boundary": "Students in role-played interviews with a fictional customer (110 students in [11]). Professionals were not tested. Police interviewers also start with few open questions (Zekiroski et al. 2024), so the low baseline is not only a student trait.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Teaching requirements elicitation interviews: an empirical study of learning from mistakes",
+                    "url": "https://consensus.app/papers/details/w:1e1a9b03-6710-4d77-964a-dcfe93249759/?utm_source=claude_desktop",
+                    "authors": "Muneera Bano",
+                    "year": 2019
+                },
+                {
+                    "n": 11,
+                    "title": "Learning from Mistakes: An Empirical Study of Elicitation Interviews Performed by Novices",
+                    "url": "https://consensus.app/papers/details/w:c241b962-2283-4e71-91e2-7e8ed453bc1a/?utm_source=claude_desktop",
+                    "authors": "Muneera Bano",
+                    "year": 2018
+                },
+                {
+                    "n": 12,
+                    "title": "Common Mistakes of Student Analysts in Requirements Elicitation Interviews",
+                    "url": "https://consensus.app/papers/details/w:c1ef95ee-f96e-47d8-9418-db9e974bcc03/?utm_source=claude_desktop",
+                    "authors": "Beatrice Donati",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "Which group earned more in a field experiment?": [
         {
             "area": "customer_discovery",
@@ -8284,6 +9831,32 @@ exports.citations = {
             ]
         }
     ],
+    "Which kind of shopper choice predicts purchases better?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-165",
+            "claim": "Preference questions with real consequences predict actual purchases better than hypothetical choice questions.",
+            "grade": "moderate",
+            "boundary": "Grocery products and a consumer field experiment. No business purchase returned.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 254,
+                    "title": "How Closely Do Hypothetical Surveys and Laboratory Experiments Predict Field Behavior?",
+                    "url": "https://consensus.app/papers/details/w:e65e2257-9ae0-4818-b8c5-97be50c6e7ed/?utm_source=claude_desktop",
+                    "authors": "Chang et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 255,
+                    "title": "Preference Learning and Demand Forecast",
+                    "url": "https://consensus.app/papers/details/w:45b2f448-d59d-4cfb-b6d5-01c807214cff/?utm_source=claude_desktop",
+                    "authors": "Cao and Zhang",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "Which kind of technique tops most practitioner lists?": [
         {
             "area": "customer_discovery",
@@ -8329,6 +9902,32 @@ exports.citations = {
             ]
         }
     ],
+    "Which listening style helps her state views clearly?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-93",
+            "claim": "A listener who is attentive and non-judgmental reduces the speaker's social anxiety and leads the speaker to explore and state views more clearly.",
+            "grade": "moderate",
+            "boundary": "Lab conversations among students and adults about attitudes and personal topics, not elicitation interviews.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "The Listener Sets the Tone: High-Quality Listening Increases Attitude Clarity and Behavior-Intention Consequences",
+                    "url": "https://consensus.app/papers/details/w:8e2e1fe3-6a4c-4992-ab89-ebdee38802b0/?utm_source=claude_desktop",
+                    "authors": "Guy Itzchakov et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 138,
+                    "title": "The Relative Effectiveness of Active Listening in Initial Interactions",
+                    "url": "https://consensus.app/papers/details/w:7867c1f7-13f6-4aa9-83f7-5a918353357d/?utm_source=claude_desktop",
+                    "authors": "Harry Weger et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "Which markets does the closed-question advantage cover?": [
         {
             "area": "customer_discovery",
@@ -8363,6 +9962,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:21626f10-7700-49e7-a995-13c72d82764d/?utm_source=claude_desktop",
                     "authors": "Martin Obaidi et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which mistake areas, common for novices, does this show?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-10",
+            "claim": "Novice interviewers make the most mistakes in question formulation, question omission and interview order, and they did not improve over three interviews without targeted feedback",
+            "grade": "moderate",
+            "boundary": "Students in role-played interviews with a fictional customer (110 students in [11]). Professionals were not tested. Police interviewers also start with few open questions (Zekiroski et al. 2024), so the low baseline is not only a student trait.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Teaching requirements elicitation interviews: an empirical study of learning from mistakes",
+                    "url": "https://consensus.app/papers/details/w:1e1a9b03-6710-4d77-964a-dcfe93249759/?utm_source=claude_desktop",
+                    "authors": "Muneera Bano",
+                    "year": 2019
+                },
+                {
+                    "n": 11,
+                    "title": "Learning from Mistakes: An Empirical Study of Elicitation Interviews Performed by Novices",
+                    "url": "https://consensus.app/papers/details/w:c241b962-2283-4e71-91e2-7e8ed453bc1a/?utm_source=claude_desktop",
+                    "authors": "Muneera Bano",
+                    "year": 2018
+                },
+                {
+                    "n": 12,
+                    "title": "Common Mistakes of Student Analysts in Requirements Elicitation Interviews",
+                    "url": "https://consensus.app/papers/details/w:c1ef95ee-f96e-47d8-9418-db9e974bcc03/?utm_source=claude_desktop",
+                    "authors": "Beatrice Donati",
+                    "year": 2017
                 }
             ]
         }
@@ -8422,6 +10054,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:1f5463e9-93b3-48f1-aa2a-3bc439c5c034/?utm_source=claude_desktop",
                     "authors": "Runa M. Korde et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which order worked better for requirements negotiation?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-65",
+            "claim": "Requirements groups that combined face-to-face meetings with asynchronous computer discussion produced more creative and higher quality requirements than face-to-face groups alone.",
+            "grade": "moderate",
+            "boundary": "Experiments with graduate student teams over two weeks. A related study found that negotiation worked better when an asynchronous structured discussion came before the synchronous meeting.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Effects of Four Modes of Group Communication on the Outcomes of Software Requirements Determination",
+                    "url": "https://consensus.app/papers/details/w:c88ba0dc-04ac-4c95-a4e6-d359bb2e3b88/?utm_source=claude_desktop",
+                    "authors": "Rosalie J. Ocker et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 83,
+                    "title": "On the Need for Mixed Media in Distributed Requirements Negotiations",
+                    "url": "https://consensus.app/papers/details/w:fc44186a-7589-45f2-8d22-f70a70c329b2/?utm_source=claude_desktop",
+                    "authors": "Daniela Damian et al.",
+                    "year": 2008
                 }
             ]
         }
@@ -8497,6 +10155,32 @@ exports.citations = {
             ]
         }
     ],
+    "Which pivot timing related to better survival?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-175",
+            "claim": "The number of pivots has an inverted-U relationship with startup revenue, and earlier pivots relate to better survival than later pivots.",
+            "grade": "moderate",
+            "boundary": "Kauffman Firm Survey ventures, with a change of industry code as the proxy for a pivot. Both papers come from the same authors and data.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 273,
+                    "title": "To Pivot or Not To Pivot: On the Relationship between Pivots and Revenue among Startups",
+                    "url": "https://consensus.app/papers/details/w:e7da4e39-12d7-4fa8-9f70-c959c6cf3cda/?utm_source=claude_desktop",
+                    "authors": "Bandera and Thomas",
+                    "year": 2019
+                },
+                {
+                    "n": 274,
+                    "title": "On the Timing of Pivots: Jumping the Gun or Late Out of the Gate?",
+                    "url": "https://consensus.app/papers/details/w:2ffe9dc9-2858-45df-80b1-47c57844df29/?utm_source=claude_desktop",
+                    "authors": "Thomas and Bandera",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which population did that fixation study not test?": [
         {
             "area": "customer_discovery",
@@ -8519,6 +10203,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:dab60a42-4121-4b14-8809-2d6a70714cbf/?utm_source=claude_desktop",
                     "authors": "Vimal Kumar Viswanathan et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "Which power base gave buying group members most influence?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-181",
+            "claim": "In an organizational buying decision, expert power is the strongest source of a member's influence.",
+            "grade": "moderate",
+            "boundary": "One field study of 251 purchase decisions. The effect of each power base varies with buying center size and time pressure.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 285,
+                    "title": "Determinants of Influence in Organizational Buying: A Contingency Approach",
+                    "url": "https://consensus.app/papers/details/w:ad13b29c-be2d-4ad2-9d2a-8c6c509428d0/?utm_source=claude_desktop",
+                    "authors": "Kohli",
+                    "year": 1989
                 }
             ]
         }
@@ -8569,6 +10272,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:53a096c3-8e39-4f05-8ab7-0fd93eaa90fa/?utm_source=claude_desktop",
                     "authors": "Welter et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which predictor ranked strongest in those in-house surveys?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-152",
+            "claim": "In practitioner surveys, good requirements that are managed well were the strongest predictor of software project success.",
+            "grade": "moderate",
+            "boundary": "In-house development in US and Australian business organizations, and 320 Turkish projects that mixed IT and non-IT work. Self-reported data.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 235,
+                    "title": "Requirements Engineering and Software Project Success: an industrial survey in Australia and the U.S",
+                    "url": "https://consensus.app/papers/details/w:dae5459e-6da6-4b22-98c7-e540eac3c505/?utm_source=claude_desktop",
+                    "authors": "June M. Verner et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 236,
+                    "title": "Project success/failure rates in Turkey",
+                    "url": "https://consensus.app/papers/details/w:fba2a306-7a63-4bf5-8f0d-9b06cde21d6b/?utm_source=claude_desktop",
+                    "authors": "Canser Bilir et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -8833,6 +10562,25 @@ exports.citations = {
             ]
         }
     ],
+    "Which relationship did that review keep finding?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-121",
+            "claim": "A good relationship between users and developers is one of the factors consistently found to influence information system success.",
+            "grade": "moderate",
+            "boundary": "An integration of over 140 IS studies. A review, not a meta-analysis with effect sizes.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 185,
+                    "title": "Information Systems Success: The Quest for the Independent Variables",
+                    "url": "https://consensus.app/papers/details/w:169a9813-bdd7-4412-8316-274bf5233a98/?utm_source=claude_desktop",
+                    "authors": "Stacie Petter et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "Which respondents handled open payment questions well?": [
         {
             "area": "customer_discovery",
@@ -8997,6 +10745,77 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:5f4a011a-9eba-47b0-a197-e20a5c64d248/?utm_source=claude_desktop",
                     "authors": "J.L. Eveleens et al.",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "Which stages showed financial gains from customer participation?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-173",
+            "claim": "Customer participation in the ideation and launch stages improves new product financial performance, but participation during development slows time to market.",
+            "grade": "strong",
+            "boundary": "New product development across firms. The benefit is larger for business customers and small firms. Participation during development touches the agile line, so a question must key the ideation stage.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 268,
+                    "title": "The Effectiveness of Customer Participation in New Product Development: A Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/w:b937a305-66e1-45b2-8d53-9751563d5966/?utm_source=claude_desktop",
+                    "authors": "Chang and Taylor",
+                    "year": 2016
+                },
+                {
+                    "n": 269,
+                    "title": "Does Customer Interaction Enhance New Product Success?",
+                    "url": "https://consensus.app/papers/details/w:b4c12f8f-f88e-463e-b9e2-1ac16b9715ae/?utm_source=claude_desktop",
+                    "authors": "Gruner and Homburg",
+                    "year": 2000
+                }
+            ]
+        }
+    ],
+    "Which task produced more original responses?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-144",
+            "claim": "Problem finding tasks produce more original responses than divergent thinking tasks, with a large effect across 10 studies.",
+            "grade": "strong",
+            "boundary": "Psychometric creativity tasks in general populations, mostly students. Not tested on engineering or requirements work.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 221,
+                    "title": "Problem finding and divergent thinking: A multivariate meta-analysis.",
+                    "url": "https://consensus.app/papers/details/w:8dd942a3-8020-483b-a24c-f814210ea705/?utm_source=claude_desktop",
+                    "authors": "Ahmed M. Abdulla Alabbasi et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which team produced more creative results?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-136",
+            "claim": "Design teams whose problem framing changes during a project produce more creative results than teams whose framing stagnates.",
+            "grade": "moderate",
+            "boundary": "Design thinking student teams over five months and public design competition entries. The evidence is associational, not experimental.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 207,
+                    "title": "Diagnosing stagnation in problem framings and solution ideas during design thinking projects",
+                    "url": "https://consensus.app/papers/details/w:b2158fcc-7494-454c-bbab-f79aff24a0b5/?utm_source=claude_desktop",
+                    "authors": "Akira Ito et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 208,
+                    "title": "Evidence of problem exploration in creative designs",
+                    "url": "https://consensus.app/papers/details/w:146c3f83-1152-4b1a-a543-79778424adad/?utm_source=claude_desktop",
+                    "authors": "Jaryn A. Studer et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -9421,6 +11240,32 @@ exports.citations = {
             ]
         }
     ],
+    "Who rated the JAD outcome more favorably?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-67",
+            "claim": "Field studies of joint application design (JAD) found modest gains: it worked best on small, focused projects, and designers rated it better than users did.",
+            "grade": "moderate",
+            "boundary": "A field study at three organizations and a survey of 94 designer and user pairs from 57 projects, both from the 1990s.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Joint application design (JAD) in practice",
+                    "url": "https://consensus.app/papers/details/w:e2bf28d1-7ed9-4723-a763-d10c9c9a5bbb/?utm_source=claude_desktop",
+                    "authors": "Elizabeth Davidson",
+                    "year": 1999
+                },
+                {
+                    "n": 87,
+                    "title": "An examination of designer and user perceptions of JAD and the traditional IS design methodology",
+                    "url": "https://consensus.app/papers/details/w:b41aa4b8-609a-41cf-90b7-6139695eefaf/?utm_source=claude_desktop",
+                    "authors": "Russell L. Purvis et al.",
+                    "year": 1997
+                }
+            ]
+        }
+    ],
     "Who spends more time defining the problem first?": [
         {
             "area": "customer_discovery",
@@ -9523,6 +11368,39 @@ exports.citations = {
             ]
         }
     ],
+    "Whose ideas proved more commercially attractive in studies?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-174",
+            "claim": "Ideas from lead users, who face a need ahead of the market, are more commercially attractive than ideas from typical customers.",
+            "grade": "moderate",
+            "boundary": "Fields with rapid change, such as PC-CAD, 3M divisions and extreme sports equipment. At 3M, lead user projects had forecast sales more than eight times those of traditional projects, which is a forecast, not realized sales.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 270,
+                    "title": "Performance Assessment of the Lead User Idea-Generation Process for New Product Development",
+                    "url": "https://consensus.app/papers/details/w:16086b1c-c32d-4bee-8a14-846f1f8c7805/?utm_source=claude_desktop",
+                    "authors": "Lilien et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 271,
+                    "title": "Lead User Analyses for the Development of New Industrial Products",
+                    "url": "https://consensus.app/papers/details/w:5c818718-4092-4b60-b6b4-eff90a267cc9/?utm_source=claude_desktop",
+                    "authors": "Urban and von Hippel",
+                    "year": 1988
+                },
+                {
+                    "n": 272,
+                    "title": "Finding Commercially Attractive User Innovations: A Test of Lead‐User Theory*",
+                    "url": "https://consensus.app/papers/details/w:ab6c2a16-5188-4870-8688-23506e11622d/?utm_source=claude_desktop",
+                    "authors": "Franke et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
     "Whose ideas tend to score highest?": [
         {
             "area": "customer_discovery",
@@ -9564,6 +11442,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:89fa0cd9-4fa9-49d5-ba79-af7658fe9d19/?utm_source=claude_desktop",
                     "authors": "Aldert Vrij et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Whose risk choices did gain or loss framing change?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-149",
+            "claim": "Gain or loss framing of equivalent options changes the risk choices of software engineers and design engineers.",
+            "grade": "moderate",
+            "boundary": "Survey experiments and design scenarios. Engineers in one study were risk neutral under loss framing, unlike other populations, so the effect is not identical to the general one.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 229,
+                    "title": "The Risk-Taking Software Engineer: A Framed Portrait",
+                    "url": "https://consensus.app/papers/details/w:5ec6cda6-0f75-4182-bd25-4ad0767789a1/?utm_source=claude_desktop",
+                    "authors": "Lorenz Graf‐Vlachy",
+                    "year": 2023
+                },
+                {
+                    "n": 230,
+                    "title": "A Study on Outcome Framing and Risk Attitude in Engineering Decisions Under Uncertainty",
+                    "url": "https://consensus.app/papers/details/w:9f364c4e-1fb6-4db1-a947-b54d63029818/?utm_source=claude_desktop",
+                    "authors": "Sean D. Vermillion et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -9628,6 +11532,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:a737470d-22cd-4c28-972a-8a25e147dd2e/?utm_source=claude_desktop",
                     "authors": "Andrea Coali",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Why does this coproduction improve outcomes?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-120",
+            "claim": "Coproduction, in which users share responsibility with developers, improves project outcomes, partly because it makes the needed user expertise easier to find and apply.",
+            "grade": "moderate",
+            "boundary": "A survey of 128 users in development teams across industries. Perceived success.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 184,
+                    "title": "Coproduction in successful software development projects",
+                    "url": "https://consensus.app/papers/details/w:a5e0ef40-5158-4750-8de2-47e087d0edc1/?utm_source=claude_desktop",
+                    "authors": "J.T. Shim et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 33,
+                    "title": "The Role of User Participation in Information Systems Development: Implications from a Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/w:a25c9e3f-c0b4-4f27-81c2-5618ef7e3ed0/?utm_source=claude_desktop",
+                    "authors": "Jun He and William Richard King",
+                    "year": 2008
                 }
             ]
         }

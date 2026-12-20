@@ -233,7 +233,7 @@ About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
 ---
 
 ### QUIZ-1023 · Grow the Customer Discovery bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1022
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -247,6 +247,8 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20. **72 questions appended, 18 a tier, taking the bank from 328 to 400.** The floor is ratcheted to 80. Every category holds 80 questions and every cell 20, with tier spread 1.00x. The gates caught eight length flags, eight `c` keys whose shape stood out and one pair of identical option sets. All were levelled or reworded with the key kept. Length, friction and opening shape read 0 on the new questions. One claim, `-51`, carries the ceiling of five questions, and no claim carries more. The bank size in `lessons.test.ts` moved with the round. Entry diff **72 added, 0 changed, 0 removed**. Domain 1116 and server 446 tests pass, and the domain linter reports 0 errors.
 
 ---
 
@@ -1632,7 +1634,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1020 | Grow the Customer Discovery bank, round 2 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1021 | Grow the Customer Discovery bank, round 3 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1022 | Grow the Customer Discovery bank, round 4 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
-| QUIZ-1023 | Grow the Customer Discovery bank, round 5 of five | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1023 | Grow the Customer Discovery bank, round 5 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1024 | Group the Solution Scoping bank into categories | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1025 | Hold the Solution Scoping tiers level and ratchet a per-category floor | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1026 | Take the Solution Scoping ledger to L3 | E71 Solution Scoping Bank Depth | P2 | No |

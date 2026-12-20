@@ -923,5 +923,203 @@ const midQuestions = [
         tags: ['Interviewing & Analyst Skill', 'Anchoring'],
         explanation: 'Respondents with more knowledge of the topic were less affected by a suggested number, but experts still showed a significant anchoring effect. The evidence comes from numeric judgments by students and finance professionals.'
     },
+    {
+        setup: 'Police officers rate requirements that fit the goals of the force but not their personal goals.',
+        question: 'How do the officers tend to rate these requirements?',
+        a: 'Strongly reject',
+        b: 'Refuse to rate',
+        c: 'Broadly agree',
+        e: 'Demand changes',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Goal Alignment'],
+        explanation: 'A study with police officers, students and financial consultants found that stakeholders tend to agree with requirements from a business viewpoint even when the requirements miss their personal goals. The study measured stated priorities, not behavior after delivery.'
+    },
+    {
+        setup: 'In the Bosch automotive defect study, some requirement defects cost more to fix than others.',
+        question: 'Which defect types were most costly to fix?',
+        a: 'Spelling, formatting',
+        b: 'Naming, numbering',
+        c: 'Incomplete, inconsistent',
+        e: 'Duplicated, redundant',
+        mmr: 200,
+        tags: ['Problem Framing', 'Defect Cost'],
+        explanation: 'In the five-year Bosch project, incompleteness and inconsistency were the most costly requirement defects to fix. It was one embedded automotive project, so business software can differ.'
+    },
+    {
+        setup: 'A client asks whether customers belong in product ideation, or only at the launch.',
+        question: 'Which stages showed financial gains from customer participation?',
+        a: 'Neither stage',
+        b: 'Launch only',
+        c: 'Both stages',
+        e: 'Ideation only',
+        mmr: 200,
+        tags: ['Validating Demand', 'Customer Participation'],
+        explanation: 'Customer participation in both the ideation and launch stages improved new product financial performance. The benefit was larger for business customers and small firms.'
+    },
+    {
+        setup: 'A novice analyst\'s interview skips a key topic and then jumps between subjects at random.',
+        question: 'Which mistake areas, common for novices, does this show?',
+        a: 'Rapport and tone',
+        b: 'Omission and order',
+        c: 'Speed and length',
+        e: 'Notes and recording',
+        mmr: 200,
+        tags: ['Interviewing & Analyst Skill', 'Novice Mistakes'],
+        explanation: 'Novice interviewers made the most mistakes in question wording, question omission and interview order. Without targeted feedback, they did not improve over three interviews. The study used students and a role-played customer.'
+    },
+    {
+        setup: 'Users and developers on your pilot talk only at monthly reviews.',
+        question: 'What does frequent user-developer communication go with?',
+        a: 'Higher volatility',
+        b: 'Longer schedules',
+        c: 'Stable requirements',
+        e: 'More defects',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Requirements Volatility'],
+        explanation: 'Survey data found that frequent communication between users and developers goes with more stable requirements, and that volatility increases overruns. The data come from before 2010 and show correlation, not cause.'
+    },
+    {
+        setup: 'You test client analysts on an ill-defined problem, and you measure their problem construction ability.',
+        question: 'What did higher construction ability predict?',
+        a: 'Slower answers',
+        b: 'Fewer ideas',
+        c: 'Better solutions',
+        e: 'Lower originality',
+        mmr: 200,
+        tags: ['Problem Framing', 'Problem Construction'],
+        explanation: 'People with higher problem construction ability produced higher quality and more original solutions to ill-defined problems. The participants were university students, and the link varied by problem.'
+    },
+    {
+        setup: 'In fast-changing fields, you can source ideas from typical customers or from lead users, who need things first.',
+        question: 'Whose ideas proved more commercially attractive in studies?',
+        a: 'Typical customers',
+        b: 'Internal staff',
+        c: 'Lead users',
+        e: 'Random users',
+        mmr: 200,
+        tags: ['Validating Demand', 'Lead Users'],
+        explanation: 'Ideas from lead users were more commercially attractive than ideas from typical customers. The evidence comes from fields with rapid change, such as PC-CAD and 3M divisions.'
+    },
+    {
+        setup: 'A client wants to co-design every feature of its new service with your firm.',
+        question: 'How does involvement relate to innovation performance?',
+        a: 'Linear',
+        b: 'Unrelated',
+        c: 'Nonlinear',
+        e: 'Inverse',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Customer Dependence'],
+        explanation: 'A study of 339 knowledge-intensive service firms found that customer involvement and innovation performance were not linearly related. Heavy involvement creates dependence on the customer. The outcome was innovation performance, not system success.'
+    },
+    {
+        setup: 'A workshop can run a problem finding task or a divergent thinking task, such as listing uses for a brick.',
+        question: 'Which task produced more original responses?',
+        a: 'Divergent thinking',
+        b: 'Both equally',
+        c: 'Problem finding',
+        e: 'Neither task',
+        mmr: 200,
+        tags: ['Problem Framing', 'Problem Finding'],
+        explanation: 'Problem finding tasks produced more original responses than divergent thinking tasks, with a large effect across 10 studies. The tasks were psychometric creativity tasks, not engineering work.'
+    },
+    {
+        setup: 'One startup pivots once, early. Another pivots late, after years of sales.',
+        question: 'Which pivot timing related to better survival?',
+        a: 'Late pivots',
+        b: 'No pivots',
+        c: 'Early pivots',
+        e: 'Timing irrelevant',
+        mmr: 200,
+        tags: ['Validating Demand', 'Pivots'],
+        explanation: 'Studies of Kauffman survey ventures found that earlier pivots relate to better survival than later pivots. Both papers come from the same authors and data.'
+    },
+    {
+        setup: 'Two client accountants join your sprint team and share delivery responsibility with your developers.',
+        question: 'Why does this coproduction improve outcomes?',
+        a: 'Cheaper labor',
+        b: 'Fewer meetings',
+        c: 'Reachable expertise',
+        e: 'Looser scope',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Coproduction'],
+        explanation: 'A survey of 128 users in development teams found that coproduction improves project outcomes. Part of the reason is that it makes the needed user expertise easier to find and apply. The outcome was perceived success.'
+    },
+    {
+        setup: 'Your client\'s Six Sigma team skipped most problem definition to start fast.',
+        question: 'What happens to duration with minimal definition time?',
+        a: 'Shortest',
+        b: 'Unchanged',
+        c: 'Longer',
+        e: 'Halved',
+        mmr: 200,
+        tags: ['Problem Framing', 'Definition Time'],
+        explanation: 'In 1,558 Six Sigma projects, too little definition time made projects longer, and so did too much. The relation was U-shaped. The projects came from one company.'
+    },
+    {
+        setup: 'An incubator program tracked 142 high-technology ventures founded in the 1990s.',
+        question: 'What early signal strongly predicted survival decades later?',
+        a: 'Patent count',
+        b: 'Team size',
+        c: 'Sales traction',
+        e: 'Office location',
+        mmr: 200,
+        tags: ['Validating Demand', 'Early Traction'],
+        explanation: 'Early sales traction in the first years strongly predicted survival one and two decades later. The ventures came from one Israeli government incubator program.'
+    },
+    {
+        setup: 'Your developers rate the ease of use of the new app. The users rate it too.',
+        question: 'How do the two ease-of-use ratings usually compare?',
+        a: 'Exactly equal',
+        b: 'Users higher',
+        c: 'Developers higher',
+        e: 'Fully unrelated',
+        mmr: 200,
+        tags: ['Stakeholders & Users', 'Perception Gap'],
+        explanation: 'Studies found that developers tend to overestimate user satisfaction with qualities such as ease of use. Developers and users judge the same system differently. One of the sources is a preprint.'
+    },
+    {
+        setup: 'In a business simulation, experts and novices got the same unclear problem.',
+        question: 'Where did experts spend more time than novices?',
+        a: 'Building solutions',
+        b: 'Writing reports',
+        c: 'Scoping problems',
+        e: 'Testing tools',
+        mmr: 200,
+        tags: ['Problem Framing', 'Expertise'],
+        explanation: 'Experts spent more time scoping and defining the problem than novices before they moved to a solution. The tasks were lab tasks, and time is a marker of expertise, not a proven cause.'
+    },
+    {
+        setup: 'Your pilot is a novel and important purchase for the client firm.',
+        question: 'What happens to the size of the buying group?',
+        a: 'Shrinks',
+        b: 'Unchanged',
+        c: 'Grows',
+        e: 'Disappears',
+        mmr: 200,
+        tags: ['Validating Demand', 'Buying Center'],
+        explanation: 'As a business purchase becomes more complex, novel or important, more people join the buying decision. The evidence comes mostly from industrial purchasing studies of the 1980s and 1990s.'
+    },
+    {
+        setup: 'One study counted the causes behind each of 70 failed software projects.',
+        question: 'What range of causes per failed project did it find?',
+        a: 'Exactly one',
+        b: 'One to two',
+        c: '5 to 47',
+        e: 'Around 100',
+        mmr: 200,
+        tags: ['Problem Framing', 'Failure Causes'],
+        explanation: 'Each failed project had from 5 to 47 interacting causes. The causes were reported by practitioners, so they are perceived causes, not measured ones.'
+    },
+    {
+        setup: 'A founder wants to collect preorders from pilot customers before building.',
+        question: 'How did preorders relate to venture performance?',
+        a: 'Inversely',
+        b: 'Neutrally',
+        c: 'Positively',
+        e: 'Erratically',
+        mmr: 200,
+        tags: ['Validating Demand', 'Preorders'],
+        explanation: 'A survey of 120 US entrepreneurs found that collecting preorders correlated with new venture performance. Talking to customers and writing a business plan correlated too. It shows a correlation, not a cause.'
+    },
 ];
 exports.default = midQuestions;

@@ -922,5 +922,203 @@ const seniorQuestions = [
         tags: ['Interviewing & Analyst Skill', 'Experience'],
         explanation: 'Experienced interviewers gained the least from training in open questions, and job experience did not predict interview quality. The evidence comes from police officers, social workers and child protection workers.'
     },
+    {
+        setup: 'A client asks which factors appear consistently across over 140 studies of system success.',
+        question: 'Which relationship did that review keep finding?',
+        a: 'Vendor-client contract',
+        b: 'Developer-tester rapport',
+        c: 'User-developer relationship',
+        e: 'Executive-board alignment',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'User Relationship'],
+        explanation: 'An integration of over 140 information system studies found a good relationship between users and developers among the factors that consistently influence success. It is a review, not a meta-analysis with effect sizes.'
+    },
+    {
+        setup: 'Before a workshop on a real client problem, you consider time for the team to construct the problem.',
+        question: 'What did problem construction instructions improve?',
+        a: 'Creativity',
+        b: 'Consensus',
+        c: 'Efficiency',
+        e: 'Attendance',
+        mmr: 300,
+        tags: ['Problem Framing', 'Problem Construction'],
+        explanation: 'Instructions or training to construct the problem first made individual and team solutions more creative. The studies used undergraduates in the lab, mostly from one group.'
+    },
+    {
+        setup: 'You survey a client\'s customers. You can interview them at the client\'s office or at their homes.',
+        question: 'Where will reported experiences sound more favorable?',
+        a: 'At home',
+        b: 'Neither place',
+        c: 'Client office',
+        e: 'By mail',
+        mmr: 300,
+        tags: ['Validating Demand', 'Interview Site'],
+        explanation: 'People interviewed at the provider\'s own site reported more favorable experiences than people interviewed elsewhere. The study covered 2,807 family planning interviews in Pakistan, and some measures reversed in outreach camps.'
+    },
+    {
+        setup: 'You run interviews and a competitor app review for a client. You expect the two to overlap.',
+        question: 'What does product review mostly add over interviews?',
+        a: 'Goals',
+        b: 'Budgets',
+        c: 'Solutions',
+        e: 'Constraints',
+        mmr: 300,
+        tags: ['Elicitation Techniques', 'Kinds of Requirement'],
+        explanation: 'Interviews mostly give goals, the why. Review of similar products mostly gives solutions and usability ideas, the how. It needs comparable products, and the studies used student analysts.'
+    },
+    {
+        setup: 'You plan to replace expert review of interviews with peer review to save money.',
+        question: 'What will peer reviewers identify less often?',
+        a: 'Interview start times',
+        b: 'Transcript spelling errors',
+        c: 'Strengths and faults',
+        e: 'Recording file sizes',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Peer Review'],
+        explanation: 'Trained peers rated an interview as closer to best practice than experts did, and they identified fewer of its strengths and faults. The evidence comes from recently trained police officers who reviewed one transcript.'
+    },
+    {
+        setup: 'Your pilot is a complex project. The client wants more users in every design session.',
+        question: 'What does more participation tend to bring here?',
+        a: 'Less scope change',
+        b: 'Faster schedule',
+        c: 'More scope change',
+        e: 'Fixed scope',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'Scope Change'],
+        explanation: 'A study of 117 complex projects at one manufacturing firm found that more user participation went with more scope change, and scope change hurt the planned schedule. Both sources report the same data set.'
+    },
+    {
+        setup: 'You give novice designers a structured prompt for writing a problem statement.',
+        question: 'What did the structured problem prompt raise?',
+        a: 'Length',
+        b: 'Speed',
+        c: 'Quality',
+        e: 'Jargon',
+        mmr: 300,
+        tags: ['Problem Framing', 'Problem Statements'],
+        explanation: 'Novice problem statements often omit the primary stakeholder or their obstacles. A structured prompt raised the quality of the statements. The participants were students and online participants.'
+    },
+    {
+        setup: 'A founder skips early customer involvement so that the product launches fast.',
+        question: 'What does the founder give up for speed?',
+        a: 'Lower costs',
+        b: 'Launch speed',
+        c: 'Customer fit',
+        e: 'Team morale',
+        mmr: 300,
+        tags: ['Validating Demand', 'Early Involvement'],
+        explanation: 'Early customer involvement helps founders build offerings that customers will pay for, but it delays launch. Skipping it trades that fit for speed. The panel covered US nascent entrepreneurs.'
+    },
+    {
+        setup: 'A client lead becomes defensive. A colleague suggests that you challenge each of her claims.',
+        question: 'Which listening style helps her state views clearly?',
+        a: 'Challenging each claim',
+        b: 'Silent note taking',
+        c: 'Attentive and non-judgmental',
+        e: 'Frequent topic changes',
+        mmr: 300,
+        tags: ['Interviewing & Analyst Skill', 'Listening'],
+        explanation: 'An attentive, non-judgmental listener reduced the speaker\'s social anxiety and helped the speaker state views more clearly. The evidence comes from lab conversations about attitudes and personal topics, not elicitation interviews.'
+    },
+    {
+        setup: 'Your hospital system has many stakeholder groups, but you interview only the doctors.',
+        question: 'When do the nurses\' requirements tend to arrive?',
+        a: 'Never',
+        b: 'Early',
+        c: 'Late',
+        e: 'On time',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'Missing Stakeholders'],
+        explanation: 'Modeling papers and reviews link missing stakeholders to missing requirements and to late requirements from critical stakeholders, which raise costs. The evidence fits organizational systems with many stakeholder groups.'
+    },
+    {
+        setup: 'You give a software design team the client wishes framed as requirements, not as ideas.',
+        question: 'How did requirement framing change the designs?',
+        a: 'More original',
+        b: 'No change',
+        c: 'More practical',
+        e: 'Less practical',
+        mmr: 300,
+        tags: ['Problem Framing', 'Requirement Framing'],
+        explanation: 'Participants who received desiderata framed as requirements produced less original but more practical designs. The evidence is three small randomized experiments from one group.'
+    },
+    {
+        setup: 'Customer ideation helped new product performance across firms. You serve a business customer from a small firm.',
+        question: 'How large is the ideation benefit in this setting?',
+        a: 'Smaller',
+        b: 'Absent',
+        c: 'Larger',
+        e: 'Negative',
+        mmr: 300,
+        tags: ['Validating Demand', 'Customer Participation'],
+        explanation: 'Customer participation in ideation and launch improved new product financial performance. The benefit was larger for business customers and small firms.'
+    },
+    {
+        setup: 'A teammate claims that studies of user involvement never report any harm.',
+        question: 'What share of 87 involvement studies found harm?',
+        a: 'Zero percent',
+        b: 'About 60 percent',
+        c: 'About 14 percent',
+        e: 'About 40 percent',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'User Involvement'],
+        explanation: 'Of 87 studies, 12 found a negative effect, 52 a positive one and 23 were uncertain. Involvement helps in most studies but not all. The effect depends on task and system complexity.'
+    },
+    {
+        setup: 'Surveys of in-house projects in the US and Australia asked what predicted success.',
+        question: 'Which predictor ranked strongest in those in-house surveys?',
+        a: 'Bigger budgets',
+        b: 'Senior managers',
+        c: 'Good requirements',
+        e: 'Modern toolchains',
+        mmr: 300,
+        tags: ['Problem Framing', 'Project Success'],
+        explanation: 'Good requirements that are managed well were the strongest predictor of project success. The data is self-reported by practitioners.'
+    },
+    {
+        setup: 'After negative pilot feedback, a founder must change the value proposition.',
+        question: 'Which factor helped founders make that change?',
+        a: 'Bigger budget',
+        b: 'Less data',
+        c: 'Mentor support',
+        e: 'Solo work',
+        mmr: 300,
+        tags: ['Validating Demand', 'Value Proposition'],
+        explanation: 'Entrepreneurs resisted changing their value proposition more than other parts of the business model. Experience, mentoring and team size helped them change it.'
+    },
+    {
+        setup: 'Your service firm co-designs every feature with one large customer.',
+        question: 'What does very heavy customer involvement tend to create?',
+        a: 'Vendor lock-in',
+        b: 'Scope freeze',
+        c: 'Customer dependence',
+        e: 'Legal liability',
+        mmr: 300,
+        tags: ['Stakeholders & Users', 'Customer Dependence'],
+        explanation: 'A study of 339 service firms found that customer involvement and innovation performance were not linearly related, because heavy involvement creates dependence on the customer. The outcome was innovation performance.'
+    },
+    {
+        setup: 'A startup posts its first sales and manager jobs early, to grow fast.',
+        question: 'What did early scaling add to successful exits?',
+        a: 'Large gain',
+        b: 'Small gain',
+        c: 'Zero gain',
+        e: 'Doubled exits',
+        mmr: 300,
+        tags: ['Validating Demand', 'Premature Scaling'],
+        explanation: 'Startups that scaled early were more likely to fail, with no offsetting gain in successful exits. The study measured scaling through job postings, not validated demand.'
+    },
+    {
+        setup: 'A client\'s buying group includes a finance lead, an executive and a technical expert.',
+        question: 'Which power base gave buying group members most influence?',
+        a: 'Reward power',
+        b: 'Formal authority',
+        c: 'Expert power',
+        e: 'Coercive power',
+        mmr: 300,
+        tags: ['Validating Demand', 'Buyer Influence'],
+        explanation: 'A field study of 251 purchase decisions found expert power the strongest source of a member\'s influence. The effect of each power base varied with group size and time pressure.'
+    },
 ];
 exports.default = seniorQuestions;

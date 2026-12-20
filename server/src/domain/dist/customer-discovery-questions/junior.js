@@ -923,5 +923,203 @@ const juniorQuestions = [
         tags: ['Interviewing & Analyst Skill', 'Training'],
         explanation: 'Training that combined role-play, peer review and self-assessment significantly reduced the mistakes that student analysts made in elicitation interviews. Peer review alone misses faults, because peers rate interviews higher than experts do.'
     },
+    {
+        setup: 'The client\'s project manager fills your user panel with three keen fans of the system.',
+        question: 'What kind of sample do keen fans give?',
+        a: 'Representative sample',
+        b: 'Oversized sample',
+        c: 'Skewed sample',
+        e: 'Hostile sample',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'Participant Selection'],
+        explanation: 'Field studies found that project managers tend to pick users who can advocate and champion the system, not a representative cross-section. Personal traits explained up to 31 percent of the variation in how users experienced usability, so champions do not speak for everyone.'
+    },
+    {
+        setup: 'A teammate says that the last failed project had one main cause, poor requirements.',
+        question: 'How many causes did failed projects usually have?',
+        a: 'One',
+        b: 'Exactly two',
+        c: 'Many',
+        e: 'None',
+        mmr: 100,
+        tags: ['Problem Framing', 'Failure Causes'],
+        explanation: 'A failed software project usually has many interacting causes, from 5 to 47 per project in one study. The causes were reported by practitioners, so they are perceived causes.'
+    },
+    {
+        setup: 'A crowdfunding campaign for a client\'s new gadget reached its funding goal.',
+        question: 'What does crowdfunding success predict for the product?',
+        a: 'Lower quality',
+        b: 'Nothing',
+        c: 'Market entry',
+        e: 'Mass adoption',
+        mmr: 100,
+        tags: ['Validating Demand', 'Crowdfunding'],
+        explanation: 'Successful crowdfunding predicted that a product reached market, in studies of Kickstarter games and gadgets. Backers and mainstream buyers are distinct markets, so success does not promise wide adoption.'
+    },
+    {
+        setup: 'Your lead always opens a project with open interviews, because that is what the team knows.',
+        question: 'What often drives an analyst to pick a technique?',
+        a: 'Outcomes',
+        b: 'Costs',
+        c: 'Familiarity',
+        e: 'Criteria',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Technique Choice'],
+        explanation: 'Interviews with expert analysts and a survey of 328 specialists found that analysts often choose a technique by habit or familiarity. Open interviews get picked more often than the situation calls for. The studies describe choice, not its cost.'
+    },
+    {
+        setup: 'A manager says years on the job make an interviewer ask better, more open questions.',
+        question: 'What does job experience predict about interview quality?',
+        a: 'Strong gains',
+        b: 'Modest gains',
+        c: 'Inconsistent gains',
+        e: 'Large losses',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Experience'],
+        explanation: 'Job experience did not predict interview quality, and experienced interviewers gained the least from training in open questions. The evidence comes from police officers, social workers and child protection workers.'
+    },
+    {
+        setup: 'A client expects user participation to double the productivity of the team.',
+        question: 'How large is the typical benefit of participation?',
+        a: 'Doubled output',
+        b: 'Huge gains',
+        c: 'Modest gains',
+        e: 'Clear losses',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'Effect Size'],
+        explanation: 'A meta-analysis of 82 studies found the benefit of user participation minimal to moderate. It was stronger on attitudes and satisfaction than on productivity. The size of the gain depends on how much real influence users have.'
+    },
+    {
+        setup: 'Your client asks which factor best predicts project success in practitioner surveys.',
+        question: 'Which factor predicted project success most strongly in surveys?',
+        a: 'Bigger teams',
+        b: 'Newer tools',
+        c: 'Good requirements',
+        e: 'Longer schedules',
+        mmr: 100,
+        tags: ['Problem Framing', 'Project Success'],
+        explanation: 'In practitioner surveys, good requirements that are managed well were the strongest predictor of project success. The data is self-reported, from in-house projects in the US, Australia and Turkey.'
+    },
+    {
+        setup: 'You test stated prices for a basic tool and for a premium specialty tool.',
+        question: 'For which tool is stated price bias larger?',
+        a: 'Basic tool',
+        b: 'Neither',
+        c: 'Specialty tool',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Validating Demand', 'Hypothetical Bias'],
+        explanation: 'One meta-analysis of 77 studies found that hypothetical bias in willingness to pay is larger for higher-valued products and specialty goods. The studies cover consumer goods in marketing research.'
+    },
+    {
+        setup: 'You interviewed users, then reviewed three competitor apps for the same task.',
+        question: 'What kind of requirement do interviews mostly give?',
+        a: 'Solutions',
+        b: 'Usability',
+        c: 'Goals',
+        e: 'Layouts',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Kinds of Requirement'],
+        explanation: 'Interviews mostly gave goals, the why, while review of similar products mostly gave solutions and usability ideas, the how. The studies used student analysts and a fictional customer. Product review needs comparable products to exist.'
+    },
+    {
+        setup: 'Your survey for client staff offers five fixed answers to the question about their biggest pain point.',
+        question: 'How do fixed options shape the answers people give?',
+        a: 'Wider answers',
+        b: 'Longer answers',
+        c: 'Narrower answers',
+        e: 'Truer answers',
+        mmr: 100,
+        tags: ['Interviewing & Analyst Skill', 'Question Types'],
+        explanation: 'Closed questions led respondents to restrict themselves to the offered answers. Open questions gave a more diverse set of answers, but more missing and inadequate ones. The evidence comes from web surveys and firm management surveys.'
+    },
+    {
+        setup: 'You ask ordinary users with no technical knowledge to suggest ideas for a new service.',
+        question: 'What kind of ideas do ordinary users tend to give?',
+        a: 'Radical ideas',
+        b: 'No ideas',
+        c: 'Incremental ideas',
+        e: 'Technical ideas',
+        mmr: 100,
+        tags: ['Stakeholders & Users', 'Idea Sources'],
+        explanation: 'Studies of ideation for technology-based services found that ordinary users tend to contribute incremental ideas. Users with more knowledge of the technology contribute more radical ideas. The finding is not tested for operational enterprise systems.'
+    },
+    {
+        setup: 'Before a team solves a client problem, you train them to construct the problem first.',
+        question: 'What did problem construction training do to creativity?',
+        a: 'Lowered it',
+        b: 'No change',
+        c: 'Raised it',
+        e: 'Ended it',
+        mmr: 100,
+        tags: ['Problem Framing', 'Problem Construction'],
+        explanation: 'Instructions or training to construct the problem before solving it made the solutions of individuals and teams more creative. The studies used undergraduate students in the lab, mostly from one research group.'
+    },
+    {
+        setup: 'You can ask shoppers hypothetical choices, or choices that lead to a real purchase.',
+        question: 'Which kind of shopper choice predicts purchases better?',
+        a: 'Hypothetical ones',
+        b: 'Neither',
+        c: 'Real ones',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Validating Demand', 'Real Consequences'],
+        explanation: 'Preference questions with real consequences predicted actual purchases better than hypothetical choice questions. The evidence covers grocery products and a consumer field experiment, not business purchases.'
+    },
+    {
+        setup: 'Interviews with the client are done. A teammate wants to review similar apps in the store too.',
+        question: 'What does a review of similar apps tend to add?',
+        a: 'Nothing new',
+        b: 'Duplicate needs',
+        c: 'New features',
+        e: 'Legal risk',
+        mmr: 100,
+        tags: ['Elicitation Techniques', 'Product Review'],
+        explanation: 'In one study, up to 42 percent of the requirements that app store review inspired were new compared with the interview results. The customer was fictional and the domain was consumer apps. It works only where comparable products exist.'
+    },
+    {
+        setup: 'Two client teams work for five months. One team keeps shifting its problem framing, and the other keeps it fixed.',
+        question: 'Which team produced more creative results?',
+        a: 'Fixed team',
+        b: 'Neither team',
+        c: 'Reshuffled team',
+        e: 'Both equally',
+        mmr: 100,
+        tags: ['Problem Framing', 'Framing Change'],
+        explanation: 'Design teams whose problem framing changed during a project produced more creative results than teams whose framing stagnated. The evidence is associational, from student teams and competition entries.'
+    },
+    {
+        setup: 'After harsh pilot feedback, a founder changes pricing and channels but not the core offer.',
+        question: 'Which business model part do founders resist changing most?',
+        a: 'Revenue model',
+        b: 'Sales channels',
+        c: 'Value proposition',
+        e: 'Cost structure',
+        mmr: 100,
+        tags: ['Validating Demand', 'Value Proposition'],
+        explanation: 'After negative feedback, entrepreneurs resisted changes to their value proposition more than changes to other parts of the business model. Experience, mentoring and team size helped them change it.'
+    },
+    {
+        setup: 'A Six Sigma lead asks how long to spend on problem definition. A study tracked 1,558 projects.',
+        question: 'Which definition time gave the shortest projects?',
+        a: 'Minimal',
+        b: 'Maximal',
+        c: 'Moderate',
+        e: 'Irrelevant',
+        mmr: 100,
+        tags: ['Problem Framing', 'Definition Time'],
+        explanation: 'Definition time had a U-shaped relation with project duration, so both too little and too much made projects longer. The projects were Six Sigma improvement projects in one company.'
+    },
+    {
+        setup: 'Founders trained to test hypotheses ended more of their projects early.',
+        question: 'What drove these earlier project endings?',
+        a: 'Low morale',
+        b: 'Cash shortage',
+        c: 'Accurate valuation',
+        e: 'Team conflict',
+        mmr: 100,
+        tags: ['Validating Demand', 'Scientific Approach'],
+        explanation: 'Scientifically trained founders ended projects because they recognized project value more accurately. Over five years the control group caught up, so the effect is about timing. It is one study of Italian startups.'
+    },
 ];
 exports.default = juniorQuestions;

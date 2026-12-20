@@ -85,9 +85,9 @@ describe('the floor under each Customer Discovery category', () => {
     // Ratcheted by each step of E70 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-1012 files it at 5, which is
     // the whole of Problem Framing and of Validating Demand after the retag,
-    // and QUIZ-1018 raised it to 17 with round 1, QUIZ-1020 to 33 with round 2, QUIZ-1021 to 45 with round 3, QUIZ-1022 to 61 with round 4. Each later round raises it
-    // to the new minimum.
-    const QUESTIONS_PER_CATEGORY = 61;
+    // and the five rounds raised it to 17, 33, 45, 61 and 80 (QUIZ-1018 and
+    // QUIZ-1020 to QUIZ-1023). At 400 questions every category holds 80.
+    const QUESTIONS_PER_CATEGORY = 80;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = CUSTOMER_DISCOVERY_CATEGORIES.filter(
