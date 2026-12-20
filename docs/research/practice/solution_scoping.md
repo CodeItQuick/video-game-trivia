@@ -2,8 +2,8 @@
 
 - **Area:** `solution_scoping`
 - **Banks:** `domain/src/solution-scoping-questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 3
+- **Maturity:** L4
+- **Passes:** 4
 - **Last researched:** 2026-12-20
 
 This area was opened on 2026-12-19 by QUIZ-983, for the Solution Scoping branch
@@ -251,6 +251,7 @@ player at the entry tier.
 | 1 | 2026-12-19 | L1 | 8 | Landscape of scope change, contracts, bidding, build-or-buy, prototypes and failure-rate claims |
 | 2 | 2026-12-19 | L2 | 8 | 56 claims graded: 3 strong, 40 moderate, 3 contested, 9 folklore, 1 unsupported |
 | 3 | 2026-12-20 | L3 | 74 | QUIZ-1026 to QUIZ-1029. Aimed by the five categories (Overruns & Failure Rates, Contracts & Bidding, Scope Change & Prioritization, Build or Buy, Proofs of Concept & Prototypes), one query set a category. 151 claims added: 123 keyable, 21 folklore, 6 contested and 1 unsupported. 12 existing boundaries narrowed |
+| 4 | 2026-12-20 | L4 | 0 | QUIZ-1030. Mapping pass: all 40 keyed questions key a `strong` or `moderate` claim, none rests on folklore, and 126 keyable claims are listed as uncovered by line |
 
 ### Queries already run
 
@@ -378,7 +379,13 @@ Verbatim, so a later pass can target what these did not reach.
 
 ## Open gaps
 
-The L3 pass (QUIZ-1026 to QUIZ-1029) took each category past the gate of 16 keyable claims. The next pass is the L4 mapping.
+**Uncovered at L4 (QUIZ-1030).** 126 keyable claims carry no question yet. The growth rounds of the bank depth epic key them:
+
+- **Overruns & Failure Rates** (29): `-57`, `-58`, `-59`, `-60`, `-61`, `-62`, `-63`, `-64`, `-65`, `-66`, `-67`, `-68`, `-69`, `-70`, `-71`, `-72`, `-73`, `-74`, `-75`, `-76`, `-77`, `-78`, `-79`, `-80`, `-81`, `-82`, `-83`, `-84`, `-85`
+- **Contracts & Bidding** (28): `-18`, `-20`, `-21`, `-93`, `-94`, `-95`, `-96`, `-97`, `-98`, `-99`, `-100`, `-101`, `-102`, `-103`, `-104`, `-105`, `-106`, `-107`, `-108`, `-109`, `-110`, `-111`, `-112`, `-113`, `-114`, `-115`, `-116`, `-117`
+- **Scope Change & Prioritization** (27): `-123`, `-124`, `-125`, `-126`, `-127`, `-128`, `-129`, `-130`, `-131`, `-132`, `-133`, `-134`, `-135`, `-136`, `-137`, `-138`, `-139`, `-140`, `-141`, `-142`, `-143`, `-144`, `-145`, `-146`, `-147`, `-148`, `-149`
+- **Build or Buy** (22): `-155`, `-156`, `-157`, `-158`, `-159`, `-160`, `-161`, `-162`, `-163`, `-164`, `-165`, `-166`, `-167`, `-168`, `-169`, `-170`, `-171`, `-172`, `-173`, `-174`, `-175`, `-176`
+- **Proofs of Concept & Prototypes** (20): `-183`, `-184`, `-185`, `-186`, `-187`, `-188`, `-189`, `-190`, `-191`, `-192`, `-193`, `-194`, `-195`, `-196`, `-197`, `-198`, `-199`, `-200`, `-201`, `-202`
 
 ### Where the folklore rows came from
 

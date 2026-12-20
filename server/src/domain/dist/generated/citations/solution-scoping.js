@@ -70,7 +70,7 @@ exports.citations = {
             "claimId": "solution_scoping-32",
             "claim": "Developers select open-source components by first fit, not best fit, in an ad hoc and situational way, and seldom use normative selection methods",
             "grade": "strong",
-            "boundary": "Interviews in 16 Norwegian companies [48], 16 interviews and 115 survey responses [47], 188 survey responses [7], and five open-source projects [51]",
+            "boundary": "Interviews in 16 Norwegian companies, 16 interviews and 115 survey responses, 188 survey responses, and five open-source projects. One more interview study of 23 practitioners in 20 companies [Ayala et al. 2010] found that the component repositories that the literature recommends are hardly used in practice.",
             "role": "key",
             "sources": [
                 {
@@ -129,7 +129,7 @@ exports.citations = {
             "claimId": "solution_scoping-12",
             "claim": "Large IT projects succeed less often than medium-sized ones",
             "grade": "moderate",
-            "boundary": "[22]: success falls as size rises. [67]: medium projects did better than both small and large ones in military IT",
+            "boundary": "[22]: success falls as size rises. [67]: medium projects did better than both small and large ones in military IT. The row grades success as a category. Jorgensen et al. (2012) show that studies of percent cost overrun by size flip direction with the size measure, so the row must not be read as a percent-overrun claim",
             "role": "key",
             "sources": [
                 {
@@ -188,7 +188,7 @@ exports.citations = {
             "claimId": "solution_scoping-47",
             "claim": "In a seven-team experiment, prototyping produced about 40 percent less code with 45 percent less effort than specifying, with lower functionality and robustness but higher ease of use",
             "grade": "moderate",
-            "boundary": "1984, small teams, one product of 2,000 to 4,000 instructions. Specifying produced more coherent designs that were easier to integrate",
+            "boundary": "1984, small teams, one product of 2,000 to 4,000 instructions. Specifying produced more coherent designs that were easier to integrate. A 1996 survey of practitioners in large organizations (Cerpa and Verner) found the same trade-off in perception: prototypers valued early communication and flexibility, and non-prototypers valued control, robustness and maintainability.",
             "role": "key",
             "sources": [
                 {
@@ -365,7 +365,7 @@ exports.citations = {
             "claimId": "solution_scoping-39",
             "claim": "Systematic software reuse relates to lower defect density and less effort to correct problems in industrial studies",
             "grade": "moderate",
-            "boundary": "Eleven observational studies, combined by vote counting. The productivity gains were found in only three",
+            "boundary": "Eleven observational industrial studies, combined by vote counting, found productivity gains in only three. A later review of 30 industrial primary studies [Chen et al. 2024] rates the evidence for better quality and higher productivity from reuse as high, but it judged 20 percent of those studies low quality and 67 percent moderate quality.",
             "role": "key",
             "sources": [
                 {
@@ -445,7 +445,7 @@ exports.citations = {
             "claimId": "solution_scoping-09",
             "claim": "Independent surveys find that most software projects deliver, and that the cancellation rate is well below the rate in the CHAOS reports",
             "grade": "moderate",
-            "boundary": "[17]: global web survey of IT departments in 2005 and 2007. [22]: 320 projects, 48 percent successful and 7 percent failed. The overall failure rate is still high for an applied discipline",
+            "boundary": "[17]: global web survey of IT departments in 2005 and 2007. Cancelled projects plus delivered but unsuccessful projects came to 26 to 34 percent. [22]: 320 projects, 48 percent successful and 7 percent failed. The overall failure rate is still high for an applied discipline",
             "role": "key",
             "sources": [
                 {
@@ -541,7 +541,7 @@ exports.citations = {
             "claimId": "solution_scoping-23",
             "claim": "Selecting the lowest bidder tends to select the most over-optimistic provider and raises the risk that the project fails",
             "grade": "strong",
-            "boundary": "Consistent across a marketplace dataset [32], a real bidding round [31], a longitudinal outsourcing case [35] and 5,434 public engineering contracts [36]",
+            "boundary": "Public software tenders show the same direction. An analysis of more than 100 software tenders in Nepal found that higher bid discounts correlate negatively with project success. The source is a low-citation journal. Source: Reforming Software Procurement in Nepal: A Quality and Cost-Based Selection Approach (Maharjan and Thapaliya, 2026), https://consensus.app/papers/details/w:58eaa0f6-606c-4f1d-9e23-db32ed533346/?utm_source=claude_desktop",
             "role": "key",
             "sources": [
                 {
@@ -687,7 +687,7 @@ exports.citations = {
             "claimId": "solution_scoping-44",
             "claim": "In outsourced projects, information exchange, joint problem solving and joint decision making between client and provider reduce cost overruns and raise success",
             "grade": "moderate",
-            "boundary": "[64]: 155 offshore projects. [65]: 60 outsourced projects, where continuous analysis had a negative effect",
+            "boundary": "155 offshore projects and 60 outsourced projects. In the 60 projects, the positive effect of joint decision making grew, and the negative effect of continuous analysis shrank, when requirements risk was high (Krancher 2020, already source [65]).",
             "role": "key",
             "sources": [
                 {
@@ -812,7 +812,7 @@ exports.citations = {
             "claimId": "solution_scoping-48",
             "claim": "Using prototype code as production code puts product quality at risk (scalability, security, robustness) and can give stakeholders an overly positive view that pushes an early release",
             "grade": "moderate",
-            "boundary": "[61] reports this from earlier research. [60] measured lower robustness in prototyped products",
+            "boundary": "Reported in [61] from earlier work (Ramesh et al. 2010, Lichter et al. 1994), not measured in a new sample. Lichter adds that the overly positive impression leads customers to ask for the prototype to be evolved into the final system. [60] measured lower robustness in prototyped products.",
             "role": "key",
             "sources": [
                 {

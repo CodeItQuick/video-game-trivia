@@ -1907,7 +1907,7 @@ exports.folkloreByArea = {
         {
             "claimId": "solution_scoping-11",
             "claim": "A cancelled software project is a failed project",
-            "boundary": "[21] argues that many projects are correctly stopped when their original assumptions change. This is a commentary, not a measurement"
+            "boundary": "[21] argues that many projects are correctly stopped when their original assumptions change. In the 2007 round of [17], 22 percent of 18 cancelled projects were cancelled because the system was no longer needed. The sample is small and the confidence interval is wide"
         },
         {
             "claimId": "solution_scoping-16",
@@ -1932,12 +1932,117 @@ exports.folkloreByArea = {
         {
             "claimId": "solution_scoping-46",
             "claim": "About two thirds of the features in a typical software system are rarely or never used, as research has shown",
-            "boundary": "Asserted in [58] and in [59]. No measurement of a typical system came back. The direction is not contradicted, so a distractor must target the confident figure and its claimed research basis"
+            "boundary": "Asserted in [58] and [59]. Two more sources state figures with no measurement: 45 percent never used and 32 percent rarely used (Reducing Risk in Software Projects Using Behavior-Based Requirements, 2012), and 30 to 50 percent unnecessary features (Feature Usage Explorer metapaper, 2014). The only measurement that came back is a preliminary one-year study of one industrial business system (Eder et al. 2014), which reports no general figure. A distractor must target the confident figure and its claimed research basis."
         },
         {
             "claimId": "solution_scoping-54",
             "claim": "Adding people to a late software project always makes it later",
             "boundary": "Simulations in [25] and [26] find that the effect depends on when people are added and on task constraints. [30] finds very few empirical studies of the law"
+        },
+        {
+            "claimId": "solution_scoping-89",
+            "claim": "Money already spent on a troubled IT project is a sound reason to keep funding it.",
+            "boundary": "[Keil 1995]: subjects justified continuation mostly by the sunk cost. The new escalation rows correct it: escalated projects had worse outcomes [Keil 2000 escalation survey]."
+        },
+        {
+            "claimId": "solution_scoping-90",
+            "claim": "Any schedule pressure lowers developer productivity, so a compressed schedule always needs more total effort.",
+            "boundary": "[Kuutila 2020] records the assumption in most cost estimation and process simulation models, and finds that nine of eleven quantitative studies report higher efficiency under small to medium pressure."
+        },
+        {
+            "claimId": "solution_scoping-91",
+            "claim": "Most failed IT projects fail because of programming or other technical problems.",
+            "boundary": "[Lauesen 2020] calls it surprising that only one of 37 root causes was programming-related. [Verner 2008] found poor project management in all 70 failed projects. -13 records that non-technical factors are 94 percent of success factors."
+        },
+        {
+            "claimId": "solution_scoping-92",
+            "claim": "A software project that changes its scope, schedule or cost has failed.",
+            "boundary": "[Cerpa 2009] restates the CHAOS label of 'challenged' for any project with cost or time overruns or unmet requirements. [Varajao 2022] finds that such changes are frequent and do not significantly affect perceived success."
+        },
+        {
+            "claimId": "solution_scoping-120",
+            "claim": "A reverse auction always damages the buyer-supplier relationship.",
+            "boundary": "Industrial procurement. The error is the word always: auctions can raise opportunism suspicions, but design and management decide the effect."
+        },
+        {
+            "claimId": "solution_scoping-121",
+            "claim": "A renegotiation of an IT outsourcing contract is a sign that the vendor is acting opportunistically.",
+            "boundary": "IT outsourcing contracts and EU public contracts. Renegotiation can be opportunistic, but it is often value-improving."
+        },
+        {
+            "claimId": "solution_scoping-122",
+            "claim": "An explicit late-delivery penalty clause makes a software vendor deliver on time.",
+            "boundary": "64 agreements between 59 Portuguese public administration clients and 48 software vendors. One small study contradicts the belief. This is the weakest folklore row of the category."
+        },
+        {
+            "claimId": "solution_scoping-150",
+            "claim": "Gold plating, which adds features that the customer did not ask for, raises customer satisfaction",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-151",
+            "claim": "In agile projects, the client drives value creation and business value is always the main prioritization criterion",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-152",
+            "claim": "Involving users during development always leads to system success",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-153",
+            "claim": "The more features a product has, the more satisfied its users are",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-178",
+            "claim": "A packaged system built on industry best practice fits the buying organization, so a detailed fit-gap analysis is not needed.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-179",
+            "claim": "Open source software costs nothing to own, because the license is free.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-180",
+            "claim": "A popular, widely used open-source package will keep being maintained.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-181",
+            "claim": "A widely used library has fewer defects, because many users look at its code.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-182",
+            "claim": "After a package is bought and implemented, the vendor carries its maintenance, so most of the buyer's lifetime cost is the purchase and the implementation.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-203",
+            "claim": "Research shows that about 80 to 95 percent of enterprise AI projects fail to reach production.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-204",
+            "claim": "If a pilot or proof of concept works, scaling it to production is mainly a technical step.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-205",
+            "claim": "A prototype must look and behave like the final product to give valid user feedback.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-206",
+            "claim": "Refining one prototype step by step is the best prototyping strategy.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-207",
+            "claim": "An MVP is the first, stripped-down release of the product.",
+            "boundary": ""
         }
     ],
     "pilot_delivery": [
