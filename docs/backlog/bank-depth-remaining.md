@@ -135,7 +135,7 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 ---
 
 ### QUIZ-1018 · Grow the Customer Discovery bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1012, QUIZ-1017
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -150,6 +150,8 @@ About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 
 - The citation entry diff reads 72 added, 0 changed, 0 removed
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20. **72 questions appended, 18 a tier, taking the bank from 40 to 112.** The no-empty-cell guard ships in this diff and the floor is ratcheted to 17. Grid from `bank-grid.mjs`: Elicitation Techniques 27, Interviewing & Analyst Skill 27, Stakeholders & Users 24, Problem Framing 17, Validating Demand 17, with **0 empty cells of 20** and tier spread 1.00x. Five agents authored all 360 questions of E70 at once, one for each category, each keying only its own line, and a checker split them into five rounds of 18 a tier. A hand read of ten round-1 keys against their claims found no miskey. The gates caught ten length flags and four `c` keys that opened with a negation, and all were levelled or reworded with the key kept. Length and friction read 0 on the new questions, and one wrong-answer shape flag remains. QUIZ-296 fired as filed on each tier file. `lessons.test.ts` pins the boss-fight counts and the bank size, and both literals moved with the round. Entry diff **72 added, 0 changed, 0 removed**. Domain 1116 and server 446 tests pass, and the domain linter reports 0 errors.
 
 ---
 
@@ -1617,7 +1619,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1015 | Evidence for the thinnest Customer Discovery categories | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1016 | Take the remaining Customer Discovery categories to the gate | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1017 | Map the Customer Discovery ledger to the bank at L4 | E70 Customer Discovery Bank Depth | P2 | Yes |
-| QUIZ-1018 | Grow the Customer Discovery bank, round 1 of five | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1018 | Grow the Customer Discovery bank, round 1 of five | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1019 | Offer the Customer Discovery topics in the picker | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1020 | Grow the Customer Discovery bank, round 2 of five | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1021 | Grow the Customer Discovery bank, round 3 of five | E70 Customer Discovery Bank Depth | P2 | No |
