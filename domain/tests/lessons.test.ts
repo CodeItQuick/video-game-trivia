@@ -369,7 +369,7 @@ describe('pilot_delivery lessons', () => {
     });
 });
 
-// QUIZ-990. One batch opens the Solution Scoping area. The bank has no categories, so the area has no groups.
+// QUIZ-990. One batch opens the Solution Scoping area. Its lessons sit in no groups, in one reading order.
 describe('solution_scoping lessons', () => {
     const scoping = allLessons.filter(lesson => lesson.area === 'solution_scoping');
 
