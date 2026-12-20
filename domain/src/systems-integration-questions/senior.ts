@@ -1049,7 +1049,7 @@ const seniorQuestions = [
         question: 'What did surveyed developers say such doc problems caused?',
         a: 'Faster learning',
         b: 'Fewer tickets',
-        c: 'API abandonment',
+        c: 'API switching',
         e: 'Higher ratings',
         mmr: 300,
         tags: ['Provider APIs & Documentation', 'Switching APIs'],

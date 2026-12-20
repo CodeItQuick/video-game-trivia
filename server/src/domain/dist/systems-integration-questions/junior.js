@@ -182,7 +182,7 @@ const juniorQuestions = [
         question: 'Which separate problem area does that list miss?',
         a: 'Disk quotas',
         b: 'Log levels',
-        c: 'Version compatibility',
+        c: 'Compatibility issues',
         e: 'Variable names',
         mmr: 100,
         tags: ['Standards & Data Exchange', 'Compatibility'],

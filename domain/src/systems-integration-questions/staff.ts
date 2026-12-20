@@ -631,7 +631,7 @@ const staffQuestions = [
         question: 'What will the small rule count do to cost?',
         a: 'Cut it sharply',
         b: 'Halve the cost',
-        c: 'Barely reduce it',
+        c: 'Leave it high',
         e: 'Eliminate it',
         mmr: 400,
         tags: ['Legacy Modernization', 'Rule Recovery Cost'],
@@ -960,12 +960,12 @@ const staffQuestions = [
         setup: 'A vendor quotes IBM studies to promise fast mainframe API work at your client.',
         question: 'What limits those mainframe API tool findings?',
         a: 'Large trials',
-        b: 'Independent replication',
+        b: 'Public datasets',
         c: 'Vendor authorship',
         e: 'Huge samples',
         mmr: 400,
         tags: ['Legacy Modernization', 'Vendor Evidence'],
-        explanation: 'The gains come from IBM-authored studies on GENAPP and industrial mainframe applications, with a qualitative survey of nine developers. No independent replication is reported.'
+        explanation: 'The gains come from IBM-authored studies on GENAPP and industrial mainframe applications, with a qualitative survey of nine developers. The authors are not independent of the mainframe vendor.'
     },
     {
         setup: 'A client plans to harden its RabbitMQ broker after a middleware robustness study.',
