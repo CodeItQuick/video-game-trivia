@@ -326,6 +326,204 @@ const juniorQuestions = [
         tags: ['Scope Change & Prioritization', 'Delayed Issues'],
         explanation: 'Across 171 projects, the effort to resolve an issue in a later phase was not consistently or substantially greater than the effort soon after the issue appeared. The authors say the effect can still occur in some kinds of project.'
     },
+    {
+        setup: 'Your firm keeps a shared library of components that every customer build reuses.',
+        question: 'What did industrial studies link systematic reuse to?',
+        a: 'Higher defect density',
+        b: 'Slower bug fixes',
+        c: 'Lower defect density',
+        e: 'No defect change',
+        mmr: 100,
+        tags: ['Build or Buy', 'Reuse Outcomes'],
+        explanation: 'Observational industrial studies related systematic reuse to lower defect density and less effort to correct problems. The studies were combined by vote counting, so the link is not proof of cause.'
+    },
+    {
+        setup: 'Your client\'s startup team grew from four to twelve developers this year.',
+        question: 'What happened to debt as startup teams grew?',
+        a: 'It fell',
+        b: 'It held',
+        c: 'It rose',
+        e: 'It reset',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Team Size'],
+        explanation: 'Across 86 startup cases, larger startup teams accumulated more technical debt. Most of that debt sat in testing.'
+    },
+    {
+        setup: 'Your customer project is late. The client wants three more developers right away.',
+        question: 'What happens to project cost with added staff?',
+        a: 'It falls',
+        b: 'It holds',
+        c: 'It rises',
+        e: 'It halves',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Added Staff'],
+        explanation: 'Simulation studies found that added staff always raise project cost. Whether they also delay the project depends on when they join and on task order. The evidence comes from simulations, not observed projects.'
+    },
+    {
+        setup: 'Before the specification is ready, a client asks your firm for a quick price from a brief description.',
+        question: 'What happened to full bids after an early rough price?',
+        a: 'Much lower',
+        b: 'Unchanged',
+        c: 'Much higher',
+        e: 'Slightly lower',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Early Estimates'],
+        explanation: 'Companies that gave an early price indication from a brief, incomplete description later bid about 70 percent higher on the full specification than companies that did not. The finding comes from one real bidding round with 35 companies.'
+    },
+    {
+        setup: 'In an outsourced build, the client and your team make the key project decisions together.',
+        question: 'What happens to the chance of project success?',
+        a: 'Worse odds',
+        b: 'Same odds',
+        c: 'Better odds',
+        e: 'Halved odds',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Joint Decisions'],
+        explanation: 'Studies of offshore and outsourced projects found that joint decision making, joint problem solving and information exchange between client and provider reduce cost overruns and raise success.'
+    },
+    {
+        setup: 'A teammate picks a popular open-source package. He says a project with that many stars will always be maintained.',
+        question: 'How common is abandonment among popular open-source projects?',
+        a: 'Never',
+        b: 'Extremely rare',
+        c: 'Common',
+        e: 'Universal',
+        mmr: 100,
+        tags: ['Build or Buy', 'Project Abandonment'],
+        explanation: 'Abandonment is common even among popular projects. In one study 16 percent of 1,932 popular GitHub projects were abandoned. Popularity does not guarantee maintenance.'
+    },
+    {
+        setup: 'Your team must pick a wireframe, a prototype or a proof of concept to test a client idea.',
+        question: 'Who chose the experiment format in the eight companies?',
+        a: 'One architect',
+        b: 'The CEO',
+        c: 'Whole team',
+        e: 'Fixed template',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Experiment Objects'],
+        explanation: 'In eight companies, the choice of experiment object was a collaborative decision oriented to the customer. No single role or fixed template made it.'
+    },
+    {
+        setup: 'You study 1,355 large public-sector IT projects to plan a client bid.',
+        question: 'What overran in the typical public IT project?',
+        a: 'Cost only',
+        b: 'Both equally',
+        c: 'Schedule only',
+        e: 'Neither one',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Public IT Overruns'],
+        explanation: 'In 1,355 public-sector IT projects, the typical project had no cost overrun but took about 24 percent longer than planned. The study is a preprint and covers very large public projects.'
+    },
+    {
+        setup: 'A client plans to request bids on a reduced scope first. You suggest asking for the full scope first.',
+        question: 'Which request order gave lower winning prices?',
+        a: 'Reduced first',
+        b: 'Single round',
+        c: 'Full first',
+        e: 'Random order',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Bid Format'],
+        explanation: 'A bidding round that started from the full specification and then asked for a reduced one produced winning prices about 40 percent lower than a round that started from the reduced one. The study covered 30 outsourcing companies in one project.'
+    },
+    {
+        setup: 'A developer specified a nice-to-have feature last week. Now the developer argues hard to keep it.',
+        question: 'What did experiments find about specifying a feature?',
+        a: 'Valued less',
+        b: 'Valued equally',
+        c: 'Valued more',
+        e: 'Forgotten sooner',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Feature Attachment'],
+        explanation: 'Experiments found that developers who specify a nice-to-have feature come to value it more than before. This emotional involvement contributes to gold plating. Most participants were students, from one research group.'
+    },
+    {
+        setup: 'You audit a client Java build. It pulls in hundreds of transitive packages, the libraries that its libraries need.',
+        question: 'What is true of many transitive dependencies?',
+        a: 'Strictly required',
+        b: 'Always patched',
+        c: 'Unused code',
+        e: 'Vendor supported',
+        mmr: 100,
+        tags: ['Build or Buy', 'Dependency Bloat'],
+        explanation: 'In 9,639 Maven artifacts, 57 percent of transitive dependencies were not needed to build or run the application. They stay in the build and still take update work.'
+    },
+    {
+        setup: 'A teammate says a paper sketch cannot reveal real usability problems. Only a polished build can.',
+        question: 'What did fidelity comparisons find about problems uncovered?',
+        a: 'Fewer problems',
+        b: 'Different problems',
+        c: 'Same problems',
+        e: 'No problems',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Prototype Fidelity'],
+        explanation: 'Lab usability tests found that low-fidelity and high-fidelity prototypes uncover substantially the same usability problems. Error counts differed a little in some studies, but the problem types did not.'
+    },
+    {
+        setup: 'Your delivered IT projects missed some of their targets last year.',
+        question: 'Which target do IT projects miss most often?',
+        a: 'Budget',
+        b: 'Scope',
+        c: 'Schedule',
+        e: 'Quality',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Missed Targets'],
+        explanation: 'In delivered IT projects, schedule targets are missed more often than budget targets. A survey of IT departments found schedule the hardest outcome to meet, and a public-sector study found a typical schedule overrun with no typical cost overrun.'
+    },
+    {
+        setup: 'A client says to pick the bid far below the average. The bidders have the same skill.',
+        question: 'What happens to failure frequency with the cheaper bid?',
+        a: 'It falls',
+        b: 'It holds',
+        c: 'It rises',
+        e: 'It vanishes',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Low Price'],
+        explanation: 'In 785,326 small marketplace projects, a bid 25 percent below the average raised the failure frequency by 9 percent at the same provider skill. The data comes from small web marketplace projects.'
+    },
+    {
+        setup: 'Your team spent two months on a report screen that the client never wanted.',
+        question: 'How did a study of eight projects class this work?',
+        a: 'Customer value',
+        b: 'Quality gain',
+        c: 'Pure waste',
+        e: 'Team training',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Development Waste'],
+        explanation: 'Observation of eight projects at one consultancy named building the wrong feature or product as one of nine types of waste. It is a grounded theory study, so it describes types, not how often they occur.'
+    },
+    {
+        setup: 'A developer on the customer team wrote his own CSV parser. A mature library already does the same job.',
+        question: 'What is a main reason developers rewrite library code?',
+        a: 'Speed',
+        b: 'Licensing',
+        c: 'Unawareness',
+        e: 'Security',
+        mmr: 100,
+        tags: ['Build or Buy', 'Reimplementation'],
+        explanation: 'Studies of library reuse and re-implementation found that a main reason developers write code a library could supply is that they do not know the library exists. A developer survey ranked awareness among the two greatest impediments to reuse.'
+    },
+    {
+        setup: 'You show a client a rough sketch of a booking screen instead of a finished mockup.',
+        question: 'What feedback does a rough sketch tend to draw?',
+        a: 'Color choices',
+        b: 'Font details',
+        c: 'New ideas',
+        e: 'Typo fixes',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Feedback Type'],
+        explanation: 'Low-fidelity prototypes drew more new ideas and more kinds of feedback. High-fidelity prototypes drew comments on surface details. The samples were small.'
+    },
+    {
+        setup: 'A client wants one three-year project instead of a one-year project.',
+        question: 'How does longer duration change cost risk?',
+        a: 'Lowers it',
+        b: 'Leaves it',
+        c: 'Raises it',
+        e: 'Removes it',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Project Duration'],
+        explanation: 'Longer IT projects carry more cost risk. In public IT projects each extra year added about 4.2 percentage points of average cost risk, and shorter projects met budget targets more often.'
+    },
 ];
 
 export default juniorQuestions;

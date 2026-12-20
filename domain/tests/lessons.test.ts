@@ -385,7 +385,7 @@ describe('solution_scoping lessons', () => {
             return bossFight.length;
         });
 
-        expect(counts).toEqual([5, 5, 5, 1, 5, 5, 4, 5, 5, 5, 5, 5, 5]);
+        expect(counts).toEqual([5, 5, 5, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
 
     it('lists the lessons under no group heading', () => {
@@ -399,7 +399,7 @@ describe('solution_scoping lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['solution_scoping']).toHaveLength(112);
+        expect(lessonBanks['solution_scoping']).toHaveLength(184);
     });
 });
 

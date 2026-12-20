@@ -423,7 +423,7 @@ Turn on `topicsPickable` for the bank, as QUIZ-340 did.
 ---
 
 ### QUIZ-1033 · Grow the Solution Scoping bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1031
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -437,6 +437,8 @@ About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20. **72 questions appended, 18 a tier, taking the bank from 112 to 184.** Floor ratcheted to 34. Grid totals by line, in category order: 39 36 37 38 34 , with 0 empty cells. The gates caught three length flags, eleven `c` keys whose shape stood out and three pairs of identical option sets, all levelled or reworded with the key kept. The growth gave `adding-people-to-a-late-project` four boss questions, so `boss-fight.test.ts` failed its close: the close became a `bossFight` in this commit (decision log QUIZ-1033-1). Entry diff **72 added, 0 changed, 0 removed**. Domain 1130 and server 446 tests pass, and the domain linter reports 0 errors.
 
 ---
 
@@ -1678,7 +1680,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1030 | Map the Solution Scoping ledger to the bank at L4 | E71 Solution Scoping Bank Depth | P2 | Yes |
 | QUIZ-1031 | Grow the Solution Scoping bank, round 1 of five | E71 Solution Scoping Bank Depth | P2 | Yes |
 | QUIZ-1032 | Offer the Solution Scoping topics in the picker | E71 Solution Scoping Bank Depth | P2 | Yes |
-| QUIZ-1033 | Grow the Solution Scoping bank, round 2 of five | E71 Solution Scoping Bank Depth | P2 | No |
+| QUIZ-1033 | Grow the Solution Scoping bank, round 2 of five | E71 Solution Scoping Bank Depth | P2 | Yes |
 | QUIZ-1034 | Grow the Solution Scoping bank, round 3 of five | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1035 | Grow the Solution Scoping bank, round 4 of five | E71 Solution Scoping Bank Depth | P2 | No |
 | QUIZ-1036 | Grow the Solution Scoping bank, round 5 of five | E71 Solution Scoping Bank Depth | P2 | No |

@@ -86,8 +86,9 @@ describe('the floor under each Solution Scoping category', () => {
     // bought cannot be quietly spent later. QUIZ-1025 files it at 6, which is
     // the whole of Proofs of Concept & Prototypes after the retag.
     // QUIZ-1031 raised it to 18 with round 1.
+    // QUIZ-1033 raised it to 34 with round 2.
     // Each round raises it to the new minimum.
-    const QUESTIONS_PER_CATEGORY = 18;
+    const QUESTIONS_PER_CATEGORY = 34;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = SOLUTION_SCOPING_CATEGORIES.filter(

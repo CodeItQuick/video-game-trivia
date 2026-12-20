@@ -329,5 +329,203 @@ const midQuestions = [
         tags: ['Scope Change & Prioritization', 'Gold Plating'],
         explanation: 'A survey of 307 developers found that emotional attachment drives development beyond customer needs. The traits and behavior were self-reported.'
     },
+    {
+        setup: 'A client plans to drop its IT services vendor. The CFO calls the switching cost trivial.',
+        question: 'What do switching costs average against yearly services spend?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'About 33%',
+        e: 'Over 300%',
+        mmr: 200,
+        tags: ['Build or Buy', 'Switching Costs'],
+        explanation: 'Accounting data from 1,318 US credit unions over 11 years put the average cost of switching an IT service vendor at about one third of a year of professional services spending. Firms that stayed faced higher costs than firms that switched.'
+    },
+    {
+        setup: 'A startup CTO says all of their technical debt came from careless developers.',
+        question: 'How did interview studies describe startup debt?',
+        a: 'Mostly careless',
+        b: 'Fully avoided',
+        c: 'Often deliberate',
+        e: 'Investor imposed',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Deliberate Debt'],
+        explanation: 'Startups take on technical debt on purpose to reach a good-enough level, and trade speed to market against restructuring later. The evidence comes from interview and grounded-theory studies.'
+    },
+    {
+        setup: 'A review of 43 articles counted the factors behind software project success.',
+        question: 'What share of those factors were non-technical?',
+        a: 'About 30%',
+        b: 'About 50%',
+        c: 'About 94%',
+        e: 'About 10%',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Success Factors'],
+        explanation: 'Across 43 articles, non-technical factors made up 94 percent of the success factors. These are perceived factors, not measured effects.'
+    },
+    {
+        setup: 'A client needs a contract for a large-scope task that needs little specialized knowledge.',
+        question: 'Which contract type do clients choose more often here?',
+        a: 'Time-and-materials',
+        b: 'Profit sharing',
+        c: 'Fixed-price',
+        e: 'Partnership',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Contract Choice'],
+        explanation: 'In 1,035 contract choices at 223 clients, fixed price was chosen more often when knowledge specificity was low and task scope was large. This describes how clients choose, not which choice worked better.'
+    },
+    {
+        setup: 'A coach says that in agile teams the client always drives value and business value always decides priority.',
+        question: 'How did these assumptions hold in eight organizations?',
+        a: 'Held everywhere',
+        b: 'Never held',
+        c: 'Context dependent',
+        e: 'Held reversed',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Agile Assumptions'],
+        explanation: 'An exploratory study of eight agile organizations found that these assumptions did not hold in all contexts. That covers client-driven value, business value as the main criterion and prioritization driving goals.'
+    },
+    {
+        setup: 'A bank moves its core systems to the cloud. Its budget covers only the subscription price.',
+        question: 'What do cloud migrations commonly underestimate?',
+        a: 'Subscription price',
+        b: 'Hardware resale',
+        c: 'Rework costs',
+        e: 'Usage discounts',
+        mmr: 200,
+        tags: ['Build or Buy', 'Cloud Costs'],
+        explanation: 'Studies of ten corporate banks and expert interviews found that organizations commonly underestimate costs beyond the subscription, such as re-architecting, dependency management, compliance and change management.'
+    },
+    {
+        setup: 'You audit a startup\'s code before a partnership deal. You have time to check one area deeply.',
+        question: 'Where did 86 startups carry the most debt?',
+        a: 'System design',
+        b: 'User docs',
+        c: 'Test suites',
+        e: 'Libraries',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Debt Location'],
+        explanation: 'Across 86 startup cases, most technical debt accumulated in testing. Larger startup teams accumulated more of it.'
+    },
+    {
+        setup: 'A late project has tasks that run in strict sequence. The client adds staff in the final weeks.',
+        question: 'What did simulations find for that schedule?',
+        a: 'It shortens',
+        b: 'No effect',
+        c: 'It slips',
+        e: 'It halves',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Late Staffing'],
+        explanation: 'Simulations found that added staff delay a late project when they join after a certain point and tasks have sequential constraints. The evidence comes from simulation, not observed projects.'
+    },
+    {
+        setup: 'Your offshore team faces a high risk of staff attrition on a new project.',
+        question: 'Which contract type did the offshore vendor prefer then?',
+        a: 'Fixed bid',
+        b: 'Penalty clauses',
+        c: 'Hourly rates',
+        e: 'Shared savings',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Contract Choice'],
+        explanation: 'At one Indian vendor, across 93 projects, time-and-materials was preferred when the risk of staff attrition was high. Fixed price was preferred for larger and longer projects with larger teams.'
+    },
+    {
+        setup: 'You triage feature requests that come from app store reviews for a client.',
+        question: 'Which factor do mobile practitioners rank most influential?',
+        a: 'Star rating',
+        b: 'Request wording',
+        c: 'Business value',
+        e: 'Review length',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'App Review Requests'],
+        explanation: 'A survey of 169 mobile practitioners named business value, implementation cost and technical risk as the most influential factors. These are perceived factors, not measured effects.'
+    },
+    {
+        setup: 'A client app depends on an npm package that its maintainer abandoned last year.',
+        question: 'When do dependents drop abandoned packages faster?',
+        a: 'Fork announced',
+        b: 'Stars drop',
+        c: 'End-of-life declared',
+        e: 'License changes',
+        mmr: 200,
+        tags: ['Build or Buy', 'Abandoned Packages'],
+        explanation: 'An analysis of widely used npm packages found that dependent projects often do not respond to abandonment. They remove the package significantly faster when its end-of-life status is stated explicitly. The data covers one ecosystem.'
+    },
+    {
+        setup: 'A colleague says the architect alone must pick the experiment object for every client test.',
+        question: 'What orientation guided that choice in eight companies?',
+        a: 'Technology',
+        b: 'Cost',
+        c: 'Customer',
+        e: 'Schedule',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Experiment Objects'],
+        explanation: 'In eight companies, the choice between a prototype, an MVP, a proof of concept and a wireframe was a collaborative decision oriented to the customer. The sample is small.'
+    },
+    {
+        setup: 'One study measures project size by actual cost. Another measures it by estimated cost.',
+        question: 'Why do their size effects on overrun disagree?',
+        a: 'Sampling luck',
+        b: 'Different industries',
+        c: 'Statistical artifact',
+        e: 'Coding errors',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Size Measures'],
+        explanation: 'Studies that size projects by actual cost find percent overrun rising with size, and studies that use estimated cost find it falling or flat. The size effect is partly a statistical artifact. The re-analysis measures no size effect of its own.'
+    },
+    {
+        setup: 'A teammate argues fixed-price freelancers build better products because they own the outcome.',
+        question: 'How did fixed-price freelancers compare on product quality?',
+        a: 'Better quality',
+        b: 'Top quality',
+        c: 'Same quality',
+        e: 'Perfect quality',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Payment Terms'],
+        explanation: 'In a randomized field experiment, fixed-price freelancers showed no better process or product than hourly freelancers, and hourly pay cost less. The trial covered 16 small projects.'
+    },
+    {
+        setup: 'A startup client wants to know which features its users actually value.',
+        question: 'Which data showed potential to estimate perceived value?',
+        a: 'Code size',
+        b: 'Commit counts',
+        c: 'Usage metrics',
+        e: 'Bug counts',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Usage Metrics'],
+        explanation: 'Two exploratory case studies in one startup found that feature usage metrics have significant potential to estimate the value customers perceive. The evidence is early and from one research group.'
+    },
+    {
+        setup: 'An ERP consultant lists 40 custom changes the client wants. Several copy features the package already ships.',
+        question: 'What do some ERP customizations answer?',
+        a: 'Vendor bugs',
+        b: 'Hardware limits',
+        c: 'Perceived misfits',
+        e: 'Tax audits',
+        mmr: 200,
+        tags: ['Build or Buy', 'ERP Misfits'],
+        explanation: 'Qualitative studies of ERP projects found that part of the customization rebuilds functions the standard package already has, or answers misfits that are perceived rather than real. The evidence is qualitative and small.'
+    },
+    {
+        setup: 'Your manager wants a pixel-perfect build before a client user test. A clickable sketch is ready today.',
+        question: 'What is your next move for the usability test?',
+        a: 'Wait for polish',
+        b: 'Skip testing',
+        c: 'Test it now',
+        e: 'Survey users',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Prototype Fidelity'],
+        explanation: 'Low-fidelity and high-fidelity prototypes uncover substantially the same usability problems in user tests. Error counts differed a little in some studies, but the problem types did not.'
+    },
+    {
+        setup: 'You review 1,355 large public-sector IT projects before a bid.',
+        question: 'What share overran cost by over 25 percent?',
+        a: 'About 2%',
+        b: 'About 50%',
+        c: 'About 18%',
+        e: 'About 80%',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Cost Overrun Share'],
+        explanation: 'In 1,355 public-sector IT projects, 18 percent overran cost by more than 25 percent, although the typical project had no cost overrun. The study is a preprint.'
+    },
 ];
 exports.default = midQuestions;

@@ -7,6 +7,44 @@
 import type { PracticeCitation } from '../practice-citations.js';
 
 export const citations: Readonly<Record<string, PracticeCitation[]>> = {
+    "By about how much did later full-spec bids rise?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-25",
+            "claim": "Companies that gave an early price indication from a brief, incomplete requirements description later bid about 70 percent higher on the full specification than companies that did not",
+            "grade": "moderate",
+            "boundary": "One real bidding round with 35 companies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "An empirical study of software project bidding",
+                    "url": "https://consensus.app/papers/details/w:37b0f83e-4832-4775-8c19-81fac4374454/?utm_source=claude_desktop",
+                    "authors": "Magne Jørgensen and Gunnar J. Carelius",
+                    "year": 2004
+                }
+            ]
+        }
+    ],
+    "Did volatility's effect survive controls for task complexity?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-102",
+            "claim": "In large strategic outsourcing contracts, volatility and ambiguity in the client's business made fixed-price compensation less attractive and influenced the likelihood of renegotiation.",
+            "grade": "moderate",
+            "boundary": "Archival data on 455 strategic outsourcing contracts valued over 15 million dollars. Results held after controls for asset specificity, task complexity and relational factors.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Uncertainty and Compensation Design in Strategic Interfirm Contracts",
+                    "url": "https://consensus.app/papers/details/w:c667a951-daff-4ae2-8a3d-63efa280f882/?utm_source=claude_desktop",
+                    "authors": "Ranjani Krishnan et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Do low-fidelity interaction findings carry over?": [
         {
             "area": "solution_scoping",
@@ -66,6 +104,63 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How common is abandonment among popular open-source projects?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-167",
+            "claim": "Abandonment is common even among popular open-source projects and widely used packages.",
+            "grade": "strong",
+            "boundary": "16 percent of 1,932 popular GitHub projects were abandoned, and 41 percent of those survived through new core developers [Avelino et al. 2019]. All widely used npm packages [Miller et al. 2025]. About one in four Maven libraries did not survive beyond their creation year [Hasan et al. 2025].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 223,
+                    "title": "On the abandonment and survival of open source projects: An empirical investigation",
+                    "url": "https://consensus.app/papers/details/w:bc076ed3-e517-42ce-893b-dd2dbc421517/?utm_source=claude_desktop",
+                    "authors": "Avelino et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 224,
+                    "title": "Understanding the Response to Open-Source Dependency Abandonment in the npm Ecosystem",
+                    "url": "https://consensus.app/papers/details/w:0d858601-2760-4a2d-8db7-bdae839e0be0/?utm_source=claude_desktop",
+                    "authors": "Miller et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 225,
+                    "title": "Understanding Abandonment and Slowdown Dynamics in the Maven Ecosystem",
+                    "url": "https://consensus.app/papers/details/w:2d4e95bd-4d2d-4dcd-8e48-7918c324878e/?utm_source=claude_desktop",
+                    "authors": "Hasan et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-180",
+            "claim": "A popular, widely used open-source package will keep being maintained.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 224,
+                    "title": "Understanding the Response to Open-Source Dependency Abandonment in the npm Ecosystem",
+                    "url": "https://consensus.app/papers/details/w:0d858601-2760-4a2d-8db7-bdae839e0be0/?utm_source=claude_desktop",
+                    "authors": "Miller et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 223,
+                    "title": "On the abandonment and survival of open source projects: An empirical investigation",
+                    "url": "https://consensus.app/papers/details/w:bc076ed3-e517-42ce-893b-dd2dbc421517/?utm_source=claude_desktop",
+                    "authors": "Avelino et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "How common is cancellation in independent surveys?": [
         {
             "area": "solution_scoping",
@@ -88,6 +183,63 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:fba2a306-7a63-4bf5-8f0d-9b06cde21d6b/?utm_source=claude_desktop",
                     "authors": "Canser Bilir and Elif Yafez",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How complete do firms write contracts under high uncertainty?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-103",
+            "claim": "Firms write less complete IT outsourcing contracts when uncertainty is high, and more complete contracts when they see the outsourcing as permanent rather than temporary.",
+            "grade": "moderate",
+            "boundary": "IT outsourcing contracts. The abstract does not give the sample size.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "Determinants of contract completeness for information technology outsourcing",
+                    "url": "https://consensus.app/papers/details/w:5f700b60-c6e8-4c8d-bcdc-9dbe31d5d891/?utm_source=claude_desktop",
+                    "authors": "Benoit A. Aubert et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "How did a case study describe these bypassing changes?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-123",
+            "claim": "In a globally distributed project, informal requirements changes that bypassed the formal change control process were pervasive and unavoidable, and an informal change process ran in parallel with the formal one",
+            "grade": "moderate",
+            "boundary": "One exploratory case study in a globally distributed setting. It describes the process, not its effect on cost or schedule",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Managing Requirements Change the Informal Way: When Saying ‘No’ is Not an Option",
+                    "url": "https://consensus.app/papers/details/w:a714d254-2fde-4bba-b311-1a94833c3437/?utm_source=claude_desktop",
+                    "authors": "Waqar Hussain et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "How did a study of eight projects class this work?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-127",
+            "claim": "Building the wrong feature or product is one of nine types of waste observed in software development projects",
+            "grade": "moderate",
+            "boundary": "Grounded theory: participant observation of eight projects at one consultancy over more than two years, plus 33 interviews. No statistical generalization",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "Software Development Waste",
+                    "url": "https://consensus.app/papers/details/w:a265404b-3353-48a4-9b83-c977d4c69e26/?utm_source=claude_desktop",
+                    "authors": "Todd Sedano et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -140,6 +292,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:a0d8fab0-2d5f-4383-881b-fb8fdfe89a30/?utm_source=claude_desktop",
                     "authors": "Robert L. Glass",
                     "year": 2005
+                }
+            ]
+        }
+    ],
+    "How did fixed-price freelancers compare on product quality?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-22",
+            "claim": "In a randomized field experiment, freelancers paid by the hour delivered at lower cost than freelancers on fixed price, with no better process or product",
+            "grade": "moderate",
+            "boundary": "16 small projects. A two-hour work-sample test did not predict project performance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "A field experiment on trialsourcing and the effect of contract types on outsourced software development",
+                    "url": "https://consensus.app/papers/details/w:7558d328-86ff-460e-bfda-ba5767a3f122/?utm_source=claude_desktop",
+                    "authors": "Magne Jørgensen and Jon Grov",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How did interview studies describe startup debt?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-50",
+            "claim": "Startups take on technical debt on purpose to reach a good-enough level, and trade speed to market against restructuring later",
+            "grade": "moderate",
+            "boundary": "Interview and grounded-theory studies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Embracing Technical Debt, from a Startup Company Perspective",
+                    "url": "https://consensus.app/papers/details/w:1a9eb113-89cd-40ce-85a5-3789f6743147/?utm_source=claude_desktop",
+                    "authors": "Terese Besker",
+                    "year": 2018
+                },
+                {
+                    "n": 39,
+                    "title": "Software Development in Startup Companies: The Greenfield Startup Model",
+                    "url": "https://consensus.app/papers/details/w:edb4785b-e0aa-412a-8fbe-a1888c852cbb/?utm_source=claude_desktop",
+                    "authors": "Carmine Giardino",
+                    "year": 2015
                 }
             ]
         }
@@ -236,6 +433,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did risk change continuous analysis's negative effect?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-44",
+            "claim": "In outsourced projects, information exchange, joint problem solving and joint decision making between client and provider reduce cost overruns and raise success",
+            "grade": "moderate",
+            "boundary": "155 offshore projects and 60 outsourced projects. In the 60 projects, the positive effect of joint decision making grew, and the negative effect of continuous analysis shrank, when requirements risk was high (Krancher 2020, already source [65]).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Offshore Information Systems Project Success: The Role of Social Embeddedness and Cultural Characteristics1",
+                    "url": "https://consensus.app/papers/details/w:c54f221f-3b53-43dc-ba15-80e9d81e76cf/?utm_source=claude_desktop",
+                    "authors": "Rai",
+                    "year": 2009
+                },
+                {
+                    "n": 65,
+                    "title": "Agile Software Development Practices and Success in Outsourced Projects: The Moderating Role of Requirements Risk",
+                    "url": "https://consensus.app/papers/details/w:8203c974-2bbf-437b-93b8-7fdd62bdc6cc/?utm_source=claude_desktop",
+                    "authors": "Oliver Krancher",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "How did stayers switching costs compare with switchers costs?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-163",
+            "claim": "The cost of switching an IT service vendor is large: on average about one third of a year of professional services spending, and higher for firms that stay with their vendor.",
+            "grade": "moderate",
+            "boundary": "Accounting data of 1,318 US credit unions over 11 years [Peukert 2018]. Switchers faced switching costs about 50 percent lower than stayers. The lock-in effect was about 70 percent of annual professional services spending.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 216,
+                    "title": "Determinants and heterogeneity of switching costs in IT outsourcing: estimates from firm-level data",
+                    "url": "https://consensus.app/papers/details/w:5aaec3e3-2b81-4018-8e5e-bcf1a29155b2/?utm_source=claude_desktop",
+                    "authors": "Peukert",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "How did the early pricers bid on the full specification?": [
         {
             "area": "solution_scoping",
@@ -270,6 +512,68 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:3859f75e-c0f9-4aa6-97f3-a4af2941f915/?utm_source=claude_desktop",
                     "authors": "Magne Jørgensen",
                     "year": 2006
+                }
+            ]
+        }
+    ],
+    "How did these assumptions hold in eight organizations?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-129",
+            "claim": "In eight agile organizations, three assumptions of the agile literature did not hold in all contexts: that the client drives value creation, that business value is the main prioritization criterion, and that prioritization drives goal achievement",
+            "grade": "moderate",
+            "boundary": "Exploratory cross-case study of eight organizations. Release and inter-iteration prioritization, not the sprint-level story selection that agile-111 owns",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "Do We Know Enough about Requirements Prioritization in Agile Projects: Insights from a Case Study",
+                    "url": "https://consensus.app/papers/details/w:f01f4a34-e207-491f-a612-338c64847b7b/?utm_source=claude_desktop",
+                    "authors": "Zornitza Racheva et al.",
+                    "year": 2010
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-151",
+            "claim": "In agile projects, the client drives value creation and business value is always the main prioritization criterion",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "Do We Know Enough about Requirements Prioritization in Agile Projects: Insights from a Case Study",
+                    "url": "https://consensus.app/papers/details/w:f01f4a34-e207-491f-a612-338c64847b7b/?utm_source=claude_desktop",
+                    "authors": "Zornitza Racheva et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
+    "How do contingency planning and task description behave together?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-104",
+            "claim": "Firms that contract repeatedly with the same IT services provider put more contingency planning into later contracts, not less.",
+            "grade": "moderate",
+            "boundary": "386 IT services contracts. Contingency planning and task description also behaved as complements.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "Complementarity and Evolution of Contractual Provisions: An Empirical Study of IT Services Contracts",
+                    "url": "https://consensus.app/papers/details/w:2295a788-e809-4385-a861-c3fb14a2e974/?utm_source=claude_desktop",
+                    "authors": "Nicholas Argyres et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 119,
+                    "title": "Do formal contracts and relational governance function as substitutes or complements?",
+                    "url": "https://consensus.app/papers/details/w:6c7ca670-6e72-45ab-ac73-c496930e03aa/?utm_source=claude_desktop",
+                    "authors": "Laura Poppo et al.",
+                    "year": 2002
                 }
             ]
         }
@@ -514,6 +818,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How does longer duration change cost risk?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-60",
+            "claim": "Longer IT projects carry more cost risk: each extra year of duration added about 4.2 percentage points of average cost risk in public IT projects, and shorter projects met their budget targets more often.",
+            "grade": "moderate",
+            "boundary": "[Budzier 2013]: public-sector IT projects, preprint. [El Emam 2008]: IT departments, with equivocal evidence for schedule targets.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector",
+                    "url": "https://consensus.app/papers/details/w:f1157e94-43c7-4dd0-8b8a-fd59e196c3d0/?utm_source=claude_desktop",
+                    "authors": "Alexander Budzier et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 17,
+                    "title": "A Replicated Survey of IT Software Project Failures",
+                    "url": "https://consensus.app/papers/details/w:39b9d095-77a7-4755-8d61-fe100f0e525e/?utm_source=claude_desktop",
+                    "authors": "Khaled El Emam and A. Güneş Koru",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
     "How does that figure compare with other surveys?": [
         {
             "area": "solution_scoping",
@@ -675,6 +1005,70 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many projects produced the 32,139 decisions?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-42",
+            "claim": "The criteria that decide whether a requirement is implemented change in importance as the requirement moves through development",
+            "grade": "moderate",
+            "boundary": "32,139 prioritization decisions on 11,110 requirements in one completed project",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Not all requirements prioritization criteria are equal at all times: A quantitative analysis",
+                    "url": "https://consensus.app/papers/details/w:247e8692-d283-480e-b7ba-ef443013723f/?utm_source=claude_desktop",
+                    "authors": "Richard Berntsson Svensson and Richard Torkar",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How many student hackathon projects continued at six months?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-190",
+            "claim": "Only about 7 percent of hackathon projects showed any repository activity six months after the event.",
+            "grade": "moderate",
+            "boundary": "11,889 US student hackathon projects from 2018 and 2019 that had GitHub repositories. About 77 percent of all commits fell in the first week.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 273,
+                    "title": "Do Hackathon Projects Change the World? An Empirical Analysis of GitHub Repositories",
+                    "url": "https://consensus.app/papers/details/w:b6bc827d-6d55-4b79-ae10-f4223434d447/?utm_source=claude_desktop",
+                    "authors": "Lukas McIntosh et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How much average cost risk did each year add?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-60",
+            "claim": "Longer IT projects carry more cost risk: each extra year of duration added about 4.2 percentage points of average cost risk in public IT projects, and shorter projects met their budget targets more often.",
+            "grade": "moderate",
+            "boundary": "[Budzier 2013]: public-sector IT projects, preprint. [El Emam 2008]: IT departments, with equivocal evidence for schedule targets.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector",
+                    "url": "https://consensus.app/papers/details/w:f1157e94-43c7-4dd0-8b8a-fd59e196c3d0/?utm_source=claude_desktop",
+                    "authors": "Alexander Budzier et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 17,
+                    "title": "A Replicated Survey of IT Software Project Failures",
+                    "url": "https://consensus.app/papers/details/w:39b9d095-77a7-4755-8d61-fe100f0e525e/?utm_source=claude_desktop",
+                    "authors": "Khaled El Emam and A. Güneş Koru",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
     "How much code did the prototyping teams write?": [
         {
             "area": "solution_scoping",
@@ -709,6 +1103,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:ff8043ab-e1e4-4ec9-9c1b-48c29e6c9853/?utm_source=claude_desktop",
                     "authors": "Barry W. Boehm",
                     "year": 1984
+                }
+            ]
+        }
+    ],
+    "How often does this fear appear in adoption studies?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-162",
+            "claim": "Fear of vendor lock-in is one of the most common factors in the decision to adopt cloud ERP and other cloud services.",
+            "grade": "moderate",
+            "boundary": "A systematic review of cloud ERP adoption studies [Christiansen et al. 2022], a survey analysis of cloud ERP intention [Ahn and Ahn 2020], and a survey of 114 participants on cloud migration [Opara-Martins et al. 2016].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 213,
+                    "title": "Factors Affecting Cloud ERP Adoption Decisions in Organizations",
+                    "url": "https://consensus.app/papers/details/w:7df243c1-6d05-45e7-aafb-ad71c322a7e9/?utm_source=claude_desktop",
+                    "authors": "Christiansen et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 214,
+                    "title": "Factors Affecting Intention to Adopt Cloud-Based ERP from a Comprehensive Approach",
+                    "url": "https://consensus.app/papers/details/w:d0d3e27c-0002-4cdb-bb6b-22ac01b73aa5/?utm_source=claude_desktop",
+                    "authors": "Ahn and Ahn",
+                    "year": 2020
+                },
+                {
+                    "n": 215,
+                    "title": "Critical analysis of vendor lock-in and its impact on cloud computing migration: a business perspective",
+                    "url": "https://consensus.app/papers/details/w:29a3398c-3240-4d21-a911-a324c3a6e3fb/?utm_source=claude_desktop",
+                    "authors": "Opara-Martins et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -844,6 +1271,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:edb4785b-e0aa-412a-8fbe-a1888c852cbb/?utm_source=claude_desktop",
                     "authors": "Carmine Giardino",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What best describes how those teams decided?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-53",
+            "claim": "In practice, the choice between a prototype, an MVP, a proof of concept and a wireframe as the experiment object is a collaborative decision oriented to the customer",
+            "grade": "moderate",
+            "boundary": "Eight companies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Designing experiment objects for Continuous Experimentation: An exploratory multiple-case study",
+                    "url": "https://consensus.app/papers/details/w:f1b105d7-9477-4093-811c-d5541845745f/?utm_source=claude_desktop",
+                    "authors": "Başak Amasya and Fabian Fagerholm",
+                    "year": 2025
                 }
             ]
         }
@@ -1131,6 +1577,200 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did experiments find about specifying a feature?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-124",
+            "claim": "Developers who specify a nice-to-have feature come to value it more than before, and this emotional involvement (IKEA and endowment effects) contributes to over-requirement, also called gold plating",
+            "grade": "moderate",
+            "boundary": "Experiments with more than 200 participants, mostly undergraduate students, from one research group",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 159,
+                    "title": "Explaining over-requirement in software development projects: An experimental investigation of behavioral effects",
+                    "url": "https://consensus.app/papers/details/w:fc656722-2516-445b-99f5-ee8b4b5346fe/?utm_source=claude_desktop",
+                    "authors": "Ofira Shmueli et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 160,
+                    "title": "OVER-REQUIREMENT IN SOFTWARE DEVELOPMENT: AN EMPIRICAL INVESTIGATION OF THE 'IKEA' EFFECT",
+                    "url": "https://consensus.app/papers/details/w:d9c52def-789a-4214-9d63-67f06d3aa82e/?utm_source=claude_desktop",
+                    "authors": "Ofira Shmueli et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What did experiments show drives developer over-requirement?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-124",
+            "claim": "Developers who specify a nice-to-have feature come to value it more than before, and this emotional involvement (IKEA and endowment effects) contributes to over-requirement, also called gold plating",
+            "grade": "moderate",
+            "boundary": "Experiments with more than 200 participants, mostly undergraduate students, from one research group",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 159,
+                    "title": "Explaining over-requirement in software development projects: An experimental investigation of behavioral effects",
+                    "url": "https://consensus.app/papers/details/w:fc656722-2516-445b-99f5-ee8b4b5346fe/?utm_source=claude_desktop",
+                    "authors": "Ofira Shmueli et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 160,
+                    "title": "OVER-REQUIREMENT IN SOFTWARE DEVELOPMENT: AN EMPIRICAL INVESTIGATION OF THE 'IKEA' EFFECT",
+                    "url": "https://consensus.app/papers/details/w:d9c52def-789a-4214-9d63-67f06d3aa82e/?utm_source=claude_desktop",
+                    "authors": "Ofira Shmueli et al.",
+                    "year": 2012
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-150",
+            "claim": "Gold plating, which adds features that the customer did not ask for, raises customer satisfaction",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 192,
+                    "title": "Goldplating Software: Another Step To Customer Gratitude",
+                    "url": "https://consensus.app/papers/details/w:e0231cdf-b12d-4dd9-b296-f942ef587131/?utm_source=claude_desktop",
+                    "authors": "Unknown authors",
+                    "year": 2009
+                },
+                {
+                    "n": 193,
+                    "title": "Excessive software development: Practices and penalties",
+                    "url": "https://consensus.app/papers/details/w:d1f8034c-0916-443d-b6df-a927abcdb687/?utm_source=claude_desktop",
+                    "authors": "Ofira Shmueli et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 194,
+                    "title": "On the nature, origins and outcomes of Over Featuring in the new product development process",
+                    "url": "https://consensus.app/papers/details/w:b636408d-650f-451b-9352-85ea66350c10/?utm_source=claude_desktop",
+                    "authors": "Giacomo Marzi",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What did fidelity comparisons find about problems uncovered?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-183",
+            "claim": "Low-fidelity and high-fidelity prototypes uncover substantially the same usability problems in user tests.",
+            "grade": "strong",
+            "boundary": "Lab usability tests of a CD-ROM book, a voice response system, web sites, a library search system, a floor scrubber and a clinical IT tool. Error counts differed a little in some studies. The problem types did not.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 253,
+                    "title": "Usability problem identification using both low- and high-fidelity prototypes",
+                    "url": "https://consensus.app/papers/details/w:520073e1-9ce5-4cf7-b6f0-9d35186f1a59/?utm_source=claude_desktop",
+                    "authors": "Robert A. Virzi et al.",
+                    "year": 1996
+                },
+                {
+                    "n": 254,
+                    "title": "High-Fidelity or Low-Fidelity, Paper or Computer? Choosing Attributes when Testing Web Prototypes",
+                    "url": "https://consensus.app/papers/details/w:4b169dd9-63c2-4f3b-9e6a-f5c807b97cff/?utm_source=claude_desktop",
+                    "authors": "Miriam Walker et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 255,
+                    "title": "Usability Evaluation and Prototype Fidelity: Users and Usability Professionals",
+                    "url": "https://consensus.app/papers/details/w:3eef4116-1efb-485e-880f-af94f66bc734/?utm_source=claude_desktop",
+                    "authors": "Michael Catani et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 256,
+                    "title": "The influence of user expertise and prototype fidelity in usability tests",
+                    "url": "https://consensus.app/papers/details/w:f1dd7b95-0448-425b-8c9c-6f18425e196c/?utm_source=claude_desktop",
+                    "authors": "Jürgen Sauer et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 257,
+                    "title": "Usability Evaluation Ecological Validity: Is More Always Better?",
+                    "url": "https://consensus.app/papers/details/w:779774c3-2a12-4bc7-a606-b0974a9bf198/?utm_source=claude_desktop",
+                    "authors": "Romaric Marcilly et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-205",
+            "claim": "A prototype must look and behave like the final product to give valid user feedback.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 253,
+                    "title": "Usability problem identification using both low- and high-fidelity prototypes",
+                    "url": "https://consensus.app/papers/details/w:520073e1-9ce5-4cf7-b6f0-9d35186f1a59/?utm_source=claude_desktop",
+                    "authors": "Robert A. Virzi et al.",
+                    "year": 1996
+                },
+                {
+                    "n": 254,
+                    "title": "High-Fidelity or Low-Fidelity, Paper or Computer? Choosing Attributes when Testing Web Prototypes",
+                    "url": "https://consensus.app/papers/details/w:4b169dd9-63c2-4f3b-9e6a-f5c807b97cff/?utm_source=claude_desktop",
+                    "authors": "Miriam Walker et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 255,
+                    "title": "Usability Evaluation and Prototype Fidelity: Users and Usability Professionals",
+                    "url": "https://consensus.app/papers/details/w:3eef4116-1efb-485e-880f-af94f66bc734/?utm_source=claude_desktop",
+                    "authors": "Michael Catani et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 257,
+                    "title": "Usability Evaluation Ecological Validity: Is More Always Better?",
+                    "url": "https://consensus.app/papers/details/w:779774c3-2a12-4bc7-a606-b0974a9bf198/?utm_source=claude_desktop",
+                    "authors": "Romaric Marcilly et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did field data show about these two decisions?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-165",
+            "claim": "Firms decide whether to build or buy software and whether to do the work in-house or outsource it together, because the two decisions interact.",
+            "grade": "moderate",
+            "boundary": "Field data on actual business decisions, analysed with multinomial logit [Nelson et al. 1998, Nelson et al. 1996]. One research group.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 219,
+                    "title": "Software Acquisition: The Custom/Package and lnsource/Outsource Dimensions",
+                    "url": "https://consensus.app/papers/details/w:6add5e1a-1853-4908-a1c0-0b058d6dde84/?utm_source=claude_desktop",
+                    "authors": "Nelson et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 220,
+                    "title": "Two dimensions of software acquisition",
+                    "url": "https://consensus.app/papers/details/w:a0d3b06f-1caa-473d-99de-63fb941232cc/?utm_source=claude_desktop",
+                    "authors": "Nelson et al.",
+                    "year": 1996
+                }
+            ]
+        }
+    ],
     "What did flexibility clauses go with in renegotiations?": [
         {
             "area": "solution_scoping",
@@ -1177,6 +1817,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:b40604ff-b5ee-4158-bdd9-1d9825b2d667/?utm_source=claude_desktop",
                     "authors": "Thomas Kern",
                     "year": 2002
+                }
+            ]
+        }
+    ],
+    "What did industrial studies link systematic reuse to?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-39",
+            "claim": "Systematic software reuse relates to lower defect density and less effort to correct problems in industrial studies",
+            "grade": "moderate",
+            "boundary": "Eleven observational industrial studies, combined by vote counting, found productivity gains in only three. A later review of 30 industrial primary studies [Chen et al. 2024] rates the evidence for better quality and higher productivity from reuse as high, but it judged 20 percent of those studies low quality and 67 percent moderate quality.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Quality, productivity and economic benefits of software reuse: a review of industrial studies",
+                    "url": "https://consensus.app/papers/details/w:a4404a50-88b9-439b-b636-3070964ca5c6/?utm_source=claude_desktop",
+                    "authors": "Parastoo Mohagheghi and Reidar Conradi",
+                    "year": 2007
                 }
             ]
         }
@@ -1273,6 +1932,119 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did simulations find for that schedule?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-55",
+            "claim": "Added staff always raise project cost, but they delay a late project only when they are added after a certain point in time and when tasks have sequential constraints",
+            "grade": "moderate",
+            "boundary": "Simulation studies, not observations of real projects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Brooks' law revisited: a system dynamics approach",
+                    "url": "https://consensus.app/papers/details/w:f9f8f367-f497-409c-89d4-a9acb711edc1/?utm_source=claude_desktop",
+                    "authors": "Pei Hsia",
+                    "year": 2003
+                },
+                {
+                    "n": 26,
+                    "title": "The system dynamics of Brooks’ Law in team production",
+                    "url": "https://consensus.app/papers/details/w:aa98ad0d-2007-4d2b-85c1-ac83bd2743d3/?utm_source=claude_desktop",
+                    "authors": "D. Chernoguz",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "What did simulations predict for that schedule?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-55",
+            "claim": "Added staff always raise project cost, but they delay a late project only when they are added after a certain point in time and when tasks have sequential constraints",
+            "grade": "moderate",
+            "boundary": "Simulation studies, not observations of real projects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Brooks' law revisited: a system dynamics approach",
+                    "url": "https://consensus.app/papers/details/w:f9f8f367-f497-409c-89d4-a9acb711edc1/?utm_source=claude_desktop",
+                    "authors": "Pei Hsia",
+                    "year": 2003
+                },
+                {
+                    "n": 26,
+                    "title": "The system dynamics of Brooks’ Law in team production",
+                    "url": "https://consensus.app/papers/details/w:aa98ad0d-2007-4d2b-85c1-ac83bd2743d3/?utm_source=claude_desktop",
+                    "authors": "D. Chernoguz",
+                    "year": 2011
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-54",
+            "claim": "Adding people to a late software project always makes it later",
+            "grade": "folklore",
+            "boundary": "Simulations in [25] and [26] find that the effect depends on when people are added and on task constraints. [30] finds very few empirical studies of the law",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What did stable requirements improve in outsourced projects?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-45",
+            "claim": "When the client knows the technologies of an outsourced project, requirements are more stable, and stable requirements improve client satisfaction and time performance",
+            "grade": "moderate",
+            "boundary": "205 US managers of outsourced IT projects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Client Peripheral Knowledge and Outsourcing Project Outcomes",
+                    "url": "https://consensus.app/papers/details/w:4340862d-4e29-4b38-ad37-806c70fc4cf4/?utm_source=claude_desktop",
+                    "authors": "Akhilesh Bajaj",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did those two startups' MVPs reveal?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-186",
+            "claim": "Practitioners mostly treat a minimum viable product as a first product version that delivers customer value, not as an experiment that tests a hypothesis.",
+            "grade": "moderate",
+            "boundary": "A qualitative survey of practitioners [Melegati], five early-stage startups [Nguyen Duc], and two startups where some hypotheses were never tested by an MVP and some MVPs tested no hypothesis [Khanna].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 265,
+                    "title": "MVP and experimentation in software startups: a qualitative survey",
+                    "url": "https://consensus.app/papers/details/w:53d5d78e-ebaa-4cff-8eb4-fe416887c52e/?utm_source=claude_desktop",
+                    "authors": "Jorge Melegati et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 266,
+                    "title": "Minimum Viable Product or Multiple Facet Product? The Role of MVP in Software Startups",
+                    "url": "https://consensus.app/papers/details/w:086ec7bf-7f6a-403b-ba74-26a34170020c/?utm_source=claude_desktop",
+                    "authors": "Anh Nguyen Duc et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 267,
+                    "title": "From MVPs to Pivots: A Hypothesis-Driven Journey of Two Software Startups",
+                    "url": "https://consensus.app/papers/details/w:9c6b10b3-8e19-4ee8-a512-0480137aaab3/?utm_source=claude_desktop",
+                    "authors": "Dron Khanna et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What differed between the two fidelity levels?": [
         {
             "area": "solution_scoping",
@@ -1316,6 +2088,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:779774c3-2a12-4bc7-a606-b0974a9bf198/?utm_source=claude_desktop",
                     "authors": "Romaric Marcilly et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What do cloud migrations commonly underestimate?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-164",
+            "claim": "Organizations that move systems to the cloud commonly underestimate the costs beyond the subscription or usage price, such as dependency management, re-architecting, compliance and change management.",
+            "grade": "moderate",
+            "boundary": "Ten international corporate banks [Kaya et al. 2020], and expert interviews on the vendor, customer and consultancy sides with one validating case [Makhlouf 2020].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 217,
+                    "title": "The Banking Industry Underestimates Costs of Cloud Migrations",
+                    "url": "https://consensus.app/papers/details/w:bb45d9d8-eaa4-41d0-a265-d4f8d28137e1/?utm_source=claude_desktop",
+                    "authors": "Kaya et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 218,
+                    "title": "Cloudy transaction costs: a dive into cloud computing economics",
+                    "url": "https://consensus.app/papers/details/w:c2c5def0-e54d-45c2-ae52-fda9b70ad11f/?utm_source=claude_desktop",
+                    "authors": "Makhlouf",
+                    "year": 2020
                 }
             ]
         }
@@ -1520,6 +2318,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do some ERP customizations answer?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-156",
+            "claim": "Part of the customization done in ERP projects rebuilds functions that the standard package already has, or answers misfits that are perceived rather than real.",
+            "grade": "moderate",
+            "boundary": "Qualitative data from ERP adoption projects and consultants [Rothenberger and Srite 2009]. Four small and medium-sized enterprises [van Beijsterveld and Van Groenendaal 2015].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 201,
+                    "title": "An Investigation of Customization in ERP System Implementations",
+                    "url": "https://consensus.app/papers/details/w:cf7f9673-0d72-436d-92e9-e513f804d819/?utm_source=claude_desktop",
+                    "authors": "Rothenberger and Srite",
+                    "year": 2009
+                },
+                {
+                    "n": 202,
+                    "title": "Solving misfits in ERP implementations by SMEs",
+                    "url": "https://consensus.app/papers/details/w:0867c66a-8eaf-4341-859f-70b648838369/?utm_source=claude_desktop",
+                    "authors": "van Beijsterveld and Van Groenendaal",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What do switching costs average against yearly services spend?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-163",
+            "claim": "The cost of switching an IT service vendor is large: on average about one third of a year of professional services spending, and higher for firms that stay with their vendor.",
+            "grade": "moderate",
+            "boundary": "Accounting data of 1,318 US credit unions over 11 years [Peukert 2018]. Switchers faced switching costs about 50 percent lower than stayers. The lock-in effect was about 70 percent of annual professional services spending.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 216,
+                    "title": "Determinants and heterogeneity of switching costs in IT outsourcing: estimates from firm-level data",
+                    "url": "https://consensus.app/papers/details/w:5aaec3e3-2b81-4018-8e5e-bcf1a29155b2/?utm_source=claude_desktop",
+                    "authors": "Peukert",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What do the authors say about later-phase fix costs?": [
         {
             "area": "solution_scoping",
@@ -1701,6 +2544,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the outsourcing evidence actually support?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-166",
+            "claim": "Neither outsourcing nor doing the work in-house gives better performance by itself, and the outcome depends on how well the choice fits the transaction and the firm's situation.",
+            "grade": "moderate",
+            "boundary": "Semiconductor firms and technological performance [Leiblein et al. 2002]. Outsourcing of peripheral and near-core tasks across firms [Gilley and Rasheed 2000]. Neither study is about software sourcing alone.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 221,
+                    "title": "Do make or buy decisions matter? The influence of organizational governance on technological performance",
+                    "url": "https://consensus.app/papers/details/w:2d167d68-918a-48ec-a4fb-1a6350e65002/?utm_source=claude_desktop",
+                    "authors": "Leiblein et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 222,
+                    "title": "Making More by Doing Less: An Analysis of Outsourcing and its Effects on Firm Performance",
+                    "url": "https://consensus.app/papers/details/w:8d389421-2d48-4699-9aaf-eddc601a02ac/?utm_source=claude_desktop",
+                    "authors": "Gilley and Rasheed",
+                    "year": 2000
+                }
+            ]
+        }
+    ],
     "What does the research on component origin offer?": [
         {
             "area": "solution_scoping",
@@ -1734,6 +2603,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Impact of incorrect and new requirements on waterfall software project outcomes",
                     "url": "https://consensus.app/papers/details/w:33fa1254-36ad-478d-8f15-3ea742702188/?utm_source=claude_desktop",
                     "authors": "Kaushal Chari et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What else did a review credit for the contract difference?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-43",
+            "claim": "Flexible scope and frequent delivery raised the success rate of contracted public-sector software projects",
+            "grade": "moderate",
+            "boundary": "[66]: 35 Norwegian public-sector projects. [9] names agile practices as part of the contract-type difference",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "What Contributes to the Success of IT Projects? Success Factors, Challenges and Lessons Learned from an Empirical Study of Software Projects in the Norwegian Public Sector",
+                    "url": "https://consensus.app/papers/details/w:6a6beb7e-981d-48d3-bfa3-c98e1abda3ae/?utm_source=claude_desktop",
+                    "authors": "Parastoo Mohagheghi and Magne Jørgensen",
+                    "year": 2017
+                },
+                {
+                    "n": 9,
+                    "title": "Direct and indirect connections between type of contract and software project outcome",
+                    "url": "https://consensus.app/papers/details/w:2c1c4ef0-cac0-4f17-9ac2-a4923c78e555/?utm_source=claude_desktop",
+                    "authors": "Magne Jørgensen",
                     "year": 2017
                 }
             ]
@@ -1838,6 +2733,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What feedback does a rough sketch tend to draw?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-184",
+            "claim": "Low-fidelity prototypes draw more new ideas and more kinds of feedback, while high-fidelity prototypes draw comments on surface details and refinements of the current design.",
+            "grade": "moderate",
+            "boundary": "Small samples: 12 testers of a booking app, a multi-touch tabletop interface, and children who tested toys. Derboven warns that high-level interactions seen on a low-fidelity prototype do not always carry over to the real system.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 258,
+                    "title": "Exploring the influence of prototyping fidelity on feedback for an app with multi-sided interaction model",
+                    "url": "https://consensus.app/papers/details/w:3860a7a1-3a5d-4b29-9f71-14f3732ec50e/?utm_source=claude_desktop",
+                    "authors": "Sanobar",
+                    "year": 2023
+                },
+                {
+                    "n": 259,
+                    "title": "Comparing user interaction with low and high fidelity prototypes of tabletop surfaces",
+                    "url": "https://consensus.app/papers/details/w:e872cf55-f0a7-47be-afca-871366b0927a/?utm_source=claude_desktop",
+                    "authors": "Jan Derboven et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 260,
+                    "title": "Designing toy prototypes: an exploration of how fidelity affects children’s feedback on prototypes",
+                    "url": "https://consensus.app/papers/details/w:b8493399-fb7f-41f9-9a71-493a4d1a964a/?utm_source=claude_desktop",
+                    "authors": "Andria Carolynn Codner et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What guidance does the published research give?": [
         {
             "area": "solution_scoping",
@@ -1860,6 +2788,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:28ea240f-a802-4726-a26a-1bd0851183df/?utm_source=claude_desktop",
                     "authors": "Fabio Petrillo and Bruno Fernando Antognolli",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happened to debt as startup teams grew?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-51",
+            "claim": "Startups accumulate most of their technical debt in testing, and larger startup teams accumulate more",
+            "grade": "moderate",
+            "boundary": "86 startup cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Exploration of technical debt in start-ups",
+                    "url": "https://consensus.app/papers/details/w:bc9b3102-7be3-4829-8445-97235138ebc5/?utm_source=claude_desktop",
+                    "authors": "Eriks Klotins",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What happened to full bids after an early rough price?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-25",
+            "claim": "Companies that gave an early price indication from a brief, incomplete requirements description later bid about 70 percent higher on the full specification than companies that did not",
+            "grade": "moderate",
+            "boundary": "One real bidding round with 35 companies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "An empirical study of software project bidding",
+                    "url": "https://consensus.app/papers/details/w:37b0f83e-4832-4775-8c19-81fac4374454/?utm_source=claude_desktop",
+                    "authors": "Magne Jørgensen and Gunnar J. Carelius",
+                    "year": 2004
                 }
             ]
         }
@@ -1935,6 +2901,60 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happens to failure frequency with the cheaper bid?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-24",
+            "claim": "In 785,326 small marketplace projects, choosing a bid 25 percent below the average bid raised the failure frequency by 9 percent at the same provider skill, and clients who stressed low price chose less skilled providers",
+            "grade": "moderate",
+            "boundary": "Small-scale web marketplace projects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "A strong focus on low price when selecting software providers increases the likelihood of failure in software outsourcing projects",
+                    "url": "https://consensus.app/papers/details/w:4aa5df1c-cad7-4529-90c0-3b1f9c8f26ac/?utm_source=claude_desktop",
+                    "authors": "Magne Jørgensen",
+                    "year": 2013
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-27",
+            "claim": "The lowest bid gives the client the best value",
+            "grade": "folklore",
+            "boundary": "[32] and [31] find that low-price selection raises failure risk and selects less skilled or more over-optimistic providers",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What happens to project cost with added staff?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-55",
+            "claim": "Added staff always raise project cost, but they delay a late project only when they are added after a certain point in time and when tasks have sequential constraints",
+            "grade": "moderate",
+            "boundary": "Simulation studies, not observations of real projects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Brooks' law revisited: a system dynamics approach",
+                    "url": "https://consensus.app/papers/details/w:f9f8f367-f497-409c-89d4-a9acb711edc1/?utm_source=claude_desktop",
+                    "authors": "Pei Hsia",
+                    "year": 2003
+                },
+                {
+                    "n": 26,
+                    "title": "The system dynamics of Brooks’ Law in team production",
+                    "url": "https://consensus.app/papers/details/w:aa98ad0d-2007-4d2b-85c1-ac83bd2743d3/?utm_source=claude_desktop",
+                    "authors": "D. Chernoguz",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
     "What happens to project success when providers carry more risk?": [
         {
             "area": "solution_scoping",
@@ -1996,6 +3016,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happens to the chance of project success?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-44",
+            "claim": "In outsourced projects, information exchange, joint problem solving and joint decision making between client and provider reduce cost overruns and raise success",
+            "grade": "moderate",
+            "boundary": "155 offshore projects and 60 outsourced projects. In the 60 projects, the positive effect of joint decision making grew, and the negative effect of continuous analysis shrank, when requirements risk was high (Krancher 2020, already source [65]).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Offshore Information Systems Project Success: The Role of Social Embeddedness and Cultural Characteristics1",
+                    "url": "https://consensus.app/papers/details/w:c54f221f-3b53-43dc-ba15-80e9d81e76cf/?utm_source=claude_desktop",
+                    "authors": "Rai",
+                    "year": 2009
+                },
+                {
+                    "n": 65,
+                    "title": "Agile Software Development Practices and Success in Outsourced Projects: The Moderating Role of Requirements Risk",
+                    "url": "https://consensus.app/papers/details/w:8203c974-2bbf-437b-93b8-7fdd62bdc6cc/?utm_source=claude_desktop",
+                    "authors": "Oliver Krancher",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What happens to the delivery date and budget?": [
         {
             "area": "solution_scoping",
@@ -2037,6 +3083,157 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:4340862d-4e29-4b38-ad37-806c70fc4cf4/?utm_source=claude_desktop",
                     "authors": "Akhilesh Bajaj",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is a main reason developers rewrite library code?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-171",
+            "claim": "A main reason that developers write code a library could supply is that they do not know the library exists.",
+            "grade": "moderate",
+            "boundary": "Library reuse and re-implementation instances in F-Droid and GitHub with developer surveys [Xu et al. 2019]. A survey of 128 developers that ranks awareness among the two greatest impediments to reuse [Agresti 2011].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 232,
+                    "title": "Why reinventing the wheels? An empirical study on library reuse and re-implementation",
+                    "url": "https://consensus.app/papers/details/w:218ce4f5-21a6-4d46-b1a5-a4b6ad2b5729/?utm_source=claude_desktop",
+                    "authors": "Xu et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 233,
+                    "title": "Software Reuse: Developers’ Experiences and Perceptions",
+                    "url": "https://consensus.app/papers/details/w:1c08f47d-d1d6-49da-9ae6-e0f57d0331e5/?utm_source=claude_desktop",
+                    "authors": "Agresti",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "What is true of many transitive dependencies?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-169",
+            "claim": "Many of the dependencies that projects carry, most of all transitive ones, are not needed to build or run the application, and they stay and still consume update work.",
+            "grade": "strong",
+            "boundary": "9,639 Maven artifacts: 2.7 percent of direct, 15.4 percent of inherited and 57 percent of transitive dependencies were bloated [Soto-Valero et al. 2021a]. 435 Java projects: 89.2 percent of bloated direct dependencies stayed bloated, and 22 percent of dependency updates were on bloated ones [Soto-Valero et al. 2021b]. Unused dependencies in 52 percent of 417 Java projects [Suwanachote et al. 2025]. npm projects accrue dependencies because removal is perceived as riskier [Weeraddana et al. 2024].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 226,
+                    "title": "A comprehensive study of bloated dependencies in the Maven ecosystem",
+                    "url": "https://consensus.app/papers/details/w:ce5d46cc-a98a-42da-a65f-c1963de208a4/?utm_source=claude_desktop",
+                    "authors": "Soto-Valero et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 227,
+                    "title": "A longitudinal analysis of bloated Java dependencies",
+                    "url": "https://consensus.app/papers/details/w:9cd18e5a-5d11-47b3-8522-d85464f2f15c/?utm_source=claude_desktop",
+                    "authors": "Soto-Valero et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 228,
+                    "title": "On the Evolution of Unused Dependencies in Java Project Releases: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/w:c7f511a5-91fb-48a9-9a85-85a2738a27b8/?utm_source=claude_desktop",
+                    "authors": "Suwanachote et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 229,
+                    "title": "Dependency-Induced Waste in Continuous Integration: An Empirical Study of Unused Dependencies in the npm Ecosystem",
+                    "url": "https://consensus.app/papers/details/w:c13ea025-e4d6-4ffb-bbf2-9bad337520f7/?utm_source=claude_desktop",
+                    "authors": "Weeraddana et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is your next move for the usability test?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-183",
+            "claim": "Low-fidelity and high-fidelity prototypes uncover substantially the same usability problems in user tests.",
+            "grade": "strong",
+            "boundary": "Lab usability tests of a CD-ROM book, a voice response system, web sites, a library search system, a floor scrubber and a clinical IT tool. Error counts differed a little in some studies. The problem types did not.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 253,
+                    "title": "Usability problem identification using both low- and high-fidelity prototypes",
+                    "url": "https://consensus.app/papers/details/w:520073e1-9ce5-4cf7-b6f0-9d35186f1a59/?utm_source=claude_desktop",
+                    "authors": "Robert A. Virzi et al.",
+                    "year": 1996
+                },
+                {
+                    "n": 254,
+                    "title": "High-Fidelity or Low-Fidelity, Paper or Computer? Choosing Attributes when Testing Web Prototypes",
+                    "url": "https://consensus.app/papers/details/w:4b169dd9-63c2-4f3b-9e6a-f5c807b97cff/?utm_source=claude_desktop",
+                    "authors": "Miriam Walker et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 255,
+                    "title": "Usability Evaluation and Prototype Fidelity: Users and Usability Professionals",
+                    "url": "https://consensus.app/papers/details/w:3eef4116-1efb-485e-880f-af94f66bc734/?utm_source=claude_desktop",
+                    "authors": "Michael Catani et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 256,
+                    "title": "The influence of user expertise and prototype fidelity in usability tests",
+                    "url": "https://consensus.app/papers/details/w:f1dd7b95-0448-425b-8c9c-6f18425e196c/?utm_source=claude_desktop",
+                    "authors": "Jürgen Sauer et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 257,
+                    "title": "Usability Evaluation Ecological Validity: Is More Always Better?",
+                    "url": "https://consensus.app/papers/details/w:779774c3-2a12-4bc7-a606-b0974a9bf198/?utm_source=claude_desktop",
+                    "authors": "Romaric Marcilly et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-205",
+            "claim": "A prototype must look and behave like the final product to give valid user feedback.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 253,
+                    "title": "Usability problem identification using both low- and high-fidelity prototypes",
+                    "url": "https://consensus.app/papers/details/w:520073e1-9ce5-4cf7-b6f0-9d35186f1a59/?utm_source=claude_desktop",
+                    "authors": "Robert A. Virzi et al.",
+                    "year": 1996
+                },
+                {
+                    "n": 254,
+                    "title": "High-Fidelity or Low-Fidelity, Paper or Computer? Choosing Attributes when Testing Web Prototypes",
+                    "url": "https://consensus.app/papers/details/w:4b169dd9-63c2-4f3b-9e6a-f5c807b97cff/?utm_source=claude_desktop",
+                    "authors": "Miriam Walker et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 255,
+                    "title": "Usability Evaluation and Prototype Fidelity: Users and Usability Professionals",
+                    "url": "https://consensus.app/papers/details/w:3eef4116-1efb-485e-880f-af94f66bc734/?utm_source=claude_desktop",
+                    "authors": "Michael Catani et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 257,
+                    "title": "Usability Evaluation Ecological Validity: Is More Always Better?",
+                    "url": "https://consensus.app/papers/details/w:779774c3-2a12-4bc7-a606-b0974a9bf198/?utm_source=claude_desktop",
+                    "authors": "Romaric Marcilly et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -2108,6 +3305,162 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:9a36bda9-80e4-4bd9-94f2-c61094fa8024/?utm_source=claude_desktop",
                     "authors": "Anjana Susarla",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "What orientation guided that choice in eight companies?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-53",
+            "claim": "In practice, the choice between a prototype, an MVP, a proof of concept and a wireframe as the experiment object is a collaborative decision oriented to the customer",
+            "grade": "moderate",
+            "boundary": "Eight companies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Designing experiment objects for Continuous Experimentation: An exploratory multiple-case study",
+                    "url": "https://consensus.app/papers/details/w:f1b105d7-9477-4093-811c-d5541845745f/?utm_source=claude_desktop",
+                    "authors": "Başak Amasya and Fabian Fagerholm",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What other MVP value did startup case studies find?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-187",
+            "claim": "In software startups, MVPs also serve product design, communication with investors, developers and customers, and cost saving, beyond validated learning.",
+            "grade": "moderate",
+            "boundary": "Case studies of five software startups and of digital startups. The entrepreneurs were not fully aware of these roles.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 266,
+                    "title": "Minimum Viable Product or Multiple Facet Product? The Role of MVP in Software Startups",
+                    "url": "https://consensus.app/papers/details/w:086ec7bf-7f6a-403b-ba74-26a34170020c/?utm_source=claude_desktop",
+                    "authors": "Anh Nguyen Duc et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 268,
+                    "title": "Assessing the Role of Minimum Viable Products in Digital Startups",
+                    "url": "https://consensus.app/papers/details/w:74b2813a-15d2-4cad-8526-d3a3bf92b2bf/?utm_source=claude_desktop",
+                    "authors": "Javaria Umbreen et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What overran in the typical public IT project?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-58",
+            "claim": "In 1,355 large public-sector IT projects, the typical project had no cost overrun but took about 24 percent longer than planned, and 18 percent of projects overran cost by more than 25 percent.",
+            "grade": "moderate",
+            "boundary": "Public-sector IT projects with an average actual spend of 130 million dollars and an average duration of 35 months. Preprint, not peer reviewed.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector",
+                    "url": "https://consensus.app/papers/details/w:f1157e94-43c7-4dd0-8b8a-fd59e196c3d0/?utm_source=claude_desktop",
+                    "authors": "Alexander Budzier et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What performance difference did the mechanical task show?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-185",
+            "claim": "Building several prototypes in parallel before feedback produced better designs and more exploration than refining one prototype in series.",
+            "grade": "moderate",
+            "boundary": "Novice designers who made web advertisements, and first-year engineering students in design competitions. A second Dow study, a simple mechanical task, found no performance difference.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 261,
+                    "title": "Parallel prototyping leads to better design results, more divergence, and increased self-efficacy",
+                    "url": "https://consensus.app/papers/details/w:17207089-a5e4-4514-b52e-6b1a0f3a5b1b/?utm_source=claude_desktop",
+                    "authors": "Steven P. Dow et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 262,
+                    "title": "Comparing parallel and iterative prototyping strategies during engineering design",
+                    "url": "https://consensus.app/papers/details/w:b95ee109-ae64-4da2-af96-750f52641c1c/?utm_source=claude_desktop",
+                    "authors": "Alexander R. Murphy et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 263,
+                    "title": "Student Perceptions of an Iterative or Parallel Prototyping Strategy During a Design Competition",
+                    "url": "https://consensus.app/papers/details/w:26e6c2db-f289-41e8-aff8-4c86b3457580/?utm_source=claude_desktop",
+                    "authors": "Alexander R. Murphy et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 264,
+                    "title": "The Effect of Parallel Prototyping on Design Performance, Learning, and Self-Efficacy",
+                    "url": "https://consensus.app/papers/details/w:1e814a1b-8386-41dc-8240-39a5409aa14a/?utm_source=claude_desktop",
+                    "authors": "Steven P. Dow et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What predicted ERP success in the survey studies?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-157",
+            "claim": "ERP implementation success depends significantly on the organizational fit between the package and the adopting organization.",
+            "grade": "strong",
+            "boundary": "A field survey of 34 organizations in Korea [Hong and Kim 2002], a survey of top 500 Taiwanese enterprises [Chen et al. 2009], and over 400 misalignments at three sites [Sia and Soh 2007]. Chen et al. found that adaptation did not moderate the effect.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 203,
+                    "title": "The critical success factors for ERP implementation: an organizational fit perspective",
+                    "url": "https://consensus.app/papers/details/w:11204ad3-778a-4ed7-ad83-5a8824933fbc/?utm_source=claude_desktop",
+                    "authors": "Hong and Kim",
+                    "year": 2002
+                },
+                {
+                    "n": 204,
+                    "title": "A Study of Successful ERP,  From the Organization Fit Perspective",
+                    "url": "https://consensus.app/papers/details/w:1913cfa0-6b36-4f7f-8c83-5e6dba4dcfe0/?utm_source=claude_desktop",
+                    "authors": "Chen et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 205,
+                    "title": "An assessment of package, organisation misalignment: institutional and ontological structures",
+                    "url": "https://consensus.app/papers/details/w:089d6294-b838-4455-a97c-9afa94dc5662/?utm_source=claude_desktop",
+                    "authors": "Sia and Soh",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "What pricing does an offshore vendor favor for long projects?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-21",
+            "claim": "An offshore vendor prefers fixed price for larger and longer projects with larger teams, and time-and-materials when the risk of staff attrition is high",
+            "grade": "moderate",
+            "boundary": "93 projects at one Indian vendor",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Research Note —On Vendor Preferences for Contract Types in Offshore Software Projects: The Case of Fixed Price vs. Time and Materials Contracts",
+                    "url": "https://consensus.app/papers/details/w:5cce1e2c-3887-4eec-aeb8-86102f9c8375/?utm_source=claude_desktop",
+                    "authors": "Anandasivam Gopal and Konduru Sivaramakrishnan",
+                    "year": 2008
                 }
             ]
         }
@@ -2223,6 +3576,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What role did trust play for specified expectations?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-95",
+            "claim": "In 335 business process outsourcing ventures, relational factors explained more of client satisfaction than contractual factors, and trust substituted for contractually specified activity and goal expectations.",
+            "grade": "moderate",
+            "boundary": "Business process outsourcing, client view, one dataset. It shows substitution for satisfaction, which differs from the average complementarity in the meta-analysis.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "Hybrid Relational-Contractual Governance for Business Process Outsourcing",
+                    "url": "https://consensus.app/papers/details/w:7c719dc8-a8f9-4358-8fe5-2165c7bfc4e1/?utm_source=claude_desktop",
+                    "authors": "Arun Rai et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "What shape did 5,392 projects actually show?": [
         {
             "area": "solution_scoping",
@@ -2244,6 +3616,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "The Uniqueness of IT Cost Risk: A Cross-Group Comparison of 23 Project Types",
                     "url": "https://consensus.app/papers/details/w:e23041ae-4919-475b-918f-5b551ec98a6e/?utm_source=claude_desktop",
                     "authors": "Bent Flyvbjerg",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What share of abandoned popular projects survived?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-167",
+            "claim": "Abandonment is common even among popular open-source projects and widely used packages.",
+            "grade": "strong",
+            "boundary": "16 percent of 1,932 popular GitHub projects were abandoned, and 41 percent of those survived through new core developers [Avelino et al. 2019]. All widely used npm packages [Miller et al. 2025]. About one in four Maven libraries did not survive beyond their creation year [Hasan et al. 2025].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 223,
+                    "title": "On the abandonment and survival of open source projects: An empirical investigation",
+                    "url": "https://consensus.app/papers/details/w:bc076ed3-e517-42ce-893b-dd2dbc421517/?utm_source=claude_desktop",
+                    "authors": "Avelino et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 224,
+                    "title": "Understanding the Response to Open-Source Dependency Abandonment in the npm Ecosystem",
+                    "url": "https://consensus.app/papers/details/w:0d858601-2760-4a2d-8db7-bdae839e0be0/?utm_source=claude_desktop",
+                    "authors": "Miller et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 225,
+                    "title": "Understanding Abandonment and Slowdown Dynamics in the Maven Ecosystem",
+                    "url": "https://consensus.app/papers/details/w:2d4e95bd-4d2d-4dcd-8e48-7918c324878e/?utm_source=claude_desktop",
+                    "authors": "Hasan et al.",
                     "year": 2025
                 }
             ]
@@ -2271,6 +3676,70 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:d2cec4cd-68e3-459d-a4c1-bb20ff53ff6e/?utm_source=claude_desktop",
                     "authors": "Haiqiao Gu",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What share of those factors were non-technical?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-13",
+            "claim": "Practitioners and literature reviews rank non-technical factors, such as clear requirements, client involvement and realistic schedules and budgets, above technical factors as software project success factors",
+            "grade": "moderate",
+            "boundary": "Perceived success factors, not measured effects. [23]: non-technical factors are 94 percent of the factors across 43 articles",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Critical success factors for software projects: A comparative study",
+                    "url": "https://consensus.app/papers/details/w:9ec0f3a2-a2b2-4fb2-83fb-67387f3f2822/?utm_source=claude_desktop",
+                    "authors": "Hairul Nizam Nasir Mohd and Shamsul Sahibuddin",
+                    "year": 2011
+                },
+                {
+                    "n": 24,
+                    "title": "Critical success factors in Software Development Projects",
+                    "url": "https://consensus.app/papers/details/w:6ad9326f-3e09-4744-bba0-20c8f2f5c556/?utm_source=claude_desktop",
+                    "authors": "Moketo Ephraim Bogopa and Carl Marnewick",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What share overran cost by over 25 percent?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-58",
+            "claim": "In 1,355 large public-sector IT projects, the typical project had no cost overrun but took about 24 percent longer than planned, and 18 percent of projects overran cost by more than 25 percent.",
+            "grade": "moderate",
+            "boundary": "Public-sector IT projects with an average actual spend of 130 million dollars and an average duration of 35 months. Preprint, not peer reviewed.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector",
+                    "url": "https://consensus.app/papers/details/w:f1157e94-43c7-4dd0-8b8a-fd59e196c3d0/?utm_source=claude_desktop",
+                    "authors": "Alexander Budzier et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What share ran over budget with the uplift?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-62",
+            "claim": "Because realized costs of public IT projects are heavy-tailed, a budget with an 80 percent chance of holding needed an uplift of about 38 percent on the base estimate, and a 90 percent chance needed about 110 percent.",
+            "grade": "moderate",
+            "boundary": "A reference class of 140 completed public IT projects, applied in retrospect to 69 Danish state IT projects. With the P80 uplift, the share over budget fell from 59.4 to 11.5 percent. Conference paper, one study.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Mitigate Public IT Cost Overruns Through Empirically Based Reference Class Forecasting and Cost-Benefit Analysis Theory",
+                    "url": "https://consensus.app/papers/details/w:109d85db-5377-4e8e-a26e-8c6d0daa8d96/?utm_source=claude_desktop",
+                    "authors": "Katrine Galsgaard Villumsen et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -2316,6 +3785,63 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:ff8043ab-e1e4-4ec9-9c1b-48c29e6c9853/?utm_source=claude_desktop",
                     "authors": "Barry W. Boehm",
                     "year": 1984
+                }
+            ]
+        }
+    ],
+    "What was the typical project's cost overrun?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-58",
+            "claim": "In 1,355 large public-sector IT projects, the typical project had no cost overrun but took about 24 percent longer than planned, and 18 percent of projects overran cost by more than 25 percent.",
+            "grade": "moderate",
+            "boundary": "Public-sector IT projects with an average actual spend of 130 million dollars and an average duration of 35 months. Preprint, not peer reviewed.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector",
+                    "url": "https://consensus.app/papers/details/w:f1157e94-43c7-4dd0-8b8a-fd59e196c3d0/?utm_source=claude_desktop",
+                    "authors": "Alexander Budzier et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "When do dependents drop abandoned packages faster?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-168",
+            "claim": "Projects that depend on an abandoned package often do not respond, and they remove it significantly faster when its end-of-life status is stated explicitly.",
+            "grade": "moderate",
+            "boundary": "A large-scale quantitative analysis of all widely used npm packages [Miller et al. 2025]. One ecosystem.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 224,
+                    "title": "Understanding the Response to Open-Source Dependency Abandonment in the npm Ecosystem",
+                    "url": "https://consensus.app/papers/details/w:0d858601-2760-4a2d-8db7-bdae839e0be0/?utm_source=claude_desktop",
+                    "authors": "Miller et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Where did 86 startups carry the most debt?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-51",
+            "claim": "Startups accumulate most of their technical debt in testing, and larger startup teams accumulate more",
+            "grade": "moderate",
+            "boundary": "86 startup cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Exploration of technical debt in start-ups",
+                    "url": "https://consensus.app/papers/details/w:bc9b3102-7be3-4829-8445-97235138ebc5/?utm_source=claude_desktop",
+                    "authors": "Eriks Klotins",
+                    "year": 2018
                 }
             ]
         }
@@ -2422,6 +3948,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which contract type did the offshore vendor prefer then?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-21",
+            "claim": "An offshore vendor prefers fixed price for larger and longer projects with larger teams, and time-and-materials when the risk of staff attrition is high",
+            "grade": "moderate",
+            "boundary": "93 projects at one Indian vendor",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Research Note —On Vendor Preferences for Contract Types in Offshore Software Projects: The Case of Fixed Price vs. Time and Materials Contracts",
+                    "url": "https://consensus.app/papers/details/w:5cce1e2c-3887-4eec-aeb8-86102f9c8375/?utm_source=claude_desktop",
+                    "authors": "Anandasivam Gopal and Konduru Sivaramakrishnan",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
+    "Which contract type do clients choose more often here?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-20",
+            "claim": "Clients choose fixed-price contracts more often when knowledge specificity is low and task scope is large, and project size affects the choice through how detailed the project is",
+            "grade": "moderate",
+            "boundary": "[12]: 1,035 contract choices at 223 clients. [14]: one European bank's contract portfolio",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "A Knowledge-Based Perspective on Contract Choice in Application Outsourcing",
+                    "url": "https://consensus.app/papers/details/w:296a7270-d256-43f1-9318-bba467d8aa67/?utm_source=claude_desktop",
+                    "authors": "Oliver Krancher and Matthias Stuermer",
+                    "year": 2018
+                },
+                {
+                    "n": 14,
+                    "title": "Why project size matters for contract choice in software development outsourcing",
+                    "url": "https://consensus.app/papers/details/w:2729195b-70c1-44b6-8ad6-7f7d44fc622d/?utm_source=claude_desktop",
+                    "authors": "Lior Fink and Yossi Lichtenstein",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "Which contract type fits uncertain requirements?": [
         {
             "area": "solution_scoping",
@@ -2479,6 +4050,82 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which cost does the case most likely miss?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-164",
+            "claim": "Organizations that move systems to the cloud commonly underestimate the costs beyond the subscription or usage price, such as dependency management, re-architecting, compliance and change management.",
+            "grade": "moderate",
+            "boundary": "Ten international corporate banks [Kaya et al. 2020], and expert interviews on the vendor, customer and consultancy sides with one validating case [Makhlouf 2020].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 217,
+                    "title": "The Banking Industry Underestimates Costs of Cloud Migrations",
+                    "url": "https://consensus.app/papers/details/w:bb45d9d8-eaa4-41d0-a265-d4f8d28137e1/?utm_source=claude_desktop",
+                    "authors": "Kaya et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 218,
+                    "title": "Cloudy transaction costs: a dive into cloud computing economics",
+                    "url": "https://consensus.app/papers/details/w:c2c5def0-e54d-45c2-ae52-fda9b70ad11f/?utm_source=claude_desktop",
+                    "authors": "Makhlouf",
+                    "year": 2020
+                }
+            ]
+        },
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-182",
+            "claim": "After a package is bought and implemented, the vendor carries its maintenance, so most of the buyer's lifetime cost is the purchase and the implementation.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 200,
+                    "title": "Estimating the impact of enterprise resource planning project management decisions on post-implementation maintenance costs: a case study using simulation modelling",
+                    "url": "https://consensus.app/papers/details/w:ac55d587-fd29-40b4-9799-a901ef6216d0/?utm_source=claude_desktop",
+                    "authors": "Fryling",
+                    "year": 2010
+                },
+                {
+                    "n": 252,
+                    "title": "Maintaining ERP Packaged Software,  a Revelatory Case Study",
+                    "url": "https://consensus.app/papers/details/w:47475e40-85b3-49de-9198-f9248e36ba1b/?utm_source=claude_desktop",
+                    "authors": "Ng and Gable",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
+    "Which data showed potential to estimate perceived value?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-137",
+            "claim": "Feature usage metrics have significant potential to estimate the value that customers perceive in a feature",
+            "grade": "moderate",
+            "boundary": "Two exploratory case studies in one startup by one research group",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "Exploring How Feature Usage Relates to Customer Perceived Value: A Case Study in a Startup Company",
+                    "url": "https://consensus.app/papers/details/w:065fab33-0a6c-45fa-9667-0c8e7b25618c/?utm_source=claude_desktop",
+                    "authors": "Šarūnas Marciuška et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 174,
+                    "title": "Feature Usage as a Value Indicator for Decision Making",
+                    "url": "https://consensus.app/papers/details/w:3044f1ea-87c2-430e-9c9f-957781994a1c/?utm_source=claude_desktop",
+                    "authors": "Šarūnas Marciuška et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "Which dependency type is most often bloated?": [
         {
             "area": "solution_scoping",
@@ -2515,6 +4162,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:c13ea025-e4d6-4ffb-bbf2-9bad337520f7/?utm_source=claude_desktop",
                     "authors": "Weeraddana et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which factor do mobile practitioners rank most influential?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-130",
+            "claim": "Mobile practitioners name business value, implementation cost and technical risk as the most influential factors when they prioritize feature requests from app reviews",
+            "grade": "moderate",
+            "boundary": "Survey of 169 practitioners and 12 interviews, agile mobile development. Perceived factors, not measured effects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "Prioritizing Feature Requests From App Reviews in Agile Mobile Software Development: A Mixed-Methods Empirical Study of Practitioners’ Perspectives",
+                    "url": "https://consensus.app/papers/details/w:283f06f4-c3a6-4b95-80c6-ae2eeae9479e/?utm_source=claude_desktop",
+                    "authors": "Albidah Mansour et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which initiative type delivers more forecast value?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-81",
+            "claim": "IT cost-reduction initiatives deliver more of their forecast business value than revenue-generating initiatives, and forecasts for extending existing revenue are more accurate than forecasts for new revenue streams.",
+            "grade": "moderate",
+            "boundary": "486 post-investment reviews from one large international organization. Both papers use the same dataset. The 2022 version is a preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 108,
+                    "title": "Improving the Predictability of IT Investment Business Value",
+                    "url": "https://consensus.app/papers/details/w:169e8640-be13-4b96-b1b1-2155dba0d7f7/?utm_source=claude_desktop",
+                    "authors": "Mark van der Pas et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 104,
+                    "title": "Improving the Predictability of it Business Value Using Reference Classes: Insights from Post Project Investment Reviews",
+                    "url": "https://consensus.app/papers/details/w:a3270b98-235f-4201-bde2-cd159a70acbb/?utm_source=claude_desktop",
+                    "authors": "Mark van der Pas et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -2567,6 +4259,65 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:d2cec4cd-68e3-459d-a4c1-bb20ff53ff6e/?utm_source=claude_desktop",
                     "authors": "Haiqiao Gu",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which MVP stages did that research concentrate on?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-188",
+            "claim": "Research on MVPs concentrates on ideation and end-user evaluation, such as usability tests, A/B tests and usage data, and gives little evidence on how to assess the technical feasibility of an MVP.",
+            "grade": "moderate",
+            "boundary": "A mapping study of 33 papers from 2013 to 2020, with two focus groups of 12 practitioners. One research group. Many included studies lacked scientific rigor.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 269,
+                    "title": "A Systematic Mapping Study on the Use of Software Engineering Practices to Develop MVPs",
+                    "url": "https://consensus.app/papers/details/w:217f7789-6c35-4c7c-8c11-66042dc89620/?utm_source=claude_desktop",
+                    "authors": "Silvio Alonso et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 270,
+                    "title": "A systematic mapping study and practitioner insights on the use of software engineering practices to develop MVPs",
+                    "url": "https://consensus.app/papers/details/w:6c0e568e-20f3-472b-aa17-4c2cf1b3ab13/?utm_source=claude_desktop",
+                    "authors": "Silvio Alonso et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which MVP view did practitioner surveys find most common?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-186",
+            "claim": "Practitioners mostly treat a minimum viable product as a first product version that delivers customer value, not as an experiment that tests a hypothesis.",
+            "grade": "moderate",
+            "boundary": "A qualitative survey of practitioners [Melegati], five early-stage startups [Nguyen Duc], and two startups where some hypotheses were never tested by an MVP and some MVPs tested no hypothesis [Khanna].",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 265,
+                    "title": "MVP and experimentation in software startups: a qualitative survey",
+                    "url": "https://consensus.app/papers/details/w:53d5d78e-ebaa-4cff-8eb4-fe416887c52e/?utm_source=claude_desktop",
+                    "authors": "Jorge Melegati et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 266,
+                    "title": "Minimum Viable Product or Multiple Facet Product? The Role of MVP in Software Startups",
+                    "url": "https://consensus.app/papers/details/w:086ec7bf-7f6a-403b-ba74-26a34170020c/?utm_source=claude_desktop",
+                    "authors": "Anh Nguyen Duc et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 267,
+                    "title": "From MVPs to Pivots: A Hypothesis-Driven Journey of Two Software Startups",
+                    "url": "https://consensus.app/papers/details/w:9c6b10b3-8e19-4ee8-a512-0480137aaab3/?utm_source=claude_desktop",
+                    "authors": "Dron Khanna et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -2748,6 +4499,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which request order gave lower winning prices?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-26",
+            "claim": "A bidding round that starts from the full specification and then asks for a reduced one produces winning prices about 40 percent lower than a round that starts from the reduced one",
+            "grade": "moderate",
+            "boundary": "30 outsourcing companies in one project",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "The effects of the format of software project bidding processes",
+                    "url": "https://consensus.app/papers/details/w:3859f75e-c0f9-4aa6-97f3-a4af2941f915/?utm_source=claude_desktop",
+                    "authors": "Magne Jørgensen",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
+    "Which risk do executives rank as dominant?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-160",
+            "claim": "IT executives see cost advantages as the strongest opportunity of software as a service, and security threats as its dominant risk.",
+            "grade": "moderate",
+            "boundary": "349 IT executives at German adopter and non-adopter firms [Benlian and Hess 2011]. The ranking study [Safari et al. 2015] puts security and privacy in its top five factors.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 210,
+                    "title": "Opportunities and risks of software-as-a-service: Findings from a survey of IT executives",
+                    "url": "https://consensus.app/papers/details/w:7c1fe767-871e-47d2-9796-67e3a45b0e3b/?utm_source=claude_desktop",
+                    "authors": "Benlian and Hess",
+                    "year": 2011
+                },
+                {
+                    "n": 209,
+                    "title": "The adoption of software-as-a-service (SaaS): ranking the determinants",
+                    "url": "https://consensus.app/papers/details/w:2660267f-cce9-4928-808e-2715d43a7bf6/?utm_source=claude_desktop",
+                    "authors": "Safari et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "Which risk does evolving the demo code carry?": [
         {
             "area": "solution_scoping",
@@ -2774,6 +4570,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which size measure showed overrun rising with size?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-57",
+            "claim": "Studies that measure project size by actual cost find that percent cost overrun rises with size, while studies that measure size by estimated cost find that it falls or stays flat, so the observed size effect is partly a statistical artifact.",
+            "grade": "moderate",
+            "boundary": "A methodological re-analysis of observational project studies by one research group. It says that the evidence for a size-related bias is unreliable. It does not measure a size effect of its own.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "How does project size affect cost estimation error? Statistical artifacts and methodological challenges",
+                    "url": "https://consensus.app/papers/details/w:1d1a50aa-64fd-48ee-9139-93ab69ec8190/?utm_source=claude_desktop",
+                    "authors": "Magne Jørgensen et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "Which starting scope cut winning prices by about 40%?": [
         {
             "area": "solution_scoping",
@@ -2789,6 +4604,122 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:3859f75e-c0f9-4aa6-97f3-a4af2941f915/?utm_source=claude_desktop",
                     "authors": "Magne Jørgensen",
                     "year": 2006
+                }
+            ]
+        }
+    ],
+    "Which startup team size accumulated more debt?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-51",
+            "claim": "Startups accumulate most of their technical debt in testing, and larger startup teams accumulate more",
+            "grade": "moderate",
+            "boundary": "86 startup cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Exploration of technical debt in start-ups",
+                    "url": "https://consensus.app/papers/details/w:bc9b3102-7be3-4829-8445-97235138ebc5/?utm_source=claude_desktop",
+                    "authors": "Eriks Klotins",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "Which target do IT projects miss most often?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-59",
+            "claim": "In delivered IT projects, schedule targets are missed more often than budget targets.",
+            "grade": "moderate",
+            "boundary": "[El Emam 2008]: web survey of IT departments in 2005 and 2007, where meeting schedule targets was consistently the hardest outcome. [Budzier 2013]: 1,355 public-sector projects, typical cost overrun zero and typical schedule overrun 24 percent.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "A Replicated Survey of IT Software Project Failures",
+                    "url": "https://consensus.app/papers/details/w:39b9d095-77a7-4755-8d61-fe100f0e525e/?utm_source=claude_desktop",
+                    "authors": "Khaled El Emam and A. Güneş Koru",
+                    "year": 2008
+                },
+                {
+                    "n": 72,
+                    "title": "Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector",
+                    "url": "https://consensus.app/papers/details/w:f1157e94-43c7-4dd0-8b8a-fd59e196c3d0/?utm_source=claude_desktop",
+                    "authors": "Alexander Budzier et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "Which target needs the larger buffer?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-59",
+            "claim": "In delivered IT projects, schedule targets are missed more often than budget targets.",
+            "grade": "moderate",
+            "boundary": "[El Emam 2008]: web survey of IT departments in 2005 and 2007, where meeting schedule targets was consistently the hardest outcome. [Budzier 2013]: 1,355 public-sector projects, typical cost overrun zero and typical schedule overrun 24 percent.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "A Replicated Survey of IT Software Project Failures",
+                    "url": "https://consensus.app/papers/details/w:39b9d095-77a7-4755-8d61-fe100f0e525e/?utm_source=claude_desktop",
+                    "authors": "Khaled El Emam and A. Güneş Koru",
+                    "year": 2008
+                },
+                {
+                    "n": 72,
+                    "title": "Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector",
+                    "url": "https://consensus.app/papers/details/w:f1157e94-43c7-4dd0-8b8a-fd59e196c3d0/?utm_source=claude_desktop",
+                    "authors": "Alexander Budzier et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "Which target was consistently hardest to meet?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-59",
+            "claim": "In delivered IT projects, schedule targets are missed more often than budget targets.",
+            "grade": "moderate",
+            "boundary": "[El Emam 2008]: web survey of IT departments in 2005 and 2007, where meeting schedule targets was consistently the hardest outcome. [Budzier 2013]: 1,355 public-sector projects, typical cost overrun zero and typical schedule overrun 24 percent.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "A Replicated Survey of IT Software Project Failures",
+                    "url": "https://consensus.app/papers/details/w:39b9d095-77a7-4755-8d61-fe100f0e525e/?utm_source=claude_desktop",
+                    "authors": "Khaled El Emam and A. Güneş Koru",
+                    "year": 2008
+                },
+                {
+                    "n": 72,
+                    "title": "Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector",
+                    "url": "https://consensus.app/papers/details/w:f1157e94-43c7-4dd0-8b8a-fd59e196c3d0/?utm_source=claude_desktop",
+                    "authors": "Alexander Budzier et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "Who chose the experiment format in the eight companies?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-53",
+            "claim": "In practice, the choice between a prototype, an MVP, a proof of concept and a wireframe as the experiment object is a collaborative decision oriented to the customer",
+            "grade": "moderate",
+            "boundary": "Eight companies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Designing experiment objects for Continuous Experimentation: An exploratory multiple-case study",
+                    "url": "https://consensus.app/papers/details/w:f1b105d7-9477-4093-811c-d5541845745f/?utm_source=claude_desktop",
+                    "authors": "Başak Amasya and Fabian Fagerholm",
+                    "year": 2025
                 }
             ]
         }
@@ -2841,6 +4772,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:28ea240f-a802-4726-a26a-1bd0851183df/?utm_source=claude_desktop",
                     "authors": "Fabio Petrillo and Bruno Fernando Antognolli",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Why do their size effects on overrun disagree?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-57",
+            "claim": "Studies that measure project size by actual cost find that percent cost overrun rises with size, while studies that measure size by estimated cost find that it falls or stays flat, so the observed size effect is partly a statistical artifact.",
+            "grade": "moderate",
+            "boundary": "A methodological re-analysis of observational project studies by one research group. It says that the evidence for a size-related bias is unreliable. It does not measure a size effect of its own.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "How does project size affect cost estimation error? Statistical artifacts and methodological challenges",
+                    "url": "https://consensus.app/papers/details/w:1d1a50aa-64fd-48ee-9139-93ab69ec8190/?utm_source=claude_desktop",
+                    "authors": "Magne Jørgensen et al.",
+                    "year": 2012
                 }
             ]
         }

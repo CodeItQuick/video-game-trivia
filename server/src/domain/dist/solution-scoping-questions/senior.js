@@ -329,5 +329,203 @@ const seniorQuestions = [
         tags: ['Scope Change & Prioritization', 'Requirements Risk'],
         explanation: 'In 60 outsourced projects, the positive effect of joint decision making grew when requirements risk was high. Joint work between client and provider also reduced cost overruns in general.'
     },
+    {
+        setup: 'Two ERP rollouts adapted the package to similar degrees. One fit the organization well, one did not.',
+        question: 'What predicted ERP success in the survey studies?',
+        a: 'Adaptation level',
+        b: 'Vendor brand',
+        c: 'Organizational fit',
+        e: 'Rollout speed',
+        mmr: 300,
+        tags: ['Build or Buy', 'Fit vs Adaptation'],
+        explanation: 'Surveys in Korea and Taiwan found that ERP success depends significantly on organizational fit. The Taiwan survey found that adaptation did not moderate the effect.'
+    },
+    {
+        setup: 'Two startup clients ask about technical debt. One has 5 developers and the other has 25.',
+        question: 'Which startup team size accumulated more debt?',
+        a: 'Smaller teams',
+        b: 'No difference',
+        c: 'Larger teams',
+        e: 'Solo founders',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'Team Size'],
+        explanation: 'Across 86 startup cases, larger startup teams accumulated more technical debt. Most of it sat in testing.'
+    },
+    {
+        setup: 'You must protect one target in a client contract and expect to miss another.',
+        question: 'Which target was consistently hardest to meet?',
+        a: 'Budget',
+        b: 'Headcount',
+        c: 'Schedule',
+        e: 'Staffing',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Hardest Target'],
+        explanation: 'A survey of IT departments found meeting schedule targets the hardest outcome in both years, and a public-sector study found the same pattern. Schedule is missed more often than budget.'
+    },
+    {
+        setup: 'Your offshore vendor bids on a large, long project with a big team.',
+        question: 'What pricing does an offshore vendor favor for long projects?',
+        a: 'Hourly terms',
+        b: 'Gain sharing',
+        c: 'Lump-sum price',
+        e: 'Penalty terms',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Contract Choice'],
+        explanation: 'At one Indian vendor, fixed price was preferred for larger and longer projects with larger teams. Time-and-materials was preferred when the risk of staff attrition was high. The data covers 93 projects.'
+    },
+    {
+        setup: 'Your client is new to the tech stack, so its requirements keep moving.',
+        question: 'What did stable requirements improve in outsourced projects?',
+        a: 'Code style',
+        b: 'Team size',
+        c: 'Time performance',
+        e: 'Licensing cost',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Stable Requirements'],
+        explanation: 'A survey of 205 US managers found that client technology knowledge goes with stable requirements, and stable requirements improve client satisfaction and time performance.'
+    },
+    {
+        setup: 'The IT executives of a client list the risks of a software as a service move.',
+        question: 'Which risk do executives rank as dominant?',
+        a: 'Price rises',
+        b: 'Slow features',
+        c: 'Security threats',
+        e: 'Staff skills',
+        mmr: 300,
+        tags: ['Build or Buy', 'SaaS Risks'],
+        explanation: 'A survey of 349 IT executives found security threats to be the dominant perceived risk of software as a service, and cost advantages the strongest opportunity. A ranking study also puts security and privacy in its top five.'
+    },
+    {
+        setup: 'In eight companies, researchers watched teams pick a prototype, an MVP or a wireframe as the experiment object.',
+        question: 'What best describes how those teams decided?',
+        a: 'Top-down mandate',
+        b: 'Random pick',
+        c: 'Joint choice',
+        e: 'Vendor default',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'Experiment Objects'],
+        explanation: 'The choice of experiment object was a collaborative decision oriented to the customer. The study covered eight companies.'
+    },
+    {
+        setup: 'A public IT program is planned to run one extra year.',
+        question: 'How much average cost risk did each year add?',
+        a: 'About 0.4 points',
+        b: 'About 42 points',
+        c: 'About 4.2 points',
+        e: 'About 20 points',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Duration Risk'],
+        explanation: 'In public IT projects, each extra year of duration added about 4.2 percentage points of average cost risk. The study is a preprint.'
+    },
+    {
+        setup: 'A client wants an early price indication before the specification is complete.',
+        question: 'By about how much did later full-spec bids rise?',
+        a: 'About 10%',
+        b: 'About 200%',
+        c: 'About 70%',
+        e: 'About 0%',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Early Estimates'],
+        explanation: 'Companies that gave an early price from a brief, incomplete description later bid about 70 percent higher on the full specification. The finding comes from one real bidding round with 35 companies.'
+    },
+    {
+        setup: 'Your distributed team runs a formal change board. Developers still accept small changes informally.',
+        question: 'How did a case study describe these bypassing changes?',
+        a: 'Avoidable',
+        b: 'Rare',
+        c: 'Unavoidable',
+        e: 'Forbidden',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Informal Changes'],
+        explanation: 'An exploratory case study in a globally distributed setting found informal changes pervasive and unavoidable, with an informal process in parallel with the formal one. It describes the process, not its effect on cost.'
+    },
+    {
+        setup: 'A client fears it cannot leave a cloud ERP vendor once its data and processes live there.',
+        question: 'How often does this fear appear in adoption studies?',
+        a: 'Almost never',
+        b: 'Banks only',
+        c: 'Very commonly',
+        e: 'Startups only',
+        mmr: 300,
+        tags: ['Build or Buy', 'Lock-in Fear'],
+        explanation: 'A systematic review of cloud ERP adoption and two surveys found that fear of vendor lock-in is one of the most common factors in the adoption decision.'
+    },
+    {
+        setup: 'Two startups each built MVPs. Researchers checked which hypotheses those MVPs actually tested.',
+        question: 'What did those two startups\' MVPs reveal?',
+        a: 'All tested hypotheses',
+        b: 'Tests were randomized',
+        c: 'Some tested none',
+        e: 'Investors chose tests',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'MVP Meaning'],
+        explanation: 'In two startups, some hypotheses were never tested by an MVP, and some MVPs tested no hypothesis. Practitioners mostly treat an MVP as a first product version, not as an experiment.'
+    },
+    {
+        setup: 'A client weighs a cost-cutting IT project against a new revenue system.',
+        question: 'Which initiative type delivers more forecast value?',
+        a: 'New revenue',
+        b: 'Equal value',
+        c: 'Cost reduction',
+        e: 'Neither delivers',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Value Forecasts'],
+        explanation: 'In 486 post-investment reviews, cost-reduction initiatives delivered more of their forecast value than revenue initiatives. All data comes from one organization.'
+    },
+    {
+        setup: 'A process outsourcing client trusts your team deeply. Their contract specifies few activity expectations.',
+        question: 'What role did trust play for specified expectations?',
+        a: 'Complement',
+        b: 'Obstacle',
+        c: 'Substitute',
+        e: 'Irrelevant',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Relational Factors'],
+        explanation: 'In 335 business process outsourcing ventures, trust substituted for contractually specified activity and goal expectations. This differs from the average complementarity found in the meta-analysis. It is one dataset from the client view.'
+    },
+    {
+        setup: 'A teammate says gold plating, adding unrequested features, always raises customer satisfaction.',
+        question: 'What did experiments show drives developer over-requirement?',
+        a: 'Customer demand',
+        b: 'Contract terms',
+        c: 'Emotional involvement',
+        e: 'Tool defaults',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Over-Requirement'],
+        explanation: 'Experiments with more than 200 participants found that developers value features they specify more, and this emotional involvement contributes to over-requirement. Most participants were students.'
+    },
+    {
+        setup: 'A bank cloud business case lists only the monthly subscription. A manager says the vendor carries everything else.',
+        question: 'Which cost does the case most likely miss?',
+        a: 'Subscription fees',
+        b: 'Vendor maintenance',
+        c: 'Compliance work',
+        e: 'Usage tiers',
+        mmr: 300,
+        tags: ['Build or Buy', 'Hidden Cloud Costs'],
+        explanation: 'Studies of corporate banks and expert interviews found that cloud movers commonly underestimate costs beyond the price, such as compliance, re-architecting, dependency management and change management.'
+    },
+    {
+        setup: 'Your client calls its MVP a hypothesis test. In practice, the team shipped it as the first release.',
+        question: 'Which MVP view did practitioner surveys find most common?',
+        a: 'Hypothesis test',
+        b: 'Throwaway mockup',
+        c: 'Valuable version',
+        e: 'Investor pitch',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'MVP Meaning'],
+        explanation: 'Practitioners mostly treat an MVP as a first product version that delivers customer value, not as an experiment that tests a hypothesis. The evidence is a qualitative survey and a few startup cases.'
+    },
+    {
+        setup: 'Danish state IT projects got a P80 budget uplift in retrospect. Before it, 59.4 percent ran over budget.',
+        question: 'What share ran over budget with the uplift?',
+        a: 'About 45%',
+        b: 'About 30%',
+        c: 'About 12%',
+        e: 'About 0%',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'P80 Uplift'],
+        explanation: 'With the P80 uplift applied in retrospect, the share of projects over budget fell from 59.4 to 11.5 percent. It is one conference study.'
+    },
 ];
 exports.default = seniorQuestions;

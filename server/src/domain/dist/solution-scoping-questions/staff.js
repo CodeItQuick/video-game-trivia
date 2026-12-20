@@ -320,5 +320,203 @@ const staffQuestions = [
         tags: ['Scope Change & Prioritization', 'Technique Limits'],
         explanation: 'Two literature reviews of 73 and 102 papers found scalability is the main limit of proposed prioritization techniques. Most also lack evaluation in real industrial settings.'
     },
+    {
+        setup: 'A client asks whether firms that stay with an IT vendor face higher switching costs than those that leave.',
+        question: 'How did stayers switching costs compare with switchers costs?',
+        a: 'Half as high',
+        b: 'Equal',
+        c: 'About double',
+        e: 'Ten times',
+        mmr: 400,
+        tags: ['Build or Buy', 'Stayers vs Switchers'],
+        explanation: 'In 1,318 US credit unions, switchers faced switching costs about 50 percent lower than stayers, so stayers faced about double. The lock-in effect was about 70 percent of annual professional services spending.'
+    },
+    {
+        setup: 'A second study repeated the parallel versus serial prototyping comparison on a simple mechanical task.',
+        question: 'What performance difference did the mechanical task show?',
+        a: 'Serial far better',
+        b: 'Parallel far better',
+        c: 'Equal results',
+        e: 'Both failed',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'Parallel Prototyping'],
+        explanation: 'Parallel prototyping produced better designs for web advertisements and student design competitions. A second study on a simple mechanical task found no performance difference, so the benefit has a boundary.'
+    },
+    {
+        setup: 'A manager says added people always delay a project. You add them early, and tasks run in parallel.',
+        question: 'What did simulations predict for that schedule?',
+        a: 'Long delay',
+        b: 'Short delay',
+        c: 'On schedule',
+        e: 'Cancellation',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Early Staffing'],
+        explanation: 'Simulations found that added staff delay a project only when they join after a certain point and tasks are sequential. Cost still rises. The evidence comes from simulations.'
+    },
+    {
+        setup: 'A client argues that task complexity alone, not market volatility, makes fixed price unattractive in large deals.',
+        question: 'Did volatility\'s effect survive controls for task complexity?',
+        a: 'It vanished',
+        b: 'It reversed',
+        c: 'It held',
+        e: 'It doubled',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Business Volatility'],
+        explanation: 'In 455 strategic outsourcing contracts, volatility and ambiguity still made fixed-price compensation less attractive after controls for asset specificity, task complexity and relational factors. The contracts were all over 15 million dollars.'
+    },
+    {
+        setup: 'A client generalizes the shifting prioritization criteria finding to every project it runs.',
+        question: 'How many projects produced the 32,139 decisions?',
+        a: 'Many projects',
+        b: 'Dozens',
+        c: 'Single project',
+        e: 'Eleven projects',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Single Project'],
+        explanation: 'The 32,139 decisions on 11,110 requirements came from one completed project. The shift in criteria importance is well measured there but not shown across projects.'
+    },
+    {
+        setup: 'A client sourcing team settles build or buy first, then picks in-house or outsourced staff months later.',
+        question: 'What did field data show about these two decisions?',
+        a: 'Independent',
+        b: 'Vendor-driven',
+        c: 'Linked',
+        e: 'Random',
+        mmr: 400,
+        tags: ['Build or Buy', 'Joint Decisions'],
+        explanation: 'Field data on business decisions found that build or buy and in-house or outsource interact, so firms make them together. The evidence comes from one research group.'
+    },
+    {
+        setup: 'A founder argues that an MVP that taught nothing about customers was wasted money.',
+        question: 'What other MVP value did startup case studies find?',
+        a: 'None at all',
+        b: 'Tax credits',
+        c: 'Cost saving',
+        e: 'Patent claims',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'MVP Roles'],
+        explanation: 'Beyond validated learning, startup MVPs also served product design, communication and cost saving. The entrepreneurs were not fully aware of these roles. The evidence is case studies of a few startups.'
+    },
+    {
+        setup: 'Studies disagree on whether percent cost overrun rises or falls with project size.',
+        question: 'Which size measure showed overrun rising with size?',
+        a: 'Estimated cost',
+        b: 'Neither measure',
+        c: 'Actual cost',
+        e: 'Both measures',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Actual Cost Sizing'],
+        explanation: 'Studies that measure size by actual cost find percent overrun rising with size. Studies that use estimated cost find it falling or flat, so the size effect is partly an artifact.'
+    },
+    {
+        setup: 'A client faces high uncertainty about its future IT needs. Legal wants every contingency written down.',
+        question: 'How complete do firms write contracts under high uncertainty?',
+        a: 'More complete',
+        b: 'Equally complete',
+        c: 'Less complete',
+        e: 'Verbal only',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Contract Completeness'],
+        explanation: 'Firms write less complete IT outsourcing contracts when uncertainty is high. They write more complete ones when they see the outsourcing as permanent. The sample size is not reported.'
+    },
+    {
+        setup: 'A ministry asks whether contract type alone explains public project success.',
+        question: 'What else did a review credit for the contract difference?',
+        a: 'Lower prices',
+        b: 'Bigger teams',
+        c: 'Agile practices',
+        e: 'Longer timelines',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Contract Type'],
+        explanation: 'Flexible scope and frequent delivery raised success in 35 Norwegian public-sector projects. A review names agile practices as part of the contract-type difference, so contract type is not the whole story.'
+    },
+    {
+        setup: 'A client CEO cites one study where outsourcing won and wants to outsource all development.',
+        question: 'What does the outsourcing evidence actually support?',
+        a: 'Universal outsourcing',
+        b: 'Universal in-house',
+        c: 'Situational fit',
+        e: 'Even split',
+        mmr: 400,
+        tags: ['Build or Buy', 'Sourcing Fit'],
+        explanation: 'Studies found that neither outsourcing nor in-house work performs better by itself. The outcome depends on how well the choice fits the transaction and the firm. Neither study is about software sourcing alone.'
+    },
+    {
+        setup: 'A mapping study reviewed 33 MVP papers from 2013 to 2020.',
+        question: 'Which MVP stages did that research concentrate on?',
+        a: 'Scaling and operations',
+        b: 'Pricing and contracting',
+        c: 'Ideating and evaluating',
+        e: 'Hiring and onboarding',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'MVP Research'],
+        explanation: 'MVP research concentrates on ideation and end-user evaluation, such as usability tests, A/B tests and usage data. It gives little evidence on technical feasibility. One research group did the review, and many studies lacked rigor.'
+    },
+    {
+        setup: 'A preprint studied 1,355 public IT projects with an average spend of 130 million dollars.',
+        question: 'What was the typical project\'s cost overrun?',
+        a: 'About 24%',
+        b: 'About 50%',
+        c: 'About zero',
+        e: 'About 100%',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Typical Cost Overrun'],
+        explanation: 'The typical project had no cost overrun, while the typical schedule overrun was about 24 percent. 18 percent still overran cost by more than 25 percent.'
+    },
+    {
+        setup: 'Your firm has three prior contracts with this client. Each new contract adds more contingency clauses and task detail.',
+        question: 'How do contingency planning and task description behave together?',
+        a: 'As substitutes',
+        b: 'In conflict',
+        c: 'As complements',
+        e: 'Independently',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Repeat Contracts'],
+        explanation: 'In 386 IT services contracts, repeat contracting went with more contingency planning, and contingency planning and task description behaved as complements. Trust from repeat work did not reduce contract detail.'
+    },
+    {
+        setup: 'Requirements risk is high on an outsourced build. The provider runs continuous requirements analysis.',
+        question: 'How did risk change continuous analysis\'s negative effect?',
+        a: 'It grew',
+        b: 'It doubled',
+        c: 'It shrank',
+        e: 'It held',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Continuous Analysis'],
+        explanation: 'In 60 outsourced projects, the negative effect of continuous analysis shrank when requirements risk was high, while the positive effect of joint decision making grew.'
+    },
+    {
+        setup: 'A popular GitHub project your client relies on lost its core developers. The client asks about its odds.',
+        question: 'What share of abandoned popular projects survived?',
+        a: 'None',
+        b: 'About 5%',
+        c: 'About 41%',
+        e: 'All of them',
+        mmr: 400,
+        tags: ['Build or Buy', 'Project Survival'],
+        explanation: 'Of 1,932 popular GitHub projects, 16 percent were abandoned, and 41 percent of those survived through new core developers. Abandonment is common, but it is not always final.'
+    },
+    {
+        setup: 'Your client plans a student hackathon and expects most of the projects to keep going.',
+        question: 'How many student hackathon projects continued at six months?',
+        a: 'Most',
+        b: 'About half',
+        c: 'Almost none',
+        e: 'About a quarter',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'Hackathon Survival'],
+        explanation: 'Only about 7 percent of student hackathon projects showed repository activity six months after the event. The sample covers 11,889 US projects that had GitHub repositories.'
+    },
+    {
+        setup: 'You negotiate a public IT contract with a budget target and a schedule target.',
+        question: 'Which target needs the larger buffer?',
+        a: 'Budget',
+        b: 'Equal buffers',
+        c: 'Schedule',
+        e: 'Neither',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Contract Buffers'],
+        explanation: 'In delivered IT projects, schedule targets are missed more often than budget targets. The evidence is a survey of IT departments and a public-sector preprint.'
+    },
 ];
 exports.default = staffQuestions;
