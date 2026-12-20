@@ -40,7 +40,7 @@ Declare the categories in `customer-discovery-categories.ts` with `converting-a-
 ---
 
 ### QUIZ-1012 · Hold the Customer Discovery tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1011
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -51,6 +51,8 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 - A test fails when the tiers differ by more than a tenth
 - A test fails when a category falls below the floor
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20. `domain/tests/customer-discovery-bank.test.ts` holds six tests, on the QUIZ-333 model: two tags a question, a known category first, a category nowhere but the first tag, no unused category, a per-category floor of 5, and the tiers within a tenth. The no-empty-cell test is left for round 1, which makes it pass. The floor fails at 6 and passes at 5.
 
 ---
 
@@ -1599,7 +1601,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | ID | Title | Epic | Priority | Complete? |
 |----|-------|------|----------|-----------|
 | QUIZ-1011 | Group the Customer Discovery bank into categories | E70 Customer Discovery Bank Depth | P2 | Yes |
-| QUIZ-1012 | Hold the Customer Discovery tiers level and ratchet a per-category floor | E70 Customer Discovery Bank Depth | P2 | No |
+| QUIZ-1012 | Hold the Customer Discovery tiers level and ratchet a per-category floor | E70 Customer Discovery Bank Depth | P2 | Yes |
 | QUIZ-1013 | Take the Customer Discovery ledger to L3 | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1014 | Harvest the folklore the Customer Discovery distractors need | E70 Customer Discovery Bank Depth | P2 | No |
 | QUIZ-1015 | Evidence for the thinnest Customer Discovery categories | E70 Customer Discovery Bank Depth | P2 | No |
