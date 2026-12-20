@@ -53,6 +53,9 @@ const decodeEntities = (text: string): string =>
 function gameOverSentenceOf(dir: string, definition: string): string | undefined {
     const quizName = field(definition, 'quizName');
     if (quizName) return `You completed the ${quizName} by answering 10 questions!`;
+    // QUIZ-1009. A role test binds its role name to the shared RoleTestGameOver.vue.
+    const roleName = definition.match(/roleTestGameOver\('([^']*)'\)/)?.[1];
+    if (roleName) return `You completed the ${roleName} Test by answering 10 questions across the whole role!`;
 
     const path = join(QUIZZES_DIR, dir, 'GameOver.vue');
     const found = readFileSync(path, 'utf8').match(/>(You completed[^<]*)</);
@@ -149,6 +152,9 @@ function loadTrackBranches(): TrackBranch[] {
         for (const call of source.slice(from, to).matchAll(/branch\(\s*'([^']+)',\s*'[^']*',\s*(?:'([^']+)'|null)/g)) {
             // An unbuilt branch names no questioner type and starts nothing.
             if (call[2] === undefined) continue;
+            // E69. A branch two tracks share plays the same quiz on both, so it is
+            // listed once, on the first track that holds it.
+            if (branches.some(listed => listed.branchId === call[1])) continue;
 
             const quiz = byQuestionerType.get(call[2]);
             if (!quiz) {

@@ -34,3 +34,13 @@ export const LOGGED_OUT: Partial<Auth0Vue> = {
 An Auth0 hook that answers a fresh logged-out `fakeAuth` on each call.
 */
 export const loggedOutAuth = () => fakeAuth(LOGGED_OUT);
+
+/**
+A login that Auth0 can no longer refresh. Its getAccessTokenSilently rejects,
+so the page shows a login and has no token. QUIZ-953, QUIZ-961.
+*/
+export const expiredAuth = (): Auth0Vue => {
+  const getAccessTokenSilently = vi.fn();
+  getAccessTokenSilently.mockRejectedValue(new Error('login_required'));
+  return fakeAuth({ getAccessTokenSilently });
+};

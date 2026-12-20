@@ -21,7 +21,10 @@ export interface AuthSession {
   The name Auth0 holds, or the email, or null.
   */
   name: ComputedRef<string | null>;
-  logIn: () => void;
+  /**
+  Resolves when the browser leaves for Auth0. Rejects when the login cannot start.
+  */
+  logIn: () => Promise<void>;
   logOut: () => void;
   /**
   The access token for the API, or null when there is no session.
@@ -36,7 +39,11 @@ const loggedOut = (): AuthSession => {
     available: false,
     isAuthenticated,
     name,
-    logIn: () => {},
+    // QUIZ-974. The server can bill with no tenant here, so a login that
+    // cannot start rejects, and the caller says so instead of waiting.
+    logIn: async () => {
+      throw new Error('No Auth0 tenant is configured');
+    },
     logOut: () => {},
     token: async () => absent,
   };
@@ -71,7 +78,12 @@ export function useAuthSession(): AuthSession {
     available: true,
     isAuthenticated,
     name,
-    logIn: () => auth.loginWithRedirect(),
+    // QUIZ-1005. Auth0 returns to the bare origin, and the SDK restores the
+    // address from appState.target, so a lesson login comes back to the lesson.
+    logIn: () => {
+      const target = globalThis.location.pathname + globalThis.location.search;
+      return auth.loginWithRedirect({ appState: { target } });
+    },
     logOut: () => auth.logout({ logoutParams: { returnTo: globalThis.location.origin } }),
     token: async () => {
       try {

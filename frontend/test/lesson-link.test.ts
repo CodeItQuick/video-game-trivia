@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { lessonLinkFromLocation } from '../src/lesson-link';
+import { lessonLinkFromLocation, lessonTrackFromLocation, withTrack } from '../src/lesson-link';
 
 describe('lessonLinkFromLocation', () => {
   it('reads the lesson a link names', () => {
@@ -55,5 +55,29 @@ describe('lessonLinkFromLocation folklore', () => {
   it('answers none for an empty folklore param', () => {
     const link = lessonLinkFromLocation('?folklore=');
     expect(link).toEqual({ kind: 'none' });
+  });
+});
+
+// QUIZ-994. A lesson link carries the track the player came from.
+describe('lessonTrackFromLocation', () => {
+  it('reads the track beside a lesson link', () => {
+    const track = lessonTrackFromLocation('?lesson=a&track=forward-deployment-engineer');
+    expect(track).toBe('forward-deployment-engineer');
+  });
+
+  it('answers undefined for a link with no track', () => {
+    const track = lessonTrackFromLocation('?lesson=a');
+    expect(track).toBeUndefined();
+  });
+});
+
+describe('withTrack', () => {
+  it.each([
+    { href: '?lesson=a', trackId: 'forward-deployment-engineer', expected: '?lesson=a&track=forward-deployment-engineer' },
+    { href: '/api/lessons/a', trackId: 'forward-deployment-engineer', expected: '/api/lessons/a?track=forward-deployment-engineer' },
+    { href: '?lesson=a', trackId: undefined, expected: '?lesson=a' },
+  ])('turns $href with track $trackId into $expected', ({ href, trackId, expected }) => {
+    const link = withTrack(href, trackId);
+    expect(link).toBe(expected);
   });
 });

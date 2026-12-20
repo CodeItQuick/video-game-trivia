@@ -475,19 +475,17 @@ describe('GamePage - the track link', () => {
     expect(linkHref).toBe('/');
   });
 
-  // QUIZ-892. Backend Developer is unlisted, so `/` opens the first listed track.
-  it('opens the first listed track when the URL names none', () => {
-    const wrapper = mountMain('');
+  // QUIZ-892: `/` opens the first listed track, and an unlisted track still opens
+  // from its link.
+  it.each([
+    { search: '', opened: 'ai-assisted-developer' },
+    { search: '?track=backend-developer', opened: 'backend-developer' },
+    { search: '?track=forward-deployment-engineer', opened: 'forward-deployment-engineer' },
+  ])('opens $opened for the URL "$search"', ({ search, opened }) => {
+    const wrapper = mountMain(search);
 
     const trackId = propertyOf(wrapper, 'RoleTrack', 'trackId');
-    expect(trackId).toBe('ai-assisted-developer');
-  });
-
-  it('still opens an unlisted track that the URL names', () => {
-    const wrapper = mountMain('?track=backend-developer');
-
-    const trackId = propertyOf(wrapper, 'RoleTrack', 'trackId');
-    expect(trackId).toBe('backend-developer');
+    expect(trackId).toBe(opened);
   });
 });
 
@@ -508,6 +506,7 @@ describe('GamePage - navbar', () => {
     const items = propertyOf(wrapper, 'Navbar', 'items');
     expect(items).toEqual([
       { id: 'ai-assisted-developer', label: 'AI-Assisted Developer' },
+      { id: 'forward-deployment-engineer', label: 'Forward Deployment Engineer' },
     ]);
   });
 

@@ -6,6 +6,7 @@ import { setAuth0Hook } from '../src/auth';
 import { fakeAuth } from './support/auth';
 import { mockFetchJson } from './support/fetch-stubs';
 import { noAuth0Hook } from './fixtures/auth.json';
+import { noHistoryState } from './fixtures/browser.json';
 
 /**
 QUIZ-134. A checkout with no tenant must run the site, so every function here
@@ -35,6 +36,7 @@ const emailOnlyAuth = () => fakeAuth({ user: { value: { email: 'alice@example.co
 afterEach(() => {
   setAuth0Hook(noAuth0Hook);
   vi.unstubAllGlobals();
+  globalThis.history.replaceState(noHistoryState, '', '/');
 });
 
 describe('useAuthSession — with no tenant configured', () => {
@@ -59,14 +61,29 @@ describe('useAuthSession — with no tenant configured', () => {
     expect(token).toBeNull();
   });
 
-  it('does not throw when the log in control is somehow reached', () => {
+  // QUIZ-974. The caller catches the rejection and says the login did not open.
+  it('rejects a login, because none can start', async () => {
     const session = sessionFrom();
-    const logIn = () => session.logIn();
-    expect(logIn).not.toThrow();
+
+    const loggingIn = session.logIn();
+
+    await expect(loggingIn).rejects.toThrow('No Auth0 tenant is configured');
   });
 });
 
 describe('useAuthSession — with a tenant and a session', () => {
+  // QUIZ-1005. Auth0 comes back to the bare origin, so the address rides along.
+  it('logs in with the current address as the place to come back to', async () => {
+    const auth = fakeAuth();
+    setAuth0Hook(() => auth);
+    globalThis.history.replaceState(noHistoryState, '', '/?lesson=tool-selection&step=3');
+    const session = sessionFrom();
+
+    await session.logIn();
+
+    expect(auth.loginWithRedirect).toHaveBeenCalledWith({ appState: { target: '/?lesson=tool-selection&step=3' } });
+  });
+
   it('reports that an account is available', () => {
     setAuth0Hook(() => fakeAuth());
     const session = sessionFrom();

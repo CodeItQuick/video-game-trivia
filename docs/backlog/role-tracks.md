@@ -2829,6 +2829,395 @@ did not record as a pass.
 
 ---
 
+## E69 — Forward Deployment Engineer Track
+
+**Closed 2026-12-19.** QUIZ-980 to QUIZ-993 are done. The adversarial review of the epic code kept three of four findings, all missing tests, and each is fixed in its own commit (`8a0b9b9e`, `4e08cc38`, `be241c2a`). The fourth was QUIZ-994. QUIZ-994, QUIZ-1009 and QUIZ-1010 closed the same day.
+
+Filed on 2026-12-19 from a planning session. The user asked for a third role
+track, "Forward Deployment Engineer" (FDE). An FDE works with a customer on
+site: they find the problem, scope a solution, integrate it with the customer
+systems, and deliver a pilot.
+
+**Decisions (2026-12-19):**
+- The track mixes banks. Seven branches reuse banks that exist. Four branches
+  get new banks, each from a ledger at L2, as E24 did.
+- The track ships with `listed: false` in `LINKABLE_TRACKS`. It is listed when
+  its new branches have lessons, the QUIZ-892 rule.
+- The first branch is `customer-discovery`, a new bank. `isPaidWhere` in
+  `domain/src/paid-branch.ts` makes a bank free on every track when it is first
+  on any track. A reused bank in first place would become free on the
+  AI-Assisted Developer track too. Until its bank exists, the first branch
+  carries a `null` questionerType, which matches no bank.
+
+| Branch | Label | Bank | Depends on |
+|---|---|---|---|
+| `customer-discovery` | Customer Discovery | new | — |
+| `api-design` | APIs & HTTP | reused | — |
+| `llm-apis` | Building on LLM APIs | reused | — |
+| `solution-scoping` | Solution Scoping | new | `customer-discovery` |
+| `systems-integration` | Systems Integration | new | `api-design` |
+| `context-retrieval` | Context & Retrieval | reused | `llm-apis` |
+| `llm-evaluation` | Evaluating LLM Output | reused | `llm-apis` |
+| `agentic-coding` | Agents & Tool Use | reused | `llm-apis`, `context-retrieval` |
+| `security` | Security | reused | `systems-integration` |
+| `observability` | Observability | reused | `systems-integration` |
+| `pilot-delivery` | Pilots & Handover | new | `solution-scoping`, `systems-integration` |
+
+**Two banks may not own one subject (ADR 0003).** Each ledger ticket settles its
+lines before it grades a claim: `customer-discovery` and `solution-scoping`
+against `leadership` and `agile`, `systems-integration` against `api-design`,
+and `pilot-delivery` against `devops`.
+
+---
+
+### QUIZ-980 · Open the Forward Deployment Engineer track, unlisted
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player who opens `?track=forward-deployment-engineer` sees
+the whole FDE graph, sits the seven reused branches, and sits a role test across
+them. The navbar does not name the track yet.
+
+**Acceptance Criteria:**
+- `forwardDeploymentEngineerTrack` in `domain/src/role-track.ts` draws the eleven
+  branches above, in that order. The four new branches carry `null`
+- `trackProblems` returns an empty list for it
+- The factory answers `forward-deployment-engineer` with a role test
+- `LINKABLE_TRACKS` names the track with `listed: false`
+- A role-test quiz folder exists in `frontend/src/quizzes/forward-deployment-engineer/`,
+  and `quiz-registry.ts` registers it
+- No reused bank becomes free: a test in `domain/tests/paid-branch.test.ts` says so
+- `server/src/domain/dist` and `server/public` are rebuilt
+- Tests, build and linter pass
+
+**Shipped:** 2026-12-19. `forwardDeploymentEngineerTrack` in `domain/src/role-track.ts` draws eleven branches, and the four FDE branches carry `NO_BANK`. The factory answers `forward-deployment-engineer` with a role test over the seven reused banks. `LINKABLE_TRACKS` names the track with `listed: false`, and `frontend/src/quizzes/forward-deployment-engineer/` holds its role test. `paid-branch.test.ts` shows that `llm-apis` and `api-design` stay paid. `e2e/support/quiz-catalog.ts` lists a shared branch once. Domain 1026, server 431, frontend 1441 and Playwright 51 pass (`96ac1bac`, `7ae24222`).
+
+---
+
+### QUIZ-981 · Open a Customer Discovery evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning E69 on 2026-12-19.
+
+The ledger for the `customer-discovery` branch. It covers problem interviews,
+requirement elicitation with a customer, finding the real user, and the cost of
+a wrong problem statement.
+
+**Value alone:** a graded answer to what is known about customer discovery for
+an engineer on site, useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `customer_discovery`,
+  with its bounds against `leadership` and `agile`
+- `docs/research/practice/customer_discovery.md` exists at Maturity L2, with
+  `Banks:` naming `domain/src/customer-discovery-questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief, so folklore rows are earned
+- No citation appears that did not come back from a tool call
+- `validate-ledger.mjs` passes on the ledger
+- No questions are authored in this ticket
+
+**Shipped:** 2026-12-19, in a parallel worktree. `docs/research/practice/customer_discovery.md` at Maturity L2 after two passes and 18 queries, 54 claims: 4 strong, 36 moderate, 2 contested, 11 folklore, 1 unsupported. The evidence skill **Scope** names `customer_discovery`. `validate-ledger.mjs` passes (`c55ebf4e`).
+
+---
+
+### QUIZ-982 · Add the Customer Discovery branch to the FDE track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-981, QUIZ-980
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** the free first branch of the FDE track plays a quiz keyed to
+evidence.
+
+**Acceptance Criteria:**
+- `domain/src/customer-discovery-questions/{junior,mid,senior,staff}.ts` hold
+  10 questions a tier, each keyed to an L2 claim per `keying-a-bank-to-its-ledger`
+- The quiz is wired per `adding-a-quiz`, and the branch names its type
+- No stem matches a stem in another bank, while QUIZ-247 is open
+- `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
+- Tests, build and linter pass
+
+**Shipped:** 2026-12-19, bank in a parallel worktree. `domain/src/customer-discovery-questions/` holds 40 questions, one for each of the 40 keyable claims, and 15 folklore distractor references. `CustomerDiscoveryQuestioner`, the factory entry, the branch type and `frontend/src/quizzes/customer-discovery/` wire it, and `ENABLED_AREAS` names `customer_discovery`. `validate-quiz.mjs` passes. Domain 1034, server 431, frontend 1457 pass, and Playwright 54 of 55, the one failure being QUIZ-796 (`0003f7d4`, `b5cfb083`).
+
+---
+
+### QUIZ-983 · Open a Solution Scoping evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning E69 on 2026-12-19.
+
+The ledger for the `solution-scoping` branch. It covers estimates, scope
+negotiation, build-or-buy choices, and proofs of concept against production
+builds.
+
+**Value alone:** a graded answer to what is known about scoping a customer
+solution.
+
+**Acceptance Criteria:**
+- The evidence skill **Scope** names `solution_scoping`, with its bounds against
+  `agile` and `customer_discovery`
+- `docs/research/practice/solution_scoping.md` exists at Maturity L2, with
+  `Banks:` naming `domain/src/solution-scoping-questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief
+- No citation appears that did not come back from a tool call
+- `validate-ledger.mjs` passes on the ledger
+- No questions are authored in this ticket
+
+**Shipped:** 2026-12-19, in a parallel worktree. `docs/research/practice/solution_scoping.md` at Maturity L2 after two passes and 16 queries, 56 claims: 3 strong, 40 moderate, 3 contested, 9 folklore, 1 unsupported. `agile` keeps how an estimate is made, and this ledger keeps the estimate once it is a price or a contract. `validate-ledger.mjs` passes (`18e29286`).
+
+---
+
+### QUIZ-984 · Add the Solution Scoping branch to the FDE track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-983, QUIZ-982
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player on the FDE track can sit the Solution Scoping branch.
+
+**Acceptance Criteria:**
+- `domain/src/solution-scoping-questions/{junior,mid,senior,staff}.ts` hold
+  10 questions a tier, each keyed to an L2 claim
+- The quiz is wired per `adding-a-quiz`, and the branch names its type
+- No stem matches a stem in another bank
+- `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
+- Tests, build and linter pass
+
+**Shipped:** 2026-12-19, bank in a parallel worktree. `domain/src/solution-scoping-questions/` holds 40 questions keyed to 40 claims, with 7 folklore distractor references and `-52` unused. Wired as QUIZ-982 was, and `ENABLED_AREAS` names `solution_scoping`. `validate-quiz.mjs` passes, and the same suites pass (`831e477c`, `b5cfb083`).
+
+---
+
+### QUIZ-985 · Open a Systems Integration evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning E69 on 2026-12-19.
+
+The ledger for the `systems-integration` branch. It covers integration with
+customer systems you do not own: data contracts, legacy systems, authentication
+across an organization boundary, and failure at an integration point.
+
+**Value alone:** a graded answer to what is known about integration with a
+customer system.
+
+**Acceptance Criteria:**
+- The evidence skill **Scope** names `systems_integration`, with its bounds
+  against `api_design` and `security`
+- `docs/research/practice/systems_integration.md` exists at Maturity L2, with
+  `Banks:` naming `domain/src/systems-integration-questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief
+- No citation appears that did not come back from a tool call
+- `validate-ledger.mjs` passes on the ledger
+- No questions are authored in this ticket
+
+**Shipped:** 2026-12-19, in a parallel worktree. `docs/research/practice/systems_integration.md` at Maturity L2 after two passes and 16 queries, 69 claims: 5 strong, 51 moderate, 2 contested, 10 folklore, 1 unsupported. `api_design` keeps the interface you publish, and this ledger keeps the interface you consume and cannot change. `validate-ledger.mjs` passes (`83f4ea4c`).
+
+---
+
+### QUIZ-986 · Add the Systems Integration branch to the FDE track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-985, QUIZ-980
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player on the FDE track can sit the Systems Integration branch.
+
+**Acceptance Criteria:**
+- `domain/src/systems-integration-questions/{junior,mid,senior,staff}.ts` hold
+  10 questions a tier, each keyed to an L2 claim
+- The quiz is wired per `adding-a-quiz`, and the branch names its type
+- No stem matches a stem in another bank
+- `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
+- Tests, build and linter pass
+
+**Shipped:** 2026-12-19, bank in a parallel worktree. `domain/src/systems-integration-questions/` holds 40 questions keyed to 40 of 56 keyable claims. Wired as QUIZ-982 was, and `ENABLED_AREAS` names `systems_integration`. `validate-quiz.mjs` passes, and the same suites pass (`a355e98f`, `b5cfb083`).
+
+---
+
+### QUIZ-987 · Open a Pilots & Handover evidence ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** planning E69 on 2026-12-19.
+
+The ledger for the `pilot-delivery` branch. It covers pilot success criteria,
+moving a pilot to production, handover to a customer team, and documentation
+that a customer team uses.
+
+**Value alone:** a graded answer to what is known about delivering and handing
+over a customer pilot.
+
+**Acceptance Criteria:**
+- The evidence skill **Scope** names `pilot_delivery`, with its bounds against
+  `devops` and `solution_scoping`
+- `docs/research/practice/pilot_delivery.md` exists at Maturity L2, with
+  `Banks:` naming `domain/src/pilot-delivery-questions/{junior,mid,senior,staff}.ts`
+- At least one pass aims at practitioner belief
+- No citation appears that did not come back from a tool call
+- `validate-ledger.mjs` passes on the ledger
+- No questions are authored in this ticket
+
+**Shipped:** 2026-12-19, in a parallel worktree. `docs/research/practice/pilot_delivery.md` at Maturity L2 after two passes and 14 queries, 50 claims: 5 strong, 35 moderate, 1 contested, 9 folklore. No study names the forward deployment engineer role, so the claims come from pilot, handover and ML-to-production research. `validate-ledger.mjs` passes (`bd07d143`).
+
+---
+
+### QUIZ-988 · Add the Pilots & Handover branch to the FDE track
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-987, QUIZ-984, QUIZ-986
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player on the FDE track can sit the Pilots & Handover branch,
+and every branch of the track has a bank.
+
+**Acceptance Criteria:**
+- `domain/src/pilot-delivery-questions/{junior,mid,senior,staff}.ts` hold
+  10 questions a tier, each keyed to an L2 claim
+- The quiz is wired per `adding-a-quiz`, and the branch names its type
+- No stem matches a stem in another bank
+- `validate-quiz.mjs` passes, and `server/src/domain/dist` is rebuilt
+- Tests, build and linter pass
+
+**Shipped:** 2026-12-19, bank in a parallel worktree. `domain/src/pilot-delivery-questions/` holds 40 questions keyed to the 40 keyable claims, with 11 folklore distractor references. Wired as QUIZ-982 was, and `ENABLED_AREAS` names `pilot_delivery`. Source 26 of the ledger was moved into one trailer so the generator reads it. Every branch of the track now has a bank. `validate-quiz.mjs` passes, and the same suites pass (`88f90155`, `0032117e`, `b5cfb083`).
+
+---
+
+### QUIZ-989 · Write the Customer Discovery lessons
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-982
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player can read before a Customer Discovery sitting.
+
+**Acceptance Criteria:**
+- `domain/src/lessons/customer-discovery.ts` holds a lesson for each claim that
+  keys a question, per `writing-a-lesson`, with groups in `groups.ts`
+- `index.ts` and `boss-fight.ts` name the area, and `domain/tests/lessons.test.ts`
+  carries its literals
+- `check-lessons.ts` reports no claim with no lesson for the area
+- Tests, build and linter pass
+
+**Shipped:** 2026-12-19, batch in a parallel worktree. `domain/src/lessons/customer-discovery.ts` holds 12 lessons that cover all 40 keyed claims, with boss fights of 3 or 4 questions and no groups. A fresh read against the ledger corrected six sentences. check-lessons reports 0 claims with no lesson (`5e563a03`, `86b665c5`).
+
+---
+
+### QUIZ-990 · Write the Solution Scoping lessons
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-984
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player can read before a Solution Scoping sitting.
+
+**Acceptance Criteria:**
+- `domain/src/lessons/solution-scoping.ts` holds a lesson for each claim that
+  keys a question, per `writing-a-lesson`, with groups in `groups.ts`
+- `index.ts` and `boss-fight.ts` name the area, and `domain/tests/lessons.test.ts`
+  carries its literals
+- `check-lessons.ts` reports no claim with no lesson for the area
+- Tests, build and linter pass
+
+**Shipped:** 2026-12-19, batch in a parallel worktree. `domain/src/lessons/solution-scoping.ts` holds 13 lessons that cover all 40 keyed claims, and `adding-people-to-a-late-project` keeps a `close` paragraph for its one finding. A fresh read corrected nine strings. check-lessons reports 0 claims with no lesson (`b7db6f35`, `d73d7363`).
+
+---
+
+### QUIZ-991 · Write the Systems Integration lessons
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-986
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player can read before a Systems Integration sitting.
+
+**Acceptance Criteria:**
+- `domain/src/lessons/systems-integration.ts` holds a lesson for each claim that
+  keys a question, per `writing-a-lesson`, with groups in `groups.ts`
+- `index.ts` and `boss-fight.ts` name the area, and `domain/tests/lessons.test.ts`
+  carries its literals
+- `check-lessons.ts` reports no claim with no lesson for the area
+- Tests, build and linter pass
+
+**Shipped:** 2026-12-19, batch in a parallel worktree. `domain/src/lessons/systems-integration.ts` holds 13 lessons that cover all 40 keyed claims, with no myths, because no folklore row keys a question. A fresh read corrected seven strings. check-lessons reports 0 claims with no lesson (`767f85f5`, `87a2f80a`).
+
+---
+
+### QUIZ-992 · Write the Pilots & Handover lessons
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-988
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player can read before a Pilots & Handover sitting.
+
+**Acceptance Criteria:**
+- `domain/src/lessons/pilot-delivery.ts` holds a lesson for each claim that
+  keys a question, per `writing-a-lesson`, with groups in `groups.ts`
+- `index.ts` and `boss-fight.ts` name the area, and `domain/tests/lessons.test.ts`
+  carries its literals
+- `check-lessons.ts` reports no claim with no lesson for the area
+- Tests, build and linter pass
+
+**Shipped:** 2026-12-19, batch in a parallel worktree. `domain/src/lessons/pilot-delivery.ts` holds 13 lessons that cover all 40 keyed claims, with eight myths. A fresh read corrected eight strings. check-lessons reports 0 claims with no lesson (`dd1746fb`, `682032ec`).
+
+---
+
+### QUIZ-993 · List the FDE track in the navbar
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-989, QUIZ-990, QUIZ-991, QUIZ-992
+**Discovered by:** planning E69 on 2026-12-19.
+
+**Value alone:** a player finds the FDE track from the navbar, without its link.
+
+**Acceptance Criteria:**
+- `LINKABLE_TRACKS` names the track with `listed: true`
+- The navbar tests and the e2e specs that read the navbar expect it
+- Tests, build and linter pass, and `interface-review` passes on the change
+
+**Shipped:** 2026-12-19. `frontend/src/track-link.ts` lists Forward Deployment Engineer, so the navbar names it beside AI-Assisted Developer, and the navbar test in `game-page.test.ts` expects both. The interface review approved the change. Frontend 1513 tests pass (`9d50d45d`, `dbafc9fe`).
+
+---
+
+### QUIZ-994 · A lesson of a shared branch links back to the first track that holds it
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** planning E69 on 2026-12-19. The FDE track is the first track
+that shares branches with another track.
+
+`lessonView` in `domain/src/lessons/lesson-view.ts` sets `trackId` from the
+first track in `roleTracks` that holds the area. A player who opens a Building
+on LLM APIs lesson from the FDE track gets a link back to the AI-Assisted
+Developer track. The player leaves the track they chose.
+
+**Value alone:** a lesson link returns the player to the track they came from.
+
+**Acceptance Criteria:**
+- A lesson opened from a track links back to that track
+- A test covers a branch that two tracks share
+- Tests, build and linter pass
+
+**Shipped:** 2026-12-19. The lessons, folklore and lesson routes in `server/src/app.js` take an optional `track` and prefer that track when it holds the area. A lesson link keeps `?track=`, and `lesson-link.ts` adds `lessonTrackFromLocation` and `withTrack`. The track page, the lesson list and the lesson page carry it through every lesson link. `server/tests/lessons.test.js` covers Agents & Tool Use, which the AI-Assisted Developer and FDE tracks share. Checked in the browser: a lesson opened from FDE links back to FDE (`7e39e228`, `a165bbf6`).
+
+---
+
+### QUIZ-1009 · Draw the three role-test results screens from one component
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** QUIZ-980 on 2026-12-19. The FDE role test needed a third
+copy of `GameOver.vue`.
+
+`frontend/src/quizzes/backend-developer/GameOver.vue`,
+`ai-assisted-developer/GameOver.vue` and
+`forward-deployment-engineer/GameOver.vue` differ only in the role name. A
+fix to the account ask or to the rank colors reaches one copy and not the
+others. QUIZ-718 removed the same kind of copy for the branch quizzes with
+`rankedGameOver`.
+
+**Value alone:** a change to the role-test results screen reaches every track.
+
+**Acceptance Criteria:**
+- One component draws the role-test results screen, given the role name
+- The three role-test definitions use it, and the three copies are deleted
+- Tests, build and linter pass, and `interface-review` passes on the change
+
+**Shipped:** 2026-12-19. `frontend/src/components/RoleTestGameOver.vue` takes the role name, and `roleTestGameOver` in `role-test-game-over.ts` binds it in each role-test definition. The three `GameOver.vue` copies are deleted. `test/quizzes/role-test-game-over.test.ts` checks the FDE rank name (`5a15fe0c`).
+
+---
+
+### QUIZ-1010 · Ledger row solution_scoping-48 states the prototype risk backwards
+**Type:** Defect | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** the fresh read of the Solution Scoping lessons on 2026-12-19, during E69. The row says "Using production code as a prototype puts product quality at risk". Its own evidence column says that [60] measured lower robustness in prototype code, and the lesson reads it that way: prototype code that ships as the product.
+
+The cost: the bank question and the lesson key on the row, so a reader who checks the row against the lesson finds them reversed.
+
+**Acceptance Criteria:**
+- The claim text of `solution_scoping-48` matches its sources, read against [60] and [61]
+- The lesson and the bank question that cite the row still agree with it
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                           | Priority | Complete? |
@@ -2910,3 +3299,22 @@ did not record as a pass.
 | QUIZ-895 | Give the topic pass mark one source | E63 Lessons First Track Page                   | P3 | No |
 | QUIZ-896 | Close the test gaps that the E63 review found | E63 Lessons First Track Page                   | P3 | No |
 | QUIZ-897 | Tidy two leftovers of the E63 change | E63 Lessons First Track Page                   | P3 | No |
+| QUIZ-980 | Open the Forward Deployment Engineer track, unlisted | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-981 | Open a Customer Discovery evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-982 | Add the Customer Discovery branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-983 | Open a Solution Scoping evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-984 | Add the Solution Scoping branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-985 | Open a Systems Integration evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-986 | Add the Systems Integration branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-987 | Open a Pilots & Handover evidence ledger at L2 | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-988 | Add the Pilots & Handover branch to the FDE track | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-989 | Write the Customer Discovery lessons | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-990 | Write the Solution Scoping lessons | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-991 | Write the Systems Integration lessons | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-992 | Write the Pilots & Handover lessons | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-993 | List the FDE track in the navbar | E69 Forward Deployment Engineer Track | P2 | Yes |
+| QUIZ-994 | A lesson of a shared branch links back to the first track that holds it | E69 Forward Deployment Engineer Track | P3 | Yes |
+| QUIZ-1009 | Draw the three role-test results screens from one component | E69 Forward Deployment Engineer Track | P3 | Yes |
+| QUIZ-1010 | Ledger row solution_scoping-48 states the prototype risk backwards | E69 Forward Deployment Engineer Track | P3 | Yes |
+**Shipped:** 2026-12-19. Row `solution_scoping-48` now reads "Using prototype code as production code", as its sources [60] and [61] describe. The bank explanation in `senior.ts` and two lesson strings carried the same reversed wording and now match the row. The citations are regenerated (`d26c342d`).
+

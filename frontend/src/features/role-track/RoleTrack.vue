@@ -39,6 +39,30 @@
       </p>
     </div>
 
+    <!-- QUIZ-953, QUIZ-954. Shown only where billing is configured. -->
+    <div v-if="!loading && track?.billing?.enabled" class="track-billing">
+      <p v-if="isReturnFromCheckout" class="track-billing__note" role="status">{{ CHECKOUT_RETURNED }}</p>
+      <!-- QUIZ-972. With no token the server cannot see the subscription, so the
+           page offers the login, not the price. -->
+      <template v-if="isLoginExpired">
+        <AppButton id="log-in-again" variant="secondary" :disabled="redirecting" @click="startLogin">
+          {{ redirecting ? 'Opening…' : 'Log in again' }}
+        </AppButton>
+      </template>
+      <template v-else-if="track.billing.subscribed || track.billing.paymentDue">
+        <p v-if="track.billing.paymentDue" class="track-billing__note" role="status">{{ PAYMENT_DUE }}</p>
+        <AppButton id="manage-subscription" variant="secondary" :disabled="redirecting" @click="openPortal">
+          {{ redirecting ? 'Opening…' : 'Manage subscription' }}
+        </AppButton>
+      </template>
+      <template v-else>
+        <p class="track-billing__note">{{ SUBSCRIPTION_OFFER }}</p>
+        <AppButton id="subscribe" variant="secondary" :disabled="redirecting" @click="subscribe">
+          {{ redirecting ? 'Opening…' : session.isAuthenticated.value ? 'Subscribe' : 'Log in to subscribe' }}
+        </AppButton>
+      </template>
+    </div>
+
     <p v-if="loading" class="track-status">Loading the track…</p>
 
     <div v-else-if="!track" class="error-banner" role="alert">
@@ -75,7 +99,7 @@
                  chapter, so the track reads as a table of contents. The card
                  holds no other control: a button inside a link breaks the
                  keyboard and the screen reader. -->
-            <a class="branch__main branch__link" :href="`?lessons=${areaOf(branch)}`">
+            <a class="branch__main branch__link" :href="withTrack(`?lessons=${areaOf(branch)}`, properties.trackId)">
               <!-- QUIZ-656, QUIZ-888. Said in words, so the accent is not the message. -->
               <span v-if="branch.id === nextStepId" class="branch__next">Next step</span>
               <div class="branch__head">
@@ -88,6 +112,8 @@
                 After {{ branch.dependsOn.map(labelFor).join(' and ') }}
               </p>
               <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
+              <!-- QUIZ-953. Said in words, so the lock is not an icon alone. -->
+              <span v-if="branch.locked" class="chip chip--unbuilt">Subscribers only</span>
               <!-- QUIZ-152. Complete says so in words, not by the border alone. -->
               <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
 
@@ -128,7 +154,22 @@ import AppButton from '../../components/AppButton.vue';
 import { useAuthSession } from '../../auth-session';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
+import {
+  CHECKOUT_RETURNED,
+  LOGIN_EXPIRED,
+  LOGIN_NOT_STARTED,
+  PAYMENT_DUE,
+  SUBSCRIPTION_OFFER,
+  checkoutUrl,
+  isCheckoutReturn,
+  withoutCheckout,
+  portalUrl,
+  type BillingStatus,
+  ALREADY_SUBSCRIBED,
+  ALREADY_SUBSCRIBED_MESSAGE,
+} from '../../billing';
 import absentValues from '../../absent.json';
+import { withTrack } from '../../lesson-link';
 
 const { absent } = absentValues;
 
@@ -193,6 +234,10 @@ interface TrackBranch {
   Null on a branch with no bank. QUIZ-150.
   */
   progress: { progress: number; complete: boolean } | null;
+  /**
+  QUIZ-953. The branch needs a subscription that this player does not have.
+  */
+  locked?: boolean;
 }
 
 interface TrackScore {
@@ -212,6 +257,7 @@ interface Track {
   label: string;
   rating: TrackScore;
   branches: TrackBranch[];
+  billing?: BillingStatus;
 }
 
 const session = useAuthSession();
@@ -219,10 +265,12 @@ const session = useAuthSession();
 const track = ref<Track>();
 const loading = ref(true);
 const error = ref<string | null>(absent);
+const isLoginExpired = ref(false);
 
 const load = async () => {
   loading.value = true;
   error.value = absent;
+  isLoginExpired.value = false;
   try {
     const id = properties.trackId ?? 'backend-developer';
     // The same localStorage GUID the lobby sends when it starts a sitting. It is
@@ -241,6 +289,14 @@ const load = async () => {
     }
     track.value = await response.json();
     document.title = pageTitle(track.value!.label);
+    // QUIZ-961. Without its token a subscriber sees every paid branch locked,
+    // so the page says why. A new login starts from the Subscribe button, not
+    // here: a login that Auth0 cannot refresh would loop on every load.
+    // QUIZ-973. With billing off the page has no login to offer, so it says nothing.
+    if (!token && session.isAuthenticated.value && track.value?.billing?.enabled) {
+      error.value = LOGIN_EXPIRED;
+      isLoginExpired.value = true;
+    }
   } catch {
     error.value = 'Failed to load the track.';
   } finally {
@@ -322,6 +378,70 @@ across thirteen banks, and a tag from one of them would narrow it to that
 branch while still reporting itself as a sitting across the role.
 */
 const startRoleTest = () => startType(ROLE_TEST, ROLE_TEST, []);
+
+const redirecting = ref(false);
+
+// QUIZ-952. Read once: Stripe sends the player back with ?checkout=success.
+const isReturnFromCheckout = isCheckoutReturn(globalThis.location.search);
+if (globalThis.location.search.includes('checkout=')) {
+  globalThis.history.replaceState(globalThis.history.state, '', withoutCheckout(globalThis.location.href));
+}
+
+/**
+Sends the player to Auth0. QUIZ-963, QUIZ-966: when the login does not start,
+the browser stays here, so the button works again and the page says so.
+*/
+const startLogin = async () => {
+  redirecting.value = true;
+  try {
+    await session.logIn();
+  } catch {
+    redirecting.value = false;
+    error.value = LOGIN_NOT_STARTED;
+  }
+};
+
+/**
+Goes to a Stripe page, or says that it could not open.
+*/
+const goToStripe = async (sessionUrlFor: typeof checkoutUrl) => {
+  error.value = absent;
+  redirecting.value = true;
+  const token = await session.token();
+  // The page still shows a login, but Auth0 gave no token for it. Only a new
+  // login can fix that, so the player is told and sent to one.
+  if (!token) {
+    error.value = LOGIN_EXPIRED;
+    await startLogin();
+    return;
+  }
+  const url = await sessionUrlFor(properties.hostAddress, token, track.value!.id);
+  if (url === ALREADY_SUBSCRIBED) {
+    redirecting.value = false;
+    error.value = ALREADY_SUBSCRIBED_MESSAGE;
+    return;
+  }
+  if (url) {
+    globalThis.location.assign(url);
+    return;
+  }
+  redirecting.value = false;
+  error.value = 'The billing page did not open. Try again.';
+};
+
+/**
+QUIZ-952. A player with no account logs in first, because a GUID cannot pay.
+*/
+const subscribe = async () => {
+  if (!session.isAuthenticated.value) {
+    error.value = absent;
+    await startLogin();
+    return;
+  }
+  await goToStripe(checkoutUrl);
+};
+
+const openPortal = () => goToStripe(portalUrl);
 
 const startType = async (startingId: string, questionerType: string, tags: string[]) => {
   error.value = absent;
@@ -433,6 +553,21 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 .track-test__note {
   margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: var(--type-sm);
+  color: var(--color-text-secondary);
+}
+
+.track-billing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.track-billing__note {
   font-family: var(--font-body);
   font-size: var(--type-sm);
   color: var(--color-text-secondary);

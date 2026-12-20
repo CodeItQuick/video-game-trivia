@@ -139,6 +139,87 @@ as `prompting` does, because a new track starts every player at the entry tier.
   during the run stays with `agentic_coding`, and the wording of one prompt stays
   with `prompting`. The general ability of a model to plan is not graded here.
 
+**`pilot_delivery` was added on 2026-12-19 by QUIZ-987**, for the Pilots &
+Handover branch of the Forward Deployment Engineer track (E69). It owns what a
+forward deployment engineer does at the end of a customer engagement: the
+success criteria of a pilot, the move from a pilot or proof of concept to
+production use, the handover to a customer team, and the knowledge transfer and
+documentation that a customer team uses after the handover. It lists all four
+tiers, as `prompting` does. Three bounds apply (ADR 0003):
+
+- **`devops` keeps** deployment and release practice: continuous delivery and
+  deployment, release cadence, feature toggles, canary and gradual rollout,
+  change approval and build pipelines (`devops-01` to `-93`). This ledger grades
+  whether a pilot becomes a system that a customer uses and owns. How the
+  release is shipped is not graded here.
+- **`solution_scoping` keeps** estimates, scope negotiation and build-or-buy
+  decisions, in its own ledger. This ledger starts after the scope is agreed.
+- **`code_quality` keeps** code comments and readability (`code_quality-26`,
+  `-53` to `-56`). This ledger grades documents that a receiving team uses.
+
+**`customer_discovery` was added on 2026-12-19 by QUIZ-981**, for the first
+branch of the Forward Deployment Engineer track (E69). It owns what an engineer
+on a customer site does before a solution exists: problem interviews,
+requirement elicitation with a customer, finding the real user and the real
+stakeholders, and the cost of a wrong problem statement. Its people are human.
+An LLM that runs or helps an elicitation stays with `agent_specs`.
+
+Two lines bound it, under ADR 0003:
+
+- **Against `agile`.** The `agile` ledger owns what happens inside the delivery
+  cycle: user stories and their quality (`agile-109`, `agile-110`), estimation,
+  sprints, retrospectives, early and frequent user feedback during iterations
+  (`agile-113`), and the agile requirements risks of `agile-08`. This ledger
+  stops at the first build. It never grades a backlog, a story or a sprint
+  practice.
+- **Against leadership.** The `leadership` bank measures style: decision style,
+  assertion against collaboration, direction against facilitation, and task
+  against people. This ledger never grades how an engineer leads, persuades,
+  negotiates with or manages stakeholders. It grades who the stakeholders are
+  and what the engineer learns from them.
+
+Definitional facts stay out, as in `security`. What a persona or a JAD session
+is, is not an empirical claim.
+
+**`systems_integration` was added on 2026-12-19 by QUIZ-985**, for the
+`systems-integration` branch of the Forward Deployment Engineer track (E69). It
+owns what happens when a forward deployment engineer connects to customer
+systems that the engineer does not own: dependence on a provider API and its
+change, data contracts and data exchanged across an organization boundary,
+legacy system integration, authentication across an organization boundary, and
+failure at an integration point. ADR 0003 sets three lines:
+
+- **Against `api_design`.** `api_design` owns the interface that you design and
+  publish: HTTP semantics, status codes, how you version and deprecate your own
+  API, how you classify a change to your own contract, and the names of the
+  patterns that protect your own service. `systems_integration` owns the
+  interface that you consume and cannot change: what a provider measurably does
+  to its clients, and what goes wrong at the connection.
+- **Against `security`.** `security` owns vulnerabilities, multi-factor
+  authentication, token handling and every attack on a sign-in protocol.
+  `systems_integration` owns the adoption, the agreements and the conformance
+  gaps of identity federation between two organizations.
+- **Against `databases` and `system_design`.** Schema evolution inside one owned
+  database stays with `databases`. The outcome of a migration to microservices
+  stays with `system_design`.
+
+**`solution_scoping` was added on 2026-12-19 by QUIZ-983**, for the Solution
+Scoping branch of the Forward Deployment Engineer track (E69). It owns the
+commitment that an engineer makes to a customer about a software solution:
+software estimates as a commitment and their overrun risk, the contract and
+bidding process, scope negotiation with a customer, build-or-buy choices, and
+proofs of concept against production builds. Two neighbours bound it (ADR 0003):
+
+- **`agile` keeps how an estimate is produced inside a team.** Estimation
+  techniques, story points and velocity, expert judgment against models, and the
+  biases of the estimator (anchoring, optimism, the Cone of Uncertainty) stay in
+  `docs/research/practice/agile.md` (`agile-17` to `-23`, `-60`, `-61`, `-71` to
+  `-76`, `-102` to `-108`), and so does sprint-level story selection. This ledger
+  grades what happens to the estimate after it becomes a price or a promise.
+- **`customer_discovery` keeps problem interviews and requirement elicitation.**
+  This ledger starts when a requirement exists and its cost, priority or change
+  is negotiated.
+
 **`security` was moved in on 2026-08-30 by QUIZ-092**, and its bank splits the
 same way. Most of it is definitional: what SAST stands for, what a salt is, the
 difference between authentication and authorisation. None of that is an empirical

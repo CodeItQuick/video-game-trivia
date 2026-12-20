@@ -2,9 +2,13 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import RoleTrack from '../../../src/features/role-track/RoleTrack.vue';
 import { HOST } from '../../support/api';
-import { mockFetchByPath, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
+import { mockFetchByPath, mockFetchByPathRefusing, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
 import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
 import { unbuiltBranchStanding } from '../../fixtures/api.json';
+import { setAuth0Hook } from '../../../src/auth';
+import { LOGGED_OUT, expiredAuth, fakeAuth } from '../../support/auth';
+import { noAuth0Hook } from '../../fixtures/auth.json';
+import { noHistoryState } from '../../fixtures/browser.json';
 
 /**
 QUIZ-118. The page draws the role graph the server sends. It computes only
@@ -102,6 +106,17 @@ describe('RoleTrack branch card', () => {
     const agenticCodingLink = wrapper.find('#branch-agentic-coding a.branch__link');
     const agenticCodingLinkAttribute = agenticCodingLink.attributes('href');
     expect(agenticCodingLinkAttribute).toBe('?lessons=agentic_coding');
+  });
+
+  // QUIZ-994. A branch two tracks share links back to the track it was opened from.
+  it('names its own track in the link to the lessons', async () => {
+    mockFetchJson({ ...TRACK, branches: [PROMPTING] });
+    const wrapper = mount(RoleTrack, { props: { hostAddress: HOST, trackId: 'forward-deployment-engineer' } });
+    await flushPromises();
+
+    const promptingLink = wrapper.find('#branch-prompting a.branch__link');
+    const promptingLinkAttribute = promptingLink.attributes('href');
+    expect(promptingLinkAttribute).toBe('?lessons=prompting&track=forward-deployment-engineer');
   });
 
   it('holds no button or link inside the card link', async () => {
@@ -606,5 +621,293 @@ describe('RoleTrack – the 10-question role test', () => {
     const fetchMock = vi.mocked(fetch);
     const aTaggedRequest = expect.stringContaining('tags=');
     expect(fetchMock).not.toHaveBeenCalledWith(aTaggedRequest);
+  });
+});
+
+// QUIZ-953. Billing is on and the player has no subscription.
+describe('RoleTrack with billing on', () => {
+  const LOCKED_TRACK = {
+    ...TRACK,
+    billing: { enabled: true, subscribed: false },
+    branches: [branch('fundamentals', 'Fundamentals', 'developer'), { ...SENIOR_CONCURRENCY, locked: true }],
+  };
+
+  it('marks a locked branch in words', async () => {
+    mockFetchJson(LOCKED_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const chipText = wrapper.get('#branch-concurrency .chip').text();
+    expect(chipText).toBe('Subscribers only');
+  });
+
+  it('says that the login page did not open when no Auth0 tenant is set', async () => {
+    mockFetchJson(LOCKED_TRACK);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('The login page did not open. Try again.');
+  });
+
+  it('asks a logged-out player to log in to subscribe', async () => {
+    mockFetchJson(LOCKED_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const buttonText = wrapper.get('#subscribe').text();
+    expect(buttonText).toBe('Log in to subscribe');
+  });
+});
+
+// QUIZ-953. The page shows a login, but Auth0 gives no token for it.
+
+describe('RoleTrack with an expired login', () => {
+  const BILLED_TRACK = { ...TRACK, billing: { enabled: true, subscribed: false } };
+
+  afterEach(() => setAuth0Hook(noAuth0Hook));
+
+  it('says on load that the login expired', async () => {
+    setAuth0Hook(expiredAuth);
+    mockFetchJson(BILLED_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('Your login expired. Log in again to continue.');
+  });
+
+  it('says nothing about the login when billing is off', async () => {
+    setAuth0Hook(expiredAuth);
+    mockFetchJson({ ...TRACK, billing: { enabled: false, subscribed: false } });
+
+    const wrapper = await mountTrack();
+
+    const banner = wrapper.find('.error-banner');
+    expect(banner.exists()).toBe(false);
+  });
+
+  it('does not start a login on load', async () => {
+    const auth = expiredAuth();
+    setAuth0Hook(() => auth);
+    mockFetchJson(BILLED_TRACK);
+
+    await mountTrack();
+
+    expect(auth.loginWithRedirect).not.toHaveBeenCalled();
+  });
+
+  it('turns the button back on when the login does not start', async () => {
+    const auth = expiredAuth();
+    vi.mocked(auth.loginWithRedirect).mockRejectedValue(new Error('bad configuration'));
+    setAuth0Hook(() => auth);
+    mockFetchJson(BILLED_TRACK);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#log-in-again').trigger('click');
+    await flushPromises();
+
+    // QUIZ-1008. The button only comes back on after a login that started.
+    expect(auth.loginWithRedirect).toHaveBeenCalledOnce();
+    const button = wrapper.get('#log-in-again');
+    expect([button.text(), button.attributes('disabled')]).toEqual(['Log in again', undefined]);
+  });
+
+  it('says that the login page did not open', async () => {
+    const auth = expiredAuth();
+    vi.mocked(auth.loginWithRedirect).mockRejectedValue(new Error('bad configuration'));
+    setAuth0Hook(() => auth);
+    mockFetchJson(BILLED_TRACK);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#log-in-again').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('The login page did not open. Try again.');
+  });
+
+  it('starts a new login', async () => {
+    const auth = expiredAuth();
+    setAuth0Hook(() => auth);
+    mockFetchJson(BILLED_TRACK);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#log-in-again').trigger('click');
+    await flushPromises();
+
+    expect(auth.loginWithRedirect).toHaveBeenCalledTimes(1);
+  });
+
+  // QUIZ-1008. The page loaded with a token, and the token failed later.
+  it('says that the login expired when the token fails at the click', async () => {
+    const getAccessTokenSilently = vi.fn();
+    getAccessTokenSilently.mockResolvedValueOnce('a-token').mockRejectedValue(new Error('login_required'));
+    setAuth0Hook(() => fakeAuth({ getAccessTokenSilently }));
+    mockFetchJson(BILLED_TRACK);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('Your login expired. Log in again to continue.');
+  });
+
+  it('shows no price to a player whose login expired', async () => {
+    setAuth0Hook(expiredAuth);
+    mockFetchJson(BILLED_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const billingText = wrapper.get('.track-billing').text();
+    expect(billingText).toBe('Log in again');
+  });
+});
+
+// QUIZ-964. Stripe sends the payer back with ?checkout=success.
+describe('RoleTrack after a Checkout', () => {
+  const BILLED_TRACK = { ...TRACK, billing: { enabled: true, subscribed: true } };
+
+  afterEach(() => globalThis.history.replaceState(noHistoryState, '', '/'));
+
+  // QUIZ-1008.
+  it('says that the payment was received', async () => {
+    globalThis.history.replaceState(noHistoryState, '', '/?track=backend-developer&checkout=success');
+    mockFetchJson(BILLED_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const note = wrapper.get('.track-billing__note[role="status"]').text();
+    expect(note).toBe('Payment received. If a branch still shows as locked, reload the page in a moment.');
+  });
+
+  it('removes the checkout parameter from the address', async () => {
+    globalThis.history.replaceState(noHistoryState, '', '/?track=backend-developer&checkout=success');
+    mockFetchJson(BILLED_TRACK);
+
+    await mountTrack();
+
+    expect(globalThis.location.search).toBe('?track=backend-developer');
+  });
+
+  it('does not say again that the payment was received', async () => {
+    globalThis.history.replaceState(noHistoryState, '', '/?track=backend-developer&checkout=success');
+    mockFetchJson(BILLED_TRACK);
+    const first = await mountTrack();
+    first.unmount();
+
+    const remounted = await mountTrack();
+
+    const notices = remounted.findAll('.track-billing__note[role="status"]');
+    expect(notices).toHaveLength(0);
+  });
+});
+
+// QUIZ-965. The paid path for a logged-in player.
+describe('RoleTrack for a logged-in player', () => {
+  const OPEN_TRACK = { ...TRACK, billing: { enabled: true, subscribed: false } };
+  const PAID_TRACK = { ...TRACK, billing: { enabled: true, subscribed: true } };
+  const PAYMENT_DUE_TRACK = { ...TRACK, billing: { enabled: true, subscribed: false, paymentDue: true } };
+
+  afterEach(() => setAuth0Hook(noAuth0Hook));
+
+  it('offers Manage subscription to a subscriber', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchJson(PAID_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const label = wrapper.get('#manage-subscription').text();
+    expect(label).toBe('Manage subscription');
+  });
+
+  it('offers Manage subscription to a player whose payment failed', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchJson(PAYMENT_DUE_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const label = wrapper.get('#manage-subscription').text();
+    expect(label).toBe('Manage subscription');
+  });
+
+  it('tells a player whose payment failed to update the card', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchJson(PAYMENT_DUE_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const note = wrapper.get('.track-billing__note[role="status"]').text();
+    expect(note).toBe('Your last payment failed. Update your card to open the paid branches again.');
+  });
+
+  it('offers Subscribe to a player who is not subscribed', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchJson(OPEN_TRACK);
+
+    const wrapper = await mountTrack();
+
+    const label = wrapper.get('#subscribe').text();
+    expect(label).toBe('Subscribe');
+  });
+
+  it('goes to the Checkout page', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchByPath({ '/api/checkout': { url: 'https://checkout.stripe.test/session' } }, OPEN_TRACK);
+    const assign = vi.fn();
+    vi.stubGlobal('location', { search: '', href: 'http://localhost:3000/', assign });
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    expect(assign).toHaveBeenCalledWith('https://checkout.stripe.test/session');
+  });
+
+  // QUIZ-1004. The webhook landed after the page loaded.
+  it('tells a player who already pays to reload the page', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchByPathRefusing({}, OPEN_TRACK, '/api/checkout', 409);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('You already have a subscription. Reload the page to manage it.');
+  });
+
+  it('says that the billing page did not open', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchByPath({ '/api/checkout': {} }, OPEN_TRACK);
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('The billing page did not open. Try again.');
+  });
+});
+
+// QUIZ-966. A logged-out player whose login does not start.
+describe('RoleTrack for a logged-out player', () => {
+  afterEach(() => setAuth0Hook(noAuth0Hook));
+
+  it('says that the login page did not open', async () => {
+    const auth = fakeAuth(LOGGED_OUT);
+    vi.mocked(auth.loginWithRedirect).mockRejectedValue(new Error('bad configuration'));
+    setAuth0Hook(() => auth);
+    mockFetchJson({ ...TRACK, billing: { enabled: true, subscribed: false } });
+    const wrapper = await mountTrack();
+
+    await wrapper.get('#subscribe').trigger('click');
+    await flushPromises();
+
+    const errorText = wrapper.get('.error-banner span').text();
+    expect(errorText).toBe('The login page did not open. Try again.');
   });
 });

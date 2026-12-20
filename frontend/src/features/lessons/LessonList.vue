@@ -6,13 +6,16 @@ import { useAuthSession } from '../../auth-session';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { rememberedStep } from './lesson-steps';
 import { startQuiz } from '../../start-quiz';
+import { LOGIN_EXPIRED, SUBSCRIPTION_REQUIRED } from '../../billing';
 import absentValues from '../../absent.json';
+import { withTrack } from '../../lesson-link';
 
 const { absent } = absentValues;
 
 const properties = defineProps<{
   hostAddress: string;
   area: string;
+  track?: string;
 }>();
 
 const emit = defineEmits<{
@@ -36,7 +39,7 @@ const load = async () => {
     const token = await session.token();
     const encodedArea = encodeURIComponent(properties.area);
     const player = playerId();
-    const lessonsUrl = `${properties.hostAddress}/api/lessons?area=${encodedArea}&player_id=${player}`;
+    const lessonsUrl = withTrack(`${properties.hostAddress}/api/lessons?area=${encodedArea}&player_id=${player}`, properties.track);
     const authorization = token ? [{ headers: { Authorization: `Bearer ${token}` } }] : [];
     const response = await fetch(lessonsUrl, ...authorization);
     if (!response.ok) {
@@ -136,10 +139,11 @@ const sections = computed(() => {
 
 // QUIZ-675. A started lesson opens where this browser left it, and a completed one on step 1.
 const lessonHref = (lesson: Summary) => {
-  const firstStepHref = `?lesson=${lesson.id}`;
+  const trackId = listing.value?.trackId;
+  const firstStepHref = withTrack(`?lesson=${lesson.id}`, trackId);
   if (lesson.status !== 'started') {return firstStepHref;}
   const step = rememberedStep(lesson.id);
-  const resumeHref = `?lesson=${lesson.id}&step=${step}`;
+  const resumeHref = withTrack(`?lesson=${lesson.id}&step=${step}`, trackId);
   return step > 1 ? resumeHref : firstStepHref;
 };
 // QUIZ-705. The tab names the branch once the track says what it is called.
@@ -212,7 +216,12 @@ const startTopicQuiz = async (topic: string | null) => {
       const startedTopic = topic ?? undefined;
       emit('gameCreated', started.sessionId, questionerType, started.notice, startedTopic);
     }
-    else {quizError.value = started.error;}
+    else {
+      // QUIZ-1003. A subscriber whose login expired is anonymous to the server,
+      // so the 402 is told as an expired login, not as a price.
+      const isLoginExpired = !token && session.isAuthenticated.value && started.error === SUBSCRIPTION_REQUIRED;
+      quizError.value = isLoginExpired ? LOGIN_EXPIRED : started.error;
+    }
   } finally {
     starting.value = absent;
   }

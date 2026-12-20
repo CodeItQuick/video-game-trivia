@@ -28,6 +28,8 @@ QUIZ-892: Backend Developer is unlisted until its branches have lessons.
 export const LINKABLE_TRACKS: readonly LinkableTrack[] = [
   { id: 'backend-developer', label: 'Backend Developer', listed: false },
   { id: 'ai-assisted-developer', label: 'AI-Assisted Developer', listed: true },
+  // E69. Listed once its four FDE branches had lessons (QUIZ-993).
+  { id: 'forward-deployment-engineer', label: 'Forward Deployment Engineer', listed: true },
 ];
 
 /**

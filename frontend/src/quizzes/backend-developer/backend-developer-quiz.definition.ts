@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import backendDeveloperGameOver from './GameOver.vue';
+import { roleTestGameOver } from '../../components/role-test-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 /**
@@ -20,6 +20,6 @@ export const backendDeveloperQuizDefinition: QuizDefinition = {
   questionerType: 'backend-developer',
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: backendDeveloperGameOver,
+  gameOverComponent: roleTestGameOver('Backend Developer'),
   statisticsComponent: TieredStatistics,
 };

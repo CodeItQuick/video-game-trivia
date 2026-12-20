@@ -3,7 +3,7 @@
 // Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs, systems_integration, customer_discovery, solution_scoping, pilot_delivery
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.citationsByStem = void 0;
 const software_testing_js_1 = require("./citations/software-testing.js");
@@ -27,6 +27,10 @@ const agentic_coding_js_1 = require("./citations/agentic-coding.js");
 const ai_security_js_1 = require("./citations/ai-security.js");
 const vibe_coding_js_1 = require("./citations/vibe-coding.js");
 const agent_specs_js_1 = require("./citations/agent-specs.js");
+const systems_integration_js_1 = require("./citations/systems-integration.js");
+const customer_discovery_js_1 = require("./citations/customer-discovery.js");
+const solution_scoping_js_1 = require("./citations/solution-scoping.js");
+const pilot_delivery_js_1 = require("./citations/pilot-delivery.js");
 // Keyed by the exact question stem. TieredQuestioner receives bare question
 // arrays with no file identity, so the stem is what both sides can agree on.
 // The generator fails if a ledger reference no longer resolves, which is what
@@ -57,6 +61,10 @@ const entriesByStem = Object.entries({
     ...ai_security_js_1.citations,
     ...vibe_coding_js_1.citations,
     ...agent_specs_js_1.citations,
+    ...systems_integration_js_1.citations,
+    ...customer_discovery_js_1.citations,
+    ...solution_scoping_js_1.citations,
+    ...pilot_delivery_js_1.citations,
 });
 entriesByStem.sort(([a], [b]) => {
     const order = a.localeCompare(b);

@@ -29,6 +29,10 @@ import { AIGovernanceQuestioner } from '../src/questioners/ai-governance-questio
 import { AgenticCodingQuestioner } from '../src/questioners/agentic-coding-questioner.js';
 import { VibeCodingQuestioner } from '../src/questioners/vibe-coding-questioner.js';
 import { AgentSpecsQuestioner } from '../src/questioners/agent-specs-questioner.js';
+import { PilotDeliveryQuestioner } from '../src/questioners/pilot-delivery-questioner.js';
+import { SolutionScopingQuestioner } from '../src/questioners/solution-scoping-questioner.js';
+import { CustomerDiscoveryQuestioner } from '../src/questioners/customer-discovery-questioner.js';
+import { SystemsIntegrationQuestioner } from '../src/questioners/systems-integration-questioner.js';
 import { AISecurityQuestioner } from '../src/questioners/ai-security-questioner.js';
 
 describe('QuestionerFactory', () => {
@@ -299,6 +303,54 @@ describe('the agent-specs questioner, E25', () => {
 
     it('gives the bank a ten-question sitting', () => {
         const questioner = QuestionerFactory.create('agent-specs');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
+    });
+});
+
+describe('the systems-integration questioner, QUIZ-986', () => {
+    it('creates a SystemsIntegrationQuestioner for systems-integration type', () => {
+        const questioner = QuestionerFactory.create('systems-integration');
+        expect(questioner).toBeInstanceOf(SystemsIntegrationQuestioner);
+    });
+
+    it('gives the bank a ten-question sitting', () => {
+        const questioner = QuestionerFactory.create('systems-integration');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
+    });
+});
+
+describe('the customer-discovery questioner, QUIZ-982', () => {
+    it('creates a CustomerDiscoveryQuestioner for customer-discovery type', () => {
+        const questioner = QuestionerFactory.create('customer-discovery');
+        expect(questioner).toBeInstanceOf(CustomerDiscoveryQuestioner);
+    });
+
+    it('gives the bank a ten-question sitting', () => {
+        const questioner = QuestionerFactory.create('customer-discovery');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
+    });
+});
+
+describe('the solution-scoping questioner, QUIZ-984', () => {
+    it('creates a SolutionScopingQuestioner for solution-scoping type', () => {
+        const questioner = QuestionerFactory.create('solution-scoping');
+        expect(questioner).toBeInstanceOf(SolutionScopingQuestioner);
+    });
+
+    it('gives the bank a ten-question sitting', () => {
+        const questioner = QuestionerFactory.create('solution-scoping');
+        expect(questioner.totalQuestionsNeeded).toBe(10);
+    });
+});
+
+describe('the pilot-delivery questioner, QUIZ-988', () => {
+    it('creates a PilotDeliveryQuestioner for pilot-delivery type', () => {
+        const questioner = QuestionerFactory.create('pilot-delivery');
+        expect(questioner).toBeInstanceOf(PilotDeliveryQuestioner);
+    });
+
+    it('gives the bank a ten-question sitting', () => {
+        const questioner = QuestionerFactory.create('pilot-delivery');
         expect(questioner.totalQuestionsNeeded).toBe(10);
     });
 });

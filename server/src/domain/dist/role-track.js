@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.roleTracks = exports.aiAssistedDeveloperTrack = exports.backendDeveloperTrack = void 0;
+exports.roleTracks = exports.forwardDeploymentEngineerTrack = exports.aiAssistedDeveloperTrack = exports.backendDeveloperTrack = void 0;
 exports.trackById = trackById;
 exports.isBuilt = isBuilt;
 exports.trackProblems = trackProblems;
@@ -51,7 +51,32 @@ exports.aiAssistedDeveloperTrack = {
         branch('ai-governance', 'Responsible AI', 'ai-governance', ['prompting']),
     ],
 };
-exports.roleTracks = [exports.backendDeveloperTrack, exports.aiAssistedDeveloperTrack];
+/**
+The third role, E69. Seven branches reuse banks of the other tracks, and four
+have FDE banks of their own (QUIZ-982 to QUIZ-988).
+
+The first branch must be an FDE bank: `paid-branch.ts` frees a bank on every
+track when it is first on any track, so a reused bank here would become free
+on the AI-Assisted Developer track too.
+*/
+exports.forwardDeploymentEngineerTrack = {
+    id: 'forward-deployment-engineer',
+    label: 'Forward Deployment Engineer',
+    branches: [
+        branch('customer-discovery', 'Customer Discovery', 'customer-discovery'),
+        branch('api-design', 'APIs & HTTP', 'api-design'),
+        branch('llm-apis', 'Building on LLM APIs', 'llm-apis'),
+        branch('solution-scoping', 'Solution Scoping', 'solution-scoping', ['customer-discovery']),
+        branch('systems-integration', 'Systems Integration', 'systems-integration', ['api-design']),
+        branch('context-retrieval', 'Context & Retrieval', 'context-retrieval', ['llm-apis']),
+        branch('llm-evaluation', 'Evaluating LLM Output', 'llm-evaluation', ['llm-apis']),
+        branch('agentic-coding', 'Agents & Tool Use', 'agentic-coding', ['llm-apis', 'context-retrieval']),
+        branch('security', 'Security', 'security', ['systems-integration']),
+        branch('observability', 'Observability', 'observability', ['systems-integration']),
+        branch('pilot-delivery', 'Pilots & Handover', 'pilot-delivery', ['solution-scoping', 'systems-integration']),
+    ],
+};
+exports.roleTracks = [exports.backendDeveloperTrack, exports.aiAssistedDeveloperTrack, exports.forwardDeploymentEngineerTrack];
 /**
 The track with this id, or undefined. Callers answer 404 on undefined.
 */

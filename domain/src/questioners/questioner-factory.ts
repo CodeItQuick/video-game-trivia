@@ -27,13 +27,17 @@ import { AIGovernanceQuestioner } from './ai-governance-questioner.js';
 import { AgenticCodingQuestioner } from './agentic-coding-questioner.js';
 import { VibeCodingQuestioner } from './vibe-coding-questioner.js';
 import { AgentSpecsQuestioner } from './agent-specs-questioner.js';
+import { PilotDeliveryQuestioner } from './pilot-delivery-questioner.js';
+import { SolutionScopingQuestioner } from './solution-scoping-questioner.js';
+import { CustomerDiscoveryQuestioner } from './customer-discovery-questioner.js';
+import { SystemsIntegrationQuestioner } from './systems-integration-questioner.js';
 import { AISecurityQuestioner } from './ai-security-questioner.js';
 // QUIZ-132. This and `role-track.js` import each other: the track names the
 // types the factory dispatches, and the factory builds a sitting out of the
 // track's branches. Both uses sit inside function bodies, so neither runs while
 // the modules are still loading.
 import { RoleTrackQuestioner } from './role-track-questioner.js';
-import { aiAssistedDeveloperTrack, backendDeveloperTrack, isBuilt, type RoleTrack } from '../role-track.js';
+import { aiAssistedDeveloperTrack, backendDeveloperTrack, forwardDeploymentEngineerTrack, isBuilt, type RoleTrack } from '../role-track.js';
 
 // Constructors rather than instances, so a bank is only loaded when a sitting
 // asks for it. An unlisted type still falls through to the developer bank, and
@@ -69,9 +73,14 @@ const QUESTIONERS: Record<string, () => IQuestioner> = {
     'ai-security': () => new AISecurityQuestioner(),
     'vibe-coding': () => new VibeCodingQuestioner(),
     'agent-specs': () => new AgentSpecsQuestioner(),
+    'pilot-delivery': () => new PilotDeliveryQuestioner(),
+    'solution-scoping': () => new SolutionScopingQuestioner(),
+    'customer-discovery': () => new CustomerDiscoveryQuestioner(),
+    'systems-integration': () => new SystemsIntegrationQuestioner(),
     // QUIZ-132. A role test is keyed by its track id.
     'backend-developer': () => roleTest(backendDeveloperTrack),
     'ai-assisted-developer': () => roleTest(aiAssistedDeveloperTrack),
+    'forward-deployment-engineer': () => roleTest(forwardDeploymentEngineerTrack),
 };
 
 /**

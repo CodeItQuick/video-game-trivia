@@ -48,7 +48,7 @@ describe('GET /api/track', () => {
         const response = await track();
         const body = JSON.parse(response.body);
 
-        const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'progress', 'questionerType', 'rating', 'topics'];
+        const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'locked', 'progress', 'questionerType', 'rating', 'topics'];
 
         const branchFields = body.branches.map((branch) => {
             const keys = Object.keys(branch);
@@ -95,6 +95,20 @@ describe('GET /api/track', () => {
         });
 
         expect(foreign).toEqual([]);
+    });
+
+    // E69. Every branch has a bank as of QUIZ-988.
+    it('serves the Forward Deployment Engineer track with every branch built', async () => {
+        const response = await track('?track=forward-deployment-engineer');
+        const { label, branches } = JSON.parse(response.body);
+
+        const unbuilt = branches.filter(branch => !branch.built);
+        const unbuiltTypes = unbuilt.map(branch => [branch.id, branch.questionerType]);
+        expect({ label, count: branches.length, unbuiltTypes }).toEqual({
+            label: 'Forward Deployment Engineer',
+            count: 11,
+            unbuiltTypes: [],
+        });
     });
 
     it('answers 404 for a track that does not exist', async () => {

@@ -9,7 +9,7 @@ import RoleTrack from '../features/role-track/RoleTrack.vue';
 import { quizRegistry } from '../quiz-registry/quiz-registry';
 import { startQuiz } from '../start-quiz';
 import { useAuthSession } from '../auth-session';
-import { lessonLinkFromLocation } from '../lesson-link';
+import { lessonLinkFromLocation, lessonTrackFromLocation } from '../lesson-link';
 import { DEFAULT_TRACK, LISTED_TRACKS, trackFromLocation } from '../track-link';
 import absentValues from '../absent.json';
 
@@ -34,6 +34,7 @@ const requestedLesson: string | undefined = lessonLink.kind === 'lesson' ? lesso
 const requestedStep = lessonLink.kind === 'lesson' ? lessonLink.step : 1;
 const requestedLessonArea: string | undefined = lessonLink.kind === 'list' ? lessonLink.area : undefined;
 const requestedFolkloreArea: string | undefined = lessonLink.kind === 'folklore' ? lessonLink.area : undefined;
+const lessonTrack = lessonTrackFromLocation(globalThis.location.search);
 const FolkloreList = defineAsyncComponent(() => import('../features/lessons/FolkloreList.vue'));
 const LessonList = defineAsyncComponent(() => import('../features/lessons/LessonList.vue'));
 const LessonPage = defineAsyncComponent(() => import('../features/lessons/LessonPage.vue'));
@@ -229,7 +230,7 @@ const handleBackToGame = () => {
 
         <!-- QUIZ-539. A lesson is read outside any sitting. -->
         <div v-else-if="currentPage === 'lesson' && requestedLesson">
-          <LessonPage :host-address="properties.hostAddress" :lesson-id="requestedLesson" :step="requestedStep" />
+          <LessonPage :host-address="properties.hostAddress" :lesson-id="requestedLesson" :step="requestedStep" :track="lessonTrack" />
         </div>
 
         <!-- QUIZ-540. The lessons of one branch. -->
@@ -237,13 +238,14 @@ const handleBackToGame = () => {
           <LessonList
             :host-address="properties.hostAddress"
             :area="requestedLessonArea"
+            :track="lessonTrack"
             @game-created="(id, type, note, drafted) => { currentPage = 'quiz'; topic = drafted ?? null; onGameCreated(id, type, note); }"
           />
         </div>
 
         <!-- QUIZ-492. The folklore of one area. -->
         <div v-else-if="currentPage === 'folklore' && requestedFolkloreArea">
-          <FolkloreList :host-address="properties.hostAddress" :area="requestedFolkloreArea" />
+          <FolkloreList :host-address="properties.hostAddress" :area="requestedFolkloreArea" :track="lessonTrack" />
         </div>
         <!-- QUIZ-308. A broken link says it is broken. -->
         <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card">

@@ -2086,6 +2086,11 @@ one arrives; guessing at it now would be a schema nobody can delete.
 paragraphs above. No code changed and no migration was written, which is the
 result: E14 closes with three tables keyed on `player_id` and no fourth.
 
+**Reopened 2026-12-19 by the user, in QUIZ-951.** The second condition above
+came true. A Stripe subscription is an attribute that Auth0 does not hold and
+that every device must see. Migration `012_users.sql` (QUIZ-952) adds a
+`users` table keyed by the Auth0 `sub`, with the billing state only.
+
 ---
 
 ## Summary Table

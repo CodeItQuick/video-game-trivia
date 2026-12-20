@@ -7,6 +7,9 @@ import { mountAndFlush } from '../../support/mounting';
 import { classesAt, hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
 import { lastLesson } from '../../fixtures/api.json';
 import { noHistoryState } from '../../fixtures/browser.json';
+import { setAuth0Hook } from '../../../src/auth';
+import { expiredAuth, fakeAuth } from '../../support/auth';
+import { noAuth0Hook } from '../../fixtures/auth.json';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -97,6 +100,16 @@ const guessOnStepTwo = async (wrapper: Awaited<ReturnType<typeof mountLesson>>, 
 };
 
 describe('LessonPage', () => {
+  // QUIZ-994. The track in the page URL reaches the API, so a shared branch links back to it.
+  it('asks for the lesson with the track the player came from', async () => {
+    mockFetchJson(LESSON);
+
+    await mountAndFlush(LessonPage, { hostAddress: HOST, lessonId: 'tool-selection', track: 'forward-deployment-engineer' });
+
+    const lessonUrl = vi.mocked(fetch).mock.calls[0]?.[0];
+    expect(lessonUrl).toBe(`${HOST}/api/lessons/tool-selection?track=forward-deployment-engineer`);
+  });
+
   it('lists the graded steps, then shows the step without a claim as the takeaway', async () => {
     mockFetchJson(LESSON);
 
@@ -146,7 +159,7 @@ describe('LessonPage', () => {
     const notCoveredHref = hrefAt(wrapper, '.lesson-not-covered a');
     expect(bossQuestion).toBe('Which tool?');
     expect(notCovered).toBe('This lesson does not cover memory. Read that lesson');
-    expect(notCoveredHref).toBe('?lesson=agent-memory');
+    expect(notCoveredHref).toBe('?lesson=agent-memory&track=ai-assisted-developer');
   });
 
   // QUIZ-706.
@@ -255,8 +268,8 @@ describe('LessonPage', () => {
 
     const backHref = hrefAt(wrapper, '.lesson-step-back');
     const nextHref = hrefAt(wrapper, '.lesson-step-next');
-    expect(backHref).toBe('?lesson=tool-selection&step=1');
-    expect(nextHref).toBe('?lesson=tool-selection&step=3');
+    expect(backHref).toBe('?lesson=tool-selection&step=1&track=ai-assisted-developer');
+    expect(nextHref).toBe('?lesson=tool-selection&step=3&track=ai-assisted-developer');
   });
 
   // QUIZ-672. One filled button: the game's own until it shows its finding, then the page's.
@@ -288,7 +301,7 @@ describe('LessonPage', () => {
     const stepBack = wrapper.find('.lesson-step-back');
     await stepBack.trigger('click', { button: 0 });
 
-    expect(globalThis.location.search).toBe('?lesson=tool-selection&step=2');
+    expect(globalThis.location.search).toBe('?lesson=tool-selection&step=2&track=ai-assisted-developer');
     const stepCount = textAt(wrapper, '.lesson-step-count');
     const gameValues = textsAt(wrapper, '.game-value');
     expect(stepCount).toBe('Step 2 of 8');
@@ -346,7 +359,7 @@ describe('LessonPage', () => {
     const link = wrapper.find('.lesson-next-lesson');
     const linkHref = link.attributes('href');
     const linkText = link.text();
-    expect(linkHref).toBe('?lesson=tool-returns-and-server-claims');
+    expect(linkHref).toBe('?lesson=tool-returns-and-server-claims&track=ai-assisted-developer');
     expect(linkText).toBe('Next lesson: What a tool returns →');
   });
 
@@ -538,7 +551,7 @@ describe('LessonPage', () => {
     const wrapper = await mountLesson(3);
 
     const listHref = hrefAt(wrapper, '.lesson-list-link');
-    expect(listHref).toBe('?lessons=agentic_coding');
+    expect(listHref).toBe('?lessons=agentic_coding&track=ai-assisted-developer');
   });
 
   // QUIZ-892. The track the app opens on is AI-Assisted Developer.
@@ -758,5 +771,99 @@ describe('LessonPage ship-it hook', () => {
     const stepCount = textAt(wrapper, '.lesson-step-count');
     expect(headings).toEqual(['Ship It']);
     expect(stepCount).toBe('Step 5 of 7');
+  });
+});
+
+// QUIZ-953. A lesson of a paid branch, for a player with no subscription.
+describe('LessonPage on a locked branch', () => {
+  it('says that the lesson needs a subscription', async () => {
+    mockFetchStatus(402);
+
+    const wrapper = await mountLesson();
+
+    const lockedText = wrapper.get('#lesson-locked p').text();
+    expect(lockedText).toBe('This branch needs a subscription. The first branch of each track is free.');
+  });
+});
+
+// QUIZ-961. A subscriber whose login expired gets a 402 for a paid lesson.
+describe('LessonPage with an expired login', () => {
+  afterEach(() => setAuth0Hook(noAuth0Hook));
+
+  it('says that the login expired', async () => {
+    setAuth0Hook(expiredAuth);
+    mockFetchStatus(402);
+
+    const wrapper = await mountLesson();
+
+    const lockedText = wrapper.get('#lesson-locked p').text();
+    expect(lockedText).toBe('Your login expired. Log in again to continue.');
+  });
+
+  it('says that the login page did not open', async () => {
+    const auth = expiredAuth();
+    vi.mocked(auth.loginWithRedirect).mockRejectedValue(new Error('bad configuration'));
+    setAuth0Hook(() => auth);
+    mockFetchStatus(402);
+    const wrapper = await mountLesson();
+
+    await wrapper.get('#lesson-log-in').trigger('click');
+    await flushPromises();
+
+    const alertText = wrapper.get('#lesson-locked [role="alert"]').text();
+    expect(alertText).toBe('The login page did not open. Try again.');
+  });
+
+  // QUIZ-977. The button leaves "Opening…" when the login does not start.
+  it('turns its button back on when the login does not start', async () => {
+    const auth = expiredAuth();
+    vi.mocked(auth.loginWithRedirect).mockRejectedValue(new Error('bad configuration'));
+    setAuth0Hook(() => auth);
+    mockFetchStatus(402);
+    const wrapper = await mountLesson();
+
+    await wrapper.get('#lesson-log-in').trigger('click');
+    await flushPromises();
+
+    const button = wrapper.get('#lesson-log-in');
+    expect([button.text(), button.attributes('disabled')]).toEqual(['Log in again', undefined]);
+  });
+
+  it('shows "Opening…" on its button while the login starts', async () => {
+    const auth = expiredAuth();
+    setAuth0Hook(() => auth);
+    mockFetchStatus(402);
+    const wrapper = await mountLesson();
+
+    await wrapper.get('#lesson-log-in').trigger('click');
+
+    const button = wrapper.get('#lesson-log-in');
+    expect([button.text(), button.attributes('disabled')]).toEqual(['Opening…', '']);
+  });
+
+  it('starts a new login from its button', async () => {
+    const auth = expiredAuth();
+    setAuth0Hook(() => auth);
+    mockFetchStatus(402);
+    const wrapper = await mountLesson();
+
+    await wrapper.get('#lesson-log-in').trigger('click');
+
+    expect(auth.loginWithRedirect).toHaveBeenCalledTimes(1);
+  });
+});
+
+// QUIZ-962. A subscriber opens a paid lesson only with the token.
+describe('LessonPage for a logged-in player', () => {
+  afterEach(() => setAuth0Hook(noAuth0Hook));
+
+  it('sends the token with the lesson request', async () => {
+    setAuth0Hook(() => fakeAuth());
+    mockFetchStatus(402);
+
+    await mountLesson();
+
+    const lessonRequest = vi.mocked(fetch).mock.calls[0]?.[1];
+    expect(lessonRequest).toEqual({ headers: { Authorization: 'Bearer a-token' } });
   });
 });

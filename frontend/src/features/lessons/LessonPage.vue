@@ -12,38 +12,69 @@ import BossFight from './BossFight.vue';
 import EvidenceBadges from './EvidenceBadges.vue';
 import { lessonSteps, rememberStep } from './lesson-steps';
 import type { LessonView } from './lesson-types';
-import { lessonLinkFromLocation } from '../../lesson-link';
+import { lessonLinkFromLocation, withTrack } from '../../lesson-link';
 import { DEFAULT_TRACK } from '../../track-link';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
+import { LOGIN_EXPIRED, LOGIN_NOT_STARTED, SUBSCRIPTION_REQUIRED } from '../../billing';
 import absentValues from '../../absent.json';
 
 const { absent } = absentValues;
 
-const { hostAddress, lessonId, step: initialStep = 1 } = defineProps<{
+const { hostAddress, lessonId, step: initialStep = 1, track } = defineProps<{
   hostAddress: string;
   lessonId: string;
   step?: number;
+  track?: string;
 }>();
 
 const lesson = ref<LessonView>();
 const loading = ref(true);
 const notFound = ref(false);
+// QUIZ-953. The lesson belongs to a branch that needs a subscription.
+const locked = ref(false);
 const error = ref<string>();
 
 const session = useAuthSession();
+const isLoginExpired = ref(false);
+const isLoggingIn = ref(false);
+const loginError = ref<string>();
+
+/**
+QUIZ-963. A login that does not start turns the button back on and says so.
+*/
+const logInAgain = async () => {
+  isLoggingIn.value = true;
+  loginError.value = undefined;
+  try {
+    await session.logIn();
+  } catch {
+    isLoggingIn.value = false;
+    loginError.value = LOGIN_NOT_STARTED;
+  }
+};
 
 const load = async () => {
   loading.value = true;
   error.value = undefined;
   notFound.value = false;
+  locked.value = false;
   try {
     const encodedLessonId = encodeURIComponent(lessonId);
-    const lessonUrl = `${hostAddress}/api/lessons/${encodedLessonId}`;
-    const response = await fetch(lessonUrl);
+    const lessonUrl = withTrack(`${hostAddress}/api/lessons/${encodedLessonId}`, track);
+    // QUIZ-953. The token opens a paid lesson for a subscriber.
+    const token = await session.token();
+    const authorization = token ? [{ headers: { Authorization: `Bearer ${token}` } }] : [];
+    const response = await fetch(lessonUrl, ...authorization);
     if (response.status === 404) {
       notFound.value = true;
+      return;
+    }
+    if (response.status === 402) {
+      locked.value = true;
+      // QUIZ-961. A subscriber whose login expired is not asked to pay again.
+      isLoginExpired.value = !token && session.isAuthenticated.value;
       return;
     }
     if (!response.ok) {
@@ -101,7 +132,7 @@ const loadSeeLessonTitle = async () => {
   if (!seeLessonId || isNextLesson) {return;}
   try {
     const encodedArea = encodeURIComponent(lesson.value!.area);
-    const listingUrl = `${hostAddress}/api/lessons?area=${encodedArea}`;
+    const listingUrl = withTrack(`${hostAddress}/api/lessons?area=${encodedArea}`, track);
     const response = await fetch(listingUrl);
     if (!response.ok) {return;}
     const listing: { lessons: { id: string; title: string }[] } = await response.json();
@@ -198,7 +229,7 @@ watch(() => finishedByStep.close, isDone => {
   if (!isDone) {return;}
   void recordProgress(true);
 });
-const stepHref = (index: number) => `?lesson=${encodeURIComponent(lessonId)}&step=${index + 1}`;
+const stepHref = (index: number) => withTrack(`?lesson=${encodeURIComponent(lessonId)}&step=${index + 1}`, lesson.value?.trackId);
 
 // QUIZ-673. A step change is a history entry, not a page load. A modified click still opens a new tab.
 const pageTop = ref<HTMLElement>();
@@ -269,6 +300,22 @@ onUnmounted(() => {
       <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline lesson-not-found-track">Go to the {{ DEFAULT_TRACK.label }} track</a>
     </section>
 
+    <section v-else-if="locked" id="lesson-locked" class="rounded border border-border-control bg-surface p-4">
+      <template v-if="isLoginExpired">
+        <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">Log in again</h1>
+        <p class="mb-4">{{ LOGIN_EXPIRED }}</p>
+        <p v-if="loginError" class="mb-4" role="alert">{{ loginError }}</p>
+        <AppButton id="lesson-log-in" :disabled="isLoggingIn" @click="logInAgain">
+          {{ isLoggingIn ? 'Opening…' : 'Log in again' }}
+        </AppButton>
+      </template>
+      <template v-else>
+        <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-4">Subscribers only</h1>
+        <p class="mb-4">{{ SUBSCRIPTION_REQUIRED }}</p>
+        <a :href="`?track=${DEFAULT_TRACK.id}`" class="text-sage underline">Subscribe on the {{ DEFAULT_TRACK.label }} track</a>
+      </template>
+    </section>
+
     <div v-else-if="!lesson" class="error-banner" role="alert">
       <span>{{ error }}</span>
       <button type="button" class="error-dismiss" @click="load">Try again</button>
@@ -276,7 +323,7 @@ onUnmounted(() => {
 
     <template v-else>
       <!-- QUIZ-677. Every step has a way out to the list of its branch. -->
-      <a :href="`?lessons=${lesson.area}`" class="lesson-list-link inline-block text-(length:--type-sm) text-sage underline mb-2">All lessons</a>
+      <a :href="withTrack(`?lessons=${lesson.area}`, lesson.trackId)" class="lesson-list-link inline-block text-(length:--type-sm) text-sage underline mb-2">All lessons</a>
       <!-- QUIZ-682. The step heading is the main heading. The lesson title and the
            counter sit above it, small, and the counter is not styled as a content label. -->
       <p class="lesson-title font-semibold">{{ lesson.title }}</p>
@@ -357,7 +404,7 @@ onUnmounted(() => {
           <BossFight v-if="lesson.questions?.length" :questions="lesson.questions" @finished="finishedByStep.close = $event" />
           <p class="lesson-not-covered text-(length:--type-sm) mt-3">
             {{ lesson.bossFight.notCovered }}
-            <a v-if="showSeeLesson" :href="`?lesson=${lesson.bossFight.seeLessonId}`" class="text-sage underline" @click="recordProgress(true)">{{ seeLessonTitle ? `Read “${seeLessonTitle}”` : 'Read that lesson' }}</a>
+            <a v-if="showSeeLesson" :href="withTrack(`?lesson=${lesson.bossFight.seeLessonId}`, lesson.trackId)" class="text-sage underline" @click="recordProgress(true)">{{ seeLessonTitle ? `Read “${seeLessonTitle}”` : 'Read that lesson' }}</a>
           </p>
         </template>
         <p v-else>{{ lesson.close }}</p>
@@ -368,7 +415,7 @@ onUnmounted(() => {
       <div class="lesson-finish flex flex-col items-start gap-3 mb-8">
         <AppButton
           v-if="lesson.nextLesson"
-          :href="`?lesson=${encodeURIComponent(lesson.nextLesson.id)}`"
+          :href="withTrack(`?lesson=${encodeURIComponent(lesson.nextLesson.id)}`, lesson.trackId)"
           class="lesson-next-lesson"
         >
           Next lesson: {{ lesson.nextLesson.title }} →

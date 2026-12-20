@@ -15,6 +15,8 @@ const { createBranchProgress, progressDelta } = require('./branch-progress');
 const { createLessonProgress } = require('./lesson-progress');
 const { createTopicPasses, TOPIC_PASS_MARK } = require('./topic-pass');
 const { checkSchema } = require('./schema-check');
+const { createUsers } = require('./users');
+const { stripeConfig, createCheckoutUrl, createPortalUrl, didCancelSubscriptions, liveSubscriptionOf, verifiedEvent, applyEvent } = require('./stripe');
 const {
     questionerForPlayer,
     roleTrackForPlayer,
@@ -38,6 +40,7 @@ const { folkloreFor } = require('./domain/dist/folklore');
 const { citationsByStem } = require('./domain/dist/generated/practice-citations');
 const { branchRating, thresholdFor, doesReachThreshold } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
+const { isPaidQuestionerType, isPaidArea } = require('./domain/dist/paid-branch');
 const { absent } = require('./absent.json');
 
 const fastify = Fastify({
@@ -89,6 +92,8 @@ const progress = createBranchProgress({ logger: fastify.log });
 // QUIZ-658. Which lessons each player has completed, keyed the same way.
 const lessonProgress = createLessonProgress({ logger: fastify.log });
 const topicPasses = createTopicPasses({ logger: fastify.log });
+// QUIZ-952. The billing state of each account, keyed by the Auth0 subject.
+const users = createUsers({ logger: fastify.log });
 
 // QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
 // caller typed, and an account would be addressable by anyone who guessed it.
@@ -316,6 +321,39 @@ async function requireSession(request, reply) {
     return session;
 }
 
+/**
+The verified account of a request, or undefined. A GUID is not an account.
+*/
+function accountOf(request, identity) {
+    const isVerified = tokens.configured && Boolean(bearerToken(request)) && !identity.refused;
+    return isVerified ? identity.playerId : undefined;
+}
+
+/**
+QUIZ-953. True when the account of the request has a subscription that opens
+the paid branches. False with no account.
+*/
+async function isSubscribed(request, identity) {
+    const account = accountOf(request, identity);
+    const subscribed = account ? await users.isEntitled(account) : false;
+    return subscribed;
+}
+
+/**
+QUIZ-953. True when paid content must be refused. A deployment with no Stripe
+keys locks nothing.
+*/
+async function isLocked(request, identity, isPaid) {
+    if (!isPaid || !stripeConfig()) {return false;}
+    const subscribed = await isSubscribed(request, identity);
+    return !subscribed;
+}
+
+const sendSubscriptionRequired = reply => {
+    reply.code(402);
+    reply.send({ error: 'A subscription is required', subscriptionRequired: true });
+};
+
 // QUIZ-108. Hiding the card is not enough: a saved URL carries the type. The
 // list is here as well as in the frontend registry, because this is the side a
 // player cannot edit.
@@ -337,6 +375,12 @@ fastify.get('/api/', async function (request, reply) {
     if (identity.refused) {
         reply.code(401);
         reply.send({ error: 'Invalid token' });
+        return;
+    }
+    // QUIZ-953. A later branch needs a subscription.
+    const isPaid = isPaidQuestionerType(roleTracks, questionerType);
+    if (await isLocked(request, identity, isPaid)) {
+        sendSubscriptionRequired(reply);
         return;
     }
     const playerId = identity.playerId;
@@ -508,6 +552,33 @@ fastify.post('/api/claim', async function (request, reply) {
 });
 
 /**
+QUIZ-956. Cancels the subscription of an account, then forgets its billing
+row. True when nothing is left billing. False keeps the row, so the customer
+can still be cancelled. A database that fails also answers false.
+With billing off nothing can be cancelled, so the deletion goes on as it did
+before billing, and a failed forget is only logged (QUIZ-997).
+*/
+async function didEndBilling(account) {
+    const config = stripeConfig();
+    if (!config) {
+        try {
+            await users.forget(account);
+        } catch (error) {
+            fastify.log.error(`[billing] forget failed: ${error.message}`);
+        }
+        return true;
+    }
+    try {
+        const customerId = await users.customerToCancel(account);
+        const isCancelled = customerId ? await didCancelSubscriptions(config, customerId) : true;
+        if (isCancelled) {await users.forget(account);}
+        return isCancelled;
+    } catch {
+        return false;
+    }
+}
+
+/**
 Deletes an account and everything keyed to it. QUIZ-138.
 
 An account that cannot be deleted is a one-way door, and QUIZ-131 promises a
@@ -527,6 +598,17 @@ fastify.delete('/api/me', async function (request, reply) {
     }
 
     const account = identity.playerId;
+
+    // QUIZ-956 and QUIZ-957. A deleted account must stop paying, so billing
+    // ends first. When it does not, nothing is deleted: the player keeps the
+    // login that is the only way to cancel the subscription.
+    const billingEnded = await didEndBilling(account);
+    if (!billingEnded) {
+        reply.code(502);
+        reply.send({ error: 'The subscription could not be cancelled', deleted: false });
+        return;
+    }
+
     const deletions = [
         answered.forget(account),
         progress.forget(account),
@@ -541,7 +623,7 @@ fastify.delete('/api/me', async function (request, reply) {
     // rather than being left to believe an email can be reused when it cannot.
     const auth0Deleted = await deleteAuth0User(account);
 
-    reply.send({ deleted: true, auth0Deleted });
+    reply.send({ deleted: true, auth0Deleted, billingEnded });
 });
 
 /**
@@ -652,6 +734,13 @@ fastify.get('/api/track', async function (request, reply) {
         ]
         : [{}, {}, {}, {}, {}];
     const [, accuracy, earned, lessonStatuses, passes] = await Promise.all(playerReads);
+    // QUIZ-953. The page shows a lock on a paid branch, and the server refuses it.
+    const isBillingEnabled = Boolean(stripeConfig());
+    const billingAccount = isBillingEnabled ? accountOf(request, identity) : absent;
+    // QUIZ-970. A past-due account is locked, and the page offers it the portal.
+    const { subscribed, paymentDue } = billingAccount
+        ? await users.billingStatusOf(billingAccount)
+        : { subscribed: false, paymentDue: false };
 
     const branches = track.branches.map(branch => {
         const area = areaOf(branch.id);
@@ -707,7 +796,8 @@ fastify.get('/api/track', async function (request, reply) {
             lessonsCompleted: completedLessons.length,
             topics,
             rating,
-            progress: branchProgress
+            progress: branchProgress,
+            locked: isBillingEnabled && !subscribed && isPaidArea(roleTracks, area)
         };
     });
 
@@ -737,14 +827,27 @@ fastify.get('/api/track', async function (request, reply) {
         id: track.id,
         label: track.label,
         rating,
-        branches
+        branches,
+        billing: { enabled: isBillingEnabled, subscribed, paymentDue }
     });
 })
 /**
-The role track with a branch in `area`, or undefined.
+QUIZ-994. The role tracks with the one the player came from first, so a
+branch that two tracks share links back to that one. An id that names no
+track leaves the order as it is.
 */
-function trackOfArea(area) {
-    const track = roleTracks.find(candidate => {
+function tracksPreferring(trackId) {
+    const preferred = roleTracks.filter(track => track.id === trackId);
+    const others = roleTracks.filter(track => track.id !== trackId);
+    return [...preferred, ...others];
+}
+
+/**
+The role track with a branch in `area`, or undefined. QUIZ-994: the track
+named by `trackId` wins when it holds the area.
+*/
+function trackOfArea(area, trackId) {
+    const track = tracksPreferring(trackId).find(candidate => {
         const hasArea = candidate.branches.some(branch => {
             const isInArea = areaOf(branch.id) === area;
             return isInArea;
@@ -761,7 +864,7 @@ An unknown area gives an empty list and nulls.
 fastify.get('/api/lessons', async function (request, reply) {
     const areaParameter = request.query.area ?? '';
     const area = String(areaParameter);
-    const track = trackOfArea(area);
+    const track = trackOfArea(area, request.query.track);
     const branch = track?.branches.find(candidate => {
         const isInArea = areaOf(candidate.id) === area;
         return isInArea;
@@ -793,7 +896,7 @@ QUIZ-492. The folklore claims of one AI area, from the ledger. No question text.
 fastify.get('/api/folklore', async function (request, reply) {
     const areaParameter = request.query.area ?? '';
     const area = String(areaParameter);
-    const track = trackOfArea(area);
+    const track = trackOfArea(area, request.query.track);
     const folklore = { claims: folkloreFor(area), trackId: track?.id ?? absent };
     reply.send(folklore);
 })
@@ -815,6 +918,21 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
         reply.send({ error: 'Lesson not available' });
         return;
     }
+    // QUIZ-953. The lessons of a later branch need a subscription. QUIZ-975:
+    // only those read the token, so a stale one cannot fail a free lesson.
+    const isPaid = isPaidArea(roleTracks, lesson.area);
+    if (isPaid && stripeConfig()) {
+        const identity = await resolvePlayer(request, tokens);
+        if (identity.refused) {
+            reply.code(401);
+            reply.send({ error: 'Invalid token' });
+            return;
+        }
+        if (await isLocked(request, identity, isPaid)) {
+            sendSubscriptionRequired(reply);
+            return;
+        }
+    }
     // QUIZ-600. A lesson with a boss fight carries its bank questions.
     const areaBank = lessonBanks[lesson.area] ?? [];
     const bossFight = lesson.bossFight
@@ -822,7 +940,7 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
         : {};
     // QUIZ-657, QUIZ-676. The next lesson in the reading order, or null for the last.
     const nextLesson = nextLessonOf(allLessons, lesson) ?? absent;
-    const view = buildLessonView(lesson, citationsByStem, roleTracks);
+    const view = buildLessonView(lesson, citationsByStem, tracksPreferring(request.query.track));
     const lessonPage = { ...view, branchId: view.branchId ?? absent, trackId: view.trackId ?? absent, ...bossFight, nextLesson };
     reply.send(lessonPage);
 })
@@ -1102,6 +1220,137 @@ fastify.get('/api/question-history', async function (request, reply) {
     if (!session) {return;}
 
     reply.send({ reviews: session.reviews });
+});
+
+/**
+Where Stripe sends the player back. APP_URL wins, so a proxy cannot choose it.
+QUIZ-964. A known track id in ?track= comes back with the player, so the
+app opens the track that the player left.
+*/
+function returnUrlOf(request) {
+    const configured = (process.env.APP_URL ?? '').trim();
+    // QUIZ-978. A proxy chain sends "https,http", and the first value is the client's.
+    const forwarded = request.headers['x-forwarded-proto'] ?? request.protocol;
+    const protocol = String(forwarded).split(',', 1)[0].trim();
+    const address = new URL(configured || `${protocol}://${request.headers.host ?? request.hostname}/`);
+    const track = request.query?.track;
+    if (typeof track === 'string' && trackById(track)) {address.searchParams.set('track', track);}
+    return address.href;
+}
+
+/**
+The account of a billing request, or undefined after a 401 or 404 is sent.
+*/
+async function requireBillingAccount(request, reply) {
+    if (!stripeConfig()) {
+        reply.code(404);
+        reply.send({ error: 'Billing is not configured' });
+        return;
+    }
+    const identity = await resolvePlayer(request, tokens);
+    const account = accountOf(request, identity);
+    if (!account) {
+        reply.code(401);
+        reply.send({ error: 'An account is required' });
+        return;
+    }
+    return account;
+}
+
+/**
+QUIZ-952. A Stripe Checkout for the monthly price. Only an account can pay,
+because a GUID is lost with the browser and the subscription would be too.
+*/
+fastify.post('/api/checkout', async function (request, reply) {
+    const account = await requireBillingAccount(request, reply);
+    if (!account) {return;}
+    let state;
+    try {
+        state = await users.checkoutState(account);
+    } catch (error) {
+        // QUIZ-968. Without the account row, a Checkout can bill a subscriber twice.
+        fastify.log.error(`[billing] account read failed: ${error.message}`);
+        reply.code(503);
+        reply.send({ error: 'Checkout is not available. Try again.' });
+        return;
+    }
+    // QUIZ-959, QUIZ-970. A second Checkout would make a second subscription that bills.
+    if (state.isBilled) {
+        reply.code(409);
+        reply.send({ error: 'The account already has a subscription' });
+        return;
+    }
+    try {
+        const { customerId } = state;
+        const returnUrl = returnUrlOf(request);
+        const url = await createCheckoutUrl(stripeConfig(), { playerId: account, customerId, returnUrl });
+        reply.send({ url });
+    } catch (error) {
+        fastify.log.error(`[billing] checkout failed: ${error.message}`);
+        reply.code(502);
+        reply.send({ error: 'Checkout could not start' });
+    }
+});
+
+/**
+QUIZ-954. A Stripe Customer Portal session, to cancel or change the card.
+*/
+fastify.post('/api/billing-portal', async function (request, reply) {
+    const account = await requireBillingAccount(request, reply);
+    if (!account) {return;}
+    // QUIZ-1001. A read that fails is an outage, not a missing subscription.
+    let customerId;
+    try {
+        customerId = await users.customerToCancel(account);
+    } catch (error) {
+        fastify.log.error(`[billing] account read failed: ${error.message}`);
+        reply.code(503);
+        reply.send({ error: 'The billing portal is not available. Try again.' });
+        return;
+    }
+    if (!customerId) {
+        reply.code(404);
+        reply.send({ error: 'No subscription to manage' });
+        return;
+    }
+    try {
+        const returnUrl = returnUrlOf(request);
+        const url = await createPortalUrl(stripeConfig(), { customerId, returnUrl });
+        reply.send({ url });
+    } catch (error) {
+        fastify.log.error(`[billing] portal failed: ${error.message}`);
+        reply.code(502);
+        reply.send({ error: 'The billing portal could not open' });
+    }
+});
+
+/**
+QUIZ-952. Stripe events. The signature is checked on the raw body, so this
+route reads its JSON as a string. The parser is scoped to this route alone.
+*/
+fastify.register(async function stripeWebhook(instance) {
+    instance.addContentTypeParser('application/json', { parseAs: 'string' }, (request, body, done) => {
+        done(absent, body);
+    });
+    instance.post('/api/stripe/webhook', async function (request, reply) {
+        const config = stripeConfig();
+        if (!config) {
+            reply.code(404);
+            reply.send({ error: 'Billing is not configured' });
+            return;
+        }
+        const rawBody = typeof request.body === 'string' ? request.body : '';
+        const signature = request.headers['stripe-signature'];
+        const event = verifiedEvent(rawBody, signature, config.webhookSecret);
+        if (!event) {
+            reply.code(400);
+            reply.send({ error: 'Invalid signature' });
+            return;
+        }
+        const findLiveSubscription = customerId => liveSubscriptionOf(config, customerId);
+        const applied = await applyEvent(event, users, findLiveSubscription);
+        reply.send({ received: true, applied });
+    });
 });
 
 const handler = async function handler(request, response) {

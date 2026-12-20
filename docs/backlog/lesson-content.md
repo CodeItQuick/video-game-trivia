@@ -2516,6 +2516,7 @@ that the cut drops from the badge.
 ### QUIZ-796 · A branch play-through in role-track.spec.ts failed once and passed on rerun
 **Type:** Tech Debt | **Priority:** P3
 **Seen again:** 2026-11-29, in the E63 full run (47 of 48) and in 1 of 72 runs of `--repeat-each=3`. The failed assertion is `e2e/role-track.spec.ts:100`, `expect(await positionInSitting(page).textContent()).not.toBe(previousPosition)`: the position line did not change after an answer within the wait.
+**Seen again:** 2026-12-19, in the E69 run, in `e2e/motion.spec.ts:60` ("the results screen enters in three staged chunks"), which plays the Backend Developer `fundamentals` branch. It failed in the full run and in 1 of 3 runs of `--repeat-each=3`. The failed wait is `e2e/support/candidate.ts:101`, the same position check, at "Question 10 of 10": after the last answer the helper waited for a next question. So the fault sits in `waitForNextQuestion` or in the last answer, not in one spec.
 **Discovered by:** the E55 Build and Test run on 2026-11-22. The full `npm test`
 failed one Playwright test in `e2e/role-track.spec.ts`, from the
 "every branch plays end to end" block ("<branch> reaches its own results

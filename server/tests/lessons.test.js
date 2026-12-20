@@ -172,3 +172,27 @@ describe('lesson progress', () => {
         expect(body).toEqual({ recorded: false });
     });
 });
+
+/**
+QUIZ-994. Agents & Tool Use sits on the AI-Assisted Developer and the Forward
+Deployment Engineer tracks, so each route names the track the player came from.
+*/
+describe('a branch that two tracks share', () => {
+    it.each([
+        '/api/lessons/tool-selection?track=forward-deployment-engineer',
+        '/api/lessons?area=agentic_coding&track=forward-deployment-engineer',
+        '/api/folklore?area=agentic_coding&track=forward-deployment-engineer'
+    ])('links back to the track that %s names', async url => {
+        const response = await server.app.inject({ method: 'GET', url });
+
+        const body = JSON.parse(response.body);
+        expect(body.trackId).toBe('forward-deployment-engineer');
+    });
+
+    it('links back to the first track that holds the area when the named track does not', async () => {
+        const response = await server.app.inject({ method: 'GET', url: '/api/lessons?area=agentic_coding&track=backend-developer' });
+
+        const body = JSON.parse(response.body);
+        expect(body.trackId).toBe('ai-assisted-developer');
+    });
+});

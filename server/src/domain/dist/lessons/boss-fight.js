@@ -45,6 +45,22 @@ const junior_js_10 = __importDefault(require("../ai-code-review-questions/junior
 const mid_js_10 = __importDefault(require("../ai-code-review-questions/mid.js"));
 const senior_js_10 = __importDefault(require("../ai-code-review-questions/senior.js"));
 const staff_js_10 = __importDefault(require("../ai-code-review-questions/staff.js"));
+const junior_js_11 = __importDefault(require("../customer-discovery-questions/junior.js"));
+const mid_js_11 = __importDefault(require("../customer-discovery-questions/mid.js"));
+const senior_js_11 = __importDefault(require("../customer-discovery-questions/senior.js"));
+const staff_js_11 = __importDefault(require("../customer-discovery-questions/staff.js"));
+const junior_js_12 = __importDefault(require("../pilot-delivery-questions/junior.js"));
+const mid_js_12 = __importDefault(require("../pilot-delivery-questions/mid.js"));
+const senior_js_12 = __importDefault(require("../pilot-delivery-questions/senior.js"));
+const staff_js_12 = __importDefault(require("../pilot-delivery-questions/staff.js"));
+const junior_js_13 = __importDefault(require("../solution-scoping-questions/junior.js"));
+const mid_js_13 = __importDefault(require("../solution-scoping-questions/mid.js"));
+const senior_js_13 = __importDefault(require("../solution-scoping-questions/senior.js"));
+const staff_js_13 = __importDefault(require("../solution-scoping-questions/staff.js"));
+const junior_js_14 = __importDefault(require("../systems-integration-questions/junior.js"));
+const mid_js_14 = __importDefault(require("../systems-integration-questions/mid.js"));
+const senior_js_14 = __importDefault(require("../systems-integration-questions/senior.js"));
+const staff_js_14 = __importDefault(require("../systems-integration-questions/staff.js"));
 const BOSS_QUESTIONS = 5;
 /**
 The banks of each area that has lessons, every tier in one list.
@@ -60,6 +76,10 @@ exports.lessonBanks = {
     llm_apis: [...junior_js_8.default, ...mid_js_8.default, ...senior_js_8.default, ...staff_js_8.default],
     ai_workflow: [...junior_js_9.default, ...mid_js_9.default, ...senior_js_9.default, ...staff_js_9.default],
     ai_code_review: [...junior_js_10.default, ...mid_js_10.default, ...senior_js_10.default, ...staff_js_10.default],
+    customer_discovery: [...junior_js_11.default, ...mid_js_11.default, ...senior_js_11.default, ...staff_js_11.default],
+    pilot_delivery: [...junior_js_12.default, ...mid_js_12.default, ...senior_js_12.default, ...staff_js_12.default],
+    solution_scoping: [...junior_js_13.default, ...mid_js_13.default, ...senior_js_13.default, ...staff_js_13.default],
+    systems_integration: [...junior_js_14.default, ...mid_js_14.default, ...senior_js_14.default, ...staff_js_14.default],
 };
 /**
 Up to five bank questions whose citation keys a claim of the lesson in its area. Each claim

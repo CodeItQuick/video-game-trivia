@@ -41,6 +41,22 @@ import juniorReview from '../ai-code-review-questions/junior.js';
 import midReview from '../ai-code-review-questions/mid.js';
 import seniorReview from '../ai-code-review-questions/senior.js';
 import staffReview from '../ai-code-review-questions/staff.js';
+import juniorDiscovery from '../customer-discovery-questions/junior.js';
+import midDiscovery from '../customer-discovery-questions/mid.js';
+import seniorDiscovery from '../customer-discovery-questions/senior.js';
+import staffDiscovery from '../customer-discovery-questions/staff.js';
+import juniorPilot from '../pilot-delivery-questions/junior.js';
+import midPilot from '../pilot-delivery-questions/mid.js';
+import seniorPilot from '../pilot-delivery-questions/senior.js';
+import staffPilot from '../pilot-delivery-questions/staff.js';
+import juniorScoping from '../solution-scoping-questions/junior.js';
+import midScoping from '../solution-scoping-questions/mid.js';
+import seniorScoping from '../solution-scoping-questions/senior.js';
+import staffScoping from '../solution-scoping-questions/staff.js';
+import juniorIntegration from '../systems-integration-questions/junior.js';
+import midIntegration from '../systems-integration-questions/mid.js';
+import seniorIntegration from '../systems-integration-questions/senior.js';
+import staffIntegration from '../systems-integration-questions/staff.js';
 
 /**
 A bank question as the boss fight shows it. `answer` indexes `options`. QUIZ-600.
@@ -70,6 +86,10 @@ export const lessonBanks: Readonly<Record<string, readonly RawQuestion[]>> = {
     llm_apis: [...juniorApis, ...midApis, ...seniorApis, ...staffApis],
     ai_workflow: [...juniorWorkflow, ...midWorkflow, ...seniorWorkflow, ...staffWorkflow],
     ai_code_review: [...juniorReview, ...midReview, ...seniorReview, ...staffReview],
+    customer_discovery: [...juniorDiscovery, ...midDiscovery, ...seniorDiscovery, ...staffDiscovery],
+    pilot_delivery: [...juniorPilot, ...midPilot, ...seniorPilot, ...staffPilot],
+    solution_scoping: [...juniorScoping, ...midScoping, ...seniorScoping, ...staffScoping],
+    systems_integration: [...juniorIntegration, ...midIntegration, ...seniorIntegration, ...staffIntegration],
 };
 
 /**

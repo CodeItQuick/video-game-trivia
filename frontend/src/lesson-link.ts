@@ -40,3 +40,26 @@ export function lessonLinkFromLocation(search: string): LessonLink {
   // QUIZ-492. The folklore of one area.
   return folklore ? { kind: 'folklore', area: folklore } : { kind: 'none' };
 }
+
+/**
+QUIZ-994. `?track=` beside a lesson link: the track the player came from.
+A branch that two tracks share links back to it.
+*/
+export function lessonTrackFromLocation(search: string): string | undefined {
+  try {
+    const track = new URLSearchParams(search).get('track');
+    return track || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+QUIZ-994. A link or API path that keeps the track the player came from.
+No track leaves it as it is.
+*/
+export function withTrack(href: string, trackId: string | null | undefined): string {
+  if (!trackId) {return href;}
+  const separator = href.includes('?') ? '&' : '?';
+  return `${href}${separator}track=${encodeURIComponent(trackId)}`;
+}

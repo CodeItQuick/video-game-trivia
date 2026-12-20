@@ -1,5 +1,5 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
-import aiAssistedDeveloperGameOver from './GameOver.vue';
+import { roleTestGameOver } from '../../components/role-test-game-over';
 import TieredStatistics from '../../components/TieredStatistics.vue';
 
 /**
@@ -18,6 +18,6 @@ export const aiAssistedDeveloperQuizDefinition: QuizDefinition = {
   questionerType: 'ai-assisted-developer',
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  gameOverComponent: aiAssistedDeveloperGameOver,
+  gameOverComponent: roleTestGameOver('AI-Assisted Developer'),
   statisticsComponent: TieredStatistics,
 };
