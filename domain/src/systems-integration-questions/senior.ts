@@ -505,6 +505,204 @@ const seniorQuestions = [
         tags: ['Provider APIs & Documentation', 'Removal Warnings'],
         explanation: 'Of 41,627 OpenAPI APIs, 24.6 percent removed operations with no warning, and 0.6 percent deprecated operations first. The data covers public repositories.'
     },
+    {
+        setup: '21 EHR technologies certified for C-CDA produced 91 sample documents. C-CDA is a clinical document standard.',
+        question: 'How many error or variation observations did reviewers log?',
+        a: 'None',
+        b: 'About 20',
+        c: 'Over 600',
+        e: 'Exactly 91',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Clinical Documents'],
+        explanation: 'Reviewers logged 615 observations of errors and data expression variation across the 91 samples. Certification did not ensure semantic interoperability. The study covers US vendors in 2014.'
+    },
+    {
+        setup: 'A researcher proposes to reverse engineer and transform the legacy code for an SOA migration.',
+        question: 'How does industrial SOA practice use legacy code?',
+        a: 'Transforms it',
+        b: 'Discards it',
+        c: 'References it',
+        e: 'Compiles it',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Forward Engineering'],
+        explanation: 'Industrial SOA migration practice engineers forward from requirements and uses the legacy code as a reference. Academic approaches mainly reverse engineer and transform the code. The interviews come from seven companies in 2011.'
+    },
+    {
+        setup: 'A client argues that integration correlates with performance, so deeper integration will raise its profit.',
+        question: 'What kind of evidence links integration to performance?',
+        a: 'Randomized trials',
+        b: 'Single anecdotes',
+        c: 'Correlational surveys',
+        e: 'Lab simulations',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Supply Chains'],
+        explanation: 'The link comes from meta-analyses of survey studies of manufacturing supply chains. The evidence is correlational, not causal, so it does not show that more integration always raises performance.'
+    },
+    {
+        setup: 'You map your client\'s CDN and DNS providers, and the providers that those providers use.',
+        question: 'By how much can indirect dependencies amplify reach?',
+        a: 'Up to 2x',
+        b: 'Up to 5x',
+        c: 'Up to 25x',
+        e: 'Up to 1000x',
+        mmr: 300,
+        tags: ['Integration Failures', 'Indirect Dependencies'],
+        explanation: 'Indirect dependencies amplified the reach of popular CDN and DNS providers by up to 25 times. The study covers DNS, CDN and certificate revocation services for the Alexa top 100,000 websites.'
+    },
+    {
+        setup: 'A client workflow chains four public web services that other groups publish and host.',
+        question: 'What risk do availability studies flag for such chains?',
+        a: 'Excess caching',
+        b: 'Spare bandwidth',
+        c: 'Service shutdown',
+        e: 'Strict typing',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Service Shutdown'],
+        explanation: 'Public web APIs and web services go out of service at a substantial rate, and the applications built on them fail with them. Almost one third of 3,649 scientific web services were offline.'
+    },
+    {
+        setup: 'A client hospital runs several EMR systems, electronic medical records, across its departments.',
+        question: 'How did one hospital-wide EMR affect interoperability problems?',
+        a: 'Doubled them',
+        b: 'No change',
+        c: 'Lowered them',
+        e: 'Tripled them',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Single EMR'],
+        explanation: 'In a survey of 773 European hospitals, those with one hospital-wide EMR had 43 percent lower odds of semantic interoperability problems than those with several EMR systems. The data is observational.'
+    },
+    {
+        setup: 'A client asks what separated successful legacy-to-service migrations at five European companies.',
+        question: 'Which factor appeared across successful SOA migration cases?',
+        a: 'Bigger teams',
+        b: 'Newer languages',
+        c: 'Service governance',
+        e: 'Faster hardware',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Migration Success Factors'],
+        explanation: 'Governance of the services, meaning policies to define, publish and maintain them, appeared as a success factor across the cases. The evidence is interview and case analysis, not a controlled comparison.'
+    },
+    {
+        setup: 'Your client weighs a new supplier against one it trusted for a decade.',
+        question: 'Which partner tends to give a stronger integration payoff?',
+        a: 'The new one',
+        b: 'Neither one',
+        c: 'The trusted one',
+        e: 'The cheaper one',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Relationship Quality'],
+        explanation: 'A meta-analysis of 170 studies found that relationship quality and age strengthened the link between supply chain integration and financial performance. Collectivist national culture also strengthened some links.'
+    },
+    {
+        setup: 'A client compares countries on critical dependence on a single DNS, CDN or certificate provider.',
+        question: 'How much does that dependence differ between countries?',
+        a: 'Not at all',
+        b: 'Under 2 points',
+        c: 'Over 50 points',
+        e: 'Exactly 10 points',
+        mmr: 300,
+        tags: ['Integration Failures', 'Regional Concentration'],
+        explanation: 'Across 50 countries, critical dependence on a single provider ranged from 5 to 60 percent of regional top 500 websites. A global average hides that spread.'
+    },
+    {
+        setup: 'You plan upgrades across the Maven dependencies of a client and ask how many releases carry breakage.',
+        question: 'What share of Maven Central releases break something?',
+        a: 'Almost none',
+        b: 'About 90 percent',
+        c: 'About one third',
+        e: 'Every release',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Maven Releases'],
+        explanation: 'About one third of Maven Central releases carry at least one breaking change. In 317 Java libraries, about 15 percent of API changes broke compatibility. The evidence covers Java, not web APIs.'
+    },
+    {
+        setup: 'You analyze linked hospital and laboratory data. Linkage error rates differ from one hospital to another.',
+        question: 'What happens to results when error differs by source?',
+        a: 'Errors cancel',
+        b: 'Speed drops',
+        c: 'Bias grows',
+        e: 'Rows duplicate',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Linkage Bias'],
+        explanation: 'Linkage error biases results computed on linked data, and the bias is largest when the error rate differs between sources. The study used two hospitals and simulated data.'
+    },
+    {
+        setup: 'A clinic moved 13,000 records and judged the migration high in integrity. You review 461 sampled charts.',
+        question: 'What share of the sampled charts were discordant?',
+        a: 'None',
+        b: 'Under 1 percent',
+        c: 'About 8 percent',
+        e: 'About 40 percent',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Migration Integrity'],
+        explanation: 'The review found 7.8 percent of sampled charts discordant, mostly from missing or wrongly entered data. A high integrity judgment did not mean zero errors in that one database.'
+    },
+    {
+        setup: 'eBusiness tools at a client went live, but its supplier and customer links stayed loose.',
+        question: 'What operational benefit comes from the tools alone?',
+        a: 'Large benefit',
+        b: 'Moderate benefit',
+        c: 'Zero benefit',
+        e: 'Small benefit',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'eBusiness'],
+        explanation: 'One manufacturing survey found that eBusiness technologies gave no direct operational performance benefit. Their benefit came through the supplier and customer integration that they supported.'
+    },
+    {
+        setup: 'Retry load kept a client\'s service down long after the original trigger ended.',
+        question: 'How many of 15 major AWS outages were like this?',
+        a: 'Zero of them',
+        b: 'One of them',
+        c: 'Four or more',
+        e: 'All of them',
+        mmr: 300,
+        tags: ['Integration Failures', 'Metastable Failures'],
+        explanation: 'Metastable failures, where a sustaining effect such as retry load keeps a system down, caused at least 4 of 15 major AWS outages in a decade. They also occurred in 11 organizations in public incident reports.'
+    },
+    {
+        setup: 'A client website loads a JavaScript library, and you check how old its version is.',
+        question: 'How old was the median site library version?',
+        a: 'Days old',
+        b: 'About a month',
+        c: 'About three years',
+        e: 'Over ten years',
+        mmr: 300,
+        tags: ['Provider APIs & Documentation', 'Update Lag'],
+        explanation: 'The median website used a JavaScript library version released about three years before the newest one. The data covers 133,000 websites. Lag was not measured for web APIs.'
+    },
+    {
+        setup: 'You audit a privacy-preserving linkage between two organizations that uses hashed names and birth dates.',
+        question: 'Which metric suffered more in such linkages?',
+        a: 'Precision',
+        b: 'Throughput',
+        c: 'Recall',
+        e: 'Latency',
+        mmr: 300,
+        tags: ['Standards & Data Exchange', 'Privacy Linkage'],
+        explanation: 'Across deterministic and token-based privacy-preserving linkage in US health data, precision stayed above 95 percent while recall was lower. Misspelled or changed names cause missed matches.'
+    },
+    {
+        setup: 'A hospital validated its migrated records with a statistically sized random sample for each data type.',
+        question: 'How many migrated data errors appeared the following year?',
+        a: 'Hundreds',
+        b: 'Dozens',
+        c: 'None',
+        e: 'Thousands',
+        mmr: 300,
+        tags: ['Legacy Modernization', 'Sampling Validation'],
+        explanation: 'No errors in the migrated data were found during 12 months after go-live. The result comes from one hospital record conversion.'
+    },
+    {
+        setup: 'Your client plans to acquire a firm whose enterprise IT systems differ sharply from its own.',
+        question: 'What does a large IT distance predict after acquisition?',
+        a: 'Better performance',
+        b: 'Zero effect',
+        c: 'Worse performance',
+        e: 'Faster synergies',
+        mmr: 300,
+        tags: ['Organizations & Partners', 'Acquisitions'],
+        explanation: 'A study of US acquisitions over seven years found that a larger difference between the IT systems of acquirer and target predicted worse post-acquisition performance for the acquirer.'
+    },
 ];
 
 export default seniorQuestions;

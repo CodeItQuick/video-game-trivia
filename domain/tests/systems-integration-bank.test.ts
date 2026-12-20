@@ -87,8 +87,9 @@ describe('the floor under each Systems Integration category', () => {
     // the whole of Legacy Modernization after the retag.
     // QUIZ-1044 raised it to 17 with round 1.
     // QUIZ-1046 raised it to 32 with round 2.
+    // QUIZ-1047 raised it to 48 with round 3.
     // Each round raises it to the new minimum.
-    const QUESTIONS_PER_CATEGORY = 32;
+    const QUESTIONS_PER_CATEGORY = 48;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = SYSTEMS_INTEGRATION_CATEGORIES.filter(

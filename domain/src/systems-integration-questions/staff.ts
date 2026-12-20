@@ -505,6 +505,204 @@ const staffQuestions = [
         tags: ['Provider APIs & Documentation', 'Service Decay'],
         explanation: 'Availability of published scientific web services fell after the second year, and almost one third were offline. Public API catalogs show obsolescence that accelerated after 2018.'
     },
+    {
+        setup: 'Your two client registries have clean linking fields, with error rates under 5 percent.',
+        question: 'Which method becomes a fair choice here?',
+        a: 'Name only',
+        b: 'Random sampling',
+        c: 'Deterministic method',
+        e: 'Manual guessing',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Clean Fields'],
+        explanation: 'Probabilistic linkage gives the better trade-off unless the linking variables have very few errors, under about 5 percent. With clean fields, deterministic linkage and its higher precision become competitive. Most evidence is from simulations.'
+    },
+    {
+        setup: 'Two hospitals changed health record systems and compared their data migration approaches with the published sites.',
+        question: 'How consistent are published health record migration approaches?',
+        a: 'One standard',
+        b: 'Two main types',
+        c: 'All different',
+        e: 'Mostly shared',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Approach Variation'],
+        explanation: 'A review to 2019 plus two new case studies found that no two sites reported the same migration approach. Peer-reviewed evidence on this migration is very thin.'
+    },
+    {
+        setup: 'A client lead claims that detailed contracts erode partner trust. A meta-analysis of 149 studies tested this.',
+        question: 'How did contractual governance relate to trust there?',
+        a: 'Lower trust',
+        b: 'Unrelated',
+        c: 'Higher trust',
+        e: 'Replaced trust',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Contracts and Trust'],
+        explanation: 'The meta-analysis of 33,051 relationships found that contractual governance went with more trust and stronger relational norms. Institutional setting, relationship type and length moderated the link.'
+    },
+    {
+        setup: 'A teammate quotes the 74 percent exception-bug impact figure for a mobile client.',
+        question: 'What did the 210 exception bugs come from?',
+        a: 'Commercial mobile apps',
+        b: 'Embedded car firmware',
+        c: 'Open-source cloud systems',
+        e: 'Online banking sites',
+        mmr: 400,
+        tags: ['Integration Failures', 'Exception Bugs'],
+        explanation: 'The 210 exception bugs came from Cassandra, HBase, HDFS, Hadoop MapReduce, YARN and ZooKeeper. The 74 percent impact on availability or data integrity holds for those cloud systems, not for mobile clients.'
+    },
+    {
+        setup: 'You benchmarked a public web API from one region in 2015 and plan to reuse the numbers.',
+        question: 'What did the repeated 2018 benchmark show?',
+        a: 'Unchanged results',
+        b: 'Faster everywhere',
+        c: 'Shifted results',
+        e: 'Fewer endpoints',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Benchmark Drift'],
+        explanation: 'A geo-distributed benchmark run in 2015 and repeated in 2018 found that availability and latency vary over time and by location. Old numbers from one region do not describe the API today.'
+    },
+    {
+        setup: 'A client says certification proves production interoperability. Vendors publish required Real World Testing reports.',
+        question: 'How many of the ten largest vendors gave interoperability context?',
+        a: 'All ten',
+        b: 'Eight',
+        c: 'None',
+        e: 'Five',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Real World Testing'],
+        explanation: 'None of the 5 largest inpatient and 5 largest ambulatory developers presented Real World Testing results with the context needed to understand interoperability. The analysis is qualitative and covers US reports.'
+    },
+    {
+        setup: 'Evidence that replacement requirements copy legacy features comes from one dissertation.',
+        question: 'Which sector does the legacy-copying evidence cover?',
+        a: 'Private banking',
+        b: 'Retail trade',
+        c: 'Public sector',
+        e: 'Manufacturing',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Evidence Scope'],
+        explanation: 'The finding comes from a survey and interviews with public sector practitioners. It is not tested in private industry.'
+    },
+    {
+        setup: 'Your client co-develops a new product with its IT vendor, not routine outsourcing.',
+        question: 'For joint innovation, what mattered more in one survey?',
+        a: 'Relational factors',
+        b: 'Vendor size',
+        c: 'Contract mechanisms',
+        e: 'Office location',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Outsourcing Limits'],
+        explanation: 'In routine IT and business process outsourcing, relational factors explained success more than contracts. A survey of 344 IT staff found the reverse for joint innovation, where contract mechanisms mattered more.'
+    },
+    {
+        setup: 'A client\'s lock service passed tests that split its cluster into two equal halves.',
+        question: 'What partition test did those tests leave out?',
+        a: 'Full outage',
+        b: 'Disk fill',
+        c: 'Single-node isolation',
+        e: 'Clock reset',
+        mmr: 400,
+        tags: ['Integration Failures', 'Network Partitions'],
+        explanation: 'In 136 partition failures across 25 open-source distributed systems, most could be triggered by isolating a single node. Most of them had catastrophic effects such as data loss or broken locks.'
+    },
+    {
+        setup: 'A teammate trusts new Stack Overflow answers about the client SDK. He says answers only go obsolete with age.',
+        question: 'What share were probably obsolete when first posted?',
+        a: 'About 5 percent',
+        b: 'None at all',
+        c: 'About 58 percent',
+        e: 'About 99 percent',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Stale Answers'],
+        explanation: 'Of observed obsolete Stack Overflow answers, 58.4 percent were probably obsolete when first posted, and only 20.5 percent were ever updated. A new answer is not a current one.'
+    },
+    {
+        setup: 'Over 30 months, a research federation proxy recorded 447,428 successful sign-ons.',
+        question: 'Roughly how many sign-on failures did it record?',
+        a: 'About 300',
+        b: 'About 30,000',
+        c: 'About 3,000',
+        e: 'About 300,000',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'Sign-On Failures'],
+        explanation: 'The proxy recorded nearly 3,000 failures against 447,428 successes, and OpenID Connect failed at about double the rate of SAML. The data comes from one research proxy with over 250 identity providers.'
+    },
+    {
+        setup: 'A client wants to recover only 20 rules from a huge, tangled legacy codebase.',
+        question: 'What will the small rule count do to cost?',
+        a: 'Cut it sharply',
+        b: 'Halve the cost',
+        c: 'Barely reduce it',
+        e: 'Eliminate it',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Rule Recovery Cost'],
+        explanation: 'Reverse engineering cost grows with the size and complexity of the code, not with the number of rules recovered. A small rule count in a large codebase does not make the work cheap.'
+    },
+    {
+        setup: 'Your evidence that trust raises data sharing comes from cross-sectional surveys of manufacturers.',
+        question: 'What did a network study of 32 organizations find?',
+        a: 'Strong positive effect',
+        b: 'Strong negative effect',
+        c: 'Null direct effect',
+        e: 'Doubled information sharing',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Evidence Limits'],
+        explanation: 'Cross-sectional surveys found that trust raised the amount and quality of shared information. A network study of 32 production organizations found no direct effect of trust, so the finding has limits.'
+    },
+    {
+        setup: 'A teammate cites the Uber hidden-error study to judge a third-party payment API.',
+        question: 'Which callees did the Uber study cover?',
+        a: 'Third-party APIs',
+        b: 'Browser clients',
+        c: 'Internal microservices',
+        e: 'Mobile SDKs',
+        mmr: 400,
+        tags: ['Integration Failures', 'Hidden Errors'],
+        explanation: 'The Uber study covered 1,900 user-facing endpoints over more than 6,000 internal microservices. The callees were internal services, not third-party APIs.'
+    },
+    {
+        setup: 'Android apps with high ratings use APIs that change less often than the APIs of low-rated apps.',
+        question: 'What does that finding establish about cause?',
+        a: 'APIs raise ratings',
+        b: 'Ratings stabilize APIs',
+        c: 'Correlation only',
+        e: 'No relationship',
+        mmr: 400,
+        tags: ['Provider APIs & Documentation', 'Correlation'],
+        explanation: 'The study of 5,848 Android apps found a correlation between high ratings and stable APIs. It did not measure a cause in either direction.'
+    },
+    {
+        setup: 'Your client adds a third EDIFACT trading partner and wants to reuse the first partner mapping.',
+        question: 'What does each new EDI partner usually bring?',
+        a: 'Identical format',
+        b: 'Fewer fields',
+        c: 'Its own subset',
+        e: 'A new standard',
+        mmr: 400,
+        tags: ['Standards & Data Exchange', 'EDI Mapping'],
+        explanation: 'Each EDI trading relationship negotiates its own subset and local meaning of the standard message. A mapping for one partner does not carry over. The evidence is qualitative, from 1994 to 2000.'
+    },
+    {
+        setup: 'A port operator modernized its legacy system and extracted rules from the code rather than the manuals.',
+        question: 'Why do legacy manuals lose reliability over time?',
+        a: 'Paper decay',
+        b: 'Translation errors',
+        c: 'System changes',
+        e: 'Legal redaction',
+        mmr: 400,
+        tags: ['Legacy Modernization', 'Manual Drift'],
+        explanation: 'Documentation drifts as the system changes, so the code is a more reliable source of its rules. The evidence comes from industrial rule extraction work and one port operator.'
+    },
+    {
+        setup: 'Your client is a small supplier to a buyer with far stronger digital capability.',
+        question: 'What did legal contracts do to the buyer opportunism?',
+        a: 'Removed it',
+        b: 'Halved it',
+        c: 'Left it',
+        e: 'Doubled it',
+        mmr: 400,
+        tags: ['Organizations & Partners', 'Digital Asymmetry'],
+        explanation: 'A survey of 125 Korean SME suppliers found that legal contracts did not suppress buyer opportunism in this situation. Only relational governance protected the supplier.'
+    },
 ];
 
 export default staffQuestions;

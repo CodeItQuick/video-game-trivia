@@ -505,6 +505,204 @@ const juniorQuestions = [
         tags: ['Provider APIs & Documentation', 'Deprecation'],
         explanation: 'Studies of Java library clients on GitHub found that most clients do not react to a deprecation and keep calling the deprecated element. A deprecation tag alone does not move clients.'
     },
+    {
+        setup: 'A customer identity provider says it implements OAuth, a standard for delegated access. A teammate skips testing it.',
+        question: 'How closely do providers follow the OAuth specs?',
+        a: 'Fully',
+        b: 'Better than spec',
+        c: 'With gaps',
+        e: 'Not at all',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'OAuth Conformance'],
+        explanation: 'An average OAuth provider left 34 percent of the security specifications unimplemented. A later remeasurement found providers more compliant, but many still lacked basic countermeasures. Test the provider that you have.'
+    },
+    {
+        setup: 'A client manager says the COBOL-to-Java translation removed any need for COBOL knowledge on the team.',
+        question: 'What did new feature work still need after translation?',
+        a: 'Cloud skills',
+        b: 'Nothing extra',
+        c: 'COBOL knowledge',
+        e: 'Python skills',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Skills After Translation'],
+        explanation: 'Eight months after go-live, new feature work on the translated code still needed knowledge of COBOL idioms and mainframe concepts. Translation did not remove the skills problem in that one newspaper company.'
+    },
+    {
+        setup: 'A client plans to order its suppliers onto its new portal, since it is their biggest customer.',
+        question: 'What raises supplier use of such systems better than orders?',
+        a: 'Contract penalty clauses',
+        b: 'Shorter rollout deadlines',
+        c: 'Trust and investment',
+        e: 'More frequent audits',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Power and Trust'],
+        explanation: 'Surveys of EDI between buyers and suppliers found that coercive power did not raise use of the system. Trust and reciprocal investment by the stronger partner did. No study tested this on public API partnerships.'
+    },
+    {
+        setup: 'A client\'s website uses a third-party DNS provider, a CDN and a certificate authority.',
+        question: 'What share of top websites critically depend on such providers?',
+        a: 'About 10 percent',
+        b: 'About 30 percent',
+        c: 'About 89 percent',
+        e: 'About 50 percent',
+        mmr: 100,
+        tags: ['Integration Failures', 'Provider Concentration'],
+        explanation: 'In the Alexa top 100,000 websites, 89 percent critically depended on a third-party DNS, CDN or certificate authority. Critical dependence means that the site goes down if that one provider goes down.'
+    },
+    {
+        setup: 'A teammate reads the provider release notes and says nothing in the release breaks your client.',
+        question: 'What do release notes most often leave out?',
+        a: 'Bug fixes',
+        b: 'New features',
+        c: 'Breaking changes',
+        e: 'Nothing important',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Release Notes'],
+        explanation: 'Studies of release note issues on GitHub found that notes leave information out more often than they state it wrongly. Breaking changes are the information they most often miss.'
+    },
+    {
+        setup: 'Your client EHR is certified for C-CDA, a standard format for clinical documents. A teammate trusts its documents to be clean.',
+        question: 'What did a study of certified C-CDA documents find?',
+        a: 'No errors',
+        b: 'Only typos',
+        c: 'Many errors',
+        e: 'Empty files',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Clinical Documents'],
+        explanation: 'A 2014 study of 91 C-CDA samples from 21 certified technologies logged 615 observations of errors and data expression variation. Certification did not remove the problems that limit semantic interoperability.'
+    },
+    {
+        setup: 'Researchers ran rule-based and LLM translators on 326 small COBOL programs and checked the output against tests.',
+        question: 'Which COBOL-to-Java translator type was most correct?',
+        a: 'Large LLM',
+        b: 'Small LLM',
+        c: 'Rule-based tool',
+        e: 'Fine-tuned LLM',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Translator Benchmarks'],
+        explanation: 'The rule-based translator had the highest functional correctness, with 86.4 percent of tests passed, and the LLM translators were less correct. The benchmark used small open source programs, not enterprise code.'
+    },
+    {
+        setup: 'You expect a partner to adopt your EDI feed, an electronic data interchange, because its benefits are clear.',
+        question: 'What predicted EDI adoption intent more than benefits?',
+        a: 'Product price',
+        b: 'Feed format',
+        c: 'External pressure',
+        e: 'Staff age',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Adoption'],
+        explanation: 'Survey studies found that external pressure and organizational readiness predicted the intent to adopt EDI more strongly than perceived benefits. One study of manufacturing SMEs in Ghana found no partner pressure effect.'
+    },
+    {
+        setup: 'Your client\'s CDN provider itself depends on another DNS provider.',
+        question: 'What does that indirect dependency do to provider reach?',
+        a: 'Shrinks it',
+        b: 'Cancels it',
+        c: 'Amplifies it',
+        e: 'Hides it',
+        mmr: 100,
+        tags: ['Integration Failures', 'Indirect Dependencies'],
+        explanation: 'Indirect dependencies, where a provider depends on another provider, amplified the reach of popular CDN and DNS providers by up to 25 times. The study covers DNS, CDN and certificate revocation services for the Alexa top 100,000 websites.'
+    },
+    {
+        setup: 'You read a vendor API reference before you connect a client system to it.',
+        question: 'Which flaw ranks among the worst in API docs?',
+        a: 'Plain styling',
+        b: 'Long pages',
+        c: 'Ambiguous wording',
+        e: 'Many examples',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Documentation Quality'],
+        explanation: 'Two surveys rated ambiguity, incompleteness and incorrectness as the most severe problems in API documentation. Some developers changed to another API because of these problems.'
+    },
+    {
+        setup: 'Your team plans a FHIR interface to a partner system. FHIR is a standard for health data exchange.',
+        question: 'What do FHIR implementations often need?',
+        a: 'No setup',
+        b: 'New hardware',
+        c: 'Local customization',
+        e: 'A rewrite',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'FHIR Customization'],
+        explanation: 'A systematic review of 99 studies found that FHIR implementations often require customization, and that the customization complicates interoperability between systems. Most of the studies came from research settings.'
+    },
+    {
+        setup: 'Your team plans a COBOL migration and puts most of the effort budget on code conversion.',
+        question: 'Which migration activity took the largest effort share?',
+        a: 'Code conversion',
+        b: 'Database cleanup',
+        c: 'Equivalence testing',
+        e: 'End-user training',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'Migration Effort'],
+        explanation: 'In case reports of legacy migration, the test and validation of functional equivalence took the largest share of the effort, not the code conversion. The effort figures are self-reported.'
+    },
+    {
+        setup: 'Your client asks whether tighter data links with its suppliers and customers go with better results.',
+        question: 'How does supply chain integration relate to firm performance?',
+        a: 'Zero correlation',
+        b: 'Negative correlation',
+        c: 'Positive correlation',
+        e: 'Perfect correlation',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Supply Chains'],
+        explanation: 'Meta-analyses of manufacturing supply chain surveys found a positive and significant correlation between supply chain integration and firm performance. The evidence is correlational, not causal.'
+    },
+    {
+        setup: 'A partner database recovers from a short outage. Your system still stays down for hours afterward.',
+        question: 'What sustaining effect often keeps such systems down?',
+        a: 'Disk wear',
+        b: 'Log rotation',
+        c: 'Retry load',
+        e: 'Clock skew',
+        mmr: 100,
+        tags: ['Integration Failures', 'Metastable Failures'],
+        explanation: 'In metastable failures, a sustaining effect such as retry load keeps a system down after its trigger ends. Public incident reports showed them in 11 organizations and in at least 4 of 15 major AWS outages in a decade.'
+    },
+    {
+        setup: 'A client team runs a dependency that is several versions behind the latest release.',
+        question: 'What main reason do developers give for not updating?',
+        a: 'License costs',
+        b: 'Slow downloads',
+        c: 'Incompatible changes',
+        e: 'Vendor pressure',
+        mmr: 100,
+        tags: ['Provider APIs & Documentation', 'Update Reluctance'],
+        explanation: 'Surveys and interviews found that developers name breaking changes and migration effort as their main reasons not to update a dependency. The evidence covers open-source and enterprise library dependencies.'
+    },
+    {
+        setup: 'You must link patient records from two client clinics. A teammate plans to match on first and last name only.',
+        question: 'Do first and last names identify one person?',
+        a: 'Always unique',
+        b: 'Mostly shared',
+        c: 'Often shared',
+        e: 'Never shared',
+        mmr: 100,
+        tags: ['Standards & Data Exchange', 'Name Matching'],
+        explanation: 'In records at five US healthcare organizations, 16 to 41 percent of records shared a first and last name with another person. Names alone do not identify a person across records.'
+    },
+    {
+        setup: 'A COBOL developer and a Java developer at the client compare notes on the bugs that they fix.',
+        question: 'How do COBOL defect categories compare with modern languages?',
+        a: 'Identical',
+        b: 'Unmeasurable',
+        c: 'Different',
+        e: 'Nonexistent',
+        mmr: 100,
+        tags: ['Legacy Modernization', 'COBOL Defects'],
+        explanation: 'A survey of 30 COBOL and 74 modern-language developers found that the main defect categories in COBOL systems differ from those in modern projects. The results are preliminary.'
+    },
+    {
+        setup: 'A supplier on your client project shares only partial inventory data through the new feed.',
+        question: 'What raises the amount and quality of shared data?',
+        a: 'Faster servers',
+        b: 'Stricter penalties',
+        c: 'Partner trust',
+        e: 'Larger files',
+        mmr: 100,
+        tags: ['Organizations & Partners', 'Information Sharing'],
+        explanation: 'Surveys of manufacturers and supply chain managers in three countries found that trust in a partner raised both the amount and the quality of the information shared. One network study found no direct effect of trust.'
+    },
 ];
 
 export default juniorQuestions;

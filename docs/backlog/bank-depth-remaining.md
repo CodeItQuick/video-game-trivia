@@ -693,7 +693,7 @@ About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
 ---
 
 ### QUIZ-1047 · Grow the Systems Integration bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1046
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -707,6 +707,8 @@ About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 2026-12-20. **72 questions appended, 18 a tier, taking the bank from 184 to 256.** Floor ratcheted to 48. Grid totals by line, in category order: 59 52 48 49 48 , with 0 empty cells. The gates caught eight length flags and three `c` keys whose shape stood out, all levelled with the key kept. Entry diff **72 added, 0 changed, 0 removed**. Domain 1131 and server 446 tests pass, and the domain linter reports 0 errors.
 
 ---
 
@@ -1708,7 +1710,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1044 | Grow the Systems Integration bank, round 1 of five | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1045 | Offer the Systems Integration topics in the picker | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1046 | Grow the Systems Integration bank, round 2 of five | E72 Systems Integration Bank Depth | P2 | Yes |
-| QUIZ-1047 | Grow the Systems Integration bank, round 3 of five | E72 Systems Integration Bank Depth | P2 | No |
+| QUIZ-1047 | Grow the Systems Integration bank, round 3 of five | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1048 | Grow the Systems Integration bank, round 4 of five | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1049 | Grow the Systems Integration bank, round 5 of five | E72 Systems Integration Bank Depth | P2 | No |
 | QUIZ-1050 | Group the Pilots & Handover bank into categories | E73 Pilots & Handover Bank Depth | P2 | No |

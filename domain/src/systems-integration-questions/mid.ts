@@ -505,6 +505,204 @@ const midQuestions = [
         tags: ['Provider APIs & Documentation', 'Deprecation'],
         explanation: 'Only 45 percent of web APIs with deprecations suggested an alternative for every deprecated operation. The data comes from 1,368 RESTful APIs in APIs.guru.'
     },
+    {
+        setup: 'A large company with many different services evaluates the existing federation standards for one rollout.',
+        question: 'What did a standards analysis find these standards share?',
+        a: 'No gaps',
+        b: 'One owner',
+        c: 'Common shortcomings',
+        e: 'Same vendor',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Standard Gaps'],
+        explanation: 'One standards analysis found that existing federation standards share shortcomings that slow adoption in large heterogeneous service infrastructures. Other studies support the complexity barrier.'
+    },
+    {
+        setup: 'After a COBOL-to-Java translation went live, a newspaper needed developers for the new code.',
+        question: 'How hard was hiring Java developers for translated code?',
+        a: 'Easy',
+        b: 'Unnecessary',
+        c: 'Hard',
+        e: 'Automatic',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Hiring'],
+        explanation: 'The team found it hard to recruit Java developers for the translated code, and feature work still needed COBOL and mainframe knowledge. The report covers one company eight months after go-live.'
+    },
+    {
+        setup: 'A client pressures its smaller partners to adopt its data exchange by next quarter.',
+        question: 'How well do pressured adopters integrate exchanged data internally?',
+        a: 'Much better',
+        b: 'Equally well',
+        c: 'Less well',
+        e: 'Perfectly well',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Adoption'],
+        explanation: 'A study of 201 firms found that firms that adopted on their own initiative integrated the exchanged data into internal applications better. Firms that adopted under partner pressure integrated it less well.'
+    },
+    {
+        setup: 'A lead says that retry logic is only a few lines, so it needs no tests.',
+        question: 'What do studies of real retry issues report?',
+        a: 'Zero defects',
+        b: 'Trivial code',
+        c: 'Difficult tests',
+        e: 'Faster releases',
+        mmr: 200,
+        tags: ['Integration Failures', 'Retry Defects'],
+        explanation: 'A study of real-world retry issues in large systems found retry logic difficult to implement and test. Its ad hoc implementations carried real defects.'
+    },
+    {
+        setup: 'A library update breaks your client, and a teammate guesses that a bug fix caused it.',
+        question: 'What usually causes library changes that break clients?',
+        a: 'Bug fixes',
+        b: 'Security patches',
+        c: 'Code refactorings',
+        e: 'License changes',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Breaking Changes'],
+        explanation: 'Most library changes that break clients are refactorings or come from new features, simplification and maintainability work. Bug fixes are a minor source. The evidence covers Java frameworks and libraries and npm projects.'
+    },
+    {
+        setup: 'A partner says its FHIR server is standard, so your FHIR client will connect unchanged.',
+        question: 'Why does FHIR exchange often still need work?',
+        a: 'Old browsers',
+        b: 'Slow networks',
+        c: 'Local customization',
+        e: 'Missing licenses',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'FHIR Customization'],
+        explanation: 'A systematic review of 99 studies found that FHIR implementations often require customization, and the customization complicates interoperability. Most studies came from research settings.'
+    },
+    {
+        setup: 'A vendor demo shows a rule-based tool that translates COBOL to Java with high test pass rates.',
+        question: 'What weakness did rule-based translator output show?',
+        a: 'Low correctness',
+        b: 'Terse code',
+        c: 'Verbose code',
+        e: 'Slow output',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Translated Code Quality'],
+        explanation: 'On 326 small COBOL programs, the rule-based translator was the most correct, but its output was verbose and hard to maintain. Enterprise programs were not tested.'
+    },
+    {
+        setup: 'You assess whether a partner firm is ready to implement EDI, electronic data interchange, with your client.',
+        question: 'What predicted EDI implementation success in 201 firms?',
+        a: 'Firm age',
+        b: 'Office location',
+        c: 'EDI compatibility',
+        e: 'CEO tenure',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Compatibility'],
+        explanation: 'A study of 201 US firms found that technical and organizational compatibility predicted the implementation success of EDI.'
+    },
+    {
+        setup: 'Your client\'s site relies on one CDN, one DNS host and one certificate authority.',
+        question: 'What share of top sites can the top three affect?',
+        a: 'A tenth',
+        b: 'A quarter',
+        c: 'Over half',
+        e: 'Almost all',
+        mmr: 200,
+        tags: ['Integration Failures', 'Provider Concentration'],
+        explanation: 'The top three providers of DNS, CDN and certificate services can affect 50 to 70 percent of the Alexa top 100,000 websites. The snapshots come from 2016 and 2020.'
+    },
+    {
+        setup: 'A non-major npm dependency update breaks the build of your partner adapter.',
+        question: 'How do clients recover from about half such breaks?',
+        a: 'Rewrite the adapter',
+        b: 'Fork the package',
+        c: 'Change versions',
+        e: 'Drop the dependency',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Recovery'],
+        explanation: 'Clients recovered from about half of the breaking changes that hit them without a code change, most often by moving to another version of the provider. The study covers npm packages after non-major updates.'
+    },
+    {
+        setup: 'You add date of birth to first and last name to match records across client clinics.',
+        question: 'Did that combination identify every record uniquely?',
+        a: 'Yes, all unique',
+        b: 'No, most clash',
+        c: 'No, some clash',
+        e: 'No, all clash',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Identifier Sets'],
+        explanation: 'With date of birth added, 0.16 to 15 percent of records still shared the full identifier set with another person, across five US healthcare organizations. The combination helped but did not make every record unique.'
+    },
+    {
+        setup: 'Your migration plan gives two weeks to testing and four months to code conversion.',
+        question: 'Which activity did migration case reports find most costly?',
+        a: 'Code conversion',
+        b: 'Requirements',
+        c: 'Validation',
+        e: 'Training',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Test Effort'],
+        explanation: 'Case reports in finance and publishing found that the test and validation of functional equivalence took the largest share of the effort. The effort was self-reported.'
+    },
+    {
+        setup: 'Your client launched a data exchange, and its suppliers implement it in different ways.',
+        question: 'How are the exchange benefits spread across partners?',
+        a: 'Equal, independent',
+        b: 'Equal, shared',
+        c: 'Unequal, linked',
+        e: 'Unequal, independent',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Shared Benefits'],
+        explanation: 'Case studies of two buyer-initiated EDI systems found the benefits unequal and interdependent. The way a partner implemented the system changed the benefit to the firm that started it.'
+    },
+    {
+        setup: 'A client runs sites in many countries and asks how concentrated web providers are.',
+        question: 'What share of popular sites do three providers serve?',
+        a: 'About 30 percent',
+        b: 'About 50 percent',
+        c: 'About 92 percent',
+        e: 'About 10 percent',
+        mmr: 200,
+        tags: ['Integration Failures', 'Regional Concentration'],
+        explanation: 'Across vantage points in 50 countries, three third-party providers served about 92 percent of popular websites on average. The study covers DNS, CDN and certificate authority services for regional top 500 websites.'
+    },
+    {
+        setup: 'A provider of a public web API tells you that its docs lag behind each release.',
+        question: 'What do public API providers say about documentation?',
+        a: 'Cheap to write',
+        b: 'Fully automated',
+        c: 'Costly to maintain',
+        e: 'Rarely needed',
+        mmr: 200,
+        tags: ['Provider APIs & Documentation', 'Provider View'],
+        explanation: 'Expert interviews found that providers of public web APIs find documentation costly to create and maintain, and do not know the needs of their consumers. The evidence is 13 interviews.'
+    },
+    {
+        setup: 'A linkage between two health organizations uses names and dates of birth. Precision stays above 95 percent.',
+        question: 'Why is recall lower than precision here?',
+        a: 'Duplicate IDs',
+        b: 'Slow hardware',
+        c: 'Name changes',
+        e: 'Bad hashing',
+        mmr: 200,
+        tags: ['Standards & Data Exchange', 'Linkage Recall'],
+        explanation: 'Linkage on names and dates of birth mostly misses true matches rather than making false ones, because names are misspelled or change. The evidence comes from US health data and several linkage methods.'
+    },
+    {
+        setup: 'A Java developer joins the client COBOL team and worries that debugging works differently there.',
+        question: 'How do COBOL developers locate defects compared with others?',
+        a: 'Very differently',
+        b: 'Randomly',
+        c: 'Similar ways',
+        e: 'Not at all',
+        mmr: 200,
+        tags: ['Legacy Modernization', 'Defect Location'],
+        explanation: 'A survey found that COBOL and modern-language developers use similar strategies to locate a defect, even though the main defect categories differ. The results are preliminary.'
+    },
+    {
+        setup: 'Your client worked with one supplier for 15 years and trusts it deeply.',
+        question: 'How do relationship age and quality affect integration payoff?',
+        a: 'Weaken it',
+        b: 'Leave it',
+        c: 'Strengthen it',
+        e: 'Reverse it',
+        mmr: 200,
+        tags: ['Organizations & Partners', 'Relationship Quality'],
+        explanation: 'A meta-analysis of 170 studies found that relationship quality and relationship age strengthened the link between supply chain integration and financial performance. It is one meta-analysis.'
+    },
 ];
 
 export default midQuestions;
