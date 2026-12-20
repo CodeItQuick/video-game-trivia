@@ -9,6 +9,7 @@ between QUIZ-358 and QUIZ-366, `ai-code-review` between QUIZ-397 and
 QUIZ-405, `prompting` between QUIZ-332 and QUIZ-340, `llm-apis` between
 QUIZ-384 and QUIZ-392, `llm-evaluation` between QUIZ-371 and QUIZ-379, and `agent-specs` between
 QUIZ-474 and QUIZ-482.
-`ai-security` sat here between QUIZ-448 and QUIZ-456.
+`ai-security` sat here between QUIZ-448 and QUIZ-456, and `customer-discovery`
+between QUIZ-1011 and QUIZ-1019.
 */
-export const UNDER_CONVERSION = new Set(['customer-discovery']);
+export const UNDER_CONVERSION = new Set();
