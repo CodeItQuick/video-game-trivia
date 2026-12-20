@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Compares domain/src/generated/practice-citations.ts entry by entry against
-// a git revision, so a round can prove that no existing citation moved.
+// Compares the per-area files under domain/src/generated/citations/ entry by
+// entry against a git revision, so a round can prove that no existing citation
+// moved. A revision from before the per-area split is refused.
 // QUIZ-265.
 //
 //   node citation-entry-diff.mjs [--against HEAD] [--area databases]
@@ -43,7 +44,14 @@ function entriesOf(sources) {
 const git = args => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
 function shardsAt(rev) {
-    const names = git(['ls-tree', '--name-only', `${rev}:${DIR}`]).split(/\r?\n/).filter(name => name.endsWith('.ts'));
+    let listing;
+    try {
+        listing = execFileSync('git', ['ls-tree', '--name-only', `${rev}:${DIR}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    } catch {
+        console.error(`${rev} has no ${DIR}: it predates the per-area citation files, so this script cannot compare against it.`);
+        process.exit(2);
+    }
+    const names = listing.split(/\r?\n/).filter(name => name.endsWith('.ts'));
     return names.map(name => git(['show', `${rev}:${DIR}/${name}`]));
 }
 
