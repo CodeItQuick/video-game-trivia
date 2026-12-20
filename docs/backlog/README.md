@@ -38,6 +38,7 @@ then a summary table for the tickets in that file. This file is the index.
 | [lint-and-machine-checks.md](lint-and-machine-checks.md) | Lint error and warning fixes, and machine checks for agent code | E60, E64, E65, E66, E67 |
 | [billing.md](billing.md) | Payments through Stripe | E68 |
 | [bank-depth-remaining.md](bank-depth-remaining.md) | The last seven 40-question banks, taken to 400 each | E70, E71, E72, E73, E74, E75, E76 |
+| [lesson-content-fde.md](lesson-content-fde.md) | The lesson batches for the FDE banks after bank depth | E77 |
 
 ---
 
@@ -121,6 +122,7 @@ then a summary table for the tickets in that file. This file is the index.
 | E74 | APIs & HTTP Bank Depth | Take the APIs & HTTP bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
 | E75 | Concurrency Bank Depth | Take the Concurrency bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
 | E76 | Frontend Bank Depth | Take the Frontend bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
+| E77 | Customer Discovery Lessons | Write lessons for the 101 Customer Discovery claims that E70 keyed, and put all the lessons in five groups. | [lesson-content-fde.md](lesson-content-fde.md) |
 
 ---
 
