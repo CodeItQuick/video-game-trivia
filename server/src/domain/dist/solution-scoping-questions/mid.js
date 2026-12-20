@@ -527,5 +527,203 @@ const midQuestions = [
         tags: ['Overruns & Failure Rates', 'Cost Overrun Share'],
         explanation: 'In 1,355 public-sector IT projects, 18 percent overran cost by more than 25 percent, although the typical project had no cost overrun. The study is a preprint.'
     },
+    {
+        setup: 'A public software tender scores bids on price alone. The client wants the deepest discount.',
+        question: 'How do deep bid discounts relate to project success?',
+        a: 'They help',
+        b: 'No link',
+        c: 'They hurt',
+        e: 'Random effect',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Bid Discounts'],
+        explanation: 'An analysis of more than 100 software tenders found that higher bid discounts correlate negatively with project success. This matches the wider finding that the lowest bidder tends to be the most over-optimistic. The tender study is from a low-citation journal.'
+    },
+    {
+        setup: 'Your client must choose which requirements go into the next release.',
+        question: 'Which criteria weighed most for practitioners in release decisions?',
+        a: 'Architecture fit',
+        b: 'Requirement dependencies',
+        c: 'Business criteria',
+        e: 'Code impact',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Release Criteria'],
+        explanation: 'A survey and three case studies found that business-oriented and management-oriented criteria weigh more than technical concerns. Those technical concerns include architecture, impact analysis and requirement dependencies.'
+    },
+    {
+        setup: 'A client runs cloud ERP. The vendor pushes updates on its own schedule.',
+        question: 'What main update problem do cloud ERP clients report?',
+        a: 'Rare updates',
+        b: 'Mixed versions',
+        c: 'Removed functions',
+        e: 'Manual installs',
+        mmr: 200,
+        tags: ['Build or Buy', 'Vendor Updates'],
+        explanation: 'A case study of 10 Norwegian clients found that the size and timing of updates, poor communication and removed functions are the main problems with vendor-imposed updates. Clients also liked that all users always share one version.'
+    },
+    {
+        setup: 'A client reviews a polished, high-fidelity mockup of their dashboard.',
+        question: 'What comments does a polished mockup mostly draw?',
+        a: 'New concepts',
+        b: 'Workflow rethinks',
+        c: 'Surface details',
+        e: 'Strategy shifts',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Feedback Type'],
+        explanation: 'High-fidelity prototypes drew comments on surface details and refinements of the current design. Low-fidelity prototypes drew more new ideas. The samples were small.'
+    },
+    {
+        setup: 'A bank runs large-scale agile delivery across 185 teams.',
+        question: 'Which factor helped explain schedule deviations there?',
+        a: 'Coding language',
+        b: 'Office floor',
+        c: 'Dependency count',
+        e: 'Desk layout',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Agile Delivery'],
+        explanation: 'At one bank, project size, the number of dependencies, past delivery performance and team familiarity explained a large share of schedule deviations. It is one case study.'
+    },
+    {
+        setup: 'On a web marketplace, a client stresses low price when hiring a provider.',
+        question: 'What provider skill do price-focused clients end up choosing?',
+        a: 'Higher skill',
+        b: 'Same skill',
+        c: 'Lower skill',
+        e: 'Unknown skill',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Low Price'],
+        explanation: 'In 785,326 small marketplace projects, clients who stressed low price chose less skilled providers. The data covers small web marketplace projects only.'
+    },
+    {
+        setup: 'Two requirements in the next release depend on each other in the code.',
+        question: 'How do such dependencies affect release selection?',
+        a: 'No effect',
+        b: 'Minor effect',
+        c: 'Strong effect',
+        e: 'Positive only',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Requirement Dependencies'],
+        explanation: 'Simulations on real-life data and two industrial case studies found that dependencies between requirements strongly affect which requirements can go into a release and the resulting plan.'
+    },
+    {
+        setup: 'A client wants one MLOps platform, a tool for running machine learning models in production, for the whole lifecycle.',
+        question: 'How many tools do organizations usually combine for MLOps?',
+        a: 'Exactly one',
+        b: 'None at all',
+        c: 'Several tools',
+        e: 'Hundreds of tools',
+        mmr: 200,
+        tags: ['Build or Buy', 'MLOps Tooling'],
+        explanation: 'A systematic review of MLOps tools found that no single tool or platform covers the whole machine learning lifecycle, so organizations combine several. A review of 13 platforms found the same.'
+    },
+    {
+        setup: 'You have two days before a client review. You could build three rough concepts or polish one.',
+        question: 'What did parallel prototyping produce besides better designs?',
+        a: 'Less exploration',
+        b: 'Faster builds',
+        c: 'More exploration',
+        e: 'Lower cost',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'Parallel Prototyping'],
+        explanation: 'Building several prototypes in parallel before feedback produced better designs and more exploration than refining one in series. The participants were novice designers and students.'
+    },
+    {
+        setup: 'Your team was over-optimistic when it planned a client project.',
+        question: 'What happens to that optimism during execution?',
+        a: 'It vanishes',
+        b: 'It reverses',
+        c: 'It persists',
+        e: 'It halves',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Optimism'],
+        explanation: 'A project management simulation found that over-optimism about outcomes persists from planning into execution. The evidence is one quasi-experiment.'
+    },
+    {
+        setup: 'A client says strong trust makes a written contract unnecessary.',
+        question: 'What happens when contracts and relational norms combine?',
+        a: 'More opportunism',
+        b: 'More disputes',
+        c: 'Less opportunism',
+        e: 'Higher costs',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Relational Governance'],
+        explanation: 'A meta-analysis of 149 studies found that formal contracts and relational governance work as complements. Together they raise relationship performance and lower opportunism. The evidence covers all interorganizational relationships, not only IT.'
+    },
+    {
+        setup: 'Your bid sorts features into Must, Should, Could and Won\'t Have. Actual effort turns out 50 percent higher.',
+        question: 'How likely is delivery of every Must Have feature?',
+        a: 'Very unlikely',
+        b: 'Coin flip',
+        c: 'Very likely',
+        e: 'Impossible',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'MoSCoW'],
+        explanation: 'A Monte Carlo simulation found that under MoSCoW rules a team can deliver all Must Have features with very high probability, even with effort underestimated by up to 100 percent. It is a simulation, not observation of real projects.'
+    },
+    {
+        setup: 'A public agency picks an open-source system. Its manager says the free license means it costs nothing to own.',
+        question: 'How do procurers usually calculate open source ownership cost?',
+        a: 'Precisely',
+        b: 'Annually',
+        c: 'Inconsistently',
+        e: 'As zero',
+        mmr: 200,
+        tags: ['Build or Buy', 'Open Source TCO'],
+        explanation: 'Interviews with agencies, integrators and companies found that organizations calculate the total cost of ownership of open source inconsistently or not at all. A free license does not mean zero cost. The evidence comes from one research group.'
+    },
+    {
+        setup: 'Case studies followed five software startups and the MVPs they built.',
+        question: 'Which roles did the five startups\' MVPs serve?',
+        a: 'Learning only',
+        b: 'Legal only',
+        c: 'Several roles',
+        e: 'Sales only',
+        mmr: 200,
+        tags: ['Proofs of Concept & Prototypes', 'MVP Roles'],
+        explanation: 'Beyond validated learning, MVPs also served product design, communication with investors, developers and customers, and cost saving. The entrepreneurs were not fully aware of these roles.'
+    },
+    {
+        setup: 'A client wants a budget with an 80 percent chance of holding. The base estimate is ready.',
+        question: 'What uplift did a public IT study suggest?',
+        a: 'About 5%',
+        b: 'About 10%',
+        c: 'About 38%',
+        e: 'About 200%',
+        mmr: 200,
+        tags: ['Overruns & Failure Rates', 'Budget Uplift'],
+        explanation: 'A reference class of 140 public IT projects needed an uplift of about 38 percent for an 80 percent chance of holding the budget. It is one conference study.'
+    },
+    {
+        setup: 'A client holds a partnership contract alongside a fixed-price contract with your firm.',
+        question: 'What did the partnership pairing strengthen?',
+        a: 'Cost savings',
+        b: 'Penalty use',
+        c: 'Innovation effects',
+        e: 'Staff turnover',
+        mmr: 200,
+        tags: ['Contracts & Bidding', 'Partnership Contracts'],
+        explanation: 'Among 248 large client firms, only a partnership contract held alongside a fixed-price or time-and-materials contract strengthened the effect of relationship quality on strategic innovation. Either contract alone showed no such effect.'
+    },
+    {
+        setup: 'Your team logs every change request on a client project from start to finish.',
+        question: 'When did industrial case studies see the most volatility?',
+        a: 'Final weeks',
+        b: 'After release',
+        c: 'Specification review',
+        e: 'First day',
+        mmr: 200,
+        tags: ['Scope Change & Prioritization', 'Volatility Timing'],
+        explanation: 'Case studies in one multi-site organization found volatility highest around the completion and review of the specification, falling toward the end. Main causes were changing needs, growing developer understanding and policy changes.'
+    },
+    {
+        setup: 'A client faces two questions: build or buy the billing system, and use an in-house or outsourced team.',
+        question: 'How do firms usually make these two choices?',
+        a: 'Separately',
+        b: 'Randomly',
+        c: 'Jointly',
+        e: 'Annually',
+        mmr: 200,
+        tags: ['Build or Buy', 'Sourcing Choices'],
+        explanation: 'Field data on actual business decisions found that firms decide build or buy and in-house or outsource together, because the two decisions interact. The work comes from one research group.'
+    },
 ];
 exports.default = midQuestions;

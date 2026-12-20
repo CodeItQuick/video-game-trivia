@@ -516,6 +516,204 @@ const staffQuestions = [
         tags: ['Overruns & Failure Rates', 'Contract Buffers'],
         explanation: 'In delivered IT projects, schedule targets are missed more often than budget targets. The evidence is a survey of IT departments and a public-sector preprint.'
     },
+    {
+        setup: 'Clients across Asia, North America and Europe select offshore vendors.',
+        question: 'Which selection factors were common to all three regions?',
+        a: 'Brand and size',
+        b: 'Culture and language',
+        c: 'Cost and skills',
+        e: 'Location and timezone',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Vendor Selection'],
+        explanation: 'A 20-year literature review found that infrastructure, cost saving and skilled people were key vendor selection factors common across Asia, North America and Europe. The review covers offshore software outsourcing studies.'
+    },
+    {
+        setup: 'In a waterfall project, a change request corrects an incorrect requirement.',
+        question: 'Besides more defects, what did such corrections trigger?',
+        a: 'Shorter schedules',
+        b: 'Lower effort',
+        c: 'New requirements',
+        e: 'Fewer reviews',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Incorrect Requirements'],
+        explanation: 'In 49 waterfall projects at one CMMI level 5 organization, change requests for incorrect requirements increased defects and led to more new requirements. The result comes from one organization.'
+    },
+    {
+        setup: 'Your client maintains a widely used npm package and plans to stop work on it.',
+        question: 'Which step speeds removal of the package by dependents?',
+        a: 'Quiet archiving',
+        b: 'Version bump',
+        c: 'Explicit end-of-life',
+        e: 'New maintainer',
+        mmr: 400,
+        tags: ['Build or Buy', 'End-of-life Notice'],
+        explanation: 'An analysis of widely used npm packages found that dependents often ignore abandonment, but remove a package significantly faster when its end-of-life status is stated explicitly. The result covers one ecosystem.'
+    },
+    {
+        setup: 'A client says its hackathon repository holds mostly code from the event itself.',
+        question: 'How much hackathon repository code came from the event?',
+        a: 'About 90%',
+        b: 'About 50%',
+        c: 'About 9%',
+        e: 'About 75%',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'Hackathon Reuse'],
+        explanation: 'Code created during the event was only about 9 percent of the code in hackathon repositories. About a third of event code was later reused elsewhere.'
+    },
+    {
+        setup: 'A survey linked shorter IT projects with meeting their budget targets.',
+        question: 'What did it find for schedule targets?',
+        a: 'Strong link',
+        b: 'Reverse link',
+        c: 'Equivocal evidence',
+        e: 'Perfect link',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Schedule Evidence'],
+        explanation: 'Shorter projects met budget targets more often. The evidence for schedule targets was equivocal.'
+    },
+    {
+        setup: 'A client plans a reverse auction, where suppliers bid prices down live, for hardware supply.',
+        question: 'Which auction format raised supplier suspicion most?',
+        a: 'Sealed-bid format',
+        b: 'Rank-only format',
+        c: 'Open-bid format',
+        e: 'Negotiated format',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Reverse Auctions'],
+        explanation: 'Reverse auctions raised supplier suspicions of buyer opportunism, most in open-bid formats and after large price drops. Aggressive bidding also soured the supplier\'s view. The evidence is industrial sourcing, not software services.'
+    },
+    {
+        setup: 'A client applies the eight-organization agile prioritization findings to sprint story selection.',
+        question: 'Which prioritization level did that study actually cover?',
+        a: 'Sprint level',
+        b: 'Code level',
+        c: 'Release level',
+        e: 'Daily level',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Study Level'],
+        explanation: 'The cross-case study of eight organizations covered release and inter-iteration prioritization, not sprint-level story selection. Its finding that agile assumptions did not hold everywhere stays at that level.'
+    },
+    {
+        setup: 'A client lead says bloated dependencies get cleaned up naturally over time.',
+        question: 'What share of bloated direct dependencies stayed bloated?',
+        a: 'About 10%',
+        b: 'About 30%',
+        c: 'About 90%',
+        e: 'About 50%',
+        mmr: 400,
+        tags: ['Build or Buy', 'Bloat Persistence'],
+        explanation: 'In 435 Java projects, 89.2 percent of bloated direct dependencies stayed bloated, and 22 percent of dependency updates were on bloated ones. Bloat stays and keeps costing update work.'
+    },
+    {
+        setup: 'A teammate cites 1990s studies showing evolutionary prototyping is hard to control. Your project uses agile methods.',
+        question: 'What limits applying those prototyping studies today?',
+        a: 'Tiny samples',
+        b: 'Wrong industry',
+        c: 'Predate agile',
+        e: 'Retracted papers',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'Evolutionary Prototyping'],
+        explanation: 'Evolutionary prototyping projects were harder to control than fixed-specification projects. All three supporting studies predate agile methods, so the finding may not carry over to agile work.'
+    },
+    {
+        setup: 'A paper on 1,471 ICT projects says 8 in 10 miss estimates by over 10 percent.',
+        question: 'Where does that 8 in 10 figure come from?',
+        a: 'This dataset',
+        b: 'Many groups',
+        c: 'Earlier research',
+        e: 'Vendor surveys',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'Figure Source'],
+        explanation: 'The 8 in 10 figure is restated from the research group\'s earlier work, not derived from the 1,471-project dataset. It rests on one research group.'
+    },
+    {
+        setup: 'A teammate says reverse auctions always damage relations. Your client\'s auction will already have many bidders.',
+        question: 'Which other factor went with better supplier relations?',
+        a: 'Open pricing',
+        b: 'Lower stakes',
+        c: 'Procedural fairness',
+        e: 'Fewer rounds',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Auction Design'],
+        explanation: 'In industrial procurement, more bidders, higher stakes, less price visibility and procedural fairness went with better buyer-supplier relationships. The effect depends on design, so a reverse auction does not always damage the relationship.'
+    },
+    {
+        setup: 'A product lead applies Kano decay findings from hotel and car studies to software.',
+        question: 'What differs across fields in the Kano comparison?',
+        a: 'Survey wording',
+        b: 'Sample size',
+        c: 'Change speed',
+        e: 'Currency used',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Field Differences'],
+        explanation: 'The comparison of Kano studies covered many industrial fields, and fields change at different paces. So trajectories partly confirmed in one field do not transfer directly to software.'
+    },
+    {
+        setup: 'Inertia slows the first cloud move of one client. A second client already runs several cloud systems.',
+        question: 'Whom did inertia affect in the study?',
+        a: 'Adopters only',
+        b: 'Both groups',
+        c: 'Non-adopters only',
+        e: 'Neither group',
+        mmr: 400,
+        tags: ['Build or Buy', 'Inertia Boundary'],
+        explanation: 'A study of 157 adopting and 24 non-adopting organizations found that inertia affected non-adopters but not previous adopters. Status quo bias holds back the first move, not later ones.'
+    },
+    {
+        setup: 'A client wants evidence that organizational causes stop pilots from scaling in software projects.',
+        question: 'What sample do those pilot scaling studies lack?',
+        a: 'Construction firms',
+        b: 'Pharma firms',
+        c: 'Software projects',
+        e: 'Manufacturers',
+        mmr: 400,
+        tags: ['Proofs of Concept & Prototypes', 'Pilot Scaling'],
+        explanation: 'Pilots fail to scale mainly for organizational reasons, not technical immaturity. The studies covered manufacturing, pharmaceutical and construction firms, with no software-project sample.'
+    },
+    {
+        setup: 'You want a client budget with a 90 percent chance of holding.',
+        question: 'What base-estimate uplift did that need?',
+        a: 'About 38%',
+        b: 'About 10%',
+        c: 'About 110%',
+        e: 'About 300%',
+        mmr: 400,
+        tags: ['Overruns & Failure Rates', 'P90 Uplift'],
+        explanation: 'Because public IT costs are heavy-tailed, a 90 percent chance of holding needed an uplift of about 110 percent, against about 38 percent for 80 percent. It is one conference study.'
+    },
+    {
+        setup: 'On an IT services marketplace, a first-time buyer posts a new project.',
+        question: 'Which award method do inexperienced buyers tend to choose?',
+        a: 'A negotiation',
+        b: 'A referral',
+        c: 'An auction',
+        e: 'A lottery',
+        mmr: 400,
+        tags: ['Contracts & Bidding', 'Award Method'],
+        explanation: 'In 2,081 projects by 91 repeat buyers, inexperienced or dissatisfied buyers chose an auction, while satisfied repeat buyers chose bilateral negotiation. The paper is a working-paper preprint.'
+    },
+    {
+        setup: 'A client hears that agile practices cut overscoping waste at one company.',
+        question: 'What kind of waste reduction did that study report?',
+        a: 'Measured savings',
+        b: 'Audited costs',
+        c: 'Perceived reduction',
+        e: 'Billed hours',
+        mmr: 400,
+        tags: ['Scope Change & Prioritization', 'Perceived Waste'],
+        explanation: 'At one case company, agile practices made overscoping more manageable and less wasteful. The waste reduction was perceived by staff, not measured.'
+    },
+    {
+        setup: 'A vendor pitches a client one MLOps platform that covers the whole machine learning lifecycle.',
+        question: 'What do reviews of MLOps platforms report on coverage?',
+        a: 'Full coverage',
+        b: 'Most cover all',
+        c: 'None cover all',
+        e: 'Half cover all',
+        mmr: 400,
+        tags: ['Build or Buy', 'Platform Coverage'],
+        explanation: 'A systematic review, and a review of 13 platforms it cites, found that no single MLOps tool covers the whole lifecycle. Organizations combine several tools.'
+    },
 ];
 
 export default staffQuestions;

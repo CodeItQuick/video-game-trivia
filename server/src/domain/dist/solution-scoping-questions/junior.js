@@ -526,5 +526,203 @@ const juniorQuestions = [
         tags: ['Overruns & Failure Rates', 'Project Duration'],
         explanation: 'Longer IT projects carry more cost risk. In public IT projects each extra year added about 4.2 percentage points of average cost risk, and shorter projects met budget targets more often.'
     },
+    {
+        setup: 'A teammate says a detailed contract shows distrust, so it erodes the relationship with the client.',
+        question: 'How do formal contracts relate to client trust?',
+        a: 'They erode it',
+        b: 'They replace it',
+        c: 'They support it',
+        e: 'They delay it',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Relational Governance'],
+        explanation: 'A meta-analysis of 149 studies found that formal contracts relate positively to trust and relational norms. Together they raise relationship performance and lower opportunism. The link varies with the institutional setting and the relationship type.'
+    },
+    {
+        setup: 'A new project manager asks how industry teams usually rank their requirements.',
+        question: 'How do most practitioners prioritize requirements in practice?',
+        a: 'Formal algorithms',
+        b: 'Weighted scoring models',
+        c: 'Informal judgment',
+        e: 'Random draw',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Informal Prioritization'],
+        explanation: 'Case studies and interviews found that requirements prioritization in industry is mostly informal and context-specific. Practitioners seldom use the formal techniques that research proposes.'
+    },
+    {
+        setup: 'A teammate says a library with millions of downloads must have few bugs, because so many people read its code.',
+        question: 'What do download counts tell you about defect density?',
+        a: 'Fewer defects',
+        b: 'More defects',
+        c: 'Very little',
+        e: 'Zero defects',
+        mmr: 100,
+        tags: ['Build or Buy', 'Library Popularity'],
+        explanation: 'A study of 2,406 Maven components found that how widely a library is used does not indicate its code quality or defect density. A smaller study of downloads found the same. Popularity is not a quality signal.'
+    },
+    {
+        setup: 'A teammate wants to refine one prototype step by step before any client feedback.',
+        question: 'Which approach produced better designs in prototyping studies?',
+        a: 'Serial refinement',
+        b: 'Skipping prototypes',
+        c: 'Parallel prototypes',
+        e: 'Copying competitors',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'Parallel Prototyping'],
+        explanation: 'Building several prototypes in parallel before feedback produced better designs and more exploration than refining one in series. The studies used novice designers and first-year engineering students.'
+    },
+    {
+        setup: 'A teammate says most ICT projects land within 10 percent of their first cost estimate.',
+        question: 'How many ICT projects miss by over 10 percent?',
+        a: '1 in 10',
+        b: '3 in 10',
+        c: '8 in 10',
+        e: '5 in 10',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Estimate Accuracy'],
+        explanation: 'About 8 in 10 ICT projects end more than 10 percent away from their initial cost estimate. The figure comes from one research group.'
+    },
+    {
+        setup: 'Your firm drafts a service level agreement, the promised service measures, with clear terms for an outsourcing client.',
+        question: 'What do well-structured SLAs do to client trust?',
+        a: 'Lower it',
+        b: 'Leave it',
+        c: 'Raise it',
+        e: 'End it',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Service Levels'],
+        explanation: 'Surveys of IT executives found that well-structured service level agreements raise trust and commitment in outsourcing relationships. The change provisions of an SLA can dampen that trust. The surveys were mainly South Korean.'
+    },
+    {
+        setup: 'At one large company, new requirements arrived faster than the teams could build them.',
+        question: 'What did overscoping lead to there?',
+        a: 'Faster delivery',
+        b: 'Higher quality',
+        c: 'Late delivery',
+        e: 'Happier customers',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Overscoping'],
+        explanation: 'Interviews at one large market-driven company found that overscoping led to quality issues, delays and unmet customer expectations. The evidence comes from one company, validated by six other practitioners.'
+    },
+    {
+        setup: 'A client buys an ERP package, a suite that runs finance and operations. Its sponsor says best practice makes fit checks unnecessary.',
+        question: 'What does ERP success depend on significantly?',
+        a: 'Best practice',
+        b: 'License price',
+        c: 'Organizational fit',
+        e: 'Server speed',
+        mmr: 100,
+        tags: ['Build or Buy', 'ERP Fit'],
+        explanation: 'Surveys in Korea and Taiwan and a study of over 400 misalignments found that ERP success depends significantly on the fit between the package and the organization. Best practice in the package does not make that fit automatic.'
+    },
+    {
+        setup: 'Researchers asked startup practitioners what a minimum viable product, or MVP, means to them.',
+        question: 'How do most practitioners treat an MVP?',
+        a: 'Pure experiment',
+        b: 'Marketing stunt',
+        c: 'First version',
+        e: 'Internal demo',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'MVP Meaning'],
+        explanation: 'Practitioners mostly treat an MVP as a first product version that delivers customer value. Few treat it as an experiment that tests a hypothesis. The evidence is qualitative and comes from a small number of startups.'
+    },
+    {
+        setup: 'A client project is failing. The sponsor says too much money is spent to stop now.',
+        question: 'What raises willingness to fund failing projects?',
+        a: 'Better forecasts',
+        b: 'New evidence',
+        c: 'Money spent',
+        e: 'Lower cost',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Sunk Cost'],
+        explanation: 'Experiments found that decision makers are more willing to keep funding a failing IT project when more money is already spent and when it is closer to completion. The effect repeated across cultures in role-playing studies.'
+    },
+    {
+        setup: 'A business process outsourcing client rates its satisfaction with your firm at year end.',
+        question: 'Which factors explained more of that client satisfaction?',
+        a: 'Contract terms',
+        b: 'Price levels',
+        c: 'Relational factors',
+        e: 'Penalty clauses',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Relational Factors'],
+        explanation: 'In 335 business process outsourcing ventures, relational factors explained more of client satisfaction than contractual factors. Trust substituted for some contractually specified expectations. This is one dataset from the client view.'
+    },
+    {
+        setup: 'A team picks which features to fit into a fixed three-month project.',
+        question: 'What do people tend to do in that choice?',
+        a: 'Pick too few',
+        b: 'Pick exactly enough',
+        c: 'Pick too many',
+        e: 'Pick at random',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Scope Overload'],
+        explanation: 'In a randomized experiment, people who chose features for a fixed-duration project included more features than fit. Reference data about past completion times reduced this scope overload but did not remove it.'
+    },
+    {
+        setup: 'A client CIO wants to move to a software as a service product. Every rival in her sector already uses it.',
+        question: 'What partly drives software as a service adoption?',
+        a: 'Tax rules',
+        b: 'Hardware age',
+        c: 'Peer adoption',
+        e: 'Staff turnover',
+        mmr: 100,
+        tags: ['Build or Buy', 'SaaS Adoption'],
+        explanation: 'Studies of over a million firm observations and of German firms found that organizations adopt software as a service partly because peers and competitors adopt it. Technical merit is not the only driver.'
+    },
+    {
+        setup: 'A founder says an MVP exists only for validated learning about customers.',
+        question: 'What other role did startup MVPs serve?',
+        a: 'Legal compliance',
+        b: 'Tax preparation',
+        c: 'Investor pitches',
+        e: 'Hiring screening',
+        mmr: 100,
+        tags: ['Proofs of Concept & Prototypes', 'MVP Roles'],
+        explanation: 'In case studies of software startups, MVPs also served product design, communication with investors, developers and customers, and cost saving. The entrepreneurs were not fully aware of these roles.'
+    },
+    {
+        setup: 'A client asks you for the one cause of their failed software project.',
+        question: 'How many causes does a failed project usually have?',
+        a: 'Exactly one',
+        b: 'Two at most',
+        c: 'Many linked',
+        e: 'None found',
+        mmr: 100,
+        tags: ['Overruns & Failure Rates', 'Failure Causes'],
+        explanation: 'A failed software project usually has many interconnected causes. Studies counted 5 to 47 failure factors per project, and root cause analyses found far more.'
+    },
+    {
+        setup: 'In a short outsourcing contract, the client\'s own managers will monitor your developers day to day.',
+        question: 'Which contract type usually goes with client monitoring?',
+        a: 'Firm price',
+        b: 'Late penalties',
+        c: 'Billed hours',
+        e: 'Bonus pay',
+        mmr: 100,
+        tags: ['Contracts & Bidding', 'Monitoring'],
+        explanation: 'In 468 short-term software outsourcing contracts, contracts where the client monitors the developer staff were time-and-materials. Contracts where the vendor monitors the staff were fixed price. This describes contract choice, not outcome.'
+    },
+    {
+        setup: 'Your client plans to ship every change that it tests in an online experiment.',
+        question: 'How many tested Bing changes shipped to all users?',
+        a: 'Nearly all',
+        b: 'About two thirds',
+        c: 'About a third',
+        e: 'About a tenth',
+        mmr: 100,
+        tags: ['Scope Change & Prioritization', 'Online Experiments'],
+        explanation: 'At Bing, about one third (33.4 percent) of the code changes tested in online controlled experiments shipped to all users. This comes from one large, mature web service.'
+    },
+    {
+        setup: 'You present a software as a service option to the IT executives of a client.',
+        question: 'What do IT executives see as its biggest opportunity?',
+        a: 'Faster features',
+        b: 'Better security',
+        c: 'Lower cost',
+        e: 'More control',
+        mmr: 100,
+        tags: ['Build or Buy', 'SaaS Opportunities'],
+        explanation: 'A survey of 349 IT executives at German firms found that cost advantages are the strongest perceived opportunity of software as a service. Security threats are the dominant perceived risk.'
+    },
 ];
 exports.default = juniorQuestions;

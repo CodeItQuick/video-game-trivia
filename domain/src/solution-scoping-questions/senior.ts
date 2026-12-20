@@ -525,6 +525,204 @@ const seniorQuestions = [
         tags: ['Overruns & Failure Rates', 'P80 Uplift'],
         explanation: 'With the P80 uplift applied in retrospect, the share of projects over budget fell from 59.4 to 11.5 percent. It is one conference study.'
     },
+    {
+        setup: 'A client runs only a fixed-price contract with your firm, with no partnership agreement.',
+        question: 'Did fixed price alone boost relationship-driven innovation?',
+        a: 'Strong boost',
+        b: 'Mild boost',
+        c: 'Stayed flat',
+        e: 'Reversed effect',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Partnership Contracts'],
+        explanation: 'In a survey of 248 large client firms, fixed-price and time-and-materials contracts alone showed no strengthening effect on innovation. Only a partnership contract held alongside one of them did.'
+    },
+    {
+        setup: 'One developer decides by gut feel. Another decides by careful analysis.',
+        question: 'Which thinking style favored adding extra features?',
+        a: 'Analytical',
+        b: 'Neither',
+        c: 'Intuitive',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Thinking Style'],
+        explanation: 'A survey of 307 developers found that an intuitive thinking style favors including extra features in the scope. The traits were self-reported.'
+    },
+    {
+        setup: 'A client on multi-tenant ERP asks you to patch the vendor code for a custom approval flow.',
+        question: 'What is the realistic place for that change?',
+        a: 'Vendor source',
+        b: 'Forked tenant',
+        c: 'Integration layer',
+        e: 'Database triggers',
+        mmr: 300,
+        tags: ['Build or Buy', 'Multi-tenant Limits'],
+        explanation: 'With multi-tenant software, customers can no longer modify the vendor code. Customization moves to configuration, interfaces and integration.'
+    },
+    {
+        setup: 'You need research guidance on whether a client\'s MVP is technically feasible.',
+        question: 'How much evidence does MVP research offer on feasibility?',
+        a: 'Extensive',
+        b: 'Moderate',
+        c: 'Little',
+        e: 'Conclusive',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'MVP Research'],
+        explanation: 'Research on MVPs concentrates on ideation and end-user evaluation and gives little evidence on how to assess technical feasibility. The mapping study came from one research group, and many included studies lacked rigor.'
+    },
+    {
+        setup: 'Your client keeps investing in a project despite bad signs. Auditors call it escalation.',
+        question: 'How do escalated projects\' outcomes compare?',
+        a: 'Better outcomes',
+        b: 'Equal outcomes',
+        c: 'Worse outcomes',
+        e: 'Unknown outcomes',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Escalation Outcomes'],
+        explanation: 'Escalated IS projects showed significantly worse budget, schedule and implementation outcomes. The outcomes were as perceived by audit professionals.'
+    },
+    {
+        setup: 'In a short-term outsourcing contract, your firm will monitor its own developers.',
+        question: 'Which contract type usually goes with vendor monitoring?',
+        a: 'Hourly fees',
+        b: 'Profit sharing',
+        c: 'Set price',
+        e: 'Delay fines',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Monitoring'],
+        explanation: 'In 468 short-term software outsourcing contracts, contracts where the vendor monitors the staff were fixed price. Contracts where the client monitors were time-and-materials. This describes choice, not outcome.'
+    },
+    {
+        setup: 'A consultancy study watched eight projects. It classed building the wrong feature as one type of waste.',
+        question: 'How many waste types did that study identify?',
+        a: 'Two',
+        b: 'Twenty',
+        c: 'Nine',
+        e: 'Fifty',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Waste Types'],
+        explanation: 'Participant observation of eight projects over more than two years, plus 33 interviews, found nine types of waste. Building the wrong feature or product is one. The study allows no statistical generalization.'
+    },
+    {
+        setup: 'The client code has five home-grown date utilities. A standard library covered all of them.',
+        question: 'Which fix targets the main cause of such rewrites?',
+        a: 'Stricter reviews',
+        b: 'More tests',
+        c: 'Library awareness',
+        e: 'Faster builds',
+        mmr: 300,
+        tags: ['Build or Buy', 'Reuse Barriers'],
+        explanation: 'Studies of re-implementation and a survey of 128 developers found that not knowing a library exists is a main reason developers write code it could supply. Raising awareness addresses that cause.'
+    },
+    {
+        setup: 'A non-technical founder asks you to scope their first MVP. Founders in interviews named inexperience as one main difficulty.',
+        question: 'Which other MVP difficulty did those founders name?',
+        a: 'Hiring lawyers',
+        b: 'Office rent',
+        c: 'Tech choice',
+        e: 'Logo design',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'Founder Skills'],
+        explanation: 'Founders named lack of development experience and choice of technology as their main MVP difficulties. MVP development depends most on the founders\' experience and technical skills.'
+    },
+    {
+        setup: 'Experiments on funding a failing IT project ran in Finland, the Netherlands and Singapore.',
+        question: 'What moderated the sunk cost effect there?',
+        a: 'More spending',
+        b: 'Near completion',
+        c: 'Alternative options',
+        e: 'Senior rank',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Alternatives'],
+        explanation: 'The sunk cost effect held across cultures. The presence of an alternative course of action moderated it.'
+    },
+    {
+        setup: 'A client finds quality costly to measure after delivery. Your firm has worked on their site before.',
+        question: 'Which contract type do these two conditions favor?',
+        a: 'Agreed lump sum',
+        b: 'Results-based fee',
+        c: 'Pay per hour',
+        e: 'Penalty schedule',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Contract Choice'],
+        explanation: 'In 394 IT services contracts, firms preferred time-and-materials when quality was costly to measure after delivery and when the parties had a site-specific prior relationship. This describes choice, not outcome.'
+    },
+    {
+        setup: 'A client asks how mobile app teams prioritize their feature requests.',
+        question: 'How did 169 mobile practitioners usually prioritize?',
+        a: 'Single technique',
+        b: 'Pure voting',
+        c: 'Combined strategies',
+        e: 'Coin toss',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Mobile Prioritization'],
+        explanation: 'A survey of 169 mobile practitioners found that they combined several strategies rather than one technique. This fits the wider finding that industry prioritization is informal and context-specific.'
+    },
+    {
+        setup: 'A client architecture board shows a not-invented-here bias toward outside components.',
+        question: 'What does this bias do to external reuse?',
+        a: 'Increases it',
+        b: 'No change',
+        c: 'Reduces it',
+        e: 'Doubles it',
+        mmr: 300,
+        tags: ['Build or Buy', 'Reuse Bias'],
+        explanation: 'Studies of 142 developers and of German software projects found that the not-invented-here bias lowers adoption intention and external reuse. Both studies come from one research group.'
+    },
+    {
+        setup: 'Researchers tracked commits in 11,889 student hackathon repositories after each event.',
+        question: 'What share of hackathon commits fell in the first week?',
+        a: 'About 10%',
+        b: 'About 30%',
+        c: 'About 77%',
+        e: 'About 99%',
+        mmr: 300,
+        tags: ['Proofs of Concept & Prototypes', 'Hackathon Survival'],
+        explanation: 'About 77 percent of all commits fell in the first week, and only about 7 percent of projects showed activity six months later. The sample covers US student hackathons from 2018 and 2019.'
+    },
+    {
+        setup: 'A large client IS project is in trouble, and the team keeps pushing on.',
+        question: 'What most often breaks the team\'s commitment?',
+        a: 'Team vote',
+        b: 'More funding',
+        c: 'Leadership change',
+        e: 'Extra testing',
+        mmr: 300,
+        tags: ['Overruns & Failure Rates', 'Turnarounds'],
+        explanation: 'Commitment to a troubled project is most often reduced from outside the team, by external scrutiny or a change of leadership. The evidence is interviews and published cases.'
+    },
+    {
+        setup: 'An offshore project already has strong mechanistic governance, meaning formal rules and monitoring. A manager adds relational governance for cost.',
+        question: 'How did mechanistic governance relate to relational governance on cost?',
+        a: 'Complement',
+        b: 'Obstacle',
+        c: 'Substitute',
+        e: 'Prerequisite',
+        mmr: 300,
+        tags: ['Contracts & Bidding', 'Formal Governance'],
+        explanation: 'In 160 offshore projects, mechanistic governance substituted for relational governance on cost performance. It also strengthened the link between contract specificity and performance. The data is from Indian vendors.'
+    },
+    {
+        setup: 'A product manager plans around Kano trajectories, where delighters fade into basic expectations over time.',
+        question: 'How well do published Kano studies confirm those trajectories?',
+        a: 'Fully confirm',
+        b: 'Never confirm',
+        c: 'Partly confirm',
+        e: 'Reverse them',
+        mmr: 300,
+        tags: ['Scope Change & Prioritization', 'Kano Trajectories'],
+        explanation: 'A statistical comparison of Kano studies found the predicted dynamic trajectories only partially confirmed. The studies come from many industrial fields, not software alone.'
+    },
+    {
+        setup: 'A client compares cloud ERP with on-premise ERP. In the cloud, the vendor controls every update.',
+        question: 'What advantage do clients see in forced updates?',
+        a: 'Custom timing',
+        b: 'Smaller updates',
+        c: 'Same version',
+        e: 'Fewer updates',
+        mmr: 300,
+        tags: ['Build or Buy', 'Update Trade-offs'],
+        explanation: 'A case study of 10 Norwegian clients found that vendor-imposed updates cause problems with size, timing and removed functions. Clients also saw an advantage: all users always have the same version.'
+    },
 ];
 
 export default seniorQuestions;
