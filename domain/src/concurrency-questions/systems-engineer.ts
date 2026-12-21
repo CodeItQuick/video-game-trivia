@@ -725,6 +725,204 @@ const systemsEngineerQuestions = [
         tags: ['Performance & Scaling', 'Developer Awareness'],
         explanation: 'In a survey of 71 participants, mostly professional programmers, lock contention was the most familiar and most often met parallel performance problem. Lock convoy was the least familiar. Under- and oversubscription were moderately common but not well recognized as problems.'
     },
+    {
+        setup: 'Researchers found and reported Linux kernel deadlocks that interrupt handlers cause.',
+        question: 'How long had those interrupt deadlocks stayed hidden on average?',
+        a: 'A few weeks',
+        b: 'About a year',
+        c: 'Almost ten years',
+        e: 'About three months',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'Latent Interrupt Deadlocks'],
+        explanation: 'Interrupt-based deadlocks in the Linux kernel had stayed hidden for 9.9 years on average. Confirmed lock misuses in mature C code hid for 7.4 years. Concurrency defects can stay latent for years before any user sees a symptom.'
+    },
+    {
+        setup: 'Systematic testing ran concurrent classes of the Java standard library under many thread schedules.',
+        question: 'What did it find in AbstractQueuedSynchronizer?',
+        a: 'A memory leak',
+        b: 'A naming error',
+        c: 'A liveness bug',
+        e: 'A documentation gap',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'JDK Liveness Bug'],
+        explanation: 'Systematic testing found a liveness bug in AbstractQueuedSynchronizer and a bug in ConcurrentLinkedDeque, both in the Java standard library. Millions of programs use these classes. Standard library concurrent collections still ship concurrency bugs.'
+    },
+    {
+        setup: 'A tool generated 152 tests for widely used AJAX web pages, to expose event races.',
+        question: 'How many of those generated tests revealed a race?',
+        a: 'None of them',
+        b: 'About five',
+        c: 'About sixty-five',
+        e: 'All of them',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'Generated AJAX Tests'],
+        explanation: 'On 20 widely used AJAX web pages, 65 of 152 generated tests revealed event races, and 12 of the pages had them. One thread runs every event handler, but the order of events still varies. Event races are common in real JavaScript web applications.'
+    },
+    {
+        setup: 'In one key-value cache on a multicore machine, about 80 percent of the threads waited behind locks.',
+        question: 'Which locks held most of those waiting threads?',
+        a: 'Per-key entry locks',
+        b: 'Per-thread local locks',
+        c: 'Hash-table and allocator locks',
+        e: 'Logging and metrics locks',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'Global Lock Hot Spots'],
+        explanation: 'In one key-value cache, on average 80 percent of the threads waited behind a global hash-table lock or the allocator lock. In seven lock-sensitive applications on a 64-core machine, more than 40 threads waited for the same lock instance. Contention in real applications can be extreme.'
+    },
+    {
+        setup: 'A profiler blames each lock holder for the time that other threads spend waiting on its lock.',
+        question: 'To what did that strategy attribute the contention?',
+        a: 'Single source lines',
+        b: 'Thread IDs only',
+        c: 'Full calling contexts',
+        e: 'Hardware counters only',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'Calling Context Blame'],
+        explanation: 'On a quantum chemistry code with 65 million distinct locks, the lock-holder strategy attributed contention to full calling contexts. It cost no more than 5 percent overhead. Ordinary idle-time call-stack profiling gave no such insight. This is one study of one HPC application.'
+    },
+    {
+        setup: 'Researchers ran a deadlock analysis that models condition variable waits on 12 real-world Java programs.',
+        question: 'How many new deadlocks did that analysis find?',
+        a: 'None new',
+        b: 'Over a hundred',
+        c: 'Four new',
+        e: 'About forty',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'New Condition Deadlocks'],
+        explanation: 'The analysis found 13 known and four new deadlocks in 12 real-world multithreaded Java programs. It modeled wait, notify and lock operations together. A detector that models only locks misses the deadlocks that condition variables cause.'
+    },
+    {
+        setup: 'Researchers studied 58 real bugs in which concurrent code broke after a move from x86 to a weaker memory model.',
+        question: 'What share were instruction-level reorderings?',
+        a: 'About a tenth',
+        b: 'About a quarter',
+        c: 'About 55 percent',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'Reordering Share'],
+        explanation: 'In 58 bugs from Linux and open-source systems, 55 percent were instruction-level reorderings. They showed as stale reads or missed signals. About 41 percent were object lifecycle ordering violations. Code that passes on x86 can fail on a weaker memory model.'
+    },
+    {
+        setup: 'Researchers examined 2,883 uses of atomics in real Rust applications for memory ordering misuse.',
+        question: 'Which problem did they find about ten times as often?',
+        a: 'Thread bugs',
+        b: 'Compiler errors',
+        c: 'Performance issues',
+        e: 'Memory leaks',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'Ordering Costs Speed'],
+        explanation: 'The 2,883 atomic uses held 15 thread bugs and 150 performance issues. Memory ordering on atomics is misused even in safe Rust code. The misuse costs performance as well as correctness.'
+    },
+    {
+        setup: 'A recent C++ library makes automatic reference counting for lock-free code match hazard pointers.',
+        question: 'Who ran the benchmarks behind that result?',
+        a: 'An independent lab',
+        b: 'A vendor survey',
+        c: 'The technique\'s authors',
+        e: 'A standards body',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'Who Measured RC'],
+        explanation: 'Automatic reference counting for lock-free code was long argued to be too slow. A recent C++ library now matches hazard pointers and, in many cases, the fastest manual reclamation schemes. The benchmarks come from the authors of the technique.'
+    },
+    {
+        setup: 'A study grouped the fault themes in bug reports from 16 open-source TypeScript repositories.',
+        question: 'Which async theme was among the dominant faults?',
+        a: 'Await keyword spelling',
+        b: 'Module import order',
+        c: 'Async error handling',
+        e: 'Promise type naming',
+        mmr: 300,
+        tags: ['Async & Message Passing', 'Async Error Handling'],
+        explanation: 'In 633 bug reports from 16 TypeScript repositories, asynchrony and event-handling bugs were 3.6 percent. Asynchronous error handling was among the dominant fault themes. Language support for async/await does not remove asynchronous bugs. This is one study.'
+    },
+    {
+        setup: 'A 2015 study measured callbacks in 138 JavaScript programs, before async/await.',
+        question: 'Where were more of the callbacks asynchronous?',
+        a: 'In test code',
+        b: 'Equal everywhere',
+        c: 'On the client',
+        e: 'On the server',
+        mmr: 300,
+        tags: ['Async & Message Passing', 'Client Versus Server'],
+        explanation: 'In 138 JavaScript programs with over 5 million lines, more than half of the callbacks were asynchronous. The share was 72 percent on the client and 55 percent on the server. Most callbacks were nested. The study dates from 2015, before async/await.'
+    },
+    {
+        setup: 'In a think-aloud study, a thesis, novice Kotlin programmers worked with coroutines, lightweight tasks on shared threads.',
+        question: 'Besides sequential thinking, what did they misunderstand?',
+        a: 'File encoding',
+        b: 'Build tooling',
+        c: 'Launching coroutines',
+        e: 'Code formatting',
+        mmr: 300,
+        tags: ['Async & Message Passing', 'Coroutine Launch Misconception'],
+        explanation: 'Novice Kotlin programmers showed misconceptions about sequential thinking, launching coroutines, synchronization and thread safety. The source is a thesis. A study of 55 coroutine bugs in seven repositories also found bug patterns beyond data races and deadlocks.'
+    },
+    {
+        setup: 'Researchers compared random and schedule-bounding techniques on 49 benchmark concurrency programs.',
+        question: 'Which technique found the most bugs there?',
+        a: 'Naive random',
+        b: 'Stress testing',
+        c: 'Depth-three probabilistic',
+        e: 'Plain reruns',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Best Benchmark Technique'],
+        explanation: 'On 49 benchmark programs, the probabilistic technique with depth three found the most bugs. Even a naive controlled random scheduler found most of them, close to the schedule-bounding techniques.'
+    },
+    {
+        setup: 'Coyote, a Microsoft tool for controlled concurrency testing, is used routinely to test Azure services.',
+        question: 'Who reported that routine industrial use?',
+        a: 'An independent survey',
+        b: 'Azure customers',
+        c: 'The tool builders',
+        e: 'A standards body',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Coyote Use Source'],
+        explanation: 'The Coyote builders report about a million downloads and routine use to test Azure infrastructure services. The report comes from the tool builders, not from an independent survey. Rerun and stress testing remain the usual practice elsewhere.'
+    },
+    {
+        setup: 'Most industrial teams still test concurrency by rerunning tests or stressing the system.',
+        question: 'How long has research on controlled testing existed?',
+        a: 'A few months',
+        b: 'About a year',
+        c: 'Several decades',
+        e: 'About two years',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Research Versus Practice'],
+        explanation: 'Tool builders at a university and at Microsoft state that the usual industrial practice is still to rerun tests or stress the system. That holds despite decades of research on controlled testing. Mature Java projects are their example.'
+    },
+    {
+        setup: 'Several HPC processes share one machine and run more ready threads than cores. A user-space cooperative scheduler manages them.',
+        question: 'What did that scheduler give those oversubscribed workloads?',
+        a: 'A slowdown',
+        b: 'No change',
+        c: 'Up to 2.4x',
+        e: 'Up to 100x',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Cooperative Scheduling Gain'],
+        explanation: 'A user-space cooperative scheduler gave up to 2.4x in oversubscribed multi-process workloads. Modest oversubscription raised system throughput by 27 percent on the NAS Parallel Benchmarks, and sharing cores beat partitioning. These are HPC workloads, not request-serving services.'
+    },
+    {
+        setup: 'A static study read the Java streams in 34 projects with 5.53 million lines.',
+        question: 'What share of those streams were ordered?',
+        a: 'About a third',
+        b: 'About half',
+        c: 'About 86 percent',
+        e: 'About 10 percent',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Executed Stream Modes'],
+        explanation: 'In 34 Java projects with 5.53 million lines, 86.42 percent of streams were ordered, and only 1.25 percent were parallel. A dynamic study of GitHub projects found that 94.54 percent of executed streams ran sequentially. Ordering can limit the speedup when a stream does run in parallel.'
+    },
+    {
+        setup: 'SyncPerf is a detector for synchronization performance issues, and it ran on widely used applications.',
+        question: 'What runtime overhead did SyncPerf cost?',
+        a: 'About 50 percent',
+        b: 'About double',
+        c: 'About 2 percent',
+        e: 'Over tenfold',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Detector Overhead'],
+        explanation: 'SyncPerf ran at 2.3 percent overhead on widely used applications. Fixing the issues it detected gave 2.5 to 42 percent speedups. Performance issues caused more than 22 percent of synchronization fixes in server programs.'
+    },
 ];
 
 export default systemsEngineerQuestions;

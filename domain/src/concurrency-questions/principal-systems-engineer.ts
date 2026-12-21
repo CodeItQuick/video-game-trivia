@@ -726,6 +726,204 @@ const principalSystemsEngineerQuestions = [
         tags: ['Performance & Scaling', 'Virtual Threads'],
         explanation: 'Java virtual threads help blocking, I/O-bound thread-per-request work. For CPU-bound parallel work the evidence is mixed. One benchmark matched platform threads, and a parallel prime count ran slightly slower on virtual threads. These are small single benchmarks.'
     },
+    {
+        setup: 'Your team adopts RacerD, a static race detector built at Facebook for Java code.',
+        question: 'What does RacerD favor over proving no race exists?',
+        a: 'Exhaustive proofs',
+        b: 'Full coverage',
+        c: 'High-confidence reports',
+        e: 'Runtime sampling',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Detector Design Tradeoff'],
+        explanation: 'RacerD favors high-confidence reports over a proof that no race exists. In its first year at Facebook, developers fixed more than 2,500 issues it flagged before production. Static race detection is practical at industrial scale, but a clean RacerD run is not a proof of safety.'
+    },
+    {
+        setup: 'At one company, a tool paired program analysis with a language model and patched 224 of 404 data races.',
+        question: 'How many of those 224 patches did developers accept?',
+        a: 'About a tenth',
+        b: 'About a third',
+        c: 'Most of them',
+        e: 'None of them',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Patch Acceptance Rate'],
+        explanation: 'Over 18 months, 404 data races arrived in the codebase of one company. The tool produced patches for 224 of them, and developers accepted 193. That is about half of all the races, and most of the patches it wrote.'
+    },
+    {
+        setup: 'A detector reported 640 JavaScript event races on 26 sites, and only 19 were harmful.',
+        question: 'What decides the harmful share that such a study reports?',
+        a: 'The browser vendor',
+        b: 'The page size',
+        c: 'The harm definition',
+        e: 'The detector speed',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Defining Harm'],
+        explanation: 'On 26 sites, 19 event races were harmful and 621 benign, where harmful means the race changes persistent browser or server state. Earlier browser tools also reported mostly harmless races. The definition of harm decides the ratio, so a raw race count overstates the harm.'
+    },
+    {
+        setup: 'A deadlock tool replays each reported potential deadlock to check whether it is real.',
+        question: 'What share of reports did replay classify automatically?',
+        a: 'About a tenth',
+        b: 'About a third',
+        c: 'About three quarters',
+        e: 'Nearly none',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Replay Classification'],
+        explanation: 'Existing dynamic deadlock analyses are imprecise, so their reports need confirmation. A replay approach classified 74 percent of the reports automatically. In 4.5 million lines of Java, only 146 of 1,275 deadlock candidates were real.'
+    },
+    {
+        setup: 'A tool found 76 previously unknown interrupt-based deadlocks in the Linux kernel, and maintainers confirmed 53.',
+        question: 'How many of those deadlocks did the maintainers fix?',
+        a: 'Only two of them',
+        b: 'About ten of them',
+        c: 'Forty-six of them',
+        e: 'All 76 of them',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Interrupt Deadlock Fixes'],
+        explanation: 'The tool found 76 previously unknown interrupt-based deadlocks in the Linux kernel. Maintainers confirmed 53, fixed 46, and two received CVE IDs. Lock misuse in C systems code causes denial of service and memory corruption.'
+    },
+    {
+        setup: 'Your team fixes a concurrency bug in an open-source project, and the first fix passes review.',
+        question: 'What else can such a first concurrency fix bring?',
+        a: 'Faster build times',
+        b: 'Shorter log output',
+        c: 'New concurrency bugs',
+        e: 'Lower memory use',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Fixes That Add Bugs'],
+        explanation: 'Concurrency fixes are wrong more often than other fixes. In open-source bug databases, a fix often needed several attempts or introduced a new concurrency bug. In four operating systems, 39 percent of concurrency fixes were incorrect.'
+    },
+    {
+        setup: 'Read-copy-update, or RCU, spread from a specialized technique to most Linux subsystems within eighteen years.',
+        question: 'Who wrote the sources that document that spread?',
+        a: 'Independent surveyors',
+        b: 'Linux distributors',
+        c: 'RCU\'s inventors',
+        e: 'Hardware vendors',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'RCU Spread Sources'],
+        explanation: 'RCU entered Linux in 2002, and widespread use was already documented in Linux 2.6. Eighteen years later it was in most subsystems of the kernel. The inventors of RCU wrote the sources, and the claim covers kernel code only.'
+    },
+    {
+        setup: 'A stateless model checker reproduced reported Linux RCU bugs within seconds.',
+        question: 'What else did the checker find about production failures?',
+        a: 'No new insight',
+        b: 'Only test bugs',
+        c: 'Their real cause',
+        e: 'Only false alarms',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'Production Root Cause'],
+        explanation: 'Researchers modeled Tree RCU under sequential consistency and weak memory. The checker reproduced reported safety and liveness bugs within seconds, and found the real cause of some failures seen in production. Those bugs had survived the RCU torture test suite. The study covers one subsystem.'
+    },
+    {
+        setup: 'OpenJDK 9 HotSpot used one scheme to compile volatile accesses, and a bug report named a major problem in it.',
+        question: 'What happened to that problem after the report?',
+        a: 'Fixed at once',
+        b: 'Proved harmless',
+        c: 'It persisted',
+        e: 'Never confirmed',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'HotSpot Volatile Scheme'],
+        explanation: 'The OpenJDK 9 HotSpot scheme for volatile accesses had a major problem that persisted after a bug report. Gcc also introduced mistaken writes in its 2013 release. Mainstream compilers and runtimes miscompile concurrent code against their own memory model. Counts of such bugs are not given.'
+    },
+    {
+        setup: 'The same async/await pseudocode printed different outputs in seven runtimes, such as C#, Swift and Trio.',
+        question: 'What kind of evidence shows that difference?',
+        a: 'A developer survey',
+        b: 'A field outage',
+        c: 'Constructed example programs',
+        e: 'A bug database',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Constructed Order Evidence'],
+        explanation: 'Researchers compared C#, JavaScript, Swift, Python asyncio, Trio, Rust Tokio and Smol. No two agreed on all the design decisions that affect the order of execution, and the same pseudocode printed different outputs. The result is demonstrated by construction, not measured in developers.'
+    },
+    {
+        setup: 'A static analyzer for Go blocking bugs on mutexes and wait groups ran on 8 benchmark programs.',
+        question: 'How many of the known bugs there did it find?',
+        a: 'None of them',
+        b: 'About a third',
+        c: 'All of them',
+        e: 'Only one',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Benchmark Recall'],
+        explanation: 'The analyzer found all the shared-memory blocking bugs in 8 benchmark programs. It also found 17 such bugs in 21 large real-world Go projects. Go programs block on mutexes and wait groups, not only on channels. This is one study.'
+    },
+    {
+        setup: 'A 2015 study read 138 JavaScript programs and looked at call sites that accept a callback.',
+        question: 'What share of those sites passed an anonymous function?',
+        a: 'Under 5 percent',
+        b: 'About 10 percent',
+        c: 'Over 40 percent',
+        e: 'Every single one',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Anonymous Callbacks'],
+        explanation: 'In 138 JavaScript programs, over 43 percent of callback-accepting call sites passed an anonymous function. About every tenth function definition took a callback, and most callbacks were nested. The study dates from 2015, before async/await.'
+    },
+    {
+        setup: 'Controlled scheduling found 18 bugs behind 371 failing tests in Kafka, Lucene and Guava. Developers confirmed 16.',
+        question: 'How many of the 18 bugs did developers fix?',
+        a: 'None of them',
+        b: 'Only two',
+        c: 'Twelve of them',
+        e: 'All eighteen',
+        mmr: 400,
+        tags: ['Testing Concurrent Code', 'Confirmed and Fixed'],
+        explanation: 'One platform found 18 bugs in Kafka, Lucene and Guava that made 371 existing tests fail under specific interleavings. Developers confirmed 16 and fixed 12. Some of those tests had shown up before as flaky failures with no known root cause. This is one tool and one study.'
+    },
+    {
+        setup: 'Researchers matched concurrency keywords in 70,438 CVE records, and 202 matched. The source is a preprint.',
+        question: 'What does that count of 202 represent?',
+        a: 'An exact total',
+        b: 'An upper bound',
+        c: 'A rough floor',
+        e: 'A sample mean',
+        mmr: 400,
+        tags: ['Testing Concurrent Code', 'Keyword Count Floor'],
+        explanation: 'Only 202 of 70,438 CVE records from 2014 to 2018 matched concurrency keywords. A keyword match is not a classification, so the count is a rough floor. The drivers on Google\'s OSS-Fuzz platform all run single-threaded, so mainstream fuzzing barely exercises concurrency.'
+    },
+    {
+        setup: 'Four concurrency tools, including TSan, ran on 1,500 bugs injected into 15 real C and C++ programs.',
+        question: 'What limits that benchmark as evidence?',
+        a: 'Too many tools',
+        b: 'Only Java code',
+        c: 'Synthetic injected bugs',
+        e: 'No TSan run',
+        mmr: 400,
+        tags: ['Testing Concurrent Code', 'Synthetic Bug Benchmark'],
+        explanation: 'The 1,500 bugs were injected and modeled on 122 real bugs, so they are synthetic. The tools missed most of them, and the abstract gives no single detection rate. A clean run of one tool says little about safety.'
+    },
+    {
+        setup: 'A static analyzer found 50 new executor misuses, such as tasks that wait on other tasks, in open-source Java systems.',
+        question: 'How many of those 50 did developers confirm?',
+        a: 'None of them',
+        b: 'Only two',
+        c: 'About half',
+        e: 'All fifty',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'Executor Misuse Confirmed'],
+        explanation: 'The analyzer found 50 new executor misuses in open-source Java systems, and developers confirmed 24. Tasks that block while they wait for other tasks in a bounded pool can deadlock the pool. Executor misuse is a defect class of its own.'
+    },
+    {
+        setup: 'A faster lock helped lock-bound applications on a 48-thread AMD machine. Researchers repeated the test on a 128-thread SPARC machine.',
+        question: 'How many applications benefited on the SPARC machine?',
+        a: 'All eighteen',
+        b: 'Eight of them',
+        c: 'Only three',
+        e: 'None of them',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'Results Across Machines'],
+        explanation: 'On a 48-thread AMD Opteron machine, 8 of 18 applications did not scale because of locks. A faster lock gave up to 2.5x on Memcached and 11.6x on Berkeley DB. On a 128-thread SPARC machine, only three applications benefited.'
+    },
+    {
+        setup: 'Your team cites a survey of 71 programmers on parallel performance problems as broad evidence.',
+        question: 'How were those survey participants recruited?',
+        a: 'A random census',
+        b: 'Company payroll lists',
+        c: 'Through LinkedIn',
+        e: 'Conference attendees',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'Survey Recruitment'],
+        explanation: 'The 71 participants were mostly professional programmers, recruited on LinkedIn, and many had ten or more years of experience. They knew lock contention best and lock convoy least. A LinkedIn sample is not a random sample of developers.'
+    },
 ];
 
 export default principalSystemsEngineerQuestions;

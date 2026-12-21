@@ -725,5 +725,203 @@ const concurrentNoviceQuestions = [
         tags: ['Performance & Scaling', 'Over-Synchronization'],
         explanation: 'Performance issues caused more than 22 percent of synchronization fixes in server programs. A tool that ran at 2.3 percent overhead found over-synchronization issues, and fixing them gave 2.5 to 42 percent speedups. Synchronization causes performance bugs as well as correctness bugs.'
     },
+    {
+        setup: 'Researchers collected every kind of C and C++ data race that the literature calls benign.',
+        question: 'How many kinds can compilers or hardware break?',
+        a: 'None of them',
+        b: 'Only one kind',
+        c: 'Every single kind',
+        e: 'About half the kinds',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Benign Race Kinds'],
+        explanation: 'A source-level data race has no defined meaning in C and C++. Researchers showed that every kind of race the literature calls benign can break under a legal compiler transformation or on other hardware. The result comes from constructed examples, not from a count across programs.'
+    },
+    {
+        setup: 'Dirty COW was a race condition vulnerability in the Linux kernel.',
+        question: 'How long did Dirty COW go unnoticed?',
+        a: 'Several hours',
+        b: 'Several days',
+        c: 'Several years',
+        e: 'Several weeks',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Hidden Kernel Exploits'],
+        explanation: 'A study of Linux race condition CVEs, a preprint, reports that Dirty COW went unnoticed for years. Kernel races keep producing exploitable vulnerabilities, including privilege escalation. A race that hides for years can still be found and exploited.'
+    },
+    {
+        setup: 'A Linux kernel function checks a value, then uses it, and another thread changes the value in between.',
+        question: 'What kind of concurrency bug is that check-then-use?',
+        a: 'An order violation',
+        b: 'A lock deadlock',
+        c: 'An atomicity violation',
+        e: 'A thread livelock',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Check-Then-Use Kind'],
+        explanation: 'A study of Linux kernel patches found that kernel races are the most common root cause of time-of-check to time-of-use bugs. These bugs are atomicity violations. The check and the use must happen as one step, and another thread runs between them.'
+    },
+    {
+        setup: 'A study found that idle-time call stacks do not show which lock causes contention, but blaming the lock holder does.',
+        question: 'What limits how far that profiling result reaches?',
+        a: 'It used only Java code',
+        b: 'It ran on one phone',
+        c: 'It tested one HPC code',
+        e: 'It measured no overhead',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Idle Profiling Limits'],
+        explanation: 'Three profiling strategies were compared on one quantum chemistry code with 65 million distinct locks. Idle-time call stacks failed to give insight, and blaming the lock holder showed the cause at no more than 5 percent overhead. One study of one HPC application does not show how far the result reaches.'
+    },
+    {
+        setup: 'A reader-writer lock keeps one shared reader indicator, which every reader updates when it enters.',
+        question: 'What slows that lock under read-heavy load?',
+        a: 'Disk contention',
+        b: 'Reader deadlocks',
+        c: 'Coherence traffic',
+        e: 'Compiler reordering',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Reader Indicator Cost'],
+        explanation: 'Readers do not exclude each other, but each one writes the shared reader indicator. Lock designers measured that this indicator creates cache coherence traffic between cores under read-dominated loads. One of the three sources is a preprint. The scalable fixes spread the indicator out and use more memory.'
+    },
+    {
+        setup: 'A teammate proposes transactional memory, which runs critical sections as transactions.',
+        question: 'Besides some deadlocks, what else did it leave unfixed in one study?',
+        a: 'Short critical sections',
+        b: 'Simple atomicity bugs',
+        c: 'Long critical sections',
+        e: 'Unprotected counters',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Condition Variable Waits'],
+        explanation: 'In a study of bugs from three concurrent programs, an analysis found that transactional memory fails to fix 29 percent of them. The unfixed bugs included long critical sections and deadlocks that involve condition variables and I/O. Transactions are not a fix for every concurrency bug.'
+    },
+    {
+        setup: 'A testing tool checks C and C++ compilers for concurrency bugs. Arm runs it in industry regression testing.',
+        question: 'What did that tool find at Arm?',
+        a: 'No bugs at all',
+        b: 'Only known bugs',
+        c: 'Bugs others missed',
+        e: 'Only crash bugs',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'Compiler Bugs at Arm'],
+        explanation: 'Mainstream compilers miscompile concurrent code against their own memory model. A tool deployed in regression testing at Arm found such bugs that other techniques missed. The bugs show only when the compiled code runs beside other threads. Counts of such bugs are not given.'
+    },
+    {
+        setup: 'Lock-free code can free removed nodes with hazard pointers or with an epoch scheme.',
+        question: 'How much faster was a signal-based epoch scheme on average?',
+        a: 'No faster',
+        b: 'About 5 percent',
+        c: 'About 75 percent',
+        e: 'About tenfold',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'Epoch Speed Margin'],
+        explanation: 'A signal-based epoch scheme beat a highly efficient hazard pointer implementation by 75 percent on average. Hazard pointers are slower because each protected read must publish a reservation and fence it before use. Epochs buy that speed with unbounded memory when a thread stalls.'
+    },
+    {
+        setup: 'Benchmarks timed atomic instructions, such as compare-and-swap, one at a time on four processor families.',
+        question: 'What did those atomics prevent the processor from doing?',
+        a: 'Using the cache',
+        b: 'Reading main memory',
+        c: 'Overlapping other instructions',
+        e: 'Lowering clock speed',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'No Instruction Overlap'],
+        explanation: 'Instruction-level benchmarks on Haswell, Xeon Phi, Ivy Bridge and Bulldozer found that atomic instructions allowed no instruction-level parallelism. Compare-and-swap and fetch-and-add had comparable latency as single instructions. Inside a data structure, CAS costs more because its retry loop wastes work.'
+    },
+    {
+        setup: 'A study counted the memory and concurrency vulnerabilities among 433 in the Rust ecosystem.',
+        question: 'What share of them sat in unsafe code?',
+        a: 'None of them',
+        b: 'About a tenth',
+        c: 'About three quarters',
+        e: 'About a third',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Unsafe Rust Share'],
+        explanation: 'Of the memory and concurrency vulnerabilities among 433 in the Rust ecosystem, 77 percent sat in unsafe code. Data races still occur in safe Rust code too. A memory-safe language does not remove concurrency bugs.'
+    },
+    {
+        setup: 'Across 20 Android apps, a dynamic race detector missed most of the true event races that a static detector found.',
+        question: 'Why did the dynamic detector miss them?',
+        a: 'It ran far too slowly',
+        b: 'It skipped the UI thread',
+        c: 'It saw only triggered events',
+        e: 'It ignored all callbacks',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Dynamic Detector Count'],
+        explanation: 'A static detector found an average of 29.5 true races per app with 3.5 false positives. The dynamic detector found 4 and missed 25.5 races per app, because it sees only the events that a run triggers. The tool authors ran this one study.'
+    },
+    {
+        setup: 'Actors in Erlang and Scala share no memory and only exchange messages.',
+        question: 'Besides deadlocks, which actor bug did a taxonomy list?',
+        a: 'Priority inversions',
+        b: 'Lock convoy stalls',
+        c: 'Message order violations',
+        e: 'Cache line misses',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Message Order Bugs'],
+        explanation: 'A taxonomy of actor concurrency bugs from the literature lists communication deadlocks, message order violations and memory inconsistencies in languages such as Erlang and Scala. Tools focus on communication deadlocks and protocol violations. The taxonomy is not a count of how often each bug occurs.'
+    },
+    {
+        setup: 'Researchers compared controlled concurrency testing with chaos scheduling and a model checker on 53 known Java bugs.',
+        question: 'What share did chaos scheduling and the model checker find?',
+        a: 'Nearly all',
+        b: 'Almost none',
+        c: 'About half',
+        e: 'About a tenth',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Chaos Scheduling Recall'],
+        explanation: 'On 53 known bugs from two Java benchmark suites, one controlled testing platform found 87 percent. Chaos scheduling and a model checker found 49 to 51 percent. The platform also found 18 new bugs in Kafka, Lucene and Guava.'
+    },
+    {
+        setup: 'A bounded model checker tested libcds, a concurrent C++ library with more than 2,500 GitHub stars.',
+        question: 'What did the checker find in libcds?',
+        a: 'Nothing at all',
+        b: 'Only slow code',
+        c: 'An unknown bug',
+        e: 'Only style issues',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Bug in libcds'],
+        explanation: 'Bounded model checking of C and C++ concurrent libraries found an unknown bug in libcds. Structures known to be linearizable under sequential consistency failed under weak memory, with counterexamples of 4 to 7 calls. This is one tool and one study.'
+    },
+    {
+        setup: 'Older record and replay systems for multithreaded programs were too slow to leave on in production.',
+        question: 'What overhead did those older systems cost?',
+        a: 'About 1 percent',
+        b: 'About 3 percent',
+        c: 'More than tenfold',
+        e: 'About 10 percent',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Older Replay Overhead'],
+        explanation: 'Older record and replay systems cost more than 10x. iReplayer averaged 3 percent overhead on C and C++ programs, and Castor ran in production in a commercial Go service. These figures are from the tool authors\' own benchmarks.'
+    },
+    {
+        setup: 'On AMD 32-core and Intel 40-core machines, five kernel workloads got slower as cores were added.',
+        question: 'For how many did new lock schemes remove the collapse?',
+        a: 'None of them',
+        b: 'One of five',
+        c: 'Four of five',
+        e: 'Two of five',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Collapse Fix Rate'],
+        explanation: 'Under heavy lock contention, adding cores lowered total throughput in Linux kernel workloads. New lock schemes removed the collapse for four of five collapsing workloads. Changes to the lock admission or wait policy can remove such a collapse. The evidence is mostly kernel and microbenchmark code.'
+    },
+    {
+        setup: 'A study fixed the kernel sleep and wakeup path, and busy-waiting, for programs with more threads than cores.',
+        question: 'What did busy-waiting applications gain against vanilla Linux?',
+        a: 'No change',
+        b: 'About 5 percent',
+        c: 'Up to 19x',
+        e: 'A slowdown',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Busy-Wait Fix Gain'],
+        explanation: 'A direct context switch costs about 1 to 2 microseconds on modern processors. The drastic slowdowns under oversubscription come from the kernel sleep and wakeup path and from busy-waiting. The study\'s fixes gave up to 77 percent for blocking applications and 19x for busy-waiting ones.'
+    },
+    {
+        setup: 'An automated refactoring made 57 of 157 candidate Java streams parallel, where that was safe.',
+        question: 'What average speedup did those refactored streams gain?',
+        a: 'No speedup',
+        b: 'About 1.1x',
+        c: 'About 3.5x',
+        e: 'About 50x',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Refactored Stream Speedup'],
+        explanation: 'In 11 Java projects, 57 of 157 candidate streams were safe and fit to run in parallel. Those gained an average speedup of 3.49. Parallelizing streams pays only where the stream is safe and suited to it.'
+    },
 ];
 exports.default = concurrentNoviceQuestions;

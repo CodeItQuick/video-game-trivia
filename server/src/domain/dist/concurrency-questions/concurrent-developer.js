@@ -725,5 +725,203 @@ const concurrentDeveloperQuestions = [
         tags: ['Performance & Scaling', 'Sequential Streams'],
         explanation: 'In 34 Java projects with 5.53 million lines, 86.42 percent of streams were ordered and only 1.25 percent were parallel. Ordering can limit parallel speedup when a stream does run in parallel. A large dynamic study also found 94.54 percent of executed streams sequential.'
     },
+    {
+        setup: 'A systematic tester bounds how often the scheduler can preempt, or interrupt, a thread. It ran on 49 benchmark bugs.',
+        question: 'What was the largest bound any of those bugs needed?',
+        a: 'About twenty',
+        b: 'About fifty',
+        c: 'Only five',
+        e: 'About ninety',
+        mmr: 200,
+        tags: ['Races & Atomicity', 'Largest Schedule Bound'],
+        explanation: 'On 49 benchmark programs, most bugs needed a preemption bound of one or two, and the hardest one needed five. Almost all concurrency bugs appear once a few scheduling points take a forced order. A small bound reaches most of them.'
+    },
+    {
+        setup: 'Researchers reported 75 harmful data races to developers. Ten were confirmed at once.',
+        question: 'How many more did developers confirm only after an explanation?',
+        a: 'None more',
+        b: 'About five',
+        c: 'Over thirty',
+        e: 'All 65',
+        mmr: 200,
+        tags: ['Races & Atomicity', 'Confirmed After Explanation'],
+        explanation: 'Of 75 harmful races in eight applications and four kernel file systems, developers confirmed 10 at once. They confirmed 34 more only after the researchers explained them. Developers often misjudge race reports, and many confirmed races stayed unfixed.'
+    },
+    {
+        setup: 'Nearly half of 200 real Linux kernel concurrency bugs sat in device drivers.',
+        question: 'What caused most of those driver bugs?',
+        a: 'Packet data paths',
+        b: 'Memory allocator calls',
+        c: 'Concurrent control-path operations',
+        e: 'Logging and tracing',
+        mmr: 200,
+        tags: ['Races & Atomicity', 'Driver Control Paths'],
+        explanation: 'A study of 200 real Linux kernel concurrency bugs found nearly half in device drivers. Of those driver bugs, 69.3 percent came from concurrent device operations on control paths, such as registration. About 28 percent of all the bugs appeared only under a specific interrupt.'
+    },
+    {
+        setup: 'Your team benchmarks 19 optimized mutex algorithms against 36 real applications, hoping one lock is safe everywhere.',
+        question: 'How many of those locks harmed some applications?',
+        a: 'None of them',
+        b: 'Only one',
+        c: 'Every one',
+        e: 'About half',
+        mmr: 200,
+        tags: ['Locks & Deadlock', 'Every Lock Harms Some'],
+        explanation: 'Across 36 realistic applications, no single lock was best for more than half of the workloads. Every one of the 19 locks was harmful for several applications. A follow-up with 28 locks on 40 applications from the same group also found no lock that is systematically the best.'
+    },
+    {
+        setup: 'A study confirmed 203 lock misuses in OpenSSL, the Linux kernel, PostgreSQL and MariaDB.',
+        question: 'How many CVE IDs, public vulnerability records, did they receive?',
+        a: 'None assigned',
+        b: 'About two hundred',
+        c: 'About sixteen',
+        e: 'Just one',
+        mmr: 200,
+        tags: ['Locks & Deadlock', 'Lock Misuse CVEs'],
+        explanation: 'The 203 confirmed lock misuses in C systems code received 16 CVE IDs. Misplaced or missing locks caused denial of service and memory corruption, not only slowdowns. Lock misuse is a security problem as well as a correctness one.'
+    },
+    {
+        setup: 'On a Google Pixel 8 phone, researchers counted priority inversions and janky, dropped frames. The source is a preprint.',
+        question: 'How closely did inversions track janky frames?',
+        a: 'No relation',
+        b: 'Weak relation',
+        c: 'Strong relation',
+        e: 'Inverse relation',
+        mmr: 200,
+        tags: ['Locks & Deadlock', 'Inversion and Jank'],
+        explanation: 'On a Google Pixel 8, priority inversions correlated strongly with janky frames, with a Pearson correlation of 0.79. Low-priority threads blocked the UI thread for up to 210 milliseconds. The source is a preprint, and an older Ada real-time study also found priority inversion a main obstacle.'
+    },
+    {
+        setup: 'Systematic litmus tests found a rare error in the memory barriers of IBM Power 5 processors.',
+        question: 'What did IBM do about that barrier error?',
+        a: 'Recalled the chips',
+        b: 'Denied the error',
+        c: 'Provided a workaround',
+        e: 'Removed the barriers',
+        mmr: 200,
+        tags: ['Memory Model & Lock-Free', 'Power 5 Workaround'],
+        explanation: 'Automatically generated litmus tests on Power hardware found a rare implementation error in the Power 5 memory barriers. IBM provided a workaround, and Power 6 did not show the error. The finding covers one processor family, so it does not say how often hardware errata occur.'
+    },
+    {
+        setup: 'An early formal x86 model, x86-CC, came from the Intel and AMD specifications of its time. It proved unsound on real hardware.',
+        question: 'What model replaced x86-CC?',
+        a: 'Sequential consistency',
+        b: 'The Power model',
+        c: 'The x86-TSO model',
+        e: 'No model at all',
+        mmr: 200,
+        tags: ['Memory Model & Lock-Free', 'Replacing x86-CC'],
+        explanation: 'The x86-CC model, built from the Intel and AMD specifications of the time, was unsound against real hardware. The x86-TSO model replaced it. In TSO, each core has a local write buffer, so x86 is not sequentially consistent. Vendor documents for x86 and Power are ambiguous prose.'
+    },
+    {
+        setup: 'Your team tests C++11 atomics code with a model checker that covers a large fragment of the memory model.',
+        question: 'Which hardware behaviors does that fragment include?',
+        a: 'GPU shader behaviors',
+        b: 'Disk cache behaviors',
+        c: 'ARM processor behaviors',
+        e: 'Network card behaviors',
+        mmr: 200,
+        tags: ['Memory Model & Lock-Free', 'ARM Behaviors Modeled'],
+        explanation: 'The tool explores a larger part of the C and C++ memory model than tsan11 and tsan11rec. That fragment includes behaviors that ARM processors exhibit. It found bugs in every benchmark application, including bugs that the other tools missed. The evaluation used benchmark applications only.'
+    },
+    {
+        setup: 'Researchers checked 15 Android apps, including Facebook, Twitter and K-9 Mail, for data races.',
+        question: 'How common were data races in those apps?',
+        a: 'Entirely absent',
+        b: 'Very rare',
+        c: 'Widely prevalent',
+        e: 'Only in tests',
+        mmr: 200,
+        tags: ['Async & Message Passing', 'Android Race Prevalence'],
+        explanation: 'Data races were prevalent in 15 Android apps, including Facebook, Twitter and K-9 Mail. Event-based races are named the main source of Android concurrency errors. An event loop on one main thread does not prevent races.'
+    },
+    {
+        setup: 'Android race detectors that check low-level memory accesses report many false positives.',
+        question: 'What must race detection check instead?',
+        a: 'Every memory access',
+        b: 'CPU cache lines',
+        c: 'High-level app operations',
+        e: 'Thread names only',
+        mmr: 200,
+        tags: ['Async & Message Passing', 'High-Level Detection'],
+        explanation: 'Detection on low-level memory accesses gives many false positives in Android apps, so detection must check high-level operations. Across 16 apps, only 3 percent of reported races were harmful after verification and replay.'
+    },
+    {
+        setup: 'On 24 benchmark kernels of real Go channel bugs, one static tool found 12 and GCatch found 10.',
+        question: 'What does that say about relying on one tool?',
+        a: 'It finds them all',
+        b: 'Channels need none',
+        c: 'It misses some',
+        e: 'It finds none',
+        mmr: 200,
+        tags: ['Async & Message Passing', 'Tool Coverage Gaps'],
+        explanation: 'GCatch found 149 unknown channel blocking bugs in 21 Go applications. A second tool found 104 more that GCatch missed, and on 24 benchmark kernels it found 12 where GCatch found 10. Channel blocking bugs outrun the static tools built to find them.'
+    },
+    {
+        setup: 'A teammate stresses a concurrent service for months to cover its thread interleavings.',
+        question: 'What interleaving coverage does stress testing give?',
+        a: 'Complete coverage',
+        b: 'Predictable coverage',
+        c: 'Unpredictable coverage',
+        e: 'Exhaustive coverage',
+        mmr: 200,
+        tags: ['Testing Concurrent Code', 'Stress Coverage'],
+        explanation: 'Stress testing gives inadequate and unpredictable interleaving coverage. Systematic testing found bugs in Microsoft, Azure and open-source systems, and in mature Java projects, that had been stress-tested for months. A pass under stress does not show that the code has no concurrency bug.'
+    },
+    {
+        setup: 'MUZZ is a fuzzer that tracks thread interleavings. It ran on 12 programs where AFL found fewer bugs.',
+        question: 'How many new concurrency vulnerabilities did MUZZ find?',
+        a: 'None at all',
+        b: 'Over a thousand',
+        c: 'About eight',
+        e: 'About one',
+        mmr: 200,
+        tags: ['Testing Concurrent Code', 'Interleaving Fuzzer Finds'],
+        explanation: 'MUZZ found 8 new concurrency vulnerabilities and 19 new concurrency bugs in 12 programs, where AFL found fewer. The source is a preprint by the tool authors. Fuzzers that track thread interleavings find concurrency bugs that general coverage-guided fuzzers miss.'
+    },
+    {
+        setup: 'PCT, a depth-bounded random scheduler, beat its guaranteed hit rate on Zookeeper, Cassandra and P# message-passing benchmarks.',
+        question: 'What partly explains the higher measured rate?',
+        a: 'Faster hardware',
+        b: 'Fewer threads',
+        c: 'Multiple bugs',
+        e: 'Shorter tests',
+        mmr: 200,
+        tags: ['Testing Concurrent Code', 'Bound Versus Measured'],
+        explanation: 'On Zookeeper, Cassandra and P# benchmarks, the measured probability of finding a bug was higher than the guarantee. Part of the reason was that some benchmarks had more than one bug. These are distributed message-passing programs.'
+    },
+    {
+        setup: 'A false sharing detector flags threads that write separate data on one cache line. You run it on mature, tuned programs.',
+        question: 'How often did such programs show false sharing?',
+        a: 'In most hot loops',
+        b: 'In nearly all of them',
+        c: 'Rarely, if at all',
+        e: 'In about half of them',
+        mmr: 200,
+        tags: ['Performance & Scaling', 'Why Predict Impact'],
+        explanation: 'Mature, tuned programs rarely show false sharing. Many instances that detectors flag are not worth fixing, because the fix often gives a trivial improvement. That is the reason tool builders predict the impact of a fix first.'
+    },
+    {
+        setup: 'Your team picks a garbage collector for a Lucene search service by its pause times alone.',
+        question: 'What must you measure to judge the collector?',
+        a: 'Longest single pause',
+        b: 'Total heap size alone',
+        c: 'Application request latency',
+        e: 'Collector thread count',
+        mmr: 200,
+        tags: ['Performance & Scaling', 'Lucene Collector Choice'],
+        explanation: 'Studies of five OpenJDK 17 collectors and of Lucene across 17 workloads found that low-pause collectors cost more CPU and sometimes gave worse latency than stop-the-world collectors. A short pause does not guarantee low application latency. Only a latency measurement shows it.'
+    },
+    {
+        setup: 'A compact NUMA-aware lock keeps lock ownership on one socket. You compare it with MCS, a common queue lock.',
+        question: 'How did the NUMA-aware lock compare with MCS?',
+        a: 'Slower everywhere',
+        b: 'Equal under contention',
+        c: 'Faster under contention',
+        e: 'Failed on one thread',
+        mmr: 200,
+        tags: ['Performance & Scaling', 'NUMA Lock Versus MCS'],
+        explanation: 'A compact NUMA-aware lock matched MCS on one thread and beat it under contention. Linux kernel lock variants that keep ownership on one node gave 1.2x to 1.6x on real applications on 120 cores. These are the lock designers\' own evaluations.'
+    },
 ];
 exports.default = concurrentDeveloperQuestions;
