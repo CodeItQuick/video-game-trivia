@@ -1138,7 +1138,7 @@ Research the other categories to the same gate, as QUIZ-337 did.
 ---
 
 ### QUIZ-1070 · Map the APIs & HTTP ledger to the bank at L4
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1067, QUIZ-1069
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1148,6 +1148,8 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 **Acceptance Criteria:**
 - The ledger is at L4
 - The uncovered-claim list exists for the rounds
+
+**Shipped:** All 40 questions were rewritten in place onto 40 distinct keyable claims, each in its own category, at the same index, so no reference moved. `api_design` is in `ENABLED_AREAS`, and the baseline is 40 questions cited in `domain/src/generated/citations/api-design.ts`. Five questions on neighbour ground (timeouts, retries, a size limit, contract testing and an idempotency key) now key rate-limit and change-detection claims of this ledger.
 
 ---
 
@@ -1781,7 +1783,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1067 | Harvest the folklore the APIs & HTTP distractors need | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1068 | Evidence for the thinnest APIs & HTTP categories | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1069 | Take the remaining APIs & HTTP categories to the gate | E74 APIs & HTTP Bank Depth | P2 | Yes |
-| QUIZ-1070 | Map the APIs & HTTP ledger to the bank at L4 | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1070 | Map the APIs & HTTP ledger to the bank at L4 | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1071 | Grow the APIs & HTTP bank, round 1 of five | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1072 | Offer the APIs & HTTP topics in the picker | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1073 | Grow the APIs & HTTP bank, round 2 of five | E74 APIs & HTTP Bank Depth | P2 | No |

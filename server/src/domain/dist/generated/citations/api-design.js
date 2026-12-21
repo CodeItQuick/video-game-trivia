@@ -1,0 +1,1019 @@
+"use strict";
+// GENERATED FILE - DO NOT EDIT.
+// Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
+// To change a claim, a grade or a source, edit the ledger and regenerate:
+//     npm run generate:citations
+// Area: api_design
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.citations = void 0;
+exports.citations = {
+    "About how much memory does that log need?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-143",
+            "claim": "The memory that a rate limiter needs depends on the algorithm: a sliding window log stores one timestamp per request, so for one million users at a limit of 100 it needs about 800 MB, while a token bucket needs about 16 MB.",
+            "grade": "moderate",
+            "boundary": "Arithmetic and implementation on Redis. One preprint gives the figures, one review states the proportional cost.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 183,
+                    "title": "Designing Scalable Rate Limiting Systems: Algorithms, Architecture, and Distributed Solutions",
+                    "url": "https://consensus.app/papers/details/w:23aed104-71e8-43f5-854c-bfe6ccd2a596/?utm_source=claude_desktop",
+                    "authors": "Bo Guan",
+                    "year": 2026
+                },
+                {
+                    "n": 181,
+                    "title": "A Comparative Review of Rate Limiting Algorithms for Protecting Web APIs",
+                    "url": "https://consensus.app/papers/details/w:b0a4f73d-6cab-409f-90ee-bfb10378efa3/?utm_source=claude_desktop",
+                    "authors": "Aryan Minocha",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did experts rate the Richardson level 3 rules?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-05",
+            "claim": "Industry API experts rate the design rules for Richardson level 2 as critical and the rules for level 3 as less important: of 82 rules, they rated 28 high, 17 medium and 37 low in importance",
+            "grade": "moderate",
+            "boundary": "A Delphi study with eight web API experts from industry who rated a catalog of 82 rules. It measures perceived importance, not a measured effect on quality.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Which RESTful API Design Rules Are Important and How Do They Improve Software Quality? A Delphi Study with Industry Experts",
+                    "url": "https://consensus.app/papers/details/w:767f932b-4e1b-4fdf-b3ac-a252fbf3d954/?utm_source=claude_desktop",
+                    "authors": "Sebastian Kotstein and Justus Bogner",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How did most microservice teams in one study version?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-160",
+            "claim": "Most microservice teams version with a simple integer, not semantic versioning: all 17 practitioners raised the API version on a breaking change, 12 used integers such as v1 and v2, and the endpoint carried only the major version.",
+            "grade": "moderate",
+            "boundary": "17 practitioners in 11 companies with microservice APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did prose only constraints fail against live endpoints?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-76",
+            "claim": "How a provider writes a parameter constraint decides whether a bad request gets an honest error: against live endpoints of 27 vendors, machine-checkable constraints returned an honest error in 111 of 111 cases, while prose-only constraints failed silently in 44 of 61.",
+            "grade": "moderate",
+            "boundary": "219 schema-derived perturbations against commercial endpoints reached through one aggregation layer. Preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "SilentProbe: Measuring Silent Failure in Production APIs Used as Agent Tools",
+                    "url": "https://consensus.app/papers/details/w:78fb08c0-76e1-4c37-b119-46a055aff516/?utm_source=claude_desktop",
+                    "authors": "Zongrong Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did REST patterns relate to naming in Google APIs?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-36",
+            "claim": "How RESTful an API is and how well it is named are largely unrelated: in Google APIs, most pairs of REST patterns and linguistic patterns showed no or a negligible relationship",
+            "grade": "moderate",
+            "boundary": "Holds for Google APIs only. A thesis on 326 endpoints of ten public APIs (Studying the Relation between Linguistic and Design Quality in RESTful APIs, Larsson et al., 2020) found a significant overall relation with eight weak and two moderate pairwise relations, but its linguistic detector proved inaccurate, so it neither confirms nor refutes the row outside Google.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Are Developers Equally Concerned About Making Their APIs RESTful and the Linguistic Quality? A Study on Google APIs",
+                    "url": "https://consensus.app/papers/details/w:05a5fcc0-3380-4386-8381-b8e248b004dc/?utm_source=claude_desktop",
+                    "authors": "Francis Palma",
+                    "year": 2021
+                },
+                {
+                    "n": 44,
+                    "title": "Are APIs with Poor Design Subject to Poor Lexicon? : A Google Perspective",
+                    "url": "https://consensus.app/papers/details/w:87d040a6-217a-41cf-8ce5-fbbb436c88f1/?utm_source=claude_desktop",
+                    "authors": "Ahmad Sadia and Osama Zarraa",
+                    "year": 2020
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-37",
+            "claim": "An API that follows REST design principles also has good names",
+            "grade": "folklore",
+            "boundary": "Contradicted by [43] and [44], which found a negligible relationship between RESTful design quality and linguistic quality in Google APIs",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How do web APIs change in size over their history?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-20",
+            "claim": "Web APIs mostly grow in size over their history, although some shrink",
+            "grade": "moderate",
+            "boundary": "OpenAPI descriptions mined from open source repositories, with histories of up to seven years. Size means the number of operations only. Public repository APIs, not private ones.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "A Large-scale Empirical Assessment of Web API Size Evolution",
+                    "url": "https://consensus.app/papers/details/w:99bf1630-0d7a-4495-a529-af46a10ce6ad/?utm_source=claude_desktop",
+                    "authors": "Fabio Di Lauro et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 24,
+                    "title": "Towards Large-Scale Empirical Assessment of Web APIs Evolution",
+                    "url": "https://consensus.app/papers/details/w:352479bf-578c-4138-9f78-faabfc7dd15b/?utm_source=claude_desktop",
+                    "authors": "Fabio Di Lauro et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-21",
+            "claim": "A backward-compatible web API only ever grows",
+            "grade": "folklore",
+            "boundary": "The expectation is documented and contradicted in [24], which found APIs with a more variable history, and in [23]",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How many deployed HTTP systems fully conform to the specs?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-44",
+            "claim": "Almost no deployed HTTP system or published API description conforms fully to the HTTP specifications: most of 9,990 live hosts broke at least one of 106 rules, only about 1 percent of 3,916 OpenAPI documents had no violation of 390 rules, and few popular websites implement HTTP completely",
+            "grade": "strong",
+            "boundary": "9,990 live hosts tested against 106 rules, 3,916 OpenAPI documents checked against 390 rules, and popular websites studied in 2008. The sources do not show that each violation breaks a client.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "Who's Breaking the Rules? Studying Conformance to the HTTP Specifications and its Security Impact",
+                    "url": "https://consensus.app/papers/details/w:3e5887c5-c7a3-405a-8666-25eee79c20b1/?utm_source=claude_desktop",
+                    "authors": "Jannis Rautenstrauch and Ben Stock",
+                    "year": 2024
+                },
+                {
+                    "n": 48,
+                    "title": "Broken Contracts? Towards Automated Conformance Testing for HTTP Semantics",
+                    "url": "https://consensus.app/papers/details/w:67ced665-2b72-45c6-963a-0212327ea491/?utm_source=claude_desktop",
+                    "authors": "Matthias Keckl",
+                    "year": 2026
+                },
+                {
+                    "n": 49,
+                    "title": "Non-compliant and Proud: A Case Study of HTTP Compliance",
+                    "url": "https://consensus.app/papers/details/w:c8dd1e41-2693-4f81-95a7-af2a908cb951/?utm_source=claude_desktop",
+                    "authors": "Paul Adamczyk",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
+    "How many of 17 practitioners treated such changes as breaking?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-158",
+            "claim": "Microservice practitioners treat only structural changes as breaking: all 17 interviewees counted deletions and renames, but only 5 treated behavioral changes, such as a changed timezone, as breaking, and some made behavioral changes on purpose to avoid structural ones.",
+            "grade": "moderate",
+            "boundary": "17 practitioners in 11 companies with REST and event-driven microservice APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How many requests can pass in sixty seconds?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-141",
+            "claim": "A fixed window or token bucket limiter set to L requests per window can admit about twice L within one window at a window boundary, and only a sliding window log enforces the limit exactly.",
+            "grade": "moderate",
+            "boundary": "Synthetic traces and Redis-based implementations. A limit of 100 requests per minute in one review, 3,853 trials in one preprint. No production traffic.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 180,
+                    "title": "Overshoot, Retries and Clocks: An Empirical Study of Redis-Based Rate Limiting Under Concurrency",
+                    "url": "https://consensus.app/papers/details/w:91407c45-7f9a-4451-9b7d-b1358be2972a/?utm_source=claude_desktop",
+                    "authors": "Yash Suthar",
+                    "year": 2026
+                },
+                {
+                    "n": 181,
+                    "title": "A Comparative Review of Rate Limiting Algorithms for Protecting Web APIs",
+                    "url": "https://consensus.app/papers/details/w:b0a4f73d-6cab-409f-90ee-bfb10378efa3/?utm_source=claude_desktop",
+                    "authors": "Aryan Minocha",
+                    "year": 2026
+                },
+                {
+                    "n": 182,
+                    "title": "A Comparative Survey of API Rate-Limiting Algorithms: Token Bucket, Leaky Bucket, and Sliding Window",
+                    "url": "https://consensus.app/papers/details/w:4867f501-63c3-4f1c-89d3-a8283687bbf3/?utm_source=claude_desktop",
+                    "authors": "Umair Saleem",
+                    "year": 2026
+                },
+                {
+                    "n": 183,
+                    "title": "Designing Scalable Rate Limiting Systems: Algorithms, Architecture, and Distributed Solutions",
+                    "url": "https://consensus.app/papers/details/w:23aed104-71e8-43f5-854c-bfe6ccd2a596/?utm_source=claude_desktop",
+                    "authors": "Bo Guan",
+                    "year": 2026
+                },
+                {
+                    "n": 184,
+                    "title": "Load Balancer Filter-Based Approach To Enable Distributed API Rate Limiting",
+                    "url": "https://consensus.app/papers/details/w:bb727a12-b6dd-4fb7-afc2-136a70bdf021/?utm_source=claude_desktop",
+                    "authors": "Thivaharan Kalyanasundaram et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How many version identifier formats appeared across mined specifications?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-65",
+            "claim": "Providers version their APIs in many different ways: across 603,293 API specifications, developers used more than 50 version identifier formats and a mix of metadata, URL, header and dynamic versioning, and some APIs served up to 14 versions at the same time",
+            "grade": "moderate",
+            "boundary": "OpenAPI specifications mined from open source repositories and public API collections. Public descriptions only. It describes how providers version, not which method works best.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "How Are Web APIs Versioned in Practice? A Large-Scale Empirical Study",
+                    "url": "https://consensus.app/papers/details/w:e828a904-b65e-40d3-99a9-dbbb6a4be353/?utm_source=claude_desktop",
+                    "authors": "Souhaila Serbout and Cesare Pautasso",
+                    "year": 2024
+                },
+                {
+                    "n": 79,
+                    "title": "An Empirical Study of Web API Versioning Practices",
+                    "url": "https://consensus.app/papers/details/w:4cbabf85-27d6-47b9-a170-b8a1a56535cd/?utm_source=claude_desktop",
+                    "authors": "Souhaila Serbout and Cesare Pautasso",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How much does gzip typically cut JSON payloads?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-99",
+            "claim": "HTTP compression is near universal and saves much of the traffic: over 95 percent of top websites used it, saving about 75 percent of page traffic, and gzip cut JSON and XML payloads by 60 to 80 percent.",
+            "grade": "moderate",
+            "boundary": "The top 500 websites in 2014, and mobile apps on iOS and Android in 2025.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "Automatic and dynamic configuration of data compression for web servers",
+                    "url": "https://consensus.app/papers/details/w:401d12e4-7f85-4050-ae0f-abb55cf7e4d8/?utm_source=claude_desktop",
+                    "authors": "Eyal Zohar and Yuval Cassuto",
+                    "year": 2014
+                },
+                {
+                    "n": 125,
+                    "title": "EVALUATING THE PERFORMANCE OF GZIP ALGORITHMS FOR HTTP TRAFFIC COMPRESSION IN MOBILE APPLICATIONS: A COMPARATIVE STUDY ON IOS AND ANDROID",
+                    "url": "https://consensus.app/papers/details/w:704b123c-eb07-4fa2-8ecf-fd8d21164508/?utm_source=claude_desktop",
+                    "authors": "Асоян А. А.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How often did networks edit a preset Cache-Control header?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-53",
+            "claim": "The cache headers that a server sets do not always reach the client unchanged: 25 percent of measured networks modified HTTP headers, and 5 percent edited a preset Cache-Control header",
+            "grade": "moderate",
+            "boundary": "One measurement of HTTP header manipulation across networks, published in 2017. It measures networks that modify headers, not servers. It does not measure how often API clients are affected.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Exploring HTTP Header Manipulation In-The-Wild",
+                    "url": "https://consensus.app/papers/details/w:9c13932e-8971-49ae-b378-0127e5b8af6f/?utm_source=claude_desktop",
+                    "authors": "Gareth Tyson",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "How often do OpenAPI descriptions declare rate limit headers?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-67",
+            "claim": "Rate limits are rarely machine readable in an API description: OpenAPI has no construct for them, only 316 of 168,402 OpenAPI descriptions declared limit information through response headers, and API limitations are neither structured nor standardized",
+            "grade": "moderate",
+            "boundary": "168,402 OpenAPI descriptions and 268 commercial APIs in the Pricing4APIs dataset. Public descriptions only. Limits that the prose documentation states are not machine readable and are not counted.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "API Rate Limit Adoption -- A pattern collection",
+                    "url": "https://consensus.app/papers/details/w:4e49c2e0-ea2f-47d2-8c99-6067fd8e5da8/?utm_source=claude_desktop",
+                    "authors": "Souhaila Serbout et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 80,
+                    "title": "Pricing4APIs: A rigorous model for RESTful API pricings",
+                    "url": "https://consensus.app/papers/details/w:b62dcc71-f19a-43c8-928b-be47af8af9c9/?utm_source=claude_desktop",
+                    "authors": "Rafael Fresno–Aranda",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How often do real APIs misuse status codes this way?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-08",
+            "claim": "HTTP status code misuse is frequent and systematic in real REST APIs, for example a success code on a response that carries an error",
+            "grade": "moderate",
+            "boundary": "Static analysis of 2,625 real-world OpenAPI specifications and black-box tests of 25 REST APIs, both from 2026, one of them a preprint. It shows that misuse is common, not what it costs clients.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Detecting HTTP Status Code Misuses in REST APIs via Static and Dynamic Analysis",
+                    "url": "https://consensus.app/papers/details/w:c9dd09db-f139-4d66-a901-61e3d6545257/?utm_source=claude_desktop",
+                    "authors": "A. Decrop et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 11,
+                    "title": "Your OK is a KO to Me: Automated Identification of Anti-Patterns in REST API HTTP Responses",
+                    "url": "https://consensus.app/papers/details/w:3a886ffd-7627-478e-8e99-cfd063a33b95/?utm_source=claude_desktop",
+                    "authors": "Sofia Mari et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How varied are status codes in real API traffic?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-90",
+            "claim": "Real REST API traffic now uses a rich set of HTTP status codes: in one day of 2015 mobile traffic, responses were mostly 2xx and 3xx with errors mainly 404 and 403, against a 2005 dataset with only 5 codes where 200 made up 88 percent.",
+            "grade": "moderate",
+            "boundary": "78 GB of HTTP traffic from one Italian mobile provider over one day in October 2015. The 2005 figure is a secondary report inside the same paper.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "REST APIs: A Large-Scale Analysis of Compliance with Principles and Best Practices",
+                    "url": "https://consensus.app/papers/details/w:2203128a-94cb-45e8-bcfe-9669b7ea8d18/?utm_source=claude_desktop",
+                    "authors": "Carlos Rodríguez et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "In popular Maven libraries, how many types went unused?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-146",
+            "claim": "With enough clients, almost every public element of a published API gets used by someone: in the 94 most popular Maven libraries, for more than half of them fewer than 2 percent of types had no client, while 12 percent of types served 75 percent of clients.",
+            "grade": "moderate",
+            "boundary": "Java library APIs on Maven Central, 829,410 client artifacts and 2.2 million dependencies. Not HTTP APIs. Type use, not behavior.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 188,
+                    "title": "API beauty is in the eye of the clients: 2.2 million Maven dependencies reveal the spectrum of client, API usages",
+                    "url": "https://consensus.app/papers/details/w:f1a99ad9-cf65-4df1-926d-c9531843176d/?utm_source=claude_desktop",
+                    "authors": "Nicolas Harrand et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-163",
+            "claim": "Because most clients use only a small core of an API, the rest of a popular API can change without breaking anyone.",
+            "grade": "folklore",
+            "boundary": "Java library APIs on Maven Central. The belief is documented as a commonly accepted intuition.",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 188,
+                    "title": "API beauty is in the eye of the clients: 2.2 million Maven dependencies reveal the spectrum of client, API usages",
+                    "url": "https://consensus.app/papers/details/w:f1a99ad9-cf65-4df1-926d-c9531843176d/?utm_source=claude_desktop",
+                    "authors": "Nicolas Harrand et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did a comparison of company style guides find?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-42",
+            "claim": "Company REST API style guides disagree with each other: a comparison of guidelines from different companies found a lack of consistency on several topics and different readings of simple and intuitive, and practitioners tailor guidelines to their own organization",
+            "grade": "moderate",
+            "boundary": "32 published guideline sets, each from a different company (Murphy et al., 2017), plus interviews with 16 industry experts. It compares the text of guidelines, not the APIs built with them.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Preliminary Analysis of REST API Style Guidelines",
+                    "url": "https://consensus.app/papers/details/w:852ab41d-57b1-4207-9e79-ca3ff4cb1a4d/?utm_source=claude_desktop",
+                    "authors": "Lauren M. Murphy"
+                },
+                {
+                    "n": 3,
+                    "title": "Developer Perspectives on REST API Usability: A Study of REST API Guidelines",
+                    "url": "https://consensus.app/papers/details/w:ff5e8fca-ff18-43a6-a93f-e90946b9ac68/?utm_source=claude_desktop",
+                    "authors": "Sven Matthias Peldszus et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did depth limited queries still cause on GitHub?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-115",
+            "claim": "A nesting-depth limit alone does not bound the cost of a GraphQL query: on the GitHub and Yelp APIs, queries inside the depth limit still produced exponential responses, timeouts or rate-limit overruns through large nested lists.",
+            "grade": "moderate",
+            "boundary": "Two public commercial APIs (GitHub, Yelp), measured in 2017 to 2020. Both also used other limits that were also bypassed.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Semantics and Complexity of GraphQL",
+                    "url": "https://consensus.app/papers/details/w:ae94d7fd-579a-4d0c-9cb4-78b0fde67a69/?utm_source=claude_desktop",
+                    "authors": "Olaf Hartig and Jorge Eduardo Pérez Pérez",
+                    "year": 2018
+                },
+                {
+                    "n": 67,
+                    "title": "A principled approach to GraphQL query cost analysis",
+                    "url": "https://consensus.app/papers/details/w:7c4302df-d289-454f-bab8-0119f5f657af/?utm_source=claude_desktop",
+                    "authors": "Alan Cha",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did experience change in the REST comprehension experiment?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-01",
+            "claim": "Violating common RESTful API design rules lowers how well developers understand an API: in a controlled experiment with 105 participants, the violating version did significantly worse on comprehension for 11 of 12 rules, and experience made no difference",
+            "grade": "moderate",
+            "boundary": "105 participants from industry and academia answered comprehension questions about short API snippets in two versions. The experiment did not measure a real integration task or a full API.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Do RESTful API design rules have an impact on the understandability of Web APIs?",
+                    "url": "https://consensus.app/papers/details/w:8af48303-d744-45c7-ad7a-1b9c7e6902da/?utm_source=claude_desktop",
+                    "authors": "Justus Bogner et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-40",
+            "claim": "Experienced developers are not slowed down by an API that breaks REST design rules",
+            "grade": "folklore",
+            "boundary": "Contradicted by [1], where violations did worse on comprehension for 11 of 12 rules and experience made no difference",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What did machine readable recovery hints add for agents?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-78",
+            "claim": "Machine-readable recovery suggestions in validation error responses raised LLM agent task completion by 36.7 to 40.0 percentage points over plain-English diagnoses on Anthropic models, but the lift was not significant on gpt-4o-mini.",
+            "grade": "moderate",
+            "boundary": "A pilot with 30 runs per cell, three LLMs, ten adversarial tasks and APIs that the authors built, with a replication on a second author-built API. Preprint. Agent clients only.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Self-Reflective APIs: Structure Beats Verbosity for AI Agent Recovery",
+                    "url": "https://consensus.app/papers/details/w:66d2a335-ca13-483a-b086-e5ce8c25183d/?utm_source=claude_desktop",
+                    "authors": "Arquimedes Canedo et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did most practitioners do before a breaking change?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-159",
+            "claim": "Providers avoid breaking changes by extension: all 17 practitioners in one study planned workarounds before a breaking change, and 11 of them extended the API by adding or duplicating endpoints, messages and fields.",
+            "grade": "moderate",
+            "boundary": "17 practitioners in 11 companies with microservice APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did practitioners say backward compatibility increases?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-140",
+            "claim": "Keeping an API backward compatible has a cost: 9 of 17 practitioners in 11 companies said that backward compatibility increases technical debt in the APIs that they publish.",
+            "grade": "moderate",
+            "boundary": "17 practitioners in 11 companies with REST and event-driven microservice APIs. Interview data.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did semantic classification cut against syntactic detectors?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-154",
+            "claim": "Syntactic breaking change detectors for REST API descriptions raise many false alarms: an approach that classified the meaning of each change cut false positives by 63.1 percent against syntactic methods on version pairs from six providers.",
+            "grade": "moderate",
+            "boundary": "624 version pairs from APIs.guru for Azure, AWS, Google Cloud, Stripe, Twilio and Box. Precision and recall were measured on 112 endpoint changes.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 195,
+                    "title": "A Semantic Analysis Framework for REST API Evolution Using Large Language Models",
+                    "url": "https://consensus.app/papers/details/w:19445803-2dfe-427b-b52d-3331722714be/?utm_source=claude_desktop",
+                    "authors": "Shivam Vats et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did semantic oracles find in 36 real APIs?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-47",
+            "claim": "Real REST APIs break HTTP method semantics in ways that only a sequence of calls shows: fuzzing with HTTP semantic oracles, such as a check that PUT is idempotent, found 166 faults in 36 real-world APIs",
+            "grade": "moderate",
+            "boundary": "36 real-world APIs from one research corpus, tested with nine oracles added to one fuzzer. Preprint. It counts faults that the oracles found, not their effect on clients.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Validating HTTP Semantics in REST APIs With Constructed Call Sequence Scenarios",
+                    "url": "https://consensus.app/papers/details/w:4bf40a3d-b907-49c0-bf30-1862e782fb10/?utm_source=claude_desktop",
+                    "authors": "Ömür Şahin and Andrea Arcuri",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What do providers report outdated consumers cause?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-19",
+            "claim": "Consumers that stay on outdated versions push the provider API toward design degradation, and providers report tight organizational coupling and consumer lock-in as the result",
+            "grade": "moderate",
+            "boundary": "The same 17 interviews in 11 companies. The degradation is what participants report, not a measured design metric.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What do REST API designers report about standard error reporting?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-09",
+            "claim": "REST API designers report that specifications and documentation are often missing, vague or outdated, and that standard error reporting is not sufficient for end users or for debugging",
+            "grade": "moderate",
+            "boundary": "Interviews with ten REST API designers. It reports their experience, not a measured rate of missing documentation.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "A Qualitative Study of REST API Design and Specification Practices",
+                    "url": "https://consensus.app/papers/details/w:3fe19abd-627a-4546-9e61-74c9a020c50e/?utm_source=claude_desktop",
+                    "authors": "Michael J. Coblenz et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does a conditional request still cost when unchanged?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-106",
+            "claim": "Most cache revalidations find the cached copy unchanged, so a conditional request saves the transfer but still costs a round trip.",
+            "grade": "moderate",
+            "boundary": "Web traces and proxy traces from 1997 and 2010. Web objects, not API responses.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 134,
+                    "title": "Speculative Validation of Web Objects for Further Reducing the User-Perceived Latency",
+                    "url": "https://consensus.app/papers/details/w:46519b70-09bd-456a-a314-cdeb7a247962/?utm_source=claude_desktop",
+                    "authors": "Josep Domènech et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 135,
+                    "title": "The Measured Access Characteristics of World-Wide-Web Client Proxy Caches",
+                    "url": "https://consensus.app/papers/details/w:7fe5c04f-17a6-4638-b082-f681066d6028/?utm_source=claude_desktop",
+                    "authors": "Bradley M. Duska et al.",
+                    "year": 1997
+                }
+            ]
+        }
+    ],
+    "What happens when simultaneous requests arrive at the limit?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-142",
+            "claim": "A rate limiter that reads its counter and then writes it in two steps admits more requests than its limit when requests arrive at the same time, while a limiter whose admission is one atomic operation holds the limit.",
+            "grade": "moderate",
+            "boundary": "Redis with 1 to 64 workers, and SQLite and PostgreSQL with bursts of simultaneous requests. Laboratory trials.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 180,
+                    "title": "Overshoot, Retries and Clocks: An Empirical Study of Redis-Based Rate Limiting Under Concurrency",
+                    "url": "https://consensus.app/papers/details/w:91407c45-7f9a-4451-9b7d-b1358be2972a/?utm_source=claude_desktop",
+                    "authors": "Yash Suthar",
+                    "year": 2026
+                },
+                {
+                    "n": 185,
+                    "title": "Send Quota Enforcement in One Time Password Delivery Packages: An Empirical Study of Admission Designs Under Concurrent Requests",
+                    "url": "https://consensus.app/papers/details/w:25c57bfd-e6b4-45ea-a9a5-a8974a20f77d/?utm_source=claude_desktop",
+                    "authors": "Naveed Ahmad",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What overhead did distributed limiters add in experiments?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-145",
+            "claim": "Rate limiting that is enforced across many nodes can add little overhead: a load balancer approach kept latency overhead below 1 percent in some configurations, and distributed limiters policed thousands of flows with less than 3 percent overhead.",
+            "grade": "moderate",
+            "boundary": "Experiments on Google Cloud Platform with a microservice benchmark, and a 2007 network-level design. Overhead depends on configuration and state synchronization.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 184,
+                    "title": "Load Balancer Filter-Based Approach To Enable Distributed API Rate Limiting",
+                    "url": "https://consensus.app/papers/details/w:bb727a12-b6dd-4fb7-afc2-136a70bdf021/?utm_source=claude_desktop",
+                    "authors": "Thivaharan Kalyanasundaram et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 187,
+                    "title": "Cloud control with distributed rate limiting",
+                    "url": "https://consensus.app/papers/details/w:12367707-d108-4e5f-8c65-0e1c68aa353a/?utm_source=claude_desktop",
+                    "authors": "Barath Raghavan et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "What recall did the REST linter reach on expert violations?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-80",
+            "claim": "A static linter for REST design rules in OpenAPI descriptions catches most but not all violations: against 111 expert-built violations it reached 91 percent precision and 68 percent recall, with recall from 46 to 100 percent per rule.",
+            "grade": "moderate",
+            "boundary": "One research prototype with 14 rules, evaluated on violations that seven API experts constructed.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "RESTRuler: Towards Automatically Identifying Violations of RESTful Design Rules in Web APIs",
+                    "url": "https://consensus.app/papers/details/w:89f99340-b812-424b-b651-10467dc182fc/?utm_source=claude_desktop",
+                    "authors": "Justus Bogner",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What share of cloud API terms were provider unique?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-35",
+            "claim": "Providers in one domain do not share a vocabulary: across 16 cloud computing REST APIs, 90 percent of the terms (3,561 of 3,947) were used by only one provider",
+            "grade": "moderate",
+            "boundary": "16 cloud computing REST APIs and 3,947 terms. One domain only. It measures shared words, not whether clients find the APIs harder to use.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "A Lexical and Semantical Analysis on REST Cloud Computing APIs",
+                    "url": "https://consensus.app/papers/details/w:62eeff1a-f082-425d-9526-47757d28224b/?utm_source=claude_desktop",
+                    "authors": "Fabio Petrillo",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What share of CORS sites had an origin validation flaw?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-30",
+            "claim": "Many CORS policies are misconfigured: of 6,862 sites in the top 50,000 that use CORS, 2,014 (29.4 percent) had at least one flaw in origin validation",
+            "grade": "moderate",
+            "boundary": "The Tranco top 50,000 websites, measured once in 2023, with 6,862 sites that use CORS. Flaws in origin validation only. A flaw is a weak validation rule, not a confirmed attack on each site.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Mind the CORS",
+                    "url": "https://consensus.app/papers/details/w:9cca90a9-267d-43c4-aa4a-8b568abf1794/?utm_source=claude_desktop",
+                    "authors": "Matteo Golinelli et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What share of custom 404 pages returned a success code?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-91",
+            "claim": "Soft 404s are common on the web: of about 62,000 custom 404 pages found by following 11 million redirecting URIs, 47 percent returned a success code for missing content.",
+            "grade": "moderate",
+            "boundary": "Web pages reached through redirects in a web archive crawl, not API endpoints.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "Not Here, Go There: Analyzing Redirection Patterns on the Web",
+                    "url": "https://consensus.app/papers/details/w:0cd849fb-18a4-431d-809b-f9dbaec4b4c8/?utm_source=claude_desktop",
+                    "authors": "Kritika Garg et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 108,
+                    "title": "Web Redirection Patterns Unraveled: From Lost Links to Unexpected Detours",
+                    "url": "https://consensus.app/papers/details/w:c0f39c61-cbcd-4094-bd8b-6d7efbe9cd27/?utm_source=claude_desktop",
+                    "authors": "Kritika Garg et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What share of live URIs advertise PUT, PATCH or DELETE?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-46",
+            "claim": "Few web resources advertise PUT, PATCH or DELETE: of 40,870 live URIs, about 55 percent claimed GET and POST in the Allow header and less than 2 percent claimed PUT, PATCH or DELETE",
+            "grade": "moderate",
+            "boundary": "Live web URIs sampled from the DMOZ directory in 2014, read from the Allow header. It does not describe APIs that publish an OpenAPI description. In 6,619 OpenAPI descriptions, the full CRUD method set (GET, PUT, POST, DELETE) was the most common method combination (Serbout et al., 2021).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Support for Various HTTP Methods on the Web",
+                    "url": "https://consensus.app/papers/details/w:1a8ba00b-7636-49e7-a080-40518ed26965/?utm_source=claude_desktop",
+                    "authors": "Sawood Alam",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What share of OpenAPI parameters declare a checkable constraint?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-75",
+            "claim": "Most published OpenAPI descriptions leave parameter constraints out of the machine-readable schema: of 721,320 parameters in 2,501 documents, 15.2 percent declared any machine-checkable constraint and 7.5 percent an enumeration, while 40.1 percent of documents stated at least one constraint only in prose.",
+            "grade": "moderate",
+            "boundary": "2,501 independently published OpenAPI documents. Preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "SilentProbe: Measuring Silent Failure in Production APIs Used as Agent Tools",
+                    "url": "https://consensus.app/papers/details/w:78fb08c0-76e1-4c37-b119-46a055aff516/?utm_source=claude_desktop",
+                    "authors": "Zongrong Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What share of web API version changes broke clients?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-161",
+            "claim": "A large share of the changes between web API versions break clients, and not all of them can be migrated automatically: in 13 version increments with 3,896 changes, 1,132 were breaking and 424 of those needed manual migration guidance from the service developers.",
+            "grade": "moderate",
+            "boundary": "13 version increments of web services described in OpenAPI or built with the Apodini framework, with generated Swift client libraries.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 199,
+                    "title": "Reducing the Impact of Breaking Changes to Web Service Clients During Web API Evolution",
+                    "url": "https://consensus.app/papers/details/w:3af3572d-99d8-4e95-9c0b-7b3505ff4752/?utm_source=claude_desktop",
+                    "authors": "Paul Schmiedmayer et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "When does HTTP/3 give REST calls a clear gain?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-97",
+            "claim": "HTTP/3 gives a clear gain over HTTP/2 mainly on high-latency, lossy or low-bandwidth networks: on thousands of websites the benefit was sizable only in those conditions, and for REST API calls HTTP/3 cut latency by up to 31.2 percent only under severe degradation.",
+            "grade": "strong",
+            "boundary": "Thousands of HTTP/3 websites in 2020 and 2021, controlled REST API and MCP benchmarks in 2026, and two million mobile page visits in 2019.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Measuring HTTP/3: Adoption and Performance",
+                    "url": "https://consensus.app/papers/details/w:a5b3cada-9eee-4220-9d74-906570d13f28/?utm_source=claude_desktop",
+                    "authors": "Martino Trevisan et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 118,
+                    "title": "A first look at HTTP/3 adoption and performance",
+                    "url": "https://consensus.app/papers/details/w:e2892223-c657-4b82-a900-9d60f9a16023/?utm_source=claude_desktop",
+                    "authors": "Gianluca Perna et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 119,
+                    "title": "HTTP/3 vs HTTP/2: A Comparative Analysis of Latency and Throughput in RESTful API Transactions Under Varying Concurrency, Payload, and Degraded Network Conditions",
+                    "url": "https://consensus.app/papers/details/w:6f00d558-3bf8-41cf-abc1-9682a6068dfb/?utm_source=claude_desktop",
+                    "authors": "Vidya Az Zahra and Rizka Ardiansyah",
+                    "year": 2026
+                },
+                {
+                    "n": 120,
+                    "title": "Performance Comparison of MCP Streamable HTTP over HTTP/2 and HTTP/3",
+                    "url": "https://consensus.app/papers/details/w:c7d00815-5f5d-4fc7-9636-005d0dc6627e/?utm_source=claude_desktop",
+                    "authors": "Su Kim et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 121,
+                    "title": "Web Experience in Mobile Networks: Lessons from Two Million Page Visits",
+                    "url": "https://consensus.app/papers/details/w:29dcaf50-0666-4328-b337-5ff1b0f7f95d/?utm_source=claude_desktop",
+                    "authors": "Mohammad Rajiullah et al.",
+                    "year": 2019
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-112",
+            "claim": "HTTP/3 is always faster than HTTP/2.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "QUIC is not Quick Enough over Fast Internet",
+                    "url": "https://consensus.app/papers/details/w:1047f993-140d-4d2c-8433-c202aa618485/?utm_source=claude_desktop",
+                    "authors": "Xumiao Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 119,
+                    "title": "HTTP/3 vs HTTP/2: A Comparative Analysis of Latency and Throughput in RESTful API Transactions Under Varying Concurrency, Payload, and Degraded Network Conditions",
+                    "url": "https://consensus.app/papers/details/w:6f00d558-3bf8-41cf-abc1-9682a6068dfb/?utm_source=claude_desktop",
+                    "authors": "Vidya Az Zahra and Rizka Ardiansyah",
+                    "year": 2026
+                },
+                {
+                    "n": 142,
+                    "title": "Last-mile queueing and HTTP/3 performance: A large-scale empirical evaluation on real access networks",
+                    "url": "https://consensus.app/papers/details/w:57ea8336-32ee-49cd-9a9c-91413412b938/?utm_source=claude_desktop",
+                    "authors": "Astrit Krasniqi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which interface stayed stable under heavy load?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-129",
+            "claim": "An asynchronous queue-based interface stays stable under load where synchronous request-response degrades, but request-response gives better latency at light load.",
+            "grade": "moderate",
+            "boundary": "Lab load tests of microservice prototypes. The comparison is at one service boundary, not whole-system architecture, which system_design owns.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "Evaluating the Impact of Inter Process Communication in Microservice Architectures.",
+                    "url": "https://consensus.app/papers/details/w:dd07ff96-f7c2-4ae1-a417-9fa17f943183/?utm_source=claude_desktop",
+                    "authors": "Benyamin Shafabakhsh et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 168,
+                    "title": "Evaluation of Microservice Communication While Decomposing Monoliths",
+                    "url": "https://consensus.app/papers/details/w:f0bac0cb-296d-4c8b-a786-8a0fda53529b/?utm_source=claude_desktop",
+                    "authors": "Justas Kazanavičius et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 169,
+                    "title": "An Empirical Evaluation of Synchronous vs Asynchronous Microservice Architectures for Enterprise Messaging Platforms",
+                    "url": "https://consensus.app/papers/details/w:6f33577c-73e6-4a9a-972e-ae8f0bb6b3d7/?utm_source=claude_desktop",
+                    "authors": "Prajwal Hegde N et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which method set is most common in OpenAPI descriptions?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-107",
+            "claim": "In OpenAPI descriptions, the most common method set is full CRUD (GET, PUT, POST, DELETE), followed by read-only GET APIs and then GET-and-POST-only APIs, with POST-only RPC APIs a smaller group.",
+            "grade": "moderate",
+            "boundary": "6,619 OpenAPI descriptions mined from open source repositories, 2021.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 136,
+                    "title": "From OpenAPI Fragments to API Pattern Primitives and Design Smells",
+                    "url": "https://consensus.app/papers/details/w:43b7a6ce-c3d0-4904-93b0-c02baec08f63/?utm_source=claude_desktop",
+                    "authors": "Souhaila Serbout et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which response do public API descriptions most often omit?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-45",
+            "claim": "Static analysis of more than 2,300 public OpenAPI descriptions found a median of 20 REST design rule violations per API: a missing Content-Type and a missing 401 response were the most frequent, and tunneling other methods through GET or POST was rare (0.26 percent)",
+            "grade": "moderate",
+            "boundary": "More than 2,300 public OpenAPI descriptions, checked by a research tool with 14 rules, 91 percent precision and 68 percent recall. Descriptions only, not running services. The low recall means that the median can understate the real count.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "RESTRuler: Towards Automatically Identifying Violations of RESTful Design Rules in Web APIs",
+                    "url": "https://consensus.app/papers/details/w:89f99340-b812-424b-b651-10467dc182fc/?utm_source=claude_desktop",
+                    "authors": "Justus Bogner",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+};

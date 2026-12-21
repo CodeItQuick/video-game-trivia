@@ -2,132 +2,114 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const apiConsumerQuestions = [
     {
-        setup: 'A client asks for a user id that does not exist.',
-        question: 'Which status does the server return?',
-        a: '400 Bad Request',
-        b: '204 No Content',
-        c: '404 Not Found',
-        e: '500 Internal Server Error',
+        setup: 'Your endpoint fails to save an order but returns 200 with an error message in the body.',
+        question: 'How often do real APIs misuse status codes this way?',
+        a: 'Rare and random',
+        b: 'Only in prototypes',
+        c: 'Frequent and systematic',
+        e: 'Fixed by frameworks',
         mmr: 100,
-        tags: ['HTTP Semantics & Caching', 'Status Codes'],
-        explanation: 'The request was well formed and the resource is simply absent, which is exactly 404. A 400 says ' +
-            'the request itself was malformed, so the client should stop rather than try a different id. 204 says the ' +
-            'operation succeeded with nothing to return, and 500 blames the server for a fault it does not have.'
+        tags: ['HTTP Semantics & Caching', 'Status Code Misuse'],
+        explanation: 'Static analysis of 2,625 real OpenAPI specifications and black box tests of 25 REST APIs found status code misuse frequent and systematic, such as a success code on a response that carries an error. The studies show that the misuse is common. They do not measure what it costs the clients.'
     },
     {
-        question: 'What does it mean for an HTTP method to be safe?',
-        a: 'It requires authentication',
-        b: 'It is encrypted in transit',
-        c: 'It is not expected to change server state',
-        e: 'It can be retried without duplicating an effect',
+        setup: 'A teammate says real APIs mostly stick to GET and POST, so a full CRUD method set is unusual.',
+        question: 'Which method set is most common in OpenAPI descriptions?',
+        a: 'GET only',
+        b: 'GET and POST',
+        c: 'Full CRUD',
+        e: 'POST only',
         mmr: 100,
-        tags: ['HTTP Semantics & Caching', 'Semantics'],
-        explanation: 'Safe means read-only in intent: GET and HEAD may be prefetched, cached and crawled precisely ' +
-            'because they should not change anything. Retrying without duplicating an effect is idempotence, which is ' +
-            'a related but weaker property — DELETE is idempotent and not safe. Neither has anything to do with TLS or ' +
-            'auth.'
+        tags: ['HTTP Semantics & Caching', 'Method Sets'],
+        explanation: 'In 6,619 OpenAPI descriptions mined from open source repositories, the full CRUD set of GET, PUT, POST and DELETE was the most common method combination. Read only GET APIs came next, then GET and POST APIs, and POST only RPC APIs were a smaller group. The sample is open source descriptions from 2021.'
     },
     {
-        setup: 'A POST creates an order and the client needs the new order back.',
-        question: 'Which response is right?',
-        a: '200 OK with an empty body',
-        b: '302 Found',
-        c: '201 Created with a Location header and the order',
-        e: '202 Accepted with the order',
+        setup: 'A client library treats every status other than 200 as an error, because its author assumes APIs rarely send others.',
+        question: 'How varied are status codes in real API traffic?',
+        a: 'Nearly all 200',
+        b: 'Mostly server errors',
+        c: 'Rich code mix',
+        e: 'Only 2xx codes',
         mmr: 100,
-        tags: ['HTTP Semantics & Caching', 'REST'],
-        explanation: '201 says a resource now exists, and Location says where, which is the pair a client needs to ' +
-            'address it later. 202 means the work is only queued and the resource may not exist yet, so returning the ' +
-            'order with it is a contradiction. 302 is a redirect and has nothing to do with creation.'
+        tags: ['HTTP Semantics & Caching', 'Status Code Mix'],
+        explanation: 'One day of 2015 mobile traffic from an Italian provider showed a rich set of status codes, mostly 2xx and 3xx, with errors mainly 404 and 403. A 2005 dataset reported in the same paper had only five codes, and 200 made up 88 percent. The data is one provider on one day.'
     },
     {
-        question: 'What is the difference between 401 and 403?',
-        a: 'They are interchangeable',
-        b: '401 is for users, 403 is for services',
-        c: '401 means not authenticated, 403 means authenticated but not allowed',
-        e: '401 is temporary and 403 is permanent',
+        setup: 'Your OpenAPI file documents the success responses of a protected endpoint, and nothing for a request without credentials.',
+        question: 'Which response do public API descriptions most often omit?',
+        a: '403 Forbidden',
+        b: '404 Not Found',
+        c: '401 Unauthorized',
+        e: '500 Server Error',
         mmr: 100,
-        tags: ['HTTP Semantics & Caching', 'Security'],
-        explanation: '401 invites the client to authenticate and should carry a WWW-Authenticate header; retrying with ' +
-            'credentials may work. 403 says the identity is established and still not permitted, so retrying with the ' +
-            'same credentials will not help. Sending 401 for an authorisation failure sends clients into a pointless ' +
-            'login loop.'
+        tags: ['HTTP Semantics & Caching', 'Undocumented Errors'],
+        explanation: 'Static analysis of more than 2,300 public OpenAPI descriptions found a median of 20 design rule violations per API, and a missing Content-Type and a missing 401 response were the most frequent. The tool had 68 percent recall, so the real count can be higher. It checked descriptions, not running services.'
     },
     {
-        setup: 'Your JSON response body is a bare array of orders.',
-        question: 'What have you given up?',
-        a: 'The ability to compress the response',
-        b: 'Support for older clients',
-        c: 'Anywhere to add paging or metadata later without breaking parsers',
-        e: 'The ability to return an error',
+        setup: 'A teammate says a backward compatible API only ever grows, so no operation ever leaves it.',
+        question: 'How do web APIs change in size over their history?',
+        a: 'Only grow',
+        b: 'Mostly shrink',
+        c: 'Mostly grow',
+        e: 'Stay fixed',
         mmr: 100,
-        tags: ['Contracts, Limits & Evolution', 'Versioning'],
-        explanation: 'A top-level array has no room for a sibling field, so adding a next-page cursor or a total count ' +
-            'later means changing the shape and breaking every client. Wrapping the list in an object costs one key ' +
-            'today and keeps the response extensible. Compression and error handling are unaffected.'
+        tags: ['Contracts, Limits & Evolution', 'API Growth'],
+        explanation: 'OpenAPI descriptions mined from open source repositories, with histories of up to seven years, mostly grew in the number of operations, but some shrank. Size here counts operations only. The data covers public repository APIs, not private ones.'
     },
     {
-        question: 'What does the Content-Type header describe?',
-        a: 'What the client will accept',
-        b: 'The character encoding only',
-        c: 'The media type of the body being sent',
-        e: 'The HTTP version in use',
+        setup: 'A client team asks you to drop gzip on your JSON responses, because they think compression saves very little.',
+        question: 'How much does gzip typically cut JSON payloads?',
+        a: 'About 5 percent',
+        b: 'About 25 percent',
+        c: 'About 70 percent',
+        e: 'About 99 percent',
         mmr: 100,
-        tags: ['HTTP Semantics & Caching', 'Fundamentals'],
-        explanation: 'Content-Type labels the body in this message, so the receiver knows how to parse it. Accept is ' +
-            'the other direction: what the client is willing to receive. Getting them the wrong way round is a common ' +
-            'cause of a server ignoring a body it was perfectly able to read.'
+        tags: ['HTTP Semantics & Caching', 'Compression'],
+        explanation: 'Measurements found HTTP compression on over 95 percent of top websites, saving about 75 percent of page traffic, and gzip cut JSON and XML payloads by 60 to 80 percent. The data covers top websites in 2014 and mobile apps in 2025.'
     },
     {
-        setup: 'A client sends the same POST twice because the first response was lost.',
-        question: 'What happens by default?',
-        a: 'The server rejects the duplicate',
-        b: 'Nothing, POST is idempotent',
-        c: 'Two resources are created',
-        e: 'The second request returns the first result',
+        setup: 'A teammate assumes the servers and API descriptions you integrate with follow the HTTP specifications exactly.',
+        question: 'How many deployed HTTP systems fully conform to the specs?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'Almost none',
+        e: 'About a third',
         mmr: 100,
-        tags: ['HTTP Semantics & Caching', 'Idempotency'],
-        explanation: 'POST is neither safe nor idempotent, so two identical POSTs mean two creations unless you have ' +
-            'done something about it. A client cannot tell a lost request from a lost response, so it will retry. ' +
-            'Making the second call a lookup takes an idempotency key or a natural unique constraint.'
+        tags: ['HTTP Semantics & Caching', 'Spec Conformance'],
+        explanation: 'Most of 9,990 live hosts broke at least one of 106 HTTP rules, and only about 1 percent of 3,916 OpenAPI documents had no violation of 390 rules. The studies do not show that each violation breaks a client. They show that full conformance is rare.'
     },
     {
-        question: 'Why should an API return errors in a consistent machine-readable shape?',
-        a: 'It makes responses smaller',
-        b: 'It is required by HTTP',
-        c: 'So a client can branch on the failure instead of matching on prose',
-        e: 'So errors can be cached',
+        setup: 'Your API returns a plain status code and a one line message for every failure.',
+        question: 'What do REST API designers report about standard error reporting?',
+        a: 'Fully sufficient',
+        b: 'Too detailed',
+        c: 'Insufficient',
+        e: 'Rarely used',
         mmr: 100,
-        tags: ['REST Design & Usability', 'Error Handling'],
-        explanation: 'A stable code lets a client distinguish "card declined" from "card expired" and act differently, ' +
-            'while a human-readable message is free to change. Parsing prose makes the message part of the contract, ' +
-            'so improving the wording breaks callers. RFC 9457 problem details is a ready-made shape for this.'
+        tags: ['REST Design & Usability', 'Error Reporting'],
+        explanation: 'Interviews with ten REST API designers report that standard error reporting is not sufficient for end users or for debugging, and that specifications are often missing, vague or outdated. This is what the designers report from experience. It is not a measured rate.'
     },
     {
-        setup: 'A collection endpoint returns every row in the table.',
-        question: 'What is the problem?',
-        a: 'It cannot be cached',
-        b: 'It violates REST',
-        c: 'The response size is unbounded and grows with the data',
-        e: 'It requires a POST instead',
+        setup: 'A senior developer says experienced developers read an API fine even when it breaks common REST design rules.',
+        question: 'What did experience change in the REST comprehension experiment?',
+        a: 'Removed the penalty',
+        b: 'Halved the penalty',
+        c: 'Made no difference',
+        e: 'Reversed the penalty',
         mmr: 100,
-        tags: ['REST Design & Usability', 'Pagination'],
-        explanation: 'An endpoint whose cost depends on how successful the product is will eventually time out, ' +
-            'exhaust memory, or both, and it will do so in production rather than in a test with fifty rows. Paging ' +
-            'with a default limit bounds the work per request. Caching and REST compliance are beside the point.'
+        tags: ['REST Design & Usability', 'Rule Violations'],
+        explanation: 'In a controlled experiment with 105 participants, versions that broke common REST design rules did significantly worse on comprehension for 11 of 12 rules, and experience made no difference. The participants read short API snippets. The experiment did not measure a real integration task.'
     },
     {
-        question: 'What does HTTPS give you that HTTP does not?',
-        a: 'Faster responses',
-        b: 'Authentication of the client',
-        c: 'Confidentiality and integrity in transit, plus proof of the server identity',
-        e: 'Guaranteed delivery',
+        setup: 'A teammate wants to move your API to HTTP/3, because they believe it is always faster than HTTP/2.',
+        question: 'When does HTTP/3 give REST calls a clear gain?',
+        a: 'On every network',
+        b: 'On fast networks',
+        c: 'On degraded networks',
+        e: 'Only on localhost',
         mmr: 100,
-        tags: ['HTTP Semantics & Caching', 'Security'],
-        explanation: 'TLS encrypts the exchange, detects tampering, and lets the client verify it is talking to the ' +
-            'host it named. It says nothing about who the client is — that is what credentials are for — and nothing ' +
-            'about delivery. Modern connections are often faster over HTTPS, but that is HTTP/2 rather than the ' +
-            'encryption.'
-    }
+        tags: ['HTTP Semantics & Caching', 'HTTP/3'],
+        explanation: 'Measurements on thousands of websites found a sizable HTTP/3 benefit only on high latency, lossy or low bandwidth networks. For REST API calls, HTTP/3 cut latency by up to 31.2 percent only under severe degradation. On a good network the gain was small or absent.'
+    },
 ];
 exports.default = apiConsumerQuestions;

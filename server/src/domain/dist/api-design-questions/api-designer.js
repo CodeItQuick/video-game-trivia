@@ -2,136 +2,114 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const apiDesignerQuestions = [
     {
-        setup: 'A payment endpoint accepts an Idempotency-Key header.',
-        question: 'What must be stored with the key for it to work?',
-        a: 'The key alone',
-        b: 'The key and a timestamp',
-        c: 'The key and the response, written in the same transaction as the effect',
-        e: 'The key and the client id',
+        setup: 'You set a fixed window limiter to 100 requests per minute, and a client bursts across the minute boundary.',
+        question: 'How many requests can pass in sixty seconds?',
+        a: 'Exactly 100',
+        b: 'About 110',
+        c: 'About 200',
+        e: 'About 1,000',
         mmr: 300,
-        tags: ['Contracts, Limits & Evolution', 'Idempotency'],
-        explanation: 'The retry has to return what the first call returned, so the stored response is the point, and ' +
-            'it must commit atomically with the charge or a crash between them leaves a key claiming success for work ' +
-            'that rolled back. Storing only the key lets you reject the retry but not answer it, which is worse than ' +
-            'useless to the client.'
+        tags: ['Contracts, Limits & Evolution', 'Window Boundaries'],
+        explanation: 'A fixed window or token bucket limiter set to L requests per window can admit about twice L within one window span at a window boundary. Only a sliding window log enforces the limit exactly. The evidence is synthetic traces and Redis implementations, not production traffic.'
     },
     {
-        question: 'What is the strongest argument against versioning an API in the URL path?',
-        a: 'It is longer to type',
-        b: 'Proxies cannot route it',
-        c: 'It versions every resource at once, so one breaking change duplicates the whole surface',
-        e: 'It cannot be cached',
+        setup: 'You plan semantic versions such as 2.3.1 in every endpoint path of your microservice API.',
+        question: 'How did most microservice teams in one study version?',
+        a: 'Semantic versions',
+        b: 'Date stamps',
+        c: 'Integer versions',
+        e: 'No versions',
         mmr: 300,
-        tags: ['Contracts, Limits & Evolution', 'Versioning'],
-        explanation: 'A /v2 prefix moves every endpoint whether or not it changed, and you then maintain two of ' +
-            'everything. Per-resource or media-type versioning keeps the blast radius at the thing that broke. Path ' +
-            'versioning is still popular because it is obvious in a log and trivial to route, which is a real ' +
-            'engineering trade rather than a mistake.'
+        tags: ['Contracts, Limits & Evolution', 'Version Identifiers'],
+        explanation: 'All 17 practitioners in 11 companies raised the API version on a breaking change, 12 used integers such as v1 and v2, and the endpoint carried only the major version. It is one interview study of microservice APIs. It describes practice, not which scheme works best.'
     },
     {
-        setup: 'A long-running export takes minutes and clients keep timing out on the POST.',
-        question: 'What shape fixes it?',
-        a: 'Raise the client timeout',
-        b: 'Stream the response as it is built',
-        c: '202 with a status resource the client polls or subscribes to',
-        e: 'Return 200 immediately and email the result',
+        setup: 'Your export endpoint accepts a format parameter, and its allowed values appear only in the description prose.',
+        question: 'What share of OpenAPI parameters declare a checkable constraint?',
+        a: 'About 75 percent',
+        b: 'About 50 percent',
+        c: 'About 15 percent',
+        e: 'Under 1 percent',
         mmr: 300,
-        tags: ['REST Design & Usability', 'Async'],
-        explanation: 'Accepting the work and handing back somewhere to watch it decouples the request lifetime from ' +
-            'the job lifetime, so a dropped connection costs nothing and the job survives a client restart. Raising ' +
-            'timeouts moves the failure rather than removing it, and streaming still ties the job to one connection.'
+        tags: ['REST Design & Usability', 'Parameter Constraints'],
+        explanation: 'Of 721,320 parameters in 2,501 published OpenAPI documents, 15.2 percent declared any machine checkable constraint and 7.5 percent an enumeration. In 40.1 percent of the documents, at least one constraint appeared only in prose. The study is a preprint.'
     },
     {
-        question: 'Why is HATEOAS rarely implemented in practice?',
-        a: 'It is not part of REST',
-        b: 'It cannot be expressed in JSON',
-        c: 'Most clients are written against fixed URL templates, so the links go unused',
-        e: 'It breaks caching',
+        setup: 'A teammate wants level 3 hypermedia in your API, because they say experts treat it as the critical layer.',
+        question: 'How did experts rate the Richardson level 3 rules?',
+        a: 'Most critical',
+        b: 'Equally critical',
+        c: 'Less important',
+        e: 'Not rated',
         mmr: 300,
-        tags: ['REST Design & Usability', 'REST'],
-        explanation: 'The value of hypermedia is a client that discovers transitions at runtime, and almost no ' +
-            'hand-written client does that — it hardcodes the paths from the docs, so the server pays to emit links ' +
-            'nobody follows. It is a genuine part of Fielding\'s REST, which is why "RESTful" as commonly used means ' +
-            'something looser.'
+        tags: ['REST Design & Usability', 'Hypermedia Rules'],
+        explanation: 'In a Delphi study, eight industry web API experts rated 82 design rules: 28 high, 17 medium and 37 low. They rated the rules for Richardson level 2 as critical and the rules for level 3 as less important. It measures perceived importance, not an effect on quality.'
     },
     {
-        setup: 'Two services must agree on a contract, and integration tests between them are slow and flaky.',
-        question: 'What testing approach targets this directly?',
-        a: 'More end-to-end tests',
-        b: 'Snapshot testing the responses',
-        c: 'Consumer-driven contract tests, verified against each side independently',
-        e: 'Load testing the provider',
+        setup: 'Your release gate blocks every change that a syntactic OpenAPI diff flags as breaking.',
+        question: 'What did semantic classification cut against syntactic detectors?',
+        a: 'Missed breaks',
+        b: 'Diff runtime',
+        c: 'False alarms',
+        e: 'Spec size',
         mmr: 300,
-        tags: ['Contracts, Limits & Evolution', 'Testing'],
-        explanation: 'The consumer records what it actually relies on, and the provider verifies that contract in its ' +
-            'own pipeline, so neither build needs the other running. That catches the breakage end-to-end tests catch, ' +
-            'without the shared environment that makes them slow and flaky. Snapshots pin the whole response, ' +
-            'including fields nobody reads.'
+        tags: ['Contracts, Limits & Evolution', 'Change Detection'],
+        explanation: 'On 624 version pairs from six providers, an approach that classified the meaning of each change cut false positives by 63.1 percent against syntactic methods. A syntactic gate therefore blocks many changes that do not break clients. Precision and recall were measured on 112 endpoint changes.'
     },
     {
-        question: 'What does a 409 Conflict properly signal?',
-        a: 'The request was malformed',
-        b: 'The client lacks permission',
-        c: 'The request conflicts with the current state, and the client may be able to resolve it',
-        e: 'The server is overloaded',
+        setup: 'Your API returns 200 with a friendly not found page when a resource is missing.',
+        question: 'What share of custom 404 pages returned a success code?',
+        a: 'About 2 percent',
+        b: 'About 10 percent',
+        c: 'About half',
+        e: 'Nearly all',
         mmr: 300,
-        tags: ['HTTP Semantics & Caching', 'Status Codes'],
-        explanation: '409 is for a state clash the client could act on: an edit against a stale version, or a name ' +
-            'already taken. It is distinct from 422, which says the body was understood but semantically invalid, and ' +
-            'from 412, which is a precondition you explicitly set failing. Using 400 for all of these leaves the ' +
-            'client nothing to branch on.'
+        tags: ['HTTP Semantics & Caching', 'Soft 404s'],
+        explanation: 'Of about 62,000 custom 404 pages found by following 11 million redirecting URIs, 47 percent returned a success code for missing content. The pages came from a web archive crawl. They are web pages, not API endpoints.'
     },
     {
-        setup: 'An API returns a customer object that embeds every order, and orders are unbounded.',
-        question: 'What is the design error?',
-        a: 'Embedding is always wrong',
-        b: 'It should use GraphQL',
-        c: 'A response whose size is unbounded is a resource with no defined cost',
-        e: 'Orders belong in a header',
+        setup: 'A client sends an out of range limit value, and the constraint lives only in your documentation prose.',
+        question: 'How did prose only constraints fail against live endpoints?',
+        a: 'Honest errors',
+        b: 'Server crashes',
+        c: 'Silent failures',
+        e: 'Slow timeouts',
         mmr: 300,
-        tags: ['REST Design & Usability', 'Pagination'],
-        explanation: 'Embedding a bounded relationship is often the right call and saves a round trip; embedding an ' +
-            'unbounded one means the endpoint\'s cost is set by your most successful customer. The fix is a link or a ' +
-            'paged sub-resource, not a rule against embedding. GraphQL has the same problem with a different syntax.'
+        tags: ['REST Design & Usability', 'Silent Failures'],
+        explanation: 'Against live endpoints of 27 vendors, machine checkable constraints returned an honest error in 111 of 111 cases, while prose only constraints failed silently in 44 of 61. The tests used 219 perturbations through one aggregation layer. The study is a preprint.'
     },
     {
-        question: 'What does an API gateway give you that per-service handling does not?',
-        a: 'Lower latency',
-        b: 'Stronger type checking',
-        c: 'One place for auth, rate limiting and routing, at the cost of a shared failure domain',
-        e: 'Automatic versioning',
+        setup: 'You adopt one company\'s published REST style guide, because a teammate says all such guides agree.',
+        question: 'What did a comparison of company style guides find?',
+        a: 'Full agreement',
+        b: 'Minor wording gaps',
+        c: 'Inconsistent topics',
+        e: 'Mostly copied rules',
         mmr: 300,
-        tags: ['REST Design & Usability', 'API Design'],
-        explanation: 'Cross-cutting concerns land once instead of in every service, which is a real reduction in ' +
-            'duplicated risk. The bill is a component every request passes through, so its outage is everyone\'s and ' +
-            'its config becomes contended. It adds a hop, so it does not lower latency.'
+        tags: ['REST Design & Usability', 'Style Guides'],
+        explanation: 'A comparison of 32 published guideline sets, each from a different company, found a lack of consistency on several topics and different readings of simple and intuitive. Interviews with 16 experts found that practitioners tailor guidelines to their own organization. It compares guideline text, not the APIs built with it.'
     },
     {
-        setup: 'You are asked to expose an internal event stream to external partners.',
-        question: 'What is the first thing to settle?',
-        a: 'Which broker to use',
-        b: 'The serialisation format',
-        c: 'That the internal schema becomes a public contract you can no longer change freely',
-        e: 'The retention period',
+        setup: 'You expose an internal event schema to partners and promise to keep it backward compatible.',
+        question: 'What did practitioners say backward compatibility increases?',
+        a: 'Release speed',
+        b: 'Test coverage',
+        c: 'Technical debt',
+        e: 'Client churn',
         mmr: 300,
-        tags: ['Contracts, Limits & Evolution', 'Versioning'],
-        explanation: 'Publishing an internal shape couples your refactoring freedom to somebody else\'s release ' +
-            'schedule, and that is a decision about ownership rather than about technology. The usual answer is a ' +
-            'translated public event with its own schema and its own version policy. Broker, format and retention all ' +
-            'follow from that.'
+        tags: ['Contracts, Limits & Evolution', 'Compatibility Cost'],
+        explanation: 'In interviews with 17 practitioners in 11 companies, 9 said that backward compatibility increases technical debt in the APIs that they publish. The APIs were REST and event driven microservice APIs. It is interview data, not a measured debt metric.'
     },
     {
-        question: 'Why prefer a cursor over a timestamp for stream pagination?',
-        a: 'Cursors are shorter',
-        b: 'Timestamps cannot be indexed',
-        c: 'Two records can share a timestamp, so a timestamp cannot name a unique position',
-        e: 'Cursors survive clock changes only',
+        setup: 'You copy field names from a competitor\'s cloud API, and you expect a shared vocabulary across providers.',
+        question: 'What share of cloud API terms were provider unique?',
+        a: 'About 10 percent',
+        b: 'About 30 percent',
+        c: 'About 90 percent',
+        e: 'About half',
         mmr: 300,
-        tags: ['REST Design & Usability', 'Pagination'],
-        explanation: 'Resuming after a timestamp either repeats every record in that same instant or skips them, ' +
-            'because the timestamp does not identify one row. An opaque cursor encodes a total order — typically the ' +
-            'timestamp plus a tiebreaker — so resumption is exact. It is also opaque, which keeps you free to change ' +
-            'what is inside it.'
-    }
+        tags: ['REST Design & Usability', 'Shared Vocabulary'],
+        explanation: 'Across 16 cloud computing REST APIs, 3,561 of 3,947 terms, about 90 percent, were used by only one provider. It covers one domain. It measures shared words, not whether clients find the APIs harder to use.'
+    },
 ];
 exports.default = apiDesignerQuestions;

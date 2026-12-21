@@ -2,7 +2,7 @@
 // GENERATED FILE - DO NOT EDIT.
 // Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // Edit the ledger and regenerate: npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs, systems_integration, customer_discovery, solution_scoping, pilot_delivery
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs, systems_integration, customer_discovery, solution_scoping, pilot_delivery, api_design
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.folkloreByArea = void 0;
 // The folklore rows of each area, including rows that no question keys.
@@ -2335,6 +2335,128 @@ exports.folkloreByArea = {
             "claimId": "pilot_delivery-211",
             "claim": "An LLM application that works well in a demonstration will behave the same under real operating conditions",
             "boundary": "Searched for and contradicted. Demonstration systems are simple to build but production adds reliability, cost, scale and privacy problems, and hidden failure modes surface only under realistic conditions"
+        }
+    ],
+    "api_design": [
+        {
+            "claimId": "api_design-07",
+            "claim": "An API at Richardson level 3 is better designed than an API at level 2",
+            "boundary": "Searched for and contradicted by [6], which says that a maturity level gives no information about API quality, and by [8], where experts rated level 3 rules as less important"
+        },
+        {
+            "claimId": "api_design-14",
+            "claim": "GraphQL is faster than REST, so a move to GraphQL improves API performance",
+            "boundary": "The belief is documented in [34]. Searched for and contradicted by [13], [15] and [17], where REST was faster for flat queries and large results"
+        },
+        {
+            "claimId": "api_design-21",
+            "claim": "A backward-compatible web API only ever grows",
+            "boundary": "The expectation is documented and contradicted in [24], which found APIs with a more variable history, and in [23]"
+        },
+        {
+            "claimId": "api_design-26",
+            "claim": "API-first (design-first) development has been shown to reduce integration failures and to speed delivery",
+            "boundary": "Asserted in [35] and [36] with no measurement. [36] states that it gives none. [29] and [30] report that academic studies of API-first are scarce. The pass 2 design-first query returned one team burndown chart, one anonymous case report and one interview thesis, and no controlled measurement"
+        },
+        {
+            "claimId": "api_design-37",
+            "claim": "An API that follows REST design principles also has good names",
+            "boundary": "Contradicted by [43] and [44], which found a negligible relationship between RESTful design quality and linguistic quality in Google APIs"
+        },
+        {
+            "claimId": "api_design-40",
+            "claim": "Experienced developers are not slowed down by an API that breaks REST design rules",
+            "boundary": "Contradicted by [1], where violations did worse on comprehension for 11 of 12 rules and experience made no difference"
+        },
+        {
+            "claimId": "api_design-41",
+            "claim": "Good documentation makes up for an API that breaks REST design rules",
+            "boundary": "Contradicted by [1], which concludes that documentation only partly mitigates the comprehension problems that rule violations cause and is not a sufficient remedy"
+        },
+        {
+            "claimId": "api_design-54",
+            "claim": "A Cache-Control directive behaves the same way in every browser",
+            "boundary": "Contradicted by [62], whose 397 test cases found many differences and discrepancies with the caching standards in desktop and mobile Chrome, Firefox, Safari and Edge"
+        },
+        {
+            "claimId": "api_design-55",
+            "claim": "The headers on a response tell whether a cache served it",
+            "boundary": "Contradicted by [61], which found hidden caches that do not advertise themselves through headers on 5.8 percent of the Tranco top 50,000 sites, and by [60], where networks added, edited or removed cache headers"
+        },
+        {
+            "claimId": "api_design-60",
+            "claim": "GraphQL always sends less data over the network than REST",
+            "boundary": "Asserted in [71]. Contradicted by [70], where GraphQL consistently transferred more data than REST because nested queries returned full objects"
+        },
+        {
+            "claimId": "api_design-87",
+            "claim": "An API that exposes its functions over HTTP with JSON is RESTful.",
+            "boundary": "Documented as a widespread belief in [Fielding 2017], [Davis 2012] and the Delphi study [8]. Contradicted by api_design-03 and by the analysis of the top 20 'RESTful' services, where hardly any was truly RESTful"
+        },
+        {
+            "claimId": "api_design-88",
+            "claim": "An OpenAPI description that validates is complete enough for automated and agent clients.",
+            "boundary": "The assumption is described and contradicted in the Hermes case, where stable, widely used APIs failed agent tasks and every operation had deficiencies. SilentProbe contradicts it at scale, with constraints in prose that the schema does not encode"
+        },
+        {
+            "claimId": "api_design-89",
+            "claim": "A developer portal measurably shortens the time to a developer's first successful API call.",
+            "boundary": "Asserted in [Jeganathan 2025] from industry practice and case studies, with no measurement. The targeted onboarding query returned no measurement of time to first call. The web API usability mapping study reports that few usability metrics are specific to web APIs"
+        },
+        {
+            "claimId": "api_design-110",
+            "claim": "Moving a site or API to HTTP/2 makes it faster than HTTP/1.1.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-111",
+            "claim": "HTTP/2 makes the old HTTP/1 page tweaks such as concatenation and domain sharding unnecessary or harmful.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-112",
+            "claim": "HTTP/3 is always faster than HTTP/2.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-113",
+            "claim": "A higher cache hit ratio reliably makes mobile page loads faster.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-114",
+            "claim": "HTTP/2 server push makes pages load faster.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-134",
+            "claim": "WebSocket is the better choice than polling at any scale.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-135",
+            "claim": "WebSocket drains less battery than long polling because it is the newer technology.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-136",
+            "claim": "GraphQL removes the need to version an API.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-162",
+            "claim": "A provider can change behavior freely as long as the schema stays the same, because only structural changes such as deletions and renames break clients.",
+            "boundary": "Documented as a practitioner belief in 12 of 17 interviews. Contradicted in one cloud API."
+        },
+        {
+            "claimId": "api_design-163",
+            "claim": "Because most clients use only a small core of an API, the rest of a popular API can change without breaking anyone.",
+            "boundary": "Java library APIs on Maven Central. The belief is documented as a commonly accepted intuition."
+        },
+        {
+            "claimId": "api_design-164",
+            "claim": "GraphQL removes the need to manage breaking changes, because a GraphQL API needs no version numbers.",
+            "boundary": "Primary studies in one systematic mapping of 84 GraphQL studies. No measurement of breaking changes in GraphQL APIs was returned."
         }
     ],
 };

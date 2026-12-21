@@ -1,134 +1,114 @@
 const principalApiArchitectQuestions = [
     {
-        setup: 'A partner integration has depended on an undocumented field for two years.',
-        question: 'What is the honest position?',
-        a: 'It was undocumented, so it can be removed',
-        b: 'It must be supported forever',
-        c: 'Observed use is the real contract, so removal needs the same care as a documented break',
-        e: 'Document it and freeze it',
+        setup: 'A teammate says most clients use a small core of your API, so the rest can change freely.',
+        question: 'In popular Maven libraries, how many types went unused?',
+        a: 'About half',
+        b: 'About a third',
+        c: 'Under 2 percent',
+        e: 'About 75 percent',
         mmr: 400,
-        tags: ['Contracts, Limits & Evolution', 'Versioning'],
-        explanation: 'Hyrum\'s law: with enough users, every observable behaviour is depended on by someone, whatever ' +
-            'the spec says. That does not make the field permanent — it makes removal a migration with notice and ' +
-            'measurement rather than a free deletion. Declaring it undocumented is true and does not stop the ' +
-            'integration breaking.'
+        tags: ['Contracts, Limits & Evolution', 'Hyrum Effect'],
+        explanation: 'In the 94 most popular Maven libraries, for more than half of them fewer than 2 percent of types had no client, while 12 percent of types served 75 percent of clients. A small core carries most use, but almost every element still has a client. The data is Java library APIs and type use, not HTTP APIs or behavior.'
     },
     {
-        question: 'What is the strongest reason to make a public API smaller than the domain behind it?',
-        a: 'Smaller responses are faster',
-        b: 'Fewer endpoints are easier to document',
-        c: 'Everything exposed becomes a constraint on future change',
-        e: 'It reduces the attack surface only',
+        setup: 'A reviewer argues that your API is fully RESTful, so its names must be good too.',
+        question: 'How did REST patterns relate to naming in Google APIs?',
+        a: 'Strongly positive',
+        b: 'Strongly negative',
+        c: 'Largely unrelated',
+        e: 'Perfectly matched',
         mmr: 400,
-        tags: ['REST Design & Usability', 'Architecture'],
-        explanation: 'Each exposed field, code and ordering is a promise, and promises are the thing that stops you ' +
-            'restructuring later. A narrow surface is an option you retain rather than a feature you withheld. Payload ' +
-            'size, documentation effort and attack surface are real but secondary.'
+        tags: ['REST Design & Usability', 'Naming Quality'],
+        explanation: 'In Google APIs, most pairs of REST patterns and linguistic patterns showed no or a negligible relationship. A thesis on ten other public APIs found weak relations, but its linguistic detector proved inaccurate. The finding holds for Google APIs only.'
     },
     {
-        setup: 'A downstream dependency starts responding in ten seconds instead of fifty milliseconds.',
-        question: 'What protects your own service?',
-        a: 'Retrying more aggressively',
-        b: 'Raising your timeout to match',
-        c: 'A timeout well under your own budget, plus a circuit breaker and a fallback',
-        e: 'Queueing the requests',
+        setup: 'You plan a sliding window log limiter for one million users at 100 requests each.',
+        question: 'About how much memory does that log need?',
+        a: 'About 16 MB',
+        b: 'About 80 MB',
+        c: 'About 800 MB',
+        e: 'About 80 GB',
         mmr: 400,
-        tags: ['Contracts, Limits & Evolution', 'Reliability'],
-        explanation: 'Without a timeout inside your latency budget, their slowness consumes your threads and your ' +
-            'outage becomes theirs. The breaker stops you spending capacity on calls that are failing, and the ' +
-            'fallback decides what a degraded answer looks like. Retrying harder is how a slow dependency becomes a ' +
-            'dead one.'
+        tags: ['Contracts, Limits & Evolution', 'Limiter Memory'],
+        explanation: 'A sliding window log stores one timestamp per request, so for one million users at a limit of 100 it needs about 800 MB, while a token bucket needs about 16 MB. The figures come from arithmetic and a Redis implementation in one preprint. A review states the same proportional cost.'
     },
     {
-        question: 'When is an event-driven interface the wrong choice?',
-        a: 'When there are many consumers',
-        b: 'When the payload is large',
-        c: 'When the caller needs the outcome before it can answer its own caller',
-        e: 'When ordering matters',
+        setup: 'You must choose a synchronous call or a queue between two services that face heavy load spikes.',
+        question: 'Which interface stayed stable under heavy load?',
+        a: 'Synchronous calls',
+        b: 'Neither one',
+        c: 'Queue based',
+        e: 'Both equally',
         mmr: 400,
-        tags: ['Query Styles', 'API Design'],
-        explanation: 'Events decouple in time, which is precisely what you cannot afford when a synchronous caller is ' +
-            'blocked on the result — you end up building request-response over a broker, with worse tooling. Many ' +
-            'consumers is the case events are best at, and ordering and size are solvable constraints rather than ' +
-            'disqualifiers.'
+        tags: ['Query Styles', 'Async Interfaces'],
+        explanation: 'Lab load tests of microservice prototypes found that an asynchronous queue based interface stayed stable under load where synchronous request response degraded. At light load, request response gave better latency. The comparison is at one service boundary, not a whole system architecture.'
     },
     {
-        setup: 'Retries at three layers each triple the load during a partial outage.',
-        question: 'What is the name and the fix?',
-        a: 'Thundering herd, fixed by caching',
-        b: 'Backpressure, fixed by queueing',
-        c: 'Retry amplification, fixed by retrying at one layer with a budget and jittered backoff',
-        e: 'Cascading failure, fixed by more replicas',
+        setup: 'A teammate rejects distributed rate limiting across your nodes, because they expect heavy latency overhead.',
+        question: 'What overhead did distributed limiters add in experiments?',
+        a: 'About 50 percent',
+        b: 'About 20 percent',
+        c: 'Under 3 percent',
+        e: 'About 10 percent',
         mmr: 400,
-        tags: ['Contracts, Limits & Evolution', 'Reliability'],
-        explanation: 'Nested retries multiply, so a service already struggling receives many times its normal load ' +
-            'exactly when it can least take it. Choosing one layer to retry at, bounding total attempts with a budget, ' +
-            'and adding jitter so clients do not synchronise, are the standard answers. More replicas fund the ' +
-            'amplification rather than stopping it.'
+        tags: ['Contracts, Limits & Evolution', 'Distributed Limits'],
+        explanation: 'A load balancer approach kept latency overhead below 1 percent in some configurations, and distributed limiters policed thousands of flows with less than 3 percent overhead. The experiments ran on Google Cloud Platform and on a 2007 network design. Overhead depends on configuration and state synchronization.'
     },
     {
-        question: 'What does a well-chosen API error taxonomy make possible?',
-        a: 'Smaller responses',
-        b: 'Automatic retries of every failure',
-        c: 'A client that can tell retryable from terminal without reading prose',
-        e: 'Localisation of messages',
+        setup: 'Agent clients on Anthropic models call your API, and your validation errors give a plain English diagnosis only.',
+        question: 'What did machine readable recovery hints add for agents?',
+        a: 'No change',
+        b: 'About 5 points',
+        c: 'About 40 points',
+        e: 'About 90 points',
         mmr: 400,
-        tags: ['REST Design & Usability', 'Error Handling'],
-        explanation: 'The one distinction every caller needs is whether trying again could work, and if the taxonomy ' +
-            'does not carry it, every client either retries everything or nothing. Both are wrong. Localisation and ' +
-            'payload size are nice; a client that hammers you over a permanently invalid request is an outage.'
+        tags: ['REST Design & Usability', 'Agent Recovery'],
+        explanation: 'Machine readable recovery suggestions in validation errors raised LLM agent task completion by 36.7 to 40.0 percentage points on Anthropic models, but the lift was not significant on gpt-4o-mini. It was a pilot with 30 runs per cell on APIs that the authors built, in a preprint. It applies to agent clients only.'
     },
     {
-        setup: 'A team proposes GraphQL to stop clients over-fetching.',
-        question: 'What cost must be on the table?',
-        a: 'GraphQL cannot use HTTP caching at all',
-        b: 'It requires a rewrite of the database',
-        c: 'Query cost becomes client-controlled, so you now need depth and complexity limits',
-        e: 'It cannot express mutations',
+        setup: 'A team proposes GraphQL and says a nesting depth limit will bound the cost of any query.',
+        question: 'What did depth limited queries still cause on GitHub?',
+        a: 'Bounded responses',
+        b: 'Smaller payloads',
+        c: 'Exponential responses',
+        e: 'Faster replies',
         mmr: 400,
-        tags: ['Query Styles', 'API Design'],
-        explanation: 'Handing clients the shape of the query hands them the shape of your load, and an innocent nested ' +
-            'query can cost more than any endpoint you would have written. Depth limits, complexity budgets and ' +
-            'persisted queries are the price of admission. HTTP caching is harder rather than impossible.'
+        tags: ['Query Styles', 'Depth Limits'],
+        explanation: 'On the GitHub and Yelp GraphQL APIs, queries inside the depth limit still produced exponential responses, timeouts or rate limit overruns through large nested lists. Both APIs also used other limits, and those were bypassed too. The measurements are from 2017 to 2020.'
     },
     {
-        question: 'Why is "we will version it if we need to" a weak plan?',
-        a: 'Versioning is always required',
-        b: 'It delays documentation',
-        c: 'Without a stated compatibility policy, clients cannot know what they are allowed to rely on',
-        e: 'It prevents semantic versioning',
+        setup: 'A teammate says API versioning has one standard form, so you can copy any provider\'s scheme.',
+        question: 'How many version identifier formats appeared across mined specifications?',
+        a: 'One standard',
+        b: 'About three',
+        c: 'Over 50',
+        e: 'About ten',
         mmr: 400,
-        tags: ['Contracts, Limits & Evolution', 'Versioning'],
-        explanation: 'The policy is the useful artefact — whether unknown fields must be ignored, whether enum values ' +
-            'can be added, how long a deprecation runs. Absent one, every consumer picks its own assumptions and you ' +
-            'discover them by breaking someone. The version number is the mechanism, and it is the cheap half.'
+        tags: ['Contracts, Limits & Evolution', 'Version Formats'],
+        explanation: 'Across 603,293 API specifications, developers used more than 50 version identifier formats and a mix of metadata, URL, header and dynamic versioning. Some APIs served up to 14 versions at the same time. It describes how providers version, not which method works best.'
     },
     {
-        setup: 'An internal API is used by twelve teams and every change needs sign-off from all of them.',
-        question: 'What has gone wrong structurally?',
-        a: 'Too few endpoints',
-        b: 'Missing documentation',
-        c: 'The interface has become a coordination point instead of a boundary',
-        e: 'The wrong protocol was chosen',
+        setup: 'Twelve teams consume your internal API, and several stay on old versions for years.',
+        question: 'What do providers report outdated consumers cause?',
+        a: 'Faster evolution',
+        b: 'Lower costs',
+        c: 'Design degradation',
+        e: 'Better coverage',
         mmr: 400,
-        tags: ['Contracts, Limits & Evolution', 'Organisation'],
-        explanation: 'A boundary that requires everyone to agree before it moves has stopped decoupling anything and ' +
-            'now costs more than the duplication it prevented. The usual answers are a compatibility policy that ' +
-            'removes the need for sign-off, or splitting the interface so teams own the parts they use. It is an ' +
-            'ownership problem, not a protocol one.'
+        tags: ['Contracts, Limits & Evolution', 'Consumer Lock In'],
+        explanation: 'In 17 interviews across 11 companies, providers reported that consumers on outdated versions push the API toward design degradation, with tight organizational coupling and consumer lock in as the result. The degradation is what participants report. It is not a measured design metric.'
     },
     {
-        question: 'What is the practical test of a good API boundary?',
-        a: 'It follows REST exactly',
-        b: 'It exposes every capability of the service',
-        c: 'Both sides can change independently without coordinating a release',
-        e: 'It is generated from the database schema',
+        setup: 'You change a timestamp field from UTC to local time, and the schema stays the same.',
+        question: 'How many of 17 practitioners treated such changes as breaking?',
+        a: 'All 17',
+        b: 'About 12',
+        c: 'Only 5',
+        e: 'None of them',
         mmr: 400,
-        tags: ['Contracts, Limits & Evolution', 'API Design'],
-        explanation: 'Independent deployability is the whole point of drawing the line, and it is observable: if a ' +
-            'provider change routinely forces a consumer release, the boundary is decorative. Generating the surface ' +
-            'from the schema guarantees the opposite by making your storage layout the contract.'
-    }
+        tags: ['Contracts, Limits & Evolution', 'Behavioral Changes'],
+        explanation: 'All 17 interviewed practitioners counted deletions and renames as breaking, but only 5 treated behavioral changes, such as a changed timezone, as breaking. Some made behavioral changes on purpose to avoid structural ones. The study covers 17 practitioners in 11 companies.'
+    },
 ];
 
 export default principalApiArchitectQuestions;
