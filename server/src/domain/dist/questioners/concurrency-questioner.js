@@ -9,7 +9,9 @@ const concurrent_novice_js_1 = __importDefault(require("../concurrency-questions
 const concurrent_developer_js_1 = __importDefault(require("../concurrency-questions/concurrent-developer.js"));
 const systems_engineer_js_1 = __importDefault(require("../concurrency-questions/systems-engineer.js"));
 const principal_systems_engineer_js_1 = __importDefault(require("../concurrency-questions/principal-systems-engineer.js"));
+const concurrency_categories_js_1 = require("../concurrency-questions/concurrency-categories.js");
 class ConcurrencyQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = concurrency_categories_js_1.CONCURRENCY_CATEGORIES;
     constructor() {
         super(concurrent_novice_js_1.default, concurrent_developer_js_1.default, systems_engineer_js_1.default, principal_systems_engineer_js_1.default, {
             easy: 'The category is Concurrency (Application Developer)',
