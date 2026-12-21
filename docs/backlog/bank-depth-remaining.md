@@ -1550,7 +1550,7 @@ The tier files are `ui-developer.ts`, `frontend-developer.ts`, `senior-frontend.
 ---
 
 ### QUIZ-1091 · Group the Frontend bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** none
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1563,10 +1563,12 @@ Declare the categories in `frontend-categories.ts` with `converting-a-bank-to-ca
 - `bank-grid.mjs` prints the grid
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** `domain/src/frontend-questions/frontend-categories.ts` declares six lines: Accessibility, Load & Field Performance, Rendering & Runtime Performance, JavaScript & the DOM, CSS & Layout, Frameworks & Tooling. It records five rejected lines (HTML, Browser APIs, Web Components, Testing, Security) and why Performance split in two. The L2 ledger held claims in only two of the six lines, so the L3 pass probed the empty lines first, as `converting-a-bank-to-categories` asks, and every line reached 16 keyable claims before the retag. `bank-grid.mjs` accepts the tier file names and reads 9, 6, 3, 9, 9, 4, with 6 of 24 cells empty. `frontend` is in `UNDER_CONVERSION`. The server tests that read the bank's free tags now read the category, and `drafted-topics.test.js` moved to the Concurrency bank. Moving it there found QUIZ-1142.
+
 ---
 
 ### QUIZ-1092 · Hold the Frontend tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1091
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1578,10 +1580,12 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 - A test fails when a category falls below the floor
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** `domain/tests/frontend-bank.test.ts` holds the two-tag, known-category, first-tag-only and no-unused-category tests, the tier balance within a tenth (`TOLERANCE = 1.1`) and a floor of 3, the size of Rendering & Runtime Performance after the retag. The no-empty-cell guard ships with round 1 (QUIZ-1098).
+
 ---
 
 ### QUIZ-1093 · Take the Frontend ledger to L3
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1091
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1591,10 +1595,12 @@ Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
 **Acceptance Criteria:**
 - The ledger is at L3 and `validate-ledger.mjs` passes
 
+**Shipped:** `docs/research/practice/frontend.md` is at L3, Passes 3. One pass of 47 queries in three parallel sets added 103 rows (`-30` to `-132`): 92 keyable, 10 folklore, 1 contested. Every existing keyable row already carried a boundary. `validate-ledger.mjs` passes. The Consensus allowance ran out at the end of the pass, so three planned queries did not run.
+
 ---
 
 ### QUIZ-1094 · Harvest the folklore the Frontend distractors need
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1093
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1605,10 +1611,12 @@ Add the folklore rows that the distractors of the later rounds need, as QUIZ-335
 - Each new folklore row cites the source that shows the belief is common
 - `validate-ledger.mjs` passes
 
+**Shipped:** The L3 pass added 10 folklore rows, each citing a source that documents the belief, for example that accessibility helps only disabled users, that Web Workers make any page faster and that TypeScript removes most bugs. No source documented three more beliefs (ARIA always helps, a Lighthouse 100 means accessible, speed matters only for search ranking), so they have no row.
+
 ---
 
 ### QUIZ-1095 · Evidence for the thinnest Frontend categories
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1093
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1618,10 +1626,12 @@ Research the categories with the fewest keyable claims, as QUIZ-336 did.
 **Acceptance Criteria:**
 - Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
 
+**Shipped:** The thinnest lines at L2 were Rendering & Runtime Performance and Frameworks & Tooling, with no claims, and CSS & Layout, with one. They now hold 18, 17 and 16 keyable claims. The same pass ran this ticket, QUIZ-1093 and QUIZ-1096, because the probe had to come before the lines were drawn.
+
 ---
 
 ### QUIZ-1096 · Take the remaining Frontend categories to the gate
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1095
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1631,6 +1641,8 @@ Research the other categories to the same gate, as QUIZ-337 did.
 **Acceptance Criteria:**
 - Every category passes the gate
 - `validate-ledger.mjs` passes
+
+**Shipped:** Every line passes the gate of 16 keyable claims: Accessibility 24, Load & Field Performance 22, Rendering & Runtime Performance 18, JavaScript & the DOM 20, CSS & Layout 16, Frameworks & Tooling 17. The ledger's Open gaps lists the claims by category for the L4 map and the rounds.
 
 ---
 
@@ -1838,12 +1850,12 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1088 | Grow the Concurrency bank, round 3 of five | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1089 | Grow the Concurrency bank, round 4 of five | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1090 | Grow the Concurrency bank, round 5 of five | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1091 | Group the Frontend bank into categories | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1092 | Hold the Frontend tiers level and ratchet a per-category floor | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1093 | Take the Frontend ledger to L3 | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1094 | Harvest the folklore the Frontend distractors need | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1095 | Evidence for the thinnest Frontend categories | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1096 | Take the remaining Frontend categories to the gate | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1091 | Group the Frontend bank into categories | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1092 | Hold the Frontend tiers level and ratchet a per-category floor | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1093 | Take the Frontend ledger to L3 | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1094 | Harvest the folklore the Frontend distractors need | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1095 | Evidence for the thinnest Frontend categories | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1096 | Take the remaining Frontend categories to the gate | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1097 | Map the Frontend ledger to the bank at L4 | E76 Frontend Bank Depth | P2 | No |
 | QUIZ-1098 | Grow the Frontend bank, round 1 of five | E76 Frontend Bank Depth | P2 | No |
 | QUIZ-1099 | Offer the Frontend topics in the picker | E76 Frontend Bank Depth | P2 | No |
