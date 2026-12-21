@@ -70,8 +70,9 @@ class InMemoryLessonProgress {
     }
 
     /**
-    Moves a browser's lessons onto an account. QUIZ-661. Memory holds no
-    stamps, so a lesson both have read is simply read.
+    Moves a browser's lessons onto an account. QUIZ-661. A lesson both have
+    read is simply read, and the earlier completion stamp wins, as LEAST does
+    in Postgres.
     */
     async reassign(fromPlayerId, toPlayerId) {
         const sets = [this.#started, this.#completed];
