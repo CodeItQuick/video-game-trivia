@@ -1481,7 +1481,7 @@ About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
 ---
 
 ### QUIZ-1088 · Grow the Concurrency bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1087
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1495,6 +1495,8 @@ About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 72 questions appended, 18 a tier, to 256. The grid reads 43, 43, 43, 43, 42, 42, and the floor is ratcheted to 42. No claim carries more than three questions. All gates read 0 flagged after 7 form fixes. The entry diff reads 72 added, 0 changed, 0 removed. A fresh key read found no wrong key, rewrote six near-copies of earlier questions onto other facets of their claims, and fixed one overstated explanation.
 
 ---
 
@@ -1851,7 +1853,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1085 | Grow the Concurrency bank, round 1 of five | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1086 | Offer the Concurrency topics in the picker | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1087 | Grow the Concurrency bank, round 2 of five | E75 Concurrency Bank Depth | P2 | Yes|
-| QUIZ-1088 | Grow the Concurrency bank, round 3 of five | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1088 | Grow the Concurrency bank, round 3 of five | E75 Concurrency Bank Depth | P2 | Yes|
 | QUIZ-1089 | Grow the Concurrency bank, round 4 of five | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1090 | Grow the Concurrency bank, round 5 of five | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1091 | Group the Frontend bank into categories | E76 Frontend Bank Depth | P2 | Yes|
