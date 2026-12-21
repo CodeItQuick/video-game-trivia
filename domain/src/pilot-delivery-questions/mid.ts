@@ -723,6 +723,204 @@ const midQuestions = [
         tags: ['Handover Documentation', 'Newcomer Barriers'],
         explanation: 'A systematic review of 20 empirical studies found socialization barriers, such as getting answers from the community, in 15 of 20 studies. Documentation was one of five barrier categories and appeared less often. Docs help, but people answer questions.'
     },
+    {
+        setup: 'Your customer\'s data scientists and software engineers keep clashing on the ML product. You map where the friction appears.',
+        question: 'At which point do these two roles clash?',
+        a: 'Budget approval',
+        b: 'Office layout',
+        c: 'Requirements definition',
+        e: 'Hiring panels',
+        mmr: 200,
+        tags: ['Path to Production', 'Role Collaboration'],
+        explanation: 'Interviews with 45 practitioners in 28 organizations found collaboration problems in communication, documentation, engineering and process. They clustered at requirements, data and integration. Later focus groups added unclear role duties.'
+    },
+    {
+        setup: 'The client loved working with your team. The system you built did not reach its goal.',
+        question: 'How can this one project be judged?',
+        a: 'Pure success',
+        b: 'Pure failure',
+        c: 'Mixed verdict',
+        e: 'Not judgeable',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Defining Success'],
+        explanation: 'Offshore IS cases and an insurance system case found that one project can succeed on one dimension and fail on another at the same time. A good client relationship can sit beside a failed outcome.'
+    },
+    {
+        setup: 'You plan support for the customer\'s rollout. Options include coaching, information, recognition and practical help.',
+        question: 'Which kind of social support relates most to success?',
+        a: 'Emotional support',
+        b: 'Recognition',
+        c: 'Informational support',
+        e: 'Financial rewards',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Social Support'],
+        explanation: 'A meta-analytic model of 108 samples and over 23,000 people found that social support during a technology implementation related moderately to success. Informational support related most strongly.'
+    },
+    {
+        setup: 'A client says that an open-source project which loses its core developers will soon find new ones.',
+        question: 'How often do such projects gain a new core developer?',
+        a: 'Over 90 percent',
+        b: 'About 75 percent',
+        c: 'Under 45 percent',
+        e: 'About 60 percent',
+        mmr: 200,
+        tags: ['Handover & Knowledge Transfer', 'Core Developer Loss'],
+        explanation: 'Only 27 percent of over 36,000 projects and 41 percent of 315 abandoned popular projects gained a new core developer. The share depends on how popular the sample is.'
+    },
+    {
+        setup: 'Your API reference is complete, but it has no code examples. The customer team builds integrations next month.',
+        question: 'How do missing examples affect learning an API?',
+        a: 'No effect',
+        b: 'Minor delay',
+        c: 'Major obstacle',
+        e: 'Speeds learning',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Code Examples'],
+        explanation: 'Studies of more than 440 Microsoft developers and others found that missing or poor code examples are a major obstacle to learning an API. Examples are a primary learning resource. A complete reference does not replace them.'
+    },
+    {
+        setup: 'Your customer\'s ML team wants to spend its budget on a deployment platform. Their engineers keep fighting messy input tables.',
+        question: 'Which problem do ML professionals call most prominent?',
+        a: 'Model deployment',
+        b: 'Model choice',
+        c: 'Data management',
+        e: 'GPU supply',
+        mmr: 200,
+        tags: ['Path to Production', 'Data Quality'],
+        explanation: 'A survey of 331 professionals in 63 countries named data, its quality and its management, as the most prominent problem, ahead of deployment. A study of industrial deep learning and later focus groups agree.'
+    },
+    {
+        setup: 'Your client benefits register is full at kickoff. You ask who updates it after go-live.',
+        question: 'How many organizations identify benefits at the start?',
+        a: 'Few',
+        b: 'About half',
+        c: 'Most',
+        e: 'None',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Benefits Management'],
+        explanation: 'A review of 47 studies and surveys across the UK and Australia found that most organizations identify benefits at the start of an IT project. Few manage them through to realization.'
+    },
+    {
+        setup: 'You staff the help desk for go-live. Some candidates know the customer\'s workflow, others know the new system.',
+        question: 'Which support staff mediate adoption best?',
+        a: 'Workflow experts only',
+        b: 'System experts only',
+        c: 'Experts in both',
+        e: 'Outside contractors',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Support Staff'],
+        explanation: 'A large EHR implementation found that support staff who knew both the local workflow and the new technology mediated adoption best. In another case, over 1,000 external support staff with little system knowledge were a main challenge. The evidence comes from healthcare.'
+    },
+    {
+        setup: 'Your manager wants all handover knowledge in a wiki. Personalization means sharing knowledge person to person.',
+        question: 'What share of agile team practices were personalization?',
+        a: 'About 10 percent',
+        b: 'About 30 percent',
+        c: 'About 80 percent',
+        e: 'About 50 percent',
+        mmr: 200,
+        tags: ['Handover & Knowledge Transfer', 'Personalization'],
+        explanation: 'A review of 32 studies of agile teams found that 81 percent of knowledge practices were personalization. An earlier review found codified knowledge alone was not enough. Both describe practice, not handover outcomes.'
+    },
+    {
+        setup: 'Before handover, you write troubleshooting guides for the top customer incidents.',
+        question: 'How did such guides change mitigation effort at Microsoft?',
+        a: 'Raised it',
+        b: 'No change',
+        c: 'Reduced it',
+        e: 'Unmeasurable',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Troubleshooting Guides'],
+        explanation: 'More than 4,000 troubleshooting guides mapped to Microsoft incidents significantly reduced the effort to mitigate incidents. Over 400 on-call engineers gave feedback, and the guides were widely used. The evidence is from one large company.'
+    },
+    {
+        setup: 'Your customer has a mature DevOps pipeline. Their lead says it already covers everything the new ML model needs.',
+        question: 'What does a standard delivery pipeline usually lack?',
+        a: 'Build automation',
+        b: 'Release tagging',
+        c: 'Data versioning',
+        e: 'Unit testing',
+        mmr: 200,
+        tags: ['Path to Production', 'MLOps and DevOps'],
+        explanation: 'Practitioner interviews and a telecom division with mature delivery practice found that part of ML operations is shared with DevOps and part is new. An existing pipeline lacks data versioning, feature stores and experiment tracking. How a release ships stays with DevOps.'
+    },
+    {
+        setup: 'The pilot plan sets stop-or-go criteria. The client team says the criteria will decide everything.',
+        question: 'How do pilot teams usually treat stop-or-go criteria?',
+        a: 'Strict rules',
+        b: 'Legal contracts',
+        c: 'Flexible guidelines',
+        e: 'Ignored entirely',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Stop-Go Criteria'],
+        explanation: 'Interviews with 35 health pilot trial teams found that teams treat stop-or-go criteria as guidelines, not rules. Other factors and personal interest also enter the decision to continue.'
+    },
+    {
+        setup: 'After handover, the customer asks how to get the promised benefits. Nobody owns them yet.',
+        question: 'Which practice goes with realizing more IT benefits?',
+        a: 'Bigger budgets',
+        b: 'Longer contracts',
+        c: 'Benefit owners',
+        e: 'More features',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Benefits Management'],
+        explanation: 'Surveys in Benelux, the UK and Norway, a study of 454 projects and a systematic review found that organizations that kept managing benefits after the early stages realized more of them. Benefits review and named owners were part of that practice. The evidence is correlational.'
+    },
+    {
+        setup: 'During an enterprise system rollout, your consultants and the client staff barely talk outside formal meetings.',
+        question: 'What improves knowledge transfer from consultants to staff?',
+        a: 'Thicker manuals',
+        b: 'Stricter contracts',
+        c: 'Mutual trust',
+        e: 'Fewer meetings',
+        mmr: 200,
+        tags: ['Handover & Knowledge Transfer', 'Consultant Trust'],
+        explanation: 'Field surveys of ERP and enterprise system projects found that mutual trust and relationship bonding between consultants and client staff improved knowledge transfer. The evidence covers enterprise systems.'
+    },
+    {
+        setup: 'Your manager plans a doc update after each sprint and expects engineers to keep pace without reminders.',
+        question: 'What does research say about engineer documentation upkeep?',
+        a: 'Keeps pace',
+        b: 'Runs ahead',
+        c: 'Falls behind',
+        e: 'Stops entirely',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Maintenance'],
+        explanation: 'Engineers do not update documentation as promptly or as completely as managers advocate. Studies from 2003, a 2021 mapping and over 3,000 GitHub projects agree, and architecture documents showed strong delays. It falls behind, but it does not stop.'
+    },
+    {
+        setup: 'Your customer\'s AI pilot stalled. The executive sponsor expected a working product in four weeks with no data team.',
+        question: 'What kind of failure does this story show?',
+        a: 'Weak algorithms',
+        b: 'Slow cloud hardware',
+        c: 'Organizational causes',
+        e: 'Frequent coding errors',
+        mmr: 200,
+        tags: ['Path to Production', 'Failure Causes'],
+        explanation: 'Expert interviews and RAND interviews traced AI project failure to organizational causes as well as technical ones. Unrealistic expectations and missing key resources were among them, along with use case problems and organizational constraints.'
+    },
+    {
+        setup: 'A pilot with 20 users measured a 15 percent gain. The client wants to size the full study on it.',
+        question: 'What is a small pilot study fit to test?',
+        a: 'Effect size',
+        b: 'Final impact',
+        c: 'Basic feasibility',
+        e: 'Market demand',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Pilot Purpose'],
+        explanation: 'A methods paper and statistical simulations found that a small pilot study tests feasibility. It does not give an effect size precise enough to plan the full study on. The evidence is from clinical and experimental research.'
+    },
+    {
+        setup: 'You propose a post-implementation review. The client\'s project office keeps postponing it.',
+        question: 'What commonly holds back post-implementation reviews?',
+        a: 'Excess budget',
+        b: 'Too many procedures',
+        c: 'Fear of blame',
+        e: 'Strong executives',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Project Reviews'],
+        explanation: 'A Delphi study, case firms and R&D manager interviews found that post-implementation reviews were held back by time pressure, missing procedures, fear of blame, politics and weak executive direction.'
+    },
 ];
 
 export default midQuestions;

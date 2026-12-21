@@ -724,6 +724,204 @@ const juniorQuestions = [
         tags: ['Handover Documentation', 'API Documentation'],
         explanation: 'Surveys of 323 professional developers found ambiguity, incompleteness and incorrectness the most severe API documentation problems. Many problems were severe enough to make developers switch to a different API. Fix content before looks.'
     },
+    {
+        setup: 'The customer team expects to maintain mostly model code after the handover. You look at what their ML system contains.',
+        question: 'What makes up most of an ML-enabled system?',
+        a: 'Model code',
+        b: 'Training data files',
+        c: 'Traditional code',
+        e: 'Config files',
+        mmr: 100,
+        tags: ['Path to Production', 'System Composition'],
+        explanation: 'A study of 2,928 open-source ML-enabled systems found that they consist mainly of traditional source code, not model code. The customer team will maintain ordinary software above all. This is one study of open-source systems.'
+    },
+    {
+        setup: 'Your client listed benefits at project start. You ask who will track them through to delivery.',
+        question: 'How many organizations manage benefits to realization?',
+        a: 'Nearly all',
+        b: 'Most',
+        c: 'Very few',
+        e: 'About half',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Benefits Management'],
+        explanation: 'A review of 47 studies and surveys in the UK and Australia found that most organizations identify benefits at the start of an IT project. Few manage those benefits through to realization.'
+    },
+    {
+        setup: 'Users at your customer keep a paper log beside the new system. You want to know why.',
+        question: 'What mainly causes workarounds like this paper log?',
+        a: 'Lazy users',
+        b: 'Old hardware',
+        c: 'System misfit',
+        e: 'Bad managers',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'Workarounds'],
+        explanation: 'Studies of content management users, Dutch and English hospitals and Romanian employees found that workarounds came mainly from misfits between the system and the work. Low satisfaction with the information the system gave also drove them.'
+    },
+    {
+        setup: 'You want the customer engineers to pick up the tacit knowledge of your team, its unwritten know-how.',
+        question: 'How do software teams mainly share tacit knowledge?',
+        a: 'Written wikis',
+        b: 'Recorded videos',
+        c: 'Social interaction',
+        e: 'Formal exams',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Tacit Knowledge'],
+        explanation: 'Studies of 48 software teams in Irish companies found that teams acquired and shared tacit knowledge mainly through good-quality social interaction. The data was self-reported, from one research group.'
+    },
+    {
+        setup: 'Your README holds the commands to build and deploy the system. The customer team will rename files later.',
+        question: 'What tends to happen to README commands over time?',
+        a: 'Stay accurate',
+        b: 'Update automatically',
+        c: 'Drift unrepaired',
+        e: 'Get deleted',
+        mmr: 100,
+        tags: ['Handover Documentation', 'README Drift'],
+        explanation: 'An analysis of executable README instructions found that they drift from the repository when its files change. The drift was rarely repaired. Commands in a README need an owner or a check.'
+    },
+    {
+        setup: 'You ask a customer\'s ML engineers which problem costs them the most. A manager guesses it is deployment.',
+        question: 'Which problem do ML practitioners rank first?',
+        a: 'Deployment',
+        b: 'Model choice',
+        c: 'Data quality',
+        e: 'Hardware cost',
+        mmr: 100,
+        tags: ['Path to Production', 'Data Quality'],
+        explanation: 'A survey of 331 professionals in 63 countries named data, its quality and its management, as the most prominent problem in building ML systems, ahead of deployment. Focus groups also ranked pre-processing as the main source of ML code debt.'
+    },
+    {
+        setup: 'A small pilot cut handling time by 30 percent. The client plans the full rollout budget on that number.',
+        question: 'How do effects at scale compare with pilot effects?',
+        a: 'Larger',
+        b: 'Equal',
+        c: 'Smaller',
+        e: 'Unrelated',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Scale-Up Effects'],
+        explanation: 'Trials of nudges, tutoring, online courses and obesity programs found that effects measured in small pilots are usually larger than the same intervention delivers at scale. This evidence comes from behavioral, education and health programs, not IT systems.'
+    },
+    {
+        setup: 'The customer named one super user per team for go-live. A super user is a local expert who helps peers.',
+        question: 'When do super users actually help adoption?',
+        a: 'When appointed',
+        b: 'When senior',
+        c: 'When proactive',
+        e: 'When popular',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'Super Users'],
+        explanation: 'Studies of EHR super users and reviews of champions found that they helped only when they were proactive, explained and shared information, and had a mandate, time and training. Their presence alone did not predict success.'
+    },
+    {
+        setup: 'A customer manager expects a new hire to match the old team within one week.',
+        question: 'How long does ramp-up to full productivity usually take?',
+        a: 'A few days',
+        b: 'One week',
+        c: 'Weeks to months',
+        e: 'Several years',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Ramp-Up'],
+        explanation: 'Microsoft product groups found that new developers took weeks to months to reach the productivity of existing staff. Ramp-up was longer in larger and legacy projects.'
+    },
+    {
+        setup: 'A customer manager asks why an agile team writes any documents at all. Your team kept a few.',
+        question: 'Which reason do agile teams give for documenting?',
+        a: 'Filling templates',
+        b: 'Tool defaults',
+        c: 'Governance needs',
+        e: 'Billing hours',
+        mmr: 100,
+        tags: ['Handover Documentation', 'Agile Documentation'],
+        explanation: 'Grounded theory studies of 58 practitioners and 19 teams found that agile teams document for specific reasons. These include customer change decisions, business terminology, work with non-agile teams, quality assurance and governance. Documentation follows a purpose.'
+    },
+    {
+        setup: 'A new customer says its ML operations are mature. You find hand-run scripts and no shared pipeline.',
+        question: 'Where does MLOps adoption stand in most companies?',
+        a: 'Fully mature',
+        b: 'Mostly automated',
+        c: 'Early stage',
+        e: 'Declining',
+        mmr: 100,
+        tags: ['Path to Production', 'MLOps Maturity'],
+        explanation: 'Multi-case studies of seven and of fourteen companies, a review of 30 papers and a 2024 survey found that MLOps adoption is at an early stage in most companies. Companies move through maturity stages that start with ad hoc work.'
+    },
+    {
+        setup: 'Your project went live, and the client team moves straight on to the next one.',
+        question: 'How many organizations formally review finished IT projects?',
+        a: 'Every one',
+        b: 'Most',
+        c: 'Very few',
+        e: 'Over half',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Post-Project Review'],
+        explanation: 'Surveys and case studies across several countries found that few organizations formally evaluate IT projects after implementation. When they do, the main purpose is to close the project, not to learn and improve.'
+    },
+    {
+        setup: 'Half of one customer team uses the new tool daily. The other half ignores it.',
+        question: 'What shapes a person\'s use of a new system?',
+        a: 'Their hometown',
+        b: 'Their commute',
+        c: 'Their network',
+        e: 'Their salary',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'Peer Influence'],
+        explanation: 'Studies of employees, nurses and physicians found that a person\'s use of a new system depended on the people in that person\'s network. It also depended on whether peers shared the belief that the system was useful.'
+    },
+    {
+        setup: 'A customer manager says that a formal training course is what makes onboarding succeed.',
+        question: 'What predicts onboarding success more than training?',
+        a: 'Longer courses',
+        b: 'Exam scores',
+        c: 'Mentor support',
+        e: 'Prior degrees',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Onboarding Support'],
+        explanation: 'A survey of 102 software professionals found that support for new hires, such as a mentor, mattered more than formal training. Microsoft new hires also named a mentor among the things that shortened ramp-up.'
+    },
+    {
+        setup: 'A teammate says that giving maintainers UML diagrams makes their changes faster.',
+        question: 'What did UML documentation improve in maintenance experiments?',
+        a: 'Change speed',
+        b: 'Team morale',
+        c: 'Change correctness',
+        e: 'Nothing measurable',
+        mmr: 100,
+        tags: ['Handover Documentation', 'Design Diagrams'],
+        explanation: 'Controlled experiments found that UML design documentation improved the correctness of complex maintenance changes. It did not save time. Expect better changes, not faster ones.'
+    },
+    {
+        setup: 'Your customer\'s AI project failed last year. Their team says the only cause was a weak model.',
+        question: 'What else do experts link to AI project failure?',
+        a: 'Office distractions',
+        b: 'Cloud vendor outages',
+        c: 'Unrealistic expectations',
+        e: 'Programming language',
+        mmr: 100,
+        tags: ['Path to Production', 'Failure Causes'],
+        explanation: 'Expert interviews and RAND interviews with data scientists and engineers traced AI project failure to organizational causes as well as technical ones. They named unrealistic expectations, problems with the use case, organizational constraints and missing key resources.'
+    },
+    {
+        setup: 'In the first week of the pilot, use of the new dashboard was very high. The client wants to report that number.',
+        question: 'Why can first-week use overstate lasting use?',
+        a: 'Logging errors',
+        b: 'Seasonal demand',
+        c: 'Novelty effect',
+        e: 'Survey bias',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Pilot Evaluation'],
+        explanation: 'Studies of public displays, gamified courses, activity trackers and online experiments found that early use is raised by a novelty effect that fades. A short evaluation can overstate the use that lasts. No enterprise system pilot was among the studies.'
+    },
+    {
+        setup: 'The business case promised savings from your system. A year after go-live, you ask who tracks them.',
+        question: 'How often do organizations track IT benefits to realization?',
+        a: 'Almost always',
+        b: 'Usually',
+        c: 'Quite rarely',
+        e: 'Half the time',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'Benefits Tracking'],
+        explanation: 'Surveys in the UK, Benelux, Australia and South Africa, and a review of 47 studies, found that few organizations managed IT benefits through to realization. Benefits monitoring rarely continued after the business case.'
+    },
 ];
 
 export default juniorQuestions;

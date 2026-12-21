@@ -727,6 +727,204 @@ const seniorQuestions = [
         tags: ['Handover Documentation', 'Source of Truth'],
         explanation: 'Interviews at ten industrial sites and with maintainers of varied experience found that they use documentation but do not necessarily trust it. They treat the source code as the primary source of truth. Use is not trust.'
     },
+    {
+        setup: 'A small customer ML team uses experiment tracking but skips code review and unit tests. You compare with survey data.',
+        question: 'Which practices do ML teams adopt less?',
+        a: 'ML-specific ones',
+        b: 'All equally',
+        c: 'Traditional ones',
+        e: 'None at all',
+        mmr: 300,
+        tags: ['Path to Production', 'Practice Adoption'],
+        explanation: 'A survey of 313 practitioners, extended in 2023, found that ML teams adopt traditional software engineering practices less than ML-specific ones. Larger teams adopted more practices overall.'
+    },
+    {
+        setup: 'You draft a pilot protocol for a client. Health research offers a benchmark for stop-or-go criteria.',
+        question: 'How often do pilot trial protocols pre-specify them?',
+        a: 'Nearly always',
+        b: 'About half',
+        c: 'One in five',
+        e: 'Three in four',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Stop-Go Criteria'],
+        explanation: 'One review found pre-specified stop-or-go criteria in 45 of 227 pilot trial protocols, about one in five. Another found them in about one in ten anesthesiology pilot trials. Whether this transfers to technology pilots is untested.'
+    },
+    {
+        setup: 'The customer reports 98 percent daily logins on the mandatory timesheet tool. They want to close the adoption work.',
+        question: 'What does that login rate fail to show?',
+        a: 'Compliance',
+        b: 'Account setup',
+        c: 'Effective use',
+        e: 'System uptime',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Mandatory Use'],
+        explanation: 'Studies of bank employees, a mandatory expense system and a village finance system found that mandatory use shows compliance. It does not show that users accept the system or use it effectively.'
+    },
+    {
+        setup: 'One new hire sits beside the core team. Another works from a distant floor.',
+        question: 'Which new hire ramps up faster at first?',
+        a: 'The distant hire',
+        b: 'Neither, equally',
+        c: 'The nearby hire',
+        e: 'The older hire',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Ramp-Up'],
+        explanation: 'Version control data from Microsoft found that new hires near the core team, or with an internship, ramped up faster at first. The advantage shrank over the ramp-up journey.'
+    },
+    {
+        setup: 'After a dependency upgrade, a customer engineer found the README build steps broken. You fixed them once.',
+        question: 'How often is README instruction drift repaired?',
+        a: 'Always',
+        b: 'Usually',
+        c: 'Rarely',
+        e: 'Weekly',
+        mmr: 300,
+        tags: ['Handover Documentation', 'README Drift'],
+        explanation: 'A 2026 analysis found that executable README instructions drift from the repository when its files change, and the drift is rarely repaired. A preprint of 6,000 commits saw README bugs as mismatches with code or dependencies. Expect the break to return.'
+    },
+    {
+        setup: 'The customer wants to buy a newer model type to finally get value from ML. Their data platform is patchy.',
+        question: 'What did studies link to ML business value?',
+        a: 'Model type',
+        b: 'Model size',
+        c: 'Data maturity',
+        e: 'Vendor brand',
+        mmr: 300,
+        tags: ['Path to Production', 'Business Value'],
+        explanation: 'Surveys of 319 corporations and of firm AI capability linked ML business value to data and platform maturity, top management support and organizational maturity. In life sciences use cases, data sources and model types showed no association with success.'
+    },
+    {
+        setup: 'A client grades your project only on time, cost and scope. You ask how well that tracks overall success.',
+        question: 'How strongly does efficiency correlate with project success?',
+        a: 'Near zero',
+        b: 'Near perfect',
+        c: 'Moderate link',
+        e: 'Negative',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Project Efficiency'],
+        explanation: 'A survey of 1,386 projects found that project efficiency correlates with overall success at about r = 0.6. Efficiency is neither the whole of success nor negligible.'
+    },
+    {
+        setup: 'The finance team resists the new ledger, because years of custom reports will be lost.',
+        question: 'What reduces resistance rooted in switching costs?',
+        a: 'Stricter mandates',
+        b: 'More reminders',
+        c: 'Perceived value',
+        e: 'Faster deadlines',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'User Resistance'],
+        explanation: 'Studies of enterprise system and hospital roll-outs found that switching costs were a central cause of user resistance. Perceived value and organizational support for change reduced that resistance.'
+    },
+    {
+        setup: 'The client moves your product to an offshore team with no prior engagement on it.',
+        question: 'What happens to defect resolution time during the transfer?',
+        a: 'It shortens',
+        b: 'Holds steady',
+        c: 'It lengthens',
+        e: 'It halves',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Product Transfer'],
+        explanation: 'Ericsson product transfers to an offshore site showed defect inflow rising and resolution taking longer during and just after the transfer. The evidence is from one company.'
+    },
+    {
+        setup: 'A consultant says complete rationale for every decision is best practice. You test which items each task needs.',
+        question: 'Which factor sets the value of a rationale item?',
+        a: 'Its length',
+        b: 'Its author',
+        c: 'Its task',
+        e: 'Its age',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Design Rationale'],
+        explanation: 'Controlled experiments found that the value of a rationale item depends on its category and the task it supports. Recording only the items a task often needs cut the documentation to about half. The participants were master students.'
+    },
+    {
+        setup: 'A research team hands you a validated lab prototype to deploy. A funder expects the rest to be pure engineering.',
+        question: 'What else stalls technology between prototype and operation?',
+        a: 'Nothing else',
+        b: 'Patent law disputes',
+        c: 'Institutional causes',
+        e: 'Slow paper reviews',
+        mmr: 300,
+        tags: ['Path to Production', 'Readiness Gap'],
+        explanation: 'Interviews in a deep tech ecosystem, a thesis, and aerospace practice found that research technology often stalls around readiness levels 4 to 7. The causes there are cumulative and institutional, not only technical.'
+    },
+    {
+        setup: 'Your pilot ran with your own engineers and heavy support. The client will run the full version alone.',
+        question: 'What do these changes usually do to the effect?',
+        a: 'Grow it',
+        b: 'Hold it',
+        c: 'Shrink it',
+        e: 'Reverse it',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Scale-Up Effects'],
+        explanation: 'Studies of pilot and trial pairs in behavioral health found that effects drop more when the scaled version changes who delivers it, the support, or the duration. Transfer to a vendor-run pilot is plausible but untested.'
+    },
+    {
+        setup: 'A team\'s workaround of the new system cut its cycle time last quarter. The client wants to make it standard.',
+        question: 'What happens to such workaround gains over time?',
+        a: 'They compound',
+        b: 'They hold',
+        c: 'They fade',
+        e: 'They double',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Workarounds'],
+        explanation: 'A study of group workarounds in enterprise systems found that they helped short-term group performance and that the effect faded. Studies of health records and content management found long-term costs for performance and the organization.'
+    },
+    {
+        setup: 'A teammate says that sharing every document and log will make the vendor take over faster.',
+        question: 'What matters more than the amount of information shared?',
+        a: 'Document format',
+        b: 'Meeting length',
+        c: 'Task choice',
+        e: 'Tool licenses',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Learning Tasks'],
+        explanation: 'Offshoring transition studies found that the choice of learning tasks mattered more to knowledge transfer than the amount of information shared. The evidence is from one research group.'
+    },
+    {
+        setup: 'A teammate wants to delete the year-old setup guide. He says outdated docs are worse than none.',
+        question: 'How did professionals rate partly outdated documents?',
+        a: 'Worse than none',
+        b: 'Purely historical',
+        c: 'Still effective',
+        e: 'Legally risky',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Staleness'],
+        explanation: 'Studies from 2003 and a survey of 48 professionals found that out-of-date documentation remains useful in many circumstances. Practitioners called it an effective resource. Fix the guide rather than delete it.'
+    },
+    {
+        setup: 'A hospital asks if a published model was checked for its effect on patients. You check the follow-up evidence.',
+        question: 'How many of 109 sampled models had impact assessments?',
+        a: 'About half',
+        b: 'Most',
+        c: 'Only one',
+        e: 'About a third',
+        mmr: 300,
+        tags: ['Path to Production', 'External Validation'],
+        explanation: 'A follow-up of a random sample of 109 clinical prediction models found that 17 percent were externally validated and one had an impact assessment. A review of 308 psychiatric models also found one utility assessment.'
+    },
+    {
+        setup: 'Your pilot has strong results but no senior advocate at the client. The ministry will decide on scale.',
+        question: 'What do sustained digital health rollouts most often cite?',
+        a: 'Low cost',
+        b: 'Open source',
+        c: 'Committed stakeholders',
+        e: 'Cloud hosting',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Champions'],
+        explanation: 'Reviews and cases from low and middle income countries found that scaled digital health pilots had champions who advocated for their value. Committed stakeholders are the most cited facilitator of sustained use.'
+    },
+    {
+        setup: 'Workarounds spread across the customer\'s claims team after go-live. You have one week to find the cause.',
+        question: 'Which factor most often drives such workarounds?',
+        a: 'User laziness',
+        b: 'Office layout',
+        c: 'Work misfit',
+        e: 'Excess training',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Workarounds'],
+        explanation: 'Studies of content management users, hospitals and employees with inadequate systems found that workarounds came mainly from misfits between the system and the work. Low satisfaction with the information the system gave also drove them.'
+    },
 ];
 
 export default seniorQuestions;

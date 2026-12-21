@@ -723,6 +723,204 @@ const staffQuestions = [
         tags: ['Handover Documentation', 'Presentation'],
         explanation: 'Twenty-one professional developers rated five smells in 1,000 Java API documentation units. 95.2 percent said the smells hurt their productivity. The sample is small but the agreement is near total.'
     },
+    {
+        setup: 'A deep tech prototype passed lab validation. The funder expects smooth progress up the readiness scale to an operational system.',
+        question: 'Where does research technology often stall?',
+        a: 'Levels 1-2',
+        b: 'Levels 8-9',
+        c: 'Levels 4-7',
+        e: 'Levels 2-3',
+        mmr: 400,
+        tags: ['Path to Production', 'Readiness Gap'],
+        explanation: 'Interviews in a deep tech ecosystem, a thesis, and aerospace practice found that technology often stalls between a validated prototype and operational use, around readiness levels 4 to 7. The causes there are cumulative and institutional, not only technical.'
+    },
+    {
+        setup: 'A 30-user pilot gave a 12 percent gain with a wide interval. The client wants it as the planning number.',
+        question: 'Why is that pilot estimate unsafe to plan on?',
+        a: 'Wrong users',
+        b: 'Old data',
+        c: 'Too imprecise',
+        e: 'Wrong metric',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Pilot Purpose'],
+        explanation: 'A methods paper and simulations found that a small pilot tests feasibility and does not give an effect size precise enough to plan the full study on. The evidence is from clinical and experimental research.'
+    },
+    {
+        setup: 'Your system works as specified, but nurses resist it. The roll-out changed who enters orders and when.',
+        question: 'What best explains resistance to a working system?',
+        a: 'Personality traits',
+        b: 'Software defects',
+        c: 'Work changes',
+        e: 'Age gaps',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'User Resistance'],
+        explanation: 'An HR system study and a classic case analysis found that users resisted the changes a system made to their routines and context. The interaction of system and organizational context explained resistance better than people or system alone.'
+    },
+    {
+        setup: 'During an enterprise system rollout, the client asks how consultant trust reaches project outcomes.',
+        question: 'What carries consultant trust into project outcomes?',
+        a: 'Contract terms',
+        b: 'Status reports',
+        c: 'Knowledge transfer',
+        e: 'Steering meetings',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Consultant Trust'],
+        explanation: 'Enterprise system studies found that trust improved knowledge transfer, and knowledge transfer carried that trust into project outcomes. The evidence covers ERP and enterprise system projects.'
+    },
+    {
+        setup: 'Newcomers to the customer project ask how to pick a first task. Your CONTRIBUTING file skips that.',
+        question: 'What share of open-source guides gave no task guidance?',
+        a: 'Under 10 percent',
+        b: 'About 30 percent',
+        c: 'Over 75 percent',
+        e: 'About half',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Contribution Guides'],
+        explanation: 'A study of CONTRIBUTING files in 500 open-source projects found that more than 75 percent gave no guidance on choosing a task or setting up a workspace. Those are the barriers newcomers meet. The evidence is from open source.'
+    },
+    {
+        setup: 'You bring the customer a research-backed method with strong empirical evidence. Adoption still stalls.',
+        question: 'What role does empirical evidence play in adoption?',
+        a: 'Sole driver',
+        b: 'No role',
+        c: 'Necessary precondition',
+        e: 'Main barrier',
+        mmr: 400,
+        tags: ['Path to Production', 'Research Transfer'],
+        explanation: 'A 2018 review of 70 papers found that maturity and empirical evidence are preconditions for moving software engineering research into industry. Social and organizational factors are the main barriers.'
+    },
+    {
+        setup: 'Before go-live, you ask the client CIO what result they would find minimally acceptable.',
+        question: 'Why does that answer shape the success verdict?',
+        a: 'Sets billing',
+        b: 'Ends warranty',
+        c: 'Anchors expectations',
+        e: 'Fixes scope',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Client Expectations'],
+        explanation: 'A survey of CIOs and a study of clients and vendors found that client success judgments depend on how the outcome compares with expectations. That includes what is minimally acceptable or intolerable. The evidence is from IT outsourcing.'
+    },
+    {
+        setup: 'A whole department shares one workaround of the new system. Its benefits clearly exceed its risks.',
+        question: 'How did case research classify such workarounds?',
+        a: 'Pure deviance',
+        b: 'Security breach',
+        c: 'Process improvement',
+        e: 'Training failure',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Workarounds'],
+        explanation: 'A four-year case in a French multinational and a multiple case study found that workarounds were often developed collectively. When benefits beat situational risks, they counted as process improvement and a source of learning.'
+    },
+    {
+        setup: 'Your manager sees pair programming raise knowledge transfer and asks about its cost.',
+        question: 'Where does the extra pairing effort mostly fall?',
+        a: 'Complex late tasks',
+        b: 'Release weeks',
+        c: 'Simple early tasks',
+        e: 'Code reviews',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Pair Programming'],
+        explanation: 'Experiments and a thesis with two industrial cases found that pairing raised knowledge transfer at an extra cost in effort. The thesis found that extra effort mostly on simple tasks and at the start of a project.'
+    },
+    {
+        setup: 'The customer will invite outside contributors. Your README explains usage but nothing else.',
+        question: 'How many sampled READMEs gave contribution information?',
+        a: 'About 90 percent',
+        b: 'About 50 percent',
+        c: 'About 28 percent',
+        e: 'About 2 percent',
+        mmr: 400,
+        tags: ['Handover Documentation', 'README Content'],
+        explanation: 'In 393 random GitHub READMEs, 109 gave contribution information and fewer than a quarter gave the project status. Most focused on what the project is and how to use it. Debian READMEs showed the same focus on usage.'
+    },
+    {
+        setup: 'A hospital board wants to deploy a published model. You check the follow-up of 109 randomly sampled clinical models.',
+        question: 'What share of the 109 were externally validated?',
+        a: 'About 80 percent',
+        b: 'About 50 percent',
+        c: 'About 17 percent',
+        e: 'About 2 percent',
+        mmr: 400,
+        tags: ['Path to Production', 'External Validation'],
+        explanation: 'The follow-up found that 17 percent of 109 models were externally validated and one had an impact assessment. A review of implemented models found 27 percent externally validated, so even models in use often lack validation.'
+    },
+    {
+        setup: 'A client blames its missing post-project reviews on a lack of good methods. You check the research.',
+        question: 'What do studies name as the main review barrier?',
+        a: 'Missing methods',
+        b: 'Tool costs',
+        c: 'Organizational politics',
+        e: 'Data volume',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Post-Project Review'],
+        explanation: 'Case studies and a Delphi study found that post-project reviews are skipped mainly for organizational reasons, such as politics, learning barriers and no executive direction. A lack of methods is not the main cause.'
+    },
+    {
+        setup: 'Feature usage jumped in the first month after go-live, then flattened. The client wants a new feature push.',
+        question: 'What pattern do post-adoption studies predict here?',
+        a: 'Steady growth',
+        b: 'Full adoption',
+        c: 'Stable subset',
+        e: 'Total collapse',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Feature Use'],
+        explanation: 'Reviews and panel studies found that most users apply a narrow band of features. Feature use grows fast at first and then settles on a stable subset. A flat curve after month one is the usual pattern.'
+    },
+    {
+        setup: 'A lead picks the engineer with ten years of pairing experience to transfer knowledge.',
+        question: 'How does transfer skill relate to development skill?',
+        a: 'The same',
+        b: 'A subset',
+        c: 'Separate skills',
+        e: 'Opposite',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Pairing Skill'],
+        explanation: 'Recorded industrial pairing sessions showed that knowledge transfer skill was separate from general development skill. Years of pairing experience were neither necessary nor sufficient. The work is from one group.'
+    },
+    {
+        setup: 'Customer maintainers get a data model, a requirements specification and architecture models. You can polish one more.',
+        question: 'How do maintainers rank architectural models for understanding?',
+        a: 'Most important',
+        b: 'Above code',
+        c: 'Ranked low',
+        e: 'Top three',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Document Priorities'],
+        explanation: 'A survey of maintainers ranked the data model and requirements specification, beside the code, as most important. Architectural models and prototypes ranked low. The result comes from one group, reported in 2005 and 2006.'
+    },
+    {
+        setup: 'You audit 56 clinical prediction models that reached use. The hospital assumes most were updated since launch.',
+        question: 'What share of the 56 implemented models were updated?',
+        a: 'About 80 percent',
+        b: 'About 50 percent',
+        c: 'About 13 percent',
+        e: 'About 1 percent',
+        mmr: 400,
+        tags: ['Path to Production', 'Model Updating'],
+        explanation: 'A 2025 systematic review found that 13 percent of 56 implemented models were updated. An author survey found that only 4 of 17 models in clinical use were externally validated.'
+    },
+    {
+        setup: 'Your real-work pilot surfaced many organizational problems. The client asks for a clear action list from it.',
+        question: 'What do pilot studies warn about such lessons?',
+        a: 'Always precise',
+        b: 'Fully generalizable',
+        c: 'Often muddled',
+        e: 'Never useful',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Pilot Learning'],
+        explanation: 'A Danish research group found that real-work pilots find organizational problems that lab tests miss. What the pilot teaches is often muddled and hard to act on. The evidence comes from one group.'
+    },
+    {
+        setup: 'The client doubts that wider feature use matters, since self-reports are biased. You check the CRM evidence.',
+        question: 'What did multi-source CRM data show for extended use?',
+        a: 'No effect',
+        b: 'Lower output',
+        c: 'Better performance',
+        e: 'Only satisfaction',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Feature Use'],
+        explanation: 'A longitudinal, multi-source study of CRM use at a telecommunications provider found that extended use of more features improved objective task performance. Two panel studies agree. The evidence does not rest on self-report alone.'
+    },
 ];
 
 export default staffQuestions;
