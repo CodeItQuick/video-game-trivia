@@ -1275,6 +1275,8 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 
 ## E75 — Concurrency Bank Depth
 
+**Closed:** 2026-12-21. The bank holds 400 questions, 100 in each tier, in six categories of 68, 65, 68, 65, 66 and 68, with no empty cell, on an L4 ledger of 139 rows. Locks & Deadlock and Async & Message Passing ran out of claims with a fresh facet in round 5, each two questions short, so four questions went to the other categories, one a tier. A research pass for those two categories, QUIZ-1144, waits on the Consensus quota, which ran out during E76. Each round got a fresh key read before its commit. They fixed six wrong keys, all in round 5, and about 30 near-copies and overstated questions. A fresh read of the 400 final keys, one agent a tier, found no wrong key and fixed twelve weaker questions, in `097e5da0`. Two of those rewrites copied a stem in another tier, which the citation generator caught. The adversarial review ran three hunters on the 370-line code diff. Three findings survived refutation. The move of `drafted-topics.test.js` off Frontend left no test on the tag fallback of a bank with no categories, fixed in `6fad462b` with a test that a first-tag-only mutant fails. A comment cited the wrong ticket, fixed in the same commit. `append-questions.mjs` writes invalid TypeScript after a trailing comment, filed as QUIZ-1143. The full `npm test` passed before the final key read, and the domain and server suites passed after it and after the test fix. The bank has no lessons, so the 139 claims have no lesson that teaches them. No lesson epic is filed.
+
 Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/concurrency-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. E22 is the template for the first ticket, which opens the ledger. The rules of E26 apply.
 
 Measured on 2026-12-20, before any change:
@@ -1291,7 +1293,7 @@ This epic can run beside E71 to E74.
 ---
 
 ### QUIZ-1077 · Open a Concurrency evidence ledger and take it to L2
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** none
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1305,10 +1307,12 @@ Open `docs/research/practice/concurrency.md` with `evidence-based-practice-quest
 - The citations regenerate, and the entry diff reads 0 added, 0 changed, 0 removed
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** `docs/research/practice/concurrency.md` at L2 over two passes and 18 queries: 52 rows, 39 keyable (6 `strong`, 33 `moderate`), 11 folklore and 2 contested, on 61 sources. The ADR 0003 lines against `databases`, `system_design`, `software_testing`, `systems_integration` and `observability` are in the header. `concurrency` is in the research skill's Scope. The citations regenerate with an entry diff of 0 added, 0 changed, 0 removed. **The keying moves to QUIZ-1084**, as QUIZ-1063 did for APIs & HTTP: most of the 40 questions are vocabulary that no claim can reach and three sit on neighbour ground, so the map would record references that the rewrite replaces. No question keys anything yet. Six folklore rows (`-30`, `-37`, `-42`, `-46`, `-50`, `-52`) are contradicted but lack a source that documents the belief, which the L3 pass must find or regrade.
+
 ---
 
 ### QUIZ-1078 · Group the Concurrency bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1077
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1321,10 +1325,12 @@ Declare the categories in `concurrency-categories.ts` with `converting-a-bank-to
 - `bank-grid.mjs` prints the grid
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** `concurrency-categories.ts` declares Races & Atomicity, Locks & Deadlock, Memory Model & Lock-Free, Async & Message Passing, Testing Concurrent Code and Performance & Scaling, with Distributed Coordination and Transactions rejected under ADR 0003, Fundamentals rejected as a difficulty band, and Scheduling and Backpressure merged. The grid reads 7, 10, 8, 3, 1 and 11, with 5 of 24 cells empty, and the bank waits in `UNDER_CONVERSION`. The lease lock and retry jitter questions sit on neighbour ground and carry the nearest line until the rounds replace them. Memory Model & Lock-Free is the thinnest line in the L2 ledger, at about three keyable claims, so QUIZ-1080 aims there first. `domain/tests/player-questioner.test.ts` filtered the old free tags of this bank and now drafts two of the new categories, 17 questions.
+
 ---
 
 ### QUIZ-1079 · Hold the Concurrency tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1078
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1336,10 +1342,12 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 - A test fails when a category falls below the floor
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** `domain/tests/concurrency-bank.test.ts`, on the `api-design-bank.test.ts` model: two tags a question, a known category, the category in the first tag only, no unused category, a per-category floor of 1 (the whole of Testing Concurrent Code after the retag), and the tiers within a tenth (`TOLERANCE = 1.1`). Raising the floor to 2 and the tolerance to 0.9 each made its test fail, then both were put back. The no-empty-cell guard is left out on purpose and ships with round 1 (QUIZ-1085), because 5 of 24 cells are empty today.
+
 ---
 
 ### QUIZ-1080 · Take the Concurrency ledger to L3
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1078
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1349,10 +1357,12 @@ Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
 **Acceptance Criteria:**
 - The ledger is at L3 and `validate-ledger.mjs` passes
 
+**Shipped:** `docs/research/practice/concurrency.md` at L3, Passes 3, with 7 new rows (`-53` to `-59`: 1 strong, 6 moderate) from 6 bounded queries on 17 new sources. Every keyable row carries a boundary, and `validate-ledger.mjs` passes. The pass aimed at the thinnest line and the open gaps: Memory Model & Lock-Free gained memory ordering misuse (`-53`) and safe reclamation (`-54`), and thread pools (`-55`), backpressure (`-56`), professional developers (`-57`, `-58`) and race detectors (`-59`) now have rows. The ledger has 59 rows, 46 keyable. Memory Model & Lock-Free still holds only about five keyable claims and Testing Concurrent Code about eight, against a gate of 16, which aims QUIZ-1082.
+
 ---
 
 ### QUIZ-1081 · Harvest the folklore the Concurrency distractors need
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1080
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1363,10 +1373,12 @@ Add the folklore rows that the distractors of the later rounds need, as QUIZ-335
 - Each new folklore row cites the source that shows the belief is common
 - `validate-ledger.mjs` passes
 
+**Shipped:** 10 new folklore rows in `docs/research/practice/concurrency.md`, one to three a category, each citing a source that documents the belief and one that contradicts it. Examples: the GIL makes Python thread-safe (`-112`), a passing stress test means no bug (`-124`). No source documented five other beliefs, such as "volatile makes an operation atomic", so they have no row. The six pass 2 folklore rows still lack a documenting source, which the ledger's Open gaps records.
+
 ---
 
 ### QUIZ-1082 · Evidence for the thinnest Concurrency categories
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1080
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1376,10 +1388,12 @@ Research the categories with the fewest keyable claims, as QUIZ-336 did.
 **Acceptance Criteria:**
 - Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
 
+**Shipped:** The thinnest lines at L3 were Memory Model & Lock-Free (5 keyable) and Locks & Deadlock (7). They now hold 19 and 18. Pass 4 ran 51 queries in three parallel sets, one set a category pair.
+
 ---
 
 ### QUIZ-1083 · Take the remaining Concurrency categories to the gate
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1082
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1390,10 +1404,12 @@ Research the other categories to the same gate, as QUIZ-337 did.
 - Every category passes the gate
 - `validate-ledger.mjs` passes
 
+**Shipped:** Every category passes the gate of 16 keyable claims: Races & Atomicity 20, Locks & Deadlock 18, Memory Model & Lock-Free 19, Async & Message Passing 19, Testing Concurrent Code 20, Performance & Scaling 18. The ledger holds 139 rows (12 strong, 102 moderate, 21 folklore, 4 contested), and its Open gaps lists the claims by category for the rounds.
+
 ---
 
 ### QUIZ-1084 · Map the Concurrency ledger to the bank at L4
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1081, QUIZ-1083
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1404,10 +1420,12 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 - The ledger is at L4
 - The uncovered-claim list exists for the rounds
 
+**Shipped:** All 40 questions were rewritten in place onto 40 distinct keyable claims, each in its own category, at the same index, so no reference moved. `concurrency` is in `ENABLED_AREAS`, and the baseline is 40 questions cited in `domain/src/generated/citations/concurrency.ts`. 13 distractors encode folklore rows. A fresh key read found no wrong key and fixed four overstated keys and one ambiguous one. The ledger is at L4, and its Open gaps lists the 74 uncovered keyable claims by category for the rounds.
+
 ---
 
 ### QUIZ-1085 · Grow the Concurrency bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1079, QUIZ-1084
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1423,10 +1441,12 @@ About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** 72 questions appended, 18 a tier, to 112. The grid reads 20, 18, 17, 20, 20, 17, with no empty cell, and the floor is ratcheted to 17. No claim carries more than two questions. All gates read 0 flagged after 12 form fixes. The guard that every category has all four tiers lands here. The entry diff reads 72 added, 0 changed, 0 removed. A fresh key read found no wrong key and fixed four ambiguous questions and one overstated one. Two tests pinned the bank at 40 and now read the fixed APIs & HTTP bank (`8be08bb7`), and `append-questions.mjs` now adds the comma that an old last element without one needs (`f8f2d9dd`).
+
 ---
 
 ### QUIZ-1086 · Offer the Concurrency topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1085
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1438,10 +1458,12 @@ Turn on `topicsPickable` for the bank, as QUIZ-340 did.
 - `server/tests/drafted-topics.test.js` covers the bank
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** `concurrency-quiz.definition.ts` sets `topicsPickable: true`, and `concurrency` left `UNDER_CONVERSION`, so `UNDER_CONVERSION` is empty and `drafted-topics.test.js` covers the bank (18 passed). Each category held at least 17 questions after round 1, with no empty cell. The interface review found no actionable finding, because the shared picker already renders longer labels.
+
 ---
 
 ### QUIZ-1087 · Grow the Concurrency bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1085
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1456,10 +1478,12 @@ About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** 72 questions appended, 18 a tier, to 184. The grid reads 31, 31, 31, 31, 30, 30, and the floor is ratcheted to 30. No claim carries more than two questions, and every keyable claim now carries at least one. All gates read 0 flagged after 5 form fixes. The entry diff reads 72 added, 0 changed, 0 removed. A fresh key read found no wrong key and fixed three overstated questions and two ambiguous ones.
+
 ---
 
 ### QUIZ-1088 · Grow the Concurrency bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1087
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1474,10 +1498,12 @@ About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** 72 questions appended, 18 a tier, to 256. The grid reads 43, 43, 43, 43, 42, 42, and the floor is ratcheted to 42. No claim carries more than three questions. All gates read 0 flagged after 7 form fixes. The entry diff reads 72 added, 0 changed, 0 removed. A fresh key read found no wrong key, rewrote six near-copies of earlier questions onto other facets of their claims, and fixed one overstated explanation.
+
 ---
 
 ### QUIZ-1089 · Grow the Concurrency bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1088
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1492,10 +1518,12 @@ About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** 72 questions appended, 18 a tier, to 328. The grid reads 55, 55, 55, 55, 54, 54, and the floor is ratcheted to 54. No claim carries more than four questions. All gates read 0 flagged. The entry diff reads 72 added, 0 changed, 0 removed. A fresh key read found no wrong key, rewrote six near-copies onto other facets and replaced two defensible distractors.
+
 ---
 
 ### QUIZ-1090 · Grow the Concurrency bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1089
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1510,9 +1538,26 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** 72 questions appended, 18 a tier, to 400. The grid reads 68, 65, 68, 65, 66, 68, and the floor is ratcheted to 65. Locks & Deadlock and Async & Message Passing ran out of claims with a fresh facet, each two questions short, so four questions went to Races, Memory Model and Performance, one a tier. No near-copy filled the gap. Ten claims carry five questions, the ceiling. A fresh key read found six wrong keys, the most of any round, all swapped so that `c` is correct, and fixed two near-copies and one overstated setup. The entry diff reads 72 added, 0 changed, 0 removed. A research pass for Locks and Async waits on the Consensus quota.
+
+---
+
+### QUIZ-1144 · Research fresh claims for Concurrency Locks & Deadlock and Async & Message Passing
+**Type:** Research | **Priority:** P3
+**Depends on:** the Consensus search quota, which ran out on 2026-12-21
+
+**Discovered by:** QUIZ-1090 on 2026-12-21. Round 5 ran out of claims with an unasked fact in Locks & Deadlock and in Async & Message Passing, two questions short in each, so four questions went to Races & Atomicity, Memory Model & Lock-Free and Performance & Scaling. The categories end at 68, 65, 68, 65, 66 and 68. A deepening pass aimed at those two lines can add the claims that even the split. Revisit when the Consensus quota resets.
+
+**Acceptance Criteria:**
+- At least four new keyable claims across Locks & Deadlock and Async & Message Passing, graded in `docs/research/practice/concurrency.md`
+- Four questions keyed to them, so no category holds fewer than 66 questions
+- The final key read of the new questions finds no wrong key
+
 ---
 
 ## E76 — Frontend Bank Depth
+
+**Closed:** 2026-12-21. The bank holds 396 questions, 100, 100, 98 and 98 a tier, in six categories of 75, 75, 63, 62, 60 and 61, with no empty cell, on an L4 ledger of 132 rows. QUIZ-1097 rewrote the 40 old questions in place onto ledger claims. Round 5 ran out of facts that no question asks in four categories, and a bounded fill from Accessibility and Load & Field Performance stopped four short of 400. The four slots, and the research that can fill them, are QUIZ-1145, which waits on the Consensus quota. Each round got a fresh key read before its commit. They found no wrong key in a committed round, and the round 4 author swapped one before its check. They rewrote about 50 near-copies and overstated questions. The final read of all 396 keys, one agent a tier, found no wrong key. Each reader fixed its own tier, and their fixes leaked keys into the others, so one agent then swept all four files until a pass made no change. Together they fixed about 50 questions, in `9503c319`. The adversarial review ran one hunter on the E76 code and found no defect. The server tests that E76 moved to the APIs & HTTP bank were reviewed with E75, and the coverage they lost is restored in `6fad462b`. The full `npm test` passed on the final tree: domain 1159, server 477, frontend 1571, and e2e 57 with 1 skipped. The bank has no lessons, so the 132 claims have no lesson that teaches them. No lesson epic is filed.
 
 Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/frontend-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. The rules of E26 apply.
 
@@ -1530,7 +1575,7 @@ The tier files are `ui-developer.ts`, `frontend-developer.ts`, `senior-frontend.
 ---
 
 ### QUIZ-1091 · Group the Frontend bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** none
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1543,10 +1588,12 @@ Declare the categories in `frontend-categories.ts` with `converting-a-bank-to-ca
 - `bank-grid.mjs` prints the grid
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** `domain/src/frontend-questions/frontend-categories.ts` declares six lines: Accessibility, Load & Field Performance, Rendering & Runtime Performance, JavaScript & the DOM, CSS & Layout, Frameworks & Tooling. It records five rejected lines (HTML, Browser APIs, Web Components, Testing, Security) and why Performance split in two. The L2 ledger held claims in only two of the six lines, so the L3 pass probed the empty lines first, as `converting-a-bank-to-categories` asks, and every line reached 16 keyable claims before the retag. `bank-grid.mjs` accepts the tier file names and reads 9, 6, 3, 9, 9, 4, with 6 of 24 cells empty. `frontend` is in `UNDER_CONVERSION`. The server tests that read the bank's free tags now read the category, and `drafted-topics.test.js` moved to the Concurrency bank. Moving it there found QUIZ-1142.
+
 ---
 
 ### QUIZ-1092 · Hold the Frontend tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1091
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1558,10 +1605,12 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 - A test fails when a category falls below the floor
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** `domain/tests/frontend-bank.test.ts` holds the two-tag, known-category, first-tag-only and no-unused-category tests, the tier balance within a tenth (`TOLERANCE = 1.1`) and a floor of 3, the size of Rendering & Runtime Performance after the retag. The no-empty-cell guard ships with round 1 (QUIZ-1098).
+
 ---
 
 ### QUIZ-1093 · Take the Frontend ledger to L3
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1091
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1571,10 +1620,12 @@ Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
 **Acceptance Criteria:**
 - The ledger is at L3 and `validate-ledger.mjs` passes
 
+**Shipped:** `docs/research/practice/frontend.md` is at L3, Passes 3. One pass of 47 queries in three parallel sets added 103 rows (`-30` to `-132`): 92 keyable, 10 folklore, 1 contested. Every existing keyable row already carried a boundary. `validate-ledger.mjs` passes. The Consensus allowance ran out at the end of the pass, so three planned queries did not run.
+
 ---
 
 ### QUIZ-1094 · Harvest the folklore the Frontend distractors need
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1093
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1585,10 +1636,12 @@ Add the folklore rows that the distractors of the later rounds need, as QUIZ-335
 - Each new folklore row cites the source that shows the belief is common
 - `validate-ledger.mjs` passes
 
+**Shipped:** The L3 pass added 10 folklore rows, each citing a source that documents the belief, for example that accessibility helps only disabled users, that Web Workers make any page faster and that TypeScript removes most bugs. No source documented three more beliefs (ARIA always helps, a Lighthouse 100 means accessible, speed matters only for search ranking), so they have no row.
+
 ---
 
 ### QUIZ-1095 · Evidence for the thinnest Frontend categories
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1093
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1598,10 +1651,12 @@ Research the categories with the fewest keyable claims, as QUIZ-336 did.
 **Acceptance Criteria:**
 - Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
 
+**Shipped:** The thinnest lines at L2 were Rendering & Runtime Performance and Frameworks & Tooling, with no claims, and CSS & Layout, with one. They now hold 18, 17 and 16 keyable claims. The same pass ran this ticket, QUIZ-1093 and QUIZ-1096, because the probe had to come before the lines were drawn.
+
 ---
 
 ### QUIZ-1096 · Take the remaining Frontend categories to the gate
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1095
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1612,10 +1667,12 @@ Research the other categories to the same gate, as QUIZ-337 did.
 - Every category passes the gate
 - `validate-ledger.mjs` passes
 
+**Shipped:** Every line passes the gate of 16 keyable claims: Accessibility 24, Load & Field Performance 22, Rendering & Runtime Performance 18, JavaScript & the DOM 20, CSS & Layout 16, Frameworks & Tooling 17. The ledger's Open gaps lists the claims by category for the L4 map and the rounds.
+
 ---
 
 ### QUIZ-1097 · Map the Frontend ledger to the bank at L4
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1094, QUIZ-1096
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1626,10 +1683,12 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 - The ledger is at L4
 - The uncovered-claim list exists for the rounds
 
+**Shipped:** All 40 questions key 40 distinct keyable claims, each in its own category, at the same index, so no reference moved. The 30 vocabulary questions of the three lower tiers were rewritten, and the 10 principal questions kept their keys with form fixes. One stale key reference was removed, and 8 distractors now encode folklore or contested rows. The entry diff reads 30 added, 1 changed, 1 removed, which the rewritten stems account for. A fresh key read found no wrong key and fixed five overstated questions. The ledger is at L4, and its Open gaps lists the 77 uncovered keyable claims by category for the rounds.
+
 ---
 
 ### QUIZ-1098 · Grow the Frontend bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1092, QUIZ-1097
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1645,10 +1704,12 @@ About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** 72 questions appended, 18 a tier, to 112. The grid reads 20, 19, 19, 19, 18, 17, with no empty cell, and the floor is ratcheted to 17. No claim carries more than two questions. All gates read 0 flagged after 26 form fixes. The guard that every category has all four tiers lands here. The entry diff reads 72 added, 0 changed, 0 removed. A fresh key read found no wrong key and fixed one near-copy and one overstated explanation. `returning-player.test.js` pinned the bank at 40 and now reads the fixed APIs & HTTP bank (`fda012b8`).
+
 ---
 
 ### QUIZ-1099 · Offer the Frontend topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1098
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1660,10 +1721,12 @@ Turn on `topicsPickable` for the bank, as QUIZ-340 did.
 - `server/tests/drafted-topics.test.js` covers the bank
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** `frontend-quiz.definition.ts` sets `topicsPickable: true`, and `frontend` left `UNDER_CONVERSION`, so `UNDER_CONVERSION` is empty again. `drafted-topics.test.js` covers every categorized bank through that set (18 passed). Each category held at least 17 questions after round 1, with no empty cell. The interface review found no actionable finding: the longest label, Rendering & Runtime Performance, is shorter than labels the shared picker already shows, such as Decomposition & Service Boundaries. The rendered picker was not checked.
+
 ---
 
 ### QUIZ-1100 · Grow the Frontend bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1098
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1678,10 +1741,12 @@ About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** 72 questions appended, 18 a tier, to 184. The grid reads 31, 31, 31, 31, 30, 30, and the floor is ratcheted to 30. The eight claims left uncovered after round 1 now key a question. -100 is skipped on purpose, because it repeats -55. No claim carries more than two questions. All gates read 0 flagged after 10 form fixes. The entry diff reads 72 added, 0 changed, 0 removed. A fresh key read found no wrong key, rewrote four near-copies onto other facets and fixed one stem that gave its answer away.
+
 ---
 
 ### QUIZ-1101 · Grow the Frontend bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1100
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1696,10 +1761,12 @@ About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** 72 questions appended, 18 a tier, to 256. The grid reads 43, 43, 43, 43, 42, 42, and the floor is ratcheted to 42. No claim carries more than three questions. All gates read 0 length flags after 15 form fixes. The entry diff reads 72 added, 0 changed, 0 removed. A fresh key read found no wrong key, rewrote six near-copies onto other facets and fixed two overstated questions.
+
 ---
 
 ### QUIZ-1102 · Grow the Frontend bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1101
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1714,10 +1781,12 @@ About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
+**Shipped:** 72 questions appended, 18 a tier, to 328. The grid reads 55, 55, 55, 55, 54, 54, and the floor is ratcheted to 54. All gates read 0 flagged after 5 form fixes. The entry diff reads 72 added, 0 changed, 0 removed. The author's own key read swapped one wrong key. A fresh key read found no wrong key and fixed twelve near-copies and one overstated setup. Six of them had no unused fact left on their claim and moved to another claim in the same category.
+
 ---
 
 ### QUIZ-1103 · Grow the Frontend bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1102
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1731,6 +1800,21 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** Round 5 appended 52 of 72 questions, because Rendering, JavaScript & the DOM, CSS & Layout and Frameworks & Tooling ran out of facts that no question asks. A bounded fill added 16 more from Accessibility and Load & Field Performance, to 396: 100, 100, 98 and 98 a tier. The grid reads 75, 75, 63, 62, 60, 61, with no empty cell, and the floor is ratcheted to 60. A fresh key read of round 5 found no wrong key and rewrote nineteen near-copies. The final read of all 396 keys, one agent a tier and then one cross-tier sweep, found no wrong key and fixed about fifty questions whose setup stated another key or that asked a fact already asked, in `9503c319`. Four slots stay empty, filed as QUIZ-1145.
+
+---
+
+### QUIZ-1145 · Research fresh Frontend claims and fill the last four slots
+**Type:** Research | **Priority:** P3
+**Depends on:** the Consensus search quota, which ran out on 2026-12-21
+
+**Discovered by:** QUIZ-1103 on 2026-12-21. Round 5 ran out of facts that no question asks in Rendering & Runtime Performance, JavaScript & the DOM, CSS & Layout and Frameworks & Tooling, and a bounded fill from Accessibility and Load & Field Performance stopped at 396. senior-frontend and principal-frontend hold 98 each, two short of 100. The four thin categories end at 63, 62, 60 and 61 against 75 for the other two. Many late rewrites fell back to asking what limits a study, which is the sign that the ledger is spent. A deepening pass aimed at the four thin lines can add the claims that fill the slots and even the split. Revisit when the Consensus quota resets.
+
+**Acceptance Criteria:**
+- New keyable claims in at least two of the four thin categories, graded in `docs/research/practice/frontend.md`
+- Four questions keyed to them, so senior-frontend and principal-frontend hold 100 each
+- The key read of the new questions finds no wrong key and no near-copy in any tier
 
 ---
 
@@ -1804,30 +1888,32 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1074 | Grow the APIs & HTTP bank, round 3 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1075 | Grow the APIs & HTTP bank, round 4 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1076 | Grow the APIs & HTTP bank, round 5 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
-| QUIZ-1077 | Open a Concurrency evidence ledger and take it to L2 | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1078 | Group the Concurrency bank into categories | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1079 | Hold the Concurrency tiers level and ratchet a per-category floor | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1080 | Take the Concurrency ledger to L3 | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1081 | Harvest the folklore the Concurrency distractors need | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1082 | Evidence for the thinnest Concurrency categories | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1083 | Take the remaining Concurrency categories to the gate | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1084 | Map the Concurrency ledger to the bank at L4 | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1085 | Grow the Concurrency bank, round 1 of five | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1086 | Offer the Concurrency topics in the picker | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1087 | Grow the Concurrency bank, round 2 of five | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1088 | Grow the Concurrency bank, round 3 of five | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1089 | Grow the Concurrency bank, round 4 of five | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1090 | Grow the Concurrency bank, round 5 of five | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1091 | Group the Frontend bank into categories | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1092 | Hold the Frontend tiers level and ratchet a per-category floor | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1093 | Take the Frontend ledger to L3 | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1094 | Harvest the folklore the Frontend distractors need | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1095 | Evidence for the thinnest Frontend categories | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1096 | Take the remaining Frontend categories to the gate | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1097 | Map the Frontend ledger to the bank at L4 | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1098 | Grow the Frontend bank, round 1 of five | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1099 | Offer the Frontend topics in the picker | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1100 | Grow the Frontend bank, round 2 of five | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1101 | Grow the Frontend bank, round 3 of five | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1102 | Grow the Frontend bank, round 4 of five | E76 Frontend Bank Depth | P2 | No |
-| QUIZ-1103 | Grow the Frontend bank, round 5 of five | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1077 | Open a Concurrency evidence ledger and take it to L2 | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1078 | Group the Concurrency bank into categories | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1079 | Hold the Concurrency tiers level and ratchet a per-category floor | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1080 | Take the Concurrency ledger to L3 | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1081 | Harvest the folklore the Concurrency distractors need | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1082 | Evidence for the thinnest Concurrency categories | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1083 | Take the remaining Concurrency categories to the gate | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1084 | Map the Concurrency ledger to the bank at L4 | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1085 | Grow the Concurrency bank, round 1 of five | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1086 | Offer the Concurrency topics in the picker | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1087 | Grow the Concurrency bank, round 2 of five | E75 Concurrency Bank Depth | P2 | Yes|
+| QUIZ-1088 | Grow the Concurrency bank, round 3 of five | E75 Concurrency Bank Depth | P2 | Yes|
+| QUIZ-1089 | Grow the Concurrency bank, round 4 of five | E75 Concurrency Bank Depth | P2 | Yes|
+| QUIZ-1090 | Grow the Concurrency bank, round 5 of five | E75 Concurrency Bank Depth | P2 | Yes|
+| QUIZ-1144 | Research fresh claims for Concurrency Locks & Deadlock and Async & Message Passing | E75 Concurrency Bank Depth | P3 | No |
+| QUIZ-1091 | Group the Frontend bank into categories | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1092 | Hold the Frontend tiers level and ratchet a per-category floor | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1093 | Take the Frontend ledger to L3 | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1094 | Harvest the folklore the Frontend distractors need | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1095 | Evidence for the thinnest Frontend categories | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1096 | Take the remaining Frontend categories to the gate | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1097 | Map the Frontend ledger to the bank at L4 | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1098 | Grow the Frontend bank, round 1 of five | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1099 | Offer the Frontend topics in the picker | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1100 | Grow the Frontend bank, round 2 of five | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1101 | Grow the Frontend bank, round 3 of five | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1102 | Grow the Frontend bank, round 4 of five | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1103 | Grow the Frontend bank, round 5 of five | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1145 | Research fresh Frontend claims and fill the last four slots | E76 Frontend Bank Depth | P3 | No |

@@ -1584,7 +1584,7 @@ count.
 ---
 
 ### QUIZ-296 · `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 
 **Discovered by:** QUIZ-290 on 2026-09-15. All four security tier files ended
 their tenth question with `}` and no comma, the append wrote `{` straight
@@ -1596,6 +1596,8 @@ preceded by a bare `}`, or refuse the batch and say so.
 - Appending to a file whose last question has no trailing comma produces a
   file that parses
 - `round-scripts.test.mjs` covers both endings
+
+**Shipped:** `append-questions.mjs` now turns an old last element that closes with `}` into `},` before it appends, in `f8f2d9dd`. `round-scripts.test.mjs` covers the bare `}` ending, and the existing reference test covers the `},` ending. QUIZ-1085 hit the defect again on the four Concurrency tier files, and that is what got it fixed.
 
 ## E4 — New Quizzes
 
@@ -2367,6 +2369,30 @@ player who cannot start the topic they want.
 
 ---
 
+### QUIZ-1142 · A category with a comma in its name cannot be drafted alone
+**Type:** Bug | **Priority:** P2
+**Depends on:** none
+
+**Discovered by:** E76 on 2026-12-21. Moving `server/tests/drafted-topics.test.js` onto the APIs & HTTP bank drafted its first category, `Contracts, Limits & Evolution`, and the sitting served no question. `start-quiz.ts` encodes each drafted tag and joins them with a comma. `app.js` reads the decoded `tags` value and splits it on every comma, so the one category becomes `Contracts` and `Limits & Evolution`, and neither is a tag of the bank. Three declared categories carry a comma: `Contracts, Limits & Evolution` (api_design), `Teams, Autonomy & Safety` (agile) and `Branching, Merging & Feature Flags` (devops). A player who picks one of them in the lobby gets a sitting that does not cover the pick, or no sitting. The test was moved to the Concurrency bank instead, so nothing now covers this path.
+
+**Acceptance Criteria:**
+- A drafted category whose name holds a comma starts a sitting of that category alone
+- A server test drafts `Contracts, Limits & Evolution` and asserts every asked question carries it
+- Two drafted tags still split into two
+
+### QUIZ-1143 · The append script writes invalid TypeScript after a trailing comment
+**Type:** Bug | **Priority:** P3
+**Depends on:** none
+
+**Discovered by:** the E75 adversarial review on 2026-12-21. `append-questions.mjs` adds the comma after the old last question with `replace(/}\s*$/, '},')`, which matches only when `}` is the last text before `];`. If a line comment follows the last question, or sits on its closing-brace line, the script appends with no comma, prints "Appended 1 question(s)" and exits 0. `node --check` on the result fails with "Unexpected token '{'". A refuter reproduced both shapes on scratch copies. No tier file has either shape today, so the defect is latent, and the domain build catches the file only later.
+
+**Acceptance Criteria:**
+- An append after a trailing comment writes a file that parses
+- Or the script refuses with an error when the last token before `];` is not `}` or `},`
+- `round-scripts.test.mjs` covers both comment shapes
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                           | Priority | Complete? |
@@ -2433,4 +2459,6 @@ player who cannot start the topic they want.
 | QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence                                                        | E2 Tech Debt                                   | P1 | No        |
 | QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank                                                                       | E2 Tech Debt                                   | P3 | No        |
 | QUIZ-265 | Land the authoring-round scripts in a skill                                                                                   | E2 Tech Debt                                   | P2 | Yes       |
-| QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma                          | E2 Tech Debt                                   | P2 | No        |
+| QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma                          | E2 Tech Debt                                   | P2 | Yes       |
+| QUIZ-1142 | A category with a comma in its name cannot be drafted alone | E15 Topic Selection | P2 | No |
+| QUIZ-1143 | The append script writes invalid TypeScript after a trailing comment | E15 Topic Selection | P3 | No |

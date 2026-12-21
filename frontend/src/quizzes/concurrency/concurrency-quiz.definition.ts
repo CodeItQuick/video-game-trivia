@@ -13,6 +13,7 @@ export const concurrencyQuizDefinition: QuizDefinition = {
   questionerType: 'concurrency',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: rankedGameOver({
     quizName: 'Concurrency Quiz',
     ranks: [

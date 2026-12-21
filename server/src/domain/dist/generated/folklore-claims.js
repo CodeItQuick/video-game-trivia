@@ -2,7 +2,7 @@
 // GENERATED FILE - DO NOT EDIT.
 // Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // Edit the ledger and regenerate: npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs, systems_integration, customer_discovery, solution_scoping, pilot_delivery, api_design
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs, systems_integration, customer_discovery, solution_scoping, pilot_delivery, api_design, concurrency
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.folkloreByArea = void 0;
 // The folklore rows of each area, including rows that no question keys.
@@ -499,6 +499,56 @@ exports.folkloreByArea = {
             "claimId": "frontend-29",
             "claim": "A high lab performance score means users experience the page as fast",
             "boundary": "Navigation metrics such as onLoad and time-to-first-byte match majority human perception less than 60% of the time, desktop quality-of-experience metrics fail on mobile, and a session is a series of waits rather than one load. This is the belief `-08`, `-09` and `-10` correct, stated as practitioners hold it"
+        },
+        {
+            "claimId": "frontend-44",
+            "claim": "Accessibility work only benefits users with disabilities, and does nothing for, or even harms, the nondisabled majority of users.",
+            "boundary": "Documented as common by [60], which states that practitioners believe guidelines give no benefit or have negative effects for nondisabled users, and by [61], where 37.4% of 91 Turkish software professionals agreed that accessibility problems only affect disabled people and 54.4% agreed that accessibility mainly benefits blind users. Contradicted by [60], where 61 nondisabled participants on a high-accessibility site had better task completion time, completion rate and ratings than on low-accessibility versions. [58] found that over 300 people with an interest in accessibility think it applies to everyone, so the belief is weaker among specialists."
+        },
+        {
+            "claimId": "frontend-74",
+            "claim": "The CSS that frameworks and preprocessors generate does not need to meet quality standards, because only the source that developers edit is maintained",
+            "boundary": "Documented as common by [27], which names this as the likely prevailing school of thought behind smells in generated CSS. Contradicted by [27], where smells appear on most sites across all 19 frameworks studied, often in the nineties as a percentage, and by [85], where 99.8% of 500 websites contained at least one CSS smell. The served CSS is what the browser and the next maintainer receive"
+        },
+        {
+            "claimId": "frontend-92",
+            "claim": "Trivial npm packages are safe to depend on because they are well implemented and tested",
+            "boundary": "Documented as common by [105], where the 88 surveyed developers gave this as the main reason for use, and [106], with 125 developers. Contradicted by [105], where only 45.2% of trivial packages have tests, and [106], where only about 28% of npm trivial packages have tests. Both note the packages appear deployment tested through wide use"
+        },
+        {
+            "claimId": "frontend-93",
+            "claim": "A single-page application with client-side rendering is faster than a server-rendered site",
+            "boundary": "Documented as common by [122], whose motivation states that client-side rendering makes software more fast and efficient, and by [130], whose introduction calls the multi-page model relatively slow against the single-page model. Contradicted by [122], where server rendering was faster on every load metric measured, [125], where server rendering cut time to interactive by 62.3% as data grew, and [123], where the pure single-page build fell short on initial load"
+        },
+        {
+            "claimId": "frontend-94",
+            "claim": "A minor or patch release of a dependency is backward compatible, so automatic non-major updates are safe",
+            "boundary": "Documented as common by [118], which records that developers often configure package managers to update automatically on each new release, and cites maintainers interviewed on the importance of semantic versioning. Contradicted by [118], where 44% of manifesting breaking changes arrived in minor and patch releases, [120], where almost half of client-impacting breaking changes in Maven came in non-major updates, [132], where most behavioral breaking changes came in non-major updates, and [121], which names the failure of semantic versioning as a trust mechanism as an open challenge"
+        },
+        {
+            "claimId": "frontend-113",
+            "claim": "WebAssembly is always faster than JavaScript",
+            "boundary": "Documented as common by [142] and [143], which both state that WebAssembly is generally expected or believed to be faster. Contradicted by [142] and [143], where performance varies by environment, JIT helps JavaScript and not WebAssembly, and WebAssembly uses much more memory, and by [141], where differences change between micro-benchmarks and real applications"
+        },
+        {
+            "claimId": "frontend-114",
+            "claim": "Rewriting JavaScript syntax with known performance tricks makes code reliably faster",
+            "boundary": "Documented as common by [134], a preprint that tested 85 recurring JavaScript performance claims. Contradicted by [134], where the large differences came from workload size and data representation rather than syntax, and effects below 5% were inconclusive, and by [133], where only 42.68% of real optimizations helped consistently across engines"
+        },
+        {
+            "claimId": "frontend-115",
+            "claim": "Web Workers will improve performance in most web projects",
+            "boundary": "Documented as common by [153], where most surveyed developers believed Web Workers would be useful in their current and future projects while their knowledge of Web Workers was low. Contradicted by [153], where load-time gains were restricted to specific use cases, by [155], which concludes that workers suit simple repeated tasks only, and by [156], where the DOM has no concurrent implementation. The documenting source is a student thesis survey"
+        },
+        {
+            "claimId": "frontend-131",
+            "claim": "Adopting TypeScript removes most bugs from a JavaScript codebase",
+            "boundary": "Documented as common by [139], which describes the perceived positive influence of TypeScript on bugs and reports its bug result as contrary to expectations. Contradicted by [137], where type checkers caught 15% of public bugs, by [139], where TypeScript projects were not less bug prone, and by [138], where TypeScript bugs are mostly tooling, configuration, API misuse and async faults"
+        },
+        {
+            "claimId": "frontend-132",
+            "claim": "Implicit type coercion in JavaScript is error-prone and so is rarely used in real code",
+            "boundary": "Documented as common by [165], which states that it is common to assume coercions are error-prone and rarely used, and that type systems prohibit them on that basis. Contradicted by [165], where 80.42% of function executions perform a coercion and 98.85% of coercions are likely harmless. One source both documents and contradicts"
         }
     ],
     "observability": [
@@ -2457,6 +2507,113 @@ exports.folkloreByArea = {
             "claimId": "api_design-164",
             "claim": "GraphQL removes the need to manage breaking changes, because a GraphQL API needs no version numbers.",
             "boundary": "Primary studies in one systematic mapping of 84 GraphQL studies. No measurement of breaking changes in GraphQL APIs was returned."
+        }
+    ],
+    "concurrency": [
+        {
+            "claimId": "concurrency-27",
+            "claim": "Some data races are benign and safe to leave in the code",
+            "boundary": "The belief is documented in [34], and developers leave such races in place in [36]. Searched for and contradicted by [34] and [33]"
+        },
+        {
+            "claimId": "concurrency-30",
+            "claim": "Adding a lock, or more locks, fixes a race condition",
+            "boundary": "The default remedy. Searched for and contradicted by [1], where most non-deadlock bugs were not fixed with locks, and by [38], where only 44 percent of learners synchronised the code correctly with locks"
+        },
+        {
+            "claimId": "concurrency-33",
+            "claim": "A language with safe concurrency, such as Go channels, Rust ownership or actors, removes concurrency bugs",
+            "boundary": "The belief is documented in [41] and [12]. Searched for and contradicted by [11], [41] and [18]"
+        },
+        {
+            "claimId": "concurrency-37",
+            "claim": "Using a thread-safe class makes the calling code thread-safe",
+            "boundary": "Searched for and contradicted by [46], where composed calls on concurrent collections broke atomicity, and by [47], where a standard concurrent collection itself had a bug"
+        },
+        {
+            "claimId": "concurrency-40",
+            "claim": "A shared variable is safe to read without synchronisation, and only its writes need protection",
+            "boundary": "The belief is documented in [49], where it caused races in the winning programs. Searched for and contradicted by [33] and [34]"
+        },
+        {
+            "claimId": "concurrency-42",
+            "claim": "A single-threaded event loop cannot have race conditions",
+            "boundary": "Searched for and contradicted by [17], where two thirds of the studied Node.js concurrency bugs were atomicity violations"
+        },
+        {
+            "claimId": "concurrency-44",
+            "claim": "Event-driven servers always outperform threaded servers",
+            "boundary": "The belief is documented in [53]. Searched for and contradicted by [53] and [54]"
+        },
+        {
+            "claimId": "concurrency-46",
+            "claim": "Adding threads or cores always makes a parallel program faster",
+            "boundary": "Searched for and contradicted by [56], where resource sharing caused slowdowns, and by [55]"
+        },
+        {
+            "claimId": "concurrency-48",
+            "claim": "A low-pause garbage collector makes the tail latency of a service low",
+            "boundary": "The belief is documented in [58] as the popular understanding. Searched for and contradicted by [58] and [59]"
+        },
+        {
+            "claimId": "concurrency-50",
+            "claim": "Lock-free code is always faster than lock-based code",
+            "boundary": "Searched for and contradicted by [26] and [27], where lock-based code was as fast or faster with one thread a core"
+        },
+        {
+            "claimId": "concurrency-52",
+            "claim": "Concurrent code that passes its tests on x86 is correct on other architectures",
+            "boundary": "Searched for and contradicted by [61]"
+        },
+        {
+            "claimId": "concurrency-72",
+            "claim": "A thread that wakes from a condition variable wait can assume that its condition now holds, so an if around the wait is enough",
+            "boundary": "Documented as common by [80], where programmers may not know that spurious wakeups can occur, and by [79], where the re-check of the condition is a frequently overlooked step. Contradicted by [81], where the if version of a producer-consumer program failed under a spurious wakeup, and by [79], where broadcast notifications wake many threads whose condition does not hold"
+        },
+        {
+            "claimId": "concurrency-85",
+            "claim": "Passing messages over channels instead of sharing memory with locks prevents blocking bugs and deadlocks",
+            "boundary": "Documented as common by [12], where Go recommends channels as a less error-prone means of thread communication, and by [108], where avoiding errors with channels is a central reason for Go's popularity. Contradicted by [12], where misuse of channels caused 149 unknown blocking bugs in 21 Go applications, and by [108], where 104 more blocking errors were found in 6 programs"
+        },
+        {
+            "claimId": "concurrency-86",
+            "claim": "Async/await code runs in the order that it reads, like the synchronous code that it resembles",
+            "boundary": "Documented as common by [100], where misuses make C# developers think that their code runs sequentially when it runs concurrently, and by [101], where novice Kotlin programmers showed sequential-thinking misconceptions. Contradicted by [99], where the same async program gave different execution orders in seven runtimes, and by [100], where the misuse caused unintended behavior and wrong results"
+        },
+        {
+            "claimId": "concurrency-101",
+            "claim": "x86 hardware gives sequentially consistent memory, so threads see writes in program order",
+            "boundary": "Documented as common by [119], which says most work on semantics and verification assumed sequentially consistent memory and that relaxed models caused widespread confusion. Contradicted by [119], where x86 behaves as TSO with local write buffers, and by [120], where a program correct under sequential consistency can fail under TSO. The documenting source is about researchers and specifications, not a survey of practitioners"
+        },
+        {
+            "claimId": "concurrency-102",
+            "claim": "Reads and writes to shared variables happen in the order of the program text, and each write is atomic",
+            "boundary": "Documented as common by [38], where students argued a lock design with this model, and by [135], where assuming a stronger memory model than provided was one of 10 incorrect abstractions behind 61 incorrect exam solutions. Contradicted by [118], where Power hardware reorders accesses and lacks store atomicity, and by [61], where 55 percent of 58 real bugs were instruction-level reorderings"
+        },
+        {
+            "claimId": "concurrency-112",
+            "claim": "The global interpreter lock makes Python code thread-safe, so Python threads need no synchronisation",
+            "boundary": "Documented as common by [143], which states that the GIL makes Python naturally thread safe, and by [141], which says developers overlook synchronisation because of the GIL. Contradicted by [141], where 29 races existed in the CPython standard library test suite, and by [142], where 34 of 144 bugs occurred in conventional GIL builds"
+        },
+        {
+            "claimId": "concurrency-124",
+            "claim": "If a concurrent test passes when it is rerun many times or under stress, the code has no concurrency bug",
+            "boundary": "Documented as common by [22], where mature Java projects that use much concurrency still rely on naive repeated stress testing in a loop, by [47], where programmers write many stress tests every day, and by [23], where concurrency bugs are mostly ignored in standard industry practice. Contradicted by [22], where controlled scheduling found 18 bugs behind 371 tests in Kafka, Lucene and Guava, and by [47], where new bugs were found in Java's ConcurrentLinkedDeque and AbstractQueuedSynchronizer. Related to concurrency-15 and -18 but states the belief"
+        },
+        {
+            "claimId": "concurrency-137",
+            "claim": "A bigger thread pool gives more throughput",
+            "boundary": "Documented as common by [189], where oversubscription was moderately common in real programs but not well recognized by developers as a performance problem. Contradicted by [173], where throughput fell 40.2 percent at 2,048 threads against an optimum of 32 and a queue-depth autoscaler overscaled, by [174], where tuned thread counts beat maximum threads by up to 16.0 percent, and by [178], where excess threads caused scalability collapse"
+        },
+        {
+            "claimId": "concurrency-138",
+            "claim": "Running more threads than cores is slow because context switches are expensive",
+            "boundary": "Documented as common by [187], which states that oversubscription is widely believed to bring prohibitive overhead from excessive context switches. Contradicted by [187], where the direct switch cost of 1 to 2 microseconds caused no noticeable slowdown for most applications and the real causes were the sleep and wakeup path and busy-waiting, and by [185], where modest oversubscription raised system throughput by 27 percent"
+        },
+        {
+            "claimId": "concurrency-139",
+            "claim": "Parallelizing a program gives a dramatic speedup for modest effort",
+            "boundary": "Documented as common by [190], where 326 potential parallel programmers expected very dramatic performance gains and underestimated the effort. Contradicted by [171], where only 36.31 percent of candidate Java streams could be parallelized safely and with benefit, and by [174], where scalability saturated so that extra threads gave little or no benefit. [190] is from 1994. Distinct from concurrency-46, which is about adding threads, not about effort"
         }
     ],
 };
