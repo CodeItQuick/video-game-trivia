@@ -505,6 +505,204 @@ const apiConsumerQuestions = [
         tags: ['Contracts, Limits & Evolution', 'Rate Limiting'],
         explanation: 'A fixed window resets at the boundary, so a client can use the full limit at the end of one window and again at the start of the next. That admits about twice the limit in one span. Only a sliding window log enforces the limit exactly in the tests.'
     },
+    {
+        setup: 'A colleague says microservice API patterns transform how well people understand an API.',
+        question: 'How large were most microservice pattern effects?',
+        a: 'Very large',
+        b: 'Moderate',
+        c: 'Small',
+        e: 'Negative',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'API Patterns'],
+        explanation: 'Most patterns improved understandability, but mostly with small effects. The experiment used small API examples with 65 participants.'
+    },
+    {
+        setup: 'A teammate wants HTTP/2 server push, which sends files before the client asks, to speed up your pages.',
+        question: 'What did measurements find about push?',
+        a: 'Reliably faster',
+        b: 'Always slower',
+        c: 'Mixed results',
+        e: 'No effect',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Server push was rare, and it did not reliably help: it sped up some pages and slowed others. Only a few hundred of 5.38 million HTTP/2 domains used it. The measurements cover web pages, not API calls.'
+    },
+    {
+        setup: 'A teammate proposes gRPC instead of REST with JSON between two internal services.',
+        question: 'How did gRPC payload size compare in benchmarks?',
+        a: 'Much larger',
+        b: 'About equal',
+        c: 'Much smaller',
+        e: 'Slightly larger',
+        mmr: 100,
+        tags: ['Query Styles', 'Binary Protocols'],
+        explanation: 'Benchmarks found the smallest data volume for gRPC and lower payloads under load than REST with JSON. The tests measured payload size only. Whether gRPC is also faster is a separate and contested question.'
+    },
+    {
+        setup: 'Your rate limiter reads a counter, then writes it back in a second step. Many requests arrive at once.',
+        question: 'What happens to the limit under simultaneous requests?',
+        a: 'Holds exactly',
+        b: 'Gets stricter',
+        c: 'Runs over',
+        e: 'Drops to zero',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limiting'],
+        explanation: 'Laboratory trials on Redis, SQLite and PostgreSQL found that a read-then-write limiter admits more requests than its limit when requests arrive together. A limiter whose admission is one atomic operation held the limit.'
+    },
+    {
+        setup: 'You plan to copy one big company REST style guide, assuming all company guides agree.',
+        question: 'How consistent are company REST style guides?',
+        a: 'Nearly identical',
+        b: 'Legally standardized',
+        c: 'Often inconsistent',
+        e: 'Industry certified',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Style Guides'],
+        explanation: 'A comparison of guidelines from 32 companies found a lack of consistency on several topics. Practitioners also tailor guidelines to their own organization.'
+    },
+    {
+        setup: 'Many of your mobile users sit on lossy networks. A teammate says HTTP/2 always beats HTTP/1.1.',
+        question: 'How does HTTP/2 fare as packet loss rises?',
+        a: 'Gets faster',
+        b: 'Stays ahead',
+        c: 'Loses ground',
+        e: 'Drops connections',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'HTTP/2 loses its advantage over HTTP/1.1 as packet loss rises, and under high loss HTTP/1.1 can be faster. The evidence comes from cloned web pages on smartphones and a review of published measurements, not from API traffic.'
+    },
+    {
+        setup: 'You add a nesting-depth limit to your GraphQL API and call the cost problem solved.',
+        question: 'What did queries inside depth limits still cause?',
+        a: 'Nothing harmful',
+        b: 'Schema errors',
+        c: 'Exponential responses',
+        e: 'Faster responses',
+        mmr: 100,
+        tags: ['Query Styles', 'Depth Limits'],
+        explanation: 'On the GitHub and Yelp APIs, queries inside the depth limit still produced exponential responses, timeouts or rate-limit overruns. Large nested lists did this. A depth limit alone does not bound query cost.'
+    },
+    {
+        setup: 'Your team must change how an endpoint behaves. Clients already depend on the old shape.',
+        question: 'What did most interviewed providers do instead of breaking?',
+        a: 'Deleted fields',
+        b: 'Renamed fields',
+        c: 'Added endpoints',
+        e: 'Changed types',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Extension'],
+        explanation: 'All 17 practitioners in one study planned workarounds before a breaking change, and 11 extended the API by adding or duplicating endpoints, messages and fields. Deletions, renames and type changes are the breaks they avoided.'
+    },
+    {
+        setup: 'Your web API grew without structure. You redesign it around a domain model of business concepts.',
+        question: 'What happened to understandability after a domain-driven redesign?',
+        a: 'Dropped',
+        b: 'Unchanged',
+        c: 'Rose',
+        e: 'Halved',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Domain Model'],
+        explanation: 'In one case study, redesigning a poorly structured web API around a domain-driven design model raised developer understandability. It is one case study of one API.'
+    },
+    {
+        setup: 'A linter checks your OpenAPI description against a set of REST design rules.',
+        question: 'Which violation topped public API descriptions?',
+        a: 'GET tunneling',
+        b: 'Long URLs',
+        c: 'Absent Content-Type',
+        e: 'Plural nouns',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'Across more than 2,300 public OpenAPI descriptions, a missing Content-Type and a missing 401 response were the most frequent violations. Tunneling other methods through GET or POST was rare. The tool missed about a third of real violations, so counts can be low.'
+    },
+    {
+        setup: 'You switch an internal service from JSON to Protocol Buffers for the same messages.',
+        question: 'What happened to message size in controlled benchmarks?',
+        a: 'Grew',
+        b: 'Stayed equal',
+        c: 'Shrank notably',
+        e: 'Varied randomly',
+        mmr: 100,
+        tags: ['Query Styles', 'Serialization'],
+        explanation: 'Controlled benchmarks in several languages found Protocol Buffers messages smaller than the same data in JSON. Serialization was also faster. Deserialization and data access were not always faster.'
+    },
+    {
+        setup: 'You interview microservice teams about which API changes they treat as breaking.',
+        question: 'Which changes did nearly all teams treat as breaking?',
+        a: 'Timezone changes',
+        b: 'Optional fields',
+        c: 'Field deletions',
+        e: 'Faster responses',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Breaking Changes'],
+        explanation: 'All 17 interviewees counted deletions and renames as breaking. Only 5 treated a behavioral change, such as a changed timezone, as breaking. The data is interviews in 11 companies.'
+    },
+    {
+        setup: 'A survey asked web API consumers and developers which factor most affects usability.',
+        question: 'Which factor did API users rate most influential?',
+        a: 'Response time',
+        b: 'URI length',
+        c: 'Documentation quality',
+        e: 'Parameter order',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Documentation'],
+        explanation: 'Web API consumers and developers rated documentation as the factor with the most influence on usability. The survey measures perception, not usability itself.'
+    },
+    {
+        setup: 'Your client sends a conditional request each time, to ask whether its cached copy changed.',
+        question: 'What do most revalidations find?',
+        a: 'Copy changed',
+        b: 'Copy missing',
+        c: 'Copy unchanged',
+        e: 'Copy corrupted',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Revalidation'],
+        explanation: 'Web and proxy traces found that most revalidations confirm that the cached copy is unchanged. The conditional request saves the transfer of the body, but it still costs a round trip. The traces cover web objects from 1997 and 2010.'
+    },
+    {
+        setup: 'You keep your REST API but replace its JSON bodies with Protocol Buffers.',
+        question: 'What happened to response time in two Java applications?',
+        a: 'Climbed steeply',
+        b: 'Held level',
+        c: 'Dropped steeply',
+        e: 'Climbed slightly',
+        mmr: 100,
+        tags: ['Query Styles', 'Serialization'],
+        explanation: 'Keeping REST and replacing JSON with Protocol Buffers cut payload size and response time by about 60 to 80 percent. The tests ran in local environments without real network latency.'
+    },
+    {
+        setup: 'Your team runs several microservices whose APIs change every month.',
+        question: 'What did practitioners name as a main evolution challenge?',
+        a: 'Server costs',
+        b: 'Test speed',
+        c: 'Change communication',
+        e: 'Code style',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'API Evolution'],
+        explanation: 'Interviews with 17 practitioners in 11 companies named change impact analysis and poor communication of changes as main challenges. They relied on backward compatibility, versioning and close collaboration. The study measured no outcomes.'
+    },
+    {
+        setup: 'You plan to weight expert opinions above novice opinions in a survey of web API usability factors.',
+        question: 'How did expert and non-expert ratings compare?',
+        a: 'Sharply different',
+        b: 'Inversely ranked',
+        c: 'Much alike',
+        e: 'Experts stricter',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Expertise'],
+        explanation: 'Experts did not rate the usability factors significantly differently from non-experts. The survey was exploratory and measured perception.'
+    },
+    {
+        setup: 'Your API serves clients on a fast office network. A teammate wants HTTP/3 for speed.',
+        question: 'Where did HTTP/3 give a clear gain?',
+        a: 'Fast networks',
+        b: 'Every network',
+        c: 'Degraded networks',
+        e: 'Idle networks',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Across thousands of websites, HTTP/3 gave a sizable gain over HTTP/2 mainly on high-latency, lossy or low-bandwidth networks. For REST API calls, it cut latency by up to 31.2 percent only under severe degradation.'
+    },
 ];
 
 export default apiConsumerQuestions;

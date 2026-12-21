@@ -507,5 +507,203 @@ const apiDesignerQuestions = [
         tags: ['Contracts, Limits & Evolution', 'Spec Diffs'],
         explanation: 'The standard diff tool detected no behavioral change, and a study of 624 version pairs found that syntactic diffs also flag changes as breaking that are not. A diff errs in both directions.'
     },
+    {
+        setup: '33 API consumers compared rule-aligned designs against designs made with no rules.',
+        question: 'What share preferred the rule-aligned designs?',
+        a: 'About a quarter',
+        b: 'About half',
+        c: 'About three quarters',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Consumer Preference'],
+        explanation: 'Of 33 surveyed API consumers, 73 percent preferred the rule-aligned designs. The survey covers one provider\'s design rules.'
+    },
+    {
+        setup: 'Your ops lead thinks server configuration can make only a few uncachable objects cachable.',
+        question: 'What share did studies estimate configuration could fix?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'Over 30%',
+        e: 'Exactly 100%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'Studies of web objects found that 15 to 40 percent could not be cached, and that proper server configuration can make more than 30 percent of uncachable objects cachable. The 30 percent is an estimate, not a measured change.'
+    },
+    {
+        setup: 'A teammate says gRPC sends smaller payloads, so it must also respond faster.',
+        question: 'What does the gRPC payload evidence settle about speed?',
+        a: 'gRPC always faster',
+        b: 'REST always faster',
+        c: 'Speed unsettled',
+        e: 'Equal speed',
+        mmr: 300,
+        tags: ['Query Styles', 'Binary Protocols'],
+        explanation: 'The bench tests show smaller payloads for gRPC, and they measure payload size only. Speed is a separate question, and the evidence on it is contested. A smaller payload does not prove a faster response.'
+    },
+    {
+        setup: 'Your diff tool blocks a release over a change that cannot break any client.',
+        question: 'What did semantic classification cut against syntactic diffs?',
+        a: 'True breaks',
+        b: 'Run time',
+        c: 'False positives',
+        e: 'Spec size',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Spec Diffs'],
+        explanation: 'Classifying the meaning of each change cut false positives by 63.1 percent against syntactic methods on version pairs from six providers. It was measured on public APIs from APIs.guru.'
+    },
+    {
+        setup: 'You add a lightweight design review where reviewers across teams check each new API.',
+        question: 'How did such reviews relate to usability lab studies?',
+        a: 'Replaced them',
+        b: 'Duplicated them',
+        c: 'Augmented them',
+        e: 'Blocked them',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Design Review'],
+        explanation: 'The provider reported that a lightweight distributed design review improved its APIs while it augmented, and did not replace, usability lab studies. No controlled measurement backs it.'
+    },
+    {
+        setup: 'A teammate assumes that the Cache-Control header you set always reaches clients unchanged.',
+        question: 'What share of networks edited a preset Cache-Control?',
+        a: 'Zero',
+        b: 'About 50%',
+        c: 'About 5%',
+        e: 'About 95%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Header Integrity'],
+        explanation: 'A 2017 measurement found that 5 percent of networks edited a preset Cache-Control header, and 25 percent modified HTTP headers of some kind. It does not measure how often API clients are affected.'
+    },
+    {
+        setup: 'GitHub and Yelp limited nesting depth and also used other limits on their GraphQL APIs.',
+        question: 'What did researchers manage against those limits?',
+        a: 'Confirmed them safe',
+        b: 'Could not test',
+        c: 'Bypassed them',
+        e: 'Removed them',
+        mmr: 300,
+        tags: ['Query Styles', 'Depth Limits'],
+        explanation: 'Researchers measured the two APIs from 2017 to 2020. Queries inside the depth limit still caused exponential responses, timeouts or rate-limit overruns, and the other limits were bypassed too.'
+    },
+    {
+        setup: 'You plan a major version and expect a generator to migrate all client code.',
+        question: 'How many breaking changes needed manual migration guidance?',
+        a: 'None of them',
+        b: 'All of them',
+        c: 'About a third',
+        e: 'Under 1 percent',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Client Migration'],
+        explanation: 'Of 1,132 breaking changes in 13 version increments, 424 needed manual migration guidance from the service developers, about 37 percent. The data covers generated Swift client libraries.'
+    },
+    {
+        setup: 'Your lead cites the Google design review reports as a measured quality gain.',
+        question: 'What evidence do the Google review reports offer?',
+        a: 'Controlled measurement',
+        b: 'Randomized trial',
+        c: 'Experience reports',
+        e: 'Usage benchmarks',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Evidence Type'],
+        explanation: 'The design review findings come from two experience reports by overlapping authors at Google. They report an improvement but include no controlled measurement.'
+    },
+    {
+        setup: 'You design your error handling around the codes clients actually receive in the field.',
+        question: 'Which error codes led in 2015 mobile REST traffic?',
+        a: '500 and 502',
+        b: '400 and 401',
+        c: '404 and 403',
+        e: '429 and 503',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Status Codes'],
+        explanation: 'In one day of 2015 mobile traffic, REST responses were mostly 2xx and 3xx, and the errors were mainly 404 and 403. The data comes from one Italian mobile provider.'
+    },
+    {
+        setup: 'You can replace worst-case static cost analysis with a model trained on past query responses.',
+        question: 'How accurate was the learned cost estimator, by comparison?',
+        a: 'Far worse',
+        b: 'About equal',
+        c: 'Far better',
+        e: 'Slightly worse',
+        mmr: 300,
+        tags: ['Query Styles', 'Cost Estimation'],
+        explanation: 'A learned estimator predicted GraphQL query cost far more accurately than worst-case static analysis. It was trained on query-response data from public commercial APIs.'
+    },
+    {
+        setup: 'You serve several versions of one public API at the same time.',
+        question: 'How many versions did some public APIs serve at once?',
+        a: 'Never two',
+        b: 'At most two',
+        c: 'Up to 14',
+        e: 'Over 100',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Versioning'],
+        explanation: 'Across 603,293 public specifications, some APIs served up to 14 versions at the same time, with more than 50 version identifier formats. It describes public practice, not which method works best.'
+    },
+    {
+        setup: 'You plan which use cases to support first in a new API.',
+        question: 'What did API designers at seven companies find hard?',
+        a: 'Writing specs',
+        b: 'Naming fields',
+        c: 'Predicting value',
+        e: 'Choosing formats',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Use Cases'],
+        explanation: 'The interviewed designers found it hard to tell which use cases users will value most. The interviews covered 24 professionals at 7 companies.'
+    },
+    {
+        setup: 'A teammate says soft 404s, success codes on missing pages, are a rare web quirk.',
+        question: 'What share of custom 404 pages were soft?',
+        a: 'About 2%',
+        b: 'About 15%',
+        c: 'About 47%',
+        e: 'About 90%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Status Codes'],
+        explanation: 'Of about 62,000 custom 404 pages found by following 11 million redirecting URIs, 47 percent returned a success code for missing content. The pages came from a web archive crawl, not API endpoints.'
+    },
+    {
+        setup: 'Your clients see GraphQL respond faster than REST on multi-step user journeys.',
+        question: 'What drives GraphQL latency gains over REST?',
+        a: 'Smaller response payloads',
+        b: 'Faster JSON parsing',
+        c: 'Fewer round trips',
+        e: 'Better gzip compression',
+        mmr: 300,
+        tags: ['Query Styles', 'Round Trips'],
+        explanation: 'GraphQL latency gains over REST came from fewer round trips, not smaller payloads. In shallow workflows field selection cut payload but not latency. The evidence is one pipeline and one preprint benchmark of 2,700 requests.'
+    },
+    {
+        setup: 'You debate whether clients must pick the major version in each request.',
+        question: 'What share of 500 REST APIs exposed that choice?',
+        a: 'About 10 percent',
+        b: 'About 35 percent',
+        c: 'About 65 percent',
+        e: 'About 95 percent',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Version Selection'],
+        explanation: 'Of 500 websites from the Alexa top 4,000 with a REST API, 65.4 percent exposed the major version in the request. The analysis is from 2018 and does not say which design works better.'
+    },
+    {
+        setup: 'A teammate says prose describing parameter limits works as well as schema constraints.',
+        question: 'How did prose-only constraints behave on live endpoints?',
+        a: 'Always honest',
+        b: 'Mostly honest',
+        c: 'Mostly silent',
+        e: 'Always rejected',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Error Responses'],
+        explanation: 'Prose-only constraints failed silently in 44 of 61 cases, while machine-checkable ones returned an honest error every time. The study is a preprint.'
+    },
+    {
+        setup: 'You consider HTTP/2 server push for the documentation site of your API.',
+        question: 'How many of 5.38 million HTTP/2 domains used push?',
+        a: 'About half',
+        b: 'About 10%',
+        c: 'Several hundred',
+        e: 'Most of them',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Internet-wide scans in 2017 found only a few hundred of 5.38 million HTTP/2 domains using server push. Where it was used, push sped up some pages and slowed others.'
+    },
 ];
 exports.default = apiDesignerQuestions;

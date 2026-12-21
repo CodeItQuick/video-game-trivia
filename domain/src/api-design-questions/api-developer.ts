@@ -505,6 +505,204 @@ const apiDeveloperQuestions = [
         tags: ['Contracts, Limits & Evolution', 'Versioning'],
         explanation: 'All 17 practitioners raised the version on a breaking change, 12 used plain integers, and the endpoint carried only the major version. The data comes from 11 companies with microservice APIs.'
     },
+    {
+        setup: 'A case study redesigned a poorly structured web API around a domain-driven design model.',
+        question: 'How did the redesign score on timed understandability?',
+        a: 'Lower',
+        b: 'Equal',
+        c: 'Higher',
+        e: 'Untested',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Domain Model'],
+        explanation: 'The redesigned API scored higher on Timed Actual Understandability than the original, 0.39 against 0.24. The evidence is one case study, and the abstract does not state the sample size.'
+    },
+    {
+        setup: 'You expect real REST traffic to return almost only 200, as a 2005 dataset showed.',
+        question: 'What did 2015 mobile REST traffic show?',
+        a: 'Only 200s',
+        b: 'Mostly 500s',
+        c: 'Many codes',
+        e: 'Mostly 404s',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Status Codes'],
+        explanation: 'In one day of 2015 mobile traffic, REST responses used a rich set of status codes: mostly 2xx and 3xx, with errors mainly 404 and 403. The 2005 dataset had only 5 codes. The data is one Italian provider on one day.'
+    },
+    {
+        setup: 'A benchmark measured the data that gRPC and REST with JSON exchanged for the same calls.',
+        question: 'How much smaller was the gRPC exchange volume?',
+        a: 'About 10 percent',
+        b: 'About 25 times',
+        c: 'About 2.5 times',
+        e: 'No difference',
+        mmr: 200,
+        tags: ['Query Styles', 'Binary Protocols'],
+        explanation: 'One benchmark found an exchange volume about 2.5 times smaller for gRPC than for REST with JSON. Other bench tests also found smaller gRPC payloads. The result concerns payload size, not speed.'
+    },
+    {
+        setup: 'Your endpoint must return a new shape that old clients cannot parse.',
+        question: 'How did most interviewed providers ship such a change?',
+        a: 'Silent break',
+        b: 'Removed fields',
+        c: 'Duplicated endpoint',
+        e: 'Forced upgrade',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Extension'],
+        explanation: 'All 17 practitioners planned workarounds before a breaking change, and 11 extended the API by adding or duplicating endpoints, messages and fields. The old shape stays for old clients.'
+    },
+    {
+        setup: 'You want a published usability metric built for web APIs to track your own API.',
+        question: 'What share of API usability metrics target web APIs?',
+        a: 'About 90 percent',
+        b: 'About 60 percent',
+        c: 'About 14 percent',
+        e: 'About 40 percent',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Usability Metrics'],
+        explanation: 'A mapping study found 96 API usability metrics, and only 14 percent were explicitly about web APIs. About 40 percent were about learnability.'
+    },
+    {
+        setup: 'Your load balancer announces HTTP/2 support. A teammate assumes that clients therefore use it.',
+        question: 'How many announcing sites served content over HTTP/2?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'Under half',
+        e: 'None at all',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'In October 2015, 68,000 of the Alexa top 1 million sites announced HTTP/2, but only about 10,000 served content with it. A few infrastructures drove most adoption. The data covers early adoption only.'
+    },
+    {
+        setup: 'Your GraphQL API caps nesting at five levels but allows large page sizes on lists.',
+        question: 'What else must you limit besides nesting depth?',
+        a: 'Field names',
+        b: 'Header size',
+        c: 'List sizes',
+        e: 'Schema comments',
+        mmr: 200,
+        tags: ['Query Styles', 'Depth Limits'],
+        explanation: 'Queries inside the depth limit on GitHub and Yelp still produced exponential responses through large nested lists. The depth cap does not bound how many items each list returns. The evidence comes from two public APIs.'
+    },
+    {
+        setup: 'Your team changes the JSON Schema of a request body. No sample data exists yet.',
+        question: 'What can check this schema change for compatibility?',
+        a: 'Load tests',
+        b: 'Production traffic',
+        c: 'Subschema checker',
+        e: 'Canary deploys',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Schema Checks'],
+        explanation: 'A JSON subschema checker was correct whenever it answered and answered for 93.5 percent of thousands of real schema pairs, with no data needed. The other options all need traffic or data.'
+    },
+    {
+        setup: 'Your endpoint takes four string parameters in a row. A reviewer calls that the biggest usability risk.',
+        question: 'How did surveyed API users rank consecutive same-type parameters?',
+        a: 'Most influential',
+        b: 'Second most',
+        c: 'Least influential',
+        e: 'Middle ranked',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Parameters'],
+        explanation: 'In the survey, the number of consecutive parameters of the same type ranked as the least influential factor. The survey measures how people perceive the factors.'
+    },
+    {
+        setup: 'You move to HTTP/2. A teammate says to drop domain sharding and file concatenation now.',
+        question: 'What did page load studies find about these tweaks?',
+        a: 'Now harmful',
+        b: 'Now pointless',
+        c: 'Still useful',
+        e: 'Always required',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Controlled tests and Alexa top 1 million measurements from 2015 to 2020 found that concatenation, embedding and sharding stayed useful under HTTP/2 in most non-extreme cases. The evidence is web page loads.'
+    },
+    {
+        setup: 'Your static analyzer predicts GraphQL query cost before it executes the query.',
+        question: 'For which queries did static predictions miss most?',
+        a: 'Flat queries',
+        b: 'Single-field queries',
+        c: 'Nested queries',
+        e: 'Cached queries',
+        mmr: 200,
+        tags: ['Query Styles', 'Cost Estimation'],
+        explanation: 'Static GraphQL cost analysis predicted real load worst for nested queries. The data came from public commercial APIs and a Node.js testbed with several static tools.'
+    },
+    {
+        setup: 'Your syntactic diff tool flags dozens of breaking changes per release. A semantic one classifies what each change means.',
+        question: 'What did semantic classification do to false alarms?',
+        a: 'Raised them',
+        b: 'Cut about 10%',
+        c: 'Cut about 63%',
+        e: 'Cut them all',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Spec Diffs'],
+        explanation: 'On 624 version pairs from six providers, classifying the meaning of each change cut false positives by 63.1 percent against syntactic methods. Precision and recall came from 112 endpoint changes.'
+    },
+    {
+        setup: 'Developers designed APIs either with design rules plus a linter or with no protocol at all.',
+        question: 'How much higher was fulfillment with rules and linter?',
+        a: 'About 1 percent',
+        b: 'About 50 percent',
+        c: 'About 10 percent',
+        e: 'About 100 percent',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Linting'],
+        explanation: 'Requirement fulfillment was about 10 percent higher with the design rules and linter than with no protocol. The experiment had 34 developers.'
+    },
+    {
+        setup: 'Your HTTP/2 pages load slower than expected in some browsers.',
+        question: 'Where did studies place the main cause?',
+        a: 'The protocol',
+        b: 'The network',
+        c: 'The implementation',
+        e: 'The payload',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Where HTTP/2 underperformed, the main cause was the implementation, not the protocol. Browsers prioritized HTTP/2 streams in widely different ways. The tests used 2017 and 2018 implementations on emulated networks.'
+    },
+    {
+        setup: 'A teammate expects GraphQL field selection to cut latency on a shallow, one-call workflow.',
+        question: 'What did field selection cut in shallow workflows?',
+        a: 'Latency only',
+        b: 'Neither',
+        c: 'Payload only',
+        e: 'Both equally',
+        mmr: 200,
+        tags: ['Query Styles', 'Round Trips'],
+        explanation: 'In shallow workflows, field selection cut payload but not latency. GraphQL latency gains came from fewer round trips. The evidence is a serverless pipeline and a federated benchmark preprint.'
+    },
+    {
+        setup: 'Your API returns rate limit headers. You want clients to find the limits in your OpenAPI file.',
+        question: 'Where do the few declared rate limits live?',
+        a: 'The quota object',
+        b: 'The limits keyword',
+        c: 'The header fields',
+        e: 'The rate schema',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limit Docs'],
+        explanation: 'OpenAPI has no construct for rate limits, and only 316 of 168,402 descriptions declared limit information through response headers. Limits in prose docs are not machine readable.'
+    },
+    {
+        setup: 'Your API catalog grew to hundreds of APIs fast. A teammate expects one root usability problem behind it all.',
+        question: 'What did a fast-growing API provider report about usability problems?',
+        a: 'Naming issues',
+        b: 'Versioning issues',
+        c: 'Mixed issues',
+        e: 'Latency issues',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Design Review'],
+        explanation: 'At a provider with hundreds of public web APIs, the usability problems of fast growth had no single dominant issue. The evidence is two experience reports.'
+    },
+    {
+        setup: 'Your API clients sit on a fast, clean network. A teammate wants HTTP/3 to cut latency.',
+        question: 'How did HTTP/3 compare there with HTTP/2?',
+        a: 'Much faster',
+        b: 'Slightly faster',
+        c: 'Sometimes slower',
+        e: 'Exactly equal',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'On fast networks HTTP/3 can be slower than HTTP/2. In a 2026 cloud REST benchmark on a good network, HTTP/2 had up to 29.3 percent lower latency. Over high-speed links, the QUIC and HTTP/3 stack lost up to 45.2 percent of its data rate.'
+    },
 ];
 
 export default apiDeveloperQuestions;

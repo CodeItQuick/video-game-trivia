@@ -505,6 +505,204 @@ const principalApiArchitectQuestions = [
         tags: ['Contracts, Limits & Evolution', 'Type Concentration'],
         explanation: 'In the 94 most popular Maven libraries, 12 percent of types served 75 percent of clients, yet almost every type had some client. A small core carries most use, and the long tail still breaks someone. The data is Java libraries, not HTTP APIs.'
     },
+    {
+        setup: 'A case study scored timed understandability at 0.24 for a messy API before its domain-driven redesign.',
+        question: 'Roughly what did the redesigned API score?',
+        a: 'About 0.10',
+        b: 'About 0.24',
+        c: 'About 0.39',
+        e: 'About 0.90',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Domain Model'],
+        explanation: 'The mean Timed Actual Understandability score was 0.39 for the redesigned API against 0.24 for the original. It is one case study of one API.'
+    },
+    {
+        setup: 'A teammate audits your API with crawl studies on broken ETag and Last-Modified fields.',
+        question: 'Why is that validator evidence weak for your API?',
+        a: 'Wrong protocol',
+        b: 'Tiny sample',
+        c: 'Old data',
+        e: 'Biased crawler',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Revalidation'],
+        explanation: 'The crawl studies that found validators often missing or wrong date from 2004 and 2007. The data comes before current server software and current APIs, so it is weak evidence for a modern API.'
+    },
+    {
+        setup: 'Your service mostly decodes incoming messages. A teammate cites Protocol Buffers benchmarks as proof of speed.',
+        question: 'How consistent was the Protocol Buffers deserialization gain?',
+        a: 'Always faster',
+        b: 'Always slower',
+        c: 'Mixed results',
+        e: 'Never measured',
+        mmr: 400,
+        tags: ['Query Styles', 'Serialization'],
+        explanation: 'Protocol Buffers messages were smaller and serialized faster than JSON. Deserialization and data access were not always faster. A decode-heavy service gets the weakest part of the result.'
+    },
+    {
+        setup: 'Your provider ships a version whose spec diff is empty, yet your clients fail.',
+        question: 'Which changes does the standard diff tool detect?',
+        a: 'Every change',
+        b: 'Behavioral only',
+        c: 'Structural only',
+        e: 'No changes',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Spec Diffs'],
+        explanation: 'The standard OpenAPI diff tool detected no behavioral change. A spec diff sees structural changes, and in one cloud API 9 of 14 regressions were in the service, not in its specification.'
+    },
+    {
+        setup: 'Your director asks for a mature, research-backed usability metric set for your web API program.',
+        question: 'How deep is research on web API usability metrics?',
+        a: 'Mature',
+        b: 'Saturated',
+        c: 'Thin',
+        e: 'Standardized',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Usability Metrics'],
+        explanation: 'Research on web API usability metrics is thin. Of 96 metrics in the literature up to 2024, only 14 percent were explicitly about web APIs.'
+    },
+    {
+        setup: 'You cite the 47% soft 404 finding to justify a status code fix in your API.',
+        question: 'What population did the soft 404 finding cover?',
+        a: 'API endpoints',
+        b: 'Mobile apps',
+        c: 'Web pages',
+        e: 'CDN logs',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Status Codes'],
+        explanation: 'The 47 percent comes from about 62,000 custom 404 pages reached through redirects in a web archive crawl. It covers web pages, not API endpoints.'
+    },
+    {
+        setup: 'Your team plans to switch formats for speed and keep the current library and runtime.',
+        question: 'What changed serialization speed as much as format did?',
+        a: 'Schema comment style',
+        b: 'Field name ordering',
+        c: 'Library and runtime',
+        e: 'Message timestamp format',
+        mmr: 400,
+        tags: ['Query Styles', 'Serialization'],
+        explanation: 'The serialization library and the runtime changed speed as much as the format did. JSON performed exceptionally well in Node.js, and libraries for one format differed hugely. A format switch alone can miss the larger lever.'
+    },
+    {
+        setup: 'One cloud API family showed 14 regressions in 17 versions.',
+        question: 'What does that count tell you about other providers?',
+        a: 'Same rate',
+        b: 'Higher rate',
+        c: 'Unknown rate',
+        e: 'Zero risk',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Regressions'],
+        explanation: 'The 14 regressions come from 17 versions of one Azure API family, tested with a stateful fuzzer. The count shows that regressions occur. It does not say how often they occur at other providers.'
+    },
+    {
+        setup: 'Your VP cites the linter experiment as proof that any company style guide lifts API quality.',
+        question: 'Whose rules did the linter experiment test?',
+        a: 'Many vendors',
+        b: 'Open standards',
+        c: 'One provider',
+        e: 'Academic models',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Study Scope'],
+        explanation: 'The experiment tested the API Improvement Proposals and linter of one large provider, with 34 developers. It does not show that every style guide gives the same gain.'
+    },
+    {
+        setup: 'HTTP/2 figures show that a few infrastructures drove most of its uptake.',
+        question: 'Which period do those HTTP/2 adoption figures describe?',
+        a: 'Mature adoption',
+        b: 'Current traffic',
+        c: 'Early adoption',
+        e: 'Pre-standard drafts',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'The figures come from the Alexa top 1 million in 2014 and 2015 and an IPv4 scan in 2017. They describe early adoption only, when many sites announced HTTP/2 without serving content over it.'
+    },
+    {
+        setup: 'You expect the same 60 to 80 percent response-time cut over a slow public network.',
+        question: 'What did the Protocol Buffers test environments lack?',
+        a: 'Real payloads',
+        b: 'Java services',
+        c: 'Network latency',
+        e: 'REST endpoints',
+        mmr: 400,
+        tags: ['Query Styles', 'Serialization'],
+        explanation: 'The 60 to 80 percent cuts came from local test environments without real network latency. Over a slow network, transfer time adds to every response, so the same cut is not measured there.'
+    },
+    {
+        setup: 'You cite falling breaking changes per release in Azure APIs to argue that all providers stabilize.',
+        question: 'How far does that trend finding reach?',
+        a: 'All providers',
+        b: 'All clouds',
+        c: 'One provider',
+        e: 'All REST APIs',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Breaking Changes'],
+        explanation: 'The falling trend comes from the Azure APIs in the APIs.guru collection only. The study does not claim it for other providers, so it cannot support a general argument.'
+    },
+    {
+        setup: 'Across 2,501 published OpenAPI documents, some constraints appear only in the description prose.',
+        question: 'What share of documents had a prose-only constraint?',
+        a: 'About 5 percent',
+        b: 'About 90 percent',
+        c: 'About 40 percent',
+        e: 'About 15 percent',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'OpenAPI Constraints'],
+        explanation: '40.1 percent of documents stated at least one constraint only in prose. About 15 percent is the share of parameters with a machine-checkable constraint, a different figure.'
+    },
+    {
+        setup: 'Push sped up some pages in tests. A teammate wants it on for your API by default.',
+        question: 'What did server push do to other pages?',
+        a: 'Sped them up',
+        b: 'No effect',
+        c: 'Slowed them',
+        e: 'Broke caching',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Server push sped up some pages and slowed others, so it does not reliably help. Only a few hundred of 5.38 million HTTP/2 domains used it. The evidence covers web pages, not API calls.'
+    },
+    {
+        setup: 'Your server already runs near full CPU. A teammate says WebSocket wins at any scale.',
+        question: 'What did a thesis find on a CPU-saturated server?',
+        a: 'WebSocket won',
+        b: 'No difference',
+        c: 'Long polling won',
+        e: 'Short polling won',
+        mmr: 400,
+        tags: ['Query Styles', 'Push vs Polling'],
+        explanation: 'WebSocket generally beat HTTP polling at high rates in lab benchmarks. On a CPU-saturated server, one thesis found the order reversed and long polling did best. WebSocket is not the better choice in every condition.'
+    },
+    {
+        setup: 'Your platform team wants a policy that bans all intentional breaking changes.',
+        question: 'What purpose drove many confirmed library breaking changes?',
+        a: 'Fixing typos',
+        b: 'Meeting deadlines',
+        c: 'Simplifying APIs',
+        e: 'Following fashion',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Intentional Breaks'],
+        explanation: 'In 400 Java libraries, maintainers confirmed 59 breaking changes made mostly to add features, to simplify the API with fewer elements, or to improve maintainability. A ban blocks those goals. The data is library APIs, not web APIs.'
+    },
+    {
+        setup: 'Researchers sent 61 bad requests that broke prose-only constraints to live vendor endpoints.',
+        question: 'Roughly what share of those requests failed silently?',
+        a: 'About a tenth',
+        b: 'About a third',
+        c: 'Nearly three quarters',
+        e: 'Every one',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Error Responses'],
+        explanation: '44 of 61 requests, about 72 percent, failed silently. Machine-checkable constraints returned an honest error in all 111 cases. The study reached endpoints through one aggregation layer.'
+    },
+    {
+        setup: 'Your team drops every HTTP/1 tweak after the move to HTTP/2.',
+        question: 'In which cases did those HTTP/1 tweaks stay useful?',
+        a: 'No cases',
+        b: 'Lossless networks only',
+        c: 'Most normal cases',
+        e: 'Desktop browsers only',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Concatenation, embedding and sharding remained useful under HTTP/2 in most non-extreme cases, and sharding made HTTP/2 more resilient to loss and jitter. The evidence is web page loads from 2015 to 2020.'
+    },
 ];
 
 export default principalApiArchitectQuestions;
