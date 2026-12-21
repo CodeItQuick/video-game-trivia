@@ -39,6 +39,7 @@ then a summary table for the tickets in that file. This file is the index.
 | [billing.md](billing.md) | Payments through Stripe | E68 |
 | [bank-depth-remaining.md](bank-depth-remaining.md) | The last seven 40-question banks, taken to 400 each | E70, E71, E72, E73, E74, E75, E76 |
 | [lesson-content-fde.md](lesson-content-fde.md) | The lesson batches for the FDE banks after bank depth | E77 |
+| [content-database.md](content-database.md) | The move of questions, lessons and claims out of the app and into Postgres | E82, E83, E84, E85 |
 
 ---
 
@@ -127,6 +128,10 @@ then a summary table for the tickets in that file. This file is the index.
 | E79 | The Progress Page | Give each branch a progress page, opened from its chapter, that shows each measure with a label and says how it is calculated. | [role-tracks.md](role-tracks.md) |
 | E80 | Progress That Stays | Prove that progress survives a reload and a new session, say where it is saved, and show what moves to the account at sign-in. | [role-tracks.md](role-tracks.md) |
 | E81 | Progress Everyone Can Read | Make every progress state readable without color, by a screen reader and on a phone. | [role-tracks.md](role-tracks.md) |
+| E82 | Content In The Database | Seed every question, lesson and claim into Postgres with an idempotent script, while the app keeps its compiled copy. | [content-database.md](content-database.md) |
+| E83 | Quizzes From The Database | Read the questions of every quiz from the database, with an error and a retry when it is down. | [content-database.md](content-database.md) |
+| E84 | Lessons From The Database | Read the lesson pages, lists and topics from the database, then measure the pages again. | [content-database.md](content-database.md) |
+| E85 | Content Outside The App | Move the original files to `content/`, and remove the compiled content from git and the deploy. | [content-database.md](content-database.md) |
 
 ---
 
