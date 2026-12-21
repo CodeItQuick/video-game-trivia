@@ -17,6 +17,10 @@ const { createTopicPasses, TOPIC_PASS_MARK } = require('./topic-pass');
 const { groupAttempts, quizSummary } = require('./quiz-attempts');
 const { checkSchema } = require('./schema-check');
 const { createUsers } = require('./users');
+const { createAnswerHistory } = require('./answer-history');
+const { createLearnerStore } = require('./learner-store');
+const { claimOf } = require('./question-catalog');
+const { registerLearningRoutes } = require('./learning-routes');
 const { stripeConfig, createCheckoutUrl, createPortalUrl, didCancelSubscriptions, liveSubscriptionOf, verifiedEvent, applyEvent } = require('./stripe');
 const {
     questionerForPlayer,
@@ -95,6 +99,10 @@ const lessonProgress = createLessonProgress({ logger: fastify.log });
 const topicPasses = createTopicPasses({ logger: fastify.log });
 // QUIZ-952. The billing state of each account, keyed by the Auth0 subject.
 const users = createUsers({ logger: fastify.log });
+// QUIZ-1170. Every answer a player gave. The learning loop is calculated from it.
+const answerHistory = createAnswerHistory();
+// E86 to E88. Practice sessions, the choices of a player, and reported questions.
+const learner = createLearnerStore();
 
 // QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
 // caller typed, and an account would be addressable by anyone who guessed it.
@@ -298,6 +306,39 @@ async function recordAnswered(session) {
     const sourceType = sourceTypeFor(session);
     const key = questionKey(question);
     await answered.record(session.playerId, sourceType, key);
+}
+
+// QUIZ-1170. A survey has no right answer, so its answers are not kept.
+const SURVEY_TYPES = new Set(['mbti', 'work-style', 'leadership']);
+
+/**
+QUIZ-1170. Keeps the answer just given, with the texts the player saw. A write
+that fails is logged and the quiz goes on.
+*/
+async function recordHistory(sessionId, session, answerIndex, isCorrect) {
+    const question = session.game.getCurrentQuestion();
+    const questionerType = sourceTypeFor(session);
+    if (!question || !session.playerId || SURVEY_TYPES.has(questionerType)) {return;}
+
+    const { questionText, answers, correctAnswerIndex, setup } = session.game.getLastQuestionDetails();
+    const event = {
+        sessionId,
+        questionerType,
+        questionKey: questionKey(question),
+        claimId: claimOf(question),
+        topic: reportedTags(questionerType, question)[0] ?? absent,
+        questionText,
+        setup,
+        chosenAnswer: answers[answerIndex] ?? absent,
+        correctAnswer: answers[correctAnswerIndex] ?? '',
+        isCorrect,
+        source: 'quiz'
+    };
+    try {
+        await answerHistory.record(session.playerId, event);
+    } catch (error) {
+        fastify.log.error(`[history] the answer was not kept: ${error.message}`);
+    }
 }
 
 async function requireSession(request, reply) {
@@ -559,6 +600,9 @@ fastify.post('/api/claim', async function (request, reply) {
         lessonProgress.reassign(browser, account),
         // QUIZ-890. So do the topics they passed.
         topicPasses.reassign(browser, account),
+        // QUIZ-1170. These two throw when they fail, so the browser claims again.
+        answerHistory.reassign(browser, account),
+        learner.reassign(browser, account),
     ];
     await Promise.all(reassignments);
 
@@ -602,6 +646,17 @@ The local rows go first. If the Auth0 delete fails the player has still lost
 their history, which is what they asked for; the other order would leave the
 rows behind with no way to log in and ask again.
 */
+/**
+QUIZ-1170. Deletes the answers and the learning choices of an account. These
+two stores throw. A failure is logged and holds nothing back, as in the other
+stores. QUIZ-997.
+*/
+async function forgetLearning(account) {
+    const outcomes = await Promise.allSettled([answerHistory.forget(account), learner.forget(account)]);
+    const failures = outcomes.filter(outcome => outcome.status === 'rejected');
+    for (const failure of failures) {fastify.log.error(`[history] forget failed: ${failure.reason.message}`);}
+}
+
 fastify.delete('/api/me', async function (request, reply) {
     const identity = await resolvePlayer(request, tokens);
     const isAccountMissing = identity.refused || !tokens.configured || !bearerToken(request) || !identity.playerId;
@@ -630,6 +685,7 @@ fastify.delete('/api/me', async function (request, reply) {
         results.forgetPlayer(account),
         lessonProgress.forget(account),
         topicPasses.forget(account),
+        forgetLearning(account),
     ];
     await Promise.all(deletions);
 
@@ -732,23 +788,11 @@ const ATTEMPTS_READ_LIMIT = 1000;
 // QUIZ-1119. The title of each lesson, for the lesson bars of the track card.
 const lessonTitles = new Map(allLessons.map(lesson => [lesson.id, lesson.title]));
 
-fastify.get('/api/track', async function (request, reply) {
-    const trackId = request.query?.track || 'backend-developer';
-    const track = trackById(trackId);
-    if (!track) {
-        reply.code(404);
-        reply.send({ error: 'Track not available' });
-        return;
-    }
-
-    // QUIZ-135. The same rule as /api/: a verified token names the player, a
-    // bad one is refused, and no token keeps the GUID.
-    const identity = await resolvePlayer(request, tokens);
-    if (identity.refused) {
-        reply.code(401);
-        reply.send({ error: 'Invalid token' });
-        return;
-    }
+/**
+The whole of a track for one player: what `/api/track` sends, and what the
+dashboard recommends from. QUIZ-1187.
+*/
+async function trackView(track, request, identity) {
     const playerId = identity.playerId;
     const questionerTypes = track.branches.map(branch => branch.questionerType);
     const built = questionerTypes.filter(Boolean);
@@ -888,7 +932,7 @@ fastify.get('/api/track', async function (request, reply) {
 
     // QUIZ-122. The coverage travels with the score, so it cannot be read as
     // mastery of branches nobody sat.
-    reply.send({
+    return {
         id: track.id,
         label: track.label,
         rating,
@@ -896,7 +940,27 @@ fastify.get('/api/track', async function (request, reply) {
         // QUIZ-1125. The role-wide test of this track, apart from every branch quiz.
         roleTest: quizSummary(attempts.roles[track.id]),
         billing: { enabled: isBillingEnabled, subscribed, paymentDue }
-    });
+    };
+}
+
+fastify.get('/api/track', async function (request, reply) {
+    const trackId = request.query?.track || 'backend-developer';
+    const track = trackById(trackId);
+    if (!track) {
+        reply.code(404);
+        reply.send({ error: 'Track not available' });
+        return;
+    }
+
+    // QUIZ-135. The same rule as /api/: a verified token names the player, a
+    // bad one is refused, and no token keeps the GUID.
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401);
+        reply.send({ error: 'Invalid token' });
+        return;
+    }
+    reply.send(await trackView(track, request, identity));
 })
 /**
 QUIZ-994. The role tracks with the one the player came from first, so a
@@ -949,7 +1013,9 @@ fastify.get('/api/lessons', async function (request, reply) {
     const statuses = identity.playerId
         ? await lessonProgress.statusesFor(identity.playerId, summaryIds)
         : {};
-    const lessons = summaries.map(summary => ({ ...summary, group: summary.group ?? absent, status: statuses[summary.id] ?? absent }));
+    // QUIZ-1186. The step where this player left each lesson, on any device.
+    const steps = identity.playerId ? await lessonProgress.stepsFor(identity.playerId, summaryIds) : {};
+    const lessons = summaries.map(summary => ({ ...summary, group: summary.group ?? absent, status: statuses[summary.id] ?? absent, step: steps[summary.id] ?? absent }));
     const areaLessons = {
         lessons,
         branchId: branch?.id ?? absent,
@@ -1018,6 +1084,8 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
     const lessonPage = { ...view, branchId: view.branchId ?? absent, trackId: view.trackId ?? absent, ...bossFight, nextLesson, completedAt };
     reply.send(lessonPage);
 })
+const MAX_STEP = 100;
+
 /**
 QUIZ-658, QUIZ-660. Records that a player opened a step page of a lesson,
 and with `completed` that it was the last one. The flag is trusted: it
@@ -1036,10 +1104,13 @@ fastify.post('/api/lessons/:id/progress', async function (request, reply) {
         reply.send({ error: 'Invalid token' });
         return;
     }
+    // QUIZ-1186. The step to continue at. One that is not a step reads as none.
+    const requestedStep = request.body?.step;
+    const step = Number.isSafeInteger(requestedStep) && requestedStep >= 1 && requestedStep <= MAX_STEP ? requestedStep : absent;
     if (identity.playerId) {
         await (request.body?.completed === true
-            ? lessonProgress.markCompleted(identity.playerId, lesson.id)
-            : lessonProgress.markStarted(identity.playerId, lesson.id));
+            ? lessonProgress.markCompleted(identity.playerId, lesson.id, step)
+            : lessonProgress.markStarted(identity.playerId, lesson.id, step));
     }
     const isRecorded = Boolean(identity.playerId);
     reply.send({ recorded: isRecorded });
@@ -1115,6 +1186,10 @@ fastify.get('/api/answer-question', async function (request, reply) {
     if (!session.winner) {
         const result = session.game.answerQuestion(answerIndex);
         await recordOutcome(session, result.isCorrect);
+        await recordHistory(request.query.session_id, session, answerIndex, result.isCorrect);
+        // QUIZ-1178. Names the question, so the player can report it.
+        const answeredQuestion = session.game.getCurrentQuestion();
+        const reportName = answeredQuestion ? { questionerType: sourceTypeFor(session), questionKey: questionKey(answeredQuestion) } : {};
 
         if (result.isCorrect) {
             session.correctAnswer = true;
@@ -1132,6 +1207,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
         // Sent for every answer, right or wrong: the explanation is worth reading either way.
         const questionDetails = session.game.getLastQuestionDetails();
         questionReview = {
+            ...reportName,
             questionText: questionDetails.questionText,
             answers: questionDetails.answers,
             userAnswerIndex: answerIndex,
@@ -1294,6 +1370,41 @@ fastify.get('/api/question-history', async function (request, reply) {
     if (!session) {return;}
 
     reply.send({ reviews: session.reviews });
+});
+
+registerLearningRoutes(fastify, {
+    history: answerHistory,
+    learner,
+    lessonProgress,
+    playerOf: async request => {
+        const identity = await resolvePlayer(request, tokens);
+        return { ...identity, isAccount: accountOf(request, identity) !== undefined };
+    },
+    trackView: async (track, request) => trackView(track, request, await resolvePlayer(request, tokens)),
+    // QUIZ-953. A paid branch stays out of every queue until it is paid for.
+    lockOf: async request => {
+        if (!stripeConfig()) {return () => false;}
+        const subscribed = await isSubscribed(request, await resolvePlayer(request, tokens));
+        return questionerType => !subscribed && isPaidQuestionerType(roleTracks, questionerType);
+    },
+    /**
+    QUIZ-1193. Every store tries, and any that fails makes the reset fail, so
+    the player tries again. A second try deletes what is left.
+    */
+    resetProgress: async playerId => {
+        const outcomes = await Promise.allSettled([
+            answerHistory.forget(playerId),
+            learner.forgetSessions(playerId),
+            answered.forget(playerId),
+            progress.forget(playerId),
+            tiers.forget(playerId),
+            results.forgetPlayer(playerId),
+            lessonProgress.forget(playerId),
+            topicPasses.forget(playerId),
+        ]);
+        const failed = outcomes.filter(outcome => outcome.status === 'rejected' || outcome.value === false);
+        if (failed.length > 0) {throw new Error(`${failed.length} parts of the reset failed`);}
+    },
 });
 
 /**
