@@ -125,6 +125,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "By how much did median JSON bytes fall after migration?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-56",
+            "claim": "Moving clients from REST to GraphQL cuts response size: in seven migrated systems the JSON returned fell by 94 percent in fields and 99 percent in bytes (median), and field selection made responses up to 94 percent smaller",
+            "grade": "moderate",
+            "boundary": "Seven systems migrated from REST to GraphQL in one study, plus one NestJS benchmark. Response size only. It compares with standard REST endpoints, not with REST endpoints tuned for the client.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Migrating to GraphQL: A Practical Assessment",
+                    "url": "https://consensus.app/papers/details/w:acb147b0-1f79-4bbc-8e17-68268f3de055/?utm_source=claude_desktop",
+                    "authors": "Gleison Brito",
+                    "year": 2019
+                },
+                {
+                    "n": 14,
+                    "title": "Performance evaluation of REST and GraphQL API aproaches in data retrieval scenarios using NestJS",
+                    "url": "https://consensus.app/papers/details/w:5490c5f6-c40d-4b05-ae8b-47b7ac4d3e37/?utm_source=claude_desktop",
+                    "authors": "Kacper Stępień and Maria Skublewska‐Paszkowska",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How common are redundant calls in production apps?": [
         {
             "area": "api_design",
@@ -283,6 +309,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did GraphQL gains change as network latency rose?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-117",
+            "claim": "GraphQL's latency gain over REST comes from fewer round trips, not smaller payloads: in shallow workflows field selection cut payload but not latency, while the gain grew with network latency.",
+            "grade": "moderate",
+            "boundary": "A serverless image pipeline (Jin) and a federated GraphQL benchmark of 2,700 traced requests over three user journeys (Kumar, a Zenodo preprint).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "GraphQL vs. REST: A Performance and Cost Investigation for Serverless Applications",
+                    "url": "https://consensus.app/papers/details/w:4955645f-117a-4b22-99f0-ba071d76b4c2/?utm_source=claude_desktop",
+                    "authors": "Runjie Jin et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 146,
+                    "title": "Efficient Data Fetching Strategies Using Federated GraphQL in Distributed Frontend Systems",
+                    "url": "https://consensus.app/papers/details/w:df7ff17a-c5b4-48e4-958a-1f94408351d0/?utm_source=claude_desktop",
+                    "authors": "Ashok Kumar",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How did industry experts rate the level 3 rules?": [
         {
             "area": "api_design",
@@ -317,6 +369,77 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
                     "authors": "Alexander Lercher et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did N+1 fixing tools compare in benchmarks?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-59",
+            "claim": "How a GraphQL server resolves nested fields, the N+1 problem, has a significant effect on its performance, and tools that solve it differ in how much they help",
+            "grade": "moderate",
+            "boundary": "Benchmarks and student theses on one server. Which strategy wins depends on query shape: a dependency-aware scheduler beat DataLoader batching on high fan-out queries and lost on deep linear chains (Reuterswärd 2026, Dependency-Aware Execution Scheduling in GraphQL Servers, https://consensus.app/papers/details/w:e778d196-ffbe-4128-9e1b-9abe23a66e4d/?utm_source=claude_desktop). In a federated gateway the same strategies helped some workloads and hurt others (Queirós 2023, Explorar performance com Apollo Federation, https://consensus.app/papers/details/w:6955d2bb-55e8-433e-a57b-cfeb7930a533/?utm_source=claude_desktop).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Evaluating execution strategies of GraphQL queries",
+                    "url": "https://consensus.app/papers/details/w:2f55bb94-f7b3-46a8-a5ec-862754dae5b9/?utm_source=claude_desktop",
+                    "authors": "Piotr Roksela",
+                    "year": 2020
+                },
+                {
+                    "n": 69,
+                    "title": "Prestanda i ett GraphQL-API : Ett experiment med databaser och verktyg för hantering av N+1-problemet",
+                    "url": "https://consensus.app/papers/details/w:8b629604-6aba-4f28-b92f-d7fa7c0d35a9/?utm_source=claude_desktop",
+                    "authors": "Martin Fooladi and Pontus Åkerberg",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did one GraphQL request change fetch time?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-57",
+            "claim": "One GraphQL query can replace many REST calls: studies report between 17 and 1,002 REST requests reduced to one GraphQL request, and for a workflow of five sequential calls, fetch time fell by a factor of 2 to 4",
+            "grade": "moderate",
+            "boundary": "Numbers from a systematic mapping study and from one tool evaluation in 2026. The gain depends on how many REST calls a workflow needs. It measures request count and fetch time, not server cost.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "GraphQL: A Systematic Mapping Study",
+                    "url": "https://consensus.app/papers/details/w:0e40c3c9-4ba3-49a0-99f9-fd950487d6cc/?utm_source=claude_desktop",
+                    "authors": "Antonio Quiña‐Mera",
+                    "year": 2023
+                },
+                {
+                    "n": 65,
+                    "title": "GraphQLify: Automated and Type Safety-Preserving GraphQL API Adoption",
+                    "url": "https://consensus.app/papers/details/w:e3f8b996-694f-4f26-9055-6198c109ef95/?utm_source=claude_desktop",
+                    "authors": "Saleh Amareen",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did private APIs compare on naming quality?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-34",
+            "claim": "Private REST APIs have the poorest linguistic design: of 37 public, partner and private APIs with more than 2,500 endpoints, private APIs lacked linguistic design quality the most",
+            "grade": "moderate",
+            "boundary": "37 public, partner and private REST APIs with more than 2,500 endpoints, judged by an automated detector from one research group. Linguistic quality only, not usability.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "Investigating the Linguistic Design Quality of Public, Partner, and Private REST APIs",
+                    "url": "https://consensus.app/papers/details/w:5102f8a3-21b3-44cb-be8b-3b4329d67f0b/?utm_source=claude_desktop",
+                    "authors": "Francis Palma",
+                    "year": 2022
                 }
             ]
         }
@@ -429,6 +552,131 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "How did such analyses misjudge query cost?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-58",
+            "claim": "A GraphQL response can be much larger than its query suggests, and static query cost analyses that ignore common GraphQL conventions both over-estimate and under-estimate the cost",
+            "grade": "moderate",
+            "boundary": "A formal analysis of GraphQL with experiments on its implementations, and one cost analysis tested on two commercial GraphQL APIs. The cost result compares static analyses with each other, not with a real attack.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Semantics and Complexity of GraphQL",
+                    "url": "https://consensus.app/papers/details/w:ae94d7fd-579a-4d0c-9cb4-78b0fde67a69/?utm_source=claude_desktop",
+                    "authors": "Olaf Hartig and Jorge Eduardo Pérez Pérez",
+                    "year": 2018
+                },
+                {
+                    "n": 67,
+                    "title": "A principled approach to GraphQL query cost analysis",
+                    "url": "https://consensus.app/papers/details/w:7c4302df-d289-454f-bab8-0119f5f657af/?utm_source=claude_desktop",
+                    "authors": "Alan Cha",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "How did surveyed developers judge well-named APIs?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-38",
+            "claim": "API developers in a survey judged that APIs which follow linguistic patterns are easier to understand and read",
+            "grade": "moderate",
+            "boundary": "One thesis survey of API developers. It measures what developers judge, not measured comprehension.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Linguistic patterns and antipatterns detection and their impact on understandability and readability of APIs",
+                    "url": "https://consensus.app/papers/details/w:9c27d716-dc8f-48b5-b3cb-28eaaf2f92cc/?utm_source=claude_desktop",
+                    "authors": "Krishno Dey",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did that provider's API producers rate the program?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-43",
+            "claim": "API producers at a large API provider rated its published design rules, its API linter and its readability program positively",
+            "grade": "moderate",
+            "boundary": "API producers at one large provider rated the program in a survey and interviews. A separate controlled experiment with 34 developers (Ahmad et al., 2024, CHI EA) found about 10 percent more requirement fulfillment with the design rules and linter than with no protocol.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "API Governance at Scale",
+                    "url": "https://consensus.app/papers/details/w:f63bdf6c-0864-49e2-a485-eeec80eeaa41/?utm_source=claude_desktop",
+                    "authors": "Mak Ahmad",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How did the 32 guides read simple and intuitive?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-42",
+            "claim": "Company REST API style guides disagree with each other: a comparison of guidelines from different companies found a lack of consistency on several topics and different readings of simple and intuitive, and practitioners tailor guidelines to their own organization",
+            "grade": "moderate",
+            "boundary": "32 published guideline sets, each from a different company (Murphy et al., 2017), plus interviews with 16 industry experts. It compares the text of guidelines, not the APIs built with them.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Preliminary Analysis of REST API Style Guidelines",
+                    "url": "https://consensus.app/papers/details/w:852ab41d-57b1-4207-9e79-ca3ff4cb1a4d/?utm_source=claude_desktop",
+                    "authors": "Lauren M. Murphy"
+                },
+                {
+                    "n": 3,
+                    "title": "Developer Perspectives on REST API Usability: A Study of REST API Guidelines",
+                    "url": "https://consensus.app/papers/details/w:ff5e8fca-ff18-43a6-a93f-e90946b9ac68/?utm_source=claude_desktop",
+                    "authors": "Sven Matthias Peldszus et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did the mobile gain compare?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-104",
+            "claim": "Caching helps mobile page loads much less than desktop page loads: a perfect cache hit ratio cut median page load time by 34 percent on desktop but by only 13 percent on mobile.",
+            "grade": "moderate",
+            "boundary": "Controlled reproduction with mobile devices that have slow CPUs, 2016.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Caching doesn't improve mobile web performance (much)",
+                    "url": "https://consensus.app/papers/details/w:ccdcc29f-cf57-42fb-b1e7-ca5d21e1d815/?utm_source=claude_desktop",
+                    "authors": "Jamshed Vesuna et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-113",
+            "claim": "A higher cache hit ratio reliably makes mobile page loads faster.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Caching doesn't improve mobile web performance (much)",
+                    "url": "https://consensus.app/papers/details/w:ccdcc29f-cf57-42fb-b1e7-ca5d21e1d815/?utm_source=claude_desktop",
+                    "authors": "Jamshed Vesuna et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "How do REST practitioners report treating strict guidelines?": [
         {
             "area": "api_design",
@@ -488,6 +736,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "The expectation is documented and contradicted in [24], which found APIs with a more variable history, and in [23]",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How does 20 compare with the public median?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-45",
+            "claim": "Static analysis of more than 2,300 public OpenAPI descriptions found a median of 20 REST design rule violations per API: a missing Content-Type and a missing 401 response were the most frequent, and tunneling other methods through GET or POST was rare (0.26 percent)",
+            "grade": "moderate",
+            "boundary": "More than 2,300 public OpenAPI descriptions, checked by a research tool with 14 rules, 91 percent precision and 68 percent recall. Descriptions only, not running services. The low recall means that the median can understate the real count.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "RESTRuler: Towards Automatically Identifying Violations of RESTful Design Rules in Web APIs",
+                    "url": "https://consensus.app/papers/details/w:89f99340-b812-424b-b651-10467dc182fc/?utm_source=claude_desktop",
+                    "authors": "Justus Bogner",
+                    "year": 2024
+                }
+            ]
         }
     ],
     "How many can pass in one minute at worst?": [
@@ -556,6 +823,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many definitions of API management did one review find?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-150",
+            "claim": "API management has no agreed definition: a systematic review found 24 different definitions of the topic, 114 practices and 39 capabilities.",
+            "grade": "moderate",
+            "boundary": "Academic literature only, in one systematic review.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 192,
+                    "title": "Identification of Practices and Capabilities in API Management: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/w:716e2421-b22b-4f27-9733-5a9322b273cb/?utm_source=claude_desktop",
+                    "authors": "Max Mathijssen et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "How many deployed HTTP systems fully conform to the specs?": [
         {
             "area": "api_design",
@@ -615,6 +901,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many of 17 practitioners called behavior changes breaking?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-158",
+            "claim": "Microservice practitioners treat only structural changes as breaking: all 17 interviewees counted deletions and renames, but only 5 treated behavioral changes, such as a changed timezone, as breaking, and some made behavioral changes on purpose to avoid structural ones.",
+            "grade": "moderate",
+            "boundary": "17 practitioners in 11 companies with REST and event-driven microservice APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How many of 17 practitioners treated such changes as breaking?": [
         {
             "area": "api_design",
@@ -663,6 +968,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:c8dd1e41-2693-4f81-95a7-af2a908cb951/?utm_source=claude_desktop",
                     "authors": "Paul Adamczyk",
                     "year": 2008
+                }
+            ]
+        }
+    ],
+    "How many of the six patterns helped?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-39",
+            "claim": "Microservice API patterns improve understandability: in a controlled experiment, five of six patterns made participants answer faster or more correctly, mostly with small effects",
+            "grade": "moderate",
+            "boundary": "65 participants and six microservice API patterns, in small API examples. Most effects were small.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "How Do Microservice API Patterns Impact Understandability? A Controlled Experiment",
+                    "url": "https://consensus.app/papers/details/w:790022a1-762c-496b-9417-039818041fab/?utm_source=claude_desktop",
+                    "authors": "Justus Bogner",
+                    "year": 2024
                 }
             ]
         }
@@ -851,6 +1175,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much does GraphQL call reduction help this app?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-57",
+            "claim": "One GraphQL query can replace many REST calls: studies report between 17 and 1,002 REST requests reduced to one GraphQL request, and for a workflow of five sequential calls, fetch time fell by a factor of 2 to 4",
+            "grade": "moderate",
+            "boundary": "Numbers from a systematic mapping study and from one tool evaluation in 2026. The gain depends on how many REST calls a workflow needs. It measures request count and fetch time, not server cost.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "GraphQL: A Systematic Mapping Study",
+                    "url": "https://consensus.app/papers/details/w:0e40c3c9-4ba3-49a0-99f9-fd950487d6cc/?utm_source=claude_desktop",
+                    "authors": "Antonio Quiña‐Mera",
+                    "year": 2023
+                },
+                {
+                    "n": 65,
+                    "title": "GraphQLify: Automated and Type Safety-Preserving GraphQL API Adoption",
+                    "url": "https://consensus.app/papers/details/w:e3f8b996-694f-4f26-9055-6198c109ef95/?utm_source=claude_desktop",
+                    "authors": "Saleh Amareen",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much does gzip typically cut JSON payloads?": [
         {
             "area": "api_design",
@@ -892,6 +1242,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:dfb015cd-626c-4e24-927e-b34a4ab9b9a1/?utm_source=claude_desktop",
                     "authors": "Santiago Vargas et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "How much of 73 best practices did Google Cloud follow?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-49",
+            "claim": "Even the REST APIs of major cloud providers follow only part of the published best practices: Google Cloud followed 66 percent, OpenStack 62 percent and OCCI 56 percent of 73 practices",
+            "grade": "moderate",
+            "boundary": "The REST APIs of three cloud computing providers, checked against 73 practices in 2016. Three APIs in one domain. The result describes those APIs in 2016.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Are REST APIs for Cloud Computing Well-Designed? An Exploratory Study",
+                    "url": "https://consensus.app/papers/details/w:557d601c-1b9c-43c7-b0d8-94742aad600e/?utm_source=claude_desktop",
+                    "authors": "Fabio Petrillo",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "How much vocabulary do cloud REST APIs share?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-35",
+            "claim": "Providers in one domain do not share a vocabulary: across 16 cloud computing REST APIs, 90 percent of the terms (3,561 of 3,947) were used by only one provider",
+            "grade": "moderate",
+            "boundary": "16 cloud computing REST APIs and 3,947 terms. One domain only. It measures shared words, not whether clients find the APIs harder to use.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "A Lexical and Semantical Analysis on REST Cloud Computing APIs",
+                    "url": "https://consensus.app/papers/details/w:62eeff1a-f082-425d-9526-47757d28224b/?utm_source=claude_desktop",
+                    "authors": "Fabio Petrillo",
+                    "year": 2018
                 }
             ]
         }
@@ -1005,6 +1393,67 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How related were REST patterns and naming in Google APIs?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-36",
+            "claim": "How RESTful an API is and how well it is named are largely unrelated: in Google APIs, most pairs of REST patterns and linguistic patterns showed no or a negligible relationship",
+            "grade": "moderate",
+            "boundary": "Holds for Google APIs only. A thesis on 326 endpoints of ten public APIs (Studying the Relation between Linguistic and Design Quality in RESTful APIs, Larsson et al., 2020) found a significant overall relation with eight weak and two moderate pairwise relations, but its linguistic detector proved inaccurate, so it neither confirms nor refutes the row outside Google.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Are Developers Equally Concerned About Making Their APIs RESTful and the Linguistic Quality? A Study on Google APIs",
+                    "url": "https://consensus.app/papers/details/w:05a5fcc0-3380-4386-8381-b8e248b004dc/?utm_source=claude_desktop",
+                    "authors": "Francis Palma",
+                    "year": 2021
+                },
+                {
+                    "n": 44,
+                    "title": "Are APIs with Poor Design Subject to Poor Lexicon? : A Google Perspective",
+                    "url": "https://consensus.app/papers/details/w:87d040a6-217a-41cf-8ce5-fbbb436c88f1/?utm_source=claude_desktop",
+                    "authors": "Ahmad Sadia and Osama Zarraa",
+                    "year": 2020
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-37",
+            "claim": "An API that follows REST design principles also has good names",
+            "grade": "folklore",
+            "boundary": "Contradicted by [43] and [44], which found a negligible relationship between RESTful design quality and linguistic quality in Google APIs",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How reliable is query length as a response-size guide?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-58",
+            "claim": "A GraphQL response can be much larger than its query suggests, and static query cost analyses that ignore common GraphQL conventions both over-estimate and under-estimate the cost",
+            "grade": "moderate",
+            "boundary": "A formal analysis of GraphQL with experiments on its implementations, and one cost analysis tested on two commercial GraphQL APIs. The cost result compares static analyses with each other, not with a real attack.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Semantics and Complexity of GraphQL",
+                    "url": "https://consensus.app/papers/details/w:ae94d7fd-579a-4d0c-9cb4-78b0fde67a69/?utm_source=claude_desktop",
+                    "authors": "Olaf Hartig and Jorge Eduardo Pérez Pérez",
+                    "year": 2018
+                },
+                {
+                    "n": 67,
+                    "title": "A principled approach to GraphQL query cost analysis",
+                    "url": "https://consensus.app/papers/details/w:7c4302df-d289-454f-bab8-0119f5f657af/?utm_source=claude_desktop",
+                    "authors": "Alan Cha",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "How varied are status codes in real API traffic?": [
         {
             "area": "api_design",
@@ -1020,6 +1469,42 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:2203128a-94cb-45e8-bcfe-9669b7ea8d18/?utm_source=claude_desktop",
                     "authors": "Carlos Rodríguez et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "In popular Maven libraries, how many types had no client?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-146",
+            "claim": "With enough clients, almost every public element of a published API gets used by someone: in the 94 most popular Maven libraries, for more than half of them fewer than 2 percent of types had no client, while 12 percent of types served 75 percent of clients.",
+            "grade": "moderate",
+            "boundary": "Java library APIs on Maven Central, 829,410 client artifacts and 2.2 million dependencies. Not HTTP APIs. Type use, not behavior.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 188,
+                    "title": "API beauty is in the eye of the clients: 2.2 million Maven dependencies reveal the spectrum of client, API usages",
+                    "url": "https://consensus.app/papers/details/w:f1a99ad9-cf65-4df1-926d-c9531843176d/?utm_source=claude_desktop",
+                    "authors": "Nicolas Harrand et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-163",
+            "claim": "Because most clients use only a small core of an API, the rest of a popular API can change without breaking anyone.",
+            "grade": "folklore",
+            "boundary": "Java library APIs on Maven Central. The belief is documented as a commonly accepted intuition.",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 188,
+                    "title": "API beauty is in the eye of the clients: 2.2 million Maven dependencies reveal the spectrum of client, API usages",
+                    "url": "https://consensus.app/papers/details/w:f1a99ad9-cf65-4df1-926d-c9531843176d/?utm_source=claude_desktop",
+                    "authors": "Nicolas Harrand et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -1101,6 +1586,72 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:25c57bfd-e6b4-45ea-a9a5-a8974a20f77d/?utm_source=claude_desktop",
                     "authors": "Naveed Ahmad",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What can a burst at the boundary let through?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-141",
+            "claim": "A fixed window or token bucket limiter set to L requests per window can admit about twice L within one window at a window boundary, and only a sliding window log enforces the limit exactly.",
+            "grade": "moderate",
+            "boundary": "Synthetic traces and Redis-based implementations. A limit of 100 requests per minute in one review, 3,853 trials in one preprint. No production traffic.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 180,
+                    "title": "Overshoot, Retries and Clocks: An Empirical Study of Redis-Based Rate Limiting Under Concurrency",
+                    "url": "https://consensus.app/papers/details/w:91407c45-7f9a-4451-9b7d-b1358be2972a/?utm_source=claude_desktop",
+                    "authors": "Yash Suthar",
+                    "year": 2026
+                },
+                {
+                    "n": 181,
+                    "title": "A Comparative Review of Rate Limiting Algorithms for Protecting Web APIs",
+                    "url": "https://consensus.app/papers/details/w:b0a4f73d-6cab-409f-90ee-bfb10378efa3/?utm_source=claude_desktop",
+                    "authors": "Aryan Minocha",
+                    "year": 2026
+                },
+                {
+                    "n": 182,
+                    "title": "A Comparative Survey of API Rate-Limiting Algorithms: Token Bucket, Leaky Bucket, and Sliding Window",
+                    "url": "https://consensus.app/papers/details/w:4867f501-63c3-4f1c-89d3-a8283687bbf3/?utm_source=claude_desktop",
+                    "authors": "Umair Saleem",
+                    "year": 2026
+                },
+                {
+                    "n": 183,
+                    "title": "Designing Scalable Rate Limiting Systems: Algorithms, Architecture, and Distributed Solutions",
+                    "url": "https://consensus.app/papers/details/w:23aed104-71e8-43f5-854c-bfe6ccd2a596/?utm_source=claude_desktop",
+                    "authors": "Bo Guan",
+                    "year": 2026
+                },
+                {
+                    "n": 184,
+                    "title": "Load Balancer Filter-Based Approach To Enable Distributed API Rate Limiting",
+                    "url": "https://consensus.app/papers/details/w:bb727a12-b6dd-4fb7-afc2-136a70bdf021/?utm_source=claude_desktop",
+                    "authors": "Thivaharan Kalyanasundaram et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What can predict their success rate under the limit?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-24",
+            "claim": "The effect of an API rate limit on the success and failure rates that clients see can be predicted from the workload and the limit, with a low prediction error, and few studies measure that effect at all",
+            "grade": "moderate",
+            "boundary": "One analytical model of rate limit impact on client success and failure rates, validated in two experiments, one on a private cloud and one on Google Cloud Platform. Microservice back ends only.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Impact of API Rate Limit on Reliability of Microservices-Based Architectures",
+                    "url": "https://consensus.app/papers/details/w:35ba3ddf-9654-4cbd-905a-29e50f8e490b/?utm_source=claude_desktop",
+                    "authors": "Amine El Malki et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -1194,6 +1745,81 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did a developer survey say about naming patterns?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-38",
+            "claim": "API developers in a survey judged that APIs which follow linguistic patterns are easier to understand and read",
+            "grade": "moderate",
+            "boundary": "One thesis survey of API developers. It measures what developers judge, not measured comprehension.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Linguistic patterns and antipatterns detection and their impact on understandability and readability of APIs",
+                    "url": "https://consensus.app/papers/details/w:9c27d716-dc8f-48b5-b3cb-28eaaf2f92cc/?utm_source=claude_desktop",
+                    "authors": "Krishno Dey",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did a four-company study name as the main challenge?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-151",
+            "claim": "In companies that build APIs, the tools for API development are not the main problem: in a case study of four companies, the major challenge was to choose an API management model for the business context, and documentation and usability got less rigor.",
+            "grade": "moderate",
+            "boundary": "Four Finnish software companies, two consultancies and two product companies. Descriptive case study.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 193,
+                    "title": "State of the Practice in Application Programming Interfaces (APIs): A Case Study",
+                    "url": "https://consensus.app/papers/details/w:bbf2e12f-77a8-4344-bc4d-25e8bed7ab38/?utm_source=claude_desktop",
+                    "authors": "Mikko Raatikainen et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did a measurement of real CORS deployments find?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-31",
+            "claim": "Developers do not understand CORS well, and its policy model and its interactions with other web mechanisms lead to misconfiguration",
+            "grade": "moderate",
+            "boundary": "One measurement study of real-world CORS use, published in 2018. The source offers the policy model and its complex interactions as a possible cause. It does not survey developers directly.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "We Still Don't Have Secure Cross-Domain Requests: an Empirical Study of CORS",
+                    "url": "https://consensus.app/papers/details/w:b1bab231-56e0-439e-854f-a82a3b33402b/?utm_source=claude_desktop",
+                    "authors": "2018"
+                }
+            ]
+        }
+    ],
+    "What did an experiment find for most microservice patterns?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-39",
+            "claim": "Microservice API patterns improve understandability: in a controlled experiment, five of six patterns made participants answer faster or more correctly, mostly with small effects",
+            "grade": "moderate",
+            "boundary": "65 participants and six microservice API patterns, in small API examples. Most effects were small.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "How Do Microservice API Patterns Impact Understandability? A Controlled Experiment",
+                    "url": "https://consensus.app/papers/details/w:790022a1-762c-496b-9417-039818041fab/?utm_source=claude_desktop",
+                    "authors": "Justus Bogner",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did analysis of 2,625 OpenAPI specs show?": [
         {
             "area": "api_design",
@@ -1216,6 +1842,56 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:3a886ffd-7627-478e-8e99-cfd063a33b95/?utm_source=claude_desktop",
                     "authors": "Sofia Mari et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did benchmarks find this resolution choice affects?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-59",
+            "claim": "How a GraphQL server resolves nested fields, the N+1 problem, has a significant effect on its performance, and tools that solve it differ in how much they help",
+            "grade": "moderate",
+            "boundary": "Benchmarks and student theses on one server. Which strategy wins depends on query shape: a dependency-aware scheduler beat DataLoader batching on high fan-out queries and lost on deep linear chains (Reuterswärd 2026, Dependency-Aware Execution Scheduling in GraphQL Servers, https://consensus.app/papers/details/w:e778d196-ffbe-4128-9e1b-9abe23a66e4d/?utm_source=claude_desktop). In a federated gateway the same strategies helped some workloads and hurt others (Queirós 2023, Explorar performance com Apollo Federation, https://consensus.app/papers/details/w:6955d2bb-55e8-433e-a57b-cfeb7930a533/?utm_source=claude_desktop).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Evaluating execution strategies of GraphQL queries",
+                    "url": "https://consensus.app/papers/details/w:2f55bb94-f7b3-46a8-a5ec-862754dae5b9/?utm_source=claude_desktop",
+                    "authors": "Piotr Roksela",
+                    "year": 2020
+                },
+                {
+                    "n": 69,
+                    "title": "Prestanda i ett GraphQL-API : Ett experiment med databaser och verktyg för hantering av N+1-problemet",
+                    "url": "https://consensus.app/papers/details/w:8b629604-6aba-4f28-b92f-d7fa7c0d35a9/?utm_source=claude_desktop",
+                    "authors": "Martin Fooladi and Pontus Åkerberg",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did crawls find about these validators?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-51",
+            "claim": "The HTTP change validators Last-Modified and ETag are often missing or wrong, and a significant fraction of responses carry detectable errors in timestamp header fields",
+            "grade": "moderate",
+            "boundary": "Web crawl studies of HTTP response headers, published in 2004 and 2007. The data comes before current server software and current APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "Concerning Etags and Datestamps",
+                    "url": "https://consensus.app/papers/details/w:4a23a6cf-6b58-4970-92fd-95b92d1a3148/?utm_source=claude_desktop",
+                    "authors": "Lars Clausen"
+                },
+                {
+                    "n": 59,
+                    "title": "Errors in timestamp-based HTTP header values",
+                    "url": "https://consensus.app/papers/details/w:c798541c-b74c-427a-8fa8-3d6e65a27398/?utm_source=claude_desktop",
+                    "authors": "Jeffrey C. Mogul"
                 }
             ]
         }
@@ -1310,6 +1986,70 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "Contradicted by [1], where violations did worse on comprehension for 11 of 12 rules and experience made no difference",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did formal analysis find about GraphQL response size?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-58",
+            "claim": "A GraphQL response can be much larger than its query suggests, and static query cost analyses that ignore common GraphQL conventions both over-estimate and under-estimate the cost",
+            "grade": "moderate",
+            "boundary": "A formal analysis of GraphQL with experiments on its implementations, and one cost analysis tested on two commercial GraphQL APIs. The cost result compares static analyses with each other, not with a real attack.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Semantics and Complexity of GraphQL",
+                    "url": "https://consensus.app/papers/details/w:ae94d7fd-579a-4d0c-9cb4-78b0fde67a69/?utm_source=claude_desktop",
+                    "authors": "Olaf Hartig and Jorge Eduardo Pérez Pérez",
+                    "year": 2018
+                },
+                {
+                    "n": 67,
+                    "title": "A principled approach to GraphQL query cost analysis",
+                    "url": "https://consensus.app/papers/details/w:7c4302df-d289-454f-bab8-0119f5f657af/?utm_source=claude_desktop",
+                    "authors": "Alan Cha",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did fuzzing of new cloud API versions find?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-23",
+            "claim": "A new version of a provider's REST API can break requests that worked before, in the service as well as in its specification: 17 versions of one cloud API held 14 regressions, 5 in the specifications and 9 in the services",
+            "grade": "moderate",
+            "boundary": "17 versions of the Azure networking APIs deployed between 2016 and 2019, tested with a stateful fuzzer. One provider and one API family. The count shows that regressions occur, not how often they occur elsewhere.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Differential regression testing for REST APIs",
+                    "url": "https://consensus.app/papers/details/w:b2fa3ba4-a171-4e6c-a6f9-0c8fa4470aed/?utm_source=claude_desktop",
+                    "authors": "Patrice Godefroid et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did interviewed teams put in the endpoint path?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-160",
+            "claim": "Most microservice teams version with a simple integer, not semantic versioning: all 17 practitioners raised the API version on a breaking change, 12 used integers such as v1 and v2, and the endpoint carried only the major version.",
+            "grade": "moderate",
+            "boundary": "17 practitioners in 11 companies with microservice APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
         }
     ],
     "What did limiter overhead depend on in experiments?": [
@@ -1468,6 +2208,69 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did redundant functionality do to breakage?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-152",
+            "claim": "Developers find a behavioral change harder and slower to classify against semantic versioning than a binary change, and redundant functionality in an API makes more endpoints and consumers break.",
+            "grade": "moderate",
+            "boundary": "One master's thesis with interviews and controlled experiments. The abstract does not give the number of participants.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 194,
+                    "title": "An empirical investigation into problems caused by breaking changes in API evolution",
+                    "url": "https://consensus.app/papers/details/w:444701c2-68b4-4aaf-b946-034991e376af/?utm_source=claude_desktop",
+                    "authors": "Erik Dackebro",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What did research find about platform support for limits?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-25",
+            "claim": "No shared standard exists for how to configure an API rate limit, and some API management platforms do not support the techniques that a provider needs",
+            "grade": "moderate",
+            "boundary": "Rate limit patterns mined from real-world web APIs and their documentation, and 268 commercial APIs in the Pricing4APIs dataset. The finding is that no consensus exists on configuration or on how limits are communicated to clients.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "API Rate Limit Adoption -- A pattern collection",
+                    "url": "https://consensus.app/papers/details/w:4e49c2e0-ea2f-47d2-8c99-6067fd8e5da8/?utm_source=claude_desktop",
+                    "authors": "Souhaila Serbout et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 80,
+                    "title": "Pricing4APIs: A rigorous model for RESTful API pricings",
+                    "url": "https://consensus.app/papers/details/w:b62dcc71-f19a-43c8-928b-be47af8af9c9/?utm_source=claude_desktop",
+                    "authors": "Rafael Fresno–Aranda",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did research name as a cause of misconfiguration?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-31",
+            "claim": "Developers do not understand CORS well, and its policy model and its interactions with other web mechanisms lead to misconfiguration",
+            "grade": "moderate",
+            "boundary": "One measurement study of real-world CORS use, published in 2018. The source offers the policy model and its complex interactions as a possible cause. It does not survey developers directly.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "We Still Don't Have Secure Cross-Domain Requests: an Empirical Study of CORS",
+                    "url": "https://consensus.app/papers/details/w:b1bab231-56e0-439e-854f-a82a3b33402b/?utm_source=claude_desktop",
+                    "authors": "2018"
+                }
+            ]
+        }
+    ],
     "What did REST and naming pattern pairs show at Google?": [
         {
             "area": "api_design",
@@ -1560,6 +2363,58 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the GraphQL schema study actually examine?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-17",
+            "claim": "A majority of GraphQL APIs are open to denial of service through complex queries, because their schemas do not limit query cost",
+            "grade": "moderate",
+            "boundary": "16 commercial GraphQL schemas and 8,399 schemas mined from GitHub, analyzed in 2019. Open to denial of service means that the schema permits queries with very large responses. The study did not attack live services.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "An Empirical Study of GraphQL Schemas",
+                    "url": "https://consensus.app/papers/details/w:3a2178bf-a612-4eb3-80cc-d1fe480217ba/?utm_source=claude_desktop",
+                    "authors": "Erik Wittern et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What did the gRPC payload benchmarks run on?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-61",
+            "claim": "gRPC sends smaller payloads than REST with JSON: benchmarks found the smallest data volume for gRPC, an exchange volume about 2.5 times smaller, and lower payloads under load",
+            "grade": "moderate",
+            "boundary": "Bench tests of REST with JSON against gRPC on test setups, in journal, conference and student work. Payload size only. Speed is a separate and contested question in row api_design-62.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Performance comparison of programming interfaces on the example of REST API, GraphQL and gRPC",
+                    "url": "https://consensus.app/papers/details/w:4d7202b1-ddc5-4678-ad58-1e3bb1981f0c/?utm_source=claude_desktop",
+                    "authors": "Mariusz Śliwa and Beata Pańczyk",
+                    "year": 2021
+                },
+                {
+                    "n": 73,
+                    "title": "COMPARATIVE ANALYSIS OF INTER-SERVICE COMMUNICATION USING REST AND GRPC IN .NET 8 ENVIRONMENT",
+                    "url": "https://consensus.app/papers/details/w:2b1263b8-a940-48a3-9b2e-3082ee29c345/?utm_source=claude_desktop",
+                    "authors": "Kira Bobrovnikova",
+                    "year": 2026
+                },
+                {
+                    "n": 74,
+                    "title": "An Empirical Evaluation of gRPC and REST Communication Patterns in Microservice Architectures",
+                    "url": "https://consensus.app/papers/details/w:feb43cdb-eda8-4a60-bbe7-8ed3359a1999/?utm_source=claude_desktop",
+                    "authors": "T. Vairam",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did the hypermedia version cost in latency?": [
         {
             "area": "api_design",
@@ -1598,6 +2453,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the naming survey leave unmeasured?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-38",
+            "claim": "API developers in a survey judged that APIs which follow linguistic patterns are easier to understand and read",
+            "grade": "moderate",
+            "boundary": "One thesis survey of API developers. It measures what developers judge, not measured comprehension.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Linguistic patterns and antipatterns detection and their impact on understandability and readability of APIs",
+                    "url": "https://consensus.app/papers/details/w:9c27d716-dc8f-48b5-b3cb-28eaaf2f92cc/?utm_source=claude_desktop",
+                    "authors": "Krishno Dey",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did the REST rules experiment actually measure?": [
         {
             "area": "api_design",
@@ -1613,6 +2487,50 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:8af48303-d744-45c7-ad7a-1b9c7e6902da/?utm_source=claude_desktop",
                     "authors": "Justus Bogner et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did the style guide comparison actually examine?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-42",
+            "claim": "Company REST API style guides disagree with each other: a comparison of guidelines from different companies found a lack of consistency on several topics and different readings of simple and intuitive, and practitioners tailor guidelines to their own organization",
+            "grade": "moderate",
+            "boundary": "32 published guideline sets, each from a different company (Murphy et al., 2017), plus interviews with 16 industry experts. It compares the text of guidelines, not the APIs built with them.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Preliminary Analysis of REST API Style Guidelines",
+                    "url": "https://consensus.app/papers/details/w:852ab41d-57b1-4207-9e79-ca3ff4cb1a4d/?utm_source=claude_desktop",
+                    "authors": "Lauren M. Murphy"
+                },
+                {
+                    "n": 3,
+                    "title": "Developer Perspectives on REST API Usability: A Study of REST API Guidelines",
+                    "url": "https://consensus.app/papers/details/w:ff5e8fca-ff18-43a6-a93f-e90946b9ac68/?utm_source=claude_desktop",
+                    "authors": "Sven Matthias Peldszus et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did the URL extension study actually read?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-48",
+            "claim": "Many real REST APIs put implementation or format extensions such as .php or .json in their URLs, while most of them meet the other URL naming heuristics",
+            "grade": "moderate",
+            "boundary": "More than 78 GB of mobile HTTP traffic from one Italian provider on one day, grouped by host name. Mobile traffic in Italy only. The URL heuristics read request metadata, not API documentation.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "REST APIs: A Large-Scale Analysis of Compliance with Principles and Best Practices",
+                    "url": "https://consensus.app/papers/details/w:2203128a-94cb-45e8-bcfe-9669b7ea8d18/?utm_source=claude_desktop",
+                    "authors": "Carlos Rodríguez et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -1904,6 +2822,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What does that fault count say about client impact?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-47",
+            "claim": "Real REST APIs break HTTP method semantics in ways that only a sequence of calls shows: fuzzing with HTTP semantic oracles, such as a check that PUT is idempotent, found 166 faults in 36 real-world APIs",
+            "grade": "moderate",
+            "boundary": "36 real-world APIs from one research corpus, tested with nine oracles added to one fuzzer. Preprint. It counts faults that the oracles found, not their effect on clients.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Validating HTTP Semantics in REST APIs With Constructed Call Sequence Scenarios",
+                    "url": "https://consensus.app/papers/details/w:4bf40a3d-b907-49c0-bf30-1862e782fb10/?utm_source=claude_desktop",
+                    "authors": "Ömür Şahin and Andrea Arcuri",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does the 0.8% figure actually count?": [
         {
             "area": "api_design",
@@ -1940,6 +2877,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:767f932b-4e1b-4fdf-b3ac-a252fbf3d954/?utm_source=claude_desktop",
                     "authors": "Sebastian Kotstein and Justus Bogner",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does the cloud vocabulary finding not show?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-35",
+            "claim": "Providers in one domain do not share a vocabulary: across 16 cloud computing REST APIs, 90 percent of the terms (3,561 of 3,947) were used by only one provider",
+            "grade": "moderate",
+            "boundary": "16 cloud computing REST APIs and 3,947 terms. One domain only. It measures shared words, not whether clients find the APIs harder to use.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "A Lexical and Semantical Analysis on REST Cloud Computing APIs",
+                    "url": "https://consensus.app/papers/details/w:62eeff1a-f082-425d-9526-47757d28224b/?utm_source=claude_desktop",
+                    "authors": "Fabio Petrillo",
+                    "year": 2018
                 }
             ]
         }
@@ -2015,6 +2971,58 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "Asserted in [35] and [36] with no measurement. [36] states that it gives none. [29] and [30] report that academic studies of API-first are scarce. The pass 2 design-first query returned one team burndown chart, one anonymous case report and one interview thesis, and no controlled measurement",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What happened to other federated workloads under it?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-59",
+            "claim": "How a GraphQL server resolves nested fields, the N+1 problem, has a significant effect on its performance, and tools that solve it differ in how much they help",
+            "grade": "moderate",
+            "boundary": "Benchmarks and student theses on one server. Which strategy wins depends on query shape: a dependency-aware scheduler beat DataLoader batching on high fan-out queries and lost on deep linear chains (Reuterswärd 2026, Dependency-Aware Execution Scheduling in GraphQL Servers, https://consensus.app/papers/details/w:e778d196-ffbe-4128-9e1b-9abe23a66e4d/?utm_source=claude_desktop). In a federated gateway the same strategies helped some workloads and hurt others (Queirós 2023, Explorar performance com Apollo Federation, https://consensus.app/papers/details/w:6955d2bb-55e8-433e-a57b-cfeb7930a533/?utm_source=claude_desktop).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Evaluating execution strategies of GraphQL queries",
+                    "url": "https://consensus.app/papers/details/w:2f55bb94-f7b3-46a8-a5ec-862754dae5b9/?utm_source=claude_desktop",
+                    "authors": "Piotr Roksela",
+                    "year": 2020
+                },
+                {
+                    "n": 69,
+                    "title": "Prestanda i ett GraphQL-API : Ett experiment med databaser och verktyg för hantering av N+1-problemet",
+                    "url": "https://consensus.app/papers/details/w:8b629604-6aba-4f28-b92f-d7fa7c0d35a9/?utm_source=claude_desktop",
+                    "authors": "Martin Fooladi and Pontus Åkerberg",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What happened to response size in migrated systems?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-56",
+            "claim": "Moving clients from REST to GraphQL cuts response size: in seven migrated systems the JSON returned fell by 94 percent in fields and 99 percent in bytes (median), and field selection made responses up to 94 percent smaller",
+            "grade": "moderate",
+            "boundary": "Seven systems migrated from REST to GraphQL in one study, plus one NestJS benchmark. Response size only. It compares with standard REST endpoints, not with REST endpoints tuned for the client.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Migrating to GraphQL: A Practical Assessment",
+                    "url": "https://consensus.app/papers/details/w:acb147b0-1f79-4bbc-8e17-68268f3de055/?utm_source=claude_desktop",
+                    "authors": "Gleison Brito",
+                    "year": 2019
+                },
+                {
+                    "n": 14,
+                    "title": "Performance evaluation of REST and GraphQL API aproaches in data retrieval scenarios using NestJS",
+                    "url": "https://consensus.app/papers/details/w:5490c5f6-c40d-4b05-ae8b-47b7ac4d3e37/?utm_source=claude_desktop",
+                    "authors": "Kacper Stępień and Maria Skublewska‐Paszkowska",
+                    "year": 2025
+                }
+            ]
         }
     ],
     "What happened to URLs hardcoded in the client?": [
@@ -2180,6 +3188,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What kind of evidence is the producers' praise?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-43",
+            "claim": "API producers at a large API provider rated its published design rules, its API linter and its readability program positively",
+            "grade": "moderate",
+            "boundary": "API producers at one large provider rated the program in a survey and interviews. A separate controlled experiment with 34 developers (Ahmad et al., 2024, CHI EA) found about 10 percent more requirement fulfillment with the design rules and linter than with no protocol.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "API Governance at Scale",
+                    "url": "https://consensus.app/papers/details/w:f63bdf6c-0864-49e2-a485-eeec80eeaa41/?utm_source=claude_desktop",
+                    "authors": "Mak Ahmad",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What kind of tests make up most comparison studies?": [
         {
             "area": "api_design",
@@ -2258,6 +3285,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What range of REST calls did one query replace?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-57",
+            "claim": "One GraphQL query can replace many REST calls: studies report between 17 and 1,002 REST requests reduced to one GraphQL request, and for a workflow of five sequential calls, fetch time fell by a factor of 2 to 4",
+            "grade": "moderate",
+            "boundary": "Numbers from a systematic mapping study and from one tool evaluation in 2026. The gain depends on how many REST calls a workflow needs. It measures request count and fetch time, not server cost.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "GraphQL: A Systematic Mapping Study",
+                    "url": "https://consensus.app/papers/details/w:0e40c3c9-4ba3-49a0-99f9-fd950487d6cc/?utm_source=claude_desktop",
+                    "authors": "Antonio Quiña‐Mera",
+                    "year": 2023
+                },
+                {
+                    "n": 65,
+                    "title": "GraphQLify: Automated and Type Safety-Preserving GraphQL API Adoption",
+                    "url": "https://consensus.app/papers/details/w:e3f8b996-694f-4f26-9055-6198c109ef95/?utm_source=claude_desktop",
+                    "authors": "Saleh Amareen",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What recall did the REST linter reach on expert violations?": [
         {
             "area": "api_design",
@@ -2272,6 +3325,63 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "RESTRuler: Towards Automatically Identifying Violations of RESTful Design Rules in Web APIs",
                     "url": "https://consensus.app/papers/details/w:89f99340-b812-424b-b651-10467dc182fc/?utm_source=claude_desktop",
                     "authors": "Justus Bogner",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What risk did a study find in most such schemas?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-17",
+            "claim": "A majority of GraphQL APIs are open to denial of service through complex queries, because their schemas do not limit query cost",
+            "grade": "moderate",
+            "boundary": "16 commercial GraphQL schemas and 8,399 schemas mined from GitHub, analyzed in 2019. Open to denial of service means that the schema permits queries with very large responses. The study did not attack live services.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "An Empirical Study of GraphQL Schemas",
+                    "url": "https://consensus.app/papers/details/w:3a2178bf-a612-4eb3-80cc-d1fe480217ba/?utm_source=claude_desktop",
+                    "authors": "Erik Wittern et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What scheme did most interviewed microservice teams use?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-160",
+            "claim": "Most microservice teams version with a simple integer, not semantic versioning: all 17 practitioners raised the API version on a breaking change, 12 used integers such as v1 and v2, and the endpoint carried only the major version.",
+            "grade": "moderate",
+            "boundary": "17 practitioners in 11 companies with microservice APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What share of 268 APIs combined rates and quotas?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-153",
+            "claim": "Almost every commercial API sets usage limits: of 268 real-world APIs, 95.9 percent had limitations, 78.7 percent had rates, 59.7 percent had quotas and 42.5 percent had both, and these limits were usually simple, such as monthly requests or requests per second.",
+            "grade": "moderate",
+            "boundary": "268 public APIs with published plans, analyzed to build the Pricing4APIs model.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Pricing4APIs: A rigorous model for RESTful API pricings",
+                    "url": "https://consensus.app/papers/details/w:b62dcc71-f19a-43c8-928b-be47af8af9c9/?utm_source=claude_desktop",
+                    "authors": "Rafael Fresno–Aranda",
                     "year": 2024
                 }
             ]
@@ -2367,6 +3477,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share of CORS sites validated origins badly?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-30",
+            "claim": "Many CORS policies are misconfigured: of 6,862 sites in the top 50,000 that use CORS, 2,014 (29.4 percent) had at least one flaw in origin validation",
+            "grade": "moderate",
+            "boundary": "The Tranco top 50,000 websites, measured once in 2023, with 6,862 sites that use CORS. Flaws in origin validation only. A flaw is a weak validation rule, not a confirmed attack on each site.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Mind the CORS",
+                    "url": "https://consensus.app/papers/details/w:9cca90a9-267d-43c4-aa4a-8b568abf1794/?utm_source=claude_desktop",
+                    "authors": "Matteo Golinelli et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What share of custom 404 pages did this?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-91",
+            "claim": "Soft 404s are common on the web: of about 62,000 custom 404 pages found by following 11 million redirecting URIs, 47 percent returned a success code for missing content.",
+            "grade": "moderate",
+            "boundary": "Web pages reached through redirects in a web archive crawl, not API endpoints.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "Not Here, Go There: Analyzing Redirection Patterns on the Web",
+                    "url": "https://consensus.app/papers/details/w:0cd849fb-18a4-431d-809b-f9dbaec4b4c8/?utm_source=claude_desktop",
+                    "authors": "Kritika Garg et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 108,
+                    "title": "Web Redirection Patterns Unraveled: From Lost Links to Unexpected Detours",
+                    "url": "https://consensus.app/papers/details/w:c0f39c61-cbcd-4094-bd8b-6d7efbe9cd27/?utm_source=claude_desktop",
+                    "authors": "Kritika Garg et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What share of custom 404 pages returned a success code?": [
         {
             "area": "api_design",
@@ -2412,6 +3567,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share of live URIs claimed those methods?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-46",
+            "claim": "Few web resources advertise PUT, PATCH or DELETE: of 40,870 live URIs, about 55 percent claimed GET and POST in the Allow header and less than 2 percent claimed PUT, PATCH or DELETE",
+            "grade": "moderate",
+            "boundary": "Live web URIs sampled from the DMOZ directory in 2014, read from the Allow header. It does not describe APIs that publish an OpenAPI description. In 6,619 OpenAPI descriptions, the full CRUD method set (GET, PUT, POST, DELETE) was the most common method combination (Serbout et al., 2021).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Support for Various HTTP Methods on the Web",
+                    "url": "https://consensus.app/papers/details/w:1a8ba00b-7636-49e7-a080-40518ed26965/?utm_source=claude_desktop",
+                    "authors": "Sawood Alam",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What share of networks modified HTTP headers?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-53",
+            "claim": "The cache headers that a server sets do not always reach the client unchanged: 25 percent of measured networks modified HTTP headers, and 5 percent edited a preset Cache-Control header",
+            "grade": "moderate",
+            "boundary": "One measurement of HTTP header manipulation across networks, published in 2017. It measures networks that modify headers, not servers. It does not measure how often API clients are affected.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Exploring HTTP Header Manipulation In-The-Wild",
+                    "url": "https://consensus.app/papers/details/w:9c13932e-8971-49ae-b378-0127e5b8af6f/?utm_source=claude_desktop",
+                    "authors": "Gareth Tyson",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What share of OpenAPI parameters declare a checkable constraint?": [
         {
             "area": "api_design",
@@ -2450,6 +3643,91 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share of those schemas limited query cost?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-17",
+            "claim": "A majority of GraphQL APIs are open to denial of service through complex queries, because their schemas do not limit query cost",
+            "grade": "moderate",
+            "boundary": "16 commercial GraphQL schemas and 8,399 schemas mined from GitHub, analyzed in 2019. Open to denial of service means that the schema permits queries with very large responses. The study did not attack live services.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "An Empirical Study of GraphQL Schemas",
+                    "url": "https://consensus.app/papers/details/w:3a2178bf-a612-4eb3-80cc-d1fe480217ba/?utm_source=claude_desktop",
+                    "authors": "Erik Wittern et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What share of types served 75 percent of clients?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-146",
+            "claim": "With enough clients, almost every public element of a published API gets used by someone: in the 94 most popular Maven libraries, for more than half of them fewer than 2 percent of types had no client, while 12 percent of types served 75 percent of clients.",
+            "grade": "moderate",
+            "boundary": "Java library APIs on Maven Central, 829,410 client artifacts and 2.2 million dependencies. Not HTTP APIs. Type use, not behavior.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 188,
+                    "title": "API beauty is in the eye of the clients: 2.2 million Maven dependencies reveal the spectrum of client, API usages",
+                    "url": "https://consensus.app/papers/details/w:f1a99ad9-cf65-4df1-926d-c9531843176d/?utm_source=claude_desktop",
+                    "authors": "Nicolas Harrand et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What share of unchanged HTML lacked any directive?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-52",
+            "claim": "Missing or inaccurate cache directives leave reusable responses uncached: over 33 percent of unchanged HTML resources carried no Last-Modified time or other directive, 15 to 40 percent of web objects could not be cached, and proper server configuration could make more than 30 percent of uncachable objects cachable",
+            "grade": "strong",
+            "boundary": "Studies of web resources and web objects from 1999 to 2015, mostly page resources such as HTML. Web pages, not API responses. The 30 percent gain is an estimate, not a measured change.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Towards a better understanding of Web resources and server responses for improved caching",
+                    "url": "https://consensus.app/papers/details/w:4aa8def7-cfb0-4491-ab96-04c0068096c7/?utm_source=claude_desktop",
+                    "authors": "Craig E. Wills and Mikhail Mikhailov",
+                    "year": 1999
+                },
+                {
+                    "n": 54,
+                    "title": "Examining the Cacheability of User-Requested Web Resources",
+                    "url": "https://consensus.app/papers/details/w:33c08536-4bdd-4536-a054-da10330bcd90/?utm_source=claude_desktop",
+                    "authors": "Craig Wills and Mikhail Mikhailov",
+                    "year": 1999
+                },
+                {
+                    "n": 55,
+                    "title": "Web Caching Performance: How Much Is Lost Unwarily?",
+                    "url": "https://consensus.app/papers/details/w:ed5674ec-ead5-447e-a233-39f60c1b7e03/?utm_source=claude_desktop",
+                    "authors": "Junli Yuan and Chi‐Hung Chi",
+                    "year": 2003
+                },
+                {
+                    "n": 56,
+                    "title": "Cachability of Web Objects",
+                    "url": "https://consensus.app/papers/details/w:f621bd00-2736-48ce-94c9-6b164b918532/?utm_source=claude_desktop",
+                    "authors": "Xiaohui Zhang",
+                    "year": 2000
+                },
+                {
+                    "n": 57,
+                    "title": "Demystifying the Imperfect Client-Side Cache Performance of Mobile Web Browsing",
+                    "url": "https://consensus.app/papers/details/w:73ef4d84-f53f-4345-a7bd-bfc84bdc0b23/?utm_source=claude_desktop",
+                    "authors": "Xuanzhe Liu",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What share of web API version changes broke clients?": [
         {
             "area": "api_design",
@@ -2469,6 +3747,60 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What stops a retried order from being created twice?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-68",
+            "claim": "Transactional idempotency keys prevent duplicate effects from retried requests: in fault-injection runs, naive order designs created one order per retried submission, while a design with idempotency keys showed no invariant violation at about 2.7 times the median latency",
+            "grade": "moderate",
+            "boundary": "One reference design on a single PostgreSQL database, in seven fault-injection experiments with ten runs each. Preprint. The zero violations belong to the whole design, which combines idempotency keys with other patterns, not to the keys alone.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Order Systems That Do Not Lose Money: A Reference Design and Fault-Injection Evaluation of Consistency Patterns on a Single Relational Database",
+                    "url": "https://consensus.app/papers/details/w:d420c783-b035-4194-b695-171b302b8ccc/?utm_source=claude_desktop",
+                    "authors": "Nitesh Das",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What was that 99 percent cut measured against?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-56",
+            "claim": "Moving clients from REST to GraphQL cuts response size: in seven migrated systems the JSON returned fell by 94 percent in fields and 99 percent in bytes (median), and field selection made responses up to 94 percent smaller",
+            "grade": "moderate",
+            "boundary": "Seven systems migrated from REST to GraphQL in one study, plus one NestJS benchmark. Response size only. It compares with standard REST endpoints, not with REST endpoints tuned for the client.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "Migrating to GraphQL: A Practical Assessment",
+                    "url": "https://consensus.app/papers/details/w:acb147b0-1f79-4bbc-8e17-68268f3de055/?utm_source=claude_desktop",
+                    "authors": "Gleison Brito",
+                    "year": 2019
+                },
+                {
+                    "n": 14,
+                    "title": "Performance evaluation of REST and GraphQL API aproaches in data retrieval scenarios using NestJS",
+                    "url": "https://consensus.app/papers/details/w:5490c5f6-c40d-4b05-ae8b-47b7ac4d3e37/?utm_source=claude_desktop",
+                    "authors": "Kacper Stępień and Maria Skublewska‐Paszkowska",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-60",
+            "claim": "GraphQL always sends less data over the network than REST",
+            "grade": "folklore",
+            "boundary": "Asserted in [71]. Contradicted by [70], where GraphQL consistently transferred more data than REST because nested queries returned full objects",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What was the median GraphQL time per query?": [
         {
             "area": "api_design",
@@ -2483,6 +3815,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "REST vs GraphQL: A Controlled Experiment",
                     "url": "https://consensus.app/papers/details/w:5f069c01-bd32-4e5c-b74f-877775fad0e2/?utm_source=claude_desktop",
                     "authors": "Gleison Brito and Marco Túlio Valente",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What were those cost analyses evaluated against?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-58",
+            "claim": "A GraphQL response can be much larger than its query suggests, and static query cost analyses that ignore common GraphQL conventions both over-estimate and under-estimate the cost",
+            "grade": "moderate",
+            "boundary": "A formal analysis of GraphQL with experiments on its implementations, and one cost analysis tested on two commercial GraphQL APIs. The cost result compares static analyses with each other, not with a real attack.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Semantics and Complexity of GraphQL",
+                    "url": "https://consensus.app/papers/details/w:ae94d7fd-579a-4d0c-9cb4-78b0fde67a69/?utm_source=claude_desktop",
+                    "authors": "Olaf Hartig and Jorge Eduardo Pérez Pérez",
+                    "year": 2018
+                },
+                {
+                    "n": 67,
+                    "title": "A principled approach to GraphQL query cost analysis",
+                    "url": "https://consensus.app/papers/details/w:7c4302df-d289-454f-bab8-0119f5f657af/?utm_source=claude_desktop",
+                    "authors": "Alan Cha",
                     "year": 2020
                 }
             ]
@@ -2566,6 +3924,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where did that 2008 study place the cause?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-50",
+            "claim": "Websites that break HTTP do so because of their configuration, not because their servers cannot implement HTTP correctly",
+            "grade": "moderate",
+            "boundary": "Popular websites measured in 2008. Later work found that the server and proxy software itself breaks the rules: popular web servers violated core HTTP rules in default configurations (Rautenstrauch and Stock, 2024), and none of 12 popular and 3 cloud HTTP/2 proxies was fully compliant (Attia et al., 2025). The row holds for the 2008 sites and not for current server software.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Non-compliant and Proud: A Case Study of HTTP Compliance",
+                    "url": "https://consensus.app/papers/details/w:c8dd1e41-2693-4f81-95a7-af2a908cb951/?utm_source=claude_desktop",
+                    "authors": "Paul Adamczyk",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
+    "Where did that scheduler lose to DataLoader?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-59",
+            "claim": "How a GraphQL server resolves nested fields, the N+1 problem, has a significant effect on its performance, and tools that solve it differ in how much they help",
+            "grade": "moderate",
+            "boundary": "Benchmarks and student theses on one server. Which strategy wins depends on query shape: a dependency-aware scheduler beat DataLoader batching on high fan-out queries and lost on deep linear chains (Reuterswärd 2026, Dependency-Aware Execution Scheduling in GraphQL Servers, https://consensus.app/papers/details/w:e778d196-ffbe-4128-9e1b-9abe23a66e4d/?utm_source=claude_desktop). In a federated gateway the same strategies helped some workloads and hurt others (Queirós 2023, Explorar performance com Apollo Federation, https://consensus.app/papers/details/w:6955d2bb-55e8-433e-a57b-cfeb7930a533/?utm_source=claude_desktop).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Evaluating execution strategies of GraphQL queries",
+                    "url": "https://consensus.app/papers/details/w:2f55bb94-f7b3-46a8-a5ec-862754dae5b9/?utm_source=claude_desktop",
+                    "authors": "Piotr Roksela",
+                    "year": 2020
+                },
+                {
+                    "n": 69,
+                    "title": "Prestanda i ett GraphQL-API : Ett experiment med databaser och verktyg för hantering av N+1-problemet",
+                    "url": "https://consensus.app/papers/details/w:8b629604-6aba-4f28-b92f-d7fa7c0d35a9/?utm_source=claude_desktop",
+                    "authors": "Martin Fooladi and Pontus Åkerberg",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Where did the GraphQL time saving grow most?": [
         {
             "area": "api_design",
@@ -2580,6 +3983,77 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "REST vs GraphQL: A Controlled Experiment",
                     "url": "https://consensus.app/papers/details/w:5f069c01-bd32-4e5c-b74f-877775fad0e2/?utm_source=claude_desktop",
                     "authors": "Gleison Brito and Marco Túlio Valente",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Where does the RESTfulness and naming finding clearly hold?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-36",
+            "claim": "How RESTful an API is and how well it is named are largely unrelated: in Google APIs, most pairs of REST patterns and linguistic patterns showed no or a negligible relationship",
+            "grade": "moderate",
+            "boundary": "Holds for Google APIs only. A thesis on 326 endpoints of ten public APIs (Studying the Relation between Linguistic and Design Quality in RESTful APIs, Larsson et al., 2020) found a significant overall relation with eight weak and two moderate pairwise relations, but its linguistic detector proved inaccurate, so it neither confirms nor refutes the row outside Google.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Are Developers Equally Concerned About Making Their APIs RESTful and the Linguistic Quality? A Study on Google APIs",
+                    "url": "https://consensus.app/papers/details/w:05a5fcc0-3380-4386-8381-b8e248b004dc/?utm_source=claude_desktop",
+                    "authors": "Francis Palma",
+                    "year": 2021
+                },
+                {
+                    "n": 44,
+                    "title": "Are APIs with Poor Design Subject to Poor Lexicon? : A Google Perspective",
+                    "url": "https://consensus.app/papers/details/w:87d040a6-217a-41cf-8ce5-fbbb436c88f1/?utm_source=claude_desktop",
+                    "authors": "Ahmad Sadia and Osama Zarraa",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Where was the learned cost estimator tested?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-116",
+            "claim": "Static GraphQL cost analysis predicts real load worst for nested queries, and a learned estimator predicted query cost far more accurately than worst-case static analysis.",
+            "grade": "moderate",
+            "boundary": "Query-response data from public commercial APIs (Mavroudeas) and a Node.js testbed with several static tools (Schwertfeger thesis).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 143,
+                    "title": "Learning GraphQL Query Cost",
+                    "url": "https://consensus.app/papers/details/w:ac6a4a2d-8768-46e9-83bc-5b5360a8f2e2/?utm_source=claude_desktop",
+                    "authors": "Georgios Mavroudeas et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 144,
+                    "title": "En empirisk utvärdering av ett nytt adaptivt verktyg för statisk kostnadsanalys av frågor i GraphQL-API:er",
+                    "url": "https://consensus.app/papers/details/w:51790f90-76f5-4f57-87de-80a8b37a8e63/?utm_source=claude_desktop",
+                    "authors": "Alina Schwertfeger et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where were most regressions in one cloud API?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-23",
+            "claim": "A new version of a provider's REST API can break requests that worked before, in the service as well as in its specification: 17 versions of one cloud API held 14 regressions, 5 in the specifications and 9 in the services",
+            "grade": "moderate",
+            "boundary": "17 versions of the Azure networking APIs deployed between 2016 and 2019, tested with a stateful fuzzer. One provider and one API family. The count shows that regressions occur, not how often they occur elsewhere.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Differential regression testing for REST APIs",
+                    "url": "https://consensus.app/papers/details/w:b2fa3ba4-a171-4e6c-a6f9-0c8fa4470aed/?utm_source=claude_desktop",
+                    "authors": "Patrice Godefroid et al.",
                     "year": 2020
                 }
             ]
@@ -2600,6 +4074,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:5102f8a3-21b3-44cb-be8b-3b4329d67f0b/?utm_source=claude_desktop",
                     "authors": "Francis Palma",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which change did developers classify more slowly?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-152",
+            "claim": "Developers find a behavioral change harder and slower to classify against semantic versioning than a binary change, and redundant functionality in an API makes more endpoints and consumers break.",
+            "grade": "moderate",
+            "boundary": "One master's thesis with interviews and controlled experiments. The abstract does not give the number of participants.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 194,
+                    "title": "An empirical investigation into problems caused by breaking changes in API evolution",
+                    "url": "https://consensus.app/papers/details/w:444701c2-68b4-4aaf-b946-034991e376af/?utm_source=claude_desktop",
+                    "authors": "Erik Dackebro",
+                    "year": 2019
                 }
             ]
         }
@@ -2632,6 +4125,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Navigational Support for Non HATEOAS-Compliant Web-Based APIs",
                     "url": "https://consensus.app/papers/details/w:aa84b7d8-ea9b-4973-bf5e-f85be17290b3/?utm_source=claude_desktop",
                     "authors": "Sebastian Kotstein and Christian Decker",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which errors does a syntactic spec diff make?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-64",
+            "claim": "A diff of two API specifications sees structural changes and misses behavioral ones: the standard OpenAPI diff tool detects no behavioral change, and in one cloud API, 9 of 14 regressions were in the service and not in its specification",
+            "grade": "moderate",
+            "boundary": "The OpenAPI diff tool evaluation and 17 versions of one cloud API. A 2026 study of 624 version pairs from six providers adds that syntactic diffs also flag changes as breaking that are not, so a diff errs in both directions.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Managing API Evolution in Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/w:b9c6e234-869a-4c6e-8d96-0f0559b991a1/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher",
+                    "year": 2024
+                },
+                {
+                    "n": 26,
+                    "title": "Differential regression testing for REST APIs",
+                    "url": "https://consensus.app/papers/details/w:b2fa3ba4-a171-4e6c-a6f9-0c8fa4470aed/?utm_source=claude_desktop",
+                    "authors": "Patrice Godefroid et al.",
                     "year": 2020
                 }
             ]
@@ -2828,6 +4347,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which method set came right after full CRUD?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-107",
+            "claim": "In OpenAPI descriptions, the most common method set is full CRUD (GET, PUT, POST, DELETE), followed by read-only GET APIs and then GET-and-POST-only APIs, with POST-only RPC APIs a smaller group.",
+            "grade": "moderate",
+            "boundary": "6,619 OpenAPI descriptions mined from open source repositories, 2021.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 136,
+                    "title": "From OpenAPI Fragments to API Pattern Primitives and Design Smells",
+                    "url": "https://consensus.app/papers/details/w:43b7a6ce-c3d0-4904-93b0-c02baec08f63/?utm_source=claude_desktop",
+                    "authors": "Souhaila Serbout et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which method set is most common in OpenAPI descriptions?": [
         {
             "area": "api_design",
@@ -2843,6 +4381,82 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:43b7a6ce-c3d0-4904-93b0-c02baec08f63/?utm_source=claude_desktop",
                     "authors": "Souhaila Serbout et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which methods did most live URIs advertise?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-46",
+            "claim": "Few web resources advertise PUT, PATCH or DELETE: of 40,870 live URIs, about 55 percent claimed GET and POST in the Allow header and less than 2 percent claimed PUT, PATCH or DELETE",
+            "grade": "moderate",
+            "boundary": "Live web URIs sampled from the DMOZ directory in 2014, read from the Allow header. It does not describe APIs that publish an OpenAPI description. In 6,619 OpenAPI descriptions, the full CRUD method set (GET, PUT, POST, DELETE) was the most common method combination (Serbout et al., 2021).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Support for Various HTTP Methods on the Web",
+                    "url": "https://consensus.app/papers/details/w:1a8ba00b-7636-49e7-a080-40518ed26965/?utm_source=claude_desktop",
+                    "authors": "Sawood Alam",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "Which of the three cloud APIs followed fewest practices?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-49",
+            "claim": "Even the REST APIs of major cloud providers follow only part of the published best practices: Google Cloud followed 66 percent, OpenStack 62 percent and OCCI 56 percent of 73 practices",
+            "grade": "moderate",
+            "boundary": "The REST APIs of three cloud computing providers, checked against 73 practices in 2016. Three APIs in one domain. The result describes those APIs in 2016.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Are REST APIs for Cloud Computing Well-Designed? An Exploratory Study",
+                    "url": "https://consensus.app/papers/details/w:557d601c-1b9c-43c7-b0d8-94742aad600e/?utm_source=claude_desktop",
+                    "authors": "Fabio Petrillo",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which oracles found 166 faults across 36 APIs?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-47",
+            "claim": "Real REST APIs break HTTP method semantics in ways that only a sequence of calls shows: fuzzing with HTTP semantic oracles, such as a check that PUT is idempotent, found 166 faults in 36 real-world APIs",
+            "grade": "moderate",
+            "boundary": "36 real-world APIs from one research corpus, tested with nine oracles added to one fuzzer. Preprint. It counts faults that the oracles found, not their effect on clients.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Validating HTTP Semantics in REST APIs With Constructed Call Sequence Scenarios",
+                    "url": "https://consensus.app/papers/details/w:4bf40a3d-b907-49c0-bf30-1862e782fb10/?utm_source=claude_desktop",
+                    "authors": "Ömür Şahin and Andrea Arcuri",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which quality did the largest share of metrics address?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-70",
+            "claim": "Research on web API usability metrics is thin: a mapping study found 96 usability metrics, 40 percent of them about learnability, and only 14 percent explicitly about web APIs.",
+            "grade": "moderate",
+            "boundary": "Published literature on API usability metrics up to 2024.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "Web API Usability: A Systematic Mapping Study",
+                    "url": "https://consensus.app/papers/details/w:5be90a7e-9bea-43d2-9b38-7ce2a510526c/?utm_source=claude_desktop",
+                    "authors": "Ariel Machini et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -2972,6 +4586,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "The belief is documented in [34]. Searched for and contradicted by [13], [15] and [17], where REST was faster for flat queries and large results",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Which tests exposed such faults in real APIs?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-47",
+            "claim": "Real REST APIs break HTTP method semantics in ways that only a sequence of calls shows: fuzzing with HTTP semantic oracles, such as a check that PUT is idempotent, found 166 faults in 36 real-world APIs",
+            "grade": "moderate",
+            "boundary": "36 real-world APIs from one research corpus, tested with nine oracles added to one fuzzer. Preprint. It counts faults that the oracles found, not their effect on clients.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Validating HTTP Semantics in REST APIs With Constructed Call Sequence Scenarios",
+                    "url": "https://consensus.app/papers/details/w:4bf40a3d-b907-49c0-bf30-1862e782fb10/?utm_source=claude_desktop",
+                    "authors": "Ömür Şahin and Andrea Arcuri",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Whose views does the program rating cover?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-43",
+            "claim": "API producers at a large API provider rated its published design rules, its API linter and its readability program positively",
+            "grade": "moderate",
+            "boundary": "API producers at one large provider rated the program in a survey and interviews. A separate controlled experiment with 34 developers (Ahmad et al., 2024, CHI EA) found about 10 percent more requirement fulfillment with the design rules and linter than with no protocol.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "API Governance at Scale",
+                    "url": "https://consensus.app/papers/details/w:f63bdf6c-0864-49e2-a485-eeec80eeaa41/?utm_source=claude_desktop",
+                    "authors": "Mak Ahmad",
+                    "year": 2024
+                }
+            ]
         }
     ],
     "Why do authors say hypermedia stays rare?": [

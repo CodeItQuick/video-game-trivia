@@ -309,5 +309,203 @@ const apiDeveloperQuestions = [
         tags: ['HTTP Semantics & Caching', 'Conformance'],
         explanation: 'When 9,990 live hosts were tested against 106 HTTP rules, most broke at least one. Full conformance is rare in deployed systems. The studies do not show that each violation breaks a client.'
     },
+    {
+        setup: 'A 2019 study analyzed 16 commercial GraphQL schemas and over 8,000 schemas from GitHub.',
+        question: 'What share of those schemas limited query cost?',
+        a: 'Every one',
+        b: 'About two thirds',
+        c: 'A minority',
+        e: 'Nearly all',
+        mmr: 200,
+        tags: ['Query Styles', 'Query Cost'],
+        explanation: 'A majority of the schemas did not limit query cost, so only a minority did. Those open schemas permit queries with very large responses. The study examined schema definitions, not live services.'
+    },
+    {
+        setup: 'Your client broke after a cloud provider shipped a new API version. The spec looked the same.',
+        question: 'Where were most regressions in one cloud API?',
+        a: 'Client SDKs',
+        b: 'The docs',
+        c: 'The services',
+        e: 'Load balancers',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Regressions'],
+        explanation: 'Of 14 regressions in 17 versions of one cloud API family, 9 were in the services and 5 in the specifications. So an unchanged spec does not mean unchanged behavior. It is one provider and one API family.'
+    },
+    {
+        setup: 'Your internal team skips naming reviews because only colleagues call its private API.',
+        question: 'How did private APIs compare on naming quality?',
+        a: 'Best overall',
+        b: 'Same as public',
+        c: 'Worst overall',
+        e: 'Above partner',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'API Visibility'],
+        explanation: 'In a study of 37 REST APIs, private APIs had the poorest linguistic design of the three types. An automated detector from one research group made the judgment.'
+    },
+    {
+        setup: 'A rule checker runs over your OpenAPI file and reports 20 REST rule violations.',
+        question: 'How does 20 compare with the public median?',
+        a: 'Far above',
+        b: 'Far below',
+        c: 'Near median',
+        e: 'Worst recorded',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'Static analysis of more than 2,300 public OpenAPI descriptions found a median of 20 REST rule violations per API. The tool had 68 percent recall, so the real median can be higher.'
+    },
+    {
+        setup: 'A study followed seven systems that moved their clients from REST to GraphQL.',
+        question: 'By how much did median JSON bytes fall after migration?',
+        a: 'About 10 percent',
+        b: 'About 50 percent',
+        c: 'About 99 percent',
+        e: 'About 25 percent',
+        mmr: 200,
+        tags: ['Query Styles', 'Response Size'],
+        explanation: 'The median fall was 94 percent in fields and 99 percent in bytes. A NestJS benchmark found field selection made responses up to 94 percent smaller. The study measured response size only.'
+    },
+    {
+        setup: 'Your API reflects any Origin header back in its CORS response without a check.',
+        question: 'What share of CORS sites validated origins badly?',
+        a: 'Under 1 percent',
+        b: 'About 10 percent',
+        c: 'About 30 percent',
+        e: 'About 70 percent',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'CORS'],
+        explanation: 'Of 6,862 CORS sites in the top 50,000, 2,014 (29.4 percent) had at least one flaw in origin validation. The scan ran once in 2023. A flaw is a weak rule, not a confirmed attack.'
+    },
+    {
+        setup: 'A teammate says your API follows REST design patterns, so its names must be good too.',
+        question: 'How related were REST patterns and naming in Google APIs?',
+        a: 'Strongly linked',
+        b: 'Inversely linked',
+        c: 'Largely unrelated',
+        e: 'Perfectly linked',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Naming'],
+        explanation: 'In Google APIs, most pairs of REST patterns and linguistic patterns showed no or a negligible relationship. Good REST structure does not imply good names there.'
+    },
+    {
+        setup: 'Your PUT handler appends a new row on every call instead of replacing the resource.',
+        question: 'Which tests exposed such faults in real APIs?',
+        a: 'Single requests',
+        b: 'Schema checks',
+        c: 'Call sequences',
+        e: 'Load tests',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Methods'],
+        explanation: 'Fuzzing with HTTP semantic oracles, such as a check that PUT is idempotent, found 166 faults in 36 real APIs. These faults show only in a sequence of calls. The count is from one corpus and one fuzzer, in a preprint.'
+    },
+    {
+        setup: 'Studies counted how many REST requests one GraphQL request replaced.',
+        question: 'What range of REST calls did one query replace?',
+        a: '1 to 3',
+        b: '5 to 10',
+        c: '17 to 1,002',
+        e: 'Only one',
+        mmr: 200,
+        tags: ['Query Styles', 'Round Trips'],
+        explanation: 'Studies report between 17 and 1,002 REST requests reduced to one GraphQL request. The size of the gain depends on how many REST calls the workflow needs. The numbers measure request count, not server cost.'
+    },
+    {
+        setup: 'Your browser client fails a CORS check. A teammate blames the browser.',
+        question: 'What did research name as a cause of misconfiguration?',
+        a: 'Browser bugs',
+        b: 'Slow servers',
+        c: 'Policy complexity',
+        e: 'Old TLS',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'CORS'],
+        explanation: 'A 2018 measurement study found that developers do not understand CORS well. It offers the policy model and its interactions with other web mechanisms as the possible cause. It did not survey developers.'
+    },
+    {
+        setup: 'Your team writes a REST style guide that demands simple and intuitive URIs.',
+        question: 'How did the 32 guides read simple and intuitive?',
+        a: 'Identically',
+        b: 'Numerically',
+        c: 'Differently',
+        e: 'Precisely',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Style Guides'],
+        explanation: 'The comparison of 32 company guidelines found different readings of simple and intuitive. It compared the text of guidelines, not the APIs built with them.'
+    },
+    {
+        setup: 'Your HTML pages never change but ship with no Last-Modified time or other cache directive.',
+        question: 'What share of unchanged HTML lacked any directive?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Over a third',
+        e: 'Nearly all',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'Studies from 1999 to 2015 found that over 33 percent of unchanged HTML resources carried no Last-Modified time or other directive, so reusable responses went uncached. The data covers web pages, not API responses.'
+    },
+    {
+        setup: 'Your GraphQL query is ten lines long. A teammate expects a small response.',
+        question: 'What did formal analysis find about GraphQL response size?',
+        a: 'Matches query length',
+        b: 'Always smaller',
+        c: 'Can be huge',
+        e: 'Fixed per field',
+        mmr: 200,
+        tags: ['Query Styles', 'Query Cost'],
+        explanation: 'A formal analysis with experiments on GraphQL implementations found that responses can be much larger than the query suggests. Nested lists multiply the result. A short query does not promise a small response.'
+    },
+    {
+        setup: 'Your team labels a release under semantic versioning. One change alters behavior, one alters a signature.',
+        question: 'Which change did developers classify more slowly?',
+        a: 'The signature',
+        b: 'Both equally',
+        c: 'The behavior',
+        e: 'Neither one',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Semantic Versioning'],
+        explanation: 'In one thesis with interviews and controlled experiments, developers found a behavioral change harder and slower to classify than a binary change. The abstract does not give the number of participants.'
+    },
+    {
+        setup: 'A large API provider published design rules, an API linter and a readability program for its teams.',
+        question: 'How did that provider\'s API producers rate the program?',
+        a: 'Negatively',
+        b: 'Neutrally',
+        c: 'Positively',
+        e: 'Not rated',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Design Program'],
+        explanation: 'API producers at the provider rated its design rules, linter and readability program positively in a survey and interviews. This is their rating, not a measured effect.'
+    },
+    {
+        setup: 'You debug a client that sees a different Cache-Control value than your server sent.',
+        question: 'What share of networks modified HTTP headers?',
+        a: 'Almost none',
+        b: 'About half',
+        c: 'One quarter',
+        e: 'Nearly all',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Header Integrity'],
+        explanation: 'A 2017 measurement found that 25 percent of networks modified HTTP headers, and 5 percent edited a preset Cache-Control header. It measured networks, not how often API clients are affected.'
+    },
+    {
+        setup: 'Your team picks a tool to fix N+1 resolution, one database call per nested item.',
+        question: 'How did N+1 fixing tools compare in benchmarks?',
+        a: 'All equally helpful',
+        b: 'None helped',
+        c: 'Varied in benefit',
+        e: 'All hurt speed',
+        mmr: 200,
+        tags: ['Query Styles', 'Nested Resolution'],
+        explanation: 'Benchmarks found that N+1 resolution has a significant effect on performance and that the tools that solve it differ in how much they help. Which tool wins also depends on query shape.'
+    },
+    {
+        setup: 'Your microservice API takes a breaking change, so you raise its version.',
+        question: 'What did interviewed teams put in the endpoint path?',
+        a: 'Full semver',
+        b: 'Release date',
+        c: 'Major version',
+        e: 'Build number',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Versioning'],
+        explanation: 'All 17 practitioners raised the version on a breaking change, 12 used plain integers, and the endpoint carried only the major version. The data comes from 11 companies with microservice APIs.'
+    },
 ];
 exports.default = apiDeveloperQuestions;

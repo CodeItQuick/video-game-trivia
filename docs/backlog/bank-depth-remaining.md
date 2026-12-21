@@ -1192,7 +1192,7 @@ Turn on `topicsPickable` for the bank, as QUIZ-340 did.
 ---
 
 ### QUIZ-1073 · Grow the APIs & HTTP bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1071
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1206,6 +1206,8 @@ About 72 questions, 18 a tier, to a bank of about 184, as QUIZ-341 did.
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 72 questions appended, 18 a tier, to 184. The grid reads 46, 48, 38, 52, and the floor is ratcheted to 38. No claim carries more than five questions. All gates read 0 flagged after 14 form fixes. One question moved to the second-place method set, because a rewrite in its tier already asked for the first. One stem was reworded, because a rewrite already used it. The entry diff reads 72 added, 0 changed, 0 removed.
 
 ---
 
@@ -1790,7 +1792,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1070 | Map the APIs & HTTP ledger to the bank at L4 | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1071 | Grow the APIs & HTTP bank, round 1 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1072 | Offer the APIs & HTTP topics in the picker | E74 APIs & HTTP Bank Depth | P2 | Yes |
-| QUIZ-1073 | Grow the APIs & HTTP bank, round 2 of five | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1073 | Grow the APIs & HTTP bank, round 2 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1074 | Grow the APIs & HTTP bank, round 3 of five | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1075 | Grow the APIs & HTTP bank, round 4 of five | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1076 | Grow the APIs & HTTP bank, round 5 of five | E74 APIs & HTTP Bank Depth | P2 | No |

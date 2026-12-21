@@ -309,5 +309,203 @@ const apiConsumerQuestions = [
         tags: ['HTTP Semantics & Caching', 'Caching'],
         explanation: 'On one major CDN in 2019, JSON formed a growing majority of HTTP requests, and more than 55 percent of JSON traffic was uncacheable. The figure comes from one CDN, where mobile apps made at least half of the JSON traffic.'
     },
+    {
+        setup: 'You launch a public GraphQL API. Its schema places no limit on query cost.',
+        question: 'What risk did a study find in most such schemas?',
+        a: 'SQL injection attacks',
+        b: 'Stolen session tokens',
+        c: 'Denial of service',
+        e: 'Cross-site scripting attacks',
+        mmr: 100,
+        tags: ['Query Styles', 'Query Cost'],
+        explanation: 'A 2019 study found that a majority of GraphQL schemas permit queries with very large responses, because they do not limit query cost. That leaves them open to denial of service. The study analyzed schemas and did not attack live services.'
+    },
+    {
+        setup: 'A teammate set up CORS on your API in an hour. He says CORS is simple.',
+        question: 'What did a measurement of real CORS deployments find?',
+        a: 'Rare mistakes',
+        b: 'Safe defaults',
+        c: 'Poor understanding',
+        e: 'Strong tooling',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'CORS'],
+        explanation: 'A 2018 measurement study concluded that developers do not understand CORS well, and that its policy model and its interactions with other web mechanisms lead to misconfiguration. The study offers that as a cause. It did not survey developers directly.'
+    },
+    {
+        setup: 'You integrate with several cloud provider APIs and expect them to use the same words for things.',
+        question: 'How much vocabulary do cloud REST APIs share?',
+        a: 'Most terms',
+        b: 'About half',
+        c: 'Very little',
+        e: 'All core terms',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Vocabulary'],
+        explanation: 'Across 16 cloud computing REST APIs, 90 percent of the terms were used by only one provider. Providers in that domain do not share a vocabulary.'
+    },
+    {
+        setup: 'A missing page on your site shows a friendly error page with status 200.',
+        question: 'What share of custom 404 pages did this?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Nearly half',
+        e: 'Nearly all',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Status Codes'],
+        explanation: 'Of about 62,000 custom 404 pages found through redirecting URIs, 47 percent returned a success code for missing content. These soft 404s were web pages in an archive crawl, not API endpoints.'
+    },
+    {
+        setup: 'You migrate a client from standard REST endpoints to GraphQL queries that select only the needed fields.',
+        question: 'What happened to response size in migrated systems?',
+        a: 'Grew slightly',
+        b: 'Stayed the same',
+        c: 'Fell sharply',
+        e: 'Doubled',
+        mmr: 100,
+        tags: ['Query Styles', 'Response Size'],
+        explanation: 'In seven systems migrated from REST to GraphQL, the JSON returned fell by 94 percent in fields and 99 percent in bytes, median. The comparison is with standard REST endpoints, not with endpoints tuned for the client.'
+    },
+    {
+        setup: 'Your client retries a POST that creates an order after a network timeout.',
+        question: 'What stops a retried order from being created twice?',
+        a: 'Shorter timeouts',
+        b: 'Fewer retries',
+        c: 'Idempotency keys',
+        e: 'Larger payloads',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Idempotency'],
+        explanation: 'In fault-injection runs, a naive order design created one order per retried submission, and a design with idempotency keys showed no violation. The result comes from one reference design on one database, where the keys worked with other patterns.'
+    },
+    {
+        setup: 'You survey API developers on whether consistent URI naming helps them.',
+        question: 'How did surveyed developers judge well-named APIs?',
+        a: 'Harder to read',
+        b: 'No different',
+        c: 'Easier to read',
+        e: 'Slower to learn',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Naming'],
+        explanation: 'API developers in a survey judged that APIs which follow linguistic patterns are easier to understand and read. This is their judgment, not measured comprehension.'
+    },
+    {
+        setup: 'A teammate assumes most web resources advertise PUT and DELETE in their Allow header.',
+        question: 'What share of live URIs claimed those methods?',
+        a: 'Roughly half',
+        b: 'One in three',
+        c: 'Very few',
+        e: 'Almost all',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Methods'],
+        explanation: 'Of 40,870 live URIs read in 2014, about 55 percent claimed GET and POST in the Allow header and less than 2 percent claimed PUT, PATCH or DELETE. The sample is web URIs. APIs that publish an OpenAPI description show a different picture.'
+    },
+    {
+        setup: 'A mobile screen needs five REST calls in sequence before it can render. You replace them with one GraphQL request.',
+        question: 'How did one GraphQL request change fetch time?',
+        a: 'No change',
+        b: 'Twice as slow',
+        c: 'Several times faster',
+        e: 'Slightly slower',
+        mmr: 100,
+        tags: ['Query Styles', 'Round Trips'],
+        explanation: 'For a workflow of five sequential calls, fetch time fell by a factor of 2 to 4 with one GraphQL request. The gain depends on how many REST calls a workflow needs. The study measured fetch time, not server cost.'
+    },
+    {
+        setup: 'Your client worked against version 1 of a cloud API. The provider ships version 2 with no announced changes.',
+        question: 'What did fuzzing of new cloud API versions find?',
+        a: 'No regressions',
+        b: 'Only typos',
+        c: 'Real regressions',
+        e: 'Faster responses',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Regressions'],
+        explanation: 'A stateful fuzzer found 14 regressions in 17 versions of one cloud API family, in the specifications and in the services. So a new version can break requests that worked before. The count shows that regressions occur, not how often elsewhere.'
+    },
+    {
+        setup: 'A teammate says naming patterns in URIs are cosmetic and developers do not care about them.',
+        question: 'What did a developer survey say about naming patterns?',
+        a: 'Irrelevant',
+        b: 'Distracting',
+        c: 'Helpful',
+        e: 'Confusing',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Naming'],
+        explanation: 'Surveyed API developers judged that APIs which follow linguistic patterns are easier to understand. The survey reports what developers think, not a measured effect.'
+    },
+    {
+        setup: 'You sort thousands of OpenAPI descriptions by the HTTP methods that each one uses.',
+        question: 'Which method set came right after full CRUD?',
+        a: 'POST only',
+        b: 'GET and POST',
+        c: 'GET only',
+        e: 'DELETE only',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Methods'],
+        explanation: 'In 6,619 OpenAPI descriptions mined from open source repositories, full CRUD (GET, PUT, POST, DELETE) was the most common method set. Read-only GET APIs came next, then GET and POST. POST-only RPC APIs were a smaller group.'
+    },
+    {
+        setup: 'A teammate judges the cost of a GraphQL query by how short its text looks.',
+        question: 'How reliable is query length as a response-size guide?',
+        a: 'Very reliable',
+        b: 'Exact',
+        c: 'Quite unreliable',
+        e: 'Mostly reliable',
+        mmr: 100,
+        tags: ['Query Styles', 'Query Cost'],
+        explanation: 'A formal analysis of GraphQL found that a response can be much larger than its query suggests. A short query over nested lists can return a huge result. Query text length is not a safe guide to cost.'
+    },
+    {
+        setup: 'Your team wants a version scheme for a new microservice API.',
+        question: 'What scheme did most interviewed microservice teams use?',
+        a: 'Date stamps',
+        b: 'Semantic versions',
+        c: 'Plain integers',
+        e: 'Git hashes',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Versioning'],
+        explanation: 'Of 17 practitioners in 11 companies, 12 used integers such as v1 and v2, and the endpoint carried only the major version. All of them raised the version on a breaking change. The data is interviews only.'
+    },
+    {
+        setup: 'Your team wonders if microservice API patterns, named reusable designs, make APIs easier to understand.',
+        question: 'What did an experiment find for most microservice patterns?',
+        a: 'Slower answers',
+        b: 'No effect',
+        c: 'Better understanding',
+        e: 'More errors',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'API Patterns'],
+        explanation: 'In a controlled experiment, five of six microservice API patterns made participants answer faster or more correctly. Most of the effects were small.'
+    },
+    {
+        setup: 'A teammate says a perfect cache hit ratio helps mobile page loads as much as desktop ones.',
+        question: 'How did the mobile gain compare?',
+        a: 'Twice as large',
+        b: 'About the same',
+        c: 'Much smaller',
+        e: 'Slightly larger',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'In a controlled reproduction, a perfect cache hit ratio cut median page load time by 34 percent on desktop but by only 13 percent on mobile. The test used mobile devices with slow CPUs in 2016.'
+    },
+    {
+        setup: 'Your GraphQL server loads the books of each author with one database call per author.',
+        question: 'What did benchmarks find this resolution choice affects?',
+        a: 'Schema validity',
+        b: 'Response format',
+        c: 'Server performance',
+        e: 'Client caching',
+        mmr: 100,
+        tags: ['Query Styles', 'Nested Resolution'],
+        explanation: 'How a GraphQL server resolves nested fields, the N+1 problem, has a significant effect on its performance. Tools that solve it differ in how much they help. The evidence comes from benchmarks and theses on single servers.'
+    },
+    {
+        setup: 'Your API allows 100 requests a minute with a fixed window counter. A client bursts at the minute boundary.',
+        question: 'What can a burst at the boundary let through?',
+        a: 'About 100',
+        b: 'About 50',
+        c: 'About 200',
+        e: 'About 1,000',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limiting'],
+        explanation: 'A fixed window resets at the boundary, so a client can use the full limit at the end of one window and again at the start of the next. That admits about twice the limit in one span. Only a sliding window log enforces the limit exactly in the tests.'
+    },
 ];
 exports.default = apiConsumerQuestions;

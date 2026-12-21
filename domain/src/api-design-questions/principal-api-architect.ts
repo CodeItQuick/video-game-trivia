@@ -307,6 +307,204 @@ const principalApiArchitectQuestions = [
         tags: ['HTTP Semantics & Caching', 'Conformance'],
         explanation: 'Almost no deployed HTTP system conforms fully: most of 9,990 hosts broke at least one rule, and about 1 percent of OpenAPI documents had no violation. The sources do not show that each violation breaks a client.'
     },
+    {
+        setup: 'You choose a static GraphQL cost analyzer from a study that compared several of them.',
+        question: 'What were those cost analyses evaluated against?',
+        a: 'Real attacks',
+        b: 'Production incidents',
+        c: 'One another',
+        e: 'User surveys',
+        mmr: 400,
+        tags: ['Query Styles', 'Query Cost'],
+        explanation: 'The cost study compared static analyses with each other on two commercial APIs. It did not test them against a real attack. An analyzer that wins that comparison is not thereby proven to stop denial of service.'
+    },
+    {
+        setup: 'You must justify a new limit to a client with a strict success-rate target.',
+        question: 'What can predict their success rate under the limit?',
+        a: 'Nothing reliable',
+        b: 'Only a launch',
+        c: 'Workload model',
+        e: 'Vendor tables',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limit Impact'],
+        explanation: 'One analytical model predicted client success and failure rates from workload and limit with a low error, validated on a private cloud and on Google Cloud. It covers microservice back ends, and few other studies exist.'
+    },
+    {
+        setup: 'Across 16 cloud APIs, 90 percent of terms belonged to a single provider.',
+        question: 'What does the cloud vocabulary finding not show?',
+        a: 'Term overlap',
+        b: 'Provider count',
+        c: 'Client difficulty',
+        e: 'Term count',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Study Scope'],
+        explanation: 'The study measured how many words the providers share. It did not measure whether clients find the APIs harder to use, and it covers the cloud domain only.'
+    },
+    {
+        setup: 'A fuzzer with nine semantic oracles found 166 faults in 36 real APIs.',
+        question: 'What does that fault count say about client impact?',
+        a: 'Severe impact',
+        b: 'Minor impact',
+        c: 'Unmeasured impact',
+        e: 'Mostly harmless',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Methods'],
+        explanation: 'The 166 faults are what the oracles found in one research corpus with one fuzzer, in a preprint. The count shows that method semantics break in real APIs. It does not measure the effect on clients.'
+    },
+    {
+        setup: 'Your federated GraphQL gateway adopts a batching strategy. It sped up one benchmark workload.',
+        question: 'What happened to other federated workloads under it?',
+        a: 'All sped up',
+        b: 'All unchanged',
+        c: 'Some got slower',
+        e: 'All crashed',
+        mmr: 400,
+        tags: ['Query Styles', 'Nested Resolution'],
+        explanation: 'In a federated gateway, the same resolution strategies helped some workloads and hurt others. A gain on one workload does not carry to the rest. The evidence is from benchmarks and student theses.'
+    },
+    {
+        setup: 'You move APIs to a new management platform. You expect it to support your limit techniques.',
+        question: 'What did research find about platform support for limits?',
+        a: 'Universal support',
+        b: 'Standard config',
+        c: 'Gaps exist',
+        e: 'Limits unneeded',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limit Config'],
+        explanation: 'Some API management platforms do not support the techniques a provider needs, and no shared standard exists for limit configuration. The finding comes from real API patterns and 268 commercial APIs.'
+    },
+    {
+        setup: 'Your lead extends the Google finding, that RESTfulness and naming are unrelated, to every public API.',
+        question: 'Where does the RESTfulness and naming finding clearly hold?',
+        a: 'All public APIs',
+        b: 'Private APIs',
+        c: 'Google APIs',
+        e: 'IoT APIs',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Study Scope'],
+        explanation: 'The finding holds for Google APIs. A thesis on ten other public APIs found weak relations but used an inaccurate detector, so it neither confirms nor refutes the finding outside Google.'
+    },
+    {
+        setup: 'A reviewer applies the .php and .json URL finding to all published API documentation.',
+        question: 'What did the URL extension study actually read?',
+        a: 'API documentation',
+        b: 'OpenAPI files',
+        c: 'Request metadata',
+        e: 'Source code',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'URL Design'],
+        explanation: 'The study grouped 78 GB of mobile HTTP traffic from one Italian provider by host name. Its URL heuristics read request metadata, not API documentation, so it covers mobile traffic in Italy only.'
+    },
+    {
+        setup: 'You plan production bandwidth from the gRPC against REST payload benchmarks.',
+        question: 'What did the gRPC payload benchmarks run on?',
+        a: 'Production traffic',
+        b: 'Mobile networks',
+        c: 'Test setups',
+        e: 'User surveys',
+        mmr: 400,
+        tags: ['Query Styles', 'Binary Protocols'],
+        explanation: 'The payload results come from bench tests on test setups, in journal, conference and student work. They show smaller payloads for gRPC, but no production traffic was measured.'
+    },
+    {
+        setup: 'You design API plans and must choose rate limits, quotas or both.',
+        question: 'What share of 268 APIs combined rates and quotas?',
+        a: 'About 5 percent',
+        b: 'About 90 percent',
+        c: 'About 43 percent',
+        e: 'About 20 percent',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Usage Limits'],
+        explanation: 'Of 268 commercial APIs, 78.7 percent had rates, 59.7 percent had quotas and 42.5 percent had both. The limits were usually simple. The data comes from published plans.'
+    },
+    {
+        setup: 'Your architect says the 32 style guide comparison proves inconsistent guides yield worse APIs.',
+        question: 'What did the style guide comparison actually examine?',
+        a: 'Shipped APIs',
+        b: 'Client defects',
+        c: 'Guideline text',
+        e: 'Usage logs',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Study Scope'],
+        explanation: 'The study compared the text of 32 published guideline sets and interviewed 16 experts. It did not examine the APIs built with the guidelines, so it says nothing about their quality.'
+    },
+    {
+        setup: 'You benchmark your API against the best-practice scores of Google Cloud, OpenStack and OCCI.',
+        question: 'Which of the three cloud APIs followed fewest practices?',
+        a: 'Google Cloud',
+        b: 'OpenStack',
+        c: 'OCCI interface',
+        e: 'All equal',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'REST Constraints'],
+        explanation: 'Against 73 practices in 2016, Google Cloud followed 66 percent, OpenStack 62 percent and OCCI 56 percent. The result covers three APIs in one domain, as they stood in 2016.'
+    },
+    {
+        setup: 'You plan to trust a learned cost estimator on your private internal GraphQL API.',
+        question: 'Where was the learned cost estimator tested?',
+        a: 'Private enterprise APIs',
+        b: 'Mobile clients',
+        c: 'Public commercial APIs',
+        e: 'Simulated traffic only',
+        mmr: 400,
+        tags: ['Query Styles', 'Cost Estimation'],
+        explanation: 'The learned estimator used query-response data from public commercial APIs. A thesis also tested static tools on a Node.js testbed. No private internal API was tested, so its accuracy there is unmeasured.'
+    },
+    {
+        setup: 'Your public library API has 2,000 types. A teammate proposes removing the ones few clients use.',
+        question: 'In popular Maven libraries, how many types had no client?',
+        a: 'Over half',
+        b: 'About a quarter',
+        c: 'Under 2 percent',
+        e: 'About 10 percent',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'API Usage'],
+        explanation: 'For more than half of the 94 most popular Maven libraries, fewer than 2 percent of types had no client. With enough clients, almost every element gets used. The data is Java libraries and type use, not HTTP APIs.'
+    },
+    {
+        setup: 'One provider\'s producers praised its rules, linter and readability program in surveys and interviews.',
+        question: 'Whose views does the program rating cover?',
+        a: 'API consumers',
+        b: 'Outside experts',
+        c: 'API producers',
+        e: 'End users',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Design Program'],
+        explanation: 'The survey and interviews asked API producers at one large provider. Consumers appear only in separate studies, so the rating is the producers\' view.'
+    },
+    {
+        setup: 'Popular websites in 2008 broke parts of the HTTP specification.',
+        question: 'Where did that 2008 study place the cause?',
+        a: 'Server software',
+        b: 'Client browsers',
+        c: 'Site configuration',
+        e: 'Network proxies',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'The 2008 study found that sites broke HTTP because of their configuration, not because their servers could not implement it. Later work found popular servers and proxies themselves break the rules, so the finding holds for those 2008 sites only.'
+    },
+    {
+        setup: 'You compare GraphQL and REST for users on high-latency mobile networks.',
+        question: 'How did GraphQL gains change as network latency rose?',
+        a: 'Shrank',
+        b: 'Vanished',
+        c: 'Grew',
+        e: 'Reversed',
+        mmr: 400,
+        tags: ['Query Styles', 'Round Trips'],
+        explanation: 'The GraphQL latency gain grew with network latency, because it comes from fewer round trips. Each saved round trip costs more on a slow network. The evidence is a serverless pipeline and a federated benchmark preprint.'
+    },
+    {
+        setup: 'You rank the types of a popular library API by how many clients use each.',
+        question: 'What share of types served 75 percent of clients?',
+        a: 'About 1 percent',
+        b: 'About 50 percent',
+        c: 'About 12 percent',
+        e: 'About 75 percent',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Type Concentration'],
+        explanation: 'In the 94 most popular Maven libraries, 12 percent of types served 75 percent of clients, yet almost every type had some client. A small core carries most use, and the long tail still breaks someone. The data is Java libraries, not HTTP APIs.'
+    },
 ];
 
 export default principalApiArchitectQuestions;

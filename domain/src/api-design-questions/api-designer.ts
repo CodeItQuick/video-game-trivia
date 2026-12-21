@@ -307,6 +307,204 @@ const apiDesignerQuestions = [
         tags: ['HTTP Semantics & Caching', 'Conformance'],
         explanation: 'In more than 2,300 public OpenAPI descriptions, tunneling other methods through GET or POST appeared in only 0.26 percent. Missing Content-Type and missing 401 responses were far more frequent. The tool read descriptions, not running services.'
     },
+    {
+        setup: 'A security reviewer cites the GraphQL schema study as proof of real outages.',
+        question: 'What did the GraphQL schema study actually examine?',
+        a: 'Live attack traffic',
+        b: 'Incident reports',
+        c: 'Schema definitions',
+        e: 'Penetration tests',
+        mmr: 300,
+        tags: ['Query Styles', 'Query Cost'],
+        explanation: 'The study analyzed 16 commercial schemas and 8,399 GitHub schemas. Open to denial of service means that the schema permits queries with very large responses. The study did not attack live services or report outages.'
+    },
+    {
+        setup: 'Your company wants one API management standard. You read the literature for its definition.',
+        question: 'How many definitions of API management did one review find?',
+        a: 'Exactly one',
+        b: 'About three',
+        c: 'About 24',
+        e: 'Over 500',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API Management'],
+        explanation: 'A systematic review found 24 different definitions of API management, with 114 practices and 39 capabilities. The topic has no agreed definition. The review covers academic literature only.'
+    },
+    {
+        setup: 'A thesis survey found developers judge pattern-following APIs easier to understand.',
+        question: 'What did the naming survey leave unmeasured?',
+        a: 'Developer judgment',
+        b: 'Survey responses',
+        c: 'Actual comprehension',
+        e: 'Readability ratings',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Evidence Type'],
+        explanation: 'The survey asked developers what they judge. It did not test how well they actually understood an API, so it measures opinion, not comprehension.'
+    },
+    {
+        setup: 'A teammate plans to model API methods on the Allow headers of live web URIs.',
+        question: 'Which methods did most live URIs advertise?',
+        a: 'Full CRUD',
+        b: 'PUT and PATCH',
+        c: 'GET and POST',
+        e: 'DELETE only',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Methods'],
+        explanation: 'Of 40,870 live URIs in 2014, about 55 percent claimed GET and POST, and less than 2 percent claimed PUT, PATCH or DELETE. This does not describe APIs with an OpenAPI description, where full CRUD was the most common set.'
+    },
+    {
+        setup: 'A client claims GraphQL always sends less data than REST. He cites a 99 percent cut in bytes.',
+        question: 'What was that 99 percent cut measured against?',
+        a: 'Tuned REST endpoints',
+        b: 'gRPC services',
+        c: 'Standard REST endpoints',
+        e: 'Cached responses',
+        mmr: 300,
+        tags: ['Query Styles', 'Response Size'],
+        explanation: 'The 99 percent cut compares GraphQL with standard REST endpoints in seven migrated systems. It does not compare with REST endpoints tuned for the client, so it does not show that GraphQL always sends less data.'
+    },
+    {
+        setup: 'Your four teams struggle with APIs. A manager blames the development tools.',
+        question: 'What did a four-company study name as the main challenge?',
+        a: 'Tool quality',
+        b: 'Server hosting',
+        c: 'Management model',
+        e: 'Code style',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API Management'],
+        explanation: 'In four Finnish companies, the tools were not the main problem. The major challenge was to choose an API management model for the business context, and documentation and usability got less rigor.'
+    },
+    {
+        setup: 'An experiment tested six microservice API patterns on how fast and correctly people answered.',
+        question: 'How many of the six patterns helped?',
+        a: 'None',
+        b: 'Two',
+        c: 'Five',
+        e: 'All six',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'API Patterns'],
+        explanation: 'Five of the six patterns made participants answer faster or more correctly. The experiment had 65 participants and used small API examples.'
+    },
+    {
+        setup: 'Your fuzzer sends random call sequences. Oracles are checks that judge each response.',
+        question: 'Which oracles found 166 faults across 36 APIs?',
+        a: 'Crash oracles',
+        b: 'Schema oracles',
+        c: 'Semantic oracles',
+        e: 'Latency oracles',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Methods'],
+        explanation: 'Nine HTTP semantic oracles, such as a check that PUT is idempotent, added to one fuzzer found 166 faults in 36 real APIs. These faults show only in a sequence of calls. The result is one corpus and one fuzzer, in a preprint.'
+    },
+    {
+        setup: 'Each screen of your app needs one REST call, and no calls are chained.',
+        question: 'How much does GraphQL call reduction help this app?',
+        a: 'Hugely',
+        b: 'Fourfold',
+        c: 'Little',
+        e: 'Tenfold',
+        mmr: 300,
+        tags: ['Query Styles', 'Round Trips'],
+        explanation: 'The gain from one GraphQL query comes from replacing many REST calls, and it depends on how many calls a workflow needs. With one call per screen there is nothing to combine. The studies measured request count and fetch time only.'
+    },
+    {
+        setup: 'A teammate says moving a field from local time to UTC is safe because the schema stays the same.',
+        question: 'How many of 17 practitioners called behavior changes breaking?',
+        a: 'All 17',
+        b: 'None of them',
+        c: 'Only five',
+        e: 'About twelve',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Breaking Changes'],
+        explanation: 'All 17 practitioners counted deletions and renames as breaking, but only 5 treated behavioral changes such as a changed timezone as breaking. Some made behavioral changes on purpose to avoid structural ones.'
+    },
+    {
+        setup: 'Your team wants a style program like one large provider\'s, which its API producers praised.',
+        question: 'What kind of evidence is the producers\' praise?',
+        a: 'Controlled trial',
+        b: 'Usage metrics',
+        c: 'Producer survey',
+        e: 'Defect counts',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Evidence Type'],
+        explanation: 'The praise comes from a survey and interviews of API producers at one provider. A separate controlled experiment found about 10 percent more requirement fulfillment with the rules and linter.'
+    },
+    {
+        setup: 'You plan to copy the REST API of a major cloud provider as your design reference.',
+        question: 'How much of 73 best practices did Google Cloud follow?',
+        a: 'About 25%',
+        b: 'About 90%',
+        c: 'About 66%',
+        e: 'Exactly 100%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'REST Constraints'],
+        explanation: 'Checked against 73 published practices in 2016, Google Cloud followed 66 percent, OpenStack 62 percent and OCCI 56 percent. Even major providers follow only part of the practices. The result describes three APIs in 2016.'
+    },
+    {
+        setup: 'Your gateway uses a static cost analysis that ignores common GraphQL conventions, such as pagination arguments.',
+        question: 'How did such analyses misjudge query cost?',
+        a: 'Only over-estimated',
+        b: 'Only under-estimated',
+        c: 'Both directions',
+        e: 'Estimated exactly',
+        mmr: 300,
+        tags: ['Query Styles', 'Query Cost'],
+        explanation: 'Static cost analyses that ignore common GraphQL conventions both over-estimated and under-estimated cost. The result comes from one analysis tested on two commercial APIs. It compares static analyses with each other, not with a real attack.'
+    },
+    {
+        setup: 'Your API has two endpoints that do the same job.',
+        question: 'What did redundant functionality do to breakage?',
+        a: 'Prevented it',
+        b: 'No effect',
+        c: 'Widened it',
+        e: 'Hid it',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Redundancy'],
+        explanation: 'One thesis found that redundant functionality in an API makes more endpoints and consumers break when it changes. The thesis used interviews and controlled experiments, and its abstract gives no participant count.'
+    },
+    {
+        setup: 'A mapping study collected 96 published API usability metrics.',
+        question: 'Which quality did the largest share of metrics address?',
+        a: 'Performance',
+        b: 'Security',
+        c: 'Learnability',
+        e: 'Reliability',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Usability Metrics'],
+        explanation: 'About 40 percent of the 96 metrics were about learnability, the largest share. Only 14 percent were explicitly about web APIs.'
+    },
+    {
+        setup: 'Your CDN relies on ETag and Last-Modified to revalidate cached responses.',
+        question: 'What did crawls find about these validators?',
+        a: 'Always correct',
+        b: 'Never sent',
+        c: 'Often wrong',
+        e: 'Rarely needed',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Revalidation'],
+        explanation: 'Web crawl studies found the change validators Last-Modified and ETag often missing or wrong, and a significant fraction of responses had errors in timestamp headers. The studies date from 2004 and 2007.'
+    },
+    {
+        setup: 'A dependency-aware scheduler beat DataLoader batching on your high fan-out GraphQL queries.',
+        question: 'Where did that scheduler lose to DataLoader?',
+        a: 'Wide shallow queries',
+        b: 'High fan-out queries',
+        c: 'Deep linear chains',
+        e: 'Single-field queries',
+        mmr: 300,
+        tags: ['Query Styles', 'Nested Resolution'],
+        explanation: 'A dependency-aware scheduler beat DataLoader batching on high fan-out queries and lost on deep linear chains. The best N+1 strategy depends on query shape. The result comes from one server benchmark.'
+    },
+    {
+        setup: 'Your release pipeline gates on an OpenAPI diff tool that reports breaking changes.',
+        question: 'Which errors does a syntactic spec diff make?',
+        a: 'Missed breaks only',
+        b: 'False alarms only',
+        c: 'Both kinds',
+        e: 'No errors',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Spec Diffs'],
+        explanation: 'The standard diff tool detected no behavioral change, and a study of 624 version pairs found that syntactic diffs also flag changes as breaking that are not. A diff errs in both directions.'
+    },
 ];
 
 export default apiDesignerQuestions;
