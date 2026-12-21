@@ -1074,7 +1074,7 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 ---
 
 ### QUIZ-1066 · Take the APIs & HTTP ledger to L3
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1064
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1084,10 +1084,12 @@ Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
 **Acceptance Criteria:**
 - The ledger is at L3 and `validate-ledger.mjs` passes
 
+**Shipped:** The ledger is at L3, Passes 3, with 96 new rows from 68 queries, one query set a category, and boundaries on all 33 older keyable rows that had none. `validate-ledger.mjs` passes.
+
 ---
 
 ### QUIZ-1067 · Harvest the folklore the APIs & HTTP distractors need
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1066
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1098,10 +1100,12 @@ Add the folklore rows that the distractors of the later rounds need, as QUIZ-335
 - Each new folklore row cites the source that shows the belief is common
 - `validate-ledger.mjs` passes
 
+**Shipped:** 14 folklore rows were added, three to five a category. No source documents a belief about rate limits, so that line has none new.
+
 ---
 
 ### QUIZ-1068 · Evidence for the thinnest APIs & HTTP categories
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1066
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1111,10 +1115,12 @@ Research the categories with the fewest keyable claims, as QUIZ-336 did.
 **Acceptance Criteria:**
 - Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
 
+**Shipped:** The thinnest lines at L2 were Query Styles (10 keyable) and REST Design & Usability (12). They now hold 29 each.
+
 ---
 
 ### QUIZ-1069 · Take the remaining APIs & HTTP categories to the gate
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1068
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1124,6 +1130,8 @@ Research the other categories to the same gate, as QUIZ-337 did.
 **Acceptance Criteria:**
 - Every category passes the gate
 - `validate-ledger.mjs` passes
+
+**Shipped:** Every category passes a gate of 28 keyable claims: REST Design & Usability 29, HTTP Semantics & Caching 35, Query Styles 29, Contracts, Limits & Evolution 38.
 
 ---
 
@@ -1767,10 +1775,10 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1063 | Open an APIs & HTTP evidence ledger and take it to L2 | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1064 | Group the APIs & HTTP bank into categories | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1065 | Hold the APIs & HTTP tiers level and ratchet a per-category floor | E74 APIs & HTTP Bank Depth | P2 | Yes |
-| QUIZ-1066 | Take the APIs & HTTP ledger to L3 | E74 APIs & HTTP Bank Depth | P2 | No |
-| QUIZ-1067 | Harvest the folklore the APIs & HTTP distractors need | E74 APIs & HTTP Bank Depth | P2 | No |
-| QUIZ-1068 | Evidence for the thinnest APIs & HTTP categories | E74 APIs & HTTP Bank Depth | P2 | No |
-| QUIZ-1069 | Take the remaining APIs & HTTP categories to the gate | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1066 | Take the APIs & HTTP ledger to L3 | E74 APIs & HTTP Bank Depth | P2 | Yes |
+| QUIZ-1067 | Harvest the folklore the APIs & HTTP distractors need | E74 APIs & HTTP Bank Depth | P2 | Yes |
+| QUIZ-1068 | Evidence for the thinnest APIs & HTTP categories | E74 APIs & HTTP Bank Depth | P2 | Yes |
+| QUIZ-1069 | Take the remaining APIs & HTTP categories to the gate | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1070 | Map the APIs & HTTP ledger to the bank at L4 | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1071 | Grow the APIs & HTTP bank, round 1 of five | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1072 | Offer the APIs & HTTP topics in the picker | E74 APIs & HTTP Bank Depth | P2 | No |
