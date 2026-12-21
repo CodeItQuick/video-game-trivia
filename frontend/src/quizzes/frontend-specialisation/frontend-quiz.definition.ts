@@ -14,6 +14,7 @@ export const frontendQuizDefinition: QuizDefinition = {
   questionerType: 'frontend',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: rankedGameOver({
     quizName: 'Frontend Specialisation Quiz',
     ranks: [
