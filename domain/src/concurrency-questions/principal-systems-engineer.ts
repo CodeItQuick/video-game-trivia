@@ -1,137 +1,136 @@
 const principalSystemsEngineerQuestions = [
     {
-        question: 'What does Amdahl\'s law tell you about adding cores?',
-        a: 'Throughput doubles with each core',
-        b: 'Speedup is linear until memory bandwidth runs out',
-        c: 'The serial fraction caps the speedup, however many cores you add',
-        e: 'Speedup depends only on the number of threads',
+        setup: 'Your workload has a small serial fraction, and a teammate predicts its multicore speedup from Amdahl\'s law alone.',
+        question: 'How did measured speedup compare with that prediction?',
+        a: 'Above the prediction',
+        b: 'Exactly as predicted',
+        c: 'Below the prediction',
+        e: 'Linear with cores',
         mmr: 400,
-        tags: ['Performance & Scaling', 'Amdahl'],
-        explanation: 'If a tenth of the work is inherently serial, no amount of hardware takes you past a tenfold ' +
-            'speedup, so the useful question is which fraction is serial rather than how many cores you have. ' +
-            'Gustafson\'s law is the counterpoint: with more capacity people usually grow the problem instead of ' +
-            'shortening the run.'
+        tags: ['Performance & Scaling', 'Amdahl Limits'],
+        explanation: 'A model with simulation, repeatable multicore experiments and a cross-language benchmark all ' +
+            'found speedup below what Amdahl\'s law predicts. Synchronization, communication and shared hardware add ' +
+            'costs that the law leaves out. In some runs, more threads made the program slower.'
     },
     {
-        setup: 'A distributed lock is implemented with a key in a cache and a TTL.',
-        question: 'What is the unavoidable weakness?',
-        a: 'The cache may be slow',
-        b: 'Two clients may pick the same key',
-        c: 'A holder can be paused past the TTL and act while another holds the lock',
-        e: 'TTLs cannot be renewed',
+        setup: 'Your team wants to replace the default mutex with one optimized lock algorithm across all its services.',
+        question: 'What did tests of 28 locks on 40 applications find?',
+        a: 'One clear winner',
+        b: 'Spinlocks always win',
+        c: 'Winners vary widely',
+        e: 'Defaults always win',
         mmr: 400,
-        tags: ['Locks & Deadlock', 'Leases'],
-        explanation: 'A garbage collection pause or a network stall can outlast the lease, so the original holder ' +
-            'wakes up believing it still owns the lock while a second holder is already working. No amount of ' +
-            'renewing removes this, because the holder cannot know it was paused. Fencing tokens rejected by the ' +
-            'resource are the standard mitigation.'
+        tags: ['Locks & Deadlock', 'Lock Algorithms'],
+        explanation: 'Tests of 19 lock algorithms on 36 applications found no lock best for more than half of the ' +
+            'workloads, and every lock harmed several applications. A follow-up with 28 locks on 40 applications and ' +
+            'four machines found no lock that is systematically best. Both studies come from one research group.'
     },
     {
-        question: 'Why is "make it thread-safe" a poor requirement for a class?',
-        a: 'Thread safety is impossible to test',
-        b: 'It always costs too much',
-        c: 'Safe per method does not compose: callers still need atomicity across calls',
-        e: 'It conflicts with immutability',
+        setup: 'Your team trusts the JDK concurrent collections without question, because millions of programs use them.',
+        question: 'What did systematic testing of JDK concurrent classes find?',
+        a: 'No known bugs',
+        b: 'Only documentation gaps',
+        c: 'Real concurrency bugs',
+        e: 'Only performance bugs',
         mmr: 400,
-        tags: ['Races & Atomicity', 'API Design'],
-        explanation: 'A synchronised map makes each operation safe and leaves check-then-put a race, so the caller ' +
-            'must still coordinate and now believes it does not have to. The useful specification names which ' +
-            'sequences are atomic, or hands the caller a compound operation. This is why Java\'s synchronised ' +
-            'collections were superseded by concurrent ones with compound methods.'
+        tags: ['Races & Atomicity', 'Library Bugs'],
+        explanation: 'A testing framework found a bug in Java\'s ConcurrentLinkedDeque and a liveness bug in ' +
+            'AbstractQueuedSynchronizer. A preprint on JDK objects found that a violation can show in only tens of ' +
+            'executions out of millions. Wide use does not prove that a concurrent class is correct.'
     },
     {
-        setup: 'A latency-sensitive service shows periodic multi-second pauses under load.',
-        question: 'What is the first hypothesis worth testing?',
-        a: 'Network congestion',
-        b: 'A deadlock resolving itself',
-        c: 'Stop-the-world garbage collection or another global pause',
-        e: 'Clock drift between nodes',
+        setup: 'A team switches its Java service to a low-pause garbage collector to cut its tail latency.',
+        question: 'What did a study of OpenJDK 17 collectors find?',
+        a: 'Always lower latency',
+        b: 'No extra CPU',
+        c: 'Sometimes worse latency',
+        e: 'Zero pause time',
         mmr: 400,
-        tags: ['Performance & Scaling', 'Runtime Pauses'],
-        explanation: 'Periodic pauses correlated with load are the classic signature of a collector, a compaction, or ' +
-            'another whole-process stall, and they are directly measurable from GC logs and safepoint statistics. ' +
-            'They are also what invalidates timeout and lease reasoning elsewhere in the system, so it is worth ruling ' +
-            'in or out early.'
+        tags: ['Performance & Scaling', 'Garbage Collection'],
+        explanation: 'A study of five OpenJDK 17 collectors found that low-pause collectors cost more CPU and ' +
+            'sometimes gave worse application latency than stop-the-world collectors. A second study on Lucene and 17 ' +
+            'workloads agreed. A short pause is not the same thing as low latency for the request.'
     },
     {
-        question: 'What is the practical difference between linearizability and serialisability?',
-        a: 'They are the same guarantee',
-        b: 'One applies to reads and one to writes',
-        c: 'Linearizability orders single operations in real time; serialisability orders whole transactions',
-        e: 'Serialisability is strictly stronger',
+        setup: 'A C++ reviewer calls a data race on a status flag benign, because a stale read does no harm.',
+        question: 'What does C++ define a data race to mean?',
+        a: 'Stale reads only',
+        b: 'Torn writes only',
+        c: 'Undefined behavior',
+        e: 'Compiler warnings',
         mmr: 400,
-        tags: ['Races & Atomicity', 'Linearizability'],
-        explanation: 'Linearizability is a recency guarantee on individual operations: once a write completes, every ' +
-            'later read sees it. Serialisability is about multi-operation transactions being equivalent to some ' +
-            'serial order, with no requirement that the order match real time. Strict serialisability is the ' +
-            'combination, and neither alone implies the other.'
+        tags: ['Races & Atomicity', 'Benign Races'],
+        explanation: 'A source-level data race has no defined meaning in C and C++. Every kind of benign race in the ' +
+            'literature can break under legal compiler transformations or on other hardware. This was shown by ' +
+            'construction, not measured across programs, and Java gives racy code weak but defined semantics.'
     },
     {
-        setup: 'You must choose between a lock-free queue and a mutex-guarded one for a hot path.',
-        question: 'What decides it?',
-        a: 'Lock-free is always better on a hot path',
-        b: 'The language in use',
-        c: 'Measurement under the real contention, plus who will maintain it',
-        e: 'The number of cores',
+        setup: 'With one thread on each of 72 or more cores, you choose a lock-free or a lock-based tree.',
+        question: 'How did the lock-based trees compare in those benchmarks?',
+        a: 'Much slower',
+        b: 'Never scaled',
+        c: 'Equally fast',
+        e: 'Always deadlocked',
         mmr: 400,
-        tags: ['Memory Model & Lock-Free', 'Measurement'],
-        explanation: 'Lock-free wins where a blocking waiter is unacceptable and contention is moderate, and loses ' +
-            'where retry loops thrash; a well-implemented mutex with a short critical section frequently beats it. ' +
-            'The second half of the answer is real: lock-free code is where subtle bugs live longest, and that cost ' +
-            'lands on whoever is on call.'
+        tags: ['Memory Model & Lock-Free', 'Lock-Free Performance'],
+        explanation: 'On tree, list and big-atomic benchmarks with 72 to 192 cores, lock-based structures were as fast ' +
+            'or slightly faster than lock-free ones while each core ran one thread. Lock-free structures won under ' +
+            'oversubscription or high contention. The choice depends on the load, not on a rule.'
     },
     {
-        question: 'What does the term "backpressure" actually require of a system?',
-        a: 'A larger buffer',
-        b: 'Retrying failed work',
-        c: 'A path by which a slow consumer can make a fast producer slow down or shed load',
-        e: 'Dropping the oldest messages',
+        setup: 'Under heavy lock contention, your team adds cores to a 40-core Linux server.',
+        question: 'What can happen to total throughput as cores grow?',
+        a: 'It always rises',
+        b: 'It doubles',
+        c: 'It can fall',
+        e: 'It never changes',
         mmr: 400,
-        tags: ['Performance & Scaling', 'Backpressure'],
-        explanation: 'The essential part is the feedback edge reaching the producer, whether by blocking, by refusal, ' +
-            'or by a credit scheme. Buffering without that edge only delays the collapse and makes the latency worse ' +
-            'first. Dropping is one legitimate response to the signal, not a substitute for having one.'
+        tags: ['Performance & Scaling', 'Scalability Collapse'],
+        explanation: 'On AMD 32-core and Intel 40-core machines, Linux kernel locks under heavy contention showed ' +
+            'scalability collapse, where more cores or threads lowered total throughput. New lock admission and wait ' +
+            'policies removed the collapse for most of the workloads. Most of the evidence is kernel and ' +
+            'microbenchmark code.'
     },
     {
-        setup: 'A team wants to remove a lock because profiling shows contention on it.',
-        question: 'What is the question to ask before agreeing?',
-        a: 'How many cores the machine has',
-        b: 'Whether the lock is reentrant',
-        c: 'What invariant the lock protects, and how it will hold without it',
-        e: 'Whether the language supports atomics',
+        setup: 'In a large HPC code, threads sit idle, and you need to know which lock causes the contention.',
+        question: 'Which profiling strategy pointed at the guilty lock?',
+        a: 'Idle call stacks',
+        b: 'CPU time samples',
+        c: 'Blaming the holder',
+        e: 'Counting lock calls',
         mmr: 400,
-        tags: ['Locks & Deadlock', 'Invariants'],
-        explanation: 'Contention is evidence the lock is on a hot path, not evidence it is unnecessary, and removing ' +
-            'it without naming the invariant converts a throughput problem into a correctness one that shows up ' +
-            'rarely and in production. Reducing the scope of the critical section, or partitioning the state, keeps ' +
-            'the invariant and removes the contention.'
+        tags: ['Locks & Deadlock', 'Contention Profiling'],
+        explanation: 'On a quantum chemistry code with 65 million distinct locks, profiling idle time by call stack ' +
+            'gave no insight into the contention. Blaming the lock holder for the time that waiting threads lost ' +
+            'attributed the contention to full calling contexts, at no more than 5 percent overhead. This is one study ' +
+            'of one application.'
     },
     {
-        question: 'Why are concurrency bugs so poorly served by ordinary tests?',
-        a: 'They only happen on real hardware',
-        b: 'They cannot be reproduced at all',
-        c: 'The failing interleaving is one of many and the test exercises whichever the scheduler picks',
-        e: 'Test frameworks are single-threaded',
+        setup: 'A teammate says your concurrent service is safe, because it passed months of stress testing.',
+        question: 'What did systematic testing find in such stress-tested systems?',
+        a: 'No new bugs',
+        b: 'Only test bugs',
+        c: 'New concurrency bugs',
+        e: 'Only slow paths',
         mmr: 400,
-        tags: ['Testing Concurrent Code', 'Interleavings'],
-        explanation: 'A passing run proves one interleaving worked, and the space of interleavings is enormous, so ' +
-            'green tells you very little. That is the case for tools that explore the space deliberately — race ' +
-            'detectors, deterministic schedulers, stress with injected delays — and for designs where the dangerous ' +
-            'interleavings do not exist.'
+        tags: ['Testing Concurrent Code', 'Stress Testing'],
+        explanation: 'Systematic concurrency testing, which controls the thread schedule, found bugs in Microsoft ' +
+            'systems, Azure services and open-source systems after months of stress testing. Stress testing gives ' +
+            'inadequate and unpredictable coverage of thread interleavings. A pass under stress covers only the ' +
+            'schedules that happened to run.'
     },
     {
-        setup: 'A pipeline stage is parallelised and end-to-end latency gets worse.',
-        question: 'What is the most likely explanation?',
-        a: 'The stage was already optimal',
-        b: 'The CPUs throttled',
-        c: 'Coordination and result reordering cost more than the stage saved',
-        e: 'The work was not divisible',
+        setup: 'A teammate plans to make every Java stream parallel for a quick, large speedup.',
+        question: 'What share of candidate streams were fit to run in parallel?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'About a third',
+        e: 'None at all',
         mmr: 400,
-        tags: ['Performance & Scaling', 'Parallel Overhead'],
-        explanation: 'Splitting work adds dispatch, synchronisation and a join, and if the stage was short or the ' +
-            'output must be reassembled in order, that overhead exceeds the saving. It is the concurrency version of ' +
-            'the same rule everywhere else: parallelism is a cost you pay up front against a saving you have to have ' +
-            'measured.'
+        tags: ['Performance & Scaling', 'Stream Parallelization'],
+        explanation: 'An automated refactoring found 57 of 157 candidate streams, about 36 percent, safe and suited to ' +
+            'run in parallel across 11 Java projects. Those streams sped up 3.49 times on average. Developers also ' +
+            'avoided parallel streams in servers, because the streams share one thread pool.'
     }
 ];
 

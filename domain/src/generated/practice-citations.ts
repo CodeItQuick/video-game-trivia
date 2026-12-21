@@ -2,7 +2,7 @@
 // Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs, systems_integration, customer_discovery, solution_scoping, pilot_delivery, api_design
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs, systems_integration, customer_discovery, solution_scoping, pilot_delivery, api_design, concurrency
 
 import { citations as software_testing } from './citations/software-testing.js';
 import { citations as security } from './citations/security.js';
@@ -30,6 +30,7 @@ import { citations as customer_discovery } from './citations/customer-discovery.
 import { citations as solution_scoping } from './citations/solution-scoping.js';
 import { citations as pilot_delivery } from './citations/pilot-delivery.js';
 import { citations as api_design } from './citations/api-design.js';
+import { citations as concurrency } from './citations/concurrency.js';
 
 export type EvidenceGrade =
     | 'strong'
@@ -98,6 +99,7 @@ const entriesByStem = Object.entries({
     ...solution_scoping,
     ...pilot_delivery,
     ...api_design,
+    ...concurrency,
 });
 entriesByStem.sort(([a], [b]) => {
     const order = a.localeCompare(b);

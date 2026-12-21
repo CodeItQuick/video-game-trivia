@@ -2,133 +2,136 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const systemsEngineerQuestions = [
     {
-        question: 'What does a happens-before relationship establish?',
-        a: 'That one thread runs before another',
-        b: 'That operations are atomic',
-        c: 'That the effects of the first operation are visible to the second',
-        e: 'That the scheduler will not preempt',
+        setup: 'Your team reasons about x86 memory ordering from the Intel and AMD manuals alone.',
+        question: 'What did formal modelling of the earlier manuals show?',
+        a: 'Precise and complete',
+        b: 'Identical across vendors',
+        c: 'Ambiguous and unsound',
+        e: 'Formally verified',
         mmr: 300,
-        tags: ['Memory Model & Lock-Free', 'Happens-Before'],
-        explanation: 'It is a visibility and ordering guarantee, not a statement about wall-clock time: if A ' +
-            'happens-before B, then B sees everything A did, and the compiler and CPU may not reorder across the ' +
-            'edge. Unlocking a mutex happens-before the next lock of it, which is why locks fix staleness as well as ' +
-            'exclusion.'
+        tags: ['Memory Model & Lock-Free', 'Vendor Specifications'],
+        explanation: 'Vendor memory model documents for x86 and Power are ambiguous prose. A formal x86 model built ' +
+            'from the Intel and AMD specifications of the time was unsound against real hardware, and the x86-TSO ' +
+            'model replaced it. The manuals alone do not settle what the hardware does.'
     },
     {
-        setup: 'Two threads increment counters that sit next to each other in one struct.',
-        question: 'Why does throughput collapse?',
-        a: 'The counters overflow',
-        b: 'The compiler merges them',
-        c: 'False sharing: they share a cache line, so each write invalidates the other core\'s copy',
-        e: 'The struct is copied per write',
+        setup: 'A detector reports false sharing, where threads write separate data on one cache line, in a mature program.',
+        question: 'What does fixing such a report often gain?',
+        a: 'A tenfold speedup',
+        b: 'A crash fix',
+        c: 'A trivial speedup',
+        e: 'Lower memory use',
         mmr: 300,
-        tags: ['Performance & Scaling', 'False Sharing'],
-        explanation: 'Coherence works at cache-line granularity, so two independent variables in one line ping-pong ' +
-            'the line between cores as if they were shared. Nothing is logically wrong; it is pure overhead. Padding ' +
-            'each counter to its own line removes it, at the cost of memory.'
+        tags: ['Performance & Scaling', 'False Sharing Impact'],
+        explanation: 'Tool builders report that many false sharing instances are not worth fixing, because the fix ' +
+            'often gives a trivial improvement. Mature, tuned programs rarely show false sharing at all, since they ' +
+            'often pad their data already. The large speedups come from programs that nobody tuned.'
     },
     {
-        question: 'What problem does compare-and-swap solve that a plain read then write does not?',
-        a: 'It is faster',
-        b: 'It avoids cache traffic',
-        c: 'It writes only if the value is still what you read, so a concurrent change is detected',
-        e: 'It orders operations across threads',
+        setup: 'Many threads update one hot reference with compare-and-swap, an atomic write that fails if the value changed.',
+        question: 'What raised throughput under medium and high contention?',
+        a: 'More retry loops',
+        b: 'Removing the fences',
+        c: 'Software back-off',
+        e: 'A larger cache',
         mmr: 300,
-        tags: ['Memory Model & Lock-Free', 'Compare-and-Swap'],
-        explanation: 'CAS closes the window between reading and writing by making the check and the write one ' +
-            'indivisible step, and it reports failure so the caller can retry with the new value. That retry loop is ' +
-            'the foundation of lock-free algorithms. It is not automatically faster — under heavy contention the ' +
-            'retries can cost more than a lock.'
+        tags: ['Memory Model & Lock-Free', 'Contention Management'],
+        explanation: 'On Java stacks, queues and a micro-benchmark, failed compare-and-swap attempts congested the ' +
+            'interconnect and slowed the successful ones. A light software back-off layer greatly improved ' +
+            'throughput under medium and high contention, with small overhead under low contention.'
     },
     {
-        setup: 'A low-priority thread holds a lock a high-priority thread needs, and a medium-priority thread runs.',
-        question: 'What is this?',
-        a: 'Livelock',
-        b: 'Starvation of the medium thread',
-        c: 'Priority inversion',
-        e: 'A convoy',
+        setup: 'On an Android phone, a low-priority thread holds a lock that the UI thread needs.',
+        question: 'What did measurement on a Pixel 8 phone show?',
+        a: 'No visible effect',
+        b: 'An immediate crash',
+        c: 'Dropped frames',
+        e: 'Faster scrolling',
         mmr: 300,
-        tags: ['Locks & Deadlock', 'Scheduling'],
-        explanation: 'The high-priority thread is effectively blocked behind a medium-priority one, inverting the ' +
-            'intended order, and it famously reset the Mars Pathfinder. Priority inheritance fixes it by raising the ' +
-            'lock holder to the priority of the highest waiter until it releases.'
+        tags: ['Locks & Deadlock', 'Priority Inversion'],
+        explanation: 'On a Google Pixel 8, low-priority threads blocked the UI thread for up to 210 milliseconds, and ' +
+            'the priority inversions correlated strongly with janky frames. Priority inheritance did not remove the ' +
+            'long blockings. The source is a preprint, and an older real-time study also found inversion a principal ' +
+            'obstacle.'
     },
     {
-        question: 'What is the ABA problem in lock-free code?',
-        a: 'Two threads swapping values',
-        b: 'A CAS that always fails',
-        c: 'A value changes to something else and back, so CAS succeeds on a stale assumption',
-        e: 'A lock acquired twice',
+        setup: 'Your lock-free structure must free removed nodes safely, and you compare hazard pointers with epoch-based reclamation.',
+        question: 'Which scheme ran consistently faster in benchmarks?',
+        a: 'Hazard pointers',
+        b: 'Roughly equal',
+        c: 'Epoch-based reclamation',
+        e: 'Neither one worked',
         mmr: 300,
-        tags: ['Memory Model & Lock-Free', 'ABA'],
-        explanation: 'CAS compares values, not histories, so a pointer freed and reallocated to the same address ' +
-            'passes the comparison while the structure underneath has changed. Tagged pointers with a version ' +
-            'counter, or hazard pointers and epoch reclamation, are the usual defences. It is the reason lock-free ' +
-            'memory reclamation is hard.'
+        tags: ['Memory Model & Lock-Free', 'Reclamation Schemes'],
+        explanation: 'Hazard pointers must publish a reservation and fence it on each protected read, and that cost ' +
+            'made them consistently slower than epoch-based reclamation. One signal-based epoch scheme beat a highly ' +
+            'efficient hazard pointer implementation by 75 percent on average. Epochs pay with unbounded memory when ' +
+            'a thread stalls.'
     },
     {
-        setup: 'A service uses one thread per connection and connection count grows to fifty thousand.',
-        question: 'What breaks first?',
-        a: 'The network stack',
-        b: 'The garbage collector',
-        c: 'Memory for stacks and scheduler overhead from context switching',
-        e: 'The file descriptor limit only',
+        setup: 'A teammate says running more threads than cores is slow because each context switch is expensive.',
+        question: 'What did measurement find one direct switch costs?',
+        a: 'A few milliseconds',
+        b: 'About one second',
+        c: 'A few microseconds',
+        e: 'Hundreds of milliseconds',
         mmr: 300,
-        tags: ['Performance & Scaling', 'Threads'],
-        explanation: 'Each thread reserves stack space and adds to the run queue, so tens of thousands cost gigabytes ' +
-            'and the scheduler spends its time switching rather than working. Event loops and green threads exist ' +
-            'because the mapping from connection to OS thread is what does not scale. Descriptor limits are raisable.'
+        tags: ['Performance & Scaling', 'Context Switches'],
+        explanation: 'One comprehensive study measured the direct cost of a context switch at about 1 to 2 ' +
+            'microseconds on modern processors. The large slowdowns under oversubscription came from the kernel sleep ' +
+            'and wakeup path and from busy-waiting. Its fixes gave up to 77 percent for blocking applications.'
     },
     {
-        question: 'What does a memory barrier do?',
-        a: 'Locks a region of memory',
-        b: 'Flushes the whole cache',
-        c: 'Constrains the reordering of memory operations across it',
-        e: 'Allocates memory atomically',
+        setup: 'Your C11 atomics follow the memory model exactly, so a teammate says the compiled code is correct too.',
+        question: 'What has research on gcc and HotSpot found?',
+        a: 'No such bugs',
+        b: 'Only crash bugs',
+        c: 'Concurrency miscompilations',
+        e: 'Only slow code',
         mmr: 300,
-        tags: ['Memory Model & Lock-Free', 'Barriers'],
-        explanation: 'It is an ordering instruction: loads or stores before it may not be moved after it, and vice ' +
-            'versa depending on the barrier. That is what makes one thread\'s writes observable in the intended order. ' +
-            'Higher-level primitives such as mutexes and volatile emit the barriers for you.'
+        tags: ['Memory Model & Lock-Free', 'Compiler Bugs'],
+        explanation: 'Compiler testing found that gcc introduced writes that the C11 memory model forbids, and a tool ' +
+            'at Arm found bugs that other techniques missed. The OpenJDK 9 HotSpot scheme for volatile accesses also ' +
+            'had a major problem. These bugs show only when the compiled code runs beside other threads.'
     },
     {
-        setup: 'A retry storm follows a brief outage and all clients retry at the same instant.',
-        question: 'What removes the synchronisation?',
-        a: 'A longer fixed delay',
-        b: 'More server capacity',
-        c: 'Randomised jitter on the backoff',
-        e: 'Exponential backoff alone',
+        setup: 'A teammate raises a Python service thread pool from 32 to 2,048 threads to gain throughput.',
+        question: 'What happened to throughput in that measurement?',
+        a: 'It doubled',
+        b: 'It rose slightly',
+        c: 'It fell sharply',
+        e: 'It stayed flat',
         mmr: 300,
-        tags: ['Performance & Scaling', 'Thundering Herd'],
-        explanation: 'Exponential backoff spreads attempts over time but keeps every client in lockstep, so the peaks ' +
-            'merely get further apart. Jitter breaks the phase alignment and flattens the load. A longer fixed delay ' +
-            'produces one late, equally sharp spike.'
+        tags: ['Performance & Scaling', 'Pool Sizing'],
+        explanation: 'A Python pool lost 40.2 percent of its peak throughput at 2,048 threads against an optimum of ' +
+            '32, and its P99 latency rose two to five times. Over 20 OpenMP applications, tuned thread counts also ' +
+            'beat the maximum count. The Python result involves the global interpreter lock.'
     },
     {
-        question: 'When is an actor or message-passing model preferable to shared memory with locks?',
-        a: 'Whenever performance matters',
-        b: 'Only in functional languages',
-        c: 'When you want state confined to one owner so no lock discipline has to be maintained',
-        e: 'When there is exactly one CPU',
+        setup: 'A teammate says Go channels, which pass messages instead of sharing memory, prevent blocking bugs.',
+        question: 'What did a study of 171 Go concurrency bugs find?',
+        a: 'Channels prevented them',
+        b: 'No blocking bugs',
+        c: 'Channels caused many',
+        e: 'Only mutexes blocked',
         mmr: 300,
-        tags: ['Async & Message Passing', 'Actors'],
-        explanation: 'Confining mutable state to a single owner that processes messages one at a time removes the ' +
-            'class of bugs that come from forgetting a lock, because there is no sharing to protect. The bill is ' +
-            'copying, mailbox growth, and harder reasoning about global invariants. It is usually not the faster ' +
-            'option.'
+        tags: ['Async & Message Passing', 'Channels'],
+        explanation: 'In 171 concurrency bugs from Docker, Kubernetes, gRPC and three more Go systems, more than half ' +
+            'were specific to Go, and channel misuse caused many of the blocking bugs. Two later tools found hundreds ' +
+            'of new channel bugs. Message passing changes the kind of bug. It does not remove the bugs.'
     },
     {
-        setup: 'A lock is held while calling out to an unknown callback.',
-        question: 'What have you risked?',
-        a: 'A stack overflow',
-        b: 'A memory leak',
-        c: 'Deadlock, because the callback may take locks in an order you cannot see',
-        e: 'A slower critical section only',
+        setup: 'A static deadlock detector comments on code reviews of Android Java apps at one company.',
+        question: 'What share of its reports did developers fix?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'About half',
+        e: 'All of them',
         mmr: 300,
-        tags: ['Locks & Deadlock', 'Callbacks'],
-        explanation: 'Calling foreign code under a lock — an "open call" avoided — means an arbitrary lock order you ' +
-            'did not design and cannot audit, and reentry back into your own code while an invariant is broken. The ' +
-            'discipline is to compute under the lock and call out after releasing it.'
+        tags: ['Locks & Deadlock', 'Static Detection'],
+        explanation: 'At one company, a compositional static deadlock detector ran at code review on Android Java ' +
+            'apps for two years. Developers fixed about 54 percent of its reports. Static deadlock detection at ' +
+            'review time is practical at industrial scale.'
     }
 ];
 exports.default = systemsEngineerQuestions;

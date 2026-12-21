@@ -2,132 +2,134 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const concurrentDeveloperQuestions = [
     {
-        setup: 'Code checks that a file does not exist, then creates it.',
-        question: 'What class of bug is that?',
-        a: 'A deadlock',
-        b: 'A memory leak',
-        c: 'A time-of-check to time-of-use race',
-        e: 'A priority inversion',
+        setup: 'Linux kernel code checks a value, then uses it, and the value can change in between.',
+        question: 'What most often caused such time-of-check bugs in kernels?',
+        a: 'Integer overflow',
+        b: 'Missing permission checks',
+        c: 'Kernel races',
+        e: 'Compiler optimizations',
         mmr: 200,
-        tags: ['Races & Atomicity', 'Security'],
-        explanation: 'Between the check and the use, someone else can change the answer, so the decision was made ' +
-            'against a world that no longer exists. The fix is an operation that checks and acts atomically, such as ' +
-            'an exclusive create. TOCTOU is a security bug as often as a correctness one.'
+        tags: ['Races & Atomicity', 'TOCTOU'],
+        explanation: 'A study of Linux kernel patches found that kernel races were the most common root cause of ' +
+            'time-of-check to time-of-use bugs. A static tool built on that finding found 351 real bugs in Linux and ' +
+            'FreeBSD. Each bug is an atomicity violation on a check followed by a use.'
     },
     {
-        question: 'What does a read-write lock buy over a plain mutex?',
-        a: 'It cannot deadlock',
-        b: 'It is always faster',
-        c: 'Concurrent readers, at the cost of complexity and possible writer starvation',
-        e: 'It removes the need for atomics',
+        setup: 'A read-mostly cache on a 256-thread machine uses a reader-writer lock, where readers share access.',
+        question: 'What happens when many readers acquire it at once?',
+        a: 'Throughput scales linearly',
+        b: 'Readers deadlock',
+        c: 'Throughput stops scaling',
+        e: 'Writers speed up',
         mmr: 200,
-        tags: ['Locks & Deadlock', 'Throughput'],
-        explanation: 'Many readers can hold it at once while a writer needs it alone, which pays off when reads ' +
-            'dominate and the critical section is long. Under write pressure a naive implementation can starve the ' +
-            'writer, and the extra bookkeeping makes it slower than a mutex for short sections. It deadlocks just as ' +
-            'happily.'
+        tags: ['Locks & Deadlock', 'Reader-Writer Locks'],
+        explanation: 'Three groups of lock designers measured that reader-writer locks with a shared reader count ' +
+            'stop scaling when many readers acquire them at once. Every reader writes to the same counter, so its ' +
+            'cache line moves between cores. The scalable designs use more memory per lock.'
     },
     {
-        setup: 'A thread pool of ten runs tasks that each submit a subtask to the same pool and wait for it.',
-        question: 'What happens?',
-        a: 'The pool grows automatically',
-        b: 'Subtasks run on the caller thread',
-        c: 'The pool deadlocks once ten tasks are all waiting',
-        e: 'The subtasks are rejected',
+        setup: 'Your deadlock detector models only lock acquisition order, in a Java program that also waits on condition variables.',
+        question: 'Which deadlocks will this detector miss?',
+        a: 'Lock-order cycles',
+        b: 'None at all',
+        c: 'Condition variable waits',
+        e: 'Only rare ones',
         mmr: 200,
-        tags: ['Locks & Deadlock', 'Thread Pools'],
-        explanation: 'Every worker is occupied waiting for work that needs a worker, and none is free to run it — a ' +
-            'pool-induced deadlock with no lock in sight. A fixed pool does not grow. The answers are a separate pool ' +
-            'for the nested stage, or a model where waiting does not hold a worker.'
+        tags: ['Locks & Deadlock', 'Condition Variables'],
+        explanation: 'A dynamic analysis that modelled wait, notify and lock operations found 13 known and four new ' +
+            'deadlocks in 12 Java programs. The authors describe condition variable deadlocks as no less widespread ' +
+            'than lock-only ones. A detector that sees only locks cannot see them.'
     },
     {
-        question: 'What does volatile guarantee in Java, and what does it not?',
-        a: 'It makes operations atomic',
-        b: 'It takes a lock on access',
-        c: 'It guarantees visibility and ordering, not atomicity of compound operations',
-        e: 'It prevents reordering only in the compiler',
+        setup: 'A Rust crate uses atomics and picks a memory ordering, the rule for what other threads see, for each one.',
+        question: 'What did a study of 2,883 Rust atomic uses find?',
+        a: 'No misuse',
+        b: 'Only style issues',
+        c: 'Bugs and slowdowns',
+        e: 'Compiler-caught errors',
         mmr: 200,
-        tags: ['Memory Model & Lock-Free', 'Atomicity'],
-        explanation: 'A volatile write is visible to a subsequent volatile read and establishes a happens-before edge, ' +
-            'which fixes staleness and reordering. It does nothing for count++, which is still three steps and still ' +
-            'loses updates. For that you need an atomic type or a lock.'
+        tags: ['Memory Model & Lock-Free', 'Memory Ordering'],
+        explanation: 'In 2,883 uses of atomics in real Rust applications, a study found 15 thread bugs and 150 ' +
+            'performance issues from the choice of memory ordering. The misuse appears in safe Rust too. A wrong ' +
+            'ordering costs correctness in one place and speed in another.'
     },
     {
-        setup: 'A producer fills a queue faster than the consumer drains it.',
-        question: 'What does an unbounded queue turn a throughput problem into?',
-        a: 'A deadlock',
-        b: 'A race condition',
-        c: 'Unbounded memory growth and latency, until the process dies',
-        e: 'Nothing, it self-regulates',
+        setup: 'Between two services, a producer outruns its consumer, and the queue between them has no bound.',
+        question: 'What happens as that backlog keeps growing?',
+        a: 'It corrects itself',
+        b: 'Throughput keeps rising',
+        c: 'Latency, then crashes',
+        e: 'Nothing changes',
         mmr: 200,
         tags: ['Performance & Scaling', 'Backpressure'],
-        explanation: 'The queue absorbs the mismatch silently, so nothing signals the producer to slow down and the ' +
-            'only feedback is the out-of-memory kill. A bounded queue makes the producer block or shed load, which is ' +
-            'backpressure: an unpleasant answer delivered early beats a catastrophic one delivered late.'
+        explanation: 'Across processes, measurements on an edge orchestrator, an MQTT broker and an LLM pipeline found ' +
+            'the same pattern. With no backpressure, the queue grows until latency climbs and the system crashes or ' +
+            'drops messages. Bounded queues with flow control kept the systems stable and cut tail latency.'
     },
     {
-        question: 'What is the double-checked locking idiom for, and why is it subtle?',
-        a: 'Avoiding deadlock between two locks',
-        b: 'Locking twice for extra safety',
-        c: 'Avoiding the lock on the common path, which needs the field to be volatile to be correct',
-        e: 'Retrying a failed lock acquisition',
+        setup: 'Your C++ lock-free list unlinks a node while another thread can still be reading it.',
+        question: 'What goes wrong if you free that node at once?',
+        a: 'A memory leak',
+        b: 'A deadlock',
+        c: 'A use-after-free',
+        e: 'Nothing at all',
         mmr: 200,
-        tags: ['Memory Model & Lock-Free', 'Double-Checked Locking'],
-        explanation: 'Check, lock, check again, initialise: the second check stops two threads both initialising, and ' +
-            'the first avoids the lock once it is done. Without volatile another thread can see a non-null reference ' +
-            'to a partly constructed object, because the write publishing the reference can be reordered ahead of the ' +
-            'construction.'
+        tags: ['Memory Model & Lock-Free', 'Memory Reclamation'],
+        explanation: 'Without a garbage collector, safe memory reclamation is a central difficulty of lock-free code. ' +
+            'Freeing a removed node at once lets a slower reader touch freed memory. Epoch schemes avoid that, but ' +
+            'their unfreed memory grows when one thread stalls.'
     },
     {
-        setup: 'Your async function awaits a fetch, then updates a shared cache entry it read before the await.',
-        question: 'What is the risk?',
-        a: 'None, JavaScript is single-threaded',
-        b: 'The fetch may be cached',
-        c: 'Another task may have changed the entry while you were suspended',
-        e: 'The await may never resume',
+        setup: 'A study read the async methods of 1,378 C# apps, looking for calls that nobody awaits.',
+        question: 'In how many of the apps did such calls appear?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'About three quarters',
+        e: 'About a third',
         mmr: 200,
-        tags: ['Async & Message Passing', 'Race Conditions'],
-        explanation: 'An await is a yield point: your function stops and the event loop runs everything else, so any ' +
-            'state you captured before it can be stale after it. Single-threaded means no torn writes, not no ' +
-            'interleaving. Re-read after the await, or hold a per-key in-flight promise.'
+        tags: ['Async & Message Passing', 'Async Misuse'],
+        explanation: 'In 1,378 C# apps, fire-and-forget async calls appeared in 19 percent of async methods and in 76 ' +
+            'percent of the apps. The same study found needless async methods and captured contexts that can ' +
+            'deadlock. Async and await make concurrency easy to write and easy to misuse.'
     },
     {
-        question: 'What is the standard fix for lock-ordering deadlock?',
-        a: 'Shorter critical sections',
-        b: 'Reentrant locks',
-        c: 'A single global order every acquirer follows',
-        e: 'Retrying after a random delay',
+        setup: 'A deadlock analysis tool reports 1,275 potential deadlocks in 4.5 million lines of Java.',
+        question: 'About how many of those reports were real deadlocks?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'About a ninth',
+        e: 'About two thirds',
         mmr: 200,
-        tags: ['Locks & Deadlock', 'Lock Ordering'],
-        explanation: 'Deadlock needs a cycle, and a total order on lock acquisition makes a cycle unconstructible, so ' +
-            'the bug becomes impossible rather than unlikely. Timeouts with random backoff are a livelock-prone ' +
-            'fallback for cases where an order cannot be imposed. Reentrancy solves a thread deadlocking against ' +
-            'itself, which is a different problem.'
+        tags: ['Locks & Deadlock', 'Deadlock Reports'],
+        explanation: 'Of 1,275 deadlock candidates in 4.5 million lines of Java, 146 were real deadlocks. Other static ' +
+            'and dynamic analyzers also produce many false positives. Each report needs confirmation, for example by ' +
+            'replay, before a developer acts on it.'
     },
     {
-        setup: 'A counter is incremented by many threads and read rarely.',
-        question: 'What is usually fastest under contention?',
-        a: 'A mutex',
-        b: 'A volatile field',
-        c: 'A striped or per-thread counter summed on read',
-        e: 'A read-write lock',
+        setup: 'Two threads update separate counters that happen to share one cache line.',
+        question: 'How large a slowdown can that sharing cause?',
+        a: 'None at all',
+        b: 'A few percent',
+        c: 'Up to tenfold',
+        e: 'Exactly double',
         mmr: 200,
-        tags: ['Performance & Scaling', 'Contention'],
-        explanation: 'One hot atomic makes every core fight for the same cache line, so throughput falls as you add ' +
-            'threads. Splitting the counter into per-thread cells removes the sharing and pays only on the rare read, ' +
-            'which is what LongAdder does. A volatile field is not even correct for an increment.'
+        tags: ['Performance & Scaling', 'False Sharing'],
+        explanation: 'This is false sharing. Each write takes the cache line away from the other core, although the ' +
+            'data is separate. In benchmark and research programs it degraded performance by up to an order of ' +
+            'magnitude, and removing it gave speedups of 12 to 16 times.'
     },
     {
-        question: 'What is livelock?',
-        a: 'A thread that never starts',
-        b: 'A deadlock that resolves itself',
-        c: 'Threads actively changing state in response to each other and making no progress',
-        e: 'A lock held forever by a crashed thread',
+        setup: 'You fix a concurrency bug in an operating system kernel, and the tests pass.',
+        question: 'How often were such concurrency fixes incorrect?',
+        a: 'About one in fifty',
+        b: 'About one in twenty',
+        c: 'About two in five',
+        e: 'About one in ten',
         mmr: 200,
-        tags: ['Locks & Deadlock', 'Livelock'],
-        explanation: 'Everyone is running, nothing is blocked, and no work completes — the classic picture is two ' +
-            'people stepping aside in the same direction repeatedly. Naive deadlock recovery causes it: all parties ' +
-            'back off, all retry together, all collide again. Jitter in the backoff is what breaks the symmetry.'
+        tags: ['Locks & Deadlock', 'Fix Quality'],
+        explanation: 'In Linux, OpenSolaris, FreeBSD and a commercial operating system, 39 percent of concurrency bug ' +
+            'fixes were incorrect, the worst rate of the common bug types. Studies of open-source bug databases also ' +
+            'found fixes that needed several attempts or added a new concurrency bug.'
     }
 ];
 exports.default = concurrentDeveloperQuestions;
