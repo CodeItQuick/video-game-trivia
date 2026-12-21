@@ -1008,7 +1008,7 @@ The bank sits on two tracks. Each round ticket runs `server/tests/role-track.tes
 ---
 
 ### QUIZ-1063 · Open an APIs & HTTP evidence ledger and take it to L2
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** none
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1021,6 +1021,8 @@ Open `docs/research/practice/api_design.md` with `evidence-based-practice-questi
 - The ADR 0003 lines are written in the ledger scope
 - The citations regenerate, and the entry diff reads 0 added, 0 changed, 0 removed
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** `docs/research/practice/api_design.md` at L2 over two passes and 29 queries: 68 rows, 53 keyable (3 `strong`, 50 `moderate`), 10 folklore, 3 contested and 2 unsupported. The ADR 0003 lines against `systems_integration`, `system_design`, `security` and `software_testing` are in the header. `api_design` is in the research skill's Scope. **The keying moved to QUIZ-1070**, as QUIZ-272 found for databases: 13 of the 40 questions are vocabulary that no claim can reach and 3 sit on neighbour ground, so the map would record references that the rewrite replaces. No question keys anything yet.
 
 ---
 
@@ -1746,7 +1748,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1060 | Grow the Pilots & Handover bank, round 3 of five | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1061 | Grow the Pilots & Handover bank, round 4 of five | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1062 | Grow the Pilots & Handover bank, round 5 of five | E73 Pilots & Handover Bank Depth | P2 | No |
-| QUIZ-1063 | Open an APIs & HTTP evidence ledger and take it to L2 | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1063 | Open an APIs & HTTP evidence ledger and take it to L2 | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1064 | Group the APIs & HTTP bank into categories | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1065 | Hold the APIs & HTTP tiers level and ratchet a per-category floor | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1066 | Take the APIs & HTTP ledger to L3 | E74 APIs & HTTP Bank Depth | P2 | No |
