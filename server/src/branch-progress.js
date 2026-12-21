@@ -241,6 +241,8 @@ class PostgresBranchProgress {
         } catch (error) {
             const failure = `[progress] forget failed: ${error.message}`;
             this.#logger.error(failure);
+            // QUIZ-1193. A reset must know that rows are left.
+            return false;
         }
     }
 

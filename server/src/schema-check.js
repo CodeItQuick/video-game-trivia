@@ -38,7 +38,8 @@ const EXPECTED = {
         '008_branch_progress.sql': ['player_id', 'questioner_type', 'progress', 'completed_at']
     },
     lesson_progress: {
-        '010_lesson_progress.sql': ['player_id', 'lesson_id', 'started_at', 'completed_at']
+        '010_lesson_progress.sql': ['player_id', 'lesson_id', 'started_at', 'completed_at'],
+        '019_lesson_last_step.sql': ['last_step', 'visited_at']
     },
     topic_pass: {
         '011_topic_pass.sql': ['player_id', 'questioner_type', 'topic', 'passed_at']
@@ -47,6 +48,21 @@ const EXPECTED = {
         '012_users.sql': ['player_id', 'stripe_customer_id', 'subscription_status', 'current_period_end', 'created_at', 'updated_at'],
         '013_users_last_event.sql': ['last_event_at'],
         '014_users_subscription_id.sql': ['subscription_id']
+    },
+    answer_event: {
+        '015_answer_event.sql': [
+            'id', 'player_id', 'session_id', 'questioner_type', 'question_key', 'claim_id', 'topic', 'question_text',
+            'setup', 'chosen_answer', 'correct_answer', 'is_correct', 'source', 'answered_at'
+        ]
+    },
+    practice_session: {
+        '016_practice_session.sql': ['session_id', 'player_id', 'mode', 'items', 'created_at']
+    },
+    learner_settings: {
+        '017_learner_settings.sql': ['player_id', 'settings', 'updated_at']
+    },
+    question_report: {
+        '018_question_report.sql': ['player_id', 'questioner_type', 'question_key', 'question_text', 'reason', 'comment', 'reported_at']
     }
 };
 
