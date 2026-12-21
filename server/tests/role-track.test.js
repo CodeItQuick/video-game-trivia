@@ -48,7 +48,7 @@ describe('GET /api/track', () => {
         const response = await track();
         const body = JSON.parse(response.body);
 
-        const fields = ['built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'locked', 'progress', 'questionerType', 'rating', 'topics'];
+        const fields = ['branchQuiz', 'built', 'dependsOn', 'id', 'label', 'lessonCount', 'lessonsCompleted', 'locked', 'nextLesson', 'progress', 'questionerType', 'rating', 'topics'];
 
         const branchFields = body.branches.map((branch) => {
             const keys = Object.keys(branch);
