@@ -16,6 +16,8 @@ boss fight said.
 class InMemoryLessonProgress {
     #started = new Set();
     #completed = new Set();
+    // QUIZ-1132. The first completion time of each lesson, as Postgres keeps it.
+    #completedAt = new Map();
 
     #key(playerId, lessonId) {
         return `${playerId} ${lessonId}`;
@@ -30,6 +32,16 @@ class InMemoryLessonProgress {
         const key = this.#key(playerId, lessonId);
         this.#started.add(key);
         this.#completed.add(key);
+        if (!this.#completedAt.has(key)) {this.#completedAt.set(key, new Date().toISOString());}
+    }
+
+    /**
+    QUIZ-1132, QUIZ-1133. The completion time of each completed lesson, as an ISO string.
+    */
+    async completionTimesFor(playerId, lessonIds) {
+        const completed = lessonIds.filter(id => this.#completedAt.has(this.#key(playerId, id)));
+        const entries = completed.map(id => [id, this.#completedAt.get(this.#key(playerId, id))]);
+        return Object.fromEntries(entries);
     }
 
     /**
@@ -47,10 +59,10 @@ class InMemoryLessonProgress {
     }
 
     async forget(playerId) {
-        const sets = [this.#started, this.#completed];
+        const sets = [this.#started, this.#completed, this.#completedAt];
         const prefix = `${playerId} `;
         for (const set of sets) {
-            for (const key of set) {
+            for (const key of set.keys()) {
                 const isPlayerKey = key.startsWith(prefix);
                 if (isPlayerKey) {set.delete(key);}
             }
@@ -75,6 +87,15 @@ class InMemoryLessonProgress {
                 set.add(destination);
                 set.delete(key);
             }
+        }
+        const completedAtCopy = new Map(this.#completedAt);
+        for (const [key, time] of completedAtCopy) {
+            if (!key.startsWith(prefix)) {continue;}
+            const destination = this.#key(toPlayerId, key.slice(idStart));
+            const held = this.#completedAt.get(destination);
+            // The earlier stamp wins, as LEAST does in Postgres.
+            if (!held || time < held) {this.#completedAt.set(destination, time);}
+            this.#completedAt.delete(key);
         }
     }
 }
@@ -151,6 +172,22 @@ class PostgresLessonProgress {
             const failure = `[lessons] read answered nothing: ${error.message}`;
             this.#logger.error(failure);
             return none;
+        }
+    }
+
+    async completionTimesFor(playerId, lessonIds) {
+        if (lessonIds.length === 0) {return {};}
+        try {
+            const rows = await this.#sql`
+                SELECT lesson_id, completed_at FROM lesson_progress
+                WHERE player_id = ${playerId} AND lesson_id = ANY(${lessonIds}) AND completed_at IS NOT NULL
+            `;
+            const entries = rows.map(row => [row.lesson_id, new Date(row.completed_at).toISOString()]);
+            return Object.fromEntries(entries);
+        } catch (error) {
+            const failure = `[lessons] completion time read answered nothing: ${error.message}`;
+            this.#logger.error(failure);
+            return {};
         }
     }
 
