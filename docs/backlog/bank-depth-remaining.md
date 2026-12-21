@@ -1784,7 +1784,7 @@ About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
 ---
 
 ### QUIZ-1103 · Grow the Frontend bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1102
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1798,6 +1798,21 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** Round 5 appended 52 of 72 questions, because Rendering, JavaScript & the DOM, CSS & Layout and Frameworks & Tooling ran out of facts that no question asks. A bounded fill added 16 more from Accessibility and Load & Field Performance, to 396: 100, 100, 98 and 98 a tier. The grid reads 75, 75, 63, 62, 60, 61, with no empty cell, and the floor is ratcheted to 60. A fresh key read of round 5 found no wrong key and rewrote nineteen near-copies. The final read of all 396 keys, one agent a tier and then one cross-tier sweep, found no wrong key and fixed about fifty questions whose setup stated another key or that asked a fact already asked, in `9503c319`. Four slots stay empty, filed as QUIZ-1145.
+
+---
+
+### QUIZ-1145 · Research fresh Frontend claims and fill the last four slots
+**Type:** Research | **Priority:** P3
+**Depends on:** the Consensus search quota, which ran out on 2026-12-21
+
+**Discovered by:** QUIZ-1103 on 2026-12-21. Round 5 ran out of facts that no question asks in Rendering & Runtime Performance, JavaScript & the DOM, CSS & Layout and Frameworks & Tooling, and a bounded fill from Accessibility and Load & Field Performance stopped at 396. senior-frontend and principal-frontend hold 98 each, two short of 100. The four thin categories end at 63, 62, 60 and 61 against 75 for the other two. Many late rewrites fell back to asking what limits a study, which is the sign that the ledger is spent. A deepening pass aimed at the four thin lines can add the claims that fill the slots and even the split. Revisit when the Consensus quota resets.
+
+**Acceptance Criteria:**
+- New keyable claims in at least two of the four thin categories, graded in `docs/research/practice/frontend.md`
+- Four questions keyed to them, so senior-frontend and principal-frontend hold 100 each
+- The key read of the new questions finds no wrong key and no near-copy in any tier
 
 ---
 
@@ -1898,4 +1913,5 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1100 | Grow the Frontend bank, round 2 of five | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1101 | Grow the Frontend bank, round 3 of five | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1102 | Grow the Frontend bank, round 4 of five | E76 Frontend Bank Depth | P2 | Yes|
-| QUIZ-1103 | Grow the Frontend bank, round 5 of five | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1103 | Grow the Frontend bank, round 5 of five | E76 Frontend Bank Depth | P2 | Yes|
+| QUIZ-1145 | Research fresh Frontend claims and fill the last four slots | E76 Frontend Bank Depth | P3 | No |
