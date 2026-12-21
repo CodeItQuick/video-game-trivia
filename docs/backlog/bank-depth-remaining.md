@@ -1027,7 +1027,7 @@ Open `docs/research/practice/api_design.md` with `evidence-based-practice-questi
 ---
 
 ### QUIZ-1064 · Group the APIs & HTTP bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1063
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1039,6 +1039,8 @@ Declare the categories in `api-design-categories.ts` with `converting-a-bank-to-
 - Every question carries the category as its first tag
 - `bank-grid.mjs` prints the grid
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** `api-design-categories.ts` declares REST Design & Usability, HTTP Semantics & Caching, Query Styles and Contracts, Limits & Evolution, with four rejected or merged lines. **Four lines, not five**: the L2 ledger held 53 keyable claims, and the two thinnest candidate lines could not reach 16 because systems_integration and security own most of their literature. The grid reads 10, 12, 2 and 16, with 4 of 16 cells empty, and the bank waits in `UNDER_CONVERSION`.
 
 ---
 
@@ -1749,7 +1751,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1061 | Grow the Pilots & Handover bank, round 4 of five | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1062 | Grow the Pilots & Handover bank, round 5 of five | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1063 | Open an APIs & HTTP evidence ledger and take it to L2 | E74 APIs & HTTP Bank Depth | P2 | Yes |
-| QUIZ-1064 | Group the APIs & HTTP bank into categories | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1064 | Group the APIs & HTTP bank into categories | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1065 | Hold the APIs & HTTP tiers level and ratchet a per-category floor | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1066 | Take the APIs & HTTP ledger to L3 | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1067 | Harvest the folklore the APIs & HTTP distractors need | E74 APIs & HTTP Bank Depth | P2 | No |
