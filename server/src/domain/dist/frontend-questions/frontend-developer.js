@@ -132,6 +132,204 @@ const frontendDeveloperQuestions = [
         explanation: 'A study of 20 popular repositories found 2.6 thousand anti-pattern instances in promise and async code, ' +
             'and refactoring removed the majority of a checked subset. A second study found common promise ' +
             'anti-patterns in 12 applications. Both studied mainly Node.js code rather than browser code.'
-    }
+    },
+    {
+        setup: 'Three independent studies scanned thousands of Android apps with automated accessibility checkers.',
+        question: 'What share of those Android apps had accessibility issues?',
+        a: 'About a tenth',
+        b: 'About a quarter',
+        c: 'Nearly all',
+        e: 'About half',
+        mmr: 300,
+        tags: ['Accessibility', 'Mobile Apps'],
+        explanation: 'Three large automated studies agreed: 88.99% of 2,270 apps, 94.8% of 479 apps and almost all of over 1,000 apps had accessibility issues. Automated tools miss many issue types, so these counts are lower bounds. The studies covered Android only.'
+    },
+    {
+        setup: 'Your Android app has a 4.8 star rating and few complaints, so a manager says its accessibility is fine.',
+        question: 'How well did store ratings reveal accessibility problems?',
+        a: 'Very well indeed',
+        b: 'Fairly well overall',
+        c: 'Barely at all',
+        e: 'Almost perfectly',
+        mmr: 300,
+        tags: ['Accessibility', 'Feedback Signals'],
+        explanation: 'A study of over 1,000 Android apps found that ratings and popularity did not reveal accessibility problems. Users with disabilities are too small a share of reviewers, so highly rated popular apps carried many issues. It covered Android app stores only.'
+    },
+    {
+        setup: 'Practitioners in 26 countries described when and how their teams handle accessibility work.',
+        question: 'When did most of those teams address accessibility?',
+        a: 'From the first sketch',
+        b: 'During design reviews',
+        c: 'Late in the project',
+        e: 'Before each sprint',
+        mmr: 300,
+        tags: ['Accessibility', 'Process'],
+        explanation: 'Interviews and a survey of 365 practitioners in 26 countries found accessibility usually addressed late and in a simple, short-term way. Priorities, timelines and budget strongly decided whether it succeeded. The evidence is practitioner self-report, not observed project outcomes.'
+    },
+    {
+        setup: 'A survey of 110 mobile developers in 43 countries compared guideline familiarity with the features they built.',
+        question: 'What went with more familiarity with the guidelines?',
+        a: 'Fewer features built',
+        b: 'No difference',
+        c: 'More features built',
+        e: 'Slower releases',
+        mmr: 300,
+        tags: ['Accessibility', 'Developer Knowledge'],
+        explanation: 'Developers more familiar with accessibility guidelines reported significantly more accessibility features, and their testing grew more varied with experience. The features were self-reported, not audited, and the link is a correlation, not proof of cause.'
+    },
+    {
+        setup: 'Your page loads ads, analytics and widgets from third-party servers.',
+        question: 'How much did third parties inflate load time at the extreme?',
+        a: 'About 1 percent',
+        b: 'About 5 percent',
+        c: 'Up to 50 percent',
+        e: 'Up to 500 percent',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Third Parties'],
+        explanation: 'Two measurement studies found third-party content to be a large part of load cost. Third parties inflated page load time by as much as 50% in the extreme case, and serving their assets from first-party infrastructure gave speedups up to 25%. The 50% figure is an extreme case, not a typical one.'
+    },
+    {
+        setup: 'You audit page size by reading the HTML that the server sends. The page runs heavy JavaScript.',
+        question: 'What happened to most such pages after their scripts ran?',
+        a: 'Shrank by half',
+        b: 'Stayed the same',
+        c: 'Grew about a third',
+        e: 'Grew about tenfold',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Page Composition'],
+        explanation: 'A large measurement study found that 77.2% of JavaScript-heavy pages grew after their scripts executed, with a median increase of 31.9%. The delivered HTML understates what the browser finally builds. The study did not measure what users perceive.'
+    },
+    {
+        setup: 'You test your page on a fast office network with a steady latency of 20 ms.',
+        question: 'How much did network latency vary for real users?',
+        a: 'Under 1 ms',
+        b: 'Under 5 ms',
+        c: 'Often over 100 ms',
+        e: 'Exactly 20 ms',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Network Latency'],
+        explanation: 'In a large measurement dataset, two thirds of samples showed more than 100 ms of latency variation, and the worst clients saw ten times the variation of the best. Latency variation did not fall over six years while throughput rose. The study measured network latency, not page load directly.'
+    },
+    {
+        setup: 'Akamai real-user data from 2016 compared phone generations and connection types for one shopping page.',
+        question: 'What cut median mobile load time the most?',
+        a: 'Fiber connection',
+        b: 'Smaller fonts',
+        c: 'Newer phone',
+        e: 'Faster DNS',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Device Speed'],
+        explanation: 'One phone generation upgrade cut median page load time by up to 56%, while a fiber connection was only 18% to 28% faster than cellular. The data is an unreviewed preprint from 2016 and covers one page. It agrees with other studies that the device matters a lot on mobile.'
+    },
+    {
+        setup: 'Your news site runs third-party ads, and a teammate blames the ad images for the load cost.',
+        question: 'What made up most of the ad cost in the browser?',
+        a: 'Ad images',
+        b: 'Ad video',
+        c: 'Ad JavaScript',
+        e: 'Ad fonts',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Ad Scripts'],
+        explanation: 'One Chrome measurement study found that ads took more than 15% of the page-load workload, and about 88% of that ad cost was JavaScript. Two well-known ad domains caused 35% of it. The study covered ads only, not analytics or other third-party scripts.'
+    },
+    {
+        setup: 'Your test phone has eight cores, and a teammate expects page loads to use all of them.',
+        question: 'How many cores did a mobile browser use during page load?',
+        a: 'All eight',
+        b: 'Six or more',
+        c: 'Two at most',
+        e: 'Exactly four',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Multi-Core'],
+        explanation: 'A study found that a mobile browser used no more than two cores during page load, whatever the number available, and load time changed only a little from four cores to one. A survey of 174 developers and a study of 12 applications found that web apps make little use of parallel hardware.'
+    },
+    {
+        setup: 'A leak-finding tool reports memory leaks in your web app, and the team fixes each one.',
+        question: 'How much did fixing found leaks cut heap growth in one study?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Nearly all',
+        e: 'About a quarter',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Memory Leaks'],
+        explanation: 'One tool study reduced heap growth by an average of 94% after fixing the leaks it found. Another contributed to a Gmail effort that cut memory bloat by 75% at the 99th percentile and about 50% at the median. Both tool studies measured their own fixes.'
+    },
+    {
+        setup: 'Two studies compared JavaScript files that carry code smells with files that carry none. A code smell is a pattern that suggests deeper trouble.',
+        question: 'How much higher was the fault hazard of smelly files?',
+        a: 'Not any higher',
+        b: 'About 5 percent',
+        c: '33 to 65 percent',
+        e: 'Ten times higher',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'Code Smells'],
+        explanation: 'Two studies, the second a large replication of the first, found fault hazard rates between 33% and 65% higher in JavaScript files that contain code smells. A fault hazard rate is the chance of a fault at a given time. The tools used defined what counts as a smell.'
+    },
+    {
+        setup: 'An experiment showed programmers small JavaScript patterns and measured how often they misread them.',
+        question: 'Which pattern confused programmers in those experiments?',
+        a: 'Named function declarations',
+        b: 'Const variable declarations',
+        c: 'Comma operator use',
+        e: 'Strict equality checks',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'Confusing Patterns'],
+        explanation: 'Two experiments found that some small JavaScript patterns measurably confuse programmers, notably the comma operator and assignments used as values. Mining 72 projects found four such patterns in 90% of them. Automatic semicolon insertion and object destructuring also showed potential to confuse.'
+    },
+    {
+        setup: 'Runtime analysis checked the CSS selectors of fifteen web systems against the DOM states it explored.',
+        question: 'What share of those selectors matched nothing?',
+        a: 'About 5 percent',
+        b: 'About 20 percent',
+        c: 'About 60 percent',
+        e: 'About 95 percent',
+        mmr: 300,
+        tags: ['CSS & Layout', 'Unused CSS'],
+        explanation: 'Runtime analysis of fifteen open source and industrial web systems found about 60% of CSS selectors unused on average. The crawl explored only some states, so a share of those selectors can still match in states it did not reach.'
+    },
+    {
+        setup: 'A teammate says trivial npm packages are safe because they are small and well tested.',
+        question: 'What did mining studies find about trivial package dependencies?',
+        a: 'None carry dependencies',
+        b: 'All are well tested',
+        c: 'Some carry over twenty',
+        e: 'Most carry over fifty',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Dependencies'],
+        explanation: 'Between 11.5% and 18.4% of trivial npm packages had more than 20 dependencies, against 2.9% in PyPI. Other studies found tests in only about 28% to 45% of trivial npm packages. A package of a few lines can still bring a large tree with it.'
+    },
+    {
+        setup: 'Many sites still run jQuery 1.12.4, released in May 2016, years after newer major versions shipped.',
+        question: 'What reason did developer communities name for staying on it?',
+        a: 'Better page speed',
+        b: 'Smaller bundle size',
+        c: 'Fear of breakage',
+        e: 'Legal licensing terms',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Upgrades'],
+        explanation: 'A four-year study found jQuery 1.12.4 still dominant at 28.5% of websites, and found compatibility concerns named in developer communities as a major reason. jQuery-Migrate 1.4.1 accounted for half of its usage. The study covered one library and was observational.'
+    },
+    {
+        setup: 'A crawl of the top 100,000 domains compared packages loaded from public CDNs with bundled packages.',
+        question: 'Which packages were updated faster over time?',
+        a: 'CDN-loaded ones',
+        b: 'No difference',
+        c: 'Bundled ones',
+        e: 'Inline ones',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Library Updates'],
+        explanation: 'A crawl of the Tranco top 100,000 found that packages compiled into a bundle were updated significantly faster than packages included from a public CDN. CDN URLs were 7 to 10 times more likely to include a known vulnerable version. A few large vendors drove much of the timely updating.'
+    },
+    {
+        setup: 'A tool removed dead JavaScript from 30 third-party mobile web apps on an Android device.',
+        question: 'What happened to their load time and transferred bytes?',
+        a: 'Both rose',
+        b: 'Both unchanged',
+        c: 'Both fell',
+        e: 'Only load rose',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Dead Code'],
+        explanation: 'Removing JavaScript dead code from 30 mobile web apps shortened load time and significantly reduced the bytes transferred. Most of the dead code came from third-party libraries and frameworks. It is one tool on one device platform.'
+    },
 ];
 exports.default = frontendDeveloperQuestions;
