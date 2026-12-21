@@ -104,7 +104,9 @@ function main(argv) {
         const close = src.lastIndexOf(`${nl}];`);
         if (close < 0) throw new Error(`${file}: no closing ]; found`);
         const rendered = entries.map(e => renderQuestion(e.question).replace(/\n/g, nl)).join(nl);
-        src = `${src.slice(0, close)}${nl}${rendered}${src.slice(close)}`;
+        // The old last element may close with `}` and no comma.
+        const head = src.slice(0, close).replace(/}\s*$/, '},');
+        src = `${head}${nl}${rendered}${src.slice(close)}`;
         for (const entry of entries) {
             index += 1;
             const ref = `${basename(file)}#${index}:key`;

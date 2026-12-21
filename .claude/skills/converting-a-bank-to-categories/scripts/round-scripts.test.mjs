@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, mkdirSync, cpSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, cpSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -39,6 +39,17 @@ test('append writes the reference at the next index', () => {
     const r = run('append-questions.mjs', [join(dir, 'agile-questions'), join(dir, 'agile.md'), batch, '--apply']);
     assert.equal(r.status, 0, r.stderr);
     assert.match(r.stdout, /team-member\.ts#101:key -> agile-01/);
+});
+
+test('append adds the comma that an old last element without one needs', () => {
+    const dir = scratchBank();
+    const path = join(dir, 'agile-questions/team-member.ts');
+    const src = readFileSync(path, 'utf8');
+    writeFileSync(path, src.replace(/},(\r?\n\];)/, '}$1'));
+    const batch = join(dir, 'batch.json');
+    writeFileSync(batch, JSON.stringify([{ file: 'team-member.ts', claim: 'agile-01', question: { ...question, question: 'A comma test stem nobody has used?' } }]));
+    run('append-questions.mjs', [join(dir, 'agile-questions'), join(dir, 'agile.md'), batch, '--apply']);
+    assert.match(readFileSync(path, 'utf8'), /},\r?\n    {\r?\n        question: 'A comma test stem/);
 });
 
 test('level refuses an index below --from and never names c', () => {
