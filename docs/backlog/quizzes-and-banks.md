@@ -2380,6 +2380,17 @@ player who cannot start the topic they want.
 - A server test drafts `Contracts, Limits & Evolution` and asserts every asked question carries it
 - Two drafted tags still split into two
 
+### QUIZ-1143 · The append script writes invalid TypeScript after a trailing comment
+**Type:** Bug | **Priority:** P3
+**Depends on:** none
+
+**Discovered by:** the E75 adversarial review on 2026-12-21. `append-questions.mjs` adds the comma after the old last question with `replace(/}\s*$/, '},')`, which matches only when `}` is the last text before `];`. If a line comment follows the last question, or sits on its closing-brace line, the script appends with no comma, prints "Appended 1 question(s)" and exits 0. `node --check` on the result fails with "Unexpected token '{'". A refuter reproduced both shapes on scratch copies. No tier file has either shape today, so the defect is latent, and the domain build catches the file only later.
+
+**Acceptance Criteria:**
+- An append after a trailing comment writes a file that parses
+- Or the script refuses with an error when the last token before `];` is not `}` or `},`
+- `round-scripts.test.mjs` covers both comment shapes
+
 ---
 
 ## Summary Table
@@ -2450,3 +2461,4 @@ player who cannot start the topic they want.
 | QUIZ-265 | Land the authoring-round scripts in a skill                                                                                   | E2 Tech Debt                                   | P2 | Yes       |
 | QUIZ-296 | `append-questions.mjs` leaves the tier file unparseable when the last question has no trailing comma                          | E2 Tech Debt                                   | P2 | Yes       |
 | QUIZ-1142 | A category with a comma in its name cannot be drafted alone | E15 Topic Selection | P2 | No |
+| QUIZ-1143 | The append script writes invalid TypeScript after a trailing comment | E15 Topic Selection | P3 | No |
