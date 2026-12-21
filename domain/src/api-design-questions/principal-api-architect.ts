@@ -901,6 +901,204 @@ const principalApiArchitectQuestions = [
         tags: ['Contracts, Limits & Evolution', 'Versioning'],
         explanation: 'Twelve of 17 practitioners used integers such as v1 and v2, and the endpoint carried only the major version. All of them raised the version on a breaking change. The data is interviews in 11 companies.'
     },
+    {
+        setup: 'Your docs team wants a redesign budget to make reference topics look more professional.',
+        question: 'Which outcome did the visual redesign leave unchanged?',
+        a: 'Perceived credibility',
+        b: 'Professional look',
+        c: 'Relevance speed',
+        e: 'Everything',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Reference Docs'],
+        explanation: 'Visual design changed how credible and professional a topic looked, but not the time to judge relevance. Information content drove that time.'
+    },
+    {
+        setup: 'You budget bandwidth for a public API and assume that compression saves little.',
+        question: 'How much page traffic did compression save?',
+        a: 'About 10%',
+        b: 'About 25%',
+        c: 'About 75%',
+        e: 'About 95%',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Compression'],
+        explanation: 'Over 95 percent of the top 500 websites used compression in 2014, and it saved about 75 percent of page traffic. In 2025 mobile apps, gzip cut JSON and XML payloads by 60 to 80 percent.'
+    },
+    {
+        setup: 'An architect cites the queue-based load tests to redesign the whole system as asynchronous.',
+        question: 'What scope did those queue-based load tests cover?',
+        a: 'Whole system architecture',
+        b: 'Live production traffic',
+        c: 'One service boundary',
+        e: 'Database cluster failover',
+        mmr: 400,
+        tags: ['Query Styles', 'Async Interfaces'],
+        explanation: 'The load tests compared the two interfaces at one service boundary on microservice prototypes. They do not test whole-system architecture, so they cannot carry a full redesign.'
+    },
+    {
+        setup: 'A vendor claims idempotency keys alone gave zero duplicate orders in fault tests.',
+        question: 'What produced the zero violations in that study?',
+        a: 'Keys alone',
+        b: 'Retries alone',
+        c: 'Whole design',
+        e: 'Larger database',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Idempotency'],
+        explanation: 'The zero violations belong to the whole reference design, which combines idempotency keys with other patterns, not to the keys alone. It is one preprint on one PostgreSQL database, at about 2.7 times the median latency.'
+    },
+    {
+        setup: 'Your team cites a 12-API antipattern study to rank today\'s Twitter API design.',
+        question: 'Why is the 12-API ranking weak evidence today?',
+        a: 'Too many APIs',
+        b: 'Private data',
+        c: 'Dated analysis',
+        e: 'Manual review',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Study Scope'],
+        explanation: 'The study analyzed 12 public APIs with a heuristic detector around 2014. APIs change, so the ranking describes those versions, not the current ones.'
+    },
+    {
+        setup: 'Your gateway compresses all JSON-RPC payloads, tiny and large alike.',
+        question: 'What did large JSON-RPC payloads save at best?',
+        a: 'About 5%',
+        b: 'About 20%',
+        c: 'About 50%',
+        e: 'Over 95%',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Compression'],
+        explanation: 'Larger JSON-RPC payloads saved up to 50 percent, while messages below about 50 to 200 bytes grew. The tests used MCP payloads on embedded ARM hardware and edge transfers.'
+    },
+    {
+        setup: 'You cite the 45,000-post GraphQL topic study in a design review.',
+        question: 'What kind of publication is that topic study?',
+        a: 'Peer-reviewed survey',
+        b: 'Vendor report',
+        c: 'Unreviewed preprint',
+        e: 'Controlled experiment',
+        mmr: 400,
+        tags: ['Query Styles', 'Developer Discussion'],
+        explanation: 'The study analysed Stack Overflow questions and answers with topic modelling, and it is a preprint. It describes what developers discuss, not what works in practice.'
+    },
+    {
+        setup: 'Mined OpenAPI specs have a median of 3 to 8 paths, with a long tail.',
+        question: 'How far did the OpenAPI path-count tail reach?',
+        a: 'About 50 paths',
+        b: 'About 300 paths',
+        c: 'About 2,900 paths',
+        e: 'About 30,000 paths',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Spec Size'],
+        explanation: 'The tail reached 2,882 paths, against a median of 3 to 8. The specs come from GitHub, SwaggerHub, BigQuery and APIs.guru.'
+    },
+    {
+        setup: 'A teammate cites the 55% uncacheable JSON figure to size the cache for your own API.',
+        question: 'Which caveat limits the uncacheable JSON figure?',
+        a: 'Tiny sample',
+        b: 'Desktop only',
+        c: 'One CDN',
+        e: 'Lab traffic',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'More than 55 percent of JSON traffic was uncacheable on one major CDN, Akamai, in 2019. The figure comes from that one CDN, and its mix of mobile app traffic can differ from yours.'
+    },
+    {
+        setup: 'You extend the Android energy result for polling and WebSocket to your iOS app.',
+        question: 'What did the iOS study find for WebSocket?',
+        a: 'Less efficient',
+        b: 'Identical use',
+        c: 'More efficient',
+        e: 'Not testable',
+        mmr: 400,
+        tags: ['Query Styles', 'Mobile Energy'],
+        explanation: 'Long polling and WebSocket used about the same energy on Android. On iOS, one thesis found WebSocket more efficient. The Android result does not transfer unchanged.'
+    },
+    {
+        setup: 'Most endpoints in your mined OpenAPI sample carry a description. A teammate says agents can now rely on them.',
+        question: 'What do the endpoint descriptions not guarantee?',
+        a: 'Their existence',
+        b: 'Natural language',
+        c: 'Complete constraints',
+        e: 'Per-endpoint text',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Descriptions'],
+        explanation: 'Most endpoints carry a natural-language description, but a description that exists can still be incomplete. Other work found constraints often stated only in prose or not at all.'
+    },
+    {
+        setup: 'A perfect cache hit ratio cut mobile median page load time by only 13%.',
+        question: 'What did the same change give desktop?',
+        a: 'About 5%',
+        b: 'About 13%',
+        c: 'About 34%',
+        e: 'About 90%',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'The same 2016 controlled reproduction found a 34 percent cut in median page load time on desktop, against 13 percent on mobile. A higher hit ratio does not reliably make mobile loads much faster.'
+    },
+    {
+        setup: 'You pick push or pull per notification, by payload size and interval.',
+        question: 'What was the largest saving from that choice?',
+        a: '2 percent',
+        b: '60 percent',
+        c: '19 percent',
+        e: '90 percent',
+        mmr: 400,
+        tags: ['Query Styles', 'Mobile Energy'],
+        explanation: 'Choosing by payload size and interval saved up to 19 percent energy. The experiments come from one group and Android browser tests.'
+    },
+    {
+        setup: 'A practitioner survey says teams apply most of 17 REST design criteria.',
+        question: 'How well did REST self-reports predict shipped services?',
+        a: 'Perfectly',
+        b: 'Closely',
+        c: 'Poorly',
+        e: 'Inversely',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'REST Practice'],
+        explanation: 'Shipped services showed heterogeneous practices and differed statistically from what practitioners reported. The study is a master\'s thesis with a limited set of services.'
+    },
+    {
+        setup: 'Your API omits explicit expiry, so browsers fall back on heuristics.',
+        question: 'What data do the expiry studies rest on?',
+        a: 'API benchmarks',
+        b: 'Vendor surveys',
+        c: 'Web traces',
+        e: 'Lab simulations',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'The finding that short or heuristic expiry causes redundant transfers rests on crawls of hundreds of websites in 2015 and a WebTV client trace of 347 million requests in 2000. It is web data, not API benchmarks.'
+    },
+    {
+        setup: 'Your API broadcasts each event to every client under high load.',
+        question: 'What happened to the library throughput gap there?',
+        a: 'Doubled',
+        b: 'Held steady',
+        c: 'Disappeared',
+        e: 'Reversed',
+        mmr: 400,
+        tags: ['Query Styles', 'Realtime Layers'],
+        explanation: 'A layer such as socket.io cost throughput in most tests. In broadcast tests under high load, the difference between the libraries disappeared. The cost of the layer depends on the workload.'
+    },
+    {
+        setup: 'Most of your revalidations return 304 Not Modified. A reviewer asks what the evidence covered.',
+        question: 'Which objects did the revalidation traces measure?',
+        a: 'API responses',
+        b: 'Database rows',
+        c: 'Web objects',
+        e: 'Mobile pushes',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Revalidation'],
+        explanation: 'The finding that most revalidations find the copy unchanged comes from web and proxy traces in 1997 and 2010. It covers web objects, not API responses. Each revalidation still costs a round trip.'
+    },
+    {
+        setup: 'A model-based tester sends RFC-derived requests to current Apache and Nginx.',
+        question: 'Which web servers showed RFC violations?',
+        a: 'Neither server',
+        b: 'Apache only',
+        c: 'Both servers',
+        e: 'Nginx only',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'A model-based tester found RFC violations in current Apache and Nginx in 2021, and no tested HTTP/2 proxy was fully compliant in 2025. Popular server software itself deviates from the RFCs.'
+    },
 ];
 
 export default principalApiArchitectQuestions;

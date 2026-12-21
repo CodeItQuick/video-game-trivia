@@ -1252,7 +1252,7 @@ About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
 ---
 
 ### QUIZ-1076 · Grow the APIs & HTTP bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1075
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1266,6 +1266,8 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 72 questions appended, 18 a tier, to 400. The grid reads 100, 100, 100, 100, and the floor is ratcheted to 100. No claim carries more than five questions. All gates read 0 flagged after 14 form fixes, one of them on a rewritten question. The entry diff reads 72 added, 0 changed, 0 removed.
 
 ---
 
@@ -1799,7 +1801,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1073 | Grow the APIs & HTTP bank, round 2 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1074 | Grow the APIs & HTTP bank, round 3 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1075 | Grow the APIs & HTTP bank, round 4 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
-| QUIZ-1076 | Grow the APIs & HTTP bank, round 5 of five | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1076 | Grow the APIs & HTTP bank, round 5 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1077 | Open a Concurrency evidence ledger and take it to L2 | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1078 | Group the Concurrency bank into categories | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1079 | Hold the Concurrency tiers level and ratchet a per-category floor | E75 Concurrency Bank Depth | P2 | No |

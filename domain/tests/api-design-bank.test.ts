@@ -89,8 +89,9 @@ describe('the floor under each APIs & HTTP category', () => {
     // QUIZ-1073 raised it to 38 with round 2.
     // QUIZ-1074 raised it to 54 with round 3.
     // QUIZ-1075 raised it to 74 with round 4.
+    // QUIZ-1076 raised it to 100 with round 5.
     // Each round raises it to the new minimum.
-    const QUESTIONS_PER_CATEGORY = 74;
+    const QUESTIONS_PER_CATEGORY = 100;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = API_DESIGN_CATEGORIES.filter(

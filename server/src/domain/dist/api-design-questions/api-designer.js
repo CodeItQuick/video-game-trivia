@@ -903,5 +903,203 @@ const apiDesignerQuestions = [
         tags: ['Contracts, Limits & Evolution', 'Rate Limit Impact'],
         explanation: 'Few studies measure the effect of a rate limit on client success and failure rates. One model predicts it with a low error from the workload and the limit, for microservice back ends.'
     },
+    {
+        setup: 'You audit how mined OpenAPI specs document security across their paths.',
+        question: 'What pattern did documented security coverage show?',
+        a: 'Half the paths',
+        b: 'Randomly scattered paths',
+        c: 'Absent or broad',
+        e: 'Login paths only',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Security Coverage'],
+        explanation: 'Documented security coverage tended to be either absent or present on most paths. The finding comes from the same 1,275,568 mined specifications.'
+    },
+    {
+        setup: 'You plan to read the User-Agent string to serve different JSON to different clients.',
+        question: 'How often do servers today vary content by User-Agent?',
+        a: 'Most do',
+        b: 'About half',
+        c: 'Quite rarely',
+        e: 'Always',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Content Negotiation'],
+        explanation: 'A 2023 crawl of 11,252 domains found 270,048 pages to be the same across three browsers and two User-Agent strings before JavaScript ran. Servers today rarely serve different content by User-Agent. The crawl does not measure client-side adaptation.'
+    },
+    {
+        setup: 'You compare server push with 100 ms polling for sync updates.',
+        question: 'When did push deliver updates compared with polling?',
+        a: 'Later',
+        b: 'Identical',
+        c: 'Sooner',
+        e: 'Unbounded',
+        mmr: 300,
+        tags: ['Query Styles', 'Update Latency'],
+        explanation: 'Push delivered updates sooner than polling, whose latency is bounded by its interval. The evidence is a preprint sync benchmark and an open data benchmark.'
+    },
+    {
+        setup: 'Your teams evolve microservice APIs that other teams call.',
+        question: 'What did practitioners rely on most to evolve APIs?',
+        a: 'Frozen APIs',
+        b: 'Client rewrites',
+        c: 'Backward compatibility',
+        e: 'Daily breaking changes',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API Evolution'],
+        explanation: 'Interviews with 17 practitioners in 11 companies found that teams rely mainly on backward compatibility, versioning and close collaboration. The study measured no outcomes.'
+    },
+    {
+        setup: 'A teammate says your services are RESTful because they expose functions over HTTP with JSON.',
+        question: 'What did audits of shipped RESTful services show?',
+        a: 'Uniform compliance',
+        b: 'Full hypermedia',
+        c: 'Mixed practices',
+        e: 'No HTTP use',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'REST Practice'],
+        explanation: 'Practitioners reported that they apply most of 17 REST design criteria, but their shipped services showed heterogeneous practices against REST principles. The study is a master\'s thesis with a limited set of services.'
+    },
+    {
+        setup: 'You size a CDN contract for an API that serves a mobile app.',
+        question: 'Which response type formed most requests on one CDN?',
+        a: 'Images',
+        b: 'HTML',
+        c: 'JSON',
+        e: 'Video',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'On one major CDN in 2019, JSON responses formed a growing majority of HTTP requests, and more than 55 percent of JSON traffic was uncacheable. Mobile apps made at least half of the JSON traffic.'
+    },
+    {
+        setup: 'A crawl tracked WebSocket use on the top million sites up to 2021.',
+        question: 'What happened to WebSocket adoption before 2021?',
+        a: 'Rose sharply',
+        b: 'Doubled yearly',
+        c: 'Stayed flat',
+        e: 'Collapsed',
+        mmr: 300,
+        tags: ['Query Styles', 'Adoption'],
+        explanation: 'WebSocket adoption stalled in the two to three years before 2021, and polling stayed much more common. The crawl covered unauthenticated front pages only.'
+    },
+    {
+        setup: 'You keep old API versions alive because key consumers refuse to upgrade.',
+        question: 'What coupling did providers report from lagging consumers?',
+        a: 'Looser coupling',
+        b: 'No coupling',
+        c: 'Consumer lock-in',
+        e: 'Faster migration',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Old Versions'],
+        explanation: 'Providers reported tight organizational coupling and consumer lock-in when consumers stay on outdated versions, and design degradation of the API. This is reported in interviews, not measured.'
+    },
+    {
+        setup: 'You plan to raise your mobile cache hit ratio to cut page load time.',
+        question: 'What median cut did a perfect hit ratio give mobile?',
+        a: 'About 60%',
+        b: 'About 34%',
+        c: 'About 13%',
+        e: 'About 90%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'In a 2016 controlled reproduction, a perfect cache hit ratio cut median page load time by only 13 percent on mobile, against 34 percent on desktop. The mobile devices had slow CPUs.'
+    },
+    {
+        setup: 'Your provider pushes events by webhook instead of answering client polls.',
+        question: 'How did webhook response time compare with polling?',
+        a: 'Slower',
+        b: 'Identical',
+        c: 'Faster',
+        e: 'Erratic',
+        mmr: 300,
+        tags: ['Query Styles', 'Webhooks'],
+        explanation: 'A thesis test of CPU, memory and response time found webhooks faster and lighter than polling. The evidence comes from small studies. Delivery failures of webhooks are a separate question.'
+    },
+    {
+        setup: 'You track breaking changes across Azure REST API releases in a public collection.',
+        question: 'What share of changes in that dataset were breaking?',
+        a: 'Nearly all',
+        b: 'Most of them',
+        c: 'Under half',
+        e: 'Exactly half',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Breaking Changes'],
+        explanation: 'The study of Azure APIs in APIs.guru found that most changes were non-breaking, and breaking changes per release tended to fall. It does not claim the trend for other providers.'
+    },
+    {
+        setup: 'Your API sets expiry times of a few seconds on data that changes once a day.',
+        question: 'What does too short an expiry cause?',
+        a: 'Stale reads',
+        b: 'Header bloat',
+        c: 'Repeat downloads',
+        e: 'Cache poisoning',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'Expiration times that are too short, or left to browser heuristics, make clients download unchanged content again. Cache studies found redundant transfers to be a major cause of poor client-side cache performance.'
+    },
+    {
+        setup: 'Benchmarks raised concurrency on one service from 100 to 500 clients.',
+        question: 'How did gRPC success rate hold up against REST?',
+        a: 'Fell faster',
+        b: 'Matched REST',
+        c: 'Stayed steadier',
+        e: 'Collapsed first',
+        mmr: 300,
+        tags: ['Query Styles', 'Binary Protocols'],
+        explanation: 'gRPC kept its success rate and tail latency more stable than REST over HTTP/1.1 as concurrency rose. The bench tests covered one service each, up to 500 clients.'
+    },
+    {
+        setup: 'You design a POST-only RPC API and assume it is the common shape in OpenAPI.',
+        question: 'Where did POST-only APIs rank among method sets?',
+        a: 'Most common',
+        b: 'Second most',
+        c: 'Smaller group',
+        e: 'Only shape',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Methods'],
+        explanation: 'In 6,619 OpenAPI descriptions, full CRUD was the most common method set, then read-only GET APIs, then GET-and-POST APIs. POST-only RPC APIs formed a smaller group.'
+    },
+    {
+        setup: 'You plan GraphQL docs from 45,000 Stack Overflow posts on GraphQL.',
+        question: 'Which topics dominated those GraphQL Stack Overflow posts?',
+        a: 'Security and auth',
+        b: 'Schema history',
+        c: 'Client and server',
+        e: 'Pricing and licensing',
+        mmr: 300,
+        tags: ['Query Styles', 'Developer Discussion'],
+        explanation: 'Most discussion in the 45,000 posts concerned the client and server layers. Security was difficult and drew low interest. The analysis used topic modelling and is a preprint.'
+    },
+    {
+        setup: 'A teammate says Nginx and Apache follow the HTTP RFCs, so only your code can break them.',
+        question: 'How many of 15 HTTP/2 proxies were fully compliant?',
+        a: 'Eight',
+        b: 'Three',
+        c: 'None',
+        e: 'All 15',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'In 2025, none of 12 popular and 3 cloud HTTP/2 proxies was fully compliant across 156 tests. In 2021, a model-based tester found RFC violations in Apache and Nginx. Server software itself deviates from the RFCs.'
+    },
+    {
+        setup: 'Your app must choose push or pull for notifications of varied size and frequency.',
+        question: 'Which notification style won on energy in every case?',
+        a: 'Always push',
+        b: 'Always pull',
+        c: 'Neither one',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Query Styles', 'Mobile Energy'],
+        explanation: 'Smartphone experiments found no style that wins in every case. Picking push or pull by payload size and interval saved up to 19 percent energy.'
+    },
+    {
+        setup: 'Your team runs GraphQL Subscriptions over WebSocket for live updates.',
+        question: 'How much CPU did Subscriptions use versus plain WebSocket?',
+        a: 'About half',
+        b: 'About equal',
+        c: 'About 4 times',
+        e: 'About 40 times',
+        mmr: 300,
+        tags: ['Query Styles', 'Realtime Layers'],
+        explanation: 'GraphQL Subscriptions used about 4.3 times the CPU of plain WebSocket and delivered messages at about half the speed. The testbed ran up to 10,000 virtual users.'
+    },
 ];
 exports.default = apiDesignerQuestions;
