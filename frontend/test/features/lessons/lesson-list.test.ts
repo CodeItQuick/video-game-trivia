@@ -483,14 +483,17 @@ describe('LessonList as a chapter', () => {
   });
 
   // QUIZ-1118. The whole-branch quiz shows apart from the topic quizzes.
-  it('shows the whole-branch quiz as not attempted, then with its score', async () => {
+  it('offers the whole-branch quiz, then a retake with its score shown once', async () => {
     const notTaken = await mountChapter();
-    const notTakenText = textAt(notTaken, '.lesson-list-branch-status .quiz-status__none');
+    const notTakenView = [textAt(notTaken, '.lesson-list-branch-quiz'), notTaken.find('.lesson-list-branch-status').exists()];
     mockFetchByPath({ '/api/track': { branches: [{ ...BRANCH, branchQuiz: summaryOf([attemptAt(6)]) }] } }, GROUPED);
     const taken = await mountLessonList();
-    const takenText = textAt(taken, '.lesson-list-branch-status .quiz-status__latest');
+    const takenView = [textAt(taken, '.lesson-list-branch-quiz'), textAt(taken, '.lesson-list-branch-status .quiz-status__latest')];
 
-    expect([notTakenText, takenText]).toEqual(['Not attempted', '6/10 (60%) latest']);
+    expect([notTakenView, takenView]).toEqual([
+      ['Take the whole-branch quiz', false],
+      ['Retake the whole-branch quiz', 'Whole-branch quiz: 6/10 (60%) latest'],
+    ]);
   });
 
   // QUIZ-1126.

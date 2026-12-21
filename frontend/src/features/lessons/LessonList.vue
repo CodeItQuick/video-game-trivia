@@ -195,6 +195,10 @@ const topicQuizLabel = (section: { title: string | null; topic: Topic | null }) 
   if (starting.value === section.title) {return 'Starting…';}
   return section.topic?.taken ? 'Retake quiz' : 'Take quiz';
 };
+const branchQuizLabel = () => {
+  if (starting.value === '') {return 'Starting…';}
+  return branch.value?.branchQuiz ? 'Retake the whole-branch quiz' : 'Take the whole-branch quiz';
+};
 const startTopicQuiz = async (topic: string | null) => {
   const questionerType = branch.value?.questionerType;
   if (!questionerType) {return;}
@@ -266,11 +270,11 @@ const startTopicQuiz = async (topic: string | null) => {
             :disabled="starting !== null"
             @click="startTopicQuiz(null)"
           >
-            {{ starting === '' ? 'Starting…' : 'Quiz the whole branch' }}
+            {{ branchQuizLabel() }}
           </AppButton>
         </div>
-        <!-- QUIZ-1118. The whole-branch quiz: taken or not, and how it went. -->
-        <QuizStatus v-if="branch?.questionerType" class="lesson-list-branch-status mb-2" :summary="branch.branchQuiz" label="Whole-branch quiz" />
+        <!-- QUIZ-1118. The button says whether the whole-branch quiz was taken; its score shows once, here. -->
+        <QuizStatus v-if="branch?.branchQuiz" class="lesson-list-branch-status mb-2" :summary="branch.branchQuiz" label="Whole-branch quiz" :scores-only="true" />
         <div v-if="quizError" class="error-banner" role="alert">
           <span>{{ quizError }}</span>
           <button type="button" class="error-dismiss" @click="quizError = null">Dismiss</button>

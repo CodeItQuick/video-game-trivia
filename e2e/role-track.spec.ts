@@ -32,7 +32,7 @@ test('a branch is startable from its lessons and the track shows it rated', asyn
 
     // QUIZ-889. The sitting started on the branch's lessons, so it returns
     // there. QUIZ-1118: the chapter and the card now show the whole-branch quiz.
-    await expect(page.locator('.lesson-list-branch-status .quiz-status__latest')).toContainText('latest');
+    await expect(page.locator('.lesson-list-branch-quiz')).toHaveText('Retake the whole-branch quiz');
     await page.locator('.lesson-back').click();
     await expect(page.locator('#branch-concurrency .branch__branch-quiz')).not.toContainText('Not attempted');
 });
