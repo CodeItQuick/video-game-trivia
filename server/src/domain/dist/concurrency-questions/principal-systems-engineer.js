@@ -332,5 +332,203 @@ const principalSystemsEngineerQuestions = [
         tags: ['Performance & Scaling', 'Oversubscription'],
         explanation: 'On NAS Parallel Benchmarks in MPI, OpenMP and UPC, modest oversubscription raised system throughput by 27 percent, and sharing cores beat partitioning them. A cooperative user-space scheduler removed most of the cost of extra ready threads. These are HPC workloads, not request-serving services.'
     },
+    {
+        setup: 'You plan a systematic tester that bounds how many times the scheduler can preempt a thread.',
+        question: 'What bound exposed most of 49 benchmark bugs?',
+        a: 'Above twenty',
+        b: 'About ten',
+        c: 'One or two',
+        e: 'No bound helps',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Schedule Bounds'],
+        explanation: 'Most of 49 benchmark bugs needed a schedule bound of one or two, and one needed five. In 105 real bugs, about 92 percent needed an order among no more than four memory accesses. A small interleaving bound exposes most concurrency bugs.'
+    },
+    {
+        setup: 'A static tool searched Linux 6.8 and FreeBSD 14.1 for time-of-check to time-of-use bugs.',
+        question: 'How many of its 351 real bugs were harmful?',
+        a: 'None of them',
+        b: 'About a tenth',
+        c: 'Most of them',
+        e: 'Exactly half',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Kernel TOCTOU'],
+        explanation: 'A study of Linux kernel patches found that kernel races are the most common root cause of time-of-check to time-of-use bugs. A static tool then found 351 real bugs in Linux 6.8 and FreeBSD 14.1, 287 of them harmful and 65 confirmed. These bugs are atomicity violations on check-then-use operations in kernel code.'
+    },
+    {
+        setup: 'Your read-mostly service uses a reader-writer lock, and many readers acquire it at once on 256 hardware threads.',
+        question: 'What do the scalable reader-writer lock designs trade away?',
+        a: 'Reader parallelism',
+        b: 'Writer correctness',
+        c: 'A compact footprint',
+        e: 'Basic thread safety',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Reader-Writer Locks'],
+        explanation: 'Lock designers measured earlier reader-writer locks degrading under concurrent read acquisition on 256 hardware threads. A compact reader indicator suffers cache coherence traffic under read-dominated loads. The scalable fixes trade a larger lock footprint for read scaling. One of the three sources is a preprint.'
+    },
+    {
+        setup: 'You enable hardware lock elision, which runs lock-protected sections as hardware transactions, on Intel and POWER chips.',
+        question: 'What happens after repeated transaction aborts?',
+        a: 'Locks get skipped',
+        b: 'Data gets corrupted',
+        c: 'Execution turns serial',
+        e: 'Cores run faster',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Lock Elision'],
+        explanation: 'Hardware lock elision runs lock-protected code as hardware transactions on Intel and POWER chips. Repeated aborts revert to a fallback path that aborts all hardware transactions and runs serially. Elision beat the original locks in PBZip2 and x265, but one thread on a second socket wrecked performance in one study.'
+    },
+    {
+        setup: 'Low-priority Android threads block the UI thread and drop frames. A teammate proposes priority inheritance as the fix.',
+        question: 'What did priority inheritance do to the long blockings?',
+        a: 'Removed them all',
+        b: 'Crashed the app',
+        c: 'Left them in place',
+        e: 'Shortened them all',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Priority Inversion'],
+        explanation: 'On Android phones, low-priority threads blocked the UI thread for up to 210 ms, and priority inversions correlated strongly with janky frames. Priority inheritance did not remove the long blockings. The phone measurement comes from a preprint on a Google Pixel 8.'
+    },
+    {
+        setup: 'A teammate wants to replace every synchronized block with ReentrantLock, because it is always faster.',
+        question: 'What did collection benchmarks with 10 to 100 threads show?',
+        a: 'ReentrantLock always won',
+        b: 'Synchronized always won',
+        c: 'The mix decided',
+        e: 'No measurable difference',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Java Locks'],
+        explanation: 'In Java collection benchmarks with 10 to 100 threads, synchronized won some read-write mixes and ReentrantLock won others. ReentrantReadWriteLock was often slower than both. The winner depends on the data structure and the mix of read and write threads. These are microbenchmarks and SPECjbb2005, not production services.'
+    },
+    {
+        setup: 'Automatic reference counting for lock-free C++ code was long argued to be too slow for real use.',
+        question: 'How does a recent reference counting library now compare?',
+        a: 'Ten times slower',
+        b: 'Still far slower',
+        c: 'Matches hazard pointers',
+        e: 'Beats every scheme',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'Reference Counting'],
+        explanation: 'A recent C++ library made automatic reference counting for lock-free code match hazard pointers, and in many cases the fastest manual reclamation schemes. Earlier work had left a gap of up to 2x to epoch-based reclamation. The benchmarks come from the authors of the technique.'
+    },
+    {
+        setup: 'Your lock-free C++ map uses epoch-based reclamation to free removed nodes. One reader thread stalls for minutes.',
+        question: 'What happens to memory while that thread stalls?',
+        a: 'It frees early',
+        b: 'It stays constant',
+        c: 'Unfreed memory grows',
+        e: 'It shrinks quickly',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'Memory Reclamation'],
+        explanation: 'Without a garbage collector, safe memory reclamation is a central difficulty of lock-free code. Freeing a removed node at once risks a use-after-free, and an epoch scheme lets unfreed memory grow while one thread stalls. Batch freeing also interacted badly with allocators on 192 threads.'
+    },
+    {
+        setup: 'You benchmark atomic operations on x86-64 processors from K10 to Westmere-EP.',
+        question: 'Which atomic operation was the most expensive there?',
+        a: 'Atomic loads',
+        b: 'Relaxed loads',
+        c: 'Successful CAS',
+        e: 'Cached reads',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'Atomic Cost'],
+        explanation: 'On x86-64 processors from K10 to Westmere-EP, the cost of an atomic operation depended on where its cache line sat. Load was the cheapest operation, and a successful CAS and a store were the most expensive. Tuning core choice and cache-line state raised throughput by 1.1x to 7.2x in one benchmark.'
+    },
+    {
+        setup: 'You compare compare-and-swap and fetch-and-add as single instructions on Haswell, Xeon Phi, Ivy Bridge and Bulldozer.',
+        question: 'How did their single-instruction latencies compare?',
+        a: 'CAS far slower',
+        b: 'Fetch-and-add far slower',
+        c: 'About the same',
+        e: 'CAS nearly free',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'Atomic Latency'],
+        explanation: 'On Haswell, Xeon Phi, Ivy Bridge and Bulldozer, CAS and fetch-and-add had comparable latency as single instructions, and atomics allowed no instruction-level parallelism. Inside a concurrent counter, stack or queue, CAS cost more, because its retry loop wasted work.'
+    },
+    {
+        setup: 'A teammate says Go code shares memory through channels, so Go races on shared memory are rare.',
+        question: 'What share of 90 Go bugs used shared memory?',
+        a: 'None of them',
+        b: 'About a tenth',
+        c: 'About three quarters',
+        e: 'About a third',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Go Races'],
+        explanation: 'In 90 bugs from three open-source Go applications, 72 percent used shared memory. A race detector at one company with 46 million lines of Go found more than 2,000 races in six months. Go programs stay prone to data races on shared memory.'
+    },
+    {
+        setup: 'You compare two static tools for Go channel blocking bugs on 24 benchmark kernels of real channel bugs.',
+        question: 'How many of the 24 did the better tool find?',
+        a: 'All 24',
+        b: 'None of them',
+        c: 'Half of them',
+        e: 'Twenty of them',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Channel Tools'],
+        explanation: 'On 24 benchmark kernels of real channel bugs, a newer tool found 12 and GCatch found 10. GCatch had found 149 unknown blocking bugs in 21 Go applications, and the newer tool found 104 that GCatch missed. Each tool catches only part of the channel bugs.'
+    },
+    {
+        setup: 'In a think-aloud study, novice Kotlin programmers worked on code that launches coroutines, lightweight tasks on shared threads.',
+        question: 'What kind of misconception did those programmers show?',
+        a: 'Syntax confusion',
+        b: 'Type errors',
+        c: 'Sequential thinking',
+        e: 'Build failures',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Kotlin Coroutines'],
+        explanation: 'In a think-aloud study, novice Kotlin programmers showed misconceptions about sequential thinking, launching coroutines, synchronization and thread safety. A study of 55 coroutine bugs from 7 repositories found patterns beyond data races and deadlocks. The think-aloud evidence comes from a thesis.'
+    },
+    {
+        setup: 'A thread-aware fuzzer tracks the interleavings it tries. Researchers compared it with general coverage-guided fuzzers on Linux.',
+        question: 'How much faster did it reach known kernel bugs?',
+        a: 'No faster',
+        b: 'Ten percent slower',
+        c: 'About four times',
+        e: 'A thousand times',
+        mmr: 400,
+        tags: ['Testing Concurrent Code', 'Interleaving Fuzzers'],
+        explanation: 'General coverage-guided fuzzers miss bugs that depend on interleavings. SegFuzz found 21 new Linux kernel concurrency bugs and reached known bugs 4.1 times faster. MUZZ found new concurrency vulnerabilities where AFL found fewer, a preprint. The tool authors measured these results, mostly on C and kernel code.'
+    },
+    {
+        setup: 'Castor, a record and replay system, ran in production in a commercial Go memcached service.',
+        question: 'What did Castor fail to replay deterministically?',
+        a: 'Any incoming request',
+        b: 'Recorded network input',
+        c: 'Some data races',
+        e: 'System calls',
+        mmr: 400,
+        tags: ['Testing Concurrent Code', 'Record and Replay'],
+        explanation: 'Castor ran in production in a commercial Go memcached service, but it did not replay every data race deterministically, which its authors found unimportant in practice. iReplayer averaged 3 percent overhead on C and C++ programs. Older record and replay systems cost more than 10x. These are the tool authors\' own benchmarks.'
+    },
+    {
+        setup: 'Your profiler flags fifty false sharing instances, threads writing separate variables on one cache line, in a tuned service.',
+        question: 'What do you do before you fix them all?',
+        a: 'Fix every instance',
+        b: 'Pad every struct',
+        c: 'Predict each impact',
+        e: 'Ignore the profiler',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'False Sharing'],
+        explanation: 'Many false sharing instances are not worth fixing, because the fix often yields a trivial improvement. That is why researchers built tools that predict the impact of each instance. Mature, tuned programs rarely show it, while benchmark programs gained up to an order of magnitude.'
+    },
+    {
+        setup: 'A teammate blames context switches for the slowdown when threads outnumber cores.',
+        question: 'Where did a study find the drastic slowdowns came from?',
+        a: 'The switch itself',
+        b: 'Disk swapping',
+        c: 'Sleep and wakeup',
+        e: 'Timer interrupts',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'Oversubscription'],
+        explanation: 'One study measured the direct cost of a context switch at about 1 to 2 microseconds on modern processors. The drastic slowdowns under oversubscription came from the kernel sleep and wakeup path and from busy-waiting. Its fixes gave up to 77 percent for blocking applications and 19x for busy-waiting ones.'
+    },
+    {
+        setup: 'An LLM pipeline on 16 nodes passes work between services through queues. You add bounded queues with flow control.',
+        question: 'What happened to P99 latency in that pipeline?',
+        a: 'Rose very sharply',
+        b: 'Stayed about flat',
+        c: 'Fell over half',
+        e: 'Doubled at once',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'Backpressure'],
+        explanation: 'In an LLM pipeline on 16 nodes, bounded queues cut P99 latency by 57 percent. In an edge orchestrator, backpressure cut the backlog by 73 percent. When a producer outruns its consumer and nothing pushes back, the queue grows until latency climbs and the system fails. These measurements are across processes, not inside one program.'
+    },
 ];
 exports.default = principalSystemsEngineerQuestions;

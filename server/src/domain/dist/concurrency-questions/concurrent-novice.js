@@ -329,5 +329,203 @@ const concurrentNoviceQuestions = [
         tags: ['Performance & Scaling', 'Developer Awareness'],
         explanation: 'In a survey of 71 participants, mostly professional programmers, lock contention was the most familiar parallel performance problem and the one met most often. Lock convoy was the least familiar. Under- and oversubscription were moderately common in real programs but not well recognized.'
     },
+    {
+        setup: 'Researchers studied 105 real non-deadlock concurrency bugs from MySQL, Apache, Mozilla and OpenOffice.',
+        question: 'Which bug type do locks fail to express easily?',
+        a: 'Atomicity violations',
+        b: 'Lost updates',
+        c: 'Order violations',
+        e: 'Torn reads',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Order Violations'],
+        explanation: 'In 105 real bugs from MySQL, Apache, Mozilla and OpenOffice, about one third of the non-deadlock bugs were order violations. One action had to happen before another. A lock makes steps exclusive, but it does not set their order, and transactional memory has the same limit. The study is from 2008.'
+    },
+    {
+        setup: 'A teammate says the global interpreter lock (GIL), which lets one Python thread run at a time, makes threads safe.',
+        question: 'What did a static analysis of CPython releases find?',
+        a: 'No real bugs',
+        b: 'Only free-threaded bugs',
+        c: 'Bugs despite the GIL',
+        e: 'Only rare deadlocks',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Python GIL'],
+        explanation: 'A static analysis found 144 concurrency bugs in CPython releases, and 34 of them occurred in conventional builds with the GIL. A dynamic detector also found 29 races in the standard library test suite. The GIL protects the interpreter, not your multi-step operations. Removing it makes such races much more likely to show. The static study is a preprint.'
+    },
+    {
+        setup: 'A race detector reports hundreds of event races on 26 client-side JavaScript sites. Harmful means it changes persistent browser or server state.',
+        question: 'How many of those event races were harmful?',
+        a: 'Nearly all',
+        b: 'About half',
+        c: 'A few percent',
+        e: 'About a quarter',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Event Races'],
+        explanation: 'On 26 sites, a detector found 19 harmful races against 621 benign ones, where harmful means that the race changes persistent browser or server state. Most races that earlier browser tools reported were harmless too. A raw race count overstates the harm, and the definition of harm decides the ratio.'
+    },
+    {
+        setup: 'Researchers checked bug fixes in Linux, FreeBSD, OpenSolaris and a commercial OS, grouped by bug type.',
+        question: 'How did concurrency fixes rank for correctness?',
+        a: 'The best',
+        b: 'About average',
+        c: 'The worst',
+        e: 'Never wrong',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Fix Quality'],
+        explanation: 'In fixes for Linux, OpenSolaris, FreeBSD and a commercial OS, 39 percent of concurrency fixes were incorrect, the worst of the common bug types. Studies of open-source bug databases also found that a concurrency fix often needs several attempts or introduces a new concurrency bug.'
+    },
+    {
+        setup: 'A teammate says every deadlock is two threads that take the same two locks in opposite order.',
+        question: 'What else caused deadlocks in 12 real Java programs?',
+        a: 'Nothing else',
+        b: 'Garbage collection pauses',
+        c: 'Condition variable waits',
+        e: 'Compiler optimization bugs',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Condition Variables'],
+        explanation: 'A dynamic analysis that models wait, notify and lock operations found 13 known and four new deadlocks in 12 real Java programs. Some of them involved condition variables, not only lock-order cycles. A detector that models only locks misses them. The authors describe these deadlocks as no less widespread than lock-only ones.'
+    },
+    {
+        setup: 'A deadlock analysis tool reports a potential deadlock in your Java service.',
+        question: 'What do you do before you change the locks?',
+        a: 'Rewrite the locking',
+        b: 'Ignore the report',
+        c: 'Confirm it first',
+        e: 'Add a timeout',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Deadlock Reports'],
+        explanation: 'Of 1,275 deadlock candidates in 4.5 million lines of Java, only 146 were real deadlocks. Static analyzers also produce many false positives. Confirm each report, for example by replaying it, before you change code. Replay classified 74 percent of the reports automatically in one study.'
+    },
+    {
+        setup: 'A teammate says lock-free data structures always beat lock-based ones. Benchmarks ran one thread per core on 72 to 192 cores.',
+        question: 'How did lock-free structures do with one thread a core?',
+        a: 'Much faster',
+        b: 'Ten times faster',
+        c: 'No faster',
+        e: 'Twice as fast',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'Lock-Free Speed'],
+        explanation: 'In tree, list and big-atomic benchmarks on 72 to 192 cores, lock-based structures were as fast as lock-free ones, or slightly faster, when each thread had its own core. Lock-free structures won under oversubscription or high contention. Lock-free is not always faster.'
+    },
+    {
+        setup: 'A teammate says safe Rust code gets memory ordering on atomics right, because the compiler checks it.',
+        question: 'What did researchers find in Rust\'s own standard library?',
+        a: 'No atomic bugs',
+        b: 'Only slow code',
+        c: 'An ordering bug',
+        e: 'Only style issues',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'Rust Atomics'],
+        explanation: 'In 2,883 atomic uses in real Rust applications, misused memory ordering caused 15 thread bugs and 150 performance issues. The Rust standard library itself had a weak-memory ABA bug. The compiler checks data races on plain values, not the ordering that you choose for an atomic.'
+    },
+    {
+        setup: 'Read-copy-update (RCU) lets Linux kernel readers run without locks while writers copy and replace the data.',
+        question: 'Which kernel workloads did RCU speed up most?',
+        a: 'Write-heavy ones',
+        b: 'Single-threaded ones',
+        c: 'Read-mostly ones',
+        e: 'Disk-bound ones',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'RCU Workloads'],
+        explanation: 'In benchmarks by the inventor of RCU, read-mostly kernel workloads gained from tens of percent to an order of magnitude over traditional locking, with little or no rise in code complexity. Writers pay a substantial overhead, so the result does not cover write-heavy workloads.'
+    },
+    {
+        setup: 'Many Java threads update one AtomicReference with compare-and-swap, which fails and retries if another thread wrote first.',
+        question: 'What happens to throughput on that hot spot?',
+        a: 'It scales linearly',
+        b: 'It stays constant',
+        c: 'It degrades badly',
+        e: 'It roughly doubles',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'CAS Contention'],
+        explanation: 'On Java classes that wrap AtomicReference, compare-and-swap degraded badly on a contended hot spot. Failed attempts congest the interconnect and slow the successful ones. A light software back-off layer greatly improved throughput under medium and high contention, at a small cost under low contention.'
+    },
+    {
+        setup: 'A teammate says Go channels remove concurrency bugs. Researchers then studied 171 bugs in Docker, Kubernetes, gRPC and others.',
+        question: 'What share of them were specific to Go?',
+        a: 'None of them',
+        b: 'About a tenth',
+        c: 'More than half',
+        e: 'All of them',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Go Channels'],
+        explanation: 'In 171 concurrency bugs from Docker, Kubernetes, gRPC and three more Go systems, more than half were specific to Go, and channel misuse caused many blocking bugs. Tools later found hundreds of new channel bugs, and one monorepo held 857 goroutine leaks. Message passing does not remove concurrency bugs.'
+    },
+    {
+        setup: 'Researchers read 1,378 open-source C# apps for fire-and-forget calls, async calls that no code awaits.',
+        question: 'What share of async methods held such calls?',
+        a: 'Almost none',
+        b: 'Nearly all',
+        c: 'About a fifth',
+        e: 'About two thirds',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Async Misuse'],
+        explanation: 'In 1,378 open-source C# apps, fire-and-forget calls appeared in 19 percent of async methods and in 76 percent of the apps. Needless async methods and captured contexts that can deadlock were common too. A preprint on Python found the same kind of defects in 24 of 29 frameworks.'
+    },
+    {
+        setup: 'A teammate says months of stress testing prove a service free of concurrency bugs.',
+        question: 'What did systematic testing find in long-stressed Microsoft systems?',
+        a: 'Nothing new',
+        b: 'Only test bugs',
+        c: 'New concurrency bugs',
+        e: 'Only slow paths',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Stress Testing'],
+        explanation: 'Systematic testing, which controls the order in which threads run, found bugs in Microsoft systems that had been stress-tested for months. The same held for Azure services, open-source systems and mature Java projects. Stress testing gives inadequate and unpredictable coverage of interleavings.'
+    },
+    {
+        setup: 'A controlled random scheduler picks which thread runs next at random. Researchers ran it on 49 benchmark programs.',
+        question: 'How did that simple scheduler compare with smarter techniques?',
+        a: 'Found none',
+        b: 'Far behind',
+        c: 'Close behind',
+        e: 'Found every bug',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Random Scheduling'],
+        explanation: 'On 49 benchmark programs, even a naive controlled random scheduler found most of the concurrency bugs, close to the schedule-bounding techniques. A probabilistic technique with depth three found the most. Simple controlled scheduling is a cheap first step.'
+    },
+    {
+        setup: 'Your C++ program passes a clean ThreadSanitizer run. Researchers had tested four tools on 1,500 injected bugs.',
+        question: 'What does one clean tool run tell you?',
+        a: 'No bugs remain',
+        b: 'No races exist',
+        c: 'Little about safety',
+        e: 'Code is proven',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Clean Runs'],
+        explanation: 'Researchers injected 1,500 bugs, modeled on 122 real ones, into 15 C and C++ programs. Four concurrency tools, including ThreadSanitizer, and a fuzzer still missed most of them. A clean run of one tool says little about the code. The bugs were synthetic, and the tools are at an early stage.'
+    },
+    {
+        setup: 'False sharing is when threads write different variables on one cache line. Researchers removed it from affected programs.',
+        question: 'What speedup did removing false sharing give?',
+        a: 'About 5 percent',
+        b: 'No measurable change',
+        c: '12x to 16x',
+        e: 'A small slowdown',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'False Sharing'],
+        explanation: 'False sharing can degrade multithreaded performance by up to an order of magnitude. Removing it gave 12x to 16x speedups in affected benchmark and research programs. Mature programs often pad their data against it already, so a tuned program rarely shows such a gain.'
+    },
+    {
+        setup: 'A teammate grows a Python thread pool from 32 to 2,048 threads, hoping for more throughput.',
+        question: 'What happened to tail latency at 2,048 threads?',
+        a: 'Several times lower',
+        b: 'About the same',
+        c: 'Several times higher',
+        e: 'Slightly lower',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Pool Size'],
+        explanation: 'A Python pool lost 40.2 percent of its peak throughput at 2,048 threads against an optimum of 32, and its P99 latency was 2.0x to 4.8x higher. Tuned thread counts also beat maximum thread counts in 20 OpenMP applications. The Python result involves the GIL.'
+    },
+    {
+        setup: 'A teammate says a low-pause garbage collector guarantees low request latency for a Java service.',
+        question: 'What did low-pause collectors cost compared with stop-the-world ones?',
+        a: 'Less CPU',
+        b: 'No extra cost',
+        c: 'More CPU',
+        e: 'Less memory',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Garbage Collection'],
+        explanation: 'In a comparison of five OpenJDK 17 collectors, the low-pause collectors used more CPU, and they sometimes gave worse application latency than stop-the-world collectors. A study on Lucene found the same pattern. A low pause time does not guarantee low latency.'
+    },
 ];
 exports.default = concurrentNoviceQuestions;

@@ -331,5 +331,203 @@ const systemsEngineerQuestions = [
         tags: ['Performance & Scaling', 'NUMA Locks'],
         explanation: 'On 120 cores, NUMA-aware Linux kernel mutex and read-write semaphore variants gave 1.2x to 1.6x on real applications and up to 4.7x on some file system operations. A compact NUMA-aware lock beat MCS under contention. These are the lock designers\' own evaluations.'
     },
+    {
+        setup: 'Your race detector checks one shared variable at a time. You study 105 real non-deadlock concurrency bugs.',
+        question: 'Which of those bugs does such a detector not address?',
+        a: 'Single-variable races',
+        b: 'Torn single writes',
+        c: 'Multi-variable bugs',
+        e: 'Simple lost updates',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'Multi-Variable Bugs'],
+        explanation: 'In 105 real bugs from MySQL, Apache, Mozilla and OpenOffice, about one third of the non-deadlock bugs involved more than one variable. A detector that checks one variable at a time does not address them, because each access can look safe on its own. The study is from 2008.'
+    },
+    {
+        setup: 'A detector at Microsoft looked for concurrent calls into thread-unsafe .NET classes such as Dictionary and List.',
+        question: 'How quickly did it usually expose such violations?',
+        a: 'After weeks of stress',
+        b: 'Only in production',
+        c: 'Within one test run',
+        e: 'Never in testing',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'Thread-Unsafe Calls'],
+        explanation: 'A detector at Microsoft found more than 1,000 thread-safety violations across thousands of projects, mostly within one test run. The violations were concurrent calls into thread-unsafe library methods. The Coyote tool team restates how common such errors are on .NET Dictionary and List.'
+    },
+    {
+        setup: 'Your team ships a Linux kernel module and treats its races as reliability bugs only.',
+        question: 'How many Linux race CVEs appeared from 2007 to 2017?',
+        a: 'None at all',
+        b: 'About five',
+        c: 'About a hundred',
+        e: 'Over ten thousand',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'Kernel Security'],
+        explanation: 'Linux received 101 race-condition CVEs from 2007 to 2017, and the Dirty COW race went unnoticed for years. Other tools found harmful kernel races that received CVE IDs, some with use-after-free writes that can escalate privilege. The CVE count comes from a preprint. Kernel races are a security problem.'
+    },
+    {
+        setup: '237 undergraduates wrote the same program with fine-grained locks and with transactions.',
+        question: 'How many made synchronization errors with transactions?',
+        a: 'Over two thirds',
+        b: 'About half',
+        c: 'Under a tenth',
+        e: 'All of them',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'Transactions'],
+        explanation: 'Of 237 undergraduates, more than 70 percent made synchronization errors with fine-grained locks, and less than 10 percent with transactions. The students still rated transactions harder to use than coarse locks. A fifteen-week study of six student teams pointed the same way.'
+    },
+    {
+        setup: 'A tool searched the Linux kernel for deadlocks that interrupt handlers cause.',
+        question: 'How many previously unknown interrupt deadlocks did it find?',
+        a: 'None at all',
+        b: 'About five',
+        c: 'Over seventy',
+        e: 'Over ten thousand',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'Interrupt Deadlocks'],
+        explanation: 'A tool found 76 previously unknown interrupt-based deadlocks in the Linux kernel. Developers confirmed 53 and fixed 46, and two received CVE IDs. In 203 confirmed lock misuses across OpenSSL, Linux, PostgreSQL and others, 16 received CVE IDs. Lock misuse is a security problem in C systems code.'
+    },
+    {
+        setup: 'Your team plans to replace its locks with transactional memory to remove its concurrency bugs.',
+        question: 'Which bugs did transactional memory fail to fix in one study?',
+        a: 'Short data races',
+        b: 'Single lost updates',
+        c: 'Deadlocks with I/O',
+        e: 'Small atomic sections',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'Transactional Memory'],
+        explanation: 'In bugs from three concurrent programs, 29 percent were out of reach of transactional memory. The hardest cases were long critical sections and deadlocks that involved condition variables and I/O.'
+    },
+    {
+        setup: 'Linux RCU passes its own torture test suite. Researchers then modelled Tree RCU in a stateless model checker.',
+        question: 'How fast did the checker reproduce known RCU bugs?',
+        a: 'Never at all',
+        b: 'Within weeks',
+        c: 'Within seconds',
+        e: 'Within days',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'RCU Verification'],
+        explanation: 'A stateless model checker modelled Tree RCU under sequential consistency and weak memory. It reproduced reported safety and liveness bugs within seconds, bugs that had survived the torture test suite. It also found the real cause of some failures seen in production. The study covers one subsystem.'
+    },
+    {
+        setup: 'Researchers generated litmus tests, tiny multi-thread programs, and ran them on real Power multiprocessors.',
+        question: 'What did those litmus tests find beyond the vendor documents?',
+        a: 'Nothing new',
+        b: 'Only known errata',
+        c: 'Undocumented behavior',
+        e: 'Faster barriers',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'Hardware Testing'],
+        explanation: 'Automatically generated litmus tests on Power hardware found behavior that the vendor documents do not settle. They also found a rare error in the Power 5 memory barriers, which IBM worked around. The work covers one processor family, so it does not show how often hardware errata occur.'
+    },
+    {
+        setup: 'You study 58 real cross-architecture ordering bugs from Linux, MySQL, MariaDB and DPDK.',
+        question: 'What share were object lifecycle ordering violations?',
+        a: 'Almost none',
+        b: 'Nearly all',
+        c: 'About two fifths',
+        e: 'About a tenth',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'Lifecycle Ordering'],
+        explanation: 'Of 58 confirmed cross-architecture ordering bugs from Linux, MySQL, MariaDB, DPDK and others, 24, about 41 percent, were object lifecycle ordering violations, often with use-after-free. Most of the rest were instruction-level reorderings. The study also found mismatches between root causes and the repairs that developers chose.'
+    },
+    {
+        setup: 'A teammate says actors, which share no memory and only send messages, cannot deadlock.',
+        question: 'What do Erlang and Scala actor programs still show?',
+        a: 'No blocking',
+        b: 'Lock-order cycles',
+        c: 'Communication deadlocks',
+        e: 'Memory leaks',
+        mmr: 300,
+        tags: ['Async & Message Passing', 'Actor Deadlocks'],
+        explanation: 'A taxonomy of actor concurrency bugs from the literature found communication deadlocks, message order violations and behavioral deadlocks in process-actor languages such as Erlang and Scala. Current tools focus on communication deadlocks and message protocol violations, and they do not address livelocks. The taxonomy is not a frequency count.'
+    },
+    {
+        setup: 'In JavaScript, a promise that fails with no rejection handler drops its error silently.',
+        question: 'What did static analysis of 100 popular npm packages find?',
+        a: 'No missing handlers',
+        b: 'Only test failures',
+        c: 'Missing rejection handlers',
+        e: 'Only callback nesting',
+        mmr: 300,
+        tags: ['Async & Message Passing', 'Promise Errors'],
+        explanation: 'A static analysis of 100 popular npm packages found 15 undocumented missing rejection handlers in 7 projects. A dynamic analysis of 12 Node.js applications found the same anti-pattern, where an exception becomes a rejected promise that no code reports. The static result comes from a PhD thesis.'
+    },
+    {
+        setup: 'Researchers scanned 20 popular JavaScript repositories for anti-patterns such as redundant await and await inside loops.',
+        question: 'How many anti-pattern instances did that scan find?',
+        a: 'None at all',
+        b: 'About twenty',
+        c: 'About 2,600',
+        e: 'Over a million',
+        mmr: 300,
+        tags: ['Async & Message Passing', 'Async Anti-Patterns'],
+        explanation: 'A static scan of 20 popular JavaScript repositories found 2.6K instances of 8 promise and async/await anti-patterns, such as redundant await and await inside loops. The instances ran 24K times. Developers can refactor most examined instances away, and in a few cases the refactoring cut execution time. One study measured this.'
+    },
+    {
+        setup: 'One controlled concurrency testing platform ran on two Java benchmark suites with 53 known bugs.',
+        question: 'What share of those 53 known bugs did it find?',
+        a: 'About half',
+        b: 'About a tenth',
+        c: 'About 87 percent',
+        e: 'All of them',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Controlled Testing'],
+        explanation: 'On two Java benchmark suites, one controlled concurrency testing platform found 87 percent of 53 known bugs. Chaos scheduling and a model checker found 49 to 51 percent. The same platform found 18 new bugs in Kafka, Lucene and Guava.'
+    },
+    {
+        setup: 'Sixteen industrial papers over a decade reported on teams that used TLA+ model checking.',
+        question: 'What did practitioners report hinders TLA+ adoption?',
+        a: 'License costs',
+        b: 'No bugs found',
+        c: 'Steep learning curve',
+        e: 'Slow hardware',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Model Checking'],
+        explanation: 'In 16 industrial papers over a decade, teams used TLA+ mostly at early design and in debugging. Practitioners reported that it found subtle bugs such as race conditions and deadlocks, but a steep learning curve hindered adoption. The benefits are self-reported, not measured against a control.'
+    },
+    {
+        setup: 'A controlled scheduling platform reran 2,664 existing tests from Kafka, Lucene and Guava under chosen interleavings.',
+        question: 'How many existing tests failed under specific interleavings?',
+        a: 'None of them',
+        b: 'About ten',
+        c: 'About 370',
+        e: 'Every test',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Flaky Failures'],
+        explanation: 'Under specific interleavings, 371 of 2,664 existing tests in Kafka, Lucene and Guava failed, and they exposed 18 bugs. Developers confirmed 16 and fixed 12. Some of the failing tests had shown up before as flaky failures with no known root cause. One tool and one study measured this.'
+    },
+    {
+        setup: 'On a 40-core machine, a kernel workload gets slower as you add cores, because threads fight over one lock.',
+        question: 'What removed the collapse for most such workloads?',
+        a: 'Adding more threads',
+        b: 'A faster disk',
+        c: 'New lock policies',
+        e: 'Bigger CPU caches',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Scalability Collapse'],
+        explanation: 'On AMD 32-core and Intel 40-core machines, heavy contention on Linux kernel locks lowered total throughput as cores grew. New lock schemes that changed the admission or wait policy removed the collapse for four of five collapsing workloads. The evidence is mostly kernel and microbenchmark code.'
+    },
+    {
+        setup: 'On a 48-thread AMD machine, Memcached and Berkeley DB could not scale because of their locks.',
+        question: 'What did a faster lock give Berkeley DB?',
+        a: 'No change',
+        b: 'A slowdown',
+        c: 'Up to 11.6x',
+        e: 'About 1 percent',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Lock Bottlenecks'],
+        explanation: 'On a 48-thread machine, locks stopped 8 of 18 benchmark applications from scaling. A faster lock gave up to 2.5x on Memcached and 11.6x on Berkeley DB with TPC-C. On a 128-thread SPARC machine only three applications benefited, so the gain depends on the machine.'
+    },
+    {
+        setup: 'A Spring Boot portal served 2,000 users on a bounded pool of platform threads, then on Java virtual threads.',
+        question: 'What error rate did the platform threads reach?',
+        a: 'None at all',
+        b: 'About 1 percent',
+        c: 'About 80 percent',
+        e: 'All requests',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Virtual Threads'],
+        explanation: 'In a Spring Boot portal at 2,000 users, platform threads reached an 81 percent error rate from pool exhaustion, and virtual threads reached 0 percent with three times the throughput. For CPU-bound work the evidence is mixed, and a parallel prime count ran slightly slower on virtual threads. These are small single benchmarks.'
+    },
 ];
 exports.default = systemsEngineerQuestions;
