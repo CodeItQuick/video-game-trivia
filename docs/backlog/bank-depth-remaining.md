@@ -1291,7 +1291,7 @@ This epic can run beside E71 to E74.
 ---
 
 ### QUIZ-1077 · Open a Concurrency evidence ledger and take it to L2
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** none
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1304,6 +1304,8 @@ Open `docs/research/practice/concurrency.md` with `evidence-based-practice-quest
 - The ADR 0003 lines are written in the ledger scope
 - The citations regenerate, and the entry diff reads 0 added, 0 changed, 0 removed
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** `docs/research/practice/concurrency.md` at L2 over two passes and 18 queries: 52 rows, 39 keyable (6 `strong`, 33 `moderate`), 11 folklore and 2 contested, on 61 sources. The ADR 0003 lines against `databases`, `system_design`, `software_testing`, `systems_integration` and `observability` are in the header. `concurrency` is in the research skill's Scope. The citations regenerate with an entry diff of 0 added, 0 changed, 0 removed. **The keying moves to QUIZ-1084**, as QUIZ-1063 did for APIs & HTTP: most of the 40 questions are vocabulary that no claim can reach and three sit on neighbour ground, so the map would record references that the rewrite replaces. No question keys anything yet. Six folklore rows (`-30`, `-37`, `-42`, `-46`, `-50`, `-52`) are contradicted but lack a source that documents the belief, which the L3 pass must find or regrade.
 
 ---
 
@@ -1804,7 +1806,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1074 | Grow the APIs & HTTP bank, round 3 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1075 | Grow the APIs & HTTP bank, round 4 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1076 | Grow the APIs & HTTP bank, round 5 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
-| QUIZ-1077 | Open a Concurrency evidence ledger and take it to L2 | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1077 | Open a Concurrency evidence ledger and take it to L2 | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1078 | Group the Concurrency bank into categories | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1079 | Hold the Concurrency tiers level and ratchet a per-category floor | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1080 | Take the Concurrency ledger to L3 | E75 Concurrency Bank Depth | P2 | No |
