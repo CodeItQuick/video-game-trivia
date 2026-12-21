@@ -193,7 +193,7 @@ const quizError = ref<string | null>(absent);
 // QUIZ-1115. A topic quiz taken at any score offers a retake.
 const topicQuizLabel = (section: { title: string | null; topic: Topic | null }) => {
   if (starting.value === section.title) {return 'Starting…';}
-  return section.topic?.taken ? 'Retake quiz' : 'Quiz this topic';
+  return section.topic?.taken ? 'Retake quiz' : 'Take quiz';
 };
 const startTopicQuiz = async (topic: string | null) => {
   const questionerType = branch.value?.questionerType;
@@ -286,6 +286,8 @@ const startTopicQuiz = async (topic: string | null) => {
               <h2 v-if="section.title" :data-group="section.title" class="lesson-group-title font-heading text-(length:--type-lg) leading-snug font-bold scroll-mt-24">{{ sentenceCase(section.title) }}</h2>
               <!-- QUIZ-1134. The topic's state in an icon and a word. -->
               <TopicStatus v-if="section.topic" class="lesson-group-state" :state="topicState(section.topic)" />
+              <!-- QUIZ-1115. The scores of a taken topic quiz. The button says whether it was taken. -->
+              <QuizStatus v-if="section.topic?.quiz" class="lesson-group-quiz-status" :summary="section.topic.quiz" label="Quiz" :scores-only="true" />
               <!-- QUIZ-889. One dot for each lesson; the words say the same for a screen reader. -->
               <p v-if="section.lessons.length > 0" class="lesson-group-dots text-(length:--type-sm)">
                 <span aria-hidden="true">
@@ -294,11 +296,10 @@ const startTopicQuiz = async (topic: string | null) => {
                 <span class="sr-only">{{ section.lessons.filter(lesson => lesson.status === 'completed').length }} of {{ section.lessons.length }} lessons completed</span>
               </p>
             </div>
-            <!-- QUIZ-1115. A taken topic quiz shows its check and its score, and can be sat again. -->
-            <div v-if="branch?.questionerType && section.title" class="flex items-start gap-3">
-              <QuizStatus class="lesson-group-quiz-status" :summary="section.topic?.quiz" :taken="section.topic?.taken" :label="`Topic quiz on ${sentenceCase(section.title)}`" />
+            <!-- One button: "Take quiz", or "Retake quiz" once taken at any score. -->
+            <div v-if="branch?.questionerType && section.title">
               <AppButton
-                variant="text"
+                variant="secondary"
                 class="lesson-group-quiz"
                 :aria-label="`${topicQuizLabel(section)}: ${sentenceCase(section.title)}`"
                 :disabled="starting !== null"

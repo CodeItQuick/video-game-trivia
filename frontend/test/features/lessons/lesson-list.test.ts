@@ -370,7 +370,7 @@ describe('LessonList as a chapter', () => {
     const wrapper = await mountChapter();
 
     const texts = textsAt(wrapper, '.lesson-group-quiz');
-    expect(texts).toEqual(['Quiz this topic', 'Quiz this topic']);
+    expect(texts).toEqual(['Take quiz', 'Take quiz']);
   });
 
   it('names the topic in each quiz button for a screen reader', async () => {
@@ -382,7 +382,7 @@ describe('LessonList as a chapter', () => {
       return ariaLabel;
     });
     expect(quizLabels)
-      .toEqual(['Quiz this topic: Agent loops & tools', 'Quiz this topic: Sandboxing']);
+      .toEqual(['Take quiz: Agent loops & tools', 'Take quiz: Sandboxing']);
   });
 
   it('starts a sitting narrowed to the topic, and hands it up', async () => {
@@ -437,7 +437,8 @@ describe('LessonList as a chapter', () => {
   });
 
   // QUIZ-1115. A topic quiz taken at a low score still earns its check, and offers a retake.
-  it('marks a topic quiz taken at 4 of 10 and offers a retake', async () => {
+  // One button says whether the quiz was taken, and the score shows once, under the title.
+  it('offers a retake of a topic quiz taken at 4 of 10, and shows its score once', async () => {
     const takenTopic = { ...BRANCH.topics[0], taken: true, quiz: summaryOf([attemptAt(4)]) };
     mockFetchByPath({ '/api/track': { branches: [{ ...BRANCH, topics: [takenTopic, BRANCH.topics[1]] }] } }, GROUPED);
 
@@ -445,14 +446,14 @@ describe('LessonList as a chapter', () => {
 
     const groupSections = wrapper.findAll('.lesson-group');
     const topics = groupSections.map(group => {
-      const isChecked = group.find('.quiz-status__mark--taken').exists();
       const quizLabel = group.find('.lesson-group-quiz').text();
-      const statusText = group.find('.quiz-status__latest, .quiz-status__none').text();
-      return [isChecked, statusText, quizLabel];
+      const scores = group.findAll('.quiz-status__latest').map(score => score.text());
+      const marks = group.findAll('.quiz-status__mark').length;
+      return [quizLabel, scores, marks];
     });
     expect(topics).toEqual([
-      [true, '4/10 (40%) latest', 'Retake quiz'],
-      [false, 'Not attempted', 'Quiz this topic'],
+      ['Retake quiz', ['Quiz: 4/10 (40%) latest'], 0],
+      ['Take quiz', [], 0],
     ]);
   });
 

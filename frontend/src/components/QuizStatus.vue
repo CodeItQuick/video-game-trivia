@@ -11,8 +11,10 @@ which has no score to show.
 */
 /**
 `compact` shows the mark and one word, for a table that shows the scores in their own columns.
+`scoresOnly` shows the scores and no mark, beside a button that already says
+whether the quiz was taken.
 */
-const properties = defineProps<{ summary?: QuizSummary | null; taken?: boolean; label: string; compact?: boolean }>();
+const properties = defineProps<{ summary?: QuizSummary | null; taken?: boolean; label: string; compact?: boolean; scoresOnly?: boolean }>();
 
 const isTaken = computed(() => Boolean(properties.summary) || properties.taken === true);
 const markName = computed(() => {
@@ -26,7 +28,10 @@ const markName = computed(() => {
 
 <template>
   <div class="quiz-status flex flex-col gap-1">
-    <div class="flex items-center gap-2">
+    <p v-if="scoresOnly && summary" class="quiz-status__latest text-(length:--type-sm)">
+      {{ label }}: <strong>{{ scoreText(summary.latest) }}</strong> latest
+    </p>
+    <div v-if="!scoresOnly" class="flex items-center gap-2">
       <span v-if="isTaken" class="quiz-status__mark quiz-status__mark--taken" role="img" :aria-label="markName">
         <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
           <circle cx="8" cy="8" r="8" fill="var(--color-sage-text)" />
