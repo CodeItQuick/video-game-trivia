@@ -1407,7 +1407,7 @@ Research the other categories to the same gate, as QUIZ-337 did.
 ---
 
 ### QUIZ-1084 · Map the Concurrency ledger to the bank at L4
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1081, QUIZ-1083
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1417,6 +1417,8 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 **Acceptance Criteria:**
 - The ledger is at L4
 - The uncovered-claim list exists for the rounds
+
+**Shipped:** All 40 questions were rewritten in place onto 40 distinct keyable claims, each in its own category, at the same index, so no reference moved. `concurrency` is in `ENABLED_AREAS`, and the baseline is 40 questions cited in `domain/src/generated/citations/concurrency.ts`. 13 distractors encode folklore rows. A fresh key read found no wrong key and fixed four overstated keys and one ambiguous one. The ledger is at L4, and its Open gaps lists the 74 uncovered keyable claims by category for the rounds.
 
 ---
 
@@ -1825,7 +1827,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1081 | Harvest the folklore the Concurrency distractors need | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1082 | Evidence for the thinnest Concurrency categories | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1083 | Take the remaining Concurrency categories to the gate | E75 Concurrency Bank Depth | P2 | Yes |
-| QUIZ-1084 | Map the Concurrency ledger to the bank at L4 | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1084 | Map the Concurrency ledger to the bank at L4 | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1085 | Grow the Concurrency bank, round 1 of five | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1086 | Offer the Concurrency topics in the picker | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1087 | Grow the Concurrency bank, round 2 of five | E75 Concurrency Bank Depth | P2 | No |
