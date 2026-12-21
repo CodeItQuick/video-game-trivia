@@ -9,6 +9,7 @@ import { setAuth0Hook } from '../../../src/auth';
 import { LOGGED_OUT, expiredAuth, fakeAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
 import { noHistoryState } from '../../fixtures/browser.json';
+import { attemptAt, summaryOf } from '../../support/quiz-attempts';
 
 /**
 QUIZ-118. The page draws the role graph the server sends. It computes only
@@ -72,10 +73,12 @@ const mountTrack = async () => {
 afterEach(() => vi.unstubAllGlobals());
 
 /**
-QUIZ-888. The track is a table of contents: each card is one link to the
-branch's lessons, with a bar of its topics and one line of progress.
+QUIZ-1119. The track is a table of contents: each card's heading links to the
+branch's lessons, and each topic is a row with one bar a lesson.
 */
-const topic = (title: string, lessonCount: number, lessonsCompleted: number, isPassed = false) => ({ title, lessonCount, lessonsCompleted, passed: isPassed });
+const lessonEntry = (id: string, isCompleted: boolean) => ({ id, title: `Lesson ${id}`, completed: isCompleted });
+const summary = (correct: number) => summaryOf([attemptAt(correct)]);
+const topic = (title: string, lessonCount: number, lessonsCompleted: number, isPassed = false) => ({ title, lessonCount, lessonsCompleted, passed: isPassed, taken: isPassed });
 
 const mountWith = (...branches: object[]) => {
   mockFetchJson({ ...TRACK, branches });
@@ -84,14 +87,21 @@ const mountWith = (...branches: object[]) => {
 };
 
 describe('RoleTrack branch card', () => {
+  const CHAIN = {
+    ...topic('Chain of Thought', 3, 2, true),
+    quiz: summary(7),
+    lessons: [lessonEntry('a', true), lessonEntry('b', false), lessonEntry('c', true)],
+  };
+  const PERSONAS = { ...topic('Personas & Tone', 3, 0), lessons: [lessonEntry('d', false), lessonEntry('e', false), lessonEntry('f', false)] };
   const PROMPTING = {
     ...branch('prompting', 'Prompting', 'prompting'),
-    lessonCount: 9,
-    lessonsCompleted: 6,
-    topics: [topic('Chain of Thought', 3, 3, true), topic('Personas & Tone', 3, 0), topic('Few-Shot Examples', 3, 3, true)],
+    lessonCount: 6,
+    lessonsCompleted: 2,
+    topics: [CHAIN, PERSONAS],
+    nextLesson: { id: 'b', title: 'Lesson b', topic: 'Chain of Thought' },
   };
 
-  it('links the whole card to the lessons of its branch', async () => {
+  it('links the heading of the card to the lessons of its branch', async () => {
     const wrapper = await mountWith(PROMPTING);
 
     const promptingLink = wrapper.find('#branch-prompting a.branch__link');
@@ -119,86 +129,121 @@ describe('RoleTrack branch card', () => {
     expect(promptingLinkAttribute).toBe('?lessons=prompting&track=forward-deployment-engineer');
   });
 
-  it('holds no button or link inside the card link', async () => {
+  it('holds no link inside another link', async () => {
     const wrapper = await mountWith(PROMPTING);
 
-    const nestedControls = wrapper.findAll('#branch-prompting a.branch__link a, #branch-prompting a.branch__link button');
+    const nestedControls = wrapper.findAll('#branch-prompting a a, #branch-prompting a button');
     expect(nestedControls).toHaveLength(0);
   });
 
-  it('draws one segment a topic, and fills the done ones where they sit', async () => {
+  it('draws one bar a lesson, and fills each completed one where it sits', async () => {
     const wrapper = await mountWith(PROMPTING);
 
-    const segments = wrapper.findAll('#branch-prompting .branch__segment');
-    const segmentsDone = segments.map(segment => {
-      const classes = segment.classes();
-      const isDone = classes.includes('branch__segment--done');
+    const firstTopicBars = wrapper.findAll('#branch-prompting .branch__topic:first-child .branch__bar');
+    const barsDone = firstTopicBars.map(bar => {
+      const classes = bar.classes();
+      const isDone = classes.includes('branch__bar--done');
       return isDone;
     });
-
-    expect(segmentsDone).toEqual([true, false, true]);
+    expect(barsDone).toEqual([true, false, true]);
   });
 
-  it('counts the topics done', async () => {
+  it('names each lesson bar and its state for a screen reader', async () => {
     const wrapper = await mountWith(PROMPTING);
 
-    const topicsDone = wrapper.find('#branch-prompting .branch__topics-done');
-    const topicsDoneText = topicsDone.text();
-    expect(topicsDoneText).toBe('2 of 3 topics done');
+    const secondBar = wrapper.findAll('#branch-prompting .branch__bar')[1]!;
+    const label = secondBar.attributes('aria-label');
+    expect(label).toBe('Lesson b: Not completed');
   });
 
-  it('counts the lessons completed', async () => {
+  it('links each lesson bar to its lesson', async () => {
     const wrapper = await mountWith(PROMPTING);
 
-    const lessonProgress = wrapper.find('#branch-prompting .branch__progress');
-    const lessonProgressText = lessonProgress.text();
-    expect(lessonProgressText).toBe('Lessons 6 of 9');
+    const firstBar = wrapper.find('#branch-prompting .branch__bar');
+    const href = firstBar.attributes('href');
+    expect(href).toBe('?lesson=a');
+  });
+
+  it('shows the lesson count, the quiz mark and the latest score of a topic', async () => {
+    const wrapper = await mountWith(PROMPTING);
+
+    const figures = wrapper.findAll('#branch-prompting .branch__topic-figures');
+    const shown = figures.map(figure => {
+      const isTaken = figure.find('.branch__quiz-mark--taken').exists();
+      const count = figure.find('.branch__topic-count').text();
+      const score = figure.find('.branch__topic-score').text();
+      return [count, isTaken, score];
+    });
+    expect(shown).toEqual([['2/3', true, '7/10 (70%)'], ['0/3', false, '—']]);
+  });
+
+  it('names a topic row in full for a screen reader', async () => {
+    const wrapper = await mountWith(PROMPTING);
+
+    const topicName = wrapper.find('#branch-prompting .branch__topic-name');
+    const label = topicName.attributes('aria-label');
+    expect(label).toBe('Chain of thought. In progress. 2 of 3 lessons completed. Topic quiz passed, latest score 7 out of 10, 70 percent.');
+  });
+
+  it('links each topic to its own section of the chapter', async () => {
+    const wrapper = await mountWith(PROMPTING);
+
+    const topicName = wrapper.find('#branch-prompting .branch__topic-name');
+    const href = topicName.attributes('href');
+    expect(href).toBe('?lessons=prompting#Chain%20of%20Thought');
+  });
+
+  it('counts the lessons and the topic quizzes apart', async () => {
+    const wrapper = await mountWith(PROMPTING);
+
+    const totals = wrapper.find('#branch-prompting .branch__progress');
+    const totalsText = totals.text();
+    expect(totalsText).toBe('2/6 lessons · 1/2 topic quizzes');
   });
 
   it('says lessons are coming soon on a branch with none', async () => {
     const topics = [topic('Chain of Thought', 0, 0)];
     const wrapper = await mountWith({ ...PROMPTING, lessonCount: 0, lessonsCompleted: 0, topics });
 
-    const lessonProgress = wrapper.find('#branch-prompting .branch__progress');
-    const lessonProgressText = lessonProgress.text();
-    expect(lessonProgressText).toBe('Lessons coming soon');
+    const totals = wrapper.find('#branch-prompting .branch__progress');
+    const totalsText = totals.text();
+    expect(totalsText).toBe('Lessons coming soon · 0/1 topic quizzes');
   });
 
-  // QUIZ-890. Lessons alone do not finish a topic: its quiz must be passed too.
-  it('marks no topic done whose lessons are complete and whose quiz is not passed', async () => {
-    const topics = [topic('Chain of Thought', 3, 3)];
-    const wrapper = await mountWith({ ...PROMPTING, topics });
+  it('shows the whole-branch quiz on its own line', async () => {
+    const wrapper = await mountWith(PROMPTING, { ...PROMPTING, id: 'agentic-coding', branchQuiz: summary(6) });
 
-    const topicsDone = wrapper.find('#branch-prompting .branch__topics-done');
-    const topicsDoneText = topicsDone.text();
-    expect(topicsDoneText).toBe('0 of 1 topics done');
+    const branchQuizLines = wrapper.findAll('.branch__branch-quiz');
+    const texts = branchQuizLines.map(line => line.text());
+    expect(texts).toEqual(['Whole-branch quiz · Not attempted', 'Whole-branch quiz · 6/10 (60%)']);
   });
 
-  it('marks a topic with no lessons done once its quiz is passed', async () => {
-    const topics = [topic('Chain of Thought', 0, 0, true)];
-    const wrapper = await mountWith({ ...PROMPTING, lessonCount: 0, lessonsCompleted: 0, topics });
-
-    const topicsDone = wrapper.find('#branch-prompting .branch__topics-done');
-    const topicsDoneText = topicsDone.text();
-    expect(topicsDoneText).toBe('1 of 1 topics done');
-  });
-
-  it('marks no topic done that has no lessons yet', async () => {
-    const topics = [topic('Chain of Thought', 0, 0)];
-    const wrapper = await mountWith({ ...PROMPTING, lessonCount: 0, lessonsCompleted: 0, topics });
-
-    const topicsDone = wrapper.find('#branch-prompting .branch__topics-done');
-    const topicsDoneText = topicsDone.text();
-    expect(topicsDoneText).toBe('0 of 1 topics done');
-  });
-
-  it('draws no bar on a branch that sends no topics', async () => {
+  it('draws no topic rows on a branch that sends no topics', async () => {
     const fundamentals = branch('fundamentals', 'Fundamentals', 'developer');
     const wrapper = await mountWith(fundamentals);
 
-    const topicBar = wrapper.find('#branch-fundamentals .branch__bar');
-    const topicBarExists = topicBar.exists();
-    expect(topicBarExists).toBe(false);
+    const topicRows = wrapper.findAll('#branch-fundamentals .branch__topic');
+    expect(topicRows).toHaveLength(0);
+  });
+
+  // QUIZ-1122. The card no longer shows the branch MMR as a percentage.
+  it('shows no quiz percentage', async () => {
+    const concurrency = branch('concurrency', 'Concurrency', 'concurrency', [], SENIOR);
+    const wrapper = await mountWith(concurrency);
+
+    const cardText = wrapper.find('#branch-concurrency').text();
+    expect(cardText).not.toContain('Quiz 62%');
+  });
+
+  // QUIZ-1120.
+  it('names the next lesson on the next-step card', async () => {
+    const startedPrompting = { ...PROMPTING, rating: SENIOR };
+    const wrapper = await mountWith(startedPrompting);
+
+    const nextLesson = wrapper.find('#branch-prompting .branch__next-lesson');
+    const nextLessonText = nextLesson.text();
+    const nextLessonHref = nextLesson.attributes('href');
+    expect([nextLessonText, nextLessonHref]).toEqual(['Next: Lesson b →', '?lesson=b']);
   });
 });
 
@@ -445,29 +490,6 @@ describe('RoleTrack', () => {
     expect(branchConcurrencyClasses).toContain('branch--complete');
   });
 
-  // QUIZ-151. The rung says how far along the branch the player is, against the
-  // threshold that completes it.
-  // QUIZ-887. 1500 of 2400 is 62.5%, and the figure rounds down.
-  it('shows how far into the branch quiz the player is, as a percentage', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    const concurrencyQuiz = wrapper.find('#branch-concurrency .branch__quiz');
-    const concurrencyQuizText = concurrencyQuiz.text();
-    expect(concurrencyQuizText).toBe('· Quiz 62%');
-  });
-
-  it('caps the quiz percentage at 100', async () => {
-    const overThreshold = rating(4, 'Staff', 2600);
-    const overThresholdConcurrency = branch('concurrency', 'Concurrency', 'concurrency', [], overThreshold, true);
-    mockFetchJson({ ...TRACK, branches: [overThresholdConcurrency] });
-    const wrapper = await mountTrack();
-
-    const concurrencyQuiz = wrapper.find('#branch-concurrency .branch__quiz');
-    const concurrencyQuizText = concurrencyQuiz.text();
-    expect(concurrencyQuizText).toBe('· Quiz 100%');
-  });
-
   // The rate a player answers correctly at is deliberately absent here. It
   // describes a sitting on the results screen; on a roadmap card it becomes a
   // label attached to a person.
@@ -563,6 +585,26 @@ describe('RoleTrack – the next step', () => {
 // ---------------------------------------------------------------------------
 
 describe('RoleTrack – the 10-question role test', () => {
+  // QUIZ-1125. The role test keeps its own history, apart from every branch quiz.
+  it('shows the latest score of a taken role test', async () => {
+    const roleAttempt = { correct: 6, total: 10, finishedAt: '2026-12-19T09:12:00.000Z' };
+    mockFetchJson({ ...TRACK, roleTest: { attempts: 1, latest: roleAttempt, best: roleAttempt, history: [roleAttempt] } });
+    const wrapper = await mountTrack();
+
+    const latest = wrapper.find('.track-test__status .quiz-status__latest');
+    const latestText = latest.text();
+    expect(latestText).toBe('6/10 (60%) latest');
+  });
+
+  it('shows no role test status before the test is taken', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    const status = wrapper.find('.track-test__status');
+    const statusShown = status.exists();
+    expect(statusShown).toBe(false);
+  });
+
   it('offers the test above the branch graph', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();

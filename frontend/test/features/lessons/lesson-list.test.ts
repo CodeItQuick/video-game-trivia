@@ -9,9 +9,11 @@ import { noAuth0Hook } from '../../fixtures/auth.json';
 import { mountAndFlush } from '../../support/mounting';
 import { hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
 import { ungroupedLessons, unstartedLesson, unknownAreaListing } from '../../fixtures/api.json';
+import { attemptAt, summaryOf } from '../../support/quiz-attempts';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   setAuth0Hook(noAuth0Hook);
   // QUIZ-629. jsdom has no scrollIntoView, so the scroll test adds one.
   delete (Element.prototype as Partial<Element>).scrollIntoView;
@@ -124,6 +126,21 @@ describe('LessonList', () => {
 
     const texts = textsAt(wrapper, '.lesson-status');
     expect(texts).toEqual(['✓ Done', 'Next']);
+  });
+
+  // QUIZ-1135. An empty ring on each lesson not completed, named for a screen reader.
+  it('shows an empty ring on each lesson not completed', async () => {
+    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }, { ...LISTING.lessons[1], ...unstartedLesson }] });
+
+    const wrapper = await mountLessonList();
+
+    const rows = wrapper.findAll('.lesson-row');
+    const ringLabels = rows.map(row => {
+      const rings = row.findAll('.lesson-status-ring');
+      const labels = rings.map(ring => ring.attributes('aria-label'));
+      return labels;
+    });
+    expect(ringLabels).toEqual([[], ['Not completed']]);
   });
 
   // QUIZ-660.
@@ -287,6 +304,7 @@ const startUrl = () => {
 QUIZ-889. The branch page is the chapter: its topics, the quiz of each, and a
 quiz on the whole branch. The track names the topics and the quiz.
 */
+
 describe('LessonList as a chapter', () => {
   const GROUPED = {
     ...LISTING,
@@ -312,11 +330,12 @@ describe('LessonList as a chapter', () => {
     return mounting;
   };
 
-  it('shows the lesson count and the quiz percentage in the header', async () => {
+  // QUIZ-1122. The lessons and the topic quizzes, counted apart. No "Quiz N%".
+  it('shows the lesson count and the topic quizzes taken in the header', async () => {
     const wrapper = await mountChapter();
 
     const text = textAt(wrapper, '.lesson-list-completed');
-    expect(text).toBe('Lessons 1 of 2 · Quiz 62%');
+    expect(text).toBe('Lessons 1 of 2 · 0 of 2 topic quizzes');
   });
 
   it('draws one section a topic, in the order the track gives', async () => {
@@ -417,22 +436,68 @@ describe('LessonList as a chapter', () => {
     expect(gameCreated).toBeUndefined();
   });
 
-  // QUIZ-890. A passed topic says so in words, and its quiz stays open.
-  it('says Quiz passed on a passed topic and offers its quiz again', async () => {
-    mockFetchByPath({ '/api/track': { branches: [{ ...BRANCH, topics: [{ ...BRANCH.topics[0], passed: true }, BRANCH.topics[1]] }] } }, GROUPED);
+  // QUIZ-1115. A topic quiz taken at a low score still earns its check, and offers a retake.
+  it('marks a topic quiz taken at 4 of 10 and offers a retake', async () => {
+    const takenTopic = { ...BRANCH.topics[0], taken: true, quiz: summaryOf([attemptAt(4)]) };
+    mockFetchByPath({ '/api/track': { branches: [{ ...BRANCH, topics: [takenTopic, BRANCH.topics[1]] }] } }, GROUPED);
 
     const wrapper = await mountLessonList();
 
     const groupSections = wrapper.findAll('.lesson-group');
     const topics = groupSections.map(group => {
-      const passedLine = group.find('.lesson-group-passed');
-      const passed = passedLine.exists();
-      const quizButton = group.find('.lesson-group-quiz');
-      const quizLabel = quizButton.text();
-      return [passed, quizLabel];
+      const isChecked = group.find('.quiz-status__mark--taken').exists();
+      const quizLabel = group.find('.lesson-group-quiz').text();
+      const statusText = group.find('.quiz-status__latest, .quiz-status__none').text();
+      return [isChecked, statusText, quizLabel];
     });
-    expect(topics)
-      .toEqual([[true, 'Quiz again'], [false, 'Quiz this topic']]);
+    expect(topics).toEqual([
+      [true, '4/10 (40%) latest', 'Retake quiz'],
+      [false, 'Not attempted', 'Quiz this topic'],
+    ]);
+  });
+
+  // QUIZ-1116. A lower retake keeps the better score as best.
+  it('shows the best score, the attempts and the last date of a topic quiz', async () => {
+    const quiz = { attempts: 2, latest: attemptAt(5, '2026-12-21T14:05:00.000Z'), best: attemptAt(7), history: [attemptAt(5, '2026-12-21T14:05:00.000Z'), attemptAt(7)] };
+    const takenTopic = { ...BRANCH.topics[0], taken: true, quiz };
+    mockFetchByPath({ '/api/track': { branches: [{ ...BRANCH, topics: [takenTopic] }] } }, GROUPED);
+
+    const wrapper = await mountLessonList();
+
+    const text = textAt(wrapper, '.lesson-group .quiz-status__best');
+    expect(text).toBe('Best 7/10 (70%) · 2 attempts · 21 Dec 2026');
+  });
+
+  // QUIZ-1117. Each attempt, newest first, with the latest and the best marked.
+  it('lists each attempt of a topic quiz, newest first', async () => {
+    vi.stubEnv('TZ', 'UTC');
+    const quiz = { attempts: 2, latest: attemptAt(5, '2026-12-21T14:05:00.000Z'), best: attemptAt(7), history: [attemptAt(5, '2026-12-21T14:05:00.000Z'), attemptAt(7)] };
+    const takenTopic = { ...BRANCH.topics[0], taken: true, quiz };
+    mockFetchByPath({ '/api/track': { branches: [{ ...BRANCH, topics: [takenTopic] }] } }, GROUPED);
+
+    const wrapper = await mountLessonList();
+
+    const rows = textsAt(wrapper, '.lesson-group .quiz-history__row');
+    expect(rows).toEqual(['21 Dec 2026, 14:055/10 (50%)Latest', '19 Dec 2026, 09:127/10 (70%)Best']);
+  });
+
+  // QUIZ-1118. The whole-branch quiz shows apart from the topic quizzes.
+  it('shows the whole-branch quiz as not attempted, then with its score', async () => {
+    const notTaken = await mountChapter();
+    const notTakenText = textAt(notTaken, '.lesson-list-branch-status .quiz-status__none');
+    mockFetchByPath({ '/api/track': { branches: [{ ...BRANCH, branchQuiz: summaryOf([attemptAt(6)]) }] } }, GROUPED);
+    const taken = await mountLessonList();
+    const takenText = textAt(taken, '.lesson-list-branch-status .quiz-status__latest');
+
+    expect([notTakenText, takenText]).toEqual(['Not attempted', '6/10 (60%) latest']);
+  });
+
+  // QUIZ-1134. Each topic's state in an icon and a word.
+  it('says the state of each topic in a word', async () => {
+    const wrapper = await mountChapter();
+
+    const states = textsAt(wrapper, '.lesson-group-state');
+    expect(states).toEqual(['In progress', 'Not started']);
   });
 
   it('shows exactly one primary button', async () => {
@@ -453,7 +518,7 @@ describe('LessonList as a chapter', () => {
     expect(emptyShown).toBe(false);
     expect(soonLines).toHaveLength(2);
     const text = textAt(wrapper, '.lesson-list-completed');
-    expect(text).toBe('Lessons coming soon · Quiz 62%');
+    expect(text).toBe('Lessons coming soon · 0 of 2 topic quizzes');
   });
 
   // A bank with no categories yet (Fundamentals) has no topics to draw.
