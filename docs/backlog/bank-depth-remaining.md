@@ -1649,7 +1649,7 @@ Research the other categories to the same gate, as QUIZ-337 did.
 ---
 
 ### QUIZ-1097 · Map the Frontend ledger to the bank at L4
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1094, QUIZ-1096
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1659,6 +1659,8 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 **Acceptance Criteria:**
 - The ledger is at L4
 - The uncovered-claim list exists for the rounds
+
+**Shipped:** All 40 questions key 40 distinct keyable claims, each in its own category, at the same index, so no reference moved. The 30 vocabulary questions of the three lower tiers were rewritten, and the 10 principal questions kept their keys with form fixes. One stale key reference was removed, and 8 distractors now encode folklore or contested rows. The entry diff reads 30 added, 1 changed, 1 removed, which the rewritten stems account for. A fresh key read found no wrong key and fixed five overstated questions. The ledger is at L4, and its Open gaps lists the 77 uncovered keyable claims by category for the rounds.
 
 ---
 
@@ -1858,7 +1860,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1094 | Harvest the folklore the Frontend distractors need | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1095 | Evidence for the thinnest Frontend categories | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1096 | Take the remaining Frontend categories to the gate | E76 Frontend Bank Depth | P2 | Yes|
-| QUIZ-1097 | Map the Frontend ledger to the bank at L4 | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1097 | Map the Frontend ledger to the bank at L4 | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1098 | Grow the Frontend bank, round 1 of five | E76 Frontend Bank Depth | P2 | No |
 | QUIZ-1099 | Offer the Frontend topics in the picker | E76 Frontend Bank Depth | P2 | No |
 | QUIZ-1100 | Grow the Frontend bank, round 2 of five | E76 Frontend Bank Depth | P2 | No |
