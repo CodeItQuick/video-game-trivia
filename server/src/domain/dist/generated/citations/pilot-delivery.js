@@ -7,6 +7,51 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.citations = void 0;
 exports.citations = {
+    "Beside code, which source do maintainers often value most?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-165",
+            "claim": "Beside the source code, the information sources that maintainers value most are often people, and professional developers prefer face-to-face communication to documentation.",
+            "grade": "moderate",
+            "boundary": "45 maintainers in two organizations, 2003 (Seaman), and 28 professional developers observed in seven companies, 2012 (Roehm)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 309,
+                    "title": "The information gathering strategies of software maintainers",
+                    "url": "https://consensus.app/papers/details/w:ea53272b-a130-49b4-a5af-edd4bd3c1a85/?utm_source=claude_desktop",
+                    "authors": "Carolyn Budinger Seaman",
+                    "year": 2003
+                },
+                {
+                    "n": 310,
+                    "title": "How do professional developers comprehend software?",
+                    "url": "https://consensus.app/papers/details/w:9776b4e3-8fc1-40ec-a04b-3397f2212742/?utm_source=claude_desktop",
+                    "authors": "Tobias Roehm et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "Besides learning, what do first tasks shape?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-39",
+            "claim": "The tasks given to a newcomer shape three things: learning, confidence and socialization",
+            "grade": "moderate",
+            "boundary": "Microsoft, 32 developers and 15 managers interviewed, triangulated with surveys of 189 developers and 37 managers, 2021",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "A Case Study of Onboarding in Software Teams: Tasks and Strategies",
+                    "url": "https://consensus.app/papers/details/w:69b9afc2-b094-492c-a841-f5c61a349148/?utm_source=claude_desktop",
+                    "authors": "An Ju et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "By when does physician productivity usually recover after EHR go-live?": [
         {
             "area": "pilot_delivery",
@@ -166,6 +211,58 @@ exports.citations = {
         }
     ],
     "How common are such outdated references in projects?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-33",
+            "claim": "Outdated references in repository documentation are pervasive: most of over 3,000 GitHub projects contained at least one at some point in their history",
+            "grade": "moderate",
+            "boundary": "Outdated references in the documentation of open-source GitHub projects, 2023 [20]. The row counts references, not wrong instructions. A 2026 analysis of executable README instructions found that their drift is systematic and rarely repaired (Kassab), and the new README drift row grades that",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Detecting outdated code element references in software repository documentation",
+                    "url": "https://consensus.app/papers/details/w:7bc1bfd9-9a1d-4126-8a86-94e835dc8e17/?utm_source=claude_desktop",
+                    "authors": "Wen Siang Tan",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How common is drift monitoring in practice?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-183",
+            "claim": "Many machine learning models in production are not monitored, and drift monitoring is rare",
+            "grade": "moderate",
+            "boundary": "188 practitioners in 25 countries, 2024, eight deployed ML systems, 2026, and a 2025 review of four real-world clinical LLM deployments that lacked post-deployment monitoring",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "ML-Enabled Systems Model Deployment and Monitoring: Status Quo and Problems",
+                    "url": "https://consensus.app/papers/details/w:1fff93d5-6cd8-451d-9a16-741aebf9f1e0/?utm_source=claude_desktop",
+                    "authors": "Eduardo Zimelewicz et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 338,
+                    "title": "Perspectives On Machine Learning Inference Serving in Real‐World Settings",
+                    "url": "https://consensus.app/papers/details/w:1acb5077-465b-4410-a86c-f65b24b3fe90/?utm_source=claude_desktop",
+                    "authors": "Dennis Muiruri et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 339,
+                    "title": "Large language models in real-world clinical workflows: a systematic review of applications and implementation",
+                    "url": "https://consensus.app/papers/details/w:00f10637-4071-4155-848a-c8aad76dd549/?utm_source=claude_desktop",
+                    "authors": "Yaara Artsi et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How common were outdated references across GitHub projects?": [
         {
             "area": "pilot_delivery",
             "claimId": "pilot_delivery-33",
@@ -391,6 +488,63 @@ exports.citations = {
             ]
         }
     ],
+    "How do ML engineers describe operating production models?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-184",
+            "claim": "Keeping a model running in production is iterative, manual team work, with on-call rotations, hand-written rules and guardrails, and people who inspect data quality alerts",
+            "grade": "moderate",
+            "boundary": "18 ML engineers, 2024, and eight deployed systems, 2026, where practice ran from manual and ad hoc work to automated pipelines",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 340,
+                    "title": "\"We Have No Idea How Models will Behave in Production until Production\": How Engineers Operationalize Machine Learning",
+                    "url": "https://consensus.app/papers/details/w:00ed132c-0195-4605-b1e8-4ed818ea3a4b/?utm_source=claude_desktop",
+                    "authors": "Shreya Shankar et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 338,
+                    "title": "Perspectives On Machine Learning Inference Serving in Real‐World Settings",
+                    "url": "https://consensus.app/papers/details/w:1acb5077-465b-4410-a86c-f65b24b3fe90/?utm_source=claude_desktop",
+                    "authors": "Dennis Muiruri et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-208",
+            "claim": "Once a model is deployed, keeping it running is mostly automated and needs little human attention",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The 2024 interview study expected more automation and found manual, team-based work, many production models go unmonitored, and maintenance dominates model management work",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 340,
+                    "title": "\"We Have No Idea How Models will Behave in Production until Production\": How Engineers Operationalize Machine Learning",
+                    "url": "https://consensus.app/papers/details/w:00ed132c-0195-4605-b1e8-4ed818ea3a4b/?utm_source=claude_desktop",
+                    "authors": "Shreya Shankar et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 14,
+                    "title": "ML-Enabled Systems Model Deployment and Monitoring: Status Quo and Problems",
+                    "url": "https://consensus.app/papers/details/w:1fff93d5-6cd8-451d-9a16-741aebf9f1e0/?utm_source=claude_desktop",
+                    "authors": "Eduardo Zimelewicz et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 329,
+                    "title": "An Exploratory Study on Machine Learning Model Management",
+                    "url": "https://consensus.app/papers/details/w:72bc9282-a5dc-437d-be4a-1db5077dbed6/?utm_source=claude_desktop",
+                    "authors": "Jasmine Latendresse et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How do page visits relate to later API adoption?": [
         {
             "area": "pilot_delivery",
@@ -604,6 +758,51 @@ exports.citations = {
             ]
         }
     ],
+    "How does deliberate mentoring change newcomer activity?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-37",
+            "claim": "Newcomers who receive deliberate mentoring become active earlier than newcomers who enter a project without it",
+            "grade": "moderate",
+            "boundary": "More than 120 students in nine open-source projects, 2014 [46]. Expert involvement correlated with successful contributions across 48,402 good first issues, 2023 [60]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "The role of mentoring and project characteristics for onboarding in open source software projects",
+                    "url": "https://consensus.app/papers/details/w:758ea53d-81f4-4c78-9cd9-2cc93dac0cbb/?utm_source=claude_desktop",
+                    "authors": "Fabian Fagerholm et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 60,
+                    "title": "Is It Enough to Recommend Tasks to Newcomers? Understanding Mentoring on Good First Issues",
+                    "url": "https://consensus.app/papers/details/w:2e38a032-de29-461a-b0b0-830675c3cf4e/?utm_source=claude_desktop",
+                    "authors": "Xin Lin Tan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How does expert involvement relate to newcomer retention?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-38",
+            "claim": "Expert involvement in newcomer tasks correlates positively with successful contributions but negatively with newcomer retention",
+            "grade": "moderate",
+            "boundary": "48,402 good first issues in 964 repositories, 2023. Correlational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Is It Enough to Recommend Tasks to Newcomers? Understanding Mentoring on Good First Issues",
+                    "url": "https://consensus.app/papers/details/w:2e38a032-de29-461a-b0b0-830675c3cf4e/?utm_source=claude_desktop",
+                    "authors": "Xin Lin Tan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How does involving maintainers earlier affect the handover?": [
         {
             "area": "pilot_delivery",
@@ -626,6 +825,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:f825c83a-b2ae-4043-900b-245883ece86d/?utm_source=claude_desktop",
                     "authors": "Marjaana Krista Ilona Liukkonen",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "How does nearing completion affect the urge to continue?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-56",
+            "claim": "Willingness to continue a troubled IT project also rises as the project nears completion, and an available alternative course of action reduces the escalation.",
+            "grade": "moderate",
+            "boundary": "Role-play and laboratory experiments with business students (1993, 1995) and a 2x2x2x2 laboratory experiment (2003)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "The effects of sunk cost and project completion on information technology project escalation",
+                    "url": "https://consensus.app/papers/details/w:0814b932-b694-468c-80c5-778e7959237a/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 75,
+                    "title": "LABORATORY STUDIES OF IS FAILURE AS ESCALATING COMMITMENT TO A FAILING COURSE OF ACTION: OVERCOMING THE OBSTACLES",
+                    "url": "https://consensus.app/papers/details/w:729f5890-a4ad-46d1-ba4c-9ae3b213fdf4/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1993
+                },
+                {
+                    "n": 74,
+                    "title": "Information Technology Project Escalation: Effects of Decision Unit and Guidance",
+                    "url": "https://consensus.app/papers/details/w:295ed75c-32b6-48dd-a336-cc5da781b5a7/?utm_source=claude_desktop",
+                    "authors": "Ranida Boonthanom",
+                    "year": 2003
                 }
             ]
         }
@@ -692,6 +924,46 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:c3eaf7e0-50a0-49be-aa63-55e4ba59d49f/?utm_source=claude_desktop",
                     "authors": "Ulrike Abelein and Barbara Paech",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "How does the satisfaction effect compare for corporate systems?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-98",
+            "claim": "Whether people keep using a system after adoption depends on satisfaction that comes from confirmed expectations, which differs from what drives first use",
+            "grade": "strong",
+            "boundary": "The 2001 model in online banking [Bhattacherjee 2001], a meta-analytic model of 214 studies with satisfaction to continuance r = 0.546 [Mishra 2022], and meta-analyses of 51 [Ambalov 2018] and 72 studies [Laugesen 2012]. Effects were smaller for corporate systems than for personal and e-learning systems [Laugesen 2012]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 182,
+                    "title": "Understanding Information Systems Continuance: An Expectation-Confirmation Model1",
+                    "url": "https://consensus.app/papers/details/w:46c1d86a-84af-43b9-927e-ee18e62a0331/?utm_source=claude_desktop",
+                    "authors": "Anol Bhattacherjee",
+                    "year": 2001
+                },
+                {
+                    "n": 183,
+                    "title": "Re-examining post-acceptance model of information systems continuance: A revised theoretical model using MASEM approach",
+                    "url": "https://consensus.app/papers/details/w:8c4174b3-76a7-433e-a472-84e79c943af1/?utm_source=claude_desktop",
+                    "authors": "Anubhav A. Mishra et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 184,
+                    "title": "A meta-analysis of IT continuance: An evaluation of the expectation-confirmation model",
+                    "url": "https://consensus.app/papers/details/w:af62261f-ced0-4267-bbcd-39c198f8bbed/?utm_source=claude_desktop",
+                    "authors": "Igor Alexander Ambalov",
+                    "year": 2018
+                },
+                {
+                    "n": 185,
+                    "title": "The Role of Confirmation in IS Continuance Theory: A Comprehensive Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/w:b83dc336-1077-4e00-b55a-d85b0acf3b73/?utm_source=claude_desktop",
+                    "authors": "John Laugesen",
+                    "year": 2012
                 }
             ]
         }
@@ -1086,6 +1358,46 @@ exports.citations = {
             ]
         }
     ],
+    "How many system features do most users apply?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-106",
+            "claim": "Most users apply a narrow band of a system's features, and feature use grows fast at first and then settles on a stable subset",
+            "grade": "moderate",
+            "boundary": "A review of post-adoptive behavior, 2005 [Jasperson 2005], two panels of 330 and 314 users, 2015 [Benlian 2015], ERP users in a large manufacturer, 2007 [Hsieh 2007], and allied health staff where 51 percent felt they did not use the EMR's full potential six months on, 2023 [Feely 2023]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 205,
+                    "title": "A Comprehensive Conceptualization of Post-Adoptive Behaviors Associated with Information Technology Enabled Work Systems1",
+                    "url": "https://consensus.app/papers/details/w:e49ae199-38df-4d61-8317-8bb05892c397/?utm_source=claude_desktop",
+                    "authors": "Jon Jasperson et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 206,
+                    "title": "IT Feature Use over Time and its Impact on Individual Task Performance",
+                    "url": "https://consensus.app/papers/details/w:f5c20b81-4c8c-4c35-9621-2f352bf7945b/?utm_source=claude_desktop",
+                    "authors": "Alexander Benlian",
+                    "year": 2015
+                },
+                {
+                    "n": 207,
+                    "title": "Explaining employees' Extended Use of complex information systems",
+                    "url": "https://consensus.app/papers/details/w:34e194a7-f813-4ac4-8a65-5422db539990/?utm_source=claude_desktop",
+                    "authors": "J. J. Po-An Hsieh et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 208,
+                    "title": "Allied health professionals’ experiences and lessons learned in response to a big bang electronic medical record implementation: A prospective observational study",
+                    "url": "https://consensus.app/papers/details/w:4822ecf9-04b0-49e2-99f4-b0029dff1032/?utm_source=claude_desktop",
+                    "authors": "Kath Feely et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How much does that cut rationale documentation?": [
         {
             "area": "pilot_delivery",
@@ -1108,6 +1420,46 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:61e721ae-5faa-4c82-9aec-11b1f1056d86/?utm_source=claude_desktop",
                     "authors": "Davide Falessi et al.",
                     "year": 2008
+                }
+            ]
+        }
+    ],
+    "How often do practitioners document design rationale?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-156",
+            "claim": "Practitioners value design rationale and use it to reason about decisions, but they rarely document it, because of missing standards, time and budget pressure, and doubt that the benefit repays the cost.",
+            "grade": "strong",
+            "boundary": "81 practitioners, 2006 (Tang), a feasibility study that calls rationale documentation rarely implemented in industry, 2008 (Falessi), ABB architects, 2014 (Manteuffel), and four infrastructure projects, 2021 (Kinneging)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 292,
+                    "title": "A Survey of the Use and Documentation of Architecture Design Rationale",
+                    "url": "https://consensus.app/papers/details/w:eb11c2b6-96e9-4c59-b5f1-4e866d5a27c2/?utm_source=claude_desktop",
+                    "authors": "Antony Tang et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 293,
+                    "title": "Value-Based Design Decision Rationale Documentation: Principles and Empirical Feasibility Study",
+                    "url": "https://consensus.app/papers/details/w:61e721ae-5faa-4c82-9aec-11b1f1056d86/?utm_source=claude_desktop",
+                    "authors": "Davide Falessi et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 294,
+                    "title": "Industrial Implementation of a Documentation Framework for Architectural Decisions",
+                    "url": "https://consensus.app/papers/details/w:c42171c1-f458-47b6-83fd-3ee30c3d96f9/?utm_source=claude_desktop",
+                    "authors": "Christian Manteuffel et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 295,
+                    "title": "The documentation of design decisions in engineering projects: A study in infrastructure development",
+                    "url": "https://consensus.app/papers/details/w:fd0841c0-57b3-4696-8a8d-2a60b103d24f/?utm_source=claude_desktop",
+                    "authors": "Tara Kinneging et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -1273,6 +1625,72 @@ exports.citations = {
             ]
         }
     ],
+    "How strongly did model type relate to success?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-193",
+            "claim": "Business value from machine learning goes with data and platform maturity, top management support and organizational maturity, not with use of ML or a model type alone",
+            "grade": "moderate",
+            "boundary": "319 corporations, 2020, a firm survey on AI capability, 2021, and life sciences AI use cases, 2026, where data sources and model types showed no association with success",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 360,
+                    "title": "Assessing the drivers of machine learning business value",
+                    "url": "https://consensus.app/papers/details/w:82488e19-efd6-41f4-b82e-c7f85aa40ca1/?utm_source=claude_desktop",
+                    "authors": "Carolina Reis et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 361,
+                    "title": "Artificial intelligence capability: Conceptualization, measurement calibration, and empirical study on its impact on organizational creativity and firm performance",
+                    "url": "https://consensus.app/papers/details/w:af89ae0f-8ad8-4651-a699-edb02190a365/?utm_source=claude_desktop",
+                    "authors": "Patrick Mikalef et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 362,
+                    "title": "Why do AI projects fail in drug development and pharma? Insights from multi-year Pistoia Alliance studies",
+                    "url": "https://consensus.app/papers/details/w:af7575e2-17b3-4d50-a5b1-650957ef5408/?utm_source=claude_desktop",
+                    "authors": "Vladimir A. Makarov et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How typical is this gap across ML teams?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-183",
+            "claim": "Many machine learning models in production are not monitored, and drift monitoring is rare",
+            "grade": "moderate",
+            "boundary": "188 practitioners in 25 countries, 2024, eight deployed ML systems, 2026, and a 2025 review of four real-world clinical LLM deployments that lacked post-deployment monitoring",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "ML-Enabled Systems Model Deployment and Monitoring: Status Quo and Problems",
+                    "url": "https://consensus.app/papers/details/w:1fff93d5-6cd8-451d-9a16-741aebf9f1e0/?utm_source=claude_desktop",
+                    "authors": "Eduardo Zimelewicz et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 338,
+                    "title": "Perspectives On Machine Learning Inference Serving in Real‐World Settings",
+                    "url": "https://consensus.app/papers/details/w:1acb5077-465b-4410-a86c-f65b24b3fe90/?utm_source=claude_desktop",
+                    "authors": "Dennis Muiruri et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 339,
+                    "title": "Large language models in real-world clinical workflows: a systematic review of applications and implementation",
+                    "url": "https://consensus.app/papers/details/w:00f10637-4071-4155-848a-c8aad76dd549/?utm_source=claude_desktop",
+                    "authors": "Yaara Artsi et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How well does early ERP success predict later success?": [
         {
             "area": "pilot_delivery",
@@ -1314,6 +1732,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:bdb4c023-d61b-40c9-8bbb-bdbd8c0efb4b/?utm_source=claude_desktop",
                     "authors": "Abhishek Singh",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "In how many of 20 studies did social barriers appear?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-160",
+            "claim": "In studies of open-source newcomers, social barriers such as getting answers from the community are reported far more often than documentation barriers.",
+            "grade": "moderate",
+            "boundary": "A systematic review of 20 empirical studies, 2014: socialization barriers appeared in 15 of 20 studies, and documentation was one of five categories",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 300,
+                    "title": "A systematic literature review on the barriers faced by newcomers to open source software projects",
+                    "url": "https://consensus.app/papers/details/w:2f937829-f248-4b7e-85d9-90652c4be78e/?utm_source=claude_desktop",
+                    "authors": "Igor Steinmacher et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -1429,6 +1866,51 @@ exports.citations = {
             ]
         }
     ],
+    "What can cancel the gains of ERP training?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-95",
+            "claim": "Without systematic ongoing training, users' knowledge of an ERP system degrades, and staff turnover can cancel the gains of training",
+            "grade": "moderate",
+            "boundary": "Post-implementation studies in three large organizations, 2006 [Calvert 2006], and a meta-analysis of procedural skill decay when skills are not used, 2025 [Tatel 2025]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 174,
+                    "title": "The Importance of Ongoing ERP Training and Support",
+                    "url": "https://consensus.app/papers/details/w:02653783-1b0a-4396-b2db-e7f6699a0e3c/?utm_source=claude_desktop",
+                    "authors": "Cheryl Calvert et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 175,
+                    "title": "Procedural skill retention and decay: A meta-analytic review.",
+                    "url": "https://consensus.app/papers/details/w:0a8f0be5-7ed8-4cb0-8a88-0f8dd8191c0b/?utm_source=claude_desktop",
+                    "authors": "Corey E. Tatel et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What can such studies rarely tell you?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-60",
+            "claim": "Health IT evaluations rarely report the implementation context, so it is not possible to tell why some implementations succeed and others do not.",
+            "grade": "moderate",
+            "boundary": "236 US health IT studies, 2010 to 2013, in which 61 percent reported no context beyond basic information",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "Health Information Technology: An Updated Systematic Review With a Focus on Meaningful Use",
+                    "url": "https://consensus.app/papers/details/w:770d3f21-a8e2-4a31-a008-851803462b1d/?utm_source=claude_desktop",
+                    "authors": "Spencer S. Jones et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "What changes from phase to phase in a transition?": [
         {
             "area": "pilot_delivery",
@@ -1451,6 +1933,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:0f61f0ee-2853-4318-8a90-0ffc92225ada/?utm_source=claude_desktop",
                     "authors": "Vinay Tiwari",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "What correlation coefficient did that survey find?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-67",
+            "claim": "Project efficiency (time, cost and scope) correlates moderately with overall project success, at about r = 0.6, so it is neither the whole of success nor negligible.",
+            "grade": "moderate",
+            "boundary": "Survey of 1,386 projects across industries, 2014",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "The Relationship between Project Success and Project Efficiency",
+                    "url": "https://consensus.app/papers/details/w:1f45e661-cc2c-4d59-ab07-fa21c1933aca/?utm_source=claude_desktop",
+                    "authors": "Pedro M. Serrador et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -1484,6 +1985,110 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:3d9fc9d6-38eb-4000-b366-995889275892/?utm_source=claude_desktop",
                     "authors": "Tanish Kumar",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What design do most health IT evaluations use?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-59",
+            "claim": "Most evaluations of health IT systems use non-randomized designs, often an uncontrolled before-and-after comparison, and their quality limits the causal claims they can support.",
+            "grade": "moderate",
+            "boundary": "Medical informatics. A review of two informatics journals (2005), 120 randomly sampled evaluation papers from 1982 to 2005 in which about 70 percent were not RCTs (2007), and an NHS commentary (2026)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "The Use and Interpretation of Quasi-Experimental Studies in Medical Informatics",
+                    "url": "https://consensus.app/papers/details/w:b0a0c9b1-a7c2-401e-8276-cfb98d73558c/?utm_source=claude_desktop",
+                    "authors": "Anthony D. Harris et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 81,
+                    "title": "The quality of evidence in health informatics: How did the quality of healthcare IT evaluation publications develop from 1982 to 2005?",
+                    "url": "https://consensus.app/papers/details/w:7e5006e3-03d7-4075-99a1-eaaff74e4590/?utm_source=claude_desktop",
+                    "authors": "Nicolette F. de Keizer et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 82,
+                    "title": "A Three-Phase Withdrawal Design for Evaluating Digital Health Tools in the NHS: Lessons from a Single-Centre Pilot",
+                    "url": "https://consensus.app/papers/details/w:b25ade8a-2aee-4454-9365-37d646cf078d/?utm_source=claude_desktop",
+                    "authors": "Amar S. Bhogal et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did experiments find UML did to change time?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-167",
+            "claim": "UML design documentation improves the correctness of complex maintenance changes but does not save time.",
+            "grade": "strong",
+            "boundary": "Controlled experiments at two locations, 2006 (Arisholm), and 20 professionals on a real system, 2008, with 54 percent more correct changes and no significant time change (Dzidek). A comprehension gain of about 12 percent for experienced students, 2014 (Gravino)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 316,
+                    "title": "The impact of UML documentation on software maintenance: an experimental evaluation",
+                    "url": "https://consensus.app/papers/details/w:9467bf59-ba90-4d10-ba7b-257bf6ae89c5/?utm_source=claude_desktop",
+                    "authors": "Erik Arisholm et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 317,
+                    "title": "A Realistic Empirical Evaluation of the Costs and Benefits of UML in Software Maintenance",
+                    "url": "https://consensus.app/papers/details/w:0766e141-18f4-4d99-9121-d72715738f24/?utm_source=claude_desktop",
+                    "authors": "Wojciech J. Dzidek et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 318,
+                    "title": "Source-code comprehension tasks supported by UML design models: Results from a controlled experiment and a differentiated replication",
+                    "url": "https://consensus.app/papers/details/w:25f8909f-3b8d-4232-bfa3-ea33a3f48992/?utm_source=claude_desktop",
+                    "authors": "Carmine Gravino et al.",
+                    "year": 2014
+                }
+            ]
+        },
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-175",
+            "claim": "Giving maintainers design documentation makes their changes faster.",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. UML documentation gave no time saving (Arisholm, Dzidek), analysis-level models added time (Scanniello), and less experienced readers were slowed (Gravino)",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 316,
+                    "title": "The impact of UML documentation on software maintenance: an experimental evaluation",
+                    "url": "https://consensus.app/papers/details/w:9467bf59-ba90-4d10-ba7b-257bf6ae89c5/?utm_source=claude_desktop",
+                    "authors": "Erik Arisholm et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 317,
+                    "title": "A Realistic Empirical Evaluation of the Costs and Benefits of UML in Software Maintenance",
+                    "url": "https://consensus.app/papers/details/w:0766e141-18f4-4d99-9121-d72715738f24/?utm_source=claude_desktop",
+                    "authors": "Wojciech J. Dzidek et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 321,
+                    "title": "Do software models based on the UML aid in source-code comprehensibility? Aggregating evidence from 12 controlled experiments",
+                    "url": "https://consensus.app/papers/details/w:2a6549e2-d78e-40f1-8031-5be1d0f9fe0a/?utm_source=claude_desktop",
+                    "authors": "Giuseppe Scanniello et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 318,
+                    "title": "Source-code comprehension tasks supported by UML design models: Results from a controlled experiment and a differentiated replication",
+                    "url": "https://consensus.app/papers/details/w:25f8909f-3b8d-4232-bfa3-ea33a3f48992/?utm_source=claude_desktop",
+                    "authors": "Carmine Gravino et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -1649,6 +2254,53 @@ exports.citations = {
             ]
         }
     ],
+    "What did the scale-up studies actually measure?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-68",
+            "claim": "The effects measured in small pilot or efficacy studies are usually larger than the effects of the same intervention delivered at scale.",
+            "grade": "strong",
+            "boundary": "Behavioral, education and health interventions, not IT systems. 126 nudge-unit trials covering 23 million people against academic trials (2022), 263 tutoring RCTs (2026), 250,000 online students (2020), and scaled-up obesity and physical activity interventions (2019, 2021)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "RCTs to Scale: Comprehensive Evidence From Two Nudge Units",
+                    "url": "https://consensus.app/papers/details/w:5eec9dba-ae8a-4326-ae0b-b2e649b4f0c4/?utm_source=claude_desktop",
+                    "authors": "Stefano DellaVigna et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 104,
+                    "title": "What Impacts Should We Expect From Tutoring at Scale? Exploring Meta-Analytic Generalizability",
+                    "url": "https://consensus.app/papers/details/w:8b4aad31-9e2a-401e-9c0c-0d0406f3e71e/?utm_source=claude_desktop",
+                    "authors": "Matthew A. Kraft et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 105,
+                    "title": "Scaling up behavioral science interventions in online education",
+                    "url": "https://consensus.app/papers/details/w:46861b9b-0e75-4f98-9feb-890fda148537/?utm_source=claude_desktop",
+                    "authors": "René F. Kizilcec et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 106,
+                    "title": "Scaling‐up evidence‐based obesity interventions: A systematic review assessing intervention adaptations and effectiveness and quantifying the scale‐up penalty",
+                    "url": "https://consensus.app/papers/details/w:1a57e3d4-dea2-4358-9efd-8d08b23c8302/?utm_source=claude_desktop",
+                    "authors": "Sam McCrabb et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 107,
+                    "title": "How effective are physical activity interventions when they are scaled-up: a systematic review",
+                    "url": "https://consensus.app/papers/details/w:9e6d5d28-4911-4185-84ad-b24be553f626/?utm_source=claude_desktop",
+                    "authors": "Cassandra Lane et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What did the vendor success measure leave out?": [
         {
             "area": "pilot_delivery",
@@ -1756,6 +2408,32 @@ exports.citations = {
             ]
         }
     ],
+    "What do contribution guides most often fail to explain?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-159",
+            "claim": "Contribution guides in open-source projects usually miss the barriers that newcomers meet: more than 75 percent of projects gave no guidance on how to choose a task or set up a workspace.",
+            "grade": "moderate",
+            "boundary": "CONTRIBUTING files of 500 open-source projects, 2023 (Fronchetti). First CONTRIBUTING files of 714 Debian projects rarely addressed community, 2025 (Gaughan)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 299,
+                    "title": "Do CONTRIBUTING Files Provide Information about OSS Newcomers’ Onboarding Barriers?",
+                    "url": "https://consensus.app/papers/details/w:11593b3e-8474-4cff-87c7-e1f0dd152f02/?utm_source=claude_desktop",
+                    "authors": "Felipe Fronchetti et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 298,
+                    "title": "The Introduction of README and CONTRIBUTING Files in Open Source Software Development",
+                    "url": "https://consensus.app/papers/details/w:56be63fa-560b-48f0-bed6-1b18eaa1db86/?utm_source=claude_desktop",
+                    "authors": "Matthew Gaughan et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What do developers lean on most to learn an API?": [
         {
             "area": "pilot_delivery",
@@ -1799,6 +2477,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:1aea4196-e6d2-4ece-b28d-1df0698d06f6/?utm_source=claude_desktop",
                     "authors": "Jingxuan Zhang et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What do developers say such presentation problems cost them?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-170",
+            "claim": "Presentation problems in documentation, not only wrong content, make it hard to use: developers often meet bloated and badly organized documentation, and most say that it lowers their productivity.",
+            "grade": "moderate",
+            "boundary": "21 professional developers rated five smells in 1,000 Java API documentation units, 2021, and 95.2 percent said that the smells hurt productivity (Khan). Presentation problems were among the ten problems in the 2015 survey of 323 developers (Uddin)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 322,
+                    "title": "Automatic Detection of Five API Documentation Smells: Practitioners’ Perspectives",
+                    "url": "https://consensus.app/papers/details/w:57fd3418-fb3d-4e9d-ac69-03bb87811721/?utm_source=claude_desktop",
+                    "authors": "Junaed Younus Khan et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 281,
+                    "title": "How API Documentation Fails",
+                    "url": "https://consensus.app/papers/details/w:1b22b65c-ac51-4824-beba-4c17ef4dfc55/?utm_source=claude_desktop",
+                    "authors": "Gias Uddin et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -1875,6 +2579,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:a8b8dca8-ef56-4a89-8dae-147cc854841b/?utm_source=claude_desktop",
                     "authors": "Marian Daun et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What do interviews show about maintainer trust in documentation?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-164",
+            "claim": "Software maintainers use documentation but do not necessarily trust it, and they treat the source code as the primary source of truth.",
+            "grade": "moderate",
+            "boundary": "Interviews at ten industrial sites (Singer) and interviews with maintainers of varied experience, 2007 (Das). Out-of-date documentation still served many readers, 2003 (Lethbridge)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 307,
+                    "title": "Practices of software maintenance",
+                    "url": "https://consensus.app/papers/details/w:1d1aeb6b-2add-4d6d-ad33-a0ba4a553bf1/?utm_source=claude_desktop",
+                    "authors": "Janice Singer",
+                    "year": 2002
+                },
+                {
+                    "n": 308,
+                    "title": "Understanding documentation value in software maintenance",
+                    "url": "https://consensus.app/papers/details/w:b1442ee2-3870-48b8-9822-f641abad52f1/?utm_source=claude_desktop",
+                    "authors": "Sumita Das et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 16,
+                    "title": "How software engineers use documentation: the state of the practice",
+                    "url": "https://consensus.app/papers/details/w:c0da4e0d-567a-4602-bf7d-1e777650b8e0/?utm_source=claude_desktop",
+                    "authors": "Timothy Christian Lethbridge",
+                    "year": 2003
                 }
             ]
         }
@@ -2139,6 +2876,69 @@ exports.citations = {
             ]
         }
     ],
+    "What do resisting users mostly object to?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-102",
+            "claim": "Users resist the changes a system makes to their work routines and context, not only the technology itself",
+            "grade": "moderate",
+            "boundary": "An HR system with 106 users, 2016 [Laumer 2016a], and a case analysis where the interaction of system and organizational context explained resistance better than people or system alone, 1983 [Markus 1983]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 194,
+                    "title": "Work routines as an object of resistance during information systems implementations: theoretical foundation and empirical evidence",
+                    "url": "https://consensus.app/papers/details/w:86d1af4a-66e6-4878-9a4d-f693fec83f51/?utm_source=claude_desktop",
+                    "authors": "Sven Laumer et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 195,
+                    "title": "Power, politics, and MIS implementation",
+                    "url": "https://consensus.app/papers/details/w:4f9d2548-fd4b-4242-8128-5a957bf59c92/?utm_source=claude_desktop",
+                    "authors": "M. Lynne Markus",
+                    "year": 1983
+                }
+            ]
+        },
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-119",
+            "claim": "User resistance to a new system is mainly an instinctive dislike of change in the people who resist, and it does not point to a problem with the system or the work",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Markus listed people will resist change as received wisdom and found the interaction theory better, 1983 [Markus 1983]. A review rejects resistance as an instinctive reaction [Lapointe 2017], and resistance can signal real problems [Lauer]. Disposition explained 17 to 22 percent of the variance in beliefs in one study [Laumer 2016b]",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 195,
+                    "title": "Power, politics, and MIS implementation",
+                    "url": "https://consensus.app/papers/details/w:4f9d2548-fd4b-4242-8128-5a957bf59c92/?utm_source=claude_desktop",
+                    "authors": "M. Lynne Markus",
+                    "year": 1983
+                },
+                {
+                    "n": 232,
+                    "title": "Research on user resistance to information technology",
+                    "url": "https://consensus.app/papers/details/w:328e2446-b181-4670-be72-7b68319ec32d/?utm_source=claude_desktop",
+                    "authors": "Liette Lapointe et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 233,
+                    "title": "User Acceptance and Resistance in System Implementation Conceptualization of User Acceptance and Resistance",
+                    "url": "https://consensus.app/papers/details/w:8c51634b-7055-4e3b-b6aa-db7d0a6b4799/?utm_source=claude_desktop",
+                    "authors": "Thomas Lauer et al."
+                },
+                {
+                    "n": 234,
+                    "title": "User Personality and Resistance to Mandatory Information Systems in Organizations: A Theoretical Model and Empirical Test of Dispositional Resistance to Change",
+                    "url": "https://consensus.app/papers/details/w:afd41772-e3fd-49f3-8e09-dc9aa183b5d5/?utm_source=claude_desktop",
+                    "authors": "Sven Laumer et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What do studies of engineers say about stale documentation?": [
         {
             "area": "pilot_delivery",
@@ -2396,6 +3196,46 @@ exports.citations = {
             ]
         }
     ],
+    "What do workarounds like this carry over time?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-103",
+            "claim": "Workarounds bring short-term gains to the people who use them but carry long-term costs for performance and for the organization",
+            "grade": "moderate",
+            "boundary": "Group workarounds in enterprise systems helped short-term group performance and the effect faded, 2023 [Wei 2023], persisting EHR workarounds created threats despite short-term benefit, 2021 [Boonstra 2021], workarounds of an ECM system went with lower net benefits, 2017 [Laumer 2017], and EHR workarounds risked safety and efficiency, 2017 [Blijleven 2017]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 196,
+                    "title": "We can work it out: A multilevel examination of relationships among group and individual technology workarounds, and performance",
+                    "url": "https://consensus.app/papers/details/w:299b6af0-124d-48c2-8ca1-468f9b16854f/?utm_source=claude_desktop",
+                    "authors": "Shaobo Wei et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 197,
+                    "title": "Persisting workarounds in Electronic Health Record System use: types, risks and benefits",
+                    "url": "https://consensus.app/papers/details/w:22467973-9f5b-449d-adb9-41932205161d/?utm_source=claude_desktop",
+                    "authors": "Albert Boonstra et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 198,
+                    "title": "Information quality, user satisfaction, and the manifestation of workarounds: a qualitative and quantitative study of enterprise content management system users",
+                    "url": "https://consensus.app/papers/details/w:4ccad468-a641-4818-abaf-051352b5a256/?utm_source=claude_desktop",
+                    "authors": "Sven Laumer et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 199,
+                    "title": "Workarounds Emerging From Electronic Health Record System Usage: Consequences for Patient Safety, Effectiveness of Care, and Efficiency of Care",
+                    "url": "https://consensus.app/papers/details/w:107ab280-c27a-45df-b1bc-6a2625cc3b9f/?utm_source=claude_desktop",
+                    "authors": "Vincent Blijleven et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What does a deployed model need that test results hide?": [
         {
             "area": "pilot_delivery",
@@ -2493,6 +3333,46 @@ exports.citations = {
             ]
         }
     ],
+    "What does a higher sunk cost do to funding?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-55",
+            "claim": "A higher sunk cost makes decision makers more willing to keep funding a troubled IT project.",
+            "grade": "strong",
+            "boundary": "Laboratory and role-play experiments, mostly with students and managers, in Finland, the Netherlands, Singapore and the US (1994 to 2003)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "A Cross-Cultural Study on Escalation of Commitment Behavior in Software Projects1",
+                    "url": "https://consensus.app/papers/details/w:6e867359-9d56-47c8-8a1d-e1b606b2d622/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 2000
+                },
+                {
+                    "n": 72,
+                    "title": "The effects of sunk cost and project completion on information technology project escalation",
+                    "url": "https://consensus.app/papers/details/w:0814b932-b694-468c-80c5-778e7959237a/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 73,
+                    "title": "Understanding Runaway Information Technology Projects: Results from an International Research Program Based on Escalation Theory",
+                    "url": "https://consensus.app/papers/details/w:e3a85d40-49ff-4d0b-a47d-7eeaf78d5715/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1994
+                },
+                {
+                    "n": 74,
+                    "title": "Information Technology Project Escalation: Effects of Decision Unit and Guidance",
+                    "url": "https://consensus.app/papers/details/w:295ed75c-32b6-48dd-a336-cc5da781b5a7/?utm_source=claude_desktop",
+                    "authors": "Ranida Boonthanom",
+                    "year": 2003
+                }
+            ]
+        }
+    ],
     "What does a time, cost and scope check miss?": [
         {
             "area": "pilot_delivery",
@@ -2579,6 +3459,186 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:f696028e-2765-45fd-9abe-83b8028f5678/?utm_source=claude_desktop",
                     "authors": "Hsiu Hua Chang et al.",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "What does extended use of CRM features improve?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-107",
+            "claim": "Extended use of more system features improves employees' objective task performance",
+            "grade": "moderate",
+            "boundary": "CRM use at a large telecommunications provider, longitudinal and multi-source, 2011 [Hsieh 2011], and two panel studies, 2015 [Benlian 2015]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 209,
+                    "title": "Extracting Business Value from IT: A Sensemaking Perspective of Post-Adoptive Use",
+                    "url": "https://consensus.app/papers/details/w:81e716f4-6ded-4fe1-a070-6cb1a49ce95e/?utm_source=claude_desktop",
+                    "authors": "J. J. Po-An Hsieh et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 206,
+                    "title": "IT Feature Use over Time and its Impact on Individual Task Performance",
+                    "url": "https://consensus.app/papers/details/w:f5c20b81-4c8c-4c35-9621-2f352bf7945b/?utm_source=claude_desktop",
+                    "authors": "Alexander Benlian",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What does habitual use of the old system create?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-101",
+            "claim": "Habitual use of the old system creates inertia, and inertia lowers the acceptance of the new system",
+            "grade": "moderate",
+            "boundary": "A survey on new system acceptance, 2012 [Polites 2012], and a knowledge management system in a Chinese petrochemical firm, 2016 [Li 2016]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 192,
+                    "title": "Shackled to the Status Quo: The Inhibiting Effects of Incumbent System Habit, Switching Costs, and Inertia on New System Acceptance",
+                    "url": "https://consensus.app/papers/details/w:8f42a8f3-905c-4c94-b437-d3565cee36c9/?utm_source=claude_desktop",
+                    "authors": "Greta L. Polites et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 193,
+                    "title": "Why do employees resist knowledge management systems? An empirical study from the status quo bias and inertia perspectives",
+                    "url": "https://consensus.app/papers/details/w:56d24b12-7f58-4c4d-8944-fb9d85072a52/?utm_source=claude_desktop",
+                    "authors": "Jia Li et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does high mandatory use mainly show?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-99",
+            "claim": "When system use is mandatory, use shows compliance and does not show that users accept the system or use it effectively",
+            "grade": "moderate",
+            "boundary": "Bank employees, 2002 [Brown 2002], a mandatory expense system, 2026 [Chen 2026], and a mandatory village finance system, 2026 [Meldawati 2026]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 186,
+                    "title": "Do I really have to? User acceptance of mandated technology",
+                    "url": "https://consensus.app/papers/details/w:2bbbeb28-9c8b-4f96-9efd-200c56736dc1/?utm_source=claude_desktop",
+                    "authors": "Susan A. Brown et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 161,
+                    "title": "Training, trust, and user satisfaction in mandatory cloud-based expense management systems in higher education",
+                    "url": "https://consensus.app/papers/details/w:e2ee6633-d1ec-4f7f-8567-8c2fd0cb11d3/?utm_source=claude_desktop",
+                    "authors": "Lijun Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 187,
+                    "title": "Beyond Mandatory Adoption: An Integrative Model of Post-Adoption Success for the Village Financial Information System in Indonesia",
+                    "url": "https://consensus.app/papers/details/w:883de497-e65a-4059-91bb-52dc4a69ec9c/?utm_source=claude_desktop",
+                    "authors": "Lucyani Meldawati et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-120",
+            "claim": "When use of a system is mandatory, high usage shows that users have accepted it",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. A teaching case notes that people naively assume users will see the value or accede to directives [Croasdell 2013]. Studies of mandated systems separate compliance from acceptance [Brown 2002][Chen 2026][Meldawati 2026]",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 235,
+                    "title": "Research Note for: Examining Resistance to Information System Implementation",
+                    "url": "https://consensus.app/papers/details/w:a17041aa-3e14-4ad6-b934-c7a157edda62/?utm_source=claude_desktop",
+                    "authors": "David T. Croasdell et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 186,
+                    "title": "Do I really have to? User acceptance of mandated technology",
+                    "url": "https://consensus.app/papers/details/w:2bbbeb28-9c8b-4f96-9efd-200c56736dc1/?utm_source=claude_desktop",
+                    "authors": "Susan A. Brown et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 161,
+                    "title": "Training, trust, and user satisfaction in mandatory cloud-based expense management systems in higher education",
+                    "url": "https://consensus.app/papers/details/w:e2ee6633-d1ec-4f7f-8567-8c2fd0cb11d3/?utm_source=claude_desktop",
+                    "authors": "Lijun Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 187,
+                    "title": "Beyond Mandatory Adoption: An Integrative Model of Post-Adoption Success for the Village Financial Information System in Indonesia",
+                    "url": "https://consensus.app/papers/details/w:883de497-e65a-4059-91bb-52dc4a69ec9c/?utm_source=claude_desktop",
+                    "authors": "Lucyani Meldawati et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does keeping a production model running involve?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-184",
+            "claim": "Keeping a model running in production is iterative, manual team work, with on-call rotations, hand-written rules and guardrails, and people who inspect data quality alerts",
+            "grade": "moderate",
+            "boundary": "18 ML engineers, 2024, and eight deployed systems, 2026, where practice ran from manual and ad hoc work to automated pipelines",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 340,
+                    "title": "\"We Have No Idea How Models will Behave in Production until Production\": How Engineers Operationalize Machine Learning",
+                    "url": "https://consensus.app/papers/details/w:00ed132c-0195-4605-b1e8-4ed818ea3a4b/?utm_source=claude_desktop",
+                    "authors": "Shreya Shankar et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 338,
+                    "title": "Perspectives On Machine Learning Inference Serving in Real‐World Settings",
+                    "url": "https://consensus.app/papers/details/w:1acb5077-465b-4410-a86c-f65b24b3fe90/?utm_source=claude_desktop",
+                    "authors": "Dennis Muiruri et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-208",
+            "claim": "Once a model is deployed, keeping it running is mostly automated and needs little human attention",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The 2024 interview study expected more automation and found manual, team-based work, many production models go unmonitored, and maintenance dominates model management work",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 340,
+                    "title": "\"We Have No Idea How Models will Behave in Production until Production\": How Engineers Operationalize Machine Learning",
+                    "url": "https://consensus.app/papers/details/w:00ed132c-0195-4605-b1e8-4ed818ea3a4b/?utm_source=claude_desktop",
+                    "authors": "Shreya Shankar et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 14,
+                    "title": "ML-Enabled Systems Model Deployment and Monitoring: Status Quo and Problems",
+                    "url": "https://consensus.app/papers/details/w:1fff93d5-6cd8-451d-9a16-741aebf9f1e0/?utm_source=claude_desktop",
+                    "authors": "Eduardo Zimelewicz et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 329,
+                    "title": "An Exploratory Study on Machine Learning Model Management",
+                    "url": "https://consensus.app/papers/details/w:72bc9282-a5dc-437d-be4a-1db5077dbed6/?utm_source=claude_desktop",
+                    "authors": "Jasmine Latendresse et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -2788,6 +3848,32 @@ exports.citations = {
             ]
         }
     ],
+    "What does such a survey usually fail to measure?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-97",
+            "claim": "Technology acceptance beliefs predict the intention to use better than they predict actual use, and most studies measure only intention or self-reported use",
+            "grade": "moderate",
+            "boundary": "A systematic review of 79 studies, 2009 [Turner 2009], and a meta-analysis of 95 TAM studies, 2007 [Yousafzai 2007]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 180,
+                    "title": "Does the technology acceptance model predict actual use? A systematic literature review",
+                    "url": "https://consensus.app/papers/details/w:f45b2fdd-6a48-48dc-ac64-659dd4c3cf77/?utm_source=claude_desktop",
+                    "authors": "Mark Turner et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 181,
+                    "title": "Technology acceptance: a meta‐analysis of the TAM: Part 2",
+                    "url": "https://consensus.app/papers/details/w:c81dd3fb-e3a9-47a0-8b53-56b4cf8b76c2/?utm_source=claude_desktop",
+                    "authors": "Shumaila Yousafzai et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "What does survey evidence say about this disagreement?": [
         {
             "area": "pilot_delivery",
@@ -2973,6 +4059,25 @@ exports.citations = {
             ]
         }
     ],
+    "What does the page-view evidence fail to show?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-171",
+            "claim": "Which documentation pages people visit correlates with their past experience with the product and with whether they later adopt the API.",
+            "grade": "moderate",
+            "boundary": "Page-view logs of more than 100,000 users of four industrial cloud services, 2024. Correlational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 323,
+                    "title": "Understanding Documentation Use Through Log Analysis: A Case Study of Four Cloud Services",
+                    "url": "https://consensus.app/papers/details/w:4efb884a-91ce-4b9d-9ef0-5c59e0b23d38/?utm_source=claude_desktop",
+                    "authors": "Daye Nam et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What does the research base offer?": [
         {
             "area": "pilot_delivery",
@@ -3094,6 +4199,56 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:b83dc336-1077-4e00-b55a-d85b0acf3b73/?utm_source=claude_desktop",
                     "authors": "John Laugesen",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "What else can collective workarounds of a system provide?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-105",
+            "claim": "Workarounds are often developed collectively and can be a source of learning and process improvement, not only deviance",
+            "grade": "moderate",
+            "boundary": "A four-year case of a French multinational's Chinese subsidiaries, 2019 [Malaurent 2019], and a multiple case study where workarounds counted as improvement when benefits beat situational risks, 2014 [Röder 2014]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 203,
+                    "title": "Learning from Workaround Practices: the Challenge of Enterprise System Implementations in Multinational Corporations",
+                    "url": "https://consensus.app/papers/details/w:68ecf485-6325-4358-bcd0-4dacc806e273/?utm_source=claude_desktop",
+                    "authors": "Julien Malaurent et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 204,
+                    "title": "A Situational Perspective on Workarounds in IT-Enabled Business Processes: A Multiple Case Study",
+                    "url": "https://consensus.app/papers/details/w:11332824-b76f-4327-a892-6cf2f256b567/?utm_source=claude_desktop",
+                    "authors": "Nina Röder et al.",
+                    "year": 2014
+                }
+            ]
+        },
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-121",
+            "claim": "Workarounds are user non-compliance that the organization must eliminate",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. The compliance view treats workarounds as control failure [Röder 2014], but they can be collective learning [Malaurent 2019] and process improvement when benefits beat risks [Röder 2014]",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 204,
+                    "title": "A Situational Perspective on Workarounds in IT-Enabled Business Processes: A Multiple Case Study",
+                    "url": "https://consensus.app/papers/details/w:11332824-b76f-4327-a892-6cf2f256b567/?utm_source=claude_desktop",
+                    "authors": "Nina Röder et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 203,
+                    "title": "Learning from Workaround Practices: the Challenge of Enterprise System Implementations in Multinational Corporations",
+                    "url": "https://consensus.app/papers/details/w:68ecf485-6325-4358-bcd0-4dacc806e273/?utm_source=claude_desktop",
+                    "authors": "Julien Malaurent et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -3395,6 +4550,98 @@ exports.citations = {
             ]
         }
     ],
+    "What happens to project throughput after that departure?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-125",
+            "claim": "When core developers leave or disengage, project throughput and quality measurably decline, and the knowledge areas they knew best lose activity the most.",
+            "grade": "strong",
+            "boundary": "Open-source projects. A quasi-experiment over 50,804 GitHub repositories, 2026, 36,991 Rust packages, 2025, and 518 projects plus one closed-source project, 2024. Long-tenured departures mainly raised merge time, which the authors read as a loss of tacit knowledge",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 239,
+                    "title": "How Does Core Contributor Disengagement Impact Open Source Project Activity? A Quasi-Experiment",
+                    "url": "https://consensus.app/papers/details/w:0cefc38a-b15a-4555-bfd5-ab636ad14e83/?utm_source=claude_desktop",
+                    "authors": "Ye Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 240,
+                    "title": "Core Developer Turnover in the Rust Package Ecosystem: Prevalence, Impact, and Awareness",
+                    "url": "https://consensus.app/papers/details/w:db58a3cc-510f-41c1-88a5-a9f6e4786c59/?utm_source=claude_desktop",
+                    "authors": "Meng Fan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 241,
+                    "title": "Balanced knowledge distribution among software development teams, Observations from open‐ and closed‐source software development",
+                    "url": "https://consensus.app/papers/details/w:1d83f7a1-814c-40e0-b428-72a6152080e6/?utm_source=claude_desktop",
+                    "authors": "Saad Shafiq et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What happens to the intern advantage over time?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-131",
+            "claim": "New hires who sit near the core development team or who had an internship ramp up faster at first, but the advantage shrinks over the ramp-up journey.",
+            "grade": "moderate",
+            "boundary": "Version control data from Microsoft product groups, 2017. One large study by one group",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 252,
+                    "title": "Ramp-up Journey of New Hires",
+                    "url": "https://consensus.app/papers/details/w:876819f6-add2-4c7c-8c3c-cd50ce91c0cf/?utm_source=claude_desktop",
+                    "authors": "Ayushi Rastogi et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What is a central cause of this pushback?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-100",
+            "claim": "Switching costs are a central cause of user resistance to a new system, and perceived value and organizational support for change reduce it",
+            "grade": "strong",
+            "boundary": "Enterprise system implementations, 2009 and 2010 [Kim 2009][Kim 2010], clinicians in a hospital roll-out, 202 respondents, 2022 [Kim 2022], and a disability determination system, 252 valid responses, 2020 [Chi 2020]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 188,
+                    "title": "Investigating User Resistance to Information Systems Implementation: A Status Quo Bias Perspective1",
+                    "url": "https://consensus.app/papers/details/w:3aa48d3c-2ae1-4ef3-8afd-984834d27c61/?utm_source=claude_desktop",
+                    "authors": "Hee‐Woong Kim et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 189,
+                    "title": "The Effects of Switching Costs on User Resistance to Enterprise Systems Implementation",
+                    "url": "https://consensus.app/papers/details/w:c09d74c0-c120-4d02-80d7-81f4739989f6/?utm_source=claude_desktop",
+                    "authors": "Hee‐Woong Kim",
+                    "year": 2010
+                },
+                {
+                    "n": 190,
+                    "title": "Passive resistance to health information technology implementation: the case of electronic medication management system",
+                    "url": "https://consensus.app/papers/details/w:210706cd-2f99-427f-9c1c-2fb9e6436dfe/?utm_source=claude_desktop",
+                    "authors": "Eui Dong Kim et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 191,
+                    "title": "The inhibiting effects of resistance to change of disability determination system: a status quo bias perspective",
+                    "url": "https://consensus.app/papers/details/w:f63a3737-9f5f-4abc-9681-8e4c795a93c5/?utm_source=claude_desktop",
+                    "authors": "Wen‐Chou Chi et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What is linked with doing this formally?": [
         {
             "area": "pilot_delivery",
@@ -3450,6 +4697,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:46db889f-09fd-4f3b-81f5-226b7c2ceef5/?utm_source=claude_desktop",
                     "authors": "Yerin R. Lee et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What is lowering acceptance of the better system?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-101",
+            "claim": "Habitual use of the old system creates inertia, and inertia lowers the acceptance of the new system",
+            "grade": "moderate",
+            "boundary": "A survey on new system acceptance, 2012 [Polites 2012], and a knowledge management system in a Chinese petrochemical firm, 2016 [Li 2016]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 192,
+                    "title": "Shackled to the Status Quo: The Inhibiting Effects of Incumbent System Habit, Switching Costs, and Inertia on New System Acceptance",
+                    "url": "https://consensus.app/papers/details/w:8f42a8f3-905c-4c94-b437-d3565cee36c9/?utm_source=claude_desktop",
+                    "authors": "Greta L. Polites et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 193,
+                    "title": "Why do employees resist knowledge management systems? An empirical study from the status quo bias and inertia perspectives",
+                    "url": "https://consensus.app/papers/details/w:56d24b12-7f58-4c4d-8944-fb9d85072a52/?utm_source=claude_desktop",
+                    "authors": "Jia Li et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -3542,6 +4815,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:f696028e-2765-45fd-9abe-83b8028f5678/?utm_source=claude_desktop",
                     "authors": "Hsiu Hua Chang et al.",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "What kind of problem is this slip?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-185",
+            "claim": "Many problems in moving ML models into production are socio-technical and rooted in organization and management, with ML experts who work in silos apart from the project and the customer",
+            "grade": "moderate",
+            "boundary": "66 hours of MLOps community talks, 2023, eight ML experts, 2024, and 12 practitioners plus a literature review, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 341,
+                    "title": "Socio-Technical Anti-Patterns in Building ML-Enabled Software: Insights from Leaders on the Forefront",
+                    "url": "https://consensus.app/papers/details/w:a124c2a2-29ce-483a-8ebe-69d9affbc067/?utm_source=claude_desktop",
+                    "authors": "Alina Mailach et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 342,
+                    "title": "Continuous Software Engineering Practices in {AI/ML} Development Past the Narrow Lens of {MLOps}: {A}doption Challenges",
+                    "url": "https://consensus.app/papers/details/w:6f45dd61-1976-4325-b468-80202e94a656/?utm_source=claude_desktop",
+                    "authors": "Sini Vänskä et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 343,
+                    "title": "An analysis of the challenges in the adoption of MLOps",
+                    "url": "https://consensus.app/papers/details/w:cfbfec21-8672-44c3-8152-6617fb6a0334/?utm_source=claude_desktop",
+                    "authors": "Chintan Amrit et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -3799,6 +5105,46 @@ exports.citations = {
             ]
         }
     ],
+    "What predicts more realized benefits from IT projects?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-63",
+            "claim": "Organizations that manage benefits through the whole project, not only in the business case, realize more benefits from their IT projects.",
+            "grade": "strong",
+            "boundary": "A systematic review of 47 empirical studies (2021), 86 Norwegian organizations surveyed since 1993 (2022), 454 projects in a structural model (2010) and a Benelux and UK survey (2007). Correlational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 91,
+                    "title": "Benefits management in software development: A systematic review of empirical studies",
+                    "url": "https://consensus.app/papers/details/w:ca80b6ec-b2bd-4c17-af22-653ca41099c2/?utm_source=claude_desktop",
+                    "authors": "Knut Kjetil Holgeid et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 92,
+                    "title": "Benefits management and Information Technology work distribution",
+                    "url": "https://consensus.app/papers/details/w:4be2e1cb-7dff-4c67-94d7-c7c99a897581/?utm_source=claude_desktop",
+                    "authors": "Knut Kjetil Holgeid et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 93,
+                    "title": "HOW BENEFITS FROM IS/IT INVESTMENTS ARE SUCCESSFULLY REALIZED: THE ROLE OF BUSINESS PROCESS KNOW HOW AND BENEFITS MANAGEMENT PRACTICES",
+                    "url": "https://consensus.app/papers/details/w:2ba47896-0048-433d-bf50-3a77b52696e8/?utm_source=claude_desktop",
+                    "authors": "Jessica L. Braun et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 94,
+                    "title": "Managing Benefits from IS/IT Investments: An Empirical Investigation into Current Practice",
+                    "url": "https://consensus.app/papers/details/w:0b89ee2f-2839-4d1f-af7c-97dba7ac018c/?utm_source=claude_desktop",
+                    "authors": "John Manning Ward et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "What reason do practitioners give for skipping rationale?": [
         {
             "area": "pilot_delivery",
@@ -3976,6 +5322,39 @@ exports.citations = {
             ]
         }
     ],
+    "What share had a truck factor of two or less?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-124",
+            "claim": "Most open-source projects have a truck factor of one or two, so the loss of one or two developers can stall them.",
+            "grade": "strong",
+            "boundary": "Open-source projects on GitHub and other public hosts. 65 percent of 133 popular GitHub projects had a truck factor of two or less, 2016. 20 random FLOSS projects had a generally low truck factor, 2010. Most of over 36,000 projects relied on a single core developer, 2025. No industrial closed-source sample was returned",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 236,
+                    "title": "A novel approach for estimating Truck Factors",
+                    "url": "https://consensus.app/papers/details/w:2ea6b1d8-3e06-4fb7-bdbc-93066b4abba7/?utm_source=claude_desktop",
+                    "authors": "Guilherme Amaral Avelino et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 237,
+                    "title": "Are Heroes common in FLOSS projects?",
+                    "url": "https://consensus.app/papers/details/w:7f19c01b-ee35-47fd-868c-5063b7724806/?utm_source=claude_desktop",
+                    "authors": "Filippo Ricca and Alessandro Marchetto",
+                    "year": 2010
+                },
+                {
+                    "n": 238,
+                    "title": "Abandonment and Resilience: Understanding Core Developer Turnover in Open-Source Software",
+                    "url": "https://consensus.app/papers/details/w:78ea853d-5239-4c7a-9b7f-1bc9cb5cf47a/?utm_source=claude_desktop",
+                    "authors": "Olivier Nourry et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What share left important quality requirements undocumented?": [
         {
             "area": "pilot_delivery",
@@ -4092,6 +5471,32 @@ exports.citations = {
             ]
         }
     ],
+    "What share said such smells hurt their productivity?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-170",
+            "claim": "Presentation problems in documentation, not only wrong content, make it hard to use: developers often meet bloated and badly organized documentation, and most say that it lowers their productivity.",
+            "grade": "moderate",
+            "boundary": "21 professional developers rated five smells in 1,000 Java API documentation units, 2021, and 95.2 percent said that the smells hurt productivity (Khan). Presentation problems were among the ten problems in the 2015 survey of 323 developers (Uddin)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 322,
+                    "title": "Automatic Detection of Five API Documentation Smells: Practitioners’ Perspectives",
+                    "url": "https://consensus.app/papers/details/w:57fd3418-fb3d-4e9d-ac69-03bb87811721/?utm_source=claude_desktop",
+                    "authors": "Junaed Younus Khan et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 281,
+                    "title": "How API Documentation Fails",
+                    "url": "https://consensus.app/papers/details/w:1b22b65c-ac51-4824-beba-4c17ef4dfc55/?utm_source=claude_desktop",
+                    "authors": "Gias Uddin et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What should replace most of that reading list?": [
         {
             "area": "pilot_delivery",
@@ -4178,6 +5583,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:4735e693-95b4-4b22-9c59-a5c8a7a36a9e/?utm_source=claude_desktop",
                     "authors": "Zahran S. Al-Salti and Ray Hackney",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "What truck factor do most open-source projects have?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-124",
+            "claim": "Most open-source projects have a truck factor of one or two, so the loss of one or two developers can stall them.",
+            "grade": "strong",
+            "boundary": "Open-source projects on GitHub and other public hosts. 65 percent of 133 popular GitHub projects had a truck factor of two or less, 2016. 20 random FLOSS projects had a generally low truck factor, 2010. Most of over 36,000 projects relied on a single core developer, 2025. No industrial closed-source sample was returned",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 236,
+                    "title": "A novel approach for estimating Truck Factors",
+                    "url": "https://consensus.app/papers/details/w:2ea6b1d8-3e06-4fb7-bdbc-93066b4abba7/?utm_source=claude_desktop",
+                    "authors": "Guilherme Amaral Avelino et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 237,
+                    "title": "Are Heroes common in FLOSS projects?",
+                    "url": "https://consensus.app/papers/details/w:7f19c01b-ee35-47fd-868c-5063b7724806/?utm_source=claude_desktop",
+                    "authors": "Filippo Ricca and Alessandro Marchetto",
+                    "year": 2010
+                },
+                {
+                    "n": 238,
+                    "title": "Abandonment and Resilience: Understanding Core Developer Turnover in Open-Source Software",
+                    "url": "https://consensus.app/papers/details/w:78ea853d-5239-4c7a-9b7f-1bc9cb5cf47a/?utm_source=claude_desktop",
+                    "authors": "Olivier Nourry et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -4333,6 +5771,39 @@ exports.citations = {
             ]
         }
     ],
+    "What will staff rely on to learn the system?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-94",
+            "claim": "Formal system training before go-live transfers poorly to daily work, and staff learn the system mainly on the job and from peers",
+            "grade": "moderate",
+            "boundary": "Physicians and residents at two Canadian hospitals, 2022 [Humphrey-Murto 2022], municipal primary care in Norway, 2026 [Wiggen 2026], and German SMEs where ill-prepared key users left end users to learn by doing, 2023 [Rutz 2023]. Qualitative",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 171,
+                    "title": "Training physicians and residents for the use of Electronic Health Records, A comparative case study between two hospitals",
+                    "url": "https://consensus.app/papers/details/w:e8580743-a7e7-48a1-ab65-6e777e835eba/?utm_source=claude_desktop",
+                    "authors": "Susan M. Humphrey-Murto et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 172,
+                    "title": "Shoulder-to-shoulder: healthcare professionals’ experiences of learning during electronic health record implementation in municipal primary care",
+                    "url": "https://consensus.app/papers/details/w:ae76874f-56f8-4b9e-9eb1-ca44e644ce41/?utm_source=claude_desktop",
+                    "authors": "Christin Uvsløkk Wiggen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 173,
+                    "title": "The Relevance of KES-Oriented Processes for the Implementation of ERP Systems: Findings From an Empirical Study in German SMEs",
+                    "url": "https://consensus.app/papers/details/w:5b595014-bfda-476b-9f07-a5024c9907f8/?utm_source=claude_desktop",
+                    "authors": "Philipp Rutz et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What would practitioners rank above the academic study?": [
         {
             "area": "pilot_delivery",
@@ -4348,6 +5819,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:a8b8dca8-ef56-4a89-8dae-147cc854841b/?utm_source=claude_desktop",
                     "authors": "Marian Daun et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "When do open-source projects usually create that view?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-154",
+            "claim": "Most open-source projects that document their architecture keep a single informal view, made at the start or the end of the project, kept by one contributor and rarely updated.",
+            "grade": "moderate",
+            "boundary": "15,000 architectural views mined from open-source repositories, with 373 analysed in depth, 2024. Open source only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 290,
+                    "title": "Architectural Views: The State of Practice in Open-Source Software Projects",
+                    "url": "https://consensus.app/papers/details/w:1f592d8b-b63e-4f76-a211-ca109606ce9a/?utm_source=claude_desktop",
+                    "authors": "Sofia Migliorini et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -4433,6 +5923,91 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:3d9fc9d6-38eb-4000-b366-995889275892/?utm_source=claude_desktop",
                     "authors": "Tanish Kumar",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where do many ML deployment problems start?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-185",
+            "claim": "Many problems in moving ML models into production are socio-technical and rooted in organization and management, with ML experts who work in silos apart from the project and the customer",
+            "grade": "moderate",
+            "boundary": "66 hours of MLOps community talks, 2023, eight ML experts, 2024, and 12 practitioners plus a literature review, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 341,
+                    "title": "Socio-Technical Anti-Patterns in Building ML-Enabled Software: Insights from Leaders on the Forefront",
+                    "url": "https://consensus.app/papers/details/w:a124c2a2-29ce-483a-8ebe-69d9affbc067/?utm_source=claude_desktop",
+                    "authors": "Alina Mailach et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 342,
+                    "title": "Continuous Software Engineering Practices in {AI/ML} Development Past the Narrow Lens of {MLOps}: {A}doption Challenges",
+                    "url": "https://consensus.app/papers/details/w:6f45dd61-1976-4325-b468-80202e94a656/?utm_source=claude_desktop",
+                    "authors": "Sini Vänskä et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 343,
+                    "title": "An analysis of the challenges in the adoption of MLOps",
+                    "url": "https://consensus.app/papers/details/w:cfbfec21-8672-44c3-8152-6617fb6a0334/?utm_source=claude_desktop",
+                    "authors": "Chintan Amrit et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-207",
+            "claim": "Most AI project failures come from a weak model or algorithm",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Life sciences use cases showed no association between model type and success, 2026, and experts named organizational causes beside technical ones",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 362,
+                    "title": "Why do AI projects fail in drug development and pharma? Insights from multi-year Pistoia Alliance studies",
+                    "url": "https://consensus.app/papers/details/w:af7575e2-17b3-4d50-a5b1-650957ef5408/?utm_source=claude_desktop",
+                    "authors": "Vladimir A. Makarov et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 357,
+                    "title": "Failure of AI projects: understanding the critical factors",
+                    "url": "https://consensus.app/papers/details/w:c2ef116f-3338-4257-9da6-464dd6157595/?utm_source=claude_desktop",
+                    "authors": "Jens Westenberger et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 358,
+                    "title": "Failure factors of AI projects: results from expert interviews",
+                    "url": "https://consensus.app/papers/details/w:884e9b28-ce10-43c9-a951-7ed7b8eddeb1/?utm_source=claude_desktop",
+                    "authors": "Dennis Schlegel et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 386,
+                    "title": "WHY ML MODELS FAIL TO REACH PRODUCTION",
+                    "url": "https://consensus.app/papers/details/w:b9539d6c-4d0e-40d1-a834-85c07af848ba/?utm_source=claude_desktop",
+                    "authors": "Otávio Otávio Luís Pinheiro Oliveira",
+                    "year": 2026
+                },
+                {
+                    "n": 387,
+                    "title": "The Data Science Layer: Why Most ML Failures Are Not About Models (2024, 2026)",
+                    "url": "https://consensus.app/papers/details/w:7d23b483-f68c-4021-a6bd-d0a6dd9aec89/?utm_source=claude_desktop",
+                    "authors": "Ilya Emelianov",
+                    "year": 2026
+                },
+                {
+                    "n": 388,
+                    "title": "Why AI Projects Fail: Lessons From New Product Development",
+                    "url": "https://consensus.app/papers/details/w:144d6cc0-7b3d-4882-9a53-b3aee0fabe5d/?utm_source=claude_desktop",
+                    "authors": "Robert G. Cooper",
+                    "year": 2024
                 }
             ]
         }
@@ -4626,6 +6201,100 @@ exports.citations = {
             ]
         }
     ],
+    "Where does benefits management pay off most?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-63",
+            "claim": "Organizations that manage benefits through the whole project, not only in the business case, realize more benefits from their IT projects.",
+            "grade": "strong",
+            "boundary": "A systematic review of 47 empirical studies (2021), 86 Norwegian organizations surveyed since 1993 (2022), 454 projects in a structural model (2010) and a Benelux and UK survey (2007). Correlational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 91,
+                    "title": "Benefits management in software development: A systematic review of empirical studies",
+                    "url": "https://consensus.app/papers/details/w:ca80b6ec-b2bd-4c17-af22-653ca41099c2/?utm_source=claude_desktop",
+                    "authors": "Knut Kjetil Holgeid et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 92,
+                    "title": "Benefits management and Information Technology work distribution",
+                    "url": "https://consensus.app/papers/details/w:4be2e1cb-7dff-4c67-94d7-c7c99a897581/?utm_source=claude_desktop",
+                    "authors": "Knut Kjetil Holgeid et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 93,
+                    "title": "HOW BENEFITS FROM IS/IT INVESTMENTS ARE SUCCESSFULLY REALIZED: THE ROLE OF BUSINESS PROCESS KNOW HOW AND BENEFITS MANAGEMENT PRACTICES",
+                    "url": "https://consensus.app/papers/details/w:2ba47896-0048-433d-bf50-3a77b52696e8/?utm_source=claude_desktop",
+                    "authors": "Jessica L. Braun et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 94,
+                    "title": "Managing Benefits from IS/IT Investments: An Empirical Investigation into Current Practice",
+                    "url": "https://consensus.app/papers/details/w:0b89ee2f-2839-4d1f-af7c-97dba7ac018c/?utm_source=claude_desktop",
+                    "authors": "John Manning Ward et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "Where does the absorptive capacity evidence mainly hold?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-134",
+            "claim": "How much knowledge a receiving organization takes in from a vendor or consultant depends on its absorptive capacity, that is its prior knowledge and the skills of its IT staff.",
+            "grade": "strong",
+            "boundary": "IS outsourcing and ERP implementation. 81 Korean firms, 2010, 146 Singapore outsourcing partnerships, 2013, a PLS survey, 2008, Taiwanese CIOs, 2007, and 85 Chinese ERP projects, 2008. One 2020 study of 80 management consulting assignments outside IS found client characteristics not significant",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 256,
+                    "title": "The Influence of Partner Knowledge Complementarities on the Effectiveness of IT Outsourcing",
+                    "url": "https://consensus.app/papers/details/w:b45193b6-a598-421c-beee-54186e176424/?utm_source=claude_desktop",
+                    "authors": "Kyung Kyu Kim et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 257,
+                    "title": "Knowledge transfer and utilization in IT outsourcing partnerships: A preliminary model of antecedents and outcomes",
+                    "url": "https://consensus.app/papers/details/w:3b8d783e-a73e-4f18-85ef-7f34aa6082c3/?utm_source=claude_desktop",
+                    "authors": "Thompson S.H. Teo and Anol Bhattacherjee",
+                    "year": 2013
+                },
+                {
+                    "n": 258,
+                    "title": "The Effect of IT Human Capability and Absorptive Capacity on Knowledge Transfer",
+                    "url": "https://consensus.app/papers/details/w:d4a53afd-cb39-47b9-9b5c-1f66e7744b54/?utm_source=claude_desktop",
+                    "authors": "Joo Yeon Park",
+                    "year": 2008
+                },
+                {
+                    "n": 259,
+                    "title": "Improving enterprise resource planning (ERP) fit to organizational process through knowledge transfer",
+                    "url": "https://consensus.app/papers/details/w:8114ad56-f5ca-4fdd-a73c-cacad6d505bf/?utm_source=claude_desktop",
+                    "authors": "Eric T.G. Wang et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 260,
+                    "title": "Determinants of ERP implementation knowledge transfer",
+                    "url": "https://consensus.app/papers/details/w:265d6bb5-af8e-4d1f-bf34-9624e277af74/?utm_source=claude_desktop",
+                    "authors": "Qing Xu and Qingguo Ma",
+                    "year": 2008
+                },
+                {
+                    "n": 261,
+                    "title": "Knowledge Transfer and Management Consulting: The Effect of Consultant and Client Characteristics",
+                    "url": "https://consensus.app/papers/details/w:9d3b3a6c-8f72-4143-8aac-491cc9cd8826/?utm_source=claude_desktop",
+                    "authors": "Noha A. Alaa El Dine and Ahmed Taher",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "Where does the post-go-live learning curve usually end?": [
         {
             "area": "pilot_delivery",
@@ -4692,6 +6361,38 @@ exports.citations = {
             ]
         }
     ],
+    "Where will newcomer ramp-up take longer?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-130",
+            "claim": "New developers take weeks to months to reach the productivity of existing staff, and the ramp-up is longer in larger and legacy projects.",
+            "grade": "moderate",
+            "boundary": "Eight Microsoft product groups with several thousand developers and a survey of 411, 2015. Offshored legacy products and one large legacy product at a telecom company, by Zhou, Mockus and Weiss. Three globally distributed legacy projects, 2017, where scale and distance from the original knowledge sources made legacy code harder to learn",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 249,
+                    "title": "Ramp-Up Journey of New Hires: Tug of War of Aids and Impediments",
+                    "url": "https://consensus.app/papers/details/w:e63dca06-60ae-4c75-9794-4fe7d3700782/?utm_source=claude_desktop",
+                    "authors": "Ayushi Rastogi et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 250,
+                    "title": "Learning in offshored and legacy software projects: How product structure shapes organization",
+                    "url": "https://consensus.app/papers/details/w:e341f47a-8583-46b8-a015-591b2efdb494/?utm_source=claude_desktop",
+                    "authors": "Minghui Zhou et al."
+                },
+                {
+                    "n": 251,
+                    "title": "Onboarding software developers and teams in three globally distributed legacy projects: A multi‐case study",
+                    "url": "https://consensus.app/papers/details/w:d87d9057-9965-4b7b-a3e6-c200c90490a7/?utm_source=claude_desktop",
+                    "authors": "Ricardo Britto et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "Which activity dominates model management work in ML repositories?": [
         {
             "area": "pilot_delivery",
@@ -4707,6 +6408,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:72bc9282-a5dc-437d-be4a-1db5077dbed6/?utm_source=claude_desktop",
                     "authors": "Jasmine Latendresse et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which API documentation problems do developers rate most severe?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-148",
+            "claim": "The most severe problems that developers report in API documentation are ambiguity, incompleteness and incorrectness of content, and many problems are severe enough to make developers use a different API.",
+            "grade": "moderate",
+            "boundary": "Two surveys of 323 professional developers and 179 API documentation units, 2015 (Uddin). A 2020 survey of 146 practitioners also names insufficient, obsolete and ambiguous content (Aghajani)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 281,
+                    "title": "How API Documentation Fails",
+                    "url": "https://consensus.app/papers/details/w:1b22b65c-ac51-4824-beba-4c17ef4dfc55/?utm_source=claude_desktop",
+                    "authors": "Gias Uddin et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 282,
+                    "title": "Software documentation: the practitioners' perspective",
+                    "url": "https://consensus.app/papers/details/w:67c50f37-1d76-4c64-abb7-3a2ee44bceca/?utm_source=claude_desktop",
+                    "authors": "Emad Aghajani et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -4841,6 +6568,39 @@ exports.citations = {
             ]
         }
     ],
+    "Which change predicts the biggest effect loss?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-69",
+            "claim": "A pilot loses more of its effect at scale when the scaled version changes who delivers it, how much implementation support it has, or how long it runs.",
+            "grade": "strong",
+            "boundary": "Behavioral health interventions. 39 pilot and trial pairs in childhood obesity (2020), 114 pairs in adult obesity (2021) and 69 pairs in smoking, alcohol, violence and sexual health (2026). Transfer to a vendor team that runs a pilot for a customer is plausible but untested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 108,
+                    "title": "Identification and evaluation of risk of generalizability biases in pilot versus efficacy/effectiveness trials: a systematic review and meta-analysis",
+                    "url": "https://consensus.app/papers/details/w:f0951995-5f0e-4b82-b911-21ed3b32e01f/?utm_source=claude_desktop",
+                    "authors": "Michael W. Beets et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 109,
+                    "title": "Impact of risk of generalizability biases in adult obesity interventions: A meta‐epidemiological review and meta‐analysis",
+                    "url": "https://consensus.app/papers/details/w:39bb7458-27e3-4dd5-9794-f6ef515ea420/?utm_source=claude_desktop",
+                    "authors": "Michael W. Beets et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 110,
+                    "title": "Examining predictors of scale-up penalty in preliminary studies of health behavior interventions and subsequent larger trials: a meta-epidemiological review of diverse fields",
+                    "url": "https://consensus.app/papers/details/w:fccd4d10-b9fc-4a2b-be7b-5ce14cef3205/?utm_source=claude_desktop",
+                    "authors": "Lauren von Klinggraeff et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which content defect ranked second, after missing documentation?": [
         {
             "area": "pilot_delivery",
@@ -4896,6 +6656,101 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:f825c83a-b2ae-4043-900b-245883ece86d/?utm_source=claude_desktop",
                     "authors": "Marjaana Krista Ilona Liukkonen",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Which cut harms onboarding less, per the research?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-132",
+            "claim": "Support for new hires, such as a mentor, predicts onboarding success more than formal training does.",
+            "grade": "moderate",
+            "boundary": "102 software professionals, PLS-SEM, 2019, where support mattered and training was less important. Microsoft new hires, 2015, named having a mentor among factors that shorten ramp-up",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 253,
+                    "title": "Exploring onboarding success, organizational fit, and turnover intention of software professionals",
+                    "url": "https://consensus.app/papers/details/w:0aac1622-013a-47fa-b2d8-a4dc2c56bb41/?utm_source=claude_desktop",
+                    "authors": "Gaurav G. Sharma and Klaas-Jan Stol",
+                    "year": 2019
+                },
+                {
+                    "n": 249,
+                    "title": "Ramp-Up Journey of New Hires: Tug of War of Aids and Impediments",
+                    "url": "https://consensus.app/papers/details/w:e63dca06-60ae-4c75-9794-4fe7d3700782/?utm_source=claude_desktop",
+                    "authors": "Ayushi Rastogi et al.",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-146",
+            "claim": "Formal training is the main driver of a new hire's onboarding success.",
+            "grade": "folklore",
+            "boundary": "Contradicted. 102 software professionals rated support for new hires as a major factor and training as less important, 2019. Newcomers named mentoring the most important form of onboarding [45]",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 253,
+                    "title": "Exploring onboarding success, organizational fit, and turnover intention of software professionals",
+                    "url": "https://consensus.app/papers/details/w:0aac1622-013a-47fa-b2d8-a4dc2c56bb41/?utm_source=claude_desktop",
+                    "authors": "Gaurav G. Sharma and Klaas-Jan Stol",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which do newcomers report as most important?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-36",
+            "claim": "Newcomers to a software team report mentoring as the most important form of onboarding",
+            "grade": "moderate",
+            "boundary": "One agile company, 39 survey responses and 18 interviews, 2024 [45]. Mentored students in nine open-source projects, 2014 [46]. Microsoft new hires in 2015 named having a mentor among the factors that shorten ramp-up, and 102 software professionals in 2019 rated support for new hires above training",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Onboarding for an Agile Software Development Company",
+                    "url": "https://consensus.app/papers/details/w:f5759352-0e04-438a-a7e4-db5659ff9cdf/?utm_source=claude_desktop",
+                    "authors": "Tomi Enberg",
+                    "year": 2024
+                },
+                {
+                    "n": 46,
+                    "title": "The role of mentoring and project characteristics for onboarding in open source software projects",
+                    "url": "https://consensus.app/papers/details/w:758ea53d-81f4-4c78-9cd9-2cc93dac0cbb/?utm_source=claude_desktop",
+                    "authors": "Fabian Fagerholm et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "Which document do maintainers rank most important beside code?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-172",
+            "claim": "Maintainers rank the data model and the requirements specification, beside the source code, as the most important documents to understand a system, and rank architectural models and prototypes low.",
+            "grade": "moderate",
+            "boundary": "A survey of software maintainers, reported in 2005 and 2006 by one group",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 324,
+                    "title": "A study of the documentation essential to software maintenance",
+                    "url": "https://consensus.app/papers/details/w:f3707b6e-27fd-4b86-bcf6-c0c199ad2dbc/?utm_source=claude_desktop",
+                    "authors": "Sergio Cozzetti B. de Souza et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 325,
+                    "title": "Which documentation for software maintenance?",
+                    "url": "https://consensus.app/papers/details/w:5296ffe2-9eb4-4d62-b829-9651f676103d/?utm_source=claude_desktop",
+                    "authors": "Sergio Cozzetti B. de Souza et al.",
+                    "year": 2006
                 }
             ]
         }
@@ -5003,6 +6858,25 @@ exports.citations = {
             ]
         }
     ],
+    "Which effect of first tasks goes beyond skill?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-39",
+            "claim": "The tasks given to a newcomer shape three things: learning, confidence and socialization",
+            "grade": "moderate",
+            "boundary": "Microsoft, 32 developers and 15 managers interviewed, triangulated with surveys of 189 developers and 37 managers, 2021",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "A Case Study of Onboarding in Software Teams: Tasks and Strategies",
+                    "url": "https://consensus.app/papers/details/w:69b9afc2-b094-492c-a841-f5c61a349148/?utm_source=claude_desktop",
+                    "authors": "An Ju et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which evidence base supports the mostly-traditional-code finding?": [
         {
             "area": "pilot_delivery",
@@ -5048,6 +6922,32 @@ exports.citations = {
             ]
         }
     ],
+    "Which extra group improves transfer of training to the job?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-92",
+            "claim": "Training changes knowledge much more than it changes behavior on the job, and transfer improves when the trainees' supervisors are also trained",
+            "grade": "strong",
+            "boundary": "A meta-analysis of 117 behavior modeling training studies, 2005 [Taylor 2005], and a meta-analysis of end-user cybersecurity training, where knowledge effects were large and behavior effects were not significant, 2024 [Prümmer 2024]. General workplace training, not one system",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "A Meta-Analytic Review of Behavior Modeling Training.",
+                    "url": "https://consensus.app/papers/details/w:01051ecd-a6fa-4a2e-a1d9-2246be6c28de/?utm_source=claude_desktop",
+                    "authors": "Paul J. Taylor et al.",
+                    "year": 2005
+                },
+                {
+                    "n": 166,
+                    "title": "Assessing the effect of cybersecurity training on End-users: A Meta-analysis",
+                    "url": "https://consensus.app/papers/details/w:f67c2972-183f-47cf-ba06-07c10e811506/?utm_source=claude_desktop",
+                    "authors": "Julia Prümmer et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which factor weighs most in transition performance?": [
         {
             "area": "pilot_delivery",
@@ -5077,6 +6977,46 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:920db40f-78f3-45af-8ebe-e26bf2c9e602/?utm_source=claude_desktop",
                     "authors": "Oliver Krancher",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which fix raises intention to use the system more?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-96",
+            "claim": "Perceived usefulness drives the intention to use a system more strongly than perceived ease of use does",
+            "grade": "strong",
+            "boundary": "Usefulness was 50 percent more influential than ease of use in 112 users, 1993 [Davis 1993]. Meta-analyses of consumers [Li 2024], farmers [Gouroubera 2026] and AI in education [Xue 2026] agree. Mostly voluntary use",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 176,
+                    "title": "User acceptance of information technology: system characteristics, user perceptions and behavioral impacts",
+                    "url": "https://consensus.app/papers/details/w:72da3c93-f666-4aae-b771-81d998cab69e/?utm_source=claude_desktop",
+                    "authors": "Fred D. Davis",
+                    "year": 1993
+                },
+                {
+                    "n": 177,
+                    "title": "The Technology Acceptance Model and Hospitality and Tourism Consumers’ Intention to Use Mobile Technologies: Meta-Analysis and Structural Equation Modeling",
+                    "url": "https://consensus.app/papers/details/w:a34a2440-faeb-4b12-b0bc-a1a38e0f612a/?utm_source=claude_desktop",
+                    "authors": "Fangxuan Sam Li et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 178,
+                    "title": "Understanding farmers’ acceptance of digital technologies: a meta-analytic structural equation modeling approach based on the technology acceptance model",
+                    "url": "https://consensus.app/papers/details/w:47debe14-0938-41c2-9be9-5e2062d7fc45/?utm_source=claude_desktop",
+                    "authors": "Mori W. Gouroubera et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 179,
+                    "title": "Technology Acceptance Model in Artificial Intelligence in Education: A Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/w:37668e70-0ab9-429e-9550-8bc8d3960496/?utm_source=claude_desktop",
+                    "authors": "Liangyong Xue et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -5166,6 +7106,86 @@ exports.citations = {
             ]
         }
     ],
+    "Which measure do sponsors stress most?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-61",
+            "claim": "Different stakeholder groups judge the success of the same project by different criteria: project teams stress execution efficiency, while sponsors stress long-term impact and users stress service and satisfaction.",
+            "grade": "strong",
+            "boundary": "A thematic review of project success literature (2013), 335 project professionals (2025), 1,631 stakeholders in nine countries (2019) and IS users against IS staff (2002)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Different stakeholder groups and their perceptions of project success",
+                    "url": "https://consensus.app/papers/details/w:b92adde6-75d7-49d8-bcc0-86dfca49cbfe/?utm_source=claude_desktop",
+                    "authors": "Kate Davis",
+                    "year": 2013
+                },
+                {
+                    "n": 85,
+                    "title": "Understanding the underlying drivers shaping stakeholder perceptions of project success",
+                    "url": "https://consensus.app/papers/details/w:5b286ac1-3a20-46e9-879a-0d073c5e6d25/?utm_source=claude_desktop",
+                    "authors": "Zoltán Sebestyén et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 86,
+                    "title": "A dimensional analysis of stakeholder assessment of project outcomes",
+                    "url": "https://consensus.app/papers/details/w:be591bb6-070d-4636-bcc6-1e7875d672cd/?utm_source=claude_desktop",
+                    "authors": "Maxwell Chipulu et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 87,
+                    "title": "Perception differences of software success: provider and user views of system metrics",
+                    "url": "https://consensus.app/papers/details/w:b10f9b11-8221-4dad-a939-ab22ad60469b/?utm_source=claude_desktop",
+                    "authors": "James J. Jiang et al.",
+                    "year": 2002
+                }
+            ]
+        }
+    ],
+    "Which mechanism carries the effect of training on use?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-90",
+            "claim": "End-user training raises system use mainly by raising the user's ability and self-efficacy and the user's beliefs about the system",
+            "grade": "moderate",
+            "boundary": "100 managers in 20 companies, 1987 [Nelson 1987], ERP users in India, 2015 [Rajan 2015], 382 IS users in Kuwait, 2009 [Rouibah 2009], and two six-month field studies, 2015 [Bala 2015]. Mostly cross-sectional surveys",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "Training End Users: An Exploratory Study",
+                    "url": "https://consensus.app/papers/details/w:6eeaea8a-291c-4fed-bd20-94234d0a91e7/?utm_source=claude_desktop",
+                    "authors": "R. Ryan Nelson et al.",
+                    "year": 1987
+                },
+                {
+                    "n": 158,
+                    "title": "Adoption of ERP system: An empirical study of factors influencing the usage of ERP and its impact on end user",
+                    "url": "https://consensus.app/papers/details/w:9372bbba-ddf8-497b-8711-98915d327372/?utm_source=claude_desktop",
+                    "authors": "Christy Angeline Rajan et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 159,
+                    "title": "Effect of management support, training, and user involvement on system usage and satisfaction in Kuwait",
+                    "url": "https://consensus.app/papers/details/w:280317c0-8246-477a-a538-90a15fdfecba/?utm_source=claude_desktop",
+                    "authors": "Kamel Rouibah et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 160,
+                    "title": "Adaptation to Information Technology: A Holistic Nomological Network from Implementation to Job Outcomes",
+                    "url": "https://consensus.app/papers/details/w:e91f23fb-b0c5-4ef5-b700-6be1b16a2466/?utm_source=claude_desktop",
+                    "authors": "Hillol Bala et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "Which mechanism gave the best transition performance?": [
         {
             "area": "pilot_delivery",
@@ -5249,6 +7269,72 @@ exports.citations = {
             ]
         }
     ],
+    "Which metric rose most after long-tenured departures?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-125",
+            "claim": "When core developers leave or disengage, project throughput and quality measurably decline, and the knowledge areas they knew best lose activity the most.",
+            "grade": "strong",
+            "boundary": "Open-source projects. A quasi-experiment over 50,804 GitHub repositories, 2026, 36,991 Rust packages, 2025, and 518 projects plus one closed-source project, 2024. Long-tenured departures mainly raised merge time, which the authors read as a loss of tacit knowledge",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 239,
+                    "title": "How Does Core Contributor Disengagement Impact Open Source Project Activity? A Quasi-Experiment",
+                    "url": "https://consensus.app/papers/details/w:0cefc38a-b15a-4555-bfd5-ab636ad14e83/?utm_source=claude_desktop",
+                    "authors": "Ye Chen et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 240,
+                    "title": "Core Developer Turnover in the Rust Package Ecosystem: Prevalence, Impact, and Awareness",
+                    "url": "https://consensus.app/papers/details/w:db58a3cc-510f-41c1-88a5-a9f6e4786c59/?utm_source=claude_desktop",
+                    "authors": "Meng Fan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 241,
+                    "title": "Balanced knowledge distribution among software development teams, Observations from open‐ and closed‐source software development",
+                    "url": "https://consensus.app/papers/details/w:1d83f7a1-814c-40e0-b428-72a6152080e6/?utm_source=claude_desktop",
+                    "authors": "Saad Shafiq et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which ML step did focus groups rank first for debt?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-188",
+            "claim": "Practitioners name data, its quality and its management, as the most prominent problem in building ML systems, ahead of deployment",
+            "grade": "moderate",
+            "boundary": "331 professionals in 63 countries, 2021, a study of data management for industrial deep learning, 2022, and focus groups that ranked pre-processing as the main source of ML code debt, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 348,
+                    "title": "Who Needs MLOps: What Data Scientists Seek to Accomplish and How Can MLOps Help?",
+                    "url": "https://consensus.app/papers/details/w:835aeea4-1335-4210-a05c-d72a5deaddfe/?utm_source=claude_desktop",
+                    "authors": "Sasu Mäkinen et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 349,
+                    "title": "Data management for production quality deep learning models: Challenges and solutions",
+                    "url": "https://consensus.app/papers/details/w:0405d477-18cf-4eb0-a07a-5b0657718b8d/?utm_source=claude_desktop",
+                    "authors": "Aiswarya Raj Munappy et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 350,
+                    "title": "Investigating Issues That Lead to Code Technical Debt in Machine Learning Systems",
+                    "url": "https://consensus.app/papers/details/w:2f386f2a-d208-4646-9e81-5be7a63ccc9e/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Ximenes et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which model type helped developers understand source code?": [
         {
             "area": "pilot_delivery",
@@ -5264,6 +7350,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:2a6549e2-d78e-40f1-8031-5be1d0f9fe0a/?utm_source=claude_desktop",
                     "authors": "Giuseppe Scanniello et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "Which newcomer barrier do open-source studies report most often?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-160",
+            "claim": "In studies of open-source newcomers, social barriers such as getting answers from the community are reported far more often than documentation barriers.",
+            "grade": "moderate",
+            "boundary": "A systematic review of 20 empirical studies, 2014: socialization barriers appeared in 15 of 20 studies, and documentation was one of five categories",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 300,
+                    "title": "A systematic literature review on the barriers faced by newcomers to open source software projects",
+                    "url": "https://consensus.app/papers/details/w:2f937829-f248-4b7e-85d9-90652c4be78e/?utm_source=claude_desktop",
+                    "authors": "Igor Steinmacher et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -5304,6 +7409,91 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:295ed75c-32b6-48dd-a336-cc5da781b5a7/?utm_source=claude_desktop",
                     "authors": "Ranida Boonthanom",
                     "year": 2003
+                }
+            ]
+        }
+    ],
+    "Which other cause do expert interviews often name?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-192",
+            "claim": "Experts trace AI project failure to organizational causes as well as technical ones: unrealistic expectations, problems with the use case, organizational constraints and missing key resources",
+            "grade": "moderate",
+            "boundary": "Expert interviews from one German group, 2022 and 2023, and RAND interviews with data scientists and engineers, 2024",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 357,
+                    "title": "Failure of AI projects: understanding the critical factors",
+                    "url": "https://consensus.app/papers/details/w:c2ef116f-3338-4257-9da6-464dd6157595/?utm_source=claude_desktop",
+                    "authors": "Jens Westenberger et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 358,
+                    "title": "Failure factors of AI projects: results from expert interviews",
+                    "url": "https://consensus.app/papers/details/w:884e9b28-ce10-43c9-a951-7ed7b8eddeb1/?utm_source=claude_desktop",
+                    "authors": "Dennis Schlegel et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 359,
+                    "title": "The Root Causes of Failure for Artificial Intelligence Projects and How They Can Succeed: Avoiding the Anti-Patterns of AI",
+                    "url": "https://consensus.app/papers/details/w:660719e5-701f-4c22-a1c8-1236b9ebc803/?utm_source=claude_desktop",
+                    "authors": "James Ryseff et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-207",
+            "claim": "Most AI project failures come from a weak model or algorithm",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Life sciences use cases showed no association between model type and success, 2026, and experts named organizational causes beside technical ones",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 362,
+                    "title": "Why do AI projects fail in drug development and pharma? Insights from multi-year Pistoia Alliance studies",
+                    "url": "https://consensus.app/papers/details/w:af7575e2-17b3-4d50-a5b1-650957ef5408/?utm_source=claude_desktop",
+                    "authors": "Vladimir A. Makarov et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 357,
+                    "title": "Failure of AI projects: understanding the critical factors",
+                    "url": "https://consensus.app/papers/details/w:c2ef116f-3338-4257-9da6-464dd6157595/?utm_source=claude_desktop",
+                    "authors": "Jens Westenberger et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 358,
+                    "title": "Failure factors of AI projects: results from expert interviews",
+                    "url": "https://consensus.app/papers/details/w:884e9b28-ce10-43c9-a951-7ed7b8eddeb1/?utm_source=claude_desktop",
+                    "authors": "Dennis Schlegel et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 386,
+                    "title": "WHY ML MODELS FAIL TO REACH PRODUCTION",
+                    "url": "https://consensus.app/papers/details/w:b9539d6c-4d0e-40d1-a834-85c07af848ba/?utm_source=claude_desktop",
+                    "authors": "Otávio Otávio Luís Pinheiro Oliveira",
+                    "year": 2026
+                },
+                {
+                    "n": 387,
+                    "title": "The Data Science Layer: Why Most ML Failures Are Not About Models (2024, 2026)",
+                    "url": "https://consensus.app/papers/details/w:7d23b483-f68c-4021-a6bd-d0a6dd9aec89/?utm_source=claude_desktop",
+                    "authors": "Ilya Emelianov",
+                    "year": 2026
+                },
+                {
+                    "n": 388,
+                    "title": "Why AI Projects Fail: Lessons From New Product Development",
+                    "url": "https://consensus.app/papers/details/w:144d6cc0-7b3d-4882-9a53-b3aee0fabe5d/?utm_source=claude_desktop",
+                    "authors": "Robert G. Cooper",
+                    "year": 2024
                 }
             ]
         }
@@ -5363,6 +7553,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:4735e693-95b4-4b22-9c59-a5c8a7a36a9e/?utm_source=claude_desktop",
                     "authors": "Zahran S. Al-Salti and Ray Hackney",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "Which part of ML operations stays with DevOps?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-189",
+            "claim": "Part of the work to operate ML is shared with DevOps and part is new: an existing delivery pipeline lacks data versioning, feature stores and experiment tracking",
+            "grade": "moderate",
+            "boundary": "12 practitioners plus a literature review, 2024, and one telecom division with mature delivery practice, 2025. How a release ships stays with devops",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 343,
+                    "title": "An analysis of the challenges in the adoption of MLOps",
+                    "url": "https://consensus.app/papers/details/w:cfbfec21-8672-44c3-8152-6617fb6a0334/?utm_source=claude_desktop",
+                    "authors": "Chintan Amrit et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 351,
+                    "title": "From DevOps to MLOps : A Case Study on Adapting Continuous Software Engineering for ML Operationalization",
+                    "url": "https://consensus.app/papers/details/w:6ffbafbb-7688-4f99-8b4e-5277ac9490e8/?utm_source=claude_desktop",
+                    "authors": "Jeevanthi Panawala",
+                    "year": 2025
                 }
             ]
         }
@@ -5479,6 +7695,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:f825c83a-b2ae-4043-900b-245883ece86d/?utm_source=claude_desktop",
                     "authors": "Marjaana Krista Ilona Liukkonen",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Which problem do practitioners report most in architecture docs?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-153",
+            "claim": "Practitioners report that architecture documentation is most often outdated and inconsistent, and that one document for all readers does not fit their specific tasks.",
+            "grade": "moderate",
+            "boundary": "147 industrial participants from Europe, Asia and the Americas, 2013 (Rost). 15,000 open-source architectural views were rarely updated, 2024 (Migliorini)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 289,
+                    "title": "Software Architecture Documentation for Developers: A Survey",
+                    "url": "https://consensus.app/papers/details/w:f7577cea-d063-4149-be7b-129b489618fc/?utm_source=claude_desktop",
+                    "authors": "Dominik Rost et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 290,
+                    "title": "Architectural Views: The State of Practice in Open-Source Software Projects",
+                    "url": "https://consensus.app/papers/details/w:1f592d8b-b63e-4f76-a211-ca109606ce9a/?utm_source=claude_desktop",
+                    "authors": "Sofia Migliorini et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -5729,6 +7971,65 @@ exports.citations = {
             ]
         }
     ],
+    "Which team likely adopts more practices already?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-191",
+            "claim": "ML teams adopt traditional software engineering practices less than ML-specific practices, and larger teams adopt more practices",
+            "grade": "moderate",
+            "boundary": "313 practitioners, 2020, extended by the same group, 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 355,
+                    "title": "Adoption and Effects of Software Engineering Best Practices in Machine Learning",
+                    "url": "https://consensus.app/papers/details/w:b59acd5d-703e-4009-b2c2-0f38282096f3/?utm_source=claude_desktop",
+                    "authors": "Alex Serban et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 356,
+                    "title": "Software engineering practices for machine learning,  Adoption, effects, and team assessment",
+                    "url": "https://consensus.app/papers/details/w:4c63abc8-585a-4ebe-a9ee-d7a1e4acb1d5/?utm_source=claude_desktop",
+                    "authors": "Alex Serban et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which team outcome does tacit knowledge predict?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-128",
+            "claim": "Software teams acquire and share tacit knowledge mainly through good-quality social interaction, and team tacit knowledge predicts team effectiveness but not efficiency.",
+            "grade": "moderate",
+            "boundary": "48 industrial teams and 181 members in Irish software SMEs, 2008 and 2013, by one group. A 2025 survey of 451 respondents also linked tacit knowledge to software project performance. Self-reported",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 244,
+                    "title": "Acquiring and sharing tacit knowledge in software development teams: An empirical study",
+                    "url": "https://consensus.app/papers/details/w:1a16be10-2afd-4b1e-9359-9bb0e7bd6b80/?utm_source=claude_desktop",
+                    "authors": "Sharon M. Ryan and Rory V. O’Connor",
+                    "year": 2013
+                },
+                {
+                    "n": 245,
+                    "title": "Development of a team measure for tacit knowledge in software development teams",
+                    "url": "https://consensus.app/papers/details/w:4f84b13b-557f-41e2-94ac-1fa90b1d7926/?utm_source=claude_desktop",
+                    "authors": "Sharon M. Ryan and Rory V. O’Connor",
+                    "year": 2008
+                },
+                {
+                    "n": 246,
+                    "title": "The Impact of Socialization on the Use of Tacit Knowledge in the Process of Developing Software Products",
+                    "url": "https://consensus.app/papers/details/w:19d7508a-cac5-4aa8-a8c0-8072bd4e332e/?utm_source=claude_desktop",
+                    "authors": "Oscar Ociel Juárez Rodríguez et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which three points carry most collaboration problems?": [
         {
             "area": "pilot_delivery",
@@ -5826,6 +8127,68 @@ exports.citations = {
             ]
         }
     ],
+    "Who answered questions in that architecture format study?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-155",
+            "claim": "For newcomers who answer questions about an unfamiliar architecture, a structured architecture document gave no better answers than a narrative essay, and prior exposure to the source code mattered most.",
+            "grade": "moderate",
+            "boundary": "A randomized questionnaire study of 65 upper-year students at two universities, 2023. One system and two formats",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 291,
+                    "title": "A study of documentation for software architecture",
+                    "url": "https://consensus.app/papers/details/w:0ecb9935-ddad-4bb5-8b45-7b9138829eb3/?utm_source=claude_desktop",
+                    "authors": "Neil A. Ernst et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-174",
+            "claim": "A structured, standardized architecture document makes a system easier for newcomers to understand than a free narrative description.",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted in one randomized study. Format had no significant effect on understanding, and prior exposure to code mattered most (Ernst)",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 291,
+                    "title": "A study of documentation for software architecture",
+                    "url": "https://consensus.app/papers/details/w:0ecb9935-ddad-4bb5-8b45-7b9138829eb3/?utm_source=claude_desktop",
+                    "authors": "Neil A. Ernst et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "Who becomes an active contributor sooner?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-37",
+            "claim": "Newcomers who receive deliberate mentoring become active earlier than newcomers who enter a project without it",
+            "grade": "moderate",
+            "boundary": "More than 120 students in nine open-source projects, 2014 [46]. Expert involvement correlated with successful contributions across 48,402 good first issues, 2023 [60]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "The role of mentoring and project characteristics for onboarding in open source software projects",
+                    "url": "https://consensus.app/papers/details/w:758ea53d-81f4-4c78-9cd9-2cc93dac0cbb/?utm_source=claude_desktop",
+                    "authors": "Fabian Fagerholm et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 60,
+                    "title": "Is It Enough to Recommend Tasks to Newcomers? Understanding Mentoring on Good First Issues",
+                    "url": "https://consensus.app/papers/details/w:2e38a032-de29-461a-b0b0-830675c3cf4e/?utm_source=claude_desktop",
+                    "authors": "Xin Lin Tan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Who gains most from design diagrams in maintenance?": [
         {
             "area": "pilot_delivery",
@@ -5874,6 +8237,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:9f617c4c-b019-478b-a408-4edf40588464/?utm_source=claude_desktop",
                     "authors": "Jong Seok Lee et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Who more often stops or redirects a troubled project?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-57",
+            "claim": "A troubled IT project is more often stopped or redirected when someone other than its original approver decides, such as a new gatekeeper, a senior manager, an auditor or a new leader.",
+            "grade": "moderate",
+            "boundary": "A natural experiment on 820 product and IT projects over 4.5 years (2019), interviews with 42 IS auditors (1999) and a qualitative meta-analysis of 15 large IS project cases (2022)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "ESCALATION OF COMMITMENT IN NPD AND COST SAVING IT PROJECTS",
+                    "url": "https://consensus.app/papers/details/w:f4573093-d6e6-4bcd-a7ad-c47fc4dddc5c/?utm_source=claude_desktop",
+                    "authors": "Mark van der Pas et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 77,
+                    "title": "Turning around Troubled Software Projects: An Exploratory Study of the Deescalation of Commitment to Failing Courses of Action",
+                    "url": "https://consensus.app/papers/details/w:a62684ba-6919-4287-a357-6061ae8ec514/?utm_source=claude_desktop",
+                    "authors": "Mark Keil et al.",
+                    "year": 1999
+                },
+                {
+                    "n": 78,
+                    "title": "Rethinking Project Escalation: An Institutional Perspective on the Persistence of Failing Large-Scale Information System Projects",
+                    "url": "https://consensus.app/papers/details/w:1c7cffe7-005e-46b5-a8b5-18a3486baef3/?utm_source=claude_desktop",
+                    "authors": "Nicholas Berente et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -5959,6 +8355,72 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:4873b7e8-c94b-439a-83d6-de0acc9f38d4/?utm_source=claude_desktop",
                     "authors": "Karthik Shivashankar et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Why do these groups judge the same pilot differently?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-61",
+            "claim": "Different stakeholder groups judge the success of the same project by different criteria: project teams stress execution efficiency, while sponsors stress long-term impact and users stress service and satisfaction.",
+            "grade": "strong",
+            "boundary": "A thematic review of project success literature (2013), 335 project professionals (2025), 1,631 stakeholders in nine countries (2019) and IS users against IS staff (2002)",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Different stakeholder groups and their perceptions of project success",
+                    "url": "https://consensus.app/papers/details/w:b92adde6-75d7-49d8-bcc0-86dfca49cbfe/?utm_source=claude_desktop",
+                    "authors": "Kate Davis",
+                    "year": 2013
+                },
+                {
+                    "n": 85,
+                    "title": "Understanding the underlying drivers shaping stakeholder perceptions of project success",
+                    "url": "https://consensus.app/papers/details/w:5b286ac1-3a20-46e9-879a-0d073c5e6d25/?utm_source=claude_desktop",
+                    "authors": "Zoltán Sebestyén et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 86,
+                    "title": "A dimensional analysis of stakeholder assessment of project outcomes",
+                    "url": "https://consensus.app/papers/details/w:be591bb6-070d-4636-bcc6-1e7875d672cd/?utm_source=claude_desktop",
+                    "authors": "Maxwell Chipulu et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 87,
+                    "title": "Perception differences of software success: provider and user views of system metrics",
+                    "url": "https://consensus.app/papers/details/w:b10f9b11-8221-4dad-a939-ab22ad60469b/?utm_source=claude_desktop",
+                    "authors": "James J. Jiang et al.",
+                    "year": 2002
+                }
+            ]
+        }
+    ],
+    "Why does the alert model now look inaccurate?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-182",
+            "claim": "A model that works can change the data it is later judged on: a clinical alert that prompts an intervention turns high-risk cases into low-risk outcomes, and naive surveillance misreads this",
+            "grade": "moderate",
+            "boundary": "Deployed clinical prediction models, 2025, and the hidden feedback loops named in the 2015 Google paper",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 337,
+                    "title": "Monitoring strategies for continuous evaluation of deployed clinical prediction models",
+                    "url": "https://consensus.app/papers/details/w:0bb3ee61-2b77-4d99-a627-c56838674c71/?utm_source=claude_desktop",
+                    "authors": "Grace Y E Kim et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 327,
+                    "title": "Hidden technical debt in Machine learning systems",
+                    "url": "https://consensus.app/papers/details/w:63c00db1-425a-4db7-b611-a7ec0bbccd79/?utm_source=claude_desktop",
+                    "authors": "D. Sculley et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -6054,6 +8516,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:63c00db1-425a-4db7-b611-a7ec0bbccd79/?utm_source=claude_desktop",
                     "authors": "D. Sculley et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "Why is the average a poor planning figure?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-127",
+            "claim": "Knowledge loss from developer turnover is uneven: projects are exposed to rare losses several times larger than the average, and files left by a departed developer often stay in the system for long periods.",
+            "grade": "moderate",
+            "boundary": "Chromium and seven other large and medium open-source projects, 2017, a replication of an earlier study of Chromium and one Avaya project that found losses more than three times the average",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 243,
+                    "title": "Revisiting Turnover-Induced Knowledge Loss in Software Projects",
+                    "url": "https://consensus.app/papers/details/w:92942d7e-69ca-4177-837d-c755fa96a388/?utm_source=claude_desktop",
+                    "authors": "Mathieu Nassif and Martin P. Robillard",
+                    "year": 2017
                 }
             ]
         }

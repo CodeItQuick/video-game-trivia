@@ -527,5 +527,203 @@ const midQuestions = [
         tags: ['Pilots & Success Criteria', 'Failure Statistics'],
         explanation: 'Reviews of the Standish CHAOS reports found an undisclosed method that sampled toward failure stories. Independent surveys of IT departments reported lower failure and overrun figures.'
     },
+    {
+        setup: 'The new CRM beats the old one on every measure. Sales reps still open the old spreadsheet first each morning.',
+        question: 'What does habitual use of the old system create?',
+        a: 'Vendor loyalty',
+        b: 'Faster learning',
+        c: 'User inertia',
+        e: 'Better data',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Habit and Inertia'],
+        explanation: 'A survey on new system acceptance and a case at a petrochemical firm found that habitual use of the old system created inertia. That inertia lowered the acceptance of the new system.'
+    },
+    {
+        setup: 'The customer lead has budget for either mentors or a video course for new engineers.',
+        question: 'Which do newcomers report as most important?',
+        a: 'The video course',
+        b: 'Neither, equally',
+        c: 'Human mentors',
+        e: 'Wiki pages',
+        mmr: 200,
+        tags: ['Handover & Knowledge Transfer', 'Mentoring'],
+        explanation: 'Newcomers at one agile company reported mentoring as the most important onboarding. Microsoft new hires and 102 software professionals put support above training. The samples are small.'
+    },
+    {
+        setup: 'The customer wants UML diagrams so that maintenance changes go faster. Your team can draw them this week.',
+        question: 'What did experiments find UML did to change time?',
+        a: 'Halved it',
+        b: 'Cut a tenth',
+        c: 'Left it unchanged',
+        e: 'Doubled it',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Design Diagrams'],
+        explanation: 'Experiments at two locations and a study of 20 professionals found that UML documentation improved the correctness of complex changes. It brought no significant change in time. Sell diagrams on correctness, not speed.'
+    },
+    {
+        setup: 'Your sepsis alert led nurses to treat high-risk patients early. Now fewer flagged patients get sick, and the model looks wrong.',
+        question: 'Why does the alert model now look inaccurate?',
+        a: 'Bad training',
+        b: 'Code bug',
+        c: 'Its success',
+        e: 'Server lag',
+        mmr: 200,
+        tags: ['Path to Production', 'Feedback Loops'],
+        explanation: 'A model that works can change the data it is judged on. A clinical alert that prompts an intervention turns high-risk cases into low-risk outcomes, and naive surveillance misreads this as error. The 2015 Google paper calls these hidden feedback loops.'
+    },
+    {
+        setup: 'The troubled project is 90 percent done. The steering group must decide whether to keep going.',
+        question: 'How does nearing completion affect the urge to continue?',
+        a: 'Lowers it',
+        b: 'Leaves it',
+        c: 'Increases it',
+        e: 'Removes it',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Escalation'],
+        explanation: 'Role-play and laboratory experiments found that willingness to continue a troubled IT project rises as the project nears completion. An available alternative course of action reduces this escalation.'
+    },
+    {
+        setup: 'The plant manager wants every workaround of the new system banned. He calls them non-compliance.',
+        question: 'What else can collective workarounds of a system provide?',
+        a: 'Legal cover',
+        b: 'Nothing useful',
+        c: 'Process improvement',
+        e: 'Vendor leverage',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Workarounds'],
+        explanation: 'A four-year case in a French multinational and a multiple case study found that workarounds were often developed collectively. They were a source of learning and process improvement when their benefits beat the risks. Not every workaround is deviance.'
+    },
+    {
+        setup: 'A teammate says that newcomers must find their own way into the codebase without help.',
+        question: 'How does deliberate mentoring change newcomer activity?',
+        a: 'Later activity',
+        b: 'Same timing',
+        c: 'Earlier activity',
+        e: 'Less activity',
+        mmr: 200,
+        tags: ['Handover & Knowledge Transfer', 'Mentoring'],
+        explanation: 'More than 120 students in nine open-source projects became active earlier with deliberate mentoring. Across 48,402 good first issues, expert involvement correlated with successful contributions.'
+    },
+    {
+        setup: 'Your handover docs are accurate, but each page runs long and mixes several topics.',
+        question: 'What do developers say such presentation problems cost them?',
+        a: 'Nothing',
+        b: 'Reading pleasure',
+        c: 'Productivity',
+        e: 'Accuracy',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Presentation'],
+        explanation: 'Professional developers rated documentation smells such as bloat and poor organization in Java API docs. Most, 95.2 percent, said the smells hurt their productivity. Accurate content can still be hard to use.'
+    },
+    {
+        setup: 'Your customer runs a churn model in production. You ask who watches its performance, and nobody knows.',
+        question: 'How typical is this gap across ML teams?',
+        a: 'Very unusual',
+        b: 'Only in startups',
+        c: 'Common across teams',
+        e: 'Only in hospitals',
+        mmr: 200,
+        tags: ['Path to Production', 'Model Monitoring'],
+        explanation: 'A survey of 188 practitioners in 25 countries and a study of eight deployed systems found that many production models are not monitored, and drift monitoring is rare. The gap is common, not a sign of an unusual team.'
+    },
+    {
+        setup: 'The project that the director approved is failing. The director still chairs every review.',
+        question: 'Who more often stops or redirects a troubled project?',
+        a: 'Original approver',
+        b: 'Project team',
+        c: 'New decider',
+        e: 'Outside vendor',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Escalation'],
+        explanation: 'A natural experiment on 820 projects, interviews with IS auditors and a meta-analysis of large cases found that troubled projects were stopped or redirected more often when someone other than the original approver decided. Examples were a new gatekeeper, a senior manager, an auditor or a new leader.'
+    },
+    {
+        setup: 'The customer bought a system with 200 features. Six months after go-live, you check which ones staff use.',
+        question: 'How many system features do most users apply?',
+        a: 'Nearly all',
+        b: 'Most of them',
+        c: 'Only a few',
+        e: 'About half',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Feature Use'],
+        explanation: 'Reviews and panel studies of post-adoption use found that most users applied a narrow band of a system\'s features. Feature use grew fast at first and then settled on a stable subset.'
+    },
+    {
+        setup: 'The customer lead asks why first tasks matter beyond output. You list what they shape.',
+        question: 'Which effect of first tasks goes beyond skill?',
+        a: 'Pay grade',
+        b: 'Contract length',
+        c: 'Team socialization',
+        e: 'Office location',
+        mmr: 200,
+        tags: ['Handover & Knowledge Transfer', 'Newcomer Tasks'],
+        explanation: 'A Microsoft study found that first tasks shaped a newcomer\'s learning, confidence and socialization. It interviewed developers and managers, then surveyed more of them, at one company.'
+    },
+    {
+        setup: 'You have budget for two documents beside the code at handover. The customer maintainers will rely on them.',
+        question: 'Which document do maintainers rank most important beside code?',
+        a: 'Prototypes',
+        b: 'Architecture models',
+        c: 'Data model',
+        e: 'Meeting notes',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Document Priorities'],
+        explanation: 'A survey of software maintainers ranked the data model and the requirements specification, beside the source code, as the most important documents to understand a system. Architectural models and prototypes ranked low. This is one group and one survey.'
+    },
+    {
+        setup: 'Your customer plans to staff the deployed model with nobody, because the pipeline is automated. You check how teams really operate models.',
+        question: 'How do ML engineers describe operating production models?',
+        a: 'Fully automatic',
+        b: 'Vendor managed',
+        c: 'Manual and iterative',
+        e: 'Yearly check only',
+        mmr: 200,
+        tags: ['Path to Production', 'Model Operations'],
+        explanation: 'Interviews with 18 ML engineers found that keeping a model running is iterative, manual team work with on-call rotations, hand-written rules and data quality alerts. A study of eight systems found practice from ad hoc work to automated pipelines.'
+    },
+    {
+        setup: 'A client wants to cite published health IT evaluations to justify your system. You check how those studies were built.',
+        question: 'What design do most health IT evaluations use?',
+        a: 'Randomized trials',
+        b: 'Crossover trials',
+        c: 'Non-randomized designs',
+        e: 'Factorial trials',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Evaluation Design'],
+        explanation: 'Reviews of medical informatics journals found that most health IT evaluations use non-randomized designs, often an uncontrolled before-and-after comparison. Their quality limits the causal claims they can support.'
+    },
+    {
+        setup: 'Usage logs show some sales staff use many CRM features and others use few. The client asks if it matters.',
+        question: 'What does extended use of CRM features improve?',
+        a: 'Login counts',
+        b: 'Only morale',
+        c: 'Task performance',
+        e: 'IT costs',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Feature Use'],
+        explanation: 'A longitudinal, multi-source study of CRM use at a telecommunications provider and two panel studies found that extended use of more features improved employees\' objective task performance.'
+    },
+    {
+        setup: 'A client trusts popular GitHub projects. The truck factor counts the developers whose loss would stall a project.',
+        question: 'What share had a truck factor of two or less?',
+        a: 'About 5 percent',
+        b: 'About 25 percent',
+        c: 'About 65 percent',
+        e: 'About 95 percent',
+        mmr: 200,
+        tags: ['Handover & Knowledge Transfer', 'Truck Factor'],
+        explanation: 'In 2016, 65 percent of 133 popular GitHub projects had a truck factor of two or less. Popularity did not protect them. The evidence is from open-source projects only.'
+    },
+    {
+        setup: 'Newcomers will join the customer open-source fork. A teammate says better docs will remove their main barrier.',
+        question: 'Which newcomer barrier do open-source studies report most often?',
+        a: 'Documentation gaps',
+        b: 'Build tools',
+        c: 'Social barriers',
+        e: 'License rules',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Newcomer Barriers'],
+        explanation: 'A systematic review of 20 empirical studies found socialization barriers, such as getting answers from the community, in 15 of 20 studies. Documentation was one of five barrier categories and appeared less often. Docs help, but people answer questions.'
+    },
 ];
 exports.default = midQuestions;

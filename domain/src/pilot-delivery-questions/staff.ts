@@ -525,6 +525,204 @@ const staffQuestions = [
         tags: ['Pilots & Success Criteria', 'Stop-Go Criteria'],
         explanation: 'Interviews with 35 health pilot trial teams found that teams treat stop-or-go criteria as guidelines, not rules. Other factors and personal interest also enter the decision to continue.'
     },
+    {
+        setup: 'Your customer\'s training gains vanished within a year. Turnover in the team ran at 30 percent.',
+        question: 'What can cancel the gains of ERP training?',
+        a: 'Shorter courses',
+        b: 'Better manuals',
+        c: 'Staff turnover',
+        e: 'Frequent use',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Knowledge Decay'],
+        explanation: 'Post-implementation studies in three large organizations found that ERP knowledge degraded without systematic ongoing training. Staff turnover could cancel the gains of training. Procedural skills also decay when they are not used.'
+    },
+    {
+        setup: 'Your customer must staff both a large legacy product and a small new service.',
+        question: 'Where will newcomer ramp-up take longer?',
+        a: 'The new service',
+        b: 'Equal in both',
+        c: 'The legacy product',
+        e: 'Neither noticeably',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Ramp-Up'],
+        explanation: 'Microsoft and telecom studies found that ramp-up took weeks to months and was longer in larger and legacy projects. Distributed legacy projects added distance from the original knowledge sources.'
+    },
+    {
+        setup: 'Customers who visit your API tutorial pages adopt the API more often. A manager wants to force tutorial visits.',
+        question: 'What does the page-view evidence fail to show?',
+        a: 'Any correlation',
+        b: 'Visit counts',
+        c: 'Causal effect',
+        e: 'Page order',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Documentation Usage'],
+        explanation: 'Logs of more than 100,000 users of four cloud services showed that page visits correlate with past experience and later adoption. The study is correlational. Forcing visits assumes a causal link that it does not show.'
+    },
+    {
+        setup: 'You are choosing which customer ML team to coach on engineering practice. One team has four people and one has forty.',
+        question: 'Which team likely adopts more practices already?',
+        a: 'The smaller one',
+        b: 'Both equally',
+        c: 'The larger one',
+        e: 'Neither team',
+        mmr: 400,
+        tags: ['Path to Production', 'Practice Adoption'],
+        explanation: 'A survey of 313 practitioners, extended in 2023, found that larger ML teams adopt more practices. Traditional software engineering practices were adopted less than ML-specific ones.'
+    },
+    {
+        setup: 'A survey of 1,386 projects correlated efficiency with overall project success.',
+        question: 'What correlation coefficient did that survey find?',
+        a: 'Around 0.1',
+        b: 'Around 0.3',
+        c: 'Around 0.6',
+        e: 'Around 0.95',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Project Efficiency'],
+        explanation: 'The 2014 survey found that time, cost and scope efficiency correlates with overall project success at about r = 0.6. That is a moderate link, so efficiency is neither the whole of success nor negligible.'
+    },
+    {
+        setup: 'Your report rests on a technology acceptance model survey. The client reads it as proof that people use the system.',
+        question: 'What does such a survey usually fail to measure?',
+        a: 'Stated intention',
+        b: 'User beliefs',
+        c: 'Actual use',
+        e: 'User attitudes',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Acceptance Surveys'],
+        explanation: 'A review of 79 studies and a meta-analysis of 95 found that acceptance beliefs predicted intention better than actual use. Most studies measured only intention or self-reported use.'
+    },
+    {
+        setup: 'A manager hires only former interns because they ramp up faster at first.',
+        question: 'What happens to the intern advantage over time?',
+        a: 'It grows',
+        b: 'It holds',
+        c: 'It shrinks',
+        e: 'It reverses',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Ramp-Up'],
+        explanation: 'Version control data from Microsoft found that former interns and hires near the core team ramped up faster at first. The advantage shrank over the ramp-up journey. It is one large study by one group.'
+    },
+    {
+        setup: 'One study found structured architecture documents no better than narrative essays for newcomers.',
+        question: 'Who answered questions in that architecture format study?',
+        a: 'Senior architects',
+        b: 'Industry newcomers',
+        c: 'Upper-year students',
+        e: 'Open-source maintainers',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Architecture Documents'],
+        explanation: 'The randomized study used 65 upper-year students at two universities, one system and two formats. Prior exposure to the source code mattered most. Treat the result as a caution, not a law.'
+    },
+    {
+        setup: 'Your post-mortem lists only model faults for a failed AI project. A sponsor asks if the analysis is complete.',
+        question: 'Which other cause do expert interviews often name?',
+        a: 'Weak algorithm',
+        b: 'Old framework',
+        c: 'Scarce resources',
+        e: 'Slow GPU clusters',
+        mmr: 400,
+        tags: ['Path to Production', 'Failure Causes'],
+        explanation: 'Expert interviews and RAND interviews traced AI failure to organizational causes as well as technical ones: unrealistic expectations, use case problems, organizational constraints and missing key resources. A post-mortem with only model faults is incomplete.'
+    },
+    {
+        setup: 'You want evidence that pilot effects shrink at scale. The client asks whether it was measured on IT systems.',
+        question: 'What did the scale-up studies actually measure?',
+        a: 'IT systems',
+        b: 'Retail pricing',
+        c: 'Behavioral programs',
+        e: 'Factory lines',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Scale-Up Effects'],
+        explanation: 'The finding that pilot effects exceed scaled effects comes from behavioral, education and health interventions, such as nudge units, tutoring and obesity programs. It was not measured on IT systems, so transfer is an inference.'
+    },
+    {
+        setup: 'Continuance findings come mostly from personal and e-learning systems. You plan retention for a corporate system.',
+        question: 'How does the satisfaction effect compare for corporate systems?',
+        a: 'Much larger',
+        b: 'Same size',
+        c: 'Smaller effect',
+        e: 'Reversed sign',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Continued Use'],
+        explanation: 'Meta-analyses found that satisfaction from confirmed expectations drives continued use, with a correlation of about 0.55 in one model of 214 studies. A meta-analysis of 72 studies found smaller effects for corporate systems than for personal and e-learning systems.'
+    },
+    {
+        setup: 'A client must cut either the mentor program or the formal training budget. A manager calls training the key driver.',
+        question: 'Which cut harms onboarding less, per the research?',
+        a: 'Mentor program',
+        b: 'Neither',
+        c: 'Course budget',
+        e: 'Both equally',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Onboarding Support'],
+        explanation: 'A survey of 102 software professionals found that support such as a mentor predicted onboarding success and that training was less important. Microsoft new hires also named a mentor as a factor that shortens ramp-up.'
+    },
+    {
+        setup: 'A review of open-source newcomer studies sorted the barriers into five categories.',
+        question: 'In how many of 20 studies did social barriers appear?',
+        a: '2 of 20',
+        b: '5 of 20',
+        c: '15 of 20',
+        e: '20 of 20',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Newcomer Barriers'],
+        explanation: 'A 2014 systematic review of 20 empirical studies found socialization barriers in 15 of them. Documentation was one of five categories and was reported less often. Social barriers dominate the reports.'
+    },
+    {
+        setup: 'In life sciences AI use cases, you compare successes by data source and model type. A director expects strong links.',
+        question: 'How strongly did model type relate to success?',
+        a: 'Very strongly',
+        b: 'Moderately',
+        c: 'Unrelated',
+        e: 'Inversely',
+        mmr: 400,
+        tags: ['Path to Production', 'Business Value'],
+        explanation: 'A 2026 study of life sciences AI use cases found no association between data sources or model types and success. Surveys of 319 corporations linked business value to data and platform maturity, top management support and organizational maturity.'
+    },
+    {
+        setup: 'Planning the scale-up, the client lists what will change from the pilot.',
+        question: 'Which change predicts the biggest effect loss?',
+        a: 'New branding',
+        b: 'New office',
+        c: 'Less support',
+        e: 'New domain name',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Scale-Up Effects'],
+        explanation: 'Pilot and trial pairs in behavioral health lost more effect when the scaled version changed who delivered it, the implementation support, or the duration. Transfer to vendor-run pilots is plausible but untested.'
+    },
+    {
+        setup: 'The new ordering system beats the old one, yet buyers keep the old routine.',
+        question: 'What is lowering acceptance of the better system?',
+        a: 'Skill gaps',
+        b: 'Missing features',
+        c: 'Habitual inertia',
+        e: 'Low pay',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Habit and Inertia'],
+        explanation: 'A survey on new system acceptance and a case at a petrochemical firm found that habitual use of the old system created inertia. That inertia lowered acceptance of the new system, even when the new one was better.'
+    },
+    {
+        setup: 'Absorptive capacity is a receiver\'s prior knowledge and IT skill. One consulting study found client traits did not matter.',
+        question: 'Where does the absorptive capacity evidence mainly hold?',
+        a: 'All consulting',
+        b: 'Retail sales',
+        c: 'IS outsourcing',
+        e: 'Manufacturing lines',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Absorptive Capacity'],
+        explanation: 'Studies in Korea, Singapore, Taiwan and China found absorptive capacity drove knowledge transfer in IS outsourcing and ERP projects. A study of 80 management consulting assignments outside IS found client traits not significant.'
+    },
+    {
+        setup: 'Professional developers rated documentation smells, such as bloat, in Java API documentation.',
+        question: 'What share said such smells hurt their productivity?',
+        a: 'About 10 percent',
+        b: 'About 40 percent',
+        c: 'About 95 percent',
+        e: 'About 60 percent',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Presentation'],
+        explanation: 'Twenty-one professional developers rated five smells in 1,000 Java API documentation units. 95.2 percent said the smells hurt their productivity. The sample is small but the agreement is near total.'
+    },
 ];
 
 export default staffQuestions;

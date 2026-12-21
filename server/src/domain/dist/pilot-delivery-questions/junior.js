@@ -528,5 +528,203 @@ const juniorQuestions = [
         tags: ['Pilots & Success Criteria', 'Pilot Design'],
         explanation: 'Studies of smart city and pharmaceutical AI initiatives found that pilots run to prove business value, with an impact assessment that decides the scale-up, moved to scale more often. Pilots that only proved the technology worked stalled more. The evidence is qualitative.'
     },
+    {
+        setup: 'Use of the new expense system is mandatory. The client points at full login counts and says users accept it.',
+        question: 'What does high mandatory use mainly show?',
+        a: 'User acceptance',
+        b: 'User satisfaction',
+        c: 'Mere compliance',
+        e: 'Effective use',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'Mandatory Use'],
+        explanation: 'Studies of bank employees, a mandatory expense system and a village finance system found that mandatory use shows compliance. It does not show that users accept the system or use it well.'
+    },
+    {
+        setup: 'One customer engineer gets a mentor. Another starts on the project alone.',
+        question: 'Who becomes an active contributor sooner?',
+        a: 'The solo engineer',
+        b: 'Neither, equally',
+        c: 'The mentored engineer',
+        e: 'Whoever is senior',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Mentoring'],
+        explanation: 'In nine open-source projects, students who received deliberate mentoring became active earlier than those without it. A study of good first issues also linked expert involvement to successful contributions.'
+    },
+    {
+        setup: 'At handover, the customer asks why your team chose a message queue. Nobody wrote the reasons down.',
+        question: 'How often do practitioners document design rationale?',
+        a: 'Always',
+        b: 'Usually',
+        c: 'Rarely',
+        e: 'Often',
+        mmr: 100,
+        tags: ['Handover Documentation', 'Design Rationale'],
+        explanation: 'Practitioners value design rationale and use it to reason about decisions, but they rarely document it. They cite missing standards, time and budget pressure, and doubt that the benefit repays the cost. Several industrial studies agree.'
+    },
+    {
+        setup: 'Your handover plan includes a check that live data still looks like the training data. The customer calls it standard practice.',
+        question: 'How common is drift monitoring in practice?',
+        a: 'Nearly universal',
+        b: 'Very common',
+        c: 'Quite rare',
+        e: 'About half',
+        mmr: 100,
+        tags: ['Path to Production', 'Model Monitoring'],
+        explanation: 'A survey of 188 practitioners and a study of eight deployed ML systems found that drift monitoring is rare. Many production models have no monitoring at all, so the customer team probably does not run a drift check yet.'
+    },
+    {
+        setup: 'The pilot is in trouble. The client sponsor says they already spent too much to stop now.',
+        question: 'What does a higher sunk cost do to funding?',
+        a: 'Zero effect',
+        b: 'Earlier stops',
+        c: 'More continuation',
+        e: 'Smaller budgets',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Escalation'],
+        explanation: 'Experiments in four countries found that a higher sunk cost made decision makers more willing to keep funding a troubled IT project. The evidence comes from laboratory and role-play experiments.'
+    },
+    {
+        setup: 'The customer\'s analysts push back on the new reporting tool. They spent years building macros in the old one.',
+        question: 'What is a central cause of this pushback?',
+        a: 'Personality type',
+        b: 'Job seniority',
+        c: 'Transition costs',
+        e: 'Screen layout',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'User Resistance'],
+        explanation: 'Studies of enterprise system roll-outs and hospital roll-outs found that switching costs were a central cause of user resistance. Switching costs are the effort and losses of moving to the new system. Perceived value and organizational support for change reduced resistance.'
+    },
+    {
+        setup: 'The customer lead picks first tasks for a new engineer based only on delivery value.',
+        question: 'Besides learning, what do first tasks shape?',
+        a: 'Salary level',
+        b: 'Typing speed',
+        c: 'Their confidence',
+        e: 'Job title',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Newcomer Tasks'],
+        explanation: 'A Microsoft study of developers and managers found that the tasks given to a newcomer shaped learning, confidence and socialization. The study used interviews and surveys at one company.'
+    },
+    {
+        setup: 'Your handover repository has a docs folder. A teammate says outdated references are rare in maintained projects.',
+        question: 'How common were outdated references across GitHub projects?',
+        a: 'Almost none',
+        b: 'A tenth',
+        c: 'Most projects',
+        e: 'Only abandoned ones',
+        mmr: 100,
+        tags: ['Handover Documentation', 'Outdated References'],
+        explanation: 'A 2023 study of over 3,000 GitHub projects found that most contained at least one outdated reference in their documentation at some point. The study counts references, not wrong instructions. Outdated references are the normal case.'
+    },
+    {
+        setup: 'A teammate says a deployed model runs itself, so the customer needs no one assigned to it.',
+        question: 'What does keeping a production model running involve?',
+        a: 'No ongoing work',
+        b: 'Yearly retraining only',
+        c: 'Ongoing team work',
+        e: 'Vendor support only',
+        mmr: 100,
+        tags: ['Path to Production', 'Model Operations'],
+        explanation: 'Interviews with 18 ML engineers and a study of eight deployed systems found that operating a model is iterative, manual team work. Teams ran on-call rotations, wrote rules and guardrails and inspected data quality alerts. Practice ranged from ad hoc work to automated pipelines.'
+    },
+    {
+        setup: 'After the pilot, the project team calls it a success. The sponsor and the users are not so sure.',
+        question: 'Why do these groups judge the same pilot differently?',
+        a: 'Missing data',
+        b: 'Poor memory',
+        c: 'Different criteria',
+        e: 'Office politics',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Stakeholder Views'],
+        explanation: 'Reviews and surveys of thousands of stakeholders found that groups judge project success by different criteria. Project teams stress execution efficiency, sponsors stress long-term impact, and users stress service and satisfaction.'
+    },
+    {
+        setup: 'Warehouse staff resist the new picking system. A manager says they just hate change.',
+        question: 'What do resisting users mostly object to?',
+        a: 'Any change',
+        b: 'The vendor',
+        c: 'Changed routines',
+        e: 'The trainers',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'User Resistance'],
+        explanation: 'A study of 106 HR system users and a classic case analysis found that users resisted the changes a system made to their routines and work context. The interaction of system and context explained resistance better than people or the system alone.'
+    },
+    {
+        setup: 'Your system depends on an open-source library. The truck factor counts the developers whose loss would stall a project.',
+        question: 'What truck factor do most open-source projects have?',
+        a: 'Ten or more',
+        b: 'Five to nine',
+        c: 'One or two',
+        e: 'Three or four',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Truck Factor'],
+        explanation: 'In 2016, 65 percent of 133 popular GitHub projects had a truck factor of two or less. A 2025 study found most of over 36,000 projects relied on one core developer. No closed-source sample was found.'
+    },
+    {
+        setup: 'The customer opens the system to internal contributors. Your CONTRIBUTING file covers code style, review rules and commit format.',
+        question: 'What do contribution guides most often fail to explain?',
+        a: 'Code style',
+        b: 'Review rules',
+        c: 'Task selection',
+        e: 'Commit format',
+        mmr: 100,
+        tags: ['Handover Documentation', 'Contribution Guides'],
+        explanation: 'A study of CONTRIBUTING files in 500 open-source projects found that more than 75 percent gave no guidance on how to choose a task or set up a workspace. Those are the barriers newcomers meet first. The evidence is from open source.'
+    },
+    {
+        setup: 'Your customer\'s last ML project never reached production. Their CTO blames the model.',
+        question: 'Where do many ML deployment problems start?',
+        a: 'Algorithm choice',
+        b: 'Hardware limits',
+        c: 'Team organization',
+        e: 'Language choice',
+        mmr: 100,
+        tags: ['Path to Production', 'Organizational Silos'],
+        explanation: 'MLOps community talks, interviews with ML experts and a literature review found that many deployment problems are socio-technical. They come from organization and management, with ML experts who work in silos apart from the project and the customer.'
+    },
+    {
+        setup: 'The business case lists five benefits. After kickoff, nobody looks at the list again.',
+        question: 'What predicts more realized benefits from IT projects?',
+        a: 'Longer business cases',
+        b: 'Bigger budgets',
+        c: 'Benefit tracking',
+        e: 'More features',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Benefits Management'],
+        explanation: 'A review of 47 studies and surveys of hundreds of projects found that organizations that manage benefits through the whole project realize more of them. Writing benefits only in the business case is not enough. The findings are correlational.'
+    },
+    {
+        setup: 'Nurses copy patient data into a spreadsheet to skip slow screens in the new system. It saves them time today.',
+        question: 'What do workarounds like this carry over time?',
+        a: 'Only benefits',
+        b: 'No effect',
+        c: 'Long-term costs',
+        e: 'Faster adoption',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'Workarounds'],
+        explanation: 'Studies of enterprise systems, health records and content management found that workarounds helped their users in the short term. Over time they carried costs for performance and for the organization, including safety risks in health records.'
+    },
+    {
+        setup: 'A core developer leaves an open-source project that your customer uses.',
+        question: 'What happens to project throughput after that departure?',
+        a: 'It rises',
+        b: 'It holds steady',
+        c: 'It declines',
+        e: 'It varies randomly',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Developer Turnover'],
+        explanation: 'Studies of tens of thousands of open-source repositories found that throughput and quality declined after core developers left. The knowledge areas they knew best lost the most activity. The evidence is from open-source projects.'
+    },
+    {
+        setup: 'Customer developers complain about the API documentation you hand over. You must fix the worst problems first.',
+        question: 'Which API documentation problems do developers rate most severe?',
+        a: 'Dated styling',
+        b: 'Font choice',
+        c: 'Ambiguous content',
+        e: 'Page colors',
+        mmr: 100,
+        tags: ['Handover Documentation', 'API Documentation'],
+        explanation: 'Surveys of 323 professional developers found ambiguity, incompleteness and incorrectness the most severe API documentation problems. Many problems were severe enough to make developers switch to a different API. Fix content before looks.'
+    },
 ];
 exports.default = juniorQuestions;

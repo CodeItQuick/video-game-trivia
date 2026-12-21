@@ -531,5 +531,203 @@ const seniorQuestions = [
         tags: ['Pilots & Success Criteria', 'Escalation'],
         explanation: 'Three experiments with 351 IT project managers found that those who believe project management ability can grow are more likely to keep committing after negative feedback. The effect was stronger with an unfamiliar technology.'
     },
+    {
+        setup: 'Your training budget is fixed. One plan builds user confidence with practice, the other covers every menu once.',
+        question: 'Which mechanism carries the effect of training on use?',
+        a: 'Menu coverage',
+        b: 'Course duration',
+        c: 'User ability',
+        e: 'Certificate count',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Training Mechanism'],
+        explanation: 'Surveys and two field studies found that end-user training raised system use mainly by raising the user\'s ability and self-efficacy, and the user\'s beliefs about the system. Most of these studies were cross-sectional.'
+    },
+    {
+        setup: 'Your senior engineers take over every newcomer task on the client\'s open-source repository.',
+        question: 'How does expert involvement relate to newcomer retention?',
+        a: 'Positively linked',
+        b: 'No relation',
+        c: 'Negatively linked',
+        e: 'Doubles it',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Expert Involvement'],
+        explanation: 'Across 48,402 good first issues, expert involvement correlated with successful contributions but negatively with newcomer retention. The study is correlational, so it does not show cause.'
+    },
+    {
+        setup: 'You review the customer architecture documents before handover and list their problems.',
+        question: 'Which problem do practitioners report most in architecture docs?',
+        a: 'Excess detail',
+        b: 'Too many diagrams',
+        c: 'Outdated content',
+        e: 'Strict notation',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Architecture Documents'],
+        explanation: 'A survey of 147 industrial practitioners found architecture documentation most often outdated and inconsistent. They also said one document for all readers does not fit their tasks. Open-source views told the same story of rare updates.'
+    },
+    {
+        setup: 'The customer\'s ML experts sit in a research lab away from the product team. Your deployment keeps slipping.',
+        question: 'What kind of problem is this slip?',
+        a: 'Purely technical',
+        b: 'Hardware related',
+        c: 'Socio-technical mix',
+        e: 'Legal only',
+        mmr: 300,
+        tags: ['Path to Production', 'Organizational Silos'],
+        explanation: 'MLOps community talks, expert interviews and a literature review found that many deployment problems are socio-technical. They are rooted in organization and management, with ML experts in silos apart from the project and the customer.'
+    },
+    {
+        setup: 'You read 20 health IT studies to predict your rollout. Most give only basic setting details.',
+        question: 'What can such studies rarely tell you?',
+        a: 'Sample size',
+        b: 'Study year',
+        c: 'Success causes',
+        e: 'Journal name',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Evaluation Design'],
+        explanation: 'A review of 236 US health IT studies found that most reported no context beyond basic information. Without the implementation context, it is not possible to tell why some implementations succeed and others do not.'
+    },
+    {
+        setup: 'Users aced the training test, but their daily work did not change. You can train one more group.',
+        question: 'Which extra group improves transfer of training to the job?',
+        a: 'Vendor staff',
+        b: 'IT admins',
+        c: 'Their supervisors',
+        e: 'New hires',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Training Transfer'],
+        explanation: 'A meta-analysis of 117 behavior modeling studies found that training changed knowledge much more than job behavior. Transfer to the job improved when the trainees\' supervisors were also trained.'
+    },
+    {
+        setup: 'A long-tenured core developer leaves an open-source project that your client depends on.',
+        question: 'Which metric rose most after long-tenured departures?',
+        a: 'Star count',
+        b: 'Issue volume',
+        c: 'Merge delay',
+        e: 'Release frequency',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Developer Turnover'],
+        explanation: 'Large open-source studies found that throughput and quality declined after core developers left. Long-tenured departures mainly raised merge time, which the authors read as a loss of tacit knowledge.'
+    },
+    {
+        setup: 'The customer copies open-source habits for its single architecture view. Only one engineer edits it.',
+        question: 'When do open-source projects usually create that view?',
+        a: 'At every release',
+        b: 'At every sprint',
+        c: 'Start or end',
+        e: 'After each incident',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Architecture Views'],
+        explanation: 'A study of 15,000 open-source architectural views found most projects keep one informal view made at the start or the end of the project. One contributor keeps it, and it is rarely updated. The finding covers open source only.'
+    },
+    {
+        setup: 'A customer asks where ML code debt builds up first. Their engineers assume it is in the model code.',
+        question: 'Which ML step did focus groups rank first for debt?',
+        a: 'Model training',
+        b: 'Hyperparameter tuning',
+        c: 'Data preparation',
+        e: 'Model serving',
+        mmr: 300,
+        tags: ['Path to Production', 'Data Quality'],
+        explanation: 'Focus groups in 2025 ranked pre-processing as the main source of ML code debt. A survey of 331 professionals also named data quality and management as the most prominent problem, ahead of deployment.'
+    },
+    {
+        setup: 'You must report pilot success to the project team, the sponsor and the users.',
+        question: 'Which measure do sponsors stress most?',
+        a: 'Execution speed',
+        b: 'Service quality',
+        c: 'Long-term impact',
+        e: 'Budget burn',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Stakeholder Views'],
+        explanation: 'Reviews and large stakeholder surveys found that groups judge one project by different criteria. Project teams stress execution efficiency, sponsors stress long-term impact, and users stress service and satisfaction.'
+    },
+    {
+        setup: 'The customer plans a big classroom course just before go-live and nothing after. Staff work shifts across several sites.',
+        question: 'What will staff rely on to learn the system?',
+        a: 'Course notes',
+        b: 'Vendor hotline',
+        c: 'Their peers',
+        e: 'Video library',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'On-the-Job Learning'],
+        explanation: 'Interview studies at hospitals, primary care and SMEs found that formal training before go-live transferred poorly to daily work. Staff learned mainly on the job and from peers. Plan support where the work happens.'
+    },
+    {
+        setup: 'A developer leaves, and your team estimates the knowledge lost by an average departure.',
+        question: 'Why is the average a poor planning figure?',
+        a: 'Losses are zero',
+        b: 'Losses are uniform',
+        c: 'Losses vary widely',
+        e: 'Losses shrink quickly',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Knowledge Loss'],
+        explanation: 'A study of Chromium and seven other open-source projects found that turnover losses were uneven, with rare losses several times the average. Files left by a departed developer often stayed for long periods.'
+    },
+    {
+        setup: 'A customer maintainer can read your handover wiki or ask your former teammate who stayed.',
+        question: 'Beside code, which source do maintainers often value most?',
+        a: 'Wiki pages',
+        b: 'Design documents',
+        c: 'Other people',
+        e: 'Issue trackers',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Information Sources'],
+        explanation: 'A survey of 45 maintainers in two organizations found that, beside the source code, the most valued sources are often people. Observations of 28 developers showed a preference for face-to-face communication. Plan who stays reachable after handover.'
+    },
+    {
+        setup: 'Your customer wants a separate new pipeline for the ML release itself. Their DevOps release process is already mature.',
+        question: 'Which part of ML operations stays with DevOps?',
+        a: 'Data versioning',
+        b: 'Feature stores',
+        c: 'Release shipping',
+        e: 'Experiment tracking',
+        mmr: 300,
+        tags: ['Path to Production', 'MLOps and DevOps'],
+        explanation: 'Practitioner interviews and a telecom case found that part of ML operations is shared with DevOps and part is new. Data versioning, feature stores and experiment tracking are new. How a release ships stays with DevOps.'
+    },
+    {
+        setup: 'The client asks where benefits management belongs in the project. Today it lives only in the business case.',
+        question: 'Where does benefits management pay off most?',
+        a: 'Business case',
+        b: 'Closure report',
+        c: 'Whole lifecycle',
+        e: 'Kickoff meeting',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Benefits Management'],
+        explanation: 'A review of 47 studies and surveys of hundreds of projects found that organizations that manage benefits through the whole project realize more benefits. The findings are correlational.'
+    },
+    {
+        setup: 'Budget allows one fix before handover. The choice is a smoother login or a report users need weekly.',
+        question: 'Which fix raises intention to use the system more?',
+        a: 'Smoother login',
+        b: 'Neither fix',
+        c: 'Needed report',
+        e: 'Equal effect',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Usefulness'],
+        explanation: 'In 112 users, perceived usefulness was 50 percent more influential on the intention to use than ease of use. Meta-analyses in other settings agree. Most of this evidence comes from voluntary use.'
+    },
+    {
+        setup: 'Your customer team scores high on tacit knowledge, the unwritten know-how its members share.',
+        question: 'Which team outcome does tacit knowledge predict?',
+        a: 'Team efficiency',
+        b: 'Cost savings',
+        c: 'Team effectiveness',
+        e: 'Headcount growth',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Tacit Knowledge'],
+        explanation: 'Studies of 48 software teams found that team tacit knowledge predicted team effectiveness but not efficiency. The data was self-reported and came from one research group.'
+    },
+    {
+        setup: 'Customer maintainers read your design docs often. You assume that means they trust them.',
+        question: 'What do interviews show about maintainer trust in documentation?',
+        a: 'Full trust',
+        b: 'Rising trust',
+        c: 'Limited trust',
+        e: 'No use',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Source of Truth'],
+        explanation: 'Interviews at ten industrial sites and with maintainers of varied experience found that they use documentation but do not necessarily trust it. They treat the source code as the primary source of truth. Use is not trust.'
+    },
 ];
 exports.default = seniorQuestions;

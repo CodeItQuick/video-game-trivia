@@ -351,7 +351,7 @@ describe('pilot_delivery lessons', () => {
             return bossFight.length;
         });
 
-        expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4]);
+        expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4]);
     });
 
     it('lists them under no group heading', () => {
@@ -365,7 +365,7 @@ describe('pilot_delivery lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['pilot_delivery']).toHaveLength(184);
+        expect(lessonBanks['pilot_delivery']).toHaveLength(256);
     });
 });
 
