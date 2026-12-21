@@ -261,9 +261,12 @@ node .claude/skills/maintaining-the-backlog/scripts/sync-issues.mjs --epic E75
 It creates an issue for each open ticket with none, closes the issue of a done or
 skipped ticket with its `Shipped:` or skip note, and reopens the issue of a
 reopened ticket. A new epic gets an issue, its stories become sub-issues, and each
-new issue goes on the Dev Drills project. Add `--start YYYY-MM-DD` when new stories
-must be planned: each gets one day, in ticket order. If the plan is what you
-expect, run it again with `--apply`. Issues are public, so ask the user before
+new issue goes on the Dev Drills project. To line up work on the roadmap, add
+`--count N` to take only the next N open tickets in ticket order, and
+`--window 2026-12-21` to date those tickets and their epics, new issues and old
+ones alike. For an epic that takes two days, give one window over both days,
+`--window 2026-12-21..2026-12-22`. Every issue also gets its epic as a label,
+such as `E75`. If the plan is what you expect, run it again with `--apply`. Issues are public, so ask the user before
 the first `--apply` of a session.
 
 Report what changed and which statuses you verified against the code rather than
