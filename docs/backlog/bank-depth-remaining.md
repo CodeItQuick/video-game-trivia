@@ -790,7 +790,7 @@ Declare the categories in `pilot-delivery-categories.ts` with `converting-a-bank
 ---
 
 ### QUIZ-1051 · Hold the Pilots & Handover tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1050
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -801,6 +801,8 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 - A test fails when the tiers differ by more than a tenth
 - A test fails when a category falls below the floor
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** `domain/tests/pilot-delivery-bank.test.ts` holds six guards: two tags a question, a known category, the category in the first tag only, no unused category, a per-category floor of 4, and the tiers within a tenth. The no-empty-cell guard waits for QUIZ-1057.
 
 ---
 
@@ -1722,7 +1724,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1048 | Grow the Systems Integration bank, round 4 of five | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1049 | Grow the Systems Integration bank, round 5 of five | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1050 | Group the Pilots & Handover bank into categories | E73 Pilots & Handover Bank Depth | P2 | Yes |
-| QUIZ-1051 | Hold the Pilots & Handover tiers level and ratchet a per-category floor | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1051 | Hold the Pilots & Handover tiers level and ratchet a per-category floor | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1052 | Take the Pilots & Handover ledger to L3 | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1053 | Harvest the folklore the Pilots & Handover distractors need | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1054 | Evidence for the thinnest Pilots & Handover categories | E73 Pilots & Handover Bank Depth | P2 | No |
