@@ -85,6 +85,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Above about what load did webhooks win?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-127",
+            "claim": "A provider that pushes events by webhook uses fewer resources and responds faster than one that clients poll, and the gap grows with traffic.",
+            "grade": "moderate",
+            "boundary": "A thesis test of CPU, memory and response time (Dunér), a callback case study (Sayyed) and a Telegram bot comparison where webhooks won above about 1,000 incoming requests (Kavats). Small studies. Webhook delivery failures belong to systems_integration.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "Scalability of push and pull based event notification : A comparison between webhooks and polling",
+                    "url": "https://consensus.app/papers/details/w:fe84271c-cf4b-415c-9913-c92bd462acf1/?utm_source=claude_desktop",
+                    "authors": "Daniel Dunér et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 163,
+                    "title": "Optimizing Callback Service Architecture for High-Throughput Applications",
+                    "url": "https://consensus.app/papers/details/w:965bea3a-f788-40cc-ae63-f4157ffe245e/?utm_source=claude_desktop",
+                    "authors": "Zahir Sayyed",
+                    "year": 2025
+                },
+                {
+                    "n": 164,
+                    "title": "ANALYSIS OF CONNECTION METHODS OF TELEGRAM ROBOTS WITH SERVER PART",
+                    "url": "https://consensus.app/papers/details/w:d332fa56-545a-4bc2-878c-2eee5d7dc9b6/?utm_source=claude_desktop",
+                    "authors": "Elena Aleksandrovna Kavats et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Among 500 such APIs, what share was strictly RESTful?": [
         {
             "area": "api_design",
@@ -125,6 +158,91 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "At most, how much lower was HTTP/2 latency?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-98",
+            "claim": "On fast networks HTTP/3 can be slower than HTTP/2: over high-speed links the QUIC and HTTP/3 stack lost up to 45.2 percent of its data rate, and for REST APIs on a good network HTTP/2 had up to 29.3 percent lower latency.",
+            "grade": "moderate",
+            "boundary": "High-bandwidth wired and cellular links in 2024, a controlled cloud REST benchmark in 2026, and an early HTTP/3 implementation in 2021.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "QUIC is not Quick Enough over Fast Internet",
+                    "url": "https://consensus.app/papers/details/w:1047f993-140d-4d2c-8433-c202aa618485/?utm_source=claude_desktop",
+                    "authors": "Xumiao Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 119,
+                    "title": "HTTP/3 vs HTTP/2: A Comparative Analysis of Latency and Throughput in RESTful API Transactions Under Varying Concurrency, Payload, and Degraded Network Conditions",
+                    "url": "https://consensus.app/papers/details/w:6f00d558-3bf8-41cf-abc1-9682a6068dfb/?utm_source=claude_desktop",
+                    "authors": "Vidya Az Zahra and Rizka Ardiansyah",
+                    "year": 2026
+                },
+                {
+                    "n": 123,
+                    "title": "An Early Benchmark of Quality of Experience Between HTTP/2 and HTTP/3 using Lighthouse",
+                    "url": "https://consensus.app/papers/details/w:2218cae5-8625-4677-b718-d8bb754b2e2a/?utm_source=claude_desktop",
+                    "authors": "Darius Saif et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Below what message count did polling match WebSocket?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-123",
+            "claim": "With few clients or few messages, HTTP polling performs about as well as WebSocket, so WebSocket adds complexity without a measurable gain.",
+            "grade": "moderate",
+            "boundary": "Lab tests with small client counts (Effendi) and fewer than about 100 messages (Łasocha).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "Comparing the Performance of Polling and Websocket Approaches for Small-Scale Real-Time Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d0a26905-6913-46c8-92ea-65da642a93f4/?utm_source=claude_desktop",
+                    "authors": "Jessee Ryan Jacob Rompas Effendi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 154,
+                    "title": "Comparison of WebSocket and HTTP protocol performance",
+                    "url": "https://consensus.app/papers/details/w:c0d470ed-4e18-4bc0-9a56-6fd1a8a3b180/?utm_source=claude_desktop",
+                    "authors": "Wojciech Łasocha et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Below what size did compression stop paying?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-100",
+            "claim": "Compressing very small API messages does not pay: below about 50 to 200 bytes, depending on the codec, compression expanded JSON-RPC messages, while larger payloads saved up to 50 percent.",
+            "grade": "moderate",
+            "boundary": "MCP JSON-RPC payloads on embedded ARM hardware, and IoT and web transfers at the network edge.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Lossless Compression for the Model Context Protocol: Energy Consumption, Latency, and Bandwidth Trade-Offs",
+                    "url": "https://consensus.app/papers/details/w:33501f00-6521-4ace-8053-29b351c44613/?utm_source=claude_desktop",
+                    "authors": "Kalyani Rohidas Vaidya et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 127,
+                    "title": "Optimizing IoT and Web Traffic Using Selective Edge Compression",
+                    "url": "https://consensus.app/papers/details/w:06185fd8-21f1-41d2-a518-3df41de5f601/?utm_source=claude_desktop",
+                    "authors": "Melissaris",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "By how much did median JSON bytes fall after migration?": [
         {
             "area": "api_design",
@@ -147,6 +265,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:5490c5f6-c40d-4b05-ae8b-47b7ac4d3e37/?utm_source=claude_desktop",
                     "authors": "Kacper Stępień and Maria Skublewska‐Paszkowska",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "By how much did that swap shrink payload size?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-120",
+            "claim": "Keeping a REST API but replacing JSON with Protocol Buffers cut payload size by 60 to 80 percent and response time by about 60 to 80 percent.",
+            "grade": "moderate",
+            "boundary": "Two Java web applications, one industrial (Shatnawi), and one e-commerce microservice platform (Adrianto). Local test environments without real network latency.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Enhancing Data Serialization Efficiency in REST Services: Migrating from JSON to Protocol Buffers",
+                    "url": "https://consensus.app/papers/details/w:055ef98d-5e6c-4944-9a40-80caefb3b93d/?utm_source=claude_desktop",
+                    "authors": "Anas Shatnawi et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 153,
+                    "title": "Analisis Performa Arsitektur Microservices pada Platform E-Commerce Waltmart Menggunakan Protocol Buffers, Redis Caching, Message Queue, dan Kubernetes",
+                    "url": "https://consensus.app/papers/details/w:d42c7614-b79d-4065-99cd-3b5094502697/?utm_source=claude_desktop",
+                    "authors": "Dennise Adrianto et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -199,6 +343,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:51790f90-76f5-4f57-87de-80a8b37a8e63/?utm_source=claude_desktop",
                     "authors": "Alina Schwertfeger et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "How broad is the source of those byte figures?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-122",
+            "claim": "Polling costs more bandwidth per update than WebSocket because each polled message carries full HTTP headers: one measured update cost about 82 bytes over WebSocket against an estimated 499 bytes with long polling.",
+            "grade": "moderate",
+            "boundary": "A crawl of the Tranco top one million sites (Murley) and a small packet-level test (Liu). The byte figures come from one site and are estimates.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "WebSocket Adoption and the Landscape of the Real-Time Web",
+                    "url": "https://consensus.app/papers/details/w:a1f586cc-9d8b-4ed8-8cd4-6f66f59828dd/?utm_source=claude_desktop",
+                    "authors": "Paul Murley et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 159,
+                    "title": "Research of Web Real-Time Communication Based on Web Socket",
+                    "url": "https://consensus.app/papers/details/w:7e70e1ea-2c33-496a-901b-617bf8873a92/?utm_source=claude_desktop",
+                    "authors": "Qigang Liu et al.",
+                    "year": 2012
                 }
             ]
         }
@@ -269,6 +439,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Mind the CORS",
                     "url": "https://consensus.app/papers/details/w:9cca90a9-267d-43c4-aa4a-8b568abf1794/?utm_source=claude_desktop",
                     "authors": "Matteo Golinelli et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How complete were developer-written OpenAPI files found?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-63",
+            "claim": "Developer-written OpenAPI descriptions leave out much of the implemented API: across 53 real APIs, generated specifications covered on average 43.54 percent more entities than the developer-provided ones, and REST API designers report that specifications are often missing, vague or outdated",
+            "grade": "moderate",
+            "boundary": "53 real APIs with specifications generated by one LLM tool and compared with the developer files, plus interviews with ten REST API designers. The 43.54 percent is the tool gain over the developer files, not a direct count of missing parts.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "LRASGen: LLM-based RESTful API Specification Generation",
+                    "url": "https://consensus.app/papers/details/w:eacb550a-b306-4b55-af97-67c74b7a9fa7/?utm_source=claude_desktop",
+                    "authors": "Sida Deng",
+                    "year": 2026
+                },
+                {
+                    "n": 4,
+                    "title": "A Qualitative Study of REST API Design and Specification Practices",
+                    "url": "https://consensus.app/papers/details/w:3fe19abd-627a-4546-9e61-74c9a020c50e/?utm_source=claude_desktop",
+                    "authors": "Michael J. Coblenz et al.",
                     "year": 2023
                 }
             ]
@@ -606,6 +802,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did JSON perform in Node.js benchmarks?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-119",
+            "claim": "The serialization library and runtime change speed as much as the format does: JSON performed exceptionally well in Node.js, and libraries for the same format differed hugely in processing time.",
+            "grade": "moderate",
+            "boundary": "Benchmarks in Java, JavaScript, Python and PHP with 49 libraries (Vaňura) and three runtimes (Ait bel mehdi).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "Cross-Language Performance and Usability Comparison of JSON, XML and Protocol Buffers in Java, JavaScript and Python",
+                    "url": "https://consensus.app/papers/details/w:12450243-4ace-437f-87cb-cc24d2716993/?utm_source=claude_desktop",
+                    "authors": "Khaoula Ait bel mehdi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 148,
+                    "title": "Perfomance Evaluation of Java, JavaScript and PHP Serialization Libraries for XML, JSON and Binary Formats",
+                    "url": "https://consensus.app/papers/details/w:37b6e330-5345-4849-b415-c4021458f1d7/?utm_source=claude_desktop",
+                    "authors": "Jan Vaňura et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "How did most interviewed providers ship such a change?": [
         {
             "area": "api_design",
@@ -696,6 +918,49 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did polling compare with WebSocket for few clients?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-123",
+            "claim": "With few clients or few messages, HTTP polling performs about as well as WebSocket, so WebSocket adds complexity without a measurable gain.",
+            "grade": "moderate",
+            "boundary": "Lab tests with small client counts (Effendi) and fewer than about 100 messages (Łasocha).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "Comparing the Performance of Polling and Websocket Approaches for Small-Scale Real-Time Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d0a26905-6913-46c8-92ea-65da642a93f4/?utm_source=claude_desktop",
+                    "authors": "Jessee Ryan Jacob Rompas Effendi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 154,
+                    "title": "Comparison of WebSocket and HTTP protocol performance",
+                    "url": "https://consensus.app/papers/details/w:c0d470ed-4e18-4bc0-9a56-6fd1a8a3b180/?utm_source=claude_desktop",
+                    "authors": "Wojciech Łasocha et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-134",
+            "claim": "WebSocket is the better choice than polling at any scale.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "Comparing the Performance of Polling and Websocket Approaches for Small-Scale Real-Time Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d0a26905-6913-46c8-92ea-65da642a93f4/?utm_source=claude_desktop",
+                    "authors": "Jessee Ryan Jacob Rompas Effendi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did private APIs compare on naming quality?": [
         {
             "area": "api_design",
@@ -711,6 +976,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:5102f8a3-21b3-44cb-be8b-3b4329d67f0b/?utm_source=claude_desktop",
                     "authors": "Francis Palma",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How did professional API designers mostly learn design?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-74",
+            "claim": "Professional API designers mostly learn API design on the job with little formal training, find it hard to tell which use cases users will value most, and lack tools to collect aggregate feedback after an API is released.",
+            "grade": "moderate",
+            "boundary": "Interviews with 24 professionals involved in API design at 7 major companies. The APIs are not limited to web APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 93,
+                    "title": "API Designers in the Field: Design Practices and Challenges for Creating Usable APIs",
+                    "url": "https://consensus.app/papers/details/w:7c08643a-06a5-4554-9747-f8baa3061d55/?utm_source=claude_desktop",
+                    "authors": "Lauren M. Murphy et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -777,6 +1061,46 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did Protocol Buffers serialization speed compare with JSON?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-118",
+            "claim": "Protocol Buffers messages are smaller and serialize faster than the same data in JSON.",
+            "grade": "strong",
+            "boundary": "Controlled benchmarks in Rust, Java, PHP, JavaScript and Ada, and a Kafka pipeline. Deserialization and data access are not always faster.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 147,
+                    "title": "Serialization Trade-Offs in Distributed Systems: A Comparative Analysis of JSON, Protocol Buffers, and FlatBuffers Under Varying Width and Nesting Depth",
+                    "url": "https://consensus.app/papers/details/w:90b439e0-b5b1-482c-9c84-dbe92e03a3f4/?utm_source=claude_desktop",
+                    "authors": "Haberlah Johannes et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 148,
+                    "title": "Perfomance Evaluation of Java, JavaScript and PHP Serialization Libraries for XML, JSON and Binary Formats",
+                    "url": "https://consensus.app/papers/details/w:37b6e330-5345-4849-b415-c4021458f1d7/?utm_source=claude_desktop",
+                    "authors": "Jan Vaňura et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 149,
+                    "title": "Evaluating the Performance of Serialization Protocols in Apache Kafka",
+                    "url": "https://consensus.app/papers/details/w:d868e918-fbf3-4fa6-a46c-c5650dc276e9/?utm_source=claude_desktop",
+                    "authors": "Tobias Myastovskiy",
+                    "year": 2024
+                },
+                {
+                    "n": 150,
+                    "title": "Ada code generation support for Google Protocol Buffers",
+                    "url": "https://consensus.app/papers/details/w:48094a6d-e04e-4ebc-92e9-aed34c30a284/?utm_source=claude_desktop",
+                    "authors": "Niklas Ekendahl",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "How did public API sizes change over time?": [
         {
             "area": "api_design",
@@ -810,6 +1134,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "The expectation is documented and contradicted in [24], which found APIs with a more variable history, and in [23]",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How did recovery suggestions change agent completion on Anthropic models?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-78",
+            "claim": "Machine-readable recovery suggestions in validation error responses raised LLM agent task completion by 36.7 to 40.0 percentage points over plain-English diagnoses on Anthropic models, but the lift was not significant on gpt-4o-mini.",
+            "grade": "moderate",
+            "boundary": "A pilot with 30 runs per cell, three LLMs, ten adversarial tasks and APIs that the authors built, with a replication on a second author-built API. Preprint. Agent clients only.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Self-Reflective APIs: Structure Beats Verbosity for AI Agent Recovery",
+                    "url": "https://consensus.app/papers/details/w:66d2a335-ca13-483a-b086-e5ce8c25183d/?utm_source=claude_desktop",
+                    "authors": "Arquimedes Canedo et al.",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "How did REST designers describe their API docs?": [
@@ -864,6 +1207,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "Contradicted by [43] and [44], which found a negligible relationship between RESTful design quality and linguistic quality in Google APIs",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How did rules plus a linter affect requirement fulfillment?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-72",
+            "claim": "Published design rules plus an API linter improved API design work: in a controlled experiment with 34 developers, requirement fulfillment was about 10 percent higher than with no protocol, and 73 percent of 33 surveyed API consumers preferred the rule-aligned designs.",
+            "grade": "moderate",
+            "boundary": "One controlled experiment (n=34) and one consumer survey (n=33) on the API Improvement Proposals and linter of one large provider.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 90,
+                    "title": "AI-Enhanced API Design: A New Paradigm in Usability and Efficiency",
+                    "url": "https://consensus.app/papers/details/w:c9c3e789-e663-49c5-99eb-3e8a3794588f/?utm_source=claude_desktop",
+                    "authors": "Mak Ahmad et al.",
+                    "year": 2024
+                }
+            ]
         }
     ],
     "How did such analyses misjudge query cost?": [
@@ -1192,6 +1554,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How does the log's memory compare to the bucket's?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-143",
+            "claim": "The memory that a rate limiter needs depends on the algorithm: a sliding window log stores one timestamp per request, so for one million users at a limit of 100 it needs about 800 MB, while a token bucket needs about 16 MB.",
+            "grade": "moderate",
+            "boundary": "Arithmetic and implementation on Redis. One preprint gives the figures, one review states the proportional cost.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 183,
+                    "title": "Designing Scalable Rate Limiting Systems: Algorithms, Architecture, and Distributed Solutions",
+                    "url": "https://consensus.app/papers/details/w:23aed104-71e8-43f5-854c-bfe6ccd2a596/?utm_source=claude_desktop",
+                    "authors": "Bo Guan",
+                    "year": 2026
+                },
+                {
+                    "n": 181,
+                    "title": "A Comparative Review of Rate Limiting Algorithms for Protecting Web APIs",
+                    "url": "https://consensus.app/papers/details/w:b0a4f73d-6cab-409f-90ee-bfb10378efa3/?utm_source=claude_desktop",
+                    "authors": "Aryan Minocha",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How far does that trend finding reach?": [
         {
             "area": "api_design",
@@ -1263,6 +1651,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many assessed operations had a deficiency?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-77",
+            "claim": "Production OpenAPI documentation that is structurally valid can still be deficient everywhere: an assessment of 16 production APIs with about 600 endpoints found 2,450 documentation and REST smells, with deficiencies in every analyzed operation.",
+            "grade": "moderate",
+            "boundary": "One organization's microservice ecosystem, assessed with an LLM-based detector that practitioners validated. Preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Making OpenAPI Documentation Agent-Ready: Detecting Documentation and REST Smells with a Multi-Agent LLM System",
+                    "url": "https://consensus.app/papers/details/w:5af36dd3-c79c-496b-9726-ea8c8412adb9/?utm_source=claude_desktop",
+                    "authors": "Rayfran Rocha Lima et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How many breaking changes needed manual migration guidance?": [
         {
             "area": "api_design",
@@ -1325,6 +1732,72 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:bb727a12-b6dd-4fb7-afc2-136a70bdf021/?utm_source=claude_desktop",
                     "authors": "Thivaharan Kalyanasundaram et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How many claimed REST APIs complied strictly?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-03",
+            "claim": "Few public web APIs that claim to be RESTful follow all REST constraints: of 500 such APIs, 0.8 percent complied strictly with all REST principles",
+            "grade": "strong",
+            "boundary": "500 websites from the Alexa top 4,000 that claim a REST API, judged from their documentation in 2018. The 0.8 percent counts strict compliance with every principle, not partial adherence.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "An Analysis of Public REST Web Service APIs",
+                    "url": "https://consensus.app/papers/details/w:f5982b40-2af4-431d-8199-0d36d4ee0380/?utm_source=claude_desktop",
+                    "authors": "Andy Neumann et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 5,
+                    "title": "REST APIs: A Large-Scale Analysis of Compliance with Principles and Best Practices",
+                    "url": "https://consensus.app/papers/details/w:2203128a-94cb-45e8-bcfe-9669b7ea8d18/?utm_source=claude_desktop",
+                    "authors": "Carlos Rodríguez et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 6,
+                    "title": "Evaluating the RESTfulness of “APIs from the Rough”",
+                    "url": "https://consensus.app/papers/details/w:db1ab8c8-2e78-4f60-88cc-64701ab2f6d7/?utm_source=claude_desktop",
+                    "authors": "Arne Koschel et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 8,
+                    "title": "Which RESTful API Design Rules Are Important and How Do They Improve Software Quality? A Delphi Study with Industry Experts",
+                    "url": "https://consensus.app/papers/details/w:767f932b-4e1b-4fdf-b3ac-a252fbf3d954/?utm_source=claude_desktop",
+                    "authors": "Sebastian Kotstein and Justus Bogner",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How many clients did SSE serve relative to polling?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-124",
+            "claim": "Whether server push or polling serves more clients depends on the delay clients accept: Server-Sent Events served more than twice as many clients as polling for immediate updates, but polling can serve more once a set delay is acceptable.",
+            "grade": "moderate",
+            "boundary": "An open data benchmark with up to 25,000 clients (Van de Vyvere) and a Node.js test with up to 1,000 clients (Effendi).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "Comparing a Polling and Push-Based Approach for Live Open Data Interfaces",
+                    "url": "https://consensus.app/papers/details/w:5c0e2b91-86f4-4b4b-b372-4cf46d1632b4/?utm_source=claude_desktop",
+                    "authors": "Brecht Van de Vyvere et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 155,
+                    "title": "Comparing the Performance of Polling and Websocket Approaches for Small-Scale Real-Time Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d0a26905-6913-46c8-92ea-65da642a93f4/?utm_source=claude_desktop",
+                    "authors": "Jessee Ryan Jacob Rompas Effendi et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -1445,6 +1918,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many of 17 practitioners extended APIs this way?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-159",
+            "claim": "Providers avoid breaking changes by extension: all 17 practitioners in one study planned workarounds before a breaking change, and 11 of them extended the API by adding or duplicating endpoints, messages and fields.",
+            "grade": "moderate",
+            "boundary": "17 practitioners in 11 companies with microservice APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How many of 17 practitioners linked compatibility to debt?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-140",
+            "claim": "Keeping an API backward compatible has a cost: 9 of 17 practitioners in 11 companies said that backward compatibility increases technical debt in the APIs that they publish.",
+            "grade": "moderate",
+            "boundary": "17 practitioners in 11 companies with REST and event-driven microservice APIs. Interview data.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How many of 17 practitioners treated such changes as breaking?": [
         {
             "area": "api_design",
@@ -1452,6 +1963,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "claim": "Microservice practitioners treat only structural changes as breaking: all 17 interviewees counted deletions and renames, but only 5 treated behavioral changes, such as a changed timezone, as breaking, and some made behavioral changes on purpose to avoid structural ones.",
             "grade": "moderate",
             "boundary": "17 practitioners in 11 companies with REST and event-driven microservice APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How many of 17 practitioners used plain integers?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-160",
+            "claim": "Most microservice teams version with a simple integer, not semantic versioning: all 17 practitioners raised the API version on a breaking change, 12 used integers such as v1 and v2, and the endpoint carried only the major version.",
+            "grade": "moderate",
+            "boundary": "17 practitioners in 11 companies with microservice APIs.",
             "role": "key",
             "sources": [
                 {
@@ -1674,6 +2204,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many studies measure rate limit impact on clients?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-24",
+            "claim": "The effect of an API rate limit on the success and failure rates that clients see can be predicted from the workload and the limit, with a low prediction error, and few studies measure that effect at all",
+            "grade": "moderate",
+            "boundary": "One analytical model of rate limit impact on client success and failure rates, validated in two experiments, one on a private cloud and one on Google Cloud Platform. Microservice back ends only.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Impact of API Rate Limit on Reliability of Microservices-Based Architectures",
+                    "url": "https://consensus.app/papers/details/w:35ba3ddf-9654-4cbd-905a-29e50f8e490b/?utm_source=claude_desktop",
+                    "authors": "Amine El Malki et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "How many version identifier formats appeared across mined specifications?": [
         {
             "area": "api_design",
@@ -1726,6 +2275,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much data rate did the HTTP/3 stack lose?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-98",
+            "claim": "On fast networks HTTP/3 can be slower than HTTP/2: over high-speed links the QUIC and HTTP/3 stack lost up to 45.2 percent of its data rate, and for REST APIs on a good network HTTP/2 had up to 29.3 percent lower latency.",
+            "grade": "moderate",
+            "boundary": "High-bandwidth wired and cellular links in 2024, a controlled cloud REST benchmark in 2026, and an early HTTP/3 implementation in 2021.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "QUIC is not Quick Enough over Fast Internet",
+                    "url": "https://consensus.app/papers/details/w:1047f993-140d-4d2c-8433-c202aa618485/?utm_source=claude_desktop",
+                    "authors": "Xumiao Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 119,
+                    "title": "HTTP/3 vs HTTP/2: A Comparative Analysis of Latency and Throughput in RESTful API Transactions Under Varying Concurrency, Payload, and Degraded Network Conditions",
+                    "url": "https://consensus.app/papers/details/w:6f00d558-3bf8-41cf-abc1-9682a6068dfb/?utm_source=claude_desktop",
+                    "authors": "Vidya Az Zahra and Rizka Ardiansyah",
+                    "year": 2026
+                },
+                {
+                    "n": 123,
+                    "title": "An Early Benchmark of Quality of Experience Between HTTP/2 and HTTP/3 using Lighthouse",
+                    "url": "https://consensus.app/papers/details/w:2218cae5-8625-4677-b718-d8bb754b2e2a/?utm_source=claude_desktop",
+                    "authors": "Darius Saif et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "How much did gzip cut JSON payloads?": [
         {
             "area": "api_design",
@@ -1748,6 +2330,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:704b123c-eb07-4fa2-8ecf-fd8d21164508/?utm_source=claude_desktop",
                     "authors": "Асоян А. А.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How much did libraries for the same format differ?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-119",
+            "claim": "The serialization library and runtime change speed as much as the format does: JSON performed exceptionally well in Node.js, and libraries for the same format differed hugely in processing time.",
+            "grade": "moderate",
+            "boundary": "Benchmarks in Java, JavaScript, Python and PHP with 49 libraries (Vaňura) and three runtimes (Ait bel mehdi).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "Cross-Language Performance and Usability Comparison of JSON, XML and Protocol Buffers in Java, JavaScript and Python",
+                    "url": "https://consensus.app/papers/details/w:12450243-4ace-437f-87cb-cc24d2716993/?utm_source=claude_desktop",
+                    "authors": "Khaoula Ait bel mehdi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 148,
+                    "title": "Perfomance Evaluation of Java, JavaScript and PHP Serialization Libraries for XML, JSON and Binary Formats",
+                    "url": "https://consensus.app/papers/details/w:37b6e330-5345-4849-b415-c4021458f1d7/?utm_source=claude_desktop",
+                    "authors": "Jan Vaňura et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -1804,6 +2412,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much downstream traffic did client caching save on average?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-109",
+            "claim": "Client-side caching cuts the downstream traffic of a repeat page load by more than half on average, but the saving ranges from extreme to none across sites.",
+            "grade": "moderate",
+            "boundary": "Active measurements of popular websites around 2010.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "Traffic Properties, Client Side Cachability and CDN Usage of Popular Web Sites",
+                    "url": "https://consensus.app/papers/details/w:042068e6-8601-4e69-942a-560f13d09eaf/?utm_source=claude_desktop",
+                    "authors": "Joachim Charzinski",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
     "How much higher was fulfillment with rules and linter?": [
         {
             "area": "api_design",
@@ -1842,6 +2469,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much latency did distributed limiting add?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-145",
+            "claim": "Rate limiting that is enforced across many nodes can add little overhead: a load balancer approach kept latency overhead below 1 percent in some configurations, and distributed limiters policed thousands of flows with less than 3 percent overhead.",
+            "grade": "moderate",
+            "boundary": "Experiments on Google Cloud Platform with a microservice benchmark, and a 2007 network-level design. Overhead depends on configuration and state synchronization.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 184,
+                    "title": "Load Balancer Filter-Based Approach To Enable Distributed API Rate Limiting",
+                    "url": "https://consensus.app/papers/details/w:bb727a12-b6dd-4fb7-afc2-136a70bdf021/?utm_source=claude_desktop",
+                    "authors": "Thivaharan Kalyanasundaram et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 187,
+                    "title": "Cloud control with distributed rate limiting",
+                    "url": "https://consensus.app/papers/details/w:12367707-d108-4e5f-8c65-0e1c68aa353a/?utm_source=claude_desktop",
+                    "authors": "Barath Raghavan et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "How much of 73 best practices did Google Cloud follow?": [
         {
             "area": "api_design",
@@ -1857,6 +2510,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:557d601c-1b9c-43c7-b0d8-94742aad600e/?utm_source=claude_desktop",
                     "authors": "Fabio Petrillo",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "How much slower was the median visual load?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-95",
+            "claim": "Where HTTP/2 underperforms, the cause is mainly the implementation and not the protocol: browsers prioritize HTTP/2 streams in widely different ways, and naive schemes gave over 25 percent slower median visual load times.",
+            "grade": "moderate",
+            "boundary": "Browser and server implementations from 2017 and 2018, tested on emulated networks with 40 realistic web pages.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 114,
+                    "title": "HTTP/2 Prioritization and its Impact on Web Performance",
+                    "url": "https://consensus.app/papers/details/w:23043392-55ca-46ab-aee7-9d79968d5591/?utm_source=claude_desktop",
+                    "authors": "Maarten Wijnants et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 113,
+                    "title": "Concatenation, Embedding and Sharding: Do HTTP/1 Performance Best Practices Make Sense in HTTP/2?",
+                    "url": "https://consensus.app/papers/details/w:a2decbfe-8daf-4c5a-b028-abbeaedd10d9/?utm_source=claude_desktop",
+                    "authors": "Robin Marx et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -1911,6 +2590,60 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "year": 2018
                 }
             ]
+        }
+    ],
+    "How often did checkable constraints yield an honest error?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-76",
+            "claim": "How a provider writes a parameter constraint decides whether a bad request gets an honest error: against live endpoints of 27 vendors, machine-checkable constraints returned an honest error in 111 of 111 cases, while prose-only constraints failed silently in 44 of 61.",
+            "grade": "moderate",
+            "boundary": "219 schema-derived perturbations against commercial endpoints reached through one aggregation layer. Preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "SilentProbe: Measuring Silent Failure in Production APIs Used as Agent Tools",
+                    "url": "https://consensus.app/papers/details/w:78fb08c0-76e1-4c37-b119-46a055aff516/?utm_source=claude_desktop",
+                    "authors": "Zongrong Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How often did mined API histories show shrinking?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-20",
+            "claim": "Web APIs mostly grow in size over their history, although some shrink",
+            "grade": "moderate",
+            "boundary": "OpenAPI descriptions mined from open source repositories, with histories of up to seven years. Size means the number of operations only. Public repository APIs, not private ones.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "A Large-scale Empirical Assessment of Web API Size Evolution",
+                    "url": "https://consensus.app/papers/details/w:99bf1630-0d7a-4495-a529-af46a10ce6ad/?utm_source=claude_desktop",
+                    "authors": "Fabio Di Lauro et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 24,
+                    "title": "Towards Large-Scale Empirical Assessment of Web APIs Evolution",
+                    "url": "https://consensus.app/papers/details/w:352479bf-578c-4138-9f78-faabfc7dd15b/?utm_source=claude_desktop",
+                    "authors": "Fabio Di Lauro et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-21",
+            "claim": "A backward-compatible web API only ever grows",
+            "grade": "folklore",
+            "boundary": "The expectation is documented and contradicted in [24], which found APIs with a more variable history, and in [23]",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How often did networks edit a preset Cache-Control header?": [
@@ -1996,6 +2729,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How often do OpenAPI files declare rate limits?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-67",
+            "claim": "Rate limits are rarely machine readable in an API description: OpenAPI has no construct for them, only 316 of 168,402 OpenAPI descriptions declared limit information through response headers, and API limitations are neither structured nor standardized",
+            "grade": "moderate",
+            "boundary": "168,402 OpenAPI descriptions and 268 commercial APIs in the Pricing4APIs dataset. Public descriptions only. Limits that the prose documentation states are not machine readable and are not counted.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "API Rate Limit Adoption -- A pattern collection",
+                    "url": "https://consensus.app/papers/details/w:4e49c2e0-ea2f-47d2-8c99-6067fd8e5da8/?utm_source=claude_desktop",
+                    "authors": "Souhaila Serbout et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 80,
+                    "title": "Pricing4APIs: A rigorous model for RESTful API pricings",
+                    "url": "https://consensus.app/papers/details/w:b62dcc71-f19a-43c8-928b-be47af8af9c9/?utm_source=claude_desktop",
+                    "authors": "Rafael Fresno–Aranda",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How often do published OpenAPI parameters declare constraints?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-75",
+            "claim": "Most published OpenAPI descriptions leave parameter constraints out of the machine-readable schema: of 721,320 parameters in 2,501 documents, 15.2 percent declared any machine-checkable constraint and 7.5 percent an enumeration, while 40.1 percent of documents stated at least one constraint only in prose.",
+            "grade": "moderate",
+            "boundary": "2,501 independently published OpenAPI documents. Preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "SilentProbe: Measuring Silent Failure in Production APIs Used as Agent Tools",
+                    "url": "https://consensus.app/papers/details/w:78fb08c0-76e1-4c37-b119-46a055aff516/?utm_source=claude_desktop",
+                    "authors": "Zongrong Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How often do real APIs misuse status codes this way?": [
         {
             "area": "api_design",
@@ -2018,6 +2796,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:3a886ffd-7627-478e-8e99-cfd063a33b95/?utm_source=claude_desktop",
                     "authors": "Sofia Mari et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "How often were the linter's flags correct?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-80",
+            "claim": "A static linter for REST design rules in OpenAPI descriptions catches most but not all violations: against 111 expert-built violations it reached 91 percent precision and 68 percent recall, with recall from 46 to 100 percent per rule.",
+            "grade": "moderate",
+            "boundary": "One research prototype with 14 rules, evaluated on violations that seven API experts constructed.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "RESTRuler: Towards Automatically Identifying Violations of RESTful Design Rules in Web APIs",
+                    "url": "https://consensus.app/papers/details/w:89f99340-b812-424b-b651-10467dc182fc/?utm_source=claude_desktop",
+                    "authors": "Justus Bogner",
+                    "year": 2024
                 }
             ]
         }
@@ -2250,6 +3047,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "On what share of real pairs did it answer?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-155",
+            "claim": "A schema change can be checked for compatibility before any data exists: a JSON subschema checker was correct whenever it gave an answer (100 percent precision) and answered for 93.5 percent of thousands of real schema pairs, and it found 43 unknown bugs.",
+            "grade": "moderate",
+            "boundary": "Thousands of real JSON schemas from several domains, web APIs among them.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 196,
+                    "title": "Finding data compatibility bugs with JSON subschema checking",
+                    "url": "https://consensus.app/papers/details/w:78c38326-bf0e-43ef-b73e-d703e2245521/?utm_source=claude_desktop",
+                    "authors": "Andrew Habib et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Roughly how big was the gain on Anthropic models?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-78",
+            "claim": "Machine-readable recovery suggestions in validation error responses raised LLM agent task completion by 36.7 to 40.0 percentage points over plain-English diagnoses on Anthropic models, but the lift was not significant on gpt-4o-mini.",
+            "grade": "moderate",
+            "boundary": "A pilot with 30 runs per cell, three LLMs, ten adversarial tasks and APIs that the authors built, with a replication on a second author-built API. Preprint. Agent clients only.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Self-Reflective APIs: Structure Beats Verbosity for AI Agent Recovery",
+                    "url": "https://consensus.app/papers/details/w:66d2a335-ca13-483a-b086-e5ce8c25183d/?utm_source=claude_desktop",
+                    "authors": "Arquimedes Canedo et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Roughly what did the redesigned API score?": [
         {
             "area": "api_design",
@@ -2284,6 +3119,63 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:78fb08c0-76e1-4c37-b119-46a055aff516/?utm_source=claude_desktop",
                     "authors": "Zongrong Li et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Under high loss, which protocol can be faster?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-96",
+            "claim": "HTTP/2 loses its advantage over HTTP/1.1 as packet loss rises, and under high loss HTTP/1.1 can be faster.",
+            "grade": "moderate",
+            "boundary": "Cloned Alexa top 200 pages on smartphones through a proxy, and a review of published measurements. Not API traffic.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "Can HTTP/2 Really Help Web Performance on Smartphones?",
+                    "url": "https://consensus.app/papers/details/w:ccb29931-4834-4a69-a3a1-b2f442acf8b2/?utm_source=claude_desktop",
+                    "authors": "Yi Liu et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 116,
+                    "title": "A Brief Overview on HTTP",
+                    "url": "https://consensus.app/papers/details/w:038fd660-7a22-4957-8f0c-de588e55ab04/?utm_source=claude_desktop",
+                    "authors": "Justus Wendroth",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-110",
+            "claim": "Moving a site or API to HTTP/2 makes it faster than HTTP/1.1.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Evaluating HTTP/1.1 and HTTP/2 performance with dependency graph properties",
+                    "url": "https://consensus.app/papers/details/w:69bbf91a-7105-453c-852a-55207af78aae/?utm_source=claude_desktop",
+                    "authors": "Eeway Erika Hsu",
+                    "year": 2017
+                },
+                {
+                    "n": 121,
+                    "title": "Web Experience in Mobile Networks: Lessons from Two Million Page Visits",
+                    "url": "https://consensus.app/papers/details/w:29dcaf50-0666-4328-b337-5ff1b0f7f95d/?utm_source=claude_desktop",
+                    "authors": "Mohammad Rajiullah et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 113,
+                    "title": "Concatenation, Embedding and Sharding: Do HTTP/1 Performance Best Practices Make Sense in HTTP/2?",
+                    "url": "https://consensus.app/papers/details/w:a2decbfe-8daf-4c5a-b028-abbeaedd10d9/?utm_source=claude_desktop",
+                    "authors": "Robin Marx et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -2470,6 +3362,65 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What decided the winner in push and polling benchmarks?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-124",
+            "claim": "Whether server push or polling serves more clients depends on the delay clients accept: Server-Sent Events served more than twice as many clients as polling for immediate updates, but polling can serve more once a set delay is acceptable.",
+            "grade": "moderate",
+            "boundary": "An open data benchmark with up to 25,000 clients (Van de Vyvere) and a Node.js test with up to 1,000 clients (Effendi).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "Comparing a Polling and Push-Based Approach for Live Open Data Interfaces",
+                    "url": "https://consensus.app/papers/details/w:5c0e2b91-86f4-4b4b-b372-4cf46d1632b4/?utm_source=claude_desktop",
+                    "authors": "Brecht Van de Vyvere et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 155,
+                    "title": "Comparing the Performance of Polling and Websocket Approaches for Small-Scale Real-Time Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d0a26905-6913-46c8-92ea-65da642a93f4/?utm_source=claude_desktop",
+                    "authors": "Jessee Ryan Jacob Rompas Effendi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What decides the right rate limiting algorithm?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-144",
+            "claim": "No rate limiting algorithm is best in every case: comparisons find that the right choice depends on burst tolerance, accuracy, memory and ease of implementation.",
+            "grade": "moderate",
+            "boundary": "Reviews and implementation comparisons of five or six common algorithms on synthetic traffic.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 181,
+                    "title": "A Comparative Review of Rate Limiting Algorithms for Protecting Web APIs",
+                    "url": "https://consensus.app/papers/details/w:b0a4f73d-6cab-409f-90ee-bfb10378efa3/?utm_source=claude_desktop",
+                    "authors": "Aryan Minocha",
+                    "year": 2026
+                },
+                {
+                    "n": 186,
+                    "title": "Selection of A Suitable Algorithm for the Implementation of Rate-Limiter Based on Bucket4j",
+                    "url": "https://consensus.app/papers/details/w:79627c78-b644-41b7-a9d3-e4c896b14a7f/?utm_source=claude_desktop",
+                    "authors": "Maxim Bartkov and D. Borovikov",
+                    "year": 2022
+                },
+                {
+                    "n": 182,
+                    "title": "A Comparative Survey of API Rate-Limiting Algorithms: Token Bucket, Leaky Bucket, and Sliding Window",
+                    "url": "https://consensus.app/papers/details/w:4867f501-63c3-4f1c-89d3-a8283687bbf3/?utm_source=claude_desktop",
+                    "authors": "Umair Saleem",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did 2015 mobile REST traffic show?": [
         {
             "area": "api_design",
@@ -2485,6 +3436,63 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:2203128a-94cb-45e8-bcfe-9669b7ea8d18/?utm_source=claude_desktop",
                     "authors": "Carlos Rodríguez et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What did 9 of 17 practitioners say this adds?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-140",
+            "claim": "Keeping an API backward compatible has a cost: 9 of 17 practitioners in 11 companies said that backward compatibility increases technical debt in the APIs that they publish.",
+            "grade": "moderate",
+            "boundary": "17 practitioners in 11 companies with REST and event-driven microservice APIs. Interview data.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did a benchmark find about compatibility checkers?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-156",
+            "claim": "Backward compatibility checkers miss some breaks: every Java compatibility tool in one benchmark failed to detect certain API incompatibilities, and the tools were few and rarely maintained.",
+            "grade": "moderate",
+            "boundary": "Java library compatibility tools on a compact benchmark. Not web API tools.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 197,
+                    "title": "API Evolution and Compatibility: A Data Corpus and Tool Evaluation.",
+                    "url": "https://consensus.app/papers/details/w:0fafdc3e-9981-4a13-b486-0963b699bc14/?utm_source=claude_desktop",
+                    "authors": "Kamil Ježek and Jens B. Dietrich",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What did a benchmark find about Java compatibility tools?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-156",
+            "claim": "Backward compatibility checkers miss some breaks: every Java compatibility tool in one benchmark failed to detect certain API incompatibilities, and the tools were few and rarely maintained.",
+            "grade": "moderate",
+            "boundary": "Java library compatibility tools on a compact benchmark. Not web API tools.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 197,
+                    "title": "API Evolution and Compatibility: A Data Corpus and Tool Evaluation.",
+                    "url": "https://consensus.app/papers/details/w:0fafdc3e-9981-4a13-b486-0963b699bc14/?utm_source=claude_desktop",
+                    "authors": "Kamil Ježek and Jens B. Dietrich",
+                    "year": 2017
                 }
             ]
         }
@@ -2672,6 +3680,49 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did an assessment of valid production specs find?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-77",
+            "claim": "Production OpenAPI documentation that is structurally valid can still be deficient everywhere: an assessment of 16 production APIs with about 600 endpoints found 2,450 documentation and REST smells, with deficiencies in every analyzed operation.",
+            "grade": "moderate",
+            "boundary": "One organization's microservice ecosystem, assessed with an LLM-based detector that practitioners validated. Preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Making OpenAPI Documentation Agent-Ready: Detecting Documentation and REST Smells with a Multi-Agent LLM System",
+                    "url": "https://consensus.app/papers/details/w:5af36dd3-c79c-496b-9726-ea8c8412adb9/?utm_source=claude_desktop",
+                    "authors": "Rayfran Rocha Lima et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-88",
+            "claim": "An OpenAPI description that validates is complete enough for automated and agent clients.",
+            "grade": "folklore",
+            "boundary": "The assumption is described and contradicted in the Hermes case, where stable, widely used APIs failed agent tasks and every operation had deficiencies. SilentProbe contradicts it at scale, with constraints in prose that the schema does not encode",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Making OpenAPI Documentation Agent-Ready: Detecting Documentation and REST Smells with a Multi-Agent LLM System",
+                    "url": "https://consensus.app/papers/details/w:5af36dd3-c79c-496b-9726-ea8c8412adb9/?utm_source=claude_desktop",
+                    "authors": "Rayfran Rocha Lima et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 94,
+                    "title": "SilentProbe: Measuring Silent Failure in Production APIs Used as Agent Tools",
+                    "url": "https://consensus.app/papers/details/w:78fb08c0-76e1-4c37-b119-46a055aff516/?utm_source=claude_desktop",
+                    "authors": "Zongrong Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did an experiment find for most microservice patterns?": [
         {
             "area": "api_design",
@@ -2758,6 +3809,58 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:8b629604-6aba-4f28-b92f-d7fa7c0d35a9/?utm_source=claude_desktop",
                     "authors": "Martin Fooladi and Pontus Åkerberg",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did cache studies blame for poor performance?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-105",
+            "claim": "Expiration times that are too short or left to browser heuristics make clients download unchanged content again: redundant transfers and miscached resources were major causes of poor client-side cache performance.",
+            "grade": "moderate",
+            "boundary": "Hundreds of websites crawled for mobile browsing in 2015, and a WebTV client trace of 347 million requests in 2000.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Demystifying the Imperfect Client-Side Cache Performance of Mobile Web Browsing",
+                    "url": "https://consensus.app/papers/details/w:73ef4d84-f53f-4345-a7bd-bfc84bdc0b23/?utm_source=claude_desktop",
+                    "authors": "Xuanzhe Liu",
+                    "year": 2015
+                },
+                {
+                    "n": 133,
+                    "title": "Thin-client Web access patterns: Measurements from a cache-busting proxy",
+                    "url": "https://consensus.app/papers/details/w:7e7a255b-84c8-4fe7-a2e9-8e16f15229e0/?utm_source=claude_desktop",
+                    "authors": "Terence Kelly",
+                    "year": 2002
+                }
+            ]
+        }
+    ],
+    "What did compression do to tiny messages?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-100",
+            "claim": "Compressing very small API messages does not pay: below about 50 to 200 bytes, depending on the codec, compression expanded JSON-RPC messages, while larger payloads saved up to 50 percent.",
+            "grade": "moderate",
+            "boundary": "MCP JSON-RPC payloads on embedded ARM hardware, and IoT and web transfers at the network edge.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Lossless Compression for the Model Context Protocol: Energy Consumption, Latency, and Bandwidth Trade-Offs",
+                    "url": "https://consensus.app/papers/details/w:33501f00-6521-4ace-8053-29b351c44613/?utm_source=claude_desktop",
+                    "authors": "Kalyani Rohidas Vaidya et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 127,
+                    "title": "Optimizing IoT and Web Traffic Using Selective Edge Compression",
+                    "url": "https://consensus.app/papers/details/w:06185fd8-21f1-41d2-a518-3df41de5f601/?utm_source=claude_desktop",
+                    "authors": "Melissaris",
+                    "year": 2020
                 }
             ]
         }
@@ -2958,6 +4061,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did interviewed API designers say they lack?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-74",
+            "claim": "Professional API designers mostly learn API design on the job with little formal training, find it hard to tell which use cases users will value most, and lack tools to collect aggregate feedback after an API is released.",
+            "grade": "moderate",
+            "boundary": "Interviews with 24 professionals involved in API design at 7 major companies. The APIs are not limited to web APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 93,
+                    "title": "API Designers in the Field: Design Practices and Challenges for Creating Usable APIs",
+                    "url": "https://consensus.app/papers/details/w:7c08643a-06a5-4554-9747-f8baa3061d55/?utm_source=claude_desktop",
+                    "authors": "Lauren M. Murphy et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What did interviewed teams put in the endpoint path?": [
         {
             "area": "api_design",
@@ -2999,6 +4121,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:12367707-d108-4e5f-8c65-0e1c68aa353a/?utm_source=claude_desktop",
                     "authors": "Barath Raghavan et al.",
                     "year": 2007
+                }
+            ]
+        }
+    ],
+    "What did long polling cost for that update?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-122",
+            "claim": "Polling costs more bandwidth per update than WebSocket because each polled message carries full HTTP headers: one measured update cost about 82 bytes over WebSocket against an estimated 499 bytes with long polling.",
+            "grade": "moderate",
+            "boundary": "A crawl of the Tranco top one million sites (Murley) and a small packet-level test (Liu). The byte figures come from one site and are estimates.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "WebSocket Adoption and the Landscape of the Real-Time Web",
+                    "url": "https://consensus.app/papers/details/w:a1f586cc-9d8b-4ed8-8cd4-6f66f59828dd/?utm_source=claude_desktop",
+                    "authors": "Paul Murley et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 159,
+                    "title": "Research of Web Real-Time Communication Based on Web Socket",
+                    "url": "https://consensus.app/papers/details/w:7e70e1ea-2c33-496a-901b-617bf8873a92/?utm_source=claude_desktop",
+                    "authors": "Qigang Liu et al.",
+                    "year": 2012
                 }
             ]
         }
@@ -3150,6 +4298,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did networks do to preset Cache-Control headers?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-53",
+            "claim": "The cache headers that a server sets do not always reach the client unchanged: 25 percent of measured networks modified HTTP headers, and 5 percent edited a preset Cache-Control header",
+            "grade": "moderate",
+            "boundary": "One measurement of HTTP header manipulation across networks, published in 2017. It measures networks that modify headers, not servers. It does not measure how often API clients are affected.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Exploring HTTP Header Manipulation In-The-Wild",
+                    "url": "https://consensus.app/papers/details/w:9c13932e-8971-49ae-b378-0127e5b8af6f/?utm_source=claude_desktop",
+                    "authors": "Gareth Tyson",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What did one case study report from tool dependence?": [
         {
             "area": "api_design",
@@ -3172,6 +4339,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:62b6cda2-bb9f-47b8-8bb6-b5663af5bebb/?utm_source=claude_desktop",
                     "authors": "Juan Gabriel Enriquez et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did one model show about predicting that effect?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-24",
+            "claim": "The effect of an API rate limit on the success and failure rates that clients see can be predicted from the workload and the limit, with a low prediction error, and few studies measure that effect at all",
+            "grade": "moderate",
+            "boundary": "One analytical model of rate limit impact on client success and failure rates, validated in two experiments, one on a private cloud and one on Google Cloud Platform. Microservice back ends only.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Impact of API Rate Limit on Reliability of Microservices-Based Architectures",
+                    "url": "https://consensus.app/papers/details/w:35ba3ddf-9654-4cbd-905a-29e50f8e490b/?utm_source=claude_desktop",
+                    "authors": "Amine El Malki et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -3259,6 +4445,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "claim": "Keeping an API backward compatible has a cost: 9 of 17 practitioners in 11 companies said that backward compatibility increases technical debt in the APIs that they publish.",
             "grade": "moderate",
             "boundary": "17 practitioners in 11 companies with REST and event-driven microservice APIs. Interview data.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Microservice API Evolution in Practice: A Study on Strategies and Challenges",
+                    "url": "https://consensus.app/papers/details/w:1bc8bf82-c79e-4cf3-8f31-1b9b1a998d18/?utm_source=claude_desktop",
+                    "authors": "Alexander Lercher et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did providers report this does to their API?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-19",
+            "claim": "Consumers that stay on outdated versions push the provider API toward design degradation, and providers report tight organizational coupling and consumer lock-in as the result",
+            "grade": "moderate",
+            "boundary": "The same 17 interviews in 11 companies. The degradation is what participants report, not a measured design metric.",
             "role": "key",
             "sources": [
                 {
@@ -3540,6 +4745,75 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did sharding do under loss and jitter?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-94",
+            "claim": "Most HTTP/1.1 performance practices still apply under HTTP/2: concatenation, embedding and sharding remained useful in most non-extreme cases, and sharding made HTTP/2 more resilient to loss and jitter.",
+            "grade": "moderate",
+            "boundary": "Web page loads in controlled tests and on the Alexa top 1 million, 2015 to 2020.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "Concatenation, Embedding and Sharding: Do HTTP/1 Performance Best Practices Make Sense in HTTP/2?",
+                    "url": "https://consensus.app/papers/details/w:a2decbfe-8daf-4c5a-b028-abbeaedd10d9/?utm_source=claude_desktop",
+                    "authors": "Robin Marx et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 109,
+                    "title": "Is the Web HTTP/2 Yet?",
+                    "url": "https://consensus.app/papers/details/w:8494d4b3-9c0b-4e0f-a41e-87c004b844e6/?utm_source=claude_desktop",
+                    "authors": "Matteo Varvello et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What did tests find WebSocket adds at this scale?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-123",
+            "claim": "With few clients or few messages, HTTP polling performs about as well as WebSocket, so WebSocket adds complexity without a measurable gain.",
+            "grade": "moderate",
+            "boundary": "Lab tests with small client counts (Effendi) and fewer than about 100 messages (Łasocha).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "Comparing the Performance of Polling and Websocket Approaches for Small-Scale Real-Time Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d0a26905-6913-46c8-92ea-65da642a93f4/?utm_source=claude_desktop",
+                    "authors": "Jessee Ryan Jacob Rompas Effendi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 154,
+                    "title": "Comparison of WebSocket and HTTP protocol performance",
+                    "url": "https://consensus.app/papers/details/w:c0d470ed-4e18-4bc0-9a56-6fd1a8a3b180/?utm_source=claude_desktop",
+                    "authors": "Wojciech Łasocha et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-134",
+            "claim": "WebSocket is the better choice than polling at any scale.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "Comparing the Performance of Polling and Websocket Approaches for Small-Scale Real-Time Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d0a26905-6913-46c8-92ea-65da642a93f4/?utm_source=claude_desktop",
+                    "authors": "Jessee Ryan Jacob Rompas Effendi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did that rebuild conclude about replacing one style?": [
         {
             "area": "api_design",
@@ -3689,6 +4963,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Analisis Performa Arsitektur Microservices pada Platform E-Commerce Waltmart Menggunakan Protocol Buffers, Redis Caching, Message Queue, dan Kubernetes",
                     "url": "https://consensus.app/papers/details/w:d42c7614-b79d-4065-99cd-3b5094502697/?utm_source=claude_desktop",
                     "authors": "Dennise Adrianto et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did the recovery hints do on gpt-4o-mini?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-78",
+            "claim": "Machine-readable recovery suggestions in validation error responses raised LLM agent task completion by 36.7 to 40.0 percentage points over plain-English diagnoses on Anthropic models, but the lift was not significant on gpt-4o-mini.",
+            "grade": "moderate",
+            "boundary": "A pilot with 30 runs per cell, three LLMs, ten adversarial tasks and APIs that the authors built, with a replication on a second author-built API. Preprint. Agent clients only.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Self-Reflective APIs: Structure Beats Verbosity for AI Agent Recovery",
+                    "url": "https://consensus.app/papers/details/w:66d2a335-ca13-483a-b086-e5ce8c25183d/?utm_source=claude_desktop",
+                    "authors": "Arquimedes Canedo et al.",
                     "year": 2026
                 }
             ]
@@ -4108,6 +5401,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that HTTP/2 loss evidence not cover?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-96",
+            "claim": "HTTP/2 loses its advantage over HTTP/1.1 as packet loss rises, and under high loss HTTP/1.1 can be faster.",
+            "grade": "moderate",
+            "boundary": "Cloned Alexa top 200 pages on smartphones through a proxy, and a review of published measurements. Not API traffic.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "Can HTTP/2 Really Help Web Performance on Smartphones?",
+                    "url": "https://consensus.app/papers/details/w:ccb29931-4834-4a69-a3a1-b2f442acf8b2/?utm_source=claude_desktop",
+                    "authors": "Yi Liu et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 116,
+                    "title": "A Brief Overview on HTTP",
+                    "url": "https://consensus.app/papers/details/w:038fd660-7a22-4957-8f0c-de588e55ab04/?utm_source=claude_desktop",
+                    "authors": "Justus Wendroth",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What does the 0.8% figure actually count?": [
         {
             "area": "api_design",
@@ -4273,6 +5592,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What dominates the bytes of each polled update?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-122",
+            "claim": "Polling costs more bandwidth per update than WebSocket because each polled message carries full HTTP headers: one measured update cost about 82 bytes over WebSocket against an estimated 499 bytes with long polling.",
+            "grade": "moderate",
+            "boundary": "A crawl of the Tranco top one million sites (Murley) and a small packet-level test (Liu). The byte figures come from one site and are estimates.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "WebSocket Adoption and the Landscape of the Real-Time Web",
+                    "url": "https://consensus.app/papers/details/w:a1f586cc-9d8b-4ed8-8cd4-6f66f59828dd/?utm_source=claude_desktop",
+                    "authors": "Paul Murley et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 159,
+                    "title": "Research of Web Real-Time Communication Based on Web Socket",
+                    "url": "https://consensus.app/papers/details/w:7e70e1ea-2c33-496a-901b-617bf8873a92/?utm_source=claude_desktop",
+                    "authors": "Qigang Liu et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "What drives GraphQL latency gains over REST?": [
         {
             "area": "api_design",
@@ -4295,6 +5640,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:df7ff17a-c5b4-48e4-958a-1f94408351d0/?utm_source=claude_desktop",
                     "authors": "Ashok Kumar",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What else differed between gRPC and REST there?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-128",
+            "claim": "As concurrency rises, gRPC keeps tail latency and success rate more stable than REST over HTTP/1.1.",
+            "grade": "moderate",
+            "boundary": "Bench tests of one service each, 100 to 500 clients (Bazhenov) and 10 to 500 workers under TLS 1.3 (Ramadan). REST ran on HTTP/1.1 in both, so the protocol version is confounded with the style.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Comparing gRPC and REST API in search of a faster and more compatible architecture",
+                    "url": "https://consensus.app/papers/details/w:c9b2ea47-42f6-41fd-b9ba-91b892d004b1/?utm_source=claude_desktop",
+                    "authors": "Artem Eduardovich Bazhenov et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 166,
+                    "title": "gRPC (HTTP/2) vs REST (HTTP/1.1) in Distributed Systems: Performance, Scalability, and the Cryptographic Cost of TLS 1.3",
+                    "url": "https://consensus.app/papers/details/w:6042a24c-0bf2-49bb-ad45-e1583df1f82a/?utm_source=claude_desktop",
+                    "authors": "Silwan Ismaiel Ramadan et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -4902,6 +6273,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What scope does the smell assessment cover?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-77",
+            "claim": "Production OpenAPI documentation that is structurally valid can still be deficient everywhere: an assessment of 16 production APIs with about 600 endpoints found 2,450 documentation and REST smells, with deficiencies in every analyzed operation.",
+            "grade": "moderate",
+            "boundary": "One organization's microservice ecosystem, assessed with an LLM-based detector that practitioners validated. Preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Making OpenAPI Documentation Agent-Ready: Detecting Documentation and REST Smells with a Multi-Agent LLM System",
+                    "url": "https://consensus.app/papers/details/w:5af36dd3-c79c-496b-9726-ea8c8412adb9/?utm_source=claude_desktop",
+                    "authors": "Rayfran Rocha Lima et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What sets the update delay that polling clients see?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-125",
+            "claim": "Polling latency is bounded by the polling interval: median update latency tracked a 100 ms poll interval and rose with longer intervals, while push delivered updates sooner.",
+            "grade": "moderate",
+            "boundary": "A preprint benchmark of database sync with up to 50 writers (Dhanda) and the open data benchmark (Van de Vyvere).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 161,
+                    "title": "Benchmarking Real-Time Database Synchronisation Architectures: REST Polling, WebSocket Push, and CockroachDB CDC",
+                    "url": "https://consensus.app/papers/details/w:cdd0f148-ae30-40af-85bb-b29173a8b315/?utm_source=claude_desktop",
+                    "authors": "Kunal Dhanda",
+                    "year": 2026
+                },
+                {
+                    "n": 160,
+                    "title": "Comparing a Polling and Push-Based Approach for Live Open Data Interfaces",
+                    "url": "https://consensus.app/papers/details/w:5c0e2b91-86f4-4b4b-b372-4cf46d1632b4/?utm_source=claude_desktop",
+                    "authors": "Brecht Van de Vyvere et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What share did studies estimate configuration could fix?": [
         {
             "area": "api_design",
@@ -4964,6 +6380,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:b62dcc71-f19a-43c8-928b-be47af8af9c9/?utm_source=claude_desktop",
                     "authors": "Rafael Fresno–Aranda",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What share of 3,001 MCP errors gave a next step?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-79",
+            "claim": "Error messages written for human developers misdirect agent clients: in 150 MCP servers, 949 of 3,001 error messages gave a next step, and naming a server tool in that step raised recovery to 84 percent on expired credentials and 88 percent on a rate limit, against 45 percent for a terminal command and 6 percent for a bare instruction to wait.",
+            "grade": "moderate",
+            "boundary": "150 widely used MCP servers and five OpenAI models on function-calling tasks. Preprint. Agent clients only.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "MCP Error Messages Written for Developers Hurt the Most Capable Agents Most",
+                    "url": "https://consensus.app/papers/details/w:0a73f77f-bb66-4d78-9a9b-cdd94dbe9d42/?utm_source=claude_desktop",
+                    "authors": "Xiaonan Xu et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -5307,6 +6742,49 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share of published parameters declare checkable constraints?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-75",
+            "claim": "Most published OpenAPI descriptions leave parameter constraints out of the machine-readable schema: of 721,320 parameters in 2,501 documents, 15.2 percent declared any machine-checkable constraint and 7.5 percent an enumeration, while 40.1 percent of documents stated at least one constraint only in prose.",
+            "grade": "moderate",
+            "boundary": "2,501 independently published OpenAPI documents. Preprint.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "SilentProbe: Measuring Silent Failure in Production APIs Used as Agent Tools",
+                    "url": "https://consensus.app/papers/details/w:78fb08c0-76e1-4c37-b119-46a055aff516/?utm_source=claude_desktop",
+                    "authors": "Zongrong Li et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-88",
+            "claim": "An OpenAPI description that validates is complete enough for automated and agent clients.",
+            "grade": "folklore",
+            "boundary": "The assumption is described and contradicted in the Hermes case, where stable, widely used APIs failed agent tasks and every operation had deficiencies. SilentProbe contradicts it at scale, with constraints in prose that the schema does not encode",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "Making OpenAPI Documentation Agent-Ready: Detecting Documentation and REST Smells with a Multi-Agent LLM System",
+                    "url": "https://consensus.app/papers/details/w:5af36dd3-c79c-496b-9726-ea8c8412adb9/?utm_source=claude_desktop",
+                    "authors": "Rayfran Rocha Lima et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 94,
+                    "title": "SilentProbe: Measuring Silent Failure in Production APIs Used as Agent Tools",
+                    "url": "https://consensus.app/papers/details/w:78fb08c0-76e1-4c37-b119-46a055aff516/?utm_source=claude_desktop",
+                    "authors": "Zongrong Li et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What share of the 82 rules did experts rate high?": [
         {
             "area": "api_design",
@@ -5341,6 +6819,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:3a2178bf-a612-4eb3-80cc-d1fe480217ba/?utm_source=claude_desktop",
                     "authors": "Erik Wittern et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What share of top websites used HTTP compression?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-99",
+            "claim": "HTTP compression is near universal and saves much of the traffic: over 95 percent of top websites used it, saving about 75 percent of page traffic, and gzip cut JSON and XML payloads by 60 to 80 percent.",
+            "grade": "moderate",
+            "boundary": "The top 500 websites in 2014, and mobile apps on iOS and Android in 2025.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "Automatic and dynamic configuration of data compression for web servers",
+                    "url": "https://consensus.app/papers/details/w:401d12e4-7f85-4050-ae0f-abb55cf7e4d8/?utm_source=claude_desktop",
+                    "authors": "Eyal Zohar and Yuval Cassuto",
+                    "year": 2014
+                },
+                {
+                    "n": 125,
+                    "title": "EVALUATING THE PERFORMANCE OF GZIP ALGORITHMS FOR HTTP TRAFFIC COMPRESSION IN MOBILE APPLICATIONS: A COMPARATIVE STUDY ON IOS AND ANDROID",
+                    "url": "https://consensus.app/papers/details/w:704b123c-eb07-4fa2-8ecf-fd8d21164508/?utm_source=claude_desktop",
+                    "authors": "Асоян А. А.",
+                    "year": 2025
                 }
             ]
         }
@@ -5407,6 +6911,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:73ef4d84-f53f-4345-a7bd-bfc84bdc0b23/?utm_source=claude_desktop",
                     "authors": "Xuanzhe Liu",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What share of version changes broke clients?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-161",
+            "claim": "A large share of the changes between web API versions break clients, and not all of them can be migrated automatically: in 13 version increments with 3,896 changes, 1,132 were breaking and 424 of those needed manual migration guidance from the service developers.",
+            "grade": "moderate",
+            "boundary": "13 version increments of web services described in OpenAPI or built with the Apodini framework, with generated Swift client libraries.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 199,
+                    "title": "Reducing the Impact of Breaking Changes to Web Service Clients During Web API Evolution",
+                    "url": "https://consensus.app/papers/details/w:3af3572d-99d8-4e95-9c0b-7b3505ff4752/?utm_source=claude_desktop",
+                    "authors": "Paul Schmiedmayer et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -5503,6 +7026,72 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What was the largest latency cut measured?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-97",
+            "claim": "HTTP/3 gives a clear gain over HTTP/2 mainly on high-latency, lossy or low-bandwidth networks: on thousands of websites the benefit was sizable only in those conditions, and for REST API calls HTTP/3 cut latency by up to 31.2 percent only under severe degradation.",
+            "grade": "strong",
+            "boundary": "Thousands of HTTP/3 websites in 2020 and 2021, controlled REST API and MCP benchmarks in 2026, and two million mobile page visits in 2019.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Measuring HTTP/3: Adoption and Performance",
+                    "url": "https://consensus.app/papers/details/w:a5b3cada-9eee-4220-9d74-906570d13f28/?utm_source=claude_desktop",
+                    "authors": "Martino Trevisan et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 118,
+                    "title": "A first look at HTTP/3 adoption and performance",
+                    "url": "https://consensus.app/papers/details/w:e2892223-c657-4b82-a900-9d60f9a16023/?utm_source=claude_desktop",
+                    "authors": "Gianluca Perna et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 119,
+                    "title": "HTTP/3 vs HTTP/2: A Comparative Analysis of Latency and Throughput in RESTful API Transactions Under Varying Concurrency, Payload, and Degraded Network Conditions",
+                    "url": "https://consensus.app/papers/details/w:6f00d558-3bf8-41cf-abc1-9682a6068dfb/?utm_source=claude_desktop",
+                    "authors": "Vidya Az Zahra and Rizka Ardiansyah",
+                    "year": 2026
+                },
+                {
+                    "n": 120,
+                    "title": "Performance Comparison of MCP Streamable HTTP over HTTP/2 and HTTP/3",
+                    "url": "https://consensus.app/papers/details/w:c7d00815-5f5d-4fc7-9636-005d0dc6627e/?utm_source=claude_desktop",
+                    "authors": "Su Kim et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 121,
+                    "title": "Web Experience in Mobile Networks: Lessons from Two Million Page Visits",
+                    "url": "https://consensus.app/papers/details/w:29dcaf50-0666-4328-b337-5ff1b0f7f95d/?utm_source=claude_desktop",
+                    "authors": "Mohammad Rajiullah et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What was the linter's lowest recall for one rule?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-80",
+            "claim": "A static linter for REST design rules in OpenAPI descriptions catches most but not all violations: against 111 expert-built violations it reached 91 percent precision and 68 percent recall, with recall from 46 to 100 percent per rule.",
+            "grade": "moderate",
+            "boundary": "One research prototype with 14 rules, evaluated on violations that seven API experts constructed.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "RESTRuler: Towards Automatically Identifying Violations of RESTful Design Rules in Web APIs",
+                    "url": "https://consensus.app/papers/details/w:89f99340-b812-424b-b651-10467dc182fc/?utm_source=claude_desktop",
+                    "authors": "Justus Bogner",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What was the median GraphQL time per query?": [
         {
             "area": "api_design",
@@ -5544,6 +7133,84 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:7c4302df-d289-454f-bab8-0119f5f657af/?utm_source=claude_desktop",
                     "authors": "Alan Cha",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "When did HTTP/3 cut REST latency by 31.2%?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-97",
+            "claim": "HTTP/3 gives a clear gain over HTTP/2 mainly on high-latency, lossy or low-bandwidth networks: on thousands of websites the benefit was sizable only in those conditions, and for REST API calls HTTP/3 cut latency by up to 31.2 percent only under severe degradation.",
+            "grade": "strong",
+            "boundary": "Thousands of HTTP/3 websites in 2020 and 2021, controlled REST API and MCP benchmarks in 2026, and two million mobile page visits in 2019.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Measuring HTTP/3: Adoption and Performance",
+                    "url": "https://consensus.app/papers/details/w:a5b3cada-9eee-4220-9d74-906570d13f28/?utm_source=claude_desktop",
+                    "authors": "Martino Trevisan et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 118,
+                    "title": "A first look at HTTP/3 adoption and performance",
+                    "url": "https://consensus.app/papers/details/w:e2892223-c657-4b82-a900-9d60f9a16023/?utm_source=claude_desktop",
+                    "authors": "Gianluca Perna et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 119,
+                    "title": "HTTP/3 vs HTTP/2: A Comparative Analysis of Latency and Throughput in RESTful API Transactions Under Varying Concurrency, Payload, and Degraded Network Conditions",
+                    "url": "https://consensus.app/papers/details/w:6f00d558-3bf8-41cf-abc1-9682a6068dfb/?utm_source=claude_desktop",
+                    "authors": "Vidya Az Zahra and Rizka Ardiansyah",
+                    "year": 2026
+                },
+                {
+                    "n": 120,
+                    "title": "Performance Comparison of MCP Streamable HTTP over HTTP/2 and HTTP/3",
+                    "url": "https://consensus.app/papers/details/w:c7d00815-5f5d-4fc7-9636-005d0dc6627e/?utm_source=claude_desktop",
+                    "authors": "Su Kim et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 121,
+                    "title": "Web Experience in Mobile Networks: Lessons from Two Million Page Visits",
+                    "url": "https://consensus.app/papers/details/w:29dcaf50-0666-4328-b337-5ff1b0f7f95d/?utm_source=claude_desktop",
+                    "authors": "Mohammad Rajiullah et al.",
+                    "year": 2019
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-112",
+            "claim": "HTTP/3 is always faster than HTTP/2.",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "QUIC is not Quick Enough over Fast Internet",
+                    "url": "https://consensus.app/papers/details/w:1047f993-140d-4d2c-8433-c202aa618485/?utm_source=claude_desktop",
+                    "authors": "Xumiao Zhang et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 119,
+                    "title": "HTTP/3 vs HTTP/2: A Comparative Analysis of Latency and Throughput in RESTful API Transactions Under Varying Concurrency, Payload, and Degraded Network Conditions",
+                    "url": "https://consensus.app/papers/details/w:6f00d558-3bf8-41cf-abc1-9682a6068dfb/?utm_source=claude_desktop",
+                    "authors": "Vidya Az Zahra and Rizka Ardiansyah",
+                    "year": 2026
+                },
+                {
+                    "n": 142,
+                    "title": "Last-mile queueing and HTTP/3 performance: A large-scale empirical evaluation on real access networks",
+                    "url": "https://consensus.app/papers/details/w:57ea8336-32ee-49cd-9a9c-91413412b938/?utm_source=claude_desktop",
+                    "authors": "Astrit Krasniqi et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -5700,6 +7367,31 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:57ea8336-32ee-49cd-9a9c-91413412b938/?utm_source=claude_desktop",
                     "authors": "Astrit Krasniqi et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where did removing redundant headers save most?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-102",
+            "claim": "Repeated HTTP/1.1 headers weigh on requests much more than on responses: removing redundant headers cut requests to 55 to 60 percent of their size but saved only 1 to 5 percent on replies.",
+            "grade": "moderate",
+            "boundary": "One departmental web server log with HTTP/1.1, before HTTP/2 header compression.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "Analysis of the effects of removing redundant header information in persistent HTTP connections",
+                    "url": "https://consensus.app/papers/details/w:576a6ac7-d1df-4581-a4bc-e2b74fa0a1ba/?utm_source=claude_desktop",
+                    "authors": "Timothy Bower et al."
+                },
+                {
+                    "n": 130,
+                    "title": "Exploring HTTP/2 Header Compression",
+                    "url": "https://consensus.app/papers/details/w:0ceb6291-119c-41e3-a930-9af158aa0299/?utm_source=claude_desktop",
+                    "authors": "Kazuhiko Yamamoto et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -5910,6 +7602,72 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which approach can serve more clients at that delay?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-124",
+            "claim": "Whether server push or polling serves more clients depends on the delay clients accept: Server-Sent Events served more than twice as many clients as polling for immediate updates, but polling can serve more once a set delay is acceptable.",
+            "grade": "moderate",
+            "boundary": "An open data benchmark with up to 25,000 clients (Van de Vyvere) and a Node.js test with up to 1,000 clients (Effendi).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "Comparing a Polling and Push-Based Approach for Live Open Data Interfaces",
+                    "url": "https://consensus.app/papers/details/w:5c0e2b91-86f4-4b4b-b372-4cf46d1632b4/?utm_source=claude_desktop",
+                    "authors": "Brecht Van de Vyvere et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 155,
+                    "title": "Comparing the Performance of Polling and Websocket Approaches for Small-Scale Real-Time Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d0a26905-6913-46c8-92ea-65da642a93f4/?utm_source=claude_desktop",
+                    "authors": "Jessee Ryan Jacob Rompas Effendi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which approach used less server CPU in benchmarks?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-121",
+            "claim": "At high message rates or many clients, WebSocket delivers lower latency and uses less server CPU and memory than HTTP polling.",
+            "grade": "strong",
+            "boundary": "Lab benchmarks with up to 1,000 clients. A CPU-saturated server reversed the order in one thesis, where long polling did best (Tangen 2015).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 154,
+                    "title": "Comparison of WebSocket and HTTP protocol performance",
+                    "url": "https://consensus.app/papers/details/w:c0d470ed-4e18-4bc0-9a56-6fd1a8a3b180/?utm_source=claude_desktop",
+                    "authors": "Wojciech Łasocha et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 155,
+                    "title": "Comparing the Performance of Polling and Websocket Approaches for Small-Scale Real-Time Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d0a26905-6913-46c8-92ea-65da642a93f4/?utm_source=claude_desktop",
+                    "authors": "Jessee Ryan Jacob Rompas Effendi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 156,
+                    "title": "WEBSOCKETS VS. HTTP POLLING: IMPLICATIONS FOR HIGH-FREQUENCY DATA STREAMING APPLICATIONS",
+                    "url": "https://consensus.app/papers/details/w:3b70f3ae-a214-423f-8e1b-a123a31ff506/?utm_source=claude_desktop",
+                    "authors": "Ubon Asuquo Obonguko",
+                    "year": 2025
+                },
+                {
+                    "n": 157,
+                    "title": "Real-Time Transmission of GNSS Data in Web Applications Using Socket.IO",
+                    "url": "https://consensus.app/papers/details/w:93d77e70-3392-4727-b329-83fdf79a59da/?utm_source=claude_desktop",
+                    "authors": "Basil Andy Lease et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which change did developers classify more slowly?": [
         {
             "area": "api_design",
@@ -6003,6 +7761,46 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:aa84b7d8-ea9b-4973-bf5e-f85be17290b3/?utm_source=claude_desktop",
                     "authors": "Sebastian Kotstein and Christian Decker",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which delivery gave lower latency at high rates?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-121",
+            "claim": "At high message rates or many clients, WebSocket delivers lower latency and uses less server CPU and memory than HTTP polling.",
+            "grade": "strong",
+            "boundary": "Lab benchmarks with up to 1,000 clients. A CPU-saturated server reversed the order in one thesis, where long polling did best (Tangen 2015).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 154,
+                    "title": "Comparison of WebSocket and HTTP protocol performance",
+                    "url": "https://consensus.app/papers/details/w:c0d470ed-4e18-4bc0-9a56-6fd1a8a3b180/?utm_source=claude_desktop",
+                    "authors": "Wojciech Łasocha et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 155,
+                    "title": "Comparing the Performance of Polling and Websocket Approaches for Small-Scale Real-Time Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d0a26905-6913-46c8-92ea-65da642a93f4/?utm_source=claude_desktop",
+                    "authors": "Jessee Ryan Jacob Rompas Effendi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 156,
+                    "title": "WEBSOCKETS VS. HTTP POLLING: IMPLICATIONS FOR HIGH-FREQUENCY DATA STREAMING APPLICATIONS",
+                    "url": "https://consensus.app/papers/details/w:3b70f3ae-a214-423f-8e1b-a123a31ff506/?utm_source=claude_desktop",
+                    "authors": "Ubon Asuquo Obonguko",
+                    "year": 2025
+                },
+                {
+                    "n": 157,
+                    "title": "Real-Time Transmission of GNSS Data in Web Applications Using Socket.IO",
+                    "url": "https://consensus.app/papers/details/w:93d77e70-3392-4727-b329-83fdf79a59da/?utm_source=claude_desktop",
+                    "authors": "Basil Andy Lease et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -6357,6 +8155,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which pattern did practitioners rank among their most used?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-147",
+            "claim": "Microservice practitioners name the API gateway and Backend for Frontend as the microservice patterns that they use most.",
+            "grade": "moderate",
+            "boundary": "106 survey responses and 6 interviews with microservice practitioners.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 189,
+                    "title": "Design, monitoring, and testing of microservices systems: The practitioners’ perspective",
+                    "url": "https://consensus.app/papers/details/w:c399cba5-04ea-4fcd-b686-a1fcc0be4175/?utm_source=claude_desktop",
+                    "authors": "Muhammad Waseem et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which pattern did practitioners report using most?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-147",
+            "claim": "Microservice practitioners name the API gateway and Backend for Frontend as the microservice patterns that they use most.",
+            "grade": "moderate",
+            "boundary": "106 survey responses and 6 interviews with microservice practitioners.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 189,
+                    "title": "Design, monitoring, and testing of microservices systems: The practitioners’ perspective",
+                    "url": "https://consensus.app/papers/details/w:c399cba5-04ea-4fcd-b686-a1fcc0be4175/?utm_source=claude_desktop",
+                    "authors": "Muhammad Waseem et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which period do those HTTP/2 adoption figures describe?": [
         {
             "area": "api_design",
@@ -6555,6 +8391,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which use did that top-million crawl undercount?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-126",
+            "claim": "HTTP polling remains much more common than WebSocket on popular websites, and WebSocket adoption stalled in the two to three years before 2021.",
+            "grade": "moderate",
+            "boundary": "Front pages of the Tranco top one million sites, unauthenticated crawls. Authenticated and deep WebSocket use is undercounted.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "WebSocket Adoption and the Landscape of the Real-Time Web",
+                    "url": "https://consensus.app/papers/details/w:a1f586cc-9d8b-4ed8-8cd4-6f66f59828dd/?utm_source=claude_desktop",
+                    "authors": "Paul Murley et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which violation topped public API descriptions?": [
         {
             "area": "api_design",
@@ -6612,6 +8467,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Why did maintainers confirm their breaking changes?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-157",
+            "claim": "Library maintainers break their APIs on purpose: in a field study of 400 Java libraries, the 59 breaking changes that developers confirmed were mostly made to add features, to make the API simpler with fewer elements, or to improve maintainability.",
+            "grade": "moderate",
+            "boundary": "400 popular Java libraries watched for about four months, with answers from the developers of 19 projects. Not web APIs.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 198,
+                    "title": "Why and how Java developers break APIs",
+                    "url": "https://consensus.app/papers/details/w:9cb84fec-fb41-4012-95cb-e8653ead11ca/?utm_source=claude_desktop",
+                    "authors": "Aline Brito et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "Why did polled updates cost more bandwidth than WebSocket?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-122",
+            "claim": "Polling costs more bandwidth per update than WebSocket because each polled message carries full HTTP headers: one measured update cost about 82 bytes over WebSocket against an estimated 499 bytes with long polling.",
+            "grade": "moderate",
+            "boundary": "A crawl of the Tranco top one million sites (Murley) and a small packet-level test (Liu). The byte figures come from one site and are estimates.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "WebSocket Adoption and the Landscape of the Real-Time Web",
+                    "url": "https://consensus.app/papers/details/w:a1f586cc-9d8b-4ed8-8cd4-6f66f59828dd/?utm_source=claude_desktop",
+                    "authors": "Paul Murley et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 159,
+                    "title": "Research of Web Real-Time Communication Based on Web Socket",
+                    "url": "https://consensus.app/papers/details/w:7e70e1ea-2c33-496a-901b-617bf8873a92/?utm_source=claude_desktop",
+                    "authors": "Qigang Liu et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "Why do authors say hypermedia stays rare?": [
         {
             "area": "api_design",
@@ -6665,6 +8565,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Errors in timestamp-based HTTP header values",
                     "url": "https://consensus.app/papers/details/w:c798541c-b74c-427a-8fa8-3d6e65a27398/?utm_source=claude_desktop",
                     "authors": "Jeffrey C. Mogul"
+                }
+            ]
+        }
+    ],
+    "Why might most mined specs mislead you?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-83",
+            "claim": "Most published OpenAPI descriptions describe small APIs: across four sources with 1,275,568 valid specifications, the median path count was 3 to 8, with a long tail up to 2,882 paths.",
+            "grade": "moderate",
+            "boundary": "Specifications mined from GitHub, SwaggerHub, BigQuery and APIs.guru. Many are student projects or templates.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 100,
+                    "title": "APIstic: A Large Collection of OpenAPI Metrics",
+                    "url": "https://consensus.app/papers/details/w:b3a05330-cb6f-4b6c-ad7d-8fbe5a3ffc54/?utm_source=claude_desktop",
+                    "authors": "Souhaila Serbout et al.",
+                    "year": 2024
                 }
             ]
         }

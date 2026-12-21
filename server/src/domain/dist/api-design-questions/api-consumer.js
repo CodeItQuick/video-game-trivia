@@ -705,5 +705,203 @@ const apiConsumerQuestions = [
         tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
         explanation: 'Across thousands of websites, HTTP/3 gave a sizable gain over HTTP/2 mainly on high-latency, lossy or low-bandwidth networks. For REST API calls, it cut latency by up to 31.2 percent only under severe degradation.'
     },
+    {
+        setup: 'Your chat API serves hundreds of active clients. Each client polls the server every second.',
+        question: 'Which approach used less server CPU in benchmarks?',
+        a: 'HTTP polling',
+        b: 'Both equally',
+        c: 'WebSocket channels',
+        e: 'Neither measured',
+        mmr: 100,
+        tags: ['Query Styles', 'Push vs Polling'],
+        explanation: 'At high message rates or many clients, WebSocket used less server CPU and memory than HTTP polling and delivered lower latency. The benchmarks ran in labs with up to 1,000 clients.'
+    },
+    {
+        setup: 'Many consumers of your API stay on an old version for years.',
+        question: 'What did providers report this does to their API?',
+        a: 'Improves design',
+        b: 'Cuts costs',
+        c: 'Degrades design',
+        e: 'Speeds releases',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Old Versions'],
+        explanation: 'Providers said that consumers on outdated versions push the API toward design degradation, with tight coupling and consumer lock-in as the result. This is what participants report in interviews, not a measured design metric.'
+    },
+    {
+        setup: 'Your team weighs adopting published API design rules plus a linter that checks designs automatically.',
+        question: 'How did rules plus a linter affect requirement fulfillment?',
+        a: 'Lower',
+        b: 'Unchanged',
+        c: 'Higher',
+        e: 'Halved',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Linting'],
+        explanation: 'In a controlled experiment with 34 developers, design rules plus a linter gave higher requirement fulfillment than no protocol. The rules and linter came from one large provider.'
+    },
+    {
+        setup: 'You set Cache-Control on every response and trust that clients see it as sent.',
+        question: 'What did networks do to preset Cache-Control headers?',
+        a: 'Never touched',
+        b: 'Usually stripped',
+        c: 'Sometimes edited',
+        e: 'Often doubled',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Header Integrity'],
+        explanation: 'A 2017 measurement found that 25 percent of networks modified HTTP headers, and 5 percent edited a preset Cache-Control header. It measured networks, not servers, and it does not say how often API clients are affected.'
+    },
+    {
+        setup: 'Each poll of your API returns a two-field update inside a full HTTP response.',
+        question: 'What dominates the bytes of each polled update?',
+        a: 'Update fields',
+        b: 'TLS handshake',
+        c: 'HTTP headers',
+        e: 'JSON quoting',
+        mmr: 100,
+        tags: ['Query Styles', 'Bandwidth'],
+        explanation: 'Polling costs more bandwidth per update because each polled message carries full HTTP headers. One update cost an estimated 499 bytes with long polling against 82 bytes over WebSocket.'
+    },
+    {
+        setup: 'You build a client from a provider\'s hand-written OpenAPI file, a machine-readable API description.',
+        question: 'How complete were developer-written OpenAPI files found?',
+        a: 'Fully complete',
+        b: 'Over-detailed',
+        c: 'Often incomplete',
+        e: 'Mostly exact',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Spec Drift'],
+        explanation: 'Across 53 real APIs, generated specifications covered on average 43.54 percent more entities than the developer files, and designers report specs that are missing, vague or outdated. The figure is one tool\'s gain, not a direct count of gaps.'
+    },
+    {
+        setup: 'You join a team as its new API designer and ask how others learned the craft.',
+        question: 'How did professional API designers mostly learn design?',
+        a: 'University courses',
+        b: 'Certification programs',
+        c: 'Job experience',
+        e: 'Formal mentoring',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Designer Training'],
+        explanation: 'Interviews with 24 professionals at 7 major companies found that API designers mostly learn on the job with little formal training. The APIs were not limited to web APIs.'
+    },
+    {
+        setup: 'Your API docs say RESTful. A teammate says most public APIs that claim REST follow every constraint.',
+        question: 'How many claimed REST APIs complied strictly?',
+        a: 'About half',
+        b: 'Most of them',
+        c: 'Almost none',
+        e: 'About a quarter',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'REST Constraints'],
+        explanation: 'Of 500 websites that claim a REST API, judged from their documentation in 2018, only 0.8 percent complied strictly with every REST principle. The figure counts strict compliance, not partial adherence.'
+    },
+    {
+        setup: 'Your admin dashboard has five users. It refreshes a few times an hour.',
+        question: 'What did tests find WebSocket adds at this scale?',
+        a: 'Large latency gain',
+        b: 'Big CPU saving',
+        c: 'Negligible gain',
+        e: 'Lower memory use',
+        mmr: 100,
+        tags: ['Query Styles', 'Push vs Polling'],
+        explanation: 'With few clients or few messages, HTTP polling performed about as well as WebSocket. WebSocket then adds complexity without a measurable gain. The lab tests used small client counts.'
+    },
+    {
+        setup: 'You want your client to read the rate limits of an API from its OpenAPI description.',
+        question: 'How often do OpenAPI files declare rate limits?',
+        a: 'Almost always',
+        b: 'About half',
+        c: 'Almost never',
+        e: 'About a third',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limit Docs'],
+        explanation: 'Only 316 of 168,402 OpenAPI descriptions declared limit information through response headers, and OpenAPI has no construct for limits. Limits stated in prose docs exist but are not machine readable.'
+    },
+    {
+        setup: 'Your API shipped last month and you want aggregate feedback from all its users.',
+        question: 'What did interviewed API designers say they lack?',
+        a: 'Usage quotas',
+        b: 'Design rules',
+        c: 'Feedback tools',
+        e: 'Test servers',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Feedback'],
+        explanation: 'API designers reported that they lack tools to collect aggregate feedback after an API is released. The finding comes from interviews with 24 professionals.'
+    },
+    {
+        setup: 'You plan to gzip every response, even 40-byte JSON acknowledgements.',
+        question: 'What did compression do to tiny messages?',
+        a: 'Halved them',
+        b: 'No change',
+        c: 'Expanded them',
+        e: 'Corrupted them',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Compression'],
+        explanation: 'Below about 50 to 200 bytes, depending on the codec, compression expanded JSON-RPC messages. Larger payloads saved up to 50 percent. The tests used MCP payloads on embedded ARM hardware and edge transfers.'
+    },
+    {
+        setup: 'A teammate says server push always serves more clients than polling.',
+        question: 'What decided the winner in push and polling benchmarks?',
+        a: 'Server language',
+        b: 'Payload format',
+        c: 'Accepted delay',
+        e: 'Client browser',
+        mmr: 100,
+        tags: ['Query Styles', 'Push vs Polling'],
+        explanation: 'Whether server push or polling serves more clients depends on the delay clients accept. Push won for immediate updates, and polling can serve more once a set delay is acceptable.'
+    },
+    {
+        setup: 'A web API ships a new version. You regenerate your client library from its description.',
+        question: 'What share of version changes broke clients?',
+        a: 'Under 1 percent',
+        b: 'Over 90 percent',
+        c: 'About 30 percent',
+        e: 'About 50 percent',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Breaking Changes'],
+        explanation: 'In 13 version increments with 3,896 changes, 1,132 broke clients, about 29 percent. Of those, 424 needed manual migration guidance. The data covers generated Swift clients for OpenAPI and Apodini services.'
+    },
+    {
+        setup: 'A client tool reads your OpenAPI description, a machine-readable API spec, to validate parameters before calling.',
+        question: 'How often do published OpenAPI parameters declare constraints?',
+        a: 'Nearly always',
+        b: 'About half',
+        c: 'Quite rarely',
+        e: 'Never',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'OpenAPI Constraints'],
+        explanation: 'Of 721,320 parameters in 2,501 published OpenAPI documents, only 15.2 percent declared any machine-checkable constraint. The study is a preprint.'
+    },
+    {
+        setup: 'You add long cache lifetimes so that repeat visits reuse earlier responses.',
+        question: 'How much downstream traffic did client caching save on average?',
+        a: 'About a tenth',
+        b: 'About a quarter',
+        c: 'Over half',
+        e: 'Nearly all',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'Around 2010, active measurements of popular websites found that client-side caching cut the downstream traffic of a repeat page load by more than half on average. The saving ranged from extreme to none across sites.'
+    },
+    {
+        setup: 'Your client polls the order-status endpoint every 30 seconds.',
+        question: 'What sets the update delay that polling clients see?',
+        a: 'Payload size',
+        b: 'Server language',
+        c: 'Request interval',
+        e: 'Header count',
+        mmr: 100,
+        tags: ['Query Styles', 'Update Latency'],
+        explanation: 'Polling latency is bounded by the polling interval. Median update latency tracked the interval and rose as the interval grew. Push delivered updates sooner.'
+    },
+    {
+        setup: 'Your team plans one microservice front door for web and mobile clients.',
+        question: 'Which pattern did practitioners report using most?',
+        a: 'Shared database',
+        b: 'Service mesh',
+        c: 'API gateway',
+        e: 'Event sourcing',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Gateway Patterns'],
+        explanation: 'In 106 survey responses and 6 interviews, microservice practitioners named the API gateway and Backend for Frontend as the patterns they use most. The survey reports use, not whether the patterns work better.'
+    },
 ];
 exports.default = apiConsumerQuestions;

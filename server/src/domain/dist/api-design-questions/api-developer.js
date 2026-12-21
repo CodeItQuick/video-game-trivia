@@ -705,5 +705,203 @@ const apiDeveloperQuestions = [
         tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
         explanation: 'On fast networks HTTP/3 can be slower than HTTP/2. In a 2026 cloud REST benchmark on a good network, HTTP/2 had up to 29.3 percent lower latency. Over high-speed links, the QUIC and HTTP/3 stack lost up to 45.2 percent of its data rate.'
     },
+    {
+        setup: 'Your Node.js API must serialize responses quickly. A teammate insists binary formats always beat JSON there.',
+        question: 'How did JSON perform in Node.js benchmarks?',
+        a: 'Very poorly',
+        b: 'Below average',
+        c: 'Exceptionally well',
+        e: 'Unusably slow',
+        mmr: 200,
+        tags: ['Query Styles', 'Serialization'],
+        explanation: 'Benchmarks found that JSON performed exceptionally well in Node.js. The runtime and the library change speed as much as the format does. The tests covered three runtimes and 49 libraries.'
+    },
+    {
+        setup: 'You need to know how a new rate limit changes client failure rates before launch.',
+        question: 'What did one model show about predicting that effect?',
+        a: 'Not predictable',
+        b: 'Only by trial',
+        c: 'Workload predicts it',
+        e: 'Random each time',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limit Impact'],
+        explanation: 'One analytical model predicted client success and failure rates from the workload and the limit with a low error, in two experiments. It covers microservice back ends only, and few studies measure the effect at all.'
+    },
+    {
+        setup: 'A teammate says your OpenAPI file validates, so agent clients know every parameter limit.',
+        question: 'What share of published parameters declare checkable constraints?',
+        a: 'About 75 percent',
+        b: 'About 50 percent',
+        c: 'About 15 percent',
+        e: 'About 95 percent',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'OpenAPI Constraints'],
+        explanation: 'Only 15.2 percent of parameters in 2,501 published OpenAPI documents declared a machine-checkable constraint, and 7.5 percent an enumeration. A valid document can still leave limits out.'
+    },
+    {
+        setup: 'Before you enable compression on your API, you check what top websites do.',
+        question: 'What share of top websites used HTTP compression?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Nearly all',
+        e: 'About half',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Compression'],
+        explanation: 'In 2014, over 95 percent of the top 500 websites used HTTP compression, which saved about 75 percent of page traffic. The data is from top websites and mobile apps, not from your API.'
+    },
+    {
+        setup: 'A Java web application kept REST and swapped JSON for Protocol Buffers.',
+        question: 'By how much did that swap shrink payload size?',
+        a: 'About 5 percent',
+        b: 'About 20 percent',
+        c: 'About 70 percent',
+        e: 'About 99 percent',
+        mmr: 200,
+        tags: ['Query Styles', 'Serialization'],
+        explanation: 'Payload size fell by 60 to 80 percent, and response time fell by a similar amount. The evidence is two Java applications and one microservice platform in local test environments.'
+    },
+    {
+        setup: 'Your team wants one rate limit enforced across many gateway nodes. It fears the overhead.',
+        question: 'How much latency did distributed limiting add?',
+        a: 'About 50 percent',
+        b: 'About double',
+        c: 'Under 3 percent',
+        e: 'About 20 percent',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Distributed Limits'],
+        explanation: 'A load balancer approach kept latency overhead below 1 percent in some configurations, and distributed limiters policed thousands of flows with less than 3 percent overhead. Overhead depends on configuration and state synchronization.'
+    },
+    {
+        setup: 'Your schema declares a parameter maximum that tools can check, rather than stating it in prose.',
+        question: 'How often did checkable constraints yield an honest error?',
+        a: 'Sometimes',
+        b: 'Rarely',
+        c: 'Always',
+        e: 'Never',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Error Responses'],
+        explanation: 'Machine-checkable constraints returned an honest error in 111 of 111 cases against live endpoints. The test used 219 schema-derived perturbations through one aggregation layer.'
+    },
+    {
+        setup: 'Your API sends many small JSON-RPC messages. You consider compressing them all.',
+        question: 'Below what size did compression stop paying?',
+        a: 'About 5 bytes',
+        b: 'About 10 KB',
+        c: 'About 100 bytes',
+        e: 'About 1 MB',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Compression'],
+        explanation: 'Below about 50 to 200 bytes, depending on the codec, compression expanded JSON-RPC messages instead of shrinking them. Larger payloads saved up to 50 percent. The tests used embedded ARM hardware and edge transfers.'
+    },
+    {
+        setup: 'Your trading feed pushes thousands of messages a second to many clients.',
+        question: 'Which delivery gave lower latency at high rates?',
+        a: 'HTTP polling',
+        b: 'Equal latency',
+        c: 'WebSocket channels',
+        e: 'Batch downloads',
+        mmr: 200,
+        tags: ['Query Styles', 'Push vs Polling'],
+        explanation: 'Lab benchmarks with up to 1,000 clients found that WebSocket delivers lower latency than HTTP polling at high message rates. It also used less CPU and memory. One thesis found a different order on a CPU-saturated server.'
+    },
+    {
+        setup: 'Your team keeps every old field and endpoint to stay backward compatible.',
+        question: 'What did 9 of 17 practitioners say this adds?',
+        a: 'Faster releases',
+        b: 'Less testing',
+        c: 'Technical debt',
+        e: 'Lower costs',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Compatibility Cost'],
+        explanation: 'Nine of 17 practitioners in 11 companies said that backward compatibility increases technical debt in the APIs they publish. Compatibility has a cost. The data is interviews.'
+    },
+    {
+        setup: 'Your production OpenAPI files pass structural validation. A teammate says that proves the documentation is sound.',
+        question: 'What did an assessment of valid production specs find?',
+        a: 'No deficiencies',
+        b: 'Rare deficiencies',
+        c: 'Deficiencies everywhere',
+        e: 'Only typos',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Documentation Smells'],
+        explanation: 'An assessment of 16 structurally valid production APIs found 2,450 documentation and REST smells, with deficiencies in every operation. The study covers one organization.'
+    },
+    {
+        setup: 'You trim repeated HTTP/1.1 headers from the traffic between your clients and your server.',
+        question: 'Where did removing redundant headers save most?',
+        a: 'Replies',
+        b: 'Both equally',
+        c: 'Requests',
+        e: 'Neither',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Header Integrity'],
+        explanation: 'In one departmental HTTP/1.1 server log, removing redundant headers cut requests to 55 to 60 percent of their size but saved only 1 to 5 percent on replies. The log comes from before HTTP/2 header compression.'
+    },
+    {
+        setup: 'Your notification API uses long polling, so every update arrives in a full HTTP response.',
+        question: 'Why did polled updates cost more bandwidth than WebSocket?',
+        a: 'Larger payloads',
+        b: 'Slower TLS',
+        c: 'Repeated headers',
+        e: 'Extra compression',
+        mmr: 200,
+        tags: ['Query Styles', 'Bandwidth'],
+        explanation: 'Each polled message carries full HTTP headers, which WebSocket frames do not repeat. A measured update cost about 82 bytes over WebSocket and an estimated 499 bytes with long polling.'
+    },
+    {
+        setup: 'A teammate says that any breaking change in a library is a mistake.',
+        question: 'Why did maintainers confirm their breaking changes?',
+        a: 'By accident',
+        b: 'Tool errors',
+        c: 'New features',
+        e: 'Legal reasons',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Intentional Breaks'],
+        explanation: 'In 400 Java libraries, the 59 breaking changes that developers confirmed were mostly made to add features, to simplify the API or to improve maintainability. These are library APIs, not web APIs.'
+    },
+    {
+        setup: 'LLM agents call your API. You add machine-readable recovery suggestions to validation errors.',
+        question: 'How did recovery suggestions change agent completion on Anthropic models?',
+        a: 'No change',
+        b: 'Small drop',
+        c: 'Large gain',
+        e: 'Small gain',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Agent Clients'],
+        explanation: 'Machine-readable recovery suggestions raised LLM agent task completion by 36.7 to 40.0 percentage points over plain-English diagnoses on Anthropic models. It was a pilot on author-built APIs.'
+    },
+    {
+        setup: 'Your API leaves expiry times to browser heuristics, so clients guess how long to cache.',
+        question: 'What did cache studies blame for poor performance?',
+        a: 'Stale data',
+        b: 'Large headers',
+        c: 'Redundant transfers',
+        e: 'Slow DNS',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'Crawls of hundreds of websites for mobile browsing, and a large WebTV client trace, found redundant transfers and miscached resources to be major causes of poor client-side cache performance. Short or heuristic expiry times made clients download unchanged content again.'
+    },
+    {
+        setup: 'A teammate wants WebSocket for an internal tool with ten clients. She says it is better at any scale.',
+        question: 'How did polling compare with WebSocket for few clients?',
+        a: 'Far worse',
+        b: 'Unusable',
+        c: 'About equal',
+        e: 'Twice as costly',
+        mmr: 200,
+        tags: ['Query Styles', 'Push vs Polling'],
+        explanation: 'Lab tests with small client counts found that polling performs about as well as WebSocket. The WebSocket advantage appears at high message rates or many clients, not at any scale.'
+    },
+    {
+        setup: 'Your Java library build runs a backward compatibility checker, and it passes.',
+        question: 'What did a benchmark find about compatibility checkers?',
+        a: 'Catch everything',
+        b: 'Too strict',
+        c: 'Miss breaks',
+        e: 'Always disagree',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Compatibility Tools'],
+        explanation: 'Every Java compatibility tool in one benchmark failed to detect certain incompatibilities, and the tools were few and rarely maintained. A pass is not proof. The benchmark covers Java tools, not web API tools.'
+    },
 ];
 exports.default = apiDeveloperQuestions;

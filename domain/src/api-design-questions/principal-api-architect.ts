@@ -703,6 +703,204 @@ const principalApiArchitectQuestions = [
         tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
         explanation: 'Concatenation, embedding and sharding remained useful under HTTP/2 in most non-extreme cases, and sharding made HTTP/2 more resilient to loss and jitter. The evidence is web page loads from 2015 to 2020.'
     },
+    {
+        setup: 'You plan to set a bandwidth budget from the 82 against 499 byte figures.',
+        question: 'How broad is the source of those byte figures?',
+        a: 'All top sites',
+        b: 'Many protocols',
+        c: 'One site',
+        e: 'Every browser',
+        mmr: 400,
+        tags: ['Query Styles', 'Bandwidth'],
+        explanation: 'The byte figures come from one site and are estimates. The header overhead of polling is a general mechanism, but the exact numbers do not generalize to your traffic.'
+    },
+    {
+        setup: 'Your API keeps every field forever. Leadership calls backward compatibility free.',
+        question: 'How many of 17 practitioners linked compatibility to debt?',
+        a: 'None',
+        b: 'Two',
+        c: 'Nine',
+        e: 'All 17',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Compatibility Cost'],
+        explanation: 'Nine of 17 practitioners in 11 companies said that backward compatibility increases technical debt in the APIs they publish. It is interview data, and it shows a cost that a majority named.'
+    },
+    {
+        setup: 'Your CTO wants to quote the 2,450 smells finding as an industry-wide rate.',
+        question: 'What scope does the smell assessment cover?',
+        a: 'Whole industry',
+        b: 'Public APIs',
+        c: 'One organization',
+        e: 'Open-source projects',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Study Scope'],
+        explanation: 'The assessment covered one organization\'s microservice ecosystem with an LLM-based detector. It is a preprint and does not give an industry-wide rate.'
+    },
+    {
+        setup: 'Naive HTTP/2 stream prioritization in some browsers slowed visual load times.',
+        question: 'How much slower was the median visual load?',
+        a: 'About 2%',
+        b: 'About 10%',
+        c: 'Over 25%',
+        e: 'Over 200%',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Naive prioritization schemes gave over 25 percent slower median visual load times. The cause was the implementation, not the protocol. The tests used 40 realistic pages on emulated networks in 2017 and 2018.'
+    },
+    {
+        setup: 'Your clients accept updates up to one minute late.',
+        question: 'Which approach can serve more clients at that delay?',
+        a: 'Server push',
+        b: 'Exactly equal',
+        c: 'Client pulls',
+        e: 'Neither approach',
+        mmr: 400,
+        tags: ['Query Styles', 'Push vs Polling'],
+        explanation: 'Push served more clients for immediate updates. Once a set delay is acceptable, polling can serve more. The answer depends on the delay clients accept.'
+    },
+    {
+        setup: 'Your team extends APIs by duplicating endpoints instead of breaking them.',
+        question: 'How many of 17 practitioners extended APIs this way?',
+        a: 'One',
+        b: 'Four',
+        c: 'Eleven',
+        e: 'All 17',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Extension'],
+        explanation: 'All 17 practitioners planned workarounds before a breaking change, and 11 extended the API by adding or duplicating endpoints, messages and fields. The data comes from 11 companies with microservice APIs.'
+    },
+    {
+        setup: 'Recovery hints in error bodies lifted agent completion sharply on Anthropic models. Your lead expects the same everywhere.',
+        question: 'What did the recovery hints do on gpt-4o-mini?',
+        a: 'Larger lift',
+        b: 'Same lift',
+        c: 'Insignificant lift',
+        e: 'Worse results',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Agent Clients'],
+        explanation: 'The lift was not significant on gpt-4o-mini. The pilot used three LLMs, ten adversarial tasks and author-built APIs, and it covers agent clients only.'
+    },
+    {
+        setup: 'You weigh HTTP/2 for a fleet on lossy rural links. A teammate cites the HTTP/2 loss studies.',
+        question: 'What does that HTTP/2 loss evidence not cover?',
+        a: 'Smartphones',
+        b: 'Proxied traffic',
+        c: 'API traffic',
+        e: 'Page loads',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'HTTP/2 lost its advantage over HTTP/1.1 as loss rose in tests of cloned web pages on smartphones and in a review of measurements. The evidence does not cover API traffic.'
+    },
+    {
+        setup: 'You cite the top-million crawl to argue that logged-in apps barely use WebSocket.',
+        question: 'Which use did that top-million crawl undercount?',
+        a: 'Front-page polling',
+        b: 'Public pages',
+        c: 'Authenticated use',
+        e: 'Script tags',
+        mmr: 400,
+        tags: ['Query Styles', 'Adoption'],
+        explanation: 'The crawl visited front pages without logging in. Authenticated and deep WebSocket use is undercounted, so the crawl cannot show how logged-in apps behave.'
+    },
+    {
+        setup: 'A JSON subschema checker compares an old and a new schema without any data.',
+        question: 'On what share of real pairs did it answer?',
+        a: 'About 50 percent',
+        b: 'About 70 percent',
+        c: 'About 94 percent',
+        e: 'About 20 percent',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Schema Checks'],
+        explanation: 'The checker answered for 93.5 percent of thousands of real schema pairs, was correct whenever it answered, and found 43 unknown bugs. The schemas came from several domains, web APIs among them.'
+    },
+    {
+        setup: 'Across 150 MCP servers, researchers counted error messages that tell the caller a next step.',
+        question: 'What share of 3,001 MCP errors gave a next step?',
+        a: 'Nearly all',
+        b: 'About two thirds',
+        c: 'About a third',
+        e: 'Almost none',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Agent Clients'],
+        explanation: '949 of 3,001 error messages, about a third, gave a next step. The study covers 150 widely used MCP servers and agent clients only.'
+    },
+    {
+        setup: 'On a badly degraded link, HTTP/3 cut the latency of your REST API calls.',
+        question: 'What was the largest latency cut measured?',
+        a: 'About 5%',
+        b: 'About 75%',
+        c: 'About 31%',
+        e: 'About 95%',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'In controlled 2026 REST API benchmarks, HTTP/3 cut latency by up to 31.2 percent, and only under severe degradation. On good networks the gain was not sizable.'
+    },
+    {
+        setup: 'A Telegram bot study compared webhooks with polling at rising request counts.',
+        question: 'Above about what load did webhooks win?',
+        a: 'About 10 requests',
+        b: 'About 100 requests',
+        c: 'About 1,000 requests',
+        e: 'About 1,000,000 requests',
+        mmr: 400,
+        tags: ['Query Styles', 'Webhooks'],
+        explanation: 'In the bot comparison, webhooks won above about 1,000 incoming requests. The gap between webhooks and polling grows with traffic. The study is small.'
+    },
+    {
+        setup: 'Your Java library relies on one compatibility checker to approve every release.',
+        question: 'What did a benchmark find about Java compatibility tools?',
+        a: 'All complete',
+        b: 'Well maintained',
+        c: 'All incomplete',
+        e: 'Mostly redundant',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Compatibility Tools'],
+        explanation: 'Every Java compatibility tool in one compact benchmark failed to detect certain incompatibilities, and the tools were few and rarely maintained. The benchmark covers Java library tools, not web API tools.'
+    },
+    {
+        setup: 'A prototype REST linter ran against 111 violations that seven API experts built.',
+        question: 'What was the linter\'s lowest recall for one rule?',
+        a: 'About 5 percent',
+        b: 'About 90 percent',
+        c: 'About 46 percent',
+        e: 'About 68 percent',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Linting'],
+        explanation: 'Recall ranged from 46 to 100 percent per rule. 68 percent is the overall recall across all 14 rules, not the lowest.'
+    },
+    {
+        setup: 'On a good network, your REST benchmark compares HTTP/2 with HTTP/3.',
+        question: 'At most, how much lower was HTTP/2 latency?',
+        a: 'About 2%',
+        b: 'About 10%',
+        c: 'About 29%',
+        e: 'About 80%',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'In a controlled 2026 cloud REST benchmark on a good network, HTTP/2 had up to 29.3 percent lower latency than HTTP/3. Over high-speed links the QUIC stack also lost up to 45.2 percent of its data rate.'
+    },
+    {
+        setup: 'A teammate credits the gRPC style for its stable tail latency in two benchmarks.',
+        question: 'What else differed between gRPC and REST there?',
+        a: 'Client count',
+        b: 'Server hardware',
+        c: 'HTTP version',
+        e: 'Test duration',
+        mmr: 400,
+        tags: ['Query Styles', 'Binary Protocols'],
+        explanation: 'REST ran on HTTP/1.1 in both benchmarks, while gRPC runs on HTTP/2. The protocol version is confounded with the style, so the stability gain cannot be credited to the style alone.'
+    },
+    {
+        setup: 'Your architects propose full semantic versions in every microservice endpoint path.',
+        question: 'How many of 17 practitioners used plain integers?',
+        a: 'Two',
+        b: 'Five',
+        c: 'Twelve',
+        e: 'All 17',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Versioning'],
+        explanation: 'Twelve of 17 practitioners used integers such as v1 and v2, and the endpoint carried only the major version. All of them raised the version on a breaking change. The data is interviews in 11 companies.'
+    },
 ];
 
 export default principalApiArchitectQuestions;

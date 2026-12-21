@@ -703,6 +703,204 @@ const apiDesignerQuestions = [
         tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
         explanation: 'Internet-wide scans in 2017 found only a few hundred of 5.38 million HTTP/2 domains using server push. Where it was used, push sped up some pages and slowed others.'
     },
+    {
+        setup: 'Your Kafka pipeline sends JSON events. A teammate proposes Protocol Buffers instead.',
+        question: 'How did Protocol Buffers serialization speed compare with JSON?',
+        a: 'Slower',
+        b: 'Equal',
+        c: 'Faster',
+        e: 'Unstable',
+        mmr: 300,
+        tags: ['Query Styles', 'Serialization'],
+        explanation: 'Benchmarks in Rust, Java, PHP, JavaScript and Ada, and a Kafka pipeline, found that Protocol Buffers serialize faster than JSON and give smaller messages. Deserialization was not always faster.'
+    },
+    {
+        setup: 'A teammate says your OpenAPI description can only add operations as it ages.',
+        question: 'How often did mined API histories show shrinking?',
+        a: 'Never',
+        b: 'Always',
+        c: 'Sometimes',
+        e: 'Yearly',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API Growth'],
+        explanation: 'Mined histories of up to seven years show that web APIs mostly grow in operations, but some shrink. The study counts operations only, in public repositories.'
+    },
+    {
+        setup: 'An assessment checked about 600 operations in 16 valid production APIs for documentation smells.',
+        question: 'How many assessed operations had a deficiency?',
+        a: 'About a tenth',
+        b: 'About half',
+        c: 'All operations',
+        e: 'None',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Documentation Smells'],
+        explanation: 'Every analyzed operation had a deficiency, with 2,450 smells across about 600 endpoints. An LLM-based detector that practitioners validated did the assessment.'
+    },
+    {
+        setup: 'After a move to HTTP/2, you test whether domain sharding still helps on bad networks.',
+        question: 'What did sharding do under loss and jitter?',
+        a: 'Hurt badly',
+        b: 'Did nothing',
+        c: 'Added resilience',
+        e: 'Broke streams',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Studies of page loads from 2015 to 2020 found that sharding made HTTP/2 more resilient to loss and jitter. Concatenation, embedding and sharding remained useful in most non-extreme cases.'
+    },
+    {
+        setup: 'You benchmark one serialization format with several different libraries in Java.',
+        question: 'How much did libraries for the same format differ?',
+        a: 'Barely at all',
+        b: 'Within 5 percent',
+        c: 'Very widely',
+        e: 'Only in size',
+        mmr: 300,
+        tags: ['Query Styles', 'Serialization'],
+        explanation: 'Libraries for the same format differed hugely in processing time. A study of 49 libraries in four languages found this. The library choice can matter as much as the format.'
+    },
+    {
+        setup: 'Your mobile and web clients need different response shapes from the same services.',
+        question: 'Which pattern did practitioners rank among their most used?',
+        a: 'Shared database',
+        b: 'Distributed transactions',
+        c: 'Backend for Frontend',
+        e: 'Service locator pattern',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Gateway Patterns'],
+        explanation: 'In 106 survey responses and 6 interviews, practitioners named the API gateway and Backend for Frontend as the microservice patterns they use most. The survey reports use, not outcomes.'
+    },
+    {
+        setup: 'Your validation errors give plain-English diagnoses. You test machine-readable recovery hints with LLM agents instead.',
+        question: 'Roughly how big was the gain on Anthropic models?',
+        a: 'About 2 points',
+        b: 'About 10 points',
+        c: 'About 40 points',
+        e: 'About 80 points',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Agent Clients'],
+        explanation: 'On Anthropic models, task completion rose by 36.7 to 40.0 percentage points. The lift was not significant on gpt-4o-mini, and the pilot used 30 runs per cell.'
+    },
+    {
+        setup: 'Your field users face high packet loss. A teammate assumes HTTP/2 always wins.',
+        question: 'Under high loss, which protocol can be faster?',
+        a: 'HTTP/2',
+        b: 'HTTP/2 push',
+        c: 'HTTP/1.1',
+        e: 'WebSockets',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'HTTP/2 loses its advantage as packet loss rises, and under high loss HTTP/1.1 can be faster. The evidence is cloned web pages on smartphones and a review of measurements, not API traffic.'
+    },
+    {
+        setup: 'One measured update cost about 82 bytes over WebSocket.',
+        question: 'What did long polling cost for that update?',
+        a: 'About 90 bytes',
+        b: 'About 82 bytes',
+        c: 'About 500 bytes',
+        e: 'About 5,000 bytes',
+        mmr: 300,
+        tags: ['Query Styles', 'Bandwidth'],
+        explanation: 'The same update was estimated at 499 bytes with long polling, because each polled message carries full HTTP headers. The figures come from one site and are estimates.'
+    },
+    {
+        setup: 'Your API must tolerate bursts but cap long-run use, and memory is tight.',
+        question: 'What decides the right rate limiting algorithm?',
+        a: 'Industry standard',
+        b: 'Newest algorithm',
+        c: 'Workload trade-offs',
+        e: 'Vendor default',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limiting'],
+        explanation: 'Comparisons found no algorithm best in every case. The choice depends on burst tolerance, accuracy, memory and ease of implementation. They used synthetic traffic.'
+    },
+    {
+        setup: 'A REST linter for OpenAPI files flags a design violation.',
+        question: 'How often were the linter\'s flags correct?',
+        a: 'One in four',
+        b: 'Two in three',
+        c: 'Nine in ten',
+        e: 'One in two',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Linting'],
+        explanation: 'The linter reached 91 percent precision, so about nine in ten flags were correct. Its recall was lower, at 68 percent.'
+    },
+    {
+        setup: 'Your REST API runs on good networks. A vendor promises that HTTP/3 will cut its latency.',
+        question: 'When did HTTP/3 cut REST latency by 31.2%?',
+        a: 'Good networks',
+        b: 'Every network',
+        c: 'Severe degradation',
+        e: 'Idle links',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'In controlled 2026 benchmarks, HTTP/3 cut REST API latency by up to 31.2 percent only under severe network degradation. Across thousands of websites, its gain was sizable only on high-latency, lossy or low-bandwidth networks.'
+    },
+    {
+        setup: 'Your polling endpoint will grow from 50 to 10,000 messages a minute.',
+        question: 'Below what message count did polling match WebSocket?',
+        a: 'About 10,000',
+        b: 'About 1,000',
+        c: 'About 100',
+        e: 'Any count',
+        mmr: 300,
+        tags: ['Query Styles', 'Push vs Polling'],
+        explanation: 'Polling matched WebSocket in tests with small client counts and fewer than about 100 messages. Past that point the parity was not shown, and at high rates WebSocket did better.'
+    },
+    {
+        setup: 'You choose between a sliding window log and a token bucket for a million users.',
+        question: 'How does the log\'s memory compare to the bucket\'s?',
+        a: 'About equal',
+        b: 'About half',
+        c: 'About 50 times',
+        e: 'About 2 times',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Limiter Memory'],
+        explanation: 'At a limit of 100, the log needs about 800 MB and the bucket about 16 MB, because the log stores one timestamp per request. The figures come from arithmetic and a Redis implementation.'
+    },
+    {
+        setup: 'You plan to learn API design norms by mining published OpenAPI specs from GitHub.',
+        question: 'Why might most mined specs mislead you?',
+        a: 'Too large',
+        b: 'Too recent',
+        c: 'Too small',
+        e: 'Too formal',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Spec Size'],
+        explanation: 'Most mined OpenAPI descriptions describe small APIs, with a median of 3 to 8 paths. Many are student projects or templates.'
+    },
+    {
+        setup: 'Your API servers sit on high-speed links. You test the QUIC and HTTP/3 stack on them.',
+        question: 'How much data rate did the HTTP/3 stack lose?',
+        a: 'No loss',
+        b: 'About 5%',
+        c: 'About 45%',
+        e: 'Over 90%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Over high-speed wired and cellular links in 2024, the QUIC and HTTP/3 stack lost up to 45.2 percent of its data rate. On fast networks HTTP/3 can be slower than HTTP/2.'
+    },
+    {
+        setup: 'An open data benchmark compared SSE server push with polling for immediate updates.',
+        question: 'How many clients did SSE serve relative to polling?',
+        a: 'About equal',
+        b: 'Slightly fewer',
+        c: 'Over twice',
+        e: 'Half as many',
+        mmr: 300,
+        tags: ['Query Styles', 'Push vs Polling'],
+        explanation: 'Server-Sent Events served more than twice as many clients as polling for immediate updates. The benchmark ran with up to 25,000 clients. Polling can serve more once a delay is acceptable.'
+    },
+    {
+        setup: 'You plan a rate limit change and look for studies of its effect on clients.',
+        question: 'How many studies measure rate limit impact on clients?',
+        a: 'Hundreds',
+        b: 'Dozens',
+        c: 'Few',
+        e: 'Thousands',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limit Impact'],
+        explanation: 'Few studies measure the effect of a rate limit on client success and failure rates. One model predicts it with a low error from the workload and the limit, for microservice back ends.'
+    },
 ];
 
 export default apiDesignerQuestions;
