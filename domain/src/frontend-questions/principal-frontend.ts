@@ -56,9 +56,9 @@ const principalFrontendQuestions = [
             'any tool or threshold, does not reach the problems that only users find.'
     },
     {
-        setup: 'Two trained evaluators audit the same page against WCAG and disagree on many success criteria.',
-        question: 'How common is that disagreement?',
-        a: 'Very rare',
+        setup: 'Trained evaluators audited the same content against WCAG, and their judgments often split.',
+        question: 'On what share of criteria did agreement stay under 80 percent?',
+        a: 'Almost none',
         b: 'About one fifth',
         c: 'Most criteria',
         e: 'About one third',
@@ -84,7 +84,7 @@ const principalFrontendQuestions = [
             'years. Borrow the method and measure your own coefficient.'
     },
     {
-        setup: 'Your team sets one page-speed budget and applies it to every page and every device.',
+        setup: 'Your team sets one page-speed budget and applies it to every user and every visit.',
         question: 'What does that assumption miss?',
         a: 'Server and network',
         b: 'Cache and CDN',
@@ -112,9 +112,9 @@ const principalFrontendQuestions = [
             'except on the familiar site.'
     },
     {
-        setup: 'A page scores 98 in the lab. Field data shows mobile users leaving before it responds.',
-        question: 'What does the lab score prove?',
-        a: 'Real user speed',
+        setup: 'A page scores 98 on a load metric built for desktop. Field data shows mobile users leaving before it responds.',
+        question: 'What does that desktop score prove?',
+        a: 'Fast mobile loads',
         b: 'Server health',
         c: 'Little about mobile',
         e: 'Correct budget setting',
@@ -122,8 +122,8 @@ const principalFrontendQuestions = [
         tags: ['Load & Field Performance', 'Mobile'],
         explanation: 'Quality-of-experience metrics designed for desktop do not estimate the mobile experience: metrics ' +
             'built around fast initiation or fast completion of page load fail there, and measuring only the ' +
-            'above-the-fold area is not enough either. A lab number is a measurement of the lab. It is evidence about ' +
-            'the desktop case at best, and about mobile it says very little.'
+            'above-the-fold area is not enough either. It is a single study, and a desktop score ' +
+            'says very little about the mobile experience.'
     },
     {
         setup: 'A proposal claims that removing front-end code smells will end most of your bug reports.',
@@ -217,7 +217,7 @@ const principalFrontendQuestions = [
         explanation: 'A repository study of 604 GitHub projects found TypeScript applications with better code quality and understandability, but not lower bug proneness or faster bug resolution. The bug fix commit ratio was 0.206 for TypeScript against 0.126 for JavaScript. It is correlational, and project complexity and developer experience were not controlled.'
     },
     {
-        setup: 'Your TypeScript codebase uses the any type, which switches off type checking, in many places.',
+        setup: 'A study counted uses of the any type, which switches off type checking, across TypeScript applications.',
         question: 'How strongly did any usage correlate with worse code quality?',
         a: 'Very strongly',
         b: 'Almost perfectly',
@@ -261,7 +261,7 @@ const principalFrontendQuestions = [
         explanation: 'A study classified 469 responsive layout failure reports over 45 pages into true positives, false positives and issues a human cannot see. Many reported failures were not visible, so the reports need visual confirmation before anyone acts on them. Automated visual classification was less subjective than the manual process.'
     },
     {
-        setup: 'Search-based tools repair CSS presentation failures automatically, such as text that overflows after translation.',
+        setup: 'Your site ships in many languages, and a search-based tool offers to repair the CSS where translated text breaks the layout.',
         question: 'What share of detected failures did such repair resolve?',
         a: 'About 10 percent',
         b: 'About 30 percent',
@@ -294,7 +294,7 @@ const principalFrontendQuestions = [
         explanation: 'Across 19 frameworks, embedded style rules ranged from 39.5% of sites for Google Web Toolkit to 90.07% for Wordpress, a spread of about 50 points. Hard-coded values, by contrast, appeared on nearly every site for every framework. Smell prevalence depends on the smell.'
     },
     {
-        setup: 'A trivial npm package of a few lines sits in central files of many projects.',
+        setup: 'A trivial npm package has only a few lines of code.',
         question: 'At worst, how much of npm can one removal affect?',
         a: 'About 1 percent',
         b: 'Under 0.1 percent',
@@ -305,7 +305,7 @@ const principalFrontendQuestions = [
         explanation: 'Mining JavaScript projects found many external API calls in central project files going to trivial packages, and removing a single one can affect about 29% of the npm ecosystem. That figure is a worst case for some packages, not the average.'
     },
     {
-        setup: 'An analysis of 91 CommonJS packages checked which of their 50,488 dependencies were bloated, meaning never used.',
+        setup: 'A study of 91 CommonJS packages sorted their bloated dependencies, those never used, by where they sat in the tree.',
         question: 'Where did most of the dependency bloat sit?',
         a: 'Direct dependencies',
         b: 'Dev dependencies',
@@ -316,7 +316,7 @@ const principalFrontendQuestions = [
         explanation: 'About 50.6% of the dependencies were bloated, 13.8% of direct ones against 51.3% of indirect ones. The same shape replicated in Maven and PyPI. The study was of server-side npm, and client bundles were not measured.'
     },
     {
-        setup: 'A benchmark compared Angular, React, Vue, Svelte and Blazor as the input to their render loops grew. The largest gaps appeared only under some conditions.',
+        setup: 'You compare five front-end frameworks, including Svelte and Blazor, with one published rendering benchmark. Its largest gaps appeared only under some conditions.',
         question: 'How large did framework performance gaps get on one task?',
         a: 'A few percent',
         b: 'About double',
@@ -360,7 +360,7 @@ const principalFrontendQuestions = [
         explanation: 'Interviews and a survey of 365 practitioners in 26 countries found that organizational factors such as priorities, timelines and budget strongly decide whether accessibility succeeds. The work was usually done late and in a short-term way. The evidence is self-report, not observed outcomes.'
     },
     {
-        setup: 'A report compared default Lighthouse lab values with real-user field data on 7,403 sites, metric by metric.',
+        setup: 'Your team treats Lighthouse lab numbers as stand-ins for field data. A report on 7,403 sites tested each metric.',
         question: 'Which metric reached moderate lab and field agreement?',
         a: 'Largest Contentful Paint',
         b: 'Total Blocking Time',
@@ -404,15 +404,15 @@ const principalFrontendQuestions = [
         explanation: 'Only 42.68% of the real optimizations improved performance consistently across all tested engine versions. A fix measured on one engine often did not transfer to the others. Engines change, so the exact share will move, and the lack of transfer is the finding.'
     },
     {
-        setup: 'Causal profiling of Chromium on desktop says that 40% faster JavaScript improves page load by over 8.5%.',
-        question: 'What kind of evidence is that 8.5 percent figure?',
+        setup: 'A paper reports a page load figure for desktop Chromium that comes from causal profiling of its JavaScript.',
+        question: 'What kind of evidence is that page load figure?',
         a: 'Field measurement',
         b: 'User survey',
         c: 'Predicted effect',
         e: 'Live A/B test',
         mmr: 400,
         tags: ['Rendering & Runtime Performance', 'Causal Profiling'],
-        explanation: 'The figure comes from causal profiling, which predicts the effect of a what-if speedup, here under typical network conditions on desktop Chromium. It shows that JavaScript execution has a real causal effect on load time. It is not a measured field result.'
+        explanation: 'The figure, a gain of over 8.5% for a 40% faster JavaScript, comes from causal profiling, which predicts the effect of a what-if speedup, here under typical network conditions on desktop Chromium. It shows that JavaScript execution has a real causal effect on load time. It is not a measured field result.'
     },
     {
         setup: 'One study scaled a computation from eight Web Workers, which are background threads, up to sixteen.',
@@ -459,7 +459,7 @@ const principalFrontendQuestions = [
         explanation: 'The studies found anti-patterns in promise and async code common in popular projects, and refactoring removed most of a checked subset. Both studies mainly covered Node.js code, not browser code. The finding transfers to a browser app only as far as the code patterns match.'
     },
     {
-        setup: 'Studies report CSS smells such as duplicated rules highly prevalent on sites built with established frameworks.',
+        setup: 'A design review leans on studies that counted CSS smells, such as duplicated rules, on framework-built sites.',
         question: 'What outcome did those CSS smell studies measure?',
         a: 'Defect rates',
         b: 'Load time',
@@ -481,7 +481,7 @@ const principalFrontendQuestions = [
         explanation: 'The redundant-rule removal tool averaged a 7.75% size reduction, with a maximum of 17.83%. Refactoring of duplicated CSS on 38 web applications gave about 8%. The figure is reported second-hand, and it measures size only, not maintainability or load time.'
     },
     {
-        setup: 'A slide says undoing style, where a property is set and set back, occurs once per four rules on 41 sites.',
+        setup: 'A slide cites a figure for undoing style, where a property is set and set back, on 41 sites.',
         question: 'What kind of source backs that figure?',
         a: 'A replicated study',
         b: 'A field survey',
@@ -525,7 +525,7 @@ const principalFrontendQuestions = [
         explanation: 'In the dataset, 95.4% of the breaking changes appeared in developer documentation, while 19% were undetectable by regression testing. Developer documentation reveals breaks that a test suite misses. Detection tools handle syntactic breaks better than behavioral ones.'
     },
     {
-        setup: 'Load tests compared client rendering with server rendering on photo galleries at five data sizes.',
+        setup: 'A study built photo gallery apps at five data sizes and loaded each one rendered on the client and on the server.',
         question: 'Where did client rendering come out ahead?',
         a: 'Interactivity, large data',
         b: 'Largest paint, large data',
@@ -558,7 +558,7 @@ const principalFrontendQuestions = [
         explanation: 'The evaluators judged 86% of success criteria as not correctly addressed by automatic tools, which leaves about 14%. They also failed to reach 80% agreement on 65% of the criteria. The evaluators were computer science students, and the content was MOOC material.'
     },
     {
-        setup: 'A 2026 study found that large language models classify more WCAG criteria than traditional tools, but decide applicability less reliably.',
+        setup: 'Your team trials a large language model as an accessibility checker, and cites a 2026 comparison with traditional tools.',
         question: 'What role did the results support for the models?',
         a: 'Replacing human review',
         b: 'Replacing all tools',
@@ -624,7 +624,7 @@ const principalFrontendQuestions = [
         explanation: 'WebAssembly was faster in that study, but the size of the difference changed between micro-benchmarks and real applications. Other studies found results that varied with the execution environment. Two of those studies share an author.'
     },
     {
-        setup: 'Leak studies found that event listeners are often never removed in real web apps.',
+        setup: 'Your team finds a slow memory leak in a single page application.',
         question: 'Why do such leaks hurt single page applications most?',
         a: 'They reload often',
         b: 'They lack garbage collection',
@@ -635,7 +635,7 @@ const principalFrontendQuestions = [
         explanation: 'Single page applications stay open for hours or days, so leaked memory accumulates. Studies found more than 50 leaks in popular libraries and 89 in Google applications, despite garbage collection. Listeners never removed and cleanup routines never called were common causes.'
     },
     {
-        setup: 'Studies found that DOM-related faults made up 80% of the highest-impact client-side JavaScript faults.',
+        setup: 'Two studies ranked client-side JavaScript faults from bug reports by their impact.',
         question: 'Who decided which faults had the highest impact?',
         a: 'The end users',
         b: 'The browser vendors',
@@ -657,10 +657,10 @@ const principalFrontendQuestions = [
         explanation: 'Harmful meant a change to persistent browser or server state, a narrow definition. Under it, 19 races were harmful against 621 benign. Race tools in general give many bogus or benign warnings.'
     },
     {
-        setup: 'Experiments found that the comma operator and assignments used as values confuse programmers.',
-        question: 'Which other feature also showed potential to confuse?',
-        a: 'Strict equality checks',
-        b: 'Const declarations',
+        setup: 'A study of confusing JavaScript patterns named some that showed only a potential to confuse programmers.',
+        question: 'Which feature did it place in that potential group?',
+        a: 'Early return statements',
+        b: 'Single-line code comments',
         c: 'Automatic semicolon insertion',
         e: 'Named function declarations',
         mmr: 400,
@@ -690,7 +690,7 @@ const principalFrontendQuestions = [
         explanation: 'The model reached 79% accuracy, and another detector reached 93% recall on 21 applications. Both named dynamic content such as timers and ads as the hard case. These figures measure tool accuracy, not what reaches production.'
     },
     {
-        setup: 'Evaluations of automated responsive layout comparison reported more regressions found than manual checks.',
+        setup: 'Evaluations measured how many responsive layout regressions automated comparison found, against manual checks.',
         question: 'What kind of changes did those evaluations test against?',
         a: 'Real developer commits',
         b: 'User bug reports',
@@ -712,7 +712,7 @@ const principalFrontendQuestions = [
         explanation: 'Clients recovered by themselves in half of the cases, most often by an upgrade or a downgrade of the provider. Such breaks reached about 12% of dependent packages and 14% of their releases. Only build breakages were counted, not silent behavior changes.'
     },
     {
-        setup: 'A crawl of the top 100,000 domains found bundled packages updated faster than packages loaded from public CDNs.',
+        setup: 'You cite a crawl of the top 100,000 domains on how fast sites update their JavaScript packages.',
         question: 'What did the authors caution about that result?',
         a: 'Bundles hide old versions',
         b: 'CDNs update every day',
@@ -745,7 +745,7 @@ const principalFrontendQuestions = [
         explanation: 'On 100 library sites, the volume of ARIA had only a weak relationship with accessibility burden, a correlation of 0.18. Other studies found misused ARIA among the most common defects. No study measured a page before and after ARIA was added.'
     },
     {
-        setup: 'A 2007 diary study followed 100 blind screen reader users as they met frustrations on the web.',
+        setup: 'In a 2007 study, 100 blind screen reader users kept diaries of the frustrations they met on the web.',
         question: 'How did those users respond to the frustrations?',
         a: 'Gave up at once',
         b: 'Stopped using sites',
@@ -833,15 +833,15 @@ const principalFrontendQuestions = [
         explanation: 'A study of 12 web applications found that they make little use of hardware parallelism, and the DOM has no concurrent implementation. A mobile browser used no more than two cores during page load.'
     },
     {
-        setup: 'Two studies traced where client-side JavaScript faults originate.',
-        question: 'Which data did those fault origin studies use?',
-        a: 'Developer surveys',
-        b: 'Crash telemetry',
-        c: 'Bug reports',
-        e: 'Lab experiments',
+        setup: 'A study ran Flow 0.30 and TypeScript 2.0 over the same sample of shipped public JavaScript bugs.',
+        question: 'How did the two checkers compare on that bug sample?',
+        a: 'Flow caught far more',
+        b: 'TypeScript caught far more',
+        c: 'About the same share',
+        e: 'Neither caught any',
         mmr: 400,
-        tags: ['JavaScript & the DOM', 'Fault Origins'],
-        explanation: 'Two studies by one group read bug reports from open repositories. They found that most client-side JavaScript faults came from the JavaScript code itself, not the server code or the HTML. The data predates modern frameworks.'
+        tags: ['JavaScript & the DOM', 'Type Checking'],
+        explanation: 'Flow 0.30 and TypeScript 2.0 each detected 15% of the sample, so the choice of checker made little difference to the share found. The bugs had passed testing and review, so the figure understates detection during private development. It is one study.'
     },
     {
         setup: 'A large study tracked when JavaScript code smells appear and how long they stay.',
@@ -899,7 +899,7 @@ const principalFrontendQuestions = [
         explanation: 'Translation presentation failures occurred on over 75% of internationalized pages in one analysis of 449 pages, with severity varying widely. All the papers come from one research group, so the finding is not independently replicated.'
     },
     {
-        setup: 'A study removed dead JavaScript from 30 third-party mobile web apps on an Android device.',
+        setup: 'You cite a study of JavaScript dead code removal in mobile web apps to support a cleanup of your own app.',
         question: 'What bounds the reach of that dead code result?',
         a: 'Desktop devices only',
         b: 'Too large a sample',
@@ -987,7 +987,7 @@ const principalFrontendQuestions = [
         explanation: 'Queueing caused by load on the network explained a large part of the variation. When it occurred, it added more than 200 ms in the median. The study measured network latency, not page load directly.'
     },
     {
-        setup: 'A study compared LTE mobile networks with fixed lines in the median case. TCP connect time is how long a connection takes to open.',
+        setup: 'Your users open pages over LTE, and a study timed connection setup there against fixed lines. TCP connect time is how long a connection takes to open.',
         question: 'How much longer was the TCP connect time over LTE?',
         a: 'About 5 percent',
         b: 'About 30 percent',
@@ -1009,7 +1009,7 @@ const principalFrontendQuestions = [
         explanation: 'Both studies come from one research group, and one of them measured Chrome only. The finding that JIT optimization matters for JavaScript but not for WebAssembly has no independent replication.'
     },
     {
-        setup: 'A dynamic analysis of hundreds of JavaScript programs labeled each implicit type coercion by its likely harm.',
+        setup: 'A paper sorted the implicit type coercions seen in running JavaScript into likely harmless and potentially harmful.',
         question: 'Who decided which of those coercions were harmless?',
         a: 'A user survey',
         b: 'A crash log',
@@ -1062,6 +1062,50 @@ const principalFrontendQuestions = [
         mmr: 400,
         tags: ['Frameworks & Tooling', 'Bloat Scope'],
         explanation: 'The study measured server-side npm packages in the CommonJS format. It did not measure the bundles that ship to browsers, so the bloat share in a client bundle is unknown.'
+    },
+    {
+        setup: 'Practitioners described the project timelines that their accessibility work had to fit into.',
+        question: 'What problem did practitioners report with those project timelines?',
+        a: 'They held too much slack',
+        b: 'They followed legal deadlines',
+        c: 'They ignored retroactive fixes',
+        e: 'They tracked vendor releases',
+        mmr: 400,
+        tags: ['Accessibility', 'Process'],
+        explanation: 'Practitioners reported timelines that did not account for retroactive change, so fixes after the build had no room. Priorities, timelines and budget strongly decided whether accessibility work succeeded. The evidence is practitioner self-report, not observed project outcomes.'
+    },
+    {
+        setup: 'A latency study looked at packets that wait in busy network buffers on loaded links, which is called queueing.',
+        question: 'When that queueing occurred, how much delay did it add in the median?',
+        a: 'Under 2 ms',
+        b: 'About 20 ms',
+        c: 'Over 200 ms',
+        e: 'Over 20 seconds',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Network Latency'],
+        explanation: 'Load-induced queueing explained a large part of the latency variation, and it added more than 200 ms in the median when it occurred. The study measured network latency, not page load directly.'
+    },
+    {
+        setup: 'Two studies compared the problems that blind and print-disabled users met on the web with WCAG guidance.',
+        question: 'Which WCAG versions came out after both of those user studies?',
+        a: 'WCAG 1.0 and 2.0',
+        b: 'WCAG 1.0 only',
+        c: 'WCAG 2.1 and 2.2',
+        e: 'No later versions',
+        mmr: 400,
+        tags: ['Accessibility', 'Guideline Gaps'],
+        explanation: 'Both studies predate WCAG 2.1 and 2.2. One compared 3,012 problems from 64 print-disabled users with WCAG 1.0 and 2.0 audits, and one found gaps for 11 blind users on web widgets. The later versions add criteria, so the gap needs a fresh measurement.'
+    },
+    {
+        setup: 'A study set crowdsourced user ratings beside Google Core Web Vitals thresholds, and its authors compared the outcomes behind each.',
+        question: 'Which outcome did Google\'s own threshold work use?',
+        a: 'Lab crashes',
+        b: 'Server uptime',
+        c: 'Field engagement',
+        e: 'Survey ratings',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Core Web Vitals'],
+        explanation: 'Google\'s thresholds rest on field engagement, while this study measured rated quality of experience. That difference in outcome can explain why the thresholds did not show in the ratings. The study also did not test INP, which replaced FID.'
     },
 ];
 

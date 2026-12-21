@@ -169,15 +169,15 @@ const seniorFrontendQuestions = [
         explanation: 'In one study, every homepage that one checker rated accessible still had errors in another tool. In another, the combination of Lighthouse and WAVE found high-severity barriers on pages with high Lighthouse scores. Both samples were small, and a single tool score is not a verdict.'
     },
     {
-        setup: 'Your component library passes a static accessibility scanner. Many of its components are complex widgets such as menus and dialogs.',
-        question: 'What kind of defect did static scanners tend to miss?',
-        a: 'Missing alt text',
-        b: 'Low color contrast',
-        c: 'Focus management',
-        e: 'Missing page titles',
+        setup: 'Your component library passes WAVE and Lighthouse, two static accessibility scanners.',
+        question: 'How did one study of 26 real sites find barriers that those scanners missed?',
+        a: 'A third static scanner',
+        b: 'Stricter scanner settings',
+        c: 'Simulated screen reader use',
+        e: 'Reading the page source',
         mmr: 350,
         tags: ['Accessibility', 'Interactive Components'],
-        explanation: 'Tests of 126 components found defects in 84.38% of complex interactive components, and automated tools under-detected by up to 58.21%. Simulated screen reader navigation on 26 sites found barriers that WAVE and Lighthouse missed. Runtime defects such as focus management and missing status announcements were the hard case.'
+        explanation: 'One study simulated NVDA screen reader navigation on 26 real sites and found barriers that WAVE and Lighthouse missed. Tests of 126 components found that automated tools under-detected defects by up to 58.21%. Runtime defects such as focus management are the hard case for static scanners.'
     },
     {
         setup: 'A teammate wants to report onLoad time as the measure of how fast users feel the page is.',
@@ -235,8 +235,8 @@ const seniorFrontendQuestions = [
         explanation: 'In one study, eight workers gave at best 67% more computational power, and sixteen gave only 3% to 9% more. Another found Web Workers slower than OpenMP in every test, and scaling differed across processors and browsers. Two of the three studies are student theses.'
     },
     {
-        setup: 'Causal profiling of the Chromium desktop browser predicted the effect of a 40% JavaScript speedup.',
-        question: 'What page load gain did the profiler predict?',
+        setup: 'Causal profiling of the Chromium desktop browser looked at a 40% JavaScript speedup.',
+        question: 'What page load gain did the profiling report?',
         a: 'About 40 percent',
         b: 'About 80 percent',
         c: 'Over 8.5 percent',
@@ -257,7 +257,7 @@ const seniorFrontendQuestions = [
         explanation: 'Two studies of bug reports, from one group with one method, found DOM-related faults to be 80% of the highest-impact client-side JavaScript faults. The researchers classified impact from the reports themselves. The data predates modern frameworks.'
     },
     {
-        setup: 'Most event races that detectors report are benign, so a teammate wants to ignore race reports entirely.',
+        setup: 'A teammate wants to switch off the reports from your event race detector for good.',
         question: 'Where did harmful races cluster on popular sites?',
         a: 'Idle background tabs',
         b: 'CSS transitions',
@@ -576,7 +576,7 @@ const seniorFrontendQuestions = [
         explanation: 'One study found that a measure of only the above-the-fold area was not enough on mobile. Metrics built for desktop, which focus on a fast start or a fast finish of the load, also failed to estimate mobile experience. It is a single study.'
     },
     {
-        setup: 'Experiments at several large web properties found that which region of a page is slow changes the effect.',
+        setup: 'A teammate cites a page speed finding from online experiments at large web properties.',
         question: 'How did the authors describe that finding?',
         a: 'A proven law',
         b: 'A legal standard',
@@ -664,7 +664,7 @@ const seniorFrontendQuestions = [
         explanation: '111 of the 218 races checked by hand caused uncaught exceptions, and at least 47 affected functionality. Harmful races still occur on many widely used sites, mostly during initialization and around AJAX responses. One research group ran these studies.'
     },
     {
-        setup: 'Studies of presentation-preserving CSS refactoring reported an average file size cut of about 8 percent.',
+        setup: 'Studies measured presentation-preserving CSS refactoring, which keeps every page looking the same.',
         question: 'Which outcome did those refactoring studies leave unmeasured?',
         a: 'File size before',
         b: 'File size after',
@@ -675,8 +675,8 @@ const seniorFrontendQuestions = [
         explanation: 'The studies measured file size only, with an average cut of about 8% and a maximum near 18%. They did not measure maintainability or load time. One of the figures is reported second-hand.'
     },
     {
-        setup: 'Top sites used about 15 percent of their render-blocking CSS before the page rendered.',
-        question: 'What does that leave unknown about the other 85 percent?',
+        setup: 'A crawl of top sites measured how much of their render-blocking CSS was used before the page rendered.',
+        question: 'What does that crawl leave unknown about the unused CSS?',
         a: 'Its download size',
         b: 'Its blocking effect',
         c: 'Its use after render',
@@ -686,7 +686,7 @@ const seniorFrontendQuestions = [
         explanation: 'The crawl measured CSS use until the first render, not use over the whole session. So CSS unused at render time can still be needed later. About 90% of external CSS on those pages loaded as render-blocking.'
     },
     {
-        setup: 'Four evaluations found that search-based CSS repair resolved over 90 percent of detected failures.',
+        setup: 'Four evaluations reported repair rates for search-based CSS repair tools.',
         question: 'What decided in those evaluations that a repair had worked?',
         a: 'A WCAG audit',
         b: 'A browser vendor',
@@ -697,15 +697,15 @@ const seniorFrontendQuestions = [
         explanation: 'Repair resolved 94% to 98% of detected failures across four evaluations, and users preferred the repaired pages. The tools themselves judged repair success, and only detected failures were counted. Failures that a tool does not detect stay outside these figures.'
     },
     {
-        setup: 'A benchmark of Angular, React, Vue, Svelte and Blazor found large gaps as render-loop input grew.',
-        question: 'What did the best rendering strategies have in common?',
-        a: 'Larger render batches',
-        b: 'More virtual DOM layers',
-        c: 'Less render-loop input',
-        e: 'Longer render loops',
+        setup: 'A benchmark ran Angular, React, Vue, Svelte and Blazor on the same rendering tasks.',
+        question: 'What did each framework\'s rendering cost scale with?',
+        a: 'Component file count',
+        b: 'Compiled bundle size',
+        c: 'Render-loop input size',
+        e: 'Number of app routes',
         mmr: 350,
         tags: ['Frameworks & Tooling', 'Render Loops'],
-        explanation: 'Rendering cost scaled with the input size of the render loops. The best strategies kept that input small through compile-time optimization and reactive models. The extreme gaps occurred only under certain conditions, not in typical use.'
+        explanation: 'Rendering cost scaled with the input size of the render loops, so the gaps between frameworks grew with that input. The extreme gaps occurred only under certain conditions, not in typical use. The best strategies kept render-loop input small.'
     },
     {
         setup: 'A 2017 crawl of jQuery sites checked whether each page loaded the library more than once.',
@@ -1069,6 +1069,39 @@ const seniorFrontendQuestions = [
         mmr: 350,
         tags: ['Frameworks & Tooling', 'Library Versions'],
         explanation: 'The study tracked jQuery alone and observed websites without a change to them. It shows that old major versions stay in wide use. Other libraries need their own measurement.'
+    },
+    {
+        setup: 'Your form passes a static accessibility scanner. After a save, a screen reader user hears nothing about the result.',
+        question: 'Which runtime defect did studies find that static scanners miss here?',
+        a: 'Missing form label',
+        b: 'Low text contrast',
+        c: 'Missing status announcement',
+        e: 'Missing page language',
+        mmr: 350,
+        tags: ['Accessibility', 'Interactive Components'],
+        explanation: 'Static scanners missed runtime defects such as focus management, missing status announcements and controls that cannot be reached or activated. Testing with real browser and screen reader pairs found defects that automated tools under-detected by up to 58%.'
+    },
+    {
+        setup: 'A study compared LTE mobile networks with fixed lines over six networks. Time to first byte is the wait until the first byte of a response arrives.',
+        question: 'How much longer was the median time to first byte over LTE?',
+        a: 'About 3 percent',
+        b: 'About 160 percent',
+        c: 'About 30 percent',
+        e: 'About 300 percent',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Mobile Networks'],
+        explanation: 'In the median case, time to first byte took about 30% longer over LTE than over a fixed line, and opening a TCP connection took about 160% longer. The study used the European MONROE platform. It does not cover protocol choice.'
+    },
+    {
+        setup: 'Chrome field data from August 2026 gave mobile Core Web Vitals pass rates for all websites and for WooCommerce sites.',
+        question: 'How did the WooCommerce pass rate compare with the rate for all websites?',
+        a: 'Higher than all sites',
+        b: 'Equal to all sites',
+        c: 'Lower than all sites',
+        e: 'Twice all sites',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Platforms'],
+        explanation: 'On mobile, 39.5% of WooCommerce sites passed all three metrics, against 53.0% of all websites and 76.5% of Shopify sites. The dataset is not peer reviewed and is correlational, so it does not separate the platform from hosting or owner choices.'
     },
 ];
 exports.default = seniorFrontendQuestions;

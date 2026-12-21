@@ -190,11 +190,11 @@ const frontendDeveloperQuestions = [
     },
     {
         setup: 'You audit page size by reading the HTML that the server sends. The page runs heavy JavaScript.',
-        question: 'What happened to most such pages after their scripts ran?',
-        a: 'Shrank by half',
-        b: 'Stayed the same',
-        c: 'Grew about a third',
-        e: 'Grew about tenfold',
+        question: 'By how much did the growing pages grow, at the median?',
+        a: 'About 3 percent',
+        b: 'About double',
+        c: 'About a third',
+        e: 'About tenfold',
         mmr: 300,
         tags: ['Load & Field Performance', 'Page Composition'],
         explanation: 'A large measurement study found that 77.2% of JavaScript-heavy pages grew after their scripts executed, with a median increase of 31.9%. The delivered HTML understates what the browser finally builds. The study did not measure what users perceive.'
@@ -211,15 +211,15 @@ const frontendDeveloperQuestions = [
         explanation: 'In a large measurement dataset, two thirds of samples showed more than 100 ms of latency variation, and the worst clients saw ten times the variation of the best. Latency variation did not fall over six years while throughput rose. The study measured network latency, not page load directly.'
     },
     {
-        setup: 'Akamai real-user data from 2016 compared phone generations and connection types for one shopping page.',
-        question: 'What cut median mobile load time the most?',
-        a: 'Fiber connection',
-        b: 'Smaller fonts',
-        c: 'Newer phone',
-        e: 'Faster DNS',
+        setup: 'Akamai real-user data with more than 10 million samples compared phone generations and connection types on mobile.',
+        question: 'What limits how far that device result reaches?',
+        a: 'A tiny user sample',
+        b: 'Lab devices only',
+        c: 'An unreviewed preprint',
+        e: 'Desktop users only',
         mmr: 300,
         tags: ['Load & Field Performance', 'Device Speed'],
-        explanation: 'One phone generation upgrade cut median page load time by up to 56%, while a fiber connection was only 18% to 28% faster than cellular. The data is an unreviewed preprint from 2016 and covers one page. It agrees with other studies that the device matters a lot on mobile.'
+        explanation: 'The data is an arXiv preprint from 2016, not peer reviewed, and the device analysis covers one shopping page. In it, one phone generation upgrade cut median page load time by up to 56%, while a fiber connection was only 18% to 28% faster than cellular.'
     },
     {
         setup: 'Your news site runs third-party ads, and a teammate blames the ad images for the load cost.',
@@ -442,8 +442,8 @@ const frontendDeveloperQuestions = [
         explanation: 'There were 269 implicit coercions for each explicit conversion, and 80% of function executions performed a coercion. About 99% of the coercions were judged likely harmless. Implicit coercion is routine in real JavaScript, not rare.'
     },
     {
-        setup: 'Flow and TypeScript each caught 15% of a sample of public JavaScript bugs that had already shipped.',
-        question: 'Why does that share understate what types catch?',
+        setup: 'A study ran Flow and TypeScript over a sample of public JavaScript bugs that had already shipped.',
+        question: 'Why does the share they caught understate what types catch?',
         a: 'Types were disabled',
         b: 'Bugs were trivial',
         c: 'Bugs passed testing',
@@ -541,15 +541,15 @@ const frontendDeveloperQuestions = [
         explanation: 'The affected apps carried 43 issues each on average, and 88.99% of the 2,270 apps had issues. Two other large studies also found issues in nearly all apps. Automated detection gives lower bounds, and the studies cover Android only.'
     },
     {
-        setup: 'Your Android app has strong store ratings, yet an audit finds many accessibility issues.',
-        question: 'Why did store reviews miss such problems in one large study?',
-        a: 'Reviews get filtered',
-        b: 'Ratings are inflated',
-        c: 'Few disabled reviewers',
-        e: 'Problems are rare',
+        setup: 'A study ran Lighthouse and WAVE together on Brazilian public-service pages that scored high in Lighthouse.',
+        question: 'How many pages did that combined-tool study cover?',
+        a: '90 pages',
+        b: '900 pages',
+        c: '9 pages',
+        e: '9,000 pages',
         mmr: 300,
-        tags: ['Accessibility', 'Feedback Signals'],
-        explanation: 'Users with disabilities were too small a share of reviewers for ratings and popularity to reveal accessibility problems. Highly rated popular apps carried many issues. The study covered Android app stores only.'
+        tags: ['Accessibility', 'Tool Scores'],
+        explanation: 'The study covered nine Brazilian public-service pages. WAVE still found high-severity barriers on pages with high Lighthouse scores, so a high score from one tool does not clear a page. The sample is small, so the finding is local.'
     },
     {
         setup: 'Most of the 50 U.S. state government homepages met individual Core Web Vitals thresholds.',
@@ -585,7 +585,7 @@ const frontendDeveloperQuestions = [
         explanation: '53.0% of all websites passed all three metrics on mobile. Platforms differed widely, with 76.5% for Shopify sites and 39.5% for WooCommerce sites. The dataset is not peer reviewed and is correlational.'
     },
     {
-        setup: 'A study found that most of 50 U.S. state homepages met each Core Web Vital on its own, but few met all.',
+        setup: 'A study measured each Core Web Vital on the homepages of all 50 U.S. state governments.',
         question: 'Which tool supplied the measurements for that study?',
         a: 'DevTools traces',
         b: 'WebPageTest runs',
@@ -596,12 +596,12 @@ const frontendDeveloperQuestions = [
         explanation: 'The study measured the 50 homepages through PageSpeed Insights. Between 74% and 98% met each threshold on its own, and only 40% passed all metrics on both mobile and desktop. It covered the public sector only.'
     },
     {
-        setup: 'A teammate cites benchmarks that found WebAssembly used more memory than JavaScript across several browsers.',
-        question: 'How broad is the research base behind that finding?',
+        setup: 'A teammate cites benchmark studies that compared the memory use of WebAssembly and JavaScript in several browsers.',
+        question: 'How broad is the research base behind those studies?',
         a: 'Dozens of labs',
-        b: 'A vendor white paper',
+        b: 'Three rival labs',
         c: 'One research group',
-        e: 'One student thesis',
+        e: 'A browser vendor',
         mmr: 300,
         tags: ['Rendering & Runtime Performance', 'WebAssembly Memory'],
         explanation: 'Both studies behind the finding came from one research group, over several benchmark sets and browsers. They found that WebAssembly programs used significantly more memory than their JavaScript equivalents. A search returned no contradicting study.'
@@ -640,8 +640,8 @@ const frontendDeveloperQuestions = [
         explanation: 'Interactions between co-located or coupled smells explained more than individual smells did. Overall, about 30% of maintenance problems related to smelly files, so the role of smells was relatively minor. One research group ran both studies.'
     },
     {
-        setup: 'Two studies of client-side JavaScript bug reports found that most faults came from interaction with the DOM.',
-        question: 'What limits how far that result applies to a React app today?',
+        setup: 'Two studies read hundreds of client-side JavaScript bug reports and sorted the faults by type.',
+        question: 'What limits how far their results apply to a React app today?',
         a: 'Too few bug reports',
         b: 'Server-side code only',
         c: 'Data predates frameworks',
@@ -717,15 +717,15 @@ const frontendDeveloperQuestions = [
         explanation: 'The average window after a patch release was 531.2 days, about a year and a half. Another study measured lags in the order of years over 133,000 websites. Only 5% to 20% of top domains updated dependencies within 16 weeks.'
     },
     {
-        setup: 'Two studies measured the energy use of Angular, React and Vue on small purpose-built apps.',
-        question: 'Which framework did the two studies find lowest in energy?',
-        a: 'React in both',
-        b: 'Angular in both',
-        c: 'Different in each',
-        e: 'Vue in both',
+        setup: 'A study of Angular, React and Vue cited earlier benchmark work that compared React with Vue.',
+        question: 'What had that earlier work found for React against Vue?',
+        a: 'Vue slightly faster',
+        b: 'React far faster',
+        c: 'React slightly faster',
+        e: 'The two exactly tied',
         mmr: 300,
         tags: ['Frameworks & Tooling', 'Benchmark Method'],
-        explanation: 'One study found that Angular used 21.66% less energy than React, and another found Vue lowest. Speed rankings also moved between studies. The apps were small and purpose built, with different versions and workloads, which is why the rankings move.'
+        explanation: 'The earlier work found React slightly faster than Vue. Other studies ranked Angular first and React last on table work, and energy studies picked different winners. The apps were small and purpose built, with different versions and workloads, so no framework is reliably fastest.'
     },
     {
         setup: 'Studies measured automated accessibility tools on how often each reported issue was a real failure.',
@@ -827,15 +827,15 @@ const frontendDeveloperQuestions = [
         explanation: 'Top news sites included unknown third-party ads. Across the study, third-party ads took more than 15% of the page load workload, and about 88% of that ad cost was JavaScript. The study covered ads only, not analytics or other scripts.'
     },
     {
-        setup: 'A teammate says code smells only correlate with bugs and never cause them.',
-        question: 'What did a causal study of web applications find?',
-        a: 'No causal role',
-        b: 'The dominant cause',
-        c: 'A real, minor cause',
-        e: 'A cause of speedups',
+        setup: 'You cite two studies that measured how much code smells explain observed maintenance problems.',
+        question: 'Who ran those two smell maintenance studies?',
+        a: 'Two rival labs',
+        b: 'A vendor team',
+        c: 'One research group',
+        e: 'Four unrelated labs',
         mmr: 300,
         tags: ['JavaScript & the DOM', 'Smell Impact'],
-        explanation: 'One causal-inference study found that code smells in web applications do contribute to issues, bugs and time to release. The contribution was between 10% and 20%, real and detectable but not dominant. The causal claim rests on a single design.'
+        explanation: 'One research group ran both studies, and neither was specific to web code. They found the overall role of smells in maintenance relatively minor, with about 30% of problems relating to smelly files. Interactions between smells explained more than single smells did.'
     },
     {
         setup: 'A study of 604 GitHub projects counted the share of commits that fix bugs.',
@@ -967,7 +967,7 @@ const frontendDeveloperQuestions = [
         e: 'Far below chance',
         mmr: 300,
         tags: ['Load & Field Performance', 'Lab and Field'],
-        explanation: 'The lab and field classifications agreed no more often than chance predicts. A default Lighthouse run throttles the device and the network, so its rating of a site often differs from what real users get. The report is not peer reviewed and covers Turkish sites.'
+        explanation: 'The lab and field classifications agreed no more often than chance predicts. The report covers default Lighthouse runs, which throttle the device and the network. It is not peer reviewed and covers Turkish sites.'
     },
     {
         setup: 'Research calls simple completion metrics such as onLoad inaccurate proxies for how fast a page feels.',
@@ -1078,6 +1078,50 @@ const frontendDeveloperQuestions = [
         mmr: 300,
         tags: ['Frameworks & Tooling', 'Rendering Strategy'],
         explanation: 'Server rendering cut time to interactive by 62.3% and largest contentful paint by 58.7% on average, across five data sizes. Client rendering did better on first contentful paint for small datasets. The tests used lab tools on purpose-built apps.'
+    },
+    {
+        setup: 'An automated scan of nearly three million web pages from 2021 counted the accessibility errors that it detected on each page.',
+        question: 'What share of the pages carried at least 10 detected errors?',
+        a: 'About 5 percent',
+        b: 'About 20 percent',
+        c: 'About 60 percent',
+        e: 'Over 99 percent',
+        mmr: 300,
+        tags: ['Accessibility', 'Fundamentals'],
+        explanation: 'In the scan, 63% of pages carried at least 10 detected errors, the average page carried 30, and only 0.5% had none. The scan used one automated tool, and automation detects only part of the real problems, so the true figures are worse.'
+    },
+    {
+        setup: 'A test of 9,999 free Android apps checked the image buttons that the apps reuse. A touch target is the area that a tap must hit.',
+        question: 'What share of those image buttons had an undersized touch target?',
+        a: 'About a tenth',
+        b: 'About a fifth',
+        c: 'About two fifths',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['Accessibility', 'Mobile Barriers'],
+        explanation: 'In the test, 40% of image buttons were undersized and 53% were missing a label. Image buttons were the most barrier-prone reused element. The test covered seven barrier types on Android only.'
+    },
+    {
+        setup: 'HTTP Archive data follows the median weight of desktop pages from 2010 onward.',
+        question: 'By how much has median desktop page weight grown since 2010?',
+        a: 'About 5 percent',
+        b: 'About 50 percent',
+        c: 'About 525 percent',
+        e: 'About 5,000 percent',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Page Weight'],
+        explanation: 'HTTP Archive data shows that desktop pages grew 525% since 2010, to a median of about 2,900 KB. The figure is secondary, quoted in a single-site case study. A separate two-year measurement found that desktop pages grew faster than their mobile versions.'
+    },
+    {
+        setup: 'You cite a study that ranked large language models against rule-based accessibility checkers.',
+        question: 'What limits how long that comparison will hold?',
+        a: 'The sites change daily',
+        b: 'WCAG changes yearly',
+        c: 'The models date quickly',
+        e: 'The checkers are retired',
+        mmr: 300,
+        tags: ['Accessibility', 'AI Evaluation'],
+        explanation: 'The study tested one set of models in 2026, and newer models replace them quickly, so the comparison will date. In it, the models classified more WCAG criteria than traditional tools but decided applicability less reliably. It is one study.'
     },
 ];
 exports.default = frontendDeveloperQuestions;

@@ -82,7 +82,7 @@ const uiDeveloperQuestions = [
             'cases, not about coercion as a whole.'
     },
     {
-        setup: 'Researchers classified hundreds of client-side JavaScript bug reports from open repositories, from before modern frameworks.',
+        setup: 'Researchers classified hundreds of client-side JavaScript bug reports from open repositories.',
         question: 'What share of the faults involved the DOM?',
         a: 'About a tenth',
         b: 'About a third',
@@ -176,7 +176,7 @@ const uiDeveloperQuestions = [
         e: 'Darker color scheme',
         mmr: 250,
         tags: ['Load & Field Performance', 'Perceived Wait'],
-        explanation: 'Three studies from 2000 to 2025 found that perceived waiting time can change while actual waiting time stays the same. Loading animations, expectations set about the wait, and fast placeholder pages each made a wait feel shorter. A faster page is still the real fix, and these change only the perception.'
+        explanation: 'Three studies from 2000 to 2025 found that perceived waiting time can change while actual waiting time stays the same. Loading animations, expectations set about the wait, and fast placeholder pages each changed how long a wait felt. A faster page is still the real fix, and these change only the perception.'
     },
     {
         setup: 'In a study, 21 people watched the same five-second page load with six different loading displays.',
@@ -223,7 +223,7 @@ const uiDeveloperQuestions = [
         explanation: 'A large 2026 replication study found that resources from other origins now outweigh same-origin content on typical websites. JavaScript was 77.9% of the bytes from other origins, and tag managers were present on 67.1% of sites. It measured composition, not the load cost of each origin.'
     },
     {
-        setup: 'Your single-page app stays open all day, and its memory use climbs by the hour. The language has garbage collection.',
+        setup: 'Your web app leaks memory, even though the language has garbage collection.',
         question: 'What was a frequent cause of leaks in real web apps?',
         a: 'Large image files',
         b: 'CSS animations',
@@ -256,7 +256,7 @@ const uiDeveloperQuestions = [
         explanation: 'A large study of 9 models on 50 PCs and 20 phones found in-browser deep learning inference 16.9 times slower than native on PC CPUs. It also raised the rendering time of the user interface by 67.2%. The study covered deep learning only, and it shows that heavy computation in the browser slows the interface.'
     },
     {
-        setup: 'Researchers loaded 500 popular pages on real 3G and 4G networks with non-essential JavaScript blocked.',
+        setup: 'Researchers loaded 500 popular pages on real networks with non-essential JavaScript blocked.',
         question: 'What happened to the load time of those pages?',
         a: 'It roughly doubled',
         b: 'It barely moved',
@@ -311,7 +311,7 @@ const uiDeveloperQuestions = [
         explanation: 'A measurement of over 133,000 websites found that sites lag behind the newest release of their libraries by years. A four-year study of the Alexa top million measured an average 531-day window after a patch release, and only 5% to 20% of top domains updated within 16 weeks.'
     },
     {
-        setup: 'A 2017 crawl looked at sites that include jQuery, often through ads and other third-party code.',
+        setup: 'A 2017 crawl looked at the sites that include jQuery, a popular JavaScript library.',
         question: 'What share loaded several different jQuery versions in one page?',
         a: 'About 1 percent',
         b: 'About 90 percent',
@@ -399,15 +399,15 @@ const uiDeveloperQuestions = [
         explanation: 'Across nearly two million page visits on 11 networks in four countries, handovers between cells during movement caused the clearest further penalties. The median mobile load was already about a third longer than wired. Both studies used one European platform.'
     },
     {
-        setup: 'A study used real-user data to compare what changes page load time on mobile phones.',
-        question: 'Which factor changed page load time more?',
-        a: 'Network type',
-        b: 'Screen size',
-        c: 'Device generation',
-        e: 'Storage speed',
+        setup: 'A slide on page load bottlenecks cites studies that compared phones with desktops.',
+        question: 'In which years were those phone and desktop studies done?',
+        a: '1999 to 2001',
+        b: '2008 to 2010',
+        c: '2016 to 2018',
+        e: '2024 to 2026',
         mmr: 250,
-        tags: ['Rendering & Runtime Performance', 'Device Generation'],
-        explanation: 'Real-user data showed that the generation of the device changed page load time more than the network type did. Other groups found that computation on the device is the main bottleneck on mobile, while the network is the main bottleneck on desktop. The studies date from 2016 to 2018.'
+        tags: ['Rendering & Runtime Performance', 'Bottlenecks'],
+        explanation: 'The studies date from 2016 to 2018. They found that computation on the device is the main bottleneck of page load on mobile, and the network is the main bottleneck on desktop. Phones and networks changed after that, so the split needs a fresh measurement.'
     },
     {
         setup: 'Researchers loaded pages on a phone with four cores, then again with only one core enabled.',
@@ -454,7 +454,7 @@ const uiDeveloperQuestions = [
         explanation: 'A measurement of 6,805 sites found document.write and innerHTML used more than DOM methods to generate scripts, and more than 44% of the sites called eval. Both measurements are older. The security side of these practices belongs to another topic.'
     },
     {
-        setup: 'A mining study looked for confusing JavaScript patterns, such as the comma operator, in 72 projects.',
+        setup: 'A mining study looked for four confusing JavaScript patterns in 72 projects.',
         question: 'In what share of projects did those patterns appear?',
         a: 'About 5 percent',
         b: 'About 20 percent',
@@ -520,7 +520,7 @@ const uiDeveloperQuestions = [
         explanation: 'The dead code in the 30 mobile web apps came mainly from third-party libraries and frameworks. Removing it shortened load time and significantly reduced the bytes transferred. It is one tool on one device platform.'
     },
     {
-        setup: 'Studies measured the speed and energy use of Angular, React and Vue, and their rankings disagreed.',
+        setup: 'Studies measured the speed and energy use of Angular, React and Vue.',
         question: 'What kind of apps did those studies measure?',
         a: 'Large production sites',
         b: 'Popular open source apps',
@@ -565,7 +565,7 @@ const uiDeveloperQuestions = [
     },
     {
         setup: 'Your report page takes six seconds to load, and the team cannot make it faster this year.',
-        question: 'Which technique, besides an animation, shortened felt waits in studies?',
+        question: 'Which page technique shortened felt waits in studies?',
         a: 'A darker color scheme',
         b: 'A larger font size',
         c: 'A fast placeholder page',
@@ -608,30 +608,30 @@ const uiDeveloperQuestions = [
         explanation: 'The Web Workers were slower than OpenMP in every test. Another study found that eight workers gave at best 67% more computational power. The speedup from workers is limited and depends on the task, the hardware and the browser.'
     },
     {
-        setup: 'Your desktop users on home broadband report slow page loads.',
-        question: 'What did studies find is the main bottleneck of desktop page loads?',
-        a: 'Device computation',
-        b: 'Font rendering',
-        c: 'Network transfer',
-        e: 'Disk access',
+        setup: 'A causal profiling study of the Chromium desktop browser looked at how JavaScript speed affects page load.',
+        question: 'Which network conditions did that profiling study use?',
+        a: 'Offline loads only',
+        b: 'Very slow 2G links',
+        c: 'Typical network conditions',
+        e: 'Gigabit fiber only',
         mmr: 250,
-        tags: ['Rendering & Runtime Performance', 'Bottlenecks'],
-        explanation: 'Studies that compared the same pages on mobile and desktop found the network to be the main bottleneck on desktop. On mobile, computation on the device was the main bottleneck. The studies date from 2016 to 2018.'
+        tags: ['Rendering & Runtime Performance', 'Causal Profiling'],
+        explanation: 'The study predicted that a 40% JavaScript speedup improves Chromium desktop page load by more than 8.5% under typical network conditions. The figure is a predicted what-if effect, not a measured field result, and it comes from one study.'
     },
     {
-        setup: 'A Chrome study measured the browser cost of third-party ads on desktops and on smartphones.',
-        question: 'How did the ad cost on smartphones compare?',
-        a: 'Several times higher',
-        b: 'About double',
-        c: 'Slightly lower',
-        e: 'Close to zero',
+        setup: 'Researchers removed dead code from 30 web apps and loaded each app again.',
+        question: 'Which measure fell after the dead code was removed?',
+        a: 'Crash rates',
+        b: 'Server errors',
+        c: 'Bytes transferred',
+        e: 'Memory leaks',
         mmr: 250,
-        tags: ['Rendering & Runtime Performance', 'Ad Scripts'],
-        explanation: 'On smartphones the ad cost was 7% lower than on desktops. Ads still took more than 15% of the page-load workload, and about 88% of that cost was JavaScript. The study covered ads only, not analytics or other third-party scripts.'
+        tags: ['Rendering & Runtime Performance', 'Unused JavaScript'],
+        explanation: 'Removing the dead code from 30 mobile web apps on an Android device gave shorter load times and fewer bytes transferred. Another study blocked non-essential JavaScript on 500 popular pages and cut load time by half. Both studies cover mobile only.'
     },
     {
-        setup: 'A study classified 633 bug reports from 16 TypeScript repositories, and tooling and configuration faults led.',
-        question: 'What did those tooling and configuration faults correlate with?',
+        setup: 'A study classified 633 bug reports from 16 TypeScript repositories by the kind of fault.',
+        question: 'What did the most common TypeScript faults correlate with?',
         a: 'Team size',
         b: 'Test coverage',
         c: 'Build complexity',
@@ -1068,6 +1068,61 @@ const uiDeveloperQuestions = [
         mmr: 250,
         tags: ['Frameworks & Tooling', 'Framework Choice'],
         explanation: 'The authors state that their findings are not fully generalizable. The sample was 49 developers, and the migration result rests on the projects that migrated.'
+    },
+    {
+        setup: 'Two studies tested accessible design with nondisabled users. One was a psychophysiological study, which records the body responses of people during use.',
+        question: 'How many participants did that psychophysiological study have?',
+        a: 'About 2',
+        b: 'About 200',
+        c: 'About 20',
+        e: 'About 2,000',
+        mmr: 250,
+        tags: ['Accessibility', 'Who Benefits'],
+        explanation: 'The psychophysiological study had 20 participants, and the controlled usability study was also small. Both pointed the same way, so the direction of the benefit for nondisabled users is the finding, not its size.'
+    },
+    {
+        setup: 'You cite studies of ARIA, the attributes that describe elements to assistive technology, on real pages, chatbots and components.',
+        question: 'Which comparison did none of those ARIA studies make?',
+        a: 'ARIA misuse on many pages',
+        b: 'ARIA volume against burden',
+        c: 'Before and after adding ARIA',
+        e: 'ARIA defects in chatbots',
+        mmr: 250,
+        tags: ['Accessibility', 'ARIA'],
+        explanation: 'The studies counted misused ARIA on deployed pages, chatbots and components, and one compared the amount of ARIA with the accessibility burden of 100 sites. None of them measured a page before and after ARIA was added.'
+    },
+    {
+        setup: 'Experiments measured how much a given page delay cost users on different visits.',
+        question: 'Which property of the visit changed the cost of a delay?',
+        a: 'The time zone',
+        b: 'The logo color',
+        c: 'The task type',
+        e: 'The font family',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Delay Sensitivity'],
+        explanation: 'The cost of delay was not uniform. Familiarity with the site, the breadth of the site, the task type and the device all changed how much a given delay cost. Mobile users and fast navigators were the most sensitive.'
+    },
+    {
+        setup: 'In a study, 21 people watched a blank page during a fixed five-second load.',
+        question: 'What share of them rated that blank wait slow or very slow?',
+        a: 'About a tenth',
+        b: 'About a quarter',
+        c: 'About half',
+        e: 'Nearly all',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Loading Feedback'],
+        explanation: 'About 52% of the participants rated the blank page slow or very slow, the worst of six loading techniques. Other small studies found that animated or interactive feedback made the same wait feel shorter.'
+    },
+    {
+        setup: 'You cite the research on ways to make a page wait feel shorter without a change to the real wait.',
+        question: 'Over which years were those perceived wait studies published?',
+        a: '1990 to 1995',
+        b: '2010 to 2012',
+        c: '2000 to 2025',
+        e: '2022 to 2025',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Perceived Wait'],
+        explanation: 'The studies span 2000 to 2025. Loading animations, an expectation of the wait set in advance, and fast placeholder pages each changed how long a wait felt, while the real wait stayed the same.'
     },
 ];
 exports.default = uiDeveloperQuestions;
