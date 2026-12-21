@@ -925,5 +925,159 @@ const frontendDeveloperQuestions = [
         tags: ['Frameworks & Tooling', 'Render Loops'],
         explanation: 'The best strategies minimized the input to render loops through compile-time optimization and reactive models. Rendering cost scaled with render-loop input, so gaps between frameworks reached orders of magnitude under some conditions.'
     },
+    {
+        setup: 'Researchers tested 126 interface components with several browser and screen reader pairs, then compared the results with automated tools.',
+        question: 'By how much did automated tools under-detect the defects at most?',
+        a: 'About 5 percent',
+        b: 'About 15 percent',
+        c: 'About 58 percent',
+        e: 'About 95 percent',
+        mmr: 300,
+        tags: ['Accessibility', 'Runtime Defects'],
+        explanation: 'Testing with real browser and screen reader pairs found defects that automated tools missed, by up to 58.21%. Many of the missed defects appear only at runtime, such as focus management and missing status announcements. The study comes from a low-profile venue.'
+    },
+    {
+        setup: 'A meta-analysis over 38 studies compared automated evaluation, expert inspection and testing with disabled users.',
+        question: 'Where did expert inspection fall in that comparison?',
+        a: 'Below automated tools',
+        b: 'Above user testing',
+        c: 'Between the other two',
+        e: 'Equal to user testing',
+        mmr: 300,
+        tags: ['Accessibility', 'User Testing'],
+        explanation: 'Automated evaluation covered the fewest problem types, and testing with disabled users found problems that nothing else found. Expert inspection fell between the two. A team that skips user testing misses part of the real problems.'
+    },
+    {
+        setup: 'Five state government homepages passed one automated checker as accessible.',
+        question: 'What was the mean count of errors that WAVE, a second checker, found on them?',
+        a: 'Exactly zero',
+        b: 'About 24',
+        c: 'About 2.4',
+        e: 'About 240',
+        mmr: 300,
+        tags: ['Accessibility', 'Tool Scores'],
+        explanation: 'The homepages that one checker rated as accessible still carried WAVE errors, 2.4 a page on average. A high rating from one tool does not clear a page. The sample was five pages, so the figure is small and local.'
+    },
+    {
+        setup: 'A report rated 7,403 sites as good, needing improvement or poor, once from Lighthouse lab data and once from field data.',
+        question: 'How did the agreement of those ratings compare with chance?',
+        a: 'Far above chance',
+        b: 'Slightly above chance',
+        c: 'At chance level',
+        e: 'Far below chance',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Lab and Field'],
+        explanation: 'The lab and field classifications agreed no more often than chance predicts. A default Lighthouse run throttles the device and the network, so its rating of a site often differs from what real users get. The report is not peer reviewed and covers Turkish sites.'
+    },
+    {
+        setup: 'Research calls simple completion metrics such as onLoad inaccurate proxies for how fast a page feels.',
+        question: 'Which two lines of evidence back that finding?',
+        a: 'Two lab benchmark runs',
+        b: 'Two field audit reports',
+        c: 'Analytic and crowdsourced',
+        e: 'Two vendor case studies',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Metrics and Perception'],
+        explanation: 'Two independent lines of evidence agree. One is analytic. The other is a large crowdsourced perception study, where onLoad and time to first byte matched majority human perception less than 60% of the time.'
+    },
+    {
+        setup: 'In a study, 60 participants rated pages that loaded with an animation and pages that loaded with none.',
+        question: 'How did they rate the pages with no animation?',
+        a: 'Higher than animated',
+        b: 'Same as animated',
+        c: 'Lower than animated',
+        e: 'Higher on phones only',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Loading Feedback'],
+        explanation: 'Participants rated the pages with no loading animation lower than the pages with an animation. Other studies found that a blank screen feels like the slowest wait. All of these are small experiments.'
+    },
+    {
+        setup: 'You cite a Chrome measurement of the browser cost of third-party advertising.',
+        question: 'Which third-party scripts did that ad study leave out?',
+        a: 'Ad network scripts',
+        b: 'Ads on news sites',
+        c: 'Third-party analytics scripts',
+        e: 'Ads on smartphones',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Ad Scripts'],
+        explanation: 'The study covers ads only. It measured ad cost on desktops, on smartphones and on top news sites, but not analytics or other third-party scripts. Their cost needs its own measurement.'
+    },
+    {
+        setup: 'A study classified 98 fixed JavaScript performance issues from 16 projects by their root cause.',
+        question: 'How many root causes did those 98 issues fall into?',
+        a: 'Just one',
+        b: 'About three',
+        c: 'About eight',
+        e: 'About ninety',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Root Causes'],
+        explanation: 'The 98 fixed issues fell into eight root causes. A small, recurring set of causes covered the real issues that the study found.'
+    },
+    {
+        setup: 'Researchers compared how video apps and web browsing used the hardware of phones.',
+        question: 'What did video apps use that browsing did not?',
+        a: 'Larger screens and storage',
+        b: 'Faster networks and caches',
+        c: 'Coprocessors and many cores',
+        e: 'More memory and battery',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Low-End Devices'],
+        explanation: 'Video applications used coprocessors and many cores, and page loads did not. That is why browsing was more sensitive to low-end hardware than video was.'
+    },
+    {
+        setup: 'A study of TypeScript applications measured how often each one used the any type, which switches off checking.',
+        question: 'Besides code quality, which outcome got worse with more any use?',
+        a: 'Bug proneness rate',
+        b: 'Production build time',
+        c: 'Bug resolution time',
+        e: 'Final bundle size',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'TypeScript'],
+        explanation: 'More use of the any type went with worse code quality, worse understandability and slower bug resolution. The correlations were small, with rho between 0.17 and 0.26. Use of any did not correlate with bug proneness.'
+    },
+    {
+        setup: 'A teammate cites a causal-inference study of code smells in web applications.',
+        question: 'What does that causal smell finding rest on?',
+        a: 'Many independent replications',
+        b: 'A large meta-analysis',
+        c: 'A single design',
+        e: 'Vendor telemetry data',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'Smell Impact'],
+        explanation: 'Its causal claim is stronger than the usual correlational work on smells. But one study supplies it, so the finding rests on a single design.'
+    },
+    {
+        setup: 'Search-based tools repair CSS presentation failures, such as layouts that break after translation.',
+        question: 'Which failures do the published repair rates cover?',
+        a: 'Every failure on a page',
+        b: 'Failures users reported',
+        c: 'Detected failures only',
+        e: 'Failures in production',
+        mmr: 300,
+        tags: ['CSS & Layout', 'CSS Repair'],
+        explanation: 'The repair rates count only the failures that the tools first detected. A failure that detection missed is outside the figure. The tools also judged their own repairs, so the rates describe the tools on their own terms.'
+    },
+    {
+        setup: 'A thesis checked sites from 19 frameworks for style rules embedded in the HTML. The frameworks included Google Web Toolkit (GWT) and Adobe Experience Manager (AEM).',
+        question: 'Which framework\'s sites embedded style rules most often?',
+        a: 'Mojolicious sites',
+        b: 'GWT sites',
+        c: 'WordPress sites',
+        e: 'AEM sites',
+        mmr: 300,
+        tags: ['CSS & Layout', 'Framework Smells'],
+        explanation: 'Embedded style rules ranged from 39.5% of Google Web Toolkit sites to 90.07% of WordPress sites. The thesis collected several hundred sites from each framework.'
+    },
+    {
+        setup: 'Load tests compared server rendering with client rendering on photo galleries as the data grew.',
+        question: 'How much did server rendering cut time to interactive on average?',
+        a: 'About 6 percent',
+        b: 'About 20 percent',
+        c: 'About 60 percent',
+        e: 'About 95 percent',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Rendering Strategy'],
+        explanation: 'Server rendering cut time to interactive by 62.3% and largest contentful paint by 58.7% on average, across five data sizes. Client rendering did better on first contentful paint for small datasets. The tests used lab tools on purpose-built apps.'
+    },
 ];
 exports.default = frontendDeveloperQuestions;

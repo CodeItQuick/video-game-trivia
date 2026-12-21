@@ -926,5 +926,148 @@ const uiDeveloperQuestions = [
         tags: ['Frameworks & Tooling', 'Rendering Strategy'],
         explanation: 'On pages with few elements, one study found no significant difference between client and server rendering. As content grew, server rendering cut time to interactive by 62.3% in another study. Both used lab tools on purpose-built apps.'
     },
+    {
+        setup: 'A 2007 diary study had 100 blind screen reader users log the time that web frustrations cost them.',
+        question: 'How was the lost time in that diary study measured?',
+        a: 'Software logged it',
+        b: 'Observers timed it',
+        c: 'Users reported it',
+        e: 'Vendors estimated it',
+        mmr: 250,
+        tags: ['Accessibility', 'Screen Reader Users'],
+        explanation: 'The users wrote down each frustration and the time that it cost them. The time figure is self-reported, so it carries the errors of memory and judgment. No software log and no observer measured it.'
+    },
+    {
+        setup: 'A scan of about three million pages checked the rule that markup must expose structure and relationships. ARIA is a set of attributes that describe elements to assistive technology.',
+        question: 'What share of pages broke that structure rule, mainly through misused ARIA?',
+        a: 'Under one percent',
+        b: 'About a tenth',
+        c: 'About a quarter',
+        e: 'Nearly all',
+        mmr: 250,
+        tags: ['Accessibility', 'ARIA'],
+        explanation: 'About 24% of the pages failed the info and relationships criterion. Improper ARIA roles and properties caused most of those failures. Wrong ARIA gives assistive technology false information, so more ARIA does not mean a more accessible page.'
+    },
+    {
+        setup: 'A survey of 110 mobile developers in 43 countries compared their knowledge of accessibility guidelines with their work.',
+        question: 'What kind of link can that developer survey show?',
+        a: 'A proven cause',
+        b: 'An audited result',
+        c: 'A correlation only',
+        e: 'A controlled trial',
+        mmr: 250,
+        tags: ['Accessibility', 'Developer Knowledge'],
+        explanation: 'The survey compared what developers said about their guideline knowledge with the features that they said they built. The features were self-reported, not audited apps. The design shows a correlation, not a cause.'
+    },
+    {
+        setup: 'A 2026 replication study counted the bytes and resources that typical websites load from each origin.',
+        question: 'Which quantity did that origin study leave unmeasured?',
+        a: 'Bytes per origin',
+        b: 'Share of JavaScript',
+        c: 'Load cost per origin',
+        e: 'Tag manager use',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Third Parties'],
+        explanation: 'The study measured the composition of websites: which origins supply the bytes, how much of them is JavaScript and how many sites carry a tag manager. It did not measure the load cost of each origin, so it cannot say which third party slows a page.'
+    },
+    {
+        setup: 'Several large web properties published lessons from their online controlled experiments, including lessons on page speed.',
+        question: 'About how many experiments were those page speed lessons drawn from?',
+        a: 'About ten',
+        b: 'About fifty',
+        c: 'Several thousand',
+        e: 'Exactly one',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Experiments'],
+        explanation: 'The authors generalized their lessons from thousands of controlled experiments at several large properties. One lesson is that the slow region of a page changes the size of the effect. The authors say that the lessons are not provably correct and that known exceptions exist.'
+    },
+    {
+        setup: 'Crowdsourcing studies compared Core Web Vitals, including First Input Delay, with user ratings of pages.',
+        question: 'Which current Core Web Vital did those rating studies leave untested?',
+        a: 'Largest Contentful Paint',
+        b: 'Cumulative Layout Shift',
+        c: 'Interaction to Next Paint',
+        e: 'First Input Delay',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Core Web Vitals'],
+        explanation: 'The study tested First Input Delay, which Interaction to Next Paint has since replaced. Its results on the other metrics still stand, but it says nothing about INP. The study also used Lighthouse measurements on a small set of pages.'
+    },
+    {
+        setup: 'A study measured which real JavaScript optimizations helped across several versions of two engines.',
+        question: 'Why will the share of optimizations that help everywhere move over time?',
+        a: 'Code keeps shrinking',
+        b: 'Syntax keeps growing',
+        c: 'Engines keep changing',
+        e: 'Tests keep failing',
+        mmr: 250,
+        tags: ['Rendering & Runtime Performance', 'Engines'],
+        explanation: 'The study tested 98 fixed issues on several versions of V8 and SpiderMonkey. Engines change from release to release, so the exact share will move. The lasting finding is that a fix measured on one engine does not transfer.'
+    },
+    {
+        setup: 'You cite two studies that compare WebAssembly with JavaScript speed in different settings.',
+        question: 'How independent are those two WebAssembly speed studies?',
+        a: 'Two rival companies',
+        b: 'Many unrelated labs',
+        c: 'They share an author',
+        e: 'A browser vendor team',
+        mmr: 250,
+        tags: ['Rendering & Runtime Performance', 'WebAssembly'],
+        explanation: 'The two studies that report mixed WebAssembly results share an author, so they are not fully independent. A third study found WebAssembly faster, with gaps that differ between micro-benchmarks and real applications.'
+    },
+    {
+        setup: 'A study of 604 GitHub projects compared TypeScript and JavaScript applications on quality and bugs.',
+        question: 'Which factor did that 604-project study not control for?',
+        a: 'Project language',
+        b: 'Commit history',
+        c: 'Developer experience',
+        e: 'Bug fix commits',
+        mmr: 250,
+        tags: ['JavaScript & the DOM', 'TypeScript'],
+        explanation: 'The study compared projects as it found them. It did not control for project complexity or developer experience, so its results are correlations. Either factor can differ between TypeScript and JavaScript teams.'
+    },
+    {
+        setup: 'Researchers searched 100 widely used websites for event races during page initialization. An event race is a result that depends on which event runs first.',
+        question: 'About how many initialization races did they find on those 100 sites?',
+        a: 'About 11',
+        b: 'About 110',
+        c: 'About 1,100',
+        e: 'About 110,000',
+        mmr: 250,
+        tags: ['JavaScript & the DOM', 'Event Races'],
+        explanation: 'The search found 1,085 initialization races on 100 sites. Of the races checked by hand, many caused uncaught exceptions or broke features. Most races that detectors report are benign, but the harmful ones are real.'
+    },
+    {
+        setup: 'A research tool looked for internationalization failures, where a translation breaks the layout of a web page.',
+        question: 'How many web applications did that detection study cover?',
+        a: '5 applications',
+        b: '15 applications',
+        c: '54 applications',
+        e: '540 applications',
+        mmr: 250,
+        tags: ['CSS & Layout', 'Internationalization'],
+        explanation: 'The tool detected translation layout failures across 54 web applications. The studies of these failures come from one research group, so the evidence has no independent replication.'
+    },
+    {
+        setup: 'One study measured how far websites lag behind the newest release of their client-side libraries.',
+        question: 'About how many websites did that library lag study measure?',
+        a: 'About 130',
+        b: 'About 1,300',
+        c: 'Over 130,000',
+        e: 'Over 13 million',
+        mmr: 250,
+        tags: ['Frameworks & Tooling', 'Library Updates'],
+        explanation: 'The study measured over 133,000 websites and found that the lag behind the newest library release is in the order of years. Other studies of the top sites found the same slow update pattern.'
+    },
+    {
+        setup: 'A survey of 49 developers studied how teams choose and migrate front-end frameworks.',
+        question: 'How did its authors rate the generality of their findings?',
+        a: 'Fully general',
+        b: 'General for npm',
+        c: 'Partly general',
+        e: 'General for teams',
+        mmr: 250,
+        tags: ['Frameworks & Tooling', 'Framework Choice'],
+        explanation: 'The authors state that their findings are not fully generalizable. The sample was 49 developers, and the migration result rests on the projects that migrated.'
+    },
 ];
 exports.default = uiDeveloperQuestions;

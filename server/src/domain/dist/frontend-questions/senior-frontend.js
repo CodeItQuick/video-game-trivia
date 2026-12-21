@@ -927,5 +927,148 @@ const seniorFrontendQuestions = [
         tags: ['Frameworks & Tooling', 'Benchmark Method'],
         explanation: 'That study ranked Angular first and React last on table manipulation. Prior work found React slightly faster than Vue, and energy studies disagreed too. The rankings move with versions and workloads, so no framework is reliably fastest.'
     },
+    {
+        setup: 'A WCAG study recruited 64 print-disabled users: blind, partially sighted and dyslexic people.',
+        question: 'Which group made up half of those 64 users?',
+        a: 'Dyslexic users',
+        b: 'Low vision users',
+        c: 'Blind users',
+        e: 'Older users',
+        mmr: 350,
+        tags: ['Accessibility', 'Guideline Gaps'],
+        explanation: 'The 64 users were 32 blind, 19 partially sighted and 13 dyslexic people, and they met 3,012 problems on 16 websites. This study and a later widget study both predate WCAG 2.1 and 2.2.'
+    },
+    {
+        setup: 'A teammate cites research that most real-world sites in the literature fail WCAG.',
+        question: 'What evidence backs that finding on scanned sites?',
+        a: 'One large user survey',
+        b: 'Two controlled field trials',
+        c: 'A review and one scan',
+        e: 'A single vendor report',
+        mmr: 350,
+        tags: ['Accessibility', 'WCAG'],
+        explanation: 'A systematic review and one large scan support the finding. Both skew toward education and government sites, which have a legal obligation, so the average site is probably worse.'
+    },
+    {
+        setup: 'A large study compared the accessibility issues of over 1,000 Android apps with their store ratings and reviews.',
+        question: 'Which feedback channel did that study leave unexamined?',
+        a: 'Star ratings',
+        b: 'Written reviews',
+        c: 'Complaint channels',
+        e: 'App popularity',
+        mmr: 350,
+        tags: ['Accessibility', 'Feedback Signals'],
+        explanation: 'The study mined over 1,000 Android apps and analyzed their ratings, reviews and popularity. It covers Android app stores only. It does not cover web analytics or complaint channels, so those signals need their own check.'
+    },
+    {
+        setup: 'HTTP Archive tracks the weight of desktop pages over time.',
+        question: 'What median desktop page weight does that data show?',
+        a: 'About 29 KB',
+        b: 'About 290 KB',
+        c: 'About 2,900 KB',
+        e: 'About 29,000 KB',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Page Weight'],
+        explanation: 'HTTP Archive data puts the median desktop page at about 2,900 KB, after 525% growth since 2010. The figure is secondary, quoted in a single-site case study.'
+    },
+    {
+        setup: 'An online retailer found that shoppers were most sensitive to slowdown at one stage of the session.',
+        question: 'What kind of evidence backs that session stage finding?',
+        a: 'Experimental, many retailers',
+        b: 'Experimental, one lab',
+        c: 'Observational, one retailer',
+        e: 'Survey, many shoppers',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Session Stage'],
+        explanation: 'The finding comes from observational data at one online retailer. Sensitivity to slowdown varied across the session and peaked at one stage. No controlled experiment and no second retailer confirmed it.'
+    },
+    {
+        setup: 'Chrome field data showed Core Web Vitals pass rates that differ widely by e-commerce platform.',
+        question: 'What does that platform dataset fail to separate from the platform?',
+        a: 'Desktop and mobile data',
+        b: 'Field and lab data',
+        c: 'Host and owner choices',
+        e: 'Traffic and revenue',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Platforms'],
+        explanation: 'The dataset links each site to a platform and reads its field Core Web Vitals. It does not separate the platform from hosting or from the choices of site owners, so the gap is a correlation. The data is a Zenodo deposit, not peer reviewed, and it detects the platform from the home page only.'
+    },
+    {
+        setup: 'A study measured in-browser inference on 50 PCs and 20 mobile devices, and found that the interface slowed.',
+        question: 'Which kind of heavy computation did that browser study cover?',
+        a: 'Every kind of workload',
+        b: 'Video decoding only',
+        c: 'Deep learning only',
+        e: 'Physics games only',
+        mmr: 350,
+        tags: ['Rendering & Runtime Performance', 'Heavy Computation'],
+        explanation: 'The study measured nine deep learning models in the browser. Inference ran far slower than native and slowed interface rendering. It covers deep learning inference only, so other heavy work needs its own measurement.'
+    },
+    {
+        setup: 'Several studies compared what limits page loads on phones and on desktops.',
+        question: 'How many independent groups produced that phone and desktop bottleneck evidence?',
+        a: 'One group',
+        b: 'Two groups',
+        c: 'Three groups',
+        e: 'Ten groups',
+        mmr: 350,
+        tags: ['Rendering & Runtime Performance', 'Bottlenecks'],
+        explanation: 'Three independent groups found that device computation limits mobile loads, while the network limits desktop loads. The studies date from 2016 to 2018, so newer phones and networks need a fresh measurement.'
+    },
+    {
+        setup: 'Two experiments measured how often programmers misread small, legal JavaScript patterns.',
+        question: 'How large were the confusion effects in those experiments?',
+        a: 'Too small to detect',
+        b: 'Small but steady',
+        c: 'Medium to large',
+        e: 'Large but random',
+        mmr: 350,
+        tags: ['JavaScript & the DOM', 'Confusing Code'],
+        explanation: 'The two experiments found medium or high effect sizes for the patterns that confuse programmers. Mining showed that such patterns appear in most popular projects. Short code is not always clear code.'
+    },
+    {
+        setup: 'You cite two measurements of JavaScript errors on production websites.',
+        question: 'How current are those production error measurements?',
+        a: 'Both are recent',
+        b: 'One is live',
+        c: 'Both are older',
+        e: 'Updated yearly',
+        mmr: 350,
+        tags: ['JavaScript & the DOM', 'Production Errors'],
+        explanation: 'Both measurements are older. One found errors in their own resources on up to 16% of the top 1,000 sites, and the other sorted production errors into a few categories. Current sites need a fresh measurement.'
+    },
+    {
+        setup: 'You cite the studies that measured duplicated declarations in real CSS code bases.',
+        question: 'How independent are those CSS duplication studies?',
+        a: 'Rival vendor teams',
+        b: 'Many unrelated labs',
+        c: 'One research group',
+        e: 'A standards body',
+        mmr: 350,
+        tags: ['CSS & Layout', 'Duplication'],
+        explanation: 'The duplication studies come from one research group, so the finding has no independent replication. Their figures agree with each other, which is consistency inside one group.'
+    },
+    {
+        setup: 'Two studies compared client rendering and server rendering on load metrics.',
+        question: 'What kind of measurement did those rendering comparisons use?',
+        a: 'Field data, live sites',
+        b: 'User surveys, live sites',
+        c: 'Lab tools, purpose-built apps',
+        e: 'Crash logs, production apps',
+        mmr: 350,
+        tags: ['Frameworks & Tooling', 'Rendering Evidence'],
+        explanation: 'Both studies used lab tools on apps built for the test, not field data from real users. One found server rendering faster as data grew, and the other found no significant gap on light pages. Field results on your own site can differ.'
+    },
+    {
+        setup: 'A four-year study tracked which major versions of jQuery websites kept running.',
+        question: 'What limits how far that version study reaches?',
+        a: 'One website, experimental',
+        b: 'Many libraries, simulated',
+        c: 'One library, observational',
+        e: 'Many websites, surveyed',
+        mmr: 350,
+        tags: ['Frameworks & Tooling', 'Library Versions'],
+        explanation: 'The study tracked jQuery alone and observed websites without a change to them. It shows that old major versions stay in wide use. Other libraries need their own measurement.'
+    },
 ];
 exports.default = seniorFrontendQuestions;

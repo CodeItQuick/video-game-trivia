@@ -933,5 +933,137 @@ const principalFrontendQuestions = [
         tags: ['Frameworks & Tooling', 'Build Tools'],
         explanation: 'That tool cut bundled distributions by a further 37% on average, and it fetches removed code on demand when a rare path needs it. Tree shaking keeps anything it cannot prove unreachable.'
     },
+    {
+        setup: 'You cite surveys from several countries, including Kuwait, on what developers know about accessibility.',
+        question: 'What kind of evidence do those developer surveys give?',
+        a: 'Audited code samples',
+        b: 'Timed coding tests',
+        c: 'Self-reported answers',
+        e: 'Observed work sessions',
+        mmr: 400,
+        tags: ['Accessibility', 'Developer Knowledge'],
+        explanation: 'The surveys agree that most developers lack working knowledge of accessibility guidelines and that their education did not prepare them. All of them are self-report, so they record what developers say, not what they build.'
+    },
+    {
+        setup: 'Two large scans of web pages used different automated tools and counted the accessibility errors on each page.',
+        question: 'What did the gap between their error counts show?',
+        a: 'One scan was wrong',
+        b: 'Pages improved between scans',
+        c: 'Counts depend on the tool',
+        e: 'Errors are rare overall',
+        mmr: 400,
+        tags: ['Accessibility', 'Tool Counts'],
+        explanation: 'WebAIM reported a much higher count per page than the ACT rules scan, with a different tool. The shape of the results matched. The exact count depends on the tool, and the real figure is higher than either, because automation detects only some failures.'
+    },
+    {
+        setup: 'A study audited 106 chatbot widgets deployed on real websites.',
+        question: 'What share had missing semantic structure or misused ARIA roles?',
+        a: 'About 5 percent',
+        b: 'About 15 percent',
+        c: 'About 45 percent',
+        e: 'About 95 percent',
+        mmr: 400,
+        tags: ['Accessibility', 'Chatbots'],
+        explanation: 'About 45% of the deployed chatbots had missing semantic structure or misused ARIA roles. Chatbots are complex interactive widgets, which is where such defects cluster. The figure comes from one study of 106 chatbots.'
+    },
+    {
+        setup: 'A 2026 measurement compared the HTML that servers send with the page that the browser finally builds.',
+        question: 'Which effect did that page growth measurement leave out?',
+        a: 'Final page size',
+        b: 'Page growth share',
+        c: 'What users perceive',
+        e: 'Delivered HTML size',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Page Composition'],
+        explanation: 'The study found that most JavaScript-heavy pages grow after their scripts run. It measured page size, not what users perceive, so it does not show how the growth changes the felt speed of a page.'
+    },
+    {
+        setup: 'A study measured why network latency varies so much for real users.',
+        question: 'What explained a large part of that latency variation?',
+        a: 'DNS lookup caching',
+        b: 'Browser tab count',
+        c: 'Load-induced queueing',
+        e: 'Screen refresh rate',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Network Latency'],
+        explanation: 'Queueing caused by load on the network explained a large part of the variation. When it occurred, it added more than 200 ms in the median. The study measured network latency, not page load directly.'
+    },
+    {
+        setup: 'A study compared LTE mobile networks with fixed lines in the median case. TCP connect time is how long a connection takes to open.',
+        question: 'How much longer was the TCP connect time over LTE?',
+        a: 'About 5 percent',
+        b: 'About 30 percent',
+        c: 'About 160 percent',
+        e: 'About 1,600 percent',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Mobile Networks'],
+        explanation: 'Over six networks, LTE took about 160% longer to open a TCP connection than a fixed line, and time to first byte took about 30% longer. The study used the same European platform as other mobile studies, so they are not fully independent.'
+    },
+    {
+        setup: 'Two studies compared how JIT optimization changes the speed of JavaScript and of WebAssembly.',
+        question: 'How many research groups produced that JIT evidence?',
+        a: 'Three groups',
+        b: 'Two groups',
+        c: 'One group',
+        e: 'Five groups',
+        mmr: 400,
+        tags: ['Rendering & Runtime Performance', 'JIT'],
+        explanation: 'Both studies come from one research group, and one of them measured Chrome only. The finding that JIT optimization matters for JavaScript but not for WebAssembly has no independent replication.'
+    },
+    {
+        setup: 'A dynamic analysis of hundreds of JavaScript programs labeled each implicit type coercion by its likely harm.',
+        question: 'Who decided which of those coercions were harmless?',
+        a: 'A user survey',
+        b: 'A crash log',
+        c: 'The study authors',
+        e: 'A type checker',
+        mmr: 400,
+        tags: ['JavaScript & the DOM', 'Type Coercion'],
+        explanation: 'The researchers judged which coercions were likely harmless, and found that 98.85% were. A small set of rare coercions was potentially harmful. The harm label is a judgment by the study team, not a measured failure.'
+    },
+    {
+        setup: 'A 2016 front-end tooling survey drew 4,715 responses from developers who chose to take part.',
+        question: 'Who mostly answered that front-end tooling survey?',
+        a: 'First-year students',
+        b: 'Design managers',
+        c: 'Experienced developers',
+        e: 'Hiring recruiters',
+        mmr: 400,
+        tags: ['CSS & Layout', 'Preprocessors'],
+        explanation: 'The respondents chose to take part, and most of them were experienced developers. A self-selected sample of experienced people can differ from front-end developers as a whole. The survey measured one year only.'
+    },
+    {
+        setup: 'A study counted responsive layout failures on live production pages and tested manual spot checks against them.',
+        question: 'What limits how far that responsive layout study reaches?',
+        a: 'Many groups, many pages',
+        b: 'One group, many pages',
+        c: 'One group, few pages',
+        e: 'Many groups, few pages',
+        mmr: 400,
+        tags: ['CSS & Layout', 'Responsive Design'],
+        explanation: 'One research group studied 26 production pages. The sample is small, so the share of pages with failures and the share that spot checks missed are rough figures.'
+    },
+    {
+        setup: 'One study measured the energy use of Angular and React.',
+        question: 'How much less energy did Angular use than React in that study?',
+        a: 'About a hundredth',
+        b: 'About half',
+        c: 'About a fifth',
+        e: 'About nine tenths',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Framework Energy'],
+        explanation: 'In that study, Angular used 21.66% less energy than React. Another study found Vue lowest in energy, so the rankings disagree between studies. Different versions and workloads move the rankings.'
+    },
+    {
+        setup: 'You cite an npm study of dependency bloat, meaning dependencies whose code is never used, for your web app.',
+        question: 'What did that npm bloat study leave unmeasured?',
+        a: 'Indirect dependencies',
+        b: 'Direct dependencies',
+        c: 'Client-side bundles',
+        e: 'CommonJS packages',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Bloat Scope'],
+        explanation: 'The study measured server-side npm packages in the CommonJS format. It did not measure the bundles that ship to browsers, so the bloat share in a client bundle is unknown.'
+    },
 ];
 exports.default = principalFrontendQuestions;
