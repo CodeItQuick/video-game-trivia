@@ -72,7 +72,7 @@ the correct answer, original index 2, shows third.
 */
 export const RIGHT_ON_A_ZERO_DRAW = 3;
 
-const MAX_SITTINGS = 20;
+const MAX_SITTINGS = 100;
 
 /**
 Sits ten-question sittings for `playerId` until the bank comes round again.
