@@ -1345,7 +1345,7 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 ---
 
 ### QUIZ-1080 · Take the Concurrency ledger to L3
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1078
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1354,6 +1354,8 @@ Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
 
 **Acceptance Criteria:**
 - The ledger is at L3 and `validate-ledger.mjs` passes
+
+**Shipped:** `docs/research/practice/concurrency.md` at L3, Passes 3, with 7 new rows (`-53` to `-59`: 1 strong, 6 moderate) from 6 bounded queries on 17 new sources. Every keyable row carries a boundary, and `validate-ledger.mjs` passes. The pass aimed at the thinnest line and the open gaps: Memory Model & Lock-Free gained memory ordering misuse (`-53`) and safe reclamation (`-54`), and thread pools (`-55`), backpressure (`-56`), professional developers (`-57`, `-58`) and race detectors (`-59`) now have rows. The ledger has 59 rows, 46 keyable. Memory Model & Lock-Free still holds only about five keyable claims and Testing Concurrent Code about eight, against a gate of 16, which aims QUIZ-1082.
 
 ---
 
@@ -1813,7 +1815,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1077 | Open a Concurrency evidence ledger and take it to L2 | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1078 | Group the Concurrency bank into categories | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1079 | Hold the Concurrency tiers level and ratchet a per-category floor | E75 Concurrency Bank Depth | P2 | Yes |
-| QUIZ-1080 | Take the Concurrency ledger to L3 | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1080 | Take the Concurrency ledger to L3 | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1081 | Harvest the folklore the Concurrency distractors need | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1082 | Evidence for the thinnest Concurrency categories | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1083 | Take the remaining Concurrency categories to the gate | E75 Concurrency Bank Depth | P2 | No |
