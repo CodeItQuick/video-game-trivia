@@ -531,5 +531,203 @@ const seniorFrontendQuestions = [
         tags: ['Frameworks & Tooling', 'Rendering Strategy'],
         explanation: 'One study measured a higher search audit score for server rendering, and another simulated Googlebot and Yandexbot with cURL against matching React and Next.js builds. Neither measured real search rankings, so the evidence supports easier indexing, not a higher rank.'
     },
+    {
+        setup: 'Four independent studies compared automated accessibility tools on coverage and correctness.',
+        question: 'In how many of them was one tool best on every axis?',
+        a: 'All four',
+        b: 'Three of them',
+        c: 'None of them',
+        e: 'Two of them',
+        mmr: 350,
+        tags: ['Accessibility', 'Tooling'],
+        explanation: 'No single tool was best on every axis in any of the four comparisons. Different tools returned materially different results for the same page. A combination of tools reached higher coverage than any one of them.'
+    },
+    {
+        setup: 'A correlational study of 2.9 million pages grouped the technologies each page used into categories.',
+        question: 'Within one category, how did individual technologies relate to scores?',
+        a: 'All helped equally',
+        b: 'All hurt equally',
+        c: 'Some helped, some hurt',
+        e: 'None made a difference',
+        mmr: 350,
+        tags: ['Accessibility', 'Technology Choice'],
+        explanation: 'Within every category, some technologies went with better scores and some with worse. Frameworks and template systems went with better scores overall, and plugged-in components with worse. The study shows association, not cause.'
+    },
+    {
+        setup: 'Researchers mapped 3,012 problems that 64 print-disabled users met to WCAG 1.0 and 2.0.',
+        question: 'How many of those user problems did the guidelines cover?',
+        a: 'Every one of them',
+        b: 'Nearly all of them',
+        c: 'Only part of them',
+        e: 'None of them',
+        mmr: 350,
+        tags: ['Accessibility', 'Guideline Gaps'],
+        explanation: 'Many problems that users met were not covered by the guidelines at all. The user problems also showed no significant relationship to most conformance measures. The study predates WCAG 2.1 and 2.2.'
+    },
+    {
+        setup: 'Your mobile experience metric scores only the area above the fold, the part visible before scrolling.',
+        question: 'What did one study find about such metrics on mobile?',
+        a: 'They worked well',
+        b: 'They beat desktop',
+        c: 'They fell short',
+        e: 'They were ideal',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Mobile'],
+        explanation: 'One study found that a measure of only the above-the-fold area was not enough on mobile. Metrics built for desktop, which focus on a fast start or a fast finish of the load, also failed to estimate mobile experience. It is a single study.'
+    },
+    {
+        setup: 'Experiments at several large web properties found that which region of a page is slow changes the effect.',
+        question: 'How did the authors describe that finding?',
+        a: 'A proven law',
+        b: 'A legal standard',
+        c: 'A rule of thumb',
+        e: 'A browser default',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Page Regions'],
+        explanation: 'The authors generalized the finding from thousands of controlled experiments as a rule of thumb. They state that such rules are not provably correct and that known exceptions exist. Speed still did not matter uniformly across a page.'
+    },
+    {
+        setup: 'Akamai real-user data from 2016 compared connection types for one shopping page on mobile.',
+        question: 'How much faster than cellular was a fiber connection?',
+        a: 'About ten times',
+        b: 'About double',
+        c: 'About a quarter',
+        e: 'About five times',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Device Speed'],
+        explanation: 'Fiber was only 18% to 28% faster than cellular, while one phone generation upgrade cut median load time by up to 56%. Device processing power mattered more than the connection. The data is a 2016 preprint for one URL.'
+    },
+    {
+        setup: 'A study measured how JIT optimization, which recompiles hot code while it runs, changes JavaScript and WebAssembly speed.',
+        question: 'Which browser did that JIT measurement cover?',
+        a: 'Firefox and Safari',
+        b: 'Every major browser',
+        c: 'Chrome alone',
+        e: 'Safari alone',
+        mmr: 350,
+        tags: ['Rendering & Runtime Performance', 'JIT'],
+        explanation: 'The JIT measurement ran in Chrome. JIT optimization had a large effect on JavaScript speed and no substantial effect on WebAssembly speed. One research group ran both studies, so other engines can behave differently.'
+    },
+    {
+        setup: 'A survey of 174 web developers and a study of 12 applications looked at parallel hardware use.',
+        question: 'What did they find about the DOM?',
+        a: 'A fully parallel design',
+        b: 'Parallel on mobile only',
+        c: 'No concurrent implementation',
+        e: 'Parallel in Chrome only',
+        mmr: 350,
+        tags: ['Rendering & Runtime Performance', 'Multi-Core'],
+        explanation: 'The DOM has no concurrent implementation, and current web applications make little use of hardware parallelism. A separate study found that mobile browsers use no more than two cores during page load. Page load time changed only a little when cores fell from four to one.'
+    },
+    {
+        setup: 'Researchers ran web browsing and video apps on low-end phones with fewer cores and slower clocks.',
+        question: 'Which workload suffered more on the low-end hardware?',
+        a: 'Video playback',
+        b: 'Both equally',
+        c: 'Web browsing',
+        e: 'Neither one',
+        mmr: 350,
+        tags: ['Rendering & Runtime Performance', 'Device Hardware'],
+        explanation: 'Web browsing was more sensitive to low-end hardware than video, because video uses coprocessors and many cores and browsing does not. CPU clock frequency was the device factor that mattered most for page load. Load time also doubled when memory fell to 512MB.'
+    },
+    {
+        setup: 'A causal study of web applications estimated which outcomes code smells contribute to.',
+        question: 'Which outcomes did the smells contribute to?',
+        a: 'Load time and memory use',
+        b: 'Turnover and hiring cost',
+        c: 'Bugs and release time',
+        e: 'Test count and coverage',
+        mmr: 350,
+        tags: ['JavaScript & the DOM', 'Smell Impact'],
+        explanation: 'Code smells contributed causally to issues, bugs and time to release in web applications. The contribution was between 10% and 20%, real and statistically detectable but not dominant. The causal claim rests on a single study design.'
+    },
+    {
+        setup: 'A study of 604 GitHub projects compared how long bug fixes took in TypeScript and JavaScript projects.',
+        question: 'How did TypeScript bug fix time compare?',
+        a: 'Twice as fast',
+        b: 'Ten times faster',
+        c: 'About the same',
+        e: 'Three times faster',
+        mmr: 350,
+        tags: ['JavaScript & the DOM', 'TypeScript'],
+        explanation: 'TypeScript fixes took 33.04 days against 31.86 for JavaScript, so they were not faster. TypeScript code showed better quality and understandability, but not lower bug proneness. The study is correlational and did not control project complexity or developer experience.'
+    },
+    {
+        setup: 'Researchers checked 218 page initialization races by hand on popular sites.',
+        question: 'How many of them caused uncaught exceptions?',
+        a: 'None of them',
+        b: 'About a tenth',
+        c: 'About half',
+        e: 'All of them',
+        mmr: 350,
+        tags: ['JavaScript & the DOM', 'Event Races'],
+        explanation: '111 of the 218 races checked by hand caused uncaught exceptions, and at least 47 affected functionality. Harmful races still occur on many widely used sites, mostly during initialization and around AJAX responses. One research group ran these studies.'
+    },
+    {
+        setup: 'Studies of presentation-preserving CSS refactoring reported an average file size cut of about 8 percent.',
+        question: 'Which outcome did those refactoring studies leave unmeasured?',
+        a: 'File size before',
+        b: 'File size after',
+        c: 'Maintainability or load',
+        e: 'Number of files',
+        mmr: 350,
+        tags: ['CSS & Layout', 'Refactoring'],
+        explanation: 'The studies measured file size only, with an average cut of about 8% and a maximum near 18%. They did not measure maintainability or load time. One of the figures is reported second-hand.'
+    },
+    {
+        setup: 'Top sites used about 15 percent of their render-blocking CSS before the page rendered.',
+        question: 'What does that leave unknown about the other 85 percent?',
+        a: 'Its download size',
+        b: 'Its blocking effect',
+        c: 'Its use after render',
+        e: 'Its file count',
+        mmr: 350,
+        tags: ['CSS & Layout', 'Render-Blocking CSS'],
+        explanation: 'The crawl measured CSS use until the first render, not use over the whole session. So CSS unused at render time can still be needed later. About 90% of external CSS on those pages loaded as render-blocking.'
+    },
+    {
+        setup: 'Four evaluations found that search-based CSS repair resolved over 90 percent of detected failures.',
+        question: 'What decided in those evaluations that a repair had worked?',
+        a: 'A WCAG audit',
+        b: 'A browser vendor',
+        c: 'The tool\'s own check',
+        e: 'A field survey',
+        mmr: 350,
+        tags: ['CSS & Layout', 'Automated Repair'],
+        explanation: 'Repair resolved 94% to 98% of detected failures across four evaluations, and users preferred the repaired pages. The tools themselves judged repair success, and only detected failures were counted. Failures that a tool does not detect stay outside these figures.'
+    },
+    {
+        setup: 'A benchmark of Angular, React, Vue, Svelte and Blazor found large gaps as render-loop input grew.',
+        question: 'What did the best rendering strategies have in common?',
+        a: 'Larger render batches',
+        b: 'More virtual DOM layers',
+        c: 'Less render-loop input',
+        e: 'Longer render loops',
+        mmr: 350,
+        tags: ['Frameworks & Tooling', 'Render Loops'],
+        explanation: 'Rendering cost scaled with the input size of the render loops. The best strategies kept that input small through compile-time optimization and reactive models. The extreme gaps occurred only under certain conditions, not in typical use.'
+    },
+    {
+        setup: 'A 2017 crawl of jQuery sites checked whether each page loaded the library more than once.',
+        question: 'What share of jQuery sites loaded the same version more than once?',
+        a: 'About 40 percent',
+        b: 'About 90 percent',
+        c: 'About 4 percent',
+        e: 'About 70 percent',
+        mmr: 350,
+        tags: ['Frameworks & Tooling', 'Duplicate Libraries'],
+        explanation: '4.2% of the jQuery sites loaded the same version more than once, and 10.9% loaded several different versions in one page. Transitive inclusion through ads and third-party code was a main cause. It is one crawl from 2017.'
+    },
+    {
+        setup: 'Tools that detect breaking changes in npm dependencies were tested on syntactic and behavioral breaks.',
+        question: 'Which breaks did those tools cover poorly?',
+        a: 'Renamed exports',
+        b: 'Removed functions',
+        c: 'Behavioral changes',
+        e: 'Changed signatures',
+        mmr: 350,
+        tags: ['Frameworks & Tooling', 'Breaking Changes'],
+        explanation: 'Detection reached high accuracy on syntactic breaks, such as renamed or removed functions, and limited coverage on behavioral ones. In a dataset of popular npm projects, 19% of breaking changes escaped regression testing. Most of them appeared in developer documentation.'
+    },
 ];
 exports.default = seniorFrontendQuestions;

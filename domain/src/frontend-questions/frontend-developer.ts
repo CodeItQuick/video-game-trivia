@@ -527,6 +527,204 @@ const frontendDeveloperQuestions = [
         tags: ['Frameworks & Tooling', 'Framework Choice'],
         explanation: 'Developers chose frameworks mainly on popularity and learnability, and one in four planned to migrate. In every migrating project studied, migration took at least as long as the time spent on the old framework. The sample was small.'
     },
+    {
+        setup: 'One study scanned 2,270 Android apps and counted the accessibility issues in each app that had any.',
+        question: 'How many issues did an affected app carry on average?',
+        a: 'About 2',
+        b: 'About 8',
+        c: 'About 43',
+        e: 'About 400',
+        mmr: 300,
+        tags: ['Accessibility', 'Mobile Apps'],
+        explanation: 'The affected apps carried 43 issues each on average, and 88.99% of the 2,270 apps had issues. Two other large studies also found issues in nearly all apps. Automated detection gives lower bounds, and the studies cover Android only.'
+    },
+    {
+        setup: 'Your Android app has strong store ratings, yet an audit finds many accessibility issues.',
+        question: 'Why did store reviews miss such problems in one large study?',
+        a: 'Reviews get filtered',
+        b: 'Ratings are inflated',
+        c: 'Few disabled reviewers',
+        e: 'Problems are rare',
+        mmr: 300,
+        tags: ['Accessibility', 'Feedback Signals'],
+        explanation: 'Users with disabilities were too small a share of reviewers for ratings and popularity to reveal accessibility problems. Highly rated popular apps carried many issues. The study covered Android app stores only.'
+    },
+    {
+        setup: 'Most of the 50 U.S. state government homepages met individual Core Web Vitals thresholds.',
+        question: 'How many of those homepages were free of detectable accessibility issues?',
+        a: 'Most of them',
+        b: 'About half',
+        c: 'None of them',
+        e: 'All of them',
+        mmr: 300,
+        tags: ['Accessibility', 'Speed and Access'],
+        explanation: 'No homepage was free of detectable accessibility issues, although most met individual Core Web Vitals thresholds. The associations between accessibility and Core Web Vitals were weak. The tools were automated and detect only part of the WCAG criteria.'
+    },
+    {
+        setup: 'A large measurement study loaded JavaScript-heavy pages and compared the delivered HTML with the final page.',
+        question: 'What share of those pages grew after their scripts ran?',
+        a: 'About a tenth',
+        b: 'About a quarter',
+        c: 'About three quarters',
+        e: 'About half',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Page Composition'],
+        explanation: '77.2% of the JavaScript-heavy pages grew after their scripts executed, with a median increase of 31.9%. So the delivered HTML understates what the browser finally builds. The study did not measure effects that users perceive.'
+    },
+    {
+        setup: 'Chrome field data from August 2026, gathered through HTTP Archive, measured Core Web Vitals on mobile.',
+        question: 'What share of all websites passed all three metrics?',
+        a: 'Nearly all',
+        b: 'About a tenth',
+        c: 'About half',
+        e: 'About a quarter',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Pass Rates'],
+        explanation: '53.0% of all websites passed all three metrics on mobile. Platforms differed widely, with 76.5% for Shopify sites and 39.5% for WooCommerce sites. The dataset is not peer reviewed and is correlational.'
+    },
+    {
+        setup: 'A study found that most of 50 U.S. state homepages met each Core Web Vital on its own, but few met all.',
+        question: 'Which tool supplied the measurements for that study?',
+        a: 'DevTools traces',
+        b: 'WebPageTest runs',
+        c: 'PageSpeed Insights',
+        e: 'A RUM script',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Core Web Vitals'],
+        explanation: 'The study measured the 50 homepages through PageSpeed Insights. Between 74% and 98% met each threshold on its own, and only 40% passed all metrics on both mobile and desktop. It covered the public sector only.'
+    },
+    {
+        setup: 'A teammate cites benchmarks that found WebAssembly used more memory than JavaScript across several browsers.',
+        question: 'How broad is the research base behind that finding?',
+        a: 'Dozens of labs',
+        b: 'A vendor white paper',
+        c: 'One research group',
+        e: 'One student thesis',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'WebAssembly Memory'],
+        explanation: 'Both studies behind the finding came from one research group, over several benchmark sets and browsers. They found that WebAssembly programs used significantly more memory than their JavaScript equivalents. A search returned no contradicting study.'
+    },
+    {
+        setup: 'A study loaded pages on Android phones and split the compute time on the critical path by task.',
+        question: 'About how much of that compute did layout and painting take?',
+        a: 'About 50 percent',
+        b: 'About 25 percent',
+        c: 'About 4 percent',
+        e: 'About 90 percent',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Compute Breakdown'],
+        explanation: 'Layout and painting took only about 4% of compute time on the critical path. Script execution took 51% to 60%. The study measured page load, not interaction after load.'
+    },
+    {
+        setup: 'A study moved the third-party scripts of three sites into a Web Worker, a background thread. Blocking time is when the page cannot respond.',
+        question: 'How much did the move cut blocking time at most?',
+        a: 'Under 5 percent',
+        b: 'About 90 percent',
+        c: 'About 50 percent',
+        e: 'About 10 percent',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Web Workers'],
+        explanation: 'Blocking time fell by up to 51.8%, and memory use rose by only 1% to 4%. Another experiment found that a frozen page became fully responsive once its work moved to a worker. Both experiments were small.'
+    },
+    {
+        setup: 'Two studies, not limited to web code, looked at maintenance problems in files with code smells.',
+        question: 'What explained more of those problems than any single smell?',
+        a: 'File length',
+        b: 'Comment density',
+        c: 'Smell interactions',
+        e: 'Author count',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'Smell Impact'],
+        explanation: 'Interactions between co-located or coupled smells explained more than individual smells did. Overall, about 30% of maintenance problems related to smelly files, so the role of smells was relatively minor. One research group ran both studies.'
+    },
+    {
+        setup: 'Two studies of client-side JavaScript bug reports found that most faults came from interaction with the DOM.',
+        question: 'What limits how far that result applies to a React app today?',
+        a: 'Too few bug reports',
+        b: 'Server-side code only',
+        c: 'Data predates frameworks',
+        e: 'Native mobile apps only',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'DOM Faults'],
+        explanation: 'The two studies read 317 and 502 bug reports, and DOM interaction caused 65% and 68% of the faults. The data predates modern frameworks such as React, so the share in framework code is not measured. Both studies come from one group.'
+    },
+    {
+        setup: 'A 2016 study analyzed over one million scripts to see which JavaScript features developers used.',
+        question: 'How often did the scripts use the object-oriented features?',
+        a: 'In most scripts',
+        b: 'In every script',
+        c: 'In few scripts',
+        e: 'In half of them',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'Language Features'],
+        explanation: 'Developers rarely used the object-oriented features. They also kept using deprecated and problematic features and showed confusion about new ones. The data is from 2016, before most modern syntax was common.'
+    },
+    {
+        setup: 'A thesis reports a study of 41 well-known websites that counted undoing style, where a property is set and later set back.',
+        question: 'How many undoing-style detections did an average site carry?',
+        a: 'About two',
+        b: 'About twenty',
+        c: 'About two thousand',
+        e: 'About two hundred',
+        mmr: 300,
+        tags: ['CSS & Layout', 'Undoing Style'],
+        explanation: 'The average site carried 2060 undoing-style detections, about one for every four style rules. The figure comes from a second-hand report in a thesis. A search did not return the original paper.'
+    },
+    {
+        setup: 'A 2016 survey of 4,715 front-end developers tracked Less, a CSS preprocessor, against the year before.',
+        question: 'What happened to the share of developers choosing Less?',
+        a: 'It doubled',
+        b: 'It overtook Sass',
+        c: 'It fell',
+        e: 'It held steady',
+        mmr: 300,
+        tags: ['CSS & Layout', 'Preprocessors'],
+        explanation: 'The share choosing Less fell from 15.19% to 10.14% in a year, while 63.39% chose Sass. Overall 86.36% used a CSS processing tool. The survey was self-selected and measured adoption only.'
+    },
+    {
+        setup: 'Novices in a study struggled to restyle a page, most of all with properties such as padding and border-radius.',
+        question: 'What made those properties hard for novices?',
+        a: 'Browsers ignore them',
+        b: 'They need JavaScript',
+        c: 'Names hide their effect',
+        e: 'They are deprecated',
+        mmr: 300,
+        tags: ['CSS & Layout', 'Learning CSS'],
+        explanation: 'Property names often did not reveal their visual effect, so novices did not know what a change did. With browser developer tools alone, only 7 of 20 novices finished all changes. The participants were novice end users, not professional developers.'
+    },
+    {
+        setup: 'An analysis of 91 server-side CommonJS packages checked their 50,488 dependencies for bloat, meaning code never used.',
+        question: 'What share of all those dependencies were bloated?',
+        a: 'About 2 percent',
+        b: 'About a tenth',
+        c: 'About half',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Bloated Dependencies'],
+        explanation: '50.6% of the dependencies were bloated, 13.8% of direct ones against 51.3% of indirect ones. The same shape appeared in Maven and PyPI. The analysis covered server-side npm, and client bundles were not measured.'
+    },
+    {
+        setup: 'A four-year study of the Alexa Top 1M tracked how fast sites adopted patch releases of their libraries.',
+        question: 'How long was the average window after a patch release?',
+        a: 'About a week',
+        b: 'About a month',
+        c: 'About 18 months',
+        e: 'About ten years',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Library Updates'],
+        explanation: 'The average window after a patch release was 531.2 days, about a year and a half. Another study measured lags in the order of years over 133,000 websites. Only 5% to 20% of top domains updated dependencies within 16 weeks.'
+    },
+    {
+        setup: 'Two studies measured the energy use of Angular, React and Vue on small purpose-built apps.',
+        question: 'Which framework did the two studies find lowest in energy?',
+        a: 'React in both',
+        b: 'Angular in both',
+        c: 'Different in each',
+        e: 'Vue in both',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Benchmark Method'],
+        explanation: 'One study found that Angular used 21.66% less energy than React, and another found Vue lowest. Speed rankings also moved between studies. The apps were small and purpose built, with different versions and workloads, which is why the rankings move.'
+    },
 ];
 
 export default frontendDeveloperQuestions;

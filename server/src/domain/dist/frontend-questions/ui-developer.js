@@ -530,5 +530,203 @@ const uiDeveloperQuestions = [
         tags: ['Frameworks & Tooling', 'Benchmark Method'],
         explanation: 'The studies measured small apps built for the test, with different framework versions and workloads. That is the reason the rankings move: one found that Angular used 21.66% less energy than React, and another found Vue lowest in energy. No framework is reliably best across them.'
     },
+    {
+        setup: 'A large public-sector scan in one country sorted its failures by WCAG level, where Level A is the baseline.',
+        question: 'Which level did most of those failures fall under?',
+        a: 'Level AAA',
+        b: 'Level AA',
+        c: 'Level A',
+        e: 'Spread evenly',
+        mmr: 250,
+        tags: ['Accessibility', 'WCAG'],
+        explanation: 'The scan found that image alt text, link names and color contrast failed most often. The large majority of the failures were against Level A, the baseline, rather than AA. The scan covered one country and one sector.'
+    },
+    {
+        setup: 'A small controlled study timed nondisabled users on accessible and less accessible versions of one site.',
+        question: 'How did task time change on the accessible version?',
+        a: 'It got longer',
+        b: 'It did not change',
+        c: 'It got shorter',
+        e: 'It varied at random',
+        mmr: 250,
+        tags: ['Accessibility', 'Who Benefits'],
+        explanation: 'Nondisabled users finished tasks faster on the accessible version. They also completed more tasks and rated the site higher. The samples were small, so the direction is the finding, not the size.'
+    },
+    {
+        setup: 'Surveys in several countries asked developers how their formal education covered accessibility.',
+        question: 'How well did that education prepare them for accessibility work?',
+        a: 'Thoroughly',
+        b: 'Adequately',
+        c: 'Inadequately',
+        e: 'Excessively',
+        mmr: 250,
+        tags: ['Accessibility', 'Developer Knowledge'],
+        explanation: 'Developers in surveys across several countries reported that their formal education did not prepare them for accessibility work. Most of them also lacked working knowledge of the guidelines. All of these surveys are self-report.'
+    },
+    {
+        setup: 'Your report page takes six seconds to load, and the team cannot make it faster this year.',
+        question: 'Which technique, besides an animation, shortened felt waits in studies?',
+        a: 'A darker color scheme',
+        b: 'A larger font size',
+        c: 'A fast placeholder page',
+        e: 'A longer page title',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Perceived Wait'],
+        explanation: 'Studies from 2000 to 2025 changed how long a wait felt without a change to the wait itself. Loading animations, an anchored expectation of the wait, and a fast placeholder page each worked. Three independent studies found the three mechanisms.'
+    },
+    {
+        setup: 'A 2026 study measured the makeup of typical websites. A tag manager is a script that loads other third-party scripts.',
+        question: 'What share of the sites carried a tag manager?',
+        a: 'Under a tenth',
+        b: 'About a quarter',
+        c: 'About two thirds',
+        e: 'Nearly all',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Third Parties'],
+        explanation: 'Tag managers were present on 67.1% of the sites. Resources from other origins now outweigh same-origin content, and JavaScript makes up 77.9% of those bytes. The study measured composition, not the load cost of each origin.'
+    },
+    {
+        setup: 'Network throughput for real users rose over six years of measurement.',
+        question: 'What did latency variation do over the same six years?',
+        a: 'Fell by half',
+        b: 'Fell to zero',
+        c: 'Did not fall',
+        e: 'Fell steadily',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Network Latency'],
+        explanation: 'Latency variation did not fall over the six years, while throughput rose. Two thirds of samples showed more than 100 ms of variation, and the worst clients saw ten times the variation of the best. The study measured network latency, not page load directly.'
+    },
+    {
+        setup: 'A student thesis compared Web Workers with OpenMP, a native parallel library, on the same tasks.',
+        question: 'How did the Web Workers compare with OpenMP?',
+        a: 'Faster in every test',
+        b: 'Equal in every test',
+        c: 'Slower in every test',
+        e: 'Faster on large tasks',
+        mmr: 250,
+        tags: ['Rendering & Runtime Performance', 'Parallel Workers'],
+        explanation: 'The Web Workers were slower than OpenMP in every test. Another study found that eight workers gave at best 67% more computational power. The speedup from workers is limited and depends on the task, the hardware and the browser.'
+    },
+    {
+        setup: 'Your desktop users on home broadband report slow page loads.',
+        question: 'What did studies find is the main bottleneck of desktop page loads?',
+        a: 'Device computation',
+        b: 'Font rendering',
+        c: 'Network transfer',
+        e: 'Disk access',
+        mmr: 250,
+        tags: ['Rendering & Runtime Performance', 'Bottlenecks'],
+        explanation: 'Studies that compared the same pages on mobile and desktop found the network to be the main bottleneck on desktop. On mobile, computation on the device was the main bottleneck. The studies date from 2016 to 2018.'
+    },
+    {
+        setup: 'A Chrome study measured the browser cost of third-party ads on desktops and on smartphones.',
+        question: 'How did the ad cost on smartphones compare?',
+        a: 'Several times higher',
+        b: 'About double',
+        c: 'Slightly lower',
+        e: 'Close to zero',
+        mmr: 250,
+        tags: ['Rendering & Runtime Performance', 'Ad Scripts'],
+        explanation: 'On smartphones the ad cost was 7% lower than on desktops. Ads still took more than 15% of the page-load workload, and about 88% of that cost was JavaScript. The study covered ads only, not analytics or other third-party scripts.'
+    },
+    {
+        setup: 'A study classified 633 bug reports from 16 TypeScript repositories, and tooling and configuration faults led.',
+        question: 'What did those tooling and configuration faults correlate with?',
+        a: 'Team size',
+        b: 'Test coverage',
+        c: 'Build complexity',
+        e: 'Code age',
+        mmr: 250,
+        tags: ['JavaScript & the DOM', 'TypeScript Bugs'],
+        explanation: 'Tooling and configuration faults, API misuse and asynchronous error handling dominated the reports. These faults correlated with build complexity. A comparison with JavaScript studies suggested that typing moved fragility from runtime errors to build systems.'
+    },
+    {
+        setup: 'A dynamic analysis watched hundreds of JavaScript programs, including real web applications, while they ran.',
+        question: 'What share of function executions performed an implicit type coercion?',
+        a: 'About one percent',
+        b: 'About a tenth',
+        c: 'About four fifths',
+        e: 'About a third',
+        mmr: 250,
+        tags: ['JavaScript & the DOM', 'Type Coercion'],
+        explanation: '80.42% of function executions performed an implicit coercion, and 98.85% of the coercions were likely harmless. The researchers judged which coercions were harmless. A small set of rare coercions was potentially harmful.'
+    },
+    {
+        setup: 'Researchers sorted the JavaScript errors that production web applications threw.',
+        question: 'How many categories did those errors fall into?',
+        a: 'Thousands of kinds',
+        b: 'One kind per app',
+        c: 'A few kinds',
+        e: 'No shared kinds',
+        mmr: 250,
+        tags: ['JavaScript & the DOM', 'Production Errors'],
+        explanation: 'JavaScript errors were routine in production web applications, and they fell into a small number of categories. Another measurement found errors in their own resources on up to 16% of the top 1,000 sites. Both are older measurements.'
+    },
+    {
+        setup: 'A lead cites the studies of duplicated CSS declarations to argue that duplication causes defects.',
+        question: 'What did those duplication studies measure?',
+        a: 'Defect counts',
+        b: 'Repair effort',
+        c: 'Prevalence alone',
+        e: 'Load time',
+        mmr: 250,
+        tags: ['CSS & Layout', 'CSS Smells'],
+        explanation: 'Studies of 38 real web systems found that about two thirds of declarations repeat at least once, and a larger dataset found 68%. They measured how common duplication is. They did not measure defects, effort or any other outcome.'
+    },
+    {
+        setup: 'A thesis checked several hundred sites from each of 19 web frameworks for different CSS smells.',
+        question: 'What decided how common a smell was across those sites?',
+        a: 'The age of the site',
+        b: 'The size of the site',
+        c: 'The smell in question',
+        e: 'The hosting provider',
+        mmr: 250,
+        tags: ['CSS & Layout', 'Framework Smells'],
+        explanation: 'Hard-coded property values appeared on nearly every site in every framework, from 96.91% to 99.58%. Embedded style rules ranged from 39.5% to 90.07% between frameworks. So the answer depended on which smell was counted.'
+    },
+    {
+        setup: 'A DOM-based layout testing tool flags 40 responsive layout failures on your pages before release.',
+        question: 'What step must come before the team fixes them?',
+        a: 'Raising the threshold',
+        b: 'Rewriting the layout',
+        c: 'Confirming them visually',
+        e: 'Disabling the tool',
+        mmr: 250,
+        tags: ['CSS & Layout', 'Layout Testing'],
+        explanation: 'Classification of 469 failure reports from such a tool found many potential failures that a human cannot see. The reports need visual confirmation before anyone acts on them. Automated visual classification was less subjective than manual review.'
+    },
+    {
+        setup: 'jQuery 1.12.4 shipped in May 2016, and newer major versions followed.',
+        question: 'What share of websites still ran it across the next four years?',
+        a: 'About 1 percent',
+        b: 'About 5 percent',
+        c: 'About 28 percent',
+        e: 'About 75 percent',
+        mmr: 250,
+        tags: ['Frameworks & Tooling', 'Library Updates'],
+        explanation: 'jQuery 1.12.4 stayed the dominant version at 28.5% of websites over four years. Developer communities named compatibility concerns as a major reason to stay on old versions. The study covered one library and was observational.'
+    },
+    {
+        setup: 'Mining studies counted trivial npm packages, which implement only a few lines of code each.',
+        question: 'How was the use of trivial packages changing?',
+        a: 'It was falling',
+        b: 'It had stopped',
+        c: 'It was increasing',
+        e: 'It was banned',
+        mmr: 250,
+        tags: ['Frameworks & Tooling', 'Trivial Packages'],
+        explanation: 'About one npm package in six was trivial, 16.8% of more than 230,000 packages, and their use was increasing. A later study of more than 500,000 packages found 16.0% in npm. One research group used one definition of trivial.'
+    },
+    {
+        setup: 'A small survey of 49 developers asked about their plans for their front-end framework.',
+        question: 'What share of them planned to migrate to another framework?',
+        a: 'About a tenth',
+        b: 'About three quarters',
+        c: 'About a quarter',
+        e: 'Almost every one',
+        mmr: 250,
+        tags: ['Frameworks & Tooling', 'Framework Migration'],
+        explanation: 'One in four of the surveyed developers planned to migrate. In every migrating project studied, the migration took at least as long as the time spent on the old framework. The sample was small, and the authors state that the findings do not fully generalize.'
+    },
 ];
 exports.default = uiDeveloperQuestions;

@@ -113,7 +113,7 @@ describe('the floor under each Frontend category', () => {
     // bought cannot be quietly spent later. QUIZ-1092 files it at 3, which is
     // the whole of Rendering & Runtime Performance after the retag.
     // Each round raises it to the new minimum.
-    const QUESTIONS_PER_CATEGORY = 30;
+    const QUESTIONS_PER_CATEGORY = 42;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = FRONTEND_CATEGORIES.filter(

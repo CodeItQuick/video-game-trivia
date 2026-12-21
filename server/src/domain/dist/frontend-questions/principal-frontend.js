@@ -537,5 +537,203 @@ const principalFrontendQuestions = [
         tags: ['Frameworks & Tooling', 'Rendering Strategy'],
         explanation: 'Client rendering had better first contentful paint and speed index on the smaller datasets. Server rendering cut time to interactive by 62.3% and largest paint by 58.7% on average as data grew. Light pages showed no significant difference, and the tests used lab tools on purpose-built apps.'
     },
+    {
+        setup: 'Case studies on Greek public-sector sites ran scanners that returned many warnings marked as potential issues.',
+        question: 'What did those warnings need before they counted?',
+        a: 'A second scan',
+        b: 'A vendor patch',
+        c: 'Human judgment',
+        e: 'No action',
+        mmr: 400,
+        tags: ['Accessibility', 'Manual Review'],
+        explanation: 'Automated tools reported large numbers of potential issues that required human judgment. Inspection of those issues by hand significantly changed the evaluation result. Both case studies covered Greek public-sector sites.'
+    },
+    {
+        setup: 'In one study, student evaluators judged how well automatic tools address WCAG success criteria on MOOC content.',
+        question: 'What share of criteria did they judge tools to address correctly?',
+        a: 'About 90 percent',
+        b: 'About 50 percent',
+        c: 'About 14 percent',
+        e: 'About 75 percent',
+        mmr: 400,
+        tags: ['Accessibility', 'WCAG'],
+        explanation: 'The evaluators judged 86% of success criteria as not correctly addressed by automatic tools, which leaves about 14%. They also failed to reach 80% agreement on 65% of the criteria. The evaluators were computer science students, and the content was MOOC material.'
+    },
+    {
+        setup: 'A 2026 study found that large language models classify more WCAG criteria than traditional tools, but decide applicability less reliably.',
+        question: 'What role did the results support for the models?',
+        a: 'Replacing human review',
+        b: 'Replacing all tools',
+        c: 'Assisting human review',
+        e: 'No role at all',
+        mmr: 400,
+        tags: ['Accessibility', 'AI Evaluation'],
+        explanation: 'The models covered more criteria but were less reliable at deciding whether a criterion applied. That suits review with a human in the loop rather than a replacement for it. It is one 2026 study, and the models tested will date quickly.'
+    },
+    {
+        setup: 'One study plotted interactive load time and page load time across many page loads.',
+        question: 'How did the interactive load time curve relate to the page load curve?',
+        a: 'It matched it exactly',
+        b: 'It tracked it closely',
+        c: 'It deviated from it',
+        e: 'It equaled it',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Session Waits'],
+        explanation: 'The interactive-load-time curve deviated from the page-load-time curve. The study described a user experience as a series of waits across a session rather than one page load. It is a single study.'
+    },
+    {
+        setup: 'A review links longer page load time to lower conversion and higher abandonment in online businesses.',
+        question: 'Which study designs back the link between load time and conversion?',
+        a: 'A single vendor survey only',
+        b: 'Lab benchmarks on test pages',
+        c: 'Field data plus one experiment',
+        e: 'Simulation models of traffic',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Business'],
+        explanation: 'The link rests on four independent commercial settings plus one controlled online-retail study. The direction held in all of them. The size of the effect varied between sites, metrics and acquisition channels, so it has to be measured per site.'
+    },
+    {
+        setup: 'An experiment with 196 students raised page delay from zero to twelve seconds and tracked attitudes toward the site.',
+        question: 'Beyond about how many seconds did the attitude decline flatten?',
+        a: 'About one second',
+        b: 'About two seconds',
+        c: 'About eight seconds',
+        e: 'About four seconds',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Delay Sensitivity'],
+        explanation: 'Attitudes stopped declining much beyond about eight seconds, while performance and behavioral intentions flattened near four. The cost of delay was non-linear. It was one experiment, and explained variance was low except on the familiar site.'
+    },
+    {
+        setup: 'A study examined 37 real JavaScript performance fixes from eleven projects.',
+        question: 'What did the study find about the shape of those fixes?',
+        a: 'No shared pattern',
+        b: 'All full rewrites',
+        c: 'Recurring fix patterns',
+        e: 'All engine patches',
+        mmr: 400,
+        tags: ['Rendering & Runtime Performance', 'Performance Fixes'],
+        explanation: 'The fixes followed recurring patterns. Inefficient API use was the most common root cause of fixed issues, and most fixes changed only a few lines. The same research group ran both studies, which were not limited to browser code.'
+    },
+    {
+        setup: 'A study measured WebAssembly against JavaScript on micro-benchmarks, tiny isolated programs, and on real applications.',
+        question: 'How well did the micro-benchmark gaps predict real applications?',
+        a: 'Almost exactly',
+        b: 'Very closely',
+        c: 'Only loosely',
+        e: 'Perfectly in Chrome',
+        mmr: 400,
+        tags: ['Rendering & Runtime Performance', 'WebAssembly'],
+        explanation: 'WebAssembly was faster in that study, but the size of the difference changed between micro-benchmarks and real applications. Other studies found results that varied with the execution environment. Two of those studies share an author.'
+    },
+    {
+        setup: 'Leak studies found that event listeners are often never removed in real web apps.',
+        question: 'Why do such leaks hurt single page applications most?',
+        a: 'They reload often',
+        b: 'They lack garbage collection',
+        c: 'They run for days',
+        e: 'They run on servers',
+        mmr: 400,
+        tags: ['Rendering & Runtime Performance', 'Memory Leaks'],
+        explanation: 'Single page applications stay open for hours or days, so leaked memory accumulates. Studies found more than 50 leaks in popular libraries and 89 in Google applications, despite garbage collection. Listeners never removed and cleanup routines never called were common causes.'
+    },
+    {
+        setup: 'Studies found that DOM-related faults made up 80% of the highest-impact client-side JavaScript faults.',
+        question: 'Who decided which faults had the highest impact?',
+        a: 'The end users',
+        b: 'The browser vendors',
+        c: 'The researchers',
+        e: 'The site owners',
+        mmr: 400,
+        tags: ['JavaScript & the DOM', 'DOM Faults'],
+        explanation: 'The researchers classified the impact of each fault from its bug report. Under that classification, DOM-related faults made up 80% of the highest-impact faults. Both studies come from one group and use one method.'
+    },
+    {
+        setup: 'A study of 26 sites split the event races that a detector found into harmful and benign.',
+        question: 'What made a race count as harmful in that study?',
+        a: 'Any timing difference',
+        b: 'Any console warning',
+        c: 'Any persistent state change',
+        e: 'Any slower render',
+        mmr: 400,
+        tags: ['JavaScript & the DOM', 'Event Races'],
+        explanation: 'Harmful meant a change to persistent browser or server state, a narrow definition. Under it, 19 races were harmful against 621 benign. Race tools in general give many bogus or benign warnings.'
+    },
+    {
+        setup: 'Experiments found that the comma operator and assignments used as values confuse programmers.',
+        question: 'Which other feature also showed potential to confuse?',
+        a: 'Strict equality checks',
+        b: 'Const declarations',
+        c: 'Automatic semicolon insertion',
+        e: 'Named function declarations',
+        mmr: 400,
+        tags: ['JavaScript & the DOM', 'Confusing Patterns'],
+        explanation: 'Automatic semicolon insertion and object destructuring also showed potential to confuse. The comma operator and assignments used as values confused programmers with medium or high effect sizes. Candidate patterns appeared in 90% of 72 mined projects.'
+    },
+    {
+        setup: 'A teammate asks what share of cross-browser issues block users rather than look wrong.',
+        question: 'What do the cross-browser studies offer on that split?',
+        a: 'An exact percentage',
+        b: 'A yearly trend',
+        c: 'A described range only',
+        e: 'A per-browser ranking',
+        mmr: 400,
+        tags: ['CSS & Layout', 'Cross-Browser'],
+        explanation: 'Studies of real applications, including 1,052 websites at Mozilla, found cross-browser incompatibilities to be prevalent. They described a range from cosmetic differences to failures that block functionality. They did not quantify the severity as a distribution.'
+    },
+    {
+        setup: 'A fine-tuned vision language model checked 1,052 websites for cross-browser incompatibilities.',
+        question: 'What accuracy did the model reach?',
+        a: 'About 20 percent',
+        b: 'About 50 percent',
+        c: 'About 79 percent',
+        e: 'Exactly 100 percent',
+        mmr: 400,
+        tags: ['CSS & Layout', 'Cross-Browser Testing'],
+        explanation: 'The model reached 79% accuracy, and another detector reached 93% recall on 21 applications. Both named dynamic content such as timers and ads as the hard case. These figures measure tool accuracy, not what reaches production.'
+    },
+    {
+        setup: 'Evaluations of automated responsive layout comparison reported more regressions found than manual checks.',
+        question: 'What kind of changes did those evaluations test against?',
+        a: 'Real developer commits',
+        b: 'User bug reports',
+        c: 'Injected mutation faults',
+        e: 'Live traffic logs',
+        mmr: 400,
+        tags: ['CSS & Layout', 'Responsive Regressions'],
+        explanation: 'The evaluations injected mutations into real responsive pages as a stand-in for developer changes. The automated approach detected 12.5% more injected changes than manual checks, and another tool found 91% of inserted faults. Neither measured observed developer changes.'
+    },
+    {
+        setup: 'Non-major dependency updates broke the builds of some npm client packages on GitHub.',
+        question: 'How did clients most often recover by themselves?',
+        a: 'Forking the package',
+        b: 'Rewriting the feature',
+        c: 'Changing the provider version',
+        e: 'Deleting their tests',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Breaking Changes'],
+        explanation: 'Clients recovered by themselves in half of the cases, most often by an upgrade or a downgrade of the provider. Such breaks reached about 12% of dependent packages and 14% of their releases. Only build breakages were counted, not silent behavior changes.'
+    },
+    {
+        setup: 'A crawl of the top 100,000 domains found bundled packages updated faster than packages loaded from public CDNs.',
+        question: 'What did the authors caution about that result?',
+        a: 'Bundles hide old versions',
+        b: 'CDNs update every day',
+        c: 'Few large vendors drive it',
+        e: 'Crawls miss most bundles',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Library Updates'],
+        explanation: 'The authors cautioned that a few large vendors drive much of the timely updating. Bundled packages were updated significantly faster over time. CDN URLs were 7 to 10 times more likely to include a known vulnerable version.'
+    },
+    {
+        setup: 'Mining studies counted trivial packages with more than 20 dependencies in npm and in PyPI.',
+        question: 'How did the PyPI share compare with npm?',
+        a: 'About the same',
+        b: 'Several times higher',
+        c: 'Several times lower',
+        e: 'Exactly zero',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Dependencies'],
+        explanation: 'Between 11.5% and 18.4% of trivial npm packages had more than 20 dependencies, against 2.9% in PyPI. So a trivial npm package often brings a large dependency tree with it. Grouping packages that are always used together would cut the ecosystem dependency count by about 13%.'
+    },
 ];
 exports.default = principalFrontendQuestions;
