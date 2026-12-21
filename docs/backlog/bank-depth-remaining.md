@@ -1310,7 +1310,7 @@ Open `docs/research/practice/concurrency.md` with `evidence-based-practice-quest
 ---
 
 ### QUIZ-1078 · Group the Concurrency bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1077
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1322,6 +1322,8 @@ Declare the categories in `concurrency-categories.ts` with `converting-a-bank-to
 - Every question carries the category as its first tag
 - `bank-grid.mjs` prints the grid
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** `concurrency-categories.ts` declares Races & Atomicity, Locks & Deadlock, Memory Model & Lock-Free, Async & Message Passing, Testing Concurrent Code and Performance & Scaling, with Distributed Coordination and Transactions rejected under ADR 0003, Fundamentals rejected as a difficulty band, and Scheduling and Backpressure merged. The grid reads 7, 10, 8, 3, 1 and 11, with 5 of 24 cells empty, and the bank waits in `UNDER_CONVERSION`. The lease lock and retry jitter questions sit on neighbour ground and carry the nearest line until the rounds replace them. Memory Model & Lock-Free is the thinnest line in the L2 ledger, at about three keyable claims, so QUIZ-1080 aims there first. `domain/tests/player-questioner.test.ts` filtered the old free tags of this bank and now drafts two of the new categories, 17 questions.
 
 ---
 
@@ -1807,7 +1809,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1075 | Grow the APIs & HTTP bank, round 4 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1076 | Grow the APIs & HTTP bank, round 5 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1077 | Open a Concurrency evidence ledger and take it to L2 | E75 Concurrency Bank Depth | P2 | Yes |
-| QUIZ-1078 | Group the Concurrency bank into categories | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1078 | Group the Concurrency bank into categories | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1079 | Hold the Concurrency tiers level and ratchet a per-category floor | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1080 | Take the Concurrency ledger to L3 | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1081 | Harvest the folklore the Concurrency distractors need | E75 Concurrency Bank Depth | P2 | No |
