@@ -921,6 +921,204 @@ const concurrentDeveloperQuestions = [
         tags: ['Performance & Scaling', 'NUMA Lock Versus MCS'],
         explanation: 'A compact NUMA-aware lock matched MCS on one thread and beat it under contention. Linux kernel lock variants that keep ownership on one node gave 1.2x to 1.6x on real applications on 120 cores. These are the lock designers\' own evaluations.'
     },
+    {
+        setup: 'In 2007, Microsoft surveyed 684 of its staff about the concurrent code in their products.',
+        question: 'How common did that survey find concurrent code to be?',
+        a: 'Almost unknown',
+        b: 'Only in research',
+        c: 'Widespread in practice',
+        e: 'Only in drivers',
+        mmr: 200,
+        tags: ['Races & Atomicity', 'Concurrency Prevalence'],
+        explanation: 'A 2007 survey of 684 Microsoft staff found concurrency widespread in their work. A later study of 2,227 open-source Java projects agrees: about three quarters of them create threads or use concurrency control.'
+    },
+    {
+        setup: 'Systematic testing ran Java standard library concurrent collections under many thread schedules, and it found a concurrency bug in one of them.',
+        question: 'Which JDK collection held that bug?',
+        a: 'ConcurrentHashMap',
+        b: 'CopyOnWriteArrayList',
+        c: 'ConcurrentLinkedDeque',
+        e: 'LinkedBlockingQueue',
+        mmr: 200,
+        tags: ['Races & Atomicity', 'JDK Collection Bugs'],
+        explanation: 'Systematic testing of JDK concurrent classes found a concurrency bug in ConcurrentLinkedDeque and a liveness bug in AbstractQueuedSynchronizer. Millions of programs use these classes, and the bugs still shipped.'
+    },
+    {
+        setup: 'A static analysis found 144 concurrency bugs in CPython releases, a preprint. CPython builds normally run with the global interpreter lock (GIL).',
+        question: 'How many of the 144 occurred in conventional GIL builds?',
+        a: 'None of them',
+        b: 'All of them',
+        c: 'About a quarter',
+        e: 'Only one',
+        mmr: 200,
+        tags: ['Races & Atomicity', 'GIL Build Bugs'],
+        explanation: 'A static analysis, reported in a preprint, found 144 concurrency bugs in CPython releases, and 34 of them occurred in conventional builds with the GIL. The GIL does not make Python code free of races.'
+    },
+    {
+        setup: 'A study found that transactional memory leaves 29 percent of the studied concurrency bugs unfixed.',
+        question: 'What limits how far that share reaches?',
+        a: 'A single bug',
+        b: 'A developer survey',
+        c: 'Three programs only',
+        e: 'Thousands of programs',
+        mmr: 200,
+        tags: ['Locks & Deadlock', 'TM Study Scope'],
+        explanation: 'The 29 percent share comes from bugs in three concurrent programs. Transactional memory did not fix long critical sections or deadlocks with condition variables and I/O. A small sample of programs limits how far the share applies.'
+    },
+    {
+        setup: 'A tool found 76 previously unknown interrupt-based deadlocks in the Linux kernel, and 46 of them were fixed. A CVE ID is a public vulnerability record.',
+        question: 'How many of those deadlocks received CVE IDs?',
+        a: 'None of them',
+        b: 'All 76',
+        c: 'Two of them',
+        e: 'About forty',
+        mmr: 200,
+        tags: ['Locks & Deadlock', 'Interrupt Deadlock CVEs'],
+        explanation: 'The tool found 76 unknown interrupt-based deadlocks in Linux. Maintainers confirmed 53, fixed 46, and two received CVE IDs. Lock misuse in C systems code is a security problem as well as a correctness one.'
+    },
+    {
+        setup: 'Automatic reference counting frees a lock-free node when no thread holds a reference to it. It was long argued too slow.',
+        question: 'How does a recent library compare with the fastest manual schemes?',
+        a: 'Ten times slower',
+        b: 'Always far slower',
+        c: 'Often matches them',
+        e: 'Fails on C++',
+        mmr: 200,
+        tags: ['Memory Model & Lock-Free', 'Reference Count Speed'],
+        explanation: 'A recent C++ library makes automatic reference counting match hazard pointers, and in many cases the fastest manual reclamation schemes. The benchmarks come from the authors of the technique.'
+    },
+    {
+        setup: 'Many Java threads retry compare-and-swap on one hot AtomicReference, and most of their attempts fail.',
+        question: 'Why do the failed attempts slow the successful ones?',
+        a: 'They hold a lock',
+        b: 'They flush the disk',
+        c: 'They congest the interconnect',
+        e: 'They pause the collector',
+        mmr: 200,
+        tags: ['Memory Model & Lock-Free', 'CAS Interconnect Traffic'],
+        explanation: 'On a contended hot spot, failed compare-and-swap attempts congest the interconnect between cores and slow the successful attempts. A light software back-off layer greatly improved throughput under medium and high contention.'
+    },
+    {
+        setup: 'Researchers seeded runs of Rust code that held a memory ordering bug on relaxed atomics, the weakest ordering.',
+        question: 'In what share of the seeded runs did it show?',
+        a: 'Every single run',
+        b: 'Almost never',
+        c: 'About a quarter',
+        e: 'About 90 percent',
+        mmr: 200,
+        tags: ['Memory Model & Lock-Free', 'Relaxed Ordering Bugs'],
+        explanation: 'A relaxed-ordering bug in Rust showed in about a quarter of seeded runs, and the Rust standard library had a weak-memory ABA bug. Memory ordering on atomics is misused in real code, even in safe Rust.'
+    },
+    {
+        setup: 'A taxonomy lists the concurrency bugs of actor programs in Erlang and Scala, such as message order violations.',
+        question: 'What kind of evidence is that actor taxonomy?',
+        a: 'A frequency count',
+        b: 'A developer survey',
+        c: 'A literature review',
+        e: 'A controlled experiment',
+        mmr: 200,
+        tags: ['Async & Message Passing', 'Actor Taxonomy Evidence'],
+        explanation: 'The taxonomy collects actor concurrency bugs reported in the literature. It shows which bugs exist, such as communication deadlocks and message order violations, but it does not count how often each one occurs.'
+    },
+    {
+        setup: 'Researchers compared async and await design decisions across seven runtimes, including Swift, Trio and Smol.',
+        question: 'How many runtimes agreed on every design decision?',
+        a: 'All seven',
+        b: 'Six of seven',
+        c: 'No two agreed',
+        e: 'Most of them',
+        mmr: 200,
+        tags: ['Async & Message Passing', 'Runtime Agreement'],
+        explanation: 'In seven runtimes, no two agreed on all the design decisions that affect when async code runs and in what order. The same pseudocode printed different outputs across them. The evidence comes from constructed examples.'
+    },
+    {
+        setup: 'Researchers read the async methods of 1,378 open-source C# apps for misuse of async and await.',
+        question: 'Besides fire-and-forget calls, which misuse did they find?',
+        a: 'Long method names',
+        b: 'Unused imports',
+        c: 'Needless async methods',
+        e: 'Tabs over spaces',
+        mmr: 200,
+        tags: ['Async & Message Passing', 'Needless Async'],
+        explanation: 'In 1,378 C# apps, fire-and-forget calls were in about a fifth of async methods. The apps also held needless async methods and captured contexts that can deadlock. Async and await are commonly misused.'
+    },
+    {
+        setup: 'A compiler testing tool assumes that litmus tests of about two threads are enough to expose compiler concurrency bugs.',
+        question: 'What backs that small-scope assumption?',
+        a: 'A formal proof',
+        b: 'A developer survey',
+        c: 'Cited litmus results',
+        e: 'One production outage',
+        mmr: 200,
+        tags: ['Testing Concurrent Code', 'Small Scope Backing'],
+        explanation: 'The small-scope idea is the working hypothesis of the tool authors. They back it with a decade of litmus-test results that they cite. On hardware, such a compiler bug can show only once in thousands of runs.'
+    },
+    {
+        setup: 'Practitioners in sixteen industrial papers described what TLA+ model checking found in their concurrent designs.',
+        question: 'Which bugs did they report TLA+ finding?',
+        a: 'Typos in docs',
+        b: 'Slow SQL queries',
+        c: 'Races and deadlocks',
+        e: 'CSS layout bugs',
+        mmr: 200,
+        tags: ['Testing Concurrent Code', 'TLA+ Bugs Found'],
+        explanation: 'Practitioners report that TLA+ model checking finds subtle bugs such as race conditions and deadlocks. They used it mostly at early design and in debugging. These benefits are self-reported, not measured against a control.'
+    },
+    {
+        setup: 'SegFuzz is a fuzzer that tracks thread interleavings in the Linux kernel.',
+        question: 'How many new kernel concurrency bugs did SegFuzz find?',
+        a: 'None at all',
+        b: 'About two',
+        c: 'About twenty',
+        e: 'Over two thousand',
+        mmr: 200,
+        tags: ['Testing Concurrent Code', 'Kernel Fuzzer Yield'],
+        explanation: 'SegFuzz found 21 new Linux kernel concurrency bugs and reached known bugs 4.1 times faster than general fuzzers. Fuzzers that track interleavings find bugs that coverage-guided fuzzers miss.'
+    },
+    {
+        setup: 'Bounded queues with flow control cut P99 latency in an LLM pipeline, and backpressure cut an edge backlog.',
+        question: 'Where were those queue results measured?',
+        a: 'Inside one program',
+        b: 'On one thread',
+        c: 'Across separate processes',
+        e: 'In a simulator',
+        mmr: 200,
+        tags: ['Performance & Scaling', 'Queue Result Scope'],
+        explanation: 'The backpressure results come from an edge orchestrator, an MQTT broker testbed and an LLM pipeline on 16 nodes. All of them pass work between processes, not between the tasks of one program.'
+    },
+    {
+        setup: 'A study ran more threads than cores and measured cache and TLB behavior. The TLB caches address translations.',
+        question: 'What did oversubscription do to that cache behavior?',
+        a: 'Always hurt it',
+        b: 'Never changed it',
+        c: 'Helped or hurt',
+        e: 'Always helped it',
+        mmr: 200,
+        tags: ['Performance & Scaling', 'Cache and TLB Effects'],
+        explanation: 'One study found that oversubscription can help or hurt cache and TLB behavior. The direct cost of a context switch was about 1 to 2 microseconds. The drastic slowdowns came from the kernel sleep and wakeup path and from busy-waiting.'
+    },
+    {
+        setup: 'Under heavy lock contention, more cores can lower the total throughput of Linux kernel workloads, a scalability collapse.',
+        question: 'Besides more cores, what else triggered such a collapse?',
+        a: 'Too few threads',
+        b: 'Bigger caches',
+        c: 'Too many threads',
+        e: 'Faster disks',
+        mmr: 200,
+        tags: ['Performance & Scaling', 'Overthreading Collapse'],
+        explanation: 'Overthreaded applications with contended locks also collapsed, so more threads gave less work done. New lock admission and wait policies removed the collapse for most workloads. The evidence is mostly kernel and microbenchmark code.'
+    },
+    {
+        setup: 'Lock-free data structures beat lock-based ones under heavy oversubscription, with more threads than cores.',
+        question: 'Besides oversubscription, where else did lock-free structures win?',
+        a: 'With one thread a core',
+        b: 'Under light load',
+        c: 'Under high contention',
+        e: 'With idle cores',
+        mmr: 200,
+        tags: ['Memory Model & Lock-Free', 'Lock-Free Contention Wins'],
+        explanation: 'On 72 to 192 cores with one thread a core, lock-based structures were as fast as lock-free ones or slightly faster. Lock-free structures won under oversubscription and on highly contentious workloads. The evidence comes from tree, list, atomic and search structure benchmarks.'
+    },
 ];
 
 export default concurrentDeveloperQuestions;

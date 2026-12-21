@@ -925,5 +925,203 @@ const systemsEngineerQuestions = [
         tags: ['Performance & Scaling', 'Detector Overhead'],
         explanation: 'SyncPerf ran at 2.3 percent overhead on widely used applications. Fixing the issues it detected gave 2.5 to 42 percent speedups. Performance issues caused more than 22 percent of synchronization fixes in server programs.'
     },
+    {
+        setup: 'Researchers classified 351 concurrency bugs by type, from the bug reports of five open-source projects.',
+        question: 'What do counts taken from bug reports show?',
+        a: 'Every bug present',
+        b: 'Bugs found in code review',
+        c: 'Bugs developers reported',
+        e: 'Bugs tools found',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'Bug Report Counts'],
+        explanation: 'The study counted data races as about half of 351 concurrency bugs and livelock as the rarest type. The bugs came from bug reports, so the counts show what developers reported, not every bug that exists.'
+    },
+    {
+        setup: 'C and C++ give a source-level data race no defined meaning. Java is the usual contrast.',
+        question: 'How does Java treat a racy program instead?',
+        a: 'Undefined behavior',
+        b: 'A compile error',
+        c: 'Weak defined semantics',
+        e: 'A runtime exception',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'Java Race Semantics'],
+        explanation: 'In C and C++, a program with a data race has undefined behavior, so a compiler can break any race. Java instead gives racy programs weak but defined semantics. Every kind of benign race in C and C++ can break under legal compiler changes.'
+    },
+    {
+        setup: 'A static tool found 351 real time-of-check to time-of-use bugs in Linux 6.8 and FreeBSD 14.1.',
+        question: 'How many of those bugs did developers confirm?',
+        a: 'None of them',
+        b: 'All 351',
+        c: 'About sixty-five',
+        e: 'About three hundred',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'Confirmed TOCTOU Bugs'],
+        explanation: 'A static tool found 351 real time-of-check to time-of-use bugs in two kernels. 287 were harmful and 65 were confirmed. Kernel races are the most common cause of these check-then-use bugs.'
+    },
+    {
+        setup: 'Reader-writer locks with one shared reader indicator stop scaling when many readers enter at once.',
+        question: 'Who reported and measured that scaling problem?',
+        a: 'One vendor survey',
+        b: 'A single user report',
+        c: 'Three lock design groups',
+        e: 'An outage review',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'Reader Lock Sources'],
+        explanation: 'Three groups of lock designers reported and measured the problem. Readers update one shared indicator, and the cache coherence traffic stops the lock from scaling. One of the three sources is a preprint.'
+    },
+    {
+        setup: 'Static analyzers such as Chord and RacerX report potential deadlocks in large codebases.',
+        question: 'What do such analyzers produce in large numbers?',
+        a: 'Proven deadlocks',
+        b: 'Automatic fixes',
+        c: 'False positives',
+        e: 'Exploit traces',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'Static Deadlock Noise'],
+        explanation: 'Static analyzers such as Chord and RacerX produce many false positives. In 4.5 million lines of Java, only 146 of 1,275 deadlock candidates were real. Each report needs confirmation before a developer acts on it.'
+    },
+    {
+        setup: 'Java collection benchmarks with 10 to 100 threads compared synchronized, ReentrantLock and ReentrantReadWriteLock.',
+        question: 'Besides the read-write mix, what decided the faster lock?',
+        a: 'The JDK vendor',
+        b: 'The heap size',
+        c: 'The data structure',
+        e: 'The thread names',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'Collection Lock Choice'],
+        explanation: 'In collection benchmarks, synchronized won some read and write mixes and ReentrantLock won others. The winner depended on the data structure and on the thread mix. ReentrantReadWriteLock was often slower than both.'
+    },
+    {
+        setup: 'Read-copy-update, or RCU, gave large gains over traditional locking on read-mostly kernel workloads.',
+        question: 'What did RCU cost in code complexity?',
+        a: 'A full rewrite',
+        b: 'Double the code',
+        c: 'Little or none',
+        e: 'Ten times more',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'RCU Complexity Cost'],
+        explanation: 'In benchmarks by the inventor of RCU, it gave gains from tens of percent to an order of magnitude on read-mostly kernel workloads. The code complexity rose little or not at all. Writers pay substantial overhead, so the result does not cover write-heavy work.'
+    },
+    {
+        setup: 'A light software back-off layer wraps compare-and-swap in Java stacks and queues. Contention on them is low.',
+        question: 'What overhead did the back-off layer add there?',
+        a: 'About double',
+        b: 'About tenfold',
+        c: 'Only a little',
+        e: 'A full stall',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'Back-Off Overhead'],
+        explanation: 'Under low contention, the back-off layer added only a small overhead. Under medium and high contention it greatly improved throughput. The measurements come from Java classes that wrap AtomicReference.'
+    },
+    {
+        setup: 'A fair comparison found no single fastest scheme among quiescent-state, epoch and hazard-pointer reclamation.',
+        question: 'What bounds that reclamation comparison?',
+        a: 'Thousands of applications',
+        b: 'A developer survey',
+        c: 'One 2007 microbenchmark',
+        e: 'Current server hardware',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'Reclamation Study Scope'],
+        explanation: 'The first fair comparison of the three schemes found that the data structure, the workload and the environment each change the winner. It used one microbenchmark on 2007 hardware, which limits how far the ranking applies today.'
+    },
+    {
+        setup: 'A study classified 186 bugs in Akka actor programs and found mostly logic errors.',
+        question: 'Where did those 186 Akka bugs come from?',
+        a: 'One company\'s logs',
+        b: 'A lab experiment',
+        c: 'Stack Overflow, GitHub',
+        e: 'A user survey',
+        mmr: 300,
+        tags: ['Async & Message Passing', 'Akka Bug Sources'],
+        explanation: 'The 186 Akka bugs came from Stack Overflow and GitHub. Actor programs avoided low-level data races, but most of their concurrency bugs were logic errors.'
+    },
+    {
+        setup: 'A 2015 study measured the callbacks in 138 JavaScript programs, before async and await existed.',
+        question: 'How were most of those callbacks arranged?',
+        a: 'Mostly top-level',
+        b: 'Mostly in loops',
+        c: 'Mostly nested',
+        e: 'Mostly in tests',
+        mmr: 300,
+        tags: ['Async & Message Passing', 'Callback Nesting'],
+        explanation: 'In 138 JavaScript programs with over 5 million lines, about every tenth function took a callback, and most callbacks were nested. More than half of the callbacks were asynchronous. The study predates async and await.'
+    },
+    {
+        setup: 'Professional developers named the gap between sequential reasoning and concurrent execution as a main source of debugging pain.',
+        question: 'Which evidence backs that debugging statement?',
+        a: 'A national survey',
+        b: 'Controlled experiments',
+        c: 'Fifteen engineer interviews',
+        e: 'Crash log mining',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Debugging Evidence Base'],
+        explanation: 'The finding comes from interviews with 15 Microsoft engineers. A preprint on Stack Overflow questions adds that irreproducible behavior is among the hardest concurrency topics. Fifteen interviews show the themes, not their frequency.'
+    },
+    {
+        setup: 'Castor ran record and replay in production for a commercial Go memcached service, but it did not replay every data race.',
+        question: 'How did Castor\'s authors judge that replay gap?',
+        a: 'A fatal flaw',
+        b: 'A security risk',
+        c: 'Unimportant in practice',
+        e: 'Fixed later',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Replay Gap Judgment'],
+        explanation: 'Castor ran in production in a commercial Go memcached and did not replay every data race deterministically. Its authors found that gap unimportant in practice. The results come from the tool authors\' own benchmarks.'
+    },
+    {
+        setup: 'A controlled concurrency testing platform found 87 percent of 53 known Java bugs. It then ran on Kafka, Lucene and Guava.',
+        question: 'What did it find in those three mature projects?',
+        a: 'No new bugs',
+        b: 'Only known bugs',
+        c: 'Eighteen new bugs',
+        e: 'Hundreds of bugs',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Mature Project Bugs'],
+        explanation: 'The platform found 87 percent of 53 known bugs, against 49 to 51 percent for chaos scheduling and a model checker. It also found 18 new bugs in Kafka, Lucene and Guava, three mature Java projects.'
+    },
+    {
+        setup: 'Garbage collection was a major source of tail latency for Cassandra, HBase and Solr.',
+        question: 'In which setting were those services measured?',
+        a: 'Single-user laptops',
+        b: 'Embedded phone chips',
+        c: 'Multi-tenant shared machines',
+        e: 'Serverless function hosts',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'GC Latency Setting'],
+        explanation: 'Cassandra, HBase and Solr were measured in a multi-tenant setting, where concurrent collector threads competed with worker threads. A Lucene study found the same pattern. Garbage collection is a major tail latency source in managed runtimes.'
+    },
+    {
+        setup: 'Profiling guided small changes to the Java streams in two Renaissance benchmark workloads.',
+        question: 'What did changes of only a few lines give?',
+        a: 'No change',
+        b: 'A slowdown',
+        c: 'Up to 5x',
+        e: 'Up to 100x',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Small Stream Changes'],
+        explanation: 'Profile-guided changes of a few lines gave up to 5x on two Renaissance workloads. In 11 other Java projects, only about a third of candidate streams were safe and suited to run in parallel. Parallel streams pay where they fit.'
+    },
+    {
+        setup: 'An I/O-bound Java benchmark ran blocking requests on virtual threads and on platform threads.',
+        question: 'How much more throughput did virtual threads give?',
+        a: 'No more',
+        b: 'About 1 percent',
+        c: 'About 60 percent',
+        e: 'About tenfold',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Virtual Thread Throughput'],
+        explanation: 'In an I/O-bound benchmark, virtual threads gave 60.79 percent more throughput and 28.8 percent lower latency. Evidence for CPU-bound work is mixed. These are small single benchmarks, mostly from students or practitioners.'
+    },
+    {
+        setup: 'Tasks that block while they wait for other tasks in a bounded thread pool can deadlock that pool.',
+        question: 'What kind of evidence shows that thread pool deadlock?',
+        a: 'Production outage counts',
+        b: 'A developer survey',
+        c: 'Models and examples',
+        e: 'A randomized trial',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Pool Deadlock Evidence'],
+        explanation: 'A real-time task model and a bounded-buffer example show how tasks that wait on other tasks in a bounded pool can deadlock it. A static analyzer also found 50 new executor misuses in open-source Java systems, and developers confirmed 24 of them.'
+    },
 ];
 exports.default = systemsEngineerQuestions;

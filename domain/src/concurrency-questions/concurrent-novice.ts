@@ -921,6 +921,204 @@ const concurrentNoviceQuestions = [
         tags: ['Performance & Scaling', 'Refactored Stream Speedup'],
         explanation: 'In 11 Java projects, 57 of 157 candidate streams were safe and fit to run in parallel. Those gained an average speedup of 3.49. Parallelizing streams pays only where the stream is safe and suited to it.'
     },
+    {
+        setup: 'In 105 real concurrency bugs, about 92 percent needed an order among four or fewer memory accesses.',
+        question: 'What does that mean for a tester that forces access orders?',
+        a: 'It must try every order',
+        b: 'It needs a huge bound',
+        c: 'A small bound finds most',
+        e: 'It finds almost none',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Small Bound Payoff'],
+        explanation: 'In 105 real concurrency bugs from open-source programs, about 92 percent needed an order among no more than four memory accesses. So a tester that forces orders among a few accesses at a time can expose most of them, without trying every interleaving.'
+    },
+    {
+        setup: 'About 28 percent of 200 real Linux kernel concurrency bugs appeared only when a specific interrupt occurred.',
+        question: 'How well do existing discovery tools catch those interrupt bugs?',
+        a: 'Catch them all',
+        b: 'Catch most early',
+        c: 'Often overlook them',
+        e: 'Report only them',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Interrupt Bug Tools'],
+        explanation: 'A study of 200 real Linux kernel concurrency bugs found that about 28 percent appeared only under a specific interrupt. The study says that existing discovery tools often overlook these bugs. Nearly half of the bugs sat in device drivers.'
+    },
+    {
+        setup: 'A recent static race detector found new races in every codebase it checked, including Linux, Redis and Firefox Android.',
+        question: 'How many of its new races were confirmed or fixed?',
+        a: 'None at all',
+        b: 'About two',
+        c: 'More than forty',
+        e: 'Over ten thousand',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Confirmed Static Races'],
+        explanation: 'A recent static detector found new races in every codebase that its authors evaluated, and more than 40 of them were confirmed or fixed. Static race detection finds real races in large codebases.'
+    },
+    {
+        setup: 'A static deadlock detector commented on code reviews, and developers fixed about 54 percent of its reports.',
+        question: 'What limits how far that fix rate reaches?',
+        a: 'One tiny program',
+        b: 'Only student code',
+        c: 'One company\'s Android apps',
+        e: 'Only one week',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Detector Scope'],
+        explanation: 'The 54 percent fix rate comes from Android Java apps at one company, over two years. It shows that static deadlock detection at code review can work at industrial scale. It does not say how other companies or languages fare.'
+    },
+    {
+        setup: 'Researchers tested 28 lock algorithms on 40 applications and four multicore machines.',
+        question: 'Besides throughput, what did they measure?',
+        a: 'Code size only',
+        b: 'Compile time only',
+        c: 'Energy, tail latency',
+        e: 'Lines of code',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Lock Study Measures'],
+        explanation: 'The lock studies measured throughput, energy and tail latency on multicore machines. No lock was the best everywhere, and every optimized lock harmed some applications. Choosing one lock for all services is difficult.'
+    },
+    {
+        setup: 'A dynamic analysis that models wait, notify and lock operations ran on 12 real-world Java programs.',
+        question: 'How many already known deadlocks did it find?',
+        a: 'None known',
+        b: 'About two hundred',
+        c: 'Thirteen known',
+        e: 'Exactly one',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Known Condition Deadlocks'],
+        explanation: 'The analysis found 13 known and four new deadlocks in 12 real Java programs. It models condition variables as well as locks. Detectors that model only locks miss the deadlocks that involve condition variables.'
+    },
+    {
+        setup: 'Your lock-free list runs on a garbage-collected runtime, such as the JVM, instead of in C or C++.',
+        question: 'Which reclamation risk does the garbage collector remove?',
+        a: 'Lost updates',
+        b: 'Data races',
+        c: 'A use-after-free',
+        e: 'Lock contention',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'Garbage Collected Reclamation'],
+        explanation: 'In C and C++, a lock-free structure that frees a removed node at once risks a use-after-free, because another thread can still read it. A garbage-collected runtime frees the node only when no thread holds it, which removes that risk.'
+    },
+    {
+        setup: 'Systematic litmus tests found a rare error in the memory barriers of IBM Power 5 processors.',
+        question: 'Why can it not show how often hardware errata occur?',
+        a: 'No error was found',
+        b: 'Only simulators ran',
+        c: 'One processor family',
+        e: 'Only x86 was tested',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'Errata Evidence Limit'],
+        explanation: 'Litmus tests on real Power hardware found a rare barrier error in Power 5, and IBM provided a workaround. The tests covered one processor family, so they do not show how often hardware errata occur in general.'
+    },
+    {
+        setup: 'In 58 real bugs, concurrent code broke after a move from x86 to a weaker memory model. About 41 percent were object lifecycle ordering violations.',
+        question: 'What did those lifecycle bugs often lead to?',
+        a: 'Compile failures',
+        b: 'Disk corruption',
+        c: 'Use-after-free errors',
+        e: 'Lock convoys',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'Lifecycle Bug Effects'],
+        explanation: 'About 41 percent of 58 real cross-architecture bugs were object lifecycle ordering violations, often with use-after-free. Code that works on x86 can fail on a weaker memory model in more ways than instruction reordering.'
+    },
+    {
+        setup: 'A race detector found more than 2,000 Go data races in six months of testing.',
+        question: 'What limits how far that race count reaches?',
+        a: 'Only toy programs',
+        b: 'Only one service',
+        c: 'One company\'s code',
+        e: 'Only student code',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Go Race Count Scope'],
+        explanation: 'The detector ran on 46 million lines of Go and 2,100 services at one company. The count shows that Go code still races on shared memory. It does not give a rate for other companies.'
+    },
+    {
+        setup: 'A large Go monorepo held hundreds of goroutine leaks, goroutines blocked forever on channels. Teams fixed some of them.',
+        question: 'How much less memory did some fixed services use?',
+        a: 'No less',
+        b: 'About 1 percent',
+        c: 'Up to 9.2x',
+        e: 'About 100x',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Leak Memory Savings'],
+        explanation: 'In one industrial Go monorepo of about 75 million lines, fixed goroutine leaks gave up to 9.2x less memory and up to 34 percent speedup in some services. Leaked goroutines hold memory until the process ends.'
+    },
+    {
+        setup: 'Sixteen industrial papers over a decade report what TLA+ model checking did for their teams.',
+        question: 'What kind of evidence backs the benefits they report?',
+        a: 'Controlled experiments',
+        b: 'Bug database counts',
+        c: 'Practitioner self-reports',
+        e: 'Randomized trials',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'TLA+ Evidence Kind'],
+        explanation: 'The benefits of TLA+ in 16 industrial papers are self-reported by practitioners. No paper measured them against a control group. The papers say that TLA+ finds subtle bugs, and that a steep learning curve hinders adoption.'
+    },
+    {
+        setup: 'SECT is a kernel fuzzer that tracks thread interleavings, unlike a general coverage-guided fuzzer.',
+        question: 'How much faster did SECT expose bugs?',
+        a: 'No faster',
+        b: 'About 10 percent',
+        c: 'About 11x',
+        e: 'About 1,000x',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Interleaving Fuzzer Speed'],
+        explanation: 'SECT gave an 11.4x speed-up in bug exposure and found 8 new kernel bugs. General coverage-guided fuzzers ignore thread interleavings and miss bugs that depend on them. The tool authors measured the results.'
+    },
+    {
+        setup: 'Researchers read 11,860 bug reports from five open-source projects and picked out the concurrency bugs.',
+        question: 'What share of the reports were concurrency bugs?',
+        a: 'About 30 percent',
+        b: 'About half',
+        c: 'About 3 percent',
+        e: 'About 80 percent',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Concurrency Bug Share'],
+        explanation: 'Of 11,860 bug reports from five open-source projects, 351 were concurrency bugs, about 3 percent. They differed from other bugs in severity and fixing time, but they were about as reproducible from their reports.'
+    },
+    {
+        setup: 'Modest oversubscription raised system throughput when parallel jobs shared one machine.',
+        question: 'Which workloads does that oversubscription result cover?',
+        a: 'Web request servers',
+        b: 'Mobile phone apps',
+        c: 'HPC parallel jobs',
+        e: 'Browser scripts',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Oversubscription Scope'],
+        explanation: 'The result comes from NAS Parallel Benchmarks in MPI, OpenMP and UPC, where modest oversubscription raised system throughput by 27 percent. These are HPC workloads, not request-serving services.'
+    },
+    {
+        setup: 'Memcached did not scale on a 48-thread AMD machine because of its locks. Researchers gave it a faster lock.',
+        question: 'What speedup did Memcached gain from the faster lock?',
+        a: 'No change',
+        b: 'A slowdown',
+        c: 'Up to 2.5x',
+        e: 'Up to 100x',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Memcached Lock Gain'],
+        explanation: 'On a 48-thread machine, 8 of 18 benchmark applications did not scale because of locks. A faster lock gave up to 2.5x on Memcached and 11.6x on Berkeley DB. On a 128-thread SPARC machine, only three applications benefited.'
+    },
+    {
+        setup: 'A Python service used a queue-depth autoscaler to size its thread pool. The best pool size was 32 threads.',
+        question: 'Where did that autoscaler settle?',
+        a: 'Exactly 32 threads',
+        b: 'About 8 threads',
+        c: 'Around 254 threads',
+        e: 'One thread',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Autoscaler Overshoot'],
+        explanation: 'The queue-depth autoscaler settled at 254 threads and gave lower throughput than the optimum of 32. At 2,048 threads, the pool lost 40.2 percent of peak throughput. The Python result involves the global interpreter lock.'
+    },
+    {
+        setup: 'False sharing is threads writing different variables on one cache line. Removing it gave 12x to 16x speedups in affected programs.',
+        question: 'Which programs showed those large false sharing gains?',
+        a: 'Mature production services',
+        b: 'Single-threaded programs',
+        c: 'Benchmark programs',
+        e: 'Every threaded program',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'False Sharing Scope'],
+        explanation: 'The 12x to 16x speedups come from benchmark and research programs, where false sharing slowed threads by up to an order of magnitude. Mature programs often pad their data against false sharing already, so they rarely show such gains.'
+    },
 ];
 
 export default concurrentNoviceQuestions;

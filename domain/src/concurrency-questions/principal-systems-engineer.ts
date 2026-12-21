@@ -924,6 +924,204 @@ const principalSystemsEngineerQuestions = [
         tags: ['Performance & Scaling', 'Survey Recruitment'],
         explanation: 'The 71 participants were mostly professional programmers, recruited on LinkedIn, and many had ten or more years of experience. They knew lock contention best and lock convoy least. A LinkedIn sample is not a random sample of developers.'
     },
+    {
+        setup: 'A teammate plans to fix an order violation, where one thread uses a value before another thread sets it, with transactional memory.',
+        question: 'How easily does transactional memory express that intended order?',
+        a: 'Very easily',
+        b: 'Fully automatically',
+        c: 'Not easily',
+        e: 'Better than locks',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Order Violation Fixes'],
+        explanation: 'In 105 real bugs from MySQL, Apache, Mozilla and OpenOffice, about a third of the non-deadlock bugs were order violations. The study found that neither locks nor transactional memory express such an order easily.'
+    },
+    {
+        setup: 'A detector found 1,085 initialization races on 100 websites. Researchers inspected 218 of them, and 111 caused uncaught exceptions.',
+        question: 'What did at least 47 of the inspected races do?',
+        a: 'Nothing visible',
+        b: 'Sped up loading',
+        c: 'Broke page functionality',
+        e: 'Crashed the server',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Broken Page Functions'],
+        explanation: 'Of 218 inspected initialization races on 100 websites, 111 led to uncaught exceptions and at least 47 broke functionality. Event races in real JavaScript web pages are common and cause visible harm.'
+    },
+    {
+        setup: 'LR-Miner, a tool that mines Linux kernel code for races, found 200 harmful races. A CVE ID is a public vulnerability record.',
+        question: 'How many of those 200 races received CVE IDs?',
+        a: 'None of them',
+        b: 'All of them',
+        c: 'Ten of them',
+        e: 'About 150',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Race CVE Counts'],
+        explanation: 'LR-Miner found 200 harmful races in the Linux kernel, and 10 of them received CVE IDs. Other studies counted 101 race CVEs in Linux over ten years. Kernel races are a recurring source of exploitable vulnerabilities.'
+    },
+    {
+        setup: 'Expert inspectors found code with many fine-grained locks harder to understand than transactional code.',
+        question: 'What limits how far that inspection result reaches?',
+        a: 'One tiny program',
+        b: 'Industrial kernel code',
+        c: 'Student search engines',
+        e: 'An opinion poll',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Inspection Scope'],
+        explanation: 'Experts inspected the search engines of six student teams. The lock teams used up to thousands of locks, and their code was harder to understand. The result comes from student projects, not from industrial code.'
+    },
+    {
+        setup: 'Ada real-time experiments found priority inversion, a high-priority task waiting on a low-priority one, to be a principal obstacle.',
+        question: 'What did inversion control do in those experiments?',
+        a: 'Made no difference',
+        b: 'Caused new deadlocks',
+        c: 'Improved the results',
+        e: 'Slowed every task',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Inversion Control'],
+        explanation: 'In Ada real-time experiments, priority inversion was a principal obstacle, and inversion control improved the results. On Android phones, inversion also blocks the UI thread and drops frames, so it is not only a real-time problem.'
+    },
+    {
+        setup: 'Your team checks C++11 atomics code with the usual C and C++ race detector.',
+        question: 'What did that detector get wrong, per one study?',
+        a: 'Its lock tracking',
+        b: 'Its thread naming',
+        c: 'Its model of atomics',
+        e: 'Its report format',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'Detector Atomics Model'],
+        explanation: 'One study found that the usual C and C++ race detector did not model C++11 atomics correctly. Other work found memory ordering misuse in real Rust code. Code with atomics is hard to check with general tools.'
+    },
+    {
+        setup: 'A variant of hazard pointers removed the publication and fence that each protected read needs.',
+        question: 'What speedup did that give over the original hazard pointers?',
+        a: 'No speedup measured',
+        b: 'About 100x faster',
+        c: '1.2x to 4x',
+        e: 'A clear slowdown',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'Publication Fence Cost'],
+        explanation: 'Hazard pointers are slower than epochs because each protected read must publish a reservation and fence it. Removing that per-read publication gave 1.2x to 4x over the original hazard pointers.'
+    },
+    {
+        setup: 'Researchers tested the 2013 release of gcc against the C11 memory model.',
+        question: 'What kind of concurrency miscompilation did they find?',
+        a: 'Removed every lock',
+        b: 'Renamed atomic types',
+        c: 'Introduced extra writes',
+        e: 'Dropped all threads',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'Write Introductions'],
+        explanation: 'The latest gcc release of 2013 introduced writes that the C11 memory model does not allow. Such bugs show only when the compiled code runs beside other threads. The studies do not count how often such bugs occur.'
+    },
+    {
+        setup: 'Two thirds of studied Node.js concurrency bugs were atomicity violations across callbacks.',
+        question: 'What limits how far that Node.js share reaches?',
+        a: 'One closed product',
+        b: 'A single bug',
+        c: '57 open-source bugs',
+        e: 'Only browser code',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Node Study Scope'],
+        explanation: 'The two-thirds share comes from 57 bugs in open-source Node.js applications. One thread runs every callback, and races still happen between callbacks. A sample of 57 bugs limits how precise the share is.'
+    },
+    {
+        setup: 'C# async code captures a context, such as the UI thread, so that it can resume there after an await.',
+        question: 'What can that captured context cause when misused?',
+        a: 'A compile error',
+        b: 'Faster resumes',
+        c: 'A deadlock',
+        e: 'A type error',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Captured Context Deadlock'],
+        explanation: 'Captured contexts that can deadlock are one of the common misuses of async and await in C#. Fire-and-forget calls and needless async methods are others. Code that reads like synchronous code does not behave like it.'
+    },
+    {
+        setup: 'Across 20 Android apps, a static detector found about 30 true event races per app, where a dynamic detector found 4.',
+        question: 'How many false positives per app did the static detector report?',
+        a: 'About 50',
+        b: 'About 300',
+        c: 'About 3.5',
+        e: 'Exactly zero',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Static Detector Noise'],
+        explanation: 'The static detector found 29.5 true races with 3.5 false positives per app, and the dynamic detector missed 25.5 races per app. A dynamic detector sees only the events that a run triggers. The tool authors ran the study.'
+    },
+    {
+        setup: 'Researchers say that rerunning tests and stressing the system remain the usual industrial way to test concurrency.',
+        question: 'Who made that statement about industrial practice?',
+        a: 'A firm census',
+        b: 'Industry regulators',
+        c: 'Testing tool builders',
+        e: 'Product customers',
+        mmr: 400,
+        tags: ['Testing Concurrent Code', 'Practice Statement Source'],
+        explanation: 'Tool builders at a university and at Microsoft state that reruns and stress tests remain the usual practice. They name mature Java projects as the example. The statement is not a survey of industry.'
+    },
+    {
+        setup: 'In a survey, 102 programmers described a recent bug, and the concurrency bugs took the longest to reproduce and locate.',
+        question: 'How long did locating those concurrency bugs often take?',
+        a: 'A few seconds',
+        b: 'A few minutes',
+        c: 'Several days',
+        e: 'Several years',
+        mmr: 400,
+        tags: ['Testing Concurrent Code', 'Locating Time'],
+        explanation: 'In a survey of 102 programmers, 8.8 percent of the recent bugs were concurrency bugs. They took the longest to reproduce and locate, often several days. Concurrency bugs are a minority with a high cost.'
+    },
+    {
+        setup: 'One company turned on a dynamic race detector for its Go tests, and the tests ran about four times longer.',
+        question: 'What share of surveyed engineers found the detector useful?',
+        a: 'Almost none',
+        b: 'Nearly all',
+        c: 'About half',
+        e: 'About a tenth',
+        mmr: 400,
+        tags: ['Testing Concurrent Code', 'Detector Usefulness'],
+        explanation: 'At one company, tests ran about four times longer with the race detector on, and 52 percent of surveyed engineers found it useful. Dynamic detectors slow a program by 2x to 20x, which keeps them in testing.'
+    },
+    {
+        setup: 'NUMA-aware locks, which keep lock ownership on one socket, gave 1.2x to 1.6x on real applications.',
+        question: 'Who produced those NUMA lock results?',
+        a: 'Independent auditors',
+        b: 'A user survey',
+        c: 'The lock designers',
+        e: 'Hardware vendors',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'NUMA Lock Sources'],
+        explanation: 'The NUMA-aware lock results come from the lock designers\' own evaluations. Linux variants gave 1.2x to 1.6x on real applications on 120 cores. No independent group repeated them in these sources.'
+    },
+    {
+        setup: 'A large dynamic study ran about 2.6 million streams from GitHub Java projects and recorded how each one ran.',
+        question: 'What share of the executed streams ran sequentially?',
+        a: 'About 10 percent',
+        b: 'About half',
+        c: 'About 95 percent',
+        e: 'About 70 percent',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'Sequential Stream Share'],
+        explanation: 'In a large dynamic study, 94.54 percent of 2,653,467 executed streams ran sequentially. A static study of 34 projects found about 1 percent of streams parallel. Java developers rarely use parallel streams.'
+    },
+    {
+        setup: 'Researchers mined over 250,000 revisions of four open-source projects for changes to synchronization code.',
+        question: 'Which synchronization problem did those revisions show?',
+        a: 'Only missing locks',
+        b: 'No problems at all',
+        c: 'Too much synchronization',
+        e: 'Only lock-order cycles',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'Over-Synchronization History'],
+        explanation: 'Over 250,000 revisions of four open-source projects showed over-synchronization problems, where code holds more synchronization than it needs. Performance issues also caused more than 22 percent of synchronization fixes in server programs. Synchronization causes performance bugs as well as correctness bugs.'
+    },
+    {
+        setup: 'Researchers manually analyzed 1,024 alerts that a recent static race detector raised on thread-safe Java classes in top GitHub repositories.',
+        question: 'What kind of source reports that Java false-positive share?',
+        a: 'A vendor whitepaper',
+        b: 'A meta-analysis',
+        c: 'A preprint study',
+        e: 'A user survey',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Static Race Alarm Source'],
+        explanation: 'The Java share, 110 false positives in 1,024 manually analyzed alerts, comes from a preprint. A study of 306 races reported in the Linux and FreeBSD kernels found 19.9 percent false. Even recent static race detectors report a noticeable share of false alarms.'
+    },
 ];
 
 export default principalSystemsEngineerQuestions;

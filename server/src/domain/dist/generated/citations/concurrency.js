@@ -180,6 +180,112 @@ exports.citations = {
             ]
         }
     ],
+    "Besides fire-and-forget calls, which misuse did they find?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-41",
+            "claim": "Async and await are commonly misused: fire-and-forget calls, needless async methods and captured contexts that can deadlock",
+            "grade": "moderate",
+            "boundary": "1,378 C# apps: fire-and-forget in 19 percent of async methods and 76 percent of apps [50]. 1,377 defects in 24 of 29 Python frameworks, a preprint [51]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "A study and toolkit for asynchronous programming in c#",
+                    "url": "https://consensus.app/papers/details/w:137c385a-a105-4da8-817a-a1ed78fa8b6b/?utm_source=claude_desktop",
+                    "authors": "Semih Okur",
+                    "year": 2014
+                },
+                {
+                    "n": 51,
+                    "title": "Async Landmines in the AI Stack: An AST-Based Empirical Study of Concurrency and Resource-Management Defects in Popular Python AI/ML Frameworks",
+                    "url": "https://consensus.app/papers/details/w:ea25b56b-1239-4da0-a37e-ba5ea1de62df/?utm_source=claude_desktop",
+                    "authors": "Abhinav Tarigoppula",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Besides more cores, what else triggered such a collapse?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-125",
+            "claim": "Under heavy lock contention, adding cores or threads can lower total throughput, a scalability collapse that changes to the lock admission or wait policy can remove",
+            "grade": "moderate",
+            "boundary": "Linux kernel locks on AMD 32-core and Intel 40-core machines, where new lock schemes removed the collapse for four of five collapsing workloads [177] and for most applications [179]. Overthreaded applications with contended locks [178]. Mostly kernel and microbenchmark code. Narrower than concurrency-45, which covers slowdown in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 177,
+                    "title": "Towards scalability collapse behavior on multicores",
+                    "url": "https://consensus.app/papers/details/w:2c64e4cb-dd2c-4c2c-a212-f4c548475ca4/?utm_source=claude_desktop",
+                    "authors": "Yan Cui",
+                    "year": 2012
+                },
+                {
+                    "n": 179,
+                    "title": "Requester-Based Spin Lock: A Scalable and Energy Efficient Locking Scheme on Multicore Systems",
+                    "url": "https://consensus.app/papers/details/w:0fcb3515-547e-4b5b-8da4-0d222516a8ea/?utm_source=claude_desktop",
+                    "authors": "Yan Cui",
+                    "year": 2013
+                },
+                {
+                    "n": 178,
+                    "title": "Malthusian Locks",
+                    "url": "https://consensus.app/papers/details/w:9074109e-834d-41e0-83b7-b41e9b6d0d14/?utm_source=claude_desktop",
+                    "authors": "Dave Dice",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Besides oversubscription, where else did lock-free structures win?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-20",
+            "claim": "Lock-free data structures are not uniformly faster: with one thread a core, lock-based ones are as fast or slightly faster, and lock-free ones win under oversubscription or high contention",
+            "grade": "strong",
+            "boundary": "Tree, list and big-atomic benchmarks on 72 to 192 cores [25][26][27]. Highly contentious workloads [28]. Search structures [29]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Lock-free locks revisited",
+                    "url": "https://consensus.app/papers/details/w:52fd73ca-d0dd-409d-896a-f215f52e090f/?utm_source=claude_desktop",
+                    "authors": "Naama Ben-David",
+                    "year": 2022
+                },
+                {
+                    "n": 26,
+                    "title": "Lock-Free Locks Revisited (Abstract)",
+                    "url": "https://consensus.app/papers/details/w:98d8a152-0bba-4bf5-8ed2-651b00935536/?utm_source=claude_desktop",
+                    "authors": "Naama Ben-David",
+                    "year": 2024
+                },
+                {
+                    "n": 27,
+                    "title": "Big Atomics: Non-Blocking Algorithms with a Direct Fast Path",
+                    "url": "https://consensus.app/papers/details/w:57899571-58f2-4b7c-a5c0-96988d9a0e53/?utm_source=claude_desktop",
+                    "authors": "Daniel K. Anderson",
+                    "year": 2026
+                },
+                {
+                    "n": 28,
+                    "title": "Characterizing the Performance and Energy Efficiency of Lock-Free Data Structures",
+                    "url": "https://consensus.app/papers/details/w:b76c87c2-2d1e-444e-ad61-6f33ba727219/?utm_source=claude_desktop",
+                    "authors": "Nicholas Hunt",
+                    "year": 2011
+                },
+                {
+                    "n": 29,
+                    "title": "Practical lock-freedom",
+                    "url": "https://consensus.app/papers/details/w:2722eafb-7379-4543-b109-c23ea6d2cbef/?utm_source=claude_desktop",
+                    "authors": "Keir A. Fraser",
+                    "year": 2004
+                }
+            ]
+        }
+    ],
     "Besides sequential thinking, what did they misunderstand?": [
         {
             "area": "concurrency",
@@ -221,6 +327,65 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:31aada67-484b-4c95-84cb-bede775e0bd4/?utm_source=claude_desktop",
                     "authors": "Haris I. Volos",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "Besides the read-write mix, what decided the faster lock?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-69",
+            "claim": "In Java, ReentrantLock is not uniformly faster than synchronized, and ReentrantReadWriteLock is often slower than both: the winner depends on the data structure and the read and write thread mix",
+            "grade": "moderate",
+            "boundary": "Collection benchmarks with 10 to 100 threads: synchronized won some read-write mixes and ReentrantLock others [110]. ReentrantReadWriteLock took more time than the other two locks in most ArrayList situations [111]. A small cross-OS test found ReentrantLock fastest on average but most variable [112]. Microbenchmarks and SPECjbb2005, not production services",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "Automated Refactoring from Synchronized Locks to Reentrant Locks",
+                    "url": "https://consensus.app/papers/details/w:f3215f96-0313-4d59-81d3-1e33b264c6cc/?utm_source=claude_desktop",
+                    "authors": "Yang Zhang",
+                    "year": 2016
+                },
+                {
+                    "n": 111,
+                    "title": "Refactoring Java Programs for Customizable Locks Based on Bytecode Transformation",
+                    "url": "https://consensus.app/papers/details/w:35e3db12-b82d-4e82-8248-81d5a27a0a39/?utm_source=claude_desktop",
+                    "authors": "Yang Zhang",
+                    "year": 2019
+                },
+                {
+                    "n": 112,
+                    "title": "Analysis of Synchronization Mechanisms in Operating Systems",
+                    "url": "https://consensus.app/papers/details/w:ff44d73e-dda5-43c1-a44b-56e588ebf97a/?utm_source=claude_desktop",
+                    "authors": "Oluwatoyin Kode and Temitope Oyemade",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Besides throughput, what did they measure?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-60",
+            "claim": "No single mutex algorithm is best for real applications, and every optimized lock harms some of them",
+            "grade": "moderate",
+            "boundary": "19 lock algorithms on 36 realistic applications: no lock was best for more than 50 percent of workloads, and every lock was harmful for several applications [82]. A follow-up with 28 locks on 40 applications and four multicore machines found that no lock is systematically the best and that choosing one is difficult [84]. Same research group. Throughput, energy and tail latency on NUMA multicore machines",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Multicore Locks: The Case Is Not Closed Yet",
+                    "url": "https://consensus.app/papers/details/w:56ee5c08-6cc3-48a0-b9e3-c88e92b5aa4a/?utm_source=claude_desktop",
+                    "authors": "Hugo Guiroux",
+                    "year": 2016
+                },
+                {
+                    "n": 84,
+                    "title": "Lock–Unlock: Is That All? A Pragmatic Analysis of Locking in Software Systems",
+                    "url": "https://consensus.app/papers/details/w:6e462d87-6a3c-4f65-a72f-46a590b8d5b3/?utm_source=claude_desktop",
+                    "authors": "Rachid Guerraoui",
+                    "year": 2018
                 }
             ]
         }
@@ -310,6 +475,31 @@ exports.citations = {
             ]
         }
     ],
+    "How common did that survey find concurrent code to be?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-09",
+            "claim": "Most Java projects use concurrency, but only a minority use the higher-level java.util.concurrent library",
+            "grade": "moderate",
+            "boundary": "77 percent of 2,227 open-source Java projects create threads or use concurrency control, and 23 percent of those use java.util.concurrent [9]. A 2007 Microsoft survey of 684 staff also found concurrency widespread [10]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "A large-scale study on the usage of Java's concurrent programming constructs",
+                    "url": "https://consensus.app/papers/details/w:30626db5-c1ce-4a72-8659-ad4367de8b9c/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto",
+                    "year": 2015
+                },
+                {
+                    "n": 10,
+                    "title": "Concurrency at Microsoft – An Exploratory Survey",
+                    "url": "https://consensus.app/papers/details/w:aa60eb08-1326-43e6-a53e-124735127bec/?utm_source=claude_desktop",
+                    "authors": "Patrice Godefroid and Nachiappan Nagappan"
+                }
+            ]
+        }
+    ],
     "How common were data races in those apps?": [
         {
             "area": "concurrency",
@@ -351,6 +541,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:e045cf40-23c8-4a67-ae60-a5330e004247/?utm_source=claude_desktop",
                     "authors": "Pallavi Joshi",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "How did Castor's authors judge that replay gap?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-121",
+            "claim": "Record and replay for multithreaded programs can now run with low enough overhead to stay on in production, where older systems cost more than 10x",
+            "grade": "moderate",
+            "boundary": "iReplayer averaged 3 percent overhead on C and C++ programs [162]. Castor ran in production in a commercial Go memcached and could not replay every data race deterministically, which its authors found unimportant in practice [163]. Tool authors' own benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "iReplayer: in-situ and identical record-and-replay for multithreaded applications",
+                    "url": "https://consensus.app/papers/details/w:28229964-41a6-4f86-8f5b-b9b12460ab6e/?utm_source=claude_desktop",
+                    "authors": "Hongyu Liu",
+                    "year": 2018
+                },
+                {
+                    "n": 163,
+                    "title": "Towards Practical Default-On Multi-Core Record/Replay",
+                    "url": "https://consensus.app/papers/details/w:edb6f8fe-6f02-4519-9fa6-51a4522149ce/?utm_source=claude_desktop",
+                    "authors": "Ali José Mashtizadeh",
+                    "year": 2017
                 }
             ]
         }
@@ -1049,6 +1265,25 @@ exports.citations = {
             ]
         }
     ],
+    "How does a recent library compare with the fastest manual schemes?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-96",
+            "claim": "Automatic reference counting for lock-free code, long argued to be too slow, now matches hazard pointers and in many cases the fastest manual reclamation schemes",
+            "grade": "moderate",
+            "boundary": "Recent work closed the gap to hazard pointers, and a gap of up to 2x to epoch-based reclamation remained until this C++ library [124]. Benchmarks by the authors of the technique",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "Turning manual concurrent memory reclamation into automatic reference counting",
+                    "url": "https://consensus.app/papers/details/w:6b21a346-b1c4-4579-a5da-47db9762e0df/?utm_source=claude_desktop",
+                    "authors": "Daniel K. Anderson",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "How does a recent reference counting library now compare?": [
         {
             "area": "concurrency",
@@ -1064,6 +1299,58 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:6b21a346-b1c4-4579-a5da-47db9762e0df/?utm_source=claude_desktop",
                     "authors": "Daniel K. Anderson",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How does Java treat a racy program instead?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-26",
+            "claim": "A source-level data race has no defined meaning in C and C++, and every kind of \"benign\" race in the literature can break under legal compiler transformations or on other hardware",
+            "grade": "moderate",
+            "boundary": "C and C++, with Java's weak racy semantics as the contrast [33]. Demonstrated by construction, not measured across programs [34]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "How to miscompile programs with benign data races",
+                    "url": "https://consensus.app/papers/details/w:da85075b-d5d0-40be-8b00-a21e1398a693/?utm_source=claude_desktop",
+                    "authors": "Hans-J. Boehm",
+                    "year": 2011
+                },
+                {
+                    "n": 33,
+                    "title": "Data races are evil with no exceptions",
+                    "url": "https://consensus.app/papers/details/w:fee90a58-72ff-45e1-ab53-67c2d5440cc4/?utm_source=claude_desktop",
+                    "authors": "Sarita V. Adve",
+                    "year": 2010
+                },
+                {
+                    "n": 35,
+                    "title": "Position paper",
+                    "url": "https://consensus.app/papers/details/w:f173b527-3355-4f76-98a4-e0b6df910ca0/?utm_source=claude_desktop",
+                    "authors": "Hans-J. Boehm",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "How easily does transactional memory express that intended order?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-01",
+            "claim": "About one third of non-deadlock concurrency bugs are order violations, which locks and transactional memory do not express easily",
+            "grade": "moderate",
+            "boundary": "105 randomly selected bugs from MySQL, Apache, Mozilla and OpenOffice, published in 2008",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Learning from mistakes: a comprehensive study on real world concurrency bug characteristics",
+                    "url": "https://consensus.app/papers/details/w:ef9a2e55-19a3-422e-b318-7f23fb09b33f/?utm_source=claude_desktop",
+                    "authors": "Shan Lu",
+                    "year": 2008
                 }
             ]
         }
@@ -1219,6 +1506,31 @@ exports.citations = {
             ]
         }
     ],
+    "How long did locating those concurrency bugs often take?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-57",
+            "claim": "Concurrency bugs are a minority of bugs, but they take the longest to reproduce and locate, often several days",
+            "grade": "moderate",
+            "boundary": "102 programmers reporting a recent bug: 8.8 percent were concurrency bugs, with the longest times to reproduce and locate [74]. 684 Microsoft engineers in 2007, more than 60 percent of whom met concurrency issues monthly [10]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "What we can learn from how programmers debug their code",
+                    "url": "https://consensus.app/papers/details/w:8f56a4df-f670-4e24-bacb-8d00c9c8693a/?utm_source=claude_desktop",
+                    "authors": "Thomas Hirsch and Birgit Hofer",
+                    "year": 2021
+                },
+                {
+                    "n": 10,
+                    "title": "Concurrency at Microsoft – An Exploratory Survey",
+                    "url": "https://consensus.app/papers/details/w:aa60eb08-1326-43e6-a53e-124735127bec/?utm_source=claude_desktop",
+                    "authors": "Patrice Godefroid and Nachiappan Nagappan"
+                }
+            ]
+        }
+    ],
     "How long had those interrupt deadlocks stayed hidden on average?": [
         {
             "area": "concurrency",
@@ -1307,6 +1619,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:da058f97-eb34-4b8a-b4bc-e0e8dea8dfbd/?utm_source=claude_desktop",
                     "authors": "Paul Thomson",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "How many already known deadlocks did it find?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-64",
+            "claim": "Deadlocks are not only lock-order cycles: deadlocks that involve condition variables occur in real programs, and detectors that model only locks miss them",
+            "grade": "moderate",
+            "boundary": "A dynamic analysis that models wait, notify and lock operations found 13 known and four new deadlocks in 12 real-world multithreaded Java programs. The authors describe condition-variable deadlocks as no less widespread than lock-only ones [95]. One study, Java",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "An effective dynamic analysis for detecting generalized deadlocks",
+                    "url": "https://consensus.app/papers/details/w:e045cf40-23c8-4a67-ae60-a5330e004247/?utm_source=claude_desktop",
+                    "authors": "Pallavi Joshi",
+                    "year": 2010
                 }
             ]
         }
@@ -1473,6 +1804,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:0e733f41-b8d5-4472-b5c0-cd1ae70c2f39/?utm_source=claude_desktop",
                     "authors": "Ao Li",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How many false positives per app did the static detector report?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-79",
+            "claim": "Dynamic race detectors miss most event-based races in Android apps, because they see only the events that a run triggers",
+            "grade": "moderate",
+            "boundary": "Across 20 Android apps, a static detector found an average of 29.5 true races with 3.5 false positives per app, where the dynamic detector found 4, missing 25.5 races per app [93]. One study by the tool authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 93,
+                    "title": "Static Detection of Event-based Races in Android Apps",
+                    "url": "https://consensus.app/papers/details/w:c28c39ce-b329-4b14-a57a-8888345f12ae/?utm_source=claude_desktop",
+                    "authors": "Yongjian Hu and Iulian Neamtiu",
+                    "year": 2018
                 }
             ]
         }
@@ -1843,6 +2193,39 @@ exports.citations = {
             ]
         }
     ],
+    "How many new kernel concurrency bugs did SegFuzz find?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-115",
+            "claim": "General coverage-guided fuzzers miss interleaving-dependent bugs, and fuzzers that track thread interleavings find new concurrency bugs faster",
+            "grade": "moderate",
+            "boundary": "MUZZ found 8 new concurrency vulnerabilities and 19 new concurrency bugs in 12 programs where AFL found fewer, a preprint [158]. SegFuzz found 21 new Linux kernel concurrency bugs and known bugs 4.1 times faster [159]. SECT gave an 11.4x speed-up in bug exposure and 8 new kernel bugs [160]. Mostly C and kernel code, measured by the tool authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "MUZZ: Thread-aware Grey-box Fuzzing for Effective Bug Hunting in Multithreaded Programs",
+                    "url": "https://consensus.app/papers/details/w:98540bc4-32f4-4269-a927-82418119d7d7/?utm_source=claude_desktop",
+                    "authors": "Hongxu Chen",
+                    "year": 2020
+                },
+                {
+                    "n": 159,
+                    "title": "SegFuzz: Segmentizing Thread Interleaving to Discover Kernel Concurrency Bugs through Fuzzing",
+                    "url": "https://consensus.app/papers/details/w:67d52c4a-1942-4f00-9590-7bb2776a9736/?utm_source=claude_desktop",
+                    "authors": "Dae R. Jeong",
+                    "year": 2023
+                },
+                {
+                    "n": 160,
+                    "title": "Concurrency Testing in the Linux Kernel via eBPF",
+                    "url": "https://consensus.app/papers/details/w:ab9da6ab-199d-495f-8575-28ef4c6c7971/?utm_source=claude_desktop",
+                    "authors": "Jiacheng Xu",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How many of 20 widely used web pages showed AJAX races?": [
         {
             "area": "concurrency",
@@ -1925,6 +2308,96 @@ exports.citations = {
                     "title": "Static Detection of TOCTOU Bugs Caused by Kernel Races",
                     "url": "https://consensus.app/papers/details/w:24b8c52c-260e-42b0-bf7d-d8c358a77eaf/?utm_source=claude_desktop",
                     "authors": "Han Gui-dong",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How many of its new races were confirmed or fixed?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-103",
+            "claim": "Static race detection is practical on large industrial codebases and finds many real races that developers fix",
+            "grade": "strong",
+            "boundary": "RacerD flagged more than 2,500 issues that Facebook developers fixed before production in its first year [138]. Tens to hundreds of previously unknown bugs with few false alarms in Java programs [136]. New races in every codebase evaluated, more than 40 confirmed or fixed, including Linux, Redis and Firefox Android [139]. RacerD favours high-confidence reports over proving absence",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "RacerD: compositional static race detection",
+                    "url": "https://consensus.app/papers/details/w:6184611d-2dae-4635-a614-9d81f5c63688/?utm_source=claude_desktop",
+                    "authors": "Sam Blackshear",
+                    "year": 2018
+                },
+                {
+                    "n": 136,
+                    "title": "Effective static race detection for Java",
+                    "url": "https://consensus.app/papers/details/w:fba5805e-3082-4e34-8846-400c879768b2/?utm_source=claude_desktop",
+                    "authors": "Mayur Naik",
+                    "year": 2006
+                },
+                {
+                    "n": 139,
+                    "title": "When threads meet events: efficient and precise static race detection with origins",
+                    "url": "https://consensus.app/papers/details/w:2ab60956-00c8-4e11-8572-a7cd7263130c/?utm_source=claude_desktop",
+                    "authors": "Bozhen Liu",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How many of the 144 occurred in conventional GIL builds?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-106",
+            "claim": "Python code protected only by the global interpreter lock still holds data races, and some of them hid for more than ten years",
+            "grade": "moderate",
+            "boundary": "A dynamic detector found 29 races in the CPython 3.10 standard library test suite, two undetected for over 10 years [141]. A static analysis found 144 bugs in CPython releases, 34 of them present in conventional GIL builds, a preprint [142]. Removing the GIL makes such races much more likely to show [141]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "PyTsan: Automated Data Race Detection in Python Programs",
+                    "url": "https://consensus.app/papers/details/w:47811789-fbae-48de-b39a-b6c225ee056a/?utm_source=claude_desktop",
+                    "authors": "Chaoyue Gong",
+                    "year": 2025
+                },
+                {
+                    "n": 142,
+                    "title": "CONCURDEP: Event-Guided Analysis of Dependency Invalidation in CPython Concurrency",
+                    "url": "https://consensus.app/papers/details/w:89f45483-598c-4ea6-a122-2c7de9000d10/?utm_source=claude_desktop",
+                    "authors": "Baihong Chen",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-112",
+            "claim": "The global interpreter lock makes Python code thread-safe, so Python threads need no synchronisation",
+            "grade": "folklore",
+            "boundary": "Documented as common by [143], which states that the GIL makes Python naturally thread safe, and by [141], which says developers overlook synchronisation because of the GIL. Contradicted by [141], where 29 races existed in the CPython standard library test suite, and by [142], where 34 of 144 bugs occurred in conventional GIL builds",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 143,
+                    "title": "Multithreaded parallel Python through OpenMP support in Numba",
+                    "url": "https://consensus.app/papers/details/w:060d00b2-98a8-4dce-96ac-dd5818fa8eba/?utm_source=claude_desktop",
+                    "authors": "Todd A. Anderson and Tim Mattson",
+                    "year": 2021
+                },
+                {
+                    "n": 141,
+                    "title": "PyTsan: Automated Data Race Detection in Python Programs",
+                    "url": "https://consensus.app/papers/details/w:47811789-fbae-48de-b39a-b6c225ee056a/?utm_source=claude_desktop",
+                    "authors": "Chaoyue Gong",
+                    "year": 2025
+                },
+                {
+                    "n": 142,
+                    "title": "CONCURDEP: Event-Guided Analysis of Dependency Invalidation in CPython Concurrency",
+                    "url": "https://consensus.app/papers/details/w:89f45483-598c-4ea6-a122-2c7de9000d10/?utm_source=claude_desktop",
+                    "authors": "Baihong Chen",
                     "year": 2026
                 }
             ]
@@ -2028,6 +2501,46 @@ exports.citations = {
             "sources": []
         }
     ],
+    "How many of those 200 races received CVE IDs?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-109",
+            "claim": "Kernel races are a recurring source of exploitable security vulnerabilities, including privilege escalation",
+            "grade": "strong",
+            "boundary": "101 race-condition CVEs in Linux from 2007 to 2017, and Dirty COW went unnoticed for years [151], a preprint. LR-Miner found 200 harmful races and 10 received CVE IDs [140]. Razzer found 30 new races, 16 patched, with use-after-free writes that can escalate privilege [152]. KERAT bugs received 10 CVE IDs [153]. Kernel code only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "Understanding Concurrency Vulnerabilities in Linux Kernel",
+                    "url": "https://consensus.app/papers/details/w:3c19012c-1489-4cb1-af1b-4cf927b58598/?utm_source=claude_desktop",
+                    "authors": "Zunchen Huang",
+                    "year": 2022
+                },
+                {
+                    "n": 140,
+                    "title": "LR-Miner: Static Race Detection in OS Kernels by Mining Locking Rules",
+                    "url": "https://consensus.app/papers/details/w:69a4d457-ea78-4491-8902-e894791bea17/?utm_source=claude_desktop",
+                    "authors": "Tuo Li",
+                    "year": 2024
+                },
+                {
+                    "n": 152,
+                    "title": "Razzer: Finding Kernel Race Bugs through Fuzzing",
+                    "url": "https://consensus.app/papers/details/w:9f1a19c2-f3ab-43b1-83ac-f0d7d6b578e4/?utm_source=claude_desktop",
+                    "authors": "Dae R. Jeong",
+                    "year": 2019
+                },
+                {
+                    "n": 153,
+                    "title": "Static Detection of TOCTOU Bugs Caused by Kernel Races",
+                    "url": "https://consensus.app/papers/details/w:24b8c52c-260e-42b0-bf7d-d8c358a77eaf/?utm_source=claude_desktop",
+                    "authors": "Han Gui-dong",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How many of those 224 patches did developers accept?": [
         {
             "area": "concurrency",
@@ -2099,7 +2612,52 @@ exports.citations = {
             ]
         }
     ],
+    "How many of those bugs did developers confirm?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-110",
+            "claim": "Kernel races are the most common root cause of time-of-check to time-of-use bugs in the kernel, and these bugs are atomicity violations on check-then-use operations",
+            "grade": "moderate",
+            "boundary": "A study of Linux kernel patches, then a static tool that found 351 real bugs in Linux 6.8 and FreeBSD 14.1, 287 harmful and 65 confirmed [153]. Kernel code only. Concurrency-36 covers check-then-act in Java collections",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "Static Detection of TOCTOU Bugs Caused by Kernel Races",
+                    "url": "https://consensus.app/papers/details/w:24b8c52c-260e-42b0-bf7d-d8c358a77eaf/?utm_source=claude_desktop",
+                    "authors": "Han Gui-dong",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How many of those deadlocks did the maintainers fix?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-67",
+            "claim": "Lock misuse is a security problem as well as a correctness one: misplaced or missing locks cause denial of service and memory corruption and receive CVE IDs",
+            "grade": "moderate",
+            "boundary": "203 confirmed lock misuses in OpenSSL, the Linux kernel, PostgreSQL, MariaDB and others, with 16 CVE IDs assigned [6]. 76 previously unknown interrupt-based deadlocks in the Linux kernel, 53 confirmed, 46 fixed and 2 CVE IDs [7]. C systems code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Place Your Locks Well: Understanding and Detecting Lock Misuse Bugs",
+                    "url": "https://consensus.app/papers/details/w:51fe920e-93af-4b56-aa28-d716684aaecb/?utm_source=claude_desktop",
+                    "authors": "Yuandao Cai",
+                    "year": 2023
+                },
+                {
+                    "n": 7,
+                    "title": "When Threads Meet Interrupts: Effective Static Detection of Interrupt-Based Deadlocks in Linux",
+                    "url": "https://consensus.app/papers/details/w:b99a5aad-fe92-4925-bd05-6877bbdca1ac/?utm_source=claude_desktop",
+                    "authors": "Chengfeng Ye",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How many of those deadlocks received CVE IDs?": [
         {
             "area": "concurrency",
             "claimId": "concurrency-67",
@@ -2296,6 +2854,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:70d2cee6-2cec-4021-9c49-4cf2da97cd41/?utm_source=claude_desktop",
                     "authors": "Farnaz Behrang",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How many runtimes agreed on every design decision?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-77",
+            "claim": "Code that looks the same under async/await in different languages can run in a different order, because languages disagree on when an async call starts and what happens on cancellation",
+            "grade": "moderate",
+            "boundary": "Seven runtimes compared: C#, JavaScript, Swift, Python asyncio, Trio, Rust Tokio and Smol. No two agree on all design decisions that affect the presence and ordering of execution, and the same pseudocode printed different outputs across them [99]. Demonstrated by construction, not measured in developers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "A Design Space Exploration of Async/Await",
+                    "url": "https://consensus.app/papers/details/w:4e6c0170-59a7-4570-8d57-f571b06c60ed/?utm_source=claude_desktop",
+                    "authors": "Gavin Gray",
+                    "year": 2026
                 }
             ]
         }
@@ -2572,6 +3149,39 @@ exports.citations = {
             ]
         }
     ],
+    "How much faster did SECT expose bugs?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-115",
+            "claim": "General coverage-guided fuzzers miss interleaving-dependent bugs, and fuzzers that track thread interleavings find new concurrency bugs faster",
+            "grade": "moderate",
+            "boundary": "MUZZ found 8 new concurrency vulnerabilities and 19 new concurrency bugs in 12 programs where AFL found fewer, a preprint [158]. SegFuzz found 21 new Linux kernel concurrency bugs and known bugs 4.1 times faster [159]. SECT gave an 11.4x speed-up in bug exposure and 8 new kernel bugs [160]. Mostly C and kernel code, measured by the tool authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "MUZZ: Thread-aware Grey-box Fuzzing for Effective Bug Hunting in Multithreaded Programs",
+                    "url": "https://consensus.app/papers/details/w:98540bc4-32f4-4269-a927-82418119d7d7/?utm_source=claude_desktop",
+                    "authors": "Hongxu Chen",
+                    "year": 2020
+                },
+                {
+                    "n": 159,
+                    "title": "SegFuzz: Segmentizing Thread Interleaving to Discover Kernel Concurrency Bugs through Fuzzing",
+                    "url": "https://consensus.app/papers/details/w:67d52c4a-1942-4f00-9590-7bb2776a9736/?utm_source=claude_desktop",
+                    "authors": "Dae R. Jeong",
+                    "year": 2023
+                },
+                {
+                    "n": 160,
+                    "title": "Concurrency Testing in the Linux Kernel via eBPF",
+                    "url": "https://consensus.app/papers/details/w:ab9da6ab-199d-495f-8575-28ef4c6c7971/?utm_source=claude_desktop",
+                    "authors": "Jiacheng Xu",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How much faster was a signal-based epoch scheme on average?": [
         {
             "area": "concurrency",
@@ -2600,6 +3210,25 @@ exports.citations = {
                     "title": "A Family of Fast and Memory Efficient Lock- and Wait-Free Reclamation",
                     "url": "https://consensus.app/papers/details/w:8792f40a-1654-486c-9c89-3d778e4b0de0/?utm_source=claude_desktop",
                     "authors": "Ruslan Nikolaev and Binoy Ravindran",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How much less memory did some fixed services use?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-12",
+            "claim": "Goroutine leaks from blocked channel operations are common in large Go codebases, and fixing them can recover memory and speed",
+            "grade": "moderate",
+            "boundary": "One industrial monorepo of about 75 million lines. Fixed leaks gave up to 34 percent speedup and 9.2x less memory in some services",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Unveiling and Vanquishing Goroutine Leaks in Enterprise Microservices: A Dynamic Analysis Approach",
+                    "url": "https://consensus.app/papers/details/w:7ef44d59-2c34-4c19-837d-d17912d7a4db/?utm_source=claude_desktop",
+                    "authors": "Georgian-Vlad Saioc",
                     "year": 2024
                 }
             ]
@@ -2634,6 +3263,46 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:9246e967-5375-4f6a-9bc9-93e17c76efad/?utm_source=claude_desktop",
                     "authors": "Milind Chabbi and Murali Krishna Ramanathan",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How much more throughput did virtual threads give?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-132",
+            "claim": "Java virtual threads help blocking, I/O-bound thread-per-request work, and the evidence for CPU-bound parallel work is mixed: one benchmark matched platform threads and a parallel prime count ran slightly slower",
+            "grade": "moderate",
+            "boundary": "I/O-bound benchmark: 60.79 percent more throughput and 28.8 percent lower latency, with similar results on CPU-bound work [165]. A Spring Boot portal at 2,000 users: platform threads hit an 81.22 percent error rate from pool exhaustion, virtual threads 0 percent and 3x throughput [167]. A parallel prime count ran slightly slower on virtual threads [166]. A bounded platform pool degraded past its pool size, a preprint [168]. Small single benchmarks, mostly student or practitioner work",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Benchmarking the Performance of Java Virtual Threads in High-Throughput Workloads",
+                    "url": "https://consensus.app/papers/details/w:fa0e5b3b-083e-454e-8b90-c1167aad038b/?utm_source=claude_desktop",
+                    "authors": "Pandita",
+                    "year": 2024
+                },
+                {
+                    "n": 167,
+                    "title": "Evaluating the Sustainability and Scalability of Java Virtual Threads and R2DBC in High Concurrency Web Portal Architecture",
+                    "url": "https://consensus.app/papers/details/w:85bdb291-55b7-4af8-8b37-b2b1a880ac85/?utm_source=claude_desktop",
+                    "authors": "E N Sirisha",
+                    "year": 2026
+                },
+                {
+                    "n": 166,
+                    "title": "Comparison of Java Virtual and Non-Virtual Threads in Parallel Programming",
+                    "url": "https://consensus.app/papers/details/w:796284b4-7682-4616-beee-c34f355d7486/?utm_source=claude_desktop",
+                    "authors": "Zlatko Sirotić",
+                    "year": 2025
+                },
+                {
+                    "n": 168,
+                    "title": "Choosing a Concurrency Model for Agentic AI Orchestration in Java: A Benchmarked Comparison of Platform Threads, Virtual Threads, and Reactive Pipelines Under Retry Storms",
+                    "url": "https://consensus.app/papers/details/w:296cf247-0306-4520-b4c4-0d59cd5b20d2/?utm_source=claude_desktop",
+                    "authors": "Raghavendra Venkateshappa",
+                    "year": 2026
                 }
             ]
         }
@@ -2831,6 +3500,25 @@ exports.citations = {
             ]
         }
     ],
+    "How well do existing discovery tools catch those interrupt bugs?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-111",
+            "claim": "Kernel concurrency bugs differ from user-space ones: about 28 percent appear only when a specific interrupt occurs, and nearly half sit in device drivers",
+            "grade": "moderate",
+            "boundary": "200 real Linux kernel concurrency bugs [154]. 69.3 percent of the driver bugs came from concurrent device operations on control paths such as registration. The study says existing discovery tools often overlook the interrupt bugs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 154,
+                    "title": "A Comprehensive Study of Concurrency Bugs in the Linux Kernel",
+                    "url": "https://consensus.app/papers/details/w:2333576f-679d-4b11-8fcb-652d7a6a568c/?utm_source=claude_desktop",
+                    "authors": "Sishuai Gong",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How were most fixed in MySQL, Apache and Mozilla?": [
         {
             "area": "concurrency",
@@ -2857,6 +3545,25 @@ exports.citations = {
             "boundary": "The default remedy. Searched for and contradicted by [1], where most non-deadlock bugs were not fixed with locks, and by [38], where only 44 percent of learners synchronised the code correctly with locks",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How were most of those callbacks arranged?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-76",
+            "claim": "Callback-style asynchrony is common and deeply nested in JavaScript code",
+            "grade": "moderate",
+            "boundary": "138 JavaScript programs with over 5 million lines: about every tenth function definition takes a callback, over 43 percent of callback-accepting call sites pass an anonymous function, most callbacks are nested, and more than half are asynchronous, 72 percent on the client and 55 percent on the server [104]. Published in 2015, before async/await",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "Don't Call Us, We'll Call You: Characterizing Callbacks in Javascript",
+                    "url": "https://consensus.app/papers/details/w:1c9998e4-b5fe-48b6-aa12-c0293887723e/?utm_source=claude_desktop",
+                    "authors": "Keheliya Gallaba",
+                    "year": 2015
+                }
+            ]
         }
     ],
     "How were those survey participants recruited?": [
@@ -2926,6 +3633,65 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:babb6710-7758-46f0-ba0b-26c6130f8684/?utm_source=claude_desktop",
                     "authors": "Madhurima Chakraborty",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "In what share of the seeded runs did it show?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-53",
+            "claim": "Memory ordering on atomics is misused in practice, even in safe Rust code, and the misuse causes both concurrency bugs and lost performance",
+            "grade": "moderate",
+            "boundary": "2,883 atomic uses in real Rust applications held 15 thread bugs and 150 performance issues [62]. A relaxed-ordering bug showed in about a quarter of seeded runs, and the Rust standard library had a weak-memory ABA bug [63]. The usual C and C++ race detector did not model C++11 atomics correctly [64]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "Understanding Atomics and Memory Ordering Issues in Real-World Rust Software",
+                    "url": "https://consensus.app/papers/details/w:925d2f08-459d-45af-b580-fdb7e9bcea94/?utm_source=claude_desktop",
+                    "authors": "Cheng Wang",
+                    "year": 2024
+                },
+                {
+                    "n": 63,
+                    "title": "Miri: Practical Undefined Behavior Detection for Rust",
+                    "url": "https://consensus.app/papers/details/w:c3237a6d-d0be-44a0-a206-7aa03db777c8/?utm_source=claude_desktop",
+                    "authors": "Ralf Jung",
+                    "year": 2026
+                },
+                {
+                    "n": 64,
+                    "title": "Dynamic race detection for C++11",
+                    "url": "https://consensus.app/papers/details/w:80092138-93c2-41cb-a96e-17877a306857/?utm_source=claude_desktop",
+                    "authors": "Christopher Lidbury and Alastair F. Donaldson",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "In which setting were those services measured?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-49",
+            "claim": "Garbage collection is a major source of tail latency in managed-runtime services, and concurrent collector threads compete with worker threads",
+            "grade": "moderate",
+            "boundary": "Cassandra, HBase and Solr in a multi-tenant setting [60]. Lucene [59]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Improving Concurrent GC for Latency Critical Services in Multi-tenant Systems",
+                    "url": "https://consensus.app/papers/details/w:6f072dcd-c12c-4085-bd15-f117e7ecebce/?utm_source=claude_desktop",
+                    "authors": "Junxian Zhao",
+                    "year": 2022
+                },
+                {
+                    "n": 59,
+                    "title": "Low-latency, high-throughput garbage collection",
+                    "url": "https://consensus.app/papers/details/w:b283812c-5da3-4c59-b180-330112b532b4/?utm_source=claude_desktop",
+                    "authors": "Wenyu Zhao",
+                    "year": 2022
                 }
             ]
         }
@@ -3001,6 +3767,25 @@ exports.citations = {
             ]
         }
     ],
+    "What backs that small-scope assumption?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-119",
+            "claim": "Small litmus tests of about two threads are enough to expose concurrency bugs in compilers, while running the compiled code on hardware may show such a bug only once in thousands of runs",
+            "grade": "moderate",
+            "boundary": "C and C++ compilers against Arm and other models, a tool deployed in industry regression testing [133]. The small-scope claim is the authors' working hypothesis, backed by a decade of litmus-test results that they cite",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "Compiler Testing with Relaxed Memory Models",
+                    "url": "https://consensus.app/papers/details/w:c547bc23-d970-4994-9c4b-f0e2e9671dac/?utm_source=claude_desktop",
+                    "authors": "Luke Geeson and Lee Smith",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What bound exposed most of 49 benchmark bugs?": [
         {
             "area": "concurrency",
@@ -3023,6 +3808,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:da058f97-eb34-4b8a-b4bc-e0e8dea8dfbd/?utm_source=claude_desktop",
                     "authors": "Paul Thomson",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What bounds that reclamation comparison?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-94",
+            "claim": "No memory reclamation scheme for lock-free code is best everywhere: the data structure, the workload and the execution environment each change which of quiescent-state, epoch or hazard-pointer reclamation is fastest",
+            "grade": "moderate",
+            "boundary": "The first fair comparison of the three schemes on one microbenchmark [125]. 2007 hardware",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 125,
+                    "title": "Performance of memory reclamation for lockless synchronization",
+                    "url": "https://consensus.app/papers/details/w:ac37d1f2-1337-4a61-b6a6-814d5369244e/?utm_source=claude_desktop",
+                    "authors": "Thomas E. Hart",
+                    "year": 2007
                 }
             ]
         }
@@ -3131,6 +3935,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:9074109e-834d-41e0-83b7-b41e9b6d0d14/?utm_source=claude_desktop",
                     "authors": "Dave Dice",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What can that captured context cause when misused?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-41",
+            "claim": "Async and await are commonly misused: fire-and-forget calls, needless async methods and captured contexts that can deadlock",
+            "grade": "moderate",
+            "boundary": "1,378 C# apps: fire-and-forget in 19 percent of async methods and 76 percent of apps [50]. 1,377 defects in 24 of 29 Python frameworks, a preprint [51]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "A study and toolkit for asynchronous programming in c#",
+                    "url": "https://consensus.app/papers/details/w:137c385a-a105-4da8-817a-a1ed78fa8b6b/?utm_source=claude_desktop",
+                    "authors": "Semih Okur",
+                    "year": 2014
+                },
+                {
+                    "n": 51,
+                    "title": "Async Landmines in the AI Stack: An AST-Based Empirical Study of Concurrency and Resource-Management Defects in Popular Python AI/ML Frameworks",
+                    "url": "https://consensus.app/papers/details/w:ea25b56b-1239-4da0-a37e-ba5ea1de62df/?utm_source=claude_desktop",
+                    "authors": "Abhinav Tarigoppula",
+                    "year": 2026
                 }
             ]
         }
@@ -3834,6 +4664,39 @@ exports.citations = {
             ]
         }
     ],
+    "What did at least 47 of the inspected races do?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-107",
+            "claim": "Event races are common in real JavaScript web applications and cause uncaught exceptions and broken functionality",
+            "grade": "strong",
+            "boundary": "AJAX races in 12 of 20 widely used pages, 65 of 152 generated tests revealed them [144]. 1,085 initialization races on 100 websites, 111 of 218 inspected led to uncaught exceptions and at least 47 broke functionality [145]. Many harmful races on public sites [146]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "Practical AJAX race detection for JavaScript web applications",
+                    "url": "https://consensus.app/papers/details/w:9e559a63-fbfe-44fe-adeb-a5156245c74e/?utm_source=claude_desktop",
+                    "authors": "Christoffer Quist Adamsen",
+                    "year": 2018
+                },
+                {
+                    "n": 145,
+                    "title": "Practical Initialization Race Detection for JavaScript Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d81252e3-2d95-41b5-8add-9bd27bf18826/?utm_source=claude_desktop",
+                    "authors": "Christoffer Quist Adamsen",
+                    "year": 2017
+                },
+                {
+                    "n": 146,
+                    "title": "Effective race detection for event-driven programs",
+                    "url": "https://consensus.app/papers/details/w:0b2f338a-6792-4df7-bb01-c9279266a5a8/?utm_source=claude_desktop",
+                    "authors": "Veselin Raychev",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "What did backpressure do to the backlog?": [
         {
             "area": "concurrency",
@@ -3941,6 +4804,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:edb6f8fe-6f02-4519-9fa6-51a4522149ce/?utm_source=claude_desktop",
                     "authors": "Ali José Mashtizadeh",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What did changes of only a few lines give?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-134",
+            "claim": "Parallelizing streams pays only where the stream is safe and suited to it: an automated refactoring found about a third of candidate streams refactorable, with an average speedup of 3.49 on those",
+            "grade": "moderate",
+            "boundary": "57 of 157 candidate streams (36.31 percent) in 11 Java projects with about 642K lines [171]. Profile-guided changes of a few lines gave up to 5x on two Renaissance workloads [172]. Developers also avoided parallel streams in servers because of shared thread pools [169]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 171,
+                    "title": "Safe Automated Refactoring for Intelligent Parallelization of Java 8 Streams",
+                    "url": "https://consensus.app/papers/details/w:ff862a09-0569-40a5-859c-c9a625b66917/?utm_source=claude_desktop",
+                    "authors": "Raffi Khatchadourian",
+                    "year": 2019
+                },
+                {
+                    "n": 172,
+                    "title": "Profiling and Optimizing Java Streams",
+                    "url": "https://consensus.app/papers/details/w:afa5242b-ad6b-49eb-9181-26929782d85f/?utm_source=claude_desktop",
+                    "authors": "Eduardo Rosales",
+                    "year": 2023
+                },
+                {
+                    "n": 169,
+                    "title": "An Empirical Study on the Use and Misuse of Java 8 Streams",
+                    "url": "https://consensus.app/papers/details/w:01daca07-060d-42ee-9737-681c4a515abc/?utm_source=claude_desktop",
+                    "authors": "Raffi Khatchadourian",
+                    "year": 2020
                 }
             ]
         }
@@ -4184,6 +5080,32 @@ exports.citations = {
             ]
         }
     ],
+    "What did inversion control do in those experiments?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-68",
+            "claim": "Priority inversion is not only a real-time problem: on Android, low-priority threads often block the UI thread long enough to drop frames, and priority inheritance does not remove the long blockings",
+            "grade": "moderate",
+            "boundary": "UI thread blocked for up to 210 ms, with priority inversions strongly correlated with janky frames (Pearson r = 0.79) on Android phones [106]. Ada real-time experiments showed priority inversion as a principal obstacle and that inversion control improved results [105]. [106] is a preprint, measured on a Google Pixel 8",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 106,
+                    "title": "SuperPass: Fast-Tracking Blocking Threads to Mitigate Priority Inversion on Mobile Devices",
+                    "url": "https://consensus.app/papers/details/w:67a60d47-126f-4f47-a4e3-a616a9ce2f99/?utm_source=claude_desktop",
+                    "authors": "Lei Li",
+                    "year": 2026
+                },
+                {
+                    "n": 105,
+                    "title": "Priority inversion and its control: An experimental investigation",
+                    "url": "https://consensus.app/papers/details/w:add460c8-c2cc-44bf-9490-5b9fd6d924f8/?utm_source=claude_desktop",
+                    "authors": "Douglass Locke",
+                    "year": 1988
+                }
+            ]
+        }
+    ],
     "What did it find in AbstractQueuedSynchronizer?": [
         {
             "area": "concurrency",
@@ -4239,6 +5161,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:2ab60956-00c8-4e11-8572-a7cd7263130c/?utm_source=claude_desktop",
                     "authors": "Bozhen Liu",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did it find in those three mature projects?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-16",
+            "claim": "Controlled concurrency testing finds more bugs than chaos scheduling or a model checker: one platform found 87 percent of 53 known bugs against 49 to 51 percent, and 18 new bugs in Kafka, Lucene and Guava",
+            "grade": "moderate",
+            "boundary": "Two Java benchmark suites and 2,664 tests from three mature projects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Fray: An Efficient General-Purpose Concurrency Testing Platform for the JVM",
+                    "url": "https://consensus.app/papers/details/w:0e733f41-b8d5-4472-b5c0-cd1ae70c2f39/?utm_source=claude_desktop",
+                    "authors": "Ao Li",
+                    "year": 2025
                 }
             ]
         }
@@ -4451,6 +5392,25 @@ exports.citations = {
             ]
         }
     ],
+    "What did oversubscription do to that cache behavior?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-129",
+            "claim": "The direct cost of a context switch is small on modern processors, about 1 to 2 microseconds, and the drastic slowdowns under oversubscription come from the kernel sleep and wakeup path and from busy-waiting",
+            "grade": "moderate",
+            "boundary": "One comprehensive study [187]. Its fixes gave up to 77 percent for blocking and 19x for busy-waiting applications against vanilla Linux. Oversubscription can help or hurt cache and TLB behaviour [187]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 187,
+                    "title": "Towards Exploiting CPU Elasticity via Efficient Thread Oversubscription",
+                    "url": "https://consensus.app/papers/details/w:bf048868-ecda-46aa-94e4-be77722dd003/?utm_source=claude_desktop",
+                    "authors": "Hang Huang",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What did practitioners report hinders TLA+ adoption?": [
         {
             "area": "concurrency",
@@ -4492,6 +5452,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:add460c8-c2cc-44bf-9490-5b9fd6d924f8/?utm_source=claude_desktop",
                     "authors": "Douglass Locke",
                     "year": 1988
+                }
+            ]
+        }
+    ],
+    "What did RCU cost in code complexity?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-92",
+            "claim": "For read-mostly kernel workloads, read-copy-update gave performance gains from tens of percent to an order of magnitude over traditional locking, with little or no increase in code complexity",
+            "grade": "moderate",
+            "boundary": "Micro-benchmarks and system-level benchmarks in one dissertation by the inventor of RCU [122]. Writers pay substantial overhead, so it does not cover write-heavy workloads",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "Exploiting deferred destruction an analysis of read-copy-update techniques in operating system kernels",
+                    "url": "https://consensus.app/papers/details/w:8da4c694-ec7a-4e1d-9c50-5fe2eec1a69c/?utm_source=claude_desktop",
+                    "authors": "Paul E. McKenney",
+                    "year": 2004
                 }
             ]
         }
@@ -4917,6 +5896,39 @@ exports.citations = {
             ]
         }
     ],
+    "What did that detector get wrong, per one study?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-53",
+            "claim": "Memory ordering on atomics is misused in practice, even in safe Rust code, and the misuse causes both concurrency bugs and lost performance",
+            "grade": "moderate",
+            "boundary": "2,883 atomic uses in real Rust applications held 15 thread bugs and 150 performance issues [62]. A relaxed-ordering bug showed in about a quarter of seeded runs, and the Rust standard library had a weak-memory ABA bug [63]. The usual C and C++ race detector did not model C++11 atomics correctly [64]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "Understanding Atomics and Memory Ordering Issues in Real-World Rust Software",
+                    "url": "https://consensus.app/papers/details/w:925d2f08-459d-45af-b580-fdb7e9bcea94/?utm_source=claude_desktop",
+                    "authors": "Cheng Wang",
+                    "year": 2024
+                },
+                {
+                    "n": 63,
+                    "title": "Miri: Practical Undefined Behavior Detection for Rust",
+                    "url": "https://consensus.app/papers/details/w:c3237a6d-d0be-44a0-a206-7aa03db777c8/?utm_source=claude_desktop",
+                    "authors": "Ralf Jung",
+                    "year": 2026
+                },
+                {
+                    "n": 64,
+                    "title": "Dynamic race detection for C++11",
+                    "url": "https://consensus.app/papers/details/w:80092138-93c2-41cb-a96e-17877a306857/?utm_source=claude_desktop",
+                    "authors": "Christopher Lidbury and Alastair F. Donaldson",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What did that executor analyzer find?": [
         {
             "area": "concurrency",
@@ -5202,6 +6214,25 @@ exports.citations = {
             ]
         }
     ],
+    "What did those lifecycle bugs often lead to?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-90",
+            "claim": "Cross-architecture ordering bugs are not only instruction reorderings: about 41 percent of 58 real bugs were object lifecycle ordering violations, often with use-after-free",
+            "grade": "moderate",
+            "boundary": "24 of 58 confirmed bugs from Linux, MySQL, MariaDB, DPDK and others [61]. The same study found mismatches between root causes and the repairs developers chose. Complements concurrency-51, which keys the 55 percent instruction-level share",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Understanding Real-World Ordering-Related Concurrency Bugs under Weak-Memory and Cross-Architecture Settings",
+                    "url": "https://consensus.app/papers/details/w:0807d3d4-606f-411f-b133-1620b1c60476/?utm_source=claude_desktop",
+                    "authors": "Wang Shaohao",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did those litmus tests find beyond the vendor documents?": [
         {
             "area": "concurrency",
@@ -5236,6 +6267,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:0438634c-9adc-47c9-a02d-6d2623f2fc64/?utm_source=claude_desktop",
                     "authors": "Evgeniy A. Goncharenko",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What do counts taken from bug reports show?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-07",
+            "claim": "Data races are the most common type of reported concurrency bug, about half of them, and livelock is the least common",
+            "grade": "moderate",
+            "boundary": "The same five open-source projects, classified from bug reports",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Concurrency bugs in open source software: a case study",
+                    "url": "https://consensus.app/papers/details/w:1db8f5ed-2b4f-4c46-8314-8632a77ee457/?utm_source=claude_desktop",
+                    "authors": "Sara Abbaspour Asadollah",
+                    "year": 2017
                 }
             ]
         }
@@ -5279,6 +6329,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:14567ab2-4d41-4947-bf54-dc4a143f1c59/?utm_source=claude_desktop",
                     "authors": "Oskar Haarklou Veileborg",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What do such analyzers produce in large numbers?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-65",
+            "claim": "Most potential deadlocks that analysis tools report are not real, so each report needs confirmation before a developer acts on it",
+            "grade": "moderate",
+            "boundary": "Of 1,275 deadlock candidates in 4.5 million lines of Java, 146 were real deadlocks [97]. Static analyzers such as Chord and RacerX produce many false positives [96]. Existing dynamic analyses are imprecise, and replay classified 74 percent of reports automatically [98]. Java programs, research tools",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "Sherlock: scalable deadlock detection for concurrent programs",
+                    "url": "https://consensus.app/papers/details/w:6195ed3a-563b-4a0d-8335-07a6d7eff75f/?utm_source=claude_desktop",
+                    "authors": "Mahdi Eslamimehr and Jens Palsberg",
+                    "year": 2014
+                },
+                {
+                    "n": 96,
+                    "title": "Sound deadlock prediction",
+                    "url": "https://consensus.app/papers/details/w:a3924a76-859f-4f2c-8eb6-e4b45a3deeb4/?utm_source=claude_desktop",
+                    "authors": "Christian Gram Kalhauge and Jens Palsberg",
+                    "year": 2018
+                },
+                {
+                    "n": 98,
+                    "title": "Trace driven dynamic deadlock detection and reproduction",
+                    "url": "https://consensus.app/papers/details/w:5e8da7ea-81e8-4297-b2f9-fcea79aa9feb/?utm_source=claude_desktop",
+                    "authors": "Malavika Samak and Murali Krishna Ramanathan",
+                    "year": 2014
                 }
             ]
         }
@@ -5593,6 +6676,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:98540bc4-32f4-4269-a927-82418119d7d7/?utm_source=claude_desktop",
                     "authors": "Hongxu Chen",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does that mean for a tester that forces access orders?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-03",
+            "claim": "Almost all concurrency bugs can be triggered by forcing an order among a few memory accesses or scheduling points, so a small interleaving bound exposes most of them",
+            "grade": "strong",
+            "boundary": "About 92 percent of 105 real bugs needed an order among no more than four memory accesses [1]. Most of 49 benchmark bugs needed a schedule bound of one or two, and one needed five [2]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Learning from mistakes: a comprehensive study on real world concurrency bug characteristics",
+                    "url": "https://consensus.app/papers/details/w:ef9a2e55-19a3-422e-b318-7f23fb09b33f/?utm_source=claude_desktop",
+                    "authors": "Shan Lu",
+                    "year": 2008
+                },
+                {
+                    "n": 2,
+                    "title": "Concurrency Testing Using Controlled Schedulers: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/w:da058f97-eb34-4b8a-b4bc-e0e8dea8dfbd/?utm_source=claude_desktop",
+                    "authors": "Paul Thomson",
+                    "year": 2016
                 }
             ]
         }
@@ -6496,6 +7605,39 @@ exports.citations = {
             ]
         }
     ],
+    "What kind of concurrency miscompilation did they find?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-89",
+            "claim": "Mainstream compilers and runtimes miscompile concurrent code against their own memory model, in ways that only show when the miscompiled code runs beside other threads",
+            "grade": "moderate",
+            "boundary": "Mistaken write introductions in the latest gcc release of 2013 [132]. A tool deployed in industry regression testing at Arm found bugs that other techniques missed [133]. The OpenJDK 9 HotSpot scheme for volatile accesses had a major problem that persisted after a bug report [117]. Counts of such bugs are not given",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Compiler testing via a theory of sound optimisations in the C11/C++11 memory model",
+                    "url": "https://consensus.app/papers/details/w:6b866764-6187-4039-8a49-e89e61ba053e/?utm_source=claude_desktop",
+                    "authors": "Robin Morisset",
+                    "year": 2013
+                },
+                {
+                    "n": 133,
+                    "title": "Compiler Testing with Relaxed Memory Models",
+                    "url": "https://consensus.app/papers/details/w:c547bc23-d970-4994-9c4b-f0e2e9671dac/?utm_source=claude_desktop",
+                    "authors": "Luke Geeson and Lee Smith",
+                    "year": 2024
+                },
+                {
+                    "n": 117,
+                    "title": "Compiling Volatile Correctly in Java",
+                    "url": "https://consensus.app/papers/details/w:c94e2037-2f45-4071-b04b-7dc508069612/?utm_source=claude_desktop",
+                    "authors": "Siqi Liu",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What kind of evidence backs that statement?": [
         {
             "area": "concurrency",
@@ -6522,6 +7664,44 @@ exports.citations = {
             ]
         }
     ],
+    "What kind of evidence backs the benefits they report?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-120",
+            "claim": "In industrial use, TLA+ model checking is applied mostly at early design and in debugging, and practitioners report that it finds subtle bugs such as race conditions and deadlocks, but a steep learning curve hinders adoption",
+            "grade": "moderate",
+            "boundary": "16 industrial papers over a decade: early design in 81 percent, debugging in 44 percent, implementation in 38 percent. Only 3 papers (19 percent) linked the model to the code automatically [157]. Self-reported benefits, not measured against a control",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "A Systematic Literature Review on a Decade of Industrial TLA+ Practice",
+                    "url": "https://consensus.app/papers/details/w:b43c4e9e-4db0-4804-b13e-2f040a89e216/?utm_source=claude_desktop",
+                    "authors": "Roman Bögli",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What kind of evidence is that actor taxonomy?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-84",
+            "claim": "Actor programs show message order violations and communication deadlocks, and current analysis and testing tools do not address livelocks and behavioral deadlocks",
+            "grade": "moderate",
+            "boundary": "A taxonomy of actor concurrency bugs reported in the literature. Process-actor languages such as Erlang and Scala show communication deadlocks, message order violations and memory inconsistencies. Tools focus on communication deadlocks and message protocol violations [109]. Literature taxonomy, not a bug-frequency count",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "A Study of Concurrency Bugs and Advanced Development Support for Actor-based Programs",
+                    "url": "https://consensus.app/papers/details/w:4aab95d9-2ad4-4ae9-8e5e-defb2459e15f/?utm_source=claude_desktop",
+                    "authors": "Carmen Torres Lopez",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What kind of evidence shows that difference?": [
         {
             "area": "concurrency",
@@ -6536,6 +7716,39 @@ exports.citations = {
                     "title": "A Design Space Exploration of Async/Await",
                     "url": "https://consensus.app/papers/details/w:4e6c0170-59a7-4570-8d57-f571b06c60ed/?utm_source=claude_desktop",
                     "authors": "Gavin Gray",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What kind of evidence shows that thread pool deadlock?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-55",
+            "claim": "Tasks that block while they wait for other tasks in a bounded thread pool can deadlock the pool, and executor misuse is a defect class of its own",
+            "grade": "moderate",
+            "boundary": "A real-time task model [68] and a bounded-buffer example [69] show the deadlock. A static analyzer found 50 new executor misuses in open-source Java systems, 24 confirmed [70]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Analyzing Parallel Real-Time Tasks Implemented with Thread Pools",
+                    "url": "https://consensus.app/papers/details/w:58fb669f-8523-4173-ad3a-cda3cfad13df/?utm_source=claude_desktop",
+                    "authors": "Daniel Casini",
+                    "year": 2019
+                },
+                {
+                    "n": 69,
+                    "title": "Synchronization in a Thread-Pool Model and its Application in Parallel Computing.",
+                    "url": "https://consensus.app/papers/details/w:bdffaad2-40c6-465e-88c8-315683024997/?utm_source=claude_desktop",
+                    "authors": "Masaaki Mizuno",
+                    "year": 2003
+                },
+                {
+                    "n": 70,
+                    "title": "From Thread to Pool: Modeling and Static Detection of Thread Pool Misuses in Java Programs",
+                    "url": "https://consensus.app/papers/details/w:34b5d2f6-fae6-472b-b523-cd785cbb20a6/?utm_source=claude_desktop",
+                    "authors": "Baoquan Cui",
                     "year": 2026
                 }
             ]
@@ -6567,6 +7780,89 @@ exports.citations = {
             ]
         }
     ],
+    "What kind of source reports that Java false-positive share?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-104",
+            "claim": "Even recent static race detectors report a noticeable share of false positives, about 11 to 20 percent of reports",
+            "grade": "moderate",
+            "boundary": "110 of 1,024 manually analysed alerts on thread-safe Java classes in the top 1,000 GitHub repositories, a preprint [137]. 19.9 percent of 306 kernel races in Linux and FreeBSD [140]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Scalable Thread-Safety Analysis of Java Classes with CodeQL",
+                    "url": "https://consensus.app/papers/details/w:64c3737b-512e-4db7-83df-103de11136f6/?utm_source=claude_desktop",
+                    "authors": "Bjørnar Haugstad Jåtten",
+                    "year": 2025
+                },
+                {
+                    "n": 140,
+                    "title": "LR-Miner: Static Race Detection in OS Kernels by Mining Locking Rules",
+                    "url": "https://consensus.app/papers/details/w:69a4d457-ea78-4491-8902-e894791bea17/?utm_source=claude_desktop",
+                    "authors": "Tuo Li",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What limits how far that fix rate reaches?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-25",
+            "claim": "Static deadlock detection at code review is practical at industrial scale: about 54 percent of its reports were fixed",
+            "grade": "moderate",
+            "boundary": "Android Java applications at one company, over two years",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "A Compositional Deadlock Detector for Android Java",
+                    "url": "https://consensus.app/papers/details/w:2bd06c9b-aec1-4270-b200-48a5ff832a24/?utm_source=claude_desktop",
+                    "authors": "James Brotherston",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What limits how far that inspection result reaches?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-23",
+            "claim": "Code with many fine-grained locks is harder for experts to understand than transactional code that does the same job",
+            "grade": "moderate",
+            "boundary": "Code inspections of six student teams' search engines, where lock teams used up to thousands of locks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "A study of transactional memory vs. locks in practice",
+                    "url": "https://consensus.app/papers/details/w:9b3dcdb1-e099-4196-a13a-8c1ca2136133/?utm_source=claude_desktop",
+                    "authors": "Victor Pankratius and Ali-Reza Adl-Tabatabai",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "What limits how far that Node.js share reaches?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-13",
+            "claim": "A single-threaded event loop still has concurrency bugs: two thirds of the studied Node.js concurrency bugs are atomicity violations across callbacks",
+            "grade": "moderate",
+            "boundary": "57 bugs from open-source Node.js applications",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "A comprehensive study on real world concurrency bugs in Node.js",
+                    "url": "https://consensus.app/papers/details/w:f293fe5d-9e63-4a86-bb64-c707d89ef16d/?utm_source=claude_desktop",
+                    "authors": "Jie Wang",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What limits how far that profiling result reaches?": [
         {
             "area": "concurrency",
@@ -6582,6 +7878,51 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:b7534033-5f50-405c-8dc0-435bf02a4d1f/?utm_source=claude_desktop",
                     "authors": "Nathan R. Tallent",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "What limits how far that race count reaches?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-11",
+            "claim": "Go programs remain prone to data races on shared memory: a race detector at one company found more than 2,000 races in six months",
+            "grade": "moderate",
+            "boundary": "46 million lines of Go and 2,100 services at one company [15]. 72 percent of 90 bugs in three open-source Go applications used shared memory [16]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "A study of real-world data races in Golang",
+                    "url": "https://consensus.app/papers/details/w:9246e967-5375-4f6a-9bc9-93e17c76efad/?utm_source=claude_desktop",
+                    "authors": "Milind Chabbi and Murali Krishna Ramanathan",
+                    "year": 2022
+                },
+                {
+                    "n": 16,
+                    "title": "Um estudo sobre bugs de concorrência em aplicações Go open-source",
+                    "url": "https://consensus.app/papers/details/w:558f967e-3b48-415b-a0ee-d810547a6f34/?utm_source=claude_desktop",
+                    "authors": "Alonso L. Fritz",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What limits how far that share reaches?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-24",
+            "claim": "Transactional memory would not have fixed 29 percent of the studied concurrency bugs, especially long critical sections and deadlocks with condition variables and I/O",
+            "grade": "moderate",
+            "boundary": "Bugs from three concurrent programs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Applying transactional memory to concurrency bugs",
+                    "url": "https://consensus.app/papers/details/w:31aada67-484b-4c95-84cb-bede775e0bd4/?utm_source=claude_desktop",
+                    "authors": "Haris I. Volos",
+                    "year": 2012
                 }
             ]
         }
@@ -6853,6 +8194,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:b7534033-5f50-405c-8dc0-435bf02a4d1f/?utm_source=claude_desktop",
                     "authors": "Nathan R. Tallent",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "What overhead did the back-off layer add there?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-97",
+            "claim": "Compare-and-swap degrades badly on a contended hot spot, because failed attempts congest the interconnect and slow the successful ones, and a light software back-off layer greatly improves throughput under medium and high contention",
+            "grade": "moderate",
+            "boundary": "Java classes that wrap AtomicReference, on stacks, queues and a micro-benchmark [130]. Overhead was small under low contention. In some cases a simple structure with contention management beat a highly optimised one that used raw CAS",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "Software‐based contention management for efficient compare‐and‐swap operations",
+                    "url": "https://consensus.app/papers/details/w:72fe8cb2-54d9-41d5-a17a-90ab2bc06468/?utm_source=claude_desktop",
+                    "authors": "Dave Dice",
+                    "year": 2014
                 }
             ]
         }
@@ -7407,6 +8767,65 @@ exports.citations = {
             ]
         }
     ],
+    "What share of surveyed engineers found the detector useful?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-59",
+            "claim": "Dynamic race detectors miss every race outside the executions they observe and slow a program by 2x to 20x, which keeps them in testing and out of production",
+            "grade": "strong",
+            "boundary": "ThreadSanitizer and similar tools on C, C++ and Go [77][78]. At one company, tests ran about four times longer with the detector on, and 52 percent of surveyed engineers found it useful [15]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Instrumentation Optimization for Practical Dynamic Race Detection",
+                    "url": "https://consensus.app/papers/details/w:b2b34217-4774-47e5-8b9d-877f6f95d28c/?utm_source=claude_desktop",
+                    "authors": "Alexey A. Paznikov",
+                    "year": 2026
+                },
+                {
+                    "n": 78,
+                    "title": "RaceMob: crowdsourced data race detection",
+                    "url": "https://consensus.app/papers/details/w:291dc45a-931a-468e-afb3-df88c2011ff8/?utm_source=claude_desktop",
+                    "authors": "Baris Kasikci",
+                    "year": 2013
+                },
+                {
+                    "n": 15,
+                    "title": "A study of real-world data races in Golang",
+                    "url": "https://consensus.app/papers/details/w:9246e967-5375-4f6a-9bc9-93e17c76efad/?utm_source=claude_desktop",
+                    "authors": "Milind Chabbi and Murali Krishna Ramanathan",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What share of the executed streams ran sequentially?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-133",
+            "claim": "Java developers rarely use parallel streams, and most streams are ordered, which can limit parallel speedup when they are used",
+            "grade": "strong",
+            "boundary": "1.25 percent of streams were parallel in 34 projects with 5.53 million lines, and 86.42 percent of streams were ordered [169]. 94.54 percent of 2,653,467 executed streams ran sequentially in a large dynamic study of GitHub projects [170], consistent with a 610-project study it cites",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "An Empirical Study on the Use and Misuse of Java 8 Streams",
+                    "url": "https://consensus.app/papers/details/w:01daca07-060d-42ee-9737-681c4a515abc/?utm_source=claude_desktop",
+                    "authors": "Raffi Khatchadourian",
+                    "year": 2020
+                },
+                {
+                    "n": 170,
+                    "title": "Large‐scale characterization of Java streams",
+                    "url": "https://consensus.app/papers/details/w:fd7aa7f8-3f34-47e9-a137-b3095f192102/?utm_source=claude_desktop",
+                    "authors": "Eduardo Rosales",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What share of the reported races were harmful?": [
         {
             "area": "concurrency",
@@ -7429,6 +8848,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:f4c661c9-4bb9-4e30-b3b1-3d7f005859e0/?utm_source=claude_desktop",
                     "authors": "Chun-Hung Hsiao",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "What share of the reports were concurrency bugs?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-06",
+            "claim": "Concurrency bugs differ from other bugs in severity and in fixing time, but they are about as reproducible from their bug reports",
+            "grade": "moderate",
+            "boundary": "11,860 bug reports, 351 of them concurrency bugs, from five open-source projects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Concurrency bugs in open source software: a case study",
+                    "url": "https://consensus.app/papers/details/w:1db8f5ed-2b4f-4c46-8314-8632a77ee457/?utm_source=claude_desktop",
+                    "authors": "Sara Abbaspour Asadollah",
+                    "year": 2017
                 }
             ]
         }
@@ -7879,6 +9317,25 @@ exports.citations = {
             ]
         }
     ],
+    "What speedup did Memcached gain from the faster lock?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-126",
+            "claim": "Locks stop many multithreaded applications from scaling: on a 48-thread machine, 8 of 18 benchmark applications could not scale because of locks, and a faster lock gave up to 2.5x on Memcached and 11.6x on Berkeley DB",
+            "grade": "moderate",
+            "boundary": "SPLASH-2, Phoenix 2, Memcached and Berkeley DB with TPC-C on AMD Opteron. On a 128-thread SPARC machine only three applications benefited [180]. The other 10 of 18 were not lock-bound on that machine",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 180,
+                    "title": "Fast and Portable Locking for Multicore Architectures",
+                    "url": "https://consensus.app/papers/details/w:bdcb8593-9692-414c-902a-20e348e21d41/?utm_source=claude_desktop",
+                    "authors": "Jean-Pierre Lozi",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What speedup did removing false sharing give?": [
         {
             "area": "concurrency",
@@ -7908,6 +9365,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:8a8f410a-8159-40d8-b64a-c743890b279a/?utm_source=claude_desktop",
                     "authors": "Tongping Liu and Xu Liu",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What speedup did that give over the original hazard pointers?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-95",
+            "claim": "Hazard pointers are consistently slower than epoch-based reclamation, because each protected read must publish a reservation and fence it before use",
+            "grade": "strong",
+            "boundary": "A signal-based epoch scheme beat a highly efficient hazard pointer implementation by 75 percent on average [65]. Removing the per-read publication gave 1.2x to 4x over the original hazard pointers [126]. Hazard pointers are described as much slower than epochs [127]. Epochs buy that speed with unbounded memory when a thread stalls, which concurrency-54 keys",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Reclaiming Memory for Lock-Free Data Structures",
+                    "url": "https://consensus.app/papers/details/w:2e2e5de1-8190-4b7f-bb63-d57ce6e49cdc/?utm_source=claude_desktop",
+                    "authors": "Trevor Alexander Brown",
+                    "year": 2015
+                },
+                {
+                    "n": 126,
+                    "title": "Publish on Ping: A Better Way to Publish Reservations in Memory Reclamation for Concurrent Data Structures",
+                    "url": "https://consensus.app/papers/details/w:4f8a8168-4f6b-4256-8163-439c061ab101/?utm_source=claude_desktop",
+                    "authors": "Ajay Singh and Trevor Alexander Brown",
+                    "year": 2025
+                },
+                {
+                    "n": 127,
+                    "title": "A Family of Fast and Memory Efficient Lock- and Wait-Free Reclamation",
+                    "url": "https://consensus.app/papers/details/w:8792f40a-1654-486c-9c89-3d778e4b0de0/?utm_source=claude_desktop",
+                    "authors": "Ruslan Nikolaev and Binoy Ravindran",
+                    "year": 2024
                 }
             ]
         }
@@ -8195,6 +9685,39 @@ exports.citations = {
             ]
         }
     ],
+    "Where did that autoscaler settle?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-128",
+            "claim": "An oversized thread pool lowers throughput: past an optimum, more threads give less work done and higher tail latency",
+            "grade": "moderate",
+            "boundary": "A Python pool lost 40.2 percent of peak throughput at 2,048 threads against an optimum of 32, with P99 latency 2.0x to 4.8x higher, and a queue-depth autoscaler settled at 254 threads for lower throughput [173]. Tuned thread counts beat maximum threads by up to 16.0 percent geometric-mean runtime over 20 OpenMP applications on five platforms [174]. Oversubscribed inference on a laptop degraded latency [188]. The Python result involves the GIL",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "Mitigating GIL bottlenecks in edge AI systems",
+                    "url": "https://consensus.app/papers/details/w:886a2421-14eb-451a-9da9-e74136c64111/?utm_source=claude_desktop",
+                    "authors": "Mridankan Mandal and Smit Sanjay Shende",
+                    "year": 2026
+                },
+                {
+                    "n": 174,
+                    "title": "Thread-Count Tuning for Carbon-Efficient Multicore HPC Applications",
+                    "url": "https://consensus.app/papers/details/w:7b5a73bd-b729-4574-9749-73b020806c1a/?utm_source=claude_desktop",
+                    "authors": "Arthur Silveira",
+                    "year": 2026
+                },
+                {
+                    "n": 188,
+                    "title": "Optimizing Deep Learning Inference on Multi-Core Laptop CPUs with Scheduling and Thread Affinity Strategies",
+                    "url": "https://consensus.app/papers/details/w:5d022434-8f58-46f9-b83b-1859a7e246a1/?utm_source=claude_desktop",
+                    "authors": "Mohammod Akib Khan and Sahidul Islam",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Where did the concurrency bugs differ from the rest?": [
         {
             "area": "concurrency",
@@ -8214,6 +9737,25 @@ exports.citations = {
             ]
         }
     ],
+    "Where did those 186 Akka bugs come from?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-14",
+            "claim": "Actor-model programs avoid low-level data races but have their own concurrency bugs, most of them logic errors",
+            "grade": "moderate",
+            "boundary": "186 Akka bugs from Stack Overflow and GitHub",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Actor concurrency bugs: a comprehensive study on symptoms, root causes, API usages, and differences",
+                    "url": "https://consensus.app/papers/details/w:2e4f6ce4-6a2b-44a7-9f1a-e0efd6aefda2/?utm_source=claude_desktop",
+                    "authors": "Mehdi Bagherzadeh",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "Where were more of the callbacks asynchronous?": [
         {
             "area": "concurrency",
@@ -8229,6 +9771,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:1c9998e4-b5fe-48b6-aa12-c0293887723e/?utm_source=claude_desktop",
                     "authors": "Keheliya Gallaba",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "Where were those queue results measured?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-56",
+            "claim": "When a producer outruns its consumer and nothing pushes back, the queue grows until latency climbs and the system crashes or drops messages, and bounded queues with flow control keep it stable",
+            "grade": "moderate",
+            "boundary": "Measured across processes, not inside one program: an edge orchestrator where backpressure cut the backlog by 73 percent [71], an MQTT broker testbed [72], and an LLM pipeline on 16 nodes where bounded queues cut P99 latency by 57 percent [73]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "SlotFlow: In-Memory File-Slot Orchestration and Adaptive Backpressure Mechanism for Constrained Edge Environments",
+                    "url": "https://consensus.app/papers/details/w:36c7d348-28f6-4ea9-8635-1a9b0db97c77/?utm_source=claude_desktop",
+                    "authors": "Jingyang Liu",
+                    "year": 2025
+                },
+                {
+                    "n": 72,
+                    "title": "A backpressure-driven flow control model for stabilizing MQTT communication in IoT systems",
+                    "url": "https://consensus.app/papers/details/w:af16d8b3-4e57-446c-b319-356bba3b3f85/?utm_source=claude_desktop",
+                    "authors": "Nael M. Radwan",
+                    "year": 2026
+                },
+                {
+                    "n": 73,
+                    "title": "SAGE: A Dataflow-Native Framework for Modular, Controllable, and Transparent LLM-Augmented Reasoning",
+                    "url": "https://consensus.app/papers/details/w:46c35627-c4bc-4e4f-b966-62d04080f988/?utm_source=claude_desktop",
+                    "authors": "Jun Liu",
+                    "year": 2026
                 }
             ]
         }
@@ -8350,6 +9925,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:1db8f5ed-2b4f-4c46-8314-8632a77ee457/?utm_source=claude_desktop",
                     "authors": "Sara Abbaspour Asadollah",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which bugs did they report TLA+ finding?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-120",
+            "claim": "In industrial use, TLA+ model checking is applied mostly at early design and in debugging, and practitioners report that it finds subtle bugs such as race conditions and deadlocks, but a steep learning curve hinders adoption",
+            "grade": "moderate",
+            "boundary": "16 industrial papers over a decade: early design in 81 percent, debugging in 44 percent, implementation in 38 percent. Only 3 papers (19 percent) linked the model to the code automatically [157]. Self-reported benefits, not measured against a control",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "A Systematic Literature Review on a Decade of Industrial TLA+ Practice",
+                    "url": "https://consensus.app/papers/details/w:b43c4e9e-4db0-4804-b13e-2f040a89e216/?utm_source=claude_desktop",
+                    "authors": "Roman Bögli",
+                    "year": 2024
                 }
             ]
         }
@@ -8489,6 +10083,32 @@ exports.citations = {
             ]
         }
     ],
+    "Which evidence backs that debugging statement?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-58",
+            "claim": "Professional developers name the mismatch between sequential reasoning and concurrent execution as a main source of debugging difficulty, and irreproducible behaviour is among the hardest concurrency topics they ask about",
+            "grade": "moderate",
+            "boundary": "Interviews with 15 Microsoft engineers [75]. Stack Overflow questions, a preprint [76]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Debugging Revisited: Toward Understanding the Debugging Needs of Contemporary Software Developers",
+                    "url": "https://consensus.app/papers/details/w:99b05e4d-6f87-4146-af3b-57040cf6d4c5/?utm_source=claude_desktop",
+                    "authors": "Lucas M. Layman",
+                    "year": 2013
+                },
+                {
+                    "n": 76,
+                    "title": "Interests, Difficulties, Sentiments, and Tool Usages of Concurrency Developers: A Large-Scale Study on Stack Overflow",
+                    "url": "https://consensus.app/papers/details/w:02c8698c-1701-4a2b-8bdb-54149e687d46/?utm_source=claude_desktop",
+                    "authors": "Mehdi Bagherzadeh",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which hardware behaviors does that fragment include?": [
         {
             "area": "concurrency",
@@ -8504,6 +10124,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:3ce26bf9-6c7d-45f6-8747-67c3e9da88a9/?utm_source=claude_desktop",
                     "authors": "Weiyu Luo and Brian Charles Demsky",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which JDK collection held that bug?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-38",
+            "claim": "Standard library concurrent collections ship concurrency bugs, and a violation can show in only tens of executions out of millions",
+            "grade": "moderate",
+            "boundary": "A bug in Java's ConcurrentLinkedDeque and a liveness bug in AbstractQueuedSynchronizer [47]. The rate is from a preprint on JDK objects [48]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Lincheck: A Practical Framework for Testing Concurrent Data Structures on JVM",
+                    "url": "https://consensus.app/papers/details/w:0720fc79-51f5-4f8d-aec0-b8650c0b1029/?utm_source=claude_desktop",
+                    "authors": "Nikita Koval",
+                    "year": 2023
+                },
+                {
+                    "n": 48,
+                    "title": "Exposing Non-Atomic Methods of Concurrent Objects",
+                    "url": "https://consensus.app/papers/details/w:bbc0968c-7337-439e-ab37-e7a2d28e528f/?utm_source=claude_desktop",
+                    "authors": "Michael Emmi and Constantin Enea",
+                    "year": 2017
                 }
             ]
         }
@@ -8674,6 +10320,39 @@ exports.citations = {
             ]
         }
     ],
+    "Which programs showed those large false sharing gains?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-34",
+            "claim": "False sharing can degrade multithreaded performance by up to an order of magnitude, and removing it gave 12x to 16x speedups in affected programs",
+            "grade": "strong",
+            "boundary": "Benchmark and research programs. Mature programs often pad against it already [43]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Dynamic cache contention detection in multi-threaded applications",
+                    "url": "https://consensus.app/papers/details/w:7199dea5-b910-44b9-8244-6d810459d926/?utm_source=claude_desktop",
+                    "authors": "Qin Zhao",
+                    "year": 2011
+                },
+                {
+                    "n": 44,
+                    "title": "Featherlight on-the-fly false-sharing detection",
+                    "url": "https://consensus.app/papers/details/w:b4ef61f6-b5a0-48b7-9a40-abf67b9367cc/?utm_source=claude_desktop",
+                    "authors": "Milind Chabbi",
+                    "year": 2018
+                },
+                {
+                    "n": 45,
+                    "title": "Cheetah: detecting false sharing efficiently and effectively",
+                    "url": "https://consensus.app/papers/details/w:8a8f410a-8159-40d8-b64a-c743890b279a/?utm_source=claude_desktop",
+                    "authors": "Tongping Liu and Xu Liu",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "Which races can that detector never report?": [
         {
             "area": "concurrency",
@@ -8703,6 +10382,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:9246e967-5375-4f6a-9bc9-93e17c76efad/?utm_source=claude_desktop",
                     "authors": "Milind Chabbi and Murali Krishna Ramanathan",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which reclamation risk does the garbage collector remove?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-54",
+            "claim": "Without a garbage collector, safe memory reclamation is a central difficulty of lock-free code: freeing a removed node at once risks a use-after-free, and epoch schemes let unfreed memory grow when one thread stalls",
+            "grade": "moderate",
+            "boundary": "C and C++ data structures, from the designers of reclamation schemes [65][66]. Batch freeing interacted badly with allocators on 192 threads [67]. A garbage-collected runtime removes the use-after-free risk",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Reclaiming Memory for Lock-Free Data Structures",
+                    "url": "https://consensus.app/papers/details/w:2e2e5de1-8190-4b7f-bb63-d57ce6e49cdc/?utm_source=claude_desktop",
+                    "authors": "Trevor Alexander Brown",
+                    "year": 2015
+                },
+                {
+                    "n": 66,
+                    "title": "Pointer life cycle types for lock-free data structures with memory reclamation",
+                    "url": "https://consensus.app/papers/details/w:12a635a8-0590-4daf-9761-79f2c9c5c18f/?utm_source=claude_desktop",
+                    "authors": "Roland Meyer and Sebastian Wolff",
+                    "year": 2019
+                },
+                {
+                    "n": 67,
+                    "title": "Are Your Epochs Too Epic? Batch Free Can Be Harmful",
+                    "url": "https://consensus.app/papers/details/w:8c20056d-483d-4e34-95c6-c013eff74cb6/?utm_source=claude_desktop",
+                    "authors": "Daewoo Kim",
+                    "year": 2024
                 }
             ]
         }
@@ -8800,6 +10512,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:ac37d1f2-1337-4a61-b6a6-814d5369244e/?utm_source=claude_desktop",
                     "authors": "Thomas E. Hart",
                     "year": 2007
+                }
+            ]
+        }
+    ],
+    "Which synchronization problem did those revisions show?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-135",
+            "claim": "Synchronization causes performance bugs as well as correctness bugs: over-synchronization fixes are a sizable share of synchronization changes, and fixing detected issues gave 2.5 to 42 percent speedups",
+            "grade": "moderate",
+            "boundary": "Performance issues caused more than 22 percent of synchronization fixes in server programs, cited in [183]. SyncPerf ran at 2.3 percent overhead on widely used applications [183]. Over 250,000 revisions of four open-source projects showed over-synchronization problems [184]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 183,
+                    "title": "SyncPerf: Categorizing, Detecting, and Diagnosing Synchronization Performance Bugs",
+                    "url": "https://consensus.app/papers/details/w:6f301121-1cce-41ff-af03-6a2ac844df1a/?utm_source=claude_desktop",
+                    "authors": "Mohammad Mejbah ul Alam",
+                    "year": 2017
+                },
+                {
+                    "n": 184,
+                    "title": "What change history tells us about thread synchronization",
+                    "url": "https://consensus.app/papers/details/w:23bd9812-9449-469a-a67b-6519921c1e8d/?utm_source=claude_desktop",
+                    "authors": "Rui Gu",
+                    "year": 2015
                 }
             ]
         }
@@ -8934,6 +10672,91 @@ exports.citations = {
             ]
         }
     ],
+    "Which workloads does that oversubscription result cover?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-131",
+            "claim": "Modest oversubscription can raise system throughput when parallel applications share a machine, and cooperative scheduling removes most of the cost of more ready threads than cores",
+            "grade": "moderate",
+            "boundary": "NAS Parallel Benchmarks in MPI, OpenMP and UPC: modest oversubscription improved system throughput by 27 percent, and sharing cores beat partitioning [185]. A user-space cooperative scheduler gave up to 2.4x in oversubscribed multi-process workloads [186]. HPC workloads, not request-serving services",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 185,
+                    "title": "Oversubscription on multicore processors",
+                    "url": "https://consensus.app/papers/details/w:3582f894-866e-4687-b2ac-b3b724262563/?utm_source=claude_desktop",
+                    "authors": "Costin Iancu",
+                    "year": 2010
+                },
+                {
+                    "n": 186,
+                    "title": "Rethinking Thread Scheduling under Oversubscription: A User-Space Framework for Coordinating Multi-runtime and Multi-process Workloads",
+                    "url": "https://consensus.app/papers/details/w:0527c5a9-dbd6-459c-88b5-a939b41e0766/?utm_source=claude_desktop",
+                    "authors": "Aleix Roca and Vicenç Beltrán",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Who made that statement about industrial practice?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-18",
+            "claim": "The usual industrial practice for concurrency testing is still to rerun tests or stress the system, despite decades of research on controlled testing",
+            "grade": "moderate",
+            "boundary": "Stated by tool builders at a university and at Microsoft, with mature Java projects as the example",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Fray: An Efficient General-Purpose Concurrency Testing Platform for the JVM",
+                    "url": "https://consensus.app/papers/details/w:0e733f41-b8d5-4472-b5c0-cd1ae70c2f39/?utm_source=claude_desktop",
+                    "authors": "Ao Li",
+                    "year": 2025
+                },
+                {
+                    "n": 21,
+                    "title": "Nekara: Generalized Concurrency Testing",
+                    "url": "https://consensus.app/papers/details/w:2aeacbeb-22aa-4dc1-8a7b-e0d8b7370cbf/?utm_source=claude_desktop",
+                    "authors": "Udit Agarwal",
+                    "year": 2021
+                },
+                {
+                    "n": 23,
+                    "title": "Concurrency Testing: A Journey from Research to Practice",
+                    "url": "https://consensus.app/papers/details/w:fd1e8813-1190-42b7-8a7b-14d8d82a5f6d/?utm_source=claude_desktop",
+                    "authors": "Akash Lal",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Who produced those NUMA lock results?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-127",
+            "claim": "On multi-socket machines, locks that keep ownership on one NUMA node outperform NUMA-oblivious locks under contention and can speed up real applications",
+            "grade": "moderate",
+            "boundary": "Linux kernel mutex and read-write semaphore variants gave 1.2x to 1.6x on real applications and up to 4.7x on some file system operations on 120 cores [182]. A compact NUMA-aware lock matched MCS on one thread and beat it under contention [181]. Lock designers' own evaluations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 182,
+                    "title": "Scalable NUMA-aware Blocking Synchronization Primitives.",
+                    "url": "https://consensus.app/papers/details/w:7c223360-6055-47e0-b3b4-98479d990579/?utm_source=claude_desktop",
+                    "authors": "Sanidhya Kashyap",
+                    "year": 2017
+                },
+                {
+                    "n": 181,
+                    "title": "Compact NUMA-aware Locks",
+                    "url": "https://consensus.app/papers/details/w:c20dab56-0a56-4fdd-a7e5-1cb92112cb57/?utm_source=claude_desktop",
+                    "authors": "Dave Dice and Alex Kogan",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Who ran the benchmarks behind that result?": [
         {
             "area": "concurrency",
@@ -8949,6 +10772,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:6b21a346-b1c4-4579-a5da-47db9762e0df/?utm_source=claude_desktop",
                     "authors": "Daniel K. Anderson",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Who reported and measured that scaling problem?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-63",
+            "claim": "Reader-writer locks with a shared reader indicator stop scaling when many readers acquire them at once, even though readers do not exclude each other",
+            "grade": "moderate",
+            "boundary": "Reported and measured by three groups of lock designers: earlier reader-writer locks degraded under concurrent read acquisition on 256 hardware threads [85], a compact reader indicator suffers cache coherence traffic under read-dominated loads [86], and many rwlocks make readers contend [87]. The scalable fixes trade a larger lock footprint. [86] is a preprint",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Scalable reader-writer locks",
+                    "url": "https://consensus.app/papers/details/w:387d05e7-f91c-4ee8-996e-997be1a3b764/?utm_source=claude_desktop",
+                    "authors": "Yossi Lev",
+                    "year": 2009
+                },
+                {
+                    "n": 86,
+                    "title": "BRAVO -- Biased Locking for Reader-Writer Locks",
+                    "url": "https://consensus.app/papers/details/w:d3d3c21b-c179-4701-88f0-a6bba7c569c7/?utm_source=claude_desktop",
+                    "authors": "David Dice and Alex Kogan",
+                    "year": 2018
+                },
+                {
+                    "n": 87,
+                    "title": "Scalable read-mostly synchronization using passive reader-writer locks",
+                    "url": "https://consensus.app/papers/details/w:27aba5e8-a2aa-4055-90ea-e46cf4a4fe3f/?utm_source=claude_desktop",
+                    "authors": "Ran Liu",
+                    "year": 2014
                 }
             ]
         }
@@ -9038,6 +10894,25 @@ exports.citations = {
             ]
         }
     ],
+    "Why can it not show how often hardware errata occur?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-87",
+            "claim": "Systematic litmus testing of real multiprocessors finds behaviour that vendor documents do not settle, and it found a rare implementation error in the Power 5 memory barriers",
+            "grade": "moderate",
+            "boundary": "Automatically generated litmus tests run on Power hardware [118]. IBM provided a workaround, and Power 6 did not show the error. One processor family, so it does not say how often hardware errata occur",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 118,
+                    "title": "Fences in Weak Memory Models",
+                    "url": "https://consensus.app/papers/details/w:3d6a6513-c693-4c62-9a8c-4b0b116c6f60/?utm_source=claude_desktop",
+                    "authors": "Jade Alglave",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
     "Why did the dynamic detector miss them?": [
         {
             "area": "concurrency",
@@ -9086,6 +10961,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:9246e967-5375-4f6a-9bc9-93e17c76efad/?utm_source=claude_desktop",
                     "authors": "Milind Chabbi and Murali Krishna Ramanathan",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Why do the failed attempts slow the successful ones?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-97",
+            "claim": "Compare-and-swap degrades badly on a contended hot spot, because failed attempts congest the interconnect and slow the successful ones, and a light software back-off layer greatly improves throughput under medium and high contention",
+            "grade": "moderate",
+            "boundary": "Java classes that wrap AtomicReference, on stacks, queues and a micro-benchmark [130]. Overhead was small under low contention. In some cases a simple structure with contention management beat a highly optimised one that used raw CAS",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "Software‐based contention management for efficient compare‐and‐swap operations",
+                    "url": "https://consensus.app/papers/details/w:72fe8cb2-54d9-41d5-a17a-90ab2bc06468/?utm_source=claude_desktop",
+                    "authors": "Dave Dice",
+                    "year": 2014
                 }
             ]
         }
