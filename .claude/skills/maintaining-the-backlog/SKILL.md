@@ -67,7 +67,7 @@ and a ticket field looks permanent.
 | Is the ticket's status true? | Is the quiz wired end to end? |
 | `docs/backlog/` only | `domain/`, `frontend/`, `server/` |
 | Reads the code to check a claim | Changes the code |
-| `scripts/validate-backlog.mjs` | `.claude/skills/adding-a-quiz/scripts/validate-quiz.mjs` |
+| `scripts/validate-backlog.mjs`, `scripts/sync-issues.mjs` | `.claude/skills/adding-a-quiz/scripts/validate-quiz.mjs` |
 
 `adding-a-quiz` marks its own ticket done as the last step of a build. This skill
 owns everything else: reconciling tickets nobody updated, and filing new ones.
@@ -118,6 +118,10 @@ Check with `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog
   that contradicts a written plan invalidates the plan. `NOW.md` is the file that
   most often needs the matching edit, and CLAUDE.md requires it in the same task
   rather than as a follow-up chore.
+- **The markdown is the source, and GitHub issues are a mirror of it.**
+  `scripts/sync-issues.mjs` copies tickets one way to
+  `CodeItQuick/video-game-trivia` and the Dev Drills project. Never change a
+  status on an issue: the next sync does not read it, and the backlog stays wrong.
 
 ## Statuses
 
@@ -247,6 +251,23 @@ file and write it back consistently.
 ```bash
 node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs
 ```
+
+Then mirror the change to GitHub. Run the dry run first, and read its plan:
+
+```bash
+node .claude/skills/maintaining-the-backlog/scripts/sync-issues.mjs --epic E75
+```
+
+It creates an issue for each open ticket with none, closes the issue of a done or
+skipped ticket with its `Shipped:` or skip note, and reopens the issue of a
+reopened ticket. A new epic gets an issue, its stories become sub-issues, and each
+new issue goes on the Dev Drills project. To line up work on the roadmap, add
+`--count N` to take only the next N open tickets in ticket order, and
+`--window 2026-12-21` to date those tickets and their epics, new issues and old
+ones alike. For an epic that takes two days, give one window over both days,
+`--window 2026-12-21..2026-12-22`. Every issue also gets its epic as a label,
+such as `E75`. If the plan is what you expect, run it again with `--apply`. Issues are public, so ask the user before
+the first `--apply` of a session.
 
 Report what changed and which statuses you verified against the code rather than
 assumed. **Do not start the work a ticket describes in this pass.** The default
