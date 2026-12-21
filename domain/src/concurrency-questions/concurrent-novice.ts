@@ -128,7 +128,205 @@ const concurrentNoviceQuestions = [
         explanation: 'In 2,227 open-source Java projects, 77 percent created threads or used concurrency control. ' +
             'Only 23 percent of those used the higher-level java.util.concurrent library. Concurrency is the normal ' +
             'case, and most of it uses low-level tools.'
-    }
+    },
+    {
+        setup: 'A teammate says browser JavaScript cannot race, because one thread runs every event handler.',
+        question: 'How many of 20 widely used web pages showed AJAX races?',
+        a: 'None of them',
+        b: 'Only one',
+        c: 'Twelve of them',
+        e: 'All twenty',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Web Event Races'],
+        explanation: 'Testing of 20 widely used web pages found AJAX races in 12 of them. A study of 100 websites found more than a thousand initialization races, and many inspected ones led to uncaught exceptions or broken features. One thread does not fix the order in which events arrive.'
+    },
+    {
+        setup: 'In one study, 237 undergraduates wrote the same program with fine-grained locks and again with transactions.',
+        question: 'How many students made errors with the fine-grained locks?',
+        a: 'About a tenth',
+        b: 'Almost none',
+        c: 'Over two thirds',
+        e: 'About a third',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Transactions'],
+        explanation: 'Of 237 undergraduates, more than 70 percent made synchronization errors with fine-grained locks, and less than 10 percent with transactions. The students still rated transactions harder to use than coarse locks. The subjects were students, not professional developers.'
+    },
+    {
+        setup: 'A teammate says a misplaced lock in C systems code only costs a little speed.',
+        question: 'What did a study of 203 confirmed lock misuses find?',
+        a: 'Only slowdowns',
+        b: 'No real harm',
+        c: 'Security vulnerabilities',
+        e: 'Only test failures',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Lock Security'],
+        explanation: 'In 203 confirmed lock misuses in OpenSSL, the Linux kernel, PostgreSQL, MariaDB and others, misplaced or missing locks caused denial of service and memory corruption. Sixteen of them received CVE IDs. A second study found new interrupt deadlocks in Linux, and two of those received CVE IDs too.'
+    },
+    {
+        setup: 'Researchers profiled lock waits in MySQL and six other lock-sensitive programs on a 64-core machine.',
+        question: 'How many threads waited on one lock instance?',
+        a: 'One or two',
+        b: 'About five',
+        c: 'More than forty',
+        e: 'About ten',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Contention'],
+        explanation: 'In seven lock-sensitive applications on a 64-core machine, including MySQL and Kyoto Cabinet, more than 40 threads waited for the same lock instance. In one key-value cache, 80 percent of the threads waited on average behind a global hash-table lock or the allocator lock. This is one study of server and benchmark programs.'
+    },
+    {
+        setup: 'A teammate plans to replace the locks in a shared queue with a lock-free design to keep it simple.',
+        question: 'How do lock-free library designers rate that design work?',
+        a: 'Easier than locks',
+        b: 'About the same',
+        c: 'Much harder',
+        e: 'Slightly harder only',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'Lock-Free Design'],
+        explanation: 'The designers of lock-free libraries state that lock-free algorithms are significantly more complex to design correctly than lock-based ones. That is their judgment from the libraries that they built. No study measured it in developers.'
+    },
+    {
+        setup: 'Read-copy-update, or RCU, lets readers run without locks while writers publish new copies. It entered Linux in 2002.',
+        question: 'How far had RCU spread in Linux eighteen years later?',
+        a: 'One subsystem',
+        b: 'Only networking',
+        c: 'Most subsystems',
+        e: 'Removed again',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'RCU Adoption'],
+        explanation: 'RCU entered the Linux kernel in 2002 as a specialized technique. Within eighteen years it was in use in most subsystems of the kernel. This finding covers kernel code only, and the inventors of RCU wrote it.'
+    },
+    {
+        setup: 'C and C++11 atomics let threads share variables with chosen ordering rules. A teammate says code that uses them is easy to get right.',
+        question: 'What did a deeper checker find in atomics benchmarks?',
+        a: 'No bugs anywhere',
+        b: 'One rare bug',
+        c: 'Bugs in all',
+        e: 'Only slow code',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'C11 Atomics'],
+        explanation: 'A tool that explores a larger part of the C and C++ memory model found bugs in every benchmark application that it checked, including bugs that other tools missed. The study used benchmark applications only. Code that uses C11 atomics is hard to get right.'
+    },
+    {
+        setup: 'In 12 open-source Node.js applications, researchers traced promises that had no rejection handler.',
+        question: 'What happened to exceptions raised inside those promises?',
+        a: 'They were retried',
+        b: 'They reached the caller',
+        c: 'No code handled them',
+        e: 'They were rethrown',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Promises'],
+        explanation: 'A dynamic analysis of 12 open-source Node.js applications found common promise anti-patterns, including missing rejection handlers that silently ignore raised exceptions. A thesis found 15 undocumented missing handlers in 7 of 100 popular npm packages. An exception in such a promise becomes a rejection that no code handles.'
+    },
+    {
+        setup: 'Researchers measured 138 JavaScript programs, over 5 million lines, in 2015, before async and await.',
+        question: 'What share of function definitions took a callback?',
+        a: 'About a fifth',
+        b: 'About half',
+        c: 'About a tenth',
+        e: 'Nearly every one',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Callbacks'],
+        explanation: 'In 138 JavaScript programs with over 5 million lines, about every tenth function definition took a callback. Most callbacks were nested, and more than half were asynchronous. The study is from 2015, before async and await were common.'
+    },
+    {
+        setup: 'A teammate says TypeScript projects that use async and await no longer have asynchronous bugs.',
+        question: 'What did 633 TypeScript bug reports show?',
+        a: 'No async bugs',
+        b: 'Only syntax bugs',
+        c: 'Async bugs remain',
+        e: 'Mostly async bugs',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Async Bugs'],
+        explanation: 'In 633 bug reports from 16 open-source TypeScript repositories, asynchrony and event-handling bugs were 3.6 percent of the bugs. Asynchronous error handling was among the main fault themes. Language support for async and await did not remove this class of bug.'
+    },
+    {
+        setup: 'An Android app runs its UI events on one main thread. A teammate says that rules out races.',
+        question: 'What is the main source of Android concurrency errors?',
+        a: 'Thread deadlocks',
+        b: 'No such errors',
+        c: 'Event-based races',
+        e: 'Memory leaks',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Android Events'],
+        explanation: 'Data races were prevalent in 15 Android apps, including Facebook, Twitter and K-9 Mail. A second study named event-based races the main source of Android concurrency errors and found about 30 true races per app in 20 apps. One main thread does not fix the order in which events run.'
+    },
+    {
+        setup: 'In a survey, 102 programmers each described a recent bug and how long it took to reproduce and locate.',
+        question: 'How did the concurrency bugs in that survey compare?',
+        a: 'Common and quick',
+        b: 'Rare and quick',
+        c: 'Rare but slowest',
+        e: 'Common and slowest',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Debugging Cost'],
+        explanation: 'Of 102 programmers who reported a recent bug, 8.8 percent described a concurrency bug. Those bugs took the longest to reproduce and to locate, often several days. A 2007 Microsoft survey also found that most engineers met concurrency issues every month.'
+    },
+    {
+        setup: 'Microsoft researchers interviewed 15 professional engineers about why concurrent code is hard to debug.',
+        question: 'What did those engineers name as a main source?',
+        a: 'Slow build tools',
+        b: 'Poor log formats',
+        c: 'Sequential reasoning mismatch',
+        e: 'Too few cores',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Debugging Difficulty'],
+        explanation: 'In interviews with 15 Microsoft engineers, the mismatch between sequential reasoning and concurrent execution was a main source of debugging difficulty. A study of Stack Overflow questions, a preprint, found irreproducible behavior among the hardest concurrency topics.'
+    },
+    {
+        setup: 'Research tools can control thread schedules to hunt concurrency bugs. Tool builders described what most industrial teams do instead.',
+        question: 'What is the usual industrial way to test concurrency?',
+        a: 'Formal proofs only',
+        b: 'Model checking tools',
+        c: 'Reruns and stress',
+        e: 'Controlled scheduling',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Industry Practice'],
+        explanation: 'Tool builders at a university and at Microsoft state that the usual industrial practice is still to rerun tests or stress the system. That holds despite decades of research on controlled testing. Mature Java projects such as Kafka and Lucene were their example.'
+    },
+    {
+        setup: 'Researchers compared concurrency bug reports with the other bug reports from the same five open-source projects.',
+        question: 'How reproducible were concurrency bugs from their reports?',
+        a: 'Never reproducible',
+        b: 'Much less often',
+        c: 'About the same',
+        e: 'Much more often',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Reproducibility'],
+        explanation: 'In 11,860 bug reports from five open-source projects, the 351 concurrency bugs differed from other bugs in severity and in fixing time. They were about as reproducible from their bug reports as the other bugs.'
+    },
+    {
+        setup: 'A dynamic race detector such as ThreadSanitizer watches a program run and reports the races it sees.',
+        question: 'Why do teams keep such detectors out of production?',
+        a: 'They need licenses',
+        b: 'They find nothing',
+        c: 'They slow programs',
+        e: 'They crash often',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Race Detectors'],
+        explanation: 'Dynamic race detectors such as ThreadSanitizer slow a program by 2x to 20x, and they miss every race outside the runs they observe. At one company, tests ran about four times longer with the detector on. That cost keeps them in testing.'
+    },
+    {
+        setup: 'Java virtual threads are cheap threads that the runtime schedules onto a few platform threads.',
+        question: 'Which work did virtual threads speed up in benchmarks?',
+        a: 'Parallel prime counts',
+        b: 'Nothing measurable',
+        c: 'Blocking I/O requests',
+        e: 'Only tiny scripts',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Virtual Threads'],
+        explanation: 'In an I/O-bound benchmark, virtual threads gave about 60 percent more throughput and lower latency. A Spring Boot portal at 2,000 users had no pool exhaustion errors on virtual threads. A parallel prime count ran slightly slower on them. Most of these benchmarks are small student or practitioner work.'
+    },
+    {
+        setup: 'In a survey, 71 programmers, many with ten or more years of experience, rated parallel performance problems.',
+        question: 'Which problem did they know best?',
+        a: 'Lock convoys',
+        b: 'Thread oversubscription',
+        c: 'Lock contention',
+        e: 'Thread undersubscription',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Developer Awareness'],
+        explanation: 'In a survey of 71 participants, mostly professional programmers, lock contention was the most familiar parallel performance problem and the one met most often. Lock convoy was the least familiar. Under- and oversubscription were moderately common in real programs but not well recognized.'
+    },
 ];
 
 export default concurrentNoviceQuestions;

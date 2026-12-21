@@ -85,8 +85,8 @@ describe('the floor under each Concurrency category', () => {
     // Ratcheted by each step of E75 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-1079 files it at 1, which is
     // the whole of Testing Concurrent Code after the retag.
-    // Each round raises it to the new minimum.
-    const QUESTIONS_PER_CATEGORY = 1;
+    // Each round raises it to the new minimum. QUIZ-1085 round 1 raises it to 17.
+    const QUESTIONS_PER_CATEGORY = 17;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = CONCURRENCY_CATEGORIES.filter(
@@ -98,6 +98,33 @@ describe('the floor under each Concurrency category', () => {
         );
 
         expect(short).toEqual([]);
+    });
+
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        //
+        // QUIZ-1079 deliberately left this out and QUIZ-1085 adds it here, in the
+        // same diff as the questions that make it pass. 5 of 24 cells were
+        // empty after the retag.
+        const missing = CONCURRENCY_CATEGORIES.flatMap(category => {
+            const tiers = Object.entries(tiersByName);
+            const emptyTiers = tiers
+                .filter(([, questions]) => {
+                    const questionCount = countIn(questions, category);
+
+                    return questionCount === 0;
+                });
+
+            const missingTiers = emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
+
+            return missingTiers;
+        });
+
+        expect(missing).toEqual([]);
     });
 });
 
