@@ -1667,7 +1667,7 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 ---
 
 ### QUIZ-1098 · Grow the Frontend bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1092, QUIZ-1097
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1682,6 +1682,8 @@ About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 
 - The citation entry diff reads 72 added, 0 changed, 0 removed
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 72 questions appended, 18 a tier, to 112. The grid reads 20, 19, 19, 19, 18, 17, with no empty cell, and the floor is ratcheted to 17. No claim carries more than two questions. All gates read 0 flagged after 26 form fixes. The guard that every category has all four tiers lands here. The entry diff reads 72 added, 0 changed, 0 removed. A fresh key read found no wrong key and fixed one near-copy and one overstated explanation. `returning-player.test.js` pinned the bank at 40 and now reads the fixed APIs & HTTP bank (`fda012b8`).
 
 ---
 
@@ -1863,7 +1865,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1095 | Evidence for the thinnest Frontend categories | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1096 | Take the remaining Frontend categories to the gate | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1097 | Map the Frontend ledger to the bank at L4 | E76 Frontend Bank Depth | P2 | Yes|
-| QUIZ-1098 | Grow the Frontend bank, round 1 of five | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1098 | Grow the Frontend bank, round 1 of five | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1099 | Offer the Frontend topics in the picker | E76 Frontend Bank Depth | P2 | No |
 | QUIZ-1100 | Grow the Frontend bank, round 2 of five | E76 Frontend Bank Depth | P2 | No |
 | QUIZ-1101 | Grow the Frontend bank, round 3 of five | E76 Frontend Bank Depth | P2 | No |
