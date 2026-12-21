@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readTickets, readEpics, planSync, schedule, applySync } from './sync-issues.mjs';
+import { readTickets, readEpics, planSync, lineUp, schedule, planDates, applySync } from './sync-issues.mjs';
 
 const BACKLOG = `## E1 — Bug Fixes
 
@@ -111,8 +111,8 @@ test('planSync creates the epic issue before the first open story of the epic', 
     const actions = planSync([{ ...open, epic: 'E1' }], [], [{ id: 'E1', name: 'Bug Fixes' }]);
 
     assert.deepEqual(actions, [
-        { action: 'create', id: 'E1', title: 'E1 · Bug Fixes', body: EPIC_BODY, label: 'enhancement' },
-        { action: 'create', id: 'QUIZ-886', title: 'QUIZ-886 · The test fails on some draws', body: 'body', label: 'bug', parent: 'E1' },
+        { action: 'create', id: 'E1', title: 'E1 · Bug Fixes', body: EPIC_BODY, label: 'enhancement', epic: 'E1', epicName: 'Bug Fixes' },
+        { action: 'create', id: 'QUIZ-886', title: 'QUIZ-886 · The test fails on some draws', body: 'body', label: 'bug', parent: 'E1', epic: 'E1', epicName: 'Bug Fixes' },
     ]);
 });
 
@@ -120,7 +120,7 @@ test('planSync links a new story to the epic issue that exists', () => {
     const actions = planSync([{ ...open, epic: 'E1' }], [{ number: 61, title: 'E1 · Bug Fixes', state: 'OPEN' }], [{ id: 'E1', name: 'Bug Fixes' }]);
 
     assert.deepEqual(actions, [
-        { action: 'create', id: 'QUIZ-886', title: 'QUIZ-886 · The test fails on some draws', body: 'body', label: 'bug', parent: 'E1', parentNumber: 61 },
+        { action: 'create', id: 'QUIZ-886', title: 'QUIZ-886 · The test fails on some draws', body: 'body', label: 'bug', parent: 'E1', parentNumber: 61, epic: 'E1', epicName: 'Bug Fixes' },
     ]);
 });
 
@@ -130,24 +130,41 @@ test('planSync creates no epic issue for an epic with no open ticket', () => {
     assert.deepEqual(actions, []);
 });
 
-test('schedule gives each new story one day in order and each epic the days of its stories', () => {
+test('lineUp keeps every finished ticket and the first open tickets up to the count', () => {
+    const tickets = [
+        { id: 'QUIZ-001', status: 'Done' },
+        { id: 'QUIZ-002', status: 'No' },
+        { id: 'QUIZ-003', status: 'Skipped' },
+        { id: 'QUIZ-004', status: 'No' },
+        { id: 'QUIZ-005', status: 'No' },
+    ];
+
+    assert.deepEqual(lineUp(tickets, 2).map(t => t.id), ['QUIZ-001', 'QUIZ-002', 'QUIZ-003', 'QUIZ-004']);
+});
+
+test('schedule puts every new issue in the window and leaves other actions alone', () => {
     const actions = schedule([
         { action: 'create', id: 'E1' },
         { action: 'create', id: 'QUIZ-001', parent: 'E1' },
-        { action: 'create', id: 'QUIZ-002', parent: 'E1' },
-        { action: 'create', id: 'E2' },
-        { action: 'create', id: 'QUIZ-003', parent: 'E2' },
         { action: 'close', id: 'QUIZ-004', number: 5, comment: 'C' },
-    ], '2026-12-31');
+    ], { start: '2026-12-31', end: '2027-01-02' });
 
     assert.deepEqual(actions, [
-        { action: 'create', id: 'E1', start: '2026-12-31', end: '2027-01-01' },
-        { action: 'create', id: 'QUIZ-001', parent: 'E1', start: '2026-12-31', end: '2026-12-31' },
-        { action: 'create', id: 'QUIZ-002', parent: 'E1', start: '2027-01-01', end: '2027-01-01' },
-        { action: 'create', id: 'E2', start: '2027-01-02', end: '2027-01-02' },
-        { action: 'create', id: 'QUIZ-003', parent: 'E2', start: '2027-01-02', end: '2027-01-02' },
+        { action: 'create', id: 'E1', start: '2026-12-31', end: '2027-01-02' },
+        { action: 'create', id: 'QUIZ-001', parent: 'E1', start: '2026-12-31', end: '2027-01-02' },
         { action: 'close', id: 'QUIZ-004', number: 5, comment: 'C' },
     ]);
+});
+
+test('planDates moves the issue of each open ticket that has one into the window', () => {
+    const issues = [
+        { number: 4, title: 'QUIZ-886 · The test fails on some draws', state: 'OPEN' },
+        { number: 5, title: 'QUIZ-887 · Add a timer', state: 'OPEN' },
+    ];
+
+    const actions = planDates([open, done, { ...open, id: 'QUIZ-889' }], issues, { start: '2026-12-21', end: '2026-12-21' });
+
+    assert.deepEqual(actions, [{ action: 'date', id: 'QUIZ-886', number: 4, start: '2026-12-21', end: '2026-12-21' }]);
 });
 
 const PROJECT = { number: '2', owner: 'owner', id: 'PVT', startField: 'START', endField: 'END' };
@@ -217,6 +234,26 @@ test('applySync links a story to an epic issue that exists by its number', () =>
     assert.equal(calls[1], 'issue view 61 -R owner/repo --json id --jq .id');
 });
 
+test('applySync makes the epic label once and puts it on each issue of the epic', () => {
+    const calls = [];
+    const replies = ['', 'https://x/issues/1', 'ITEM1', 'https://x/issues/2', 'ITEM2'];
+    const gh = args => {
+        calls.push(args.join(' '));
+        return replies.shift();
+    };
+
+    applySync([
+        { action: 'create', id: 'E1', title: 'E1 · Epic', body: 'EB', label: 'enhancement', epic: 'E1', epicName: 'Bug Fixes' },
+        { action: 'create', id: 'QUIZ-887', title: 'QUIZ-887 · U', body: 'B', label: 'enhancement', epic: 'E1', epicName: 'Bug Fixes' },
+    ], gh, 'owner/repo', PROJECT);
+
+    assert.deepEqual(calls.filter(call => /^(label|issue create)/.test(call)), [
+        'label create E1 -R owner/repo --description Bug Fixes --color 5319E7 --force',
+        'issue create -R owner/repo --title E1 · Epic --label enhancement --label E1 --body-file -',
+        'issue create -R owner/repo --title QUIZ-887 · U --label enhancement --label E1 --body-file -',
+    ]);
+});
+
 test('applySync dates an issue that the project auto-add already took in', () => {
     const calls = [];
     const replies = [
@@ -240,6 +277,36 @@ test('applySync dates an issue that the project auto-add already took in', () =>
         'api graphql -f query=query($u:URI!){resource(url:$u){... on Issue{projectItems(first:20){nodes{id project{id}}}}}} -f u=https://x/issues/3 --jq .data.resource.projectItems.nodes[] | select(.project.id=="PVT") | .id',
         'project item-edit --project-id PVT --id ITEM3 --field-id START --date 2026-12-22',
         'project item-edit --project-id PVT --id ITEM3 --field-id END --date 2026-12-23',
+    ]);
+});
+
+test('planDates moves the epic issue of a lined-up story into the window once', () => {
+    const issues = [
+        { number: 3, title: 'E1 · Bug Fixes', state: 'OPEN' },
+        { number: 4, title: 'QUIZ-886 · The test fails on some draws', state: 'OPEN' },
+        { number: 6, title: 'QUIZ-889 · Another', state: 'OPEN' },
+    ];
+    const tickets = [{ ...open, epic: 'E1' }, { ...open, id: 'QUIZ-889', epic: 'E1' }];
+
+    const actions = planDates(tickets, issues, { start: '2026-12-21', end: '2026-12-22' });
+
+    assert.deepEqual(actions.map(a => `${a.id} #${a.number}`), ['E1 #3', 'QUIZ-886 #4', 'QUIZ-889 #6']);
+});
+
+test('applySync dates the project item of an issue that exists', () => {
+    const calls = [];
+    const replies = ['ITEM4', '', ''];
+    const gh = args => {
+        calls.push(args.join(' '));
+        return replies.shift();
+    };
+
+    applySync([{ action: 'date', id: 'QUIZ-886', number: 4, start: '2026-12-21', end: '2026-12-22' }], gh, 'owner/repo', PROJECT);
+
+    assert.deepEqual(calls, [
+        'project item-add 2 --owner owner --url https://github.com/owner/repo/issues/4 --format json --jq .id',
+        'project item-edit --project-id PVT --id ITEM4 --field-id START --date 2026-12-21',
+        'project item-edit --project-id PVT --id ITEM4 --field-id END --date 2026-12-22',
     ]);
 });
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Mirrors the backlog to GitHub issues, one way: the markdown is the source.
 //
-//   node sync-issues.mjs [folder] [--apply] [--only QUIZ-nnn] [--epic E75,E76] [--start YYYY-MM-DD]
+//   node sync-issues.mjs [folder] [--apply] [--only QUIZ-nnn] [--epic E75,E76] [--count N] [--window YYYY-MM-DD[..YYYY-MM-DD]]
 //
 // Without --apply it prints what it would do and changes nothing. An open ticket
 // with no issue gets one. A done or skipped ticket closes its open issue, with
@@ -11,8 +11,9 @@
 //
 // An epic with an open ticket gets an issue of its own, and each new story is
 // linked to it as a sub-issue. Each new issue goes on the Dev Drills project.
-// With --start, each new story gets one day in ticket order, and each new epic
-// spans the days of its stories, as the Start date and Target date fields.
+// --count N takes only the next N open tickets, in ticket order. --window puts
+// those tickets and their epics in one date window, new issues and old ones
+// alike, as the Start date and Target date fields.
 
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -29,7 +30,8 @@ const PROJECT = {
     endField: 'PVTF_lAHOAJ0Ju84BwojzzhukCVg',
 };
 const ADD_SUB_ISSUE = 'mutation($p:ID!,$c:ID!){addSubIssue(input:{issueId:$p,subIssueId:$c}){subIssue{number}}}';
-const PROJECT_ITEM = 'query($u:URI!){resource(url:$u){... on Issue{projectItems(first:20){nodes{id project{id}}}}}}';
+const EPIC_COLOR = '5319E7';
+const PROJECT_ITEM ='query($u:URI!){resource(url:$u){... on Issue{projectItems(first:20){nodes{id project{id}}}}}}';
 const NOTE_START =/^\*\*(Shipped|Skipped)\b/;
 const EPIC_HEADING = /^## (E\d+) — (.+?)\s*$/;
 
@@ -82,7 +84,10 @@ export function planSync(tickets, issues, epics = []) {
 
         if (isOpen && !issue && hasEpic && !epicIssue && !actions.some(a => a.id === ticket.epic)) {
             const body = `Epic ${ticket.epic} in docs/backlog/. Its stories are the sub-issues of this issue.`;
-            actions.push({ action: 'create', id: ticket.epic, title: `${ticket.epic} · ${epicNames.get(ticket.epic)}`, body, label: 'enhancement' });
+            actions.push({
+                action: 'create', id: ticket.epic, title: `${ticket.epic} · ${epicNames.get(ticket.epic)}`, body, label: 'enhancement',
+                epic: ticket.epic, epicName: epicNames.get(ticket.epic),
+            });
         }
 
         if (isOpen && !issue) {
@@ -90,6 +95,7 @@ export function planSync(tickets, issues, epics = []) {
                 action: 'create', id: ticket.id, title: `${ticket.id} · ${ticket.title}`, body: ticket.body, label: ticket.label,
                 ...(hasEpic && { parent: ticket.epic }),
                 ...(hasEpic && epicIssue && { parentNumber: epicIssue.number }),
+                ...(hasEpic && { epic: ticket.epic, epicName: epicNames.get(ticket.epic) }),
             });
         } else if (isOpen && issue.state === 'CLOSED') {
             actions.push({ action: 'reopen', id: ticket.id, number: issue.number });
@@ -102,23 +108,34 @@ export function planSync(tickets, issues, epics = []) {
     return actions;
 }
 
-const addDays = (date, days) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+/** Every finished ticket, so its issue can close, and the first `count` open tickets in order. */
+export function lineUp(tickets, count) {
+    let left = count;
+    return tickets.filter(t => t.status !== 'No' || left-- > 0);
+}
 
-/** Gives each new story one day from `start`, in order, and each new epic the span of its stories. */
-export function schedule(actions, start) {
-    let day = 0;
-    const dated = actions.map(a => (a.action === 'create' && a.parent ? { ...a, start: addDays(start, day), end: addDays(start, day++) } : a));
+/** Puts every new issue in the window. */
+export function schedule(actions, window) {
+    return actions.map(a => (a.action === 'create' ? { ...a, start: window.start, end: window.end } : a));
+}
 
-    return dated.map(a => {
-        const stories = dated.filter(s => s.parent === a.id);
-        if (a.action !== 'create' || stories.length === 0) return a;
-        return { ...a, start: stories[0].start, end: stories.at(-1).end };
-    });
+/**
+ * Moves the issue of each open ticket that already has one into the window, and
+ * the issue of its epic before it. An epic that takes two days needs one window
+ * over both days: a second run with another window moves the epic to that window.
+ */
+export function planDates(tickets, issues, window) {
+    const byId = new Map(issues.map(issue => [issue.title.split(' ')[0], issue]));
+    const ids = [...new Set(tickets.filter(t => t.status === 'No').flatMap(t => [t.epic, t.id]))];
+    return ids
+        .filter(id => byId.has(id))
+        .map(id => ({ action: 'date', id, number: byId.get(id).number, start: window.start, end: window.end }));
 }
 
 /** Runs each action through gh. Returns the actions that failed. */
 export function applySync(actions, gh, repo, project) {
     const created = new Map();
+    const labelled = new Set();
     const failures = [];
     const nodeId = ref => gh(['issue', 'view', String(ref), '-R', repo, '--json', 'id', '--jq', '.id'], undefined).trim();
     // The project's auto-add workflow can take a new issue in before this does.
@@ -133,10 +150,21 @@ export function applySync(actions, gh, repo, project) {
         }
     };
 
+    const setDates = (item, a) => {
+        gh(['project', 'item-edit', '--project-id', project.id, '--id', item, '--field-id', project.startField, '--date', a.start], undefined);
+        gh(['project', 'item-edit', '--project-id', project.id, '--id', item, '--field-id', project.endField, '--date', a.end], undefined);
+    };
+
     for (const a of actions) {
         try {
             if (a.action === 'create') {
-                const url = gh(['issue', 'create', '-R', repo, '--title', a.title, '--label', a.label, '--body-file', '-'], a.body).trim();
+                // --force updates a label that exists, so a rerun does not fail on it.
+                if (a.epic && !labelled.has(a.epic)) {
+                    gh(['label', 'create', a.epic, '-R', repo, '--description', a.epicName, '--color', EPIC_COLOR, '--force'], undefined);
+                    labelled.add(a.epic);
+                }
+                const labels = ['--label', a.label, ...(a.epic ? ['--label', a.epic] : [])];
+                const url = gh(['issue', 'create', '-R', repo, '--title', a.title, ...labels, '--body-file', '-'], a.body).trim();
                 created.set(a.id, url);
 
                 if (a.parent) {
@@ -145,11 +173,9 @@ export function applySync(actions, gh, repo, project) {
                 }
 
                 const item = addToProject(url).trim();
-                if (a.start) {
-                    gh(['project', 'item-edit', '--project-id', project.id, '--id', item, '--field-id', project.startField, '--date', a.start], undefined);
-                    gh(['project', 'item-edit', '--project-id', project.id, '--id', item, '--field-id', project.endField, '--date', a.end], undefined);
-                }
+                if (a.start) setDates(item, a);
             }
+            if (a.action === 'date') setDates(addToProject(`https://github.com/${repo}/issues/${a.number}`).trim(), a);
             if (a.action === 'close') gh(['issue', 'close', String(a.number), '-R', repo, '--comment', a.comment], undefined);
             if (a.action === 'reopen') gh(['issue', 'reopen', String(a.number), '-R', repo], undefined);
         } catch (error) {
@@ -168,17 +194,20 @@ export function main(argv) {
     const apply = args.includes('--apply');
     const only = flag(args, '--only');
     const epicIds = flag(args, '--epic')?.split(',');
-    const start = flag(args, '--start');
+    const count = flag(args, '--count');
+    const [start, end] = flag(args, '--window')?.split('..') ?? [];
+    const window = start && { start, end: end ?? start };
     const folder = args.find((arg, i) => !arg.startsWith('--') && !args[i - 1]?.startsWith('--')) ?? 'docs/backlog';
 
     const files = readFolder(folder);
     const epics = files.flatMap(file => readEpics(file.text));
-    const tickets = files.flatMap(file => readTickets(file.text))
+    const matching = files.flatMap(file => readTickets(file.text))
         .filter(t => !only || t.id === only)
         .filter(t => !epicIds || epicIds.includes(t.epic));
+    const tickets = count ? lineUp(matching, Number(count)) : matching;
     const issues = JSON.parse(runGh(['issue', 'list', '-R', REPO, '--state', 'all', '--limit', '5000', '--json', 'number,title,state']));
     const planned = planSync(tickets, issues, epics);
-    const actions = start ? schedule(planned, start) : planned;
+    const actions = window ? [...schedule(planned, window), ...planDates(tickets, issues, window)] : planned;
 
     for (const a of actions) {
         const target = a.number ? ` #${a.number}` : '';
