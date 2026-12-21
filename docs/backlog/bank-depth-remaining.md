@@ -1328,7 +1328,7 @@ Declare the categories in `concurrency-categories.ts` with `converting-a-bank-to
 ---
 
 ### QUIZ-1079 · Hold the Concurrency tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1078
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1339,6 +1339,8 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 - A test fails when the tiers differ by more than a tenth
 - A test fails when a category falls below the floor
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** `domain/tests/concurrency-bank.test.ts`, on the `api-design-bank.test.ts` model: two tags a question, a known category, the category in the first tag only, no unused category, a per-category floor of 1 (the whole of Testing Concurrent Code after the retag), and the tiers within a tenth (`TOLERANCE = 1.1`). Raising the floor to 2 and the tolerance to 0.9 each made its test fail, then both were put back. The no-empty-cell guard is left out on purpose and ships with round 1 (QUIZ-1085), because 5 of 24 cells are empty today.
 
 ---
 
@@ -1810,7 +1812,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1076 | Grow the APIs & HTTP bank, round 5 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1077 | Open a Concurrency evidence ledger and take it to L2 | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1078 | Group the Concurrency bank into categories | E75 Concurrency Bank Depth | P2 | Yes |
-| QUIZ-1079 | Hold the Concurrency tiers level and ratchet a per-category floor | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1079 | Hold the Concurrency tiers level and ratchet a per-category floor | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1080 | Take the Concurrency ledger to L3 | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1081 | Harvest the folklore the Concurrency distractors need | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1082 | Evidence for the thinnest Concurrency categories | E75 Concurrency Bank Depth | P2 | No |
