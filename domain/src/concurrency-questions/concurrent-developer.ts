@@ -7,7 +7,7 @@ const concurrentDeveloperQuestions = [
         c: 'A time-of-check to time-of-use race',
         e: 'A priority inversion',
         mmr: 200,
-        tags: ['Race Conditions', 'Security'],
+        tags: ['Races & Atomicity', 'Security'],
         explanation: 'Between the check and the use, someone else can change the answer, so the decision was made ' +
             'against a world that no longer exists. The fix is an operation that checks and acts atomically, such as ' +
             'an exclusive create. TOCTOU is a security bug as often as a correctness one.'
@@ -19,7 +19,7 @@ const concurrentDeveloperQuestions = [
         c: 'Concurrent readers, at the cost of complexity and possible writer starvation',
         e: 'It removes the need for atomics',
         mmr: 200,
-        tags: ['Locks', 'Throughput'],
+        tags: ['Locks & Deadlock', 'Throughput'],
         explanation: 'Many readers can hold it at once while a writer needs it alone, which pays off when reads ' +
             'dominate and the critical section is long. Under write pressure a naive implementation can starve the ' +
             'writer, and the extra bookkeeping makes it slower than a mutex for short sections. It deadlocks just as ' +
@@ -33,7 +33,7 @@ const concurrentDeveloperQuestions = [
         c: 'The pool deadlocks once ten tasks are all waiting',
         e: 'The subtasks are rejected',
         mmr: 200,
-        tags: ['Deadlock', 'Thread Pools'],
+        tags: ['Locks & Deadlock', 'Thread Pools'],
         explanation: 'Every worker is occupied waiting for work that needs a worker, and none is free to run it — a ' +
             'pool-induced deadlock with no lock in sight. A fixed pool does not grow. The answers are a separate pool ' +
             'for the nested stage, or a model where waiting does not hold a worker.'
@@ -45,7 +45,7 @@ const concurrentDeveloperQuestions = [
         c: 'It guarantees visibility and ordering, not atomicity of compound operations',
         e: 'It prevents reordering only in the compiler',
         mmr: 200,
-        tags: ['Memory Model', 'Atomicity'],
+        tags: ['Memory Model & Lock-Free', 'Atomicity'],
         explanation: 'A volatile write is visible to a subsequent volatile read and establishes a happens-before edge, ' +
             'which fixes staleness and reordering. It does nothing for count++, which is still three steps and still ' +
             'loses updates. For that you need an atomic type or a lock.'
@@ -58,7 +58,7 @@ const concurrentDeveloperQuestions = [
         c: 'Unbounded memory growth and latency, until the process dies',
         e: 'Nothing, it self-regulates',
         mmr: 200,
-        tags: ['Backpressure', 'Queues'],
+        tags: ['Performance & Scaling', 'Backpressure'],
         explanation: 'The queue absorbs the mismatch silently, so nothing signals the producer to slow down and the ' +
             'only feedback is the out-of-memory kill. A bounded queue makes the producer block or shed load, which is ' +
             'backpressure: an unpleasant answer delivered early beats a catastrophic one delivered late.'
@@ -70,7 +70,7 @@ const concurrentDeveloperQuestions = [
         c: 'Avoiding the lock on the common path, which needs the field to be volatile to be correct',
         e: 'Retrying a failed lock acquisition',
         mmr: 200,
-        tags: ['Memory Model', 'Locks'],
+        tags: ['Memory Model & Lock-Free', 'Double-Checked Locking'],
         explanation: 'Check, lock, check again, initialise: the second check stops two threads both initialising, and ' +
             'the first avoids the lock once it is done. Without volatile another thread can see a non-null reference ' +
             'to a partly constructed object, because the write publishing the reference can be reordered ahead of the ' +
@@ -84,7 +84,7 @@ const concurrentDeveloperQuestions = [
         c: 'Another task may have changed the entry while you were suspended',
         e: 'The await may never resume',
         mmr: 200,
-        tags: ['Async', 'Race Conditions'],
+        tags: ['Async & Message Passing', 'Race Conditions'],
         explanation: 'An await is a yield point: your function stops and the event loop runs everything else, so any ' +
             'state you captured before it can be stale after it. Single-threaded means no torn writes, not no ' +
             'interleaving. Re-read after the await, or hold a per-key in-flight promise.'
@@ -96,7 +96,7 @@ const concurrentDeveloperQuestions = [
         c: 'A single global order every acquirer follows',
         e: 'Retrying after a random delay',
         mmr: 200,
-        tags: ['Deadlock', 'Locks'],
+        tags: ['Locks & Deadlock', 'Lock Ordering'],
         explanation: 'Deadlock needs a cycle, and a total order on lock acquisition makes a cycle unconstructible, so ' +
             'the bug becomes impossible rather than unlikely. Timeouts with random backoff are a livelock-prone ' +
             'fallback for cases where an order cannot be imposed. Reentrancy solves a thread deadlocking against ' +
@@ -110,7 +110,7 @@ const concurrentDeveloperQuestions = [
         c: 'A striped or per-thread counter summed on read',
         e: 'A read-write lock',
         mmr: 200,
-        tags: ['Throughput', 'Atomicity'],
+        tags: ['Performance & Scaling', 'Contention'],
         explanation: 'One hot atomic makes every core fight for the same cache line, so throughput falls as you add ' +
             'threads. Splitting the counter into per-thread cells removes the sharing and pays only on the rare read, ' +
             'which is what LongAdder does. A volatile field is not even correct for an increment.'
@@ -122,7 +122,7 @@ const concurrentDeveloperQuestions = [
         c: 'Threads actively changing state in response to each other and making no progress',
         e: 'A lock held forever by a crashed thread',
         mmr: 200,
-        tags: ['Deadlock', 'Coordination'],
+        tags: ['Locks & Deadlock', 'Livelock'],
         explanation: 'Everyone is running, nothing is blocked, and no work completes — the classic picture is two ' +
             'people stepping aside in the same direction repeatedly. Naive deadlock recovery causes it: all parties ' +
             'back off, all retry together, all collide again. Jitter in the backoff is what breaks the symmetry.'

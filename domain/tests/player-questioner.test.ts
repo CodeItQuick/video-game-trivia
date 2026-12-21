@@ -4,7 +4,7 @@ import { questionKey } from '../src/question-key.js';
 import type { TieredQuestioner } from '../src/questioners/tiered-questioner.js';
 import type { IQuestioner } from '../src/questioners/questioner-interface.js';
 
-// The concurrency bank holds 40 questions: 9 tagged Locks and 6 tagged Race Conditions, none with both.
+// The concurrency bank holds 40 questions: 10 tagged Locks & Deadlock and 7 tagged Races & Atomicity, none with both.
 const concurrencyBank = bankQuestions('concurrency')!;
 const keys = concurrencyBank.map(question => questionKey(question));
 
@@ -44,9 +44,9 @@ describe('questionerForPlayer', () => {
     it('keeps only the questions of a drafted tag', () => {
         const answered = new Set<string>();
         const answeredWrong = new Set<string>();
-        const sitting = questionerForPlayer('concurrency', answered, answeredWrong, ['Locks', 'Race Conditions']);
+        const sitting = questionerForPlayer('concurrency', answered, answeredWrong, ['Locks & Deadlock', 'Races & Atomicity']);
 
-        expect(sitting.remaining).toBe(15);
+        expect(sitting.remaining).toBe(17);
     });
 
     it('marks the bank exhausted when fewer than ten unseen questions are left', () => {

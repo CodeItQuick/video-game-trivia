@@ -12,4 +12,4 @@ QUIZ-474 and QUIZ-482.
 `ai-security` sat here between QUIZ-448 and QUIZ-456, `customer-discovery`
 between QUIZ-1011 and QUIZ-1019, `solution-scoping` between QUIZ-1024 and QUIZ-1032, `systems-integration` between QUIZ-1037 and QUIZ-1045, `pilot-delivery` between QUIZ-1050 and QUIZ-1058, and `api-design` between QUIZ-1064 and QUIZ-1072.
 */
-export const UNDER_CONVERSION = new Set();
+export const UNDER_CONVERSION = new Set(['concurrency']);
