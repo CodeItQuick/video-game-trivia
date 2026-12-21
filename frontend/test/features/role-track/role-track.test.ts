@@ -549,6 +549,17 @@ describe('RoleTrack – the next step', () => {
     expect(startRoleTestClasses).not.toContain('track-test__start--secondary');
   });
 
+  // QUIZ-1141.
+  it('marks a next step once the player has completed a lesson, with no rung', async () => {
+    const fundamentals = { ...branch('fundamentals', 'Fundamentals', 'developer'), lessonCount: 5, lessonsCompleted: 1, nextLesson: { id: 'b', title: 'Lesson b', topic: 'Basics' } };
+    mockFetchJson({ ...TRACK, branches: [fundamentals] });
+    const wrapper = await mountTrack();
+
+    const nextStepIds = nextSteps(wrapper);
+    const nextLesson = wrapper.find('#branch-fundamentals .branch__next-lesson').text();
+    expect([nextStepIds, nextLesson]).toEqual([['branch-fundamentals'], 'Next: Lesson b →']);
+  });
+
   it('marks the first built branch not complete, in words, once the player has a rung', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();

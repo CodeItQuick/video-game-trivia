@@ -375,12 +375,14 @@ const starting = ref<string>();
 
 /**
 QUIZ-656. The first built branch, in the track's order, that is not complete.
-Undefined until the player has a rung anywhere, because before that the role
-test is the way in and keeps the one full accent on the page.
+Undefined until the player has a rung or a completed lesson anywhere, because
+before that the role test is the way in and keeps the one full accent on the
+page. QUIZ-1141: a completed lesson starts the track too, so a reader who has
+not quizzed yet sees the next lesson.
 */
 const nextStepId = computed<string | undefined>(() => {
   const branches = track.value?.branches ?? [];
-  const isUnstarted = branches.every(branch => (branch.rating?.level ?? 0) <= 0);
+  const isUnstarted = branches.every(branch => (branch.rating?.level ?? 0) <= 0 && branch.lessonsCompleted === 0);
   if (isUnstarted) {return;}
   const nextBranch = branches.find(branch => branch.built && !branch.progress?.complete);
   return nextBranch?.id;

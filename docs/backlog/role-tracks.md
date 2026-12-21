@@ -3453,7 +3453,7 @@ drafted tags as a whole-branch attempt. Every sitting before 2026-08-30
 **Shipped:** 2026-12-21. `groupAttempts` in `server/src/quiz-attempts.js` puts a sitting with no `draftedTags` under the branch, so a branch completed before keeps its whole-branch attempt. A sitting drafted to one topic between 2026-08-30 and 2026-12-21 also counts as a branch attempt, because it cannot be told apart. The check is the unit test in `server/tests/quiz-attempts.test.js`, not a route test: no route can store a sitting with no tags now. Mutation testing kills every mutant of the module.
 
 ### QUIZ-1141 · Decide whether the next lesson shows before any quiz
-**Type:** Decision | **Priority:** P3
+**Type:** Decision | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-1120
 **Discovered by:** the adversarial review of E78 to E81 on 2026-12-21. The
 "Next: <lesson>" link of QUIZ-1120 sits on the next-step card. QUIZ-656 marks a
@@ -3462,12 +3462,14 @@ lessons and took no quiz sees no link.
 
 **Value alone:** a reader who has not quizzed yet sees where to go next.
 
-**Not decided:** keep the QUIZ-656 gate, or also mark a next step once a lesson
+**Decided (2026-12-21):** the user chose to also mark a next step once a lesson
 is complete.
 
 **Acceptance Criteria:**
 - The user picks one
 - If the second, a player with one lesson and no quiz sees the next-lesson link
+
+**Shipped:** 2026-12-21. `nextStepId` in `RoleTrack.vue` counts a completed lesson as a started track, as a rung does. A player with one lesson and no quiz sees "Next step" and the next-lesson link, and the role test button loses its full accent. `test/features/role-track/role-track.test.ts` checks it.
 
 ## E79 — The Progress Page
 
@@ -3954,6 +3956,6 @@ scroll.
 | QUIZ-1138 | Lead the progress page with the next activity | E81 Progress Everyone Can Read | P3 | Yes |
 | QUIZ-1139 | Lay out the progress page for a phone | E81 Progress Everyone Can Read | P3 | Yes |
 | QUIZ-1140 | Decide what a branch completed before attempts were kept shows | E78 Progress You Can See | P2 | Yes |
-| QUIZ-1141 | Decide whether the next lesson shows before any quiz | E78 Progress You Can See | P3 | No |
+| QUIZ-1141 | Decide whether the next lesson shows before any quiz | E78 Progress You Can See | P3 | Yes |
 **Shipped:** 2026-12-19. Row `solution_scoping-48` now reads "Using prototype code as production code", as its sources [60] and [61] describe. The bank explanation in `senior.ts` and two lesson strings carried the same reversed wording and now match the row. The citations are regenerated (`d26c342d`).
 
