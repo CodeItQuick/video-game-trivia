@@ -30,14 +30,14 @@ const principalFrontendQuestions = [
     {
         setup: 'A stakeholder installs an accessibility overlay widget, and the page now reports as fully compliant.',
         question: 'What does the overlay reliably fix?',
-        a: 'Full conformance',
-        b: 'Keyboard navigation',
-        c: 'Missing alt text',
-        e: 'Legal exposure',
+        a: 'Full WCAG conformance',
+        b: 'Keyboard focus order',
+        c: 'Alt text gaps',
+        e: 'Legal exposure risk',
         mmr: 400,
         tags: ['Accessibility', 'Tooling'],
         explanation: 'Four evaluations agree on both halves of this. Overlays do fix a narrow class of failures, mainly ' +
-            'missing alt text and unlabelled form fields. They do not deliver conformance: manual keyboard and screen ' +
+            'missing alt text and unlabeled form fields. They do not deliver conformance: manual keyboard and screen ' +
             'reader testing found severe violations remaining, including on pages the overlay itself reported as 100% ' +
             'compliant, and blind users reported the overlay conflicting with their own assistive technology.'
     },
@@ -46,14 +46,14 @@ const principalFrontendQuestions = [
         question: 'What finds the rest?',
         a: 'Stricter thresholds',
         b: 'More scan tools',
-        c: 'Testing with users',
+        c: 'User testing sessions',
         e: 'Longer scan runs',
         mmr: 400,
         tags: ['Accessibility', 'Process'],
         explanation: 'A meta-analysis over 38 studies puts automated coverage under 40% of accessibility problem types on ' +
             'websites and under 20% on mobile applications. A significant share of real problems is found only by ' +
-            'testing with disabled users. Expert inspection sits between the two and is worth doing, which is why it ' +
-            'is the closest wrong answer here rather than a bad idea.'
+            'testing with disabled users. Expert inspection sits between the two. More scanning, with ' +
+            'any tool or threshold, does not reach the problems that only users find.'
     },
     {
         setup: 'Two trained evaluators audit the same page against WCAG and disagree on many success criteria.',
@@ -86,10 +86,10 @@ const principalFrontendQuestions = [
     {
         setup: 'Your team sets one page-speed budget and applies it to every page and every device.',
         question: 'What does that assumption miss?',
-        a: 'Server capacity',
-        b: 'Cache warmth',
+        a: 'Server and network',
+        b: 'Cache and CDN',
         c: 'Familiarity and device',
-        e: 'Bundle size',
+        e: 'Bundle and images',
         mmr: 400,
         tags: ['Load & Field Performance', 'UX'],
         explanation: 'The cost of a given delay is moderated rather than uniform. Familiarity with the site, the breadth of ' +
@@ -108,8 +108,8 @@ const principalFrontendQuestions = [
         tags: ['Load & Field Performance', 'Metrics'],
         explanation: 'Performance and behavioural intentions stopped declining much beyond about four seconds, and attitudes ' +
             'beyond about eight. The cost of delay is non-linear, so the first second is worth far more than the ' +
-            'seventh. That argues for spending the optimisation budget on pages that are close to fast rather than on ' +
-            'the one page that is hopeless.'
+            'seventh. It is one experiment with 196 students, and the explained variance was low ' +
+            'except on the familiar site.'
     },
     {
         setup: 'A page scores 98 in the lab. Field data shows mobile users leaving before it responds.',
@@ -137,7 +137,7 @@ const principalFrontendQuestions = [
         explanation: 'A causal-inference study on web applications put the contribution of code smells to issues, bugs and ' +
             'time-to-release at between 10% and 20%: real and statistically detectable, and not dominant. Related work ' +
             'finds roughly 30% of maintenance problems relating to smelly files, with interactions between coupled ' +
-            'smells explaining more than individual smells do. Worth doing, and not a bug strategy.'
+            'smells explaining more than individual smells do. The effect is real, but it is not a bug strategy.'
     }
 ];
 

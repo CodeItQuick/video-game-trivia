@@ -2,144 +2,136 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const frontendDeveloperQuestions = [
     {
-        setup: 'A stylesheet in the head delays first paint on your page.',
-        question: 'What is paint waiting for?',
-        a: 'Script parsing',
-        b: 'Request waterfall',
-        c: 'CSSOM construction',
-        e: 'Input handling',
+        setup: 'Your page loads quickly on a laptop and slowly on a phone, both on the same network.',
+        question: 'What is the main bottleneck of mobile page loads?',
+        a: 'Network latency',
+        b: 'Server response',
+        c: 'Device computation',
+        e: 'Font downloads',
         mmr: 300,
-        tags: ['Rendering & Runtime Performance', 'Performance'],
-        explanation: 'The browser builds a render tree by combining the DOM with the CSSOM, the object model it parses out of ' +
-            'your CSS. It cannot lay anything out or paint anything until the CSSOM exists, which is why CSS in the ' +
-            'head is render-blocking by design. Scripts block parsing rather than paint, the request order is a symptom ' +
-            'rather than the mechanism, and font loading affects text rendering rather than first paint.'
+        tags: ['Rendering & Runtime Performance', 'Mobile Devices'],
+        explanation: 'Three independent lines of evidence agree. On mobile devices, the work that the device does to run ' +
+            'scripts and build the page is the main bottleneck of page load, while on desktop the network is. Compute ' +
+            'time grows faster than network time on slow processors, and a newer phone changed load time more than a ' +
+            'faster network did.'
     },
     {
-        setup: 'An API returns null for a missing field. Your own object omits the key entirely.',
-        question: 'What is the difference?',
-        a: 'Identical results',
-        b: 'String versus zero',
-        c: 'Explicit versus absent',
-        e: 'DOM versus object',
+        setup: 'A linter flags JavaScript that reassigns variables and assigns values inside if conditions.',
+        question: 'How did those smells rank for fault hazard?',
+        a: 'Lowest of all',
+        b: 'About average',
+        c: 'Highest of all',
+        e: 'Unrelated to faults',
         mmr: 300,
-        tags: ['JavaScript & the DOM', 'Fundamentals'],
-        explanation: 'null is a value somebody chose to put there, meaning the field is known to have no value. A missing key ' +
-            'has nothing there at all, and reading it gives undefined. The two are not identical: null equals undefined ' +
-            'loosely but not strictly, and JSON round-trips them differently. null is not a string and does not become ' +
-            'zero, and reading a missing property is safe rather than an error.'
+        tags: ['JavaScript & the DOM', 'Code Smells'],
+        explanation: 'Two studies, the second a large replication of the first, found variable reassignment and assignment ' +
+            'inside conditions to carry the highest fault hazard rates among JavaScript smells. Reassignment was also the ' +
+            'most common smell. A detection tool defined the smells, so the ranking applies to that definition.'
     },
     {
-        setup: 'Users must switch themes at runtime, with no rebuild and no page reload.',
-        question: 'What do you reach for?',
-        a: 'Sass variables',
-        b: 'Inline styles',
-        c: 'Custom properties',
-        e: 'CSS modules',
+        setup: 'Your theme hard-codes every color instead of using custom properties, the CSS variables that the browser resolves.',
+        question: 'How common were hard-coded values on framework-built sites?',
+        a: 'Under a tenth',
+        b: 'About half',
+        c: 'Nearly every site',
+        e: 'About a quarter',
         mmr: 300,
-        tags: ['CSS & Layout', 'Modern CSS'],
-        explanation: 'CSS custom properties are real values in the browser: they cascade, they inherit, and JavaScript can ' +
-            'rewrite one on the root element to retheme everything that references it. Preprocessor variables resolve ' +
-            'before the CSS ever ships, so nothing is left to change at runtime. Setting every property through inline ' +
-            'styles works but has to touch each element, and CSS modules solve name collisions rather than theming.'
+        tags: ['CSS & Layout', 'Code Smells'],
+        explanation: 'A study of several hundred sites from each of 19 frameworks found hard-coded property values on between ' +
+            '96.9% and 99.6% of sites. Other smells varied more: embedded style rules ranged from about 40% to 90% ' +
+            'between frameworks. A framework does not keep this smell out of the CSS that it ships.'
     },
     {
-        setup: 'A teammate says the Virtual DOM makes React fast.',
-        question: 'What would you add?',
-        a: 'Nothing needed',
-        b: 'Server caching',
-        c: 'Convenience over speed',
-        e: 'Frame batching',
+        setup: 'A teammate says React is the fastest of the major front-end frameworks, so the choice is settled.',
+        question: 'What do benchmark studies of Angular, React and Vue show?',
+        a: 'React is fastest',
+        b: 'Angular is fastest',
+        c: 'None is fastest',
+        e: 'Vue is fastest',
         mmr: 300,
         tags: ['Frameworks & Tooling', 'Performance'],
-        explanation: 'A hand-written targeted DOM update beats the Virtual DOM every time, because the Virtual DOM does extra ' +
-            'work first: build a tree, diff it, then apply the result. What it buys is that the minimal update happens ' +
-            'automatically, from code that just describes the output. That is a convenience win rather than a speed ' +
-            'win. It does not cache on the server, and JSX compiling to function calls is a separate build step.'
+        explanation: 'The studies disagree with each other. One ranked Angular first and React last on table work, another ' +
+            'found React slightly faster than Vue, and two energy studies picked different winners. They used small ' +
+            'purpose-built apps and different versions, so no framework is reliably fastest across them.'
     },
     {
-        setup: 'You need a row of items evenly spaced and vertically centred, wrapping on narrow screens.',
-        question: 'Which layout system fits?',
-        a: 'Absolute positioning',
-        b: 'Column grid',
-        c: 'Single-axis flex',
-        e: 'Normal flow',
+        setup: 'Your row of flex items fits in English. The site ships in German and Japanese next.',
+        question: 'What share of internationalized pages had translation layout failures?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Over three quarters',
+        e: 'About a third',
         mmr: 300,
-        tags: ['CSS & Layout', 'Layout'],
-        explanation: 'Everything asked for happens along one axis: distributing space between items, aligning them across that ' +
-            'axis, and wrapping to a new line when the space runs out. That is what flexbox is for, and one container ' +
-            'with three properties covers it. Absolute positioning takes the items out of flow and needs JavaScript to ' +
-            'keep up with resizing, a fixed column system fights the wrapping, and normal flow does none of it.'
+        tags: ['CSS & Layout', 'Internationalization'],
+        explanation: 'A study of 449 real internationalized pages found failures from text that grows or shrinks in ' +
+            'translation to be frequent and wide-ranging in severity. A later report puts them on over 75% of such ' +
+            'pages. The work comes from one research group.'
     },
     {
-        setup: 'Legal asks whether your site is WCAG AA compliant.',
-        question: 'What are they asking about?',
-        a: 'Test framework',
-        b: 'Browser parity',
-        c: 'Conformance level',
-        e: 'Contrast modes',
+        setup: 'Legal asks whether your site meets WCAG AA. Scans of education and government sites are the benchmark.',
+        question: 'Which level did most of those scanned sites fail?',
+        a: 'Level AAA only',
+        b: 'Level AA only',
+        c: 'Level A',
+        e: 'No level',
         mmr: 300,
         tags: ['Accessibility', 'WCAG'],
-        explanation: 'WCAG is a published W3C standard with three conformance levels, A, AA and AAA, and AA is the middle one ' +
-            'that regulation and procurement usually name. The question is therefore whether the site meets that ' +
-            'level\'s success criteria. Contrast is one of those criteria rather than the whole of it, and no test ' +
-            'framework or lint rule can answer for conformance, since much of it needs human judgement.'
+        explanation: 'A systematic review and a large scan found that most real sites fail Level A, the lowest WCAG level, so ' +
+            'failing AA is the normal case. Both skew toward education and government sites, which are under legal ' +
+            'obligation and so probably better than average. An honest answer to legal starts from that baseline.'
     },
     {
-        setup: 'A half-filled form must survive a page refresh but vanish when the tab closes.',
-        question: 'Which store fits?',
-        a: 'Local storage',
-        b: 'Session cookies',
-        c: 'Session storage',
-        e: 'Manual clearing',
+        setup: 'Your code review finds a call to eval, which runs a string as code. A teammate says nobody does that anymore.',
+        question: 'What share of measured websites called eval?',
+        a: 'Almost none',
+        b: 'About one in twenty',
+        c: 'Over two fifths',
+        e: 'Nearly all',
         mmr: 300,
-        tags: ['JavaScript & the DOM', 'Storage'],
-        explanation: 'sessionStorage is scoped to the tab: it survives a reload and is discarded when that tab closes, which is ' +
-            'exactly the lifetime described. localStorage persists until something deletes it, so it needs cleanup code ' +
-            'that will not run if the tab is closed abruptly. A session cookie is scoped to the browser session rather ' +
-            'than the tab, and it travels with every request. Neither store is encrypted.'
+        tags: ['JavaScript & the DOM', 'Dynamic Code'],
+        explanation: 'A measurement of 6,805 sites found more than 44% calling eval, and another recorded over half a million ' +
+            'eval calls on more than 10,000 sites. Sites generated scripts through document.write and innerHTML more ' +
+            'often than through DOM methods. Both measurements are older, so the share today is not measured.'
     },
     {
-        setup: 'Your product page ships 40 images. Only three are visible when the page loads.',
-        question: 'Which fix targets the unseen images?',
-        a: 'Blocking render',
-        b: 'CSS pruning',
-        c: 'Lazy loading',
-        e: 'CSS hiding',
+        setup: 'Your product page ships 40 images. A large web measurement compared page properties against load behavior.',
+        question: 'Which property predicted load behavior best?',
+        a: 'Total bytes',
+        b: 'Origin count',
+        c: 'Object count',
+        e: 'Font count',
         mmr: 300,
-        tags: ['Load & Field Performance', 'Web APIs'],
-        explanation: 'Thirty-seven of the images are not needed yet, so the fix is to fetch each one only as it approaches the ' +
-            'viewport. The loading attribute set to lazy gets this from the browser with no script. Hiding the ' +
-            'offscreen images with CSS does not stop the download, since display none still fetches, and blocking ' +
-            'render until everything parses makes the problem worse. Trimming CSS helps a different bottleneck.'
+        tags: ['Load & Field Performance', 'Page Composition'],
+        explanation: 'A large measurement of the current web found the number of objects on a page to be the strongest ' +
+            'predictor of its load behavior, ahead of total bytes and the number of origins. These correlations have ' +
+            'weakened since 2011. The study does not test whether fewer objects speed up a given site, so measure that ' +
+            'on your own page.'
     },
     {
-        setup: 'You are laying out a page skeleton with a header, sidebar, main region and footer.',
-        question: 'Which system fits the frame?',
-        a: 'Flexbox alone',
-        b: 'Print stylesheet',
-        c: 'CSS Grid',
-        e: 'Nested flexbox',
+        setup: 'A teammate plans a refactor of duplicated CSS that keeps every page looking the same. They expect much smaller files.',
+        question: 'What size reduction did such refactoring give in studies?',
+        a: 'About half',
+        b: 'About a third',
+        c: 'About 8 percent',
+        e: 'About 90 percent',
         mmr: 300,
-        tags: ['CSS & Layout', 'Layout'],
-        explanation: 'A page skeleton is a two-dimensional problem: rows and columns have to line up with each other, and grid ' +
-            'is the system that controls both at once, with named areas making the frame readable. Flexbox is ' +
-            'one-dimensional, so building the same frame from it means nesting containers and re-deriving the ' +
-            'alignment by hand. Grid needs no fixed column count and has had browser support for years.'
+        tags: ['CSS & Layout', 'Refactoring'],
+        explanation: 'Refactoring of duplicated CSS on 38 web applications cut file size by about 8% on average. A separate ' +
+            'tool that removes redundant rules averaged 7.75%, at most 17.83%. The studies measured size only. A refactor ' +
+            'can still help maintenance, but a large drop in bytes is not what it delivered.'
     },
     {
-        setup: 'A setTimeout with a zero delay runs after a .then() you queued later.',
-        question: 'Why that order?',
-        a: 'Timer deprioritisation',
-        b: 'Fetch precedence',
-        c: 'Microtask drain',
-        e: 'Node behaviour',
+        setup: 'Your Node.js service mixes promise chains and async functions, and some promises are never awaited.',
+        question: 'What did 20 popular repositories show about async anti-patterns?',
+        a: 'Rare and harmless',
+        b: 'Common but unfixable',
+        c: 'Common and refactorable',
+        e: 'Rare and fatal',
         mmr: 300,
         tags: ['JavaScript & the DOM', 'Async'],
-        explanation: 'Promise callbacks go on the microtask queue and timers go on the macrotask queue. After the current task ' +
-            'finishes, the engine drains every microtask before it picks up the next macrotask, so a promise queued ' +
-            'later still runs first. This is the specified event loop, the same in browsers and in Node rather than ' +
-            'peculiar to either, and no scheduler is demoting timers.'
+        explanation: 'A study of 20 popular repositories found 2.6 thousand anti-pattern instances in promise and async code, ' +
+            'and refactoring removed the majority of a checked subset. A second study found common promise ' +
+            'anti-patterns in 12 applications. Both studied mainly Node.js code rather than browser code.'
     }
 ];
 exports.default = frontendDeveloperQuestions;
