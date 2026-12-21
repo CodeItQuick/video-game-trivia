@@ -772,7 +772,7 @@ This epic can run in a parallel worktree beside E71 and E72 once E70 is complete
 ---
 
 ### QUIZ-1050 · Group the Pilots & Handover bank into categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** none
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -784,6 +784,8 @@ Declare the categories in `pilot-delivery-categories.ts` with `converting-a-bank
 - Every question carries the category as its first tag
 - `bank-grid.mjs` prints the grid
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** `pilot-delivery-categories.ts` declares Pilots & Success Criteria, Go-Live & Adoption, Handover & Knowledge Transfer, Handover Documentation and Path to Production, with five rejected lines. Every question carries its category first. The grid reads 7, 4, 16, 8 and 5, with 5 of 20 cells empty, and the bank waits in `UNDER_CONVERSION`.
 
 ---
 
@@ -1719,7 +1721,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1047 | Grow the Systems Integration bank, round 3 of five | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1048 | Grow the Systems Integration bank, round 4 of five | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1049 | Grow the Systems Integration bank, round 5 of five | E72 Systems Integration Bank Depth | P2 | Yes |
-| QUIZ-1050 | Group the Pilots & Handover bank into categories | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1050 | Group the Pilots & Handover bank into categories | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1051 | Hold the Pilots & Handover tiers level and ratchet a per-category floor | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1052 | Take the Pilots & Handover ledger to L3 | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1053 | Harvest the folklore the Pilots & Handover distractors need | E73 Pilots & Handover Bank Depth | P2 | No |

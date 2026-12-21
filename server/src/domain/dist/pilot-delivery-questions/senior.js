@@ -9,7 +9,7 @@ const seniorQuestions = [
         c: 'Better outcomes',
         e: 'Slower delivery',
         mmr: 300,
-        tags: ['Success Criteria', 'Pilot Evaluation'],
+        tags: ['Pilots & Success Criteria', 'Pilot Evaluation'],
         explanation: 'A study of 36 Australian companies found that firms which defined success criteria formally and ' +
             'then measured them had better IT project outcomes and used resources better. One later implementation ' +
             'agreed. The link is correlational, so it does not prove that the criteria caused the gains.'
@@ -22,7 +22,7 @@ const seniorQuestions = [
         c: 'Client usage',
         e: 'Code style',
         mmr: 300,
-        tags: ['Success Criteria', 'Project Success'],
+        tags: ['Pilots & Success Criteria', 'Project Success'],
         explanation: 'A 2021 systematic review and a 2024 survey of experienced project managers agree that IT project ' +
             'success has no agreed definition. Time, cost and scope alone miss outcomes after the project, such as ' +
             'whether the client uses what was delivered. With objective post-project criteria, the 2024 survey found ' +
@@ -36,7 +36,7 @@ const seniorQuestions = [
         c: 'Direct observation',
         e: 'Equal results',
         mmr: 300,
-        tags: ['Knowledge Transfer', 'Transfer Mechanisms'],
+        tags: ['Handover & Knowledge Transfer', 'Transfer Mechanisms'],
         explanation: 'Laboratory experiments in one 2010 dissertation compared three transfer mechanisms. Observation ' +
             'gave better transition performance than training, and training better than a manual. How codified the ' +
             'knowledge was and how complex the task was changed the size of the gaps. A manual was the weakest of the three.'
@@ -49,7 +49,7 @@ const seniorQuestions = [
         c: 'Continued dependence',
         e: 'Fewer incidents',
         mmr: 300,
-        tags: ['Knowledge Transfer', 'Formal and Informal'],
+        tags: ['Handover & Knowledge Transfer', 'Formal and Informal'],
         explanation: 'Three ERP cases found that documents were the main carrier of technical knowledge, but without ' +
             'people who moved between teams the support team stayed dependent on the project team. A 2021 model treats ' +
             'documents and personal contact as working together. Knowledge transfer needs both formal and informal mechanisms.'
@@ -62,7 +62,7 @@ const seniorQuestions = [
         c: 'Shifting risks',
         e: 'Growing risks',
         mmr: 300,
-        tags: ['Transition', 'Transition Phases'],
+        tags: ['Handover & Knowledge Transfer', 'Transition Phases'],
         explanation: 'A four-year transition from Europe to India moved through four phases, and a utility case moved ' +
             'through three. In both, the knowledge at risk and the decisions needed changed from phase to phase. One ' +
             'checklist for the whole transition misses risks that only appear later.'
@@ -75,7 +75,7 @@ const seniorQuestions = [
         c: 'Vendor opportunism',
         e: 'Contract length',
         mmr: 300,
-        tags: ['Transition', 'Vendor Switching'],
+        tags: ['Handover & Knowledge Transfer', 'Vendor Switching'],
         explanation: 'A study of three projects with 22 interviews found that opportunism by the outgoing vendor ' +
             'threatened the transition when engineers onboarded their own replacement. The relationship between the ' +
             'two vendors moderated that threat. Relationship factors also appear among the factors for knowledge ' +
@@ -89,7 +89,7 @@ const seniorQuestions = [
         c: 'It persists',
         e: 'It disappears',
         mmr: 300,
-        tags: ['Continuous Delivery', 'Documentation'],
+        tags: ['Handover Documentation', 'Documentation'],
         explanation: 'A 2021 mapping of 63 studies found that continuous software development treats documentation as ' +
             'waste and lets it drift from the software. Its practices did not solve knowledge loss during maintenance. ' +
             'Agile practitioners in another survey reported too little documentation in their projects.'
@@ -102,7 +102,7 @@ const seniorQuestions = [
         c: 'Still useful',
         e: 'Actively harmful',
         mmr: 300,
-        tags: ['Documentation', 'Staleness'],
+        tags: ['Handover Documentation', 'Staleness'],
         explanation: 'In a survey of 48 professionals, practitioners ranked up-to-dateness among the most important ' +
             'qualities of documentation. The same people said that documents which were not fully current still ' +
             'worked. An industrial case also found that accuracy and current information had the most impact on ' +
@@ -116,7 +116,7 @@ const seniorQuestions = [
         c: 'Infrastructure and integration',
         e: 'Team size',
         mmr: 300,
-        tags: ['ML Deployment', 'Legacy Integration'],
+        tags: ['Path to Production', 'Legacy Integration'],
         explanation: 'A 2024 survey of 188 respondents in 25 countries named the architecture of production ' +
             'infrastructure and integration with legacy applications as problems of machine learning deployment. A ' +
             'survey of published deployment cases agrees. Model accuracy is not where these projects get stuck.'
@@ -129,7 +129,7 @@ const seniorQuestions = [
         c: 'New infrastructure needed',
         e: 'Notebook licensing',
         mmr: 300,
-        tags: ['ML Deployment', 'Prototype to Production'],
+        tags: ['Path to Production', 'Prototype to Production'],
         explanation: 'Interviews with 13 machine learning practitioners in 2026 found that moving a notebook to ' +
             'production repays a debt that the notebook format makes unavoidable. Much of the work is new ' +
             'infrastructure that replaces the oversight the notebook gave. A plan that budgets only for code cleanup ' +

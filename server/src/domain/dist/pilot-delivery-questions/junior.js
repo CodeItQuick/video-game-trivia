@@ -9,7 +9,7 @@ const juniorQuestions = [
         c: 'Frequent stalling',
         e: 'Instant scale-up',
         mmr: 100,
-        tags: ['Pilot Scale-up', 'Pilot Results'],
+        tags: ['Pilots & Success Criteria', 'Pilot Results'],
         explanation: 'Studies of health and care technology followed programs for up to three years. Many pilots did not ' +
             'scale up, spread or last, and programs that were complex in several ways rarely became routine service. ' +
             'A pilot that worked does not predict success at full scale, because a pilot gets extra support and a ' +
@@ -23,7 +23,7 @@ const juniorQuestions = [
         c: 'Different problems',
         e: 'Same problems',
         mmr: 100,
-        tags: ['Pilot Design', 'Pilot Results'],
+        tags: ['Pilots & Success Criteria', 'Pilot Results'],
         explanation: 'Case studies of health information system pilots found that a pilot has problems of its own: ' +
             'scope, unexpected technical faults and keeping users committed. In one case, early faults drove users ' +
             'away, and they did not return after the fixes. A failed pilot can teach almost nothing about the full system.'
@@ -36,7 +36,7 @@ const juniorQuestions = [
         c: 'About eighteen months',
         e: 'About three months',
         mmr: 100,
-        tags: ['Go-Live', 'Benefits Realization'],
+        tags: ['Go-Live & Adoption', 'Benefits Realization'],
         explanation: 'Four companies tracked their key figures for 24 months after an ERP go-live. Performance dropped ' +
             'in the first months, and the benefits arrived after 18.5 months on average. Go-live is not the end of a ' +
             'delivery, and a team that leaves at go-live leaves before the benefits arrive.'
@@ -49,7 +49,7 @@ const juniorQuestions = [
         c: 'Usage and impact',
         e: 'Only support costs',
         mmr: 100,
-        tags: ['Go-Live', 'User Learning'],
+        tags: ['Go-Live & Adoption', 'User Learning'],
         explanation: 'Surveys of over 1,400 ERP users found that learning after implementation raised how much people ' +
             'used the system and its impact on their work. The data was self-reported and came from one research ' +
             'group, so take it as a clear direction, not a measured effect size.'
@@ -62,7 +62,7 @@ const juniorQuestions = [
         c: 'Often still useful',
         e: 'Safe to delete',
         mmr: 100,
-        tags: ['Documentation', 'Staleness'],
+        tags: ['Handover Documentation', 'Staleness'],
         explanation: 'Studies of how software engineers use documentation found that out-of-date documents remained ' +
             'useful in many circumstances. Practitioners called documents that were not fully current an effective ' +
             'resource. This holds for human readers. A model that reads wrong documentation is a different case.'
@@ -75,7 +75,7 @@ const juniorQuestions = [
         c: 'Updates lag',
         e: 'Kept for APIs',
         mmr: 100,
-        tags: ['Documentation', 'Maintenance'],
+        tags: ['Handover Documentation', 'Maintenance'],
         explanation: 'Engineers do not update documentation as promptly or as completely as managers ask. Studies from ' +
             '2003 found this, a 2021 mapping of 63 studies named documentation out of sync as a challenge, and a 2023 ' +
             'study of over 3,000 GitHub projects found outdated references common. Plan for drift.'
@@ -88,7 +88,7 @@ const juniorQuestions = [
         c: 'Source code',
         e: 'Requirements specification',
         mmr: 100,
-        tags: ['Documentation', 'Information Sources'],
+        tags: ['Handover Documentation', 'Information Sources'],
         explanation: 'An industrial case with 55 documents, 1,630 revisions and 25 staff found that engineers in ' +
             'maintenance preferred source code as their information source. They consulted technical documentation ' +
             'least. This is one case study, so take it as a likely pattern, not a law.'
@@ -101,7 +101,7 @@ const juniorQuestions = [
         c: 'Too little documentation',
         e: 'Conversation suffices',
         mmr: 100,
-        tags: ['Agile Documentation', 'Documentation'],
+        tags: ['Handover Documentation', 'Documentation'],
         explanation: 'In a survey of 79 agile practitioners in 13 countries, most rated documentation as important and ' +
             'said that their projects had too little of it. A 2023 review of 74 studies found a minimal level of ' +
             'documentation essential. Working software over documentation never meant no documentation.'
@@ -114,7 +114,7 @@ const juniorQuestions = [
         c: 'Personal mentoring',
         e: 'Training courses',
         mmr: 100,
-        tags: ['Onboarding', 'Mentoring'],
+        tags: ['Handover & Knowledge Transfer', 'Mentoring'],
         explanation: 'At one agile company, newcomers named mentoring as the most important part of onboarding, in 39 ' +
             'survey answers and 18 interviews. Mentored students in nine open-source projects tell the same story. ' +
             'The samples are small, but they point one way.'
@@ -127,7 +127,7 @@ const juniorQuestions = [
         c: 'The mentored engineer',
         e: 'Whoever is senior',
         mmr: 100,
-        tags: ['Onboarding', 'Mentoring'],
+        tags: ['Handover & Knowledge Transfer', 'Mentoring'],
         explanation: 'In nine open-source projects with more than 120 students, newcomers who got deliberate mentoring ' +
             'became active earlier than newcomers who entered without it. Across 48,402 starter issues, expert ' +
             'involvement also went with successful contributions.'
