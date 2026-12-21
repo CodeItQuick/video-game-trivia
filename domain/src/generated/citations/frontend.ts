@@ -7,6 +7,25 @@
 import type { PracticeCitation } from '../practice-citations.js';
 
 export const citations: Readonly<Record<string, PracticeCitation[]>> = {
+    "At which stage were shoppers most sensitive to slowdown?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-26",
+            "claim": "Sensitivity to slowdown varies across a single session, and is highest at the checkout stage",
+            "grade": "moderate",
+            "boundary": "One online retailer, observational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Need for Speed: The Impact of In-Process Delays on Customer Behavior in Online Retail",
+                    "url": "https://consensus.app/papers/details/05bb8ce52f185cd58e2f8e933fe956ac/?utm_source=claude_desktop",
+                    "authors": "Santiago Gallino et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "At worst, how much of npm can one removal affect?": [
         {
             "area": "frontend",
@@ -22,6 +41,58 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:788a1c6b-4842-4660-afa9-578846a8a703/?utm_source=claude_desktop",
                     "authors": "Md Atique Reza Chowdhury",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Did Google's thresholds show up in the user ratings?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-50",
+            "claim": "In controlled crowdsourcing studies, Core Web Vitals predicted users' web quality of experience less well than page load time and Speed Index did, and Google's poor, moderate and good thresholds did not show in user ratings.",
+            "grade": "moderate",
+            "boundary": "One study [65] with Lighthouse measurements on the top 50 Tranco pages plus crowdsourced ratings on three custom pages. The authors note that Google's work used field engagement, a different outcome, which can explain the gap. FID has since been replaced by INP, which this study did not test.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "A Vital Improvement? Relating Google's Core Web Vitals to Actual Web QoE",
+                    "url": "https://consensus.app/papers/details/w:3f3ee4fd-9779-4f63-97e8-b632f0cd3be3/?utm_source=claude_desktop",
+                    "authors": "Nikolas Wehner",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "For which waits did interactive loading screens help most?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-56",
+            "claim": "A blank screen during loading is perceived as the slowest wait, and animated or interactive loading feedback makes the same wait feel shorter, with the largest gain for long waits.",
+            "grade": "moderate",
+            "boundary": "[70] showed 21 participants six techniques at a fixed 5 seconds: 52.4% rated the blank page slow or very slow. [68] found interactive loading screens shortened perceived time against passive ones, most for long waits. [67] found pages with no animation rated lower than pages with animation, in 60 participants. All are small experiments. This narrows frontend-13 to the choice of loading indicator.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "Improving perceived performance of loading screens through animation",
+                    "url": "https://consensus.app/papers/details/w:15cee30f-d725-47d7-bee3-9d8a3afb2d65/?utm_source=claude_desktop",
+                    "authors": "Samantha Persson",
+                    "year": 2019
+                },
+                {
+                    "n": 68,
+                    "title": "The effects of mobile applications’ passive and interactive loading screen types on waiting experience",
+                    "url": "https://consensus.app/papers/details/w:f6fd7a95-1103-42d3-a081-c7212311b218/?utm_source=claude_desktop",
+                    "authors": "Anping Cheng",
+                    "year": 2023
+                },
+                {
+                    "n": 70,
+                    "title": "A Percepção do Tempo de Espera em Aplicações Digitais: Um Estudo Comparativo de Estratégias de Carregamento",
+                    "url": "https://consensus.app/papers/details/w:d77ad34b-e223-4760-967e-d3e34b3ef438/?utm_source=claude_desktop",
+                    "authors": "André Roberto Simões F. Costa and Felipe de Castro Belém",
+                    "year": 2025
                 }
             ]
         }
@@ -223,6 +294,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did any usage correlate with bug proneness?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-121",
+            "claim": "In TypeScript applications, more use of the any type correlates with worse code quality, understandability and bug resolution time, but the correlations are small and not with bug proneness",
+            "grade": "moderate",
+            "boundary": "One study [139]. Spearman's rho was between 0.17 and 0.26",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "To type or not to type? a systematic comparison of the software quality of JavaScript and typescript applications on GitHub",
+                    "url": "https://consensus.app/papers/details/w:ff4d24ed-5810-4b63-bf1c-7a88d7458774/?utm_source=claude_desktop",
+                    "authors": "Justus Bogner and Manuel Merkel",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "How did automated layout comparison do against manual checks?": [
         {
             "area": "frontend",
@@ -249,6 +339,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did CDN URLs compare on known vulnerable versions?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-81",
+            "claim": "Packages compiled into a bundle are updated faster than the same packages included from a public CDN",
+            "grade": "moderate",
+            "boundary": "[111] crawled the Tranco top 100,000 and found bundled packages updated significantly faster longitudinally, with CDN URLs 7 to 10 times more likely to include a known vulnerable version. The authors caution that a few large vendors drive much of the timely updating",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Insecure Ingredients? Exploring Dependency Update Patterns of Bundled JavaScript Packages on the Web",
+                    "url": "https://consensus.app/papers/details/w:53a0333f-b3e5-4d80-91a3-d39ca0527c0b/?utm_source=claude_desktop",
+                    "authors": "Ben Swierzy",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How did Core Web Vitals predict ratings against Speed Index?": [
         {
             "area": "frontend",
@@ -264,6 +373,42 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:3f3ee4fd-9779-4f63-97e8-b632f0cd3be3/?utm_source=claude_desktop",
                     "authors": "Nikolas Wehner",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How did implicit conversions compare in number with explicit ones?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-126",
+            "claim": "Implicit type coercion is used constantly in real JavaScript and is almost always harmless: 80.42% of function executions perform a coercion and 98.85% of coercions are likely harmless",
+            "grade": "moderate",
+            "boundary": "One dynamic-analysis study [165] of hundreds of programs including real web applications. There were 269 coercions for each explicit conversion. Harmless was judged by the researchers. A small set of rare coercions was potentially harmful",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "The Good, the Bad, and the Ugly: An Empirical Study of Implicit Type Conversions in JavaScript",
+                    "url": "https://consensus.app/papers/details/w:035e36bf-5c18-4ee4-8277-53b3081aefda/?utm_source=claude_desktop",
+                    "authors": "Michael Pradel and Koushik Sen",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "frontend",
+            "claimId": "frontend-132",
+            "claim": "Implicit type coercion in JavaScript is error-prone and so is rarely used in real code",
+            "grade": "folklore",
+            "boundary": "Documented as common by [165], which states that it is common to assume coercions are error-prone and rarely used, and that type systems prohibit them on that basis. Contradicted by [165], where 80.42% of function executions perform a coercion and 98.85% of coercions are likely harmless. One source both documents and contradicts",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "The Good, the Bad, and the Ugly: An Empirical Study of Implicit Type Conversions in JavaScript",
+                    "url": "https://consensus.app/papers/details/w:035e36bf-5c18-4ee4-8277-53b3081aefda/?utm_source=claude_desktop",
+                    "authors": "Michael Pradel and Koushik Sen",
+                    "year": 2015
                 }
             ]
         }
@@ -287,6 +432,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did npm compare with PyPI on trivial packages?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-75",
+            "claim": "Trivial packages that implement only a few lines of code are common in npm, about one package in six",
+            "grade": "moderate",
+            "boundary": "[105] mined more than 230,000 npm packages: 16.8% are trivial and their use is increasing. [106] extended this to more than 500,000 packages, 16.0% in npm against 10.5% in PyPI. [108] confirms 16.8% in the dependency network. One research group, one definition of trivial",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "Why do developers use trivial packages? an empirical case study on npm",
+                    "url": "https://consensus.app/papers/details/w:da477697-d83d-4165-a405-a94f808ba7a4/?utm_source=claude_desktop",
+                    "authors": "Rabe Abdalkareem",
+                    "year": 2017
+                },
+                {
+                    "n": 106,
+                    "title": "On the impact of using trivial packages: an empirical case study on npm and PyPI",
+                    "url": "https://consensus.app/papers/details/w:35747beb-01b9-4573-85c6-27407acffc80/?utm_source=claude_desktop",
+                    "authors": "Rabe Abdalkareem",
+                    "year": 2020
+                },
+                {
+                    "n": 108,
+                    "title": "On the Untriviality of Trivial Packages: An Empirical Study of npm JavaScript Packages",
+                    "url": "https://consensus.app/papers/details/w:788a1c6b-4842-4660-afa9-578846a8a703/?utm_source=claude_desktop",
+                    "authors": "Md Atique Reza Chowdhury",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "How did one study describe a user's experience of waiting?": [
         {
             "area": "frontend",
@@ -302,6 +480,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d1d8d5e60bb75dc89f7265aacd05fea0/?utm_source=claude_desktop",
                     "authors": "Hamed Z. Jahromi et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "How did Shopify and WooCommerce sites compare?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-51",
+            "claim": "Field Core Web Vitals pass rates differ widely by e-commerce platform: in August 2026, 76.5% of Shopify sites passed all three metrics on mobile against 39.5% of WooCommerce sites and 53.0% of all websites.",
+            "grade": "moderate",
+            "boundary": "One dataset [66] built from Chrome UX Report data through HTTP Archive, deposited on Zenodo and not peer reviewed. Platform is detected from the home page only. It is correlational and does not separate the platform from hosting or site owner choices.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Ecommerce site speed by platform: Core Web Vitals from real visitors, 2020-2026",
+                    "url": "https://consensus.app/papers/details/w:9d7177bd-b521-4bd5-a8d2-081c6f7638ef/?utm_source=claude_desktop",
+                    "authors": "Adrian Wadowski",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "How did testing diversity change with experience?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-40",
+            "claim": "Developers who are more familiar with accessibility guidelines implement significantly more accessibility features, and testing diversity grows with experience.",
+            "grade": "moderate",
+            "boundary": "One survey of 110 mobile developers in 43 countries [51], with statistical comparison. [59] supports the role of education in guideline use for student developers. Self-reported features, not audited apps. Correlation, not cause.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Practitioner Views on Mobile App Accessibility: Practices and Challenges",
+                    "url": "https://consensus.app/papers/details/w:f07b9029-9e71-4954-9ac3-9d2488cddfdc/?utm_source=claude_desktop",
+                    "authors": "Amila Indika",
+                    "year": 2026
+                },
+                {
+                    "n": 59,
+                    "title": "Perceptions of web accessibility guidelines by student website and app developers",
+                    "url": "https://consensus.app/papers/details/w:80a1acc6-1b85-4c34-96b1-d993ba297e7f/?utm_source=claude_desktop",
+                    "authors": "Shiya Cao and Eleanor T. Loiacono",
+                    "year": 2021
                 }
             ]
         }
@@ -328,6 +551,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/4b209234f93e5c55b886030882fcf729/?utm_source=claude_desktop",
                     "authors": "David Johannes et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "How did user problems relate to WCAG conformance?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-34",
+            "claim": "Problems that disabled users actually meet on websites show no significant relationship to most WCAG conformance measures, and many user problems are not covered by the guidelines at all.",
+            "grade": "moderate",
+            "boundary": "One task-based study [49] of 16 websites with 64 print-disabled users (32 blind, 19 partially sighted, 13 dyslexic), which logged 3,012 problems and compared them against WCAG 1.0 and 2.0 audits. A study with 11 blind users on web widgets [79] also found gaps between barriers and WCAG plus ARIA guidance. Both predate WCAG 2.1 and 2.2.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Disabled people and the Web: User-based measurement of accessibility",
+                    "url": "https://consensus.app/papers/details/w:e6a4a801-dfe2-499b-b2e2-9aef9f2356a3/?utm_source=claude_desktop",
+                    "authors": "André Pimenta Freire",
+                    "year": 2012
+                },
+                {
+                    "n": 79,
+                    "title": "Correlating Navigation Barriers on Web 2.0 with Accessibility Guidelines",
+                    "url": "https://consensus.app/papers/details/w:7871ac3e-4ed1-47da-8073-dbee848c6940/?utm_source=claude_desktop",
+                    "authors": "Letícia Seixas Pereira and Dominique Archambault",
+                    "year": 2018
                 }
             ]
         }
@@ -422,6 +671,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How fast were the Stylette users by comparison?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-73",
+            "claim": "CSS is hard for novices because property names often do not reveal their visual effect, and browser developer tools alone leave most novice styling tasks unfinished",
+            "grade": "moderate",
+            "boundary": "[103] ran a between-subjects study with 40 participants: 7 of 20 developer-tools users finished all changes against 16 of 20 Stylette users, who were also 35% faster. Participants struggled most with properties such as border-radius and padding. Novice end users, not professional developers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "Stylette: Styling the Web with Natural Language",
+                    "url": "https://consensus.app/papers/details/w:0f5316ae-4fee-4f24-a061-1bb4ba3d9577/?utm_source=claude_desktop",
+                    "authors": "Tae Soo Kim",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How had those correlations changed since 2011?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-47",
+            "claim": "The number of objects on a page remains the strongest predictor of its load behavior, ahead of total bytes and number of origins, although these correlations have weakened since 2011.",
+            "grade": "moderate",
+            "boundary": "One large measurement study [71]. It does not test whether reducing objects changes load time on a given site.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "A Fresh Look at Website Complexity",
+                    "url": "https://consensus.app/papers/details/w:1c2c439c-dc7d-4753-9b78-9a19fb9190e0/?utm_source=claude_desktop",
+                    "authors": "Adrian Kunz",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How large did framework performance gaps get on one task?": [
         {
             "area": "frontend",
@@ -486,6 +773,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How long did those smells usually stay in the code?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-17",
+            "claim": "JavaScript code smells are usually introduced at the moment the file is created and then persist for a long time",
+            "grade": "moderate",
+            "boundary": "One large study; matches the same finding in `code_quality-13` for other languages, which is corroboration across areas rather than replication",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "A large-scale empirical study of code smells in JavaScript projects",
+                    "url": "https://consensus.app/papers/details/4b209234f93e5c55b886030882fcf729/?utm_source=claude_desktop",
+                    "authors": "David Johannes et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "How many cores did a mobile browser use during page load?": [
         {
             "area": "frontend",
@@ -508,6 +814,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:4781c147-928b-4866-b4be-7f2be6609c1d/?utm_source=claude_desktop",
                     "authors": "Cosmin Radoi",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "How many detected errors did the average page carry?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-30",
+            "claim": "An automated scan of nearly three million web pages found an average of 30 accessibility errors per page, with only 0.5% of pages free of detected errors and 63% carrying at least 10.",
+            "grade": "moderate",
+            "boundary": "One very large cross-sectional study from 2021 data [43], using one ACT-rules tool. The authors note that WebAIM reported 51.4 errors per page with a different tool, so the count is tool-dependent but the shape matches. Automated detection only, so the real figure is worse. It does not measure user impact.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "A large-scale web accessibility analysis considering technology adoption",
+                    "url": "https://consensus.app/papers/details/w:e9802d72-609e-4874-a193-bfaf9b94b8ec/?utm_source=claude_desktop",
+                    "authors": "Beatriz Martins and Carlos Duarte",
+                    "year": 2023
                 }
             ]
         }
@@ -553,6 +878,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:0f5316ae-4fee-4f24-a061-1bb4ba3d9577/?utm_source=claude_desktop",
                     "authors": "Tae Soo Kim",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How many of the 20 pages had harmful AJAX races?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-124",
+            "claim": "Harmful event races still occur on many widely used websites, especially during page initialization and around AJAX responses",
+            "grade": "moderate",
+            "boundary": "[157] found 1085 initialization races on 100 sites, and of 218 checked by hand, 111 caused uncaught exceptions and at least 47 affected functionality. [158] found harmful AJAX races in 12 of 20 pages. Same research group. Read with the benign majority in the row above",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "Practical Initialization Race Detection for JavaScript Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d81252e3-2d95-41b5-8add-9bd27bf18826/?utm_source=claude_desktop",
+                    "authors": "Christoffer Quist Adamsen",
+                    "year": 2017
+                },
+                {
+                    "n": 158,
+                    "title": "Practical AJAX race detection for JavaScript web applications",
+                    "url": "https://consensus.app/papers/details/w:9e559a63-fbfe-44fe-adeb-a5156245c74e/?utm_source=claude_desktop",
+                    "authors": "Christoffer Quist Adamsen",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "How many of those pages had layout failures?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-68",
+            "claim": "Responsive layout failures are common in live production pages, and manual spot-checking at popular viewport widths misses a substantial share of them",
+            "grade": "moderate",
+            "boundary": "[94] found failures in 16 of 26 real production pages, 33 distinct failures in total, and found that manual spot-checking with available tools missed between 19% and 34% of them. One research group, small sample of pages",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 94,
+                    "title": "Automated layout failure detection for responsive web pages without an explicit oracle",
+                    "url": "https://consensus.app/papers/details/w:af39e9b4-ce3a-4d27-a29a-141bdc2b5896/?utm_source=claude_desktop",
+                    "authors": "Thomas A. Walsh",
+                    "year": 2017
                 }
             ]
         }
@@ -609,6 +979,58 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much did grouping cut the ecosystem dependency count?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-77",
+            "claim": "A trivial package often brings a large dependency tree with it, with between 11.5% and 18.4% of trivial npm packages having more than 20 dependencies",
+            "grade": "moderate",
+            "boundary": "[105] found 11.5% and [106] found 18.4% in npm, against 2.9% in PyPI. [107] found that grouping trivial packages always used together would cut the ecosystem dependency count by about 13%",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "Why do developers use trivial packages? an empirical case study on npm",
+                    "url": "https://consensus.app/papers/details/w:da477697-d83d-4165-a405-a94f808ba7a4/?utm_source=claude_desktop",
+                    "authors": "Rabe Abdalkareem",
+                    "year": 2017
+                },
+                {
+                    "n": 106,
+                    "title": "On the impact of using trivial packages: an empirical case study on npm and PyPI",
+                    "url": "https://consensus.app/papers/details/w:35747beb-01b9-4573-85c6-27407acffc80/?utm_source=claude_desktop",
+                    "authors": "Rabe Abdalkareem",
+                    "year": 2020
+                },
+                {
+                    "n": 107,
+                    "title": "Helping or not helping? Why and how trivial packages impact the npm ecosystem",
+                    "url": "https://consensus.app/papers/details/w:cfd683f0-6c42-487a-bd24-d88c417cbff7/?utm_source=claude_desktop",
+                    "authors": "Xiaowei Chen",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How much did inference raise interface rendering time?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-112",
+            "claim": "Heavy computation in the browser slows the user interface: in-browser deep learning inference ran 16.9 times slower than native on PC CPUs and increased GUI rendering time by 67.2%",
+            "grade": "moderate",
+            "boundary": "One large measurement study [149], 9 models, 50 PC devices and 20 mobile devices. It covers deep learning inference only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 149,
+                    "title": "Anatomizing Deep Learning Inference in Web Browsers",
+                    "url": "https://consensus.app/papers/details/w:1ea9adf2-e498-4d8c-a2f0-dbbd5109d410/?utm_source=claude_desktop",
+                    "authors": "Qipeng Wang",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How much did network latency vary for real users?": [
         {
             "area": "frontend",
@@ -624,6 +1046,58 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:323eb6ff-35db-4e83-8511-2f9acfb591b9/?utm_source=claude_desktop",
                     "authors": "Toke Høiland-Jørgensen",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "How much did page load time change with one core?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-99",
+            "claim": "Web pages make little use of multi-core hardware, and a mobile browser uses no more than two cores during page load whatever the number available",
+            "grade": "moderate",
+            "boundary": "[152] found that page load time changed only a little when cores went from four to one. [156] surveyed 174 web developers and studied 12 applications, and found that current web applications make little use of hardware parallelism and that the DOM has no concurrent implementation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Impact of Device Performance on Mobile Internet QoE",
+                    "url": "https://consensus.app/papers/details/w:9c3528bb-2be0-4fca-83b6-43573fe241e3/?utm_source=claude_desktop",
+                    "authors": "Mallesham Dasari",
+                    "year": 2018
+                },
+                {
+                    "n": 156,
+                    "title": "Are web applications ready for parallelism?",
+                    "url": "https://consensus.app/papers/details/w:4781c147-928b-4866-b4be-7f2be6609c1d/?utm_source=claude_desktop",
+                    "authors": "Cosmin Radoi",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "How much did the effort cut memory bloat at the median?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-111",
+            "claim": "Fixing the memory leaks in a web application produces large memory reductions",
+            "grade": "moderate",
+            "boundary": "[145] reduced heap growth by an average of 94% after fixing the leaks it found. [146] contributed to a Gmail effort that reduced memory bloat by 75% at the 99th percentile and about 50% at the median. Both are tool papers measured on their own fixes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "BLeak: automatically debugging memory leaks in web applications",
+                    "url": "https://consensus.app/papers/details/w:c6ca90d2-6ec7-4e98-85be-601395efd467/?utm_source=claude_desktop",
+                    "authors": "John Vilk and Emery D. Berger",
+                    "year": 2018
+                },
+                {
+                    "n": 146,
+                    "title": "Static Analysis for JavaScript Memory Leaks",
+                    "url": "https://consensus.app/papers/details/w:5c3769ca-5bde-4624-8d00-4db7e4c1aaba/?utm_source=claude_desktop",
+                    "authors": "Jacques A. Pienaar and Robert Hundt",
+                    "year": 2013
                 }
             ]
         }
@@ -751,6 +1225,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much of the ad cost did two well-known domains cause?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-102",
+            "claim": "Third-party advertising takes more than 15% of the browser page-load workload, about 88% of that ad cost is JavaScript, and two well-known ad domains cause 35% of it",
+            "grade": "moderate",
+            "boundary": "One measurement study [63] in Chrome. On smartphones the ad cost was 7% lower. Top news sites included unknown third-party ads. It covers ads only, not analytics or other third-party scripts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "adPerf: Characterizing the Performance of Third-party Ads",
+                    "url": "https://consensus.app/papers/details/w:3a3f66f7-f7c8-4c37-b885-720019c31748/?utm_source=claude_desktop",
+                    "authors": "Behnam Pourghassemi",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "How much of their web time did frustrations cost?": [
         {
             "area": "frontend",
@@ -815,6 +1308,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How severe were translation failures in a study of 449 pages?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-71",
+            "claim": "Internationalization presentation failures caused by translated text expanding or contracting occur on most internationalized web pages",
+            "grade": "moderate",
+            "boundary": "[98] analyzed 449 real internationalized pages and found such failures frequent and wide-ranging in severity. [99] reports from that study an occurrence in over 75% of internationalized pages. [104] detected them across 54 web applications. One research group",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "An Empirical Study of Internationalization Failures in the Web",
+                    "url": "https://consensus.app/papers/details/w:97f20ead-ff05-477a-9a94-e09754935dba/?utm_source=claude_desktop",
+                    "authors": "Abdulmajeed Alameer and William G. J. Halfond",
+                    "year": 2016
+                },
+                {
+                    "n": 99,
+                    "title": "Automated Repair of Internationalization Presentation Failures in Web Pages Using Style Similarity Clustering and Search-Based Techniques",
+                    "url": "https://consensus.app/papers/details/w:f094dc36-055b-48e8-b54c-7441c1341943/?utm_source=claude_desktop",
+                    "authors": "Sonal Mahajan",
+                    "year": 2018
+                },
+                {
+                    "n": 104,
+                    "title": "Detecting and Localizing Internationalization Presentation Failures in Web Applications",
+                    "url": "https://consensus.app/papers/details/w:925355c1-e24c-4fa2-9b08-6cdf782029e7/?utm_source=claude_desktop",
+                    "authors": "Abdulmajeed Alameer",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "How strongly did any usage correlate with worse code quality?": [
         {
             "area": "frontend",
@@ -830,6 +1356,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:ff4d24ed-5810-4b63-bf1c-7a88d7458774/?utm_source=claude_desktop",
                     "authors": "Justus Bogner and Manuel Merkel",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How strongly did good load scores go with accessibility?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-41",
+            "claim": "Good load performance does not predict accessibility, and on all 50 U.S. state government homepages the associations between accessibility and Core Web Vitals were weak.",
+            "grade": "moderate",
+            "boundary": "One population-level study [45] of 50 homepages. Most pages met individual Core Web Vitals thresholds, but no page was free of detectable accessibility issues. Automated tools only, which detect about 13 to 30% of WCAG 2.1 AA criteria per the authors. Public sector, U.S. only.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Automated evaluation of detectable accessibility issues on U.S. state government homepages: a baseline assessment ahead of the 2026–2027 ADA Title II deadlines",
+                    "url": "https://consensus.app/papers/details/w:61fccef7-82cd-461d-a957-d76af093555d/?utm_source=claude_desktop",
+                    "authors": "Tolu Adedoja",
+                    "year": 2026
                 }
             ]
         }
@@ -886,6 +1431,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "In what share of projects did those patterns appear?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-127",
+            "claim": "Some small JavaScript code patterns measurably confuse programmers, notably the comma operator and assignments used as values, and such patterns are common in popular projects",
+            "grade": "moderate",
+            "boundary": "One mixed-methods study [166]: two experiments with medium or high effect sizes, interviews, and mining of 72 projects where four candidate patterns appeared in 90% of them. Automatic semicolon insertion and object destructuring also showed potential to confuse",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "An Investigation of confusing code patterns in JavaScript",
+                    "url": "https://consensus.app/papers/details/w:c97dabe7-3350-4254-97eb-0ec437c41241/?utm_source=claude_desktop",
+                    "authors": "Adriano Torres",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What can still change how long the wait feels?": [
         {
             "area": "frontend",
@@ -915,6 +1479,77 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/cd82d4fb9cfb5e3f8acbf2e61b925a49/?utm_source=claude_desktop",
                     "authors": "Taylan Dufresne et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What caused the clearest extra load penalty on mobile?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-53",
+            "claim": "Mobile broadband access adds a sizeable penalty to page load: median page load time is about a third longer than on wired access, and handovers during mobility cause the clearest further penalties.",
+            "grade": "moderate",
+            "boundary": "[74] measured nearly two million page visits on 11 commercial networks in four countries. [75] found LTE TCP connect time 160% and time to first byte 30% longer than fixed line in the median case, over six networks. Both use the European MONROE platform, so they are not fully independent. It does not cover protocol choice, which is api_design ground.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Web Experience in Mobile Networks: Lessons from Two Million Page Visits",
+                    "url": "https://consensus.app/papers/details/w:29dcaf50-0666-4328-b337-5ff1b0f7f95d/?utm_source=claude_desktop",
+                    "authors": "Mohammad Rajiullah",
+                    "year": 2019
+                },
+                {
+                    "n": 75,
+                    "title": "Measuring Web Quality of Experience in Cellular Networks",
+                    "url": "https://consensus.app/papers/details/w:c65fa3ad-7aa0-4a8b-9bef-a27640ba101d/?utm_source=claude_desktop",
+                    "authors": "Alemnew Sheferaw Asrese",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What changed the size of the slowdown effect?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-27",
+            "claim": "Speed does not matter uniformly across a page: which region of the page is slow changes the size of the effect",
+            "grade": "moderate",
+            "boundary": "Rule of thumb generalised from thousands of controlled experiments at several large properties; the authors state these are not provably correct and known exceptions exist",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Seven rules of thumb for web site experimenters",
+                    "url": "https://consensus.app/papers/details/7a9217ae30875239aa48c3f1e0759e96/?utm_source=claude_desktop",
+                    "authors": "Ron Kohavi et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What code did those anti-pattern studies mainly cover?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-125",
+            "claim": "Anti-patterns in promise and async/await code are common in popular JavaScript projects, and most of them can be removed by refactoring",
+            "grade": "moderate",
+            "boundary": "[161] found 2.6K static anti-pattern instances in 20 popular repositories, and the majority of a checked subset could be refactored away. [162] found common promise anti-patterns in 12 applications. Both mainly study Node.js code, not browser code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 161,
+                    "title": "DrAsync: identifying and visualizing anti-patterns in asynchronous JavaScript",
+                    "url": "https://consensus.app/papers/details/w:9933cf69-551a-414a-9fd4-a2dd84b26ea8/?utm_source=claude_desktop",
+                    "authors": "Alexi Turcotte",
+                    "year": 2022
+                },
+                {
+                    "n": 162,
+                    "title": "Finding broken promises in asynchronous JavaScript programs",
+                    "url": "https://consensus.app/papers/details/w:019b2bad-c122-46bf-8690-534b7951332c/?utm_source=claude_desktop",
+                    "authors": "Saba Alimadadi",
+                    "year": 2018
                 }
             ]
         }
@@ -1110,6 +1745,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:6dfa3713-1cc1-42fa-83e4-9243f3ad9c82/?utm_source=claude_desktop",
                     "authors": "Ibrahim Althomali",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did developers do with deprecated JavaScript features?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-128",
+            "claim": "Developers show widespread confusion about newly introduced JavaScript features, keep using deprecated and problematic features, and rarely use the object-oriented features",
+            "grade": "moderate",
+            "boundary": "One study [167] of more than one million scripts and interviews with 152 developers. Data from 2016, before most modern syntax was common",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "Growing a language: An empirical study on how (and why) developers use some recently-introduced and/or recently-evolving JavaScript features",
+                    "url": "https://consensus.app/papers/details/w:d3766d51-2659-4b4e-befc-f36b3a185243/?utm_source=claude_desktop",
+                    "authors": "Munawar Hafiz",
+                    "year": 2016
                 }
             ]
         }
@@ -1405,6 +2059,164 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did studies find about LLVM optimizations for WebAssembly?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-107",
+            "claim": "WebAssembly performance relative to JavaScript is not uniform: it varies with the execution environment and differs between micro-benchmarks and real applications",
+            "grade": "moderate",
+            "boundary": "[142] and [143] report mixed results across settings and find that LLVM optimizations often do not help WebAssembly. [141] found WebAssembly faster but with different differences on micro-benchmarks and real-world benchmarks. [142] and [143] share an author",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "Understanding the performance of webassembly applications",
+                    "url": "https://consensus.app/papers/details/w:bf56a491-b9f6-4f3d-848b-3cb2669ff58c/?utm_source=claude_desktop",
+                    "authors": "Yutian Yan",
+                    "year": 2021
+                },
+                {
+                    "n": 143,
+                    "title": "Empowering Web Applications with WebAssembly: Are We There Yet?",
+                    "url": "https://consensus.app/papers/details/w:3baf30bf-af38-4fa4-b08b-b61e5b7611e6/?utm_source=claude_desktop",
+                    "authors": "Weihang Wang",
+                    "year": 2021
+                },
+                {
+                    "n": 141,
+                    "title": "WebAssembly versus JavaScript: Energy and Runtime Performance",
+                    "url": "https://consensus.app/papers/details/w:566135ef-8014-468d-898e-cb355fe5dd99/?utm_source=claude_desktop",
+                    "authors": "Joao De Macedo",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What did the extra eight workers add?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-106",
+            "claim": "The speedup from parallel Web Workers is limited and depends on the task, the hardware and the browser",
+            "grade": "moderate",
+            "boundary": "[153] found at best 67% more computational power with eight workers, and only 3% to 9% more with sixteen. [155] found Web Workers slower than OpenMP in every test. [154] found that scaling differs across processor microarchitectures and browsers. Two of the three are student theses",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "Performance of Multi-threaded Web Applications using Web Workers in Client-side JavaScript",
+                    "url": "https://consensus.app/papers/details/w:42c3b367-1893-461d-bf64-feeceec503d8/?utm_source=claude_desktop",
+                    "authors": "Djärv Karltorp",
+                    "year": 2020
+                },
+                {
+                    "n": 154,
+                    "title": "Performance Scalability Analysis of JavaScript Applications with Web Workers",
+                    "url": "https://consensus.app/papers/details/w:63d28940-500a-44e8-b69b-f2ec39bbc626/?utm_source=claude_desktop",
+                    "authors": "Javier Verdú and Alex Pajuelo",
+                    "year": 2015
+                },
+                {
+                    "n": 155,
+                    "title": "Performance evaluation of Web Workers API and OpenMP",
+                    "url": "https://consensus.app/papers/details/w:edc7d589-400b-4bd4-933f-e24061d2c92e/?utm_source=claude_desktop",
+                    "authors": "Hellberg",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What did the move cost in extra memory?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-105",
+            "claim": "Moving heavy work off the main thread into Web Workers keeps a page responsive, at a small memory cost",
+            "grade": "moderate",
+            "boundary": "[153] found that a page that froze became fully responsive when the work moved to a worker. [140] moved third-party scripts into a worker on three sites and reduced blocking time by up to 51.8%, with 1% to 4% more memory. Both are small experiments",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "Performance of Multi-threaded Web Applications using Web Workers in Client-side JavaScript",
+                    "url": "https://consensus.app/papers/details/w:42c3b367-1893-461d-bf64-feeceec503d8/?utm_source=claude_desktop",
+                    "authors": "Djärv Karltorp",
+                    "year": 2020
+                },
+                {
+                    "n": 140,
+                    "title": "Website Optimization by Relocating Third-Party Script Using Web Worker",
+                    "url": "https://consensus.app/papers/details/w:7c88cb82-96ca-43ef-99fd-fa795bad2276/?utm_source=claude_desktop",
+                    "authors": "Nur Rokhman and Muhammad Pazrin Andreanor",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did those indexing studies actually measure?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-88",
+            "claim": "Server-rendered pages are more readily indexed by search engines than client-rendered single-page applications",
+            "grade": "moderate",
+            "boundary": "[122] measured a higher search engine optimization audit score for server rendering. [123] simulated Googlebot and Yandexbot with cURL against equivalent React and Next.js builds and found the pure client-rendered build falling short. Audit scores and simulated crawlers, not measured rankings",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "Comparison between client-side and server-side rendering in the web development",
+                    "url": "https://consensus.app/papers/details/w:9efca716-2164-40f0-a4e2-41a2fb548239/?utm_source=claude_desktop",
+                    "authors": "Taufan Fadhilah Iskandar",
+                    "year": 2020
+                },
+                {
+                    "n": 123,
+                    "title": "Analysis and comparative study of architectural approaches to the development of single-page applications (SPA, SSR, SSG)",
+                    "url": "https://consensus.app/papers/details/w:06473601-a766-4c24-a5cc-af30a377ab43/?utm_source=claude_desktop",
+                    "authors": "Mihail Aleksandrovich Romanov",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did those leak searches find in popular code?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-110",
+            "claim": "Memory leaks are common in real web applications and popular libraries despite garbage collection, often from event listeners that are never removed or cleanup routines that are never called",
+            "grade": "moderate",
+            "boundary": "[145] found and fixed more than 50 leaks in Airbnb, AngularJS, Google Analytics, Google Maps SDK and jQuery. [146] found 89 leaks across Gmail, Docs, Spreadsheets, Books and Closure. [144] found leaks in large popular applications. [147] states that single page applications stay open for hours or days, so leaks accumulate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "BLeak: automatically debugging memory leaks in web applications",
+                    "url": "https://consensus.app/papers/details/w:c6ca90d2-6ec7-4e98-85be-601395efd467/?utm_source=claude_desktop",
+                    "authors": "John Vilk and Emery D. Berger",
+                    "year": 2018
+                },
+                {
+                    "n": 146,
+                    "title": "Static Analysis for JavaScript Memory Leaks",
+                    "url": "https://consensus.app/papers/details/w:5c3769ca-5bde-4624-8d00-4db7e4c1aaba/?utm_source=claude_desktop",
+                    "authors": "Jacques A. Pienaar and Robert Hundt",
+                    "year": 2013
+                },
+                {
+                    "n": 144,
+                    "title": "LeakSpot: detection and diagnosis of memory leaks in JavaScript applications",
+                    "url": "https://consensus.app/papers/details/w:e5bddb3e-37fb-4167-b83a-11faf3ba5392/?utm_source=claude_desktop",
+                    "authors": "Masoomeh Rudafshani and Paul A. S. Ward",
+                    "year": 2016
+                },
+                {
+                    "n": 147,
+                    "title": "Leakpair: Proactive Repairing of Memory Leaks in Single Page Web Applications",
+                    "url": "https://consensus.app/papers/details/w:66fe381f-405c-42be-9a0e-c1762229c6a4/?utm_source=claude_desktop",
+                    "authors": "Arooba Shahoor",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What do benchmark studies of Angular, React and Vue show?": [
         {
             "area": "frontend",
@@ -1481,6 +2293,49 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:a217ec50-b180-4802-bb52-3a8fc26710a9/?utm_source=claude_desktop",
                     "authors": "Xincheng Liu",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does a speedup measured on one engine show?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-96",
+            "claim": "A JavaScript performance optimization that helps on one engine often does not help on others, and only 42.68% of real optimizations improved performance consistently across all tested versions of V8 and SpiderMonkey",
+            "grade": "moderate",
+            "boundary": "One study [133], 98 fixed issues, several engine versions. Engines change, so the exact share will move. The finding is that a fix measured on one engine does not transfer",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "Performance issues and optimizations in JavaScript: an empirical study",
+                    "url": "https://consensus.app/papers/details/w:5aca84a4-7bb3-4990-b150-406e2d34a2b2/?utm_source=claude_desktop",
+                    "authors": "Marija Selakovic and Michael Pradel",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "frontend",
+            "claimId": "frontend-114",
+            "claim": "Rewriting JavaScript syntax with known performance tricks makes code reliably faster",
+            "grade": "folklore",
+            "boundary": "Documented as common by [134], a preprint that tested 85 recurring JavaScript performance claims. Contradicted by [134], where the large differences came from workload size and data representation rather than syntax, and effects below 5% were inconclusive, and by [133], where only 42.68% of real optimizations helped consistently across engines",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 134,
+                    "title": "JavaScript Performance Myths at Scale: Empirical Boundaries Across 85 Claims and 224 Conditions",
+                    "url": "https://consensus.app/papers/details/w:326eaf5e-49fc-42e7-a511-cc649f0520be/?utm_source=claude_desktop",
+                    "authors": "Andrei P",
+                    "year": 2026
+                },
+                {
+                    "n": 133,
+                    "title": "Performance issues and optimizations in JavaScript: an empirical study",
+                    "url": "https://consensus.app/papers/details/w:5aca84a4-7bb3-4990-b150-406e2d34a2b2/?utm_source=claude_desktop",
+                    "authors": "Marija Selakovic and Michael Pradel",
+                    "year": 2016
                 }
             ]
         }
@@ -1672,6 +2527,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What drove the choice of framework most?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-91",
+            "claim": "Developers choose a front-end framework mainly on popularity and learnability, and migrating between frameworks takes at least as long as the project spent on the old one",
+            "grade": "moderate",
+            "boundary": "[131] surveyed 49 developers: one in four planned to migrate, and in all migrating projects studied the migration time was greater than or equal to the time spent on the old framework. Small sample, the authors state the findings are not fully generalizable",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "On the (un‐)adoption of JavaScript front‐end frameworks",
+                    "url": "https://consensus.app/papers/details/w:ec67a099-8af3-4cf7-8e73-514ce39eb35a/?utm_source=claude_desktop",
+                    "authors": "Fábio Ferreira",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What finds the rest?": [
         {
             "area": "frontend",
@@ -1706,6 +2580,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:1c2c439c-dc7d-4753-9b78-9a19fb9190e0/?utm_source=claude_desktop",
                     "authors": "Adrian Kunz",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What happened to page load time with less memory?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-101",
+            "claim": "Web browsing is more sensitive to low-end phone hardware than video applications are, and CPU clock frequency is the device factor that matters most for page load time",
+            "grade": "moderate",
+            "boundary": "[152] found that video uses coprocessors and many cores while browsing does not. Page load time also doubled when memory went from 2GB to 512MB. [151] reports that script processing time is tripled on low-end devices compared to desktops",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Impact of Device Performance on Mobile Internet QoE",
+                    "url": "https://consensus.app/papers/details/w:9c3528bb-2be0-4fca-83b6-43573fe241e3/?utm_source=claude_desktop",
+                    "authors": "Mallesham Dasari",
+                    "year": 2018
+                },
+                {
+                    "n": 151,
+                    "title": "To Block or Not to Block: Accelerating Mobile Web Pages On-The-Fly Through JavaScript Classification",
+                    "url": "https://consensus.app/papers/details/w:9472bc43-d5fb-424f-818e-b0d4d1c1229e/?utm_source=claude_desktop",
+                    "authors": "Moumena Chaqfeh",
+                    "year": 2022
                 }
             ]
         }
@@ -1807,6 +2707,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the catch with metrics that track perception better?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-08",
+            "claim": "Simple completion metrics such as onLoad are knowingly inaccurate proxies for perceived experience, while metrics better correlated with it are computationally expensive and largely confined to the lab",
+            "grade": "strong",
+            "boundary": "Two independent lines of evidence, one analytic and one a large crowdsourced perception study in which onLoad and time-to-first-byte matched majority human perception less than 60% of the time",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Measuring the Quality of Experience of Web users",
+                    "url": "https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/?utm_source=claude_desktop",
+                    "authors": "E. Bocchi et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 42,
+                    "title": "Perceived Performance of Top Retail Webpages In the Wild: Insights from Large-scale Crowdsourcing of Above-the-Fold QoE",
+                    "url": "https://consensus.app/papers/details/90586de618845bc287c458ab02b889b2/?utm_source=claude_desktop",
+                    "authors": "Qingzhu Gao et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What is the main bottleneck of mobile page loads?": [
         {
             "area": "frontend",
@@ -1880,6 +2806,72 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the risk of that dynamic removal?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-83",
+            "claim": "Bundler tree shaking leaves a large share of unused library code in production bundles, because it must keep anything it cannot prove unreachable",
+            "grade": "moderate",
+            "boundary": "[116] removed unused foreign functions from already bundled code in 22 JavaScript applications for a further 26% average size reduction, up to 66%. [115] reduced bundled distributions by a further 37% on average. Both use dynamic analysis, which can remove code that a rare path needs, and [115] fetches such code on demand",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "Stubbifier: debloating dynamic server-side JavaScript applications",
+                    "url": "https://consensus.app/papers/details/w:04d44fed-22e4-422b-a45b-9f475949b923/?utm_source=claude_desktop",
+                    "authors": "Alexi Turcotte",
+                    "year": 2022
+                },
+                {
+                    "n": 116,
+                    "title": "Slimming javascript applications: An approach for removing unused functions from javascript libraries",
+                    "url": "https://consensus.app/papers/details/w:5236fff7-e9f8-4ea2-9165-c5184ce5309e/?utm_source=claude_desktop",
+                    "authors": "Herminio Vazquez",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What kind of apps did those studies measure?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-90",
+            "claim": "Benchmark rankings of Angular, React and Vue disagree from one study to the next, so no framework is reliably fastest",
+            "grade": "moderate",
+            "boundary": "[129] ranked Angular first and React last on table manipulation. [130] cites prior work finding React slightly faster than Vue. [127] found Angular used 21.66% less energy than React. [128] found Vue lowest in energy. Small purpose-built apps, different versions and workloads, which is the reason the rankings move",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Energy Consumption of Web Frontend Frameworks: An Empirical Comparison of Angular and React",
+                    "url": "https://consensus.app/papers/details/w:66fd49d4-aa64-4c08-b6f3-a34b9b2b15a3/?utm_source=claude_desktop",
+                    "authors": "Anas Shatnawi",
+                    "year": 2026
+                },
+                {
+                    "n": 128,
+                    "title": "Environmental Impact Between Client-Side Rendering And Server-Side Rendering In Popular Front-end Frameworks : A comparative analysis",
+                    "url": "https://consensus.app/papers/details/w:4dba099f-3e01-478d-bc29-c7790dc92084/?utm_source=claude_desktop",
+                    "authors": "Finckelsen",
+                    "year": 2025
+                },
+                {
+                    "n": 129,
+                    "title": "Performance analysis of web application client layer development tools us-ing Angular, React and Vue as examples",
+                    "url": "https://consensus.app/papers/details/w:eb75613d-224a-4a92-b372-f60ac60553a7/?utm_source=claude_desktop",
+                    "authors": "Damian Bogusz",
+                    "year": 2024
+                },
+                {
+                    "n": 130,
+                    "title": "Web application performance analysis using Angular, React and Vue.js frameworks",
+                    "url": "https://consensus.app/papers/details/w:09c8a048-47d2-4be4-bee9-26b40bddc562/?utm_source=claude_desktop",
+                    "authors": "Konrad Bielak",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What kind of defect did static scanners tend to miss?": [
         {
             "area": "frontend",
@@ -1913,6 +2905,70 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What kind of evidence is that 8.5 percent figure?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-104",
+            "claim": "JavaScript execution has a measurable causal effect on desktop page load time: a 40% speedup of JavaScript is predicted to improve Chromium page load by more than 8.5% under typical network conditions",
+            "grade": "moderate",
+            "boundary": "One causal-profiling study [148] of the Chromium desktop browser. The figure is a predicted what-if effect, not a measured field result",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "What-If Analysis of Page Load Time in Web Browsers Using Causal Profiling",
+                    "url": "https://consensus.app/papers/details/w:2e7c64f1-29f7-4429-8474-2d32896fb4e9/?utm_source=claude_desktop",
+                    "authors": "Behnam Pourghassemi",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What kind of source backs that figure?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-64",
+            "claim": "Undoing style, where a property is set, overridden and set back, is common in real CSS, at about one detection for every four style rules",
+            "grade": "moderate",
+            "boundary": "[27] reports a study of 41 well-known websites that found the ratio of undoing-style detections to style rules at 25%, with 2060 occurrences on average per site. Second-hand report in a thesis. The original paper was not returned by a search",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "An Empirical Study of CSS Code Smells in Web Frameworks",
+                    "url": "https://consensus.app/papers/details/71b16fb0e0f65162882243407831d549/?utm_source=claude_desktop",
+                    "authors": "T. Bleisch",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What limits how far that result reaches?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-15",
+            "claim": "JavaScript files containing code smells have substantially higher fault hazard rates than smell-free files, reported between 33% and 65% higher",
+            "grade": "moderate",
+            "boundary": "Two studies, the second a large-scale replication of the first; smell detection is tool-defined",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "An empirical study of code smells in JavaScript projects",
+                    "url": "https://consensus.app/papers/details/cc9925adee105f39a3b5637431823ddf/?utm_source=claude_desktop",
+                    "authors": "Amir Saboury et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 26,
+                    "title": "A large-scale empirical study of code smells in JavaScript projects",
+                    "url": "https://consensus.app/papers/details/4b209234f93e5c55b886030882fcf729/?utm_source=claude_desktop",
+                    "authors": "David Johannes et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What made up most of the ad cost in the browser?": [
         {
             "area": "frontend",
@@ -1928,6 +2984,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:3a3f66f7-f7c8-4c37-b885-720019c31748/?utm_source=claude_desktop",
                     "authors": "Behnam Pourghassemi",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What outcome did those CSS smell studies measure?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-18",
+            "claim": "CSS code smells such as duplicated rules and hard-coded values are highly prevalent even in sites built with established web frameworks",
+            "grade": "moderate",
+            "boundary": "One thesis and one detector paper; prevalence only, no outcome measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "An Empirical Study of CSS Code Smells in Web Frameworks",
+                    "url": "https://consensus.app/papers/details/71b16fb0e0f65162882243407831d549/?utm_source=claude_desktop",
+                    "authors": "T. Bleisch",
+                    "year": 2018
+                },
+                {
+                    "n": 31,
+                    "title": "JSNOSE: Detecting JavaScript Code Smells",
+                    "url": "https://consensus.app/papers/details/e68e4b25b1e25a6cb130cacc60c672db/?utm_source=claude_desktop",
+                    "authors": "Amin Milani Fard et al.",
+                    "year": 2013
                 }
             ]
         }
@@ -1966,6 +3048,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:43093373-6e6a-4c34-8037-9bcc7140c11b/?utm_source=claude_desktop",
                     "authors": "Kyungchan Lim",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What recall did that detector reach?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-67",
+            "claim": "Automated cross-browser detection catches most incompatibilities but not all, and dynamic content such as timers, asynchronous requests and advertisements is the main source of error",
+            "grade": "moderate",
+            "boundary": "[92] reached 83% precision and 93% recall on 21 real JavaScript applications. [93] reached 79% accuracy on 1,052 websites with a fine-tuned vision language model. Both name dynamic or nondeterministic elements as the hard case. Tool accuracy, not a measure of what reaches production",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "X-Check: Improving Effectiveness and Efficiency of Cross-Browser Issues Detection for JavaScript-Based Web Applications",
+                    "url": "https://consensus.app/papers/details/w:bf856d0b-3e52-4406-8c73-0795046e7fda/?utm_source=claude_desktop",
+                    "authors": "Guoquan Wu",
+                    "year": 2021
+                },
+                {
+                    "n": 93,
+                    "title": "XBIDetective: Leveraging Vision Language Models for Identifying Cross-Browser Visual Inconsistencies",
+                    "url": "https://consensus.app/papers/details/w:2c698b18-174b-40c5-8d59-9f412ad20712/?utm_source=claude_desktop",
+                    "authors": "Balreet Grewal",
+                    "year": 2026
                 }
             ]
         }
@@ -2022,6 +3130,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share of complex interactive components had defects?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-43",
+            "claim": "Complex interactive components carry most screen reader defects, and static scanners miss runtime defects such as focus management, missing status announcements and controls that cannot be reached or activated.",
+            "grade": "moderate",
+            "boundary": "[78] tested 126 components across browser and screen reader pairs: 84.38% of complex interactive components had defects, and automated tools under-detected by up to 58.21%. [48] simulated NVDA navigation on 26 real sites and found barriers that WAVE and Lighthouse missed. [80] reached 69.2% coverage of expert-found errors on 14 mobile screens, against 31.3% for a widely used rule-based checker. [78] is a low-profile venue.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Automated Detection of Web Application Navigation Barriers for Screen Reader Users",
+                    "url": "https://consensus.app/papers/details/w:a6948773-aaa4-41e5-bb43-af2a5f8ff073/?utm_source=claude_desktop",
+                    "authors": "Shubhi Jain",
+                    "year": 2025
+                },
+                {
+                    "n": 78,
+                    "title": "An Empirical Study on Accessibility Defects of Web Components for Screen‑Reader‑Using Visually Impaired Users",
+                    "url": "https://consensus.app/papers/details/w:a217ec50-b180-4802-bb52-3a8fc26710a9/?utm_source=claude_desktop",
+                    "authors": "Xincheng Liu",
+                    "year": 2026
+                },
+                {
+                    "n": 80,
+                    "title": "ScreenAudit: Detecting Screen Reader Accessibility Errors in Mobile Apps Using Large Language Models",
+                    "url": "https://consensus.app/papers/details/w:5e3c9917-5eed-40f8-9239-4ad4036b495d/?utm_source=claude_desktop",
+                    "authors": "Mingyuan Zhong",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What share of detected failures did such repair resolve?": [
         {
             "area": "frontend",
@@ -2058,6 +3199,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:f544e6aa-aa79-48ae-9ac6-08b6fb34d244/?utm_source=claude_desktop",
                     "authors": "Thanh Le-Cong",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What share of external CSS loaded as render-blocking?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-62",
+            "claim": "Most external CSS on popular sites loads as render-blocking, yet only about 15% of it is used before the page renders",
+            "grade": "moderate",
+            "boundary": "[86] analyzed the top 10,000 pages of the Tranco list: about 90% of externally loaded CSS is render-blocking, and on average about 15% of that CSS is used until page render. One crawl, one point in time. It measures use before first render, not use over the session",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "An In-Depth Analysis of Web Page Structure and Efficiency with Focus on Optimization Potential for Initial Page Load",
+                    "url": "https://consensus.app/papers/details/w:3d89d7d2-2f0f-4aa2-b912-d6d0309d991e/?utm_source=claude_desktop",
+                    "authors": "Lucas Vogel and Thomas Springer",
+                    "year": 2022
                 }
             ]
         }
@@ -2162,6 +3322,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:b93607c7-14ac-403a-b9fe-9947c316a805/?utm_source=claude_desktop",
                     "authors": "Gregor Richards",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "What share of mobile app problem types did automation cover?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-23",
+            "claim": "Automated evaluation covers under 40% of accessibility problem types on websites and under 20% on mobile apps, and a significant share of real problems are found only by testing with disabled users",
+            "grade": "strong",
+            "boundary": "Meta-analysis over 38 studies; expert inspection sits between automation and user testing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "A Systematic Mapping of Accessibility Problems Encountered on Websites and Mobile Apps: A Comparison Between Automated Tests, Manual Inspections and User Evaluations",
+                    "url": "https://consensus.app/papers/details/043d243f5be259b099458e8b7e4354c2/?utm_source=claude_desktop",
+                    "authors": "D. A. Mateus et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -2351,6 +3530,65 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share of the breaking changes appeared in documentation?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-86",
+            "claim": "Regression tests miss a share of breaking changes, about 19% in popular npm projects",
+            "grade": "moderate",
+            "boundary": "[119] built a dataset of 1,519 documented breaking changes from 381 popular npm projects and found 19% undetectable by regression testing, while 95.4% appeared in developer documentation. [121] reports detection reaching high accuracy on syntactic breaks but limited coverage on behavioral ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Toward Better Comprehension of Breaking Changes in the NPM Ecosystem",
+                    "url": "https://consensus.app/papers/details/w:a3302897-9162-4770-9ea6-63c80cf7d815/?utm_source=claude_desktop",
+                    "authors": "Dezhen Kong",
+                    "year": 2025
+                },
+                {
+                    "n": 121,
+                    "title": "Breaking Changes in Software Ecosystems: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/w:ece8cf7a-1f13-4fe7-b5b8-1d337d90edb2/?utm_source=claude_desktop",
+                    "authors": "Juntao Chen",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What share of the domains updated within 16 weeks?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-78",
+            "claim": "Websites lag behind the newest release of their client-side libraries by years, and few update promptly",
+            "grade": "strong",
+            "boundary": "[109] measured over 133,000 websites and found the lag in the order of years. [110] followed Alexa Top 1M for four years and measured an average 531.2-day window after a patch release. [111] found only 5% to 20% of the Tranco top 100,000 domains update dependencies within 16 weeks. The security consequence is security ledger ground and is not claimed here",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "Thou Shalt Not Depend on Me: Analysing the Use of Outdated JavaScript Libraries on the Web",
+                    "url": "https://consensus.app/papers/details/w:7c1873a5-4fd8-4f3f-99e7-3d2fdf249a83/?utm_source=claude_desktop",
+                    "authors": "Tobias Lauinger",
+                    "year": 2017
+                },
+                {
+                    "n": 110,
+                    "title": "A Longitudinal Study of Vulnerable Client-side Resources and Web Developers' Updating Behaviors",
+                    "url": "https://consensus.app/papers/details/w:43093373-6e6a-4c34-8037-9bcc7140c11b/?utm_source=claude_desktop",
+                    "authors": "Kyungchan Lim",
+                    "year": 2023
+                },
+                {
+                    "n": 111,
+                    "title": "Insecure Ingredients? Exploring Dependency Update Patterns of Bundled JavaScript Packages on the Web",
+                    "url": "https://consensus.app/papers/details/w:53a0333f-b3e5-4d80-91a3-d39ca0527c0b/?utm_source=claude_desktop",
+                    "authors": "Ben Swierzy",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What share of the faults involved the DOM?": [
         {
             "area": "frontend",
@@ -2500,6 +3738,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share used a CSS processing tool?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-65",
+            "claim": "Most front-end developers use a CSS processing tool, and Sass is the dominant choice",
+            "grade": "moderate",
+            "boundary": "[87] and [88] both analyze a 2016 front-end tooling survey of 4,715 developers: 86.36% use a CSS processing tool, 63.39% choose Sass, and Less fell from 15.19% to 10.14% in a year. One self-selected survey, mostly experienced developers, one year. Adoption only, no outcome",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 87,
+                    "title": "A Survey on CSS Preprocessors",
+                    "url": "https://consensus.app/papers/details/w:945f42f5-86f3-421e-bd40-75a0158fc6b9/?utm_source=claude_desktop",
+                    "authors": "Ricardo Queirós",
+                    "year": 2017
+                },
+                {
+                    "n": 88,
+                    "title": "CSS Preprocessing: Tools and Automation Techniques",
+                    "url": "https://consensus.app/papers/details/w:8b9d3df2-c0b9-485b-b5d9-c5b755bf1cf0/?utm_source=claude_desktop",
+                    "authors": "Ricardo Queirós",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What size reduction did such refactoring give in studies?": [
         {
             "area": "frontend",
@@ -2586,6 +3850,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:4781c147-928b-4866-b4be-7f2be6609c1d/?utm_source=claude_desktop",
                     "authors": "Cosmin Radoi",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What speedup did first-party serving give at most?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-45",
+            "claim": "Third-party content is a large part of page load cost: third parties inflated page load time by as much as 50% in the extreme case, and ads alone took more than 15% of the browser page loading workload, about 88% of it JavaScript.",
+            "grade": "moderate",
+            "boundary": "Two independent measurement studies. [62] also showed speedups up to 25% when third-party assets were served from first-party infrastructure. [63] found the ad cost 7% lower on smartphones, and two ad domains caused 35% of ad cost. The 50% figure is an extreme case, not a typical one.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "Measuring What is Not Ours: A Tale of 3rd Party Performance",
+                    "url": "https://consensus.app/papers/details/w:e9fde1bb-dbae-475f-a759-c84119590c79/?utm_source=claude_desktop",
+                    "authors": "Utkarsh Goel",
+                    "year": 2017
+                },
+                {
+                    "n": 63,
+                    "title": "adPerf: Characterizing the Performance of Third-party Ads",
+                    "url": "https://consensus.app/papers/details/w:3a3f66f7-f7c8-4c37-b885-720019c31748/?utm_source=claude_desktop",
+                    "authors": "Behnam Pourghassemi",
+                    "year": 2021
                 }
             ]
         }
@@ -2722,6 +4012,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:66fe381f-405c-42be-9a0e-c1762229c6a4/?utm_source=claude_desktop",
                     "authors": "Arooba Shahoor",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What was a main cause of the duplicate versions?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-79",
+            "claim": "Ad hoc script inclusion causes some sites to load several versions of the same library into one page",
+            "grade": "moderate",
+            "boundary": "[109] found that 10.9% of jQuery sites in the Alexa crawl load multiple different jQuery versions in one document, and 4.2% load the same version more than once. Transitive inclusion through ads and third-party code is a main cause. One crawl, 2017",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "Thou Shalt Not Depend on Me: Analysing the Use of Outdated JavaScript Libraries on the Web",
+                    "url": "https://consensus.app/papers/details/w:7c1873a5-4fd8-4f3f-99e7-3d2fdf249a83/?utm_source=claude_desktop",
+                    "authors": "Tobias Lauinger",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What was the largest size reduction that it reached?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-60",
+            "claim": "Presentation-preserving refactoring of existing CSS gives only a modest size reduction, in the order of 8% per file",
+            "grade": "moderate",
+            "boundary": "[27] reports an average 8% file-size reduction from the refactorings of [82] on 38 web applications, and an average 7.75% reduction, maximum 17.83%, from a separate redundant-rule removal tool on single CSS files. Size only. It does not measure maintainability or load time. The second figure is reported second-hand in [27]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Discovering refactoring opportunities in cascading style sheets",
+                    "url": "https://consensus.app/papers/details/w:631dcb93-af7c-48e7-945a-f7724cb89497/?utm_source=claude_desktop",
+                    "authors": "Davood Mazinanian",
+                    "year": 2014
+                },
+                {
+                    "n": 27,
+                    "title": "An Empirical Study of CSS Code Smells in Web Frameworks",
+                    "url": "https://consensus.app/papers/details/71b16fb0e0f65162882243407831d549/?utm_source=claude_desktop",
+                    "authors": "T. Bleisch",
+                    "year": 2018
                 }
             ]
         }
@@ -2913,6 +4248,70 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where did client rendering come out ahead?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-87",
+            "claim": "Neither client-side nor server-side rendering wins on every load metric: server rendering gives faster interactivity and largest paint as content grows, while the difference is small on light pages",
+            "grade": "moderate",
+            "boundary": "[125] measured photo galleries over five data sizes: server rendering cut time to interactive by 62.3% and largest contentful paint by 58.7% on average, while client rendering had better first contentful paint and speed index for smaller datasets. [124] found no significant difference on pages with few elements. Lab tools on purpose-built apps, not field data",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "Comparisons of Server-side Rendering and Client-side Rendering for Web Pages",
+                    "url": "https://consensus.app/papers/details/w:5766d754-0514-4765-9044-691061b5444e/?utm_source=claude_desktop",
+                    "authors": "Nordström",
+                    "year": 2023
+                },
+                {
+                    "n": 125,
+                    "title": "Client-Side vs Server-Side Rendering: Impacts on Performance and User Experience in Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d575b705-de9c-4e52-bdbc-6b7af6f2cdc6/?utm_source=claude_desktop",
+                    "authors": "Joey Clapton",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "frontend",
+            "claimId": "frontend-93",
+            "claim": "A single-page application with client-side rendering is faster than a server-rendered site",
+            "grade": "folklore",
+            "boundary": "Documented as common by [122], whose motivation states that client-side rendering makes software more fast and efficient, and by [130], whose introduction calls the multi-page model relatively slow against the single-page model. Contradicted by [122], where server rendering was faster on every load metric measured, [125], where server rendering cut time to interactive by 62.3% as data grew, and [123], where the pure single-page build fell short on initial load",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "Comparison between client-side and server-side rendering in the web development",
+                    "url": "https://consensus.app/papers/details/w:9efca716-2164-40f0-a4e2-41a2fb548239/?utm_source=claude_desktop",
+                    "authors": "Taufan Fadhilah Iskandar",
+                    "year": 2020
+                },
+                {
+                    "n": 130,
+                    "title": "Web application performance analysis using Angular, React and Vue.js frameworks",
+                    "url": "https://consensus.app/papers/details/w:09c8a048-47d2-4be4-bee9-26b40bddc562/?utm_source=claude_desktop",
+                    "authors": "Konrad Bielak",
+                    "year": 2022
+                },
+                {
+                    "n": 125,
+                    "title": "Client-Side vs Server-Side Rendering: Impacts on Performance and User Experience in Web Applications",
+                    "url": "https://consensus.app/papers/details/w:d575b705-de9c-4e52-bdbc-6b7af6f2cdc6/?utm_source=claude_desktop",
+                    "authors": "Joey Clapton",
+                    "year": 2025
+                },
+                {
+                    "n": 123,
+                    "title": "Analysis and comparative study of architectural approaches to the development of single-page applications (SPA, SSR, SSG)",
+                    "url": "https://consensus.app/papers/details/w:06473601-a766-4c24-a5cc-af30a377ab43/?utm_source=claude_desktop",
+                    "authors": "Mihail Aleksandrovich Romanov",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Where did harmful races cluster on popular sites?": [
         {
             "area": "frontend",
@@ -2987,6 +4386,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:18f1850e-becc-4a6b-8a9a-ea0d83a105d4/?utm_source=claude_desktop",
                     "authors": "Frolin S. Ocariza",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where did most of the dead code come from?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-84",
+            "claim": "Removing JavaScript dead code from mobile web apps shortens load time and significantly reduces the bytes transferred",
+            "grade": "moderate",
+            "boundary": "[117] applied Lacuna at four optimization levels to 30 third-party mobile web apps on an Android device. Dead code is attributed mainly to third-party libraries and frameworks. One device platform, one tool",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "JavaScript Dead Code Identification, Elimination, and Empirical Assessment",
+                    "url": "https://consensus.app/papers/details/w:fa914157-09a5-4d02-b821-3e468d0ee936/?utm_source=claude_desktop",
+                    "authors": "Ivano Malavolta",
+                    "year": 2023
                 }
             ]
         }
@@ -3093,6 +4511,70 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where in projects did those calls tend to sit?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-76",
+            "claim": "Trivial packages are not trivial in effect: they sit in central project files, and removing a single one can affect about 29% of the npm ecosystem",
+            "grade": "moderate",
+            "boundary": "[108] mined JavaScript projects and found a high share of external API calls in central files go to trivial packages. The 29% figure is a worst case for some packages, not the average",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 108,
+                    "title": "On the Untriviality of Trivial Packages: An Empirical Study of npm JavaScript Packages",
+                    "url": "https://consensus.app/papers/details/w:788a1c6b-4842-4660-afa9-578846a8a703/?utm_source=claude_desktop",
+                    "authors": "Md Atique Reza Chowdhury",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Where were production JavaScript errors more common?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-130",
+            "claim": "JavaScript errors are routine in production websites, including the most popular ones",
+            "grade": "moderate",
+            "boundary": "[169] found errors in their own resources on as many as 16% of the top 1,000 sites, and more on less popular sites. [168] found JavaScript errors in production web applications, falling into a small number of categories. Both are older measurements",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "Client-side monitoring techniques for web sites",
+                    "url": "https://consensus.app/papers/details/w:ee318402-06d1-4633-b691-5d5fffe765f6/?utm_source=claude_desktop",
+                    "authors": "Ricardo Ângelo Filipe and Filipe Araújo",
+                    "year": 2016
+                },
+                {
+                    "n": 168,
+                    "title": "JavaScript Errors in the Wild: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/w:edccf83a-b48e-4076-9a7c-91e7f1021227/?utm_source=claude_desktop",
+                    "authors": "Frolin S. Ocariza",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "Where were the models less reliable than traditional tools?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-07",
+            "claim": "Large language models classify more WCAG criteria than traditional tools but are less reliable at deciding applicability, so they suit human-in-the-loop review rather than replacing it",
+            "grade": "moderate",
+            "boundary": "One 2026 study; the models tested will date quickly",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "An empirical investigation of Large Language Models for automated software compliance testing: Evidence from web accessibility",
+                    "url": "https://consensus.app/papers/details/42958ed4b96f5dfb9a71e1523c311824/?utm_source=claude_desktop",
+                    "authors": "Juan Miguel López et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which barriers were the most prevalent in those apps?": [
         {
             "area": "frontend",
@@ -3141,6 +4623,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:06473601-a766-4c24-a5cc-af30a377ab43/?utm_source=claude_desktop",
                     "authors": "Mihail Aleksandrovich Romanov",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which cause was at the top of their list?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-33",
+            "claim": "Blind screen reader users lose a large share of their web time to accessibility frustrations, about 30.4% on average, and the top causes are confusing page layout, screen reader conflicts, unlabeled forms and missing alt text.",
+            "grade": "moderate",
+            "boundary": "One diary study of 100 blind users [47], from 2007. The cause ranking is from that era of the web. Users in the study kept trying rather than giving up. The 30.4% figure is self-reported time.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "What Frustrates Screen Reader Users on the Web: A Study of 100 Blind Users",
+                    "url": "https://consensus.app/papers/details/w:539d1157-09d2-42f6-996c-0d22ee129b3c/?utm_source=claude_desktop",
+                    "authors": "Jonathan K. Lazar",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "Which classification method was less subjective?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-70",
+            "claim": "DOM-based layout testing tools report many potential failures that a human cannot see, so their reports need visual confirmation before they are acted on",
+            "grade": "moderate",
+            "boundary": "[97] classified 469 responsive layout failure reports from ReDeCheck over 45 pages into true positive, false positive and non-observable issue, and found automated visual classification less subjective than the manual process. Tool study by the same group as [94]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "Automated visual classification of DOM‐based presentation failure reports for responsive web pages",
+                    "url": "https://consensus.app/papers/details/w:6dfa3713-1cc1-42fa-83e4-9243f3ad9c82/?utm_source=claude_desktop",
+                    "authors": "Ibrahim Althomali",
+                    "year": 2021
                 }
             ]
         }
@@ -3197,6 +4717,72 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which factor changed page load time more?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-97",
+            "claim": "On mobile devices, computation on the device is the main bottleneck of page load, while on desktop the network is the main bottleneck",
+            "grade": "strong",
+            "boundary": "[150] compared mobile and desktop loads of the same pages directly. [152] found that compute time grows faster than network time on slow CPUs. [77] used real-user data and found that device generation changes page load time more than network type. Three independent groups. The studies date from 2016 to 2018",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "An In-depth Study of Mobile Browser Performance",
+                    "url": "https://consensus.app/papers/details/w:cda0eb83-bf0f-4e12-8f01-233717baba7f/?utm_source=claude_desktop",
+                    "authors": "Javad Nejati and Aruna Balasubramanian",
+                    "year": 2016
+                },
+                {
+                    "n": 152,
+                    "title": "Impact of Device Performance on Mobile Internet QoE",
+                    "url": "https://consensus.app/papers/details/w:9c3528bb-2be0-4fca-83b6-43573fe241e3/?utm_source=claude_desktop",
+                    "authors": "Mallesham Dasari",
+                    "year": 2018
+                },
+                {
+                    "n": 77,
+                    "title": "What slows you down? Your network or your device?",
+                    "url": "https://consensus.app/papers/details/w:102382b0-8b22-4925-9946-e2b517828466/?utm_source=claude_desktop",
+                    "authors": "Moritz Steiner and Ruomei Gao",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which factors strongly decided that success?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-39",
+            "claim": "Accessibility is usually addressed late and in a simple, short-term way, and organizational factors such as priorities, timelines and budget strongly decide whether it succeeds.",
+            "grade": "moderate",
+            "boundary": "Mixed-methods evidence. [50] has 15 interviews and 365 survey respondents in 26 countries. [51] found mobile developers test compliance late. [52] names timelines that do not account for retroactive change. All are practitioner self-report, not observed project outcomes.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Accessibility in Software Practice: A Practitioner’s Perspective",
+                    "url": "https://consensus.app/papers/details/w:fbf9e71d-7aba-404d-86f7-cad58da8ced0/?utm_source=claude_desktop",
+                    "authors": "Tingting Bi",
+                    "year": 2022
+                },
+                {
+                    "n": 51,
+                    "title": "Practitioner Views on Mobile App Accessibility: Practices and Challenges",
+                    "url": "https://consensus.app/papers/details/w:f07b9029-9e71-4954-9ac3-9d2488cddfdc/?utm_source=claude_desktop",
+                    "authors": "Amila Indika",
+                    "year": 2026
+                },
+                {
+                    "n": 52,
+                    "title": "Why Software is Not Accessible: Technology Professionals' Perspectives and Challenges",
+                    "url": "https://consensus.app/papers/details/w:9d09594b-b6b3-4e51-aea9-7dcee26e0d36/?utm_source=claude_desktop",
+                    "authors": "Rohan V. Patel",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "Which failures topped the list in that scan?": [
         {
             "area": "frontend",
@@ -3231,6 +4817,39 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:a5770342-f71a-4682-9cf9-85725224345f/?utm_source=claude_desktop",
                     "authors": "TianYi Tang",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which groups were the most sensitive to delay?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-14",
+            "claim": "The effect of delay is moderated rather than uniform: familiarity with the site, site breadth, task type and device all change how much a given delay costs",
+            "grade": "strong",
+            "boundary": "Replicated across controlled experiments and one real e-commerce platform; mobile users and fast navigators are the more sensitive groups",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "On Latency of E-Commerce Platforms",
+                    "url": "https://consensus.app/papers/details/d33d9550af3d562ba2bbe4ceb8e2834a/?utm_source=claude_desktop",
+                    "authors": "Marcus Basalla et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 23,
+                    "title": "Web Site Delays: How Tolerant are Users?",
+                    "url": "https://consensus.app/papers/details/ee7d76e7deae537ba3425bcd983e26cb/?utm_source=claude_desktop",
+                    "authors": "D. Galletta et al.",
+                    "year": 2004
+                },
+                {
+                    "n": 24,
+                    "title": "When the Wait Isn't So Bad: The Interacting Effects of Website Delay, Familiarity, and Breadth",
+                    "url": "https://consensus.app/papers/details/e0074f584683575588096b4a652361a2/?utm_source=claude_desktop",
+                    "authors": "D. Galletta et al.",
+                    "year": 2006
                 }
             ]
         }
@@ -3294,6 +4913,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which metric reached moderate lab and field agreement?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-49",
+            "claim": "Default Lighthouse lab loading metrics agree poorly with real-user field data: across 7,403 sites lab LCP correlated weakly with field LCP (rho 0.26), 85.6% of sites rated worse in the lab, and classification agreement did not exceed chance.",
+            "grade": "moderate",
+            "boundary": "One method-comparison study [64] of Turkish sites, published as a Zenodo report and not peer reviewed. Only CLS reached moderate agreement (kappa 0.33). It covers throttled default Lighthouse settings. It is a different finding from frontend-08 and frontend-29, which compare metrics with perception rather than lab with field.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Lab or Field? AMethod-Comparison Study of Lighthouse and CrUXMeasurements on the Turkish Web",
+                    "url": "https://consensus.app/papers/details/w:8e93afd2-bf2d-4a1b-9a3c-57cfce056504/?utm_source=claude_desktop",
+                    "authors": "1st.com.tr Araştırma Birimi",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which packages were updated faster over time?": [
         {
             "area": "frontend",
@@ -3309,6 +4947,46 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:53a0333f-b3e5-4d80-91a3-d39ca0527c0b/?utm_source=claude_desktop",
                     "authors": "Ben Swierzy",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which pages did users rate better?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-72",
+            "claim": "Search-based automated CSS repair resolves the large majority of detected presentation failures, and users rate the repaired pages better than the originals",
+            "grade": "strong",
+            "boundary": "Four independent evaluations: internationalization failures 98% of 23 pages [99] and 94% of 46 pages [100], mobile-friendly problems 95% of subjects [101] and 94% of 38 pages [102]. User studies in [99] [100] [101] preferred the repaired versions. Detected failures only. Repair success is judged by the tools' own oracles",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "Automated Repair of Internationalization Presentation Failures in Web Pages Using Style Similarity Clustering and Search-Based Techniques",
+                    "url": "https://consensus.app/papers/details/w:f094dc36-055b-48e8-b54c-7441c1341943/?utm_source=claude_desktop",
+                    "authors": "Sonal Mahajan",
+                    "year": 2018
+                },
+                {
+                    "n": 100,
+                    "title": "Effective automated repair of internationalization presentation failures in web applications using style similarity clustering and search‐based techniques",
+                    "url": "https://consensus.app/papers/details/w:7c13f849-b35e-4c71-8330-f84d76bd2115/?utm_source=claude_desktop",
+                    "authors": "Sonal Mahajan",
+                    "year": 2020
+                },
+                {
+                    "n": 101,
+                    "title": "Automated repair of mobile friendly problems in web pages",
+                    "url": "https://consensus.app/papers/details/w:b9e2ff73-63c1-496b-adae-90c3b23ed95d/?utm_source=claude_desktop",
+                    "authors": "Sonai Mahajan",
+                    "year": 2018
+                },
+                {
+                    "n": 102,
+                    "title": "Usability and Aesthetics: Better Together for Automated Repair of Web Pages",
+                    "url": "https://consensus.app/papers/details/w:f544e6aa-aa79-48ae-9ac6-08b6fb34d244/?utm_source=claude_desktop",
+                    "authors": "Thanh Le-Cong",
+                    "year": 2021
                 }
             ]
         }
@@ -3346,6 +5024,205 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "A Fresh Look at Website Complexity",
                     "url": "https://consensus.app/papers/details/w:1c2c439c-dc7d-4753-9b78-9a19fb9190e0/?utm_source=claude_desktop",
                     "authors": "Adrian Kunz",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which reused element was the most barrier-prone?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-36",
+            "claim": "Missing labels and undersized touch targets are the most prevalent barriers in Android apps, and image buttons are the most barrier-prone reused element, with 53% missing labels and 40% undersized.",
+            "grade": "moderate",
+            "boundary": "One test of 9,999 free apps [55] for seven barrier types. [57] also names missing element descriptions, low contrast and small sizes among the main causes over 479 apps. Android only. The seven barriers tested were chosen in advance, so other barrier types are not ranked.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "An Epidemiology-inspired Large-scale Analysis of Android App Accessibility",
+                    "url": "https://consensus.app/papers/details/w:939e3e01-272b-4925-80c5-aba2546b37a1/?utm_source=claude_desktop",
+                    "authors": "Anne Spencer Ross",
+                    "year": 2020
+                },
+                {
+                    "n": 57,
+                    "title": "The Current Status of Accessibility in Mobile Apps",
+                    "url": "https://consensus.app/papers/details/w:f130d155-26c9-4dd7-8a2d-377026f115f7/?utm_source=claude_desktop",
+                    "authors": "Shunguo Yan and P. G. Ramachandran",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which smell was the most prevalent?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-16",
+            "claim": "Variable re-assignment and assignment inside conditional statements carry the highest fault hazard rates among JavaScript smells, and variable re-assignment is also the most prevalent",
+            "grade": "moderate",
+            "boundary": "Same two studies as `-15`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "An empirical study of code smells in JavaScript projects",
+                    "url": "https://consensus.app/papers/details/cc9925adee105f39a3b5637431823ddf/?utm_source=claude_desktop",
+                    "authors": "Amir Saboury et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 26,
+                    "title": "A large-scale empirical study of code smells in JavaScript projects",
+                    "url": "https://consensus.app/papers/details/4b209234f93e5c55b886030882fcf729/?utm_source=claude_desktop",
+                    "authors": "David Johannes et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which technologies went with worse accessibility scores?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-31",
+            "claim": "The technology a page is built with is associated with its accessibility, with development frameworks and template systems such as LMS and wikis linked to better scores and plugged-in components linked to worse scores.",
+            "grade": "moderate",
+            "boundary": "One large correlational study [43] over about 2.9 million pages. 16 technology categories went with better scores and 13 with worse. Within every category some technologies helped and some hurt, so the category alone does not decide it. It shows association, not cause.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "A large-scale web accessibility analysis considering technology adoption",
+                    "url": "https://consensus.app/papers/details/w:e9802d72-609e-4874-a193-bfaf9b94b8ec/?utm_source=claude_desktop",
+                    "authors": "Beatriz Martins and Carlos Duarte",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which versions of the pages grew faster?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-58",
+            "claim": "Page weight keeps growing over time, and desktop pages grew faster than their mobile versions.",
+            "grade": "moderate",
+            "boundary": "[72] cites HTTP Archive data that desktop pages grew 525% since 2010 to a median of 2,900 KB, and its own case study found images at 50% to 65% of page size. [73] measured two years of desktop and mobile pages and found initial page view sizes and object counts grew faster for desktop. [72] is a single-site case study plus a secondary figure. [73] dates from 2014.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Wasteback Machine: a method for quantitative measurement of the archived web",
+                    "url": "https://consensus.app/papers/details/w:ddcc4427-90b5-4518-bdea-cafe15cbd69f/?utm_source=claude_desktop",
+                    "authors": "David Mahoney",
+                    "year": 2026
+                },
+                {
+                    "n": 73,
+                    "title": "Desktop and mobile web page comparison: characteristics, trends, and implications",
+                    "url": "https://consensus.app/papers/details/w:a8f3ac29-3379-41aa-9399-34019989c0e5/?utm_source=claude_desktop",
+                    "authors": "Troy A. Johnson and Patrick Seeling",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "Which way of generating scripts did sites use most?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-129",
+            "claim": "Dynamic code generation is common on real websites: more than 44.4% of measured sites call eval, and document.write and innerHTML are used more than DOM methods to generate scripts",
+            "grade": "moderate",
+            "boundary": "[163] measured 6,805 sites. [164] recorded 550,358 eval calls on more than 10,000 sites. Both are older measurements. The security effect of these practices belongs to the security ledger",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "A measurement study of insecure javascript practices on the web",
+                    "url": "https://consensus.app/papers/details/w:fb76a1ba-8c98-4e44-83a9-433c9374ff90/?utm_source=claude_desktop",
+                    "authors": "Chuan Yue and Haining Wang",
+                    "year": 2013
+                },
+                {
+                    "n": 164,
+                    "title": "The Eval That Men Do",
+                    "url": "https://consensus.app/papers/details/w:b93607c7-14ac-403a-b9fe-9947c316a805/?utm_source=claude_desktop",
+                    "authors": "Gregor Richards",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "Why can such an analysis overstate the dead CSS?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-61",
+            "claim": "Deployed web applications carry a large share of CSS selectors that match nothing, about 60% on average",
+            "grade": "moderate",
+            "boundary": "[84] measured an average of 60% unused selectors over fifteen open source and industrial web systems by runtime analysis of CSS rules against DOM states. [85] also studied unused CSS on 187 websites but the returned abstract gives no figure. Unused at runtime in the states explored, which can overstate dead code for states the crawl did not reach",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Automated analysis of CSS rules to support style maintenance",
+                    "url": "https://consensus.app/papers/details/w:766a91de-6ec3-4ca3-adf8-833c15d96847/?utm_source=claude_desktop",
+                    "authors": "Ali Mesbah and Shabnam Mirshokraie",
+                    "year": 2012
+                },
+                {
+                    "n": 85,
+                    "title": "Code smells in cascading style sheets : an empirical study and a predictive model",
+                    "url": "https://consensus.app/papers/details/w:5fa3af8d-a606-4736-833c-5572e33921cc/?utm_source=claude_desktop",
+                    "authors": "Golnaz Gharachorlu",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "Why does that share understate what types catch?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-119",
+            "claim": "Static type checkers find a real but minor share of shipped JavaScript bugs: Flow 0.30 and TypeScript 2.0 each detected 15% of a sample of public bugs",
+            "grade": "moderate",
+            "boundary": "One study [137]. The authors state that public bugs survived testing and review, so the figure understates detection during private development. It does not measure other benefits of types",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "To Type or Not to Type: Quantifying Detectable Bugs in JavaScript",
+                    "url": "https://consensus.app/papers/details/w:a0bc791f-4f40-4c05-8c73-c17fcbd6975f/?utm_source=claude_desktop",
+                    "authors": "Zheng Gao",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "frontend",
+            "claimId": "frontend-131",
+            "claim": "Adopting TypeScript removes most bugs from a JavaScript codebase",
+            "grade": "folklore",
+            "boundary": "Documented as common by [139], which describes the perceived positive influence of TypeScript on bugs and reports its bug result as contrary to expectations. Contradicted by [137], where type checkers caught 15% of public bugs, by [139], where TypeScript projects were not less bug prone, and by [138], where TypeScript bugs are mostly tooling, configuration, API misuse and async faults",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "To type or not to type? a systematic comparison of the software quality of JavaScript and typescript applications on GitHub",
+                    "url": "https://consensus.app/papers/details/w:ff4d24ed-5810-4b63-bf1c-7a88d7458774/?utm_source=claude_desktop",
+                    "authors": "Justus Bogner and Manuel Merkel",
+                    "year": 2022
+                },
+                {
+                    "n": 137,
+                    "title": "To Type or Not to Type: Quantifying Detectable Bugs in JavaScript",
+                    "url": "https://consensus.app/papers/details/w:a0bc791f-4f40-4c05-8c73-c17fcbd6975f/?utm_source=claude_desktop",
+                    "authors": "Zheng Gao",
+                    "year": 2017
+                },
+                {
+                    "n": 138,
+                    "title": "From Logic to Toolchains: An Empirical Study of Bugs in the TypeScript Ecosystem",
+                    "url": "https://consensus.app/papers/details/w:a5770342-f71a-4682-9cf9-85725224345f/?utm_source=claude_desktop",
+                    "authors": "TianYi Tang",
                     "year": 2026
                 }
             ]

@@ -333,5 +333,203 @@ const seniorFrontendQuestions = [
         tags: ['Frameworks & Tooling', 'Breaking Changes'],
         explanation: 'A dataset of 1,519 documented breaking changes from 381 popular npm projects found 19% undetectable by regression testing, while 95.4% appeared in developer documentation. Detection tools catch syntactic breaks well and behavioral ones less well.'
     },
+    {
+        setup: 'A study gave 64 print-disabled users tasks on 16 websites, then compared their 3,012 problems with WCAG audits.',
+        question: 'How did user problems relate to WCAG conformance?',
+        a: 'A close link',
+        b: 'A perfect match',
+        c: 'No significant link',
+        e: 'A strong inverse',
+        mmr: 350,
+        tags: ['Accessibility', 'Guideline Gaps'],
+        explanation: 'The problems that users met showed no significant relationship to most WCAG conformance measures, and many problems were not covered by the guidelines at all. A study with 11 blind users on web widgets found similar gaps. Both predate WCAG 2.1 and 2.2.'
+    },
+    {
+        setup: 'A meta-analysis over 38 studies measured how much of the problem space automated evaluation covers on mobile apps.',
+        question: 'What share of mobile app problem types did automation cover?',
+        a: 'About 60 percent',
+        b: 'About 90 percent',
+        c: 'Under 20 percent',
+        e: 'About 45 percent',
+        mmr: 350,
+        tags: ['Accessibility', 'Testing'],
+        explanation: 'Automated evaluation covered under 20% of accessibility problem types on mobile apps and under 40% on websites. A significant share of real problems was found only by testing with disabled users. Expert inspection sat between the two.'
+    },
+    {
+        setup: 'A survey of 110 mobile developers in 43 countries compared their accessibility testing habits with their experience.',
+        question: 'How did testing diversity change with experience?',
+        a: 'It shrank',
+        b: 'It stayed flat',
+        c: 'It grew',
+        e: 'It vanished',
+        mmr: 350,
+        tags: ['Accessibility', 'Developer Knowledge'],
+        explanation: 'The variety of accessibility testing grew with experience, and developers more familiar with the guidelines reported more accessibility features. The data is self-report, not audited apps, and it shows correlation, not cause.'
+    },
+    {
+        setup: 'Experiments measured how much a given page delay cost different groups of users.',
+        question: 'Which groups were the most sensitive to delay?',
+        a: 'Desktop users, slow readers',
+        b: 'Tablet users, casual browsers',
+        c: 'Mobile users, fast navigators',
+        e: 'Laptop users, first visitors',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Delay Sensitivity'],
+        explanation: 'Controlled experiments and one e-commerce platform found the cost of delay moderated by familiarity, site breadth, task and device. Mobile users and fast navigators were the more sensitive groups. One budget for all users hides those differences.'
+    },
+    {
+        setup: 'A 2026 study measured how well page properties predicted load behavior, against a 2011 baseline.',
+        question: 'How had those correlations changed since 2011?',
+        a: 'Grew stronger',
+        b: 'Stayed the same',
+        c: 'Grew weaker',
+        e: 'Fully reversed',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Page Composition'],
+        explanation: 'The number of objects on a page remained the strongest predictor of load behavior, ahead of total bytes and origin count, but the correlations had weakened since 2011. The study does not test whether fewer objects speed up a given site.'
+    },
+    {
+        setup: 'A measurement study served third-party assets from first-party infrastructure instead of from the third parties.',
+        question: 'What speedup did first-party serving give at most?',
+        a: 'About 2 percent',
+        b: 'About 90 percent',
+        c: 'Up to 25 percent',
+        e: 'About 300 percent',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Third Parties'],
+        explanation: 'Serving third-party assets from first-party infrastructure gave speedups of up to 25%. Third parties inflated page load time by as much as 50% in the extreme case, and ads alone took more than 15% of the loading workload. The extreme figures are not typical.'
+    },
+    {
+        setup: 'Your team compiles C code to WebAssembly with LLVM optimizations, the compiler passes that speed up native code.',
+        question: 'What did studies find about LLVM optimizations for WebAssembly?',
+        a: 'Always helped greatly',
+        b: 'Doubled the speed',
+        c: 'Often no help',
+        e: 'Removed all overhead',
+        mmr: 350,
+        tags: ['Rendering & Runtime Performance', 'WebAssembly'],
+        explanation: 'Two studies that share an author found mixed results across settings, and LLVM optimizations often did not help WebAssembly. A third found the differences changing between micro-benchmarks and real applications. Performance relative to JavaScript was not uniform.'
+    },
+    {
+        setup: 'Studies searched popular code such as jQuery, the Google Maps SDK and Gmail for memory leaks.',
+        question: 'What did those leak searches find in popular code?',
+        a: 'No leaks at all',
+        b: 'Leaks in tests only',
+        c: 'Many real leaks',
+        e: 'Leaks in demos only',
+        mmr: 350,
+        tags: ['Rendering & Runtime Performance', 'Memory Leaks'],
+        explanation: 'One study found and fixed more than 50 leaks in Airbnb, AngularJS, Google Analytics, the Google Maps SDK and jQuery, and another found 89 leaks across Gmail, Docs and other Google apps. Garbage collection did not prevent them. Single-page apps stay open for hours or days, so leaks add up.'
+    },
+    {
+        setup: 'A Gmail effort, helped by a leak-finding tool, fixed memory bloat across the app.',
+        question: 'How much did the effort cut memory bloat at the median?',
+        a: 'About 5 percent',
+        b: 'About 95 percent',
+        c: 'About 50 percent',
+        e: 'About 1 percent',
+        mmr: 350,
+        tags: ['Rendering & Runtime Performance', 'Memory Leaks'],
+        explanation: 'The Gmail effort cut memory bloat by about 50% at the median and by 75% at the 99th percentile. Another tool study cut heap growth by 94% on average. Both are tool papers measured on their own fixes.'
+    },
+    {
+        setup: 'Two studies ranked JavaScript code smells by how often each one appeared in real files.',
+        question: 'Which smell was the most prevalent?',
+        a: 'Long parameter lists',
+        b: 'Nested callbacks',
+        c: 'Variable re-assignment',
+        e: 'Chained methods',
+        mmr: 350,
+        tags: ['JavaScript & the DOM', 'Code Smells'],
+        explanation: 'Variable re-assignment was the most prevalent smell, and it also carried one of the highest fault hazard rates, with assignment inside conditions. The second study was a large replication of the first. A tool defined the smells, so the ranking applies to that definition.'
+    },
+    {
+        setup: 'Your TypeScript code uses the any type, which switches off checking, and a lead links it to bug counts.',
+        question: 'How did any usage correlate with bug proneness?',
+        a: 'Strong correlation',
+        b: 'Moderate correlation',
+        c: 'No correlation',
+        e: 'Perfect correlation',
+        mmr: 350,
+        tags: ['JavaScript & the DOM', 'Any Type'],
+        explanation: 'One study found that more any usage correlated with worse code quality, understandability and bug resolution time, with small Spearman values from 0.17 to 0.26. It found no correlation with bug proneness.'
+    },
+    {
+        setup: 'A measurement counted JavaScript errors in sites\' own resources on popular and less popular sites.',
+        question: 'Where were production JavaScript errors more common?',
+        a: 'Top sites',
+        b: 'Neither group',
+        c: 'Less popular sites',
+        e: 'Top ten only',
+        mmr: 350,
+        tags: ['JavaScript & the DOM', 'Production Errors'],
+        explanation: 'Errors in a site\'s own resources appeared on as many as 16% of the top 1,000 sites, and on more of the less popular sites. Another study found production errors falling into a small number of categories. Both are older measurements.'
+    },
+    {
+        setup: 'User studies showed people original pages and the same pages after search-based CSS repair.',
+        question: 'Which pages did users rate better?',
+        a: 'The originals',
+        b: 'Neither one',
+        c: 'Repaired pages',
+        e: 'Both equally',
+        mmr: 350,
+        tags: ['CSS & Layout', 'Automated Repair'],
+        explanation: 'User studies in three of the four evaluations preferred the repaired versions, and the repair resolved 94% to 98% of detected failures. The tools judged repair success with their own checks, and only detected failures were covered.'
+    },
+    {
+        setup: 'A study of 40 novices compared browser developer tools with Stylette, a tool built for styling tasks.',
+        question: 'How fast were the Stylette users by comparison?',
+        a: 'About 35 percent slower',
+        b: 'About twice as slow',
+        c: 'About 35 percent faster',
+        e: 'About equally fast',
+        mmr: 350,
+        tags: ['CSS & Layout', 'Learning CSS'],
+        explanation: 'Of the Stylette users, 16 of 20 finished all changes against 7 of 20 with developer tools, and they were 35% faster. Properties such as border-radius and padding did not reveal their visual effect. The participants were novice end users, not professional developers.'
+    },
+    {
+        setup: 'Researchers classified 469 layout failure reports, both by hand and with automated visual classification.',
+        question: 'Which classification method was less subjective?',
+        a: 'Manual review',
+        b: 'Neither method',
+        c: 'Automated visual',
+        e: 'Both equally',
+        mmr: 350,
+        tags: ['CSS & Layout', 'Layout Testing'],
+        explanation: 'Automated visual classification of the 469 reports over 45 pages was less subjective than the manual process. Many reported failures were not visible to a human, so DOM-based reports need visual confirmation. The tool study came from the same group as other layout failure work.'
+    },
+    {
+        setup: 'Some trivial npm packages are always used together, so a study grouped each such set into one package.',
+        question: 'How much did grouping cut the ecosystem dependency count?',
+        a: 'About 1 percent',
+        b: 'About 60 percent',
+        c: 'About 13 percent',
+        e: 'About 90 percent',
+        mmr: 350,
+        tags: ['Frameworks & Tooling', 'Dependencies'],
+        explanation: 'Grouping trivial packages that are always used together was found to cut the ecosystem dependency count by about 13%. Between 11.5% and 18.4% of trivial npm packages had more than 20 dependencies. A small package can bring a large tree.'
+    },
+    {
+        setup: 'A crawl of the Tranco top 100,000 domains tracked how fast sites updated their client-side dependencies.',
+        question: 'What share of the domains updated within 16 weeks?',
+        a: 'About 60 to 80 percent',
+        b: 'About 40 to 50 percent',
+        c: 'About 5 to 20 percent',
+        e: 'Over 95 percent',
+        mmr: 350,
+        tags: ['Frameworks & Tooling', 'Library Updates'],
+        explanation: 'Only 5% to 20% of the top 100,000 domains updated their dependencies within 16 weeks. Another study measured an average window of 531.2 days after a patch release, and a third measured the lag in years over 133,000 websites. The security effect belongs to another topic.'
+    },
+    {
+        setup: 'Studies compared server-rendered and client-rendered builds of the same site for search indexing.',
+        question: 'What did those indexing studies actually measure?',
+        a: 'Search ranking positions',
+        b: 'Organic traffic numbers',
+        c: 'Audits and simulated crawlers',
+        e: 'Revenue per visit',
+        mmr: 350,
+        tags: ['Frameworks & Tooling', 'Rendering Strategy'],
+        explanation: 'One study measured a higher search audit score for server rendering, and another simulated Googlebot and Yandexbot with cURL against matching React and Next.js builds. Neither measured real search rankings, so the evidence supports easier indexing, not a higher rank.'
+    },
 ];
 exports.default = seniorFrontendQuestions;

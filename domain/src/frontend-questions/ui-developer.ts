@@ -330,6 +330,204 @@ const uiDeveloperQuestions = [
         tags: ['Frameworks & Tooling', 'Rendering Strategy'],
         explanation: 'One study measured a higher search optimization audit score for server rendering. Another simulated Googlebot and Yandexbot against matching React and Next.js builds and found the pure client-rendered build falling short. These were audit scores and simulated crawlers, not measured search rankings.'
     },
+    {
+        setup: 'A study checked all 50 U.S. state government homepages for both accessibility and Core Web Vitals.',
+        question: 'How strongly did good load scores go with accessibility?',
+        a: 'Very strongly',
+        b: 'Almost perfectly',
+        c: 'Only weakly',
+        e: 'Strongly inverse',
+        mmr: 250,
+        tags: ['Accessibility', 'Speed and Access'],
+        explanation: 'On all 50 U.S. state government homepages, the associations between accessibility and Core Web Vitals were weak. Most pages met individual Core Web Vitals thresholds, yet no page was free of detectable accessibility issues. The tools were automated, and the sample was U.S. public sector only.'
+    },
+    {
+        setup: 'An automated scan of about three million web pages counted the accessibility errors on each page.',
+        question: 'How many detected errors did the average page carry?',
+        a: 'About 1',
+        b: 'About 5',
+        c: 'About 30',
+        e: 'About 300',
+        mmr: 250,
+        tags: ['Accessibility', 'Error Counts'],
+        explanation: 'The average page carried 30 detected errors, and 63% of pages carried at least 10. Another tool reported about 51 errors per page, so the count depends on the tool. Automated detection finds only part of the barriers, so the real figure is worse.'
+    },
+    {
+        setup: 'A test of 9,999 free Android apps compared the reused interface elements that carried barriers.',
+        question: 'Which reused element was the most barrier-prone?',
+        a: 'Text fields',
+        b: 'Checkboxes',
+        c: 'Image buttons',
+        e: 'Toggle switches',
+        mmr: 250,
+        tags: ['Accessibility', 'Mobile Barriers'],
+        explanation: 'Image buttons were the most barrier-prone reused element, with 53% missing a label and 40% too small. Missing labels and undersized touch targets were the most common barriers overall. The test covered seven chosen barrier types, on Android only.'
+    },
+    {
+        setup: 'An online retailer measured how much a slowdown cost at each stage of a shopping session.',
+        question: 'At which stage were shoppers most sensitive to slowdown?',
+        a: 'Home page',
+        b: 'Search results',
+        c: 'Checkout step',
+        e: 'Product page',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Journey Stage'],
+        explanation: 'In data from one online retailer, sensitivity to slowdown varied across a single session and was highest at the checkout stage. The same delay cost more late in the journey than early in it. It is one retailer, and the data is observational.'
+    },
+    {
+        setup: 'Small studies compared interactive loading screens with passive ones over waits of different lengths.',
+        question: 'For which waits did interactive loading screens help most?',
+        a: 'Short waits',
+        b: 'Medium waits',
+        c: 'Long waits',
+        e: 'All waits equally',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Loading Feedback'],
+        explanation: 'Interactive loading screens shortened perceived time against passive ones, and the gain was largest for long waits. Pages with animation were also rated better than pages with none. All the studies were small experiments.'
+    },
+    {
+        setup: 'A study of page visits over mobile broadband also followed users who moved between cells.',
+        question: 'What caused the clearest extra load penalty on mobile?',
+        a: 'Peak hours',
+        b: 'Low battery',
+        c: 'Cell handovers',
+        e: 'Screen rotation',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Mobile Networks'],
+        explanation: 'Across nearly two million page visits on 11 networks in four countries, handovers between cells during movement caused the clearest further penalties. The median mobile load was already about a third longer than wired. Both studies used one European platform.'
+    },
+    {
+        setup: 'A study used real-user data to compare what changes page load time on mobile phones.',
+        question: 'Which factor changed page load time more?',
+        a: 'Network type',
+        b: 'Screen size',
+        c: 'Device generation',
+        e: 'Storage speed',
+        mmr: 250,
+        tags: ['Rendering & Runtime Performance', 'Device Generation'],
+        explanation: 'Real-user data showed that the generation of the device changed page load time more than the network type did. Other groups found that computation on the device is the main bottleneck on mobile, while the network is the main bottleneck on desktop. The studies date from 2016 to 2018.'
+    },
+    {
+        setup: 'Researchers loaded pages on a phone with four cores, then again with only one core enabled.',
+        question: 'How much did page load time change with one core?',
+        a: 'It roughly doubled',
+        b: 'It nearly tripled',
+        c: 'Only a little',
+        e: 'It rose fourfold',
+        mmr: 250,
+        tags: ['Rendering & Runtime Performance', 'Multi-Core'],
+        explanation: 'Page load time changed only a little when the cores went from four to one, because a mobile browser used no more than two cores during load. A survey of 174 developers and a study of 12 apps found little use of parallel hardware on the web.'
+    },
+    {
+        setup: 'A Chrome study measured the share of ad cost in the browser that came from each ad domain.',
+        question: 'How much of the ad cost did two well-known domains cause?',
+        a: 'About 1 percent',
+        b: 'Nearly all',
+        c: 'About 35 percent',
+        e: 'About 90 percent',
+        mmr: 250,
+        tags: ['Rendering & Runtime Performance', 'Ad Scripts'],
+        explanation: 'Two well-known ad domains caused 35% of the ad cost, and ads overall took more than 15% of the page-load workload, mostly in JavaScript. On smartphones the ad cost was 7% lower. The study covered ads only.'
+    },
+    {
+        setup: 'A 2016 study analyzed over one million scripts and interviewed 152 developers about JavaScript features.',
+        question: 'What did developers do with deprecated JavaScript features?',
+        a: 'Dropped them quickly',
+        b: 'Never used them',
+        c: 'Kept using them',
+        e: 'Rewrote them all',
+        mmr: 250,
+        tags: ['JavaScript & the DOM', 'Language Features'],
+        explanation: 'The study found widespread confusion about newly introduced features. Developers kept using deprecated and problematic features, and they rarely used the object-oriented ones. The data is from 2016, before most modern syntax was common.'
+    },
+    {
+        setup: 'Some sites generate scripts at run time, either by writing markup strings or by calling DOM methods.',
+        question: 'Which way of generating scripts did sites use most?',
+        a: 'DOM creation methods',
+        b: 'Dynamic import calls',
+        c: 'document.write, innerHTML',
+        e: 'Service worker scripts',
+        mmr: 250,
+        tags: ['JavaScript & the DOM', 'Dynamic Code'],
+        explanation: 'A measurement of 6,805 sites found document.write and innerHTML used more than DOM methods to generate scripts, and more than 44% of the sites called eval. Both measurements are older. The security side of these practices belongs to another topic.'
+    },
+    {
+        setup: 'A mining study looked for confusing JavaScript patterns, such as the comma operator, in 72 projects.',
+        question: 'In what share of projects did those patterns appear?',
+        a: 'About 5 percent',
+        b: 'About 20 percent',
+        c: 'About 90 percent',
+        e: 'About 40 percent',
+        mmr: 250,
+        tags: ['JavaScript & the DOM', 'Confusing Patterns'],
+        explanation: 'Four candidate confusing patterns appeared in 90% of the 72 mined projects. Experiments in the same study found that patterns such as the comma operator and assignments used as values measurably confuse programmers, with medium or high effect sizes.'
+    },
+    {
+        setup: 'A 2016 survey asked 4,715 front-end developers whether they used any CSS processing tool, such as a preprocessor.',
+        question: 'What share used a CSS processing tool?',
+        a: 'About 10 percent',
+        b: 'About 33 percent',
+        c: 'About 86 percent',
+        e: 'About 50 percent',
+        mmr: 250,
+        tags: ['CSS & Layout', 'Preprocessors'],
+        explanation: 'In the 2016 survey, 86.36% of the developers used a CSS processing tool, and Sass was the dominant choice. It is one self-selected survey of mostly experienced developers, and it measured adoption only, not outcomes.'
+    },
+    {
+        setup: 'Translated text grows or shrinks, and that breaks the layout of internationalized pages.',
+        question: 'How severe were translation failures in a study of 449 pages?',
+        a: 'Always cosmetic',
+        b: 'Always blocking',
+        c: 'Widely varying',
+        e: 'Never visible',
+        mmr: 250,
+        tags: ['CSS & Layout', 'Internationalization'],
+        explanation: 'A study of 449 real internationalized pages found failures from translated text to be frequent and wide-ranging in severity. A later report put them on over 75% of such pages. The work comes from one research group.'
+    },
+    {
+        setup: 'A runtime analysis reports that most CSS selectors on your site match no element.',
+        question: 'Why can such an analysis overstate the dead CSS?',
+        a: 'Selectors get cached',
+        b: 'Browsers skip rules',
+        c: 'Some states go unexplored',
+        e: 'Minifiers rename selectors',
+        mmr: 250,
+        tags: ['CSS & Layout', 'Unused CSS'],
+        explanation: 'Runtime analysis of fifteen web systems found about 60% of selectors unused on average, by checking CSS rules against the DOM states that it explored. A selector for a state that the crawl never reached still counts as unused, so the share can overstate dead code.'
+    },
+    {
+        setup: 'A crawl of the top 100,000 domains compared library URLs on public CDNs with bundled copies.',
+        question: 'How did CDN URLs compare on known vulnerable versions?',
+        a: 'About as likely',
+        b: 'Half as likely',
+        c: 'Several times likelier',
+        e: 'Never more likely',
+        mmr: 250,
+        tags: ['Frameworks & Tooling', 'Library Updates'],
+        explanation: 'CDN URLs were 7 to 10 times more likely to include a known vulnerable version, and bundled packages were updated significantly faster over time. The authors caution that a few large vendors drove much of the timely updating.'
+    },
+    {
+        setup: 'A tool removed dead JavaScript from 30 mobile web apps and traced where that dead code came from.',
+        question: 'Where did most of the dead code come from?',
+        a: 'App business logic',
+        b: 'Inline event handlers',
+        c: 'Third-party libraries',
+        e: 'Shipped test files',
+        mmr: 250,
+        tags: ['Frameworks & Tooling', 'Dead Code'],
+        explanation: 'The dead code in the 30 mobile web apps came mainly from third-party libraries and frameworks. Removing it shortened load time and significantly reduced the bytes transferred. It is one tool on one device platform.'
+    },
+    {
+        setup: 'Studies measured the speed and energy use of Angular, React and Vue, and their rankings disagreed.',
+        question: 'What kind of apps did those studies measure?',
+        a: 'Large production sites',
+        b: 'Popular open source apps',
+        c: 'Small purpose-built apps',
+        e: 'Live user sessions',
+        mmr: 250,
+        tags: ['Frameworks & Tooling', 'Benchmark Method'],
+        explanation: 'The studies measured small apps built for the test, with different framework versions and workloads. That is the reason the rankings move: one found that Angular used 21.66% less energy than React, and another found Vue lowest in energy. No framework is reliably best across them.'
+    },
 ];
 
 export default uiDeveloperQuestions;

@@ -329,6 +329,204 @@ const frontendDeveloperQuestions = [
         tags: ['Frameworks & Tooling', 'Dead Code'],
         explanation: 'Removing JavaScript dead code from 30 mobile web apps shortened load time and significantly reduced the bytes transferred. Most of the dead code came from third-party libraries and frameworks. It is one tool on one device platform.'
     },
+    {
+        setup: 'A 2026 study compared large language models with traditional accessibility tools on WCAG criteria.',
+        question: 'Where were the models less reliable than traditional tools?',
+        a: 'Detecting contrast',
+        b: 'Reading markup',
+        c: 'Deciding applicability',
+        e: 'Parsing headings',
+        mmr: 300,
+        tags: ['Accessibility', 'AI Evaluation'],
+        explanation: 'Large language models classified more WCAG criteria than traditional tools, but they were less reliable at deciding whether a criterion applies. That suits review with a human in the loop, not a replacement for the human. It is one 2026 study, and the models tested will date quickly.'
+    },
+    {
+        setup: 'A correlational study of about 2.9 million pages compared accessibility scores by the technology each page used.',
+        question: 'Which technologies went with worse accessibility scores?',
+        a: 'Development frameworks',
+        b: 'Template systems',
+        c: 'Plugged-in components',
+        e: 'Wiki platforms',
+        mmr: 300,
+        tags: ['Accessibility', 'Technology Choice'],
+        explanation: 'Development frameworks and template systems such as LMS and wikis went with better scores, and plugged-in components went with worse ones. Within every category some technologies helped and some hurt. The study shows association, not cause.'
+    },
+    {
+        setup: 'A 2007 diary study asked 100 blind screen reader users what caused their web frustrations.',
+        question: 'Which cause was at the top of their list?',
+        a: 'Slow page loads',
+        b: 'Pop-up adverts',
+        c: 'Confusing page layout',
+        e: 'Small font sizes',
+        mmr: 300,
+        tags: ['Accessibility', 'User Impact'],
+        explanation: 'Confusing page layout, screen reader conflicts, unlabeled forms and missing alt text were the top causes. The users lost about 30.4% of their web time to frustrations. The ranking comes from the web of 2007, and the time is self-reported.'
+    },
+    {
+        setup: 'Controlled experiments at several large web properties slowed down different regions of a page.',
+        question: 'What changed the size of the slowdown effect?',
+        a: 'The hour of day',
+        b: 'The font family',
+        c: 'The slow region',
+        e: 'The browser vendor',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Page Regions'],
+        explanation: 'A rule of thumb from thousands of controlled experiments says that speed does not matter uniformly across a page. Which region of the page is slow changes the size of the effect. The authors state that such rules are not provably correct and that known exceptions exist.'
+    },
+    {
+        setup: 'Chrome field data from August 2026 compared mobile Core Web Vitals pass rates by e-commerce platform.',
+        question: 'How did Shopify and WooCommerce sites compare?',
+        a: 'Both near half',
+        b: 'WooCommerce far higher',
+        c: 'Shopify far higher',
+        e: 'Exactly equal',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Platforms'],
+        explanation: 'On mobile, 76.5% of Shopify sites passed all three metrics, against 39.5% of WooCommerce sites and 53.0% of all websites. The dataset is not peer reviewed. It is correlational and does not separate the platform from hosting or the choices of site owners.'
+    },
+    {
+        setup: 'A two-year measurement tracked the size of desktop pages and of their mobile versions.',
+        question: 'Which versions of the pages grew faster?',
+        a: 'Mobile versions',
+        b: 'Neither version',
+        c: 'Desktop versions',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Page Weight'],
+        explanation: 'Initial page view sizes and object counts grew faster for desktop pages than for their mobile versions. HTTP Archive data also shows desktop pages up 525% since 2010. The two-year study dates from 2014.'
+    },
+    {
+        setup: 'Researchers cut the memory of an Android phone from 2GB to 512MB and loaded web pages.',
+        question: 'What happened to page load time with less memory?',
+        a: 'Barely changed',
+        b: 'Fell slightly',
+        c: 'Roughly doubled',
+        e: 'Rose tenfold',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Device Hardware'],
+        explanation: 'Page load time doubled when memory went from 2GB to 512MB. CPU clock frequency was the device factor that mattered most, and browsing was more sensitive to low-end hardware than video was. Script processing was about three times slower on low-end devices than on desktops.'
+    },
+    {
+        setup: 'A team runs a deep learning model in the browser while the user works with the page.',
+        question: 'How much did inference raise interface rendering time?',
+        a: 'Under 1 percent',
+        b: 'About 5 percent',
+        c: 'About 67 percent',
+        e: 'About 500 percent',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Heavy Computation'],
+        explanation: 'In a study of 9 models on 50 PCs and 20 phones, in-browser inference raised the rendering time of the user interface by 67.2%. It also ran 16.9 times slower than native on PC CPUs. The study covered deep learning only.'
+    },
+    {
+        setup: 'A study moved the third-party scripts of three sites into a Web Worker, a background thread.',
+        question: 'What did the move cost in extra memory?',
+        a: 'About double',
+        b: 'About half again',
+        c: 'Under 5 percent',
+        e: 'About tenfold',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Web Workers'],
+        explanation: 'Moving third-party scripts into a worker on three sites cut blocking time by up to 51.8%, for 1% to 4% more memory. A separate experiment kept a freezing page responsive the same way. Both were small experiments.'
+    },
+    {
+        setup: 'A dynamic analysis counted implicit and explicit type conversions in hundreds of JavaScript programs.',
+        question: 'How did implicit conversions compare in number with explicit ones?',
+        a: 'About one to one',
+        b: 'About ten to one',
+        c: 'About 269 to one',
+        e: 'About one to ten',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'Type Coercion'],
+        explanation: 'There were 269 implicit coercions for each explicit conversion, and 80% of function executions performed a coercion. About 99% of the coercions were judged likely harmless. Implicit coercion is routine in real JavaScript, not rare.'
+    },
+    {
+        setup: 'Flow and TypeScript each caught 15% of a sample of public JavaScript bugs that had already shipped.',
+        question: 'Why does that share understate what types catch?',
+        a: 'Types were disabled',
+        b: 'Bugs were trivial',
+        c: 'Bugs passed testing',
+        e: 'Types catch most bugs',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'Type Checking'],
+        explanation: 'The public bugs had already survived testing and review. Bugs that types catch during private development never reach such a sample, so the 15% understates detection. It is still far from most bugs, and the study did not measure the other benefits of types.'
+    },
+    {
+        setup: 'A large study tracked each JavaScript code smell from the moment it entered a file.',
+        question: 'How long did those smells usually stay in the code?',
+        a: 'A few days',
+        b: 'One release',
+        c: 'A long time',
+        e: 'One sprint',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'Smell History'],
+        explanation: 'Smells were usually introduced when the file was created and then persisted for a long time. The same pattern appears in other languages. The study shows how long smells stay, not what they cost.'
+    },
+    {
+        setup: 'An analysis of the top 10,000 pages of the Tranco list looked at how their external stylesheets load.',
+        question: 'What share of external CSS loaded as render-blocking?',
+        a: 'About 10 percent',
+        b: 'About 25 percent',
+        c: 'About 90 percent',
+        e: 'About 50 percent',
+        mmr: 300,
+        tags: ['CSS & Layout', 'Render-Blocking CSS'],
+        explanation: 'About 90% of externally loaded CSS was render-blocking, and only about 15% of it was used before the page rendered. It is one crawl at one point in time, and it measures use before first render, not over the session.'
+    },
+    {
+        setup: 'A cross-browser detector ran on 21 real JavaScript applications. Recall is the share of real incompatibilities that a tool finds.',
+        question: 'What recall did that detector reach?',
+        a: 'About 20 percent',
+        b: 'About 50 percent',
+        c: 'About 93 percent',
+        e: 'Exactly 100 percent',
+        mmr: 300,
+        tags: ['CSS & Layout', 'Cross-Browser Testing'],
+        explanation: 'The detector reached 83% precision and 93% recall, so it caught most incompatibilities but not all. Dynamic content such as timers, asynchronous requests and ads was the main source of error. The figures measure tool accuracy, not what reaches production.'
+    },
+    {
+        setup: 'A study checked 26 live production pages for responsive layout failures.',
+        question: 'How many of those pages had layout failures?',
+        a: 'None of them',
+        b: 'Two of them',
+        c: 'Sixteen of them',
+        e: 'All of them',
+        mmr: 300,
+        tags: ['CSS & Layout', 'Responsive Design'],
+        explanation: 'Layout failures appeared on 16 of the 26 live production pages, 33 distinct failures in total. Manual spot checks at popular widths missed between 19% and 34% of them. It is one research group and a small sample of pages.'
+    },
+    {
+        setup: 'Mining studies compared the share of trivial packages, a few lines of code each, in npm and in PyPI.',
+        question: 'How did npm compare with PyPI on trivial packages?',
+        a: 'Lower share',
+        b: 'Same share',
+        c: 'Higher share',
+        e: 'Zero share',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Trivial Packages'],
+        explanation: 'A study of more than 500,000 packages found 16.0% trivial in npm against 10.5% in PyPI. Another found 16.8% in npm, with their use increasing. The studies come from one group and use one definition of trivial.'
+    },
+    {
+        setup: 'Mining of JavaScript projects traced the calls from each file to trivial npm packages.',
+        question: 'Where in projects did those calls tend to sit?',
+        a: 'Test files only',
+        b: 'Unused scripts',
+        c: 'Central files',
+        e: 'Build configs',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Trivial Packages'],
+        explanation: 'A high share of external API calls in central project files went to trivial packages, so these packages are not trivial in effect. Removing a single one can affect about 29% of the npm ecosystem, which is a worst case, not the average.'
+    },
+    {
+        setup: 'A survey of 49 developers asked how their teams chose a front-end framework.',
+        question: 'What drove the choice of framework most?',
+        a: 'Measured benchmark speed',
+        b: 'Smallest bundle size',
+        c: 'Popularity and learnability',
+        e: 'Most permissive license',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Framework Choice'],
+        explanation: 'Developers chose frameworks mainly on popularity and learnability, and one in four planned to migrate. In every migrating project studied, migration took at least as long as the time spent on the old framework. The sample was small.'
+    },
 ];
 
 export default frontendDeveloperQuestions;

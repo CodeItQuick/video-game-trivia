@@ -339,5 +339,203 @@ const principalFrontendQuestions = [
         tags: ['Frameworks & Tooling', 'Framework Migration'],
         explanation: 'A survey of 49 developers found that developers choose frameworks mainly on popularity and learnability, and one in four planned to migrate. In every migrating project studied, migration took at least as long as the time spent on the old framework. The sample is small, and the authors say the findings are not fully generalizable.'
     },
+    {
+        setup: 'Researchers tested 126 components across several browser and screen reader pairs.',
+        question: 'What share of complex interactive components had defects?',
+        a: 'About 10 percent',
+        b: 'About 30 percent',
+        c: 'About 84 percent',
+        e: 'About 50 percent',
+        mmr: 400,
+        tags: ['Accessibility', 'Interactive Components'],
+        explanation: 'Of the complex interactive components, 84.38% had screen reader defects, and automated tools under-detected by up to 58.21%. Static scanners missed runtime defects such as focus management and missing status announcements. The main study is from a low-profile venue.'
+    },
+    {
+        setup: 'Practitioners described what decides whether accessibility work in their organization succeeds.',
+        question: 'Which factors strongly decided that success?',
+        a: 'Framework and tooling',
+        b: 'Browser and device',
+        c: 'Priorities, timelines, budget',
+        e: 'Language and stack',
+        mmr: 400,
+        tags: ['Accessibility', 'Organization'],
+        explanation: 'Interviews and a survey of 365 practitioners in 26 countries found that organizational factors such as priorities, timelines and budget strongly decide whether accessibility succeeds. The work was usually done late and in a short-term way. The evidence is self-report, not observed outcomes.'
+    },
+    {
+        setup: 'A report compared default Lighthouse lab values with real-user field data on 7,403 sites, metric by metric.',
+        question: 'Which metric reached moderate lab and field agreement?',
+        a: 'Largest Contentful Paint',
+        b: 'Total Blocking Time',
+        c: 'Cumulative Layout Shift',
+        e: 'First Contentful Paint',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Lab and Field'],
+        explanation: 'Only CLS, which measures how much the layout moves while the page loads, reached moderate agreement. Lab LCP correlated only weakly with field LCP, and 85.6% of sites rated worse in the lab. The report is not peer reviewed and used throttled default settings.'
+    },
+    {
+        setup: 'Crowdsourced users rated pages, and researchers compared the ratings with Google\'s poor, moderate and good thresholds.',
+        question: 'Did Google\'s thresholds show up in the user ratings?',
+        a: 'Clearly visible',
+        b: 'Exactly matched',
+        c: 'Not visible',
+        e: 'Mostly visible',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Core Web Vitals'],
+        explanation: 'Google\'s thresholds did not show in the user ratings, and Core Web Vitals predicted experience less well than page load time and Speed Index. Google\'s own work used field engagement, a different outcome, which can explain the gap. The study did not test INP.'
+    },
+    {
+        setup: 'Your team wants a load metric that tracks what users perceive, and onLoad tracks it poorly.',
+        question: 'What is the catch with metrics that track perception better?',
+        a: 'Ignored by browsers',
+        b: 'Blocked by privacy law',
+        c: 'Costly, mostly lab-only',
+        e: 'Easy to game',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Metrics and Perception'],
+        explanation: 'Simple completion metrics such as onLoad are knowingly inaccurate proxies for perceived experience. Metrics that correlate better with it are expensive to compute and largely confined to the lab. A crowdsourced study found that onLoad matched majority perception less than 60% of the time.'
+    },
+    {
+        setup: 'A study tested 98 real JavaScript performance fixes across several versions of V8 and SpiderMonkey.',
+        question: 'What does a speedup measured on one engine show?',
+        a: 'Speedup everywhere',
+        b: 'Faster syntax wins',
+        c: 'Little about others',
+        e: 'An engine bug',
+        mmr: 400,
+        tags: ['Rendering & Runtime Performance', 'Engine Differences'],
+        explanation: 'Only 42.68% of the real optimizations improved performance consistently across all tested engine versions. A fix measured on one engine often did not transfer to the others. Engines change, so the exact share will move, and the lack of transfer is the finding.'
+    },
+    {
+        setup: 'Causal profiling of Chromium on desktop says that 40% faster JavaScript improves page load by over 8.5%.',
+        question: 'What kind of evidence is that 8.5 percent figure?',
+        a: 'Field measurement',
+        b: 'User survey',
+        c: 'Predicted effect',
+        e: 'Live A/B test',
+        mmr: 400,
+        tags: ['Rendering & Runtime Performance', 'Causal Profiling'],
+        explanation: 'The figure comes from causal profiling, which predicts the effect of a what-if speedup, here under typical network conditions on desktop Chromium. It shows that JavaScript execution has a real causal effect on load time. It is not a measured field result.'
+    },
+    {
+        setup: 'One study scaled a computation from eight Web Workers, which are background threads, up to sixteen.',
+        question: 'What did the extra eight workers add?',
+        a: 'About 100 percent',
+        b: 'About 700 percent',
+        c: 'Under 10 percent',
+        e: 'About 900 percent',
+        mmr: 400,
+        tags: ['Rendering & Runtime Performance', 'Parallel Workers'],
+        explanation: 'Eight workers gave at best 67% more computational power, and sixteen gave only 3% to 9% more. Other work found Web Workers slower than OpenMP, and scaling differed across processors and browsers. Two of the three studies are student theses.'
+    },
+    {
+        setup: 'Researchers checked 20 pages for harmful races around AJAX responses, the replies to background requests.',
+        question: 'How many of the 20 pages had harmful AJAX races?',
+        a: 'None of them',
+        b: 'One of them',
+        c: 'Twelve of them',
+        e: 'All twenty',
+        mmr: 400,
+        tags: ['JavaScript & the DOM', 'Event Races'],
+        explanation: 'Harmful AJAX races appeared in 12 of the 20 pages, and a separate study found 1085 initialization races on 100 sites. One research group did both studies. Most detected races are benign, and harmful ones still occur on many widely used sites.'
+    },
+    {
+        setup: 'Two studies, the second a large-scale replication of the first, found more faults in JavaScript files with code smells.',
+        question: 'What limits how far that result reaches?',
+        a: 'Only toy projects',
+        b: 'No replication done',
+        c: 'Tool-defined smells',
+        e: 'Self-reported faults',
+        mmr: 400,
+        tags: ['JavaScript & the DOM', 'Smell Detection'],
+        explanation: 'A detection tool decided what counted as a smell, so the higher fault hazard, 33% to 65% above smell-free files, applies to that definition. The second study was a large-scale replication that confirmed the first, so the result does not rest on one sample.'
+    },
+    {
+        setup: 'Your browser app uses promises heavily, and you cite studies of async anti-patterns in popular projects.',
+        question: 'What code did those anti-pattern studies mainly cover?',
+        a: 'Browser code',
+        b: 'React components',
+        c: 'Node.js code',
+        e: 'Web Worker code',
+        mmr: 400,
+        tags: ['JavaScript & the DOM', 'Async'],
+        explanation: 'The studies found anti-patterns in promise and async code common in popular projects, and refactoring removed most of a checked subset. Both studies mainly covered Node.js code, not browser code. The finding transfers to a browser app only as far as the code patterns match.'
+    },
+    {
+        setup: 'Studies report CSS smells such as duplicated rules highly prevalent on sites built with established frameworks.',
+        question: 'What outcome did those CSS smell studies measure?',
+        a: 'Defect rates',
+        b: 'Load time',
+        c: 'Prevalence only',
+        e: 'Developer effort',
+        mmr: 400,
+        tags: ['CSS & Layout', 'CSS Smells'],
+        explanation: 'A thesis and a detector paper measured how common the smells were, not what they cost. No defect, effort or load outcome was measured. The prevalence was high even on sites built with established frameworks, so generated CSS carries the smells too.'
+    },
+    {
+        setup: 'A tool that removes redundant CSS rules was run on single CSS files.',
+        question: 'What was the largest size reduction that it reached?',
+        a: 'About 2 percent',
+        b: 'About 50 percent',
+        c: 'About 18 percent',
+        e: 'About 90 percent',
+        mmr: 400,
+        tags: ['CSS & Layout', 'Refactoring'],
+        explanation: 'The redundant-rule removal tool averaged a 7.75% size reduction, with a maximum of 17.83%. Refactoring of duplicated CSS on 38 web applications gave about 8%. The figure is reported second-hand, and it measures size only, not maintainability or load time.'
+    },
+    {
+        setup: 'A slide says undoing style, where a property is set and set back, occurs once per four rules on 41 sites.',
+        question: 'What kind of source backs that figure?',
+        a: 'A replicated study',
+        b: 'A field survey',
+        c: 'A second-hand report',
+        e: 'A meta-analysis',
+        mmr: 400,
+        tags: ['CSS & Layout', 'Undoing Style'],
+        explanation: 'The 25% ratio, with about 2,060 occurrences per site, comes second-hand through a thesis that reports an earlier study of 41 websites. A search did not return the original paper. The figure is plausible, and it rests on one report of one study.'
+    },
+    {
+        setup: 'A 2017 crawl found many sites loading several versions of jQuery into one page.',
+        question: 'What was a main cause of the duplicate versions?',
+        a: 'Browser caching bugs',
+        b: 'CDN failover rules',
+        c: 'Third-party inclusion',
+        e: 'Framework hydration',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Duplicate Libraries'],
+        explanation: 'Transitive inclusion through ads and other third-party code was a main cause. In the crawl, 10.9% of jQuery sites loaded several different versions and 4.2% loaded the same version more than once. It is one crawl from 2017.'
+    },
+    {
+        setup: 'Your bundler tree shakes, and a research tool removes still more unused code by watching it run.',
+        question: 'What is the risk of that dynamic removal?',
+        a: 'Slower builds',
+        b: 'Larger bundles',
+        c: 'Rare paths break',
+        e: 'Lost source maps',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Build Tools'],
+        explanation: 'Tools that remove unused library code from bundles cut a further 26% to 37% on average, because a bundler keeps anything it cannot prove unreachable. Both tools used dynamic analysis, which can remove code that a rare path needs. One of them fetches such code on demand.'
+    },
+    {
+        setup: 'A dataset held 1,519 breaking changes from 381 popular npm projects.',
+        question: 'What share of the breaking changes appeared in documentation?',
+        a: 'About 10 percent',
+        b: 'About 40 percent',
+        c: 'About 95 percent',
+        e: 'About 60 percent',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Breaking Changes'],
+        explanation: 'In the dataset, 95.4% of the breaking changes appeared in developer documentation, while 19% were undetectable by regression testing. Developer documentation reveals breaks that a test suite misses. Detection tools handle syntactic breaks better than behavioral ones.'
+    },
+    {
+        setup: 'Load tests compared client rendering with server rendering on photo galleries at five data sizes.',
+        question: 'Where did client rendering come out ahead?',
+        a: 'Interactivity, large data',
+        b: 'Largest paint, large data',
+        c: 'First paint, small data',
+        e: 'Every metric, all data',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Rendering Strategy'],
+        explanation: 'Client rendering had better first contentful paint and speed index on the smaller datasets. Server rendering cut time to interactive by 62.3% and largest paint by 58.7% on average as data grew. Light pages showed no significant difference, and the tests used lab tools on purpose-built apps.'
+    },
 ];
 exports.default = principalFrontendQuestions;
