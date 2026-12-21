@@ -113,25 +113,27 @@
                  chapter, and each topic and lesson inside it has its own link.
                  No link sits inside another. -->
             <div class="branch__main">
-              <!-- QUIZ-656, QUIZ-888. Said in words, so the accent is not the message. -->
-              <span v-if="branch.id === nextStepId" class="branch__next">Next step</span>
-              <div class="branch__head">
-                <h2 class="branch__label"><a class="branch__link" :href="chapterHref(branch)">{{ branch.label }}</a></h2>
-                <span class="branch__chevron" aria-hidden="true">›</span>
-              </div>
-              <!-- QUIZ-121. Without it the node is a picture and a number. -->
-              <p v-if="measures(branch)" class="branch__measures">{{ measures(branch) }}</p>
-              <p v-if="branch.dependsOn.length > 0" class="branch__after">
-                After {{ branch.dependsOn.map(labelFor).join(' and ') }}
-              </p>
-              <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
-              <!-- QUIZ-953. Said in words, so the lock is not an icon alone. -->
-              <span v-if="branch.locked" class="chip chip--unbuilt">Subscribers only</span>
-              <!-- QUIZ-152. Complete says so in words, not by the border alone. -->
-              <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
+              <div class="branch__top">
+                <!-- QUIZ-656, QUIZ-888. Said in words, so the accent is not the message. -->
+                <span v-if="branch.id === nextStepId" class="branch__next">Next step</span>
+                <div class="branch__head">
+                  <h2 class="branch__label"><a class="branch__link" :href="chapterHref(branch)">{{ branch.label }}</a></h2>
+                  <span class="branch__chevron" aria-hidden="true">›</span>
+                </div>
+                <!-- QUIZ-121. Without it the node is a picture and a number. -->
+                <p v-if="measures(branch)" class="branch__measures">{{ measures(branch) }}</p>
+                <p v-if="branch.dependsOn.length > 0" class="branch__after">
+                  After {{ branch.dependsOn.map(labelFor).join(' and ') }}
+                </p>
+                <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
+                <!-- QUIZ-953. Said in words, so the lock is not an icon alone. -->
+                <span v-if="branch.locked" class="chip chip--unbuilt">Subscribers only</span>
+                <!-- QUIZ-152. Complete says so in words, not by the border alone. -->
+                <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
 
-              <!-- QUIZ-1119. Lessons and topic quizzes, counted apart. -->
-              <p class="branch__progress">{{ branchTotals(branch) }}</p>
+                <!-- QUIZ-1119. Lessons and topic quizzes, counted apart. -->
+                <p class="branch__progress">{{ branchTotals(branch) }}</p>
+              </div>
 
               <!-- QUIZ-1119. One row a topic: its name, its count, its latest score and
                    one quiz button, over one bar a lesson. -->
@@ -171,23 +173,26 @@
                   </div>
                 </li>
               </ul>
-              <!-- QUIZ-1119. The whole-branch quiz: one button that says whether it was taken, and its latest score once. -->
-              <div v-if="branch.questionerType" class="branch__branch-quiz flex flex-wrap items-center gap-3">
-                <AppButton
-                  variant="secondary"
-                  class="branch__branch-quiz-start"
-                  :aria-label="`${branchQuizLabel(branch)}: ${branch.label}`"
-                  :disabled="starting !== undefined"
-                  @click="startType(branch.id, branch.questionerType, [])"
-                >
-                  {{ branchQuizLabel(branch) }}
-                </AppButton>
-                <span v-if="branch.branchQuiz" class="branch__branch-quiz-score">Latest {{ scoreText(branch.branchQuiz.latest) }}</span>
+              <div class="branch__foot">
+                <!-- QUIZ-1120. The next lesson, on the next-step card only. -->
+                <a v-if="branch.id === nextStepId && branch.nextLesson" class="branch__next-lesson" :href="withTrack(`?lesson=${branch.nextLesson.id}`, properties.trackId)">
+                  Next: {{ branch.nextLesson.title }} →
+                </a>
+                <!-- QUIZ-1119. The whole-branch quiz: one button that says whether it was taken, and its latest score once.
+                     It wraps in reverse, so in a narrow card the score goes above the button. -->
+                <div v-if="branch.questionerType" class="branch__branch-quiz flex flex-wrap-reverse items-center gap-3">
+                  <AppButton
+                    variant="secondary"
+                    class="branch__branch-quiz-start"
+                    :aria-label="`${branchQuizLabel(branch)}: ${branch.label}`"
+                    :disabled="starting !== undefined"
+                    @click="startType(branch.id, branch.questionerType, [])"
+                  >
+                    {{ branchQuizLabel(branch) }}
+                  </AppButton>
+                  <span v-if="branch.branchQuiz" class="branch__branch-quiz-score">Latest {{ scoreText(branch.branchQuiz.latest) }}</span>
+                </div>
               </div>
-              <!-- QUIZ-1120. The next lesson, on the next-step card only. -->
-              <a v-if="branch.id === nextStepId && branch.nextLesson" class="branch__next-lesson" :href="withTrack(`?lesson=${branch.nextLesson.id}`, properties.trackId)">
-                Next: {{ branch.nextLesson.title }} →
-              </a>
             </div>
           </li>
       </ol>
@@ -705,16 +710,19 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 /* ── Node ── */
 /* QUIZ-888. One box a branch, and the box is the link to its lessons. */
-.branch {
-  display: flex;
+/* Each card spans three rows of the list and shares them with the card beside
+   it: the header, the topics and the button. So the divider under the header
+   and the button line up across the row, whatever each card says. */
+.branch,
+.branch__main {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 6px;
 }
 
 .branch__main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
   padding: 16px 20px;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -722,6 +730,27 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   box-shadow: var(--shadow-card);
   color: inherit;
   text-decoration: none;
+}
+
+.branch__top,
+.branch__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.branch__top {
+  grid-row: 1;
+}
+
+/* The totals sit on the divider, so they line up with it. */
+.branch__top .branch__progress {
+  margin-top: auto;
+}
+
+.branch__foot {
+  grid-row: 3;
+  align-self: end;
 }
 
 .branch__link {
@@ -841,6 +870,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 
 /* QUIZ-1119. One row a topic: a name line over one bar a lesson. */
 .branch__topics {
+  grid-row: 2;
   list-style: none;
   margin: 4px 0 0;
   padding: 0;
@@ -968,6 +998,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   font-size: var(--type-sm);
   font-weight: 600;
   color: var(--color-sage-hover);
+  margin-bottom: 6px;
 }
 
 @media (max-width: 640px) {
