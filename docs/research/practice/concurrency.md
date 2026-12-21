@@ -2,8 +2,8 @@
 
 - **Area:** `concurrency`
 - **Banks:** `domain/src/concurrency-questions/{concurrent-novice,concurrent-developer,systems-engineer,principal-systems-engineer}.ts`
-- **Maturity:** L2
-- **Passes:** 2
+- **Maturity:** L3
+- **Passes:** 3
 - **Last researched:** 2026-12-21
 
 This area was opened on 2026-12-21 by QUIZ-1077, the first ticket of E75. All
@@ -107,6 +107,13 @@ cites is not cited here.
 | concurrency-50 | Lock-free code is always faster than lock-based code | folklore | Searched for and contradicted by [26] and [27], where lock-based code was as fast or faster with one thread a core | | — |
 | concurrency-51 | Concurrent code that works on x86 can fail on a weaker memory model: in 58 real bugs, 55 percent were instruction-level reorderings that show as stale reads or missed signals | moderate | 58 bugs from Linux and open-source systems [61]. Compiler transformations do the same at source level [34] | [61][34] | — |
 | concurrency-52 | Concurrent code that passes its tests on x86 is correct on other architectures | folklore | Searched for and contradicted by [61] | | — |
+| concurrency-53 | Memory ordering on atomics is misused in practice, even in safe Rust code, and the misuse causes both concurrency bugs and lost performance | moderate | 2,883 atomic uses in real Rust applications held 15 thread bugs and 150 performance issues [62]. A relaxed-ordering bug showed in about a quarter of seeded runs, and the Rust standard library had a weak-memory ABA bug [63]. The usual C and C++ race detector did not model C++11 atomics correctly [64] | [62][63][64] | — |
+| concurrency-54 | Without a garbage collector, safe memory reclamation is a central difficulty of lock-free code: freeing a removed node at once risks a use-after-free, and epoch schemes let unfreed memory grow when one thread stalls | moderate | C and C++ data structures, from the designers of reclamation schemes [65][66]. Batch freeing interacted badly with allocators on 192 threads [67]. A garbage-collected runtime removes the use-after-free risk | [65][66][67] | — |
+| concurrency-55 | Tasks that block while they wait for other tasks in a bounded thread pool can deadlock the pool, and executor misuse is a defect class of its own | moderate | A real-time task model [68] and a bounded-buffer example [69] show the deadlock. A static analyzer found 50 new executor misuses in open-source Java systems, 24 confirmed [70] | [68][69][70] | — |
+| concurrency-56 | When a producer outruns its consumer and nothing pushes back, the queue grows until latency climbs and the system crashes or drops messages, and bounded queues with flow control keep it stable | moderate | Measured across processes, not inside one program: an edge orchestrator where backpressure cut the backlog by 73 percent [71], an MQTT broker testbed [72], and an LLM pipeline on 16 nodes where bounded queues cut P99 latency by 57 percent [73] | [71][72][73] | — |
+| concurrency-57 | Concurrency bugs are a minority of bugs, but they take the longest to reproduce and locate, often several days | moderate | 102 programmers reporting a recent bug: 8.8 percent were concurrency bugs, with the longest times to reproduce and locate [74]. 684 Microsoft engineers in 2007, more than 60 percent of whom met concurrency issues monthly [10] | [74][10] | — |
+| concurrency-58 | Professional developers name the mismatch between sequential reasoning and concurrent execution as a main source of debugging difficulty, and irreproducible behaviour is among the hardest concurrency topics they ask about | moderate | Interviews with 15 Microsoft engineers [75]. Stack Overflow questions, a preprint [76] | [75][76] | — |
+| concurrency-59 | Dynamic race detectors miss every race outside the executions they observe and slow a program by 2x to 20x, which keeps them in testing and out of production | strong | ThreadSanitizer and similar tools on C, C++ and Go [77][78]. At one company, tests ran about four times longer with the detector on, and 52 percent of surveyed engineers found it useful [15] | [77][78][15] | — |
 
 ## Research log
 
@@ -114,6 +121,7 @@ cites is not cited here.
 |---|---|---|---|---|
 | 1 | 2026-12-21 | L1 | 8 | 25 claims (`-01` to `-25`), graded: 5 strong, 20 moderate |
 | 2 | 2026-12-21 | L2 | 10 | 27 claims (`-26` to `-52`): 1 strong, 13 moderate, 11 folklore, 2 contested |
+| 3 | 2026-12-21 | L3 | 6 | QUIZ-1080. Aimed by the categories and the open gaps, the thinnest line first. 7 claims (`-53` to `-59`): 1 strong, 6 moderate. Memory Model & Lock-Free gained two |
 
 Both passes ran for QUIZ-1077 and hit no rate limit. Pass 1 asked for the
 landscape: bug characteristics, the Go, Node.js and actor models, deadlocks,
@@ -146,8 +154,14 @@ Verbatim, so a later pass can target what these did not reach.
 - `thread-per-request versus event-driven server performance comparison threads scalability`
 - `multicore scalability bottlenecks applications fail to scale serial fraction Amdahl empirical`
 - `garbage collection pauses tail latency server applications measurement`
+- `memory model misuse atomics ordering bugs developers C++ Rust empirical study`
+- `lock-free data structure bugs correctness memory reclamation real-world study`
+- `thread pool starvation deadlock blocking tasks waiting on same pool empirical`
+- `backpressure unbounded queue overload latency memory reactive systems evaluation`
+- `professional developers concurrency debugging difficulty industrial interview study`
+- `data race detector effectiveness overhead production deployment ThreadSanitizer false negatives`
 
-Pass 1 ran the first eight. Pass 2 ran the last ten.
+Pass 1 ran the first eight. Pass 2 ran the next ten. Pass 3 ran the last six.
 
 ## Open gaps
 
@@ -170,23 +184,25 @@ loops (`-13`, `-42`), thread-safe classes (`-36`, `-37`), scaling (`-45`,
 sharing (`-34`) and unsynchronised reads (`-40`). The definitional majority will
 be replaced, not keyed, when the bank grows.
 
-**What the L3 pass must target.**
+**What pass 3 settled.** Thread pools (`-55`), backpressure (`-56`) and
+professional developers (`-57`, `-58`) now have rows. Memory Model & Lock-Free
+gained `-53` and `-54`. `-56` is measured across processes, so a question that
+keys it must say so in its setup.
 
+**What the next passes must target.**
+
+- Folklore with a documented belief (QUIZ-1081). `-30`, `-37`, `-42`, `-46`,
+  `-50` and `-52` are contradicted, but no source documents how common each
+  belief is. Find that source, or regrade the row `unsupported`.
+- The thinnest categories (QUIZ-1082). Memory Model & Lock-Free holds about
+  five keyable claims and Testing Concurrent Code about eight, against a gate of
+  sixteen. Weak memory testing, `volatile` and visibility misconceptions, and
+  model checking in practice are not yet queried.
 - Boundaries for the strong rows. `-03` and `-15` rest on systems and benchmark
   code. Whether they hold for application code on a managed runtime is not
   known.
-- Backpressure and unbounded queues. No query has asked. The bank has two
-  questions on it.
-- Thread pools and blocking: pool starvation and deadlock from tasks that wait
-  on other tasks in the same pool. No query has asked.
 - Message passing against shared memory in a controlled comparison. The Go
   rows count bugs, they do not compare error rates.
-- Developers, not students. `-22`, `-23` and `-39` rest on students. A query for
-  professional developers' concurrency errors is the next step.
-- A `folklore` row needs a source that documents the belief. `-30`, `-37`,
-  `-42`, `-46`, `-50` and `-52` are contradicted, but no source documents how
-  common each belief is. Pass 3 must look for that, or regrade them
-  `unsupported`.
 
 ## Sources
 
@@ -251,3 +267,20 @@ be replaced, not keyed, when the bank grows.
 59. [Low-latency, high-throughput garbage collection](https://consensus.app/papers/details/w:b283812c-5da3-4c59-b180-330112b532b4/?utm_source=claude_desktop) (Wenyu Zhao, Stephen Michael Blackburn, and Kathryn S. McKinley, 2022, PLDI)
 60. [Improving Concurrent GC for Latency Critical Services in Multi-tenant Systems](https://consensus.app/papers/details/w:6f072dcd-c12c-4085-bd15-f117e7ecebce/?utm_source=claude_desktop) (Junxian Zhao, Aidi Pi, and 3 others, 2022, Middleware)
 61. [Understanding Real-World Ordering-Related Concurrency Bugs under Weak-Memory and Cross-Architecture Settings](https://consensus.app/papers/details/w:0807d3d4-606f-411f-b133-1620b1c60476/?utm_source=claude_desktop) (Wang Shaohao, Cheng Wen, and 6 others, 2026, ASE)
+62. [Understanding Atomics and Memory Ordering Issues in Real-World Rust Software](https://consensus.app/papers/details/w:925d2f08-459d-45af-b580-fdb7e9bcea94/?utm_source=claude_desktop) (Cheng Wang, Tengfei Tu, and 4 others, 2024, ISSRE)
+63. [Miri: Practical Undefined Behavior Detection for Rust](https://consensus.app/papers/details/w:c3237a6d-d0be-44a0-a206-7aa03db777c8/?utm_source=claude_desktop) (Ralf Jung, Benjamin Joseph Kimock, and 4 others, 2026, PACMPL)
+64. [Dynamic race detection for C++11](https://consensus.app/papers/details/w:80092138-93c2-41cb-a96e-17877a306857/?utm_source=claude_desktop) (Christopher Lidbury and Alastair F. Donaldson, 2017, ACM SIGPLAN Notices)
+65. [Reclaiming Memory for Lock-Free Data Structures](https://consensus.app/papers/details/w:2e2e5de1-8190-4b7f-bb63-d57ce6e49cdc/?utm_source=claude_desktop) (Trevor Alexander Brown, 2015, PODC)
+66. [Pointer life cycle types for lock-free data structures with memory reclamation](https://consensus.app/papers/details/w:12a635a8-0590-4daf-9761-79f2c9c5c18f/?utm_source=claude_desktop) (Roland Meyer and Sebastian Wolff, 2019, PACMPL)
+67. [Are Your Epochs Too Epic? Batch Free Can Be Harmful](https://consensus.app/papers/details/w:8c20056d-483d-4e34-95c6-c013eff74cb6/?utm_source=claude_desktop) (Daewoo Kim, Trevor Alexander Brown, and Ajay Singh, 2024, PPoPP)
+68. [Analyzing Parallel Real-Time Tasks Implemented with Thread Pools](https://consensus.app/papers/details/w:58fb669f-8523-4173-ad3a-cda3cfad13df/?utm_source=claude_desktop) (Daniel Casini, Alessandro Biondi, and Giorgio Carlo Buttazzo, 2019, DAC)
+69. [Synchronization in a Thread-Pool Model and its Application in Parallel Computing.](https://consensus.app/papers/details/w:bdffaad2-40c6-465e-88c8-315683024997/?utm_source=claude_desktop) (Masaaki Mizuno, Liubo Chen, and Virgil Wallentine, 2003, PDPTA)
+70. [From Thread to Pool: Modeling and Static Detection of Thread Pool Misuses in Java Programs](https://consensus.app/papers/details/w:34b5d2f6-fae6-472b-b523-cd785cbb20a6/?utm_source=claude_desktop) (Baoquan Cui, Yucheng Qiu, and 3 others, 2026, ASE)
+71. [SlotFlow: In-Memory File-Slot Orchestration and Adaptive Backpressure Mechanism for Constrained Edge Environments](https://consensus.app/papers/details/w:36c7d348-28f6-4ea9-8635-1a9b0db97c77/?utm_source=claude_desktop) (Jingyang Liu, 2025, Academic Journal of Computing & Information Science)
+72. [A backpressure-driven flow control model for stabilizing MQTT communication in IoT systems](https://consensus.app/papers/details/w:af16d8b3-4e57-446c-b319-356bba3b3f85/?utm_source=claude_desktop) (Nael M. Radwan, Frederick T. Sheldon, and Yong Wang, 2026, Scientific Reports)
+73. [SAGE: A Dataflow-Native Framework for Modular, Controllable, and Transparent LLM-Augmented Reasoning](https://consensus.app/papers/details/w:46c35627-c4bc-4e4f-b966-62d04080f988/?utm_source=claude_desktop) (Jun Liu, Peilin Liu, and 9 others, 2026, ICML)
+74. [What we can learn from how programmers debug their code](https://consensus.app/papers/details/w:8f56a4df-f670-4e24-bacb-8d00c9c8693a/?utm_source=claude_desktop) (Thomas Hirsch and Birgit Hofer, 2021, SER&IP)
+75. [Debugging Revisited: Toward Understanding the Debugging Needs of Contemporary Software Developers](https://consensus.app/papers/details/w:99b05e4d-6f87-4146-af3b-57040cf6d4c5/?utm_source=claude_desktop) (Lucas M. Layman, Madeline M. Diep, and 4 others, 2013, ESEM)
+76. [Interests, Difficulties, Sentiments, and Tool Usages of Concurrency Developers: A Large-Scale Study on Stack Overflow](https://consensus.app/papers/details/w:02c8698c-1701-4a2b-8bdb-54149e687d46/?utm_source=claude_desktop) (Mehdi Bagherzadeh, Syed Naeem Ahmed, and 2 others, 2021, arXiv)
+77. [Instrumentation Optimization for Practical Dynamic Race Detection](https://consensus.app/papers/details/w:b2b34217-4774-47e5-8b9d-877f6f95d28c/?utm_source=claude_desktop) (Alexey A. Paznikov, Michael Schwarz, and 3 others, 2026, SIGOPS Annual Technical Conference)
+78. [RaceMob: crowdsourced data race detection](https://consensus.app/papers/details/w:291dc45a-931a-468e-afb3-df88c2011ff8/?utm_source=claude_desktop) (Baris Kasikci, Cristian Zamfir, and George Candea, 2013, SOSP)
