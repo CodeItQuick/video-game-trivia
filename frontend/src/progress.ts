@@ -32,6 +32,13 @@ export type ProgressTopic = {
 
 export type TopicState = 'not-started' | 'in-progress' | 'complete';
 
+/**
+QUIZ-689. A topic title is a bank category in title case, which the quiz tags
+and the links also use, so only what is shown changes case.
+ponytail: lowers every later letter; an acronym in a category would need a list.
+*/
+export const sentenceCase = (title: string): string => title.charAt(0) + title.slice(1).toLowerCase();
+
 const percentOf = (attempt: Attempt): number => Math.round((attempt.correct / attempt.total) * 100);
 
 /**

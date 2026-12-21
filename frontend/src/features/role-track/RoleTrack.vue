@@ -206,7 +206,7 @@ import {
 } from '../../billing';
 import absentValues from '../../absent.json';
 import { withTrack } from '../../lesson-link';
-import { roleCounts, scoreText, topicSpoken, topicState, type ProgressTopic, type QuizSummary } from '../../progress';
+import { roleCounts, scoreText, sentenceCase, topicSpoken, topicState, type ProgressTopic, type QuizSummary } from '../../progress';
 import TopicStatus from '../../components/TopicStatus.vue';
 import QuizStatus from '../../components/QuizStatus.vue';
 
@@ -412,10 +412,6 @@ const branchTotals = (branch: TrackBranch): string => {
   return `${lessons} · ${takenTopics.length}/${topics.length} topic quizzes`;
 };
 
-/**
-QUIZ-689. A topic title is a bank category in title case. The card shows it in sentence case, as the chapter does.
-*/
-const sentenceCase = (title: string): string => title.charAt(0) + title.slice(1).toLowerCase();
 
 /**
 The questioner behind the whole-role sitting, keyed by track id. QUIZ-132.
@@ -891,7 +887,10 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   font-size: var(--type-xs);
 }
 
+/* QUIZ-1119. The tooltips hang from the row, not from one bar, so each spans
+   the row and wraps inside the card. */
 .branch__bars {
+  position: relative;
   flex: 1;
   display: flex;
   gap: 3px;
@@ -901,7 +900,6 @@ const startType = async (startingId: string, questionerType: string, tags: strin
    names it on hover and on keyboard focus. */
 /* The bar draws 8 px, and its padding makes a 24 px target (WCAG 2.5.8). */
 .branch__bar {
-  position: relative;
   flex: 1;
   height: 24px;
   padding: 8px 0;
@@ -923,6 +921,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   display: none;
   position: absolute;
   left: 0;
+  right: 0;
   top: 26px;
   z-index: 2;
   padding: 6px 10px;
@@ -931,13 +930,7 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   color: var(--color-surface);
   font-family: var(--font-body);
   font-size: var(--type-xs);
-  white-space: nowrap;
-}
-
-/* The last bars open their tooltip to the left, so it stays inside the card. */
-.branch__bar:nth-last-child(-n + 2) .branch__tip {
-  left: auto;
-  right: 0;
+  white-space: normal;
 }
 
 .branch__bar:hover .branch__tip,

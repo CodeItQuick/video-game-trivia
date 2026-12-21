@@ -11,7 +11,7 @@ import absentValues from '../../absent.json';
 import { withTrack } from '../../lesson-link';
 import QuizStatus from '../../components/QuizStatus.vue';
 import TopicStatus from '../../components/TopicStatus.vue';
-import { topicState, type ProgressTopic, type QuizSummary } from '../../progress';
+import { sentenceCase, topicState, type ProgressTopic, type QuizSummary } from '../../progress';
 
 const { absent } = absentValues;
 
@@ -174,15 +174,6 @@ const completedCount = computed(() => {
   const count = completedLessons?.length ?? 0;
   return count;
 });
-// QUIZ-689. A group title is a bank category in title case, which the quiz tags
-// and the results-screen link also use, so only the heading changes case.
-// ponytail: lowers every later letter; an acronym in a category would need a list.
-const sentenceCase = (title: string) => {
-  const rest = title.slice(1);
-  const lowerRest = rest.toLowerCase();
-  const sentence = title.charAt(0) + lowerRest;
-  return sentence;
-};
 const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId}` : '/');
 
 /**

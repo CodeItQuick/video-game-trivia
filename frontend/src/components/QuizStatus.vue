@@ -16,6 +16,9 @@ const properties = defineProps<{ summary?: QuizSummary | null; taken?: boolean; 
 
 const isTaken = computed(() => Boolean(properties.summary) || properties.taken === true);
 const markName = computed(() => {
+  // QUIZ-1136. In a table the score has its own cell, so the mark does not say it again.
+  const legacyState = isTaken.value ? 'passed' : 'not attempted';
+  if (properties.compact) {return `${properties.label} ${properties.summary ? 'taken' : legacyState}`;}
   if (properties.summary) {return `${properties.label} taken, latest score ${spokenScore(properties.summary.latest)}`;}
   return isTaken.value ? `${properties.label} passed` : `${properties.label} not attempted`;
 });

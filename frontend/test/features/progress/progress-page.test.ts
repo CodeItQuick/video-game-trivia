@@ -112,12 +112,19 @@ describe('ProgressPage', () => {
     expect([quizWord, latest, best]).toEqual(['Not attempted', '—', '—']);
   });
 
-  // QUIZ-1136.
-  it('names a topic row for a screen reader', async () => {
+  // QUIZ-1136. Each cell says its own fact once.
+  it('names the topic link by the topic alone', async () => {
     const wrapper = await mountProgress();
 
-    const label = wrapper.find('.progress-topic__name a').attributes('aria-label');
-    expect(label).toBe('Sampling & reproducibility. 1 of 5 lessons completed. Topic quiz passed, latest score 5 out of 10, 50 percent.');
+    const link = wrapper.find('.progress-topic__name a');
+    expect([link.text(), link.attributes('aria-label')]).toEqual(['Sampling & reproducibility', undefined]);
+  });
+
+  it('names the quiz mark without the score that its own cell shows', async () => {
+    const wrapper = await mountProgress();
+
+    const mark = wrapper.find('.progress-topic__quiz .quiz-status__mark');
+    expect(mark.attributes('aria-label')).toBe('Topic quiz on Sampling & reproducibility taken');
   });
 
   it('names the lesson bars of a topic once, as one picture', async () => {

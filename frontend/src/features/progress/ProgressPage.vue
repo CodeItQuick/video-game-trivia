@@ -14,7 +14,7 @@ import {
   firstUnpassedTopic,
   roleCounts,
   scoreText,
-  topicSpoken,
+  sentenceCase,
   topicState,
   triesText,
   type ProgressBranch,
@@ -92,10 +92,6 @@ const trackHref = computed(() => withTrack('/', roleTrack.value?.id));
 const topicHref = (title: string) => `${chapterHref.value}#${encodeURIComponent(title)}`;
 const lessonHref = (id: string) => withTrack(`?lesson=${id}`, properties.trackId);
 
-/**
-QUIZ-689. Topic titles are bank categories in title case, shown in sentence case.
-*/
-const sentenceCase = (title: string): string => title.charAt(0) + title.slice(1).toLowerCase();
 
 /**
 QUIZ-1138. The first lesson not complete, with its topic and minutes. With
@@ -202,34 +198,37 @@ const barsName = (lessons: { completed: boolean }[]) => {
 
       <!-- QUIZ-1127. One row a topic. QUIZ-1139: one card a topic on a phone. -->
       <h2 class="font-heading text-(length:--type-lg) font-bold mb-2">Topics</h2>
-      <table class="progress-topics w-full mb-8 text-(length:--type-sm)">
-        <thead>
-          <tr>
-            <th scope="col">Topic</th>
-            <th scope="col">Lessons</th>
-            <th scope="col">Quiz</th>
-            <th scope="col">Latest</th>
-            <th scope="col">Best</th>
-            <th scope="col">Status</th>
+      <!-- QUIZ-1139. The roles are explicit, because Safari drops the table
+           semantics of the display: block that the phone layout sets. -->
+      <table class="progress-topics w-full mb-8 text-(length:--type-sm)" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Topic</th>
+            <th scope="col" role="columnheader">Lessons</th>
+            <th scope="col" role="columnheader">Quiz</th>
+            <th scope="col" role="columnheader">Latest</th>
+            <th scope="col" role="columnheader">Best</th>
+            <th scope="col" role="columnheader">Status</th>
           </tr>
         </thead>
-        <tbody>
-          <tr v-for="topic in branch.topics ?? []" :key="topic.title" class="progress-topic">
-            <th scope="row" class="progress-topic__name">
-              <a :href="topicHref(topic.title)" :aria-label="topicSpoken(sentenceCase(topic.title), topic)">{{ sentenceCase(topic.title) }}</a>
+        <tbody role="rowgroup">
+          <tr v-for="topic in branch.topics ?? []" :key="topic.title" class="progress-topic" role="row">
+            <th scope="row" class="progress-topic__name" role="rowheader">
+              <!-- QUIZ-1136. The name only: each cell of the row says its own fact once. -->
+              <a :href="topicHref(topic.title)">{{ sentenceCase(topic.title) }}</a>
             </th>
-            <td data-label="Lessons" class="progress-topic__lessons">
+            <td data-label="Lessons" class="progress-topic__lessons" role="cell">
               <span v-if="(topic.lessons ?? []).length > 0" class="progress-topic__bars" role="img" :aria-label="barsName(topic.lessons ?? [])">
                 <span v-for="lesson in topic.lessons" :key="lesson.id" class="progress-topic__bar" :class="{ 'progress-topic__bar--done': lesson.completed }" />
               </span>
               <span class="progress-topic__count" aria-hidden="true">{{ topic.lessonsCompleted }}/{{ topic.lessonCount }}</span>
             </td>
-            <td data-label="Quiz" class="progress-topic__quiz">
+            <td data-label="Quiz" class="progress-topic__quiz" role="cell">
               <QuizStatus :summary="topic.quiz" :taken="topic.taken" :label="`Topic quiz on ${sentenceCase(topic.title)}`" :compact="true" />
             </td>
-            <td data-label="Latest" class="progress-topic__latest">{{ topic.quiz ? scoreText(topic.quiz.latest) : '—' }}</td>
-            <td data-label="Best" class="progress-topic__best">{{ topic.quiz ? `${scoreText(topic.quiz.best)} · ${triesText(topic.quiz.attempts)}` : '—' }}</td>
-            <td data-label="Status" class="progress-topic__status"><TopicStatus :state="topicState(topic)" /></td>
+            <td data-label="Latest" class="progress-topic__latest" role="cell">{{ topic.quiz ? scoreText(topic.quiz.latest) : '—' }}</td>
+            <td data-label="Best" class="progress-topic__best" role="cell">{{ topic.quiz ? `${scoreText(topic.quiz.best)} · ${triesText(topic.quiz.attempts)}` : '—' }}</td>
+            <td data-label="Status" class="progress-topic__status" role="cell"><TopicStatus :state="topicState(topic)" /></td>
           </tr>
         </tbody>
       </table>
