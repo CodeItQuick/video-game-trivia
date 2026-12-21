@@ -40,6 +40,7 @@ then a summary table for the tickets in that file. This file is the index.
 | [bank-depth-remaining.md](bank-depth-remaining.md) | The last seven 40-question banks, taken to 400 each | E70, E71, E72, E73, E74, E75, E76 |
 | [lesson-content-fde.md](lesson-content-fde.md) | The lesson batches for the FDE banks after bank depth | E77 |
 | [content-database.md](content-database.md) | The move of questions, lessons and claims out of the app and into Postgres | E82, E83, E84, E85 |
+| [learning-loop.md](learning-loop.md) | Mistake review, spaced repetition and a personal next step | E86, E87, E88 |
 
 ---
 
@@ -132,6 +133,9 @@ then a summary table for the tickets in that file. This file is the index.
 | E83 | Quizzes From The Database | Read the questions of every quiz from the database, with an error and a retry when it is down. | [content-database.md](content-database.md) |
 | E84 | Lessons From The Database | Read the lesson pages, lists and topics from the database, then measure the pages again. | [content-database.md](content-database.md) |
 | E85 | Content Outside The App | Move the original files to `content/`, and remove the compiled content from git and the deploy. | [content-database.md](content-database.md) |
+| E86 | Personalized Learning | Show a returning player one next activity, and say why it was chosen. | [learning-loop.md](learning-loop.md) |
+| E87 | Incorrect Answer Review | Keep every answer, and let a player read and practice what they got wrong. | [learning-loop.md](learning-loop.md) |
+| E88 | Spaced Repetition | Bring each answered claim back at a growing interval, and show what the player retains. | [learning-loop.md](learning-loop.md) |
 
 ---
 

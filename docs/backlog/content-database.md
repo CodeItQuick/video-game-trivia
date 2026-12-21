@@ -106,14 +106,14 @@ semicolon needs an escape.
 a grade or a paper.
 
 **Acceptance Criteria:**
-- Migration 015 makes `bank`, `question`, `claim`, `source`, `claim_source` and
+- The next free migration makes `bank`, `question`, `claim`, `source`, `claim_source` and
   `question_claim`, and `schema-check.js` lists their columns
 - `npm run seed -- prompting` in `server/` loads the bank in one transaction
 - A second run changes no rows, and a test proves it
 - A failed seed leaves the previous rows in place
 - The question count, the keys, the tiers and the citation links equal those of
   the compiled bank
-- Migration 015 and the seed SQL run against a real Postgres in a test. The
+- That migration and the seed SQL run against a real Postgres in a test. The
   proposal is `@electric-sql/pglite` as a development dependency. This ticket
   confirms or replaces it
 - The ticket holds one example query and its result
@@ -153,7 +153,7 @@ and a page always reads all of them.
 **Value alone:** one query lists the claims with no lesson, for each area.
 
 **Acceptance Criteria:**
-- Migration 016 makes `lesson_topic`, `lesson` and `lesson_claim`, and
+- The next free migration makes `lesson_topic`, `lesson` and `lesson_claim`, and
   `schema-check.js` lists their columns
 - `npm run seed` loads all lessons, of which there were 373 on 2026-12-21
 - The body of each lesson equals its source object
