@@ -499,6 +499,56 @@ exports.folkloreByArea = {
             "claimId": "frontend-29",
             "claim": "A high lab performance score means users experience the page as fast",
             "boundary": "Navigation metrics such as onLoad and time-to-first-byte match majority human perception less than 60% of the time, desktop quality-of-experience metrics fail on mobile, and a session is a series of waits rather than one load. This is the belief `-08`, `-09` and `-10` correct, stated as practitioners hold it"
+        },
+        {
+            "claimId": "frontend-44",
+            "claim": "Accessibility work only benefits users with disabilities, and does nothing for, or even harms, the nondisabled majority of users.",
+            "boundary": "Documented as common by [60], which states that practitioners believe guidelines give no benefit or have negative effects for nondisabled users, and by [61], where 37.4% of 91 Turkish software professionals agreed that accessibility problems only affect disabled people and 54.4% agreed that accessibility mainly benefits blind users. Contradicted by [60], where 61 nondisabled participants on a high-accessibility site had better task completion time, completion rate and ratings than on low-accessibility versions. [58] found that over 300 people with an interest in accessibility think it applies to everyone, so the belief is weaker among specialists."
+        },
+        {
+            "claimId": "frontend-74",
+            "claim": "The CSS that frameworks and preprocessors generate does not need to meet quality standards, because only the source that developers edit is maintained",
+            "boundary": "Documented as common by [27], which names this as the likely prevailing school of thought behind smells in generated CSS. Contradicted by [27], where smells appear on most sites across all 19 frameworks studied, often in the nineties as a percentage, and by [85], where 99.8% of 500 websites contained at least one CSS smell. The served CSS is what the browser and the next maintainer receive"
+        },
+        {
+            "claimId": "frontend-92",
+            "claim": "Trivial npm packages are safe to depend on because they are well implemented and tested",
+            "boundary": "Documented as common by [105], where the 88 surveyed developers gave this as the main reason for use, and [106], with 125 developers. Contradicted by [105], where only 45.2% of trivial packages have tests, and [106], where only about 28% of npm trivial packages have tests. Both note the packages appear deployment tested through wide use"
+        },
+        {
+            "claimId": "frontend-93",
+            "claim": "A single-page application with client-side rendering is faster than a server-rendered site",
+            "boundary": "Documented as common by [122], whose motivation states that client-side rendering makes software more fast and efficient, and by [130], whose introduction calls the multi-page model relatively slow against the single-page model. Contradicted by [122], where server rendering was faster on every load metric measured, [125], where server rendering cut time to interactive by 62.3% as data grew, and [123], where the pure single-page build fell short on initial load"
+        },
+        {
+            "claimId": "frontend-94",
+            "claim": "A minor or patch release of a dependency is backward compatible, so automatic non-major updates are safe",
+            "boundary": "Documented as common by [118], which records that developers often configure package managers to update automatically on each new release, and cites maintainers interviewed on the importance of semantic versioning. Contradicted by [118], where 44% of manifesting breaking changes arrived in minor and patch releases, [120], where almost half of client-impacting breaking changes in Maven came in non-major updates, [132], where most behavioral breaking changes came in non-major updates, and [121], which names the failure of semantic versioning as a trust mechanism as an open challenge"
+        },
+        {
+            "claimId": "frontend-113",
+            "claim": "WebAssembly is always faster than JavaScript",
+            "boundary": "Documented as common by [142] and [143], which both state that WebAssembly is generally expected or believed to be faster. Contradicted by [142] and [143], where performance varies by environment, JIT helps JavaScript and not WebAssembly, and WebAssembly uses much more memory, and by [141], where differences change between micro-benchmarks and real applications"
+        },
+        {
+            "claimId": "frontend-114",
+            "claim": "Rewriting JavaScript syntax with known performance tricks makes code reliably faster",
+            "boundary": "Documented as common by [134], a preprint that tested 85 recurring JavaScript performance claims. Contradicted by [134], where the large differences came from workload size and data representation rather than syntax, and effects below 5% were inconclusive, and by [133], where only 42.68% of real optimizations helped consistently across engines"
+        },
+        {
+            "claimId": "frontend-115",
+            "claim": "Web Workers will improve performance in most web projects",
+            "boundary": "Documented as common by [153], where most surveyed developers believed Web Workers would be useful in their current and future projects while their knowledge of Web Workers was low. Contradicted by [153], where load-time gains were restricted to specific use cases, by [155], which concludes that workers suit simple repeated tasks only, and by [156], where the DOM has no concurrent implementation. The documenting source is a student thesis survey"
+        },
+        {
+            "claimId": "frontend-131",
+            "claim": "Adopting TypeScript removes most bugs from a JavaScript codebase",
+            "boundary": "Documented as common by [139], which describes the perceived positive influence of TypeScript on bugs and reports its bug result as contrary to expectations. Contradicted by [137], where type checkers caught 15% of public bugs, by [139], where TypeScript projects were not less bug prone, and by [138], where TypeScript bugs are mostly tooling, configuration, API misuse and async faults"
+        },
+        {
+            "claimId": "frontend-132",
+            "claim": "Implicit type coercion in JavaScript is error-prone and so is rarely used in real code",
+            "boundary": "Documented as common by [165], which states that it is common to assume coercions are error-prone and rarely used, and that type systems prohibit them on that basis. Contradicted by [165], where 80.42% of function executions perform a coercion and 98.85% of coercions are likely harmless. One source both documents and contradicts"
         }
     ],
     "observability": [
