@@ -1360,7 +1360,7 @@ Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
 ---
 
 ### QUIZ-1081 · Harvest the folklore the Concurrency distractors need
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1080
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1371,10 +1371,12 @@ Add the folklore rows that the distractors of the later rounds need, as QUIZ-335
 - Each new folklore row cites the source that shows the belief is common
 - `validate-ledger.mjs` passes
 
+**Shipped:** 10 new folklore rows in `docs/research/practice/concurrency.md`, one to three a category, each citing a source that documents the belief and one that contradicts it. Examples: the GIL makes Python thread-safe (`-112`), a passing stress test means no bug (`-124`). No source documented five other beliefs, such as "volatile makes an operation atomic", so they have no row. The six pass 2 folklore rows still lack a documenting source, which the ledger's Open gaps records.
+
 ---
 
 ### QUIZ-1082 · Evidence for the thinnest Concurrency categories
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1080
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1384,10 +1386,12 @@ Research the categories with the fewest keyable claims, as QUIZ-336 did.
 **Acceptance Criteria:**
 - Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
 
+**Shipped:** The thinnest lines at L3 were Memory Model & Lock-Free (5 keyable) and Locks & Deadlock (7). They now hold 19 and 18. Pass 4 ran 51 queries in three parallel sets, one set a category pair.
+
 ---
 
 ### QUIZ-1083 · Take the remaining Concurrency categories to the gate
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1082
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1397,6 +1401,8 @@ Research the other categories to the same gate, as QUIZ-337 did.
 **Acceptance Criteria:**
 - Every category passes the gate
 - `validate-ledger.mjs` passes
+
+**Shipped:** Every category passes the gate of 16 keyable claims: Races & Atomicity 20, Locks & Deadlock 18, Memory Model & Lock-Free 19, Async & Message Passing 19, Testing Concurrent Code 20, Performance & Scaling 18. The ledger holds 139 rows (12 strong, 102 moderate, 21 folklore, 4 contested), and its Open gaps lists the claims by category for the rounds.
 
 ---
 
@@ -1816,9 +1822,9 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1078 | Group the Concurrency bank into categories | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1079 | Hold the Concurrency tiers level and ratchet a per-category floor | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1080 | Take the Concurrency ledger to L3 | E75 Concurrency Bank Depth | P2 | Yes |
-| QUIZ-1081 | Harvest the folklore the Concurrency distractors need | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1082 | Evidence for the thinnest Concurrency categories | E75 Concurrency Bank Depth | P2 | No |
-| QUIZ-1083 | Take the remaining Concurrency categories to the gate | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1081 | Harvest the folklore the Concurrency distractors need | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1082 | Evidence for the thinnest Concurrency categories | E75 Concurrency Bank Depth | P2 | Yes |
+| QUIZ-1083 | Take the remaining Concurrency categories to the gate | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1084 | Map the Concurrency ledger to the bank at L4 | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1085 | Grow the Concurrency bank, round 1 of five | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1086 | Offer the Concurrency topics in the picker | E75 Concurrency Bank Depth | P2 | No |
