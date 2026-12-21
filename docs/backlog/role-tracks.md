@@ -3432,7 +3432,7 @@ their branch and topic quizzes.
 
 
 ### QUIZ-1140 · Decide what a branch completed before attempts were kept shows
-**Type:** Decision | **Priority:** P2
+**Type:** Decision | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1121
 **Discovered by:** the adversarial review of E78 to E81 on 2026-12-21. QUIZ-1121
 needs a whole-branch attempt for a complete branch, and attempts exist only
@@ -3442,13 +3442,15 @@ reads it as not complete until they sit the whole-branch quiz again.
 
 **Value alone:** a returning player does not lose a "✓ Complete" they earned.
 
-**Not decided:** keep the new rule as it is, or count an old sitting with no
+**Decided (2026-12-21):** the user chose to count an old sitting with no
 drafted tags as a whole-branch attempt. Every sitting before 2026-08-30
 (`a5163546`) was a whole-branch sitting, and later ones cannot be told apart.
 
 **Acceptance Criteria:**
 - The user picks one of the two rules
 - If the second, a route test shows an old sitting with no tags as the branch quiz
+
+**Shipped:** 2026-12-21. `groupAttempts` in `server/src/quiz-attempts.js` puts a sitting with no `draftedTags` under the branch, so a branch completed before keeps its whole-branch attempt. A sitting drafted to one topic between 2026-08-30 and 2026-12-21 also counts as a branch attempt, because it cannot be told apart. The check is the unit test in `server/tests/quiz-attempts.test.js`, not a route test: no route can store a sitting with no tags now. Mutation testing kills every mutant of the module.
 
 ### QUIZ-1141 · Decide whether the next lesson shows before any quiz
 **Type:** Decision | **Priority:** P3
@@ -3951,7 +3953,7 @@ scroll.
 | QUIZ-1137 | Update the counts on return without a reload | E81 Progress Everyone Can Read | P3 | Yes |
 | QUIZ-1138 | Lead the progress page with the next activity | E81 Progress Everyone Can Read | P3 | Yes |
 | QUIZ-1139 | Lay out the progress page for a phone | E81 Progress Everyone Can Read | P3 | Yes |
-| QUIZ-1140 | Decide what a branch completed before attempts were kept shows | E78 Progress You Can See | P2 | No |
+| QUIZ-1140 | Decide what a branch completed before attempts were kept shows | E78 Progress You Can See | P2 | Yes |
 | QUIZ-1141 | Decide whether the next lesson shows before any quiz | E78 Progress You Can See | P3 | No |
 **Shipped:** 2026-12-19. Row `solution_scoping-48` now reads "Using prototype code as production code", as its sources [60] and [61] describe. The bank explanation in `senior.ts` and two lesson strings carried the same reversed wording and now match the row. The citations are regenerated (`d26c342d`).
 

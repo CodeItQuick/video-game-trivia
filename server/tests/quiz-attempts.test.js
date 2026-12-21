@@ -57,12 +57,17 @@ describe('groupAttempts', () => {
         expect(grouped).toEqual({ topics: {}, branches: {}, roles: {} });
     });
 
-    it('leaves out a sitting stored before drafted topics were kept', () => {
+    // QUIZ-1140.
+    it('counts a sitting stored before drafted topics were kept as a whole-branch attempt', () => {
         const records = [sitting('prompting', undefined, 9, '2026-12-21T10:00:00.000Z')];
 
         const grouped = groupAttempts(records, isRoleTest);
 
-        expect(grouped).toEqual({ topics: {}, branches: {}, roles: {} });
+        expect(grouped).toEqual({
+            topics: {},
+            branches: { prompting: [{ correct: 9, total: 10, finishedAt: '2026-12-21T10:00:00.000Z' }] },
+            roles: {},
+        });
     });
 
     it('keeps two attempts on one topic in the order they arrive', () => {

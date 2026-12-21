@@ -41,9 +41,11 @@ function groupAttempts(records, isRoleTest) {
         const drafted = record.statistics.draftedTags;
         if (isRoleTest(type)) {
             appendTo(grouped.roles, type, attempt);
-        } else if (drafted?.length === 0) {
+        } else if (drafted === undefined || drafted.length === 0) {
+            // QUIZ-1140. A sitting stored before drafted tags were kept counts as
+            // a whole-branch attempt, so a branch completed before stays complete.
             appendTo(grouped.branches, type, attempt);
-        } else if (drafted?.length === 1) {
+        } else if (drafted.length === 1) {
             const topicsOfType = grouped.topics[type] ?? {};
             appendTo(topicsOfType, drafted[0], attempt);
             grouped.topics[type] = topicsOfType;
