@@ -114,9 +114,9 @@ describe('a player who comes back', () => {
     it("keeps one quiz's history out of another's", async () => {
         await sitFor(state.player, 'frontend', 10);
 
-        const other = await sitFor(state.player, 'concurrency', 0);
+        const other = await sitFor(state.player, 'api-design', 0);
 
-        expect(other.questionsRemaining).toBe(40);
+        expect(other.questionsRemaining).toBe(400);
     });
 
     it("keeps one player's history out of another's", async () => {
