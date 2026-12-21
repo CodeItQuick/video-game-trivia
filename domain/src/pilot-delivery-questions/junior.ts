@@ -922,6 +922,204 @@ const juniorQuestions = [
         tags: ['Go-Live & Adoption', 'Benefits Tracking'],
         explanation: 'Surveys in the UK, Benelux, Australia and South Africa, and a review of 47 studies, found that few organizations managed IT benefits through to realization. Benefits monitoring rarely continued after the business case.'
     },
+    {
+        setup: 'Your product moves to a customer team that never worked on it before.',
+        question: 'What happens to defect inflow just after the transfer?',
+        a: 'It falls',
+        b: 'It stays flat',
+        c: 'It rises',
+        e: 'It disappears',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Product Transfer'],
+        explanation: 'Product transfers inside Ericsson showed defect inflow rising and defect resolution slowing during and just after the transfer. The evidence comes from one company and one research group.'
+    },
+    {
+        setup: 'You hand over incident runbooks to the customer on-call rota. A new junior engineer joins it next month.',
+        question: 'Who suffers most when runbooks lack detail?',
+        a: 'Senior responders',
+        b: 'Team managers',
+        c: 'Junior responders',
+        e: 'Nobody',
+        mmr: 100,
+        tags: ['Handover Documentation', 'Runbooks'],
+        explanation: 'Studies of troubleshooting guides and security playbooks found that runbooks are often incomplete or not detailed enough for real use. The gap hurts new and junior responders most. Write runbooks for the newest person on the rota.'
+    },
+    {
+        setup: 'A hospital customer wants to deploy a published clinical prediction model. A colleague assumes it was tested at other hospitals.',
+        question: 'How often are clinical prediction models externally validated?',
+        a: 'Almost always',
+        b: 'About half',
+        c: 'Quite rarely',
+        e: 'Never',
+        mmr: 100,
+        tags: ['Path to Production', 'External Validation'],
+        explanation: 'A follow-up of a random sample of 109 clinical prediction models found that 17 percent were externally validated, and one had an impact assessment. Reviews of psychiatric and of implemented models found the same pattern.'
+    },
+    {
+        setup: 'Your pilot report rests on a user survey. Users say they use the tool every day.',
+        question: 'How well does self-reported use match logged use?',
+        a: 'Perfectly',
+        b: 'Closely',
+        c: 'Moderately',
+        e: 'Never',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Usage Measures'],
+        explanation: 'A meta-analysis of 106 effect sizes and studies of managers and households found that self-reported use correlates only moderately with logged use. A pilot judged on surveys can misstate how much the system is really used.'
+    },
+    {
+        setup: 'Your project closes next week. You propose a structured look back at its results and lessons.',
+        question: 'How common are substantive post-implementation reviews of IT projects?',
+        a: 'Nearly universal',
+        b: 'Very common',
+        c: 'Fairly uncommon',
+        e: 'Legally required',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'Project Reviews'],
+        explanation: 'Studies of global firms, IT specialists and R&D projects found that few organizations conducted a substantive post-implementation review. In one study, four in five organizations had no post-project reviews.'
+    },
+    {
+        setup: 'Two customer teams receive the same handover from you. One team has far stronger IT skills.',
+        question: 'Which team will absorb more of your knowledge?',
+        a: 'Neither, equally',
+        b: 'The weaker team',
+        c: 'The stronger team',
+        e: 'The larger team',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Absorptive Capacity'],
+        explanation: 'Studies of IS outsourcing and ERP projects found that a receiver takes in more knowledge when it has more prior knowledge and stronger IT staff. One study of management consulting outside IS did not find this.'
+    },
+    {
+        setup: 'The customer team works from user stories after handover. Nobody records decisions beyond the story cards.',
+        question: 'What do agile teams report from documentation debt?',
+        a: 'Faster delivery',
+        b: 'Fewer meetings',
+        c: 'More rework',
+        e: 'Higher morale',
+        mmr: 100,
+        tags: ['Handover Documentation', 'Documentation Debt'],
+        explanation: 'Practitioner surveys and interviews link documentation debt strongly to requirements problems. Agile teams that work from user stories report it as a source of rework and lost knowledge. The evidence is survey and case based.'
+    },
+    {
+        setup: 'Your model goes into the hospital\'s electronic health record next week. The ward manager asks what usually goes wrong.',
+        question: 'Which problem do EHR model rollouts report?',
+        a: 'Server outages',
+        b: 'Licensing fees',
+        c: 'Alert fatigue',
+        e: 'Data loss',
+        mmr: 100,
+        tags: ['Path to Production', 'Clinical Rollout'],
+        explanation: 'A review of 44 studies of prediction models in the electronic health record named alert fatigue, lack of training and extra work for the care team. Most of the studies were observational.'
+    },
+    {
+        setup: 'In the pilot survey, most users said they intend to keep using the tool.',
+        question: 'How good a stand-in is intention for actual use?',
+        a: 'Excellent',
+        b: 'Very good',
+        c: 'Poor',
+        e: 'Exact',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Usage Measures'],
+        explanation: 'A review of technology acceptance research and a study with logged e-learning use found that stated intention is not a good stand-in for actual use. A meta-analysis of 113 studies found mixed results.'
+    },
+    {
+        setup: 'The new system went live three months ago. The old system was due to switch off, but staff still use it.',
+        question: 'What often keeps a legacy system running?',
+        a: 'License terms',
+        b: 'Server costs',
+        c: 'Old habits',
+        e: 'Vendor demands',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'Legacy Retirement'],
+        explanation: 'Case studies of system discontinuance found that retiring a legacy system often stalled after the new one went live. Legacy habits and interdependencies with other systems kept the old one in use.'
+    },
+    {
+        setup: 'You pair program with a customer engineer for the last month. Two people write code together at one machine.',
+        question: 'What does pairing raise within a team?',
+        a: 'Merge conflicts',
+        b: 'Defect counts',
+        c: 'Knowledge transfer',
+        e: 'Meeting load',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Pair Programming'],
+        explanation: 'Experiments and industrial case studies found that pair programming raised knowledge transfer within a team. Pairs spent extra effort on their first tasks while they learned to work together.'
+    },
+    {
+        setup: 'Your model scored 98 percent on its test set. A teammate says that proves it is ready for production.',
+        question: 'What common fault can inflate an offline score?',
+        a: 'Slow inference',
+        b: 'Large model',
+        c: 'Data leakage',
+        e: 'Old hardware',
+        mmr: 100,
+        tags: ['Path to Production', 'Data Leakage'],
+        explanation: 'A study of over 100,000 public notebooks and a review of leakage scenarios found that leakage between training and test data is common. Leakage inflates offline accuracy, so a model can reach production on an overstated score.'
+    },
+    {
+        setup: 'Your digital health pilot ends next month. The client asks what helped other pilots reach national scale.',
+        question: 'What facilitator do scaled digital health pilots share?',
+        a: 'Bigger servers',
+        b: 'Lower prices',
+        c: 'Committed champions',
+        e: 'More features',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Champions'],
+        explanation: 'Cases and reviews from low and middle income countries found that digital health pilots that reached scale had leaders who advocated for their value. Committed stakeholders were the most cited facilitator of sustained use.'
+    },
+    {
+        setup: 'The system is live. A teammate says the project is done and the whole team can leave now.',
+        question: 'What predicts enterprise system performance after go-live?',
+        a: 'A clean launch',
+        b: 'Final sign-off',
+        c: 'Ongoing support',
+        e: 'Team departure',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'Ongoing Support'],
+        explanation: 'Surveys of ERP systems in Korea and in Saudi SMEs found that continuous improvement and ongoing organizational support after go-live predicted system performance. A 2023 review also named post-implementation training among the top success factors. These studies are correlational.'
+    },
+    {
+        setup: 'Only you know several files of the system. A teammate suggests that the customer engineers review your changes.',
+        question: 'What does code review spread across developers?',
+        a: 'Merge conflicts',
+        b: 'Build time',
+        c: 'File knowledge',
+        e: 'Test coverage',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Code Review'],
+        explanation: 'Analyses of open-source projects found that code review spread file knowledge across developers. It reduced the number of files at risk when a developer left. The evidence comes from one research group.'
+    },
+    {
+        setup: 'Your customer picked an LLM because it tops public benchmarks. They plan no tests of their own.',
+        question: 'What do LLM teams build besides public benchmarks?',
+        a: 'Nothing extra',
+        b: 'Bigger prompts',
+        c: 'Own evaluations',
+        e: 'Vendor contracts',
+        mmr: 100,
+        tags: ['Path to Production', 'LLM Evaluation'],
+        explanation: 'A study of 189 practitioner videos and a synthesis from industry practice found that public benchmarks do not tell a team how its LLM application will perform. Teams build evaluations for their own use case.'
+    },
+    {
+        setup: 'Your customer wants to rebuild a research deep learning model in its own codebase. They expect a quick port.',
+        question: 'What makes reimplementing a research model hard?',
+        a: 'Too much documentation',
+        b: 'Fixed requirements',
+        c: 'Thin documentation',
+        e: 'Cheap testing',
+        mmr: 100,
+        tags: ['Path to Production', 'Model Reimplementation'],
+        explanation: 'A computer vision case study found that reimplementing a research model is hard. The reference models were under-documented, the requirements changed, and implementation and testing cost a lot. A workshop at a consulting company adds that notebooks lacked support for engineering practice.'
+    },
+    {
+        setup: 'You look for research on testing an ML system after deployment. You expect as much as for model testing.',
+        question: 'Which ML test topic has the least research?',
+        a: 'Model accuracy',
+        b: 'Model robustness',
+        c: 'Model monitoring',
+        e: 'Model fairness',
+        mmr: 100,
+        tags: ['Path to Production', 'Test Research'],
+        explanation: 'A 2023 survey of 93 studies and a 2024 report found that ML test and evaluation research concentrates on the model as a component. Integration, deployment and post-deployment stages are little studied. This describes the literature, not practice.'
+    },
 ];
 
 export default juniorQuestions;

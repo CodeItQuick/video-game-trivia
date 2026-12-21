@@ -365,7 +365,7 @@ describe('pilot_delivery lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['pilot_delivery']).toHaveLength(328);
+        expect(lessonBanks['pilot_delivery']).toHaveLength(400);
     });
 });
 

@@ -89,8 +89,9 @@ describe('the floor under each Pilots & Handover category', () => {
     // QUIZ-1059 raised it to 32 with round 2.
     // QUIZ-1060 raised it to 45 with round 3.
     // QUIZ-1061 raised it to 61 with round 4.
+    // QUIZ-1062 raised it to 80 with round 5.
     // Each round raises it to the new minimum.
-    const QUESTIONS_PER_CATEGORY = 61;
+    const QUESTIONS_PER_CATEGORY = 80;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = PILOT_DELIVERY_CATEGORIES.filter(

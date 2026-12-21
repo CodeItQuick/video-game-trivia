@@ -925,6 +925,204 @@ const seniorQuestions = [
         tags: ['Go-Live & Adoption', 'Workarounds'],
         explanation: 'Studies of content management users, hospitals and employees with inadequate systems found that workarounds came mainly from misfits between the system and the work. Low satisfaction with the information the system gave also drove them.'
     },
+    {
+        setup: 'You hand maintenance to a new vendor team. The client asks how tight its controls must be at first.',
+        question: 'What level of early client control is needed?',
+        a: 'None at all',
+        b: 'Light touch',
+        c: 'Strong formal',
+        e: 'Vendor-set only',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Transition Controls'],
+        explanation: 'Longitudinal studies of offshore maintenance projects found that the client had to exert strong formal controls at the start to make learning happen. It could fade them as trust and vendor expertise grew.'
+    },
+    {
+        setup: 'Requirement defects return to the customer backlog every quarter. Nobody documents the decisions behind the stories.',
+        question: 'Which problem is documentation debt strongly linked to?',
+        a: 'Hardware faults',
+        b: 'Licensing costs',
+        c: 'Requirements problems',
+        e: 'Network latency',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Documentation Debt'],
+        explanation: 'Practitioner surveys, an interview case and a study of user stories link documentation debt strongly to requirements problems. Agile teams report it as a source of rework and lost knowledge. The evidence is survey and case based.'
+    },
+    {
+        setup: 'A hospital has used the same prediction model for five years. Nobody updated or revalidated it.',
+        question: 'How common is updating among implemented clinical models?',
+        a: 'Nearly universal',
+        b: 'About half',
+        c: 'Quite rare',
+        e: 'About three quarters',
+        mmr: 300,
+        tags: ['Path to Production', 'Model Updating'],
+        explanation: 'A review of 56 implemented models found that 13 percent were updated. An author survey found that only 4 of 17 models in clinical use were externally validated. Models that reach use are rarely maintained.'
+    },
+    {
+        setup: 'Your client does run a post-implementation review for each IT project.',
+        question: 'What is such a review mainly used for?',
+        a: 'Improving practice',
+        b: 'Staff appraisal',
+        c: 'Project closure',
+        e: 'Vendor billing',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Post-Project Review'],
+        explanation: 'Surveys and cases found that few organizations formally evaluate IT projects after implementation. When they do, the main purpose is to close the project, not to improve.'
+    },
+    {
+        setup: 'The client appointed super users but gave them no relief from normal duties. Adoption is flat.',
+        question: 'What do these super users lack?',
+        a: 'Seniority',
+        b: 'Popularity',
+        c: 'Time',
+        e: 'Job titles',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Super Users'],
+        explanation: 'Studies of EHR super users and reviews of champions found that they helped only when they were proactive, shared information, and had a mandate, time and training. Their presence alone did not predict success.'
+    },
+    {
+        setup: 'Vendor engineers will maintain your system offshore. Some had onsite placements before, and some did not.',
+        question: 'For whom does client embedment work best?',
+        a: 'First-time offshore engineers',
+        b: 'Junior offshore engineers',
+        c: 'Previously onsite engineers',
+        e: 'Remote-only vendor engineers',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Client Embedment'],
+        explanation: 'A survey of Indian vendor engineers found that knowledge transfer rose with formal training and with embedment in the client. Embedment worked best for engineers who already had an onsite placement.'
+    },
+    {
+        setup: 'A study found outdated references in most GitHub projects. A teammate concludes that most READMEs give wrong instructions.',
+        question: 'What did that GitHub documentation study actually count?',
+        a: 'Wrong instructions',
+        b: 'Broken builds',
+        c: 'Outdated references',
+        e: 'Failed installs',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Outdated References'],
+        explanation: 'The 2023 study of over 3,000 GitHub projects counted outdated references in documentation, not wrong instructions. Most projects had at least one at some point. A separate 2026 analysis covers drift in executable README instructions.'
+    },
+    {
+        setup: 'Your model passed a held-out test with a high score. A reviewer finds rows from one patient in both splits.',
+        question: 'What does this do to the offline score?',
+        a: 'Lowers it',
+        b: 'No effect',
+        c: 'Inflates it',
+        e: 'Randomizes it',
+        mmr: 300,
+        tags: ['Path to Production', 'Data Leakage'],
+        explanation: 'Leakage between training and test data is common and inflates offline accuracy. A model can go to production on an overstated score. A study of over 100,000 notebooks and recommender benchmarks found such leakage.'
+    },
+    {
+        setup: 'The client wants to judge the pilot after a short trial of use. Use is at a peak now.',
+        question: 'Which evaluation length risks overstating lasting use?',
+        a: 'Six months',
+        b: 'One year',
+        c: 'Two weeks',
+        e: 'Two years',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Pilot Evaluation'],
+        explanation: 'Studies of public displays, courses, trackers and online experiments found a novelty effect that raises early use and then fades. A short evaluation can overstate the use that lasts. No enterprise system pilot was studied.'
+    },
+    {
+        setup: 'Your customer approved the business case two years ago. You ask for the benefits tracking since then.',
+        question: 'What benefits tracking will you most likely find?',
+        a: 'Monthly dashboards',
+        b: 'Audited figures',
+        c: 'Almost none',
+        e: 'Quarterly reviews',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Benefits Tracking'],
+        explanation: 'Surveys across several countries and a review of 47 studies found that few organizations managed IT benefits through to realization. Benefits monitoring rarely continued after the business case.'
+    },
+    {
+        setup: 'You hand over thorough technical documentation. The customer expects maintainers to consult it before anything else.',
+        question: 'Where does technical documentation rank among maintainer sources?',
+        a: 'First',
+        b: 'Second',
+        c: 'Last',
+        e: 'Equal first',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Information Sources'],
+        explanation: 'An industrial case with 55 documents and 25 staff found that maintainers preferred source code and consulted technical documentation least. Interviews at ten sites agree that code comes first. People can matter as much as code under some conditions.'
+    },
+    {
+        setup: 'Your customer engineers rebuild a research vision model. The paper code lacks docs, and requirements keep shifting.',
+        question: 'Which cost also burdens reimplementing research models?',
+        a: 'Office rent',
+        b: 'Patent fees',
+        c: 'Validation effort',
+        e: 'Travel costs',
+        mmr: 300,
+        tags: ['Path to Production', 'Model Reimplementation'],
+        explanation: 'A computer vision case study found that reimplementing a research model was hard because of under-documented reference models, changing requirements and the cost of implementation and testing.'
+    },
+    {
+        setup: 'The client survey says 90 percent of staff use the tool daily. System logs are also available.',
+        question: 'What correlation should you expect between survey and logs?',
+        a: 'Near perfect',
+        b: 'Strong',
+        c: 'Moderate',
+        e: 'Zero',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Usage Measures'],
+        explanation: 'A meta-analysis of 106 effect sizes and other studies found that self-reported use correlates only moderately with logged use. A pilot judged on user surveys can misstate how much the system is really used.'
+    },
+    {
+        setup: 'Your customer\'s PMO says it reviews every IT project after go-live. You ask to see last year\'s reviews.',
+        question: 'How many substantive reviews do surveys usually find?',
+        a: 'Almost every one',
+        b: 'A clear majority',
+        c: 'Very few',
+        e: 'Roughly half',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Project Reviews'],
+        explanation: 'Studies of global firms, IT specialists and R&D projects found that few organizations conducted a substantive post-implementation review. One study found one in five R&D projects reviewed.'
+    },
+    {
+        setup: 'Your API docs contain no factual errors, so a teammate says they need no more work.',
+        question: 'Which documentation problem can still hurt developers here?',
+        a: 'Wrong content',
+        b: 'Outdated facts',
+        c: 'Bloated pages',
+        e: 'None remain',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Presentation'],
+        explanation: 'Presentation problems, not only wrong content, make documentation hard to use. Developers rated bloat and poor organization in API docs, and 95.2 percent said these smells hurt productivity. Accurate pages can still fail their readers.'
+    },
+    {
+        setup: 'Your customer wants evidence-based guidance for testing their model after deployment. The research shelf is thin.',
+        question: 'Where does ML test research concentrate instead?',
+        a: 'Integration work',
+        b: 'Deployment work',
+        c: 'Model components',
+        e: 'Live operations',
+        mmr: 300,
+        tags: ['Path to Production', 'Test Research'],
+        explanation: 'A 2023 survey of 93 studies and a 2024 report found that ML test and evaluation research concentrates on the model as a component. Integration, deployment and post-deployment stages are little studied.'
+    },
+    {
+        setup: 'Your firm stores each project\'s lessons in a searchable database. Teams rarely reuse them.',
+        question: 'What transfers project lessons better than a database?',
+        a: 'Longer reports',
+        b: 'Stricter templates',
+        c: 'Social networks',
+        e: 'More tags',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Lessons Learned'],
+        explanation: 'Studies of cross-project learning and interviews with experienced project managers found that lessons rarely spread beyond the project team. Lesson databases transferred them poorly compared with social networks.'
+    },
+    {
+        setup: 'Go-live was six months ago, yet half the reports still come from the old system. The switch-off date keeps slipping.',
+        question: 'What usually keeps an old system alive after go-live?',
+        a: 'Contract clauses',
+        b: 'Hardware limits',
+        c: 'System interdependencies',
+        e: 'Vendor pressure',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Legacy Retirement'],
+        explanation: 'Case studies of discontinuance found that retiring a legacy system often stalled after the new one went live. Legacy habits and interdependencies kept the old system in use. One of the studies is a thesis.'
+    },
 ];
 
 export default seniorQuestions;

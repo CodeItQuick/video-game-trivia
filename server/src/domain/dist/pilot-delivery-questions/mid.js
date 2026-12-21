@@ -923,5 +923,203 @@ const midQuestions = [
         tags: ['Go-Live & Adoption', 'Project Reviews'],
         explanation: 'A Delphi study, case firms and R&D manager interviews found that post-implementation reviews were held back by time pressure, missing procedures, fear of blame, politics and weak executive direction.'
     },
+    {
+        setup: 'The customer engineers know your tech stack well. They never worked in the client\'s business domain.',
+        question: 'What will need intense experiential learning?',
+        a: 'Language syntax',
+        b: 'Build tools',
+        c: 'Domain knowledge',
+        e: 'Framework APIs',
+        mmr: 200,
+        tags: ['Handover & Knowledge Transfer', 'Domain Knowledge'],
+        explanation: 'Cases at a global bank and an engineering firm found that technology knowledge moved easily. Application domain and organizational knowledge needed intense experiential learning, even for well-qualified receivers.'
+    },
+    {
+        setup: 'Your API documentation has ambiguous and incomplete pages. The customer can still pick another vendor API.',
+        question: 'What did severe documentation problems lead developers to do?',
+        a: 'Read more',
+        b: 'File tickets',
+        c: 'Switch APIs',
+        e: 'Write tests',
+        mmr: 200,
+        tags: ['Handover Documentation', 'API Documentation'],
+        explanation: 'Surveys of 323 professional developers found ambiguity, incompleteness and incorrectness the most severe API documentation problems. Many problems were severe enough to make developers use a different API. Poor docs can cost adoption.'
+    },
+    {
+        setup: 'Two customers use the same model type. One has clean data platforms and engaged executives, and the other has neither.',
+        question: 'What predicts which customer gets business value?',
+        a: 'Model type',
+        b: 'Team size',
+        c: 'Data maturity',
+        e: 'Cloud vendor',
+        mmr: 200,
+        tags: ['Path to Production', 'Business Value'],
+        explanation: 'A survey of 319 corporations and a firm survey on AI capability linked business value from ML to data and platform maturity, top management support and organizational maturity. In life sciences use cases, model types showed no link with success.'
+    },
+    {
+        setup: 'Two clients got the same result from your engagement. One is delighted and one is angry.',
+        question: 'What best explains their different success verdicts?',
+        a: 'Contract size',
+        b: 'Team seniority',
+        c: 'Prior expectations',
+        e: 'Invoice timing',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Client Expectations'],
+        explanation: 'A survey of CIOs and a study of clients and vendors found that client success judgments depend on how the outcome compares with expectations. That includes what the client thinks should happen and what it finds minimally acceptable or intolerable.'
+    },
+    {
+        setup: 'At project close, the customer team writes a lessons-learned document. The PMO says it will guide future projects.',
+        question: 'How do project lessons spread best beyond the team?',
+        a: 'Lessons database',
+        b: 'Closing report',
+        c: 'Social networks',
+        e: 'Email archive',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Lessons Learned'],
+        explanation: 'Studies of cross-project learning found that lessons from post-project reviews rarely spread beyond the project team. Lesson databases transferred them poorly compared with social networks.'
+    },
+    {
+        setup: 'A teammate says a structured architecture template will help the customer new hires more than a narrative essay.',
+        question: 'How did structured documents compare with narrative essays?',
+        a: 'Much better',
+        b: 'Slightly better',
+        c: 'About equal',
+        e: 'Much worse',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Architecture Documents'],
+        explanation: 'In a randomized study of 65 upper-year students, a structured architecture document gave no better answers than a narrative essay. Prior exposure to the source code mattered most. The study used one system and two formats.'
+    },
+    {
+        setup: 'You want the customer to adopt a testing method from a research paper. Their engineers seem polite but unmoved.',
+        question: 'What mainly blocks research reaching industrial use?',
+        a: 'Paper length',
+        b: 'Tool prices',
+        c: 'Social factors',
+        e: 'Math notation',
+        mmr: 200,
+        tags: ['Path to Production', 'Research Transfer'],
+        explanation: 'A 2018 systematic review of 70 papers found that social and organizational factors are the main barriers to moving software engineering research into industry. Maturity and empirical evidence are preconditions, not enough on their own.'
+    },
+    {
+        setup: 'Your client has a post-project review template. No one has used it in three years.',
+        question: 'What usually blocks post-project reviews?',
+        a: 'Tool costs',
+        b: 'Missing methods',
+        c: 'Organizational barriers',
+        e: 'Data privacy',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Post-Project Review'],
+        explanation: 'Case studies and a Delphi study of IT practitioners found that post-project reviews are skipped mainly for organizational reasons. Politics, learning barriers and no executive direction matter more than a lack of methods.'
+    },
+    {
+        setup: 'Three months after go-live, the customer asks whether to fund refresher sessions. Initial training is done.',
+        question: 'What does post-implementation learning raise in ERP surveys?',
+        a: 'Support costs',
+        b: 'Team morale',
+        c: 'System use',
+        e: 'Ticket volume',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'User Learning'],
+        explanation: 'Surveys of over 1,400 ERP users found that learning after implementation raised how much people used the system and its impact on their work. The data was self-reported and came from one research group.'
+    },
+    {
+        setup: 'Your customer works with a non-agile procurement team. Your agile team usually writes little.',
+        question: 'Why do agile teams still choose to document?',
+        a: 'Old habit',
+        b: 'Tool defaults',
+        c: 'Non-agile partners',
+        e: 'Personal reminders',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Agile Documentation'],
+        explanation: 'Grounded theory studies of 58 practitioners and 19 teams found that agile teams document for specific reasons. Work with non-agile teams is one, beside customer change decisions, business terminology, quality assurance and governance. Each document has a reason.'
+    },
+    {
+        setup: 'A hospital adds your risk score to its electronic health record. Nurses now get a pop-up for most patients.',
+        question: 'Which implementation problem is this rollout at risk of?',
+        a: 'Data loss',
+        b: 'License expiry',
+        c: 'Alert fatigue',
+        e: 'Server crash',
+        mmr: 200,
+        tags: ['Path to Production', 'Clinical Rollout'],
+        explanation: 'A review of 44 mostly observational studies named alert fatigue, lack of training and extra work for the care team as the problems of embedding a model in the electronic health record. Successful deployments invested in co-design, training and monitoring.'
+    },
+    {
+        setup: 'The new tool passed every lab usability test. Now it runs in real ward work.',
+        question: 'What can a real-work pilot find that labs miss?',
+        a: 'Typing speed',
+        b: 'Screen glare',
+        c: 'Organizational problems',
+        e: 'Font issues',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Pilot Learning'],
+        explanation: 'A Danish research group found that pilots in real work find organizational and contextual problems that lab usability tests miss. What a pilot teaches is often muddled and hard to act on.'
+    },
+    {
+        setup: 'The client invited users to every design workshop. Her director says that participation guarantees success.',
+        question: 'How large is the effect of user participation on success?',
+        a: 'Guaranteed success',
+        b: 'No effect',
+        c: 'Modest positive',
+        e: 'Very large',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'User Participation'],
+        explanation: 'Meta-analyses of 25 and 82 studies found that user participation had a small to moderate positive effect on system success. The effect was stronger on attitudes and satisfaction than on productivity. Participation alone does not make a system succeed.'
+    },
+    {
+        setup: 'Your client says agile projects run fine on conversation alone, so you can skip the handover docs.',
+        question: 'How much documentation do agile practitioners call essential?',
+        a: 'None at all',
+        b: 'Full coverage',
+        c: 'Minimal level',
+        e: 'Only for audits',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Agile Documentation'],
+        explanation: 'A survey of 79 agile practitioners in 13 countries rated documentation as important and reported too little of it. A 2023 review of 74 studies found a minimal level of documentation essential. Conversation does not replace it.'
+    },
+    {
+        setup: 'Your validation accuracy jumped after a teammate added a feature computed from the full dataset. He wants to ship it.',
+        question: 'What most likely caused the accuracy jump?',
+        a: 'Better tuning',
+        b: 'More data',
+        c: 'Data leakage',
+        e: 'Faster hardware',
+        mmr: 200,
+        tags: ['Path to Production', 'Data Leakage'],
+        explanation: 'Leakage between training and test data is common and inflates offline accuracy. A feature computed from the full dataset carries test information into training. A study of over 100,000 notebooks found leakage widespread.'
+    },
+    {
+        setup: 'The client team will adopt your new platform. Their lead plans one big launch with no practice runs.',
+        question: 'What marked teams that adopted new technology well?',
+        a: 'Big-bang launch',
+        b: 'Strict scripts',
+        c: 'Safe trials',
+        e: 'Vendor operation',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Team Learning'],
+        explanation: 'A study of 16 cardiac surgery departments adopting a new technology found that successful teams treated early trials as safe practice and reflected together afterwards. Teams that did not do this struggled to adopt it.'
+    },
+    {
+        setup: 'Your customer wants a fully autonomous LLM agent that runs fifty steps alone. You compare it with deployed agents.',
+        question: 'How do most production LLM agents run?',
+        a: 'Fully autonomous',
+        b: 'Hundreds of steps',
+        c: 'Short supervised runs',
+        e: 'Self-improving loops',
+        mmr: 200,
+        tags: ['Path to Production', 'LLM Agents'],
+        explanation: 'A 2026 study of 20 cases and deployed systems in 26 domains found simple, controllable designs. Most agents run at most ten steps before a person steps in, and teams rely on human evaluation. This is one study.'
+    },
+    {
+        setup: 'The customer rewrote the feature code for serving, separate from the training code. Offline accuracy is unchanged.',
+        question: 'What happened to online accuracy in experiments like this?',
+        a: 'Unchanged',
+        b: 'Improved',
+        c: 'Fell',
+        e: 'Doubled',
+        mmr: 200,
+        tags: ['Path to Production', 'Training-Serving Skew'],
+        explanation: 'A preregistered experiment, a preprint, found that separate feature code for training and serving left offline accuracy unchanged while online accuracy fell. Google ad models showed the same skew from delayed data, delayed labels and hardware differences.'
+    },
 ];
 exports.default = midQuestions;

@@ -923,5 +923,203 @@ const staffQuestions = [
         tags: ['Go-Live & Adoption', 'Feature Use'],
         explanation: 'A longitudinal, multi-source study of CRM use at a telecommunications provider found that extended use of more features improved objective task performance. Two panel studies agree. The evidence does not rest on self-report alone.'
     },
+    {
+        setup: 'Your vendor\'s offshore engineers get authentic maintenance tasks during the transition.',
+        question: 'What cognitive load works best for those tasks?',
+        a: 'Minimal',
+        b: 'Maximal',
+        c: 'Moderate',
+        e: 'Variable',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Learning Tasks'],
+        explanation: 'Offshoring transition studies found that authentic maintenance tasks worked best at a moderate cognitive load. The load depended on the onsite coordinator, task complexity and task specification.'
+    },
+    {
+        setup: 'A teammate cites research that out-of-date documents stay useful. You want to know how current that evidence is.',
+        question: 'When was the stale documentation evidence gathered?',
+        a: 'Last year',
+        b: 'Since 2020',
+        c: 'Early 2000s',
+        e: 'Mid 2010s',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Staleness'],
+        explanation: 'The finding rests on three studies by one group in 2003 and a survey of 48 professionals in 2002. Out-of-date documentation remained useful in many circumstances. The evidence is more than twenty years old.'
+    },
+    {
+        setup: 'Your customer asks how deployed LLM agents are judged in production. Their vendor promises automatic evaluation.',
+        question: 'What evaluation do most deployed agents rely on?',
+        a: 'Public benchmarks',
+        b: 'Self-grading',
+        c: 'Human evaluation',
+        e: 'No evaluation',
+        mmr: 400,
+        tags: ['Path to Production', 'LLM Agents'],
+        explanation: 'A 2026 study of 20 cases and deployed systems in 26 domains found that most agents rely on human evaluation and run at most ten steps before a person steps in. Reliability was the top challenge. This is one study.'
+    },
+    {
+        setup: 'Sixteen cardiac surgery departments adopted the same new technology. Some succeeded and some struggled.',
+        question: 'What separated the departments that adopted it well?',
+        a: 'Bigger budgets',
+        b: 'Senior surgeons',
+        c: 'Shared reflection',
+        e: 'Vendor presence',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Team Learning'],
+        explanation: 'The successful departments treated early trials as safe practice and reflected together afterwards. The departments that did not do this struggled. The study covers 16 hospital departments in 2001.'
+    },
+    {
+        setup: 'Your rollout budget covers social support. A meta-analysis of 108 samples guides your plan.',
+        question: 'How strongly does social support relate to implementation success?',
+        a: 'Not at all',
+        b: 'Negatively',
+        c: 'Moderately positive',
+        e: 'Overwhelmingly',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Social Support'],
+        explanation: 'A meta-analytic model of 108 samples and 23,005 people found that organizational social support related moderately to implementation success. Informational support related most strongly. The evidence covers workplace technologies in general.'
+    },
+    {
+        setup: 'Practitioners rank up-to-dateness among the top document qualities. The customer concludes that outdated pages must go.',
+        question: 'What did those practitioners say about outdated documents?',
+        a: 'Always harmful',
+        b: 'Legally risky',
+        c: 'Still workable',
+        e: 'Easily fixed',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Document Quality'],
+        explanation: 'The same survey of 48 professionals ranked up-to-dateness as important and said outdated documents still work. Both views hold at once. Importance of currency does not make stale documents worthless.'
+    },
+    {
+        setup: 'A client says the LLM demo went perfectly, so production will match. Benchmarks rate the model highly too.',
+        question: 'What do public benchmarks miss about deployed LLMs?',
+        a: 'Task accuracy',
+        b: 'Reasoning skill',
+        c: 'Model drift',
+        e: 'Math skill',
+        mmr: 400,
+        tags: ['Path to Production', 'LLM Evaluation'],
+        explanation: 'Practitioner videos and an industry synthesis found that public benchmarks do not tell a team how its LLM application will perform. A 2025 taxonomy, a preprint, found benchmarks silent on stability and drift. Teams build evaluations for their own use case.'
+    },
+    {
+        setup: 'A meta-analysis of 113 studies tested whether intention predicts actual system use.',
+        question: 'What did that meta-analysis of intention find?',
+        a: 'Perfect prediction',
+        b: 'Null result',
+        c: 'Mixed results',
+        e: 'Reverse link',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Usage Measures'],
+        explanation: 'The meta-analysis of 113 studies found mixed results. A review of acceptance constructs and a study with logged e-learning use agree that stated intention is not a good stand-in for actual use.'
+    },
+    {
+        setup: 'A rollout used over a thousand external support staff with little system knowledge. Adoption struggled.',
+        question: 'Which support profile mediates adoption best?',
+        a: 'Large external pool',
+        b: 'System knowledge only',
+        c: 'Workflow and system',
+        e: 'Workflow knowledge only',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Support Staff'],
+        explanation: 'A large EHR implementation found that support staff who knew both the local workflow and the new technology mediated adoption best. A case with over 1,000 external support staff of limited system knowledge found them a main challenge. The evidence is from healthcare.'
+    },
+    {
+        setup: 'A mapping of 63 studies examined continuous software development. Your customer pipeline ships hourly and keeps few documents.',
+        question: 'How does continuous development tend to view documentation?',
+        a: 'Core asset',
+        b: 'Release gate',
+        c: 'Pure waste',
+        e: 'Legal record',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Continuous Delivery'],
+        explanation: 'A 2021 mapping of 63 studies found that continuous development treats documentation as waste and lets it drift. Its practices do not solve knowledge loss during maintenance. Agile practitioners still report too little documentation.'
+    },
+    {
+        setup: 'Two candidate models tie on offline accuracy. One reuses the training feature code for serving, and one rewrites it.',
+        question: 'Which candidate risks lower online accuracy?',
+        a: 'The reused one',
+        b: 'Both about equally',
+        c: 'The rewritten one',
+        e: 'Neither of them',
+        mmr: 400,
+        tags: ['Path to Production', 'Training-Serving Skew'],
+        explanation: 'A preregistered experiment, a preprint, found that separate feature code for training and serving left offline accuracy unchanged while online accuracy fell. Equal offline scores do not show equal production performance.'
+    },
+    {
+        setup: 'Your client board will decide on a troubled pilot. The sunk cost evidence comes mostly from students and managers.',
+        question: 'What limits applying the sunk cost findings here?',
+        a: 'Narrow geography',
+        b: 'Old technology',
+        c: 'Experimental settings',
+        e: 'Tiny effects',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Escalation'],
+        explanation: 'The sunk cost finding comes from laboratory and role-play experiments, mostly with students and managers, in four countries. A real board with real money is outside those settings, so the effect size there is unmeasured.'
+    },
+    {
+        setup: 'You can place several early adopters in one physician group before go-live. A peer asks if it matters.',
+        question: 'What did adding early adopters raise?',
+        a: 'Resistance',
+        b: 'Training costs',
+        c: 'Implementation odds',
+        e: 'Nothing measurable',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Peer Influence'],
+        explanation: 'A study of physicians found that adding early adopters raised the probability of implementation. Studies of employees and nurses found that use depended on the person\'s network and on shared beliefs that the system was useful.'
+    },
+    {
+        setup: 'A client says face-to-face talk replaces documentation in small agile teams.',
+        question: 'What documentation level did 74 agile studies find essential?',
+        a: 'None',
+        b: 'Exhaustive',
+        c: 'Minimal',
+        e: 'Regulated only',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Agile Documentation'],
+        explanation: 'A 2023 review of 74 studies found a minimal level of documentation essential. A survey of 79 practitioners in 13 countries reported too little documentation. Conversation does not remove the need.'
+    },
+    {
+        setup: 'One customer kept benefits reviews with named owners after go-live. Another stopped at launch.',
+        question: 'What type of evidence links benefits review to realization?',
+        a: 'Randomized trials',
+        b: 'Lab experiments',
+        c: 'Correlational surveys',
+        e: 'Single anecdote',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Benefits Management'],
+        explanation: 'Surveys in Benelux, the UK and Norway, a study of 454 projects and a systematic review found that organizations that kept managing benefits realized more benefits. The evidence is correlational, so it shows association, not proof of cause.'
+    },
+    {
+        setup: 'Troubleshooting guides cut mitigation effort at Microsoft. The customer wants the same result in a five-person startup.',
+        question: 'How far does the troubleshooting guide evidence reach?',
+        a: 'All software companies',
+        b: 'Small startups only',
+        c: 'One large company',
+        e: 'Open-source projects',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Troubleshooting Guides'],
+        explanation: 'The evidence maps more than 4,000 guides to incidents at Microsoft with feedback from over 400 on-call engineers. It covers one large company. A small team can expect a direction, not the same effect.'
+    },
+    {
+        setup: 'Executives never ask for post-implementation reviews. Project staff move straight to new work.',
+        question: 'Which barriers hold these reviews back?',
+        a: 'Excess budget',
+        b: 'Too many procedures',
+        c: 'Direction and time',
+        e: 'Strong sponsorship',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Project Reviews'],
+        explanation: 'A Delphi study, case firms and R&D manager interviews found that post-implementation reviews were held back by time pressure, missing procedures, fear of blame, politics and weak executive direction. Both facts here match two of those barriers.'
+    },
+    {
+        setup: 'Most open-source projects keep one informal architecture view. Your customer is a regulated bank.',
+        question: 'Which population does that architecture view finding cover?',
+        a: 'Regulated banks only',
+        b: 'All software teams',
+        c: 'Open source only',
+        e: 'Enterprise teams only',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Architecture Views'],
+        explanation: 'The study mined 15,000 architectural views from open-source repositories and analyzed 373 in depth. It covers open source only. A regulated bank can have different documentation duties.'
+    },
 ];
 exports.default = staffQuestions;
