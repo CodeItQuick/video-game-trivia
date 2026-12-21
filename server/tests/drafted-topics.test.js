@@ -98,7 +98,7 @@ describe('the topics a quiz offers', () => {
 
         const { tags, maxTags } = JSON.parse(response.body);
         const bank = bankQuestions(QUIZ);
-        // The bank declares categories (QUIZ-1091), so the picker offers each
+        // The bank declares categories (QUIZ-1078), so the picker offers each
         // question's category, which is its first tag.
         const bankTags = bank.map((question) => {
             const [category] = question.tags();
@@ -154,8 +154,8 @@ describe('the topics a quiz offers', () => {
     QUIZ-159. Software Testing is the first bank grouped into subcategories,
     and the picker offers those rather than the descriptive second tag. The
     banks are converted one at a time, so an unconverted one still offers its
-    tags: `frontend` above is the proof of that half. It was `security` until
-    QUIZ-282 converted that bank on 2026-09-15.
+    tags: `developer` below is the proof of that half. It was `security` until
+    QUIZ-282 converted that bank on 2026-09-15, and `frontend` until QUIZ-1091.
     */
     it('offers the six categories of a converted bank, and not its tags', async () => {
         const response =await server.app.inject({ method: 'GET', url: '/api/tags?questioner_type=software-testing' });
@@ -167,6 +167,15 @@ describe('the topics a quiz offers', () => {
         const categoriesCopy = [...TESTING_CATEGORIES];
         const categoriesSorted = categoriesCopy.toSorted(byCodeUnit);
         expect(offeredSorted).toEqual(categoriesSorted);
+    });
+
+    it('counts every tag of a bank with no categories, not only the first', async () => {
+        const response = await server.app.inject({ method: 'GET', url: '/api/tags?questioner_type=developer' });
+
+        const { tags } = JSON.parse(response.body);
+        const architecture = tags.find(topic => topic.tag === 'System Architecture & Design Patterns');
+        // 65 questions carry it, and only 33 carry it first.
+        expect(architecture.questions).toBe(65);
     });
 });
 
