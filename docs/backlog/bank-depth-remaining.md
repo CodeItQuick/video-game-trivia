@@ -1521,7 +1521,7 @@ About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
 ---
 
 ### QUIZ-1090 · Grow the Concurrency bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1089
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1535,6 +1535,8 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 72 questions appended, 18 a tier, to 400. The grid reads 68, 65, 68, 65, 66, 68, and the floor is ratcheted to 65. Locks & Deadlock and Async & Message Passing ran out of claims with a fresh facet, each two questions short, so four questions went to Races, Memory Model and Performance, one a tier. No near-copy filled the gap. Ten claims carry five questions, the ceiling. A fresh key read found six wrong keys, the most of any round, all swapped so that `c` is correct, and fixed two near-copies and one overstated setup. The entry diff reads 72 added, 0 changed, 0 removed. A research pass for Locks and Async waits on the Consensus quota.
 
 ---
 
@@ -1863,7 +1865,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1087 | Grow the Concurrency bank, round 2 of five | E75 Concurrency Bank Depth | P2 | Yes|
 | QUIZ-1088 | Grow the Concurrency bank, round 3 of five | E75 Concurrency Bank Depth | P2 | Yes|
 | QUIZ-1089 | Grow the Concurrency bank, round 4 of five | E75 Concurrency Bank Depth | P2 | Yes|
-| QUIZ-1090 | Grow the Concurrency bank, round 5 of five | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1090 | Grow the Concurrency bank, round 5 of five | E75 Concurrency Bank Depth | P2 | Yes|
 | QUIZ-1091 | Group the Frontend bank into categories | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1092 | Hold the Frontend tiers level and ratchet a per-category floor | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1093 | Take the Frontend ledger to L3 | E76 Frontend Bank Depth | P2 | Yes|
