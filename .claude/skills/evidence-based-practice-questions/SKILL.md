@@ -217,6 +217,17 @@ architecture around one API surface. `security` keeps every attack, including
 the CORS and cache attack literature. Consumer-driven contract testing stays
 with `software_testing`.
 
+**`concurrency` was added on 2026-12-21 by QUIZ-1077**, for the Concurrency
+bank of the Backend Developer track (E75). It owns concurrency inside one
+program: threads, locks, atomics, the memory model, lock-free code, async code
+on an event loop, message passing between the tasks of one process, how
+concurrent code is tested, and how it scales on a multicore machine. Most of
+its bank is vocabulary, which stays out, as in `security`. Four neighbours
+bound it (ADR 0003): `databases` keeps transactions, isolation and engine
+locks. `system_design` keeps distributed consistency and locks held across
+machines. `software_testing` keeps flaky tests. `systems_integration` keeps
+timeouts, retries and backoff jitter.
+
 **`solution_scoping` was added on 2026-12-19 by QUIZ-983**, for the Solution
 Scoping branch of the Forward Deployment Engineer track (E69). It owns the
 commitment that an engineer makes to a customer about a software solution:
