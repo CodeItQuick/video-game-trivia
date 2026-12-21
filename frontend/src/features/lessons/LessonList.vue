@@ -72,6 +72,7 @@ type Branch = {
 };
 const branch = ref<Branch>();
 const branchLabel = computed(() => branch.value?.label);
+const progressHref = computed(() => withTrack(`?progress=${encodeURIComponent(properties.area)}`, properties.track));
 const loadBranchLabel = async () => {
   const { branchId, trackId } = listing.value ?? {};
   if (!branchId || !trackId) {return;}
@@ -258,9 +259,11 @@ const startTopicQuiz = async (topic: string | null) => {
            bank with no categories (Fundamentals) can still be sat from here. -->
       <template v-if="sections.length > 0 || branch?.questionerType">
         <!-- QUIZ-889. The same two figures as the branch card on the track. -->
-        <p class="lesson-list-completed text-(length:--type-sm) mb-4">
+        <p class="lesson-list-completed text-(length:--type-sm) mb-1">
           {{ listing.lessons.length > 0 ? `Lessons ${completedCount} of ${listing.lessons.length}` : 'Lessons coming soon' }}<template v-if="topicQuizCount.total > 0"> · {{ topicQuizCount.taken }} of {{ topicQuizCount.total }} topic quizzes</template>
         </p>
+        <!-- QUIZ-1126. Every measure apart, with how each is calculated. -->
+        <a v-if="branch" :href="progressHref" class="lesson-list-progress text-sage underline inline-block text-(length:--type-sm) mb-4">See your progress</a>
         <div class="flex flex-wrap items-center gap-3 mb-2">
           <AppButton v-if="nextUp" :href="lessonHref(nextUp)" class="lesson-list-continue">
             {{ anyRead ? 'Continue' : 'Start' }}: {{ nextUp.title }} →

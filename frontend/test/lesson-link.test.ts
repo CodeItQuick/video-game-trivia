@@ -46,6 +46,19 @@ describe('lessonLinkFromLocation list', () => {
   });
 });
 
+// QUIZ-1126.
+describe('lessonLinkFromLocation progress', () => {
+  it('reads the area a progress link names', () => {
+    const link = lessonLinkFromLocation('?progress=llm_fundamentals&track=ai-assisted-developer');
+    expect(link).toEqual({ kind: 'progress', area: 'llm_fundamentals' });
+  });
+
+  it('opens the chapter when a link names both the chapter and the progress page', () => {
+    const link = lessonLinkFromLocation('?lessons=llm_fundamentals&progress=llm_fundamentals');
+    expect(link).toEqual({ kind: 'list', area: 'llm_fundamentals' });
+  });
+});
+
 describe('lessonLinkFromLocation folklore', () => {
   it('reads the area a folklore link names', () => {
     const link = lessonLinkFromLocation('?folklore=agent_specs');

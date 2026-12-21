@@ -9,7 +9,10 @@ A check when taken, whatever the score; an empty ring when not. The score is a
 number, never a color. `taken` covers a pass stored before attempts were kept,
 which has no score to show.
 */
-const properties = defineProps<{ summary?: QuizSummary | null; taken?: boolean; label: string }>();
+/**
+`compact` shows the mark and one word, for a table that shows the scores in their own columns.
+*/
+const properties = defineProps<{ summary?: QuizSummary | null; taken?: boolean; label: string; compact?: boolean }>();
 
 const isTaken = computed(() => Boolean(properties.summary) || properties.taken === true);
 const markName = computed(() => {
@@ -32,10 +35,11 @@ const markName = computed(() => {
           <circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--color-border-control)" stroke-width="2" />
         </svg>
       </span>
-      <span v-if="summary" class="quiz-status__latest text-(length:--type-sm)" aria-hidden="true"><strong>{{ scoreText(summary.latest) }}</strong> latest</span>
+      <span v-if="compact" class="quiz-status__word text-(length:--type-sm)" aria-hidden="true">{{ summary ? 'Taken' : isTaken ? 'Passed' : 'Not attempted' }}</span>
+      <span v-else-if="summary" class="quiz-status__latest text-(length:--type-sm)" aria-hidden="true"><strong>{{ scoreText(summary.latest) }}</strong> latest</span>
       <span v-else class="quiz-status__none text-(length:--type-sm) text-text-secondary" aria-hidden="true">{{ isTaken ? 'Passed' : 'Not attempted' }}</span>
     </div>
-    <template v-if="summary">
+    <template v-if="summary && !compact">
       <p class="quiz-status__best text-(length:--type-sm) text-text-secondary">
         Best {{ scoreText(summary.best) }} · {{ attemptsText(summary.attempts) }} · {{ dateText(summary.latest.finishedAt) }}
       </p>

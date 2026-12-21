@@ -18,6 +18,18 @@
           {{ track.rating.complete }} of {{ track.rating.rateable }} branches complete
         </span>
       </p>
+      <!-- QUIZ-1123. The score above mixes the branch quizzes, so it says how. -->
+      <details v-if="track?.rating" class="track-score__formula">
+        <summary>How this score is calculated</summary>
+        <p>The progress you earned in each branch quiz, added up, as a share of the progress that completes every branch. Lessons do not change it.</p>
+      </details>
+      <!-- QUIZ-1123. The four role measures, each apart. -->
+      <dl v-if="role" class="track-counts">
+        <div class="track-count"><dt>Lessons</dt><dd>{{ role.lessons.done }}/{{ role.lessons.total }}</dd></div>
+        <div class="track-count"><dt>Topics complete</dt><dd>{{ role.topics.done }}/{{ role.topics.total }}</dd></div>
+        <div class="track-count"><dt>Quizzes taken</dt><dd>{{ role.quizzes.done }}/{{ role.quizzes.total }}</dd></div>
+        <div class="track-count"><dt>Branches complete</dt><dd>{{ role.branches.done }}/{{ role.branches.total }}</dd></div>
+      </dl>
     </header>
 
     <!-- QUIZ-132. Thirteen branches is thirteen sittings, which nobody plays
@@ -139,6 +151,7 @@
                       <span class="branch__topic-score">{{ topic.quiz ? scoreText(topic.quiz.latest) : '—' }}</span>
                     </span>
                   </div>
+                  <div class="branch__topic-foot">
                   <span v-if="(topic.lessons ?? []).length > 0" class="branch__bars">
                     <a
                       v-for="lesson in topic.lessons"
@@ -149,6 +162,9 @@
                       :aria-label="`${lesson.title}: ${lesson.completed ? 'Completed' : 'Not completed'}`"
                     ><span class="branch__tip" aria-hidden="true">{{ lesson.title }} · {{ lesson.completed ? 'Completed' : 'Not completed' }}</span></a>
                   </span>
+                  <!-- QUIZ-1134. The topic's state in an icon and a word. -->
+                  <TopicStatus class="branch__topic-state" :state="topicState(topic)" />
+                  </div>
                 </li>
               </ul>
               <!-- QUIZ-1119. The whole-branch quiz on its own line, apart from the topics. -->
@@ -190,7 +206,8 @@ import {
 } from '../../billing';
 import absentValues from '../../absent.json';
 import { withTrack } from '../../lesson-link';
-import { scoreText, topicSpoken, type ProgressTopic, type QuizSummary } from '../../progress';
+import { roleCounts, scoreText, topicSpoken, topicState, type ProgressTopic, type QuizSummary } from '../../progress';
+import TopicStatus from '../../components/TopicStatus.vue';
 import QuizStatus from '../../components/QuizStatus.vue';
 
 const { absent } = absentValues;
@@ -340,6 +357,8 @@ onMounted(load);
 onUnmounted(() => {
   document.title = SITE_TITLE;
 });
+
+const role = computed(() => (track.value ? roleCounts(track.value.branches) : undefined));
 
 const labelFor = (id: string): string =>
   track.value?.branches.find(branch => branch.id === id)?.label ?? id;
@@ -558,6 +577,42 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   font-size: var(--type-xs);
   color: var(--color-text-secondary);
   margin-left: 8px;
+}
+
+.track-score__formula {
+  font-family: var(--font-body);
+  font-size: var(--type-xs);
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.track-score__formula summary {
+  cursor: pointer;
+  color: var(--color-sage-hover);
+  text-decoration: underline;
+}
+
+.track-counts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 12px 0 0;
+  font-family: var(--font-body);
+  font-size: var(--type-xs);
+}
+
+.track-count {
+  display: flex;
+  gap: 6px;
+  color: var(--color-text-secondary);
+}
+
+.track-count dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 .track-status {
@@ -823,7 +878,21 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   text-align: right;
 }
 
+.branch__topic-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.branch__topic-state {
+  flex: none;
+  min-width: 6.5em;
+  justify-content: flex-end;
+  font-size: var(--type-xs);
+}
+
 .branch__bars {
+  flex: 1;
   display: flex;
   gap: 3px;
 }

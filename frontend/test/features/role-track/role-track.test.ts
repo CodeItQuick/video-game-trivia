@@ -182,7 +182,15 @@ describe('RoleTrack branch card', () => {
 
     const topicName = wrapper.find('#branch-prompting .branch__topic-name');
     const label = topicName.attributes('aria-label');
-    expect(label).toBe('Chain of thought. In progress. 2 of 3 lessons completed. Topic quiz passed, latest score 7 out of 10, 70 percent.');
+    expect(label).toBe('Chain of thought. 2 of 3 lessons completed. Topic quiz passed, latest score 7 out of 10, 70 percent.');
+  });
+
+  // QUIZ-1134.
+  it('says the state of each topic in a word', async () => {
+    const wrapper = await mountWith(PROMPTING);
+
+    const states = wrapper.findAll('#branch-prompting .branch__topic-state').map(state => state.text());
+    expect(states).toEqual(['In progress', 'Not started']);
   });
 
   it('links each topic to its own section of the chapter', async () => {
@@ -583,6 +591,34 @@ describe('RoleTrack – the next step', () => {
 // ---------------------------------------------------------------------------
 // The whole-role test — QUIZ-132
 // ---------------------------------------------------------------------------
+
+// QUIZ-1123. The role measures, each apart, added up over every branch.
+describe('RoleTrack role counts', () => {
+  const CHAIN = { ...topic('Chain of Thought', 3, 3, true), quiz: summary(8) };
+  const PERSONAS = { ...topic('Personas & Tone', 2, 1), taken: true, quiz: summary(4) };
+  const PROMPTING = {
+    ...branch('prompting', 'Prompting', 'prompting', [], SENIOR, true),
+    lessonCount: 5,
+    lessonsCompleted: 4,
+    topics: [CHAIN, PERSONAS],
+    branchQuiz: summary(6),
+  };
+  const AGENTS = { ...branch('agentic-coding', 'Agents', 'agentic-coding'), lessonCount: 3, lessonsCompleted: 1, topics: [topic('Loops', 3, 1)] };
+
+  it('shows lessons, topics, quizzes and branches as four counts', async () => {
+    const wrapper = await mountWith(PROMPTING, AGENTS, unbuiltDatabases());
+
+    const counts = wrapper.findAll('.track-count').map(count => count.text());
+    expect(counts).toEqual(['Lessons5/8', 'Topics complete1/3', 'Quizzes taken3/5', 'Branches complete1/2']);
+  });
+
+  it('says how the role score is calculated', async () => {
+    const wrapper = await mountWith(PROMPTING);
+
+    const formula = wrapper.find('.track-score__formula p').text();
+    expect(formula).toBe('The progress you earned in each branch quiz, added up, as a share of the progress that completes every branch. Lessons do not change it.');
+  });
+});
 
 describe('RoleTrack – the 10-question role test', () => {
   // QUIZ-1125. The role test keeps its own history, apart from every branch quiz.

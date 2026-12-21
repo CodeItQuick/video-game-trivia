@@ -16,6 +16,7 @@ import { lessonLinkFromLocation, withTrack } from '../../lesson-link';
 import { DEFAULT_TRACK } from '../../track-link';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { playerId } from '../../player-identity';
+import { dateText } from '../../progress';
 import { useAuthSession } from '../../auth-session';
 import { LOGIN_EXPIRED, LOGIN_NOT_STARTED, SUBSCRIPTION_REQUIRED } from '../../billing';
 import absentValues from '../../absent.json';
@@ -62,7 +63,8 @@ const load = async () => {
   locked.value = false;
   try {
     const encodedLessonId = encodeURIComponent(lessonId);
-    const lessonUrl = withTrack(`${hostAddress}/api/lessons/${encodedLessonId}`, track);
+    // QUIZ-1133. Named, so the lesson says when this player completed it.
+    const lessonUrl = withTrack(`${hostAddress}/api/lessons/${encodedLessonId}?player_id=${playerId()}`, track);
     // QUIZ-953. The token opens a paid lesson for a subscriber.
     const token = await session.token();
     const authorization = token ? [{ headers: { Authorization: `Bearer ${token}` } }] : [];
@@ -329,6 +331,10 @@ onUnmounted(() => {
       <p class="lesson-title font-semibold">{{ lesson.title }}</p>
       <p ref="pageTop" tabindex="-1" class="lesson-step-count text-(length:--type-sm) text-text-secondary tabular-nums mb-2 focus:outline-none">
         Step {{ stepIndex + 1 }} of {{ steps.length }}
+      </p>
+      <!-- QUIZ-1133. A second read is safe, and the page says so on its first step. -->
+      <p v-if="lesson.completedAt && stepIndex === 0" class="lesson-completed-note text-(length:--type-sm) text-text-secondary mb-2">
+        You completed this lesson on {{ dateText(lesson.completedAt) }}. Reading it again does not change your progress.
       </p>
       <!-- A game draws its own heading, so a game step has none here. QUIZ-694: the heading font, which loads at 700. -->
       <h1 v-if="!onGameStep" class="lesson-step-heading font-heading text-(length:--type-xl) leading-snug font-bold mb-4">{{ steps[stepIndex]?.title }}</h1>

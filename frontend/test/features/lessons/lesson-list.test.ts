@@ -492,6 +492,14 @@ describe('LessonList as a chapter', () => {
     expect([notTakenText, takenText]).toEqual(['Not attempted', '6/10 (60%) latest']);
   });
 
+  // QUIZ-1126.
+  it('links to the progress page of the branch', async () => {
+    const wrapper = await mountChapter();
+
+    const href = wrapper.find('.lesson-list-progress').attributes('href');
+    expect(href).toBe('?progress=agentic_coding');
+  });
+
   // QUIZ-1134. Each topic's state in an icon and a word.
   it('says the state of each topic in a word', async () => {
     const wrapper = await mountChapter();

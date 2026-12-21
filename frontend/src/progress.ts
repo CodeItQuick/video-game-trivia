@@ -1,3 +1,7 @@
+import absentValues from './absent.json';
+
+const { absent } = absentValues;
+
 /**
 The words and states of a player's progress, shared by the track card, the
 chapter and the progress page, so each says a score and a state the same way.
@@ -61,6 +65,11 @@ export const dateTimeText = (isoTime: string): string => {
 export const attemptsText = (count: number): string => (count === 1 ? '1 attempt' : `${count} attempts`);
 
 /**
+QUIZ-1127. The attempt count beside a best score: `2 tries`.
+*/
+export const triesText = (count: number): string => (count === 1 ? '1 try' : `${count} tries`);
+
+/**
 QUIZ-1121. A topic is complete when all its lessons are complete and its quiz is passed.
 */
 export const isTopicComplete = (topic: ProgressTopic): boolean => topic.passed === true && topic.lessonsCompleted === topic.lessonCount;
@@ -81,7 +90,8 @@ export const TOPIC_STATE_WORDS: Record<TopicState, string> = {
 };
 
 /**
-QUIZ-1136. What a screen reader says for one topic row.
+QUIZ-1136. What a screen reader says for one topic row. The state has its
+own word beside it, so it is not said here too.
 */
 const quizSpoken = (topic: ProgressTopic): string => {
   if (topic.quiz) {
@@ -93,5 +103,99 @@ const quizSpoken = (topic: ProgressTopic): string => {
 
 export const topicSpoken = (title: string, topic: ProgressTopic): string => {
   const lessons = `${topic.lessonsCompleted} of ${topic.lessonCount} lessons completed`;
-  return `${title}. ${TOPIC_STATE_WORDS[topicState(topic)]}. ${lessons}. ${quizSpoken(topic)}.`;
+  return `${title}. ${lessons}. ${quizSpoken(topic)}.`;
 };
+
+/**
+A lesson of a topic, as `/api/track` sends it. QUIZ-1119, QUIZ-1132.
+*/
+export type ProgressLesson = { id: string; title: string; completed: boolean; completedAt?: string | null };
+
+/**
+A branch with what the progress measures need. QUIZ-1122.
+*/
+export type ProgressBranch = {
+  id: string;
+  label: string;
+  questionerType: string | null;
+  lessonCount: number;
+  lessonsCompleted: number;
+  topics?: (ProgressTopic & { lessons?: ProgressLesson[] })[];
+  branchQuiz?: QuizSummary | null;
+  nextLesson?: { id: string; title: string; topic: string | null } | null;
+  progress?: { complete: boolean } | null;
+};
+
+export type Count = { done: number; total: number };
+
+const shareOf = (attempt: Attempt): number => attempt.correct / attempt.total;
+
+/**
+QUIZ-1122. The five measures of a branch, each apart. The average uses the
+latest attempt of each attempted topic, and leaves out a topic never attempted.
+*/
+export const branchMeasures = (branch: ProgressBranch) => {
+  const topics = branch.topics ?? [];
+  const latestShares = topics.filter(topic => topic.quiz).map(topic => shareOf(topic.quiz!.latest));
+  const shareSum = latestShares.reduce((sum, share) => sum + share, 0);
+  const averageLatest = latestShares.length > 0 ? Math.round((shareSum / latestShares.length) * 100) : absent;
+  return {
+    lessons: { done: branch.lessonsCompleted, total: branch.lessonCount },
+    topicQuizzes: { done: topics.filter(topic => topic.taken === true).length, total: topics.length },
+    averageLatest,
+    topicsComplete: { done: topics.filter(topic => isTopicComplete(topic)).length, total: topics.length },
+    branchQuiz: branch.branchQuiz ?? absent,
+  };
+};
+
+const sumOf = (counts: Count[]): Count => ({
+  done: counts.reduce((sum, count) => sum + count.done, 0),
+  total: counts.reduce((sum, count) => sum + count.total, 0),
+});
+
+/**
+QUIZ-1123. Lessons, topics, quizzes and branches complete across every
+branch of the role. A quiz counts once when taken, so a retake adds nothing.
+*/
+export const roleCounts = (branches: ProgressBranch[]) => {
+  const built = branches.filter(branch => branch.questionerType !== null);
+  const perBranch = built.map(branch => branchMeasures(branch));
+  return {
+    lessons: sumOf(branches.map(branch => ({ done: branch.lessonsCompleted, total: branch.lessonCount }))),
+    topics: sumOf(perBranch.map(measures => measures.topicsComplete)),
+    quizzes: sumOf(perBranch.map((measures, index) => ({
+      done: measures.topicQuizzes.done + (built[index]!.branchQuiz ? 1 : 0),
+      total: measures.topicQuizzes.total + 1,
+    }))),
+    branches: { done: built.filter(branch => branch.progress?.complete === true).length, total: built.length },
+  };
+};
+
+export type Activity = { kind: 'lesson' | 'quiz'; title: string; at: string; score?: Attempt };
+
+const ACTIVITY_LIMIT = 10;
+
+/**
+QUIZ-1132. The last ten lesson completions and quiz attempts of a branch,
+newest first. A second read of a lesson keeps its first time, so it adds no row.
+*/
+export const branchActivity = (branch: ProgressBranch): Activity[] => {
+  const topics = branch.topics ?? [];
+  const lessons = topics.flatMap(topic => topic.lessons ?? [])
+    .filter(lesson => lesson.completedAt)
+    .map(lesson => ({ kind: 'lesson' as const, title: lesson.title, at: lesson.completedAt! }));
+  const topicQuizzes = topics.flatMap(topic => (topic.quiz?.history ?? [])
+    .map(attempt => ({ kind: 'quiz' as const, title: `Topic quiz: ${topic.title}`, at: attempt.finishedAt, score: attempt })));
+  const branchQuizzes = (branch.branchQuiz?.history ?? [])
+    .map(attempt => ({ kind: 'quiz' as const, title: 'Whole-branch quiz', at: attempt.finishedAt, score: attempt }));
+  const activity = [...lessons, ...topicQuizzes, ...branchQuizzes];
+  activity.sort((first, second) => second.at.localeCompare(first.at));
+  return activity.slice(0, ACTIVITY_LIMIT);
+};
+
+/**
+QUIZ-1138. The first topic, in reading order, whose quiz is not passed. For
+a branch whose lessons are all complete.
+*/
+export const firstUnpassedTopic = (branch: ProgressBranch): ProgressTopic | undefined =>
+  (branch.topics ?? []).find(topic => topic.passed !== true);
