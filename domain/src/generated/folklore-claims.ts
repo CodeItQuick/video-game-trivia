@@ -2178,7 +2178,7 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
         {
             "claimId": "pilot_delivery-07",
             "claim": "Most IT projects fail",
-            "boundary": "Searched for and contradicted. A 2024 survey found high levels of success when objective post-project criteria were used, and named the narrow criteria and samples of the well-known failure reports as a source of bias"
+            "boundary": "Searched for and contradicted. A 2024 survey found high success when objective post-project criteria were used. A replicated web survey of IT departments in 2005 and 2007 (El Emam and Koru, 2008) found that most software projects deliver. The high failure figures trace to the Standish CHAOS reports, whose method several reviews dispute."
         },
         {
             "claimId": "pilot_delivery-09",
@@ -2188,7 +2188,7 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
         {
             "claimId": "pilot_delivery-13",
             "claim": "Extensive user participation is enough by itself to make a system succeed",
-            "boundary": "Searched for and contradicted. Participation alone is not sufficient [36], it is a double-edged sword that causes problems when it is not managed [35], and a 1984 review found its benefits not convincingly shown [37]"
+            "boundary": "Searched for and contradicted [36][35][37]. The belief is documented: a 1989 case analysis names user involvement is beneficial among five widely held beliefs of systems analysts and finds a large gap between belief and practice (Newman 1989, International Journal of Information Management, returned by this pass)"
         },
         {
             "claimId": "pilot_delivery-20",
@@ -2213,7 +2213,132 @@ export const folkloreByArea: Readonly<Record<string, FolkloreClaim[]>> = {
         {
             "claimId": "pilot_delivery-45",
             "claim": "95 percent of enterprise generative AI pilots fail",
-            "boundary": "Widely repeated. Every returned paper traces the figure to one industry field report that the search did not return, and that report measured profit-and-loss impact, not failure [38][40]. Another 2026 preprint cites a different figure, fewer than 20 percent reaching production [61]"
+            "boundary": "Every returned figure is secondhand and they disagree: fewer than 20 percent reach production, fewer than one third scale, 73 percent fail to scale, and 70 to 87 percent fail. A 2026 commentary found no disclosed survey, sample or calculation behind a Gartner forecast of 40 percent. No returned study measures the share directly"
+        },
+        {
+            "claimId": "pilot_delivery-80",
+            "claim": "A project that is cancelled before completion is a failed project.",
+            "boundary": "Software and IT projects. Commentary (2000) and de-escalation research (1999, 2000)"
+        },
+        {
+            "claimId": "pilot_delivery-81",
+            "claim": "The money already spent on a pilot is a good reason to keep funding it.",
+            "boundary": "IT project escalation experiments with students and managers (1995, 2000)"
+        },
+        {
+            "claimId": "pilot_delivery-82",
+            "claim": "A project that is delivered on time and on budget has succeeded.",
+            "boundary": "Project management in general (1999), 11 German IS project managers (2014) and 1,386 projects (2014)"
+        },
+        {
+            "claimId": "pilot_delivery-83",
+            "claim": "The effect size measured in a small pilot is the effect to plan on at full scale.",
+            "boundary": "Clinical, evaluation and behavioral intervention research (2010, 2016, 2022)"
+        },
+        {
+            "claimId": "pilot_delivery-84",
+            "claim": "If the technology in a pilot works, the business benefits will follow.",
+            "boundary": "IT investment benefits research (2007, 2008) and industrial extended reality pilots (2026)"
+        },
+        {
+            "claimId": "pilot_delivery-119",
+            "claim": "User resistance to a new system is mainly an instinctive dislike of change in the people who resist, and it does not point to a problem with the system or the work",
+            "boundary": "Searched for and contradicted. Markus listed people will resist change as received wisdom and found the interaction theory better, 1983 [Markus 1983]. A review rejects resistance as an instinctive reaction [Lapointe 2017], and resistance can signal real problems [Lauer]. Disposition explained 17 to 22 percent of the variance in beliefs in one study [Laumer 2016b]"
+        },
+        {
+            "claimId": "pilot_delivery-120",
+            "claim": "When use of a system is mandatory, high usage shows that users have accepted it",
+            "boundary": "Searched for and contradicted. A teaching case notes that people naively assume users will see the value or accede to directives [Croasdell 2013]. Studies of mandated systems separate compliance from acceptance [Brown 2002][Chen 2026][Meldawati 2026]"
+        },
+        {
+            "claimId": "pilot_delivery-121",
+            "claim": "Workarounds are user non-compliance that the organization must eliminate",
+            "boundary": "Searched for and contradicted. The compliance view treats workarounds as control failure [Röder 2014], but they can be collective learning [Malaurent 2019] and process improvement when benefits beat risks [Röder 2014]"
+        },
+        {
+            "claimId": "pilot_delivery-122",
+            "claim": "A lessons-learned document written at project close carries the learning to later projects",
+            "boundary": "Searched for and contradicted. One study found no project management writer who contests the post-project review [Guinness 2021], and a review notes a general belief in its value [Anbari 2008]. Lessons stayed within the team [Guinness 2021], and codified lesson databases were not effective [Newell 2004]"
+        },
+        {
+            "claimId": "pilot_delivery-123",
+            "claim": "A new electronic health record causes a lasting loss of clinician productivity",
+            "boundary": "Searched for and mostly contradicted. Panel data found no major sustained loss, as many physicians fear [Bhargava 2014]. Productivity recovered by 12 months [Fleming 2013] and by 6 months [Scott 2018]. One emergency department did not recover [Calder-Sprackman 2021]"
+        },
+        {
+            "claimId": "pilot_delivery-143",
+            "claim": "An open-source project does not need to worry about its truck factor, because it can always recruit new core developers from its contributors.",
+            "boundary": "Documented and contradicted. Six surveyed developers stated this belief in 2016. Only 27 percent of abandoned projects attracted a new core developer in 2025, and 41 percent of 315 abandoned popular projects survived in 2019"
+        },
+        {
+            "claimId": "pilot_delivery-144",
+            "claim": "Documentation is the most effective way to protect a team against the loss of a key developer.",
+            "boundary": "Documented and contradicted for system knowledge. Surveyed open-source developers named documentation the best practice against a truck factor event in 2016. A manual was the weakest transfer mechanism tested [23], software knowledge came from guided tasks [5], and a thesis over eight transitions called for people-based rather than codification-based strategies"
+        },
+        {
+            "claimId": "pilot_delivery-145",
+            "claim": "Knowledge transfer during pair programming matters only when an expert pairs with a novice.",
+            "boundary": "Documented and contradicted. A 2016 study notes that knowledge transfer in pairing is usually stressed only for expert-novice pairs, then found that experts also need to transfer knowledge to pair productively. A 2020 study found gaps in system knowledge drive session dynamics whatever the general skill of the partners"
+        },
+        {
+            "claimId": "pilot_delivery-146",
+            "claim": "Formal training is the main driver of a new hire's onboarding success.",
+            "boundary": "Contradicted. 102 software professionals rated support for new hires as a major factor and training as less important, 2019. Newcomers named mentoring the most important form of onboarding [45]"
+        },
+        {
+            "claimId": "pilot_delivery-147",
+            "claim": "The more information the outgoing team shares with the receiving team, the faster the receiving team takes over the system.",
+            "boundary": "Contradicted. In software maintenance offshoring, the choice of learning tasks was more central than the amount of information shared, and information overload constrained individual learning, 2012 and 2013"
+        },
+        {
+            "claimId": "pilot_delivery-173",
+            "claim": "Nobody reads documentation.",
+            "boundary": "Searched for and contradicted. A documentation myths paper names the belief (Mehlenbacher). Page-view logs of more than 100,000 users show heavy and varied use (Nam), and engineers found even out-of-date documents useful (Lethbridge)"
+        },
+        {
+            "claimId": "pilot_delivery-174",
+            "claim": "A structured, standardized architecture document makes a system easier for newcomers to understand than a free narrative description.",
+            "boundary": "Searched for and contradicted in one randomized study. Format had no significant effect on understanding, and prior exposure to code mattered most (Ernst)"
+        },
+        {
+            "claimId": "pilot_delivery-175",
+            "claim": "Giving maintainers design documentation makes their changes faster.",
+            "boundary": "Searched for and contradicted. UML documentation gave no time saving (Arisholm, Dzidek), analysis-level models added time (Scanniello), and less experienced readers were slowed (Gravino)"
+        },
+        {
+            "claimId": "pilot_delivery-176",
+            "claim": "An incident playbook written with a standard framework is ready to use in a real incident.",
+            "boundary": "Searched for and contradicted. Framework-based playbooks lacked detail for real use, especially for junior staff (Stevens), and available playbooks could not be used outright (Schlette)"
+        },
+        {
+            "claimId": "pilot_delivery-177",
+            "claim": "Complete design rationale documentation, with every item recorded for every decision, is the best practice.",
+            "boundary": "Searched for and contradicted. Full rationale documentation is too costly to write, keep or read, and a task-tailored record of about half the items served the tasks (Falessi 2013). Earlier methods put the burden to record everything on the producer (Falessi 2008)"
+        },
+        {
+            "claimId": "pilot_delivery-207",
+            "claim": "Most AI project failures come from a weak model or algorithm",
+            "boundary": "Searched for and contradicted. Life sciences use cases showed no association between model type and success, 2026, and experts named organizational causes beside technical ones"
+        },
+        {
+            "claimId": "pilot_delivery-208",
+            "claim": "Once a model is deployed, keeping it running is mostly automated and needs little human attention",
+            "boundary": "Searched for and contradicted. The 2024 interview study expected more automation and found manual, team-based work, many production models go unmonitored, and maintenance dominates model management work"
+        },
+        {
+            "claimId": "pilot_delivery-209",
+            "claim": "A strong score on a held-out test set shows that a model is ready for production",
+            "boundary": "Searched for and contradicted. Leakage is common in public notebooks, evaluations focus on narrow decontextualized measures, and an offline difference below 0.3 points hid a security failure that a stress test found"
+        },
+        {
+            "claimId": "pilot_delivery-210",
+            "claim": "The model with the highest offline accuracy will deliver the most value once deployed",
+            "boundary": "Searched for and contradicted outside closely aligned settings. In most field comparisons of recommenders the most accurate offline model did not win online, 2019. Product search is an exception, with 97 percent agreement, 2023"
+        },
+        {
+            "claimId": "pilot_delivery-211",
+            "claim": "An LLM application that works well in a demonstration will behave the same under real operating conditions",
+            "boundary": "Searched for and contradicted. Demonstration systems are simple to build but production adds reliability, cost, scale and privacy problems, and hidden failure modes surface only under realistic conditions"
         }
     ],
 };

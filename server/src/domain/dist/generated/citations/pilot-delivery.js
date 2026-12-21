@@ -13,7 +13,7 @@ exports.citations = {
             "claimId": "pilot_delivery-33",
             "claim": "Outdated references in repository documentation are pervasive: most of over 3,000 GitHub projects contained at least one at some point in their history",
             "grade": "moderate",
-            "boundary": "Open-source projects, 2023",
+            "boundary": "Outdated references in the documentation of open-source GitHub projects, 2023 [20]. The row counts references, not wrong instructions. A 2026 analysis of executable README instructions found that their drift is systematic and rarely repaired (Kassab), and the new README drift row grades that",
             "role": "key",
             "sources": [
                 {
@@ -32,7 +32,7 @@ exports.citations = {
             "claimId": "pilot_delivery-18",
             "claim": "The most critical knowledge in a maintenance transfer is knowledge of the software itself, and engineers acquire it through guided learning tasks on real work with direction from experts",
             "grade": "moderate",
-            "boundary": "Five transfers at one Swiss bank, 2020 [5]. Laboratory experiments agree that people learn best by observation [23]",
+            "boundary": "Five transfers at one Swiss bank, 2020 [5], and a 2013 thesis over eight longitudinal maintenance offshoring cases by the same author. A 2020 grounded theory of recorded industrial pair programming sessions agrees: gaps in project-specific system knowledge hampered a session more than gaps in general programming knowledge. Laboratory experiments agree that people learn best by observation [23]",
             "role": "key",
             "sources": [
                 {
@@ -160,7 +160,7 @@ exports.citations = {
             "claimId": "pilot_delivery-13",
             "claim": "Extensive user participation is enough by itself to make a system succeed",
             "grade": "folklore",
-            "boundary": "Searched for and contradicted. Participation alone is not sufficient [36], it is a double-edged sword that causes problems when it is not managed [35], and a 1984 review found its benefits not convincingly shown [37]",
+            "boundary": "Searched for and contradicted [36][35][37]. The belief is documented: a 1989 case analysis names user involvement is beneficial among five widely held beliefs of systems analysts and finds a large gap between belief and practice (Newman 1989, International Journal of Information Management, returned by this pass)",
             "role": "distractor",
             "sources": [
                 {
@@ -193,7 +193,7 @@ exports.citations = {
             "claimId": "pilot_delivery-08",
             "claim": "The benefits of an enterprise system arrive long after go-live: four companies took on average 18.5 months to realize them, after a drop in performance in the first months",
             "grade": "moderate",
-            "boundary": "ERP systems. 24 months of KPI data from four companies, 2026 [41]. Korean firms in 2013 also failed to gain benefit after go-live regardless of initial success [42]",
+            "boundary": "ERP systems in manufacturing and industry. The 18.5-month average comes from 24 months of KPI data in four companies, 2026 [41]. Korean firms in 2013 failed to gain benefit after go-live [42]. At one US manufacturer, a 2002 natural experiment saw the dip end within several months (McAfee 2002, Production and Operations Management, returned by this pass), so the length of the delay varies by firm and by measure",
             "role": "key",
             "sources": [
                 {
@@ -488,7 +488,7 @@ exports.citations = {
             "claimId": "pilot_delivery-44",
             "claim": "Most enterprise generative AI projects stay at the proof-of-concept stage",
             "grade": "moderate",
-            "boundary": "31 projects with first-hand access, 2025 [39], and a 2026 synthesis of field studies, a preprint [38]. Selection was not systematic",
+            "boundary": "Enterprise generative AI projects with first-hand access, 2025, and a 2026 preprint synthesis. A 2026 study of 20 cases and deployed systems in 26 domains shows that simple, controllable LLM agents do reach production, so the claim holds for enterprise generative AI projects, not for agents in general",
             "role": "key",
             "sources": [
                 {
@@ -512,7 +512,7 @@ exports.citations = {
             "claimId": "pilot_delivery-45",
             "claim": "95 percent of enterprise generative AI pilots fail",
             "grade": "folklore",
-            "boundary": "Widely repeated. Every returned paper traces the figure to one industry field report that the search did not return, and that report measured profit-and-loss impact, not failure [38][40]. Another 2026 preprint cites a different figure, fewer than 20 percent reaching production [61]",
+            "boundary": "Every returned figure is secondhand and they disagree: fewer than 20 percent reach production, fewer than one third scale, 73 percent fail to scale, and 70 to 87 percent fail. A 2026 commentary found no disclosed survey, sample or calculation behind a Gartner forecast of 40 percent. No returned study measures the share directly",
             "role": "distractor",
             "sources": [
                 {
@@ -671,7 +671,7 @@ exports.citations = {
             "claimId": "pilot_delivery-02",
             "claim": "A pilot is not a small version of a full implementation: it has its own problems of scope, unexpected technical faults and user commitment, and a failed pilot can teach almost nothing",
             "grade": "moderate",
-            "boundary": "Two health information system pilots, in Denmark and Australia. In the 2025 case, early technical faults drove away users who did not return after the faults were fixed",
+            "boundary": "Health information system pilots in Denmark (2010) and Australia (2025). A conceptual model of pilot implementation with three empirical illustrations (Hertzum et al., 2012) also finds that pilots are neither prototypes nor small versions of a full implementation. In two Danish hospital pilots (2017), a missing integration with the patient record added work that shaped how users judged the whole system.",
             "role": "key",
             "sources": [
                 {
@@ -723,7 +723,7 @@ exports.citations = {
             "claimId": "pilot_delivery-26",
             "claim": "Engineers do not update documentation as promptly or as completely as managers advocate",
             "grade": "strong",
-            "boundary": "Three studies in 2003 [16], a 2021 mapping of 63 studies that names documentation out of sync as a challenge [19], and over 3,000 GitHub projects in 2023 [20]",
+            "boundary": "Three studies in 2003 [16], a 2021 mapping of 63 studies [19] and over 3,000 GitHub projects in 2023 [20]. For architecture documentation, 147 industrial practitioners said that it was updated only with strong delays (Rost, 2013), and 15,000 open-source views were rarely updated (Migliorini, 2024)",
             "role": "key",
             "sources": [
                 {
@@ -871,7 +871,7 @@ exports.citations = {
             "claimId": "pilot_delivery-05",
             "claim": "When companies define success criteria formally and then measure them, IT project outcomes improve and resources are used better",
             "grade": "moderate",
-            "boundary": "Exploratory study of 36 Australian companies, 2008 [48], and one 2018 implementation in a multinational [51]. Correlational",
+            "boundary": "Exploratory study of 36 Australian companies, 2008, and one 2018 implementation in a multinational. Ten Norwegian public IT projects (Holgeid et al., 2022) narrow it: benefits that were specific, measurable, accountable and realistically planned were realized more. All correlational.",
             "role": "key",
             "sources": [
                 {
@@ -897,7 +897,7 @@ exports.citations = {
             "claimId": "pilot_delivery-10",
             "claim": "Continuous improvement and ongoing organizational support after go-live predict the performance of an enterprise system",
             "grade": "moderate",
-            "boundary": "ERP systems in Korea, 2013 [42], and in Saudi SMEs with 177 users, 2022 [53]. Survey and PLS models",
+            "boundary": "ERP systems in Korea, 2013 [42], and Saudi SMEs, 2022 [53]. Survey and PLS models, correlational. A 2023 systematic review names post-implementation training and continuous system integration among the three most important post-implementation success factors (Butarbutar et al. 2023, Cogent Business & Management, returned by this pass)",
             "role": "key",
             "sources": [
                 {
@@ -1013,7 +1013,7 @@ exports.citations = {
             "claimId": "pilot_delivery-40",
             "claim": "Practitioners meet problems at every stage of moving machine learning into production, not at one bottleneck",
             "grade": "strong",
-            "boundary": "A survey of published deployment cases, 2022 [12], a meta-summary of 50 papers covering over 4,758 practitioners, 2023 [15], and an MLOps review with expert interviews, 2023 [13]",
+            "boundary": "Published deployment case reports, 2022, a meta-summary of 50 papers, 2023, and an MLOps review with expert interviews, 2023. A 2022 interview study of 45 practitioners in 28 organizations adds the collaboration points of requirements, data and integration",
             "role": "key",
             "sources": [
                 {
@@ -1124,7 +1124,7 @@ exports.citations = {
             "claimId": "pilot_delivery-19",
             "claim": "Of three transfer mechanisms, observation gave better transition performance than training, and training better than a manual, with codification and task complexity as moderators",
             "grade": "moderate",
-            "boundary": "Laboratory experiments in one 2010 dissertation, built on a longitudinal field study",
+            "boundary": "Laboratory experiments in one 2010 dissertation, built on a longitudinal field study [23]. A 2013 thesis over eight software maintenance offshoring cases reached the same direction in the field: it calls for people-based rather than codification-based strategies in at least moderately specific and complex software",
             "role": "key",
             "sources": [
                 {
@@ -1181,7 +1181,7 @@ exports.citations = {
             "claimId": "pilot_delivery-36",
             "claim": "Newcomers to a software team report mentoring as the most important form of onboarding",
             "grade": "moderate",
-            "boundary": "One agile company, 39 survey responses and 18 interviews, 2024 [45]. Mentored students in nine open-source projects, 2014 [46]",
+            "boundary": "One agile company, 39 survey responses and 18 interviews, 2024 [45]. Mentored students in nine open-source projects, 2014 [46]. Microsoft new hires in 2015 named having a mentor among the factors that shorten ramp-up, and 102 software professionals in 2019 rated support for new hires above training",
             "role": "key",
             "sources": [
                 {
@@ -1240,7 +1240,7 @@ exports.citations = {
             "claimId": "pilot_delivery-41",
             "claim": "Practitioners name the architecture of production infrastructure and integration with legacy applications as problems of machine learning deployment",
             "grade": "moderate",
-            "boundary": "188 respondents in 25 countries, 2024 [14], and the 2022 case survey [12]",
+            "boundary": "188 respondents in 25 countries, 2024, and the 2022 case survey. Papers returned on AI integration with legacy systems in 2025 were position papers without data, so the claim rests on the survey",
             "role": "key",
             "sources": [
                 {
@@ -1266,7 +1266,7 @@ exports.citations = {
             "claimId": "pilot_delivery-27",
             "claim": "During maintenance, engineers prefer source code as their information source and consult technical documentation least",
             "grade": "moderate",
-            "boundary": "One industrial case: 55 documents, 1,630 revisions and 25 staff, 2014",
+            "boundary": "One industrial case: 55 documents, 1,630 revisions and 25 staff, 2014 [18]. Interviews at ten industrial sites (Singer, 2002) and a survey of 45 maintainers in two organizations (Seaman, 2003) agree that code is the first source. The 2003 survey adds that people and lessons learned are as valuable as code under some conditions",
             "role": "key",
             "sources": [
                 {
@@ -1337,7 +1337,7 @@ exports.citations = {
             "claimId": "pilot_delivery-42",
             "claim": "Moving a notebook prototype to production repays a debt that the notebook format makes unavoidable, so a plan that budgets only for code restructuring underestimates the work",
             "grade": "moderate",
-            "boundary": "13 machine learning practitioners, 2026. One qualitative study",
+            "boundary": "13 machine learning practitioners, 2026, and a 2021 workshop at a consulting company where the notebook was the main prototyping tool and lacked support for software engineering practice. Two qualitative studies",
             "role": "key",
             "sources": [
                 {
