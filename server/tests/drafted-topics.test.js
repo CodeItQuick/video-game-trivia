@@ -16,7 +16,7 @@ const require = createRequire(thisModuleUrl);
 const { MAX_DRAFTED_TAGS, bankQuestions } = require('../src/domain/dist/questioners/player-questioner.js');
 const { TESTING_CATEGORIES } = require('../src/domain/dist/software-testing-questions/testing-categories');
 
-const QUIZ = 'frontend';
+const QUIZ = 'concurrency';
 // A fresh app for each test, read through this holder.
 const server = {};
 
@@ -98,9 +98,11 @@ describe('the topics a quiz offers', () => {
 
         const { tags, maxTags } = JSON.parse(response.body);
         const bank = bankQuestions(QUIZ);
+        // The bank declares categories (QUIZ-1091), so the picker offers each
+        // question's category, which is its first tag.
         const bankTags = bank.map((question) => {
-            const questionTags = question.tags();
-            return questionTags;
+            const [category] = question.tags();
+            return [category];
         });
         const holding = (tag) => {
             const holders = bankTags.filter((questionTags) => {

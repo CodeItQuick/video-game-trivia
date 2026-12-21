@@ -168,9 +168,11 @@ QUIZ-076. The map is a view over the history above: coverage across every
 sitting, with the accuracy of the current one beside it.
 */
 const FRONTEND = bankQuestions('frontend');
+// The bank declares categories (QUIZ-1091), so each question reports its
+// category, which is its first tag, and the mastery map is a map of those.
 const FRONTEND_QUESTION_TAGS = FRONTEND.map((question) => {
-    const questionTags = question.tags();
-    return questionTags;
+    const [category] = question.tags();
+    return [category];
 });
 const FRONTEND_TAG_LIST = FRONTEND_QUESTION_TAGS.flat();
 const FRONTEND_TAG_SET = new Set(FRONTEND_TAG_LIST);
@@ -205,7 +207,8 @@ describe('the per-tag mastery map', () => {
         const mapTagNames = tagNames(map);
         expect(mapTagNames).toEqual(FRONTEND_TAGS);
         const touched = map.filter(tag => !tag.untouched);
-        const firstQuestionTags = [...first.tags[0]];
+        const [firstCategory] = first.tags[0];
+        const firstQuestionTags = [firstCategory];
         const firstSittingTags = firstQuestionTags.toSorted(byCodeUnit);
         const touchedTagNames = tagNames(touched);
         expect(touchedTagNames).toEqual(firstSittingTags);
@@ -229,7 +232,7 @@ describe('the per-tag mastery map', () => {
         const covered = tags.filter(tag => !tag.untouched);
 
         const bothSittingsTags = [...first.tags, ...second.tags];
-        const askedTagList = bothSittingsTags.flat();
+        const askedTagList = bothSittingsTags.map(([category]) => category);
         const askedTags = new Set(askedTagList);
         const uniqueAskedTags = [...askedTags];
         const asked = uniqueAskedTags.toSorted(byCodeUnit);

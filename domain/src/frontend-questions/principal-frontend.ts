@@ -7,7 +7,7 @@ const principalFrontendQuestions = [
         c: 'About one third',
         e: 'Almost none',
         mmr: 400,
-        tags: ['Accessibility', 'WCAG', 'Testing'],
+        tags: ['Accessibility', 'Testing'],
         explanation: 'Measurement across several tools puts completeness between 14% and 38% of the success criteria, and ' +
             'correctness between 66% and 71%. The exact numbers move as tools improve. The shape does not: automation ' +
             'reaches a minority of the criteria, so a passing scan says nothing about the rest. A vendor claiming ' +
@@ -21,7 +21,7 @@ const principalFrontendQuestions = [
         c: 'Combine both tools',
         e: 'Escalate to vendors',
         mmr: 400,
-        tags: ['Accessibility', 'Testing', 'Tooling'],
+        tags: ['Accessibility', 'Tooling'],
         explanation: 'Four independent comparisons found tools disagreeing on the same page, and in none of them was a ' +
             'single tool best on every axis. A combination reaches higher coverage than any one tool alone. The ' +
             'disagreement is not a defect in one of the tools to be resolved by picking a winner. It is what the ' +
@@ -35,7 +35,7 @@ const principalFrontendQuestions = [
         c: 'Missing alt text',
         e: 'Legal exposure',
         mmr: 400,
-        tags: ['Accessibility', 'WCAG', 'Tooling'],
+        tags: ['Accessibility', 'Tooling'],
         explanation: 'Four evaluations agree on both halves of this. Overlays do fix a narrow class of failures, mainly ' +
             'missing alt text and unlabelled form fields. They do not deliver conformance: manual keyboard and screen ' +
             'reader testing found severe violations remaining, including on pages the overlay itself reported as 100% ' +
@@ -49,7 +49,7 @@ const principalFrontendQuestions = [
         c: 'Testing with users',
         e: 'Longer scan runs',
         mmr: 400,
-        tags: ['Accessibility', 'Testing', 'Process'],
+        tags: ['Accessibility', 'Process'],
         explanation: 'A meta-analysis over 38 studies puts automated coverage under 40% of accessibility problem types on ' +
             'websites and under 20% on mobile applications. A significant share of real problems is found only by ' +
             'testing with disabled users. Expert inspection sits between the two and is worth doing, which is why it ' +
@@ -63,7 +63,7 @@ const principalFrontendQuestions = [
         c: 'Most criteria',
         e: 'About one third',
         mmr: 400,
-        tags: ['Accessibility', 'WCAG', 'Process'],
+        tags: ['Accessibility', 'Process'],
         explanation: 'In one study, 65% of the success criteria failed to reach 80% agreement between evaluators, and 86% ' +
             'were judged not correctly addressed by automatic tools. Conformance reads as a checklist and behaves as a ' +
             'judgement call. The evaluators were students working on MOOC content, so treat the exact figure as one ' +
@@ -77,7 +77,7 @@ const principalFrontendQuestions = [
         c: 'The direction only',
         e: 'Nothing at all',
         mmr: 400,
-        tags: ['Performance', 'Metrics', 'Business'],
+        tags: ['Load & Field Performance', 'Business'],
         explanation: 'Longer load time costs conversion in every setting where it has been measured, so the direction is not ' +
             'in doubt. The size is: controlled work reports the effect varying by site, device, familiarity, ' +
             'acquisition channel and journey stage, and the best known figures come from single companies in single ' +
@@ -91,7 +91,7 @@ const principalFrontendQuestions = [
         c: 'Familiarity and device',
         e: 'Bundle size',
         mmr: 400,
-        tags: ['Performance', 'Metrics', 'UX'],
+        tags: ['Load & Field Performance', 'UX'],
         explanation: 'The cost of a given delay is moderated rather than uniform. Familiarity with the site, the breadth of ' +
             'the site, the task and the device all change what a second is worth, and mobile users and fast navigators ' +
             'are the more sensitive groups. Journey stage matters too, separately: sensitivity peaks at checkout. One ' +
@@ -105,7 +105,7 @@ const principalFrontendQuestions = [
         c: 'Four seconds',
         e: 'Six seconds',
         mmr: 400,
-        tags: ['Performance', 'UX', 'Metrics'],
+        tags: ['Load & Field Performance', 'Metrics'],
         explanation: 'Performance and behavioural intentions stopped declining much beyond about four seconds, and attitudes ' +
             'beyond about eight. The cost of delay is non-linear, so the first second is worth far more than the ' +
             'seventh. That argues for spending the optimisation budget on pages that are close to fast rather than on ' +
@@ -119,7 +119,7 @@ const principalFrontendQuestions = [
         c: 'Little about mobile',
         e: 'Correct budget setting',
         mmr: 400,
-        tags: ['Performance', 'Metrics', 'Mobile'],
+        tags: ['Load & Field Performance', 'Mobile'],
         explanation: 'Quality-of-experience metrics designed for desktop do not estimate the mobile experience: metrics ' +
             'built around fast initiation or fast completion of page load fail there, and measuring only the ' +
             'above-the-fold area is not enough either. A lab number is a measurement of the lab. It is evidence about ' +
@@ -133,7 +133,7 @@ const principalFrontendQuestions = [
         c: 'Under a fifth',
         e: 'No measurable effect',
         mmr: 400,
-        tags: ['Code Quality', 'Maintainability', 'JavaScript'],
+        tags: ['JavaScript & the DOM', 'Maintainability'],
         explanation: 'A causal-inference study on web applications put the contribution of code smells to issues, bugs and ' +
             'time-to-release at between 10% and 20%: real and statistically detectable, and not dominant. Related work ' +
             'finds roughly 30% of maintenance problems relating to smelly files, with interactions between coupled ' +

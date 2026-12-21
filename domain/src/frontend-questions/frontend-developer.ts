@@ -7,7 +7,7 @@ const frontendDeveloperQuestions = [
         c: 'CSSOM construction',
         e: 'Input handling',
         mmr: 300,
-        tags: ['Browser', 'Performance', 'Rendering'],
+        tags: ['Rendering & Runtime Performance', 'Performance'],
         explanation: 'The browser builds a render tree by combining the DOM with the CSSOM, the object model it parses out of ' +
             'your CSS. It cannot lay anything out or paint anything until the CSSOM exists, which is why CSS in the ' +
             'head is render-blocking by design. Scripts block parsing rather than paint, the request order is a symptom ' +
@@ -21,7 +21,7 @@ const frontendDeveloperQuestions = [
         c: 'Explicit versus absent',
         e: 'DOM versus object',
         mmr: 300,
-        tags: ['JavaScript', 'Fundamentals'],
+        tags: ['JavaScript & the DOM', 'Fundamentals'],
         explanation: 'null is a value somebody chose to put there, meaning the field is known to have no value. A missing key ' +
             'has nothing there at all, and reading it gives undefined. The two are not identical: null equals undefined ' +
             'loosely but not strictly, and JSON round-trips them differently. null is not a string and does not become ' +
@@ -35,7 +35,7 @@ const frontendDeveloperQuestions = [
         c: 'Custom properties',
         e: 'CSS modules',
         mmr: 300,
-        tags: ['CSS', 'Modern CSS'],
+        tags: ['CSS & Layout', 'Modern CSS'],
         explanation: 'CSS custom properties are real values in the browser: they cascade, they inherit, and JavaScript can ' +
             'rewrite one on the root element to retheme everything that references it. Preprocessor variables resolve ' +
             'before the CSS ever ships, so nothing is left to change at runtime. Setting every property through inline ' +
@@ -49,7 +49,7 @@ const frontendDeveloperQuestions = [
         c: 'Convenience over speed',
         e: 'Frame batching',
         mmr: 300,
-        tags: ['JavaScript', 'Frameworks', 'Performance'],
+        tags: ['Frameworks & Tooling', 'Performance'],
         explanation: 'A hand-written targeted DOM update beats the Virtual DOM every time, because the Virtual DOM does extra ' +
             'work first: build a tree, diff it, then apply the result. What it buys is that the minimal update happens ' +
             'automatically, from code that just describes the output. That is a convenience win rather than a speed ' +
@@ -63,7 +63,7 @@ const frontendDeveloperQuestions = [
         c: 'Single-axis flex',
         e: 'Normal flow',
         mmr: 300,
-        tags: ['CSS', 'Layout'],
+        tags: ['CSS & Layout', 'Layout'],
         explanation: 'Everything asked for happens along one axis: distributing space between items, aligning them across that ' +
             'axis, and wrapping to a new line when the space runs out. That is what flexbox is for, and one container ' +
             'with three properties covers it. Absolute positioning takes the items out of flow and needs JavaScript to ' +
@@ -91,7 +91,7 @@ const frontendDeveloperQuestions = [
         c: 'Session storage',
         e: 'Manual clearing',
         mmr: 300,
-        tags: ['Browser', 'Web APIs', 'Storage'],
+        tags: ['JavaScript & the DOM', 'Storage'],
         explanation: 'sessionStorage is scoped to the tab: it survives a reload and is discarded when that tab closes, which is ' +
             'exactly the lifetime described. localStorage persists until something deletes it, so it needs cleanup code ' +
             'that will not run if the tab is closed abruptly. A session cookie is scoped to the browser session rather ' +
@@ -105,7 +105,7 @@ const frontendDeveloperQuestions = [
         c: 'Lazy loading',
         e: 'CSS hiding',
         mmr: 300,
-        tags: ['Performance', 'Web APIs'],
+        tags: ['Load & Field Performance', 'Web APIs'],
         explanation: 'Thirty-seven of the images are not needed yet, so the fix is to fetch each one only as it approaches the ' +
             'viewport. The loading attribute set to lazy gets this from the browser with no script. Hiding the ' +
             'offscreen images with CSS does not stop the download, since display none still fetches, and blocking ' +
@@ -119,7 +119,7 @@ const frontendDeveloperQuestions = [
         c: 'CSS Grid',
         e: 'Nested flexbox',
         mmr: 300,
-        tags: ['CSS', 'Layout'],
+        tags: ['CSS & Layout', 'Layout'],
         explanation: 'A page skeleton is a two-dimensional problem: rows and columns have to line up with each other, and grid ' +
             'is the system that controls both at once, with named areas making the frame readable. Flexbox is ' +
             'one-dimensional, so building the same frame from it means nesting containers and re-deriving the ' +
@@ -133,7 +133,7 @@ const frontendDeveloperQuestions = [
         c: 'Microtask drain',
         e: 'Node behaviour',
         mmr: 300,
-        tags: ['JavaScript', 'Async', 'Browser'],
+        tags: ['JavaScript & the DOM', 'Async'],
         explanation: 'Promise callbacks go on the microtask queue and timers go on the macrotask queue. After the current task ' +
             'finishes, the engine drains every microtask before it picks up the next macrotask, so a promise queued ' +
             'later still runs first. This is the specified event loop, the same in browsers and in Node rather than ' +

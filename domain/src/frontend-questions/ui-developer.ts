@@ -7,7 +7,7 @@ const uiDeveloperQuestions = [
         c: 'Content box',
         e: 'Inherited sizing',
         mmr: 250,
-        tags: ['CSS', 'Fundamentals'],
+        tags: ['CSS & Layout', 'Fundamentals'],
         explanation: 'Under the default box-sizing of content-box, width sets the content area only, so padding and border are ' +
             'added outside it. Twenty pixels of padding on each side turns 300 into 340. Setting box-sizing to ' +
             'border-box makes width include padding and border instead. A div has no default margin, browsers do not ' +
@@ -21,7 +21,7 @@ const uiDeveloperQuestions = [
         c: 'Inline display',
         e: 'Deprecated element',
         mmr: 250,
-        tags: ['CSS', 'Layout'],
+        tags: ['CSS & Layout', 'Layout'],
         explanation: 'A span is display inline by default, and an inline box flows within a line of text, so it takes its size ' +
             'from its content and ignores width and height entirely. Setting display to inline-block or block makes both ' +
             'apply. The span is visible, nothing about flexbox is involved unless a parent declares it, and span is not ' +
@@ -35,7 +35,7 @@ const uiDeveloperQuestions = [
         c: 'Conveyed structure',
         e: 'Lint compliance',
         mmr: 250,
-        tags: ['HTML', 'Accessibility', 'Semantics'],
+        tags: ['Accessibility', 'Semantics'],
         explanation: 'A div and a span carry no meaning, so a page built from them alone renders the same but conveys nothing ' +
             'about what any part of it is. Elements like nav, main, header and article are what let a screen reader ' +
             'offer landmark navigation and what search engines read as structure. The rendering really is identical, ' +
@@ -63,7 +63,7 @@ const uiDeveloperQuestions = [
         c: 'Higher specificity',
         e: 'Component scoping',
         mmr: 250,
-        tags: ['CSS', 'Fundamentals'],
+        tags: ['CSS & Layout', 'Fundamentals'],
         explanation: 'The cascade compares specificity before it compares source order, so a more specific selector wins no ' +
             'matter where it sits in the file. Something with an id, or a longer chain of classes and elements, is ' +
             'outranking your single class. Source order only decides between selectors of equal specificity, browsers ' +
@@ -77,7 +77,7 @@ const uiDeveloperQuestions = [
         c: 'Undefined coercion',
         e: 'Assignment mistake',
         mmr: 250,
-        tags: ['JavaScript', 'Fundamentals'],
+        tags: ['JavaScript & the DOM', 'Fundamentals'],
         explanation: 'Loose equality against null also matches undefined, so this check catches both. That is often exactly ' +
             'what is wanted, which is why the reviewer asks you to consider it rather than telling you to change it. ' +
             'Loose equality is the looser comparison, not the stricter one, a single equals sign would be assignment ' +
@@ -91,7 +91,7 @@ const uiDeveloperQuestions = [
         c: 'Live node tree',
         e: 'Virtual copy',
         mmr: 250,
-        tags: ['JavaScript', 'Browser', 'DOM'],
+        tags: ['JavaScript & the DOM', 'DOM'],
         explanation: 'The Document Object Model is the tree of nodes the browser builds from your HTML, and it is live: change ' +
             'a node and the rendered page changes with it. That is the interface a script reaches through. The ' +
             'JavaScript engine that runs the script is a separate thing, the virtual copy kept for efficient re-renders ' +
@@ -106,7 +106,7 @@ const uiDeveloperQuestions = [
         c: 'Adaptive layout',
         e: 'Re-rendering framework',
         mmr: 250,
-        tags: ['CSS', 'Responsive Design'],
+        tags: ['CSS & Layout', 'Responsive Design'],
         explanation: 'One codebase whose layout responds to the width available serves every screen, using fluid sizing and ' +
             'media queries rather than a second site. A separate mobile version doubles the work and the two copies ' +
             'drift apart. Deferring images speeds a page up but does not make it fit, no framework is required to react ' +
@@ -121,7 +121,7 @@ const uiDeveloperQuestions = [
         c: 'Conditional styling',
         e: 'Property selector',
         mmr: 250,
-        tags: ['CSS', 'Responsive Design'],
+        tags: ['CSS & Layout', 'Responsive Design'],
         explanation: 'A media query is an at-rule that wraps a block of styles in a condition about the viewport or the device, ' +
             'so those styles apply only when the condition holds. The stylesheet is still fetched either way, since the ' +
             'query gates the rules rather than the download. It listens to no events, matches no custom properties, and ' +
@@ -135,7 +135,7 @@ const uiDeveloperQuestions = [
         c: 'Parent listener',
         e: 'Component dispatch',
         mmr: 250,
-        tags: ['JavaScript', 'DOM', 'Events'],
+        tags: ['JavaScript & the DOM', 'Events'],
         explanation: 'A listener is attached to an element that exists at the time, so rows created later never get one. ' +
             'Listening on the list itself, which was already there, catches clicks from any row as the event bubbles up, ' +
             'and new rows work without any further wiring. Re-running the page setup after every insertion does work, ' +
