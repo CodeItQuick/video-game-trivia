@@ -164,17 +164,31 @@ describe('RoleTrack branch card', () => {
     expect(href).toBe('?lesson=a');
   });
 
-  it('shows the lesson count, the quiz mark and the latest score of a topic', async () => {
+  it('shows the lesson count, the latest score once taken, and one quiz button a topic', async () => {
     const wrapper = await mountWith(PROMPTING);
 
-    const figures = wrapper.findAll('#branch-prompting .branch__topic-figures');
-    const shown = figures.map(figure => {
-      const isTaken = figure.find('.branch__quiz-mark--taken').exists();
-      const count = figure.find('.branch__topic-count').text();
-      const score = figure.find('.branch__topic-score').text();
-      return [count, isTaken, score];
-    });
-    expect(shown).toEqual([['2/3', true, '7/10 (70%)'], ['0/3', false, '—']]);
+    const rows = wrapper.findAll('#branch-prompting .branch__topic-head');
+    const shown = rows.map(row => [
+      row.find('.branch__topic-count').text(),
+      row.findAll('.branch__topic-score').map(score => score.text()),
+      row.find('.branch__topic-quiz').text(),
+    ]);
+    expect(shown).toEqual([['2/3', ['7/10 (70%)'], 'Retake quiz'], ['0/3', [], 'Take quiz']]);
+  });
+
+  it('starts a topic quiz from its card row, narrowed to the topic', async () => {
+    mockFetchByPath({ '/api/track': { ...TRACK, branches: [PROMPTING] } }, { gameInstanceMade: true, sessionId: 'sitting-3' });
+    const wrapper = await mountTrack();
+
+    await wrapper.find('#branch-prompting .branch__topic:nth-child(2) .branch__topic-quiz').trigger('click');
+    await flushPromises();
+
+    const startUrl = vi.mocked(fetch).mock.calls.map(call => String(call[0])).find(url => url.includes('questioner_type='));
+    const gameCreatedEvents = wrapper.emitted('gameCreated');
+    expect([startUrl, gameCreatedEvents]).toEqual([
+      expect.stringMatching(/\?questioner_type=prompting&player_id=[^&]+&tags=Personas%20%26%20Tone$/),
+      [['sitting-3', 'prompting', undefined]],
+    ]);
   });
 
   it('names a topic row in full for a screen reader', async () => {

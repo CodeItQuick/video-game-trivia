@@ -133,23 +133,27 @@
               <!-- QUIZ-1119. Lessons and topic quizzes, counted apart. -->
               <p class="branch__progress">{{ branchTotals(branch) }}</p>
 
-              <!-- QUIZ-1119. One row a topic: its name, its count, its quiz mark and
-                   its latest score, over one bar a lesson. -->
+              <!-- QUIZ-1119. One row a topic: its name, its count, its latest score and
+                   one quiz button, over one bar a lesson. -->
               <ul v-if="topicsOf(branch).length > 0" class="branch__topics">
                 <li v-for="topic in topicsOf(branch)" :key="topic.title" class="branch__topic">
                   <div class="branch__topic-head">
                     <a class="branch__topic-name" :href="topicHref(branch, topic)" :aria-label="topicSpoken(sentenceCase(topic.title), topic)">{{ sentenceCase(topic.title) }}</a>
                     <span class="branch__topic-figures" aria-hidden="true">
                       <span v-if="topic.lessonCount > 0" class="branch__topic-count">{{ topic.lessonsCompleted }}/{{ topic.lessonCount }}</span>
-                      <svg v-if="topic.taken" class="branch__quiz-mark branch__quiz-mark--taken" width="14" height="14" viewBox="0 0 16 16">
-                        <circle cx="8" cy="8" r="8" fill="var(--color-sage-text)" />
-                        <path d="M4.5 8.5l2.5 2.5 4.5-5.5" fill="none" stroke="var(--color-surface)" stroke-width="2" />
-                      </svg>
-                      <svg v-else class="branch__quiz-mark branch__quiz-mark--open" width="14" height="14" viewBox="0 0 16 16">
-                        <circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--color-border-control)" stroke-width="2" />
-                      </svg>
-                      <span class="branch__topic-score">{{ topic.quiz ? scoreText(topic.quiz.latest) : '—' }}</span>
+                      <span v-if="topic.quiz" class="branch__topic-score">{{ scoreText(topic.quiz.latest) }}</span>
                     </span>
+                    <!-- The button says whether the topic quiz was taken. -->
+                    <AppButton
+                      v-if="branch.questionerType"
+                      variant="text"
+                      class="branch__topic-quiz"
+                      :aria-label="`${topicQuizLabel(branch, topic)}: ${sentenceCase(topic.title)}`"
+                      :disabled="starting !== undefined"
+                      @click="startType(topicStartId(branch, topic), branch.questionerType, [topic.title])"
+                    >
+                      {{ topicQuizLabel(branch, topic) }}
+                    </AppButton>
                   </div>
                   <div class="branch__topic-foot">
                   <span v-if="(topic.lessons ?? []).length > 0" class="branch__bars">
@@ -435,6 +439,11 @@ across thirteen banks, and a tag from one of them would narrow it to that
 branch while still reporting itself as a sitting across the role.
 */
 const startRoleTest = () => startType(ROLE_TEST, ROLE_TEST, []);
+const topicStartId = (branch: { id: string }, topic: ProgressTopic): string => `${branch.id}#${topic.title}`;
+const topicQuizLabel = (branch: { id: string }, topic: ProgressTopic): string => {
+  if (starting.value === topicStartId(branch, topic)) {return 'Starting…';}
+  return topic.taken ? 'Retake quiz' : 'Take quiz';
+};
 const branchQuizLabel = (branch: { id: string; branchQuiz?: QuizSummary | null }): string => {
   if (starting.value === branch.id) {return 'Starting…';}
   return branch.branchQuiz ? 'Retake the whole-branch quiz' : 'Take the whole-branch quiz';
@@ -854,7 +863,9 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   gap: 8px;
 }
 
+/* The name takes the free width, so the figures and the button line up in every row. */
 .branch__topic-name {
+  flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -883,9 +894,8 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   font-weight: 600;
 }
 
-/* Wide enough for "10/10 (100%)", so the columns of every row line up. */
-.branch__topic-score {
-  min-width: 6.5em;
+.branch__topic-quiz {
+  min-width: 6em;
   text-align: right;
 }
 
