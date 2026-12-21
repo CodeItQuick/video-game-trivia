@@ -733,6 +733,204 @@ const principalFrontendQuestions = [
         tags: ['Frameworks & Tooling', 'Dependencies'],
         explanation: 'Between 11.5% and 18.4% of trivial npm packages had more than 20 dependencies, against 2.9% in PyPI. So a trivial npm package often brings a large dependency tree with it. Grouping packages that are always used together would cut the ecosystem dependency count by about 13%.'
     },
+    {
+        setup: 'A study compared the amount of ARIA on 100 library websites with their accessibility burden.',
+        question: 'How strongly did ARIA volume track accessibility burden?',
+        a: 'Very strongly',
+        b: 'Strongly inverse',
+        c: 'Only weakly',
+        e: 'Almost perfectly',
+        mmr: 400,
+        tags: ['Accessibility', 'ARIA'],
+        explanation: 'On 100 library sites, the volume of ARIA had only a weak relationship with accessibility burden, a correlation of 0.18. Other studies found misused ARIA among the most common defects. No study measured a page before and after ARIA was added.'
+    },
+    {
+        setup: 'A 2007 diary study followed 100 blind screen reader users as they met frustrations on the web.',
+        question: 'How did those users respond to the frustrations?',
+        a: 'Gave up at once',
+        b: 'Stopped using sites',
+        c: 'Kept on trying',
+        e: 'Switched devices',
+        mmr: 400,
+        tags: ['Accessibility', 'User Impact'],
+        explanation: 'In the 2007 diary study, blind users lost about 30% of their web time to frustrations, and they kept trying rather than giving up. The figures are self-reported and come from the web of that era.'
+    },
+    {
+        setup: 'One checker rated five state homepages as accessible. WAVE, a second checker, scanned the same five.',
+        question: 'How many of the five still had WAVE errors?',
+        a: 'None of them',
+        b: 'Only one',
+        c: 'All five',
+        e: 'Only two',
+        mmr: 400,
+        tags: ['Accessibility', 'Tool Scores'],
+        explanation: 'All five homepages that AccessScan rated as accessible still had WAVE errors, 2.4 on average. A second study found high-severity barriers on pages with high Lighthouse scores. Both samples are small.'
+    },
+    {
+        setup: 'A 2026 study correlated page properties, such as bytes, origins and object count, with load behavior.',
+        question: 'Which of these did that study not test?',
+        a: 'Links with byte totals',
+        b: 'Links with origin counts',
+        c: 'Effect of cutting objects',
+        e: 'Change since 2011',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Page Weight'],
+        explanation: 'The number of objects on a page was the strongest predictor of load behavior, ahead of bytes and origins, though the correlations weakened since 2011. The study did not test whether reducing objects changes load time on a given site.'
+    },
+    {
+        setup: 'A single-site case study measured what made up its page size.',
+        question: 'What share of page size did images take?',
+        a: 'Under a tenth',
+        b: 'About a fifth',
+        c: 'Half to two thirds',
+        e: 'Over 95 percent',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Page Weight'],
+        explanation: 'In the case study, images took 50% to 65% of page size. HTTP Archive data shows that desktop pages grew 525% since 2010. The image share comes from one site.'
+    },
+    {
+        setup: 'A deck lists three ways to make a wait feel shorter without changing the real wait.',
+        question: 'How much evidence backs each of those perceived wait mechanisms?',
+        a: 'Many replications',
+        b: 'A meta-analysis',
+        c: 'One study each',
+        e: 'No study at all',
+        mmr: 400,
+        tags: ['Load & Field Performance', 'Perceived Speed'],
+        explanation: 'Loading animations, expectation anchoring and fast placeholder pages each changed perceived waiting time without changing the real wait. Each mechanism rests on one independent study, and the three studies span 2000 to 2025.'
+    },
+    {
+        setup: 'A study compared script processing time on low-end phones with the same work on desktops.',
+        question: 'How much longer did script processing take on low-end phones?',
+        a: 'About the same',
+        b: 'About 20 percent',
+        c: 'About three times',
+        e: 'About thirty times',
+        mmr: 400,
+        tags: ['Rendering & Runtime Performance', 'Device Speed'],
+        explanation: 'Script processing time was about tripled on low-end devices compared to desktops. CPU clock frequency mattered most for page load time, and page load time doubled when memory fell from 2GB to 512MB.'
+    },
+    {
+        setup: 'Two studies moved heavy work and third-party scripts off the main thread into Web Workers.',
+        question: 'What kind of evidence did those main-thread offloading studies give?',
+        a: 'Large field trials',
+        b: 'A meta-analysis',
+        c: 'Small experiments',
+        e: 'Vendor telemetry',
+        mmr: 400,
+        tags: ['Rendering & Runtime Performance', 'Web Workers'],
+        explanation: 'One study made a frozen page fully responsive, and another cut blocking time on three sites by up to 51.8% for 1% to 4% more memory. Both are small experiments, not field trials.'
+    },
+    {
+        setup: 'Phones and laptops now ship with many processor cores.',
+        question: 'How much of that parallel hardware did current web apps use?',
+        a: 'All of it',
+        b: 'Most of it',
+        c: 'Little of it',
+        e: 'Half of it',
+        mmr: 400,
+        tags: ['Rendering & Runtime Performance', 'Parallelism'],
+        explanation: 'A study of 12 web applications found that they make little use of hardware parallelism, and the DOM has no concurrent implementation. A mobile browser used no more than two cores during page load.'
+    },
+    {
+        setup: 'Two studies traced where client-side JavaScript faults originate.',
+        question: 'Which data did those fault origin studies use?',
+        a: 'Developer surveys',
+        b: 'Crash telemetry',
+        c: 'Bug reports',
+        e: 'Lab experiments',
+        mmr: 400,
+        tags: ['JavaScript & the DOM', 'Fault Origins'],
+        explanation: 'Two studies by one group read bug reports from open repositories. They found that most client-side JavaScript faults came from the JavaScript code itself, not the server code or the HTML. The data predates modern frameworks.'
+    },
+    {
+        setup: 'A large study tracked when JavaScript code smells appear and how long they stay.',
+        question: 'How did that smell pattern compare with other languages?',
+        a: 'It was reversed',
+        b: 'It was unique',
+        c: 'It matched them',
+        e: 'It was random',
+        mmr: 400,
+        tags: ['JavaScript & the DOM', 'Smell History'],
+        explanation: 'JavaScript code smells were usually introduced when the file was created and then persisted for a long time. Studies of other languages found the same pattern. That match is corroboration across areas, not a replication.'
+    },
+    {
+        setup: 'Two measurement studies counted calls to eval, which runs a string as code, on thousands of real websites.',
+        question: 'What limits how far those eval figures speak for today?',
+        a: 'Tiny site samples',
+        b: 'Lab pages only',
+        c: 'Measurements are old',
+        e: 'One site each',
+        mmr: 400,
+        tags: ['JavaScript & the DOM', 'Dynamic Code'],
+        explanation: 'Over 44.4% of 6,805 measured sites called eval, and another study recorded 550,358 eval calls on more than 10,000 sites. Both are older measurements, so current figures can differ.'
+    },
+    {
+        setup: 'You cite a study of render-blocking external CSS on popular sites in a design review.',
+        question: 'What limits how far those render-blocking CSS figures reach?',
+        a: 'Tiny site sample',
+        b: 'Lab test pages only',
+        c: 'One crawl, one time',
+        e: 'Self-reported data',
+        mmr: 400,
+        tags: ['CSS & Layout', 'Render-Blocking CSS'],
+        explanation: 'The study crawled the top 10,000 Tranco pages once. About 90% of external CSS was render-blocking, and about 15% of it was used before render. One crawl at one point in time cannot show how those shares change.'
+    },
+    {
+        setup: 'A first study measured duplicated CSS declarations in 38 web systems. A later study used a larger dataset.',
+        question: 'How did the larger dataset\'s duplication rate compare?',
+        a: 'Far lower',
+        b: 'Near zero',
+        c: 'About the same',
+        e: 'Twice as high',
+        mmr: 400,
+        tags: ['CSS & Layout', 'CSS Smells'],
+        explanation: 'The first study found that about two thirds of declarations repeat at least once, and the larger dataset found 68%. Both come from one research group and measure prevalence only.'
+    },
+    {
+        setup: 'Several papers studied translation layout failures, where translated text breaks the page layout.',
+        question: 'How independent are those translation layout studies?',
+        a: 'Dozens of labs',
+        b: 'Three industry teams',
+        c: 'One research group',
+        e: 'A global consortium',
+        mmr: 400,
+        tags: ['CSS & Layout', 'Internationalization'],
+        explanation: 'Translation presentation failures occurred on over 75% of internationalized pages in one analysis of 449 pages, with severity varying widely. All the papers come from one research group, so the finding is not independently replicated.'
+    },
+    {
+        setup: 'A study removed dead JavaScript from 30 third-party mobile web apps on an Android device.',
+        question: 'What bounds the reach of that dead code result?',
+        a: 'Desktop devices only',
+        b: 'Too large a sample',
+        c: 'One tool, one platform',
+        e: 'Synthetic test apps',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Dead Code'],
+        explanation: 'Removing dead code from 30 third-party mobile web apps shortened load time and cut bytes transferred. The study used one tool, Lacuna, on one Android device platform. Other platforms and tools were not tested.'
+    },
+    {
+        setup: 'You cite mining studies on trivial npm packages, those of only a few lines.',
+        question: 'What limits the reach of the trivial package figures?',
+        a: 'Very tiny samples',
+        b: 'Only PyPI data',
+        c: 'One group, one definition',
+        e: 'Survey self-report only',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Trivial Packages'],
+        explanation: 'Mining of more than 230,000 npm packages found 16.8% trivial, and a study of more than 500,000 packages found 16.0%. One research group ran the studies with one definition of trivial.'
+    },
+    {
+        setup: 'A research tool that fetches removed code on demand cut bundled distributions further.',
+        question: 'What average extra size cut did that tool reach?',
+        a: 'About 3 percent',
+        b: 'About 80 percent',
+        c: 'About 37 percent',
+        e: 'Over 95 percent',
+        mmr: 400,
+        tags: ['Frameworks & Tooling', 'Build Tools'],
+        explanation: 'That tool cut bundled distributions by a further 37% on average, and it fetches removed code on demand when a rare path needs it. Tree shaking keeps anything it cannot prove unreachable.'
+    },
 ];
 
 export default principalFrontendQuestions;

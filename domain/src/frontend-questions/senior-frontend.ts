@@ -727,6 +727,204 @@ const seniorFrontendQuestions = [
         tags: ['Frameworks & Tooling', 'Breaking Changes'],
         explanation: 'Detection reached high accuracy on syntactic breaks, such as renamed or removed functions, and limited coverage on behavioral ones. In a dataset of popular npm projects, 19% of breaking changes escaped regression testing. Most of them appeared in developer documentation.'
     },
+    {
+        setup: 'Accessibility scans in the literature skew toward education and government sites. Those sectors are under a legal obligation.',
+        question: 'How do those scanned sites likely compare with the average site?',
+        a: 'Probably worse',
+        b: 'Probably identical',
+        c: 'Probably better',
+        e: 'Probably unrelated',
+        mmr: 350,
+        tags: ['Accessibility', 'WCAG'],
+        explanation: 'Most sites scanned in the literature fail WCAG Level A, so failing AA is the normal case. The scans skew toward education and government, the sectors under legal obligation. Those sites are probably better than average, so the wider web is likely worse.'
+    },
+    {
+        setup: 'Large studies counted accessibility issues in Android apps with automated checking tools.',
+        question: 'Why are those issue counts best read as lower bounds?',
+        a: 'Apps were outdated',
+        b: 'Counts were rounded',
+        c: 'Tools miss issues',
+        e: 'Users fixed issues',
+        mmr: 350,
+        tags: ['Accessibility', 'Mobile Apps'],
+        explanation: 'Three independent automated studies found accessibility issues in nearly all Android apps, with 43 issues per affected app in one of them. Automated tools detect only part of the real barriers, so the true counts are higher. The studies cover Android only.'
+    },
+    {
+        setup: 'Interviews and a survey of 365 practitioners asked about the shape of their accessibility work.',
+        question: 'What kind of fixes did teams usually make?',
+        a: 'Full redesigns',
+        b: 'Long-term programs',
+        c: 'Short-term fixes',
+        e: 'Automated repairs',
+        mmr: 350,
+        tags: ['Accessibility', 'Process'],
+        explanation: 'Practitioners reported that accessibility is usually addressed late and in a simple, short-term way. Priorities, timelines and budget strongly decided whether the work succeeded. The evidence is practitioner self-report, not observed project outcomes.'
+    },
+    {
+        setup: 'An experiment with 196 students tested seven page delay levels on familiar and unfamiliar sites.',
+        question: 'How much of the variation in user responses did delay explain?',
+        a: 'Most, on every site',
+        b: 'Little, except unfamiliar',
+        c: 'Little, except familiar',
+        e: 'All, on every site',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Delay Sensitivity'],
+        explanation: 'Delay explained little of the variation in performance, intentions and attitudes, except on the familiar site. The decline also flattened, beyond about four seconds for intentions and eight for attitudes. This is one experiment with 196 students.'
+    },
+    {
+        setup: 'A large study of JavaScript-heavy pages also tested minification, which strips spaces and long names from code.',
+        question: 'How much did minification help many of those sites?',
+        a: 'A great deal',
+        b: 'Not at all',
+        c: 'Only a little',
+        e: 'It hurt them',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Page Weight'],
+        explanation: 'The study found that minification still gives limited benefit for many sites. It also found that 77.2% of JavaScript-heavy pages grew after their scripts ran, by a median of 31.9%. It did not measure what users perceive.'
+    },
+    {
+        setup: 'A study measured network latency variation across many real clients over six years.',
+        question: 'How did the worst clients\' variation compare with the best?',
+        a: 'About the same',
+        b: 'About twice',
+        c: 'About ten times',
+        e: 'About a hundred times',
+        mmr: 350,
+        tags: ['Load & Field Performance', 'Network Variation'],
+        explanation: 'The worst clients saw ten times the latency variation of the best, and two thirds of samples varied by more than 100 ms. Load-induced queueing explained a large part. The study measured network latency, not page load directly.'
+    },
+    {
+        setup: 'A Chrome study measured the share of the browser page load workload that third-party ads took.',
+        question: 'What share of that workload did the ads take?',
+        a: 'Under 1 percent',
+        b: 'About 2 percent',
+        c: 'Over 15 percent',
+        e: 'Over 80 percent',
+        mmr: 350,
+        tags: ['Rendering & Runtime Performance', 'Third-Party Ads'],
+        explanation: 'Third-party ads took more than 15% of the page load workload, and about 88% of the ad cost was JavaScript. Two well-known ad domains caused 35% of it. The study covered ads only, not analytics or other scripts.'
+    },
+    {
+        setup: 'A study loaded pages on phones at several CPU clock speeds and split load time into compute and network.',
+        question: 'Which part grew faster as the CPU slowed?',
+        a: 'Network time',
+        b: 'Neither part',
+        c: 'Compute time',
+        e: 'Both equally',
+        mmr: 350,
+        tags: ['Rendering & Runtime Performance', 'Device Bottlenecks'],
+        explanation: 'Compute time grew faster than network time on slow CPUs. On mobile devices, computation on the device is the main bottleneck of page load, and on desktop the network is. Three groups found this between 2016 and 2018.'
+    },
+    {
+        setup: 'A study split the compute time of mobile page loads on Android phones by task, at several CPU clock speeds.',
+        question: 'What did that compute breakdown study leave unmeasured?',
+        a: 'Script execution',
+        b: 'Layout and painting',
+        c: 'Interaction after load',
+        e: 'Slow clock speeds',
+        mmr: 350,
+        tags: ['Rendering & Runtime Performance', 'Compute Breakdown'],
+        explanation: 'The study measured page loads only. Script execution took 51% to 60% of compute time, and layout and painting took about 4%. It did not measure interaction after the page loaded.'
+    },
+    {
+        setup: 'A dynamic analysis of hundreds of JavaScript programs sorted each implicit type coercion by risk.',
+        question: 'Which coercions did it judge potentially harmful?',
+        a: 'Most of them',
+        b: 'About half',
+        c: 'A rare minority',
+        e: 'Every == check',
+        mmr: 350,
+        tags: ['JavaScript & the DOM', 'Type Coercion'],
+        explanation: '98.85% of coercions were likely harmless, and a small set of rare coercions was potentially harmful. The researchers made the harmless judgment themselves. Coercion was common, in 80.42% of function executions.'
+    },
+    {
+        setup: 'A 2016 study interviewed 152 developers about JavaScript features that were new at the time.',
+        question: 'What did the developers show about those new features?',
+        a: 'Full mastery',
+        b: 'Fast adoption',
+        c: 'Widespread confusion',
+        e: 'Total indifference',
+        mmr: 350,
+        tags: ['JavaScript & the DOM', 'Language Features'],
+        explanation: 'The study found widespread confusion about newly introduced JavaScript features. Developers kept using deprecated features and rarely used the object-oriented ones. The data is from 2016, before most modern syntax was common.'
+    },
+    {
+        setup: 'A measurement study recorded every eval call, which runs a string as code, on more than 10,000 sites.',
+        question: 'About how many eval calls did it record?',
+        a: 'About 550',
+        b: 'About 5,500',
+        c: 'About 550,000',
+        e: 'About 55 million',
+        mmr: 350,
+        tags: ['JavaScript & the DOM', 'Dynamic Code'],
+        explanation: 'One study recorded 550,358 eval calls on more than 10,000 sites, and another found that over 44.4% of 6,805 sites called eval. Both are older measurements.'
+    },
+    {
+        setup: 'A study checked 500 websites for CSS smells such as duplicated rules.',
+        question: 'What share of them had at least one CSS smell?',
+        a: 'About a tenth',
+        b: 'About a third',
+        c: 'Nearly all',
+        e: 'About half',
+        mmr: 350,
+        tags: ['CSS & Layout', 'Framework Smells'],
+        explanation: '99.8% of 500 websites carried at least one CSS smell. Across 19 frameworks, hard-coded values appeared on nearly every site, while embedded rules varied widely.'
+    },
+    {
+        setup: 'Researchers counted the distinct responsive layout failures on a set of 26 production pages.',
+        question: 'How many distinct failures did they count in total?',
+        a: 'About 3',
+        b: 'About 300',
+        c: 'About 33',
+        e: 'About 3,000',
+        mmr: 350,
+        tags: ['CSS & Layout', 'Responsive Design'],
+        explanation: 'The 26 pages held 33 distinct failures, on 16 of the pages. Manual spot checks at popular widths missed 19% to 34% of them. The sample of pages was small.'
+    },
+    {
+        setup: 'An automated responsive layout comparison was evaluated against older automated tools.',
+        question: 'How did it do against those older tools?',
+        a: 'Found far fewer',
+        b: 'Found the same',
+        c: 'Found a fifth more',
+        e: 'Found ten times more',
+        mmr: 350,
+        tags: ['CSS & Layout', 'Responsive Regressions'],
+        explanation: 'The automated comparison found 18.75% more injected changes than automated baselines and 12.5% more than manual checks, on 15 real pages. The faults were injected, not observed developer changes.'
+    },
+    {
+        setup: 'jQuery-Migrate, a helper that eases jQuery upgrades, was tracked on websites for four years.',
+        question: 'What share of its usage was version 1.4.1?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'About half',
+        e: 'Nearly all',
+        mmr: 350,
+        tags: ['Frameworks & Tooling', 'Library Updates'],
+        explanation: 'jQuery-Migrate 1.4.1 accounted for 50.0% of its usage, and jQuery 1.12.4 stayed dominant at 28.5% of websites. Developer communities named compatibility concerns as a major reason to stay on old versions. The study covered one library and was observational.'
+    },
+    {
+        setup: 'An npm study measured dependency bloat, meaning dependencies that are never used. Later studies checked Maven and PyPI.',
+        question: 'Where did a similar share of bloat replicate?',
+        a: 'In Maven only',
+        b: 'In PyPI only',
+        c: 'In both of them',
+        e: 'In neither one',
+        mmr: 350,
+        tags: ['Frameworks & Tooling', 'Bloated Dependencies'],
+        explanation: 'About half of 50,488 dependencies of 91 CommonJS packages were bloated, mostly indirect ones. The same shape replicated in Maven, with 57% of transitive dependencies bloated, and in PyPI, with more than 50%. The npm study covered server-side packages, not client bundles.'
+    },
+    {
+        setup: 'One study benchmarked Angular, React and Vue on table manipulation.',
+        question: 'Which framework ranked first on that table task?',
+        a: 'React',
+        b: 'Vue',
+        c: 'Angular',
+        e: 'All tied',
+        mmr: 350,
+        tags: ['Frameworks & Tooling', 'Benchmark Method'],
+        explanation: 'That study ranked Angular first and React last on table manipulation. Prior work found React slightly faster than Vue, and energy studies disagreed too. The rankings move with versions and workloads, so no framework is reliably fastest.'
+    },
 ];
 
 export default seniorFrontendQuestions;

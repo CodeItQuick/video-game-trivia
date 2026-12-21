@@ -727,5 +727,203 @@ const frontendDeveloperQuestions = [
         tags: ['Frameworks & Tooling', 'Benchmark Method'],
         explanation: 'One study found that Angular used 21.66% less energy than React, and another found Vue lowest. Speed rankings also moved between studies. The apps were small and purpose built, with different versions and workloads, which is why the rankings move.'
     },
+    {
+        setup: 'Studies measured automated accessibility tools on how often each reported issue was a real failure.',
+        question: 'What share of the tools\' reported issues were correct?',
+        a: 'Nearly all',
+        b: 'About a third',
+        c: 'About two thirds',
+        e: 'Under a tenth',
+        mmr: 300,
+        tags: ['Accessibility', 'Tooling'],
+        explanation: 'Correctness, the share of reported issues that were real, sat between 66% and 71%. Completeness sat between 14% and 38%, so the tools examined a minority of the success criteria. The exact figures are tool-specific and move as tools improve.'
+    },
+    {
+        setup: 'Evaluations tested accessibility overlay widgets with manual keyboard and screen reader checks.',
+        question: 'How wide a range of failures did overlays fix reliably?',
+        a: 'Every WCAG failure',
+        b: 'Most Level A failures',
+        c: 'A narrow class',
+        e: 'None of them at all',
+        mmr: 300,
+        tags: ['Accessibility', 'Tooling'],
+        explanation: 'Evaluations found that overlays reliably fix a narrow class of failures, mainly missing alt text and unlabeled form fields. Manual testing still found severe violations, even on pages the overlay reported as fully compliant. So an overlay does not make a site conformant.'
+    },
+    {
+        setup: 'A test of 9,999 free Android apps checked the image buttons that the apps reuse.',
+        question: 'What share of those image buttons lacked a label?',
+        a: 'About a tenth',
+        b: 'About a fifth',
+        c: 'About half',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['Accessibility', 'Mobile Barriers'],
+        explanation: 'In the test, 53% of image buttons were missing labels and 40% were undersized. Missing labels and undersized touch targets were the most prevalent barriers overall. The test covered seven barrier types chosen in advance, on Android only.'
+    },
+    {
+        setup: 'A study tested desktop quality of experience metrics on mobile page loads.',
+        question: 'Which metric designs failed to estimate mobile experience?',
+        a: 'None of the designs',
+        b: 'Only old designs',
+        c: 'Fast start or finish',
+        e: 'Only paid tools',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Lab and Field'],
+        explanation: 'Metrics that focus on a fast start or a fast finish of the page load failed to estimate the actual mobile experience. Measuring only the area above the fold was also not enough. This is a single study.'
+    },
+    {
+        setup: 'Commercial studies linked longer load times to lower conversion, with effect sizes that varied.',
+        question: 'Which factor, besides site and metric, changed the effect size?',
+        a: 'Logo design',
+        b: 'Server language',
+        c: 'Acquisition channel',
+        e: 'Office location',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Business'],
+        explanation: 'In four commercial settings and one controlled retail study, longer load time went with lower conversion and higher abandonment. The size of the effect varied between sites, metrics and acquisition channels, the routes by which visitors arrive. So the effect has to be measured per site.'
+    },
+    {
+        setup: 'A 2026 study split the bytes that typical sites load from other origins by resource type.',
+        question: 'Which resource type made up most of those bytes?',
+        a: 'Images',
+        b: 'Fonts',
+        c: 'JavaScript',
+        e: 'Stylesheets',
+        mmr: 300,
+        tags: ['Load & Field Performance', 'Third Parties'],
+        explanation: 'JavaScript made up 77.9% of the bytes from other origins, and tag managers were on 67.1% of sites. The study measured composition, not the load cost of each origin.'
+    },
+    {
+        setup: 'Two studies removed unused or non-essential JavaScript and measured page load time.',
+        question: 'Which page loads did both JavaScript removal studies cover?',
+        a: 'Desktop only',
+        b: 'Tablets only',
+        c: 'Mobile only',
+        e: 'Desktop and mobile',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Unused JavaScript'],
+        explanation: 'Removing dead code from 30 mobile web apps shortened load time and cut bytes transferred. Blocking non-essential JavaScript on 500 pages over real 3G and 4G networks cut load time by half. Both studies were mobile only.'
+    },
+    {
+        setup: 'Studies measured how parallel Web Workers, which run script on background threads, scale their speedup.',
+        question: 'What, besides the task, changed how workers scaled?',
+        a: 'Screen and font',
+        b: 'Network and server',
+        c: 'Processor and browser',
+        e: 'Language and locale',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Web Workers'],
+        explanation: 'Worker speedups were limited and depended on the task, the hardware and the browser. Scaling differed across processor microarchitectures and across browsers. Two of the three sources are student theses.'
+    },
+    {
+        setup: 'A Chrome study measured the browser cost of third-party ads, and it looked closely at top news sites.',
+        question: 'What did that ad study find on top news sites?',
+        a: 'Only first-party ads',
+        b: 'No ads at all',
+        c: 'Unknown third-party ads',
+        e: 'Ad-free front pages',
+        mmr: 300,
+        tags: ['Rendering & Runtime Performance', 'Third-Party Ads'],
+        explanation: 'Top news sites included unknown third-party ads. Across the study, third-party ads took more than 15% of the page load workload, and about 88% of that ad cost was JavaScript. The study covered ads only, not analytics or other scripts.'
+    },
+    {
+        setup: 'A teammate says code smells only correlate with bugs and never cause them.',
+        question: 'What did a causal study of web applications find?',
+        a: 'No causal role',
+        b: 'The dominant cause',
+        c: 'A real, minor cause',
+        e: 'A cause of speedups',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'Smell Impact'],
+        explanation: 'One causal-inference study found that code smells in web applications do contribute to issues, bugs and time to release. The contribution was between 10% and 20%, real and detectable but not dominant. The causal claim rests on a single design.'
+    },
+    {
+        setup: 'A study of 604 GitHub projects counted the share of commits that fix bugs.',
+        question: 'How did the TypeScript bug fix commit share compare?',
+        a: 'Far lower than JavaScript',
+        b: 'Same as JavaScript',
+        c: 'Higher than JavaScript',
+        e: 'Zero for TypeScript',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'TypeScript'],
+        explanation: 'The bug fix commit ratio was 0.206 for TypeScript against 0.126 for JavaScript. TypeScript projects showed better code quality and understandability, but not lower bug proneness. The study is correlational and did not control project complexity or developer experience.'
+    },
+    {
+        setup: 'A study classified 633 TypeScript bug reports and compared them with JavaScript bug studies.',
+        question: 'Which errors did typing seem to reduce?',
+        a: 'Build and config errors',
+        b: 'API misuse errors',
+        c: 'Runtime and type errors',
+        e: 'Async handling errors',
+        mmr: 300,
+        tags: ['JavaScript & the DOM', 'TypeScript Bugs'],
+        explanation: 'In 633 bug reports from 16 TypeScript repositories, tooling and configuration faults, API misuse and async error handling dominated. The comparison with JavaScript studies suggests that typing reduced runtime and type errors and moved fragility to build systems. This is one study.'
+    },
+    {
+        setup: 'You cite research on CSS smells, such as duplicated rules and hard-coded values, on framework-built sites.',
+        question: 'What kind of sources back that research?',
+        a: 'A large meta-analysis',
+        b: 'Many controlled trials',
+        c: 'Thesis and tool paper',
+        e: 'Vendor white papers',
+        mmr: 300,
+        tags: ['CSS & Layout', 'CSS Smells'],
+        explanation: 'The prevalence of CSS smells on framework-built sites rests on one thesis and one detector paper. Both measured prevalence only, with no outcome such as defects or effort.'
+    },
+    {
+        setup: 'An automated responsive layout checker was evaluated on 5 websites.',
+        question: 'What share of the faults did that checker detect?',
+        a: 'About 10 percent',
+        b: 'About 40 percent',
+        c: 'About 91 percent',
+        e: 'Exactly 100 percent',
+        mmr: 300,
+        tags: ['CSS & Layout', 'Responsive Regressions'],
+        explanation: 'The checker found 91% of the faults inserted on 5 sites. Another approach found 12.5% more changes than manual checks on 15 pages. Both used injected faults, not observed developer changes.'
+    },
+    {
+        setup: 'A cross-browser detector found 121 issues in nine real web applications.',
+        question: 'How many of those 121 issues were false positives?',
+        a: 'None of them',
+        b: 'About 60',
+        c: 'About 21',
+        e: 'About 110',
+        mmr: 300,
+        tags: ['CSS & Layout', 'Cross-Browser'],
+        explanation: 'The detector found 121 issues in nine real applications, with 21 false positives. Cross-browser incompatibilities were prevalent and ranged from cosmetic differences to failures that blocked functionality.'
+    },
+    {
+        setup: 'Research tools removed still more unused functions from already bundled code in 22 JavaScript applications.',
+        question: 'What was the largest extra size cut in one app?',
+        a: 'Up to 2 percent',
+        b: 'Up to 10 percent',
+        c: 'Up to 66 percent',
+        e: 'Exactly 100 percent',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Build Tools'],
+        explanation: 'Removing unused functions from already bundled code gave a further 26% average size cut, up to 66%, in 22 applications. The tools use dynamic analysis, which can remove code that a rare path needs.'
+    },
+    {
+        setup: 'Some npm client packages met breaking changes from minor and patch updates of their dependencies.',
+        question: 'In what share of cases did clients recover by themselves?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'About half',
+        e: 'Every case',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Breaking Changes'],
+        explanation: 'Clients recovered by themselves in half of the cases, most often by upgrading or downgrading the provider. About 12% of dependent packages met such a breaking change.'
+    },
+    {
+        setup: 'A benchmark of Angular, React, Vue, Svelte and Blazor compared rendering strategies.',
+        question: 'Which techniques did the best rendering strategies rely on?',
+        a: 'Larger render loops',
+        b: 'Full re-renders always',
+        c: 'Compile-time, reactive models',
+        e: 'Runtime reflection only',
+        mmr: 300,
+        tags: ['Frameworks & Tooling', 'Render Loops'],
+        explanation: 'The best strategies minimized the input to render loops through compile-time optimization and reactive models. Rendering cost scaled with render-loop input, so gaps between frameworks reached orders of magnitude under some conditions.'
+    },
 ];
 exports.default = frontendDeveloperQuestions;

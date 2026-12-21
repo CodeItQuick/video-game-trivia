@@ -728,5 +728,203 @@ const uiDeveloperQuestions = [
         tags: ['Frameworks & Tooling', 'Framework Migration'],
         explanation: 'One in four of the surveyed developers planned to migrate. In every migrating project studied, the migration took at least as long as the time spent on the old framework. The sample was small, and the authors state that the findings do not fully generalize.'
     },
+    {
+        setup: 'Your team relies on automated accessibility checks for a website. A meta-analysis over 38 studies measured what such checks cover.',
+        question: 'What share of website problem types did automation cover?',
+        a: 'Over 90 percent',
+        b: 'About 70 percent',
+        c: 'Under 40 percent',
+        e: 'About 60 percent',
+        mmr: 250,
+        tags: ['Accessibility', 'Testing'],
+        explanation: 'Across 38 studies, automated evaluation covered under 40% of accessibility problem types on websites and under 20% on mobile apps. A large share of real problems showed up only in testing with disabled users. Expert inspection found more than automation and less than user testing.'
+    },
+    {
+        setup: 'One study sorted the technologies behind about 2.9 million pages into categories and linked each to accessibility scores.',
+        question: 'How many technology categories went with better scores?',
+        a: 'Only 3',
+        b: 'About 13',
+        c: 'About 16',
+        e: 'All 29',
+        mmr: 250,
+        tags: ['Accessibility', 'Technology Choice'],
+        explanation: '16 technology categories went with better accessibility scores and 13 went with worse ones. Within every category some technologies helped and some hurt, so the category alone does not decide it. The study shows association, not cause.'
+    },
+    {
+        setup: 'Experts found the accessibility errors on 14 mobile app screens. A widely used rule-based checker scanned the same screens.',
+        question: 'What share of the expert-found errors did the checker cover?',
+        a: 'About a tenth',
+        b: 'About two thirds',
+        c: 'About a third',
+        e: 'Nearly all',
+        mmr: 250,
+        tags: ['Accessibility', 'Interactive Components'],
+        explanation: 'The rule-based checker covered 31.3% of the errors that experts found on 14 mobile screens, and a newer approach reached 69.2%. Static checks miss runtime defects such as focus management and controls that cannot be reached or activated.'
+    },
+    {
+        setup: 'Experiments measured how much a given page delay cost users on different kinds of sites.',
+        question: 'Which site property changed the cost of a delay?',
+        a: 'Domain age',
+        b: 'Logo color',
+        c: 'Site breadth',
+        e: 'Font family',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Delay Sensitivity'],
+        explanation: 'The cost of delay was not uniform. Familiarity with the site, the breadth of the site, the task type and the device all changed how much a given delay cost. Mobile users and fast navigators were the most sensitive groups.'
+    },
+    {
+        setup: 'A report rated 7,403 Turkish sites twice, once in the lab with default Lighthouse and once with real-user field data.',
+        question: 'Which way did most of the lab ratings lean?',
+        a: 'Better than field',
+        b: 'Equal to field',
+        c: 'Worse than field',
+        e: 'No clear direction',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Lab and Field'],
+        explanation: '85.6% of the sites rated worse in the lab than in the field, and lab LCP correlated only weakly with field LCP. Classification agreement did not exceed chance. The report used throttled default settings and is not peer reviewed.'
+    },
+    {
+        setup: 'Akamai real-user data from 2016 tracked mobile load times for one shopping page across phone generations.',
+        question: 'How much did one phone generation upgrade cut median load time?',
+        a: 'Up to 5 percent',
+        b: 'Up to 15 percent',
+        c: 'Up to 56 percent',
+        e: 'Over 90 percent',
+        mmr: 250,
+        tags: ['Load & Field Performance', 'Device Speed'],
+        explanation: 'One phone generation upgrade cut median page load time by up to 56%, while a fiber connection was only 18% to 28% faster than cellular. The data covers one page in 2016 and comes from a preprint that is not peer reviewed.'
+    },
+    {
+        setup: 'A study classified 98 fixed JavaScript performance issues from 16 projects.',
+        question: 'Which kind of code did those 16 projects hold?',
+        a: 'Browser code only',
+        b: 'Server code only',
+        c: 'Client and server code',
+        e: 'Mobile app code only',
+        mmr: 250,
+        tags: ['Rendering & Runtime Performance', 'Performance Fixes'],
+        explanation: 'The 98 fixed issues came from 16 client-side and server-side projects, so the finding is not limited to browser code. Inefficient API use was the most common root cause, and most fixes changed only a few lines.'
+    },
+    {
+        setup: 'A teammate says JavaScript speed barely matters on desktop, where the network decides page load.',
+        question: 'What did causal profiling of desktop Chromium find?',
+        a: 'Only network matters',
+        b: 'Only images matter',
+        c: 'JavaScript speed matters',
+        e: 'Nothing changes load',
+        mmr: 250,
+        tags: ['Rendering & Runtime Performance', 'JavaScript Cost'],
+        explanation: 'Causal profiling of the Chromium desktop browser found that JavaScript execution has a measurable causal effect on page load. A 40% JavaScript speedup was predicted to improve page load by more than 8.5% under typical network conditions. The figure is a prediction, not a field result.'
+    },
+    {
+        setup: 'Two tool papers reported large memory cuts after their tools helped fix the leaks in web apps.',
+        question: 'Whose fixes did those memory figures measure?',
+        a: 'Independent audits',
+        b: 'Browser vendor fixes',
+        c: 'Their own fixes',
+        e: 'Random field samples',
+        mmr: 250,
+        tags: ['Rendering & Runtime Performance', 'Memory Leaks'],
+        explanation: 'Fixing the leaks that one tool found cut heap growth by 94% on average, and a Gmail effort cut memory bloat by about half at the median. Both are tool papers measured on their own fixes. So the figures show what the tools achieved, not an independent audit.'
+    },
+    {
+        setup: 'Flow and TypeScript each caught a share of a sample of shipped public JavaScript bugs.',
+        question: 'What did that type checker bug study not measure?',
+        a: 'Bugs that types caught',
+        b: 'Bugs that had shipped',
+        c: 'Other benefits of types',
+        e: 'Bugs in public code',
+        mmr: 250,
+        tags: ['JavaScript & the DOM', 'Type Checking'],
+        explanation: 'Flow 0.30 and TypeScript 2.0 each detected 15% of a sample of public bugs. Public bugs had already passed testing and review, so the figure understates detection during development. The study did not measure other benefits of types.'
+    },
+    {
+        setup: 'Two studies classified client-side JavaScript bug reports from open repositories by how each fault arose.',
+        question: 'How independent were those two bug report studies?',
+        a: 'Rival labs disagreed',
+        b: 'Five separate teams',
+        c: 'Same research group',
+        e: 'Vendor and academia',
+        mmr: 250,
+        tags: ['JavaScript & the DOM', 'DOM Faults'],
+        explanation: 'The second study extended the first, and both came from the same research group. They found 65% of 317 and 68% of 502 bug reports DOM-related. The data predates modern frameworks.'
+    },
+    {
+        setup: 'A study searched 20 popular JavaScript repositories, mostly Node.js code, for anti-patterns in promise and async code.',
+        question: 'How many static anti-pattern instances did it find?',
+        a: 'About 20',
+        b: 'About 260',
+        c: 'About 2,600',
+        e: 'About 26,000',
+        mmr: 250,
+        tags: ['JavaScript & the DOM', 'Async'],
+        explanation: 'The study found 2.6K static anti-pattern instances in 20 popular repositories, and most of a checked subset could be refactored away. Another study found common promise anti-patterns in 12 applications. Both mainly studied Node.js code, not browser code.'
+    },
+    {
+        setup: 'Two cross-browser detectors reported their precision, recall and accuracy on real applications and websites.',
+        question: 'What do those cross-browser detector figures not measure?',
+        a: 'Real report share',
+        b: 'Found bug share',
+        c: 'Bugs in production',
+        e: 'Results on real sites',
+        mmr: 250,
+        tags: ['CSS & Layout', 'Cross-Browser Testing'],
+        explanation: 'The figures are tool accuracy. One detector reached 83% precision and 93% recall on 21 real JavaScript applications, and another reached 79% accuracy on 1,052 websites. Neither measured how many incompatibilities reach production.'
+    },
+    {
+        setup: 'Search-based repair tools fix CSS presentation failures automatically. Early tests aimed them at failures from translated text.',
+        question: 'Which other failure type did such tools also repair?',
+        a: 'Server timeout errors',
+        b: 'Broken database queries',
+        c: 'Mobile-friendly problems',
+        e: 'Expired TLS certificates',
+        mmr: 250,
+        tags: ['CSS & Layout', 'Automated Repair'],
+        explanation: 'Four evaluations found that search-based repair resolved most detected failures: 98% and 94% of internationalization failures, and 95% and 94% of mobile-friendly problems. Users rated the repaired pages better. Success was judged by the tools\' own checks.'
+    },
+    {
+        setup: 'A 2016 survey of 4,715 front-end developers asked which CSS processing tools they used.',
+        question: 'What did that CSS tooling survey measure?',
+        a: 'Defect rates',
+        b: 'Build speed',
+        c: 'Adoption only',
+        e: 'Team output',
+        mmr: 250,
+        tags: ['CSS & Layout', 'Preprocessors'],
+        explanation: '86.36% of respondents used a CSS processing tool, and 63.39% chose Sass. The survey measured adoption only, not outcomes such as defects or speed. It was one self-selected survey of mostly experienced developers in one year.'
+    },
+    {
+        setup: 'A study used cURL to simulate search crawlers against two equivalent builds of one site, one of them client-rendered.',
+        question: 'Which two builds did that crawler study compare?',
+        a: 'Vue and Nuxt',
+        b: 'Angular and Ember',
+        c: 'React and Next.js',
+        e: 'Svelte and Astro',
+        mmr: 250,
+        tags: ['Frameworks & Tooling', 'Rendering Strategy'],
+        explanation: 'The study simulated Googlebot and Yandexbot against equivalent React and Next.js builds, and the pure client-rendered build fell short. It used audit scores and simulated crawlers, not measured search rankings.'
+    },
+    {
+        setup: 'A study counted the breaking changes that non-major npm updates brought to client packages.',
+        question: 'Which kind of breakage did that npm study count?',
+        a: 'Silent behavior changes',
+        b: 'Every kind of change',
+        c: 'Build breakages only',
+        e: 'Security flaws only',
+        mmr: 250,
+        tags: ['Frameworks & Tooling', 'Breaking Changes'],
+        explanation: 'About 12% of dependent packages and 14% of their releases met a breaking change from a non-major update. The study counted build breakages only, so silent behavior changes are missing from those figures.'
+    },
+    {
+        setup: 'A study compared client rendering with server rendering on pages that hold only a few elements.',
+        question: 'How much did load performance differ on those light pages?',
+        a: 'Server far faster',
+        b: 'Client far faster',
+        c: 'No significant gap',
+        e: 'Client twice as fast',
+        mmr: 250,
+        tags: ['Frameworks & Tooling', 'Rendering Strategy'],
+        explanation: 'On pages with few elements, one study found no significant difference between client and server rendering. As content grew, server rendering cut time to interactive by 62.3% in another study. Both used lab tools on purpose-built apps.'
+    },
 ];
 exports.default = uiDeveloperQuestions;
