@@ -109,6 +109,204 @@ const apiDesignerQuestions = [
         tags: ['REST Design & Usability', 'Shared Vocabulary'],
         explanation: 'Across 16 cloud computing REST APIs, 3,561 of 3,947 terms, about 90 percent, were used by only one provider. It covers one domain. It measures shared words, not whether clients find the APIs harder to use.'
     },
+    {
+        setup: 'Your manager cites the 105-person REST rules experiment as proof that rule breaks slow real integrations.',
+        question: 'What did the REST rules experiment actually measure?',
+        a: 'Integration time',
+        b: 'Production defects',
+        c: 'Snippet comprehension',
+        e: 'Support tickets',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Study Scope'],
+        explanation: 'Participants answered comprehension questions about short API snippets in two versions. The experiment did not measure a real integration task or a full API, so it cannot speak to integration time.'
+    },
+    {
+        setup: 'Your team plans to copy the design of public APIs that claim to be RESTful.',
+        question: 'Among 500 such APIs, what share was strictly RESTful?',
+        a: 'About 40%',
+        b: 'About 10%',
+        c: 'Under 1%',
+        e: 'Over 75%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'REST Constraints'],
+        explanation: 'Of 500 websites from the Alexa top 4,000 that claim a REST API, only 0.8 percent complied strictly with every REST principle in 2018. The study judged documentation, and it counts strict compliance, not partial adherence.'
+    },
+    {
+        setup: 'A manager wants to cite the GraphQL implementation-time study for a team of senior engineers.',
+        question: 'Which group did the implementation-time study test?',
+        a: 'Senior professionals',
+        b: 'Mixed industry teams',
+        c: 'Students only',
+        e: 'Open-source maintainers',
+        mmr: 300,
+        tags: ['Query Styles', 'Developer Effort'],
+        explanation: 'The experiment tested 22 students, 10 undergraduate and 12 graduate, who wrote eight queries against one service. No professional developers took part, so the result does not directly describe a senior team.'
+    },
+    {
+        setup: 'A teammate says API-first design is proven to cut integration failures.',
+        question: 'What does the research on API-first actually show?',
+        a: 'Strong proof',
+        b: 'Clear speedup',
+        c: 'Little study',
+        e: 'Proven harm',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API-First'],
+        explanation: 'API-first development has almost no academic study: two papers, one case study and one adoption guide. Neither compares API-first with code-first work, so no proof of fewer failures or faster delivery exists.'
+    },
+    {
+        setup: 'A colleague says a well designed REST API must reach full hypermedia, Richardson level 3.',
+        question: 'How did industry experts rate the level 3 rules?',
+        a: 'Most critical',
+        b: 'Equally critical',
+        c: 'Less important',
+        e: 'Mandatory',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Maturity Levels'],
+        explanation: 'Eight industry experts rated the level 3 rules as less important than the level 2 rules. The study measured perceived importance, not whether level 3 improves an API.'
+    },
+    {
+        setup: 'A teammate wants your API at Richardson level 3, because level 3 is better design.',
+        question: 'Why do authors say hypermedia stays rare?',
+        a: 'Patent licensing costs',
+        b: 'Browser security bans',
+        c: 'Format disagreement',
+        e: 'HTTP protocol limits',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Hypermedia'],
+        explanation: 'Hypermedia controls are the least implemented REST constraint in public APIs. Authors report the lack of an agreed hypermedia format as a reason. That reason is an explanation they give, not a measured cause.'
+    },
+    {
+        setup: 'You can add one REST endpoint written for your nested screen, or move that screen to GraphQL.',
+        question: 'How did a REST endpoint tailored to the query perform?',
+        a: 'Lost to both',
+        b: 'Matched GraphQL',
+        c: 'Beat both',
+        e: 'Failed under load',
+        mmr: 300,
+        tags: ['Query Styles', 'Query Shape'],
+        explanation: 'In one thesis, a REST endpoint written for the nested query beat both standard REST and GraphQL on every metric. The GraphQL advantage for nested queries is an advantage over naive REST, not over REST tuned for the query.'
+    },
+    {
+        setup: 'Your team adopts an API-first workflow driven by one spec tool.',
+        question: 'What did one case study report from tool dependence?',
+        a: 'Faster delivery',
+        b: 'No problems',
+        c: 'Spec changes',
+        e: 'Fewer bugs',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API-First'],
+        explanation: 'In one case study, the dependence on tools forced changes to the specification and limited automated implementation. It is a single case, and it does not compare API-first with code-first work.'
+    },
+    {
+        setup: 'A vendor quotes ten designer interviews as a measured rate of missing API documentation.',
+        question: 'What can the ten designer interviews support?',
+        a: 'Industry rate',
+        b: 'Causal effect',
+        c: 'Reported experience',
+        e: 'Benchmark data',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Evidence Type'],
+        explanation: 'The interviews report what ten REST API designers experienced. They do not measure how often documentation is missing, so they cannot give a rate.'
+    },
+    {
+        setup: 'You weigh hypermedia links for the GET responses of your inventory API.',
+        question: 'What did the links do to payload size?',
+        a: 'Shrank slightly',
+        b: 'Barely changed',
+        c: 'Grew severalfold',
+        e: 'Grew slightly',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Hypermedia'],
+        explanation: 'In one local experiment, adding hypermedia links raised the payload by 223 to 314 percent and the latency by 104 to 248 percent. The same links cut hardcoded client URLs from 17 to 2.'
+    },
+    {
+        setup: 'Your architect wants to reuse a standard benchmark method from the REST and GraphQL literature.',
+        question: 'How many standard comparison methods did reviews find?',
+        a: 'Several',
+        b: 'Two',
+        c: 'None',
+        e: 'One',
+        mmr: 300,
+        tags: ['Query Styles', 'Research Base'],
+        explanation: 'The reviews found no standard method for REST against GraphQL comparisons. Each study builds its own benchmark, so results do not combine into one answer. A team that needs a method must design its own.'
+    },
+    {
+        setup: 'You plan deprecation for a remote web API. You look for research on it.',
+        question: 'What kind of API does deprecation research mostly study?',
+        a: 'Remote APIs',
+        b: 'GraphQL schemas',
+        c: 'Library APIs',
+        e: 'Event streams',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Deprecation'],
+        explanation: 'A 2022 mapping of 36 primary studies found that deprecation research mostly studies library APIs. It names remote APIs, the joint view of suppliers and clients, and avoiding deprecation as open gaps.'
+    },
+    {
+        setup: 'A teammate says you can reuse cloud industry vocabulary because providers already agree on terms.',
+        question: 'What share of cloud terms appeared at only one provider?',
+        a: 'About 10 percent',
+        b: 'About 50 percent',
+        c: 'About 90 percent',
+        e: 'About 30 percent',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Vocabulary'],
+        explanation: 'Of 3,947 terms across 16 cloud REST APIs, 3,561, about 90 percent, were used by only one provider. The study covers one domain only.'
+    },
+    {
+        setup: 'You validate your OpenAPI document against 390 rules drawn from the HTTP specifications.',
+        question: 'What share of 3,916 documents had no violation?',
+        a: 'About 50%',
+        b: 'About 25%',
+        c: 'About 1%',
+        e: 'About 90%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'Only about 1 percent of 3,916 OpenAPI documents had no violation of 390 rules. Most of 9,990 live hosts also broke at least one rule. The sources do not show that each violation breaks a client.'
+    },
+    {
+        setup: 'Your platform team must decide on one query style for all new services.',
+        question: 'What does the dual-style evidence support instead?',
+        a: 'Standardize on GraphQL',
+        b: 'Standardize on REST',
+        c: 'Keep both styles',
+        e: 'Drop both styles',
+        mmr: 300,
+        tags: ['Query Styles', 'Coexistence'],
+        explanation: 'Developers at a company that runs both styles judged that neither can replace the other, and a benchmark agreed. The evidence supports keeping each style where it fits. It comes from one company and one benchmark.'
+    },
+    {
+        setup: 'You deprecate an endpoint and write only the word deprecated in the docs.',
+        question: 'How often did producers record why they deprecated?',
+        a: 'Always',
+        b: 'Usually',
+        c: 'Rarely',
+        e: 'By law',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Deprecation'],
+        explanation: 'For 374 deprecated methods in four Java APIs, the Javadoc alone was not enough to learn why, and 12 reasons were found in code, issues and commits. The study covers Java libraries, not web APIs.'
+    },
+    {
+        setup: 'You score your API on REST patterns and want to skip a separate naming review.',
+        question: 'What did REST and naming pattern pairs show at Google?',
+        a: 'Strong relationships',
+        b: 'Moderate relationships',
+        c: 'Negligible relationships',
+        e: 'Causal relationships',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Naming'],
+        explanation: 'Most pairs of REST patterns and linguistic patterns in Google APIs showed no or a negligible relationship. A REST score does not stand in for a naming review there.'
+    },
+    {
+        setup: 'Your API tunnels DELETE through POST. A reviewer says public APIs do this constantly.',
+        question: 'How often did public descriptions tunnel methods?',
+        a: 'Most descriptions',
+        b: 'Roughly half',
+        c: 'Very few',
+        e: 'One in three',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'In more than 2,300 public OpenAPI descriptions, tunneling other methods through GET or POST appeared in only 0.26 percent. Missing Content-Type and missing 401 responses were far more frequent. The tool read descriptions, not running services.'
+    },
 ];
 
 export default apiDesignerQuestions;

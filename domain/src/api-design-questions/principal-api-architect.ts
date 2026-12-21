@@ -109,6 +109,204 @@ const principalApiArchitectQuestions = [
         tags: ['Contracts, Limits & Evolution', 'Behavioral Changes'],
         explanation: 'All 17 interviewed practitioners counted deletions and renames as breaking, but only 5 treated behavioral changes, such as a changed timezone, as breaking. Some made behavioral changes on purpose to avoid structural ones. The study covers 17 practitioners in 11 companies.'
     },
+    {
+        setup: 'An experiment compared API snippets that followed or broke 12 REST design rules, with 105 participants.',
+        question: 'Of 12 rules, how many hurt comprehension when broken?',
+        a: 'Two of 12',
+        b: 'Six of 12',
+        c: 'Eleven of 12',
+        e: 'Zero of 12',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Design Rules'],
+        explanation: 'The rule-breaking version did significantly worse on comprehension for 11 of the 12 rules. The 105 participants answered questions about short snippets, so the result does not cover a full API or a real task.'
+    },
+    {
+        setup: 'A vendor cites the 0.8% REST compliance figure to argue that partial REST is rare.',
+        question: 'What does the 0.8% figure actually count?',
+        a: 'Partial adherence',
+        b: 'Any REST use',
+        c: 'Strict compliance',
+        e: 'Self-described REST',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'REST Constraints'],
+        explanation: 'The 0.8 percent counts the APIs among 500 that complied strictly with every REST principle, judged from their documentation in 2018. It does not measure partial adherence, so it says nothing about how rare partial REST is.'
+    },
+    {
+        setup: 'Students wrote eight queries in REST and in GraphQL. The REST queries took 9 minutes each, median.',
+        question: 'What was the median GraphQL time per query?',
+        a: 'About 12 minutes',
+        b: 'About 9 minutes',
+        c: 'About 6 minutes',
+        e: 'About 2 minutes',
+        mmr: 400,
+        tags: ['Query Styles', 'Developer Effort'],
+        explanation: 'The median GraphQL query took about 6 minutes against 9 minutes for REST. The gain held for graduate students and for REST users new to GraphQL. The study had 22 students and one web service.'
+    },
+    {
+        setup: 'Your gateway limits a tenant to 1,000 requests a minute with a token bucket. The contract promises a hard cap.',
+        question: 'How many can pass in one minute at worst?',
+        a: 'About 1,000',
+        b: 'About 1,500',
+        c: 'About 2,000',
+        e: 'About 10,000',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limiting'],
+        explanation: 'A token bucket or fixed window set to L can admit about twice L in one window at a boundary. Only a sliding window log enforced the limit exactly. The evidence is synthetic traces, not production traffic.'
+    },
+    {
+        setup: 'A teammate cites the REST expert interviews as proof that conventions measurably raise usability.',
+        question: 'What kind of evidence do the REST expert interviews give?',
+        a: 'Measured effect',
+        b: 'Usage telemetry',
+        c: 'Stated opinion',
+        e: 'Controlled trial',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Evidence Type'],
+        explanation: 'The study interviewed 16 REST API experts and reports what they say. It did not measure the effect of conventions on usability, so it cannot prove a measurable gain.'
+    },
+    {
+        setup: 'In one experiment, hypermedia cut the URLs hardcoded in the client from 17 to 2.',
+        question: 'What did the hypermedia version cost in latency?',
+        a: 'Slightly less',
+        b: 'About 10% more',
+        c: 'Over double',
+        e: 'About 50% more',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Hypermedia'],
+        explanation: 'The same experiment raised latency by 104 to 248 percent and payload by 223 to 314 percent. It used two identical FastAPI and SQLite APIs in one local setup, and the maintainability gain counts hardcoded URLs only.'
+    },
+    {
+        setup: 'Your export endpoint returns 50,000 flat rows. A client asks for a GraphQL version because GraphQL is faster.',
+        question: 'What does benchmark evidence predict for this export?',
+        a: 'GraphQL much faster',
+        b: 'GraphQL slightly faster',
+        c: 'REST faster',
+        e: 'No measurable difference',
+        mmr: 400,
+        tags: ['Query Styles', 'Query Shape'],
+        explanation: 'Benchmarks found REST faster for flat queries and large result sets, and GraphQL faster for nested queries. A large flat export is the case where REST did better. These are single-application benchmarks.'
+    },
+    {
+        setup: 'Your SQLite-backed limiter passed every lab test with one worker. Production runs many workers.',
+        question: 'What breaks the limit when workers run concurrently?',
+        a: 'Clock drift',
+        b: 'Disk size',
+        c: 'Two-step updates',
+        e: 'Log rotation',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limiting'],
+        explanation: 'A limiter that reads its counter and then writes it admits more than its limit under simultaneous requests, on Redis, SQLite and PostgreSQL alike. One atomic admission held the limit. A single-worker test cannot show the race.'
+    },
+    {
+        setup: 'Eight industry experts rated a catalog of 82 web API design rules for importance.',
+        question: 'What share of the 82 rules did experts rate high?',
+        a: 'Nearly all',
+        b: 'About two thirds',
+        c: 'About a third',
+        e: 'Under a tenth',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Rule Importance'],
+        explanation: 'The experts rated 28 of 82 rules high, 17 medium and 37 low. That is about a third rated high, and these are ratings of perceived importance only.'
+    },
+    {
+        setup: 'A consultant uses the status code misuse studies to price the client cost of your misuse.',
+        question: 'What do those misuse studies leave unmeasured?',
+        a: 'How often',
+        b: 'Which codes',
+        c: 'Client cost',
+        e: 'Which APIs',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Status Codes'],
+        explanation: 'The studies, static analysis of 2,625 specifications and tests of 25 APIs, show that status code misuse is frequent and systematic. They do not measure what the misuse costs clients, so a price built on them is an assumption.'
+    },
+    {
+        setup: 'A mapping study read 84 primary studies that compare REST with GraphQL.',
+        question: 'How many of them ran a production-scale test?',
+        a: 'Most of them',
+        b: 'About half',
+        c: 'None of them',
+        e: 'A quarter',
+        mmr: 400,
+        tags: ['Query Styles', 'Research Base'],
+        explanation: 'The mapping study found small benchmarks and no production-scale test. This is why the literature reaches no consensus on which style performs better. The finding describes the literature, not either style.'
+    },
+    {
+        setup: 'A sliding window log for one million users at a limit of 100 needs about 800 MB.',
+        question: 'About how much would a token bucket need?',
+        a: 'About 800 MB',
+        b: 'About 400 MB',
+        c: 'About 16 MB',
+        e: 'About 1.6 MB',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Limiter Memory'],
+        explanation: 'A token bucket needs about 16 MB for the same users, because a sliding window log stores one timestamp per request. The figures come from arithmetic and a Redis implementation.'
+    },
+    {
+        setup: 'A detector found naming antipatterns in 15 widely used public REST APIs. Your lead wants to cite user harm.',
+        question: 'What do antipattern detection studies show about users?',
+        a: 'Measured harm',
+        b: 'Measured benefit',
+        c: 'Unmeasured effects',
+        e: 'Slower adoption',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Study Scope'],
+        explanation: 'The detection studies show that linguistic antipatterns occur in major APIs. They do not measure the effect on users, and their results depend on detector accuracy.'
+    },
+    {
+        setup: 'Your CFO wants the 67% missing cache header figure to justify a fix across your sites.',
+        question: 'What is the main limit of the 67% figure?',
+        a: 'Old data',
+        b: 'Desktop only',
+        c: 'Small sample',
+        e: 'Lab traffic',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'The 67 percent comes from 18 production web applications measured by one tool in a preprint. The sample is small, and the figure counts how often the problems occur, not what they cost.'
+    },
+    {
+        setup: 'A manager reads that one GraphQL query replaced 1,002 REST calls. She expects lower server bills.',
+        question: 'What did those studies measure besides request count?',
+        a: 'Server cost',
+        b: 'Energy use',
+        c: 'Fetch time',
+        e: 'Memory use',
+        mmr: 400,
+        tags: ['Query Styles', 'Round Trips'],
+        explanation: 'The studies measured request count and fetch time. For five sequential calls, fetch time fell by a factor of 2 to 4. They did not measure server cost, so a lower bill does not follow from them.'
+    },
+    {
+        setup: 'Your team rejects a distributed rate limiter because syncing state across nodes must be slow.',
+        question: 'What did limiter overhead depend on in experiments?',
+        a: 'Programming language',
+        b: 'Payload size',
+        c: 'State synchronization',
+        e: 'TLS version',
+        mmr: 400,
+        tags: ['Contracts, Limits & Evolution', 'Distributed Limits'],
+        explanation: 'Distributed limiters kept overhead below 1 percent in some configurations and below 3 percent across thousands of flows. The overhead depends on configuration and state synchronization, so slow is not a given.'
+    },
+    {
+        setup: 'A study of 37 REST APIs ranked private APIs lowest on linguistic design quality.',
+        question: 'What does the private API ranking leave unmeasured?',
+        a: 'Naming quality',
+        b: 'URI documentation',
+        c: 'Actual usability',
+        e: 'Endpoint count',
+        mmr: 400,
+        tags: ['REST Design & Usability', 'Study Scope'],
+        explanation: 'The study judged linguistic quality, the naming and documentation of URIs, with an automated detector. It did not measure usability, so it cannot say that private APIs are harder to use.'
+    },
+    {
+        setup: 'Your API breaks a few HTTP spec rules. A reviewer says every violation breaks some client.',
+        question: 'What do conformance studies show about client breakage?',
+        a: 'Always breaks',
+        b: 'Usually breaks',
+        c: 'Not shown',
+        e: 'Never breaks',
+        mmr: 400,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'Almost no deployed HTTP system conforms fully: most of 9,990 hosts broke at least one rule, and about 1 percent of OpenAPI documents had no violation. The sources do not show that each violation breaks a client.'
+    },
 ];
 
 export default principalApiArchitectQuestions;

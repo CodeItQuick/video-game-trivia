@@ -1154,7 +1154,7 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 ---
 
 ### QUIZ-1071 · Grow the APIs & HTTP bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1065, QUIZ-1070
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1169,6 +1169,8 @@ About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 
 - The citation entry diff reads 72 added, 0 changed, 0 removed
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 72 questions appended, 18 a tier, to 112. The grid reads 30, 32, 18, 32, and the floor is ratcheted to 18. No claim carries more than five questions. All gates read 0 flagged after 17 form fixes. The guard that every category has all four tiers lands here. The entry diff reads 72 added, 0 changed, 0 removed.
 
 ---
 
@@ -1784,7 +1786,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1068 | Evidence for the thinnest APIs & HTTP categories | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1069 | Take the remaining APIs & HTTP categories to the gate | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1070 | Map the APIs & HTTP ledger to the bank at L4 | E74 APIs & HTTP Bank Depth | P2 | Yes |
-| QUIZ-1071 | Grow the APIs & HTTP bank, round 1 of five | E74 APIs & HTTP Bank Depth | P2 | No |
+| QUIZ-1071 | Grow the APIs & HTTP bank, round 1 of five | E74 APIs & HTTP Bank Depth | P2 | Yes |
 | QUIZ-1072 | Offer the APIs & HTTP topics in the picker | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1073 | Grow the APIs & HTTP bank, round 2 of five | E74 APIs & HTTP Bank Depth | P2 | No |
 | QUIZ-1074 | Grow the APIs & HTTP bank, round 3 of five | E74 APIs & HTTP Bank Depth | P2 | No |

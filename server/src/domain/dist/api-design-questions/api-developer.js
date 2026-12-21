@@ -111,5 +111,203 @@ const apiDeveloperQuestions = [
         tags: ['Contracts, Limits & Evolution', 'Atomic Counters'],
         explanation: 'Laboratory trials with Redis and 1 to 64 workers, and with SQLite and PostgreSQL bursts, found that a read then write limiter admits more requests than its limit when requests arrive at the same time. A limiter whose admission is one atomic operation held the limit. No production traffic was tested.'
     },
+    {
+        setup: 'A senior teammate says experienced developers read a rule-breaking REST API as well as a clean one.',
+        question: 'How did experience change the rule-breaking comprehension gap?',
+        a: 'Closed it',
+        b: 'Reversed it',
+        c: 'Changed nothing',
+        e: 'Doubled it',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Design Rules'],
+        explanation: 'Breaking REST design rules lowered comprehension, and experience made no difference to that effect. The experiment measured comprehension of short snippets, not real integration work.'
+    },
+    {
+        setup: 'You audit your API against the REST constraints and find several gaps.',
+        question: 'Which constraint do public APIs implement least?',
+        a: 'Stateless requests',
+        b: 'Resource URIs',
+        c: 'Hypermedia links',
+        e: 'Standard methods',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Hypermedia'],
+        explanation: 'Studies of public web APIs found hypermedia controls, Richardson level 3, to be the least implemented REST constraint. Authors report the lack of an agreed hypermedia format as one reason, but nobody measured that cause.'
+    },
+    {
+        setup: 'You compare how long REST and GraphQL queries take to write against one web service.',
+        question: 'Where did the GraphQL time saving grow most?',
+        a: 'Single-field endpoints',
+        b: 'Write-only endpoints',
+        c: 'Many-parameter endpoints',
+        e: 'Unauthenticated endpoints',
+        mmr: 200,
+        tags: ['Query Styles', 'Developer Effort'],
+        explanation: 'Students wrote GraphQL queries faster than REST queries, and the gap grew for REST endpoints with many parameters. The result comes from eight queries against one service, written by 22 students.'
+    },
+    {
+        setup: 'Your limiter allows 100 requests a minute. A tester sees about 200 pass across one window boundary.',
+        question: 'Which limiter enforces the limit exactly at boundaries?',
+        a: 'Fixed window',
+        b: 'Token bucket',
+        c: 'Timestamp log',
+        e: 'Random drop',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limiting'],
+        explanation: 'Fixed window and token bucket limiters can admit about twice the limit at a window boundary. Only a sliding window log enforced the limit exactly. The tests used synthetic traces on Redis, not production traffic.'
+    },
+    {
+        setup: 'Your lead plans a strict REST guideline that every team must follow with no exceptions.',
+        question: 'How do REST practitioners report treating strict guidelines?',
+        a: 'Follow fully',
+        b: 'Ignore entirely',
+        c: 'Follow selectively',
+        e: 'Rewrite constantly',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Guidelines'],
+        explanation: 'Practitioners value conventions but resist strict guidelines. They follow some guidelines and reject others. The finding comes from interviews with 16 experts.'
+    },
+    {
+        setup: 'You add hypermedia links to every response of your inventory API.',
+        question: 'What happened to URLs hardcoded in the client?',
+        a: 'Rose sharply',
+        b: 'Stayed flat',
+        c: 'Fell sharply',
+        e: 'Rose slightly',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Hypermedia'],
+        explanation: 'In one experiment with two identical inventory APIs, hypermedia links cut the URLs hardcoded in the client from 17 to 2. The same links raised payload and latency sharply. The maintainability gain counts hardcoded URLs only.'
+    },
+    {
+        setup: 'Your screen shows authors with their books and the reviews of each book.',
+        question: 'Which style did benchmarks favor for nested data?',
+        a: 'Standard REST',
+        b: 'No difference',
+        c: 'GraphQL queries',
+        e: 'XML-RPC',
+        mmr: 200,
+        tags: ['Query Styles', 'Query Shape'],
+        explanation: 'For nested queries, GraphQL was faster than standard REST endpoints and returned smaller responses when the client selected fields. For flat queries and large result sets, REST was faster. The comparison is with one standard endpoint per resource.'
+    },
+    {
+        setup: 'Your Redis rate limiter runs on 32 workers. In a burst it admits more than its limit.',
+        question: 'What change holds the limit under concurrency?',
+        a: 'More workers',
+        b: 'Longer windows',
+        c: 'Atomic admission',
+        e: 'Bigger counters',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limiting'],
+        explanation: 'Trials with 1 to 64 Redis workers showed that a read-then-write limiter overshoots under simultaneous requests. A limiter whose admission is one atomic operation held the limit. These were laboratory trials.'
+    },
+    {
+        setup: 'Your team debates adding hypermedia links, Richardson level 3, before fixing its HTTP verb use, level 2.',
+        question: 'Which level did industry experts rate as critical?',
+        a: 'Level 3',
+        b: 'Both equally',
+        c: 'Level 2',
+        e: 'Neither',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Maturity Levels'],
+        explanation: 'In a Delphi study, industry API experts rated the level 2 rules as critical and the level 3 rules as less important. It measures perceived importance, not an effect on quality.'
+    },
+    {
+        setup: 'Your linter flags a 200 response whose body describes an error.',
+        question: 'What did analysis of 2,625 OpenAPI specs show?',
+        a: 'Rare slips',
+        b: 'Tool artifacts',
+        c: 'Systematic misuse',
+        e: 'Fixed upstream',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Status Codes'],
+        explanation: 'Static analysis of 2,625 real OpenAPI specifications, with black-box tests of 25 APIs, found status code misuse to be frequent and systematic. The studies show how common misuse is, not what it costs clients.'
+    },
+    {
+        setup: 'You look for published studies before you choose between REST and GraphQL for a new API.',
+        question: 'What kind of tests make up most comparison studies?',
+        a: 'Production-scale tests',
+        b: 'Large field trials',
+        c: 'Small benchmarks',
+        e: 'Developer surveys',
+        mmr: 200,
+        tags: ['Query Styles', 'Research Base'],
+        explanation: 'A systematic review and a mapping study of 84 primary studies found that the comparisons are small benchmarks. None used a production-scale test. The review describes the state of the literature, not which style is faster.'
+    },
+    {
+        setup: 'You store a sliding window log for one million users at a limit of 100.',
+        question: 'About how much memory does the log need?',
+        a: 'About 16 MB',
+        b: 'About 80 MB',
+        c: 'About 800 MB',
+        e: 'About 8 GB',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Limiter Memory'],
+        explanation: 'A sliding window log stores one timestamp per request, so the figure is about 800 MB. A token bucket for the same users needs about 16 MB. The figures come from arithmetic and a Redis implementation.'
+    },
+    {
+        setup: 'Your API returns only standard HTTP status codes on errors, with no body. A teammate says that is enough.',
+        question: 'What did designers report about standard error reporting?',
+        a: 'Fully sufficient',
+        b: 'Overly verbose',
+        c: 'Clearly insufficient',
+        e: 'Rarely needed',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Error Reporting'],
+        explanation: 'REST API designers reported that standard error reporting is not sufficient for end users or for debugging. The finding comes from interviews with ten designers.'
+    },
+    {
+        setup: 'Your page fires the same API call from three components on every load.',
+        question: 'How common are redundant calls in production apps?',
+        a: 'One in ten',
+        b: 'One in three',
+        c: 'Two in three',
+        e: 'Nine in ten',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'One tool measured 18 production web applications, and redundant API calls affected 67 percent of them, as did missing cache headers. It is a small sample in a preprint, and it counts occurrence, not cost.'
+    },
+    {
+        setup: 'A benchmark rebuilt the GitHub, GitLab and Star Wars APIs in both REST and GraphQL.',
+        question: 'What did that rebuild conclude about replacing one style?',
+        a: 'GraphQL replaced REST',
+        b: 'REST replaced GraphQL',
+        c: 'Neither replaces other',
+        e: 'Hybrid replaced both',
+        mmr: 200,
+        tags: ['Query Styles', 'Coexistence'],
+        explanation: 'The benchmark of three APIs in both forms concluded that neither style can replace the other. Developers at a company that runs both styles reached the same judgment. Neither source names one style as a full substitute.'
+    },
+    {
+        setup: 'You add idempotency keys to an order endpoint so that retries create no duplicate orders.',
+        question: 'What latency cost did the keyed design show?',
+        a: 'None at all',
+        b: 'About ten times',
+        c: 'About 2.7 times',
+        e: 'About half',
+        mmr: 200,
+        tags: ['Contracts, Limits & Evolution', 'Idempotency'],
+        explanation: 'The design with idempotency keys showed no invariant violation at about 2.7 times the median latency of the naive design. It is one preprint on one PostgreSQL database, and the keys worked together with other patterns.'
+    },
+    {
+        setup: 'Detection tools checked URI naming and documentation in public, IoT and microservice REST APIs.',
+        question: 'Which linguistic antipattern was the most common?',
+        a: 'Plural mismatch',
+        b: 'Verb in URI',
+        c: 'Off-topic documentation',
+        e: 'Wrong casing',
+        mmr: 200,
+        tags: ['REST Design & Usability', 'Naming'],
+        explanation: 'Across the detection studies, non-pertinent documentation, text that does not match the URI it documents, was the most common linguistic antipattern. The results depend on the accuracy of each detector.'
+    },
+    {
+        setup: 'A teammate says your API must pass an HTTP conformance test, as most live servers do.',
+        question: 'How many of 9,990 live hosts broke a rule?',
+        a: 'Very few',
+        b: 'About a quarter',
+        c: 'Most of them',
+        e: 'None of them',
+        mmr: 200,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'When 9,990 live hosts were tested against 106 HTTP rules, most broke at least one. Full conformance is rare in deployed systems. The studies do not show that each violation breaks a client.'
+    },
 ];
 exports.default = apiDeveloperQuestions;

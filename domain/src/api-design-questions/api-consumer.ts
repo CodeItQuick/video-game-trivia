@@ -109,6 +109,204 @@ const apiConsumerQuestions = [
         tags: ['HTTP Semantics & Caching', 'HTTP/3'],
         explanation: 'Measurements on thousands of websites found a sizable HTTP/3 benefit only on high latency, lossy or low bandwidth networks. For REST API calls, HTTP/3 cut latency by up to 31.2 percent only under severe degradation. On a good network the gain was small or absent.'
     },
+    {
+        setup: 'Your team breaks a few common REST design rules to ship faster. A teammate says readers will not notice.',
+        question: 'What did a controlled comprehension experiment find?',
+        a: 'No effect',
+        b: 'Better comprehension',
+        c: 'Worse comprehension',
+        e: 'Faster reading',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Design Rules'],
+        explanation: 'In a controlled experiment, API snippets that broke common REST design rules were understood significantly worse for 11 of 12 rules. The study used short snippets, not a full integration task.'
+    },
+    {
+        setup: 'A teammate returns 200 OK with an error message in the body. He says real APIs do it all the time.',
+        question: 'How common is this misuse in real APIs?',
+        a: 'Very rare',
+        b: 'Occasional',
+        c: 'Frequent',
+        e: 'Universal',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Status Codes'],
+        explanation: 'Analysis of 2,625 OpenAPI specifications and tests of 25 live REST APIs found status code misuse to be frequent and systematic, for example a success code on an error. The studies show that misuse is common. They do not measure what it costs clients.'
+    },
+    {
+        setup: 'Your team knows REST but not GraphQL. It must write client queries for a new service soon.',
+        question: 'Which style did REST-only students finish queries faster in?',
+        a: 'The REST API',
+        b: 'Equal time',
+        c: 'The GraphQL API',
+        e: 'Neither finished',
+        mmr: 100,
+        tags: ['Query Styles', 'Developer Effort'],
+        explanation: 'In a controlled experiment, students needed less time to write queries in GraphQL than in REST. The gain also held for participants who knew REST but not GraphQL. The study tested 22 students, not professional developers.'
+    },
+    {
+        setup: 'A teammate says a backward-compatible API only ever grows. You check the history of public OpenAPI descriptions.',
+        question: 'How did public API sizes change over time?',
+        a: 'Always grew',
+        b: 'Stayed flat',
+        c: 'Mostly grew',
+        e: 'Mostly shrank',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'API Growth'],
+        explanation: 'Mined OpenAPI histories of up to seven years show that most web APIs grow in operations, and some shrink. So growth is the usual path, not a rule. The study counts operations only, in public repositories.'
+    },
+    {
+        setup: 'You interview REST API experts about what makes an API usable.',
+        question: 'Which factor did REST experts rank first for usability?',
+        a: 'Response speed',
+        b: 'Rich tooling',
+        c: 'Standard conventions',
+        e: 'Hypermedia links',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Conventions'],
+        explanation: 'Interviewed REST API experts named adherence to conventions as the most important factor in usability. This is what practitioners say, not a measured effect.'
+    },
+    {
+        setup: 'Your web app sends no cache headers, and each page calls the same endpoint twice.',
+        question: 'How many measured apps had each problem?',
+        a: 'About a tenth',
+        b: 'About a third',
+        c: 'About two thirds',
+        e: 'Nearly every site',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'One automated tool measured 18 production web applications. Missing cache headers and redundant API calls each affected 67 percent of them. The sample is small, and the study counts how often the problems occur, not what they cost.'
+    },
+    {
+        setup: 'A teammate says GraphQL is faster than REST. He wants to move your flat product list to GraphQL.',
+        question: 'Which style was faster for flat queries in benchmarks?',
+        a: 'GraphQL',
+        b: 'Equal speed',
+        c: 'REST',
+        e: 'SOAP',
+        mmr: 100,
+        tags: ['Query Styles', 'Query Shape'],
+        explanation: 'Benchmarks found that the faster style depends on the query. REST was faster for flat queries and large result sets, and GraphQL was faster for nested queries. GraphQL is not faster in general.'
+    },
+    {
+        setup: 'You call a public REST API and want to stay on its major version 1.',
+        question: 'How many public REST APIs let clients pick versions?',
+        a: 'About a tenth',
+        b: 'Almost none',
+        c: 'About two thirds',
+        e: 'Nearly all',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Version Selection'],
+        explanation: 'Of 500 popular websites with a REST API, 65.4 percent exposed the major version in the request. So most let a client choose, but a third did not. The analysis is from 2018.'
+    },
+    {
+        setup: 'You interview REST API designers about the specifications and documentation they work with.',
+        question: 'How did REST designers describe their API docs?',
+        a: 'Usually complete',
+        b: 'Too detailed',
+        c: 'Often outdated',
+        e: 'Fully generated',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Documentation'],
+        explanation: 'Interviewed REST API designers reported that specifications and documentation are often missing, vague or outdated. This is their reported experience, not a measured rate.'
+    },
+    {
+        setup: 'A teammate says browsers cache unchanged pages well, even when the server sends no cache headers.',
+        question: 'What happens to reusable responses without directives?',
+        a: 'Cached anyway',
+        b: 'Cached forever',
+        c: 'Left uncached',
+        e: 'Served stale',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'Studies of web resources found that missing or inaccurate cache directives leave reusable responses uncached. Over a third of unchanged HTML resources carried no Last-Modified time or other directive. The data covers web pages, not API responses.'
+    },
+    {
+        setup: 'A client sends you a blog post. It claims that research proves GraphQL outperforms REST.',
+        question: 'What do published REST and GraphQL comparisons agree on?',
+        a: 'GraphQL wins',
+        b: 'REST wins',
+        c: 'Mixed results',
+        e: 'Identical speed',
+        mmr: 100,
+        tags: ['Query Styles', 'Research Base'],
+        explanation: 'Reviews of the literature found no consensus on which style performs better. The comparisons are small benchmarks with no standard method. A claim that research proves either style faster goes past the evidence.'
+    },
+    {
+        setup: 'You plan to build on a commercial API and wonder if it limits your usage.',
+        question: 'How many commercial APIs set usage limits?',
+        a: 'About half',
+        b: 'About a quarter',
+        c: 'Almost all',
+        e: 'Very few',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'Usage Limits'],
+        explanation: 'Of 268 commercial APIs with published plans, 95.9 percent had limitations, and most had rates, quotas or both. Plan for a limit before you build. The data covers public plans only.'
+    },
+    {
+        setup: 'A teammate says big public APIs like Facebook and Twitter name and document their URIs well.',
+        question: 'What did naming antipattern detection in such APIs find?',
+        a: 'None present',
+        b: 'Only in IoT',
+        c: 'Widely present',
+        e: 'Fixed already',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'Naming'],
+        explanation: 'Detection studies found linguistic antipatterns, poor naming and documentation of URIs, in 15 to 18 widely used public APIs such as Facebook and Twitter. They also found them in IoT and microservice APIs.'
+    },
+    {
+        setup: 'You wonder whether gzip is worth turning on for your JSON API.',
+        question: 'How much did gzip cut JSON payloads?',
+        a: '5 to 10%',
+        b: '20 to 30%',
+        c: '60 to 80%',
+        e: '90 to 99%',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Compression'],
+        explanation: 'In mobile apps on iOS and Android, gzip cut JSON and XML payloads by 60 to 80 percent. Over 95 percent of the top 500 websites used compression in 2014, and it saved about 75 percent of page traffic.'
+    },
+    {
+        setup: 'A teammate wants to rewrite every REST endpoint in GraphQL, so the team runs one style.',
+        question: 'What did developers who run both styles conclude?',
+        a: 'GraphQL replaces REST',
+        b: 'REST replaces GraphQL',
+        c: 'Neither replaces other',
+        e: 'Both are obsolete',
+        mmr: 100,
+        tags: ['Query Styles', 'Coexistence'],
+        explanation: 'Developers at a company that runs both styles judged that neither GraphQL nor REST can replace the other. The evidence comes from one company, and a benchmark of public APIs reached the same conclusion.'
+    },
+    {
+        setup: 'Your API serves browser calls from other sites through CORS, the rules for which origins may call it.',
+        question: 'How common were origin validation flaws among CORS sites?',
+        a: 'Almost none',
+        b: 'Nearly all',
+        c: 'About 30 percent',
+        e: 'About 5 percent',
+        mmr: 100,
+        tags: ['Contracts, Limits & Evolution', 'CORS'],
+        explanation: 'A 2023 scan of the top 50,000 sites found 2,014 of 6,862 CORS sites (29.4 percent) with at least one flaw in origin validation. A flaw is a weak rule, not a confirmed attack on each site.'
+    },
+    {
+        setup: 'Your company has public, partner and private REST APIs. A teammate says internal ones get the best naming.',
+        question: 'Which API type had the poorest linguistic design?',
+        a: 'Public',
+        b: 'Partner',
+        c: 'Private',
+        e: 'All equal',
+        mmr: 100,
+        tags: ['REST Design & Usability', 'API Visibility'],
+        explanation: 'Of 37 public, partner and private APIs with more than 2,500 endpoints, the private APIs lacked linguistic design quality the most. The study judged naming only, not usability.'
+    },
+    {
+        setup: 'Your product manager expects a CDN to cache most of your JSON API traffic.',
+        question: 'How much JSON traffic was uncacheable on one CDN?',
+        a: 'Under 5%',
+        b: 'About 15%',
+        c: 'Over 55%',
+        e: 'About 30%',
+        mmr: 100,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'On one major CDN in 2019, JSON formed a growing majority of HTTP requests, and more than 55 percent of JSON traffic was uncacheable. The figure comes from one CDN, where mobile apps made at least half of the JSON traffic.'
+    },
 ];
 
 export default apiConsumerQuestions;
