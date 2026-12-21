@@ -756,6 +756,8 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 
 ## E73 — Pilots & Handover Bank Depth
 
+**Closed:** 2026-12-21. The bank holds 400 questions, 80 in each of five categories and 20 in each cell, on an L4 ledger of 211 rows. A fresh read of all 360 authored keys before the append found no wrong key and made 43 fixes. The adversarial review found no defect in the code. A fresh read of the 360 final keys found two wrong keys and ten weaker questions, fixed in `6c68c1b8`. Both wrong keys came from levelling edits during the rounds. The full `npm test` passed. The new questions key 132 claims that no Pilots & Handover lesson teaches yet. A follow-up lesson epic for those claims is not filed yet.
+
 Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/pilot-delivery-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. The rules of E26 apply.
 
 Measured on 2026-12-20, before any change:
