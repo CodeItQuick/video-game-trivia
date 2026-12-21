@@ -2,8 +2,8 @@
 
 - **Area:** `pilot_delivery`
 - **Banks:** `domain/src/pilot-delivery-questions/{junior,mid,senior,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 3
+- **Maturity:** L4
+- **Passes:** 4
 - **Last researched:** 2026-12-21
 
 This area was opened on 2026-12-19 by QUIZ-987, for the Pilots & Handover
@@ -265,6 +265,7 @@ that grades a claim owns its subject.
 | 1 | 2026-12-19 | L1 | 6 | QUIZ-987. Landscape over pilots, handover, outsourcing transition, documentation use and machine learning deployment: 34 claims enumerated |
 | 2 | 2026-12-19 | L2 | 8 | QUIZ-987. Every claim graded, 16 more claims. Two belief-aimed queries (agile documentation, self-documenting code) and the claim-phrased queries gave 9 folklore rows beside the findings that correct them. 5 strong, 35 moderate, 1 contested, 9 folklore |
 | 3 | 2026-12-21 | L3 | 90 | QUIZ-1052 to QUIZ-1055. Aimed by the five categories (Pilots & Success Criteria, Go-Live & Adoption, Handover & Knowledge Transfer, Handover Documentation, Path to Production), one query set a category. 161 claims added: 132 keyable, 25 folklore, 2 contested and 2 unsupported. 18 existing boundaries narrowed |
+| 4 | 2026-12-21 | L4 | 0 | QUIZ-1056. Mapping pass: all 40 keyed questions key a `strong` or `moderate` claim, none rests on folklore, and 132 keyable claims are listed as uncovered by line |
 
 ### Queries already run
 
@@ -407,7 +408,13 @@ Verbatim, so a later pass can target what these did not reach.
 
 ## Open gaps
 
-The L3 pass (QUIZ-1052 to QUIZ-1055) took each category past the gate of 16 keyable claims. The next pass is the L4 mapping.
+**Uncovered at L4 (QUIZ-1056).** 132 keyable claims carry no question yet. The growth rounds of the bank depth epic key them:
+
+- **Pilots & Success Criteria** (29): `-51`, `-52`, `-53`, `-54`, `-55`, `-56`, `-57`, `-58`, `-59`, `-60`, `-61`, `-62`, `-63`, `-64`, `-65`, `-66`, `-67`, `-68`, `-69`, `-70`, `-71`, `-72`, `-73`, `-74`, `-75`, `-76`, `-77`, `-78`, `-79`
+- **Go-Live & Adoption** (32): `-85`, `-86`, `-87`, `-88`, `-89`, `-90`, `-92`, `-93`, `-94`, `-95`, `-96`, `-97`, `-98`, `-99`, `-100`, `-101`, `-102`, `-103`, `-104`, `-105`, `-106`, `-107`, `-108`, `-109`, `-110`, `-111`, `-112`, `-113`, `-114`, `-115`, `-116`, `-117`
+- **Handover & Knowledge Transfer** (19): `-124`, `-125`, `-126`, `-127`, `-128`, `-129`, `-130`, `-131`, `-132`, `-133`, `-134`, `-135`, `-136`, `-137`, `-138`, `-139`, `-140`, `-141`, `-142`
+- **Handover Documentation** (25): `-148`, `-149`, `-150`, `-151`, `-152`, `-153`, `-154`, `-155`, `-156`, `-157`, `-158`, `-159`, `-160`, `-161`, `-162`, `-163`, `-164`, `-165`, `-166`, `-167`, `-168`, `-169`, `-170`, `-171`, `-172`
+- **Path to Production** (27): `-178`, `-179`, `-180`, `-181`, `-182`, `-183`, `-184`, `-185`, `-186`, `-187`, `-188`, `-189`, `-190`, `-191`, `-192`, `-193`, `-194`, `-195`, `-196`, `-197`, `-198`, `-199`, `-201`, `-202`, `-203`, `-204`, `-205`
 
 The next pass is L3, the boundary pass. Target these, in this order:
 

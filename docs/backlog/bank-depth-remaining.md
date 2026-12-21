@@ -869,7 +869,7 @@ Research the other categories to the same gate, as QUIZ-337 did.
 ---
 
 ### QUIZ-1056 · Map the Pilots & Handover ledger to the bank at L4
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1053, QUIZ-1055
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -879,6 +879,8 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 **Acceptance Criteria:**
 - The ledger is at L4
 - The uncovered-claim list exists for the rounds
+
+**Shipped:** The ledger reads L4. All 40 keyed questions key a `strong` or `moderate` claim, none rests on folklore, and the 132 keyable claims from L3 are listed in `## Open gaps` as uncovered, by line, for the rounds.
 
 ---
 
@@ -1737,7 +1739,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1053 | Harvest the folklore the Pilots & Handover distractors need | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1054 | Evidence for the thinnest Pilots & Handover categories | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1055 | Take the remaining Pilots & Handover categories to the gate | E73 Pilots & Handover Bank Depth | P2 | Yes |
-| QUIZ-1056 | Map the Pilots & Handover ledger to the bank at L4 | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1056 | Map the Pilots & Handover ledger to the bank at L4 | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1057 | Grow the Pilots & Handover bank, round 1 of five | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1058 | Offer the Pilots & Handover topics in the picker | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1059 | Grow the Pilots & Handover bank, round 2 of five | E73 Pilots & Handover Bank Depth | P2 | No |
