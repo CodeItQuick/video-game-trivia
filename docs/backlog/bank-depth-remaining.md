@@ -1006,6 +1006,8 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 
 ## E74 — APIs & HTTP Bank Depth
 
+**Closed:** 2026-12-21. The bank holds 400 questions, 100 in each of four categories and 25 in each cell, on an L4 ledger of 164 rows. QUIZ-1070 rewrote the 40 old vocabulary questions in place onto ledger claims. A fresh read of all 400 authored keys before the append found 18 wrong keys and made 33 other fixes. Fifteen of the wrong keys came from one author script that put the right answer in a wrong slot, so a second reader read that batch again and found one more. The adversarial review found no defect in the code. A fresh read of the 400 final keys against their claims found no wrong key and fixed twelve weaker questions, in `076d7241`. In the close run, domain and server passed, and one frontend test failed against an uncommitted edit to the topic pass by another writer. It passed on a rerun, but e2e did not run. The new questions key 131 claims that no lesson teaches, because this bank has no lessons yet. No lesson epic is filed.
+
 Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/api-design-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. E22 is the template for the first ticket, which opens the ledger. The rules of E26 apply.
 
 Measured on 2026-12-20, before any change:
