@@ -1751,7 +1751,7 @@ About 72 questions, 18 a tier, to a bank of about 256, as QUIZ-342 did.
 ---
 
 ### QUIZ-1102 · Grow the Frontend bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1101
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1765,6 +1765,8 @@ About 72 questions, 18 a tier, to a bank of about 328, as QUIZ-343 did.
 - `answer-length-stats.mjs` is clean per tier file
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 72 questions appended, 18 a tier, to 328. The grid reads 55, 55, 55, 55, 54, 54, and the floor is ratcheted to 54. All gates read 0 flagged after 5 form fixes. The entry diff reads 72 added, 0 changed, 0 removed. The author's own key read swapped one wrong key. A fresh key read found no wrong key and fixed twelve near-copies and one overstated setup. Six of them had no unused fact left on their claim and moved to another claim in the same category.
 
 ---
 
@@ -1881,5 +1883,5 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1099 | Offer the Frontend topics in the picker | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1100 | Grow the Frontend bank, round 2 of five | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1101 | Grow the Frontend bank, round 3 of five | E76 Frontend Bank Depth | P2 | Yes|
-| QUIZ-1102 | Grow the Frontend bank, round 4 of five | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1102 | Grow the Frontend bank, round 4 of five | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1103 | Grow the Frontend bank, round 5 of five | E76 Frontend Bank Depth | P2 | No |
