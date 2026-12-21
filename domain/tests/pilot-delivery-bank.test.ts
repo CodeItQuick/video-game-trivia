@@ -86,8 +86,9 @@ describe('the floor under each Pilots & Handover category', () => {
     // bought cannot be quietly spent later. QUIZ-1051 files it at 4, which is
     // the whole of Go-Live & Adoption after the retag.
     // QUIZ-1057 raised it to 17 with round 1.
+    // QUIZ-1059 raised it to 32 with round 2.
     // Each round raises it to the new minimum.
-    const QUESTIONS_PER_CATEGORY = 17;
+    const QUESTIONS_PER_CATEGORY = 32;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = PILOT_DELIVERY_CATEGORIES.filter(

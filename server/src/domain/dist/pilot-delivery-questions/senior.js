@@ -333,5 +333,203 @@ const seniorQuestions = [
         tags: ['Handover & Knowledge Transfer', 'Outsourcing Transition'],
         explanation: 'Case studies of outsourcing transitions found that knowledge transfer, with transition governance, mattered more to transition performance than planning or the retained organization. The evidence is a few cases.'
     },
+    {
+        setup: 'The customer asks what writing the handover docs will cost. You search the research for an answer.',
+        question: 'How often does documentation research study cost?',
+        a: 'Most often',
+        b: 'Equally often',
+        c: 'Least often',
+        e: 'Never',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Documentation Cost'],
+        explanation: 'A mapping of 69 papers from 1971 to 2011 found that 50 addressed quality, 37 benefit and only 12 cost. Cost is the least studied dimension. That is a statement about the literature, not about practice.'
+    },
+    {
+        setup: 'The customer budgets most ML repository work for new models. You check what repository activity records show.',
+        question: 'Which activity dominates model management work in ML repositories?',
+        a: 'New features',
+        b: 'Model training',
+        c: 'Ongoing maintenance',
+        e: 'Benchmarking',
+        mmr: 300,
+        tags: ['Path to Production', 'Maintenance Work'],
+        explanation: 'A study of 227 open-source ML repositories found that 57.9 percent of identified model management activities were maintenance, led by refactoring and documentation. This is one repository-mining study.'
+    },
+    {
+        setup: 'The client innovation lab picked the pilot goals alone. The operations division owns the adoption decision.',
+        question: 'What risk do the lab-only goals raise?',
+        a: 'Higher cost',
+        b: 'Faster rollout',
+        c: 'Weak learning',
+        e: 'Legal exposure',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Pilot Goals'],
+        explanation: 'Studies of automated vehicle and extended reality pilots found that pilots whose goals are not tied to the adopting organization goals produce little learning for the adoption decision.'
+    },
+    {
+        setup: 'The steering group declared the ERP project a success at go-live. The board wants that rating to stand.',
+        question: 'What does a go-live rating say about later success?',
+        a: 'Strong predictor',
+        b: 'Exact forecast',
+        c: 'Loose signal',
+        e: 'Reverse indicator',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Measuring Success'],
+        explanation: 'A study of ERP adopters found that success depended on when it was measured, and early success related only loosely to later success. Korean firms failed to gain benefit after go-live regardless of their initial implementation success.'
+    },
+    {
+        setup: 'Your transition to a new vendor runs for a year. The client wants one risk list for all of it.',
+        question: 'How does the knowledge at risk behave across phases?',
+        a: 'Stays the same',
+        b: 'Only ever grows',
+        c: 'Shifts over time',
+        e: 'Disappears after launch',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Transition Phases'],
+        explanation: 'A four-year transition from Europe to India passed through four phases, and a utility case through three. The knowledge at risk and the decisions needed changed in each phase.'
+    },
+    {
+        setup: 'Your team values the reasons behind each design choice, yet left none of them in the handover.',
+        question: 'What reason do practitioners give for skipping rationale?',
+        a: 'Client bans',
+        b: 'Too easy',
+        c: 'Time pressure',
+        e: 'Legal risk',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Design Rationale'],
+        explanation: 'Practitioners value design rationale but rarely document it. They cite missing standards, time and budget pressure, and doubt that the benefit repays the cost. Several industrial studies from 2006 to 2021 agree.'
+    },
+    {
+        setup: 'Your customer signs off the model and plans no budget after handover, since the test results were excellent.',
+        question: 'What does a deployed model need that test results hide?',
+        a: 'Nothing further',
+        b: 'Bigger servers',
+        c: 'Ongoing monitoring',
+        e: 'A new license',
+        mmr: 300,
+        tags: ['Path to Production', 'Model Drift'],
+        explanation: 'Reviews of drift detection, of medical ML and of 56 implemented clinical models found that models lose performance as live data drifts from training data. Good test results at handover do not hold forever, so the model needs monitoring and updates.'
+    },
+    {
+        setup: 'Two troubled projects are the same, except that one already spent twice as much.',
+        question: 'Which one do decision makers fund longer?',
+        a: 'The cheaper one',
+        b: 'Both equally',
+        c: 'The costlier one',
+        e: 'Whichever is newer',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Escalation'],
+        explanation: 'Experiments in Finland, the Netherlands, Singapore and the US found that a higher sunk cost made decision makers more willing to keep funding a troubled IT project. The evidence comes from laboratory and role-play studies.'
+    },
+    {
+        setup: 'In week three after go-live, a survey shows users feel less capable with the system than before launch.',
+        question: 'What does this early drop in self-efficacy usually mean?',
+        a: 'Failed system',
+        b: 'Wrong users',
+        c: 'Normal shakedown',
+        e: 'Survey error',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'User Attitudes'],
+        explanation: 'Studies at an aircraft maker, a flawed ERP integration and a VA health record transition found that attitudes, self-efficacy and perceived value fell from before go-live to early shakedown. In the VA case, usability declines lasted to one year, so watch the trend.'
+    },
+    {
+        setup: 'The client is switching vendors. The outgoing vendor is losing the contract to you.',
+        question: 'Which outgoing vendor behavior threatens the transition?',
+        a: 'Too much contact',
+        b: 'Excess documentation',
+        c: 'Opportunistic behavior',
+        e: 'Fast handover',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Vendor Switch'],
+        explanation: 'Three projects with 22 interviews found that opportunism by the outgoing vendor threatened the transition when a client switched vendors. The relationship between the vendors moderated that threat.'
+    },
+    {
+        setup: 'The customer security team wrote incident playbooks with a standard framework. Their lead calls them ready for a real incident.',
+        question: 'What did studies find about such public playbooks?',
+        a: 'Fully ready',
+        b: 'Overly long',
+        c: 'Often incomplete',
+        e: 'Rarely used',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Incident Playbooks'],
+        explanation: 'A study of 1,217 public playbooks with 147 participants and studies of real responders found playbooks often incomplete or not detailed enough for real use. A standard framework does not make a playbook ready. New responders feel the gap most.'
+    },
+    {
+        setup: 'Your readmission model triggers follow-up calls. A year later, its flagged patients readmit less, and an audit calls it miscalibrated.',
+        question: 'What did the audit most likely miss?',
+        a: 'Server outage',
+        b: 'Code typo',
+        c: 'Feedback loop',
+        e: 'License change',
+        mmr: 300,
+        tags: ['Path to Production', 'Feedback Loops'],
+        explanation: 'A model that works changes the data it is judged on. The calls turned high-risk cases into low-risk outcomes, and naive surveillance misreads that as poor calibration. Studies of deployed clinical models and the 2015 Google paper describe these feedback loops.'
+    },
+    {
+        setup: 'The troubled client program reports to the executive who launched it. You can suggest one governance change.',
+        question: 'Which change most often triggers a stop or redirect?',
+        a: 'More status reports',
+        b: 'Bigger contingency',
+        c: 'New gatekeeper',
+        e: 'Longer timeline',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Escalation'],
+        explanation: 'A natural experiment on 820 projects and studies of IS auditors found that troubled projects were stopped or redirected more often when someone other than the original approver decided. An auditor, a new gatekeeper or a new leader can fill that role.'
+    },
+    {
+        setup: 'Six months after an EHR go-live, nurses rate the system\'s usability low. The hospital sees rising sick days.',
+        question: 'What is low EHR usability associated with?',
+        a: 'Higher retention',
+        b: 'Better sleep',
+        c: 'Clinician burnout',
+        e: 'Faster charting',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Usability and Burnout'],
+        explanation: 'A hospital survey six months after go-live, the VA transition and a physician study found that low perceived usability went with burnout, insomnia and intention to leave. The evidence is from healthcare and is cross-sectional.'
+    },
+    {
+        setup: 'A designer hands a service concept to your build team. She plans to send only written specs.',
+        question: 'Which artefact also carries much knowledge across?',
+        a: 'Budget sheets',
+        b: 'Org charts',
+        c: 'Concept prototype',
+        e: 'Meeting minutes',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Design Handover'],
+        explanation: 'A review of 41 studies on service design handover found that the service vision, the product backlog and the concept or prototype carried the most knowledge. It covers service design handover only.'
+    },
+    {
+        setup: 'You sort a year of documentation bug reports from one customer system. Most are content defects.',
+        question: 'Which content defect ranked second, after missing documentation?',
+        a: 'Spelling typos',
+        b: 'Broken links',
+        c: 'Wrong examples',
+        e: 'Poor layout',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Documentation Defects'],
+        explanation: 'In 101 documentation defects of one industrial system, 86 were content defects. Missing documentation led with 35, erroneous code examples followed with 23, and outdated content had 19. Test the code examples you hand over.'
+    },
+    {
+        setup: 'You draft the operations section of a handover for a customer model. The customer asks what roles to staff.',
+        question: 'Which practice do ML engineers report for operating models?',
+        a: 'No staffing',
+        b: 'Annual reviews only',
+        c: 'On-call rotations',
+        e: 'Vendor hotline only',
+        mmr: 300,
+        tags: ['Path to Production', 'Model Operations'],
+        explanation: 'Interviews with 18 ML engineers found on-call rotations, hand-written rules and guardrails, and people who inspect data quality alerts. A study of eight systems found practice from manual and ad hoc work to automated pipelines.'
+    },
+    {
+        setup: 'Two project managers get the same bad feedback. One believes management skill can grow, the other that it is fixed.',
+        question: 'Who keeps committing to the troubled project more?',
+        a: 'The fixed believer',
+        b: 'Both equally',
+        c: 'The growth believer',
+        e: 'Whoever is older',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Escalation'],
+        explanation: 'Three experiments with 351 IT project managers found that those who believe project management ability can grow are more likely to keep committing after negative feedback. The effect was stronger with an unfamiliar technology.'
+    },
 ];
 exports.default = seniorQuestions;

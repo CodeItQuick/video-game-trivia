@@ -329,5 +329,203 @@ const staffQuestions = [
         tags: ['Handover & Knowledge Transfer', 'Scope Drift'],
         explanation: 'A 2026 review of 48 studies found the causal link between handoff quality and later scope drift weakly established. The review is a preprint, and it describes the literature, not the absence of an effect.'
     },
+    {
+        setup: 'You record only the rationale items that a task needs at least half of the time.',
+        question: 'How much does that cut rationale documentation?',
+        a: 'About 5 percent',
+        b: 'About a tenth',
+        c: 'About half',
+        e: 'Nearly all',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Design Rationale'],
+        explanation: 'Controlled experiments with 75 master students found that this rule cut the rationale documentation to about half. Item value depends on category and task. The participants were students, so the figure is indicative.'
+    },
+    {
+        setup: 'A deployed triage model looks worse each quarter. Clinicians act on its alerts, which prevents the predicted events.',
+        question: 'Why is naive surveillance of this model misleading?',
+        a: 'Server drift',
+        b: 'Small screens',
+        c: 'Changed outcomes',
+        e: 'Vendor bias',
+        mmr: 400,
+        tags: ['Path to Production', 'Feedback Loops'],
+        explanation: 'A model that works can change the data it is judged on. Alerts that prompt intervention turn high-risk cases into low-risk outcomes, and naive surveillance reads this as decay. The 2015 Google paper calls these hidden feedback loops.'
+    },
+    {
+        setup: 'A review covered 236 US health IT studies from 2010 to 2013.',
+        question: 'What share reported no context beyond basics?',
+        a: 'About 10 percent',
+        b: 'About 25 percent',
+        c: 'About 60 percent',
+        e: 'About 95 percent',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Evaluation Design'],
+        explanation: 'A review of 236 US health IT studies found that 61 percent reported no context beyond basic information. That gap makes it impossible to tell why some implementations succeed and others do not.'
+    },
+    {
+        setup: 'Your customer\'s emergency department went live on a new EHR. A year later, throughput is still below baseline.',
+        question: 'How does this compare with the EHR productivity evidence?',
+        a: 'The usual case',
+        b: 'Impossible result',
+        c: 'Known exception',
+        e: 'Universal pattern',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'EHR Productivity'],
+        explanation: 'Most studies found that physician productivity returned close to its earlier level within about 6 to 12 months. One emergency department did not recover to baseline. The case is rare but documented.'
+    },
+    {
+        setup: 'Two studies measured how often abandoned open-source projects gained a new core developer. The rates differed.',
+        question: 'What explains the gap between their recovery rates?',
+        a: 'Coding language',
+        b: 'License type',
+        c: 'Sample popularity',
+        e: 'Study year',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Core Developer Loss'],
+        explanation: 'One study of over 36,000 projects found 27 percent recovered, and one of 1,932 popular projects found 41 percent. The recovery share depends on how popular the sample is. Most projects still did not recover.'
+    },
+    {
+        setup: 'In a task experiment, one group read documentation enriched with code examples. The other group read plain documentation.',
+        question: 'How did examples change the number of completed tasks?',
+        a: 'No change',
+        b: 'Down 10 percent',
+        c: 'Up 24 percent',
+        e: 'Up 90 percent',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Code Examples'],
+        explanation: 'A 2019 task experiment found that documentation enriched with examples raised completed tasks by about 24 percent. Surveys of developers also call examples a primary resource for learning an API. It is a strong gain, not a multiple.'
+    },
+    {
+        setup: 'You plan the handover between your data scientists and the customer engineers. You must pick where to add review meetings.',
+        question: 'Which three points carry most collaboration problems?',
+        a: 'Hiring, budget, travel',
+        b: 'Design, marketing, sales',
+        c: 'Requirements, data, integration',
+        e: 'Hardware, licensing, offices',
+        mmr: 400,
+        tags: ['Path to Production', 'Role Collaboration'],
+        explanation: 'Interviews with 45 practitioners in 28 organizations found collaboration problems between data scientists and software engineers at requirements, data and integration. The problems centered on communication, documentation, engineering and process.'
+    },
+    {
+        setup: 'Your offshore engagement kept a warm client relationship. The delivered system missed its business outcome.',
+        question: 'How do success studies grade such a project?',
+        a: 'Clear success',
+        b: 'Clear failure',
+        c: 'Mixed verdict',
+        e: 'Ungradable',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Defining Success'],
+        explanation: 'Dyadic offshore IS cases and a multi-domain framework found that one project can be a success on one dimension and a failure on another at the same time. A good relationship can sit beside a failed outcome.'
+    },
+    {
+        setup: 'A hospital survey links low EHR usability to intent to leave. The client wants to cite it as the cause.',
+        question: 'What limits a causal reading of this survey?',
+        a: 'Small sample',
+        b: 'Wrong country',
+        c: 'Cross-sectional design',
+        e: 'Old data',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Usability and Burnout'],
+        explanation: 'Studies after EHR go-lives found that low perceived usability went with burnout, insomnia and intention to leave. The evidence is cross-sectional and comes only from healthcare, so it shows association, not cause.'
+    },
+    {
+        setup: 'A replication of a Chromium turnover study looked at the rare worst knowledge losses.',
+        question: 'How large were rare losses versus the average?',
+        a: 'Equally large',
+        b: 'Slightly larger',
+        c: 'Several times larger',
+        e: 'Half as large',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Knowledge Loss'],
+        explanation: 'A replication over Chromium and seven other open-source projects found rare losses several times larger than the average. The original study of Chromium and one Avaya project found losses more than three times the average.'
+    },
+    {
+        setup: 'Experiments show that novices gain little from design diagrams. The customer maintainers are all senior professionals.',
+        question: 'Who took part in most design diagram experiments?',
+        a: 'Senior architects',
+        b: 'Industry maintainers',
+        c: 'University students',
+        e: 'Product managers',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Design Diagrams'],
+        explanation: 'Families of experiments with up to 112 participants found that experienced readers gain from diagrams and novices gain little. Most participants were students. Apply the experience split to professionals with care.'
+    },
+    {
+        setup: 'Your customer wants to hire only ML researchers to maintain their ML product. You check its code composition.',
+        question: 'Which evidence base supports the mostly-traditional-code finding?',
+        a: 'Controlled trials',
+        b: 'Practitioner interviews',
+        c: 'Open-source systems',
+        e: 'Vendor surveys',
+        mmr: 400,
+        tags: ['Path to Production', 'System Composition'],
+        explanation: 'A study of 2,928 open-source ML-enabled systems found that they consist mainly of traditional source code, not model code. It is one study of open-source systems, so the share in a closed customer codebase is not measured.'
+    },
+    {
+        setup: 'You compare your pilot protocol with 248 anesthesiology pilot trials from 2018 to 2022.',
+        question: 'What share of those trials pre-specified stop-or-go criteria?',
+        a: 'About half',
+        b: 'About a third',
+        c: 'About a tenth',
+        e: 'About three quarters',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Stop-Go Criteria'],
+        explanation: 'Only 27 of 248 anesthesiology pilot trials pre-specified stop-or-go criteria, about one in ten. An earlier review found about one in five. Both come from health research, and transfer to technology pilots is untested.'
+    },
+    {
+        setup: 'A skeptical client wants proof that hands-on workshops beat self-paced study. You check the full evidence.',
+        question: 'How consistent is the advantage of hands-on software training?',
+        a: 'Fully uniform',
+        b: 'Mostly negative',
+        c: 'Mostly positive',
+        e: 'Rarely present',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Training Format'],
+        explanation: 'A field experiment with 160 novices and a longitudinal study found that demonstration with practice beat lecture and self-paced study. A 2009 study found a tie with instruction, and a 1995 study found no effect on performance.'
+    },
+    {
+        setup: 'Your manager cites knowledge management research to justify a codified-only handover.',
+        question: 'What does that research conclude about codified knowledge?',
+        a: 'Sufficient alone',
+        b: 'Actively harmful',
+        c: 'Insufficient alone',
+        e: 'Entirely irrelevant',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Codification'],
+        explanation: 'Reviews of 29 industry studies and of 32 agile team studies found that a focus on codified knowledge alone was not enough. They describe knowledge management practice, not measured handover outcomes.'
+    },
+    {
+        setup: 'A meta-analysis found that design models help developers understand code. Your handover code is heavily commented.',
+        question: 'What limits applying that model finding to your code?',
+        a: 'Old languages',
+        b: 'Small samples',
+        c: 'Uncommented code',
+        e: 'Paid participants',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Design Models'],
+        explanation: 'The meta-analysis covered 12 experiments with 333 observations, and the code in them had no comments. Design-level models helped and analysis-level models added time. Commented code was not part of the test.'
+    },
+    {
+        setup: 'A customer wants a fully automated MLOps platform in month one. Their current practice is ad hoc scripts.',
+        question: 'What do maturity studies say companies pass through?',
+        a: 'Sudden leaps',
+        b: 'Unordered steps',
+        c: 'Ordered stages',
+        e: 'Random order',
+        mmr: 400,
+        tags: ['Path to Production', 'MLOps Maturity'],
+        explanation: 'Multi-case studies of seven and of fourteen companies and a review of 30 papers found that companies move through maturity stages that start with ad hoc work. A 2024 survey found limited MLOps adoption, so most companies are early.'
+    },
+    {
+        setup: 'Your pilot missed one stop-or-go threshold. The sponsor still wants to continue, for reasons beyond the data.',
+        question: 'What role do criteria play in real continue decisions?',
+        a: 'Binding rules',
+        b: 'No role',
+        c: 'Loose guidelines',
+        e: 'Budget caps',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Stop-Go Criteria'],
+        explanation: 'Interviews with 35 health pilot trial teams found that teams treat stop-or-go criteria as guidelines, not rules. Other factors and personal interest also enter the decision to continue.'
+    },
 ];
 exports.default = staffQuestions;

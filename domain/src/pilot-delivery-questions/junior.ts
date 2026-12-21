@@ -328,6 +328,204 @@ const juniorQuestions = [
         tags: ['Handover & Knowledge Transfer', 'Guided Learning'],
         explanation: 'In five maintenance transfers at a Swiss bank, the most critical knowledge was knowledge of the software itself. Engineers acquired it through guided tasks on real work. A study of pair programming sessions agrees that gaps in system knowledge hurt most.'
     },
+    {
+        setup: 'The customer team will build on your API after handover. You have time for reference pages or code examples.',
+        question: 'What do developers lean on most to learn an API?',
+        a: 'Reference pages',
+        b: 'Video tutorials',
+        c: 'Code examples',
+        e: 'Release notes',
+        mmr: 100,
+        tags: ['Handover Documentation', 'Code Examples'],
+        explanation: 'Surveys of more than 440 Microsoft developers and other studies found code examples a primary resource for learning an API. Missing or poor examples were a major obstacle. Reference pages alone leave that gap open.'
+    },
+    {
+        setup: 'The customer team asks why the model needs a maintenance budget. Ordinary software they own rarely changes after release.',
+        question: 'Why do ML systems carry extra maintenance cost?',
+        a: 'Larger code size',
+        b: 'Slower hardware',
+        c: 'Data dependencies',
+        e: 'More licenses',
+        mmr: 100,
+        tags: ['Path to Production', 'Maintenance Cost'],
+        explanation: 'A Google paper from production experience and a 2022 review of 56 papers name risks that ordinary software lacks, such as data dependencies, entanglement and hidden feedback loops. These risks create ongoing maintenance work. Neither source measures how large the cost is.'
+    },
+    {
+        setup: 'The project shipped on time and on budget. A teammate says that settles it as a success.',
+        question: 'What does a time, cost and scope check miss?',
+        a: 'Team velocity',
+        b: 'Budget variance',
+        c: 'Client use',
+        e: 'Schedule slip',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Defining Success'],
+        explanation: 'Reviews and surveys of project managers agree that IT project success has no agreed definition. Judging only on time, cost and scope misses what happens after the project, such as whether the client uses what was delivered.'
+    },
+    {
+        setup: 'You plan training for the customer\'s new system. The options are a lecture, a self-paced module or a workshop.',
+        question: 'Which software training format gave better skill retention?',
+        a: 'Lecture only',
+        b: 'Self-paced module',
+        c: 'Hands-on practice',
+        e: 'Reading manuals',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'Training Format'],
+        explanation: 'A field experiment with 160 novice users found that demonstration with practice gave better skill, retention and later satisfaction than lecture or self-paced study. One later study found a tie with instruction, and one found no effect on performance.'
+    },
+    {
+        setup: 'You can teach the customer engineer with a manual, with training, or by letting them watch you work.',
+        question: 'Which way of teaching transferred the system best?',
+        a: 'Reading manuals',
+        b: 'Formal training',
+        c: 'Observing experts',
+        e: 'Solo practice',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Transfer Mechanisms'],
+        explanation: 'Laboratory experiments found that observation gave better transition performance than training, and training better than a manual. A field study of eight offshoring cases pointed the same way. Codification and task complexity changed the size of the gap.'
+    },
+    {
+        setup: 'You review the README of the repository you hand over. It explains what the system does and how to run it.',
+        question: 'What do typical READMEs most often leave out?',
+        a: 'Install steps',
+        b: 'Usage commands',
+        c: 'Current status',
+        e: 'Feature overview',
+        mmr: 100,
+        tags: ['Handover Documentation', 'README Content'],
+        explanation: 'A study of 393 random GitHub READMEs found that most explain what a project is and how to use it. Fewer than a quarter gave the project status, and many omitted contribution information. Add the status before you leave.'
+    },
+    {
+        setup: 'Your model scored well at go-live. The customer plans to leave it untouched for three years.',
+        question: 'What usually happens to the model\'s accuracy over time?',
+        a: 'Improves steadily',
+        b: 'Stays the same',
+        c: 'Declines gradually',
+        e: 'Fails instantly',
+        mmr: 100,
+        tags: ['Path to Production', 'Model Drift'],
+        explanation: 'Reviews of drift detection, of medical ML and of 56 implemented clinical models found that a deployed model loses predictive performance as live data moves away from its training data. The model needs ongoing monitoring and updates.'
+    },
+    {
+        setup: 'You want a customer to adopt a new testing practice. Their engineers ask what evidence would convince them.',
+        question: 'What evidence do practitioners want most before rollout?',
+        a: 'Academic studies',
+        b: 'Vendor slides',
+        c: 'Local pilot',
+        e: 'Analyst rankings',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Technology Transfer'],
+        explanation: 'A 2023 survey on technology transfer in software engineering found that practitioners want pilot projects in their own company before a company-wide roll-out. They valued this more than academic empirical evaluation. It is one mixed-methods survey.'
+    },
+    {
+        setup: 'The customer\'s staff took a two-day course before go-live. A month later, you ask how they actually learned the system.',
+        question: 'From whom do most staff learn a new system?',
+        a: 'Formal trainers',
+        b: 'Written manuals',
+        c: 'Peer colleagues',
+        e: 'Vendor staff',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'On-the-Job Learning'],
+        explanation: 'Interview studies at Canadian hospitals, Norwegian primary care and German SMEs found that formal training before go-live transferred poorly to daily work. Staff learned the system mainly on the job and from peers. These studies show the pattern, not its size.'
+    },
+    {
+        setup: 'A teammate says that the handover document alone will make the support team independent.',
+        question: 'What else does the support team need?',
+        a: 'Longer documents',
+        b: 'Bigger budgets',
+        c: 'Cross-team staff',
+        e: 'Stricter contracts',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Formal and Informal'],
+        explanation: 'Three ERP cases found that documents carried most technical knowledge after a project. Without people who moved between teams, the support team stayed dependent on the project team. A document alone was not enough.'
+    },
+    {
+        setup: 'A customer engineer is stuck on your system after handover. The docs exist, and a former teammate still sits nearby.',
+        question: 'Which source do professional developers prefer for answers?',
+        a: 'Written manuals',
+        b: 'Wiki pages',
+        c: 'Nearby colleagues',
+        e: 'Recorded videos',
+        mmr: 100,
+        tags: ['Handover Documentation', 'Information Sources'],
+        explanation: 'Observations of 28 professional developers in seven companies found that they prefer face-to-face communication to documentation. A survey of maintainers also ranked people among the most valued sources beside the code. Leave names, not only documents.'
+    },
+    {
+        setup: 'Your fraud model learns the true label for a transaction only months later. The customer plans to watch accuracy only.',
+        question: 'When will accuracy monitoring catch a drop here?',
+        a: 'Immediately',
+        b: 'Within hours',
+        c: 'Too late',
+        e: 'Within a day',
+        mmr: 100,
+        tags: ['Path to Production', 'Delayed Labels'],
+        explanation: 'In production, ground-truth labels often arrive late or never. Monitoring that waits for measured accuracy detects a drop late. Studies of deep learning streams and of ad models with delayed feedback agree.'
+    },
+    {
+        setup: 'Your pilot met every technical target. Six months later it still runs at one site only.',
+        question: 'Where do studies place the usual cause of stalls?',
+        a: 'Hardware limits',
+        b: 'Software bugs',
+        c: 'Organizational factors',
+        e: 'Network speed',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Scale-Up'],
+        explanation: 'Qualitative studies of extended reality, mobile robot, smart city and pharmaceutical pilots found that technically successful pilots often stall before wide use. The causes named were mostly organizational: governance, incentives and process change. The studies are interviews and cases, not trials.'
+    },
+    {
+        setup: 'Your team has one sprint before handover. One side wants a simpler interface, the other a report users need.',
+        question: 'Which belief drives intention to use a system more?',
+        a: 'Ease of use',
+        b: 'Visual appeal',
+        c: 'Perceived usefulness',
+        e: 'Brand trust',
+        mmr: 100,
+        tags: ['Go-Live & Adoption', 'Usefulness'],
+        explanation: 'In 112 users, perceived usefulness was 50 percent more influential on the intention to use than ease of use. Later meta-analyses of consumers, farmers and AI in education agree. Most of this evidence comes from voluntary use.'
+    },
+    {
+        setup: 'Two new engineers join the customer team that will own your system.',
+        question: 'What do newcomers rate as the most important onboarding?',
+        a: 'Reading wikis',
+        b: 'Formal courses',
+        c: 'Mentor support',
+        e: 'Team lunches',
+        mmr: 100,
+        tags: ['Handover & Knowledge Transfer', 'Mentoring'],
+        explanation: 'Newcomers at one agile company reported mentoring as the most important form of onboarding. Mentored students in open-source projects and Microsoft new hires point the same way. The samples are small and few.'
+    },
+    {
+        setup: 'The customer files bug reports against your handover documents. You sort the reports by type.',
+        question: 'Which documentation defect type will likely dominate?',
+        a: 'Spelling errors',
+        b: 'Broken formatting',
+        c: 'Missing content',
+        e: 'Translation errors',
+        mmr: 100,
+        tags: ['Handover Documentation', 'Documentation Defects'],
+        explanation: 'In one industrial system, 86 of 101 documentation defects were content defects. Missing documentation led, then erroneous code examples and outdated content. This is one system, so treat it as a likely pattern.'
+    },
+    {
+        setup: 'You join a customer that runs ten models in production. You assume someone already watches each of them.',
+        question: 'How many production models do teams leave unmonitored?',
+        a: 'Almost none',
+        b: 'Only one',
+        c: 'Large numbers',
+        e: 'All of them',
+        mmr: 100,
+        tags: ['Path to Production', 'Model Monitoring'],
+        explanation: 'A survey of 188 practitioners in 25 countries and a study of eight deployed systems found that many production models are not monitored. A review of four clinical LLM deployments found no post-deployment monitoring at all.'
+    },
+    {
+        setup: 'A teammate says the pilot only needs to show that the technology works. The business benefits will follow by themselves.',
+        question: 'Which pilot aim moves to scale more often?',
+        a: 'Technical proof',
+        b: 'Demo polish',
+        c: 'Business value',
+        e: 'Feature coverage',
+        mmr: 100,
+        tags: ['Pilots & Success Criteria', 'Pilot Design'],
+        explanation: 'Studies of smart city and pharmaceutical AI initiatives found that pilots run to prove business value, with an impact assessment that decides the scale-up, moved to scale more often. Pilots that only proved the technology worked stalled more. The evidence is qualitative.'
+    },
 ];
 
 export default juniorQuestions;

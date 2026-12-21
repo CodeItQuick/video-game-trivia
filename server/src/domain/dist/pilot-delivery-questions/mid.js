@@ -329,5 +329,203 @@ const midQuestions = [
         tags: ['Handover & Knowledge Transfer', 'Documentation'],
         explanation: 'Receiving teams in a study of 30 agile teams found the largest usefulness gaps in design and requirements documentation. A case at ABB also found the transferred documentation lacking.'
     },
+    {
+        setup: 'You plan one architecture document for the customer developers, operators and auditors.',
+        question: 'What do practitioners say about one document for everyone?',
+        a: 'Fits everyone',
+        b: 'Saves reviews',
+        c: 'Fits poorly',
+        e: 'Suits auditors',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Architecture Documents'],
+        explanation: 'A survey of 147 industrial practitioners found that one architecture document for all readers does not fit their specific tasks. They also reported architecture documentation as most often outdated and inconsistent. Shape documents for their readers.'
+    },
+    {
+        setup: 'Your proof of concept settled which database the customer will use. Nobody wrote down how it reached that choice.',
+        question: 'What did this proof of concept fail to leave?',
+        a: 'Working code',
+        b: 'A demo video',
+        c: 'A durable record',
+        e: 'A test dataset',
+        mmr: 200,
+        tags: ['Path to Production', 'Decision Records'],
+        explanation: 'A 2026 systematic review, a preprint, found that writing on proofs of concept describes outcomes but rarely process. A proof of concept can drive an architectural decision without leaving a durable record of how it got there.'
+    },
+    {
+        setup: 'Your vendor team calls the engagement a success. The client has not opened the delivered tool in a month.',
+        question: 'What did the vendor success measure leave out?',
+        a: 'Delivery date',
+        b: 'Final cost',
+        c: 'Client usage',
+        e: 'Scope met',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Defining Success'],
+        explanation: 'Reviews and surveys agree that IT project success has no agreed definition. A view built on time, cost and scope misses post-project outcomes, such as whether the client uses the deliverables.'
+    },
+    {
+        setup: 'A year after go-live, the customer stopped all training. New hires now learn by watching others.',
+        question: 'What happens to ERP knowledge without ongoing training?',
+        a: 'Stays stable',
+        b: 'Grows steadily',
+        c: 'Gradually fades',
+        e: 'Grows sharply',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Knowledge Decay'],
+        explanation: 'Studies in three large organizations found that users\' knowledge of an ERP system degraded without systematic ongoing training. A meta-analysis of procedural skills found that skills decay when they are not used. Staff turnover can cancel the gains of training.'
+    },
+    {
+        setup: 'The client will outsource support of your system to a new vendor. They ask which part is hardest.',
+        question: 'What is the hardest part of an outsourcing transition?',
+        a: 'Contract signing',
+        b: 'Tool licensing',
+        c: 'Knowledge transfer',
+        e: 'Office setup',
+        mmr: 200,
+        tags: ['Handover & Knowledge Transfer', 'Outsourcing Transition'],
+        explanation: 'A global offshore engagement and a four-year case found knowledge transfer the hardest part of an IT outsourcing transition. A 2020 review chapter agrees. The evidence is a few case studies.'
+    },
+    {
+        setup: 'The customer asks how open-source projects keep architecture documentation. They want to copy that habit.',
+        question: 'What architecture documentation do most open-source projects keep?',
+        a: 'Many formal views',
+        b: 'Living diagram sets',
+        c: 'Informal single view',
+        e: 'Generated models',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Architecture Views'],
+        explanation: 'A study of 15,000 architectural views from open-source repositories found that most projects keep a single informal view. One contributor made it at the start or the end of the project and rarely updated it. This holds for open source only.'
+    },
+    {
+        setup: 'Your customer\'s model uses forty input features. Changing how one feature is computed shifts how the model uses the others.',
+        question: 'What ML maintenance risk does this setup show?',
+        a: 'Code duplication',
+        b: 'Slow builds',
+        c: 'Hidden entanglement',
+        e: 'Memory leaks',
+        mmr: 200,
+        tags: ['Path to Production', 'Maintenance Cost'],
+        explanation: 'The 2015 Google paper calls this entanglement, where changing one input changes everything. It is one of several risks, with data dependencies and hidden feedback loops, that give ML systems maintenance costs that ordinary software lacks. Neither source measures the cost.'
+    },
+    {
+        setup: 'The client asks what a pilot must look like. Your own team argues about the answer.',
+        question: 'How do practitioners view the ideal pilot form?',
+        a: 'Full consensus',
+        b: 'Broad consensus',
+        c: 'Divided views',
+        e: 'Mostly indifferent',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Pilot Design'],
+        explanation: 'Qualitative answers in a 2023 technology transfer survey showed no agreement. Some practitioners want a relevant production use case from the start, and others want productive use without time pressure.'
+    },
+    {
+        setup: 'Your adoption survey asks users whether they intend to use the new tool. The scores are high.',
+        question: 'What do technology acceptance beliefs predict best?',
+        a: 'Actual use',
+        b: 'Task performance',
+        c: 'Stated intention',
+        e: 'Error rates',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Acceptance Surveys'],
+        explanation: 'A review of 79 studies and a meta-analysis of 95 found that technology acceptance beliefs predicted the intention to use better than actual use. Most studies measured only intention or self-reported use.'
+    },
+    {
+        setup: 'Your transition plan uses one fixed checklist from the first week to the last.',
+        question: 'What changes from phase to phase in a transition?',
+        a: 'Nothing important',
+        b: 'Only the staff',
+        c: 'Knowledge at risk',
+        e: 'Only the budget',
+        mmr: 200,
+        tags: ['Handover & Knowledge Transfer', 'Transition Phases'],
+        explanation: 'Two longitudinal cases found that a transition moves through distinct phases. The knowledge at risk and the decisions needed changed from phase to phase. One case saw four phases and the other three.'
+    },
+    {
+        setup: 'A teammate wants to record every rationale item for every decision before handover. You have two days left.',
+        question: 'Which rationale items deserve recording first?',
+        a: 'Trivial details',
+        b: 'The oldest decisions',
+        c: 'Items tasks need',
+        e: 'Random picks',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Design Rationale'],
+        explanation: 'Controlled experiments with master students found that the value of a rationale item depends on its category and the task it supports. Recording only the items a task needs at least half of the time cut the documentation to about half. Complete rationale is not required.'
+    },
+    {
+        setup: 'A year after handover, the customer reports the model\'s predictions feel worse. Nobody changed the code.',
+        question: 'What most likely lowered the model\'s performance?',
+        a: 'Code rot',
+        b: 'Server age',
+        c: 'Data drift',
+        e: 'Compiler updates',
+        mmr: 200,
+        tags: ['Path to Production', 'Model Drift'],
+        explanation: 'Reviews of drift detection and of implemented clinical models found that deployed models lose performance as live data moves away from training data. Unchanged code does not mean an unchanged model, so the model needs monitoring and updates.'
+    },
+    {
+        setup: 'The city runs an automated shuttle pilot. Nobody tied the pilot goals to the city transport goals.',
+        question: 'What did such untethered pilots give adoption decisions?',
+        a: 'Clear answers',
+        b: 'Fast approvals',
+        c: 'Little learning',
+        e: 'Lower costs',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Pilot Goals'],
+        explanation: 'Interviews about automated vehicle pilots in US cities and extended reality pilots found that goals not tied to the adopting organization goals produced little learning to inform the adoption decision.'
+    },
+    {
+        setup: 'Users adopted the customer portal quickly. Six months on, the client asks what keeps them coming back.',
+        question: 'What drives continued use of a system after adoption?',
+        a: 'Launch marketing',
+        b: 'Initial curiosity',
+        c: 'Confirmed expectations',
+        e: 'Login reminders',
+        mmr: 200,
+        tags: ['Go-Live & Adoption', 'Continued Use'],
+        explanation: 'Research in online banking and meta-analyses of over 200 studies found that continued use depends on satisfaction from confirmed expectations. This differs from what drives first use. The effects were smaller for corporate systems.'
+    },
+    {
+        setup: 'Your service design team hands over to the implementers. You must pick the artefacts to send.',
+        question: 'Which artefact carries the most design knowledge across?',
+        a: 'Meeting minutes',
+        b: 'Org charts',
+        c: 'Product backlog',
+        e: 'Status reports',
+        mmr: 200,
+        tags: ['Handover & Knowledge Transfer', 'Design Handover'],
+        explanation: 'A 2022 review of 41 studies on service design handover found that the service vision, the product backlog and the concept or prototype carried the most knowledge. The review covers service design only.'
+    },
+    {
+        setup: 'The customer on-call runbooks list steps but skip the commands and the expected outputs.',
+        question: 'How do studies rate real runbooks for practical use?',
+        a: 'Usually complete',
+        b: 'Overly detailed',
+        c: 'Often incomplete',
+        e: 'Always tested',
+        mmr: 200,
+        tags: ['Handover Documentation', 'Runbooks'],
+        explanation: 'Studies of Microsoft troubleshooting guides, a live security operations center and 1,217 public playbooks found runbooks often incomplete or not detailed enough for real use. New and junior responders suffer most. Add the commands and the expected outputs.'
+    },
+    {
+        setup: 'Your loan model learns whether a borrower defaulted only after two years. The customer wants to catch drops early.',
+        question: 'What delays detecting an accuracy drop here?',
+        a: 'Server load',
+        b: 'Feature count',
+        c: 'Late labels',
+        e: 'Model size',
+        mmr: 200,
+        tags: ['Path to Production', 'Delayed Labels'],
+        explanation: 'In production, ground-truth labels often arrive late or never. Monitoring that waits for measured accuracy detects a drop late. Studies of deep learning streams and of ad models with delayed feedback found this.'
+    },
+    {
+        setup: 'In the kickoff, a client quotes a famous report that says most IT projects fail.',
+        question: 'What weakens the famous CHAOS failure figures?',
+        a: 'Old servers',
+        b: 'Small budgets',
+        c: 'Hidden method',
+        e: 'Rounding errors',
+        mmr: 200,
+        tags: ['Pilots & Success Criteria', 'Failure Statistics'],
+        explanation: 'Reviews of the Standish CHAOS reports found an undisclosed method that sampled toward failure stories. Independent surveys of IT departments reported lower failure and overrun figures.'
+    },
 ];
 exports.default = midQuestions;
