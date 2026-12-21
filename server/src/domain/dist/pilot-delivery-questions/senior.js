@@ -135,5 +135,203 @@ const seniorQuestions = [
             'infrastructure that replaces the oversight the notebook gave. A plan that budgets only for code cleanup ' +
             'underestimates the work. This is one qualitative study.'
     },
+    {
+        setup: 'A customer engineering head reads a strong academic study about your practice. She still hesitates to roll it out.',
+        question: 'What would practitioners rank above the academic study?',
+        a: 'Analyst reports',
+        b: 'Vendor case studies',
+        c: 'Own-company pilot',
+        e: 'Conference talks',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Technology Transfer'],
+        explanation: 'A 2023 survey on technology transfer found that practitioners want company-specific pilot projects before a company-wide roll-out. They want this more than academic empirical evaluation. It is one mixed-methods survey.'
+    },
+    {
+        setup: 'The customer\'s CFO expects ERP benefits within one quarter of go-live. You track the key figures for two years.',
+        question: 'What average time to benefit did four ERP companies show?',
+        a: '3 months',
+        b: '6 months',
+        c: '18 months',
+        e: '5 years',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Benefits Realization'],
+        explanation: 'Four companies with 24 months of KPI data took 18.5 months on average to realize ERP benefits, after a drop in the first months. At one US manufacturer the dip ended within months, so the delay varies by firm and by measure.'
+    },
+    {
+        setup: 'Your handover plan for the customer engineers is a reading list of architecture documents.',
+        question: 'What should replace most of that reading list?',
+        a: 'More architecture documents',
+        b: 'Recorded video lectures',
+        c: 'Guided real tasks',
+        e: 'Written knowledge quizzes',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Guided Learning'],
+        explanation: 'In five transfers at a Swiss bank, engineers acquired software knowledge through guided learning tasks on real work with expert direction. Experiments agree that people learn best by observation.'
+    },
+    {
+        setup: 'The customer will staff maintenance with a mix of graduates and veterans. You add detailed design diagrams to the handover.',
+        question: 'Who gains most from design diagrams in maintenance?',
+        a: 'Novice maintainers',
+        b: 'Team managers',
+        c: 'Experienced maintainers',
+        e: 'No one',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Design Diagrams'],
+        explanation: 'Families of controlled experiments found that experienced maintainers gain from design diagrams. Inexperienced readers gain little and can be slowed down or confused. Most participants were students.'
+    },
+    {
+        setup: 'A customer asks for evidence that legacy integration is hard for ML. Recent papers on the topic are position papers.',
+        question: 'What does the legacy integration claim mainly rest on?',
+        a: 'Controlled trials',
+        b: 'Position papers',
+        c: 'Practitioner surveys',
+        e: 'Vendor benchmarks',
+        mmr: 300,
+        tags: ['Path to Production', 'Legacy Integration'],
+        explanation: 'Practitioners in a survey of 188 respondents and a 2022 case survey named infrastructure architecture and legacy integration as deployment problems. Papers on AI and legacy systems returned in 2025 were position papers without data, so the claim rests on the surveys.'
+    },
+    {
+        setup: 'One stakeholder wants the pilot on a live production use case. Another wants a calm pilot with no deadline.',
+        question: 'Which view do surveyed practitioners hold?',
+        a: 'Live use only',
+        b: 'Calm pilot only',
+        c: 'Split views',
+        e: 'Neither view',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Pilot Design'],
+        explanation: 'A 2023 technology transfer survey found that practitioners do not agree on what a pilot must be. Some want a relevant production use case from the start, and others want productive use without time pressure. The evidence is qualitative.'
+    },
+    {
+        setup: 'The customer wants to fund only bug fixes after go-live. You argue for continuous improvement and support.',
+        question: 'What do post-go-live improvement and support predict?',
+        a: 'License costs',
+        b: 'Vendor ratings',
+        c: 'System performance',
+        e: 'Audit results',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'Ongoing Support'],
+        explanation: 'Surveys of ERP systems in Korea and in Saudi SMEs found that continuous improvement and ongoing organizational support after go-live predicted the performance of an enterprise system. These were correlational models, so they show association, not proof of cause.'
+    },
+    {
+        setup: 'You compare a manual, a training course and observing experts as ways to transfer a system.',
+        question: 'What moderated the gap between these transfer mechanisms?',
+        a: 'Team size',
+        b: 'Office layout',
+        c: 'Task complexity',
+        e: 'Contract value',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Transfer Mechanisms'],
+        explanation: 'Experiments found observation beat training, and training beat a manual. Codification and task complexity moderated the effect. A field study of eight offshoring cases favored people-based strategies for complex software.'
+    },
+    {
+        setup: 'You can leave the customer an analysis model of their business domain, or design models of the code.',
+        question: 'Which model type helped developers understand source code?',
+        a: 'Analysis models',
+        b: 'Both equally',
+        c: 'Design models',
+        e: 'Neither type',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Design Models'],
+        explanation: 'A meta-analysis of 12 controlled experiments found that design-level models of the implementation help developers understand source code. Analysis-level models of the problem domain did not help and added time. The code in the experiments had no comments.'
+    },
+    {
+        setup: 'A client cites a 95 percent failure rate for generative AI pilots to cancel your simple, controlled LLM agent.',
+        question: 'Which projects does the stuck-at-pilot finding cover?',
+        a: 'Industrial robotics projects',
+        b: 'Open-source coding agents',
+        c: 'Enterprise generative AI',
+        e: 'Consumer chat apps',
+        mmr: 300,
+        tags: ['Path to Production', 'Pilot Scale-up'],
+        explanation: 'Studies of enterprise generative AI projects found that most stay at the proof-of-concept stage. A 2026 study of 20 cases in 26 domains shows that simple, controllable LLM agents do reach production. The 95 percent figure is not the finding.'
+    },
+    {
+        setup: 'Your robot pilot worked at one plant. The other client plants have different budgets and managers.',
+        question: 'What usually stalls a technically sound pilot spreading?',
+        a: 'Battery life',
+        b: 'Sensor accuracy',
+        c: 'Governance gaps',
+        e: 'Software licenses',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Scale-Up'],
+        explanation: 'Interview studies of robot, extended reality, smart city and pharmaceutical pilots found that technically successful pilots often stall before wide use. The named causes were governance, stakeholder incentives and process change more than technology.'
+    },
+    {
+        setup: 'Your ERP rollout is six months old. Users who kept learning after go-live report heavier use.',
+        question: 'What kind of evidence links later learning to use?',
+        a: 'Randomized trials',
+        b: 'No evidence',
+        c: 'Self-reported surveys',
+        e: 'Conflicting trials',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'User Learning'],
+        explanation: 'Surveys of 812 and 659 ERP users found that learning after implementation raised use and impact on work. The data was self-reported and came from one research group. Treat it as a clear direction, not a measured effect size.'
+    },
+    {
+        setup: 'Your project team rolls off. The support team gets complete documents but no shared staff.',
+        question: 'What risk remains for the support team?',
+        a: 'Too much freedom',
+        b: 'Budget overruns',
+        c: 'Long dependence',
+        e: 'Duplicate tickets',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Formal and Informal'],
+        explanation: 'Three ERP cases found that documents carried technical knowledge, but without people who moved between teams the support team stayed dependent on the project team. A 2021 model agrees in early tests.'
+    },
+    {
+        setup: 'Your docs site keeps page-view logs. The customer asks if visits hint at who will adopt the API.',
+        question: 'How do page visits relate to later API adoption?',
+        a: 'Unrelated',
+        b: 'Inversely',
+        c: 'Correlated',
+        e: 'Causally proven',
+        mmr: 300,
+        tags: ['Handover Documentation', 'Documentation Usage'],
+        explanation: 'Page-view logs of more than 100,000 users of four cloud services showed that the pages people visit correlate with their past experience and with later API adoption. The study is correlational. It does not show that a page causes adoption.'
+    },
+    {
+        setup: 'Your team wants to learn from past proofs of concept before planning one. The literature you find is mostly success stories.',
+        question: 'What do proof-of-concept reports mostly describe?',
+        a: 'Their process',
+        b: 'Their source code',
+        c: 'Their outcomes',
+        e: 'Their raw data',
+        mmr: 300,
+        tags: ['Path to Production', 'Decision Records'],
+        explanation: 'A 2026 systematic review of academic and grey literature, a preprint, found that writing on proofs of concept describes their outcomes but rarely their process. Past reports tell you what was decided more often than how.'
+    },
+    {
+        setup: 'Your pilot steering group must choose its exit test. One option is a working demo, the other an impact assessment.',
+        question: 'Which exit test links to scaling more often?',
+        a: 'Working demo',
+        b: 'Uptime report',
+        c: 'Impact assessment',
+        e: 'User count',
+        mmr: 300,
+        tags: ['Pilots & Success Criteria', 'Pilot Design'],
+        explanation: 'Smart city and pharmaceutical studies found that pilots moved to scale more often when they were run to prove business value and an impact assessment decided the scale-up. The evidence is qualitative.'
+    },
+    {
+        setup: 'Your customer measured a rollout with strong user participation. Satisfaction rose, but output barely moved.',
+        question: 'Where does user participation show its strongest effect?',
+        a: 'Productivity',
+        b: 'Error rates',
+        c: 'User attitudes',
+        e: 'Delivery speed',
+        mmr: 300,
+        tags: ['Go-Live & Adoption', 'User Participation'],
+        explanation: 'Meta-analyses of participation found a small to moderate positive effect on system success. The effect was stronger on attitudes and satisfaction than on productivity. A flat output figure with rising satisfaction fits the evidence.'
+    },
+    {
+        setup: 'A client outsourcing support asks where to spend effort: planning, the retained team, or knowledge transfer.',
+        question: 'Which factor weighs most in transition performance?',
+        a: 'Detailed planning',
+        b: 'Retained organization',
+        c: 'Knowledge transfer',
+        e: 'Contract penalties',
+        mmr: 300,
+        tags: ['Handover & Knowledge Transfer', 'Outsourcing Transition'],
+        explanation: 'Case studies of outsourcing transitions found that knowledge transfer, with transition governance, mattered more to transition performance than planning or the retained organization. The evidence is a few cases.'
+    },
 ];
 exports.default = seniorQuestions;

@@ -85,8 +85,9 @@ describe('the floor under each Pilots & Handover category', () => {
     // Ratcheted by each step of E73 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-1051 files it at 4, which is
     // the whole of Go-Live & Adoption after the retag.
+    // QUIZ-1057 raised it to 17 with round 1.
     // Each round raises it to the new minimum.
-    const QUESTIONS_PER_CATEGORY = 4;
+    const QUESTIONS_PER_CATEGORY = 17;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = PILOT_DELIVERY_CATEGORIES.filter(
@@ -98,6 +99,33 @@ describe('the floor under each Pilots & Handover category', () => {
         );
 
         expect(short).toEqual([]);
+    });
+
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        //
+        // QUIZ-1051 deliberately left this out and QUIZ-1057 adds it here, in the
+        // same diff as the questions that make it pass. 5 of 20 cells were
+        // empty after the retag.
+        const missing = PILOT_DELIVERY_CATEGORIES.flatMap(category => {
+            const tiers = Object.entries(tiersByName);
+            const emptyTiers = tiers
+                .filter(([, questions]) => {
+                    const questionCount = countIn(questions, category);
+
+                    return questionCount === 0;
+                });
+
+            const missingTiers = emptyTiers.map(([tier]) => `${category} is missing from ${tier}`);
+
+            return missingTiers;
+        });
+
+        expect(missing).toEqual([]);
     });
 });
 

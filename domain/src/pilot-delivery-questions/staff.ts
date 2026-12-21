@@ -129,6 +129,204 @@ const staffQuestions = [
             'on what a pilot must be. Some wanted a relevant production use case from the start, and others wanted ' +
             'productive use without time pressure. Agree on which kind of pilot it is before it starts.'
     },
+    {
+        setup: 'A client cites the CHAOS report to argue that most projects fail. You check independent surveys.',
+        question: 'What do independent surveys report against CHAOS figures?',
+        a: 'Higher failure',
+        b: 'Identical rates',
+        c: 'Lower failure',
+        e: 'Missing data',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Failure Statistics'],
+        explanation: 'Reviews found that the CHAOS figures came from an undisclosed method that sampled toward failure stories. A replicated survey of IT departments in 2005 and 2007 reported lower failure and overrun figures.'
+    },
+    {
+        setup: 'One firm\'s dip after go-live ended within months. Four other firms waited about 18 months for ERP benefits.',
+        question: 'What does the delay to ERP benefit depend on?',
+        a: 'Vendor and license',
+        b: 'Budget and contract',
+        c: 'Firm and measure',
+        e: 'Server and network',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Benefits Realization'],
+        explanation: 'Four ERP companies took 18.5 months on average to realize benefits, while the dip at one US manufacturer ended within several months. Korean firms failed to gain benefit at all. The length of the delay varies by firm and by measure.'
+    },
+    {
+        setup: 'A client wants to measure how much information your handover loses.',
+        question: 'What measurement of handover information loss exists?',
+        a: 'A validated index',
+        b: 'Industry benchmarks',
+        c: 'None yet',
+        e: 'An ISO metric',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Research Gaps'],
+        explanation: 'A thesis over 61 companies and a 2026 review of 48 studies found no measurement of information loss in software handover. The review is a preprint, so the gap may narrow.'
+    },
+    {
+        setup: 'Professionals changed a real system with and without UML documentation. Researchers counted the correct changes.',
+        question: 'How many more changes were correct with UML?',
+        a: 'About 5 percent',
+        b: 'No difference',
+        c: 'About 54 percent',
+        e: 'About 200 percent',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Design Diagrams'],
+        explanation: 'A study of 20 professionals on a real system found 54 percent more correct changes with UML documentation. Time showed no significant change. Experiments at two locations agree that correctness, not speed, improves.'
+    },
+    {
+        setup: 'Your customer CFO wants a figure for ML maintenance cost versus ordinary software. You cite the Google paper and a review.',
+        question: 'How large a cost do those sources measure?',
+        a: 'About double',
+        b: 'Ten times',
+        c: 'Unknown size',
+        e: 'Half again',
+        mmr: 400,
+        tags: ['Path to Production', 'Maintenance Cost'],
+        explanation: 'The 2015 Google paper and a 2022 review of 56 papers name risks such as data dependencies, entanglement and hidden feedback loops. They describe ongoing maintenance costs, but neither measures the cost. Do not quote a multiplier from them.'
+    },
+    {
+        setup: 'The troubled project is nearly done, and the board feels pulled to finish it. You want to reduce that pull.',
+        question: 'What reduced escalation in the completion experiments?',
+        a: 'Bigger budget',
+        b: 'Later deadline',
+        c: 'Available alternative',
+        e: 'Team praise',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Escalation'],
+        explanation: 'Experiments with business students found that willingness to continue rises as a project nears completion. An available alternative course of action reduced the escalation. The evidence is from role-play and laboratory settings.'
+    },
+    {
+        setup: 'You weigh the cost of user participation. The client counts on it mainly for output gains.',
+        question: 'How does the productivity effect of participation compare?',
+        a: 'Larger than attitudes',
+        b: 'Equal to attitudes',
+        c: 'Smaller than attitudes',
+        e: 'Negative overall',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'User Participation'],
+        explanation: 'Meta-analyses of 25 and 82 studies found that participation had a small to moderate positive effect on system success. The effect was stronger on attitudes and satisfaction than on productivity. One review counted 52 positive, 12 negative and 23 uncertain studies.'
+    },
+    {
+        setup: 'The client switches from another vendor to you. The outgoing vendor resents the loss.',
+        question: 'What moderates the threat of vendor opportunism?',
+        a: 'Contract length',
+        b: 'Project budget',
+        c: 'Vendor relationship',
+        e: 'Team size',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Vendor Switch'],
+        explanation: 'A study of three vendor switches found that the relationship between the outgoing and incoming vendors moderated the threat of opportunism. Relationship factors also appear among the factors for knowledge transfer success.'
+    },
+    {
+        setup: 'A customer cites a mapping where most documentation papers study quality and few study cost. He says practitioners ignore cost.',
+        question: 'What does that documentation mapping actually describe?',
+        a: 'Practitioner habits',
+        b: 'Industry budgets',
+        c: 'Published literature',
+        e: 'Team surveys',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Documentation Cost'],
+        explanation: 'A mapping of 69 papers found that 50 addressed quality, 37 benefit and 12 cost. It describes what researchers studied, not what practitioners do. It cannot show that practitioners ignore cost.'
+    },
+    {
+        setup: 'You estimate ongoing effort for a model repository the customer will own. You use the repository-mining figure.',
+        question: 'What share of model management work was maintenance?',
+        a: 'About 10 percent',
+        b: 'About 25 percent',
+        c: 'About 58 percent',
+        e: 'About 90 percent',
+        mmr: 400,
+        tags: ['Path to Production', 'Maintenance Work'],
+        explanation: 'A study of 227 open-source ML repositories found that 57.9 percent of identified model management activities were maintenance, led by refactoring and documentation. It is one study of open-source repositories, so a customer codebase can differ.'
+    },
+    {
+        setup: 'Growth-minded project managers escalate more after bad feedback. The client project uses a technology new to the team.',
+        question: 'How does the unfamiliar technology change the effect?',
+        a: 'Removes it',
+        b: 'Reverses it',
+        c: 'Strengthens it',
+        e: 'Halves it',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Escalation'],
+        explanation: 'Three experiments with 351 IT project managers found that a growth belief about management ability raised commitment after negative feedback. The effect was stronger with an unfamiliar technology.'
+    },
+    {
+        setup: 'You design success measures for the customer\'s ERP. The client wants one score taken at go-live.',
+        question: 'Why is a single go-live score weak?',
+        a: 'Too costly',
+        b: 'Too complex',
+        c: 'Too early',
+        e: 'Too subjective',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Measuring Success'],
+        explanation: 'A study of ERP adopters found that success depended on when it was measured, and early success related only loosely to later success. A single score at go-live misses the later phases where benefit appears or fails to appear.'
+    },
+    {
+        setup: 'Experts guide every good first issue in your client\'s repository. Contribution success went up.',
+        question: 'What happened to retention alongside expert involvement?',
+        a: 'It rose',
+        b: 'Unchanged',
+        c: 'It fell',
+        e: 'It doubled',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Expert Involvement'],
+        explanation: 'Across 48,402 good first issues in 964 repositories, expert involvement correlated positively with success and negatively with retention. The data is correlational, so it does not prove that experts drive newcomers away.'
+    },
+    {
+        setup: 'In a large requirements survey, respondents named quality requirements as important. Some still documented none of them.',
+        question: 'What share left important quality requirements undocumented?',
+        a: 'Under 1 percent',
+        b: 'About 5 percent',
+        c: 'Over 22 percent',
+        e: 'Over 90 percent',
+        mmr: 400,
+        tags: ['Handover Documentation', 'Quality Requirements'],
+        explanation: 'In 398 responses to the NaPiRE survey, more than 22 percent did not document maintainability, reliability, usability or performance requirements that they called important. It is a sizeable minority. Check these at handover.'
+    },
+    {
+        setup: 'An ad model gets click feedback days late. The customer wants alerts tied only to measured accuracy.',
+        question: 'What is the cost of label-only alerting here?',
+        a: 'No cost',
+        b: 'False alarms',
+        c: 'Late detection',
+        e: 'Higher accuracy',
+        mmr: 400,
+        tags: ['Path to Production', 'Delayed Labels'],
+        explanation: 'Ground-truth labels in production often arrive late or never. Studies of deep learning streams and Google ad models with delayed feedback found that monitoring that waits for measured accuracy detects a drop late.'
+    },
+    {
+        setup: 'A sampled set of 120 health IT evaluation papers spanned 1982 to 2005.',
+        question: 'What share of those papers were not randomized trials?',
+        a: 'About 10 percent',
+        b: 'About 30 percent',
+        c: 'About 70 percent',
+        e: 'About 95 percent',
+        mmr: 400,
+        tags: ['Pilots & Success Criteria', 'Evaluation Design'],
+        explanation: 'In 120 randomly sampled evaluation papers, about 70 percent were not randomized trials. Many used an uncontrolled before-and-after comparison, and that limits the causal claims they support.'
+    },
+    {
+        setup: 'A KPI chart after go-live shows a dip, then a climb past the old level. You cite the learning curve evidence.',
+        question: 'Which question does the curve evidence leave open?',
+        a: 'Direction of change',
+        b: 'Existence of dip',
+        c: 'Time to benefit',
+        e: 'Final level',
+        mmr: 400,
+        tags: ['Go-Live & Adoption', 'Performance Curve'],
+        explanation: 'A natural experiment at one manufacturer and KPI data from four ERP companies support the shape: a dip, then a climb past the old level. This evidence grades the shape of the curve, not how long it takes.'
+    },
+    {
+        setup: 'A client claims that a poor handoff caused the scope drift on their project.',
+        question: 'How strong is the evidence linking handoffs to drift?',
+        a: 'Firmly causal',
+        b: 'Disproven',
+        c: 'Weakly established',
+        e: 'Never studied',
+        mmr: 400,
+        tags: ['Handover & Knowledge Transfer', 'Scope Drift'],
+        explanation: 'A 2026 review of 48 studies found the causal link between handoff quality and later scope drift weakly established. The review is a preprint, and it describes the literature, not the absence of an effect.'
+    },
 ];
 
 export default staffQuestions;

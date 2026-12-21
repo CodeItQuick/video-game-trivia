@@ -885,7 +885,7 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 ---
 
 ### QUIZ-1057 · Grow the Pilots & Handover bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1051, QUIZ-1056
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -900,6 +900,8 @@ About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 
 - The citation entry diff reads 72 added, 0 changed, 0 removed
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 72 questions appended, 18 a tier, to 112. No cell is empty: the grid reads 23, 20, 32, 20 and 17, and the no-empty-cell guard ships in this diff. The floor is ratcheted from 4 to 17. A pre-append key review of all 360 authored questions by five fresh agents found no wrong key and made 43 fixes: 5 defensible distractors, 7 folklore roles dropped, 8 overclaims and 25 giveaways, with two questions fixed twice. All gates read 0 flagged after 13 form fixes. The entry diff reads 72 added, 0 changed, 0 removed.
 
 ---
 
@@ -1746,7 +1748,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1054 | Evidence for the thinnest Pilots & Handover categories | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1055 | Take the remaining Pilots & Handover categories to the gate | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1056 | Map the Pilots & Handover ledger to the bank at L4 | E73 Pilots & Handover Bank Depth | P2 | Yes |
-| QUIZ-1057 | Grow the Pilots & Handover bank, round 1 of five | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1057 | Grow the Pilots & Handover bank, round 1 of five | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1058 | Offer the Pilots & Handover topics in the picker | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1059 | Grow the Pilots & Handover bank, round 2 of five | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1060 | Grow the Pilots & Handover bank, round 3 of five | E73 Pilots & Handover Bank Depth | P2 | No |
