@@ -2568,6 +2568,22 @@ in the tab bar and in the browser history.
 
 ---
 
+### QUIZ-1146 · Keep the case of an acronym in a topic name
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the user's screenshot of the track page on 2026-12-21, while
+the cards were aligned. The card for Reviewing AI-Generated Code says "Ai
+reviewers". `sentenceCase` in `frontend/src/progress.ts` lowers every letter
+after the first, so each acronym in a category name shows in the wrong case. At
+least eight category names carry one, such as "Queries & SQL" and "CSS & Layout".
+
+**Value alone:** a player reads each topic name as it is spelled, on the track
+card, the chapter and the progress page.
+
+**Acceptance Criteria:**
+- "AI Reviewers" shows as "AI reviewers", and "Queries & SQL" shows as "Queries & SQL"
+- "Provider APIs & Documentation" shows as "Provider APIs & documentation"
+- "JavaScript & the DOM" keeps the case of both names
+
 ## E63 — Lessons First Track Page
 
 **E63 is complete, 2026-11-29.** The track page is a table of contents: each branch card is one link to its chapter, with a topic bar, "N of M topics done" and "Lessons x of y · Quiz N%". No rung name shows, and "Pick topics" is gone. The chapter shows each topic's lessons as rows, with "Quiz this topic" and "Quiz the whole branch". A sitting on one topic passes it at 8 of 10 (migration `011_topic_pass.sql`), and a branch is complete only with its lessons and its quiz threshold. Backend Developer is hidden until it has lessons, so `/` opens AI-Assisted Developer. The full suite passes: domain 1005, server 374, frontend 1400, e2e 48. The `interface-review` fixed one finding, the topic in each topic quiz button's screen reader name. The `adversarial-pr-review` ran 8 hunters and 5 refuters: 14 of 15 findings survived. Three major ones were fixed: a spent topic now recycles (`ad15c9ad`), and route and page tests now cover the lesson gate and the topic replay. QUIZ-893 to QUIZ-897 hold the 11 minor ones.
@@ -3957,5 +3973,6 @@ scroll.
 | QUIZ-1139 | Lay out the progress page for a phone | E81 Progress Everyone Can Read | P3 | Yes |
 | QUIZ-1140 | Decide what a branch completed before attempts were kept shows | E78 Progress You Can See | P2 | Yes |
 | QUIZ-1141 | Decide whether the next lesson shows before any quiz | E78 Progress You Can See | P3 | Yes |
+| QUIZ-1146 | Keep the case of an acronym in a topic name | E47 Track Page Polish | P3 | No |
 **Shipped:** 2026-12-19. Row `solution_scoping-48` now reads "Using prototype code as production code", as its sources [60] and [61] describe. The bank explanation in `senior.ts` and two lesson strings carried the same reversed wording and now match the row. The citations are regenerated (`d26c342d`).
 
