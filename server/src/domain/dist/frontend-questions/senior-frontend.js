@@ -9,7 +9,7 @@ const seniorFrontendQuestions = [
         c: 'Forced reflow',
         e: 'Stylesheet reparse',
         mmr: 350,
-        tags: ['Browser', 'Performance', 'Rendering'],
+        tags: ['Rendering & Runtime Performance', 'Performance'],
         explanation: 'The browser batches style writes and flushes them lazily. Reading a geometric property like offsetWidth ' +
             'needs an up-to-date answer, so it forces that pending work to flush first. Interleaving a read with a ' +
             'write on every iteration therefore runs layout 200 times instead of once. Reading all the widths first, ' +
@@ -23,7 +23,7 @@ const seniorFrontendQuestions = [
         c: 'Route-based chunks',
         e: 'Separate build targets',
         mmr: 350,
-        tags: ['Performance', 'Build Tools'],
+        tags: ['Frameworks & Tooling', 'Build Tools'],
         explanation: 'Splitting the bundle along route boundaries means the login page downloads only its own chunk, and the ' +
             'rest arrives on demand once the user is in. A dynamic import is how that split is expressed in code. ' +
             'Compiling each class to its own file multiplies requests without reducing what the login page needs. ' +
@@ -38,7 +38,7 @@ const seniorFrontendQuestions = [
         c: 'Real-world conditions',
         e: 'Lighthouse aggregate',
         mmr: 350,
-        tags: ['Performance', 'Core Web Vitals'],
+        tags: ['Load & Field Performance', 'Core Web Vitals'],
         explanation: 'A lab run is one synthetic device on one throttled connection with no advertising, no consent banner and ' +
             'a warm cache. Field data is what real users on real devices actually experienced, including the ' +
             'late-loading content that shifts layout. The two measure the same metric under different conditions, so ' +
@@ -53,7 +53,7 @@ const seniorFrontendQuestions = [
         c: 'Shadow DOM',
         e: 'Inheritance blocking',
         mmr: 350,
-        tags: ['Web Components', 'Browser', 'CSS'],
+        tags: ['CSS & Layout', 'Web Components'],
         explanation: 'A shadow root gives the widget its own style tree. Selectors written outside cannot reach into it, and ' +
             'the widget\'s own rules cannot leak out, which is exactly the boundary a third-party embed needs. The ' +
             'Virtual DOM is a framework technique for computing updates and does nothing about styling. Inherited ' +
@@ -68,7 +68,7 @@ const seniorFrontendQuestions = [
         c: 'CommonJS exports',
         e: 'Lazy evaluation',
         mmr: 350,
-        tags: ['Build Tools', 'Performance', 'JavaScript'],
+        tags: ['Frameworks & Tooling', 'Build Tools'],
         explanation: 'Tree shaking works by reading the import and export statements statically, before anything runs. A ' +
             'package published as CommonJS exports through require and module.exports, which are ordinary runtime ' +
             'expressions, so the bundler cannot prove which parts are unused and keeps all of it. Publishing an ES ' +
@@ -83,7 +83,7 @@ const seniorFrontendQuestions = [
         c: 'Empty shell',
         e: 'Stale cache',
         mmr: 350,
-        tags: ['Rendering', 'Performance', 'Frameworks'],
+        tags: ['Frameworks & Tooling', 'Performance'],
         explanation: 'A client-rendered app returns an almost empty HTML document with a script tag, and the content only ' +
             'exists once that script has run. A crawler that does not execute JavaScript, or gives up before the app ' +
             'finishes, indexes the shell and finds nothing. Rendering on the server, or prerendering at build time, ' +
@@ -97,7 +97,7 @@ const seniorFrontendQuestions = [
         c: 'Roles and states',
         e: 'Tab ordering',
         mmr: 350,
-        tags: ['Accessibility', 'ARIA', 'HTML'],
+        tags: ['Accessibility', 'ARIA'],
         explanation: 'A div-based dropdown looks like a dropdown and announces as nothing. ARIA supplies the role that says ' +
             'what the widget is and the states that say what it is currently doing, such as expanded or selected, ' +
             'which a native select element would have conveyed by itself. ARIA describes; it does not behave, so the ' +
@@ -111,7 +111,7 @@ const seniorFrontendQuestions = [
         c: 'Service Worker',
         e: 'Off-thread scripts',
         mmr: 350,
-        tags: ['Browser', 'Web APIs', 'PWA'],
+        tags: ['JavaScript & the DOM', 'PWA'],
         explanation: 'A service worker sits between the page and the network as a proxy the site installs. It intercepts each ' +
             'fetch and can answer from a cache it controls, so the app keeps working with no connection at all. A web ' +
             'worker sounds similar and is unrelated: it runs script off the main thread and has no part in the network ' +
@@ -125,7 +125,7 @@ const seniorFrontendQuestions = [
         c: 'CSS containment',
         e: 'Variable isolation',
         mmr: 350,
-        tags: ['CSS', 'Performance', 'Rendering'],
+        tags: ['Rendering & Runtime Performance', 'Performance'],
         explanation: 'The contain property promises the browser that a subtree is independent, so a change inside it cannot ' +
             'affect geometry or painting outside it. With layout and paint containment the ticker\'s update is scoped ' +
             'to its own box and the rest of the page is skipped. Scoping styles is about which selectors match, not ' +
@@ -140,7 +140,7 @@ const seniorFrontendQuestions = [
         c: 'Promise allSettled',
         e: 'Sequential awaits',
         mmr: 350,
-        tags: ['JavaScript', 'Async', 'Promises'],
+        tags: ['JavaScript & the DOM', 'Promises'],
         explanation: 'allSettled waits for every promise and reports each outcome separately, so five widgets render and the ' +
             'sixth shows an error. all rejects the moment any one fails, discarding the five results you already had. ' +
             'race resolves on whichever finishes first and ignores the rest, and awaiting each in turn gives up the ' +
