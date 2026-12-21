@@ -1275,7 +1275,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 
 ## E75 — Concurrency Bank Depth
 
-**Closed:** 2026-12-21. The bank holds 400 questions, 100 in each tier, in six categories of 68, 65, 68, 65, 66 and 68, with no empty cell, on an L4 ledger of 139 rows. Locks & Deadlock and Async & Message Passing ran out of claims with a fresh facet in round 5, each two questions short, so four questions went to the other categories, one a tier. A research pass for those two categories waits on the Consensus quota, which ran out during E76. Each round got a fresh key read before its commit. They fixed six wrong keys, all in round 5, and about 30 near-copies and overstated questions. A fresh read of the 400 final keys, one agent a tier, found no wrong key and fixed twelve weaker questions, in `097e5da0`. Two of those rewrites copied a stem in another tier, which the citation generator caught. The adversarial review ran three hunters on the 370-line code diff. Three findings survived refutation. The move of `drafted-topics.test.js` off Frontend left no test on the tag fallback of a bank with no categories, fixed in `6fad462b` with a test that a first-tag-only mutant fails. A comment cited the wrong ticket, fixed in the same commit. `append-questions.mjs` writes invalid TypeScript after a trailing comment, filed as QUIZ-1143. The full `npm test` passed before the final key read, and the domain and server suites passed after it and after the test fix. The bank has no lessons, so the 139 claims have no lesson that teaches them. No lesson epic is filed.
+**Closed:** 2026-12-21. The bank holds 400 questions, 100 in each tier, in six categories of 68, 65, 68, 65, 66 and 68, with no empty cell, on an L4 ledger of 139 rows. Locks & Deadlock and Async & Message Passing ran out of claims with a fresh facet in round 5, each two questions short, so four questions went to the other categories, one a tier. A research pass for those two categories, QUIZ-1144, waits on the Consensus quota, which ran out during E76. Each round got a fresh key read before its commit. They fixed six wrong keys, all in round 5, and about 30 near-copies and overstated questions. A fresh read of the 400 final keys, one agent a tier, found no wrong key and fixed twelve weaker questions, in `097e5da0`. Two of those rewrites copied a stem in another tier, which the citation generator caught. The adversarial review ran three hunters on the 370-line code diff. Three findings survived refutation. The move of `drafted-topics.test.js` off Frontend left no test on the tag fallback of a bank with no categories, fixed in `6fad462b` with a test that a first-tag-only mutant fails. A comment cited the wrong ticket, fixed in the same commit. `append-questions.mjs` writes invalid TypeScript after a trailing comment, filed as QUIZ-1143. The full `npm test` passed before the final key read, and the domain and server suites passed after it and after the test fix. The bank has no lessons, so the 139 claims have no lesson that teaches them. No lesson epic is filed.
 
 Filed on 2026-12-20, when the user asked to take the banks that still hold 40 questions to 400. This epic takes `domain/src/concurrency-questions/` from 40 questions to 400 across declared categories, on an L4 ledger. E26 is the template, ticket for ticket. E22 is the template for the first ticket, which opens the ledger. The rules of E26 apply.
 
@@ -1539,6 +1539,19 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
 
 **Shipped:** 72 questions appended, 18 a tier, to 400. The grid reads 68, 65, 68, 65, 66, 68, and the floor is ratcheted to 65. Locks & Deadlock and Async & Message Passing ran out of claims with a fresh facet, each two questions short, so four questions went to Races, Memory Model and Performance, one a tier. No near-copy filled the gap. Ten claims carry five questions, the ceiling. A fresh key read found six wrong keys, the most of any round, all swapped so that `c` is correct, and fixed two near-copies and one overstated setup. The entry diff reads 72 added, 0 changed, 0 removed. A research pass for Locks and Async waits on the Consensus quota.
+
+---
+
+### QUIZ-1144 · Research fresh claims for Concurrency Locks & Deadlock and Async & Message Passing
+**Type:** Research | **Priority:** P3
+**Depends on:** the Consensus search quota, which ran out on 2026-12-21
+
+**Discovered by:** QUIZ-1090 on 2026-12-21. Round 5 ran out of claims with an unasked fact in Locks & Deadlock and in Async & Message Passing, two questions short in each, so four questions went to Races & Atomicity, Memory Model & Lock-Free and Performance & Scaling. The categories end at 68, 65, 68, 65, 66 and 68. A deepening pass aimed at those two lines can add the claims that even the split. Revisit when the Consensus quota resets.
+
+**Acceptance Criteria:**
+- At least four new keyable claims across Locks & Deadlock and Async & Message Passing, graded in `docs/research/practice/concurrency.md`
+- Four questions keyed to them, so no category holds fewer than 66 questions
+- The final key read of the new questions finds no wrong key
 
 ---
 
@@ -1872,6 +1885,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1088 | Grow the Concurrency bank, round 3 of five | E75 Concurrency Bank Depth | P2 | Yes|
 | QUIZ-1089 | Grow the Concurrency bank, round 4 of five | E75 Concurrency Bank Depth | P2 | Yes|
 | QUIZ-1090 | Grow the Concurrency bank, round 5 of five | E75 Concurrency Bank Depth | P2 | Yes|
+| QUIZ-1144 | Research fresh claims for Concurrency Locks & Deadlock and Async & Message Passing | E75 Concurrency Bank Depth | P3 | No |
 | QUIZ-1091 | Group the Frontend bank into categories | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1092 | Hold the Frontend tiers level and ratchet a per-category floor | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1093 | Take the Frontend ledger to L3 | E76 Frontend Bank Depth | P2 | Yes|
