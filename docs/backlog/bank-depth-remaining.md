@@ -1688,7 +1688,7 @@ About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 
 ---
 
 ### QUIZ-1099 · Offer the Frontend topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1098
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1699,6 +1699,8 @@ Turn on `topicsPickable` for the bank, as QUIZ-340 did.
 - The lobby offers the categories of the bank
 - `server/tests/drafted-topics.test.js` covers the bank
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** `frontend-quiz.definition.ts` sets `topicsPickable: true`, and `frontend` left `UNDER_CONVERSION`, so `UNDER_CONVERSION` is empty again. `drafted-topics.test.js` covers every categorized bank through that set (18 passed). Each category held at least 17 questions after round 1, with no empty cell. The interface review found no actionable finding: the longest label, Rendering & Runtime Performance, is shorter than labels the shared picker already shows, such as Decomposition & Service Boundaries. The rendered picker was not checked.
 
 ---
 
@@ -1866,7 +1868,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1096 | Take the remaining Frontend categories to the gate | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1097 | Map the Frontend ledger to the bank at L4 | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1098 | Grow the Frontend bank, round 1 of five | E76 Frontend Bank Depth | P2 | Yes|
-| QUIZ-1099 | Offer the Frontend topics in the picker | E76 Frontend Bank Depth | P2 | No |
+| QUIZ-1099 | Offer the Frontend topics in the picker | E76 Frontend Bank Depth | P2 | Yes|
 | QUIZ-1100 | Grow the Frontend bank, round 2 of five | E76 Frontend Bank Depth | P2 | No |
 | QUIZ-1101 | Grow the Frontend bank, round 3 of five | E76 Frontend Bank Depth | P2 | No |
 | QUIZ-1102 | Grow the Frontend bank, round 4 of five | E76 Frontend Bank Depth | P2 | No |
