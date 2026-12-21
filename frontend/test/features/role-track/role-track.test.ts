@@ -218,12 +218,19 @@ describe('RoleTrack branch card', () => {
     expect(totalsText).toBe('Lessons coming soon · 0/1 topic quizzes');
   });
 
-  it('shows the whole-branch quiz on its own line', async () => {
+  it('offers the whole-branch quiz as one button, with the latest score once taken', async () => {
     const wrapper = await mountWith(PROMPTING, { ...PROMPTING, id: 'agentic-coding', branchQuiz: summary(6) });
 
-    const branchQuizLines = wrapper.findAll('.branch__branch-quiz');
-    const texts = branchQuizLines.map(line => line.text());
-    expect(texts).toEqual(['Whole-branch quiz · Not attempted', 'Whole-branch quiz · 6/10 (60%)']);
+    const buttons = wrapper.findAll('.branch__branch-quiz-start').map(button => button.text());
+    const scores = wrapper.findAll('.branch__branch-quiz-score').map(score => score.text());
+    expect([buttons, scores]).toEqual([['Take the whole-branch quiz', 'Retake the whole-branch quiz'], ['Latest 6/10 (60%)']]);
+  });
+
+  it('names the branch in each whole-branch quiz button for a screen reader', async () => {
+    const wrapper = await mountWith(PROMPTING, { ...PROMPTING, id: 'agentic-coding', label: 'Agentic Coding', branchQuiz: summary(6) });
+
+    const labels = wrapper.findAll('.branch__branch-quiz-start').map(button => button.attributes('aria-label'));
+    expect(labels).toEqual(['Take the whole-branch quiz: Prompting', 'Retake the whole-branch quiz: Agentic Coding']);
   });
 
   it('draws no topic rows on a branch that sends no topics', async () => {

@@ -167,10 +167,19 @@
                   </div>
                 </li>
               </ul>
-              <!-- QUIZ-1119. The whole-branch quiz on its own line, apart from the topics. -->
-              <p v-if="branch.questionerType" class="branch__branch-quiz">
-                Whole-branch quiz · {{ branch.branchQuiz ? scoreText(branch.branchQuiz.latest) : 'Not attempted' }}
-              </p>
+              <!-- QUIZ-1119. The whole-branch quiz: one button that says whether it was taken, and its latest score once. -->
+              <div v-if="branch.questionerType" class="branch__branch-quiz flex flex-wrap items-center gap-3">
+                <AppButton
+                  variant="secondary"
+                  class="branch__branch-quiz-start"
+                  :aria-label="`${branchQuizLabel(branch)}: ${branch.label}`"
+                  :disabled="starting !== undefined"
+                  @click="startType(branch.id, branch.questionerType, [])"
+                >
+                  {{ branchQuizLabel(branch) }}
+                </AppButton>
+                <span v-if="branch.branchQuiz" class="branch__branch-quiz-score">Latest {{ scoreText(branch.branchQuiz.latest) }}</span>
+              </div>
               <!-- QUIZ-1120. The next lesson, on the next-step card only. -->
               <a v-if="branch.id === nextStepId && branch.nextLesson" class="branch__next-lesson" :href="withTrack(`?lesson=${branch.nextLesson.id}`, properties.trackId)">
                 Next: {{ branch.nextLesson.title }} →
@@ -426,6 +435,10 @@ across thirteen banks, and a tag from one of them would narrow it to that
 branch while still reporting itself as a sitting across the role.
 */
 const startRoleTest = () => startType(ROLE_TEST, ROLE_TEST, []);
+const branchQuizLabel = (branch: { id: string; branchQuiz?: QuizSummary | null }): string => {
+  if (starting.value === branch.id) {return 'Starting…';}
+  return branch.branchQuiz ? 'Retake the whole-branch quiz' : 'Take the whole-branch quiz';
+};
 
 const redirecting = ref(false);
 
