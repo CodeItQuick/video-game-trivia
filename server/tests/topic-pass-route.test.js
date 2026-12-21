@@ -3,7 +3,7 @@ import { readyApp } from './support/app.js';
 import { getJson, sitDrafted, spendTopic } from './support/sittings.js';
 
 /**
-QUIZ-890. A sitting drafted to one topic passes it at 8 of 10 correct, and the
+QUIZ-890. A sitting drafted to one topic passes it at 7 of 10 correct, and the
 track says which topics a player passed.
 */
 const server = {};
@@ -33,17 +33,17 @@ const passedTopics = async playerId => {
 };
 
 describe('GET /api/track topic passes', () => {
-    it('passes a topic at 8 of 10 correct', async () => {
-        await sitDrafted(server.app, 'passer-8', ['Agent Loops & Tools'], 8);
-
-        const passed = await passedTopics('passer-8');
-        expect(passed).toEqual(['Agent Loops & Tools']);
-    });
-
-    it('does not pass a topic at 7 of 10 correct', async () => {
+    it('passes a topic at 7 of 10 correct', async () => {
         await sitDrafted(server.app, 'passer-7', ['Agent Loops & Tools'], 7);
 
         const passed = await passedTopics('passer-7');
+        expect(passed).toEqual(['Agent Loops & Tools']);
+    });
+
+    it('does not pass a topic at 6 of 10 correct', async () => {
+        await sitDrafted(server.app, 'passer-6', ['Agent Loops & Tools'], 6);
+
+        const passed = await passedTopics('passer-6');
         expect(passed).toEqual([]);
     });
 

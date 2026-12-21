@@ -3,7 +3,7 @@ const { neon } = require('@neondatabase/serverless');
 /**
 Which topics of a branch a player has passed. QUIZ-890.
 
-A topic is a bank category. A player passes it with at least 8 of 10 correct
+A topic is a bank category. A player passes it with at least 7 of 10 correct
 in one sitting drafted to that topic alone. A pass is never cleared: like a
 completed lesson, it records that the player once showed it.
 
@@ -144,7 +144,7 @@ class PostgresTopicPasses {
 /**
 QUIZ-890. Correct answers out of ten that pass a topic. The results screen shows the same mark.
 */
-const TOPIC_PASS_MARK = 8;
+const TOPIC_PASS_MARK = 7;
 
 // One per process, not one per app, for the reason answered-questions.js gives.
 const sharedMemory = new InMemoryTopicPasses();

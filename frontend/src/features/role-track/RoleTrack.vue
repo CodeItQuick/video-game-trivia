@@ -203,7 +203,7 @@ interface Topic {
   lessonCount: number;
   lessonsCompleted: number;
   /**
-  QUIZ-890. The player scored 8 of 10 in a sitting on this topic alone.
+  QUIZ-890. The player scored 7 of 10 in a sitting on this topic alone.
   */
   passed?: boolean;
 }
