@@ -3218,6 +3218,532 @@ The cost: the bank question and the lesson key on the row, so a reader who check
 - The claim text of `solution_scoping-48` matches its sources, read against [60] and [61]
 - The lesson and the bank question that cite the row still agree with it
 
+## E78 — Progress You Can See
+
+Filed on 2026-12-21 from a review of the track page and the How LLMs Work
+chapter. The reviewer completed one lesson and one topic quiz at 7 of 10, and
+the track page showed "Quiz 40%". The reviewer could not tell what that number
+measured. The review wrote acceptance criteria in six sections. The mockups
+for those sections are in the "Progress tracking mockups" canvas
+(https://claude.ai/artifact/XKkhUsBvfVKq5BWqLVgwBz).
+
+Today the site records three things: a completed lesson (`lesson_progress`,
+keyed by lesson id), a topic pass at 8 of 10 (`topic_pass`, QUIZ-890) and the
+MMR of each branch (`branch-progress.js`). It records no quiz attempt. So a
+topic quiz at 7 of 10 leaves no mark on the chapter or the card, and "Quiz N%"
+is the branch MMR as a share of its threshold (QUIZ-887).
+
+The review separates three measures:
+- **Lesson completion:** how much material the player covered.
+- **Quiz completion:** which quizzes the player took, whatever the score.
+- **Quiz performance:** how well the player scored.
+
+**Decisions (2026-12-21):**
+- The track card uses the compact layout of the mockup: each topic is a name
+  line with its count, its quiz mark and its latest score, over one mini bar a
+  lesson. The wide five-column card was rejected.
+- A topic pass stays, and its mark is 7 of 10, not 8. A topic is passed when
+  the best score of its quiz is 7 of 10 or more. The change shipped on
+  2026-12-21 in `server/src/topic-pass.js` and `GameOver.vue`. A sitting at 7
+  before that date recorded no pass, so it does not count.
+
+**Not decided:** QUIZ-1121 drops the MMR threshold (QUIZ-891) from branch
+completion. The user must accept that before QUIZ-1121 starts. The other
+tickets do not need it.
+
+E79 to E81 hold the progress page, saved progress and accessibility.
+QUIZ-1122, QUIZ-1123 and QUIZ-1124 moved to them on 2026-12-21.
+
+**The measure.** A player who completes one lesson and one topic quiz at 7 of
+10 sees `1/5`, a check and `7/10 (70%)` on that topic, on the track card and on
+the chapter, with no unexplained percentage.
+
+### QUIZ-1115 · Record each finished topic quiz and show it on the chapter
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the progress review on 2026-12-21. A topic quiz at 7 of 10
+left no mark on the chapter, because the site stores only a pass at 8 of 10.
+
+**Value alone:** after a topic quiz, the chapter shows that the player took it
+and the score, whatever the score.
+
+**Work:**
+- Store one attempt for each topic sitting that reaches its last question: player, branch, topic, correct, total and finish time. A migration adds the store, and the deploy runs it first
+- Send the latest attempt of each topic with `/api/track`
+- Beside the topic quiz button on the chapter, show a check and the latest score, for example `7/10 (70%)`
+- Change the button text from "Quiz this topic" to "Retake quiz" after the first attempt
+
+**Acceptance Criteria:**
+- A topic sitting at 4 of 10 shows a check and `4/10 (40%)`
+- A sitting left before its last question records no attempt
+- A retake replaces the latest score on the chapter
+- A topic with no attempt shows an empty mark, not `0%`
+- A stored `topic_pass` row shows as a completed quiz after the deploy
+- The check has a text name for a screen reader, for example "Topic quiz completed, latest score 7 out of 10"
+- `npm run check:schema` passes after the migration
+
+### QUIZ-1116 · Show the best score, the attempts and the last date of a topic quiz
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1115
+**Discovered by:** the progress review on 2026-12-21. A retake at a lower
+score must not hide the better score.
+
+**Value alone:** a player who retakes a topic quiz sees their best score and
+how often they tried.
+
+**Work:**
+- Under the latest score on the chapter, show the best score, the number of attempts and the date of the latest attempt
+
+**Acceptance Criteria:**
+- Attempts of 7 of 10, then 5 of 10, show `5/10 (50%)` as latest and `7/10 (70%)` as best
+- A retake does not change the count of topic quizzes completed
+- Every score shows as `7/10 (70%)` where it appears
+
+### QUIZ-1117 · List the past attempts of a quiz
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1115
+**Discovered by:** the progress review on 2026-12-21.
+
+**Value alone:** a player can see each earlier attempt of a quiz, with its
+score and time.
+
+**Work:**
+- Add a history view, opened from a finished quiz on the chapter, that lists each attempt with its finish time and score, and marks the latest and the best
+- Keep topic quizzes, branch quizzes and role tests in separate lists
+
+**Acceptance Criteria:**
+- Two attempts show two rows, newest first
+- An attempt of a topic quiz does not show in the list of the branch quiz
+
+### QUIZ-1118 · Record the whole-branch quiz the same way
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1115
+**Discovered by:** the progress review on 2026-12-21. The whole-branch quiz
+changes the MMR only, so the chapter cannot say whether the player took it.
+
+**Value alone:** the chapter shows whether the player took the whole-branch
+quiz, and the score, apart from the topic quizzes.
+
+**Work:**
+- Store an attempt for each whole-branch sitting that reaches its last question
+- Beside "Quiz the whole branch", show "Not attempted", or a check with the latest score, the best score and the attempts
+
+**Acceptance Criteria:**
+- A branch sitting at 6 of 10 shows a check and `6/10 (60%)` beside the branch quiz button
+- A branch sitting does not change any topic quiz mark
+
+### QUIZ-1119 · Show each topic as a row of lesson bars on the track card
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1115
+**Discovered by:** the progress review on 2026-12-21. A lesson done shows on
+the card only when its whole topic is done, so two minutes of reading leave the
+card the same.
+
+**Value alone:** each completed lesson changes the track card at once.
+
+**Work:**
+- Replace the one bar of topic segments with one row for each topic, in the compact layout of the mockup: the topic name, its lesson count, its quiz mark and its latest score, over one bar for each lesson
+- Replace "N of M topics done" and "Lessons x of y · Quiz N%" with `x/29 lessons · y/6 topic quizzes`
+- Add a whole-branch quiz line under the topic rows
+- Make each topic name a link to its section on the chapter
+- Give each lesson bar a tooltip on hover and on focus with the lesson title and its status
+
+**Acceptance Criteria:**
+- One lesson done of five fills one bar of five, also out of order
+- A topic with no quiz attempt shows an empty mark and "—", not `0%`
+- Not started, started and complete topics differ by more than color
+- Each topic row has a screen reader name, for example "Sampling & reproducibility: 1 of 5 lessons completed"
+- At 390 px wide, each topic name and count stays on one line, and the card does not scroll sideways
+
+### QUIZ-1120 · Name the next lesson on the track page
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the progress review on 2026-12-21. The "Next step" label
+names a branch, not the activity to do next.
+
+**Value alone:** a returning player continues with one click from the track
+page.
+
+**Work:**
+- On the next-step branch card, show a link to the first lesson not yet completed in reading order, with its title
+
+**Acceptance Criteria:**
+- After "What temperature changes", the link reads "Next: Temperature zero still varies" and opens that lesson
+- A branch with all its lessons complete shows no lesson link
+
+### QUIZ-1121 · Complete a topic and a branch on completed lessons and quizzes
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1118
+**Discovered by:** the progress review on 2026-12-21. Its criteria say that a
+topic is complete when its lessons and its quiz are completed, and a branch
+when its topics and its whole-branch quiz are completed. Today a branch needs
+the MMR threshold (QUIZ-891).
+
+**Decided (2026-12-21):** a topic still needs a pass, now at 7 of 10 (E78
+decisions). A low score earns the quiz check of QUIZ-1115, but not a complete
+topic.
+
+**Not decided:** the branch rule changes the E63 decision. Do not start this
+ticket until the user accepts the change.
+
+**Value alone:** "complete" means one rule that a player can read on the page.
+
+**Work:**
+- Keep the topic rule: all its lessons complete and a pass at 7 of 10
+- A branch is complete when all its topics are complete and its whole-branch quiz has an attempt
+- Use the same rule for the track header count and the next-step branch
+
+**Acceptance Criteria:**
+- A topic with five lessons complete and one attempt at 4 of 10 is not complete, and its quiz shows a check
+- A branch with all topics complete and no whole-branch attempt is not complete
+- A completed quiz does not mark any lesson complete
+
+### QUIZ-1125 · Record each role-wide test and list it in its own history
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1115, QUIZ-1117
+**Discovered by:** the progress review on 2026-12-21, section 3. Its criteria say
+that topic quizzes, branch quizzes and role-wide tests keep separate histories.
+QUIZ-1115 and QUIZ-1118 record the first two, and nothing records the role test.
+
+**Value alone:** a player sees each 10-question role test they took, apart from
+their branch and topic quizzes.
+
+**Work:**
+- Store an attempt for each role-wide test that reaches its last question
+- Add a role test list to the history view of QUIZ-1117
+
+**Acceptance Criteria:**
+- A role test at 6 of 10 shows in the role test list only
+- A role test left before its last question records no attempt
+
+## E79 — The Progress Page
+
+Filed on 2026-12-21 from boards 4 and 7 of the "Progress tracking mockups"
+canvas (https://claude.ai/artifact/XKkhUsBvfVKq5BWqLVgwBz). Board 4 shows the
+progress measures of a branch and of the role. Board 7 puts them on one "Your
+progress" page, opened from the chapter. E78 records the quizzes and draws the
+track card and the chapter. This epic gives the measures their own page.
+
+**Decisions (2026-12-21):**
+- QUIZ-1122 and QUIZ-1123 moved here from E78, with the same ids.
+- The progress page opens from the chapter, at `?progress=<area>`.
+
+**The measure.** From the chapter, one click shows lesson completion, quiz
+completion and quiz score as separate numbers, each with a label, and the page
+says how each number is calculated.
+
+### QUIZ-1126 · Open a progress page for a branch from the chapter
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the progress review on 2026-12-21, board 7. The chapter
+shows counts in one line, and no page explains them.
+
+**Value alone:** a player opens one page that says how far they are in a
+branch, from data the site already has.
+
+**Work:**
+- Add a "See your progress" link to the chapter header
+- Add a page at `?progress=<area>` that shows lessons completed and topics complete, from the data `/api/track` sends now
+- Give each number a short label that says what it measures
+- Add "Back to the lessons", which opens the chapter
+
+**Acceptance Criteria:**
+- How LLMs Work with one lesson complete shows `1/29` lessons and `0/6` topics complete
+- "Back to the lessons" opens `?lessons=llm_fundamentals`
+- An unknown area shows the same not-found state as the chapter
+
+### QUIZ-1127 · Show each topic as a row on the progress page
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1126, QUIZ-1115, QUIZ-1116
+**Discovered by:** the progress review on 2026-12-21, board 7.
+
+**Value alone:** a player sees, for each topic, the lessons done, the quiz
+taken and the scores, in one table.
+
+**Work:**
+- Add a table with one row a topic: the topic name as a link to its chapter section, one bar a lesson with the count, the quiz status, the latest score, the best score with the number of attempts, and the topic status
+
+**Acceptance Criteria:**
+- A topic with no attempt shows "Not attempted" and "—" for both scores
+- Attempts of 7 of 10 and then 5 of 10 show `5/10 (50%)` as latest and `7/10 (70%) · 2 tries` as best
+- The table is a `<table>` with a header row
+
+### QUIZ-1122 · Show the progress measures of a branch apart, each with a label
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1118, QUIZ-1126
+**Discovered by:** the progress review on 2026-12-21. "Quiz 40%" did not say
+what it measured.
+
+**Value alone:** a player reads lesson completion, quiz completion and quiz
+score as separate numbers.
+
+**Work:**
+- On the progress page (QUIZ-1126), show lessons completed, topic quizzes completed, the average latest topic score, topics complete and the whole-branch quiz, each with a short label that says what it measures
+- Remove "Quiz N%" from the chapter header and the track card
+
+**Acceptance Criteria:**
+- One lesson and one topic quiz at 7 of 10 on How LLMs Work show `1/29`, `1/6`, `70%`, `0/6` and "Not attempted"
+- The average uses the latest attempt of each attempted topic and leaves out topics with no attempt
+- A completed lesson does not change the average score
+
+
+### QUIZ-1128 · Say how the progress numbers are calculated
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1122
+**Discovered by:** the progress review on 2026-12-21, board 4. The criteria ask
+that a combined number have a documented calculation on the page.
+
+**Value alone:** a player can check each number on the progress page against
+its rule.
+
+**Work:**
+- Add an open disclosure, "How these numbers are calculated", with one line for each number on the page
+- Include the topic rule: all lessons complete and a pass at 7 of 10
+
+**Acceptance Criteria:**
+- Each number on the progress page has a line in the disclosure
+- The disclosure says that a lesson never changes a score, and a quiz never marks a lesson complete
+
+### QUIZ-1123 · Show the role measures apart, and say how the role score is calculated
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1122
+**Discovered by:** the progress review on 2026-12-21. E63 left open what the
+`/ 100` role score measures.
+
+**Value alone:** the track header shows lessons, topics, quizzes and branches
+as separate counts, and a combined number has its formula on the page.
+
+**Work:**
+- Show completed lessons, topics, quizzes and branches in the track header as four counts
+- If a combined percentage stays, add a disclosure under it that gives its formula
+- End the progress page (QUIZ-1126) with the same four counts and a link to the track
+
+**Acceptance Criteria:**
+- The four counts add up across every branch of the track
+- A retake does not change the quiz count
+
+
+## E80 — Progress That Stays
+
+Filed on 2026-12-21 from board 5 of the "Progress tracking mockups" canvas.
+Board 5 shows where progress is kept, what happens at sign-in, and what a
+second read of a lesson does.
+
+The site keeps all progress on the server. A guest is a GUID in
+`localStorage` (`frontend/src/player-identity.ts`), and an account is its
+Auth0 subject. `/api/claim` moves a guest's records to the account, but it
+answers `{ claimed: true }` with no counts. Lessons are stored by player and
+lesson id (`010_lesson_progress.sql`), so a second read or a new lesson order
+cannot change a count. No test proves that progress survives a reload or a new
+browser session.
+
+**Decisions (2026-12-21):**
+- QUIZ-1124 moved here from E78, with the same id.
+- The page does not say "synced N minutes ago". Nothing records a sync time.
+
+**The measure.** A player can see where their progress is kept, and nothing
+they did as a guest is lost at sign-in.
+
+### QUIZ-1129 · Prove that progress survives a reload and a new browser session
+**Type:** Spike | **Priority:** P2
+**Discovered by:** the progress review on 2026-12-21, board 5. Its criteria say
+that progress survives a refresh and a closed browser. Nothing tests either.
+
+**Value alone:** the team knows whether progress survives, and a test keeps it
+true.
+
+**Work:**
+- Add a Playwright test: complete a lesson, reload, and read `1/5` on the chapter. Then open a new context with the same storage state and read `1/5` again
+- Add a route test: two clients read `/api/track` for one account id and get the same counts
+- If a check fails, file a defect for it
+
+**Acceptance Criteria:**
+- Both tests pass, or a defect ticket exists for each one that fails
+
+### QUIZ-1130 · Say where progress is saved
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1126
+**Discovered by:** the progress review on 2026-12-21, board 5. A guest cannot
+tell that their progress lives on this device only.
+
+**Value alone:** a guest learns that signing in keeps their progress on every
+device.
+
+**Work:**
+- On the progress page, show "Saved on this device. Log in to keep it on every device." to a guest
+- Show "Saved to your account" to a signed-in player
+
+**Acceptance Criteria:**
+- A guest sees the first line with a "Log in" link, and a signed-in player sees the second
+- Neither line names a time
+
+### QUIZ-1131 · Tell a player what moved to their account at sign-in
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the progress review on 2026-12-21, board 5. A guest who signs
+in gets no sign that their progress came with them.
+
+**Value alone:** a player who signs in sees that their guest progress is on
+the account.
+
+**Work:**
+- Make `/api/claim` answer the number of lessons and quizzes that it moved
+- After sign-in, show "Added N lessons and M quizzes from this device to your account."
+
+**Acceptance Criteria:**
+- A guest with one completed lesson sees "Added 1 lesson from this device to your account."
+- A guest with nothing to move sees no message
+- A lesson that the account already holds is not counted
+
+### QUIZ-1124 · Move a guest's quiz attempts onto the account at sign-in
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1115
+**Discovered by:** the progress review on 2026-12-21. QUIZ-661 moves a guest's
+lessons at sign-in. The new attempt store needs the same move.
+
+**Value alone:** a player who signs in keeps the quiz attempts they made as a
+guest.
+
+**Work:**
+- At sign-in, move the guest's attempts to the account, as QUIZ-661 does for lessons
+
+**Acceptance Criteria:**
+- A guest with one attempt at 7 of 10 sees it on the chapter after sign-in, on a second device too
+- An attempt that the account already holds does not show twice
+
+
+### QUIZ-1132 · List the saved activity on the progress page
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1126, QUIZ-1115
+**Discovered by:** the progress review on 2026-12-21, board 5. Its criteria say
+that progress saves at once after a lesson or a quiz.
+
+**Value alone:** a player sees that each lesson and quiz they finished is
+saved, and when.
+
+**Work:**
+- On the progress page, list the last ten lesson completions and quiz attempts of the branch, newest first, each with its time
+- Use the `lesson_progress` stamps and the attempt store of QUIZ-1115
+
+**Acceptance Criteria:**
+- A lesson completed, then a quiz at 7 of 10, show as two rows with the quiz first
+- A second read of a completed lesson adds no row
+
+### QUIZ-1133 · Say that a second read of a lesson changes nothing
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the progress review on 2026-12-21, board 5. Its criteria say
+that a revisit does not add to a count.
+
+**Value alone:** a player who reads a lesson again knows that their progress
+stays the same.
+
+**Work:**
+- On a completed lesson, show "You completed this lesson on <date>. Reading it again does not change your progress."
+
+**Acceptance Criteria:**
+- A completed lesson shows the line with its completion date
+- After a second read, the topic count is the same
+
+## E81 — Progress Everyone Can Read
+
+Filed on 2026-12-21 from board 6 of the "Progress tracking mockups" canvas.
+Board 6 shows progress states that do not depend on color, the screen reader
+names, the next activity, and the phone layout.
+
+**Decisions (2026-12-21):**
+- A topic has three states: Not started (an empty ring), In progress (a half
+  ring) and Complete (a check). Each state also shows its word.
+- QUIZ-1119 names the rows of the track card. This epic covers the chapter and
+  the progress page.
+
+**The measure.** Every progress state can be read without color, by a screen
+reader, and on a 390 px phone.
+
+### QUIZ-1134 · Give each topic a status of icon and word
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the progress review on 2026-12-21, board 6. Topic states now
+differ by color alone.
+
+**Value alone:** a player who cannot tell the colors apart still reads each
+topic's state.
+
+**Work:**
+- Show Not started, In progress or Complete, with its icon and its word, on the track card, the chapter and the progress page
+
+**Acceptance Criteria:**
+- In grayscale, the three states still differ
+- A topic with one lesson complete shows "In progress"
+
+### QUIZ-1135 · Show an empty mark on each incomplete lesson row
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the progress review on 2026-12-21, section 2. The criteria
+ask for an empty indicator on each incomplete lesson. A chapter row shows a
+check when complete and nothing when not.
+
+**Value alone:** a player sees at a glance which lessons are left.
+
+**Work:**
+- On the chapter, show an empty ring on each lesson row that is not complete, with the screen reader name "Not completed"
+
+**Acceptance Criteria:**
+- The five rows of a new topic show five empty rings
+- A completed lesson shows its check and no ring
+
+### QUIZ-1136 · Name every progress bar and quiz mark for a screen reader
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the progress review on 2026-12-21, board 6.
+
+**Value alone:** a screen reader user hears the same progress that a sighted
+player sees.
+
+**Work:**
+- Give each lesson bar group and each quiz mark on the chapter and the progress page `role="img"` and an `aria-label`
+
+**Acceptance Criteria:**
+- The topic row of Sampling & reproducibility reads "Sampling & reproducibility. 1 of 5 lessons completed. Topic quiz passed, latest score 7 out of 10, 70 percent."
+- No bar or mark is read twice
+
+### QUIZ-1137 · Update the counts on return without a reload
+**Type:** Feature | **Priority:** P3
+**Discovered by:** the progress review on 2026-12-21, board 6. Its criteria say
+that progress shows at once, with no manual refresh. Nobody checked a return by
+an in-page link.
+
+**Value alone:** a player who finishes a lesson sees the new count on the page
+they return to.
+
+**Work:**
+- Check first: complete a lesson, return by an in-page link, and read the chapter and the track card
+- If a count is stale, fetch it again on return
+
+**Acceptance Criteria:**
+- An e2e test reads `1/5` after the return, with no `page.reload()`
+
+### QUIZ-1138 · Lead the progress page with the next activity
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1126
+**Discovered by:** the progress review on 2026-12-21, board 6.
+
+**Value alone:** a player continues from the progress page with one click.
+
+**Work:**
+- Add a "Next up" banner with the first lesson not yet complete in reading order, its topic, its minutes and a Continue link
+
+**Acceptance Criteria:**
+- After "What temperature changes", the banner names "Temperature zero still varies"
+- A branch with every lesson complete names the first topic quiz not yet passed
+
+### QUIZ-1139 · Lay out the progress page for a phone
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1127
+**Discovered by:** the progress review on 2026-12-21, board 7, phone frame.
+
+**Value alone:** a player on a phone reads their progress with no sideways
+scroll.
+
+**Work:**
+- At 390 px wide, show the topic table as one card a topic, and the measures in two columns
+
+**Acceptance Criteria:**
+- At 390 px, the page does not scroll sideways
+- Each topic card keeps its status word, its bars, its count and its quiz status
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                           | Priority | Complete? |
@@ -3316,5 +3842,30 @@ The cost: the bank question and the lesson key on the row, so a reader who check
 | QUIZ-994 | A lesson of a shared branch links back to the first track that holds it | E69 Forward Deployment Engineer Track | P3 | Yes |
 | QUIZ-1009 | Draw the three role-test results screens from one component | E69 Forward Deployment Engineer Track | P3 | Yes |
 | QUIZ-1010 | Ledger row solution_scoping-48 states the prototype risk backwards | E69 Forward Deployment Engineer Track | P3 | Yes |
+| QUIZ-1115 | Record each finished topic quiz and show it on the chapter | E78 Progress You Can See | P2 | No |
+| QUIZ-1116 | Show the best score, the attempts and the last date of a topic quiz | E78 Progress You Can See | P3 | No |
+| QUIZ-1117 | List the past attempts of a quiz | E78 Progress You Can See | P3 | No |
+| QUIZ-1118 | Record the whole-branch quiz the same way | E78 Progress You Can See | P3 | No |
+| QUIZ-1119 | Show each topic as a row of lesson bars on the track card | E78 Progress You Can See | P2 | No |
+| QUIZ-1120 | Name the next lesson on the track page | E78 Progress You Can See | P3 | No |
+| QUIZ-1121 | Complete a topic and a branch on completed lessons and quizzes | E78 Progress You Can See | P3 | No |
+| QUIZ-1122 | Show the progress measures of a branch apart, each with a label | E79 The Progress Page | P3 | No |
+| QUIZ-1123 | Show the role measures apart, and say how the role score is calculated | E79 The Progress Page | P3 | No |
+| QUIZ-1124 | Move a guest's quiz attempts onto the account at sign-in | E80 Progress That Stays | P3 | No |
+| QUIZ-1125 | Record each role-wide test and list it in its own history | E78 Progress You Can See | P3 | No |
+| QUIZ-1126 | Open a progress page for a branch from the chapter | E79 The Progress Page | P2 | No |
+| QUIZ-1127 | Show each topic as a row on the progress page | E79 The Progress Page | P2 | No |
+| QUIZ-1128 | Say how the progress numbers are calculated | E79 The Progress Page | P3 | No |
+| QUIZ-1129 | Prove that progress survives a reload and a new browser session | E80 Progress That Stays | P2 | No |
+| QUIZ-1130 | Say where progress is saved | E80 Progress That Stays | P3 | No |
+| QUIZ-1131 | Tell a player what moved to their account at sign-in | E80 Progress That Stays | P3 | No |
+| QUIZ-1132 | List the saved activity on the progress page | E80 Progress That Stays | P3 | No |
+| QUIZ-1133 | Say that a second read of a lesson changes nothing | E80 Progress That Stays | P3 | No |
+| QUIZ-1134 | Give each topic a status of icon and word | E81 Progress Everyone Can Read | P2 | No |
+| QUIZ-1135 | Show an empty mark on each incomplete lesson row | E81 Progress Everyone Can Read | P3 | No |
+| QUIZ-1136 | Name every progress bar and quiz mark for a screen reader | E81 Progress Everyone Can Read | P2 | No |
+| QUIZ-1137 | Update the counts on return without a reload | E81 Progress Everyone Can Read | P3 | No |
+| QUIZ-1138 | Lead the progress page with the next activity | E81 Progress Everyone Can Read | P3 | No |
+| QUIZ-1139 | Lay out the progress page for a phone | E81 Progress Everyone Can Read | P3 | No |
 **Shipped:** 2026-12-19. Row `solution_scoping-48` now reads "Using prototype code as production code", as its sources [60] and [61] describe. The bank explanation in `senior.ts` and two lesson strings carried the same reversed wording and now match the row. The citations are regenerated (`d26c342d`).
 

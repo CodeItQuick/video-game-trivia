@@ -30,7 +30,7 @@ then a summary table for the tickets in that file. This file is the index.
 | [fixes-and-tech-debt.md](fixes-and-tech-debt.md) | Bug fixes, tech debt and refactors of the domain | E1, E2, E61, E62 |
 | [quizzes-and-banks.md](quizzes-and-banks.md) | The first question banks, the quizzes, bank licensing and topic selection | E3, E4, E12, E15 |
 | [platform-and-accounts.md](platform-and-accounts.md) | Persistence, candidate and HR features, security, profile, infrastructure, replayability and accounts | E5, E6, E7, E8, E9, E10, E11, E14 |
-| [role-tracks.md](role-tracks.md) | Role tracks, the AI-Assisted Developer track and the track page | E13, E24, E25, E45, E47, E63, E69 |
+| [role-tracks.md](role-tracks.md) | Role tracks, the AI-Assisted Developer track and the track page | E13, E24, E25, E45, E47, E63, E69, E78, E79, E80, E81 |
 | [bank-depth-backend.md](bank-depth-backend.md) | The backend banks at 400 questions each. All epics are complete | E16, E17, E18, E19, E20, E21, E22, E23 |
 | [bank-depth-ai.md](bank-depth-ai.md) | The twelve AI banks at 400 questions each. All epics are complete | E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E36, E37 |
 | [lesson-system-and-ui.md](lesson-system-and-ui.md) | The lesson format, games, progress and order, and the design system | E38, E40, E43, E44, E46, E48, E49, E50, E51 |
@@ -123,6 +123,10 @@ then a summary table for the tickets in that file. This file is the index.
 | E75 | Concurrency Bank Depth | Take the Concurrency bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
 | E76 | Frontend Bank Depth | Take the Frontend bank from 40 questions to 400 across declared categories, on an L4 ledger, as E26 did for Prompting. | [bank-depth-remaining.md](bank-depth-remaining.md) |
 | E77 | Customer Discovery Lessons | Write lessons for the 101 Customer Discovery claims that E70 keyed, and put all the lessons in five groups. | [lesson-content-fde.md](lesson-content-fde.md) |
+| E78 | Progress You Can See | Record every finished quiz, and show lesson completion, quiz completion and quiz score apart on the track page and the chapter. | [role-tracks.md](role-tracks.md) |
+| E79 | The Progress Page | Give each branch a progress page, opened from its chapter, that shows each measure with a label and says how it is calculated. | [role-tracks.md](role-tracks.md) |
+| E80 | Progress That Stays | Prove that progress survives a reload and a new session, say where it is saved, and show what moves to the account at sign-in. | [role-tracks.md](role-tracks.md) |
+| E81 | Progress Everyone Can Read | Make every progress state readable without color, by a screen reader and on a phone. | [role-tracks.md](role-tracks.md) |
 
 ---
 
