@@ -13,6 +13,7 @@ export const pilotDeliveryQuizDefinition: QuizDefinition = {
   questionerType: 'pilot-delivery',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: rankedGameOver({
     quizName: 'Pilots & Handover Quiz',
     ranks: [

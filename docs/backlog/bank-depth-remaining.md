@@ -906,7 +906,7 @@ About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 
 ---
 
 ### QUIZ-1058 · Offer the Pilots & Handover topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1057
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -917,6 +917,8 @@ Turn on `topicsPickable` for the bank, as QUIZ-340 did.
 - The lobby offers the categories of the bank
 - `server/tests/drafted-topics.test.js` covers the bank
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** `pilot-delivery-quiz.definition.ts` sets `topicsPickable: true`, and the bank leaves `UNDER_CONVERSION`, so `drafted-topics.test.js` now covers it. Every category holds 17 or more questions after round 1, and no cell is empty. The interface review found no finding: the shared picker renders the five labels, and no component code changed.
 
 ---
 
@@ -1749,7 +1751,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1055 | Take the remaining Pilots & Handover categories to the gate | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1056 | Map the Pilots & Handover ledger to the bank at L4 | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1057 | Grow the Pilots & Handover bank, round 1 of five | E73 Pilots & Handover Bank Depth | P2 | Yes |
-| QUIZ-1058 | Offer the Pilots & Handover topics in the picker | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1058 | Offer the Pilots & Handover topics in the picker | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1059 | Grow the Pilots & Handover bank, round 2 of five | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1060 | Grow the Pilots & Handover bank, round 3 of five | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1061 | Grow the Pilots & Handover bank, round 4 of five | E73 Pilots & Handover Bank Depth | P2 | No |

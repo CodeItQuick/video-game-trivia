@@ -10,6 +10,6 @@ QUIZ-405, `prompting` between QUIZ-332 and QUIZ-340, `llm-apis` between
 QUIZ-384 and QUIZ-392, `llm-evaluation` between QUIZ-371 and QUIZ-379, and `agent-specs` between
 QUIZ-474 and QUIZ-482.
 `ai-security` sat here between QUIZ-448 and QUIZ-456, `customer-discovery`
-between QUIZ-1011 and QUIZ-1019, `solution-scoping` between QUIZ-1024 and QUIZ-1032, and `systems-integration` between QUIZ-1037 and QUIZ-1045.
+between QUIZ-1011 and QUIZ-1019, `solution-scoping` between QUIZ-1024 and QUIZ-1032, `systems-integration` between QUIZ-1037 and QUIZ-1045, and `pilot-delivery` between QUIZ-1050 and QUIZ-1058.
 */
-export const UNDER_CONVERSION = new Set(['pilot-delivery', 'api-design']);
+export const UNDER_CONVERSION = new Set(['api-design']);
