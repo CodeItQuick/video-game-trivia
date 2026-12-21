@@ -86,7 +86,7 @@ describe('the floor under each Concurrency category', () => {
     // bought cannot be quietly spent later. QUIZ-1079 files it at 1, which is
     // the whole of Testing Concurrent Code after the retag.
     // Each round raises it to the new minimum category total.
-    const QUESTIONS_PER_CATEGORY = 30;
+    const QUESTIONS_PER_CATEGORY = 42;
 
     it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = CONCURRENCY_CATEGORIES.filter(

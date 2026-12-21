@@ -525,6 +525,204 @@ const concurrentNoviceQuestions = [
         tags: ['Performance & Scaling', 'Garbage Collection'],
         explanation: 'In a comparison of five OpenJDK 17 collectors, the low-pause collectors used more CPU, and they sometimes gave worse application latency than stop-the-world collectors. A study on Lucene found the same pattern. A low pause time does not guarantee low latency.'
     },
+    {
+        setup: 'A static race detector reads code without running it. Researchers ran a recent one on Linux, Redis and Firefox Android.',
+        question: 'What did it find in every codebase evaluated?',
+        a: 'No real races',
+        b: 'Only known races',
+        c: 'New real races',
+        e: 'Only false alarms',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Static Detection'],
+        explanation: 'Static race detection works on large industrial code. A recent detector found new races in every codebase evaluated, and developers confirmed or fixed more than 40 of them. At Facebook, developers fixed more than 2,500 issues that RacerD flagged in its first year.'
+    },
+    {
+        setup: 'One large company tracked the data races that its codebase kept producing over 18 months.',
+        question: 'About how many races arrived in that time?',
+        a: 'About ten',
+        b: 'About forty',
+        c: 'About four hundred',
+        e: 'About four thousand',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Race Arrival'],
+        explanation: 'At one company, 404 data races arrived over 18 months. A tool that pairs program analysis with a language model made patches for 224 of them, and developers accepted 193. New races keep arriving in a large codebase.'
+    },
+    {
+        setup: 'Researchers tested concurrent classes from the Java standard library under many thread schedules.',
+        question: 'How often did one violation show in those executions?',
+        a: 'In most runs',
+        b: 'In about half',
+        c: 'Tens in millions',
+        e: 'In every run',
+        mmr: 100,
+        tags: ['Races & Atomicity', 'Library Bugs'],
+        explanation: 'Systematic testing found a bug in Java\'s ConcurrentLinkedDeque and a liveness bug in AbstractQueuedSynchronizer. A preprint on JDK objects found that a violation can show in only tens of executions out of millions. A rare bug passes almost every ordinary test run.'
+    },
+    {
+        setup: 'Six student teams built search engines with fine-grained locks or with transactions. Experts then inspected the code.',
+        question: 'How many locks did the lock teams use?',
+        a: 'One global lock',
+        b: 'About ten',
+        c: 'Up to thousands',
+        e: 'Exactly two',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Lock Granularity'],
+        explanation: 'In code inspections of six student teams\' search engines, the teams that used locks used up to thousands of them. Experts found that code harder to understand than transactional code that did the same job.'
+    },
+    {
+        setup: 'On a Google Pixel 8 phone, low-priority threads blocked the UI thread, which draws the screen.',
+        question: 'For how long was the UI thread blocked at worst?',
+        a: 'About a microsecond',
+        b: 'About a millisecond',
+        c: 'About 200 milliseconds',
+        e: 'About a minute',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Priority Inversion'],
+        explanation: 'On a Google Pixel 8, a preprint measured the UI thread blocked for up to 210 ms by lower-priority threads. Priority inversions correlated strongly with janky frames. Priority inversion is not only a real-time problem.'
+    },
+    {
+        setup: 'A small test across operating systems compared Java\'s ReentrantLock with synchronized and ReentrantReadWriteLock.',
+        question: 'How did ReentrantLock do in that test?',
+        a: 'Slowest and steady',
+        b: 'Never the fastest',
+        c: 'Fastest but variable',
+        e: 'Always tied',
+        mmr: 100,
+        tags: ['Locks & Deadlock', 'Java Locks'],
+        explanation: 'A small cross-OS test found ReentrantLock fastest on average but the most variable. Collection benchmarks with 10 to 100 threads found that synchronized won some read and write mixes and ReentrantLock others. No Java lock is uniformly fastest.'
+    },
+    {
+        setup: 'Lock-free code must free removed nodes safely. Automatic reference counting was long argued too slow for it.',
+        question: 'Before one recent library, what gap to epoch-based reclamation remained?',
+        a: 'About 100x slower',
+        b: 'No gap left',
+        c: 'Up to 2x',
+        e: 'About 10x slower',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'Reference Counting'],
+        explanation: 'Automatic reference counting for lock-free code was long argued to be too slow. A recent C++ library matches hazard pointers and, in many cases, the fastest manual reclamation schemes. Before it, a gap of up to 2x to epoch-based reclamation remained. The benchmarks are by the authors of the technique.'
+    },
+    {
+        setup: 'Lock-free code can free memory by quiescent-state, epoch or hazard-pointer reclamation. A 2007 study compared all three fairly.',
+        question: 'Which single change could alter the fastest scheme?',
+        a: 'The code editor',
+        b: 'The source license',
+        c: 'The data structure',
+        e: 'Nothing, one won',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'Reclamation Schemes'],
+        explanation: 'The first fair comparison of quiescent-state, epoch and hazard-pointer reclamation found that no scheme is best everywhere. The data structure, the workload and the execution environment each changed which scheme was fastest. The study used 2007 hardware.'
+    },
+    {
+        setup: 'A benchmark on x86-64 processors timed atomic operations on cache lines in different states.',
+        question: 'How much did core choice change atomic latency?',
+        a: 'Not at all',
+        b: 'About tenfold',
+        c: 'About 1.5x',
+        e: 'About 100x',
+        mmr: 100,
+        tags: ['Memory Model & Lock-Free', 'Atomic Cost'],
+        explanation: 'On x86-64 processors from K10 to Westmere-EP, core choice and cache-line state changed atomic latency by about 1.5x and 1.3x on average. Tuning them raised throughput by 1.1x to 7.2x. An atomic costs more or less depending on where its cache line sits.'
+    },
+    {
+        setup: 'A teammate says the actor model, where actors share no memory and exchange messages, removes concurrency bugs.',
+        question: 'Which bugs do actor programs largely avoid?',
+        a: 'Logic errors',
+        b: 'Every bug',
+        c: 'Low-level races',
+        e: 'Protocol errors',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Actors'],
+        explanation: 'A study of 186 Akka bugs from Stack Overflow and GitHub found that actor programs avoid low-level data races but have their own concurrency bugs. Most of them were logic errors. The actor model does not remove concurrency bugs.'
+    },
+    {
+        setup: 'Researchers compared async/await in seven runtimes, including C#, JavaScript, Python asyncio and Rust Tokio.',
+        question: 'Which design decisions did the runtimes disagree on?',
+        a: 'Keyword spelling only',
+        b: 'Error message text',
+        c: 'Call start, cancellation',
+        e: 'None of them at all',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Async Semantics'],
+        explanation: 'Researchers compared seven runtimes: C#, JavaScript, Swift, Python asyncio, Trio, Rust Tokio and Smol. They disagreed on when an async call starts and on what happens on cancellation, so the same pseudocode printed different outputs. This was shown by construction, not measured in developers.'
+    },
+    {
+        setup: 'Android race detectors report many event races. Some detect races on low-level memory accesses.',
+        question: 'What does low-level access detection produce?',
+        a: 'No reports',
+        b: 'Missed crashes',
+        c: 'Many false positives',
+        e: 'Only real races',
+        mmr: 100,
+        tags: ['Async & Message Passing', 'Android Races'],
+        explanation: 'Across 16 Android apps, only 3 percent of reported races were harmful after verification and replay. Detection on low-level memory accesses gives many false positives, so a detector must check high-level operations.'
+    },
+    {
+        setup: 'Researchers mapped the published studies of concurrent software testing techniques in 2018.',
+        question: 'What did the study find those techniques lack?',
+        a: 'A published paper',
+        b: 'A described method',
+        c: 'Empirical validation',
+        e: 'A stated purpose',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Evidence Base'],
+        explanation: 'A systematic mapping study published in 2018 found that concurrent software testing techniques lack empirical validation. Controlled experiments were rare. Claims about which technique works best rest on thin evidence.'
+    },
+    {
+        setup: 'Researchers searched 70,438 CVE records from 2014 to 2018 for concurrency keywords.',
+        question: 'About how many of those records matched?',
+        a: 'About 35,000',
+        b: 'About 7,000',
+        c: 'About 200',
+        e: 'About 70,000',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Fuzzing'],
+        explanation: 'Only 202 of 70,438 CVE records from 2014 to 2018 matched concurrency keywords, and the drivers on Google\'s OSS-Fuzz platform all run single-threaded. A keyword match is a rough floor, not a classification. The source is a preprint.'
+    },
+    {
+        setup: 'Coyote is a Microsoft tool that controls the order in which C# tasks run during tests.',
+        question: 'About how many times was Coyote downloaded?',
+        a: 'About a hundred',
+        b: 'About a thousand',
+        c: 'About a million',
+        e: 'About a billion',
+        mmr: 100,
+        tags: ['Testing Concurrent Code', 'Industrial Use'],
+        explanation: 'The Coyote tool was downloaded about a million times and is used routinely to test Azure infrastructure services. The tool builders report this, not an independent survey. Elsewhere, rerun and stress testing remain the usual practice.'
+    },
+    {
+        setup: 'Cassandra, HBase and Solr shared machines between tenants. Their garbage collectors ran concurrent threads.',
+        question: 'What did those collector threads compete with?',
+        a: 'The disk',
+        b: 'Nothing at all',
+        c: 'Worker threads',
+        e: 'The network',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Garbage Collection'],
+        explanation: 'In Cassandra, HBase and Solr in a multi-tenant setting, garbage collection was a major source of tail latency. Concurrent collector threads competed with worker threads. A study on Lucene found the same.'
+    },
+    {
+        setup: 'A NUMA node is one socket and its nearby memory. Linux locks were changed to keep ownership on one node.',
+        question: 'What did that give on some file system operations?',
+        a: 'A small slowdown',
+        b: 'No change',
+        c: 'Up to 4.7x',
+        e: 'Up to 2 percent',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'NUMA Locks'],
+        explanation: 'On 120 cores, NUMA-aware variants of the Linux kernel mutex and read-write semaphore gave 1.2x to 1.6x on real applications and up to 4.7x on some file system operations. A compact NUMA-aware lock matched MCS on one thread and beat it under contention. These are the lock designers\' own evaluations.'
+    },
+    {
+        setup: 'Researchers looked at why developers changed synchronization code in server programs.',
+        question: 'What share of those fixes targeted performance?',
+        a: 'Hardly any fixes',
+        b: 'Nearly all fixes',
+        c: 'Over a fifth',
+        e: 'Roughly a half',
+        mmr: 100,
+        tags: ['Performance & Scaling', 'Over-Synchronization'],
+        explanation: 'Performance issues caused more than 22 percent of synchronization fixes in server programs. A tool that ran at 2.3 percent overhead found over-synchronization issues, and fixing them gave 2.5 to 42 percent speedups. Synchronization causes performance bugs as well as correctness bugs.'
+    },
 ];
 
 export default concurrentNoviceQuestions;

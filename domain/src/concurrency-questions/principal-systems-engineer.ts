@@ -528,6 +528,204 @@ const principalSystemsEngineerQuestions = [
         tags: ['Performance & Scaling', 'Backpressure'],
         explanation: 'In an LLM pipeline on 16 nodes, bounded queues cut P99 latency by 57 percent. In an edge orchestrator, backpressure cut the backlog by 73 percent. When a producer outruns its consumer and nothing pushes back, the queue grows until latency climbs and the system fails. These measurements are across processes, not inside one program.'
     },
+    {
+        setup: 'A study found 282 check-then-act misuses of thread-safe collections in 28 open-source Java projects.',
+        question: 'How many of those did developers confirm as bugs?',
+        a: 'About two hundred',
+        b: 'About five',
+        c: 'About sixty',
+        e: 'All 282',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Check Then Act'],
+        explanation: 'In 28 open-source Java projects, researchers found 282 buggy check-then-act uses of thread-safe collections, and developers confirmed 60. A thread-safe collection does not make a composed check and act atomic.'
+    },
+    {
+        setup: 'At Microsoft, a detector found over 1,000 thread-safety violations in thousands of projects. The Coyote team restated the finding.',
+        question: 'Which .NET types did that team name?',
+        a: 'Immutable array types',
+        b: 'Concurrent queue types',
+        c: 'Dictionary and List',
+        e: 'Concurrent dictionary types',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Unsafe Libraries'],
+        explanation: 'Calling thread-unsafe library methods from concurrent code is a common defect. One detector found more than 1,000 thread-safety violations across thousands of projects at Microsoft, mostly within one test run. The Coyote team restated how common such errors are on the .NET Dictionary and List.'
+    },
+    {
+        setup: 'CPython is moving toward builds without the global interpreter lock, the GIL. A teammate says the GIL made locks unneeded.',
+        question: 'What does removing the GIL do to hidden races?',
+        a: 'Removes them all',
+        b: 'Changes nothing here',
+        c: 'Shows them more',
+        e: 'None exist anyway',
+        mmr: 400,
+        tags: ['Races & Atomicity', 'Python GIL'],
+        explanation: 'A dynamic detector found 29 races in the CPython 3.10 standard library test suite, and two had hidden for over 10 years. The GIL does not make Python code thread-safe. Removing the GIL makes such races much more likely to show.'
+    },
+    {
+        setup: 'One company ran static deadlock detection on Android Java apps for two years.',
+        question: 'At which point in the workflow did it run?',
+        a: 'After each release',
+        b: 'Only in nightlies',
+        c: 'At code review',
+        e: 'Only in production',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Static Deadlock Detection'],
+        explanation: 'At one company, static deadlock detection ran at code review on Android Java applications for two years. Developers fixed about 54 percent of its reports. Static deadlock detection at code review is practical at industrial scale.'
+    },
+    {
+        setup: 'Undergraduates wrote programs with coarse locks, fine-grained locks and transactions.',
+        question: 'How did they rate transactions against coarse locks?',
+        a: 'Far easier',
+        b: 'About equal',
+        c: 'Harder to use',
+        e: 'Easiest of all',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Transactions'],
+        explanation: 'In a study of 237 undergraduates, more than 70 percent made errors with fine-grained locks, and less than 10 percent with transactions. Yet the students rated transactions harder to use than coarse locks. Fewer errors did not feel easier.'
+    },
+    {
+        setup: 'A dynamic analysis modeled wait, notify and lock operations in 12 real Java programs. It found condition-variable deadlocks.',
+        question: 'How common were they against lock-only deadlocks?',
+        a: 'Far rarer',
+        b: 'Only theoretical',
+        c: 'Just as common',
+        e: 'Only in tests',
+        mmr: 400,
+        tags: ['Locks & Deadlock', 'Condition Variables'],
+        explanation: 'A dynamic analysis that models wait, notify and lock operations found 13 known and four new deadlocks in 12 real Java programs. The authors describe condition-variable deadlocks as no less widespread than lock-only ones. A detector that models only locks misses them.'
+    },
+    {
+        setup: 'Your team writes lock-free code for IBM Power servers and reads the vendor memory model documents.',
+        question: 'What did researchers find those Power documents to be?',
+        a: 'Formal and exact',
+        b: 'Machine-checked',
+        c: 'Ambiguous prose',
+        e: 'Executable models',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'Hardware Models'],
+        explanation: 'Vendor memory model documents for x86 and Power are ambiguous prose. For x86, a formal model built from the Intel and AMD specifications of the time was unsound against real hardware, and x86-TSO replaced it. The finding is about architecture specifications, not application code.'
+    },
+    {
+        setup: 'RCU gave large gains over traditional locking on read-mostly kernel workloads.',
+        question: 'Which side pays substantial overhead under RCU?',
+        a: 'Readers',
+        b: 'Nobody',
+        c: 'Writers',
+        e: 'The scheduler',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'RCU Cost'],
+        explanation: 'For read-mostly kernel workloads, RCU gave gains from tens of percent to an order of magnitude over traditional locking, with little increase in code complexity. Writers pay substantial overhead, so the result does not cover write-heavy workloads. The evidence is one dissertation by the inventor of RCU.'
+    },
+    {
+        setup: 'A simple Java data structure added light back-off around compare-and-swap. A highly optimized one used raw compare-and-swap.',
+        question: 'Under contention, which one sometimes won?',
+        a: 'The optimized one',
+        b: 'Always a tie',
+        c: 'The simple one',
+        e: 'Neither finished',
+        mmr: 400,
+        tags: ['Memory Model & Lock-Free', 'CAS Contention'],
+        explanation: 'Compare-and-swap degrades on a contended hot spot, because failed attempts congest the interconnect. A light software back-off layer greatly improved throughput under medium and high contention, with small overhead under low contention. In some cases a simple structure with contention management beat a highly optimized one that used raw CAS.'
+    },
+    {
+        setup: 'A PhD thesis ran static analysis on 100 popular npm packages for missing promise rejection handlers.',
+        question: 'In how many projects were undocumented missing handlers?',
+        a: 'None of them',
+        b: 'Seventy of them',
+        c: 'Seven of them',
+        e: 'All of them',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Promises'],
+        explanation: 'A static analysis of 100 popular npm packages found 15 undocumented missing rejection handlers in 7 projects. A dynamic analysis of 12 Node.js applications found missing reject reactions that silently ignore raised exceptions. The npm result is from a PhD thesis.'
+    },
+    {
+        setup: 'A teammate says Go channels prevent blocking bugs, because messages replace shared memory and locks.',
+        question: 'How many new channel bugs did two tools find?',
+        a: 'None at all',
+        b: 'About five each',
+        c: 'Over 140 each',
+        e: 'About one each',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Go Channels'],
+        explanation: 'Two tools found 149 and 184 new channel bugs in Go programs. In 171 bugs from Docker, Kubernetes, gRPC and three more systems, more than half were specific to Go, and channel misuse caused many blocking bugs. Message passing does not remove concurrency bugs.'
+    },
+    {
+        setup: 'A scan of 20 popular JavaScript repositories found 2,600 instances of 8 async anti-patterns, such as await inside loops.',
+        question: 'How many examined instances could be refactored away?',
+        a: 'None of them',
+        b: 'Very few',
+        c: 'Most of them',
+        e: 'Exactly half',
+        mmr: 400,
+        tags: ['Async & Message Passing', 'Async Anti-Patterns'],
+        explanation: 'In 20 popular repositories, researchers found 2.6K static instances of 8 promise and async/await anti-patterns, such as redundant await and await inside loops. Most examined instances could be refactored away, and in a few cases the refactoring reduced execution time. One study.'
+    },
+    {
+        setup: 'PCT is a depth-bounded random scheduler. It was tested on message-passing systems such as Zookeeper and Cassandra.',
+        question: 'How did it compare with naive random exploration?',
+        a: 'Found fewer bugs',
+        b: 'Found the same',
+        c: 'Found bugs it missed',
+        e: 'Found no bugs',
+        mmr: 400,
+        tags: ['Testing Concurrent Code', 'Random Scheduling'],
+        explanation: 'On Zookeeper, Cassandra and P# benchmarks, which are distributed message-passing programs, depth-bounded random schedulers such as PCT found bugs that naive random exploration missed. Their measured hit rate exceeded the guaranteed lower bound, partly because some benchmarks had more than one bug.'
+    },
+    {
+        setup: 'Some concurrent C and C++ libraries are linearizable under sequential consistency. A bounded model checker ran them under weak memory.',
+        question: 'What happened to those known-linearizable structures?',
+        a: 'All passed',
+        b: 'Ran faster',
+        c: 'Some failed',
+        e: 'Never terminated',
+        mmr: 400,
+        tags: ['Testing Concurrent Code', 'Linearizability'],
+        explanation: 'Bounded model checking of C and C++ concurrent libraries found that data structures known to be linearizable under sequential consistency failed under weak memory. The minimal counterexamples needed only 4 to 7 calls. It also found an unknown bug in libcds. One tool, one study.'
+    },
+    {
+        setup: 'A tool checks C and C++ compilers for concurrency bugs with litmus tests, tiny concurrent test programs.',
+        question: 'How many threads do such tests usually need?',
+        a: 'Several hundred',
+        b: 'A few dozen',
+        c: 'About two',
+        e: 'Exactly one',
+        mmr: 400,
+        tags: ['Testing Concurrent Code', 'Litmus Tests'],
+        explanation: 'Small litmus tests of about two threads are enough to expose concurrency bugs in compilers. On hardware, such a bug can show only once in thousands of runs. The small-scope idea is the authors\' working hypothesis, backed by a decade of litmus-test results. The tool is deployed in industry regression testing.'
+    },
+    {
+        setup: 'A profiler reports false sharing in a mature, tuned program. False sharing is threads writing different variables on one cache line.',
+        question: 'Why does such a program rarely show large gains?',
+        a: 'Caches got bigger',
+        b: 'Compilers remove it',
+        c: 'It pads its data',
+        e: 'Threads never share',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'False Sharing'],
+        explanation: 'False sharing can degrade multithreaded performance by up to an order of magnitude, and removing it gave 12x to 16x speedups in affected benchmark and research programs. Mature programs often pad their data against it already, so a tuned program rarely shows such a gain.'
+    },
+    {
+        setup: 'Over 20 OpenMP applications on five platforms, researchers compared tuned thread counts with the maximum thread count.',
+        question: 'How did the tuned counts compare?',
+        a: 'Slower than maximum threads',
+        b: 'Exactly the same speed',
+        c: 'Up to 16 percent faster',
+        e: 'Ten times faster overall',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'Thread Counts'],
+        explanation: 'Over 20 OpenMP applications on five platforms, tuned thread counts beat maximum thread counts by up to 16.0 percent in geometric-mean runtime. A Python pool lost 40.2 percent of its peak throughput at 2,048 threads against an optimum of 32. Past an optimum, more threads give less work done.'
+    },
+    {
+        setup: 'A parallel prime count is CPU-bound work. Researchers ran it on Java virtual threads and on platform threads.',
+        question: 'How did virtual threads do on the prime count?',
+        a: 'Far faster',
+        b: 'Twice as fast',
+        c: 'Slightly slower',
+        e: 'Failed outright',
+        mmr: 400,
+        tags: ['Performance & Scaling', 'Virtual Threads'],
+        explanation: 'Java virtual threads help blocking, I/O-bound thread-per-request work. For CPU-bound parallel work the evidence is mixed. One benchmark matched platform threads, and a parallel prime count ran slightly slower on virtual threads. These are small single benchmarks.'
+    },
 ];
 
 export default principalSystemsEngineerQuestions;

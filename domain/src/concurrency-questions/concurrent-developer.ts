@@ -525,6 +525,204 @@ const concurrentDeveloperQuestions = [
         tags: ['Performance & Scaling', 'Developer Awareness'],
         explanation: 'In a survey of 71 programmers, mostly professionals with many years of experience, lock contention was the most familiar parallel performance problem. Under- and oversubscription, which mean too few or too many threads for the cores, were moderately common but not well recognized as problems. Lock convoy was the least familiar.'
     },
+    {
+        setup: 'A teammate says a concurrency bug always shows itself quickly, with a crash or a hang.',
+        question: 'What can a MySQL concurrency bug do unseen?',
+        a: 'Nothing at all',
+        b: 'Only slow queries',
+        c: 'Corrupt stored data',
+        e: 'Only log errors',
+        mmr: 200,
+        tags: ['Races & Atomicity', 'Silent Corruption'],
+        explanation: 'Concurrency defects stay latent for a long time. Confirmed lock misuses hid for 7.4 years on average, and interrupt deadlocks in Linux for 9.9 years. In MySQL, concurrency bugs corrupted data silently before any user saw a symptom.'
+    },
+    {
+        setup: 'A teammate leaves a "benign" data race in C++ code, because it passes every test on x86.',
+        question: 'What can break that race later?',
+        a: 'Nothing ever',
+        b: 'Only heavy load',
+        c: 'Compiler transformations',
+        e: 'Only debug builds',
+        mmr: 200,
+        tags: ['Races & Atomicity', 'Benign Races'],
+        explanation: 'In C and C++, a source-level data race has no defined meaning. Researchers showed by construction that every kind of benign race in the literature can break under legal compiler transformations or on other hardware. A race that passes its tests today is not safe.'
+    },
+    {
+        setup: 'A study checked 306 races that static tools reported in the Linux and FreeBSD kernels.',
+        question: 'What share of those race reports were false positives?',
+        a: 'About two thirds',
+        b: 'About half',
+        c: 'About a fifth',
+        e: 'About 1 percent',
+        mmr: 200,
+        tags: ['Races & Atomicity', 'False Positives'],
+        explanation: 'In 306 kernel races in Linux and FreeBSD, 19.9 percent of the reports were false positives. A preprint on thread-safe Java classes found about 11 percent. Even recent static race detectors report a noticeable share of false alarms, so each report needs a check.'
+    },
+    {
+        setup: 'A profiler blamed lock holders for other threads\' waiting time, on a chemistry code with 65 million locks.',
+        question: 'What overhead did that profiling strategy cost?',
+        a: 'About 50 percent',
+        b: 'About 100 percent',
+        c: 'Under 5 percent',
+        e: 'About 500 percent',
+        mmr: 200,
+        tags: ['Locks & Deadlock', 'Contention Profiling'],
+        explanation: 'Researchers compared three profiling strategies on a quantum chemistry code with 65 million distinct locks. Idle-time call-stack profiling gave no insight. Blaming the lock holder for waiting threads pointed at the guilty contexts at no more than 5 percent overhead. One study, one HPC application.'
+    },
+    {
+        setup: 'A tool found real deadlocks in 4.5 million lines of Java. 33 of them happened past one million computation steps.',
+        question: 'How many of those 33 deep deadlocks were new?',
+        a: 'About 3',
+        b: 'About 10',
+        c: 'About 27',
+        e: 'All 33',
+        mmr: 200,
+        tags: ['Locks & Deadlock', 'Deep Deadlocks'],
+        explanation: 'In 4.5 million lines of Java, 33 of the real deadlocks found happened after more than one million computation steps, and 27 of those were new. Short test runs do not reach such deadlocks.'
+    },
+    {
+        setup: 'Hardware lock elision runs a critical section as a hardware transaction instead of taking the lock.',
+        question: 'What did elision do for PBZip2 and x265?',
+        a: 'Crashed both',
+        b: 'Changed nothing',
+        c: 'Beat the locks',
+        e: 'Ran fully serially',
+        mmr: 200,
+        tags: ['Locks & Deadlock', 'Lock Elision'],
+        explanation: 'Lock elision did beat the original locks in PBZip2 and x265. It is fragile, though. Repeated aborts fall back to a serial path, and one thread on a second socket could wreck performance. Results are from Intel and POWER hardware transactional memory.'
+    },
+    {
+        setup: 'Lock-free library designers say lock-free algorithms are much harder to design correctly than lock-based ones.',
+        question: 'What kind of evidence backs that statement?',
+        a: 'Controlled experiments',
+        b: 'Large surveys',
+        c: 'Designer statements',
+        e: 'Bug databases',
+        mmr: 200,
+        tags: ['Memory Model & Lock-Free', 'Lock-Free Design'],
+        explanation: 'Designers of lock-free libraries state that lock-free algorithms are significantly more complex to design correctly than lock-based ones. The claim is their judgment, not a measurement in developers.'
+    },
+    {
+        setup: 'The Linux RCU implementation, a kernel synchronization mechanism, has a torture test suite that stresses it.',
+        question: 'How did RCU bugs fare against that suite?',
+        a: 'Caught them all',
+        b: 'Found no bugs',
+        c: 'Some survived it',
+        e: 'Caught all races',
+        mmr: 200,
+        tags: ['Memory Model & Lock-Free', 'RCU Testing'],
+        explanation: 'Concurrency bugs in Tree RCU survived its torture test suite. A stateless model checker reproduced reported safety and liveness bugs within seconds and found the real cause of some production failures. The study covered one subsystem.'
+    },
+    {
+        setup: 'A study analyzed 58 confirmed cross-architecture ordering bugs in Linux, MySQL, MariaDB and DPDK.',
+        question: 'How well did developer repairs match the root causes?',
+        a: 'All matched',
+        b: 'Never studied',
+        c: 'Some mismatched',
+        e: 'Fully automated',
+        mmr: 200,
+        tags: ['Memory Model & Lock-Free', 'Ordering Bugs'],
+        explanation: 'In 58 confirmed bugs from Linux, MySQL, MariaDB, DPDK and others, 55 percent were instruction-level reorderings and about 41 percent were object lifecycle ordering violations, often with use-after-free. The study found mismatches between root causes and the repairs that developers chose.'
+    },
+    {
+        setup: 'Researchers read 633 bug reports from 16 open-source TypeScript repositories, which use async/await.',
+        question: 'What share were asynchrony and event-handling bugs?',
+        a: 'About 40 percent',
+        b: 'Under 0.1 percent',
+        c: 'About 3.6 percent',
+        e: 'About 25 percent',
+        mmr: 200,
+        tags: ['Async & Message Passing', 'TypeScript Bugs'],
+        explanation: 'In 633 bug reports from 16 open-source TypeScript repositories, asynchrony and event-handling bugs were 3.6 percent. Asynchronous error handling was among the dominant fault themes. Language support for async/await does not remove asynchronous bugs.'
+    },
+    {
+        setup: 'A 2015 study read 138 JavaScript programs with over 5 million lines, before async/await existed.',
+        question: 'What share of their callbacks were asynchronous?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'More than half',
+        e: 'Every one',
+        mmr: 200,
+        tags: ['Async & Message Passing', 'Callbacks'],
+        explanation: 'In 138 JavaScript programs with over 5 million lines, about every tenth function definition took a callback. Most callbacks were nested, and more than half were asynchronous, 72 percent on the client and 55 percent on the server. The study was published in 2015, before async/await.'
+    },
+    {
+        setup: 'A static analyzer searched 21 large real-world Go projects for blocking bugs on mutexes and wait groups.',
+        question: 'How many such shared-memory blocking bugs did it find?',
+        a: 'None at all',
+        b: 'About two',
+        c: 'About seventeen',
+        e: 'About two thousand',
+        mmr: 200,
+        tags: ['Async & Message Passing', 'Go Mutexes'],
+        explanation: 'A static analyzer found 17 blocking concurrency bugs on shared-memory synchronization in 21 large Go projects, and all such bugs in 8 benchmark programs. Go programs block on mutexes and wait groups as well as on channels.'
+    },
+    {
+        setup: 'Researchers compared 351 concurrency bugs with other bugs among 11,860 reports from five open-source projects.',
+        question: 'Where did the concurrency bugs differ from the rest?',
+        a: 'Reproducibility only',
+        b: 'Nowhere at all',
+        c: 'Severity, fixing time',
+        e: 'Report length only',
+        mmr: 200,
+        tags: ['Testing Concurrent Code', 'Bug Reports'],
+        explanation: 'Among 11,860 bug reports from five open-source projects, 351 were concurrency bugs. They differed from other bugs in severity and in fixing time, but they were about as reproducible from their bug reports.'
+    },
+    {
+        setup: '16 industrial papers over a decade reported how teams used TLA+, a language for modeling concurrent designs.',
+        question: 'How many linked the model to the code automatically?',
+        a: 'All of them',
+        b: 'About half',
+        c: 'Only three',
+        e: 'Most of them',
+        mmr: 200,
+        tags: ['Testing Concurrent Code', 'Model Checking'],
+        explanation: 'In 16 industrial papers over a decade, teams used TLA+ model checking mostly at early design and in debugging. Only 3 papers linked the model to the code automatically. Practitioners reported that it found subtle bugs such as races and deadlocks. These benefits are self-reported.'
+    },
+    {
+        setup: 'A study selected mutants for concurrent code by operator, and compared that with picking mutants at random.',
+        question: 'How much better was operator-based selection?',
+        a: 'Ten times better',
+        b: 'Much worse',
+        c: 'Slightly better',
+        e: 'Twice as good',
+        mmr: 200,
+        tags: ['Testing Concurrent Code', 'Mutation Testing'],
+        explanation: 'One study of selective mutation for concurrent code found that concurrency mutation operators are independent of sequential ones. It also found operator-based selection only slightly better than random selection. A suite that kills sequential mutants is not shown to catch concurrency faults.'
+    },
+    {
+        setup: 'Parallel NAS benchmarks in MPI, OpenMP and UPC shared one HPC machine. They ran slightly more threads than cores.',
+        question: 'Which won there, sharing cores or partitioning them?',
+        a: 'Partitioning cores',
+        b: 'A dead tie',
+        c: 'Sharing cores',
+        e: 'Neither finished',
+        mmr: 200,
+        tags: ['Performance & Scaling', 'Oversubscription'],
+        explanation: 'In NAS Parallel Benchmarks in MPI, OpenMP and UPC, modest oversubscription raised system throughput by 27 percent, and sharing cores beat partitioning them. A cooperative user-space scheduler gave up to 2.4x in oversubscribed workloads. These are HPC workloads, not request-serving services.'
+    },
+    {
+        setup: 'In open-source Java projects, developers rarely parallelized streams in server code.',
+        question: 'What reason did they give for avoiding them?',
+        a: 'Compiler bans them',
+        b: 'Streams are deprecated',
+        c: 'Shared thread pools',
+        e: 'Licensing costs',
+        mmr: 200,
+        tags: ['Performance & Scaling', 'Parallel Streams'],
+        explanation: 'An automated refactoring found only about a third of candidate streams in 11 Java projects safe and suited to run in parallel, with an average speedup of 3.49 on those. Developers also avoided parallel streams in servers because of shared thread pools.'
+    },
+    {
+        setup: 'A static study of 34 Java projects with 5.53 million lines found that 86 percent of streams were ordered.',
+        question: 'What can that ordering limit when a stream runs in parallel?',
+        a: 'Its result type',
+        b: 'Its thread safety',
+        c: 'Its parallel speedup',
+        e: 'Its compile time',
+        mmr: 200,
+        tags: ['Performance & Scaling', 'Sequential Streams'],
+        explanation: 'In 34 Java projects with 5.53 million lines, 86.42 percent of streams were ordered and only 1.25 percent were parallel. Ordering can limit parallel speedup when a stream does run in parallel. A large dynamic study also found 94.54 percent of executed streams sequential.'
+    },
 ];
 
 export default concurrentDeveloperQuestions;

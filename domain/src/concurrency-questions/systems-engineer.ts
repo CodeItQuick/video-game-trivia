@@ -527,6 +527,204 @@ const systemsEngineerQuestions = [
         tags: ['Performance & Scaling', 'Virtual Threads'],
         explanation: 'In a Spring Boot portal at 2,000 users, platform threads reached an 81 percent error rate from pool exhaustion, and virtual threads reached 0 percent with three times the throughput. For CPU-bound work the evidence is mixed, and a parallel prime count ran slightly slower on virtual threads. These are small single benchmarks.'
     },
+    {
+        setup: 'Researchers studied 2,227 open-source Java projects. Most of them created threads or used concurrency control.',
+        question: 'What share of those used java.util.concurrent?',
+        a: 'Nearly all',
+        b: 'About three quarters',
+        c: 'About a quarter',
+        e: 'About half',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'Library Use'],
+        explanation: 'In 2,227 open-source Java projects, 77 percent created threads or used concurrency control. Only 23 percent of those used the higher-level java.util.concurrent library. A 2007 Microsoft survey of 684 staff also found concurrency widespread.'
+    },
+    {
+        setup: 'Researchers reported 75 harmful data races to the developers of eight applications and four kernel file systems.',
+        question: 'What happened to many of the confirmed races?',
+        a: 'Fixed at once',
+        b: 'Proved benign',
+        c: 'Stayed unfixed',
+        e: 'Fixed within days',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'Race Fixing'],
+        explanation: 'Of 75 harmful races, developers confirmed 10 at once and 34 more only after an explanation. Many confirmed races stayed unfixed. Developers often misjudge race reports, and fixing a race without a new bug takes time.'
+    },
+    {
+        setup: 'A study examined 200 real concurrency bugs in the Linux kernel.',
+        question: 'What share appeared only under a specific interrupt?',
+        a: 'About 2 percent',
+        b: 'About 65 percent',
+        c: 'About 28 percent',
+        e: 'About 95 percent',
+        mmr: 300,
+        tags: ['Races & Atomicity', 'Kernel Bugs'],
+        explanation: 'In 200 real Linux kernel concurrency bugs, about 28 percent appeared only when a specific interrupt occurred, and nearly half sat in device drivers. The study says existing discovery tools often overlook the interrupt bugs. Kernel bugs differ from user-space ones.'
+    },
+    {
+        setup: '19 mutex lock algorithms ran on 36 realistic applications on multicore machines.',
+        question: 'What share of workloads did any one lock win?',
+        a: 'Nearly all',
+        b: 'About three quarters',
+        c: 'Half or fewer',
+        e: 'Every workload',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'Lock Choice'],
+        explanation: 'Researchers ran 19 lock algorithms on 36 realistic applications. No lock was best for more than half of the workloads, and every lock harmed several applications. A follow-up with 28 locks on 40 applications found no systematic winner.'
+    },
+    {
+        setup: 'In open-source bug databases, researchers followed concurrency bug fixes through their history.',
+        question: 'What often followed the first concurrency fix?',
+        a: 'No more work',
+        b: 'A faster build',
+        c: 'More fix attempts',
+        e: 'A full rewrite',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'Fix Attempts'],
+        explanation: 'Concurrency bug fixes are wrong more often than other fixes. In four operating systems, 39 percent of concurrency fixes were incorrect. In open-source bug databases, a fix often needed several attempts or introduced a new concurrency bug.'
+    },
+    {
+        setup: 'In 216 exam answers, students tried to fix a concurrency issue with locks.',
+        question: 'What did their locks often protect?',
+        a: 'The shared data',
+        b: 'Every variable',
+        c: 'Code, not data',
+        e: 'Nothing at all',
+        mmr: 300,
+        tags: ['Locks & Deadlock', 'Learner Fixes'],
+        explanation: 'In 216 exam answers from two university courses, learners could name the cause of a concurrency issue, but about half failed to remove it. They tied locks to code rather than to data, and they made critical sections too short.'
+    },
+    {
+        setup: 'A model checker explored more of the C/C++ memory model than tsan11 and tsan11rec.',
+        question: 'What did it find that those tools missed?',
+        a: 'Nothing new',
+        b: 'Only false alarms',
+        c: 'Additional real bugs',
+        e: 'Only deadlocks',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'C++ Atomics'],
+        explanation: 'A tool that explores a larger part of the C/C++ memory model, including behaviors that ARM processors exhibit, found bugs in every benchmark application. Some of them tsan11 and tsan11rec missed. Code that uses C and C++11 atomics is hard to get right. The study used benchmark applications only.'
+    },
+    {
+        setup: 'A C++ lock-free structure frees removed nodes in batches. It runs on 192 threads.',
+        question: 'What did batch freeing interact badly with?',
+        a: 'The compiler',
+        b: 'The scheduler',
+        c: 'The allocator',
+        e: 'The disk',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'Memory Reclamation'],
+        explanation: 'Without a garbage collector, safe memory reclamation is a central difficulty of lock-free code. Freeing a node at once risks a use-after-free, and epoch schemes let memory grow when a thread stalls. On 192 threads, batch freeing interacted badly with memory allocators.'
+    },
+    {
+        setup: 'A teammate says lock-free data structures are always faster than lock-based ones.',
+        question: 'Where did lock-free structures actually win?',
+        a: 'In every setting',
+        b: 'One thread a core',
+        c: 'Under heavy oversubscription',
+        e: 'In no setting',
+        mmr: 300,
+        tags: ['Memory Model & Lock-Free', 'Lock-Free Speed'],
+        explanation: 'On benchmarks with 72 to 192 cores, lock-based structures were as fast or slightly faster with one thread a core. Lock-free structures won under oversubscription or high contention. Lock-free code is not uniformly faster.'
+    },
+    {
+        setup: 'A static tool searched 20 Android apps for event-based races, which happen on one main thread.',
+        question: 'How many true races did it find per app?',
+        a: 'None',
+        b: 'About one',
+        c: 'About thirty',
+        e: 'About a thousand',
+        mmr: 300,
+        tags: ['Async & Message Passing', 'Event Races'],
+        explanation: 'Event-based races are the main source of concurrency errors in Android apps. A static tool found an average of 29.5 true races per app across 20 apps. Data races were also prevalent in 15 apps, including Facebook, Twitter and K-9 Mail.'
+    },
+    {
+        setup: 'A preprint examined Python async frameworks for misuse of async and await.',
+        question: 'How many of 29 frameworks held such defects?',
+        a: 'None of them',
+        b: 'Two of them',
+        c: 'Twenty-four of them',
+        e: 'All 29 of them',
+        mmr: 300,
+        tags: ['Async & Message Passing', 'Async Misuse'],
+        explanation: 'A preprint found 1,377 async defects in 24 of 29 Python frameworks. In 1,378 C# apps, fire-and-forget calls appeared in 19 percent of async methods and 76 percent of apps. Async and await are commonly misused.'
+    },
+    {
+        setup: 'One industrial Go monorepo of about 75 million lines held hundreds of goroutine leaks.',
+        question: 'What kept those goroutines from ever ending?',
+        a: 'Deep stack overflows',
+        b: 'Unhandled runtime panics',
+        c: 'Blocked channel operations',
+        e: 'Garbage collector pauses',
+        mmr: 300,
+        tags: ['Async & Message Passing', 'Goroutine Leaks'],
+        explanation: 'In one industrial monorepo of about 75 million lines of Go, goroutine leaks from blocked channel operations were common. Fixing them gave up to 34 percent speedup and 9.2x less memory in some services.'
+    },
+    {
+        setup: 'A preprint studied the concurrency questions that developers ask on Stack Overflow.',
+        question: 'Which topic was among the hardest for them?',
+        a: 'Thread naming',
+        b: 'Lock syntax',
+        c: 'Irreproducible behavior',
+        e: 'Library installation',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Debugging Difficulty'],
+        explanation: 'In interviews, 15 Microsoft engineers named the mismatch between sequential reasoning and concurrent execution as a main source of debugging difficulty. A preprint on Stack Overflow questions found irreproducible behavior among the hardest concurrency topics.'
+    },
+    {
+        setup: 'In 2007, Microsoft surveyed 684 engineers about concurrency issues.',
+        question: 'How often did most of them meet those issues?',
+        a: 'Almost never',
+        b: 'Once a year',
+        c: 'Every month',
+        e: 'Every hour',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Bug Frequency'],
+        explanation: 'In a 2007 survey, more than 60 percent of 684 Microsoft engineers met concurrency issues monthly. Among 102 programmers who reported a recent bug, 8.8 percent were concurrency bugs, and those took the longest to reproduce and locate.'
+    },
+    {
+        setup: 'One company turned on a dynamic race detector for its Go tests.',
+        question: 'How much longer did the tests run with it on?',
+        a: 'No longer',
+        b: 'About 5 percent',
+        c: 'About four times',
+        e: 'About 100 times',
+        mmr: 300,
+        tags: ['Testing Concurrent Code', 'Race Detectors'],
+        explanation: 'Dynamic race detectors such as ThreadSanitizer slow a program by 2x to 20x and miss every race outside the executions they see. At one company, tests ran about four times longer with the detector on, and 52 percent of surveyed engineers found it useful.'
+    },
+    {
+        setup: 'Amdahl\'s law predicts speedup from the serial share of a program. A teammate says more threads always help.',
+        question: 'What cut real speedup below the prediction?',
+        a: 'Nothing at all',
+        b: 'Too few threads',
+        c: 'Synchronization and sharing',
+        e: 'Faster cores',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Speedup Limits'],
+        explanation: 'Synchronization, communication and shared hardware cut parallel speedup below what Amdahl\'s law predicts. In repeatable multicore experiments, more threads even ran slower past some point. A model with simulation and a cross-language benchmark found the same.'
+    },
+    {
+        setup: 'An edge orchestrator added backpressure, so a slow consumer could tell the producer to slow down.',
+        question: 'What did backpressure do to the backlog?',
+        a: 'Doubled it',
+        b: 'Left it unchanged',
+        c: 'Cut it sharply',
+        e: 'Grew it slightly',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Backpressure'],
+        explanation: 'When a producer outruns its consumer with no pushback, the queue grows until latency climbs and the system crashes or drops messages. In an edge orchestrator, backpressure cut the backlog by 73 percent. These measurements are across processes, not inside one program.'
+    },
+    {
+        setup: 'A survey asked 71 mostly professional programmers about parallel performance problems.',
+        question: 'Which problem was the least familiar to them?',
+        a: 'Lock contention',
+        b: 'Thread oversubscription',
+        c: 'Lock convoy',
+        e: 'Thread undersubscription',
+        mmr: 300,
+        tags: ['Performance & Scaling', 'Developer Awareness'],
+        explanation: 'In a survey of 71 participants, mostly professional programmers, lock contention was the most familiar and most often met parallel performance problem. Lock convoy was the least familiar. Under- and oversubscription were moderately common but not well recognized as problems.'
+    },
 ];
 
 export default systemsEngineerQuestions;
