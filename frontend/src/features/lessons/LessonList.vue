@@ -9,6 +9,9 @@ import { startQuiz } from '../../start-quiz';
 import { LOGIN_EXPIRED, SUBSCRIPTION_REQUIRED } from '../../billing';
 import absentValues from '../../absent.json';
 import { withTrack } from '../../lesson-link';
+import QuizStatus from '../../components/QuizStatus.vue';
+import TopicStatus from '../../components/TopicStatus.vue';
+import { sentenceCase, topicState, type ProgressTopic, type QuizSummary } from '../../progress';
 
 const { absent } = absentValues;
 
@@ -59,16 +62,17 @@ const load = async () => {
 // QUIZ-678. The list API names the branch by id only, and the track holds its label.
 // QUIZ-889. The track also holds the branch's quiz, its rating and its topics,
 // read as this player so the header agrees with the branch card.
-type Topic = { title: string; lessonCount: number; lessonsCompleted: number; passed?: boolean };
+type Topic = ProgressTopic;
 type Branch = {
   id: string;
   label: string;
   questionerType: string | null;
-  rating: { level: number; progress: number; threshold: number } | null;
   topics?: Topic[];
+  branchQuiz?: QuizSummary | null;
 };
 const branch = ref<Branch>();
 const branchLabel = computed(() => branch.value?.label);
+const progressHref = computed(() => withTrack(`?progress=${encodeURIComponent(properties.area)}`, properties.track));
 const loadBranchLabel = async () => {
   const { branchId, trackId } = listing.value ?? {};
   if (!branchId || !trackId) {return;}
@@ -122,17 +126,17 @@ const sections = computed(() => {
   if (topics?.length) {
     const topicSections = topics.map(topic => {
       const topicLessons = lessons.filter(lesson => lesson.group === topic.title);
-      const topicSection = { title: topic.title as string | null, passed: topic.passed === true, lessons: topicLessons };
+      const topicSection = { title: topic.title as string | null, topic: topic as Topic | null, lessons: topicLessons };
       return topicSection;
     });
     return topicSections;
   }
-  const result: { title: string | null; passed: boolean; lessons: Summary[] }[] = [];
+  const result: { title: string | null; topic: Topic | null; lessons: Summary[] }[] = [];
   for (const lesson of lessons) {
     const [last] = result.slice(-1);
     const isSameGroup = last?.title === lesson.group;
     if (last && isSameGroup) {last.lessons.push(lesson);}
-    else {result.push({ title: lesson.group, passed: false, lessons: [lesson] });}
+    else {result.push({ title: lesson.group, topic: absent, lessons: [lesson] });}
   }
   return result;
 });
@@ -170,38 +174,30 @@ const completedCount = computed(() => {
   const count = completedLessons?.length ?? 0;
   return count;
 });
-// QUIZ-689. A group title is a bank category in title case, which the quiz tags
-// and the results-screen link also use, so only the heading changes case.
-// ponytail: lowers every later letter; an acronym in a category would need a list.
-const sentenceCase = (title: string) => {
-  const rest = title.slice(1);
-  const lowerRest = rest.toLowerCase();
-  const sentence = title.charAt(0) + lowerRest;
-  return sentence;
-};
 const backHref = () => (listing.value?.trackId ? `?track=${listing.value.trackId}` : '/');
 
 /**
-QUIZ-887, QUIZ-889. The same figure as the branch card: rounded down, capped at 100.
+QUIZ-1122. The topic quizzes taken, apart from the lessons. "Quiz N%" is gone:
+it was the branch MMR as a share of its threshold, and it did not say so.
 */
-const quizPercent = computed(() => {
-  const rating = branch.value?.rating;
-  if (!rating) {return absent;}
-  const isUnrated = rating.level === 0;
-  const ratio = rating.progress / rating.threshold;
-  const percent = ratio * 100;
-  const flooredPercent = Math.floor(percent);
-  const cappedPercent = Math.min(100, flooredPercent);
-  return isUnrated ? absent : cappedPercent;
+const topicQuizCount = computed(() => {
+  const topics = branch.value?.topics ?? [];
+  const takenTopics = topics.filter(topic => topic.taken === true);
+  return { taken: takenTopics.length, total: topics.length };
 });
 
 // QUIZ-889. A quiz on the whole branch, or on one topic: the same start, narrowed by one category.
 const starting = ref<string | null>(absent);
 const quizError = ref<string | null>(absent);
 // QUIZ-890. Every section has this button, so its accessible name adds the topic.
-const topicQuizLabel = (section: { title: string | null; passed: boolean }) => {
+// QUIZ-1115. A topic quiz taken at any score offers a retake.
+const topicQuizLabel = (section: { title: string | null; topic: Topic | null }) => {
   if (starting.value === section.title) {return 'Starting…';}
-  return section.passed ? 'Quiz again' : 'Quiz this topic';
+  return section.topic?.taken ? 'Retake quiz' : 'Take quiz';
+};
+const branchQuizLabel = () => {
+  if (starting.value === '') {return 'Starting…';}
+  return branch.value?.branchQuiz ? 'Retake the whole-branch quiz' : 'Take the whole-branch quiz';
 };
 const startTopicQuiz = async (topic: string | null) => {
   const questionerType = branch.value?.questionerType;
@@ -258,9 +254,11 @@ const startTopicQuiz = async (topic: string | null) => {
            bank with no categories (Fundamentals) can still be sat from here. -->
       <template v-if="sections.length > 0 || branch?.questionerType">
         <!-- QUIZ-889. The same two figures as the branch card on the track. -->
-        <p class="lesson-list-completed text-(length:--type-sm) mb-4">
-          {{ listing.lessons.length > 0 ? `Lessons ${completedCount} of ${listing.lessons.length}` : 'Lessons coming soon' }}<template v-if="quizPercent !== null"> · Quiz {{ quizPercent }}%</template>
+        <p class="lesson-list-completed text-(length:--type-sm) mb-1">
+          {{ listing.lessons.length > 0 ? `Lessons ${completedCount} of ${listing.lessons.length}` : 'Lessons coming soon' }}<template v-if="topicQuizCount.total > 0"> · {{ topicQuizCount.taken }} of {{ topicQuizCount.total }} topic quizzes</template>
         </p>
+        <!-- QUIZ-1126. Every measure apart, with how each is calculated. -->
+        <a v-if="branch" :href="progressHref" class="lesson-list-progress text-sage underline inline-block text-(length:--type-sm) mb-4">See your progress</a>
         <div class="flex flex-wrap items-center gap-3 mb-2">
           <AppButton v-if="nextUp" :href="lessonHref(nextUp)" class="lesson-list-continue">
             {{ anyRead ? 'Continue' : 'Start' }}: {{ nextUp.title }} →
@@ -272,9 +270,11 @@ const startTopicQuiz = async (topic: string | null) => {
             :disabled="starting !== null"
             @click="startTopicQuiz(null)"
           >
-            {{ starting === '' ? 'Starting…' : 'Quiz the whole branch' }}
+            {{ branchQuizLabel() }}
           </AppButton>
         </div>
+        <!-- QUIZ-1118. The button says whether the whole-branch quiz was taken; its score shows once, here. -->
+        <QuizStatus v-if="branch?.branchQuiz" class="lesson-list-branch-status mb-2" :summary="branch.branchQuiz" label="Whole-branch quiz" :scores-only="true" />
         <div v-if="quizError" class="error-banner" role="alert">
           <span>{{ quizError }}</span>
           <button type="button" class="error-dismiss" @click="quizError = null">Dismiss</button>
@@ -288,6 +288,10 @@ const startTopicQuiz = async (topic: string | null) => {
           <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2">
             <div>
               <h2 v-if="section.title" :data-group="section.title" class="lesson-group-title font-heading text-(length:--type-lg) leading-snug font-bold scroll-mt-24">{{ sentenceCase(section.title) }}</h2>
+              <!-- QUIZ-1134. The topic's state in an icon and a word. -->
+              <TopicStatus v-if="section.topic" class="lesson-group-state" :state="topicState(section.topic)" />
+              <!-- QUIZ-1115. The scores of a taken topic quiz. The button says whether it was taken. -->
+              <QuizStatus v-if="section.topic?.quiz" class="lesson-group-quiz-status" :summary="section.topic.quiz" label="Quiz" :scores-only="true" />
               <!-- QUIZ-889. One dot for each lesson; the words say the same for a screen reader. -->
               <p v-if="section.lessons.length > 0" class="lesson-group-dots text-(length:--type-sm)">
                 <span aria-hidden="true">
@@ -296,11 +300,10 @@ const startTopicQuiz = async (topic: string | null) => {
                 <span class="sr-only">{{ section.lessons.filter(lesson => lesson.status === 'completed').length }} of {{ section.lessons.length }} lessons completed</span>
               </p>
             </div>
-            <!-- QUIZ-890. A passed topic says so, and its quiz can still be sat again. -->
-            <div v-if="branch?.questionerType && section.title" class="flex items-baseline gap-3">
-              <span v-if="section.passed" class="lesson-group-passed text-(length:--type-sm) font-semibold text-sage-hover">✓ Quiz passed</span>
+            <!-- One button: "Take quiz", or "Retake quiz" once taken at any score. -->
+            <div v-if="branch?.questionerType && section.title">
               <AppButton
-                variant="text"
+                variant="secondary"
                 class="lesson-group-quiz"
                 :aria-label="`${topicQuizLabel(section)}: ${sentenceCase(section.title)}`"
                 :disabled="starting !== null"
@@ -316,7 +319,10 @@ const startTopicQuiz = async (topic: string | null) => {
             <li v-for="lesson in section.lessons" :key="lesson.id" class="lesson-row" :class="{ 'lesson-row--completed': lesson.status === 'completed' }">
               <a :href="lessonHref(lesson)" class="lesson-list-title group flex items-baseline gap-3 py-2 text-sage">
                 <span class="lesson-status w-20 shrink-0 text-(length:--type-sm)" :class="lesson.status === 'completed' ? 'lesson-status--completed font-semibold text-sage-hover' : 'text-text-secondary'">
-                  {{ lesson.status === 'completed' ? '✓ Done' : lesson.status === 'started' ? 'Started' : lesson.id === nextUp?.id ? 'Next' : '' }}
+                  <!-- QUIZ-1135. A lesson not completed shows an empty ring, named for a screen reader. -->
+                  <svg v-if="lesson.status !== 'completed'" class="lesson-status-ring inline align-[-1px] mr-1" width="12" height="12" viewBox="0 0 16 16" role="img" aria-label="Not completed">
+                    <circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--color-border-control)" stroke-width="2" />
+                  </svg>{{ lesson.status === 'completed' ? '✓ Done' : lesson.status === 'started' ? 'Started' : lesson.id === nextUp?.id ? 'Next' : '' }}
                 </span>
                 <span class="lesson-row-title grow underline group-hover:text-sage-hover">{{ lesson.title }}</span>
                 <span class="lesson-list-minutes shrink-0 text-(length:--type-sm) text-text-secondary">{{ lesson.minutes }} min</span>

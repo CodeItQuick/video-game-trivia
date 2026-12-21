@@ -24,17 +24,17 @@ test('the track draws every branch of the role, each startable', async ({ page }
 
 test('a branch is startable from its lessons and the track shows it rated', async ({ page }) => {
     await openTrack(page);
-    await expect(page.locator('#branch-concurrency .branch__quiz')).toHaveCount(0);
+    await expect(page.locator('#branch-concurrency .branch__branch-quiz-start')).toHaveText('Take the whole-branch quiz');
 
     await startBranch(page, 'concurrency');
     await playToGameOver(page, concurrency);
     await page.getByRole('button', { name: 'Back to the track' }).click();
 
     // QUIZ-889. The sitting started on the branch's lessons, so it returns
-    // there, and the header now carries the quiz figure.
-    await expect(page.locator('.lesson-list-completed')).toContainText('Quiz');
+    // there. QUIZ-1118: the chapter and the card now show the whole-branch quiz.
+    await expect(page.locator('.lesson-list-branch-quiz')).toHaveText('Retake the whole-branch quiz');
     await page.locator('.lesson-back').click();
-    await expect(page.locator('#branch-concurrency .branch__quiz')).toHaveCount(1);
+    await expect(page.locator('#branch-concurrency .branch__branch-quiz-start')).toHaveText('Retake the whole-branch quiz');
 });
 
 test('a track link opens the track directly', async ({ page }) => {

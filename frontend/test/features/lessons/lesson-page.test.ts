@@ -13,6 +13,7 @@ import { noAuth0Hook } from '../../fixtures/auth.json';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   localStorage.clear();
 });
 
@@ -101,13 +102,34 @@ const guessOnStepTwo = async (wrapper: Awaited<ReturnType<typeof mountLesson>>, 
 
 describe('LessonPage', () => {
   // QUIZ-994. The track in the page URL reaches the API, so a shared branch links back to it.
-  it('asks for the lesson with the track the player came from', async () => {
+  it('asks for the lesson as this player, with the track the player came from', async () => {
+    localStorage.setItem('quiz.playerId', 'reader-guid');
     mockFetchJson(LESSON);
 
     await mountAndFlush(LessonPage, { hostAddress: HOST, lessonId: 'tool-selection', track: 'forward-deployment-engineer' });
 
     const lessonUrl = vi.mocked(fetch).mock.calls[0]?.[0];
-    expect(lessonUrl).toBe(`${HOST}/api/lessons/tool-selection?track=forward-deployment-engineer`);
+    expect(lessonUrl).toBe(`${HOST}/api/lessons/tool-selection?player_id=reader-guid&track=forward-deployment-engineer`);
+  });
+
+  // QUIZ-1133.
+  it('says when a completed lesson was completed, and that a second read changes nothing', async () => {
+    vi.stubEnv('TZ', 'UTC');
+    mockFetchJson({ ...LESSON, completedAt: '2026-12-19T09:12:00.000Z' });
+
+    const wrapper = await mountAndFlush(LessonPage, { hostAddress: HOST, lessonId: 'tool-selection' });
+
+    const note = wrapper.find('.lesson-completed-note').text();
+    expect(note).toBe('You completed this lesson on 19 Dec 2026. Reading it again does not change your progress.');
+  });
+
+  it('says nothing of completion on a lesson not completed', async () => {
+    mockFetchJson(LESSON);
+
+    const wrapper = await mountAndFlush(LessonPage, { hostAddress: HOST, lessonId: 'tool-selection' });
+
+    const noteShown = wrapper.find('.lesson-completed-note').exists();
+    expect(noteShown).toBe(false);
   });
 
   it('lists the graded steps, then shows the step without a claim as the takeaway', async () => {

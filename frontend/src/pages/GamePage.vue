@@ -17,7 +17,7 @@ const { absent } = absentValues;
 
 const properties = defineProps<{ hostAddress: string }>()
 
-type HomePage = 'role-track' | 'not-found' | 'lesson' | 'lesson-list' | 'folklore';
+type HomePage = 'role-track' | 'not-found' | 'lesson' | 'lesson-list' | 'folklore' | 'progress';
 
 /**
 QUIZ-129. Every screen in this app is the same URL, so a track could not be
@@ -34,11 +34,13 @@ const requestedLesson: string | undefined = lessonLink.kind === 'lesson' ? lesso
 const requestedStep = lessonLink.kind === 'lesson' ? lessonLink.step : 1;
 const requestedLessonArea: string | undefined = lessonLink.kind === 'list' ? lessonLink.area : undefined;
 const requestedFolkloreArea: string | undefined = lessonLink.kind === 'folklore' ? lessonLink.area : undefined;
+const requestedProgressArea: string | undefined = lessonLink.kind === 'progress' ? lessonLink.area : undefined;
 const lessonTrack = lessonTrackFromLocation(globalThis.location.search);
 const FolkloreList = defineAsyncComponent(() => import('../features/lessons/FolkloreList.vue'));
 const LessonList = defineAsyncComponent(() => import('../features/lessons/LessonList.vue'));
 const LessonPage = defineAsyncComponent(() => import('../features/lessons/LessonPage.vue'));
-const requestedLessonPage = requestedLesson || requestedLessonArea || requestedFolkloreArea;
+const ProgressPage = defineAsyncComponent(() => import('../features/progress/ProgressPage.vue'));
+const requestedLessonPage = requestedLesson || requestedLessonArea || requestedFolkloreArea || requestedProgressArea;
 
 function trackToOpen(): string | undefined {
   if (requestedLessonPage) {return undefined;}
@@ -51,6 +53,7 @@ function homePageToOpen(): HomePage {
   if (requestedLesson) {return 'lesson';}
   if (requestedLessonArea) {return 'lesson-list';}
   if (requestedFolkloreArea) {return 'folklore';}
+  if (requestedProgressArea) {return 'progress';}
   if (requestedTrack) {return 'role-track';}
   return 'not-found';
 }
@@ -246,6 +249,10 @@ const handleBackToGame = () => {
         <!-- QUIZ-492. The folklore of one area. -->
         <div v-else-if="currentPage === 'folklore' && requestedFolkloreArea">
           <FolkloreList :host-address="properties.hostAddress" :area="requestedFolkloreArea" :track="lessonTrack" />
+        </div>
+        <!-- QUIZ-1126. The progress of one branch. -->
+        <div v-else-if="currentPage === 'progress' && requestedProgressArea">
+          <ProgressPage :host-address="properties.hostAddress" :area="requestedProgressArea" :track-id="lessonTrack" />
         </div>
         <!-- QUIZ-308. A broken link says it is broken. -->
         <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card">

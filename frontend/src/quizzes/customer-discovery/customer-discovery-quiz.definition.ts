@@ -13,6 +13,7 @@ export const customerDiscoveryQuizDefinition: QuizDefinition = {
   questionerType: 'customer-discovery',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: rankedGameOver({
     quizName: 'Customer Discovery Quiz',
     ranks: [

@@ -13,6 +13,7 @@ export const solutionScopingQuizDefinition: QuizDefinition = {
   questionerType: 'solution-scoping',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: rankedGameOver({
     quizName: 'Solution Scoping Quiz',
     ranks: [

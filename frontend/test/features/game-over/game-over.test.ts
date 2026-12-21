@@ -42,8 +42,8 @@ const mountTopic = (correctAnswers: number, topic: string | undefined) =>
 // QUIZ-890. A sitting on one topic says whether it passed the topic.
 describe('GameOver topic result', () => {
   it.each([
-    [8, 'Topic passed.'],
-    [7, 'You need 8 to pass this topic.'],
+    [7, 'Topic passed.'],
+    [6, 'You need 7 to pass this topic.'],
   ])('says the result at %i right', (correct, text) => {
     const wrapper = mountTopic(correct, 'Chain of Thought');
     const topicResult = wrapper.find('#topic-result');

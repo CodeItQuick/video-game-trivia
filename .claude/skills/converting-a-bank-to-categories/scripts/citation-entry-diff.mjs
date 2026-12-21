@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Compares domain/src/generated/practice-citations.ts entry by entry against
-// a git revision, so a round can prove that no existing citation moved.
+// Compares the per-area files under domain/src/generated/citations/ entry by
+// entry against a git revision, so a round can prove that no existing citation
+// moved. A revision from before the per-area split is refused.
 // QUIZ-265.
 //
 //   node citation-entry-diff.mjs [--against HEAD] [--area databases]
@@ -13,20 +14,50 @@
 //
 // Exits 1 when any existing entry changed or vanished.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
-const FILE = 'domain/src/generated/practice-citations.ts';
+// The generator writes one file per area under this directory, and
+// practice-citations.ts only imports them.
+const DIR = 'domain/src/generated/citations';
 
-function entriesOf(source) {
-    const start = source.indexOf('citationsByStem');
-    const open = source.indexOf('= {', start);
+function entriesOfShard(source) {
+    const open = source.indexOf('= {');
     const close = source.lastIndexOf('};');
     const body = source.slice(open + 2, close + 1).trim().replace(/,\s*}$/, '}');
     return JSON.parse(body);
+}
+
+function entriesOf(sources) {
+    const merged = {};
+    for (const source of sources) {
+        for (const [stem, cites] of Object.entries(entriesOfShard(source))) {
+            merged[stem] = [...(merged[stem] ?? []), ...cites];
+        }
+    }
+    return merged;
+}
+
+const git = args => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+
+function shardsAt(rev) {
+    let listing;
+    try {
+        listing = execFileSync('git', ['ls-tree', '--name-only', `${rev}:${DIR}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    } catch {
+        console.error(`${rev} has no ${DIR}: it predates the per-area citation files, so this script cannot compare against it.`);
+        process.exit(2);
+    }
+    const names = listing.split(/\r?\n/).filter(name => name.endsWith('.ts'));
+    return names.map(name => git(['show', `${rev}:${DIR}/${name}`]));
+}
+
+function shardsOnDisk() {
+    const names = readdirSync(join(ROOT, DIR)).filter(name => name.endsWith('.ts'));
+    return names.map(name => readFileSync(join(ROOT, DIR, name), 'utf8'));
 }
 
 function main(argv) {
@@ -35,8 +66,8 @@ function main(argv) {
     const areaAt = argv.indexOf('--area');
     const area = areaAt >= 0 ? argv[areaAt + 1] : null;
 
-    const before = entriesOf(execFileSync('git', ['show', `${rev}:${FILE}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
-    const after = entriesOf(readFileSync(join(ROOT, FILE), 'utf8'));
+    const before = entriesOf(shardsAt(rev));
+    const after = entriesOf(shardsOnDisk());
     const inArea = cites => !area || cites.some(c => c.area === area);
 
     const added = [], removed = [], changed = [];

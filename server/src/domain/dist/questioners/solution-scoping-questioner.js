@@ -9,7 +9,9 @@ const junior_js_1 = __importDefault(require("../solution-scoping-questions/junio
 const mid_js_1 = __importDefault(require("../solution-scoping-questions/mid.js"));
 const senior_js_1 = __importDefault(require("../solution-scoping-questions/senior.js"));
 const staff_js_1 = __importDefault(require("../solution-scoping-questions/staff.js"));
+const solution_scoping_categories_js_1 = require("../solution-scoping-questions/solution-scoping-categories.js");
 class SolutionScopingQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = solution_scoping_categories_js_1.SOLUTION_SCOPING_CATEGORIES;
     constructor() {
         super(junior_js_1.default, mid_js_1.default, senior_js_1.default, staff_js_1.default, {
             easy: 'The category is Solution Scoping (Junior Scoping Engineer)',

@@ -13,6 +13,7 @@ export const apiDesignQuizDefinition: QuizDefinition = {
   questionerType: 'api-design',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  topicsPickable: true,
   gameOverComponent: rankedGameOver({
     quizName: 'APIs & HTTP Quiz',
     ranks: [

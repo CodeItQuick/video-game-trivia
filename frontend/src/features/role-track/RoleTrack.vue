@@ -18,6 +18,18 @@
           {{ track.rating.complete }} of {{ track.rating.rateable }} branches complete
         </span>
       </p>
+      <!-- QUIZ-1123. The score above mixes the branch quizzes, so it says how. -->
+      <details v-if="track?.rating" class="track-score__formula">
+        <summary>How this score is calculated</summary>
+        <p>The progress you earned in each branch quiz, added up, as a share of the progress that completes every branch. Lessons do not change it.</p>
+      </details>
+      <!-- QUIZ-1123. The four role measures, each apart. -->
+      <dl v-if="role" class="track-counts">
+        <div class="track-count"><dt>Lessons</dt><dd>{{ role.lessons.done }}/{{ role.lessons.total }}</dd></div>
+        <div class="track-count"><dt>Topics complete</dt><dd>{{ role.topics.done }}/{{ role.topics.total }}</dd></div>
+        <div class="track-count"><dt>Quizzes taken</dt><dd>{{ role.quizzes.done }}/{{ role.quizzes.total }}</dd></div>
+        <div class="track-count"><dt>Branches complete</dt><dd>{{ role.branches.done }}/{{ role.branches.total }}</dd></div>
+      </dl>
     </header>
 
     <!-- QUIZ-132. Thirteen branches is thirteen sittings, which nobody plays
@@ -37,6 +49,8 @@
       <p class="track-test__note">
         Ten questions drawn from across the role. No account needed.
       </p>
+      <!-- QUIZ-1125. The role test keeps its own history, apart from every branch quiz. -->
+      <QuizStatus v-if="track.roleTest" class="track-test__status" :summary="track.roleTest" label="Role test" />
     </div>
 
     <!-- QUIZ-953, QUIZ-954. Shown only where billing is configured. -->
@@ -95,15 +109,14 @@
               'branch--next': branch.id === nextStepId,
             }"
           >
-            <!-- QUIZ-888. The whole card is one link to the branch's lessons, the
-                 chapter, so the track reads as a table of contents. The card
-                 holds no other control: a button inside a link breaks the
-                 keyboard and the screen reader. -->
-            <a class="branch__main branch__link" :href="withTrack(`?lessons=${areaOf(branch)}`, properties.trackId)">
+            <!-- QUIZ-1119. The card is no longer one link: its heading opens the
+                 chapter, and each topic and lesson inside it has its own link.
+                 No link sits inside another. -->
+            <div class="branch__main">
               <!-- QUIZ-656, QUIZ-888. Said in words, so the accent is not the message. -->
               <span v-if="branch.id === nextStepId" class="branch__next">Next step</span>
               <div class="branch__head">
-                <h2 class="branch__label">{{ branch.label }}</h2>
+                <h2 class="branch__label"><a class="branch__link" :href="chapterHref(branch)">{{ branch.label }}</a></h2>
                 <span class="branch__chevron" aria-hidden="true">›</span>
               </div>
               <!-- QUIZ-121. Without it the node is a picture and a number. -->
@@ -117,29 +130,65 @@
               <!-- QUIZ-152. Complete says so in words, not by the border alone. -->
               <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
 
-              <!-- QUIZ-888. One segment a topic, in reading order. The bar is a
-                   picture of the line under it, so a screen reader skips it. -->
-              <template v-if="topicsOf(branch).length > 0">
-                <span class="branch__bar" aria-hidden="true">
-                  <span
-                    v-for="topic in topicsOf(branch)"
-                    :key="topic.title"
-                    class="branch__segment"
-                    :class="{ 'branch__segment--done': isTopicDone(topic) }"
-                  />
-                </span>
-                <span class="branch__topics-done">{{ topicsDone(branch) }} of {{ topicsOf(branch).length }} topics done</span>
-              </template>
-              <!-- QUIZ-887, QUIZ-888. No correctness rate: on a roadmap card it
-                   becomes a label on a person (QUIZ-151). A branch never sat
-                   shows no quiz figure (QUIZ-668). -->
-              <span class="branch__progress">
-                {{ branch.lessonCount ? `Lessons ${branch.lessonsCompleted} of ${branch.lessonCount}` : 'Lessons coming soon' }}<span
-                  v-if="branch.rating && branch.rating.level > 0"
-                  class="branch__quiz"
-                > · {{ quizPercent(branch.rating) }}</span>
-              </span>
-            </a>
+              <!-- QUIZ-1119. Lessons and topic quizzes, counted apart. -->
+              <p class="branch__progress">{{ branchTotals(branch) }}</p>
+
+              <!-- QUIZ-1119. One row a topic: its name, its count, its latest score and
+                   one quiz button, over one bar a lesson. -->
+              <ul v-if="topicsOf(branch).length > 0" class="branch__topics">
+                <li v-for="topic in topicsOf(branch)" :key="topic.title" class="branch__topic">
+                  <div class="branch__topic-head">
+                    <a class="branch__topic-name" :href="topicHref(branch, topic)" :aria-label="topicSpoken(sentenceCase(topic.title), topic)">{{ sentenceCase(topic.title) }}</a>
+                    <span class="branch__topic-figures" aria-hidden="true">
+                      <span v-if="topic.lessonCount > 0" class="branch__topic-count">{{ topic.lessonsCompleted }}/{{ topic.lessonCount }}</span>
+                      <span v-if="topic.quiz" class="branch__topic-score">{{ scoreText(topic.quiz.latest) }}</span>
+                    </span>
+                    <!-- The button says whether the topic quiz was taken. -->
+                    <AppButton
+                      v-if="branch.questionerType"
+                      variant="text"
+                      class="branch__topic-quiz"
+                      :aria-label="`${topicQuizLabel(branch, topic)}: ${sentenceCase(topic.title)}`"
+                      :disabled="starting !== undefined"
+                      @click="startType(topicStartId(branch, topic), branch.questionerType, [topic.title])"
+                    >
+                      {{ topicQuizLabel(branch, topic) }}
+                    </AppButton>
+                  </div>
+                  <div class="branch__topic-foot">
+                  <span v-if="(topic.lessons ?? []).length > 0" class="branch__bars">
+                    <a
+                      v-for="lesson in topic.lessons"
+                      :key="lesson.id"
+                      class="branch__bar"
+                      :class="{ 'branch__bar--done': lesson.completed }"
+                      :href="withTrack(`?lesson=${lesson.id}`, properties.trackId)"
+                      :aria-label="`${lesson.title}: ${lesson.completed ? 'Completed' : 'Not completed'}`"
+                    ><span class="branch__tip" aria-hidden="true">{{ lesson.title }} · {{ lesson.completed ? 'Completed' : 'Not completed' }}</span></a>
+                  </span>
+                  <!-- QUIZ-1134. The topic's state in an icon and a word. -->
+                  <TopicStatus class="branch__topic-state" :state="topicState(topic)" />
+                  </div>
+                </li>
+              </ul>
+              <!-- QUIZ-1119. The whole-branch quiz: one button that says whether it was taken, and its latest score once. -->
+              <div v-if="branch.questionerType" class="branch__branch-quiz flex flex-wrap items-center gap-3">
+                <AppButton
+                  variant="secondary"
+                  class="branch__branch-quiz-start"
+                  :aria-label="`${branchQuizLabel(branch)}: ${branch.label}`"
+                  :disabled="starting !== undefined"
+                  @click="startType(branch.id, branch.questionerType, [])"
+                >
+                  {{ branchQuizLabel(branch) }}
+                </AppButton>
+                <span v-if="branch.branchQuiz" class="branch__branch-quiz-score">Latest {{ scoreText(branch.branchQuiz.latest) }}</span>
+              </div>
+              <!-- QUIZ-1120. The next lesson, on the next-step card only. -->
+              <a v-if="branch.id === nextStepId && branch.nextLesson" class="branch__next-lesson" :href="withTrack(`?lesson=${branch.nextLesson.id}`, properties.trackId)">
+                Next: {{ branch.nextLesson.title }} →
+              </a>
+            </div>
           </li>
       </ol>
     </div>
@@ -170,6 +219,9 @@ import {
 } from '../../billing';
 import absentValues from '../../absent.json';
 import { withTrack } from '../../lesson-link';
+import { roleCounts, scoreText, sentenceCase, topicSpoken, topicState, type ProgressTopic, type QuizSummary } from '../../progress';
+import TopicStatus from '../../components/TopicStatus.vue';
+import QuizStatus from '../../components/QuizStatus.vue';
 
 const { absent } = absentValues;
 
@@ -198,15 +250,10 @@ interface BranchRating {
   threshold: number;
 }
 
-interface Topic {
-  title: string;
-  lessonCount: number;
-  lessonsCompleted: number;
-  /**
-  QUIZ-890. The player scored 8 of 10 in a sitting on this topic alone.
-  */
-  passed?: boolean;
-}
+/**
+QUIZ-1119. A topic with one entry a lesson, for one bar each.
+*/
+type Topic = ProgressTopic & { lessons?: { id: string; title: string; completed: boolean }[] };
 
 interface TrackBranch {
   id: string;
@@ -226,6 +273,14 @@ interface TrackBranch {
   QUIZ-889. The topics in reading order, with the lessons of each.
   */
   topics?: Topic[];
+  /**
+  QUIZ-1118. The whole-branch quiz. Null when never taken.
+  */
+  branchQuiz?: QuizSummary | null;
+  /**
+  QUIZ-1120. The first lesson not yet completed. Null when all are.
+  */
+  nextLesson?: { id: string; title: string; topic: string | null } | null;
   /**
   Null on a branch with no bank: there is nothing to have reached.
   */
@@ -257,6 +312,10 @@ interface Track {
   label: string;
   rating: TrackScore;
   branches: TrackBranch[];
+  /**
+  QUIZ-1125. The role test of this track. Null when never taken.
+  */
+  roleTest?: QuizSummary | null;
   billing?: BillingStatus;
 }
 
@@ -312,6 +371,8 @@ onUnmounted(() => {
   document.title = SITE_TITLE;
 });
 
+const role = computed(() => (track.value ? roleCounts(track.value.branches) : undefined));
+
 const labelFor = (id: string): string =>
   track.value?.branches.find(branch => branch.id === id)?.label ?? id;
 
@@ -327,26 +388,19 @@ const starting = ref<string>();
 
 /**
 QUIZ-656. The first built branch, in the track's order, that is not complete.
-Undefined until the player has a rung anywhere, because before that the role
-test is the way in and keeps the one full accent on the page.
+Undefined until the player has a rung or a completed lesson anywhere, because
+before that the role test is the way in and keeps the one full accent on the
+page. QUIZ-1141: a completed lesson starts the track too, so a reader who has
+not quizzed yet sees the next lesson.
 */
 const nextStepId = computed<string | undefined>(() => {
   const branches = track.value?.branches ?? [];
-  const isUnstarted = branches.every(branch => (branch.rating?.level ?? 0) <= 0);
+  const isUnstarted = branches.every(branch => (branch.rating?.level ?? 0) <= 0 && branch.lessonsCompleted === 0);
   if (isUnstarted) {return;}
   const nextBranch = branches.find(branch => branch.built && !branch.progress?.complete);
   return nextBranch?.id;
 });
 
-/**
-QUIZ-887. The rung name and the raw MMR read as a code. A percentage of the threshold does not.
-*/
-const quizPercent = (rating: BranchRating): string => {
-  const share = (rating.progress / rating.threshold) * 100;
-  const percent = Math.floor(share);
-  const cappedPercent = Math.min(100, percent);
-  return `Quiz ${cappedPercent}%`;
-};
 
 /**
 QUIZ-540. The lessons area is the branch id with '_' for '-'.
@@ -355,17 +409,24 @@ const areaOf = (branch: TrackBranch): string => branch.id.replaceAll('-', '_');
 
 const topicsOf = (branch: TrackBranch): Topic[] => branch.topics ?? [];
 
-/**
-QUIZ-890. A topic is done when its lessons are complete and its quiz is
-passed. A topic with no lessons yet is done on the quiz alone.
-*/
-const isTopicDone = (topic: Topic): boolean => topic.passed === true && topic.lessonsCompleted === topic.lessonCount;
+const chapterHref = (branch: TrackBranch): string => withTrack(`?lessons=${areaOf(branch)}`, properties.trackId);
 
-const topicsDone = (branch: TrackBranch): number => {
+/**
+QUIZ-1119. A topic name opens its own section of the chapter.
+*/
+const topicHref = (branch: TrackBranch, topic: Topic): string => `${chapterHref(branch)}#${encodeURIComponent(topic.title)}`;
+
+/**
+QUIZ-1119. "1/29 lessons · 1/6 topic quizzes", with no quiz count on a branch with no topics.
+*/
+const branchTotals = (branch: TrackBranch): string => {
+  const lessons = branch.lessonCount ? `${branch.lessonsCompleted}/${branch.lessonCount} lessons` : 'Lessons coming soon';
   const topics = topicsOf(branch);
-  const doneTopics = topics.filter(topic => isTopicDone(topic));
-  return doneTopics.length;
+  if (topics.length === 0) {return lessons;}
+  const takenTopics = topics.filter(topic => topic.taken === true);
+  return `${lessons} · ${takenTopics.length}/${topics.length} topic quizzes`;
 };
+
 
 /**
 The questioner behind the whole-role sitting, keyed by track id. QUIZ-132.
@@ -378,6 +439,15 @@ across thirteen banks, and a tag from one of them would narrow it to that
 branch while still reporting itself as a sitting across the role.
 */
 const startRoleTest = () => startType(ROLE_TEST, ROLE_TEST, []);
+const topicStartId = (branch: { id: string }, topic: ProgressTopic): string => `${branch.id}#${topic.title}`;
+const topicQuizLabel = (branch: { id: string }, topic: ProgressTopic): string => {
+  if (starting.value === topicStartId(branch, topic)) {return 'Starting…';}
+  return topic.taken ? 'Retake quiz' : 'Take quiz';
+};
+const branchQuizLabel = (branch: { id: string; branchQuiz?: QuizSummary | null }): string => {
+  if (starting.value === branch.id) {return 'Starting…';}
+  return branch.branchQuiz ? 'Retake the whole-branch quiz' : 'Take the whole-branch quiz';
+};
 
 const redirecting = ref(false);
 
@@ -529,6 +599,42 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   margin-left: 8px;
 }
 
+.track-score__formula {
+  font-family: var(--font-body);
+  font-size: var(--type-xs);
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.track-score__formula summary {
+  cursor: pointer;
+  color: var(--color-sage-hover);
+  text-decoration: underline;
+}
+
+.track-counts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 12px 0 0;
+  font-family: var(--font-body);
+  font-size: var(--type-xs);
+}
+
+.track-count {
+  display: flex;
+  gap: 6px;
+  color: var(--color-text-secondary);
+}
+
+.track-count dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
 .track-status {
   text-align: center;
   font-family: var(--font-body);
@@ -618,12 +724,18 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   text-decoration: none;
 }
 
-.branch__link:hover {
-  border-color: var(--color-border-control);
+.branch__link {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* The browser's own ring on a link is thin against a card. */
-.branch__link:focus-visible {
+.branch__link:hover {
+  text-decoration: underline;
+}
+
+.branch__link:focus-visible,
+.branch__topic-name:focus-visible,
+.branch__next-lesson:focus-visible {
   outline: 2px solid var(--color-sage-hover);
   outline-offset: 2px;
 }
@@ -719,35 +831,143 @@ const startType = async (startingId: string, questionerType: string, tags: strin
   padding: 15px 19px;
 }
 
-/* QUIZ-888. One segment a topic. Auto top margin keeps the bars of a row level. */
-.branch__bar {
-  margin-top: auto;
-  padding-top: 6px;
+.branch__progress,
+.branch__branch-quiz {
+  font-family: var(--font-body);
+  font-size: var(--type-xs);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* QUIZ-1119. One row a topic: a name line over one bar a lesson. */
+.branch__topics {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.branch__topic {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.branch__topic-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* The name takes the free width, so the figures and the button line up in every row. */
+.branch__topic-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: var(--type-sm);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.branch__topic-name:hover {
+  text-decoration: underline;
+}
+
+.branch__topic-figures {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: var(--type-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.branch__topic-count {
+  font-weight: 600;
+}
+
+.branch__topic-quiz {
+  min-width: 6em;
+  text-align: right;
+}
+
+.branch__topic-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.branch__topic-state {
+  flex: none;
+  min-width: 6.5em;
+  justify-content: flex-end;
+  font-size: var(--type-xs);
+}
+
+/* QUIZ-1119. The tooltips hang from the row, not from one bar, so each spans
+   the row and wraps inside the card. */
+.branch__bars {
+  position: relative;
+  flex: 1;
   display: flex;
   gap: 3px;
 }
 
-.branch__segment {
+/* QUIZ-1119. One bar a lesson. Each is a link to its lesson, and its tooltip
+   names it on hover and on keyboard focus. */
+/* The bar draws 8 px, and its padding makes a 24 px target (WCAG 2.5.8). */
+.branch__bar {
   flex: 1;
-  height: 6px;
-  border-radius: 3px;
+  height: 24px;
+  padding: 8px 0;
+  background-clip: content-box;
+  border-radius: 2px;
   background-color: var(--color-border);
 }
 
-.branch__segment--done {
+.branch__bar--done {
   background-color: var(--color-sage);
 }
 
-.branch__topics-done,
-.branch__progress {
-  font-family: var(--font-body);
-  font-size: var(--type-xs);
-  color: var(--color-text-secondary);
+.branch__bar:focus-visible {
+  outline: 2px solid var(--color-sage-hover);
+  outline-offset: 2px;
 }
 
-.branch__quiz {
-  color: var(--color-text-primary);
+.branch__tip {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 26px;
+  z-index: 2;
+  padding: 6px 10px;
+  border-radius: var(--corner-sm);
+  background-color: var(--color-text-primary);
+  color: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: var(--type-xs);
+  white-space: normal;
+}
+
+.branch__bar:hover .branch__tip,
+.branch__bar:focus-visible .branch__tip {
+  display: block;
+}
+
+.branch__next-lesson {
+  font-family: var(--font-body);
+  font-size: var(--type-sm);
   font-weight: 600;
+  color: var(--color-sage-hover);
 }
 
 @media (max-width: 640px) {

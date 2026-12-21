@@ -203,6 +203,20 @@ failure at an integration point. ADR 0003 sets three lines:
   database stays with `databases`. The outcome of a migration to microservices
   stays with `system_design`.
 
+**`api_design` was added on 2026-12-21 by QUIZ-1063**, for the APIs & HTTP
+bank that the Backend Developer and Forward Deployment Engineer tracks share
+(E74). It owns the HTTP API that a developer designs and publishes: REST design
+rules and their effect on understanding, HTTP semantics and how far real APIs
+conform to them, cache headers, the choice of query style (REST, GraphQL,
+gRPC), how a provider evolves its own contract, and the limits and cross-origin
+policy that a team sets on its own service. Most of its bank is vocabulary,
+which stays out, as in `security`. Three neighbours bound it (ADR 0003):
+`systems_integration` keeps the interface that you consume, with timeouts,
+retries and idempotency at an integration point. `system_design` keeps the
+architecture around one API surface. `security` keeps every attack, including
+the CORS and cache attack literature. Consumer-driven contract testing stays
+with `software_testing`.
+
 **`solution_scoping` was added on 2026-12-19 by QUIZ-983**, for the Solution
 Scoping branch of the Forward Deployment Engineer track (E69). It owns the
 commitment that an engineer makes to a customer about a software solution:

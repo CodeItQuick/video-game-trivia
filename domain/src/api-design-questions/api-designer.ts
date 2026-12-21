@@ -1,136 +1,1104 @@
 const apiDesignerQuestions = [
     {
-        setup: 'A payment endpoint accepts an Idempotency-Key header.',
-        question: 'What must be stored with the key for it to work?',
-        a: 'The key alone',
-        b: 'The key and a timestamp',
-        c: 'The key and the response, written in the same transaction as the effect',
-        e: 'The key and the client id',
+        setup: 'You set a fixed window limiter to 100 requests per minute, and a client bursts across the minute boundary.',
+        question: 'How many requests can pass in sixty seconds?',
+        a: 'Exactly 100',
+        b: 'About 110',
+        c: 'About 200',
+        e: 'About 1,000',
         mmr: 300,
-        tags: ['Idempotency', 'Reliability'],
-        explanation: 'The retry has to return what the first call returned, so the stored response is the point, and ' +
-            'it must commit atomically with the charge or a crash between them leaves a key claiming success for work ' +
-            'that rolled back. Storing only the key lets you reject the retry but not answer it, which is worse than ' +
-            'useless to the client.'
+        tags: ['Contracts, Limits & Evolution', 'Window Boundaries'],
+        explanation: 'A fixed window or token bucket limiter set to L requests per window can admit about twice L within one window span at a window boundary. Only a sliding window log enforces the limit exactly. The evidence is synthetic traces and Redis implementations, not production traffic.'
     },
     {
-        question: 'What is the strongest argument against versioning an API in the URL path?',
-        a: 'It is longer to type',
-        b: 'Proxies cannot route it',
-        c: 'It versions every resource at once, so one breaking change duplicates the whole surface',
-        e: 'It cannot be cached',
+        setup: 'You plan semantic versions such as 2.3.1 in every endpoint path of your microservice API.',
+        question: 'How did most microservice teams in one study version?',
+        a: 'Semantic versions',
+        b: 'Date stamps',
+        c: 'Integer versions',
+        e: 'No versions',
         mmr: 300,
-        tags: ['Versioning', 'API Design'],
-        explanation: 'A /v2 prefix moves every endpoint whether or not it changed, and you then maintain two of ' +
-            'everything. Per-resource or media-type versioning keeps the blast radius at the thing that broke. Path ' +
-            'versioning is still popular because it is obvious in a log and trivial to route, which is a real ' +
-            'engineering trade rather than a mistake.'
+        tags: ['Contracts, Limits & Evolution', 'Version Identifiers'],
+        explanation: 'All 17 practitioners in 11 companies raised the API version on a breaking change, 12 used integers such as v1 and v2, and the endpoint carried only the major version. It is one interview study of microservice APIs. It describes practice, not which scheme works best.'
     },
     {
-        setup: 'A long-running export takes minutes and clients keep timing out on the POST.',
-        question: 'What shape fixes it?',
-        a: 'Raise the client timeout',
-        b: 'Stream the response as it is built',
-        c: '202 with a status resource the client polls or subscribes to',
-        e: 'Return 200 immediately and email the result',
+        setup: 'Your export endpoint accepts a format parameter, and its allowed values appear only in the description prose.',
+        question: 'What share of OpenAPI parameters declare a checkable constraint?',
+        a: 'About 75 percent',
+        b: 'About 50 percent',
+        c: 'About 15 percent',
+        e: 'Under 1 percent',
         mmr: 300,
-        tags: ['API Design', 'Async'],
-        explanation: 'Accepting the work and handing back somewhere to watch it decouples the request lifetime from ' +
-            'the job lifetime, so a dropped connection costs nothing and the job survives a client restart. Raising ' +
-            'timeouts moves the failure rather than removing it, and streaming still ties the job to one connection.'
+        tags: ['REST Design & Usability', 'Parameter Constraints'],
+        explanation: 'Of 721,320 parameters in 2,501 published OpenAPI documents, 15.2 percent declared any machine checkable constraint and 7.5 percent an enumeration. In 40.1 percent of the documents, at least one constraint appeared only in prose. The study is a preprint.'
     },
     {
-        question: 'Why is HATEOAS rarely implemented in practice?',
-        a: 'It is not part of REST',
-        b: 'It cannot be expressed in JSON',
-        c: 'Most clients are written against fixed URL templates, so the links go unused',
-        e: 'It breaks caching',
+        setup: 'A teammate wants level 3 hypermedia in your API, because they say experts treat it as the critical layer.',
+        question: 'How did experts rate the Richardson level 3 rules?',
+        a: 'Most critical',
+        b: 'Equally critical',
+        c: 'Less important',
+        e: 'Not rated',
         mmr: 300,
-        tags: ['REST', 'API Design'],
-        explanation: 'The value of hypermedia is a client that discovers transitions at runtime, and almost no ' +
-            'hand-written client does that — it hardcodes the paths from the docs, so the server pays to emit links ' +
-            'nobody follows. It is a genuine part of Fielding\'s REST, which is why "RESTful" as commonly used means ' +
-            'something looser.'
+        tags: ['REST Design & Usability', 'Hypermedia Rules'],
+        explanation: 'In a Delphi study, eight industry web API experts rated 82 design rules: 28 high, 17 medium and 37 low. They rated the rules for Richardson level 2 as critical and the rules for level 3 as less important. It measures perceived importance, not an effect on quality.'
     },
     {
-        setup: 'Two services must agree on a contract, and integration tests between them are slow and flaky.',
-        question: 'What testing approach targets this directly?',
-        a: 'More end-to-end tests',
-        b: 'Snapshot testing the responses',
-        c: 'Consumer-driven contract tests, verified against each side independently',
-        e: 'Load testing the provider',
+        setup: 'Your release gate blocks every change that a syntactic OpenAPI diff flags as breaking.',
+        question: 'What did semantic classification cut against syntactic detectors?',
+        a: 'Missed breaks',
+        b: 'Diff runtime',
+        c: 'False alarms',
+        e: 'Spec size',
         mmr: 300,
-        tags: ['Testing', 'API Design'],
-        explanation: 'The consumer records what it actually relies on, and the provider verifies that contract in its ' +
-            'own pipeline, so neither build needs the other running. That catches the breakage end-to-end tests catch, ' +
-            'without the shared environment that makes them slow and flaky. Snapshots pin the whole response, ' +
-            'including fields nobody reads.'
+        tags: ['Contracts, Limits & Evolution', 'Change Detection'],
+        explanation: 'On 624 version pairs from six providers, an approach that classified the meaning of each change cut false positives by 63.1 percent against syntactic methods. A syntactic gate therefore blocks many changes that do not break clients. Precision and recall were measured on 112 endpoint changes.'
     },
     {
-        question: 'What does a 409 Conflict properly signal?',
-        a: 'The request was malformed',
-        b: 'The client lacks permission',
-        c: 'The request conflicts with the current state, and the client may be able to resolve it',
-        e: 'The server is overloaded',
+        setup: 'Your API returns 200 with a friendly not found page when a resource is missing.',
+        question: 'What share of custom 404 pages returned a success code?',
+        a: 'About 2 percent',
+        b: 'About 10 percent',
+        c: 'About half',
+        e: 'Nearly all',
         mmr: 300,
-        tags: ['HTTP', 'Status Codes'],
-        explanation: '409 is for a state clash the client could act on: an edit against a stale version, or a name ' +
-            'already taken. It is distinct from 422, which says the body was understood but semantically invalid, and ' +
-            'from 412, which is a precondition you explicitly set failing. Using 400 for all of these leaves the ' +
-            'client nothing to branch on.'
+        tags: ['HTTP Semantics & Caching', 'Soft 404s'],
+        explanation: 'Of about 62,000 custom 404 pages found by following 11 million redirecting URIs, 47 percent returned a success code for missing content. The pages came from a web archive crawl. They are web pages, not API endpoints.'
     },
     {
-        setup: 'An API returns a customer object that embeds every order, and orders are unbounded.',
-        question: 'What is the design error?',
-        a: 'Embedding is always wrong',
-        b: 'It should use GraphQL',
-        c: 'A response whose size is unbounded is a resource with no defined cost',
-        e: 'Orders belong in a header',
+        setup: 'A client sends an out of range limit value, and the constraint lives only in your documentation prose.',
+        question: 'How did prose only constraints fail against live endpoints?',
+        a: 'Honest errors',
+        b: 'Server crashes',
+        c: 'Silent failures',
+        e: 'Slow timeouts',
         mmr: 300,
-        tags: ['API Design', 'Pagination'],
-        explanation: 'Embedding a bounded relationship is often the right call and saves a round trip; embedding an ' +
-            'unbounded one means the endpoint\'s cost is set by your most successful customer. The fix is a link or a ' +
-            'paged sub-resource, not a rule against embedding. GraphQL has the same problem with a different syntax.'
+        tags: ['REST Design & Usability', 'Silent Failures'],
+        explanation: 'Against live endpoints of 27 vendors, machine checkable constraints returned an honest error in 111 of 111 cases, while prose only constraints failed silently in 44 of 61. The tests used 219 perturbations through one aggregation layer. The study is a preprint.'
     },
     {
-        question: 'What does an API gateway give you that per-service handling does not?',
-        a: 'Lower latency',
-        b: 'Stronger type checking',
-        c: 'One place for auth, rate limiting and routing, at the cost of a shared failure domain',
-        e: 'Automatic versioning',
+        setup: 'You adopt one company\'s published REST style guide, because a teammate says all such guides agree.',
+        question: 'What did a comparison of company style guides find?',
+        a: 'Full agreement',
+        b: 'Minor wording gaps',
+        c: 'Inconsistent topics',
+        e: 'Mostly copied rules',
         mmr: 300,
-        tags: ['Architecture', 'API Design'],
-        explanation: 'Cross-cutting concerns land once instead of in every service, which is a real reduction in ' +
-            'duplicated risk. The bill is a component every request passes through, so its outage is everyone\'s and ' +
-            'its config becomes contended. It adds a hop, so it does not lower latency.'
+        tags: ['REST Design & Usability', 'Style Guides'],
+        explanation: 'A comparison of 32 published guideline sets, each from a different company, found a lack of consistency on several topics and different readings of simple and intuitive. Interviews with 16 experts found that practitioners tailor guidelines to their own organization. It compares guideline text, not the APIs built with it.'
     },
     {
-        setup: 'You are asked to expose an internal event stream to external partners.',
-        question: 'What is the first thing to settle?',
-        a: 'Which broker to use',
-        b: 'The serialisation format',
-        c: 'That the internal schema becomes a public contract you can no longer change freely',
-        e: 'The retention period',
+        setup: 'You expose an internal event schema to partners and promise to keep it backward compatible.',
+        question: 'What did practitioners say backward compatibility increases?',
+        a: 'Release speed',
+        b: 'Test coverage',
+        c: 'Technical debt',
+        e: 'Client churn',
         mmr: 300,
-        tags: ['API Design', 'Versioning'],
-        explanation: 'Publishing an internal shape couples your refactoring freedom to somebody else\'s release ' +
-            'schedule, and that is a decision about ownership rather than about technology. The usual answer is a ' +
-            'translated public event with its own schema and its own version policy. Broker, format and retention all ' +
-            'follow from that.'
+        tags: ['Contracts, Limits & Evolution', 'Compatibility Cost'],
+        explanation: 'In interviews with 17 practitioners in 11 companies, 9 said that backward compatibility increases technical debt in the APIs that they publish. The APIs were REST and event driven microservice APIs. It is interview data, not a measured debt metric.'
     },
     {
-        question: 'Why prefer a cursor over a timestamp for stream pagination?',
-        a: 'Cursors are shorter',
-        b: 'Timestamps cannot be indexed',
-        c: 'Two records can share a timestamp, so a timestamp cannot name a unique position',
-        e: 'Cursors survive clock changes only',
+        setup: 'You copy field names from a competitor\'s cloud API, and you expect a shared vocabulary across providers.',
+        question: 'What share of cloud API terms were provider unique?',
+        a: 'About 10 percent',
+        b: 'About 30 percent',
+        c: 'About 90 percent',
+        e: 'About half',
         mmr: 300,
-        tags: ['Pagination', 'API Design'],
-        explanation: 'Resuming after a timestamp either repeats every record in that same instant or skips them, ' +
-            'because the timestamp does not identify one row. An opaque cursor encodes a total order — typically the ' +
-            'timestamp plus a tiebreaker — so resumption is exact. It is also opaque, which keeps you free to change ' +
-            'what is inside it.'
-    }
+        tags: ['REST Design & Usability', 'Shared Vocabulary'],
+        explanation: 'Across 16 cloud computing REST APIs, 3,561 of 3,947 terms, about 90 percent, were used by only one provider. It covers one domain. It measures shared words, not whether clients find the APIs harder to use.'
+    },
+    {
+        setup: 'Your manager cites the 105-person REST rules experiment as proof that rule breaks slow real integrations.',
+        question: 'What did the REST rules experiment actually measure?',
+        a: 'Integration time',
+        b: 'Production defects',
+        c: 'Snippet comprehension',
+        e: 'Support tickets',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Study Scope'],
+        explanation: 'Participants answered comprehension questions about short API snippets in two versions. The experiment did not measure a real integration task or a full API, so it cannot speak to integration time.'
+    },
+    {
+        setup: 'Your team plans to copy the design of public APIs that claim to be RESTful.',
+        question: 'Among 500 such APIs, what share was strictly RESTful?',
+        a: 'About 40%',
+        b: 'About 10%',
+        c: 'Under 1%',
+        e: 'Over 75%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'REST Constraints'],
+        explanation: 'Of 500 websites from the Alexa top 4,000 that claim a REST API, only 0.8 percent complied strictly with every REST principle in 2018. The study judged documentation, and it counts strict compliance, not partial adherence.'
+    },
+    {
+        setup: 'A manager wants to cite the GraphQL implementation-time study for a team of senior engineers.',
+        question: 'Which group did the implementation-time study test?',
+        a: 'Senior professionals',
+        b: 'Mixed industry teams',
+        c: 'Students only',
+        e: 'Open-source maintainers',
+        mmr: 300,
+        tags: ['Query Styles', 'Developer Effort'],
+        explanation: 'The experiment tested 22 students, 10 undergraduate and 12 graduate, who wrote eight queries against one service. No professional developers took part, so the result does not directly describe a senior team.'
+    },
+    {
+        setup: 'A teammate says API-first design is proven to cut integration failures.',
+        question: 'What does the research on API-first actually show?',
+        a: 'Strong proof',
+        b: 'Clear speedup',
+        c: 'Little study',
+        e: 'Proven harm',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API-First'],
+        explanation: 'API-first development has almost no academic study: two papers, one case study and one adoption guide. Neither compares API-first with code-first work, so no proof of fewer failures or faster delivery exists.'
+    },
+    {
+        setup: 'A colleague says a well designed REST API must reach full hypermedia, Richardson level 3.',
+        question: 'How did industry experts rate the level 3 rules?',
+        a: 'Most critical',
+        b: 'Equally critical',
+        c: 'Less important',
+        e: 'Mandatory',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Maturity Levels'],
+        explanation: 'Eight industry experts rated the level 3 rules as less important than the level 2 rules. The study measured perceived importance, not whether level 3 improves an API.'
+    },
+    {
+        setup: 'A teammate wants your API at Richardson level 3, because level 3 is better design.',
+        question: 'Why do authors say hypermedia stays rare?',
+        a: 'Patent licensing costs',
+        b: 'Browser security bans',
+        c: 'Format disagreement',
+        e: 'HTTP protocol limits',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Hypermedia'],
+        explanation: 'Hypermedia controls are the least implemented REST constraint in public APIs. Authors report the lack of an agreed hypermedia format as a reason. That reason is an explanation they give, not a measured cause.'
+    },
+    {
+        setup: 'You can add one REST endpoint written for your nested screen, or move that screen to GraphQL.',
+        question: 'How did a REST endpoint tailored to the query perform?',
+        a: 'Lost to both',
+        b: 'Matched GraphQL',
+        c: 'Beat both',
+        e: 'Failed under load',
+        mmr: 300,
+        tags: ['Query Styles', 'Query Shape'],
+        explanation: 'In one thesis, a REST endpoint written for the nested query beat both standard REST and GraphQL on every metric. The GraphQL advantage for nested queries is an advantage over naive REST, not over REST tuned for the query.'
+    },
+    {
+        setup: 'Your team adopts an API-first workflow driven by one spec tool.',
+        question: 'What did one case study report from tool dependence?',
+        a: 'Faster delivery',
+        b: 'No problems',
+        c: 'Spec changes',
+        e: 'Fewer bugs',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API-First'],
+        explanation: 'In one case study, the dependence on tools forced changes to the specification and limited automated implementation. It is a single case, and it does not compare API-first with code-first work.'
+    },
+    {
+        setup: 'A vendor quotes ten designer interviews as a measured rate of missing API documentation.',
+        question: 'What can the ten designer interviews support?',
+        a: 'Industry rate',
+        b: 'Causal effect',
+        c: 'Reported experience',
+        e: 'Benchmark data',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Evidence Type'],
+        explanation: 'The interviews report what ten REST API designers experienced. They do not measure how often documentation is missing, so they cannot give a rate.'
+    },
+    {
+        setup: 'You weigh hypermedia links for the GET responses of your inventory API.',
+        question: 'What did the links do to payload size?',
+        a: 'Shrank slightly',
+        b: 'Barely changed',
+        c: 'Grew severalfold',
+        e: 'Grew slightly',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Hypermedia'],
+        explanation: 'In one local experiment, adding hypermedia links raised the payload by 223 to 314 percent and the latency by 104 to 248 percent. The same links cut hardcoded client URLs from 17 to 2.'
+    },
+    {
+        setup: 'Your architect wants to reuse a standard benchmark method from the REST and GraphQL literature.',
+        question: 'How many standard comparison methods did reviews find?',
+        a: 'Several',
+        b: 'Two',
+        c: 'None',
+        e: 'One',
+        mmr: 300,
+        tags: ['Query Styles', 'Research Base'],
+        explanation: 'The reviews found no standard method for REST against GraphQL comparisons. Each study builds its own benchmark, so results do not combine into one answer. A team that needs a method must design its own.'
+    },
+    {
+        setup: 'You plan deprecation for a remote web API. You look for research on it.',
+        question: 'What kind of API does deprecation research mostly study?',
+        a: 'Remote APIs',
+        b: 'GraphQL schemas',
+        c: 'Library APIs',
+        e: 'Event streams',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Deprecation'],
+        explanation: 'A 2022 mapping of 36 primary studies found that deprecation research mostly studies library APIs. It names remote APIs, the joint view of suppliers and clients, and avoiding deprecation as open gaps.'
+    },
+    {
+        setup: 'A teammate says you can reuse cloud industry vocabulary because providers already agree on terms.',
+        question: 'What share of cloud terms appeared at only one provider?',
+        a: 'About 10 percent',
+        b: 'About 50 percent',
+        c: 'About 90 percent',
+        e: 'About 30 percent',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Vocabulary'],
+        explanation: 'Of 3,947 terms across 16 cloud REST APIs, 3,561, about 90 percent, were used by only one provider. The study covers one domain only.'
+    },
+    {
+        setup: 'You validate your OpenAPI document against 390 rules drawn from the HTTP specifications.',
+        question: 'What share of 3,916 documents had no violation?',
+        a: 'About 50%',
+        b: 'About 25%',
+        c: 'About 1%',
+        e: 'About 90%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'Only about 1 percent of 3,916 OpenAPI documents had no violation of 390 rules. Most of 9,990 live hosts also broke at least one rule. The sources do not show that each violation breaks a client.'
+    },
+    {
+        setup: 'Your platform team must decide on one query style for all new services.',
+        question: 'What does the dual-style evidence support instead?',
+        a: 'Standardize on GraphQL',
+        b: 'Standardize on REST',
+        c: 'Keep both styles',
+        e: 'Drop both styles',
+        mmr: 300,
+        tags: ['Query Styles', 'Coexistence'],
+        explanation: 'Developers at a company that runs both styles judged that neither can replace the other, and a benchmark agreed. The evidence supports keeping each style where it fits. It comes from one company and one benchmark.'
+    },
+    {
+        setup: 'You deprecate an endpoint and write only the word deprecated in the docs.',
+        question: 'How often did producers record why they deprecated?',
+        a: 'Always',
+        b: 'Usually',
+        c: 'Rarely',
+        e: 'By law',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Deprecation'],
+        explanation: 'For 374 deprecated methods in four Java APIs, the Javadoc alone was not enough to learn why, and 12 reasons were found in code, issues and commits. The study covers Java libraries, not web APIs.'
+    },
+    {
+        setup: 'You score your API on REST patterns and want to skip a separate naming review.',
+        question: 'What did REST and naming pattern pairs show at Google?',
+        a: 'Strong relationships',
+        b: 'Moderate relationships',
+        c: 'Negligible relationships',
+        e: 'Causal relationships',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Naming'],
+        explanation: 'Most pairs of REST patterns and linguistic patterns in Google APIs showed no or a negligible relationship. A REST score does not stand in for a naming review there.'
+    },
+    {
+        setup: 'Your API tunnels DELETE through POST. A reviewer says public APIs do this constantly.',
+        question: 'How often did public descriptions tunnel methods?',
+        a: 'Most descriptions',
+        b: 'Roughly half',
+        c: 'Very few',
+        e: 'One in three',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'In more than 2,300 public OpenAPI descriptions, tunneling other methods through GET or POST appeared in only 0.26 percent. Missing Content-Type and missing 401 responses were far more frequent. The tool read descriptions, not running services.'
+    },
+    {
+        setup: 'A security reviewer cites the GraphQL schema study as proof of real outages.',
+        question: 'What did the GraphQL schema study actually examine?',
+        a: 'Live attack traffic',
+        b: 'Incident reports',
+        c: 'Schema definitions',
+        e: 'Penetration tests',
+        mmr: 300,
+        tags: ['Query Styles', 'Query Cost'],
+        explanation: 'The study analyzed 16 commercial schemas and 8,399 GitHub schemas. Open to denial of service means that the schema permits queries with very large responses. The study did not attack live services or report outages.'
+    },
+    {
+        setup: 'Your company wants one API management standard. You read the literature for its definition.',
+        question: 'How many definitions of API management did one review find?',
+        a: 'Exactly one',
+        b: 'About three',
+        c: 'About 24',
+        e: 'Over 500',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API Management'],
+        explanation: 'A systematic review found 24 different definitions of API management, with 114 practices and 39 capabilities. The topic has no agreed definition. The review covers academic literature only.'
+    },
+    {
+        setup: 'A thesis survey found developers judge pattern-following APIs easier to understand.',
+        question: 'What did the naming survey leave unmeasured?',
+        a: 'Developer judgment',
+        b: 'Survey responses',
+        c: 'Actual comprehension',
+        e: 'Readability ratings',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Evidence Type'],
+        explanation: 'The survey asked developers what they judge. It did not test how well they actually understood an API, so it measures opinion, not comprehension.'
+    },
+    {
+        setup: 'A teammate plans to model API methods on the Allow headers of live web URIs.',
+        question: 'Which methods did most live URIs advertise?',
+        a: 'Full CRUD',
+        b: 'PUT and PATCH',
+        c: 'GET and POST',
+        e: 'DELETE only',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Methods'],
+        explanation: 'Of 40,870 live URIs in 2014, about 55 percent claimed GET and POST, and less than 2 percent claimed PUT, PATCH or DELETE. This does not describe APIs with an OpenAPI description, where full CRUD was the most common set.'
+    },
+    {
+        setup: 'A client claims GraphQL always sends less data than REST. He cites a 99 percent cut in bytes.',
+        question: 'What was that 99 percent cut measured against?',
+        a: 'Tuned REST endpoints',
+        b: 'gRPC services',
+        c: 'Standard REST endpoints',
+        e: 'Cached responses',
+        mmr: 300,
+        tags: ['Query Styles', 'Response Size'],
+        explanation: 'The 99 percent cut compares GraphQL with standard REST endpoints in seven migrated systems. It does not compare with REST endpoints tuned for the client, so it does not show that GraphQL always sends less data.'
+    },
+    {
+        setup: 'Your four teams struggle with APIs. A manager blames the development tools.',
+        question: 'What did a four-company study name as the main challenge?',
+        a: 'Tool quality',
+        b: 'Server hosting',
+        c: 'Management model',
+        e: 'Code style',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API Management'],
+        explanation: 'In four Finnish companies, the tools were not the main problem. The major challenge was to choose an API management model for the business context, and documentation and usability got less rigor.'
+    },
+    {
+        setup: 'An experiment tested six microservice API patterns on how fast and correctly people answered.',
+        question: 'How many of the six patterns helped?',
+        a: 'None',
+        b: 'Two',
+        c: 'Five',
+        e: 'All six',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'API Patterns'],
+        explanation: 'Five of the six patterns made participants answer faster or more correctly. The experiment had 65 participants and used small API examples.'
+    },
+    {
+        setup: 'Your fuzzer sends random call sequences. Oracles are checks that judge each response.',
+        question: 'Which oracles found 166 faults across 36 APIs?',
+        a: 'Crash oracles',
+        b: 'Schema oracles',
+        c: 'Semantic oracles',
+        e: 'Latency oracles',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Methods'],
+        explanation: 'Nine HTTP semantic oracles, such as a check that PUT is idempotent, added to one fuzzer found 166 faults in 36 real APIs. These faults show only in a sequence of calls. The result is one corpus and one fuzzer, in a preprint.'
+    },
+    {
+        setup: 'Each screen of your app needs one REST call, and no calls are chained.',
+        question: 'How much does GraphQL call reduction help this app?',
+        a: 'Hugely',
+        b: 'Fourfold',
+        c: 'Little',
+        e: 'Tenfold',
+        mmr: 300,
+        tags: ['Query Styles', 'Round Trips'],
+        explanation: 'The gain from one GraphQL query comes from replacing many REST calls, and it depends on how many calls a workflow needs. With one call per screen there is nothing to combine. The studies measured request count and fetch time only.'
+    },
+    {
+        setup: 'A teammate says moving a field from local time to UTC is safe because the schema stays the same.',
+        question: 'How many of 17 practitioners called behavior changes breaking?',
+        a: 'All 17',
+        b: 'None of them',
+        c: 'Only five',
+        e: 'About twelve',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Breaking Changes'],
+        explanation: 'All 17 practitioners counted deletions and renames as breaking, but only 5 treated behavioral changes such as a changed timezone as breaking. Some made behavioral changes on purpose to avoid structural ones.'
+    },
+    {
+        setup: 'Your team wants a style program like one large provider\'s, which its API producers praised.',
+        question: 'What kind of evidence is the producers\' praise?',
+        a: 'Controlled trial',
+        b: 'Usage metrics',
+        c: 'Producer survey',
+        e: 'Defect counts',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Evidence Type'],
+        explanation: 'The praise comes from a survey and interviews of API producers at one provider. A separate controlled experiment found about 10 percent more requirement fulfillment with the rules and linter.'
+    },
+    {
+        setup: 'You plan to copy the REST API of a major cloud provider as your design reference.',
+        question: 'How much of 73 best practices did Google Cloud follow?',
+        a: 'About 25%',
+        b: 'About 90%',
+        c: 'About 66%',
+        e: 'Exactly 100%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'REST Constraints'],
+        explanation: 'Checked against 73 published practices in 2016, Google Cloud followed 66 percent, OpenStack 62 percent and OCCI 56 percent. Even major providers follow only part of the practices. The result describes three APIs in 2016.'
+    },
+    {
+        setup: 'Your gateway uses a static cost analysis that ignores common GraphQL conventions, such as pagination arguments.',
+        question: 'How did such analyses misjudge query cost?',
+        a: 'Only over-estimated',
+        b: 'Only under-estimated',
+        c: 'Both directions',
+        e: 'Estimated exactly',
+        mmr: 300,
+        tags: ['Query Styles', 'Query Cost'],
+        explanation: 'Static cost analyses that ignore common GraphQL conventions both over-estimated and under-estimated cost. The result comes from one analysis tested on two commercial APIs. It compares static analyses with each other, not with a real attack.'
+    },
+    {
+        setup: 'Your API has two endpoints that do the same job.',
+        question: 'What did redundant functionality do to breakage?',
+        a: 'Prevented it',
+        b: 'No effect',
+        c: 'Widened it',
+        e: 'Hid it',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Redundancy'],
+        explanation: 'One thesis found that redundant functionality in an API makes more endpoints and consumers break when it changes. The thesis used interviews and controlled experiments, and its abstract gives no participant count.'
+    },
+    {
+        setup: 'A mapping study collected 96 published API usability metrics.',
+        question: 'Which quality did the largest share of metrics address?',
+        a: 'Performance',
+        b: 'Security',
+        c: 'Learnability',
+        e: 'Reliability',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Usability Metrics'],
+        explanation: 'About 40 percent of the 96 metrics were about learnability, the largest share. Only 14 percent were explicitly about web APIs.'
+    },
+    {
+        setup: 'Your CDN relies on ETag and Last-Modified to revalidate cached responses.',
+        question: 'What did crawls find about these validators?',
+        a: 'Always correct',
+        b: 'Never sent',
+        c: 'Often wrong',
+        e: 'Rarely needed',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Revalidation'],
+        explanation: 'Web crawl studies found the change validators Last-Modified and ETag often missing or wrong, and a significant fraction of responses had errors in timestamp headers. The studies date from 2004 and 2007.'
+    },
+    {
+        setup: 'A dependency-aware scheduler beat DataLoader batching on your high fan-out GraphQL queries.',
+        question: 'Where did that scheduler lose to DataLoader?',
+        a: 'Wide shallow queries',
+        b: 'High fan-out queries',
+        c: 'Deep linear chains',
+        e: 'Single-field queries',
+        mmr: 300,
+        tags: ['Query Styles', 'Nested Resolution'],
+        explanation: 'A dependency-aware scheduler beat DataLoader batching on high fan-out queries and lost on deep linear chains. The best N+1 strategy depends on query shape. The result comes from one server benchmark.'
+    },
+    {
+        setup: 'Your release pipeline gates on an OpenAPI diff tool that reports breaking changes.',
+        question: 'Which errors does a syntactic spec diff make?',
+        a: 'Missed breaks only',
+        b: 'False alarms only',
+        c: 'Both kinds',
+        e: 'No errors',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Spec Diffs'],
+        explanation: 'The standard diff tool detected no behavioral change, and a study of 624 version pairs found that syntactic diffs also flag changes as breaking that are not. A diff errs in both directions.'
+    },
+    {
+        setup: '33 API consumers compared rule-aligned designs against designs made with no rules.',
+        question: 'What share preferred the rule-aligned designs?',
+        a: 'About a quarter',
+        b: 'About half',
+        c: 'About three quarters',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Consumer Preference'],
+        explanation: 'Of 33 surveyed API consumers, 73 percent preferred the rule-aligned designs. The survey covers one provider\'s design rules.'
+    },
+    {
+        setup: 'Your ops lead thinks server configuration can make only a few uncachable objects cachable.',
+        question: 'What share did studies estimate configuration could fix?',
+        a: 'Under 1%',
+        b: 'About 5%',
+        c: 'Over 30%',
+        e: 'Exactly 100%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'Studies of web objects found that 15 to 40 percent could not be cached, and that proper server configuration can make more than 30 percent of uncachable objects cachable. The 30 percent is an estimate, not a measured change.'
+    },
+    {
+        setup: 'A teammate says gRPC sends smaller payloads, so it must also respond faster.',
+        question: 'What does the gRPC payload evidence settle about speed?',
+        a: 'gRPC always faster',
+        b: 'REST always faster',
+        c: 'Speed unsettled',
+        e: 'Equal speed',
+        mmr: 300,
+        tags: ['Query Styles', 'Binary Protocols'],
+        explanation: 'The bench tests show smaller payloads for gRPC, and they measure payload size only. Speed is a separate question, and the evidence on it is contested. A smaller payload does not prove a faster response.'
+    },
+    {
+        setup: 'Your diff tool blocks a release over a change that cannot break any client.',
+        question: 'What did semantic classification cut against syntactic diffs?',
+        a: 'True breaks',
+        b: 'Run time',
+        c: 'False positives',
+        e: 'Spec size',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Spec Diffs'],
+        explanation: 'Classifying the meaning of each change cut false positives by 63.1 percent against syntactic methods on version pairs from six providers. It was measured on public APIs from APIs.guru.'
+    },
+    {
+        setup: 'You add a lightweight design review where reviewers across teams check each new API.',
+        question: 'How did such reviews relate to usability lab studies?',
+        a: 'Replaced them',
+        b: 'Duplicated them',
+        c: 'Augmented them',
+        e: 'Blocked them',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Design Review'],
+        explanation: 'The provider reported that a lightweight distributed design review improved its APIs while it augmented, and did not replace, usability lab studies. No controlled measurement backs it.'
+    },
+    {
+        setup: 'A teammate assumes that the Cache-Control header you set always reaches clients unchanged.',
+        question: 'What share of networks edited a preset Cache-Control?',
+        a: 'Zero',
+        b: 'About 50%',
+        c: 'About 5%',
+        e: 'About 95%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Header Integrity'],
+        explanation: 'A 2017 measurement found that 5 percent of networks edited a preset Cache-Control header, and 25 percent modified HTTP headers of some kind. It does not measure how often API clients are affected.'
+    },
+    {
+        setup: 'GitHub and Yelp limited nesting depth and also used other limits on their GraphQL APIs.',
+        question: 'What did researchers manage against those limits?',
+        a: 'Confirmed them safe',
+        b: 'Could not test',
+        c: 'Bypassed them',
+        e: 'Removed them',
+        mmr: 300,
+        tags: ['Query Styles', 'Depth Limits'],
+        explanation: 'Researchers measured the two APIs from 2017 to 2020. Queries inside the depth limit still caused exponential responses, timeouts or rate-limit overruns, and the other limits were bypassed too.'
+    },
+    {
+        setup: 'You plan a major version and expect a generator to migrate all client code.',
+        question: 'How many breaking changes needed manual migration guidance?',
+        a: 'None of them',
+        b: 'All of them',
+        c: 'About a third',
+        e: 'Under 1 percent',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Client Migration'],
+        explanation: 'Of 1,132 breaking changes in 13 version increments, 424 needed manual migration guidance from the service developers, about 37 percent. The data covers generated Swift client libraries.'
+    },
+    {
+        setup: 'Your lead cites the Google design review reports as a measured quality gain.',
+        question: 'What evidence do the Google review reports offer?',
+        a: 'Controlled measurement',
+        b: 'Randomized trial',
+        c: 'Experience reports',
+        e: 'Usage benchmarks',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Evidence Type'],
+        explanation: 'The design review findings come from two experience reports by overlapping authors at Google. They report an improvement but include no controlled measurement.'
+    },
+    {
+        setup: 'You design your error handling around the codes clients actually receive in the field.',
+        question: 'Which error codes led in 2015 mobile REST traffic?',
+        a: '500 and 502',
+        b: '400 and 401',
+        c: '404 and 403',
+        e: '429 and 503',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Status Codes'],
+        explanation: 'In one day of 2015 mobile traffic, REST responses were mostly 2xx and 3xx, and the errors were mainly 404 and 403. The data comes from one Italian mobile provider.'
+    },
+    {
+        setup: 'You can replace worst-case static cost analysis with a model trained on past query responses.',
+        question: 'How accurate was the learned cost estimator, by comparison?',
+        a: 'Far worse',
+        b: 'About equal',
+        c: 'Far better',
+        e: 'Slightly worse',
+        mmr: 300,
+        tags: ['Query Styles', 'Cost Estimation'],
+        explanation: 'A learned estimator predicted GraphQL query cost far more accurately than worst-case static analysis. It was trained on query-response data from public commercial APIs.'
+    },
+    {
+        setup: 'You serve several versions of one public API at the same time.',
+        question: 'How many versions did some public APIs serve at once?',
+        a: 'Never two',
+        b: 'At most two',
+        c: 'Up to 14',
+        e: 'Over 100',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Versioning'],
+        explanation: 'Across 603,293 public specifications, some APIs served up to 14 versions at the same time, with more than 50 version identifier formats. It describes public practice, not which method works best.'
+    },
+    {
+        setup: 'You plan which use cases to support first in a new API.',
+        question: 'What did API designers at seven companies find hard?',
+        a: 'Writing specs',
+        b: 'Naming fields',
+        c: 'Predicting value',
+        e: 'Choosing formats',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Use Cases'],
+        explanation: 'The interviewed designers found it hard to tell which use cases users will value most. The interviews covered 24 professionals at 7 companies.'
+    },
+    {
+        setup: 'A teammate says soft 404s, success codes on missing pages, are a rare web quirk.',
+        question: 'What share of custom 404 pages were soft?',
+        a: 'About 2%',
+        b: 'About 15%',
+        c: 'About 47%',
+        e: 'About 90%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Status Codes'],
+        explanation: 'Of about 62,000 custom 404 pages found by following 11 million redirecting URIs, 47 percent returned a success code for missing content. The pages came from a web archive crawl, not API endpoints.'
+    },
+    {
+        setup: 'Your clients see GraphQL respond faster than REST on multi-step user journeys.',
+        question: 'What drives GraphQL latency gains over REST?',
+        a: 'Smaller response payloads',
+        b: 'Faster JSON parsing',
+        c: 'Fewer round trips',
+        e: 'Better gzip compression',
+        mmr: 300,
+        tags: ['Query Styles', 'Round Trips'],
+        explanation: 'GraphQL latency gains over REST came from fewer round trips, not smaller payloads. In shallow workflows field selection cut payload but not latency. The evidence is one pipeline and one preprint benchmark of 2,700 requests.'
+    },
+    {
+        setup: 'You debate whether clients must pick the major version in each request.',
+        question: 'What share of 500 REST APIs exposed that choice?',
+        a: 'About 10 percent',
+        b: 'About 35 percent',
+        c: 'About 65 percent',
+        e: 'About 95 percent',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Version Selection'],
+        explanation: 'Of 500 websites from the Alexa top 4,000 with a REST API, 65.4 percent exposed the major version in the request. The analysis is from 2018 and does not say which design works better.'
+    },
+    {
+        setup: 'A teammate says prose describing parameter limits works as well as schema constraints.',
+        question: 'How did prose-only constraints behave on live endpoints?',
+        a: 'Always honest',
+        b: 'Mostly honest',
+        c: 'Mostly silent',
+        e: 'Always rejected',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Error Responses'],
+        explanation: 'Prose-only constraints failed silently in 44 of 61 cases, while machine-checkable ones returned an honest error every time. The study is a preprint.'
+    },
+    {
+        setup: 'You consider HTTP/2 server push for the documentation site of your API.',
+        question: 'How many of 5.38 million HTTP/2 domains used push?',
+        a: 'About half',
+        b: 'About 10%',
+        c: 'Several hundred',
+        e: 'Most of them',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Internet-wide scans in 2017 found only a few hundred of 5.38 million HTTP/2 domains using server push. Where it was used, push sped up some pages and slowed others.'
+    },
+    {
+        setup: 'Your Kafka pipeline sends JSON events. A teammate proposes Protocol Buffers instead.',
+        question: 'How did Protocol Buffers serialization speed compare with JSON?',
+        a: 'Slower',
+        b: 'Equal',
+        c: 'Faster',
+        e: 'Unstable',
+        mmr: 300,
+        tags: ['Query Styles', 'Serialization'],
+        explanation: 'Benchmarks in Rust, Java, PHP, JavaScript and Ada, and a Kafka pipeline, found that Protocol Buffers serialize faster than JSON and give smaller messages. Deserialization was not always faster.'
+    },
+    {
+        setup: 'A teammate says your OpenAPI description can only add operations as it ages.',
+        question: 'How often did mined API histories show shrinking?',
+        a: 'Never',
+        b: 'Always',
+        c: 'Sometimes',
+        e: 'Yearly',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API Growth'],
+        explanation: 'Mined histories of up to seven years show that web APIs mostly grow in operations, but some shrink. The study counts operations only, in public repositories.'
+    },
+    {
+        setup: 'An assessment checked about 600 operations in 16 valid production APIs for documentation smells.',
+        question: 'How many assessed operations had a deficiency?',
+        a: 'About a tenth',
+        b: 'About half',
+        c: 'All operations',
+        e: 'None',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Documentation Smells'],
+        explanation: 'Every analyzed operation had a deficiency, with 2,450 smells across about 600 endpoints. An LLM-based detector that practitioners validated did the assessment.'
+    },
+    {
+        setup: 'After a move to HTTP/2, you test whether domain sharding still helps on bad networks.',
+        question: 'What did sharding do under loss and jitter?',
+        a: 'Hurt badly',
+        b: 'Did nothing',
+        c: 'Added resilience',
+        e: 'Broke streams',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Studies of page loads from 2015 to 2020 found that sharding made HTTP/2 more resilient to loss and jitter. Concatenation, embedding and sharding remained useful in most non-extreme cases.'
+    },
+    {
+        setup: 'You benchmark one serialization format with several different libraries in Java.',
+        question: 'How much did libraries for the same format differ?',
+        a: 'Barely at all',
+        b: 'Within 5 percent',
+        c: 'Very widely',
+        e: 'Only in size',
+        mmr: 300,
+        tags: ['Query Styles', 'Serialization'],
+        explanation: 'Libraries for the same format differed hugely in processing time. A study of 49 libraries in four languages found this. The library choice can matter as much as the format.'
+    },
+    {
+        setup: 'Your mobile and web clients need different response shapes from the same services.',
+        question: 'Which pattern did practitioners rank among their most used?',
+        a: 'Shared database',
+        b: 'Distributed transactions',
+        c: 'Backend for Frontend',
+        e: 'Service locator pattern',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Gateway Patterns'],
+        explanation: 'In 106 survey responses and 6 interviews, practitioners named the API gateway and Backend for Frontend as the microservice patterns they use most. The survey reports use, not outcomes.'
+    },
+    {
+        setup: 'Your validation errors give plain-English diagnoses. You test machine-readable recovery hints with LLM agents instead.',
+        question: 'Roughly how big was the gain on Anthropic models?',
+        a: 'About 2 points',
+        b: 'About 10 points',
+        c: 'About 40 points',
+        e: 'About 80 points',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Agent Clients'],
+        explanation: 'On Anthropic models, task completion rose by 36.7 to 40.0 percentage points. The lift was not significant on gpt-4o-mini, and the pilot used 30 runs per cell.'
+    },
+    {
+        setup: 'Your field users face high packet loss. A teammate assumes HTTP/2 always wins.',
+        question: 'Under high loss, which protocol can be faster?',
+        a: 'HTTP/2',
+        b: 'HTTP/2 push',
+        c: 'HTTP/1.1',
+        e: 'WebSockets',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'HTTP/2 loses its advantage as packet loss rises, and under high loss HTTP/1.1 can be faster. The evidence is cloned web pages on smartphones and a review of measurements, not API traffic.'
+    },
+    {
+        setup: 'One measured update cost about 82 bytes over WebSocket.',
+        question: 'What did long polling cost for that update?',
+        a: 'About 90 bytes',
+        b: 'About 82 bytes',
+        c: 'About 500 bytes',
+        e: 'About 5,000 bytes',
+        mmr: 300,
+        tags: ['Query Styles', 'Bandwidth'],
+        explanation: 'The same update was estimated at 499 bytes with long polling, because each polled message carries full HTTP headers. The figures come from one site and are estimates.'
+    },
+    {
+        setup: 'Your API must tolerate bursts but cap long-run use, and memory is tight.',
+        question: 'What decides the right rate limiting algorithm?',
+        a: 'Industry standard',
+        b: 'Newest algorithm',
+        c: 'Workload trade-offs',
+        e: 'Vendor default',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limiting'],
+        explanation: 'Comparisons found no algorithm best in every case. The choice depends on burst tolerance, accuracy, memory and ease of implementation. They used synthetic traffic.'
+    },
+    {
+        setup: 'A REST linter for OpenAPI files flags a design violation.',
+        question: 'How often were the linter\'s flags correct?',
+        a: 'One in four',
+        b: 'Two in three',
+        c: 'Nine in ten',
+        e: 'One in two',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Linting'],
+        explanation: 'The linter reached 91 percent precision, so about nine in ten flags were correct. Its recall was lower, at 68 percent.'
+    },
+    {
+        setup: 'Your REST API runs on good networks. A vendor promises that HTTP/3 will cut its latency.',
+        question: 'When did HTTP/3 cut REST latency by 31.2%?',
+        a: 'Good networks',
+        b: 'Every network',
+        c: 'Severe degradation',
+        e: 'Idle links',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'In controlled 2026 benchmarks, HTTP/3 cut REST API latency by up to 31.2 percent only under severe network degradation. Across thousands of websites, its gain was sizable only on high-latency, lossy or low-bandwidth networks.'
+    },
+    {
+        setup: 'Your polling endpoint will grow from 50 to 10,000 messages a minute.',
+        question: 'Below what message count did polling match WebSocket?',
+        a: 'About 10,000',
+        b: 'About 1,000',
+        c: 'About 100',
+        e: 'Any count',
+        mmr: 300,
+        tags: ['Query Styles', 'Push vs Polling'],
+        explanation: 'Polling matched WebSocket in lab tests with small client counts and fewer than about 100 messages. The tests did not show parity past that point.'
+    },
+    {
+        setup: 'You choose between a sliding window log and a token bucket for a million users.',
+        question: 'How does the log\'s memory compare to the bucket\'s?',
+        a: 'About equal',
+        b: 'About half',
+        c: 'About 50 times',
+        e: 'About 2 times',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Limiter Memory'],
+        explanation: 'At a limit of 100, the log needs about 800 MB and the bucket about 16 MB, because the log stores one timestamp per request. The figures come from arithmetic and a Redis implementation.'
+    },
+    {
+        setup: 'You plan to learn API design norms by mining published OpenAPI specs from GitHub.',
+        question: 'Why might most mined specs mislead you?',
+        a: 'Too large',
+        b: 'Too recent',
+        c: 'Too small',
+        e: 'Too formal',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Spec Size'],
+        explanation: 'Most mined OpenAPI descriptions describe small APIs, with a median of 3 to 8 paths. Many are student projects or templates.'
+    },
+    {
+        setup: 'Your API servers sit on high-speed links. You test the QUIC and HTTP/3 stack on them.',
+        question: 'How much data rate did the HTTP/3 stack lose?',
+        a: 'No loss',
+        b: 'About 5%',
+        c: 'About 45%',
+        e: 'Over 90%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
+        explanation: 'Over high-speed wired and cellular links in 2024, the QUIC and HTTP/3 stack lost up to 45.2 percent of its data rate. On fast networks HTTP/3 can be slower than HTTP/2.'
+    },
+    {
+        setup: 'An open data benchmark compared SSE server push with polling for immediate updates.',
+        question: 'How many clients did SSE serve relative to polling?',
+        a: 'About equal',
+        b: 'Slightly fewer',
+        c: 'Over twice',
+        e: 'Half as many',
+        mmr: 300,
+        tags: ['Query Styles', 'Push vs Polling'],
+        explanation: 'Server-Sent Events served more than twice as many clients as polling for immediate updates. The benchmark ran with up to 25,000 clients. Polling can serve more once a delay is acceptable.'
+    },
+    {
+        setup: 'You plan a rate limit change and look for studies of its effect on clients.',
+        question: 'How many studies measure rate limit impact on clients?',
+        a: 'Hundreds',
+        b: 'Dozens',
+        c: 'Few',
+        e: 'Thousands',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Rate Limit Impact'],
+        explanation: 'Few studies measure the effect of a rate limit on client success and failure rates. One model predicts it with a low error from the workload and the limit, for microservice back ends.'
+    },
+    {
+        setup: 'You audit how mined OpenAPI specs document security across their paths.',
+        question: 'What pattern did documented security coverage show?',
+        a: 'Half the paths',
+        b: 'Randomly scattered paths',
+        c: 'Absent or broad',
+        e: 'Login paths only',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'Security Coverage'],
+        explanation: 'Documented security coverage tended to be either absent or present on most paths. The finding comes from the same 1,275,568 mined specifications.'
+    },
+    {
+        setup: 'You plan to read the User-Agent string to serve different JSON to different clients.',
+        question: 'How often do servers today vary content by User-Agent?',
+        a: 'Most do',
+        b: 'About half',
+        c: 'Quite rarely',
+        e: 'Always',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Content Negotiation'],
+        explanation: 'A 2023 crawl of 11,252 domains found 270,048 pages to be the same across three browsers and two User-Agent strings before JavaScript ran. Servers today rarely serve different content by User-Agent. The crawl does not measure client-side adaptation.'
+    },
+    {
+        setup: 'You compare server push with 100 ms polling for sync updates.',
+        question: 'When did push deliver updates compared with polling?',
+        a: 'Later',
+        b: 'Identical',
+        c: 'Sooner',
+        e: 'Unbounded',
+        mmr: 300,
+        tags: ['Query Styles', 'Update Latency'],
+        explanation: 'Push delivered updates sooner than polling, whose latency is bounded by its interval. The evidence is a preprint sync benchmark and an open data benchmark.'
+    },
+    {
+        setup: 'Your teams evolve microservice APIs that other teams call.',
+        question: 'What did practitioners rely on most to evolve APIs?',
+        a: 'Frozen APIs',
+        b: 'Client rewrites',
+        c: 'Backward compatibility',
+        e: 'Daily breaking changes',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'API Evolution'],
+        explanation: 'Interviews with 17 practitioners in 11 companies found that teams rely mainly on backward compatibility, versioning and close collaboration. The study measured no outcomes.'
+    },
+    {
+        setup: 'A teammate says your services are RESTful because they expose functions over HTTP with JSON.',
+        question: 'What did audits of shipped RESTful services show?',
+        a: 'Uniform compliance',
+        b: 'Full hypermedia',
+        c: 'Mixed practices',
+        e: 'No HTTP use',
+        mmr: 300,
+        tags: ['REST Design & Usability', 'REST Practice'],
+        explanation: 'Practitioners reported that they apply most of 17 REST design criteria, but their shipped services showed heterogeneous practices against REST principles. The study is a master\'s thesis with a limited set of services.'
+    },
+    {
+        setup: 'You size a CDN contract for an API that serves a mobile app.',
+        question: 'Which response type formed most requests on one CDN?',
+        a: 'Images',
+        b: 'HTML',
+        c: 'JSON',
+        e: 'Video',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'On one major CDN in 2019, JSON responses formed a growing majority of HTTP requests, and more than 55 percent of JSON traffic was uncacheable. Mobile apps made at least half of the JSON traffic.'
+    },
+    {
+        setup: 'A crawl tracked WebSocket use on the top million sites up to 2021.',
+        question: 'What happened to WebSocket adoption before 2021?',
+        a: 'Rose sharply',
+        b: 'Doubled yearly',
+        c: 'Stayed flat',
+        e: 'Collapsed',
+        mmr: 300,
+        tags: ['Query Styles', 'Adoption'],
+        explanation: 'WebSocket adoption stalled in the two to three years before 2021, and polling stayed much more common. The crawl covered unauthenticated front pages only.'
+    },
+    {
+        setup: 'You keep old API versions alive because key consumers refuse to upgrade.',
+        question: 'What coupling did providers report from lagging consumers?',
+        a: 'Looser coupling',
+        b: 'No coupling',
+        c: 'Consumer lock-in',
+        e: 'Faster migration',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Old Versions'],
+        explanation: 'Providers reported tight organizational coupling and consumer lock-in when consumers stay on outdated versions, and design degradation of the API. This is reported in interviews, not measured.'
+    },
+    {
+        setup: 'You plan to raise your mobile cache hit ratio to cut page load time.',
+        question: 'What median cut did a perfect hit ratio give mobile?',
+        a: 'About 60%',
+        b: 'About 34%',
+        c: 'About 13%',
+        e: 'About 90%',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'In a 2016 controlled reproduction, a perfect cache hit ratio cut median page load time by only 13 percent on mobile, against 34 percent on desktop. The mobile devices had slow CPUs.'
+    },
+    {
+        setup: 'Your provider pushes events by webhook instead of answering client polls.',
+        question: 'How did webhook response time compare with polling?',
+        a: 'Slower',
+        b: 'Identical',
+        c: 'Faster',
+        e: 'Erratic',
+        mmr: 300,
+        tags: ['Query Styles', 'Webhooks'],
+        explanation: 'A thesis test of CPU, memory and response time found webhooks faster and lighter than polling. The evidence comes from small studies. Delivery failures of webhooks are a separate question.'
+    },
+    {
+        setup: 'You track breaking changes across Azure REST API releases in a public collection.',
+        question: 'What share of changes in that dataset were breaking?',
+        a: 'Nearly all',
+        b: 'Most of them',
+        c: 'Under half',
+        e: 'Exactly half',
+        mmr: 300,
+        tags: ['Contracts, Limits & Evolution', 'Breaking Changes'],
+        explanation: 'The study of Azure APIs in APIs.guru found that most changes were non-breaking, and breaking changes per release tended to fall. It does not claim the trend for other providers.'
+    },
+    {
+        setup: 'Your API sets expiry times of a few seconds on data that changes once a day.',
+        question: 'What does too short an expiry cause?',
+        a: 'Stale reads',
+        b: 'Header bloat',
+        c: 'Repeat downloads',
+        e: 'Cache poisoning',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Caching'],
+        explanation: 'Expiration times that are too short, or left to browser heuristics, make clients download unchanged content again. Cache studies found redundant transfers to be a major cause of poor client-side cache performance.'
+    },
+    {
+        setup: 'Benchmarks raised concurrency on one service from 100 to 500 clients.',
+        question: 'How did gRPC success rate hold up against REST?',
+        a: 'Fell faster',
+        b: 'Matched REST',
+        c: 'Stayed steadier',
+        e: 'Collapsed first',
+        mmr: 300,
+        tags: ['Query Styles', 'Binary Protocols'],
+        explanation: 'gRPC kept its success rate and tail latency more stable than REST over HTTP/1.1 as concurrency rose. The bench tests covered one service each, up to 500 clients.'
+    },
+    {
+        setup: 'You design a POST-only RPC API and assume it is the common shape in OpenAPI.',
+        question: 'Where did POST-only APIs rank among method sets?',
+        a: 'Most common',
+        b: 'Second most',
+        c: 'Smaller group',
+        e: 'Only shape',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Methods'],
+        explanation: 'In 6,619 OpenAPI descriptions, full CRUD was the most common method set, then read-only GET APIs, then GET-and-POST APIs. POST-only RPC APIs formed a smaller group.'
+    },
+    {
+        setup: 'You plan GraphQL docs from 45,000 Stack Overflow posts on GraphQL.',
+        question: 'Which topics dominated those GraphQL Stack Overflow posts?',
+        a: 'Security and auth',
+        b: 'Schema history',
+        c: 'Client and server',
+        e: 'Pricing and licensing',
+        mmr: 300,
+        tags: ['Query Styles', 'Developer Discussion'],
+        explanation: 'Most discussion in the 45,000 posts concerned the client and server layers. Security was difficult and drew low interest. The analysis used topic modelling and is a preprint.'
+    },
+    {
+        setup: 'A teammate says Nginx and Apache follow the HTTP RFCs, so only your code can break them.',
+        question: 'How many of 15 HTTP/2 proxies were fully compliant?',
+        a: 'Eight',
+        b: 'Three',
+        c: 'None',
+        e: 'All 15',
+        mmr: 300,
+        tags: ['HTTP Semantics & Caching', 'Conformance'],
+        explanation: 'In 2025, none of 12 popular and 3 cloud HTTP/2 proxies was fully compliant across 156 tests. In 2021, a model-based tester found RFC violations in Apache and Nginx. Server software itself deviates from the RFCs.'
+    },
+    {
+        setup: 'Your app must choose push or pull for notifications of varied size and frequency.',
+        question: 'Which notification style won on energy in every case?',
+        a: 'Always push',
+        b: 'Always pull',
+        c: 'Neither one',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Query Styles', 'Mobile Energy'],
+        explanation: 'Smartphone experiments found no style that wins in every case. Picking push or pull by payload size and interval saved up to 19 percent energy.'
+    },
+    {
+        setup: 'Your team runs GraphQL Subscriptions over WebSocket for live updates.',
+        question: 'How much CPU did Subscriptions use versus plain WebSocket?',
+        a: 'About half',
+        b: 'About equal',
+        c: 'About 4 times',
+        e: 'About 40 times',
+        mmr: 300,
+        tags: ['Query Styles', 'Realtime Layers'],
+        explanation: 'GraphQL Subscriptions used about 4.3 times the CPU of plain WebSocket and delivered messages at about half the speed. The testbed ran up to 10,000 virtual users.'
+    },
 ];
 
 export default apiDesignerQuestions;

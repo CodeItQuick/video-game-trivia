@@ -315,7 +315,7 @@ export const addingPeopleToLateProject: Lesson = {
         idea: 'Will More Hands Help?',
         show: 'When Added Staff Delay a Project',
         apply: 'Deciding on More People',
-        close: 'What This Lesson Leaves Out',
+        close: 'Boss fight',
     },
     idea: 'Suppose that your project is late, and the customer offers to pay for three more developers. Some say that this always makes a late project later. Others say that more hands finish the work sooner. Which is it, and what does it cost? This lesson looks at what the research says about added staff.',
     show: {
@@ -395,7 +395,10 @@ export const addingPeopleToLateProject: Lesson = {
             },
         ],
     },
-    close: 'Added people always cost more, and in simulations they delay a late project only past a certain point and with sequential tasks. The evidence is simulations, so treat the condition as a guide, not a measured rule. This lesson does not cover whether larger teams produce less output per developer, where the evidence is contested.',
+    bossFight: {
+        notCovered: 'This lesson does not cover whether larger teams produce less output per developer, where the evidence is contested.',
+        seeLessonId: 'fixed-price-and-the-overrun-risk',
+    },
     order: ['idea', 'findings', 'detective', 'show', 'shipIt', 'close', 'sources'],
 };
 

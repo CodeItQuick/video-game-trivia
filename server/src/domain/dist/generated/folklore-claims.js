@@ -2,7 +2,7 @@
 // GENERATED FILE - DO NOT EDIT.
 // Produced by domain/scripts/generate-citations.mjs from docs/research/practice/.
 // Edit the ledger and regenerate: npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs, systems_integration, customer_discovery, solution_scoping, pilot_delivery
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, observability, databases, llm_fundamentals, ai_workflow, prompting, context_retrieval, llm_evaluation, llm_apis, ai_code_review, ai_governance, agentic_coding, ai_security, vibe_coding, agent_specs, systems_integration, customer_discovery, solution_scoping, pilot_delivery, api_design
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.folkloreByArea = void 0;
 // The folklore rows of each area, including rows that no question keys.
@@ -1678,7 +1678,7 @@ exports.folkloreByArea = {
         {
             "claimId": "systems_integration-19",
             "claim": "The documentation of a customer or vendor API is an accurate account of how the system behaves",
-            "boundary": "Searched for and contradicted by [17], [16] and [6]"
+            "boundary": "Searched for and contradicted by [17], [16] and [6]. Developer-written OpenAPI specifications for 15 open-source APIs missed 228 endpoint methods and 502 responses that the code implements (Huang et al. 2024)"
         },
         {
             "claimId": "systems_integration-25",
@@ -1693,7 +1693,7 @@ exports.folkloreByArea = {
         {
             "claimId": "systems_integration-36",
             "claim": "An incremental migration always carries less risk than a single cutover",
-            "boundary": "Searched for in pass 2. The support returned was assertion, not measurement. A case report describes a single cutover with no unplanned outage [69], and a review model finds that a controlled full cutover can carry lower risk [70]"
+            "boundary": "Contradicted by one ERP cutover case report with full rehearsal [69] and one review model [70]. A preprint simulation of staged traffic shifting found that staging cut expected loss for a defect that fails 5 percent of requests, but did worse than big bang below about 0.5 percent per request with alerts counted per stage. No real system was measured in the simulation."
         },
         {
             "claimId": "systems_integration-40",
@@ -1713,54 +1713,174 @@ exports.folkloreByArea = {
         {
             "claimId": "systems_integration-67",
             "claim": "More retries on calls to a dependency always make an integration more reliable",
-            "boundary": "Searched for and contradicted. A preprint simulation found that naive retries under correlated failure lowered the success rate below no retries [47], and retry is named as a driver of metastable failure [49]"
+            "boundary": "Contradicted by retry evidence from operators as well as by simulation. Retries and failover added for steady-state reliability caused a worst-case work amplification of over 100 times at one hyperscaler, and metastable failures caused at least 4 of 15 major AWS outages in a decade (see the new metastable rows). The 25 percent drop in success rate still rests on one preprint simulation."
+        },
+        {
+            "claimId": "systems_integration-87",
+            "claim": "When a provider marks an API element deprecated or announces a shutdown date, its clients move off the element before it is removed",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-88",
+            "claim": "Most dependency updates break the client, so it is safer not to update",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-89",
+            "claim": "Exponential backoff is an efficient retry strategy when many independent clients share one provider quota",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-90",
+            "claim": "A release note lists every breaking change in the release",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-111",
+            "claim": "A product certified to an exchange standard, or one that passes the certification test suite, will interoperate with partners in production.",
+            "boundary": "Searched for and contradicted"
+        },
+        {
+            "claimId": "systems_integration-112",
+            "claim": "Data that passes the schema or common data model conformance checks at the sending partner is correct when it arrives.",
+            "boundary": "Searched for and contradicted"
+        },
+        {
+            "claimId": "systems_integration-113",
+            "claim": "OpenID Connect is simpler than SAML, so OpenID Connect sign-on fails less often in production.",
+            "boundary": "Searched for and contradicted by one production dataset"
+        },
+        {
+            "claimId": "systems_integration-114",
+            "claim": "Once both firms adopt one EDI standard such as X12 or EDIFACT, they can exchange documents without partner-specific mapping or agreement.",
+            "boundary": "Searched for and contradicted"
+        },
+        {
+            "claimId": "systems_integration-115",
+            "claim": "Exact matching on name and date of birth is the safe way to link records from two organizations, because it does not miss true matches.",
+            "boundary": "Searched for and contradicted"
+        },
+        {
+            "claimId": "systems_integration-142",
+            "claim": "Wrapping a legacy system behind a thin service layer is a fast and cheap route that also gives good service interfaces.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-143",
+            "claim": "Most legacy data migration projects fail or run over budget, as the figure of 83 percent claims.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-144",
+            "claim": "A move of a legacy system to the public cloud reliably lowers its running cost.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-145",
+            "claim": "Automated translation of COBOL into a modern language solves the COBOL skills shortage.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-146",
+            "claim": "Mainframes and COBOL are obsolete and no longer run critical business applications.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-173",
+            "claim": "More supply chain integration always gives higher firm performance.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-174",
+            "claim": "Detailed formal contracts undermine trust between partners and invite the opportunism that they try to prevent.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-175",
+            "claim": "Digital connectivity between firms, such as a shared platform or a blockchain, can replace trust between partners.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-176",
+            "claim": "A formal requirements document is enough to give an outsourced vendor the client domain knowledge that the work needs.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-177",
+            "claim": "Studies show that sharing information across a whole multi-tier supply chain delivers measured benefits.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-195",
+            "claim": "The network between two systems is reliable, so a remote call either succeeds or fails cleanly.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-196",
+            "claim": "A popular third-party web API has stable availability and latency, so a client can treat its quality as constant.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-197",
+            "claim": "A provider sends each webhook once and in order, so the receiver can process every notification as it arrives.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-198",
+            "claim": "A message broker's exactly-once guarantee also makes the writes that a consumer sends to external systems exactly once.",
+            "boundary": ""
+        },
+        {
+            "claimId": "systems_integration-199",
+            "claim": "A failing dependency stops and returns an error, so a client only needs to handle the error response.",
+            "boundary": ""
         }
     ],
     "customer_discovery": [
         {
             "claimId": "customer_discovery-17",
             "claim": "More years of experience make an analyst a more effective elicitor",
-            "boundary": ""
+            "boundary": "Folklore row. It is contradicted for analysts in lab quasi-experiments and for police interviewers in training studies (Powell et al. 2012, Pompedda et al. 2025)."
         },
         {
             "claimId": "customer_discovery-25",
             "claim": "The stakeholders are obvious: they are the direct users and the development team",
-            "boundary": ""
+            "boundary": "Folklore row. The belief matters most where buyer, operator and affected parties differ, as in public sector, health and enterprise systems."
         },
         {
             "claimId": "customer_discovery-27",
             "claim": "The customer who commissions the system can speak for the people who will use it",
-            "boundary": ""
+            "boundary": "Folklore row. The belief is most costly in B2B and public sector work, where the commissioning manager rarely does the work the system supports."
         },
         {
             "claimId": "customer_discovery-29",
             "claim": "Asking users what they want is enough to get the requirements",
-            "boundary": ""
+            "boundary": "Folklore row. It fails most for novel systems and for routine work that users perform without thinking about it."
         },
         {
             "claimId": "customer_discovery-33",
             "claim": "More user involvement always gives a better system",
-            "boundary": ""
+            "boundary": "Folklore row. Gallivan and Keil 2002 describe a project that failed despite high user involvement, because communication lapses hid why users avoided the system."
         },
         {
             "claimId": "customer_discovery-37",
             "claim": "A requirements defect costs about 100 times more to correct once the system is in production",
-            "boundary": ""
+            "boundary": "Folklore row. No study returned a measured 100-times ratio for any population."
         },
         {
             "claimId": "customer_discovery-41",
             "claim": "The cause of a problem is usually clear before it is formally investigated",
-            "boundary": ""
+            "boundary": "Folklore row. The belief was documented among innovation managers in [59]."
         },
         {
             "claimId": "customer_discovery-44",
             "claim": "A prospective user who says they would use or buy the product will use or buy it",
-            "boundary": ""
+            "boundary": "Folklore row. No boundary needed. The correction holds wherever -43 holds, and the B2B buying center evidence adds that one person's yes does not commit the organization."
         },
         {
             "claimId": "customer_discovery-50",
             "claim": "Asking why five times reliably finds the root cause of a problem",
-            "boundary": ""
+            "boundary": "Folklore row. The contradicting evidence comes from manufacturing and health care quality work."
         },
         {
             "claimId": "customer_discovery-52",
@@ -1770,6 +1890,126 @@ exports.folkloreByArea = {
         {
             "claimId": "customer_discovery-53",
             "claim": "A novice interviewer improves with practice alone",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-73",
+            "claim": "Group idea generation produces more ideas than the same people produce when they work alone.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-74",
+            "claim": "Sensitive topics must be explored in individual interviews, because people will not disclose them in a group.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-75",
+            "claim": "Requirements work needs face-to-face meetings, and remote groups produce worse results.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-76",
+            "claim": "The elicitation technique that worked on the last project is the right one for the next project.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-77",
+            "claim": "Observation of users at work costs more than it returns, so interviews are enough.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-99",
+            "claim": "If an interviewee's two accounts disagree, the interviewee's information is unreliable.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-100",
+            "claim": "A detail that an interviewee adds in a later interview is probably wrong.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-101",
+            "claim": "An expert stakeholder is not swayed by a number that the analyst suggests.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-102",
+            "claim": "Years of interviewing on the job make an interviewer ask better, more open questions.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-124",
+            "claim": "Top management support always has a positive effect on a system project.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-125",
+            "claim": "User resistance is an obstacle to overcome, not information about the system.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-126",
+            "claim": "Users resist a new system mainly because people resist change by nature.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-127",
+            "claim": "Users who champion the system are a fair sample of all its users.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-128",
+            "claim": "Stakeholders in an organization share the goals of a new system, so conflict is unlikely if the system is technically sound.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-153",
+            "claim": "About 70 percent of software projects fail.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-154",
+            "claim": "A failed software project usually has one main cause, most often poor requirements or poor problem definition.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-155",
+            "claim": "The problem is defined once at the start of a project and stays fixed while the solution is built.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-156",
+            "claim": "Experienced designers can tell when an example is fixating them.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-157",
+            "claim": "Most software failures trace back to requirements and other early lifecycle activities.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-184",
+            "claim": "The more times a startup pivots, the more likely it is to succeed.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-185",
+            "claim": "Talking to customers before building has benefits and no real cost.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-186",
+            "claim": "A small but dedicated group of early backers is enough proof that a market exists.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-187",
+            "claim": "A startup that validates its idea with customers does not need a business plan, because planning is wasted effort.",
+            "boundary": ""
+        },
+        {
+            "claimId": "customer_discovery-188",
+            "claim": "Using an auction to elicit willingness to pay removes most of the hypothetical bias.",
             "boundary": ""
         }
     ],
@@ -1787,7 +2027,7 @@ exports.folkloreByArea = {
         {
             "claimId": "solution_scoping-11",
             "claim": "A cancelled software project is a failed project",
-            "boundary": "[21] argues that many projects are correctly stopped when their original assumptions change. This is a commentary, not a measurement"
+            "boundary": "[21] argues that many projects are correctly stopped when their original assumptions change. In the 2007 round of [17], 22 percent of 18 cancelled projects were cancelled because the system was no longer needed. The sample is small and the confidence interval is wide"
         },
         {
             "claimId": "solution_scoping-16",
@@ -1812,12 +2052,117 @@ exports.folkloreByArea = {
         {
             "claimId": "solution_scoping-46",
             "claim": "About two thirds of the features in a typical software system are rarely or never used, as research has shown",
-            "boundary": "Asserted in [58] and in [59]. No measurement of a typical system came back. The direction is not contradicted, so a distractor must target the confident figure and its claimed research basis"
+            "boundary": "Asserted in [58] and [59]. Two more sources state figures with no measurement: 45 percent never used and 32 percent rarely used (Reducing Risk in Software Projects Using Behavior-Based Requirements, 2012), and 30 to 50 percent unnecessary features (Feature Usage Explorer metapaper, 2014). The only measurement that came back is a preliminary one-year study of one industrial business system (Eder et al. 2014), which reports no general figure. A distractor must target the confident figure and its claimed research basis."
         },
         {
             "claimId": "solution_scoping-54",
             "claim": "Adding people to a late software project always makes it later",
             "boundary": "Simulations in [25] and [26] find that the effect depends on when people are added and on task constraints. [30] finds very few empirical studies of the law"
+        },
+        {
+            "claimId": "solution_scoping-89",
+            "claim": "Money already spent on a troubled IT project is a sound reason to keep funding it.",
+            "boundary": "[Keil 1995]: subjects justified continuation mostly by the sunk cost. The new escalation rows correct it: escalated projects had worse outcomes [Keil 2000 escalation survey]."
+        },
+        {
+            "claimId": "solution_scoping-90",
+            "claim": "Any schedule pressure lowers developer productivity, so a compressed schedule always needs more total effort.",
+            "boundary": "[Kuutila 2020] records the assumption in most cost estimation and process simulation models, and finds that nine of eleven quantitative studies report higher efficiency under small to medium pressure."
+        },
+        {
+            "claimId": "solution_scoping-91",
+            "claim": "Most failed IT projects fail because of programming or other technical problems.",
+            "boundary": "[Lauesen 2020] calls it surprising that only one of 37 root causes was programming-related. [Verner 2008] found poor project management in all 70 failed projects. -13 records that non-technical factors are 94 percent of success factors."
+        },
+        {
+            "claimId": "solution_scoping-92",
+            "claim": "A software project that changes its scope, schedule or cost has failed.",
+            "boundary": "[Cerpa 2009] restates the CHAOS label of 'challenged' for any project with cost or time overruns or unmet requirements. [Varajao 2022] finds that such changes are frequent and do not significantly affect perceived success."
+        },
+        {
+            "claimId": "solution_scoping-120",
+            "claim": "A reverse auction always damages the buyer-supplier relationship.",
+            "boundary": "Industrial procurement. The error is the word always: auctions can raise opportunism suspicions, but design and management decide the effect."
+        },
+        {
+            "claimId": "solution_scoping-121",
+            "claim": "A renegotiation of an IT outsourcing contract is a sign that the vendor is acting opportunistically.",
+            "boundary": "IT outsourcing contracts and EU public contracts. Renegotiation can be opportunistic, but it is often value-improving."
+        },
+        {
+            "claimId": "solution_scoping-122",
+            "claim": "An explicit late-delivery penalty clause makes a software vendor deliver on time.",
+            "boundary": "64 agreements between 59 Portuguese public administration clients and 48 software vendors. One small study contradicts the belief. This is the weakest folklore row of the category."
+        },
+        {
+            "claimId": "solution_scoping-150",
+            "claim": "Gold plating, which adds features that the customer did not ask for, raises customer satisfaction",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-151",
+            "claim": "In agile projects, the client drives value creation and business value is always the main prioritization criterion",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-152",
+            "claim": "Involving users during development always leads to system success",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-153",
+            "claim": "The more features a product has, the more satisfied its users are",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-178",
+            "claim": "A packaged system built on industry best practice fits the buying organization, so a detailed fit-gap analysis is not needed.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-179",
+            "claim": "Open source software costs nothing to own, because the license is free.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-180",
+            "claim": "A popular, widely used open-source package will keep being maintained.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-181",
+            "claim": "A widely used library has fewer defects, because many users look at its code.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-182",
+            "claim": "After a package is bought and implemented, the vendor carries its maintenance, so most of the buyer's lifetime cost is the purchase and the implementation.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-203",
+            "claim": "Research shows that about 80 to 95 percent of enterprise AI projects fail to reach production.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-204",
+            "claim": "If a pilot or proof of concept works, scaling it to production is mainly a technical step.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-205",
+            "claim": "A prototype must look and behave like the final product to give valid user feedback.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-206",
+            "claim": "Refining one prototype step by step is the best prototyping strategy.",
+            "boundary": ""
+        },
+        {
+            "claimId": "solution_scoping-207",
+            "claim": "An MVP is the first, stripped-down release of the product.",
+            "boundary": ""
         }
     ],
     "pilot_delivery": [
@@ -1829,7 +2174,7 @@ exports.folkloreByArea = {
         {
             "claimId": "pilot_delivery-07",
             "claim": "Most IT projects fail",
-            "boundary": "Searched for and contradicted. A 2024 survey found high levels of success when objective post-project criteria were used, and named the narrow criteria and samples of the well-known failure reports as a source of bias"
+            "boundary": "Searched for and contradicted. A 2024 survey found high success when objective post-project criteria were used. A replicated web survey of IT departments in 2005 and 2007 (El Emam and Koru, 2008) found that most software projects deliver. The high failure figures trace to the Standish CHAOS reports, whose method several reviews dispute."
         },
         {
             "claimId": "pilot_delivery-09",
@@ -1839,7 +2184,7 @@ exports.folkloreByArea = {
         {
             "claimId": "pilot_delivery-13",
             "claim": "Extensive user participation is enough by itself to make a system succeed",
-            "boundary": "Searched for and contradicted. Participation alone is not sufficient [36], it is a double-edged sword that causes problems when it is not managed [35], and a 1984 review found its benefits not convincingly shown [37]"
+            "boundary": "Searched for and contradicted [36][35][37]. The belief is documented: a 1989 case analysis names user involvement is beneficial among five widely held beliefs of systems analysts and finds a large gap between belief and practice (Newman 1989, International Journal of Information Management, returned by this pass)"
         },
         {
             "claimId": "pilot_delivery-20",
@@ -1864,7 +2209,254 @@ exports.folkloreByArea = {
         {
             "claimId": "pilot_delivery-45",
             "claim": "95 percent of enterprise generative AI pilots fail",
-            "boundary": "Widely repeated. Every returned paper traces the figure to one industry field report that the search did not return, and that report measured profit-and-loss impact, not failure [38][40]. Another 2026 preprint cites a different figure, fewer than 20 percent reaching production [61]"
+            "boundary": "Every returned figure is secondhand and they disagree: fewer than 20 percent reach production, fewer than one third scale, 73 percent fail to scale, and 70 to 87 percent fail. A 2026 commentary found no disclosed survey, sample or calculation behind a Gartner forecast of 40 percent. No returned study measures the share directly"
+        },
+        {
+            "claimId": "pilot_delivery-80",
+            "claim": "A project that is cancelled before completion is a failed project.",
+            "boundary": "Software and IT projects. Commentary (2000) and de-escalation research (1999, 2000)"
+        },
+        {
+            "claimId": "pilot_delivery-81",
+            "claim": "The money already spent on a pilot is a good reason to keep funding it.",
+            "boundary": "IT project escalation experiments with students and managers (1995, 2000)"
+        },
+        {
+            "claimId": "pilot_delivery-82",
+            "claim": "A project that is delivered on time and on budget has succeeded.",
+            "boundary": "Project management in general (1999), 11 German IS project managers (2014) and 1,386 projects (2014)"
+        },
+        {
+            "claimId": "pilot_delivery-83",
+            "claim": "The effect size measured in a small pilot is the effect to plan on at full scale.",
+            "boundary": "Clinical, evaluation and behavioral intervention research (2010, 2016, 2022)"
+        },
+        {
+            "claimId": "pilot_delivery-84",
+            "claim": "If the technology in a pilot works, the business benefits will follow.",
+            "boundary": "IT investment benefits research (2007, 2008) and industrial extended reality pilots (2026)"
+        },
+        {
+            "claimId": "pilot_delivery-119",
+            "claim": "User resistance to a new system is mainly an instinctive dislike of change in the people who resist, and it does not point to a problem with the system or the work",
+            "boundary": "Searched for and contradicted. Markus listed people will resist change as received wisdom and found the interaction theory better, 1983 [Markus 1983]. A review rejects resistance as an instinctive reaction [Lapointe 2017], and resistance can signal real problems [Lauer]. Disposition explained 17 to 22 percent of the variance in beliefs in one study [Laumer 2016b]"
+        },
+        {
+            "claimId": "pilot_delivery-120",
+            "claim": "When use of a system is mandatory, high usage shows that users have accepted it",
+            "boundary": "Searched for and contradicted. A teaching case notes that people naively assume users will see the value or accede to directives [Croasdell 2013]. Studies of mandated systems separate compliance from acceptance [Brown 2002][Chen 2026][Meldawati 2026]"
+        },
+        {
+            "claimId": "pilot_delivery-121",
+            "claim": "Workarounds are user non-compliance that the organization must eliminate",
+            "boundary": "Searched for and contradicted. The compliance view treats workarounds as control failure [Röder 2014], but they can be collective learning [Malaurent 2019] and process improvement when benefits beat risks [Röder 2014]"
+        },
+        {
+            "claimId": "pilot_delivery-122",
+            "claim": "A lessons-learned document written at project close carries the learning to later projects",
+            "boundary": "Searched for and contradicted. One study found no project management writer who contests the post-project review [Guinness 2021], and a review notes a general belief in its value [Anbari 2008]. Lessons stayed within the team [Guinness 2021], and codified lesson databases were not effective [Newell 2004]"
+        },
+        {
+            "claimId": "pilot_delivery-123",
+            "claim": "A new electronic health record causes a lasting loss of clinician productivity",
+            "boundary": "Searched for and mostly contradicted. Panel data found no major sustained loss, as many physicians fear [Bhargava 2014]. Productivity recovered by 12 months [Fleming 2013] and by 6 months [Scott 2018]. One emergency department did not recover [Calder-Sprackman 2021]"
+        },
+        {
+            "claimId": "pilot_delivery-143",
+            "claim": "An open-source project does not need to worry about its truck factor, because it can always recruit new core developers from its contributors.",
+            "boundary": "Documented and contradicted. Six surveyed developers stated this belief in 2016. Only 27 percent of abandoned projects attracted a new core developer in 2025, and 41 percent of 315 abandoned popular projects survived in 2019"
+        },
+        {
+            "claimId": "pilot_delivery-144",
+            "claim": "Documentation is the most effective way to protect a team against the loss of a key developer.",
+            "boundary": "Documented and contradicted for system knowledge. Surveyed open-source developers named documentation the best practice against a truck factor event in 2016. A manual was the weakest transfer mechanism tested [23], software knowledge came from guided tasks [5], and a thesis over eight transitions called for people-based rather than codification-based strategies"
+        },
+        {
+            "claimId": "pilot_delivery-145",
+            "claim": "Knowledge transfer during pair programming matters only when an expert pairs with a novice.",
+            "boundary": "Documented and contradicted. A 2016 study notes that knowledge transfer in pairing is usually stressed only for expert-novice pairs, then found that experts also need to transfer knowledge to pair productively. A 2020 study found gaps in system knowledge drive session dynamics whatever the general skill of the partners"
+        },
+        {
+            "claimId": "pilot_delivery-146",
+            "claim": "Formal training is the main driver of a new hire's onboarding success.",
+            "boundary": "Contradicted. 102 software professionals rated support for new hires as a major factor and training as less important, 2019. Newcomers named mentoring the most important form of onboarding [45]"
+        },
+        {
+            "claimId": "pilot_delivery-147",
+            "claim": "The more information the outgoing team shares with the receiving team, the faster the receiving team takes over the system.",
+            "boundary": "Contradicted. In software maintenance offshoring, the choice of learning tasks was more central than the amount of information shared, and information overload constrained individual learning, 2012 and 2013"
+        },
+        {
+            "claimId": "pilot_delivery-173",
+            "claim": "Nobody reads documentation.",
+            "boundary": "Searched for and contradicted. A documentation myths paper names the belief (Mehlenbacher). Page-view logs of more than 100,000 users show heavy and varied use (Nam), and engineers found even out-of-date documents useful (Lethbridge)"
+        },
+        {
+            "claimId": "pilot_delivery-174",
+            "claim": "A structured, standardized architecture document makes a system easier for newcomers to understand than a free narrative description.",
+            "boundary": "Searched for and contradicted in one randomized study. Format had no significant effect on understanding, and prior exposure to code mattered most (Ernst)"
+        },
+        {
+            "claimId": "pilot_delivery-175",
+            "claim": "Giving maintainers design documentation makes their changes faster.",
+            "boundary": "Searched for and contradicted. UML documentation gave no time saving (Arisholm, Dzidek), analysis-level models added time (Scanniello), and less experienced readers were slowed (Gravino)"
+        },
+        {
+            "claimId": "pilot_delivery-176",
+            "claim": "An incident playbook written with a standard framework is ready to use in a real incident.",
+            "boundary": "Searched for and contradicted. Framework-based playbooks lacked detail for real use, especially for junior staff (Stevens), and available playbooks could not be used outright (Schlette)"
+        },
+        {
+            "claimId": "pilot_delivery-177",
+            "claim": "Complete design rationale documentation, with every item recorded for every decision, is the best practice.",
+            "boundary": "Searched for and contradicted. Full rationale documentation is too costly to write, keep or read, and a task-tailored record of about half the items served the tasks (Falessi 2013). Earlier methods put the burden to record everything on the producer (Falessi 2008)"
+        },
+        {
+            "claimId": "pilot_delivery-207",
+            "claim": "Most AI project failures come from a weak model or algorithm",
+            "boundary": "Searched for and contradicted. Life sciences use cases showed no association between model type and success, 2026, and experts named organizational causes beside technical ones"
+        },
+        {
+            "claimId": "pilot_delivery-208",
+            "claim": "Once a model is deployed, keeping it running is mostly automated and needs little human attention",
+            "boundary": "Searched for and contradicted. The 2024 interview study expected more automation and found manual, team-based work, many production models go unmonitored, and maintenance dominates model management work"
+        },
+        {
+            "claimId": "pilot_delivery-209",
+            "claim": "A strong score on a held-out test set shows that a model is ready for production",
+            "boundary": "Searched for and contradicted. Leakage is common in public notebooks, evaluations focus on narrow decontextualized measures, and an offline difference below 0.3 points hid a security failure that a stress test found"
+        },
+        {
+            "claimId": "pilot_delivery-210",
+            "claim": "The model with the highest offline accuracy will deliver the most value once deployed",
+            "boundary": "Searched for and contradicted outside closely aligned settings. In most field comparisons of recommenders the most accurate offline model did not win online, 2019. Product search is an exception, with 97 percent agreement, 2023"
+        },
+        {
+            "claimId": "pilot_delivery-211",
+            "claim": "An LLM application that works well in a demonstration will behave the same under real operating conditions",
+            "boundary": "Searched for and contradicted. Demonstration systems are simple to build but production adds reliability, cost, scale and privacy problems, and hidden failure modes surface only under realistic conditions"
+        }
+    ],
+    "api_design": [
+        {
+            "claimId": "api_design-07",
+            "claim": "An API at Richardson level 3 is better designed than an API at level 2",
+            "boundary": "Searched for and contradicted by [6], which says that a maturity level gives no information about API quality, and by [8], where experts rated level 3 rules as less important"
+        },
+        {
+            "claimId": "api_design-14",
+            "claim": "GraphQL is faster than REST, so a move to GraphQL improves API performance",
+            "boundary": "The belief is documented in [34]. Searched for and contradicted by [13], [15] and [17], where REST was faster for flat queries and large results"
+        },
+        {
+            "claimId": "api_design-21",
+            "claim": "A backward-compatible web API only ever grows",
+            "boundary": "The expectation is documented and contradicted in [24], which found APIs with a more variable history, and in [23]"
+        },
+        {
+            "claimId": "api_design-26",
+            "claim": "API-first (design-first) development has been shown to reduce integration failures and to speed delivery",
+            "boundary": "Asserted in [35] and [36] with no measurement. [36] states that it gives none. [29] and [30] report that academic studies of API-first are scarce. The pass 2 design-first query returned one team burndown chart, one anonymous case report and one interview thesis, and no controlled measurement"
+        },
+        {
+            "claimId": "api_design-37",
+            "claim": "An API that follows REST design principles also has good names",
+            "boundary": "Contradicted by [43] and [44], which found a negligible relationship between RESTful design quality and linguistic quality in Google APIs"
+        },
+        {
+            "claimId": "api_design-40",
+            "claim": "Experienced developers are not slowed down by an API that breaks REST design rules",
+            "boundary": "Contradicted by [1], where violations did worse on comprehension for 11 of 12 rules and experience made no difference"
+        },
+        {
+            "claimId": "api_design-41",
+            "claim": "Good documentation makes up for an API that breaks REST design rules",
+            "boundary": "Contradicted by [1], which concludes that documentation only partly mitigates the comprehension problems that rule violations cause and is not a sufficient remedy"
+        },
+        {
+            "claimId": "api_design-54",
+            "claim": "A Cache-Control directive behaves the same way in every browser",
+            "boundary": "Contradicted by [62], whose 397 test cases found many differences and discrepancies with the caching standards in desktop and mobile Chrome, Firefox, Safari and Edge"
+        },
+        {
+            "claimId": "api_design-55",
+            "claim": "The headers on a response tell whether a cache served it",
+            "boundary": "Contradicted by [61], which found hidden caches that do not advertise themselves through headers on 5.8 percent of the Tranco top 50,000 sites, and by [60], where networks added, edited or removed cache headers"
+        },
+        {
+            "claimId": "api_design-60",
+            "claim": "GraphQL always sends less data over the network than REST",
+            "boundary": "Asserted in [71]. Contradicted by [70], where GraphQL consistently transferred more data than REST because nested queries returned full objects"
+        },
+        {
+            "claimId": "api_design-87",
+            "claim": "An API that exposes its functions over HTTP with JSON is RESTful.",
+            "boundary": "Documented as a widespread belief in [Fielding 2017], [Davis 2012] and the Delphi study [8]. Contradicted by api_design-03 and by the analysis of the top 20 'RESTful' services, where hardly any was truly RESTful"
+        },
+        {
+            "claimId": "api_design-88",
+            "claim": "An OpenAPI description that validates is complete enough for automated and agent clients.",
+            "boundary": "The assumption is described and contradicted in the Hermes case, where stable, widely used APIs failed agent tasks and every operation had deficiencies. SilentProbe contradicts it at scale, with constraints in prose that the schema does not encode"
+        },
+        {
+            "claimId": "api_design-89",
+            "claim": "A developer portal measurably shortens the time to a developer's first successful API call.",
+            "boundary": "Asserted in [Jeganathan 2025] from industry practice and case studies, with no measurement. The targeted onboarding query returned no measurement of time to first call. The web API usability mapping study reports that few usability metrics are specific to web APIs"
+        },
+        {
+            "claimId": "api_design-110",
+            "claim": "Moving a site or API to HTTP/2 makes it faster than HTTP/1.1.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-111",
+            "claim": "HTTP/2 makes the old HTTP/1 page tweaks such as concatenation and domain sharding unnecessary or harmful.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-112",
+            "claim": "HTTP/3 is always faster than HTTP/2.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-113",
+            "claim": "A higher cache hit ratio reliably makes mobile page loads faster.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-114",
+            "claim": "HTTP/2 server push makes pages load faster.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-134",
+            "claim": "WebSocket is the better choice than polling at any scale.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-135",
+            "claim": "WebSocket drains less battery than long polling because it is the newer technology.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-136",
+            "claim": "GraphQL removes the need to version an API.",
+            "boundary": ""
+        },
+        {
+            "claimId": "api_design-162",
+            "claim": "A provider can change behavior freely as long as the schema stays the same, because only structural changes such as deletions and renames break clients.",
+            "boundary": "Documented as a practitioner belief in 12 of 17 interviews. Contradicted in one cloud API."
+        },
+        {
+            "claimId": "api_design-163",
+            "claim": "Because most clients use only a small core of an API, the rest of a popular API can change without breaking anyone.",
+            "boundary": "Java library APIs on Maven Central. The belief is documented as a commonly accepted intuition."
+        },
+        {
+            "claimId": "api_design-164",
+            "claim": "GraphQL removes the need to manage breaking changes, because a GraphQL API needs no version numbers.",
+            "boundary": "Primary studies in one systematic mapping of 84 GraphQL studies. No measurement of breaking changes in GraphQL APIs was returned."
         }
     ],
 };

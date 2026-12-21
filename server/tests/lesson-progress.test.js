@@ -135,7 +135,57 @@ describe('reassigning lesson progress', () => {
 /**
 QUIZ-659. The durable store, against a database that is never there.
 */
+/**
+QUIZ-1132, QUIZ-1133. When each lesson was first completed.
+*/
+describe('InMemoryLessonProgress completion times', () => {
+    afterEach(() => vi.useRealTimers());
+
+    it('keeps the first completion time when a lesson is completed again', async () => {
+        vi.useFakeTimers({ now: new Date('2026-12-19T09:00:00.000Z') });
+        const store = new InMemoryLessonProgress();
+        await store.markCompleted('player-1', 'tool-selection');
+        vi.setSystemTime(new Date('2026-12-21T09:00:00.000Z'));
+        await store.markCompleted('player-1', 'tool-selection');
+
+        const times = await store.completionTimesFor('player-1', ['tool-selection', 'why-agents-fail']);
+
+        expect(times).toEqual({ 'tool-selection': '2026-12-19T09:00:00.000Z' });
+    });
+
+    it('keeps the earlier time when an account and a browser both completed a lesson', async () => {
+        vi.useFakeTimers({ now: new Date('2026-12-19T09:00:00.000Z') });
+        const store = new InMemoryLessonProgress();
+        await store.markCompleted('guest', 'tool-selection');
+        vi.setSystemTime(new Date('2026-12-21T09:00:00.000Z'));
+        await store.markCompleted('account', 'tool-selection');
+
+        await store.reassign('guest', 'account');
+
+        const times = await store.completionTimesFor('account', ['tool-selection']);
+        expect(times).toEqual({ 'tool-selection': '2026-12-19T09:00:00.000Z' });
+    });
+
+    it('forgets the completion times of a forgotten player', async () => {
+        const store = new InMemoryLessonProgress();
+        await store.markCompleted('player-1', 'tool-selection');
+
+        await store.forget('player-1');
+
+        const times = await store.completionTimesFor('player-1', ['tool-selection']);
+        expect(times).toEqual({});
+    });
+});
+
 describe('PostgresLessonProgress', () => {
+    it('answers no completion time when the read fails', async () => {
+        const store = lessonProgressWithoutADatabase();
+
+        const times = await store.completionTimesFor('player-1', ['tool-selection']);
+
+        expect(times).toEqual({});
+    });
+
     it('keeps the lesson working when the start write fails', async () => {
         const store = lessonProgressWithoutADatabase();
         const writing = store.markStarted('player-1', 'tool-selection');

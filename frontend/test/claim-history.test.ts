@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { didClaimHistory, forgetClaim } from '../src/claim-history';
+import { didClaimHistory, forgetClaim, movedMessage } from '../src/claim-history';
 import { HOST } from './support/api';
 import { mockFetchJson, mockFetchRejected, mockFetchStatus } from './support/fetch-stubs';
 import { signedOutToken } from './fixtures/auth.json';
@@ -105,5 +105,37 @@ describe('claiming a browser history', () => {
 
     const claimMarker = localStorage.getItem('quiz.claimedBy');
     expect(claimMarker).toBeNull();
+  });
+});
+
+// QUIZ-1131. What a claim moved, said once.
+describe('the counts a claim moved', () => {
+  it('hands up the lessons and the quizzes that moved', async () => {
+    mockFetchJson({ claimed: true, lessons: 1, quizzes: 2 });
+    const onMoved = vi.fn();
+
+    await didClaimHistory(HOST, 'a-token', onMoved);
+
+    expect(onMoved).toHaveBeenCalledWith({ lessons: 1, quizzes: 2 });
+  });
+
+  it('hands up nothing when the claim moved nothing', async () => {
+    okClaim(false);
+    const onMoved = vi.fn();
+
+    await didClaimHistory(HOST, 'a-token', onMoved);
+
+    expect(onMoved).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [{ lessons: 1, quizzes: 0 }, 'Added 1 lesson from this device to your account.'],
+    [{ lessons: 2, quizzes: 1 }, 'Added 2 lessons and 1 quiz from this device to your account.'],
+    [{ lessons: 0, quizzes: 3 }, 'Added 3 quizzes from this device to your account.'],
+    [{ lessons: 0, quizzes: 0 }, ''],
+  ])('words %j', (moved, message) => {
+    const worded = movedMessage(moved);
+
+    expect(worded).toBe(message);
   });
 });

@@ -89,6 +89,10 @@ export type Finding = {
 export type StepKey = 'idea' | 'game' | 'show' | 'gapGuesser' | 'findings' | 'detective' | 'myth' | 'apply' | 'shipIt' | 'close' | 'sources';
 
 export type LessonView = {
+  /**
+  QUIZ-1133. When this player completed the lesson. Null when not completed.
+  */
+  completedAt?: string | null;
   id: string;
   area: string;
   title: string;

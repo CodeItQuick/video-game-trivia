@@ -6,7 +6,8 @@ export type LessonLink =
   | { kind: 'none' }
   | { kind: 'lesson'; id: string; step: number }
   | { kind: 'list'; area: string }
-  | { kind: 'folklore'; area: string };
+  | { kind: 'folklore'; area: string }
+  | { kind: 'progress'; area: string };
 
 /**
 Read `?lesson=`. Never throws: a malformed query string or an empty param reads as none.
@@ -15,12 +16,14 @@ export function lessonLinkFromLocation(search: string): LessonLink {
   let requested: string | null;
   let area: string | null;
   let folklore: string | null;
+  let progress: string | null;
   let step: number;
   try {
     const parameters = new URLSearchParams(search);
     requested = parameters.get('lesson');
     area = parameters.get('lessons');
     folklore = parameters.get('folklore');
+    progress = parameters.get('progress');
     const requestedStep = parameters.get('step');
     step = Number(requestedStep);
   } catch {
@@ -37,6 +40,8 @@ export function lessonLinkFromLocation(search: string): LessonLink {
     return { kind: 'lesson', id: requested, step: lessonStep };
   }
   if (area) {return { kind: 'list', area };}
+  // QUIZ-1126. The progress page of one branch.
+  if (progress) {return { kind: 'progress', area: progress };}
   // QUIZ-492. The folklore of one area.
   return folklore ? { kind: 'folklore', area: folklore } : { kind: 'none' };
 }

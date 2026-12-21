@@ -321,7 +321,7 @@ describe('customer_discovery lessons', () => {
             return bossFight.length;
         });
 
-        expect(counts).toEqual([3, 4, 3, 3, 4, 3, 4, 3, 3, 3, 4, 3]);
+        expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
 
     it('maps the Customer Discovery branch to the area', () => {
@@ -331,7 +331,7 @@ describe('customer_discovery lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['customer_discovery']).toHaveLength(40);
+        expect(lessonBanks['customer_discovery']).toHaveLength(400);
     });
 });
 
@@ -351,7 +351,7 @@ describe('pilot_delivery lessons', () => {
             return bossFight.length;
         });
 
-        expect(counts).toEqual([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3]);
+        expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
 
     it('lists them under no group heading', () => {
@@ -365,11 +365,11 @@ describe('pilot_delivery lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['pilot_delivery']).toHaveLength(40);
+        expect(lessonBanks['pilot_delivery']).toHaveLength(400);
     });
 });
 
-// QUIZ-990. One batch opens the Solution Scoping area. The bank has no categories, so the area has no groups.
+// QUIZ-990. One batch opens the Solution Scoping area. Its lessons sit in no groups, in one reading order.
 describe('solution_scoping lessons', () => {
     const scoping = allLessons.filter(lesson => lesson.area === 'solution_scoping');
 
@@ -385,7 +385,7 @@ describe('solution_scoping lessons', () => {
             return bossFight.length;
         });
 
-        expect(counts).toEqual([3, 3, 4, 1, 3, 4, 3, 3, 3, 3, 4, 3, 3]);
+        expect(counts).toEqual([5, 5, 5, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
 
     it('lists the lessons under no group heading', () => {
@@ -399,7 +399,7 @@ describe('solution_scoping lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['solution_scoping']).toHaveLength(40);
+        expect(lessonBanks['solution_scoping']).toHaveLength(400);
     });
 });
 
@@ -419,7 +419,7 @@ describe('systems_integration lessons', () => {
             return bossFight.length;
         });
 
-        expect(counts).toEqual([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4]);
+        expect(counts).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
     });
 
     it('lists the lessons under no group heading', () => {
@@ -435,7 +435,7 @@ describe('systems_integration lessons', () => {
     });
 
     it('fills a boss fight from the area bank', () => {
-        expect(lessonBanks['systems_integration']).toHaveLength(40);
+        expect(lessonBanks['systems_integration']).toHaveLength(400);
     });
 });
 

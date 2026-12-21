@@ -14,6 +14,7 @@ const { createPlayerTier } = require('./player-tier');
 const { createBranchProgress, progressDelta } = require('./branch-progress');
 const { createLessonProgress } = require('./lesson-progress');
 const { createTopicPasses, TOPIC_PASS_MARK } = require('./topic-pass');
+const { groupAttempts, quizSummary } = require('./quiz-attempts');
 const { checkSchema } = require('./schema-check');
 const { createUsers } = require('./users');
 const { stripeConfig, createCheckoutUrl, createPortalUrl, didCancelSubscriptions, liveSubscriptionOf, verifiedEvent, applyEvent } = require('./stripe');
@@ -149,7 +150,10 @@ function statisticsPayload(session) {
         // and null, so the call is safe to make unconditionally.
         personalityType: session.game.getPersonalityType() || undefined,
         personalityScores: session.game.getPersonalityScores() || undefined,
-        attempts: stats.getAttempts()
+        attempts: stats.getAttempts(),
+        // QUIZ-1115. The drafted topics say which quiz a stored sitting was:
+        // one topic, the whole branch, or neither.
+        draftedTags: session.draftedTags ?? []
     };
     return statistics;
 }
@@ -534,6 +538,16 @@ fastify.post('/api/claim', async function (request, reply) {
         return;
     }
 
+    // QUIZ-1131. Counted before the move: the lessons the account does not
+    // hold yet, and every finished sitting of the browser.
+    const lessonIds = allLessons.map(lesson => lesson.id);
+    const [browserLessons, accountLessons, browserSittings] = await Promise.all([
+        lessonProgress.statusesFor(browser, lessonIds),
+        lessonProgress.statusesFor(account, lessonIds),
+        results.findAll({ playerId: browser, limit: ATTEMPTS_READ_LIMIT, offset: 0 }),
+    ]);
+    const movedLessons = lessonIds.filter(id => browserLessons[id] === 'completed' && accountLessons[id] !== 'completed');
+
     const reassignments = [
         answered.reassign(browser, account),
         tiers.reassign(browser, account),
@@ -548,7 +562,7 @@ fastify.post('/api/claim', async function (request, reply) {
     ];
     await Promise.all(reassignments);
 
-    reply.send({ claimed: true });
+    reply.send({ claimed: true, lessons: movedLessons.length, quizzes: browserSittings.length });
 });
 
 /**
@@ -672,19 +686,51 @@ The rating is read, not computed: the quiz is already adaptive, and
 every branch.
 */
 /**
-QUIZ-891. A branch is complete when its quiz reached the threshold and every
-lesson of the branch is complete. The stored completion stays permanent; the
-lessons are a second gate on top of it. A branch with no lessons keeps the
-quiz rule alone.
+QUIZ-1121. A topic is complete when all its lessons are complete and its quiz
+is passed (QUIZ-890, at TOPIC_PASS_MARK).
 */
-const lessonGated = (earned, branchId, lessonStatuses) => {
-    if (!earned.complete) {
-        return { ...earned, complete: earned.complete };
-    }
-    const area = areaOf(branchId);
+const isTopicComplete = topic => topic.passed && topic.lessonsCompleted === topic.lessonCount;
+
+/**
+QUIZ-1121. A branch is complete when every lesson and every topic of it is
+complete and its whole-branch quiz has an attempt, whatever the score. This
+replaces the MMR threshold of QUIZ-891 as the rule: the MMR still drives the
+adaptive quiz and the role score, and no longer decides completion.
+*/
+const isBranchComplete = (area, topics, branchQuiz, lessonStatuses) => {
     const areLessonsCompleted = areAllLessonsCompleted(allLessons, area, lessonStatuses);
-    return { ...earned, complete: areLessonsCompleted };
+    const areTopicsCompleted = topics.every(topic => isTopicComplete(topic));
+    const isBranchQuizTaken = branchQuiz !== absent;
+    return areLessonsCompleted && areTopicsCompleted && isBranchQuizTaken;
 };
+
+/**
+QUIZ-1120. The first lesson of an area not yet completed: the lessons of each
+topic in reading order, then any lesson no topic holds. Null when all are done.
+*/
+const firstUncompletedLesson = (topics, area, lessonStatuses) => {
+    const groupedIds = topics.flatMap(topic => topic.lessonIds);
+    const grouped = new Set(groupedIds);
+    const ungroupedLessons = allLessons.filter(lesson => lesson.area === area && !grouped.has(lesson.id));
+    const ungroupedIds = ungroupedLessons.map(lesson => lesson.id);
+    const orderedIds = [...groupedIds, ...ungroupedIds];
+    const nextId = orderedIds.find(id => lessonStatuses[id] !== 'completed');
+    if (!nextId) {return absent;}
+    const lesson = allLessons.find(candidate => candidate.id === nextId);
+    const topic = topics.find(candidate => candidate.lessonIds.includes(nextId));
+    const next = { id: nextId, title: lesson.title, topic: topic?.title ?? absent };
+    return next;
+};
+
+/**
+QUIZ-1115. How many finished sittings one track read takes in. A player who
+sat more keeps every pass and lesson, and only the oldest attempts drop from
+the lists.
+*/
+const ATTEMPTS_READ_LIMIT = 1000;
+
+// QUIZ-1119. The title of each lesson, for the lesson bars of the track card.
+const lessonTitles = new Map(allLessons.map(lesson => [lesson.id, lesson.title]));
 
 fastify.get('/api/track', async function (request, reply) {
     const trackId = request.query?.track || 'backend-developer';
@@ -730,10 +776,15 @@ fastify.get('/api/track', async function (request, reply) {
             progress.progressesFor(playerId, built),
             lessonProgress.statusesFor(playerId, trackLessonIds),
             // QUIZ-890. The topics this player passed, for every branch at once.
-            topicPasses.passedFor(playerId, built)
+            topicPasses.passedFor(playerId, built),
+            // QUIZ-1115. Every finished sitting of this player, newest first.
+            results.findAll({ playerId, limit: ATTEMPTS_READ_LIMIT, offset: 0 }),
+            // QUIZ-1132. When each lesson was completed, for the activity list.
+            lessonProgress.completionTimesFor(playerId, trackLessonIds)
         ]
-        : [{}, {}, {}, {}, {}];
-    const [, accuracy, earned, lessonStatuses, passes] = await Promise.all(playerReads);
+        : [{}, {}, {}, {}, {}, [], {}];
+    const [, accuracy, earned, lessonStatuses, passes, sittings, completionTimes] = await Promise.all(playerReads);
+    const attempts = groupAttempts(sittings, isRoleTrackType);
     // QUIZ-953. The page shows a lock on a paid branch, and the server refuses it.
     const isBillingEnabled = Boolean(stripeConfig());
     const billingAccount = isBillingEnabled ? accountOf(request, identity) : absent;
@@ -754,16 +805,28 @@ fastify.get('/api/track', async function (request, reply) {
         const categories = branch.questionerType ? bankCategories(branch.questionerType) ?? [] : [];
         const readingOrderTopics = branchTopics(allLessons, area, categories);
         const passedTopics = passes[branch.questionerType] ?? [];
+        const topicAttempts = attempts.topics[branch.questionerType] ?? {};
         const topics = readingOrderTopics.map(topic => {
             const completedLessonIds = topic.lessonIds.filter(id => lessonStatuses[id] === 'completed');
             const isPassed = passedTopics.includes(topic.title);
+            // QUIZ-1115. A topic quiz is taken by any attempt, whatever its
+            // score. A pass stored before attempts were kept counts as taken.
+            const quiz = quizSummary(topicAttempts[topic.title]);
             return {
                 title: topic.title,
                 lessonCount: topic.lessonIds.length,
                 lessonsCompleted: completedLessonIds.length,
-                passed: isPassed
+                passed: isPassed,
+                taken: isPassed || quiz !== absent,
+                quiz,
+                // QUIZ-1119. One entry a lesson, in reading order, for one bar each.
+                lessons: topic.lessonIds.map(id => ({ id, title: lessonTitles.get(id), completed: lessonStatuses[id] === 'completed', completedAt: completionTimes[id] ?? absent }))
             };
         });
+        // QUIZ-1118. The whole-branch quiz, apart from the topic quizzes.
+        const branchQuiz = quizSummary(attempts.branches[branch.questionerType]);
+        // QUIZ-1120. The first lesson of the branch not yet completed, in reading order.
+        const nextLesson = firstUncompletedLesson(readingOrderTopics, area, lessonStatuses);
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.
         // QUIZ-151. The rung is where the player's progress falls between zero
@@ -783,8 +846,8 @@ fastify.get('/api/track', async function (request, reply) {
             const answeredCount = accuracy[branch.questionerType]?.answered ?? 0;
             const isStarted = answeredCount > 0;
             rating = branchRating(earnedProgress, threshold, isStarted);
-            const earnedOnBranch = earned[branch.questionerType] ?? { progress: 0, complete: false };
-            branchProgress = lessonGated(earnedOnBranch, branch.id, lessonStatuses);
+            const isComplete = isBranchComplete(area, topics, branchQuiz, lessonStatuses);
+            branchProgress = { progress: earnedProgress, complete: isComplete };
         }
         return {
             id: branch.id,
@@ -795,6 +858,8 @@ fastify.get('/api/track', async function (request, reply) {
             lessonCount,
             lessonsCompleted: completedLessons.length,
             topics,
+            branchQuiz,
+            nextLesson,
             rating,
             progress: branchProgress,
             locked: isBillingEnabled && !subscribed && isPaidArea(roleTracks, area)
@@ -828,6 +893,8 @@ fastify.get('/api/track', async function (request, reply) {
         label: track.label,
         rating,
         branches,
+        // QUIZ-1125. The role-wide test of this track, apart from every branch quiz.
+        roleTest: quizSummary(attempts.roles[track.id]),
         billing: { enabled: isBillingEnabled, subscribed, paymentDue }
     });
 })
@@ -941,7 +1008,14 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
     // QUIZ-657, QUIZ-676. The next lesson in the reading order, or null for the last.
     const nextLesson = nextLessonOf(allLessons, lesson) ?? absent;
     const view = buildLessonView(lesson, citationsByStem, tracksPreferring(request.query.track));
-    const lessonPage = { ...view, branchId: view.branchId ?? absent, trackId: view.trackId ?? absent, ...bossFight, nextLesson };
+    // QUIZ-1133. When this player completed the lesson, or null. A refused
+    // token answers null, as for a guest who never read it.
+    const reader = await resolvePlayer(request, tokens);
+    const completionTimes = reader.playerId && !reader.refused
+        ? await lessonProgress.completionTimesFor(reader.playerId, [lesson.id])
+        : {};
+    const completedAt = completionTimes[lesson.id] ?? absent;
+    const lessonPage = { ...view, branchId: view.branchId ?? absent, trackId: view.trackId ?? absent, ...bossFight, nextLesson, completedAt };
     reply.send(lessonPage);
 })
 /**

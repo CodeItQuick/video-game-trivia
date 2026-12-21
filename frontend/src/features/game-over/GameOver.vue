@@ -33,7 +33,7 @@ const quizDefinition = computed(() => {
 /**
 QUIZ-890. The server records a pass at the same mark, in `topic-pass.js`.
 */
-const TOPIC_PASS_MARK = 8;
+const TOPIC_PASS_MARK = 7;
 const topicPassed = computed(() => properties.correctAnswers >= TOPIC_PASS_MARK);
 
 const requestNewInstance = () => {

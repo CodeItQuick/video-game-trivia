@@ -3,8 +3,11 @@ import juniorQuestions from '../solution-scoping-questions/junior.js';
 import midQuestions from '../solution-scoping-questions/mid.js';
 import seniorQuestions from '../solution-scoping-questions/senior.js';
 import staffQuestions from '../solution-scoping-questions/staff.js';
+import { SOLUTION_SCOPING_CATEGORIES } from '../solution-scoping-questions/solution-scoping-categories.js';
 
 export class SolutionScopingQuestioner extends TieredQuestioner {
+    readonly categories: readonly string[] = SOLUTION_SCOPING_CATEGORIES;
+
     constructor() {
         super(juniorQuestions, midQuestions, seniorQuestions, staffQuestions, {
             easy:    'The category is Solution Scoping (Junior Scoping Engineer)',
