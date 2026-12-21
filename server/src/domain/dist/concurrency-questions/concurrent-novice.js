@@ -788,7 +788,7 @@ const concurrentNoviceQuestions = [
         c: 'Long critical sections',
         e: 'Unprotected counters',
         mmr: 100,
-        tags: ['Locks & Deadlock', 'Condition Variable Waits'],
+        tags: ['Locks & Deadlock', 'Transactional Memory Limits'],
         explanation: 'In a study of bugs from three concurrent programs, an analysis found that transactional memory fails to fix 29 percent of them. The unfixed bugs included long critical sections and deadlocks that involve condition variables and I/O. Transactions are not a fix for every concurrency bug.'
     },
     {
