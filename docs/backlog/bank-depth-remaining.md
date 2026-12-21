@@ -1423,7 +1423,7 @@ Map every keyable claim to the bank and list the uncovered claims that the round
 ---
 
 ### QUIZ-1085 · Grow the Concurrency bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1079, QUIZ-1084
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -1438,6 +1438,8 @@ About 72 questions, 18 a tier, to a bank of about 112, as QUIZ-339 did. Round 1 
 - The citation entry diff reads 72 added, 0 changed, 0 removed
 - Every question is appended, none inserted (QUIZ-226)
 - Domain and server tests pass, the domain builds, and `npm run lint:domain` reports 0 errors
+
+**Shipped:** 72 questions appended, 18 a tier, to 112. The grid reads 20, 18, 17, 20, 20, 17, with no empty cell, and the floor is ratcheted to 17. No claim carries more than two questions. All gates read 0 flagged after 12 form fixes. The guard that every category has all four tiers lands here. The entry diff reads 72 added, 0 changed, 0 removed. A fresh key read found no wrong key and fixed four ambiguous questions and one overstated one. Two tests pinned the bank at 40 and now read the fixed APIs & HTTP bank (`8be08bb7`), and `append-questions.mjs` now adds the comma that an old last element without one needs (`f8f2d9dd`).
 
 ---
 
@@ -1828,7 +1830,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1082 | Evidence for the thinnest Concurrency categories | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1083 | Take the remaining Concurrency categories to the gate | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1084 | Map the Concurrency ledger to the bank at L4 | E75 Concurrency Bank Depth | P2 | Yes |
-| QUIZ-1085 | Grow the Concurrency bank, round 1 of five | E75 Concurrency Bank Depth | P2 | No |
+| QUIZ-1085 | Grow the Concurrency bank, round 1 of five | E75 Concurrency Bank Depth | P2 | Yes |
 | QUIZ-1086 | Offer the Concurrency topics in the picker | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1087 | Grow the Concurrency bank, round 2 of five | E75 Concurrency Bank Depth | P2 | No |
 | QUIZ-1088 | Grow the Concurrency bank, round 3 of five | E75 Concurrency Bank Depth | P2 | No |
