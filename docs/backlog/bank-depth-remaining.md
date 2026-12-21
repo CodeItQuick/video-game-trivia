@@ -807,7 +807,7 @@ Add the tier-level guard and the per-category floor, as QUIZ-333 did.
 ---
 
 ### QUIZ-1052 · Take the Pilots & Handover ledger to L3
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1050
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -817,10 +817,12 @@ Research pass with `evidence-based-practice-questions`, as QUIZ-334 did.
 **Acceptance Criteria:**
 - The ledger is at L3 and `validate-ledger.mjs` passes
 
+**Shipped:** The ledger is at L3, Passes 3, with 161 new rows from 90 queries, one query set a category. `validate-ledger.mjs` passes.
+
 ---
 
 ### QUIZ-1053 · Harvest the folklore the Pilots & Handover distractors need
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1052
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -831,10 +833,12 @@ Add the folklore rows that the distractors of the later rounds need, as QUIZ-335
 - Each new folklore row cites the source that shows the belief is common
 - `validate-ledger.mjs` passes
 
+**Shipped:** 25 folklore rows were added, five a category, each with the source that documents or contradicts the belief. Two rest on contradiction only, and the grading notes say so.
+
 ---
 
 ### QUIZ-1054 · Evidence for the thinnest Pilots & Handover categories
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1052
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -844,10 +848,12 @@ Research the categories with the fewest keyable claims, as QUIZ-336 did.
 **Acceptance Criteria:**
 - Each thin category holds enough keyable claims for about 66 questions at five or fewer questions a claim
 
+**Shipped:** The thinnest lines at L2 were Go-Live & Adoption (4 keyable) and Path to Production (5). They now hold 36 and 32.
+
 ---
 
 ### QUIZ-1055 · Take the remaining Pilots & Handover categories to the gate
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1054
 
 **Discovered by:** planning E70 to E76 on 2026-12-20, when the user asked to take the 40-question banks to 400.
@@ -857,6 +863,8 @@ Research the other categories to the same gate, as QUIZ-337 did.
 **Acceptance Criteria:**
 - Every category passes the gate
 - `validate-ledger.mjs` passes
+
+**Shipped:** Every category passes the gate of 24 keyable claims: Pilots & Success Criteria 36, Go-Live & Adoption 36, Handover & Knowledge Transfer 35, Handover Documentation 33, Path to Production 32.
 
 ---
 
@@ -1725,10 +1733,10 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 | QUIZ-1049 | Grow the Systems Integration bank, round 5 of five | E72 Systems Integration Bank Depth | P2 | Yes |
 | QUIZ-1050 | Group the Pilots & Handover bank into categories | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1051 | Hold the Pilots & Handover tiers level and ratchet a per-category floor | E73 Pilots & Handover Bank Depth | P2 | Yes |
-| QUIZ-1052 | Take the Pilots & Handover ledger to L3 | E73 Pilots & Handover Bank Depth | P2 | No |
-| QUIZ-1053 | Harvest the folklore the Pilots & Handover distractors need | E73 Pilots & Handover Bank Depth | P2 | No |
-| QUIZ-1054 | Evidence for the thinnest Pilots & Handover categories | E73 Pilots & Handover Bank Depth | P2 | No |
-| QUIZ-1055 | Take the remaining Pilots & Handover categories to the gate | E73 Pilots & Handover Bank Depth | P2 | No |
+| QUIZ-1052 | Take the Pilots & Handover ledger to L3 | E73 Pilots & Handover Bank Depth | P2 | Yes |
+| QUIZ-1053 | Harvest the folklore the Pilots & Handover distractors need | E73 Pilots & Handover Bank Depth | P2 | Yes |
+| QUIZ-1054 | Evidence for the thinnest Pilots & Handover categories | E73 Pilots & Handover Bank Depth | P2 | Yes |
+| QUIZ-1055 | Take the remaining Pilots & Handover categories to the gate | E73 Pilots & Handover Bank Depth | P2 | Yes |
 | QUIZ-1056 | Map the Pilots & Handover ledger to the bank at L4 | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1057 | Grow the Pilots & Handover bank, round 1 of five | E73 Pilots & Handover Bank Depth | P2 | No |
 | QUIZ-1058 | Offer the Pilots & Handover topics in the picker | E73 Pilots & Handover Bank Depth | P2 | No |
