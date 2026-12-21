@@ -443,14 +443,14 @@ const apiDeveloperQuestions = [
     },
     {
         setup: 'Your GraphQL query is ten lines long. A teammate expects a small response.',
-        question: 'What did formal analysis find about GraphQL response size?',
-        a: 'Matches query length',
-        b: 'Always smaller',
-        c: 'Can be huge',
+        question: 'How large can a GraphQL response grow?',
+        a: 'Below query size',
+        b: 'Same as query',
+        c: 'Far beyond query',
         e: 'Fixed per field',
         mmr: 200,
         tags: ['Query Styles', 'Query Cost'],
-        explanation: 'A formal analysis with experiments on GraphQL implementations found that responses can be much larger than the query suggests. Nested lists multiply the result. A short query does not promise a small response.'
+        explanation: 'A formal analysis with experiments on GraphQL implementations found that responses can be much larger than the query suggests. A short query does not promise a small response.'
     },
     {
         setup: 'Your team labels a release under semantic versioning. One change alters behavior, one alters a signature.',
@@ -699,7 +699,7 @@ const apiDeveloperQuestions = [
         question: 'How did HTTP/3 compare there with HTTP/2?',
         a: 'Much faster',
         b: 'Slightly faster',
-        c: 'Sometimes slower',
+        c: 'Somewhat slower',
         e: 'Exactly equal',
         mmr: 200,
         tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
@@ -1015,7 +1015,7 @@ const apiDeveloperQuestions = [
     },
     {
         setup: 'Your provider API sees traffic climb from hundreds to thousands of requests.',
-        question: 'How does the webhook advantage change as traffic grows?',
+        question: 'How does the webhook advantage change at higher traffic?',
         a: 'Shrinks',
         b: 'Vanishes',
         c: 'Grows',

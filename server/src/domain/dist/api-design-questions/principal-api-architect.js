@@ -7,7 +7,7 @@ const principalApiArchitectQuestions = [
         a: 'About half',
         b: 'About a third',
         c: 'Under 2 percent',
-        e: 'About 75 percent',
+        e: 'Over 75 percent',
         mmr: 400,
         tags: ['Contracts, Limits & Evolution', 'Hyrum Effect'],
         explanation: 'In the 94 most popular Maven libraries, for more than half of them fewer than 2 percent of types had no client, while 12 percent of types served 75 percent of clients. A small core carries most use, but almost every element still has a client. The data is Java library APIs and type use, not HTTP APIs or behavior.'
@@ -49,7 +49,7 @@ const principalApiArchitectQuestions = [
         setup: 'A teammate rejects distributed rate limiting across your nodes, because they expect heavy latency overhead.',
         question: 'What overhead did distributed limiters add in experiments?',
         a: 'About 50 percent',
-        b: 'About 20 percent',
+        b: 'Over 20 percent',
         c: 'Under 3 percent',
         e: 'About 10 percent',
         mmr: 400,
@@ -84,7 +84,7 @@ const principalApiArchitectQuestions = [
         a: 'One standard',
         b: 'About three',
         c: 'Over 50',
-        e: 'About ten',
+        e: 'Under 10',
         mmr: 400,
         tags: ['Contracts, Limits & Evolution', 'Version Formats'],
         explanation: 'Across 603,293 API specifications, developers used more than 50 version identifier formats and a mix of metadata, URL, header and dynamic versioning. Some APIs served up to 14 versions at the same time. It describes how providers version, not which method works best.'
@@ -169,7 +169,7 @@ const principalApiArchitectQuestions = [
     {
         setup: 'In one experiment, hypermedia cut the URLs hardcoded in the client from 17 to 2.',
         question: 'What did the hypermedia version cost in latency?',
-        a: 'Slightly less',
+        a: 'Under 5% more',
         b: 'About 10% more',
         c: 'Over double',
         e: 'About 50% more',
@@ -395,7 +395,7 @@ const principalApiArchitectQuestions = [
         e: 'Source code',
         mmr: 400,
         tags: ['HTTP Semantics & Caching', 'URL Design'],
-        explanation: 'The study grouped 78 GB of mobile HTTP traffic from one Italian provider by host name. Its URL heuristics read request metadata, not API documentation, so it covers mobile traffic in Italy only.'
+        explanation: 'The study grouped 78 GB of mobile HTTP traffic from one Italian provider by host name. Its URL heuristics read request metadata, not API documentation. It covers mobile traffic in Italy only.'
     },
     {
         setup: 'You plan production bandwidth from the gRPC against REST payload benchmarks.',
@@ -453,18 +453,18 @@ const principalApiArchitectQuestions = [
         explanation: 'The learned estimator used query-response data from public commercial APIs. A thesis also tested static tools on a Node.js testbed. No private internal API was tested, so its accuracy there is unmeasured.'
     },
     {
-        setup: 'Your public library API has 2,000 types. A teammate proposes removing the ones few clients use.',
-        question: 'In popular Maven libraries, how many types had no client?',
+        setup: 'Your public library API has 2,000 types. A teammate claims that use spreads evenly across all of them.',
+        question: 'What share of types served most clients?',
         a: 'Over half',
         b: 'About a quarter',
-        c: 'Under 2 percent',
-        e: 'About 10 percent',
+        c: 'About 12 percent',
+        e: 'Under 2 percent',
         mmr: 400,
         tags: ['Contracts, Limits & Evolution', 'API Usage'],
-        explanation: 'For more than half of the 94 most popular Maven libraries, fewer than 2 percent of types had no client. With enough clients, almost every element gets used. The data is Java libraries and type use, not HTTP APIs.'
+        explanation: 'In the 94 most popular Maven libraries, 12 percent of types served 75 percent of clients, so a small core carries most use. Almost every element still had some client. The data is Java libraries and type use, not HTTP APIs.'
     },
     {
-        setup: 'One provider\'s producers praised its rules, linter and readability program in surveys and interviews.',
+        setup: 'A survey and interviews at one large provider rated its design rules, linter and readability program positively.',
         question: 'Whose views does the program rating cover?',
         a: 'API consumers',
         b: 'Outside experts',
@@ -612,7 +612,7 @@ const principalApiArchitectQuestions = [
         a: 'Mature adoption',
         b: 'Current traffic',
         c: 'Early adoption',
-        e: 'Pre-standard drafts',
+        e: 'HTTP/3 era',
         mmr: 400,
         tags: ['HTTP Semantics & Caching', 'HTTP Versions'],
         explanation: 'The figures come from the Alexa top 1 million in 2014 and 2015 and an IPv4 scan in 2017. They describe early adoption only, when many sites announced HTTP/2 without serving content over it.'

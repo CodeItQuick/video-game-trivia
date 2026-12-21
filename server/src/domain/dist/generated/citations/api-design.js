@@ -1779,7 +1779,7 @@ exports.citations = {
             ]
         }
     ],
-    "How does the webhook advantage change as traffic grows?": [
+    "How does the webhook advantage change at higher traffic?": [
         {
             "area": "api_design",
             "claimId": "api_design-127",
@@ -1846,6 +1846,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:cd058f9a-0a86-4e02-b409-a8d17c9037eb/?utm_source=claude_desktop",
                     "authors": "Nicolás Robles et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "How large can a GraphQL response grow?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-58",
+            "claim": "A GraphQL response can be much larger than its query suggests, and static query cost analyses that ignore common GraphQL conventions both over-estimate and under-estimate the cost",
+            "grade": "moderate",
+            "boundary": "A formal analysis of GraphQL with experiments on its implementations, and one cost analysis tested on two commercial GraphQL APIs. The cost result compares static analyses with each other, not with a real attack.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Semantics and Complexity of GraphQL",
+                    "url": "https://consensus.app/papers/details/w:ae94d7fd-579a-4d0c-9cb4-78b0fde67a69/?utm_source=claude_desktop",
+                    "authors": "Olaf Hartig and Jorge Eduardo Pérez Pérez",
+                    "year": 2018
+                },
+                {
+                    "n": 67,
+                    "title": "A principled approach to GraphQL query cost analysis",
+                    "url": "https://consensus.app/papers/details/w:7c4302df-d289-454f-bab8-0119f5f657af/?utm_source=claude_desktop",
+                    "authors": "Alan Cha",
+                    "year": 2020
                 }
             ]
         }
@@ -3449,42 +3475,6 @@ exports.citations = {
             ]
         }
     ],
-    "In popular Maven libraries, how many types had no client?": [
-        {
-            "area": "api_design",
-            "claimId": "api_design-146",
-            "claim": "With enough clients, almost every public element of a published API gets used by someone: in the 94 most popular Maven libraries, for more than half of them fewer than 2 percent of types had no client, while 12 percent of types served 75 percent of clients.",
-            "grade": "moderate",
-            "boundary": "Java library APIs on Maven Central, 829,410 client artifacts and 2.2 million dependencies. Not HTTP APIs. Type use, not behavior.",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 188,
-                    "title": "API beauty is in the eye of the clients: 2.2 million Maven dependencies reveal the spectrum of client, API usages",
-                    "url": "https://consensus.app/papers/details/w:f1a99ad9-cf65-4df1-926d-c9531843176d/?utm_source=claude_desktop",
-                    "authors": "Nicolas Harrand et al.",
-                    "year": 2021
-                }
-            ]
-        },
-        {
-            "area": "api_design",
-            "claimId": "api_design-163",
-            "claim": "Because most clients use only a small core of an API, the rest of a popular API can change without breaking anyone.",
-            "grade": "folklore",
-            "boundary": "Java library APIs on Maven Central. The belief is documented as a commonly accepted intuition.",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 188,
-                    "title": "API beauty is in the eye of the clients: 2.2 million Maven dependencies reveal the spectrum of client, API usages",
-                    "url": "https://consensus.app/papers/details/w:f1a99ad9-cf65-4df1-926d-c9531843176d/?utm_source=claude_desktop",
-                    "authors": "Nicolas Harrand et al.",
-                    "year": 2021
-                }
-            ]
-        }
-    ],
     "In popular Maven libraries, how many types went unused?": [
         {
             "area": "api_design",
@@ -4820,32 +4810,6 @@ exports.citations = {
             "boundary": "The belief is documented in [34]. Searched for and contradicted by [13], [15] and [17], where REST was faster for flat queries and large results",
             "role": "distractor",
             "sources": []
-        }
-    ],
-    "What did formal analysis find about GraphQL response size?": [
-        {
-            "area": "api_design",
-            "claimId": "api_design-58",
-            "claim": "A GraphQL response can be much larger than its query suggests, and static query cost analyses that ignore common GraphQL conventions both over-estimate and under-estimate the cost",
-            "grade": "moderate",
-            "boundary": "A formal analysis of GraphQL with experiments on its implementations, and one cost analysis tested on two commercial GraphQL APIs. The cost result compares static analyses with each other, not with a real attack.",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 66,
-                    "title": "Semantics and Complexity of GraphQL",
-                    "url": "https://consensus.app/papers/details/w:ae94d7fd-579a-4d0c-9cb4-78b0fde67a69/?utm_source=claude_desktop",
-                    "authors": "Olaf Hartig and Jorge Eduardo Pérez Pérez",
-                    "year": 2018
-                },
-                {
-                    "n": 67,
-                    "title": "A principled approach to GraphQL query cost analysis",
-                    "url": "https://consensus.app/papers/details/w:7c4302df-d289-454f-bab8-0119f5f657af/?utm_source=claude_desktop",
-                    "authors": "Alan Cha",
-                    "year": 2020
-                }
-            ]
         }
     ],
     "What did fuzzing of new cloud API versions find?": [
@@ -8149,6 +8113,42 @@ exports.citations = {
             "grade": "moderate",
             "boundary": "Java library APIs on Maven Central, 829,410 client artifacts and 2.2 million dependencies. Not HTTP APIs. Type use, not behavior.",
             "role": "key",
+            "sources": [
+                {
+                    "n": 188,
+                    "title": "API beauty is in the eye of the clients: 2.2 million Maven dependencies reveal the spectrum of client, API usages",
+                    "url": "https://consensus.app/papers/details/w:f1a99ad9-cf65-4df1-926d-c9531843176d/?utm_source=claude_desktop",
+                    "authors": "Nicolas Harrand et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What share of types served most clients?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-146",
+            "claim": "With enough clients, almost every public element of a published API gets used by someone: in the 94 most popular Maven libraries, for more than half of them fewer than 2 percent of types had no client, while 12 percent of types served 75 percent of clients.",
+            "grade": "moderate",
+            "boundary": "Java library APIs on Maven Central, 829,410 client artifacts and 2.2 million dependencies. Not HTTP APIs. Type use, not behavior.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 188,
+                    "title": "API beauty is in the eye of the clients: 2.2 million Maven dependencies reveal the spectrum of client, API usages",
+                    "url": "https://consensus.app/papers/details/w:f1a99ad9-cf65-4df1-926d-c9531843176d/?utm_source=claude_desktop",
+                    "authors": "Nicolas Harrand et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "api_design",
+            "claimId": "api_design-163",
+            "claim": "Because most clients use only a small core of an API, the rest of a popular API can change without breaking anyone.",
+            "grade": "folklore",
+            "boundary": "Java library APIs on Maven Central. The belief is documented as a commonly accepted intuition.",
+            "role": "distractor",
             "sources": [
                 {
                     "n": 188,

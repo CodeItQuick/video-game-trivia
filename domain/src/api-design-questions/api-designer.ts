@@ -844,7 +844,7 @@ const apiDesignerQuestions = [
         e: 'Any count',
         mmr: 300,
         tags: ['Query Styles', 'Push vs Polling'],
-        explanation: 'Polling matched WebSocket in tests with small client counts and fewer than about 100 messages. Past that point the parity was not shown, and at high rates WebSocket did better.'
+        explanation: 'Polling matched WebSocket in lab tests with small client counts and fewer than about 100 messages. The tests did not show parity past that point.'
     },
     {
         setup: 'You choose between a sliding window log and a token bucket for a million users.',
