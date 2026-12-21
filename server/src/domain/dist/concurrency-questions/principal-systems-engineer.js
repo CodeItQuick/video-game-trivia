@@ -957,7 +957,7 @@ const principalSystemsEngineerQuestions = [
         e: 'About 150',
         mmr: 400,
         tags: ['Races & Atomicity', 'Race CVE Counts'],
-        explanation: 'LR-Miner found 200 harmful races in the Linux kernel, and 10 of them received CVE IDs. Other studies counted 101 race CVEs in Linux over ten years. Kernel races are a recurring source of exploitable vulnerabilities.'
+        explanation: 'LR-Miner found 200 harmful races in the Linux kernel, and 10 of them received CVE IDs. A preprint counted 101 race-condition CVEs in Linux from 2007 to 2017. Kernel races are a recurring source of exploitable vulnerabilities.'
     },
     {
         setup: 'Expert inspectors found code with many fine-grained locks harder to understand than transactional code.',

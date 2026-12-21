@@ -915,6 +915,25 @@ exports.citations = {
             ]
         }
     ],
+    "How did the authors of a 12-program Java study rate them?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-64",
+            "claim": "Deadlocks are not only lock-order cycles: deadlocks that involve condition variables occur in real programs, and detectors that model only locks miss them",
+            "grade": "moderate",
+            "boundary": "A dynamic analysis that models wait, notify and lock operations found 13 known and four new deadlocks in 12 real-world multithreaded Java programs. The authors describe condition-variable deadlocks as no less widespread than lock-only ones [95]. One study, Java",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "An effective dynamic analysis for detecting generalized deadlocks",
+                    "url": "https://consensus.app/papers/details/w:e045cf40-23c8-4a67-ae60-a5330e004247/?utm_source=claude_desktop",
+                    "authors": "Pallavi Joshi",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
     "How did the concurrency bugs in that survey compare?": [
         {
             "area": "concurrency",
@@ -1381,6 +1400,39 @@ exports.citations = {
             ]
         }
     ],
+    "How fast did SegFuzz reach known kernel concurrency bugs?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-115",
+            "claim": "General coverage-guided fuzzers miss interleaving-dependent bugs, and fuzzers that track thread interleavings find new concurrency bugs faster",
+            "grade": "moderate",
+            "boundary": "MUZZ found 8 new concurrency vulnerabilities and 19 new concurrency bugs in 12 programs where AFL found fewer, a preprint [158]. SegFuzz found 21 new Linux kernel concurrency bugs and known bugs 4.1 times faster [159]. SECT gave an 11.4x speed-up in bug exposure and 8 new kernel bugs [160]. Mostly C and kernel code, measured by the tool authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "MUZZ: Thread-aware Grey-box Fuzzing for Effective Bug Hunting in Multithreaded Programs",
+                    "url": "https://consensus.app/papers/details/w:98540bc4-32f4-4269-a927-82418119d7d7/?utm_source=claude_desktop",
+                    "authors": "Hongxu Chen",
+                    "year": 2020
+                },
+                {
+                    "n": 159,
+                    "title": "SegFuzz: Segmentizing Thread Interleaving to Discover Kernel Concurrency Bugs through Fuzzing",
+                    "url": "https://consensus.app/papers/details/w:67d52c4a-1942-4f00-9590-7bb2776a9736/?utm_source=claude_desktop",
+                    "authors": "Dae R. Jeong",
+                    "year": 2023
+                },
+                {
+                    "n": 160,
+                    "title": "Concurrency Testing in the Linux Kernel via eBPF",
+                    "url": "https://consensus.app/papers/details/w:ab9da6ab-199d-495f-8575-28ef4c6c7971/?utm_source=claude_desktop",
+                    "authors": "Jiacheng Xu",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How fast did the checker reproduce known RCU bugs?": [
         {
             "area": "concurrency",
@@ -1619,25 +1671,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:da058f97-eb34-4b8a-b4bc-e0e8dea8dfbd/?utm_source=claude_desktop",
                     "authors": "Paul Thomson",
                     "year": 2016
-                }
-            ]
-        }
-    ],
-    "How many already known deadlocks did it find?": [
-        {
-            "area": "concurrency",
-            "claimId": "concurrency-64",
-            "claim": "Deadlocks are not only lock-order cycles: deadlocks that involve condition variables occur in real programs, and detectors that model only locks miss them",
-            "grade": "moderate",
-            "boundary": "A dynamic analysis that models wait, notify and lock operations found 13 known and four new deadlocks in 12 real-world multithreaded Java programs. The authors describe condition-variable deadlocks as no less widespread than lock-only ones [95]. One study, Java",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 95,
-                    "title": "An effective dynamic analysis for detecting generalized deadlocks",
-                    "url": "https://consensus.app/papers/details/w:e045cf40-23c8-4a67-ae60-a5330e004247/?utm_source=claude_desktop",
-                    "authors": "Pallavi Joshi",
-                    "year": 2010
                 }
             ]
         }
@@ -2193,39 +2226,6 @@ exports.citations = {
             ]
         }
     ],
-    "How many new kernel concurrency bugs did SegFuzz find?": [
-        {
-            "area": "concurrency",
-            "claimId": "concurrency-115",
-            "claim": "General coverage-guided fuzzers miss interleaving-dependent bugs, and fuzzers that track thread interleavings find new concurrency bugs faster",
-            "grade": "moderate",
-            "boundary": "MUZZ found 8 new concurrency vulnerabilities and 19 new concurrency bugs in 12 programs where AFL found fewer, a preprint [158]. SegFuzz found 21 new Linux kernel concurrency bugs and known bugs 4.1 times faster [159]. SECT gave an 11.4x speed-up in bug exposure and 8 new kernel bugs [160]. Mostly C and kernel code, measured by the tool authors",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 158,
-                    "title": "MUZZ: Thread-aware Grey-box Fuzzing for Effective Bug Hunting in Multithreaded Programs",
-                    "url": "https://consensus.app/papers/details/w:98540bc4-32f4-4269-a927-82418119d7d7/?utm_source=claude_desktop",
-                    "authors": "Hongxu Chen",
-                    "year": 2020
-                },
-                {
-                    "n": 159,
-                    "title": "SegFuzz: Segmentizing Thread Interleaving to Discover Kernel Concurrency Bugs through Fuzzing",
-                    "url": "https://consensus.app/papers/details/w:67d52c4a-1942-4f00-9590-7bb2776a9736/?utm_source=claude_desktop",
-                    "authors": "Dae R. Jeong",
-                    "year": 2023
-                },
-                {
-                    "n": 160,
-                    "title": "Concurrency Testing in the Linux Kernel via eBPF",
-                    "url": "https://consensus.app/papers/details/w:ab9da6ab-199d-495f-8575-28ef4c6c7971/?utm_source=claude_desktop",
-                    "authors": "Jiacheng Xu",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "How many of 20 widely used web pages showed AJAX races?": [
         {
             "area": "concurrency",
@@ -2309,39 +2309,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:24b8c52c-260e-42b0-bf7d-d8c358a77eaf/?utm_source=claude_desktop",
                     "authors": "Han Gui-dong",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "How many of its new races were confirmed or fixed?": [
-        {
-            "area": "concurrency",
-            "claimId": "concurrency-103",
-            "claim": "Static race detection is practical on large industrial codebases and finds many real races that developers fix",
-            "grade": "strong",
-            "boundary": "RacerD flagged more than 2,500 issues that Facebook developers fixed before production in its first year [138]. Tens to hundreds of previously unknown bugs with few false alarms in Java programs [136]. New races in every codebase evaluated, more than 40 confirmed or fixed, including Linux, Redis and Firefox Android [139]. RacerD favours high-confidence reports over proving absence",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 138,
-                    "title": "RacerD: compositional static race detection",
-                    "url": "https://consensus.app/papers/details/w:6184611d-2dae-4635-a614-9d81f5c63688/?utm_source=claude_desktop",
-                    "authors": "Sam Blackshear",
-                    "year": 2018
-                },
-                {
-                    "n": 136,
-                    "title": "Effective static race detection for Java",
-                    "url": "https://consensus.app/papers/details/w:fba5805e-3082-4e34-8846-400c879768b2/?utm_source=claude_desktop",
-                    "authors": "Mayur Naik",
-                    "year": 2006
-                },
-                {
-                    "n": 139,
-                    "title": "When threads meet events: efficient and precise static race detection with origins",
-                    "url": "https://consensus.app/papers/details/w:2ab60956-00c8-4e11-8572-a7cd7263130c/?utm_source=claude_desktop",
-                    "authors": "Bozhen Liu",
-                    "year": 2021
                 }
             ]
         }
@@ -2809,6 +2776,39 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:a2408519-7465-4cc1-b03f-1389f18ed03a/?utm_source=claude_desktop",
                     "authors": "André Takeshi Endo and Anders Møller",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "How many of those reports were false alarms?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-103",
+            "claim": "Static race detection is practical on large industrial codebases and finds many real races that developers fix",
+            "grade": "strong",
+            "boundary": "RacerD flagged more than 2,500 issues that Facebook developers fixed before production in its first year [138]. Tens to hundreds of previously unknown bugs with few false alarms in Java programs [136]. New races in every codebase evaluated, more than 40 confirmed or fixed, including Linux, Redis and Firefox Android [139]. RacerD favours high-confidence reports over proving absence",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "RacerD: compositional static race detection",
+                    "url": "https://consensus.app/papers/details/w:6184611d-2dae-4635-a614-9d81f5c63688/?utm_source=claude_desktop",
+                    "authors": "Sam Blackshear",
+                    "year": 2018
+                },
+                {
+                    "n": 136,
+                    "title": "Effective static race detection for Java",
+                    "url": "https://consensus.app/papers/details/w:fba5805e-3082-4e34-8846-400c879768b2/?utm_source=claude_desktop",
+                    "authors": "Mayur Naik",
+                    "year": 2006
+                },
+                {
+                    "n": 139,
+                    "title": "When threads meet events: efficient and precise static race detection with origins",
+                    "url": "https://consensus.app/papers/details/w:2ab60956-00c8-4e11-8572-a7cd7263130c/?utm_source=claude_desktop",
+                    "authors": "Bozhen Liu",
+                    "year": 2021
                 }
             ]
         }

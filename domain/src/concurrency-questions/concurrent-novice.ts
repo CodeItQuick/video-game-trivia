@@ -380,7 +380,7 @@ const concurrentNoviceQuestions = [
         e: 'Compiler optimization bugs',
         mmr: 100,
         tags: ['Locks & Deadlock', 'Condition Variables'],
-        explanation: 'A dynamic analysis that models wait, notify and lock operations found 13 known and four new deadlocks in 12 real Java programs. Some of them involved condition variables, not only lock-order cycles. A detector that models only locks misses them. The authors describe these deadlocks as no less widespread than lock-only ones.'
+        explanation: 'A dynamic analysis that models wait, notify and lock operations found 13 known and four new deadlocks in 12 real Java programs. Some of them involved condition variables, not only lock-order cycles. A detector that models only locks misses them.'
     },
     {
         setup: 'A deadlock analysis tool reports a potential deadlock in your Java service.',
@@ -534,7 +534,7 @@ const concurrentNoviceQuestions = [
         e: 'Only false alarms',
         mmr: 100,
         tags: ['Races & Atomicity', 'Static Detection'],
-        explanation: 'Static race detection works on large industrial code. A recent detector found new races in every codebase evaluated, and developers confirmed or fixed more than 40 of them. At Facebook, developers fixed more than 2,500 issues that RacerD flagged in its first year.'
+        explanation: 'Static race detection works on large industrial code. A recent detector found new races in every codebase evaluated, and developers confirmed or fixed more than 40 of them. The codebases included Linux, Redis and Firefox Android.'
     },
     {
         setup: 'One large company tracked the data races that its codebase kept producing over 18 months.',
@@ -944,15 +944,15 @@ const concurrentNoviceQuestions = [
         explanation: 'A study of 200 real Linux kernel concurrency bugs found that about 28 percent appeared only under a specific interrupt. The study says that existing discovery tools often overlook these bugs. Nearly half of the bugs sat in device drivers.'
     },
     {
-        setup: 'A recent static race detector found new races in every codebase it checked, including Linux, Redis and Firefox Android.',
-        question: 'How many of its new races were confirmed or fixed?',
-        a: 'None at all',
-        b: 'About two',
-        c: 'More than forty',
-        e: 'Over ten thousand',
+        setup: 'Static race detectors ran on large Java programs and reported tens to hundreds of bugs nobody knew about.',
+        question: 'How many of those reports were false alarms?',
+        a: 'Most of them were',
+        b: 'Every one of them',
+        c: 'Few of them were',
+        e: 'About half of them',
         mmr: 100,
-        tags: ['Races & Atomicity', 'Confirmed Static Races'],
-        explanation: 'A recent static detector found new races in every codebase that its authors evaluated, and more than 40 of them were confirmed or fixed. Static race detection finds real races in large codebases.'
+        tags: ['Races & Atomicity', 'Static Detector Precision'],
+        explanation: 'Static race detectors on Java programs found tens to hundreds of previously unknown bugs with few false alarms. Static detection is practical on large codebases, and developers fix much of what it reports.'
     },
     {
         setup: 'A static deadlock detector commented on code reviews, and developers fixed about 54 percent of its reports.',
@@ -977,15 +977,15 @@ const concurrentNoviceQuestions = [
         explanation: 'The lock studies measured throughput, energy and tail latency on multicore machines. No lock was the best everywhere, and every optimized lock harmed some applications. Choosing one lock for all services is difficult.'
     },
     {
-        setup: 'A dynamic analysis that models wait, notify and lock operations ran on 12 real-world Java programs.',
-        question: 'How many already known deadlocks did it find?',
-        a: 'None known',
-        b: 'About two hundred',
-        c: 'Thirteen known',
-        e: 'Exactly one',
+        setup: 'A teammate says condition variable deadlocks are a rare corner case next to lock-order deadlocks.',
+        question: 'How did the authors of a 12-program Java study rate them?',
+        a: 'Much rarer overall',
+        b: 'Only in old code',
+        c: 'No less widespread',
+        e: 'Only on one JVM',
         mmr: 100,
         tags: ['Locks & Deadlock', 'Known Condition Deadlocks'],
-        explanation: 'The analysis found 13 known and four new deadlocks in 12 real Java programs. It models condition variables as well as locks. Detectors that model only locks miss the deadlocks that involve condition variables.'
+        explanation: 'A dynamic analysis that models wait, notify and lock operations found 13 known and four new deadlocks in 12 real Java programs. Its authors describe deadlocks that involve condition variables as no less widespread than lock-only ones. That is their judgment from one Java study, not a count across programs.'
     },
     {
         setup: 'Your lock-free list runs on a garbage-collected runtime, such as the JVM, instead of in C or C++.',
@@ -1109,7 +1109,7 @@ const concurrentNoviceQuestions = [
         explanation: 'The queue-depth autoscaler settled at 254 threads and gave lower throughput than the optimum of 32. At 2,048 threads, the pool lost 40.2 percent of peak throughput. The Python result involves the global interpreter lock.'
     },
     {
-        setup: 'False sharing is threads writing different variables on one cache line. Removing it gave 12x to 16x speedups in affected programs.',
+        setup: 'False sharing is threads writing different variables on one cache line. Removing it gave large speedups in some programs.',
         question: 'Which programs showed those large false sharing gains?',
         a: 'Mature production services',
         b: 'Single-threaded programs',

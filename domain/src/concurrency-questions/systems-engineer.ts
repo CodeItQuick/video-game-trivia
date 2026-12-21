@@ -22,8 +22,8 @@ const systemsEngineerQuestions = [
         mmr: 300,
         tags: ['Performance & Scaling', 'False Sharing Impact'],
         explanation: 'Tool builders report that many false sharing instances are not worth fixing, because the fix ' +
-            'often gives a trivial improvement. Mature, tuned programs rarely show false sharing at all, since they ' +
-            'often pad their data already. The large speedups come from programs that nobody tuned.'
+            'often gives a trivial improvement. A separate study found that mature, tuned programs rarely show ' +
+            'false sharing at all.'
     },
     {
         setup: 'Many threads update one hot reference with compare-and-swap, an atomic write that fails if the value changed.',
@@ -437,7 +437,7 @@ const systemsEngineerQuestions = [
         e: 'Memory leaks',
         mmr: 300,
         tags: ['Async & Message Passing', 'Actor Deadlocks'],
-        explanation: 'A taxonomy of actor concurrency bugs from the literature found communication deadlocks, message order violations and behavioral deadlocks in process-actor languages such as Erlang and Scala. Current tools focus on communication deadlocks and message protocol violations, and they do not address livelocks. The taxonomy is not a frequency count.'
+        explanation: 'A taxonomy of actor concurrency bugs from the literature found communication deadlocks, message order violations and memory inconsistencies in process-actor languages such as Erlang and Scala. Current tools focus on communication deadlocks and message protocol violations, and they do not address livelocks and behavioral deadlocks. The taxonomy is not a frequency count.'
     },
     {
         setup: 'In JavaScript, a promise that fails with no rejection handler drops its error silently.',
@@ -1067,7 +1067,7 @@ const systemsEngineerQuestions = [
         explanation: 'Castor ran in production in a commercial Go memcached and did not replay every data race deterministically. Its authors found that gap unimportant in practice. The results come from the tool authors\' own benchmarks.'
     },
     {
-        setup: 'A controlled concurrency testing platform found 87 percent of 53 known Java bugs. It then ran on Kafka, Lucene and Guava.',
+        setup: 'A controlled concurrency testing platform, first scored on Java benchmark suites of known bugs, then ran on Kafka, Lucene and Guava.',
         question: 'What did it find in those three mature projects?',
         a: 'No new bugs',
         b: 'Only known bugs',

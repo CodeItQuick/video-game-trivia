@@ -15,7 +15,7 @@ const concurrentDeveloperQuestions = [
             'FreeBSD. Each bug is an atomicity violation on a check followed by a use.'
     },
     {
-        setup: 'A read-mostly cache on a 256-thread machine uses a reader-writer lock, where readers share access.',
+        setup: 'A read-mostly cache on a 256-thread machine uses a reader-writer lock with one shared reader count.',
         question: 'What happens when many readers acquire it at once?',
         a: 'Throughput scales linearly',
         b: 'Readers deadlock',
@@ -618,12 +618,12 @@ const concurrentDeveloperQuestions = [
     {
         setup: 'A study analyzed 58 confirmed cross-architecture ordering bugs in Linux, MySQL, MariaDB and DPDK.',
         question: 'How well did developer repairs match the root causes?',
-        a: 'All matched',
-        b: 'Never studied',
-        c: 'Some mismatched',
-        e: 'Fully automated',
+        a: 'Every one matched',
+        b: 'A tool chose them',
+        c: 'Some did not match',
+        e: 'None were fixed',
         mmr: 200,
-        tags: ['Memory Model & Lock-Free', 'Ordering Bugs'],
+        tags: ['Memory Model & Lock-Free', 'Repair Mismatch'],
         explanation: 'In 58 confirmed bugs from Linux, MySQL, MariaDB, DPDK and others, 55 percent were instruction-level reorderings and about 41 percent were object lifecycle ordering violations, often with use-after-free. The study found mismatches between root causes and the repairs that developers chose.'
     },
     {
@@ -895,7 +895,7 @@ const concurrentDeveloperQuestions = [
         question: 'How often did such programs show false sharing?',
         a: 'In most hot loops',
         b: 'In nearly all of them',
-        c: 'Rarely, if at all',
+        c: 'In only a few of them',
         e: 'In about half of them',
         mmr: 200,
         tags: ['Performance & Scaling', 'Why Predict Impact'],
@@ -1067,12 +1067,12 @@ const concurrentDeveloperQuestions = [
         explanation: 'Practitioners report that TLA+ model checking finds subtle bugs such as race conditions and deadlocks. They used it mostly at early design and in debugging. These benefits are self-reported, not measured against a control.'
     },
     {
-        setup: 'SegFuzz is a fuzzer that tracks thread interleavings in the Linux kernel.',
-        question: 'How many new kernel concurrency bugs did SegFuzz find?',
-        a: 'None at all',
-        b: 'About two',
-        c: 'About twenty',
-        e: 'Over two thousand',
+        setup: 'SegFuzz is a fuzzer that tracks thread interleavings in the Linux kernel. You compare it with general fuzzers.',
+        question: 'How fast did SegFuzz reach known kernel concurrency bugs?',
+        a: 'No faster at all',
+        b: 'About twice as slow',
+        c: 'About four times faster',
+        e: 'A hundred times faster',
         mmr: 200,
         tags: ['Testing Concurrent Code', 'Kernel Fuzzer Yield'],
         explanation: 'SegFuzz found 21 new Linux kernel concurrency bugs and reached known bugs 4.1 times faster than general fuzzers. Fuzzers that track interleavings find bugs that coverage-guided fuzzers miss.'
