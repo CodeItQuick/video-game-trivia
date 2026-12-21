@@ -149,7 +149,7 @@ const seniorQuestions = [
         question: 'What average time to benefit did four ERP companies show?',
         a: '3 months',
         b: '6 months',
-        c: '18 months',
+        c: '18.5 months',
         e: '5 years',
         mmr: 300,
         tags: ['Go-Live & Adoption', 'Benefits Realization'],
@@ -241,7 +241,7 @@ const seniorQuestions = [
         e: 'Consumer chat apps',
         mmr: 300,
         tags: ['Path to Production', 'Pilot Scale-up'],
-        explanation: 'Studies of enterprise generative AI projects found that most stay at the proof-of-concept stage. A 2026 study of 20 cases in 26 domains shows that simple, controllable LLM agents do reach production. The 95 percent figure is not the finding.'
+        explanation: 'Studies of enterprise generative AI projects found that most stay at the proof-of-concept stage. A 2026 study of 20 cases in 26 domains shows that simple, controllable LLM agents do reach production. The finding does not cover agents in general.'
     },
     {
         setup: 'Your robot pilot worked at one plant. The other client plants have different budgets and managers.',
@@ -1051,7 +1051,7 @@ const seniorQuestions = [
         question: 'Which cost also burdens reimplementing research models?',
         a: 'Office rent',
         b: 'Patent fees',
-        c: 'Validation effort',
+        c: 'Test effort',
         e: 'Travel costs',
         mmr: 300,
         tags: ['Path to Production', 'Model Reimplementation'],

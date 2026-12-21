@@ -8223,7 +8223,7 @@ exports.citations = {
             ]
         }
     ],
-    "What moderates the threat of vendor opportunism?": [
+    "What moderates the threat of opportunism here?": [
         {
             "area": "pilot_delivery",
             "claimId": "pilot_delivery-24",

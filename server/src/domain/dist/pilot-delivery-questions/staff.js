@@ -210,7 +210,7 @@ const staffQuestions = [
     },
     {
         setup: 'The client switches from another vendor to you. The outgoing vendor resents the loss.',
-        question: 'What moderates the threat of vendor opportunism?',
+        question: 'What moderates the threat of opportunism here?',
         a: 'Contract length',
         b: 'Project budget',
         c: 'Vendor relationship',
@@ -992,7 +992,7 @@ const staffQuestions = [
     {
         setup: 'A client says the LLM demo went perfectly, so production will match. Benchmarks rate the model highly too.',
         question: 'What do public benchmarks miss about deployed LLMs?',
-        a: 'Task accuracy',
+        a: 'Coding skill',
         b: 'Reasoning skill',
         c: 'Model drift',
         e: 'Math skill',

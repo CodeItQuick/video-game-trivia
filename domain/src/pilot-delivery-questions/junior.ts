@@ -180,7 +180,7 @@ const juniorQuestions = [
         a: 'Deployment only',
         b: 'Training only',
         c: 'Every stage',
-        e: 'Data collection',
+        e: 'Monitoring only',
         mmr: 100,
         tags: ['Path to Production', 'Deployment Stages'],
         explanation: 'Deployment case reports, a meta-summary of 50 papers and an MLOps review found problems at every stage of moving machine learning into production. No single step holds all the risk, so extra staff on one step leaves the others exposed.'
@@ -293,7 +293,7 @@ const juniorQuestions = [
         e: 'Sold commercially',
         mmr: 100,
         tags: ['Path to Production', 'Pilot Scale-up'],
-        explanation: 'Studies of enterprise generative AI projects found that most stay at the proof-of-concept stage. The 95 percent failure figure is not what that evidence shows. Simple, controllable LLM agents do reach production, so the finding covers enterprise generative AI projects only.'
+        explanation: 'Studies of enterprise generative AI projects found that most stay at the proof-of-concept stage. Simple, controllable LLM agents do reach production, so the finding covers enterprise generative AI projects only.'
     },
     {
         setup: 'Before the pilot starts, you propose written success criteria. The client says they will know success when they see it.',
@@ -331,13 +331,13 @@ const juniorQuestions = [
     {
         setup: 'The customer team will build on your API after handover. You have time for reference pages or code examples.',
         question: 'What do developers lean on most to learn an API?',
-        a: 'Reference pages',
+        a: 'Marketing pages',
         b: 'Video tutorials',
         c: 'Code examples',
         e: 'Release notes',
         mmr: 100,
         tags: ['Handover Documentation', 'Code Examples'],
-        explanation: 'Surveys of more than 440 Microsoft developers and other studies found code examples a primary resource for learning an API. Missing or poor examples were a major obstacle. Reference pages alone leave that gap open.'
+        explanation: 'Surveys of more than 440 Microsoft developers and other studies found code examples a primary resource for learning an API. Missing or poor examples were a major obstacle.'
     },
     {
         setup: 'The customer team asks why the model needs a maintenance budget. Ordinary software they own rarely changes after release.',

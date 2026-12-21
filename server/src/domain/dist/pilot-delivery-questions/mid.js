@@ -547,14 +547,14 @@ const midQuestions = [
         e: 'Wiki pages',
         mmr: 200,
         tags: ['Handover & Knowledge Transfer', 'Mentoring'],
-        explanation: 'Newcomers at one agile company reported mentoring as the most important onboarding. Microsoft new hires and 102 software professionals put support above training. The samples are small.'
+        explanation: 'Newcomers at one agile company reported mentoring as the most important onboarding. Microsoft new hires named a mentor among the factors that shorten ramp-up, and 102 software professionals rated support above training. The samples are small.'
     },
     {
         setup: 'The customer wants UML diagrams so that maintenance changes go faster. Your team can draw them this week.',
         question: 'What did experiments find UML did to change time?',
-        a: 'Halved it',
-        b: 'Cut a tenth',
-        c: 'Left it unchanged',
+        a: 'Cut it in half',
+        b: 'Trimmed it slightly',
+        c: 'Held it steady',
         e: 'Doubled it',
         mmr: 200,
         tags: ['Handover Documentation', 'Design Diagrams'],
@@ -620,7 +620,7 @@ const midQuestions = [
         question: 'How typical is this gap across ML teams?',
         a: 'Very unusual',
         b: 'Only in startups',
-        c: 'Common across teams',
+        c: 'Very common',
         e: 'Only in hospitals',
         mmr: 200,
         tags: ['Path to Production', 'Model Monitoring'],
@@ -684,10 +684,10 @@ const midQuestions = [
     {
         setup: 'A client wants to cite published health IT evaluations to justify your system. You check how those studies were built.',
         question: 'What design do most health IT evaluations use?',
-        a: 'Randomized trials',
-        b: 'Crossover trials',
+        a: 'Randomized designs',
+        b: 'Crossover designs',
         c: 'Non-randomized designs',
-        e: 'Factorial trials',
+        e: 'Factorial designs',
         mmr: 200,
         tags: ['Pilots & Success Criteria', 'Evaluation Design'],
         explanation: 'Reviews of medical informatics journals found that most health IT evaluations use non-randomized designs, often an uncontrolled before-and-after comparison. Their quality limits the causal claims they can support.'
