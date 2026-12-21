@@ -9,7 +9,7 @@ const principalApiArchitectQuestions = [
         c: 'Observed use is the real contract, so removal needs the same care as a documented break',
         e: 'Document it and freeze it',
         mmr: 400,
-        tags: ['Versioning', 'API Design'],
+        tags: ['Contracts, Limits & Evolution', 'Versioning'],
         explanation: 'Hyrum\'s law: with enough users, every observable behaviour is depended on by someone, whatever ' +
             'the spec says. That does not make the field permanent — it makes removal a migration with notice and ' +
             'measurement rather than a free deletion. Declaring it undocumented is true and does not stop the ' +
@@ -22,7 +22,7 @@ const principalApiArchitectQuestions = [
         c: 'Everything exposed becomes a constraint on future change',
         e: 'It reduces the attack surface only',
         mmr: 400,
-        tags: ['API Design', 'Architecture'],
+        tags: ['REST Design & Usability', 'Architecture'],
         explanation: 'Each exposed field, code and ordering is a promise, and promises are the thing that stops you ' +
             'restructuring later. A narrow surface is an option you retain rather than a feature you withheld. Payload ' +
             'size, documentation effort and attack surface are real but secondary.'
@@ -35,7 +35,7 @@ const principalApiArchitectQuestions = [
         c: 'A timeout well under your own budget, plus a circuit breaker and a fallback',
         e: 'Queueing the requests',
         mmr: 400,
-        tags: ['Reliability', 'Architecture'],
+        tags: ['Contracts, Limits & Evolution', 'Reliability'],
         explanation: 'Without a timeout inside your latency budget, their slowness consumes your threads and your ' +
             'outage becomes theirs. The breaker stops you spending capacity on calls that are failing, and the ' +
             'fallback decides what a degraded answer looks like. Retrying harder is how a slow dependency becomes a ' +
@@ -48,7 +48,7 @@ const principalApiArchitectQuestions = [
         c: 'When the caller needs the outcome before it can answer its own caller',
         e: 'When ordering matters',
         mmr: 400,
-        tags: ['Architecture', 'API Design'],
+        tags: ['Query Styles', 'API Design'],
         explanation: 'Events decouple in time, which is precisely what you cannot afford when a synchronous caller is ' +
             'blocked on the result — you end up building request-response over a broker, with worse tooling. Many ' +
             'consumers is the case events are best at, and ordering and size are solvable constraints rather than ' +
@@ -62,7 +62,7 @@ const principalApiArchitectQuestions = [
         c: 'Retry amplification, fixed by retrying at one layer with a budget and jittered backoff',
         e: 'Cascading failure, fixed by more replicas',
         mmr: 400,
-        tags: ['Reliability', 'Distributed Systems'],
+        tags: ['Contracts, Limits & Evolution', 'Reliability'],
         explanation: 'Nested retries multiply, so a service already struggling receives many times its normal load ' +
             'exactly when it can least take it. Choosing one layer to retry at, bounding total attempts with a budget, ' +
             'and adding jitter so clients do not synchronise, are the standard answers. More replicas fund the ' +
@@ -75,7 +75,7 @@ const principalApiArchitectQuestions = [
         c: 'A client that can tell retryable from terminal without reading prose',
         e: 'Localisation of messages',
         mmr: 400,
-        tags: ['Error Handling', 'API Design'],
+        tags: ['REST Design & Usability', 'Error Handling'],
         explanation: 'The one distinction every caller needs is whether trying again could work, and if the taxonomy ' +
             'does not carry it, every client either retries everything or nothing. Both are wrong. Localisation and ' +
             'payload size are nice; a client that hammers you over a permanently invalid request is an outage.'
@@ -88,7 +88,7 @@ const principalApiArchitectQuestions = [
         c: 'Query cost becomes client-controlled, so you now need depth and complexity limits',
         e: 'It cannot express mutations',
         mmr: 400,
-        tags: ['Architecture', 'API Design'],
+        tags: ['Query Styles', 'API Design'],
         explanation: 'Handing clients the shape of the query hands them the shape of your load, and an innocent nested ' +
             'query can cost more than any endpoint you would have written. Depth limits, complexity budgets and ' +
             'persisted queries are the price of admission. HTTP caching is harder rather than impossible.'
@@ -100,7 +100,7 @@ const principalApiArchitectQuestions = [
         c: 'Without a stated compatibility policy, clients cannot know what they are allowed to rely on',
         e: 'It prevents semantic versioning',
         mmr: 400,
-        tags: ['Versioning', 'API Design'],
+        tags: ['Contracts, Limits & Evolution', 'Versioning'],
         explanation: 'The policy is the useful artefact — whether unknown fields must be ignored, whether enum values ' +
             'can be added, how long a deprecation runs. Absent one, every consumer picks its own assumptions and you ' +
             'discover them by breaking someone. The version number is the mechanism, and it is the cheap half.'
@@ -113,7 +113,7 @@ const principalApiArchitectQuestions = [
         c: 'The interface has become a coordination point instead of a boundary',
         e: 'The wrong protocol was chosen',
         mmr: 400,
-        tags: ['Architecture', 'Organisation'],
+        tags: ['Contracts, Limits & Evolution', 'Organisation'],
         explanation: 'A boundary that requires everyone to agree before it moves has stopped decoupling anything and ' +
             'now costs more than the duplication it prevented. The usual answers are a compatibility policy that ' +
             'removes the need for sign-off, or splitting the interface so teams own the parts they use. It is an ' +
@@ -126,7 +126,7 @@ const principalApiArchitectQuestions = [
         c: 'Both sides can change independently without coordinating a release',
         e: 'It is generated from the database schema',
         mmr: 400,
-        tags: ['Architecture', 'API Design'],
+        tags: ['Contracts, Limits & Evolution', 'API Design'],
         explanation: 'Independent deployability is the whole point of drawing the line, and it is observable: if a ' +
             'provider change routinely forces a consumer release, the boundary is decorative. Generating the surface ' +
             'from the schema guarantees the opposite by making your storage layout the contract.'

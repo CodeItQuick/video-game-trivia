@@ -9,7 +9,9 @@ const api_consumer_js_1 = __importDefault(require("../api-design-questions/api-c
 const api_developer_js_1 = __importDefault(require("../api-design-questions/api-developer.js"));
 const api_designer_js_1 = __importDefault(require("../api-design-questions/api-designer.js"));
 const principal_api_architect_js_1 = __importDefault(require("../api-design-questions/principal-api-architect.js"));
+const api_design_categories_js_1 = require("../api-design-questions/api-design-categories.js");
 class ApiDesignQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = api_design_categories_js_1.API_DESIGN_CATEGORIES;
     constructor() {
         super(api_consumer_js_1.default, api_developer_js_1.default, api_designer_js_1.default, principal_api_architect_js_1.default, {
             easy: 'The category is APIs & HTTP (API Consumer)',
