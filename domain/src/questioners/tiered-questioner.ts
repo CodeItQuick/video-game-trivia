@@ -20,10 +20,10 @@ export type RawQuestion = {
     setup?: string;
     // Optional: the word budget that the question gates measure it against. QUIZ-1203.
     // It never reaches a player. With none, the gates work the format out.
-    format?: QuestionFormat;
+    // A string, because a bank array has no annotation and a literal widens to
+    // string. The friction gate flags a format that it does not know.
+    format?: string;
 };
-
-export type QuestionFormat = 'short' | 'standard' | 'scenario';
 
 export type CategoryLabels = {
     easy: string;
