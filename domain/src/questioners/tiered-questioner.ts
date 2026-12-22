@@ -1,6 +1,7 @@
 import { Question } from '../question.js';
 import { IQuestioner } from './questioner-interface.js';
 import { citationsByStem } from '../generated/practice-citations.js';
+import type { QuestionIntent } from '../question-intent.js';
 
 export type {
     PracticeCitation,
@@ -23,6 +24,11 @@ export type RawQuestion = {
     // A string, because a bank array has no annotation and a literal widens to
     // string. The friction gate flags a format that it does not know.
     format?: string;
+    // Optional: the key of the question, written before a cosmetic edit so that the
+    // key stays the same. With none, the key is a hash of the text. ADR 0006.
+    id?: string;
+    // Optional: what the question is meant to test. It never reaches a player. QUIZ-1207.
+    intent?: QuestionIntent;
 };
 
 export type CategoryLabels = {
@@ -139,7 +145,8 @@ export class TieredQuestioner implements IQuestioner {
                 tags,
                 explanation,
                 citations,
-                setup
+                setup,
+                raw.id ?? ''
             );
             return question;
         });

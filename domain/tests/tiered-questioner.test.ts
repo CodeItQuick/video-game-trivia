@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { TieredQuestioner, RawQuestion } from '../src/questioners/tiered-questioner.js';
 import { Question } from '../src/question.js';
+import { questionKey } from '../src/question-key.js';
 import { indicesOtherThan } from './support/games.js';
 import { byCodeUnit, sortedCopy } from './support/sorting.js';
 import {
@@ -297,6 +298,37 @@ describe('TieredQuestioner', () => {
         const current = q.getCurrentQuestion();
         const explanation = current?.explanation();
         expect(explanation).toBe('Because.');
+    });
+
+    it('getCurrentQuestion() takes its key from the id of the bank question', () => {
+        const q = new TieredQuestioner(
+            [{ question: 'Q?', a: 'w1', b: 'w2', c: 'right', e: 'w3', id: 'kept-key' }],
+            makeStubs(1), makeStubs(1), makeStubs(1), labels
+        );
+        q.displayQuestionAndAnswers();
+        const current = q.getCurrentQuestion() as Question;
+        const key = questionKey(current);
+        expect(key).toBe('kept-key');
+    });
+
+    // QUIZ-1207. The intent stays in the bank file, so no route can send it.
+    it('getCurrentQuestion() holds no field of the intent of the bank question', () => {
+        const intent = {
+            learningObjective: 'Name the cause of a test that fails only inside the suite',
+            assessmentType: 'diagnosis',
+            intendedAudience: 'a junior tester',
+            requiredKnowledge: [],
+            essentialContext: [],
+            evidenceClaimIds: [],
+        };
+        const q = new TieredQuestioner(
+            [{ question: 'Q?', a: 'w1', b: 'w2', c: 'right', e: 'w3', intent }],
+            makeStubs(1), makeStubs(1), makeStubs(1), labels
+        );
+        q.displayQuestionAndAnswers();
+        const current = q.getCurrentQuestion() as Question;
+        const fields = Object.keys(current);
+        expect(fields).toEqual(['_message', '_answers', '_mmr', '_tags', '_explanation', '_citations', '_setup', '_id']);
     });
 
     it('getCurrentQuestion() reports an empty explanation when the bank omits one', () => {

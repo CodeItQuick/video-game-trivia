@@ -10,7 +10,8 @@ class Question {
     _explanation;
     _citations;
     _setup;
-    constructor(message, answers, mmr = 100, tags = [], explanation = '', citations = [], setup = '') {
+    _id;
+    constructor(message, answers, mmr = 100, tags = [], explanation = '', citations = [], setup = '', id = '') {
         this._message = message;
         this._answers = answers;
         this._mmr = mmr;
@@ -18,6 +19,7 @@ class Question {
         this._explanation = explanation;
         this._citations = citations;
         this._setup = setup;
+        this._id = id;
     }
     message() {
         return this._message;
@@ -45,6 +47,12 @@ class Question {
     */
     setup() {
         return this._setup;
+    }
+    /**
+    The authored key of the question, or an empty string. Only `questionKey` reads it. ADR 0006.
+    */
+    id() {
+        return this._id;
     }
 }
 exports.Question = Question;

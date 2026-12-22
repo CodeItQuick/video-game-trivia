@@ -1,0 +1,169 @@
+import { describe, expect, it } from 'vitest';
+import { changedWithoutObjective, idProblems, intentProblems } from '../scripts/checks/question-check.js';
+
+const which = { question: 'Which one?', a: 'a', b: 'b', c: 'c', e: 'e' };
+const other = { question: 'Other one?', a: 'v', b: 'w', c: 'x', e: 'z' };
+// The text hash of `which`, from questionKey before ADR 0006.
+const HASH_OF_WHICH = 'OeEdsz2vfPkU';
+
+const intent = {
+    learningObjective: 'Name the cause of a test that fails only inside the suite',
+    assessmentType: 'diagnosis',
+    intendedAudience: 'a junior tester',
+    requiredKnowledge: ['what a test suite is'],
+    essentialContext: ['the test passes alone'],
+    evidenceClaimIds: ['area-1'],
+};
+const claims = new Set(['area-1', 'area-2']);
+
+describe('idProblems', () => {
+    it('reports nothing for a bank with no id', () => {
+        const problems = idProblems([{ file: 'x-questions/a.ts', questions: [which, other] }]);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('reports nothing for two ids that differ', () => {
+        const first = { ...which, id: 'one' };
+        const second = { ...other, id: 'two' };
+
+        const problems = idProblems([{ file: 'x-questions/a.ts', questions: [first, second] }]);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('reports each of two questions that share an id, also across the files of the bank', () => {
+        const first = { ...which, id: 'same' };
+        const second = { ...other, id: 'same' };
+
+        const problems = idProblems([
+            { file: 'x-questions/a.ts', questions: [first] },
+            { file: 'x-questions/b.ts', questions: [which, second] },
+        ]);
+
+        expect(problems).toEqual([
+            "x-questions/a.ts #1: the id 'same' is also the id of x-questions/b.ts #2",
+            "x-questions/b.ts #2: the id 'same' is also the id of x-questions/a.ts #1",
+        ]);
+    });
+
+    it('reports an id that is the text hash of a different question', () => {
+        const pinned = { ...other, id: HASH_OF_WHICH };
+
+        const problems = idProblems([{ file: 'x-questions/a.ts', questions: [which, pinned] }]);
+
+        expect(problems).toEqual([
+            "x-questions/a.ts #2: the id 'OeEdsz2vfPkU' is the text hash of x-questions/a.ts #1",
+        ]);
+    });
+
+    it('accepts an id that is the text hash of its own question', () => {
+        const stamped = { ...which, id: HASH_OF_WHICH };
+
+        const problems = idProblems([{ file: 'x-questions/a.ts', questions: [stamped, other] }]);
+
+        expect(problems).toEqual([]);
+    });
+});
+
+describe('intentProblems', () => {
+    it('reports nothing for a question with no intent', () => {
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [which] }], claims);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('reports nothing for a complete intent whose claim is in the ledger', () => {
+        const question = { ...which, intent };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('reports an objective and an audience of spaces only', () => {
+        const question = { ...which, intent: { ...intent, learningObjective: ' ', intendedAudience: '' } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual([
+            'x-questions/a.ts #1: the intent has no learningObjective',
+            'x-questions/a.ts #1: the intent has no intendedAudience',
+        ]);
+    });
+
+    it('reports an assessment type that is not one of the six', () => {
+        const question = { ...which, intent: { ...intent, assessmentType: 'essay' } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual([
+            "x-questions/a.ts #1: the assessmentType 'essay' is not one of practical-application, diagnosis, " +
+            'conceptual-understanding, prediction, evidence-interpretation, research-calibration',
+        ]);
+    });
+
+    it('reports an empty entry in the list of essential context', () => {
+        const question = { ...which, intent: { ...intent, essentialContext: ['the test passes alone', ''] } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual(['x-questions/a.ts #1: the intent has an empty entry in a list']);
+    });
+
+    it('reports a claim that the ledger of the area does not hold', () => {
+        const question = { ...which, intent: { ...intent, evidenceClaimIds: ['area-2', 'area-9', 'other-1'] } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [other, question] }], claims);
+
+        expect(problems).toEqual([
+            "x-questions/a.ts #2: the claim 'area-9' is not in the ledger of the area",
+            "x-questions/a.ts #2: the claim 'other-1' is not in the ledger of the area",
+        ]);
+    });
+});
+
+describe('changedWithoutObjective, rule QQ027', () => {
+    it('passes a question whose words are in the base version', () => {
+        const problems = changedWithoutObjective({ file: 'x-questions/a.ts', questions: [which, other] }, [other, which]);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('fails an appended question with no intent', () => {
+        const problems = changedWithoutObjective({ file: 'x-questions/a.ts', questions: [which, other] }, [which]);
+
+        expect(problems).toEqual(['QQ027 x-questions/a.ts #2: a new or changed question has no learning objective']);
+    });
+
+    it('fails a question whose setup alone changed', () => {
+        const before = { ...which, setup: 'The test passes alone.' };
+        const after = { ...which, setup: 'The test passes when it runs alone.' };
+
+        const problems = changedWithoutObjective({ file: 'x-questions/a.ts', questions: [after] }, [before]);
+
+        expect(problems).toEqual(['QQ027 x-questions/a.ts #1: a new or changed question has no learning objective']);
+    });
+
+    it('fails a changed question whose objective is spaces only', () => {
+        const changed = { ...which, c: 'changed', intent: { ...intent, learningObjective: '  ' } };
+
+        const problems = changedWithoutObjective({ file: 'x-questions/a.ts', questions: [changed] }, [which]);
+
+        expect(problems).toEqual(['QQ027 x-questions/a.ts #1: a new or changed question has no learning objective']);
+    });
+
+    it('passes a changed question that states an objective', () => {
+        const changed = { ...which, c: 'changed', intent };
+
+        const problems = changedWithoutObjective({ file: 'x-questions/a.ts', questions: [changed] }, [which]);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('fails each question of a file that the base does not have', () => {
+        const problems = changedWithoutObjective({ file: 'x-questions/new.ts', questions: [which] }, []);
+
+        expect(problems).toEqual(['QQ027 x-questions/new.ts #1: a new or changed question has no learning objective']);
+    });
+});

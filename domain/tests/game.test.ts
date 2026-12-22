@@ -295,6 +295,26 @@ describe('Game question details', () => {
         const { citations } = game.getLastQuestionDetails();
         expect(citations).to.deep.eq([]);
     })
+    // ADR 0006 and QUIZ-1207. The id is a key and the intent is for the author, so neither is a field of the payload.
+    it('getLastQuestionDetails() has no field for the id or the intent of the bank question', () => {
+        const intent = {
+            learningObjective: 'Name the cause of a test that fails only inside the suite',
+            assessmentType: 'diagnosis',
+            intendedAudience: 'a junior tester',
+            requiredKnowledge: [],
+            essentialContext: [],
+            evidenceClaimIds: [],
+        };
+        const bank = [{ question: 'Q?', a: 'w1', b: 'w2', c: 'right', e: 'w3', id: 'kept-key', intent }];
+        const questioner = new TieredQuestioner(bank, bank, bank, bank, {easy: 'Easy', medium: 'Medium', hard: 'Hard', extreme: 'Extreme'});
+        const game = new Game(questioner, new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+
+        const fields = Object.keys(game.getLastQuestionDetails());
+
+        expect(fields).toEqual(['questionText', 'answers', 'correctAnswerIndex', 'explanation', 'citations', 'setup']);
+    })
     it('getLastQuestionDetails() carries citations for a researched bank', () => {
         const consoleWrapper = new ConsoleWrapper();
         // A game opens on the easy tier, and the easy tier of the software

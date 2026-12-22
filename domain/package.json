@@ -5,9 +5,10 @@
   "scripts": {
     "start": "ts-node --project tsconfig.json src/index.ts",
     "test": "vitest",
-    "build": "node scripts/generate-citations.mjs --check && tsc && npm run check-lessons && npm run typecheck:tests",
+    "build": "node scripts/generate-citations.mjs --check && tsc && npm run check-lessons && npm run check-questions && npm run typecheck:tests",
     "typecheck:tests": "tsc -p tsconfig.test.json",
     "check-lessons": "ts-node --project scripts/tsconfig.json scripts/check-lessons.ts",
+    "check-questions": "ts-node --transpile-only --project scripts/tsconfig.json scripts/check-questions.ts",
     "claims-without-lesson": "ts-node --project scripts/tsconfig.json scripts/claims-without-lesson.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
