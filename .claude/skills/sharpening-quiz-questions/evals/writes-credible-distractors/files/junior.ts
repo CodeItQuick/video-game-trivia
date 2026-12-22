@@ -1,10 +1,10 @@
 const juniorQuestions = [
     {
-        setup: 'Your test passes when you run it alone. In the suite it runs right after test_create_user, and there it fails.',
+        setup: 'Your team starts to run the tests in a random order. On some days three tests fail. Each of the three passes when it runs first.',
         question: 'What is the most likely cause?',
         a: 'A CSS color',
         b: 'A typing error in the wiki',
-        c: 'Data that the earlier test left behind',
+        c: 'State that an earlier test changed',
         e: 'The office network password',
         mmr: 100,
         tags: ['Flaky Tests', 'Test Isolation'],
@@ -20,11 +20,11 @@ const juniorQuestions = [
         tags: ['Coverage', 'Assertions'],
     },
     {
-        setup: 'A test fails about one run in twenty. The code does not change between the runs. The test blocks each merge of the team when it fails.',
-        question: 'What do you do with the test first?',
+        setup: 'Of the 900 tests in your suite, 40 fail at random. The code does not change between the runs. Your team has one day for this problem.',
+        question: 'What do you do first?',
         a: 'Buy a faster laptop',
-        b: 'Rename the test',
-        c: 'Move it out of the blocking suite, and open a ticket for its cause',
+        b: 'Rename the tests',
+        c: 'Group the failures by their cause, and fix the most common cause',
         e: 'Write a blog post',
         mmr: 120,
         tags: ['Flaky Tests', 'Continuous Integration'],

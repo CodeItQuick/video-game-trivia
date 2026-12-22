@@ -40,6 +40,7 @@ intent: {
     essentialContext: ['the test passes alone', 'it fails right after one other test'],
     misconceptionTested: 'a failure that appears only in the suite is a fault of the runner',
     evidenceClaimIds: ['software_testing-14'],
+    distractors: [ /* one entry for each of a, b and e: distractor-rules.md, rule 9 */ ],
 }
 ```
 
@@ -118,7 +119,7 @@ do it silently:
 | The correct answer, or the claim | A new evidence check: `keying-a-bank-to-its-ledger` reads the claim against the new key |
 | The objective or the assessment type | A new review of the question |
 | A fact in the setup or the question | A new evidence check of the key against the new facts, and a new review of the question. If only the setup changed, also the new `id` of section 5 |
-| A wrong answer | A new entry for it in `intent.distractors`, and a check of each `:distractor` reference to that position in the ledger |
+| A wrong answer | A new entry for it in `intent.distractors`, an entry for each other wrong answer that has none, and a check of each `:distractor` reference to that position in the ledger |
 
 Each material edit also asks for a check of each ledger reference to the position, in
 each role: `key`, `distractor` and the old `d`. Find them from the root of the repository:

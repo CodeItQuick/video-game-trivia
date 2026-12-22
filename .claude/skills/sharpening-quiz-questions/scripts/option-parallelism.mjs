@@ -16,8 +16,7 @@
 //      Four options in four different shapes are fine: variety is not a tell,
 //      a lone deviation is.
 //   2. It flags only when the odd one out is `c`. A wrong answer that stands out
-//      gives nothing away, and a clean category error is often supposed to look
-//      different. Only the CORRECT answer differing from all three wrong ones
+//      does not show the key. Only the CORRECT answer differing from all three wrong ones
 //      lets a candidate pick it without reading it.
 //
 // Pass --all to see deviations in a, b and e as well. They are reported for

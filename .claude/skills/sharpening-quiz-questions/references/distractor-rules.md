@@ -6,10 +6,11 @@ A wrong answer is a mistake that a real person makes. If a player can remove the
 wrong answers without thought, the correct answer shows nothing about what the
 player knows.
 
-These rules are requirement 6, distractor quality, of
-`docs/question-quality/precedence.md`. They never override a fact, the single
-defensible answer or a clear sentence. A tempting answer that is also true is a
-defect. They do override a word count and a consistent style.
+In `docs/question-quality/precedence.md`, rules 1 to 4 and rule 9 are requirement 6,
+distractor quality. Rules 5 to 8 are requirement 7, resistance to guesses. None of
+them overrides requirements 1 to 5, so a tempting answer that is also true is a
+defect. When a credible answer does not fit the shape of the other three, keep the
+credible answer and report the flag. All of them override a word count.
 
 ## Contents
 
@@ -35,7 +36,10 @@ c:        'Give the assistant the library documentation'
 ## 1. Each wrong answer fits the scenario and answers the question
 
 Put each answer into the scenario. It must be a thing that a person in that
-scenario can do, see or conclude, and it must reply to the question.
+scenario can do, see or conclude, and it must reply to the question. An answer that
+denies a fact of the setup does not fit, because the player removes it without
+knowledge. If the setup says that the tests run the line, no answer says that they
+do not.
 
 - Valid: `e: 'Tell the assistant the version of the library'`. A developer can do it, and it is about correct calls.
 - Invalid: `e: 'The library has too many functions'`. It is a cause, and the question asks for a change.
@@ -104,9 +108,11 @@ key, or give the wrong answer the detail that its own belief has.
 
 ## 9. Each wrong answer has a rationale
 
-Write one entry in `intent.distractors` for each of `a`, `b` and `e`. Write it
-before you decide that the answer is good. The type is `DistractorIntent` in
-`domain/src/question-intent.ts`.
+Write one entry in `intent.distractors` for each of `a`, `b` and `e`. Do this for
+each question that you write or change, also when no wrong answer changed. Write an
+entry again when its answer changes, because the check sees only that an entry is
+there. Write it before you decide that the answer is good. The type is
+`DistractorIntent` in `domain/src/question-intent.ts`.
 
 | Field | What to write |
 |---|---|
@@ -120,7 +126,8 @@ before you decide that the answer is good. The type is `DistractorIntent` in
 **Look in the ledger first.** The `folklore` rows of
 `docs/research/practice/<area>.md` are beliefs that people hold and that the
 evidence does not support. Use one when it fits the question. When you use one,
-add the `:distractor` reference to its `Questions` column. If no row fits, write
+add the `:distractor` reference to its `Questions` column, and run
+`npm run generate:citations` from the root. The build fails if you do not. If no row fits, write
 the mistake that a real colleague makes, and mark it `isInvented: true`. Do not
 name a claim that only comes near to the belief.
 
@@ -138,10 +145,24 @@ not write a weak reason to pass the check. What you do next depends on your task
 ```
 distractors: [
     {
+        optionId: 'a',
+        misconception: 'An assistant that checks its own work finds a call that does not exist.',
+        whyPlausible: 'A second look does find some errors in code that the assistant can run.',
+        whyIncorrect: 'The assistant has no source to check against, because it never saw the library.',
+        isInvented: true,
+    },
+    {
         optionId: 'b',
         misconception: 'A larger model knows each library.',
         whyPlausible: 'A larger model does write better code for public libraries.',
         whyIncorrect: 'The library is not public, so no model saw it in training.',
+        isInvented: true,
+    },
+    {
+        optionId: 'e',
+        misconception: 'The version tells the assistant which functions exist.',
+        whyPlausible: 'For a public library, the version does select the correct functions.',
+        whyIncorrect: 'A version number of a library that the model never saw names no function.',
         isInvented: true,
     },
 ]

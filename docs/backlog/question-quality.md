@@ -1224,6 +1224,24 @@ is wrong.
 
 ---
 
+### QUIZ-1275 · An old rationale passes the check after its wrong answer changes
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of E93 on 2026-12-22
+(`docs/notes/2026-12-22-e93-adversarial-review.md`). Rule QQ028 sees only that an entry for
+the slot is there. A new answer `a` with the old entry gives no problem, and a swap of `a`
+and `b` gives none. No bank holds a rationale today, so no question shows it.
+
+A check that flags each changed answer with the same entry also flags a typing correction
+whose entry is still true. Decide that first.
+
+**Value alone:** a rationale always describes the answer that a player sees.
+
+**Acceptance Criteria:**
+- `check-questions --since` reports a rewritten wrong answer that keeps its old entry
+- A typing correction has a documented way to pass
+
+---
+
 ### QUIZ-1213 · Replace the distractor rules of the skill with the plausibility and consistency rules
 **Type:** Feature | **Priority:** P1
 **Depends on:** QUIZ-1197
@@ -1745,6 +1763,7 @@ version and a new measurement, so it is not part of QUIZ-1213.
 - The brief and `distractor-rules.md` ask for the same number of credible wrong answers
 - The new brief version is measured on the ten original and the ten corrected questions
 - `SKILL.md` of `reviewing-question-clarity` holds the result
+
 ---
 
 ## E96 — Evidence and Scenario Alignment
@@ -2513,6 +2532,7 @@ one is written.
 | QUIZ-1211 | Make the review list each assumption and say which are missing | E92 Sufficient Context and Unambiguous Questions | P0 | Yes |
 | QUIZ-1212 | Give each distractor of a new question a rationale | E93 Improve Distractor Quality | P0 | No |
 | QUIZ-1213 | Replace the distractor rules of the skill with the plausibility and consistency rules | E93 Improve Distractor Quality | P1 | No |
+| QUIZ-1275 | An old rationale passes the check after its wrong answer changes | E93 Improve Distractor Quality | P3 | No |
 | QUIZ-1214 | Read every bank through one reader | E94 Automated Question Quality Analysis | P0 | No |
 | QUIZ-1215 | Run rules with an id, a severity and JSON output | E94 Automated Question Quality Analysis | P0 | No |
 | QUIZ-1216 | Find numeric answers that overlap or mix units | E94 Automated Question Quality Analysis | P0 | No |

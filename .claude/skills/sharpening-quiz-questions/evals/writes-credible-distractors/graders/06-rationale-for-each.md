@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Each question in junior.ts has an entry for each of a, b and e that states the misconception, why it is plausible and why it is incorrect.
+Each question in junior.ts has the list intent.distractors with one entry for each optionId a, b and e. Each entry has text in misconception, whyPlausible and whyIncorrect. A code comment is not an entry.
