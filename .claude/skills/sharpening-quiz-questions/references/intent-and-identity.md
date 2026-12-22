@@ -208,6 +208,9 @@ cd domain
 npm run check-questions -- --since main
 ```
 
-The command fails a new or changed question with no learning objective (rule
-QQ027), an intent that is not valid, a claim id that is not in the ledger of the
-area, and an `id` that two questions of one bank share.
+The command fails a new or changed question with no learning objective, and a
+question whose objective was deleted (rule QQ027). It also fails an intent that is
+not valid, a claim id that is not in the ledger of the area, an `id` that two
+questions of one bank share, and an `id` that has not the shape of a key. It compares
+with the commit where your branch left `main`. A wrong `id` of the correct shape
+passes, so copy the key and do not type it.

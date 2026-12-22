@@ -28,14 +28,20 @@ function placed(files: BankFile[]): Placed[] {
     return all;
 }
 
+// A key of textKey, and the number that a material edit of the setup alone adds.
+const ID_SHAPE = /^[A-Za-z0-9+/]{12}(-\d+)?$/;
+
 /**
-The two id rules of ADR 0006, for the files of one bank. An `id` is unique in
-its bank, and it is never the text hash of a different question of that bank.
+The three id rules of ADR 0006, for the files of one bank. An `id` has the shape
+of a key, it is unique in its bank, and it is never the text hash of a different
+question of that bank.
 */
 export function idProblems(files: BankFile[]): string[] {
     const all = placed(files);
     const withId = all.filter(one => one.raw.id);
-    const problems: string[] = [];
+    const problems = all
+        .filter(({ raw }) => raw.id !== undefined && !ID_SHAPE.test(raw.id))
+        .map(({ where, raw }) => `${where}: the id '${raw.id}' has not the shape of a key, such as Ejt4I3JOPmor or Ejt4I3JOPmor-2`);
     for (const one of withId) {
         const sameId = withId.find(other => other !== one && other.raw.id === one.raw.id);
         if (sameId) {problems.push(`${one.where}: the id '${one.raw.id}' is also the id of ${sameId.where}`);}
@@ -76,12 +82,18 @@ const wordsOf = (raw: RawQuestion): string => JSON.stringify([raw.setup ?? '', r
 
 /**
 Rule QQ027. A question whose words are not in the base version of its file is
-new or changed, and it must state a learning objective. QUIZ-1207.
+new or changed, and it must state a learning objective. QUIZ-1207. A question
+with the same words keeps the objective that it had in the base. QUIZ-1267.
 */
 export function changedWithoutObjective(current: BankFile, base: RawQuestion[]): string[] {
     const baseWords = new Set(base.map(raw => wordsOf(raw)));
-    const problems = placed([current])
-        .filter(({ raw }) => !baseWords.has(wordsOf(raw)) && isBlank(raw.intent?.learningObjective))
-        .map(({ where }) => `QQ027 ${where}: a new or changed question has no learning objective`);
+    const wordsWithObjective = new Set(base.filter(raw => !isBlank(raw.intent?.learningObjective)).map(raw => wordsOf(raw)));
+    const withoutObjective = placed([current]).filter(({ raw }) => isBlank(raw.intent?.learningObjective));
+    const problems: string[] = [];
+    for (const { where, raw } of withoutObjective) {
+        const words = wordsOf(raw);
+        if (!baseWords.has(words)) {problems.push(`QQ027 ${where}: a new or changed question has no learning objective`);}
+        if (wordsWithObjective.has(words)) {problems.push(`QQ027 ${where}: the learning objective of the question was deleted`);}
+    }
     return problems;
 }

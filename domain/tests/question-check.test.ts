@@ -52,8 +52,8 @@ describe('idProblems', () => {
     });
 
     it('reports nothing for two ids that differ', () => {
-        const first = { ...which, id: 'one' };
-        const second = { ...other, id: 'two' };
+        const first = { ...which, id: 'AAAAAAAAAAAA' };
+        const second = { ...other, id: 'AAAAAAAAAAAA-2' };
 
         const problems = idProblems([{ file: 'x-questions/a.ts', questions: [first, second] }]);
 
@@ -61,8 +61,8 @@ describe('idProblems', () => {
     });
 
     it('reports each of two questions that share an id, also across the files of the bank', () => {
-        const first = { ...which, id: 'same' };
-        const second = { ...other, id: 'same' };
+        const first = { ...which, id: 'AAAAAAAAAAAA' };
+        const second = { ...other, id: 'AAAAAAAAAAAA' };
 
         const problems = idProblems([
             { file: 'x-questions/a.ts', questions: [first] },
@@ -70,8 +70,8 @@ describe('idProblems', () => {
         ]);
 
         expect(problems).toEqual([
-            "x-questions/a.ts #1: the id 'same' is also the id of x-questions/b.ts #2",
-            "x-questions/b.ts #2: the id 'same' is also the id of x-questions/a.ts #1",
+            "x-questions/a.ts #1: the id 'AAAAAAAAAAAA' is also the id of x-questions/b.ts #2",
+            "x-questions/b.ts #2: the id 'AAAAAAAAAAAA' is also the id of x-questions/a.ts #1",
         ]);
     });
 
@@ -91,6 +91,14 @@ describe('idProblems', () => {
         const problems = idProblems([{ file: 'x-questions/a.ts', questions: [stamped, other] }]);
 
         expect(problems).toEqual([]);
+    });
+
+    it.each(['', '  ', 'one', 'Ejt4I3JOPmo', 'Ejt4I3JOPmor-', 'Ejt4I3JOPmor-kept', ' Ejt4I3JOPmor'])('reports the id %j, which has not the shape of a key', id => {
+        const problems = idProblems([{ file: 'x-questions/a.ts', questions: [{ ...which, id }] }]);
+
+        expect(problems).toEqual([
+            `x-questions/a.ts #1: the id '${id}' has not the shape of a key, such as Ejt4I3JOPmor or Ejt4I3JOPmor-2`,
+        ]);
     });
 });
 
@@ -187,6 +195,14 @@ describe('changedWithoutObjective, rule QQ027', () => {
         const problems = changedWithoutObjective({ file: 'x-questions/a.ts', questions: [changed] }, [which]);
 
         expect(problems).toEqual([]);
+    });
+
+    it('fails a question that lost its intent while its words stayed', () => {
+        const before = { ...which, intent };
+
+        const problems = changedWithoutObjective({ file: 'x-questions/a.ts', questions: [which] }, [before]);
+
+        expect(problems).toEqual(['QQ027 x-questions/a.ts #1: the learning objective of the question was deleted']);
     });
 
     it('fails each question of a file that the base does not have', () => {
