@@ -321,6 +321,46 @@ question, it gave a `major` finding on `distractor-quality` in 2 of 5 runs. Vers
 7 of the defective ten and on 7 of the corrected ten. Do not act on the flag alone. Act
 on a `major` finding.
 
+## Evidence scope review
+
+This review asks if a question says more than its ledger row, or something else. A
+reference that resolves (rule QQ029 of `npm run check-questions`) is not proof of
+agreement. The agent of this review sees the key, so it is not part of the blind
+review: never give it a blind question, and never give a blind reviewer a file of
+this review.
+
+1. Prepare the input. `--only` takes the positions of the new and changed questions.
+
+   ```
+   node .claude/skills/reviewing-question-clarity/scripts/evidence-scope.mjs --prepare domain/src/<area>-questions/<file>.ts --out docs/question-quality/reviews/<area>-questions/<file>/scope --only 12,13
+   ```
+
+   The script writes `scope.json`: each question with its correct answer, and each
+   claim with its grade and its boundary. The claims come from `evidenceClaimIds`. If
+   that list is empty, they come from the ledger rows that name the question as `key`.
+   The script names each question with no claim. Report those, because nothing reviews them.
+
+2. Read `references/evidence-scope-brief.md`. For each question of `scope.json`, spawn
+   one fresh agent with the brief, word for word, the question object, and the output
+   file `<folder>/scope-reviews/<position>.json`. Give it no explanation and no known defect.
+
+3. Check the reviews. Do not repair one yourself. Send the question to a new agent.
+
+   ```
+   node .claude/skills/reviewing-question-clarity/scripts/evidence-scope.mjs <folder>
+   ```
+
+The script writes `scope-results.json`. It exits 1 when a question fails. A question
+fails when one of the population, the conditions, the outcome, the direction, the limits
+or the certainty is `wider` than the evidence or `different` from it. Read the ledger row,
+then give the fix to `sharpening-quiz-questions`. If the row is the weak part, use
+`evidence-based-practice-questions`.
+
+A change to the brief is a new `SCOPE_PROMPT_VERSION`. Run question 8 of both files in
+`docs/question-quality/fixtures/` two times before you keep it. `evidence-scope-brief-1`
+failed the defective version in 2 of 2 runs on 2026-12-22, for its conditions, and
+passed the corrected version in 2 of 2.
+
 ## The report
 
 Give the user:
