@@ -1,0 +1,45 @@
+# Dependabot opens pull requests into main. No CI runs here, so run the tests,
+# the build and the lint on a branch before you merge one.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /domain
+      - /server
+      - /frontend
+    schedule:
+      interval: weekly
+      day: monday
+    # Wait before a new release, so that a broken or malicious one can be found first.
+    # Security updates do not wait.
+    cooldown:
+      default-days: 7
+    groups:
+      # Small updates come together. Each major update gets its own pull request.
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # The major version of @types/node follows the Node version, not the newest release.
+      - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
+    commit-message:
+      # Arlo's Commit Notation. The space at the end stops Dependabot from adding a colon.
+      prefix: "! e "
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "! e "
