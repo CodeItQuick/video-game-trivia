@@ -133,6 +133,126 @@ test('a description with a quote that is not closed is a problem', () => {
     ]);
 });
 
+test('a double quote inside a double-quoted value is a problem', () => {
+    const root = repoWith(VALID.replace(/description: .*/, 'description: "Use when a "bank" needs it."'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: description has text after its closing quote',
+    ]);
+});
+
+test('a single quote inside a single-quoted value is a problem', () => {
+    const root = repoWith(VALID.replace(/description: .*/, 'description: \'Use when a bank\'s owner asks.\''));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: description has text after its closing quote',
+    ]);
+});
+
+test('two name keys are a problem', () => {
+    const root = repoWith(VALID.replace('name: demo', 'name: demo\nname: other'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: frontmatter has the key name more than one time',
+    ]);
+});
+
+test('a quote that the next line does not close is a problem', () => {
+    const root = repoWith(VALID.replace(/description: .*/, 'description: "Use when a bank\n  needs a check.'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: description starts with a quote that is not closed',
+    ]);
+});
+
+test('an empty quoted description is a problem', () => {
+    const root = repoWith(VALID.replace(/description: .*/, 'description: ""'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: frontmatter has no description',
+    ]);
+});
+
+test('a multiline description with no text is a problem', () => {
+    const root = repoWith(VALID.replace(/description: .*/, 'description: >-'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: frontmatter has no description',
+    ]);
+});
+
+test('a quoted description on two lines has no problem', () => {
+    const root = repoWith(VALID.replace(/description: .*/, 'description: "Use when a bank\n  needs a check: one file."'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('a comment after a value has no problem', () => {
+    const root = repoWith(VALID.replace('name: demo', 'name: demo # the folder name'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('a comment after a quoted description has no problem', () => {
+    const root = repoWith(VALID.replace(/description: .*/, 'description: "Use when a bank needs a check." # one line'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('a nested metadata key has no problem', () => {
+    const root = repoWith(VALID.replace('name: demo', 'name: demo\nmetadata:\n  author: team\n  version: 1'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('a flow list has no problem', () => {
+    const root = repoWith(VALID.replace('name: demo', 'name: demo\nallowed-tools: [Read, "Grep"]'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('a flow list with a space before each comma that does not close is read in a short time', () => {
+    const list = `[${Array.from({ length: 26 }, () => 'a').join(' , ')} {`;
+    const root = repoWith(VALID.replace('name: demo', `name: demo\nallowed-tools: ${list}`));
+    const start = performance.now();
+
+    checkSkill(root, 'demo');
+
+    assert.ok(performance.now() - start < 500);
+});
+
+test('a value that is only a dash is a problem', () => {
+    const root = repoWith(VALID.replace('name: demo', 'name: demo\nlicense: -'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: license has the special YAML character - and is not quoted or a multiline string',
+    ]);
+});
+
+test('a description with a number sign after a space and no quotes is a problem', () => {
+    const root = repoWith(VALID.replace(/description: .*/, 'description: Use when issue #5 is open.'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: description has the special YAML character " #" and is not quoted or a multiline string',
+    ]);
+});
+
+test('a description that starts with a special character and has no quotes is a problem', () => {
+    const root = repoWith(VALID.replace(/description: .*/, 'description: @bank needs a check.'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: description has the special YAML character @ and is not quoted or a multiline string',
+    ]);
+});
+
+test('an indented frontmatter line before the first key is a problem', () => {
+    const root = repoWith(VALID.replace('name: demo', '  stray\nname: demo'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: frontmatter line belongs to no key: "stray"',
+    ]);
+});
+
 test('a script that does not exist is a problem', () => {
     const root = repoWith(VALID.replace('scripts/count.mjs', 'scripts/gone.mjs'));
 
@@ -163,6 +283,123 @@ test('a skill that does not exist is a problem', () => {
     ]);
 });
 
+test('a missing file under examples/ is a problem', () => {
+    const root = repoWith(VALID.replace('references/rules.md', 'examples/gone.ts'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: names examples/gone.ts, which does not exist',
+    ]);
+});
+
+test('a missing file under evals/ is a problem', () => {
+    const root = repoWith(VALID.replace('references/rules.md', 'evals/gone/prompt.md'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: names evals/gone/prompt.md, which does not exist',
+    ]);
+});
+
+test('a missing file under a skill name is a problem', () => {
+    const root = repoWith(VALID.replace('references/rules.md', 'keying-a-bank/scripts/gone.mjs'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: names keying-a-bank/scripts/gone.mjs, which does not exist',
+    ]);
+});
+
+test('a missing file directly under a skill name is a problem', () => {
+    const root = repoWith(VALID.replace('references/rules.md', 'keying-a-bank/gone.md'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: names keying-a-bank/gone.md, which does not exist',
+    ]);
+});
+
+test('a file under a folder that is no skill has no problem', () => {
+    const root = repoWith(VALID.replace('references/rules.md', 'references/rules.md` and `my-notes/gone.md'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('a missing file under ./ is a problem', () => {
+    const root = repoWith(VALID.replace('references/rules.md', './references/gone.md'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: names ./references/gone.md, which does not exist',
+    ]);
+});
+
+test('a file that exists under a skill name has no problem', () => {
+    const root = repoWith(VALID.replace('references/rules.md', 'keying-a-bank/SKILL.md'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('a file that exists under ./ has no problem', () => {
+    const root = repoWith(VALID.replace('references/rules.md', './references/rules.md'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('a path with an anchor has no problem', () => {
+    const root = repoWith(VALID.replace('references/rules.md', 'references/rules.md#the-first-rule'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('a missing file with an anchor is a problem', () => {
+    const root = repoWith(VALID.replace('references/rules.md', 'references/gone.md#the-first-rule'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: names references/gone.md, which does not exist',
+    ]);
+});
+
+test('a path before an exclamation mark has no problem', () => {
+    const root = repoWith(VALID.replace('`references/rules.md` first.', 'references/rules.md!'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('a backticked tag has no problem', () => {
+    const root = repoWith(VALID.replace('`keying-a-bank`', '`keying-a-bank`. One tag is `testing-strategy`'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('a missing skill with two words before the word skill is a problem', () => {
+    const root = repoWith(VALID.replace('`keying-a-bank`', '`keying-a-bank`. Load the `verifying-gone` skill'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: names the skill verifying-gone, which does not exist',
+    ]);
+});
+
+test('a missing skill with two words after the word skill is a problem', () => {
+    const root = repoWith(VALID.replace('`keying-a-bank`', '`keying-a-bank`. Load the skill `verifying-gone`'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: names the skill verifying-gone, which does not exist',
+    ]);
+});
+
+for (const text of ['Skill `verifying-gone`', 'skills `verifying-gone`', 'skill: `verifying-gone`', 'the `verifying-gone` skills']) {
+    test(`a missing skill in "${text}" is a problem`, () => {
+        const root = repoWith(VALID.replace('`keying-a-bank`', `\`keying-a-bank\`. ${text}`));
+
+        assert.deepEqual(checkSkill(root, 'demo'), [
+            '.claude/skills/demo/SKILL.md: names the skill verifying-gone, which does not exist',
+        ]);
+    });
+}
+
+test('a script that only domain/scripts holds has no problem', () => {
+    const root = repoWith(VALID.replace('`scripts/count.mjs`', '`question-rules.mjs`'));
+    write(root, 'domain/scripts/question-rules.mjs', '');
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
 test('a path with a placeholder is not checked', () => {
     const root = repoWith(VALID.replace('scripts/count.mjs', 'docs/research/practice/<area>.md'));
 
@@ -176,6 +413,54 @@ test('a worked example with the slot d is a problem', () => {
         '.claude/skills/demo/SKILL.md: line 12 shows the answer slot d, which the app never displays',
     ]);
 });
+
+test('a worked example with the slot f is a problem', () => {
+    const root = repoWith(VALID.replace("e: 'Duplicate coverage'", "f: 'Overlapping assertions'"));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: line 12 shows the answer slot f, which the app never displays',
+    ]);
+});
+
+test('a line outside a fence that starts with the slot d has no problem', () => {
+    const root = repoWith(`${VALID}\nd: 'Overlapping assertions'\n`);
+
+    assert.deepEqual(checkSkill(root, 'demo'), []);
+});
+
+test('the slot d in a tilde fence is a problem', () => {
+    const root = repoWith(VALID.replaceAll('```', '~~~').replace("e: 'Dup", "d: 'Dup"));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: line 12 shows the answer slot d, which the app never displays',
+    ]);
+});
+
+test('the slot d after double-quoted values is a problem', () => {
+    const root = repoWith(VALID.replaceAll("'", '"').replace('e: "Dup', 'd: "Dup'));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: line 12 shows the answer slot d, which the app never displays',
+    ]);
+});
+
+test('the slot d after a comma is a problem', () => {
+    const root = repoWith(VALID.replace("   e: 'Duplicate", ", d: 'Duplicate"));
+
+    assert.deepEqual(checkSkill(root, 'demo'), [
+        '.claude/skills/demo/SKILL.md: line 12 shows the answer slot d, which the app never displays',
+    ]);
+});
+
+for (const line of ["{ question: 'Q?', a: 'x', d: 'w' }", String.raw`a: 'It\'s', d: 'x'`, 'a: `x`, d: `y`']) {
+    test(`the slot d in ${line} is a problem`, () => {
+        const root = repoWith(`${VALID}\n\`\`\`\n${line}\n\`\`\`\n`);
+
+        assert.deepEqual(checkSkill(root, 'demo'), [
+            '.claude/skills/demo/SKILL.md: line 16 shows the answer slot d, which the app never displays',
+        ]);
+    });
+}
 
 test('a type with a section and three examples has no problem', () => {
     const root = writeTypes(repoWith(VALID));
@@ -268,4 +553,25 @@ test('the command exits 1 and names the file and the problem', () => {
 
     assert.equal(run.status, 1);
     assert.equal(run.stdout.split('\n')[0], '.claude/skills/sharpening-quiz-questions/SKILL.md: does not exist');
+});
+
+test('the command exits 1 and names the problem inside a skill file', () => {
+    const root = repoWithEachQuestionSkill();
+    write(root, '.claude/skills/reviewing-question-clarity/SKILL.md', VALID.replace('references/rules.md', 'references/gone.md'));
+
+    const run = spawnSync(process.execPath, [SCRIPT, '--root', root], { encoding: 'utf8' });
+
+    assert.equal(run.status, 1);
+    assert.equal(
+        run.stdout,
+        '.claude/skills/reviewing-question-clarity/SKILL.md: names references/gone.md, which does not exist\n\n6 question skills checked, 1 problem(s)\n',
+    );
+});
+
+test('the command exits 1 with one line when --root has no value', () => {
+    const run = spawnSync(process.execPath, [SCRIPT, '--root'], { encoding: 'utf8' });
+
+    assert.equal(run.status, 1);
+    assert.equal(run.stdout, '');
+    assert.equal(run.stderr, '--root needs the path of a repository after it\n');
 });

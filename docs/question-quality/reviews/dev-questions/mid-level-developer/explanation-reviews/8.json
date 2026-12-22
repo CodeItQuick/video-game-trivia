@@ -1,0 +1,55 @@
+{
+  "explanationKey": "D1gPSkGrbjYk",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "PUT is the whole resource and PATCH \"describes a change to apply\", as marked.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "Idempotence and body size both match displayed answers.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It shows the consequence: a field omitted from PUT is set to absent.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A smaller body is \"a side effect and not the difference to choose by\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports no research.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The evidence is empty.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "PUT clears omitted fields, and a repeated PATCH can change the state again.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the partial update.",
+      "suggestedFix": ""
+    }
+  ]
+}

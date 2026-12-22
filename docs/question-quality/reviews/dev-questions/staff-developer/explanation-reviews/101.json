@@ -1,0 +1,55 @@
+{
+  "explanationKey": "6ICk0cGT0I6a",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "Simplicity means that a tired person can form a correct picture quickly.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "Component count, dashboards and removed logs are all displayed.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It ties simplicity to fast, correct diagnosis by the paged person.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A few large, opaque services can be as hard to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports no research.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "Evidence is empty.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "Organise signals around the questions that an operator asks.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup gives the 3am page and the nine components.",
+      "suggestedFix": ""
+    }
+  ]
+}

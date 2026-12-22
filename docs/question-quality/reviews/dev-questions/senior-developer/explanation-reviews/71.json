@@ -1,0 +1,55 @@
+{
+  "explanationKey": "EQFHWDoLKZ2a",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"The system limits consumption rather than collapsing\" matches the key.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It covers overload and the displayed answer about queued requests.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "Serving fewer requests well beats serving all of them badly.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "Queuing \"defers the work and grows latency, where throttling declines it\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports no research.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "Evidence is empty.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "Decline excess work; a queue under sustained overload can cause an outage.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup gives the burst and the threat to everyone's service.",
+      "suggestedFix": ""
+    }
+  ]
+}

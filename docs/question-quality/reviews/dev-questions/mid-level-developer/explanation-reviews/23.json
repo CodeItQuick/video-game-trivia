@@ -1,0 +1,55 @@
+{
+  "explanationKey": "y4yYnLC4zySS",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "Optimistic refuses a stale write, and pessimistic takes its lock before the change.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It stays with the two users and the displayed claim about the commit.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives both mechanisms: the version comparison and the early lock.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "With pessimistic locking, \"there is no conflict left to detect after the commit\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports no research.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The evidence is empty.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "Optimistic locking \"needs a retry path\" and \"wins when conflicts are rare\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives two users who edit the same record.",
+      "suggestedFix": ""
+    }
+  ]
+}

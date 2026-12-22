@@ -9,11 +9,15 @@ const explanationOf = (raw: RawQuestion): string => (raw.explanation ?? '').trim
 
 /**
 The hash of what an explanation review reads: the setup, the question, the four
-answers and the explanation. An approval belongs to this hash and not to the key
-of the question, because an authored `id` keeps the key through a rewrite. ADR 0006.
+answers, the explanation and the ids of the evidence claims. An approval belongs to
+this hash and not to the key of the question, because an authored `id` keeps the key
+through a rewrite. ADR 0006. A question with no claim has the hash that it had before
+the claims were part of it, so its recorded approval stays valid. QUIZ-1279.
 */
 export function explanationKeyOf(raw: RawQuestion): string {
-    const text = JSON.stringify([wordsOf(raw), explanationOf(raw)]);
+    const claims = [...(raw.intent?.evidenceClaimIds ?? [])];
+    claims.sort((one, two) => one.localeCompare(two));
+    const text = JSON.stringify([wordsOf(raw), explanationOf(raw), ...(claims.length > 0 ? [claims] : [])]);
     const digest = hash('sha1', text, 'base64');
     return digest.slice(0, 12);
 }
@@ -50,26 +54,31 @@ export function explanationStatuses(reviewsFolder: string): Map<string, string> 
     return statuses;
 }
 
+const textOf = (raw: RawQuestion): string => JSON.stringify([wordsOf(raw), explanationOf(raw)]);
+
 /**
 Rule QQ031. A new or changed question has an explanation, and a review approved
-that explanation for the present words. A rewrite gives a new key, so no old
-approval fits it. QUIZ-1226.
+that explanation for the present words and evidence claims. A change gives a new key,
+so no old approval fits it. QUIZ-1226. An old text that no review read needs no review
+when only its claims change, because an author can then add a claim to an old question.
 */
 export function explanationProblems(current: BankFile, base: RawQuestion[], statuses: ReadonlyMap<string, string>): string[] {
     const keysInBase = new Set(base.map(raw => explanationKeyOf(raw)));
     const wordsInBase = new Set(base.map(raw => wordsOf(raw)));
+    const textsWithoutReview = new Set(base.filter(raw => !statuses.has(explanationKeyOf(raw))).map(raw => textOf(raw)));
     const problems: string[] = [];
     for (const [index, raw] of current.questions.entries()) {
         const explanationKey = explanationKeyOf(raw);
         if (keysInBase.has(explanationKey)) {continue;}
         const where = `QQ031 ${current.file} #${index + 1}`;
         const status = statuses.get(explanationKey);
+        if (!status && textsWithoutReview.has(textOf(raw))) {continue;}
         if (explanationOf(raw) === '') {
             problems.push(wordsInBase.has(wordsOf(raw))
                 ? `${where}: the explanation of the question was deleted`
                 : `${where}: a new or changed question has no explanation`);
         } else if (!status) {
-            problems.push(`${where}: no review approved the explanation for the present words. Run the explanation review of reviewing-question-clarity`);
+            problems.push(`${where}: no review approved the explanation for the present words and evidence claims. Run the explanation review of reviewing-question-clarity`);
         } else if (status !== 'approved') {
             problems.push(`${where}: the explanation review gave the status '${status}'. Correct the explanation, and review it again`);
         }

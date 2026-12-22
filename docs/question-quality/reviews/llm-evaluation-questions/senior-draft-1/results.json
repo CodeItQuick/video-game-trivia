@@ -1,0 +1,128 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "seed": "1797968858348",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.833Z",
+  "results": [
+    {
+      "bank": "llm-evaluation-questions",
+      "file": "senior.ts",
+      "position": 58,
+      "questionKey": "u6eW2Y0ANat3",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.85,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The score is the one in the original 2024 paper, and not a later leaderboard of the same year.",
+          "resolvedBy": "The date or the release of the leaderboard, for example the original paper of June 2024."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The score is the average over all the LiveBench categories, and not the score in one category.",
+          "resolvedBy": "The words 'average score over all categories' in the question."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "top: The rank by overall LiveBench score at one date. The text gives the year only.",
+          "resolvedBy": "The date or the release of the leaderboard."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The score is the one in the original 2024 paper, and not a later leaderboard of the same year.",
+          "resolvedBy": "The date or the release of the leaderboard, for example the original paper of June 2024."
+        },
+        {
+          "text": "The score is the average over all the LiveBench categories, and not the score in one category.",
+          "resolvedBy": "The words 'average score over all categories' in the question."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the best score on the leaderboard at the end of 2024, when reasoning models were available.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "The date or the release of the leaderboard."
+        },
+        {
+          "reading": "The question asks for the best score that a top model reached in any one category, such as coding or language.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A statement that the score is the average over all categories."
+        }
+      ],
+      "inferredObjective": "The player recalls one published result: the top models scored below 70 percent on LiveBench. A possible wider point is that a benchmark with fresh questions leaves room above the best models, but the question does not ask for that.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "llm-evaluation-questions",
+      "file": "senior.ts",
+      "position": 97,
+      "questionKey": "NgIZjbVa4a3O",
+      "tags": [
+        "Benchmark Validity",
+        "Test Set Errors"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The error rate is the average across the ten test sets, not the rate of the cleanest set or of one named set.",
+          "resolvedBy": "The word \"average\" in the question, for example the average error rate across the ten sets."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The error rate is the average across the ten test sets, not the rate of the cleanest set or of one named set.",
+          "resolvedBy": "The word \"average\" in the question, for example the average error rate across the ten sets."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The lower limit is the floor over the ten sets: each set has at least this error rate. The cleanest set, a digit image set, has a rate of only about 0.1 to 0.2 percent.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "The question says that the rate is the average across the ten sets."
+        }
+      ],
+      "inferredObjective": "The player knows roughly how common label errors are in popular benchmark test sets: a few percent, not close to zero and not a third.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    }
+  ]
+}

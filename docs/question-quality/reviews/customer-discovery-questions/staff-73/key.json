@@ -1,0 +1,62 @@
+{
+  "bank": "customer-discovery-questions",
+  "file": "staff.ts",
+  "seed": "1797970163736",
+  "questions": [
+    {
+      "position": 73,
+      "questionKey": "nidTzCh8YSy6",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Stakeholders & Users",
+        "Requirements Change"
+      ],
+      "intent": {
+        "learningObjective": "Decide what a small set of published studies can give a forecast model of requirements change.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff product person",
+        "requiredKnowledge": [
+          "a count of papers does not measure the size of an effect"
+        ],
+        "essentialContext": [
+          "most changes in the case studies came from three causes",
+          "five papers have data on the causes",
+          "each weight is the number of papers that name the cause"
+        ],
+        "misconceptionTested": "a cause that more papers name causes more change",
+        "evidenceClaimIds": [
+          "customer_discovery-117"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The number of papers that name a cause shows how much the cause matters.",
+            "whyPlausible": "Agreement between papers does make it more certain that a cause exists.",
+            "whyIncorrect": "The number counts papers and not changes, so it does not measure the effect of a cause.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The main causes in the research are all the causes.",
+            "whyPlausible": "Most changes came from these causes, so the list looks finished.",
+            "whyIncorrect": "Most changes are not all changes, and five papers are too few to exclude another cause.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A count of papers is too rough for a size, but it does rank the causes.",
+            "whyPlausible": "A rank needs less precise data than a size, so this looks like a careful middle way.",
+            "whyIncorrect": "The count shows what researchers studied. A cause in few papers can still bring the most change.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

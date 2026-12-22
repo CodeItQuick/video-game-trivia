@@ -1,0 +1,426 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "1797968617808",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:46:26.505Z",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 1,
+      "questionKey": "CYezYcYUDdU6",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.92,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The company's developers are a usual mix, and are not only experts in a large, mature codebase. For such experts the evidence is less favorable, but a smaller gain stays the better general expectation than no gain caused by review.",
+          "resolvedBy": "The experience of the developers with the company code."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks about the delivery performance of the whole company, not the speed of developers on their work.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup measures how fast developers finish a task, and the answers compare a gain with that gain."
+        }
+      ],
+      "inferredObjective": "The player can transfer a result from a controlled experiment to daily work, and knows that measured gains from AI coding assistants are usually smaller in real work than on a set task.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 2,
+      "questionKey": "PHPkEQrZ/AoU",
+      "tags": [
+        "Code & Repository Context",
+        "API Documentation"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks only how to stop calls to functions that do not exist, so the names are sufficient.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks for correct calls to the library, and a correct call needs more than a name that exists."
+        }
+      ],
+      "inferredObjective": "The player knows that a model has no knowledge of a private library, and that the reference documentation of that exact library in the context is the best remedy, because a correct call needs names, parameters and behavior.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 3,
+      "questionKey": "X9kbBbMFAdnF",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Answer D means an open probe that does not supply the new name, such as a request for the current sign-in function. A correct new name in the reply is then direct evidence that the model saw it.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "Answer D says that you ask about the new name, so you supply it. The setup also says that the model already used the old name when it was free to choose."
+        }
+      ],
+      "inferredObjective": "The player knows that a training cutoff limits what a model can know about a library, and compares the cutoff with the date of an API change. The player does not rely on the release date or on what the model says about itself.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 4,
+      "questionKey": "B1ghrfjTfTvT",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.8,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for an absolute rate of change, not for a comparison with the old model.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The word \"now\" and the four answers, which all compare with the time before the replacement."
+        },
+        {
+          "reading": "The question asks about variation in the phrasing of the reply, not in the facts.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup and the question both say that the facts change."
+        }
+      ],
+      "inferredObjective": "The player knows that larger and instruction-tuned models tend to give more consistent facts across paraphrases of one question than small untuned models, although the problem does not disappear.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 5,
+      "questionKey": "AMOAu1A+j9VE",
+      "tags": [
+        "Guardrails & Permissions",
+        "Tool Affordance"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The result in answer A does not show which of the checked calls the guardrail blocked. If it does, answer A contains all the data of answer C and also the allowed calls.",
+          "resolvedBy": "Words in answer A that say whether it is only a count of the checked calls or a record with the decision for each call."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "most: How directly the result shows the violations that take effect when the guardrail is gone. The setup implies this criterion through the report and the plan of the manager, but the question says only \"how the agent acts\".",
+          "resolvedBy": "A question that names rule violations as the behavior of interest, or an answer A that is only a count."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The result in answer A does not show which of the checked calls the guardrail blocked. If it does, answer A contains all the data of answer C and also the allowed calls.",
+          "resolvedBy": "Words in answer A that say whether it is only a count of the checked calls or a record with the decision for each call."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the fullest picture of all that the agent attempts, both allowed and forbidden calls.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "Words in answer A that limit it to a count, or a question that asks about rule violations without the guardrail."
+        }
+      ],
+      "inferredObjective": "The player can separate the behavior of the agent from the protection of the system around it, and knows to measure attempted violations and not only violations that took effect.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 6,
+      "questionKey": "MM4VmNnskih0",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks about the best models of today, on the current LiveBench questions.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup gives June 2024 and the question says \"at that time\"."
+        }
+      ],
+      "inferredObjective": "The player knows that the top models scored far below 90 percent on a fresh, contamination-limited benchmark at its release, so a target taken from saturated benchmarks is not realistic there.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 7,
+      "questionKey": "Hw5dQgwrnxk7",
+      "tags": [
+        "Gaps & Clarification",
+        "Recognize Versus Act"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The agents are ones whose default behavior is to proceed. Products and models of 2026 differ in how readily they ask, and some have a built-in question tool or a planning mode that prompts for questions.",
+          "resolvedBy": "A statement of which agents or range of agents the claim covers, and that their default setup has no built-in rule to ask."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The agents are ones whose default behavior is to proceed. Products and models of 2026 differ in how readily they ask, and some have a built-in question tool or a planning mode that prompts for questions.",
+          "resolvedBy": "A statement of which agents or range of agents the claim covers, and that their default setup has no built-in rule to ask."
+        },
+        {
+          "text": "The agents do not necessarily see their own earlier label when they work on the ticket.",
+          "resolvedBy": "A statement that says if the label is on the ticket or in the context of the agent during the work."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks what the agents ought to do with an ambiguous ticket.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question says 'usually do', which asks for observed behavior."
+        },
+        {
+          "reading": "The agents know the label of each ticket from the first task, so they act on that label.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement that says if the agents see the label when they work on the ticket."
+        }
+      ],
+      "inferredObjective": "The player knows that an agent that can detect ambiguity does not, by default, act on it: it guesses and writes code. The player therefore gives an explicit instruction about when to ask.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 8,
+      "questionKey": "gczL9SThsTSy",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The failed tests are evidence of a defect in the code, because the check covered only the discount value and not each case.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the check gave the requested 15 percent, and it names the older documents as an input of the tests."
+        }
+      ],
+      "inferredObjective": "The player can recognize that a generated test can take its expected value from outdated documents, so a failed test does not always show a defect in the code.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 9,
+      "questionKey": "FmBRqLK3Sg/U",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The word 'They' in each answer describes the six policies as a group, and not only some of them.",
+          "resolvedBy": "A quantifier in the question or the answers, such as 'all six' or 'most of the six'."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The word 'They' in each answer describes the six policies as a group, and not only some of them.",
+          "resolvedBy": "A quantifier in the question or the answers, such as 'all six' or 'most of the six'."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Which statement is true of at least some of the policies that the colleague reads?",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A quantifier that says how many of the six policies the statement must describe."
+        }
+      ],
+      "inferredObjective": "The player knows that the public privacy policies of consumer AI chat products are not a complete account of data handling, and that a time limit on storage or a training opt-out by default cannot be assumed.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 10,
+      "questionKey": "uR4ZcbKlaLG5",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging Share"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.75,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The study found that debugging took a little more than half of the prompts, not about a third and not almost all of them.",
+          "resolvedBy": "The share of debugging prompts that the study measured, or a fact in the setup that lets the player derive it."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The study found that debugging took a little more than half of the prompts, not about a third and not almost all of them.",
+          "resolvedBy": "The share of debugging prompts that the study measured, or a fact in the setup that lets the player derive it."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Debugging means only the requests to fix a known error, so the count is lower.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that each request to find or fix an error counts as debugging."
+        }
+      ],
+      "inferredObjective": "The player knows that debugging takes most of the prompts when students build an app with an AI agent, and can correct a plan that budgets too few prompts for it.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    }
+  ]
+}

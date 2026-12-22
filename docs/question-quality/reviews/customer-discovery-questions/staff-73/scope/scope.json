@@ -1,0 +1,27 @@
+{
+  "bank": "customer-discovery-questions",
+  "file": "staff.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 73,
+      "questionKey": "nidTzCh8YSy6",
+      "setup": "Your colleague builds a model that forecasts requirements change from three causes: customer needs, developer learning and company policy. In industrial case studies, most changes came from these causes. A 2012 review found five papers with data on the causes of change. Your colleague weights each cause by the number of papers that name it.",
+      "question": "Which parts of the model does this research support?",
+      "correctAnswer": "The causes as a first list, but not their weights",
+      "wrongAnswers": [
+        "The causes as a first list, and also their weights",
+        "The causes as a complete list, but not their weights",
+        "The causes as a first list, and the order of their weights"
+      ],
+      "claims": [
+        {
+          "id": "customer_discovery-117",
+          "claim": "Requirements change comes mostly from changing customer needs, the developers' growing understanding of the product and changes in organization policy, and changes from organizational and vision sources cost the most.",
+          "grade": "moderate",
+          "boundary": "Industrial case studies. An SLR found only five papers with empirical data on causes of change (Bano et al. 2012)."
+        }
+      ]
+    }
+  ]
+}

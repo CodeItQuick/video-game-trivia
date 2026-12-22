@@ -1,0 +1,64 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "mid.ts",
+  "seed": "1797970030814",
+  "questions": [
+    {
+      "position": 42,
+      "questionKey": "rh0zuPHmocvc",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Benchmark Validity",
+        "Label Noise"
+      ],
+      "intent": {
+        "learningObjective": "Choose the labels to check when label noise can explain a small lead of one model.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level evaluator of language models",
+        "requiredKnowledge": [
+          "how a benchmark compares the answer of a model with a label"
+        ],
+        "essentialContext": [
+          "the lead is 2 points",
+          "a score is the share of answers that match the labels",
+          "label noise moved the estimated performance of a model by more than 4 percent",
+          "the team can check only some of the labels"
+        ],
+        "misconceptionTested": "each wrong label has the same effect on the lead",
+        "evidenceClaimIds": [
+          "llm_evaluation-104",
+          "llm_evaluation-102"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A label that both models contradict is the most useful label to check.",
+            "whyPlausible": "Two models that agree against a label do point to a wrong label.",
+            "whyIncorrect": "The two models gave the same answer, so a corrected label moves both scores equally and the lead stays.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A random sample is the fairest check of each claim about a benchmark.",
+            "whyPlausible": "A random sample does estimate the share of wrong labels.",
+            "whyIncorrect": "Most questions of the sample have the same result for both models, and they do not affect the lead.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Points that both models received for a wrong label can explain the lead.",
+            "whyPlausible": "A wrong label can make a score too high.",
+            "whyIncorrect": "Both models lose the point when the label is corrected, so the lead stays.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

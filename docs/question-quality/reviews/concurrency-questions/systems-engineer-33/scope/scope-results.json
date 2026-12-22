@@ -1,0 +1,17 @@
+{
+  "bank": "concurrency-questions",
+  "file": "systems-engineer.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 33,
+      "questionKey": "7g7hL1uGFRDN",
+      "claimIds": [
+        "concurrency-67"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

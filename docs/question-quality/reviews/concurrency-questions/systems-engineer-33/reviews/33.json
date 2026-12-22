@@ -1,0 +1,50 @@
+{
+  "questionKey": "7g7hL1uGFRDN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A local user can make an interrupt handler in my driver spin on a lock that the interrupted code on the same processor holds. The question asks which security impact this deadlock has.",
+  "inferredObjective": "The player knows that a self-deadlock between an interrupt handler and the code it interrupted hangs the processor, and that a hang which an unprivileged user can trigger is a denial-of-service vulnerability.",
+  "givenInformation": [
+    "The code is a Linux driver.",
+    "An interrupt handler can wait for a spinlock that the interrupted code on the same processor holds.",
+    "Any local user can trigger this.",
+    "The setup calls bugs of this type deadlocks.",
+    "The security team asks about the impact."
+  ],
+  "explanationOnly": [
+    "A tool found 76 unknown kernel deadlocks of this type.",
+    "Developers fixed 46 of them.",
+    "Two got an ID as public vulnerabilities."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The handler spins until the lock is free, but the lock holder cannot run again until the handler returns. The processor hangs. A local user can trigger the hang, so the impact is a loss of availability, which is denial of service.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A local user without special rights can trigger the deadlock.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The interrupted code cannot continue on that processor until the handler returns, so the wait does not end.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A loss of availability that a user can cause counts as a security impact.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Security impact means only a loss of confidentiality, so a hang is only a reliability bug.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that any local user can trigger the bug and that two bugs of this type got an ID as public vulnerabilities." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The handler spins for a lock whose holder cannot resume, so the processor hangs. Any local user can cause it, which denies service to all other users of the machine.", "assumptions": ["The handler waits on the same processor that holds the lock.", "A local user can trigger the interleaving."], "contradictsScenario": false, "standing": "defensible", "reason": "The stated mechanism leads directly to a processor that cannot continue, and the stated trigger makes it an attack on availability.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The bug is in kernel code and a local user can reach it. Many local kernel bugs give higher privileges.", "assumptions": ["The bug gives the user control of kernel memory or of the kernel instruction flow."], "contradictsScenario": false, "standing": "wrong", "reason": "The handler only spins. The user gets no write to kernel memory and no control of what the kernel runs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The bug leaks no data and changes no data, so a team can treat it as a stability bug and not as a security bug.", "assumptions": ["Availability is not a security property."], "contradictsScenario": true, "standing": "wrong", "reason": "Availability is a security property, and an unprivileged user can take it away. The setup also says that two such bugs were recorded as vulnerabilities.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The handler interrupts code that is inside a critical section, and an unsafe interleaving of that kind can leave shared data half written.", "assumptions": ["The handler enters the critical section while the interrupted code is inside it."], "contradictsScenario": true, "standing": "wrong", "reason": "The handler waits for the lock and does not enter the critical section, so the lock still protects the data. Two pieces of code that use one lock is the correct use of a lock.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentences \"A tool found 76 unknown kernel deadlocks of this type. Developers fixed 46, and two got an ID as public vulnerabilities.\" add no fact that the answer needs. They also help a reader who does not know the subject: \"deadlocks\" names the hang of answer A, and \"public vulnerabilities\" removes answer C.",
+      "recommendation": "Delete these two sentences from the setup and put the numbers in the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

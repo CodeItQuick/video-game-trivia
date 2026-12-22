@@ -1,0 +1,30 @@
+{
+  "bank": "databases-questions",
+  "file": "principal-data-engineer.ts",
+  "results": [
+    {
+      "position": 82,
+      "questionKey": "ip8M2G1TDx3D",
+      "explanationKey": "Nc91uUKI5Rrh",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "The sentence \"Some instances can lose much more memory, and others can lose none\" reads as a result of the study, and \"The total hides that difference\" treats the difference as a fact. The evidence gives only the total of 17 percent and the tuning per instance, and it reports no spread of cuts. The later label \"This objection is our conclusion\" covers the objection, not this statement about the instances.",
+          "suggestedFix": "Mark the spread as a possibility: change the sentence to \"It is possible that some instances can lose much more memory and that others can lose none\", and change \"hides that difference\" to \"does not show such a difference\"."
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "ip8M2G1TDx3D",
+      "explanationKey": "Bv3Q5hFK0rwn",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

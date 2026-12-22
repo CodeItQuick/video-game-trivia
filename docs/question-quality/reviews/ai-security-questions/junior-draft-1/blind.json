@@ -1,0 +1,55 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "seed": "1797968824374",
+  "questions": [
+    {
+      "position": 25,
+      "questionKey": "cTlmmqou0J6l",
+      "setup": "Your team forks a public AI demo app hosted on a model hub. A 2026 scan covered over 970,000 such apps.",
+      "question": "How many hub apps leaked credentials?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Over 1,000"
+        },
+        {
+          "label": "B",
+          "text": "100 to 999"
+        },
+        {
+          "label": "C",
+          "text": "10 to 99"
+        },
+        {
+          "label": "D",
+          "text": "Under 10"
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "n+R4Wz5Qayv+",
+      "setup": "You run an AI demo app from a model hub. A 2026 scan of over 970,000 apps sought backdoors, hidden entry points.",
+      "question": "How many of those hub apps carried backdoors?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Under 10"
+        },
+        {
+          "label": "B",
+          "text": "100 to 999"
+        },
+        {
+          "label": "C",
+          "text": "10 to 99"
+        },
+        {
+          "label": "D",
+          "text": "Over 10,000"
+        }
+      ]
+    }
+  ]
+}

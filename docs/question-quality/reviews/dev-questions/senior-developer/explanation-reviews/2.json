@@ -1,0 +1,55 @@
+{
+  "explanationKey": "v/WskXD8RcbG",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"Names three properties and says you cannot have all three\" supports two of three.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It addresses the permanent loss of consistency and the displayed trade-offs.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It says when the choice is forced: \"only arises during a partition\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "Throughput and cost are real trade-offs, \"but the theorem is not about them\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It cites a theorem and reports no study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The evidence is empty.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "Do not drop consistency permanently for a partition that is not happening.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the architect's permanent choice; the rest is subject knowledge.",
+      "suggestedFix": ""
+    }
+  ]
+}

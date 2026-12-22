@@ -20,9 +20,11 @@ wins. Each question skill links to it. QUIZ-1197 wrote it on 2026-12-22.
 A lower requirement never overrides a higher one. If an edit for requirement 8
 breaks requirement 3, do not make the edit.
 
-A script measures only some of the requirements. The word counts measure
-brevity, which is requirement 8. A flag from a word count is never a reason to
-break requirements 1 to 7.
+A script measures only some of the requirements. The word budgets measure
+brevity, which is requirement 8. A flag from a word budget is never a reason to
+break requirements 1 to 7. The answer length and the band spread compare the four
+answers with each other, so they measure requirement 7. A flag from one of them is
+never a reason to break requirements 1 to 6.
 
 ## Three edits that are never allowed
 

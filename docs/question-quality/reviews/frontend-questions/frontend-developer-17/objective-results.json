@@ -1,0 +1,20 @@
+{
+  "bank": "frontend-questions",
+  "file": "frontend-developer.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 17,
+      "questionKey": "ulTLNJsNPd9i",
+      "sameConcept": true,
+      "reason": "Both objectives choose a page change that keeps the results correct when replies arrive with varied latency. The reviewer names the mechanism, stale replies, which is a narrower statement of the same concept. The player chooses a change, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup states the symptom as 'results for an earlier search text', and C is 'Ignore a reply that does not match the current search text'. The answer is the reverse of the symptom, so a reader can match the words without knowledge of overlapping requests.",
+          "suggestedFix": "Write the symptom as 'Some users see wrong results' and remove 'for an earlier search text'. The player must then work out from the varied latency that replies can arrive out of order."
+        }
+      ]
+    }
+  ]
+}

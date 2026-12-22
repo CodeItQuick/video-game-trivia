@@ -191,7 +191,7 @@ grep -c "—\|–" domain/src/<area>-questions/*.ts
 ```
 
 **Expect to iterate, and expect the flag to move.** On `staff.ts#1` trimming four
-options to the three-word cap turned `c` into a quantity phrase; fixing that made
+options to three words turned `c` into a quantity phrase; fixing that made
 `a` the odd one out; the third pass cleared it. Re-run after every fix rather
 than batching, or you will fix a flag you already moved.
 

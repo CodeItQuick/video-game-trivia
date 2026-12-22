@@ -1,0 +1,43 @@
+{
+  "bank": "frontend-questions",
+  "file": "frontend-developer.ts",
+  "seed": "1797969447908",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:58:15.996Z",
+  "results": [
+    {
+      "bank": "frontend-questions",
+      "file": "frontend-developer.ts",
+      "position": 17,
+      "questionKey": "ulTLNJsNPd9i",
+      "tags": [
+        "Load & Field Performance",
+        "Network Latency"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for a change that makes the wrong results less frequent, not one that stops them.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question says \"stops the wrong results\", and the latency variation of more than 100 ms is larger than the 50 ms pause."
+        }
+      ],
+      "inferredObjective": "The player recognizes a race between overlapping requests and knows that the client must discard stale replies, because lower latency or a short debounce does not guarantee the order of replies.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

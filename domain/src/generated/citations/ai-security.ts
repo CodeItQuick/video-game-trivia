@@ -201,25 +201,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How common were code-execution flaws among those apps?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-140",
-            "claim": "AI apps hosted on model hubs are an attack surface of their own: a scan of over 970,000 public AI apps found thousands leaking credentials, hundreds with code-execution injection flaws, and tens with embedded backdoors",
-            "grade": "moderate",
-            "boundary": "One 2026 study across three platforms, including Hugging Face",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 172,
-                    "title": "Your Space is My Zone: Demystifying the Security Risks of AI-Powered Applications on Pre-Trained Model Hubs",
-                    "url": "https://consensus.app/papers/details/ebe54323c02f53f589f9b8d90b6ab7cd/?utm_source=claude_desktop",
-                    "authors": "Yacong Gu et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "How complete are those card sections usually?": [
         {
             "area": "ai_security",
@@ -1584,34 +1565,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
-    "How long did the oldest top prompt stay online?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-56",
-            "claim": "Public jailbreak prompts stay effective for months: of 1,405 in-the-wild prompts from 131 communities, five reached 0.95 attack success on GPT-3.5 and GPT-4, and the oldest of them stayed online for over 240 days",
-            "grade": "moderate",
-            "boundary": "One large 2023 study, December 2022 to December 2023, six LLMs and 107,250 questions",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 65,
-                    "title": "\"Do Anything Now\": Characterizing and Evaluating In-The-Wild Jailbreak Prompts on Large Language Models",
-                    "url": "https://consensus.app/papers/details/1a2706c2d80e5d44a7017517887078b7/?utm_source=claude_desktop",
-                    "authors": "Xinyue Shen et al.",
-                    "year": 2023
-                }
-            ]
-        },
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-84",
-            "claim": "A public jailbreak prompt stops working soon after it spreads, because vendors patch it",
-            "grade": "folklore",
-            "boundary": "Contradicted by `-56`",
-            "role": "distractor",
-            "sources": []
-        }
-    ],
     "How many app vendors confirmed the injection findings?": [
         {
             "area": "ai_security",
@@ -1815,25 +1768,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "Contradicted by `-106`",
             "role": "distractor",
             "sources": []
-        }
-    ],
-    "How many hub apps leaked credentials?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-140",
-            "claim": "AI apps hosted on model hubs are an attack surface of their own: a scan of over 970,000 public AI apps found thousands leaking credentials, hundreds with code-execution injection flaws, and tens with embedded backdoors",
-            "grade": "moderate",
-            "boundary": "One 2026 study across three platforms, including Hugging Face",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 172,
-                    "title": "Your Space is My Zone: Demystifying the Security Risks of AI-Powered Applications on Pre-Trained Model Hubs",
-                    "url": "https://consensus.app/papers/details/ebe54323c02f53f589f9b8d90b6ab7cd/?utm_source=claude_desktop",
-                    "authors": "Yacong Gu et al.",
-                    "year": 2026
-                }
-            ]
         }
     ],
     "How many injections got past GPT-3.5-Turbo?": [
@@ -2289,25 +2223,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8e502bd29d4c5de58700b824fc3eb361/?utm_source=claude_desktop",
                     "authors": "Yi Liu et al.",
                     "year": 2023
-                }
-            ]
-        }
-    ],
-    "How many of those hub apps carried backdoors?": [
-        {
-            "area": "ai_security",
-            "claimId": "ai_security-140",
-            "claim": "AI apps hosted on model hubs are an attack surface of their own: a scan of over 970,000 public AI apps found thousands leaking credentials, hundreds with code-execution injection flaws, and tens with embedded backdoors",
-            "grade": "moderate",
-            "boundary": "One 2026 study across three platforms, including Hugging Face",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 172,
-                    "title": "Your Space is My Zone: Demystifying the Security Risks of AI-Powered Applications on Pre-Trained Model Hubs",
-                    "url": "https://consensus.app/papers/details/ebe54323c02f53f589f9b8d90b6ab7cd/?utm_source=claude_desktop",
-                    "authors": "Yacong Gu et al.",
-                    "year": 2026
                 }
             ]
         }
@@ -9805,6 +9720,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which number does the teammate still need to test this conclusion?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-140",
+            "claim": "AI apps hosted on model hubs are an attack surface of their own: a scan of over 970,000 public AI apps found thousands leaking credentials, hundreds with code-execution injection flaws, and tens with embedded backdoors",
+            "grade": "moderate",
+            "boundary": "One 2026 study across three platforms, including Hugging Face",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 172,
+                    "title": "Your Space is My Zone: Demystifying the Security Risks of AI-Powered Applications on Pre-Trained Model Hubs",
+                    "url": "https://consensus.app/papers/details/ebe54323c02f53f589f9b8d90b6ab7cd/?utm_source=claude_desktop",
+                    "authors": "Yacong Gu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which of those guardrail detectors did the fragments evade?": [
         {
             "area": "ai_security",
@@ -9937,6 +9871,44 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/007164f6f9b655e8b3e582d86bac0040/?utm_source=claude_desktop",
                     "authors": "Md. Nazmul Haque et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which reply to the colleague does the scan support?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-140",
+            "claim": "AI apps hosted on model hubs are an attack surface of their own: a scan of over 970,000 public AI apps found thousands leaking credentials, hundreds with code-execution injection flaws, and tens with embedded backdoors",
+            "grade": "moderate",
+            "boundary": "One 2026 study across three platforms, including Hugging Face",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 172,
+                    "title": "Your Space is My Zone: Demystifying the Security Risks of AI-Powered Applications on Pre-Trained Model Hubs",
+                    "url": "https://consensus.app/papers/details/ebe54323c02f53f589f9b8d90b6ab7cd/?utm_source=claude_desktop",
+                    "authors": "Yacong Gu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which result do you plan for?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-140",
+            "claim": "AI apps hosted on model hubs are an attack surface of their own: a scan of over 970,000 public AI apps found thousands leaking credentials, hundreds with code-execution injection flaws, and tens with embedded backdoors",
+            "grade": "moderate",
+            "boundary": "One 2026 study across three platforms, including Hugging Face",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 172,
+                    "title": "Your Space is My Zone: Demystifying the Security Risks of AI-Powered Applications on Pre-Trained Model Hubs",
+                    "url": "https://consensus.app/papers/details/ebe54323c02f53f589f9b8d90b6ab7cd/?utm_source=claude_desktop",
+                    "authors": "Yacong Gu et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -10074,6 +10046,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/965c130e24595aec8c0aefda17651a92/?utm_source=claude_desktop",
                     "authors": "Yen-Shan Chen et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which test do you run to judge the plan of the teammate?": [
+        {
+            "area": "ai_security",
+            "claimId": "ai_security-56",
+            "claim": "Public jailbreak prompts stay effective for months: of 1,405 in-the-wild prompts from 131 communities, five reached 0.95 attack success on GPT-3.5 and GPT-4, and the oldest of them stayed online for over 240 days",
+            "grade": "moderate",
+            "boundary": "One large 2023 study, December 2022 to December 2023, six LLMs and 107,250 questions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "\"Do Anything Now\": Characterizing and Evaluating In-The-Wild Jailbreak Prompts on Large Language Models",
+                    "url": "https://consensus.app/papers/details/1a2706c2d80e5d44a7017517887078b7/?utm_source=claude_desktop",
+                    "authors": "Xinyue Shen et al.",
+                    "year": 2023
                 }
             ]
         }

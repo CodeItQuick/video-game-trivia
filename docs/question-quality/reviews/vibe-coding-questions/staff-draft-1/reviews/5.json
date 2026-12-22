@@ -1,0 +1,110 @@
+{
+  "questionKey": "CGt1l4UY3jBp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 study rated the engineering quality of apps that six AI app builders generated. The question asks for the ceiling value: the percentage that none of the six platforms went above.",
+  "inferredObjective": "The player recalls one number from one study, or estimates how low the engineering quality of AI-generated apps is.",
+  "givenInformation": [
+    "The study is from 2026.",
+    "The study scored six AI app builder platforms.",
+    "The score measures the engineering quality of the generated apps.",
+    "The study reported one score that no platform exceeded."
+  ],
+  "explanationOnly": [
+    "The name and the authors of the study.",
+    "The names of the six platforms.",
+    "The checks that make up the engineering quality score.",
+    "The difference between how an app looks and how well it is engineered."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A study usually reports a ceiling because it is disappointingly low. Generated apps often look complete but lack tests, security, error handling and maintainable structure, so a ceiling of 60 percent is plausible. 95 percent is not a notable limit, and 10 percent is too low for platforms that produce apps that run. This is an estimate, not a deduction.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The ceiling is reported because it shows weak engineering quality.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The rubric of the study is strict enough that the best platform reaches about 60 percent and not about 80 percent.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The identity of the study, with the checks in its engineering quality score and its results."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the average score, or the score of one platform, because the study scored six platforms.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the reported score is the one that no platform exceeded."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Current builders use strong models and fixed templates, so the best one can pass almost every check of a simple rubric.",
+      "assumptions": ["The rubric contains only basic checks, such as whether the app builds and starts."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Generated apps commonly have gaps in tests, security and structure. A person who does this work expects a ceiling well below 95 percent on engineering quality.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A production-grade rubric can ask for tests, monitoring, access control and documentation, and generated apps often have none of these.",
+      "assumptions": ["The rubric gives almost no credit for structure, typed code or a working build."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Builders produce apps that run on common frameworks with a conventional structure. That earns more than 10 percent on a usual engineering rubric.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The apps run and follow framework conventions, but they lack tests, security and maintainability. A ceiling of 60 percent fits that mix and is low enough for a study to report.",
+      "assumptions": ["The rubric gives large weight to the qualities that generated apps lack."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is the best estimate, but it depends on a rubric that the text does not describe. The given facts do not exclude 80 percent.",
+      "resolvedBy": "The identity of the study, with its rubric and its reported ceiling."
+    },
+    {
+      "answer": "D",
+      "argument": "The best of six platforms can do well on structure, typing and build checks and still lose points on tests and security, which gives a ceiling of 80 percent.",
+      "assumptions": ["The rubric gives large weight to structure and build checks."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct with a more lenient rubric. The text does not say how strict the rubric is.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"Which score for engineering quality did the study report?\" has no answer that the given facts or working knowledge establish. 60 percent and 80 percent are both plausible ceilings, and only a person who read this study can separate them. A player who knows AI app builders well can get it wrong.",
+      "recommendation": "Replace the recall of the number. State the ceiling in the setup and ask what a team must do or conclude because of it."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The setup says that \"a study scored six AI app builder platforms on the engineering quality\", but it does not say which study or which checks make up the score. The strictness of the rubric decides if the ceiling is near 60 or near 80 percent.",
+      "recommendation": "Say what the engineering quality score measured."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for one percentage from one study. No decision at work depends on whether the player remembers 60 or 80.",
+      "recommendation": "Test the decision that follows from the low ceiling, for example what to check before a generated app goes to production."
+    }
+  ],
+  "verdict": "replace"
+}

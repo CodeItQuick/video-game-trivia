@@ -30,14 +30,14 @@
         ],
         "kinds": [
             "benchmark", "dataset", "leaderboard", "corpus", "model", "tool", "toolkit", "framework", "library",
-            "protocol", "format", "standard", "score", "metric", "survey", "study", "report", "course", "language",
+            "protocol", "format", "standard", "score", "metric", "(?<=CHAOS )report", "course", "language",
             "database", "simulator", "tournament", "conference", "theorem",
             "family", "families"
         ],
         "doubleNegatives": [
             "\\b(?:not|never|cannot|\\w+n't) (?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to)\\b)[\\w'-]+ )?(?:fails? to|lacks?|avoids?|refuses?)\\b",
             "\\b(?:not|never|cannot|\\w+n't) (?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to)\\b)[\\w'-]+ )?(?:un(?!i(?!mp)|der|til|less|do|re?lated|published|answered)\\w+|impossible|incorrect|irrelevant|inaccurate|insignificant)\\b",
-            "\\b(?:not|never|cannot|neither|\\w+n't) (?!only\\b)(?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to)\\b)[\\w'-]+ ){0,3}(?:no|none|nothing|never|not)\\b",
+            "\\b(?:not|never|cannot|neither|\\w+n't) (?!only\\b)(?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to|has|(?:do|does|did|can|will|must)(?= (?:not|never)))\\b)[\\w'-]+ ){0,3}(?:no|none|nothing|never|not)\\b",
             "\\bless un(?!i(?!mp)|der|til|less)\\w+\\b"
         ],
         "negativeQuestion": "^(?:which|what|who)\\b.*\\b(?:not|never|cannot|\\w+n't)\\b",

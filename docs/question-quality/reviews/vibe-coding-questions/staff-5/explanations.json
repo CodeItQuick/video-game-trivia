@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 5,
+      "questionKey": "H0kXMGv7TX+/",
+      "explanationKey": "nEfw2AoWriax",
+      "setup": "An AI app builder made a booking app for you. In a demo, one person booked a place, and the booking was still there the next day. A 2026 study scored the apps of six such platforms. The screens were polished, but no platform scored above 60 percent on engineering quality. Many customers will book on the first day.",
+      "question": "Which test is most likely to find a serious fault that the demo missed?",
+      "correctAnswer": "Book the last free place from two accounts at once",
+      "wrongAnswers": {
+        "a": "Book a place on a phone with a small screen",
+        "b": "Open each screen in a second browser",
+        "e": "Book a place as a new customer without help"
+      },
+      "explanation": "The test with two accounts looks at the backend, which must give the last place to only one of them. A demo with one person cannot show that fault. In the 2026 study, the platforms produced polished user interfaces over absent or broken backends. No platform scored above 60 percent on engineering quality, and concurrency handling fell as low as 6 percent. A test as a new customer can find a step that is not clear, but it repeats the path of the demo. The study covered six platforms, and its authors describe only that sample. So it says where to look first, and not that your app has this fault.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-12",
+          "claim": "AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality",
+          "grade": "moderate",
+          "boundary": "Six platforms, three domains and 18 evaluation cells in 2026, with concurrency handling as low as 6 percent. The authors call it descriptive of the sample. The same study's security scores belong to `security`"
+        }
+      ]
+    }
+  ]
+}

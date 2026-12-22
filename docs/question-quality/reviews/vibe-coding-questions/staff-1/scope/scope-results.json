@@ -1,0 +1,17 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "b8j2Ctu0NiB/",
+      "claimIds": [
+        "vibe_coding-13"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

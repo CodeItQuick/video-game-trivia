@@ -489,32 +489,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "About how many violations did it find?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-73",
-            "claim": "A generated interface can pass automated accessibility checks and still fail screen reader users: 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see",
-            "grade": "moderate",
-            "boundary": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted. Models of 2025 to 2026",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 71,
-                    "title": "Measuring the Semantic Accessibility Gap in LLM-Generated Web UIs",
-                    "url": "https://consensus.app/papers/details/b1992cfc801159e585ac1bf1c28e00b7/?utm_source=claude_desktop",
-                    "authors": "Tommaso Calò et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 72,
-                    "title": "When LLM-Generated Code Perpetuates User Interface Accessibility Barriers, How Can We Break the Cycle?",
-                    "url": "https://consensus.app/papers/details/1687986cdbbf5bbb89b6ecc1055caeaf/?utm_source=claude_desktop",
-                    "authors": "Alexandra E. Gurita et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "About how strong was that correlation?": [
         {
             "area": "vibe_coding",
@@ -1167,70 +1141,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "ViBench: A Benchmark on Vibe Coding",
                     "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
                     "authors": "P. Zhong et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "How did 16 models score on whole applications?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-43",
-            "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
-            "grade": "moderate",
-            "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 40,
-                    "title": "Toward Functional and Non-Functional Evaluation of Application-Level Code Generation",
-                    "url": "https://consensus.app/papers/details/4035b46f5abf54c88c87240a3625f21a/?utm_source=claude_desktop",
-                    "authors": "Ru-Wei Pan et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 38,
-                    "title": "Web-Bench: A LLM Code Benchmark Based on Web Standards and Frameworks",
-                    "url": "https://consensus.app/papers/details/6016510a9c6f5304905a328ba1cb296b/?utm_source=claude_desktop",
-                    "authors": "Kai Xu et al.",
-                    "year": 2025
-                }
-            ]
-        },
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-64",
-            "claim": "A model that leads the coding benchmarks will build a working app from a prompt",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted, Whole-App Generation: model cards treat a few coding benchmark scores as broad capability, yet in 2025 and 2026 GPT-5.4 solved 25 percent of long-horizon evolution tasks against 72.8 percent for GPT-5.2 on SWE-Bench Verified, open-weight models competitive on SWE-bench failed end-to-end apps, and no model passed 45 percent functional score on application-level generation",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 64,
-                    "title": "Don't Claim Benchmark-Oriented Optimization Improves General Coding Capability -- Diverse Evaluation Is Required",
-                    "url": "https://consensus.app/papers/details/de088767574e56dca616aff904a0b6c1/?utm_source=claude_desktop",
-                    "authors": "Egor Shibaev et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 65,
-                    "title": "SWE-EVO: Benchmarking Coding Agents in Long-Horizon Software Evolution Scenarios",
-                    "url": "https://consensus.app/papers/details/92c126e510075c859dbc2069ced642f4/?utm_source=claude_desktop",
-                    "authors": "Minh-Tin Thai et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 14,
-                    "title": "ViBench: A Benchmark on Vibe Coding",
-                    "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
-                    "authors": "P. Zhong et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 40,
-                    "title": "Toward Functional and Non-Functional Evaluation of Application-Level Code Generation",
-                    "url": "https://consensus.app/papers/details/4035b46f5abf54c88c87240a3625f21a/?utm_source=claude_desktop",
-                    "authors": "Ru-Wei Pan et al.",
                     "year": 2026
                 }
             ]
@@ -3468,7 +3378,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How much session time went to waiting for the model?": [
+    "How much shorter do you expect a session to become?": [
         {
             "area": "vibe_coding",
             "claimId": "vibe_coding-07",
@@ -3509,46 +3419,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ca978ed32cf35966854d0fcff87a7e07/?utm_source=claude_desktop",
                     "authors": "Ruksit Rojpaisarnkit et al.",
                     "year": 2025
-                }
-            ]
-        }
-    ],
-    "How often did Claude Opus 4.6 succeed?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-13",
-            "claim": "Building a whole working application from a specification remains unreliable for frontier models: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent",
-            "grade": "strong",
-            "boundary": "Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 13,
-                    "title": "Vibe Code Bench: Evaluating AI Models on End-to-End Web Application Development",
-                    "url": "https://consensus.app/papers/details/3a5167cbba275188ab1f07f6421ce910/?utm_source=claude_desktop",
-                    "authors": "H. Tran et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 14,
-                    "title": "ViBench: A Benchmark on Vibe Coding",
-                    "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
-                    "authors": "P. Zhong et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 24,
-                    "title": "ProjDevBench: Benchmarking AI Coding Agents on End-to-End Project Development",
-                    "url": "https://consensus.app/papers/details/fdc535bca5e45ff0bb25077c6bf6aaf9/?utm_source=claude_desktop",
-                    "authors": "Peng-Rui Lu et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 26,
-                    "title": "RepoZero: Can LLMs Generate a Code Repository from Scratch?",
-                    "url": "https://consensus.app/papers/details/17c1d5bf96785e89b4df9fbdc74da0e1/?utm_source=claude_desktop",
-                    "authors": "Zhao-Xi Zhang et al.",
-                    "year": 2026
                 }
             ]
         }
@@ -8615,25 +8485,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What was the best engineering quality score?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-12",
-            "claim": "AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality",
-            "grade": "moderate",
-            "boundary": "Six platforms, three domains and 18 evaluation cells in 2026, with concurrency handling as low as 6 percent. The authors call it descriptive of the sample. The same study's security scores belong to `security`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 11,
-                    "title": "SWE-WebDevBench: Evaluating Coding Agent Application Platforms as Virtual Software Agencies",
-                    "url": "https://consensus.app/papers/details/35cdab80e1cc59319da599551403d2d2/?utm_source=claude_desktop",
-                    "authors": "Siddhant Saxena et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "What was the best success rate?": [
         {
             "area": "vibe_coding",
@@ -10051,6 +9902,46 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1687986cdbbf5bbb89b6ecc1055caeaf/?utm_source=claude_desktop",
                     "authors": "Alexandra E. Gurita et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which fact do you need most to judge this plan?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-13",
+            "claim": "Building a whole working application from a specification remains unreliable for frontier models: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent",
+            "grade": "strong",
+            "boundary": "Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Vibe Code Bench: Evaluating AI Models on End-to-End Web Application Development",
+                    "url": "https://consensus.app/papers/details/3a5167cbba275188ab1f07f6421ce910/?utm_source=claude_desktop",
+                    "authors": "H. Tran et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 14,
+                    "title": "ViBench: A Benchmark on Vibe Coding",
+                    "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
+                    "authors": "P. Zhong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 24,
+                    "title": "ProjDevBench: Benchmarking AI Coding Agents on End-to-End Project Development",
+                    "url": "https://consensus.app/papers/details/fdc535bca5e45ff0bb25077c6bf6aaf9/?utm_source=claude_desktop",
+                    "authors": "Peng-Rui Lu et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 26,
+                    "title": "RepoZero: Can LLMs Generate a Code Repository from Scratch?",
+                    "url": "https://consensus.app/papers/details/17c1d5bf96785e89b4df9fbdc74da0e1/?utm_source=claude_desktop",
+                    "authors": "Zhao-Xi Zhang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -11614,6 +11505,51 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which test is most likely to find a serious fault that the demo missed?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-12",
+            "claim": "AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality",
+            "grade": "moderate",
+            "boundary": "Six platforms, three domains and 18 evaluation cells in 2026, with concurrency handling as low as 6 percent. The authors call it descriptive of the sample. The same study's security scores belong to `security`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "SWE-WebDevBench: Evaluating Coding Agent Application Platforms as Virtual Software Agencies",
+                    "url": "https://consensus.app/papers/details/35cdab80e1cc59319da599551403d2d2/?utm_source=claude_desktop",
+                    "authors": "Siddhant Saxena et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which test of the pages can find faults of this kind?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-73",
+            "claim": "A generated interface can pass automated accessibility checks and still fail screen reader users: 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see",
+            "grade": "moderate",
+            "boundary": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted. Models of 2025 to 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "Measuring the Semantic Accessibility Gap in LLM-Generated Web UIs",
+                    "url": "https://consensus.app/papers/details/b1992cfc801159e585ac1bf1c28e00b7/?utm_source=claude_desktop",
+                    "authors": "Tommaso Calò et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 72,
+                    "title": "When LLM-Generated Code Perpetuates User Interface Accessibility Barriers, How Can We Break the Cycle?",
+                    "url": "https://consensus.app/papers/details/1687986cdbbf5bbb89b6ecc1055caeaf/?utm_source=claude_desktop",
+                    "authors": "Alexandra E. Gurita et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which test would expose memory growth over time?": [
         {
             "area": "vibe_coding",
@@ -11704,6 +11640,70 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "SWE-chat: Coding Agent Interactions From Real Users in the Wild",
                     "url": "https://consensus.app/papers/details/1e12b271bd1457feab34adc3355ab235/?utm_source=claude_desktop",
                     "authors": "Joachim Baumann et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which trial helps you most to choose between the two models?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-43",
+            "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
+            "grade": "moderate",
+            "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Toward Functional and Non-Functional Evaluation of Application-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/4035b46f5abf54c88c87240a3625f21a/?utm_source=claude_desktop",
+                    "authors": "Ru-Wei Pan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 38,
+                    "title": "Web-Bench: A LLM Code Benchmark Based on Web Standards and Frameworks",
+                    "url": "https://consensus.app/papers/details/6016510a9c6f5304905a328ba1cb296b/?utm_source=claude_desktop",
+                    "authors": "Kai Xu et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-64",
+            "claim": "A model that leads the coding benchmarks will build a working app from a prompt",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted, Whole-App Generation: model cards treat a few coding benchmark scores as broad capability, yet in 2025 and 2026 GPT-5.4 solved 25 percent of long-horizon evolution tasks against 72.8 percent for GPT-5.2 on SWE-Bench Verified, open-weight models competitive on SWE-bench failed end-to-end apps, and no model passed 45 percent functional score on application-level generation",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Don't Claim Benchmark-Oriented Optimization Improves General Coding Capability -- Diverse Evaluation Is Required",
+                    "url": "https://consensus.app/papers/details/de088767574e56dca616aff904a0b6c1/?utm_source=claude_desktop",
+                    "authors": "Egor Shibaev et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 65,
+                    "title": "SWE-EVO: Benchmarking Coding Agents in Long-Horizon Software Evolution Scenarios",
+                    "url": "https://consensus.app/papers/details/92c126e510075c859dbc2069ced642f4/?utm_source=claude_desktop",
+                    "authors": "Minh-Tin Thai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 14,
+                    "title": "ViBench: A Benchmark on Vibe Coding",
+                    "url": "https://consensus.app/papers/details/4a04e957c78c590fa70438e5f521660f/?utm_source=claude_desktop",
+                    "authors": "P. Zhong et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 40,
+                    "title": "Toward Functional and Non-Functional Evaluation of Application-Level Code Generation",
+                    "url": "https://consensus.app/papers/details/4035b46f5abf54c88c87240a3625f21a/?utm_source=claude_desktop",
+                    "authors": "Ru-Wei Pan et al.",
                     "year": 2026
                 }
             ]

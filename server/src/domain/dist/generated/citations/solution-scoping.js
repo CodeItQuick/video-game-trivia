@@ -7373,32 +7373,6 @@ exports.citations = {
             ]
         }
     ],
-    "What performance gain range did A/B adopters show?": [
-        {
-            "area": "solution_scoping",
-            "claimId": "solution_scoping-199",
-            "claim": "Startups that adopt A/B testing improve their performance on average, but the gain weakens or reverses when the customer base is small or unstable, the product is not modular, or customers differ widely.",
-            "grade": "moderate",
-            "boundary": "Koning: adopters improved performance by 30 to 100 percent after a year, but few startups adopted. Howell is a conference abstract.",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 295,
-                    "title": "Experimentation and Start-up Performance: Evidence from A/B Testing",
-                    "url": "https://consensus.app/papers/details/w:d12a60ed-4e53-4500-88e3-ccd9bb15db92/?utm_source=claude_desktop",
-                    "authors": "Rembrand Michael Koning et al.",
-                    "year": 2022
-                },
-                {
-                    "n": 296,
-                    "title": "Controlled Experiments in Uncontrolled Environments: The Limits of A/B Testing in Startups",
-                    "url": "https://consensus.app/papers/details/w:7027bf69-7102-4017-9569-f9682a8d6b6a/?utm_source=claude_desktop",
-                    "authors": "Travis Howell et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "What predicted ERP success in the survey studies?": [
         {
             "area": "solution_scoping",
@@ -9319,6 +9293,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:c33d0736-2482-4218-a85f-b6528f6d5237/?utm_source=claude_desktop",
                     "authors": "Nina Dzamashvili Fogelström",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "Which fact about the client tells you most about its chance of such a gain?": [
+        {
+            "area": "solution_scoping",
+            "claimId": "solution_scoping-199",
+            "claim": "Startups that adopt A/B testing improve their performance on average, but the gain weakens or reverses when the customer base is small or unstable, the product is not modular, or customers differ widely.",
+            "grade": "moderate",
+            "boundary": "Koning: adopters improved performance by 30 to 100 percent after a year, but few startups adopted. Howell is a conference abstract.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 295,
+                    "title": "Experimentation and Start-up Performance: Evidence from A/B Testing",
+                    "url": "https://consensus.app/papers/details/w:d12a60ed-4e53-4500-88e3-ccd9bb15db92/?utm_source=claude_desktop",
+                    "authors": "Rembrand Michael Koning et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 296,
+                    "title": "Controlled Experiments in Uncontrolled Environments: The Limits of A/B Testing in Startups",
+                    "url": "https://consensus.app/papers/details/w:7027bf69-7102-4017-9569-f9682a8d6b6a/?utm_source=claude_desktop",
+                    "authors": "Travis Howell et al.",
+                    "year": 2026
                 }
             ]
         }

@@ -1,0 +1,54 @@
+{
+  "questionKey": "78caFV3xHPZS",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Labels in \"ten common test sets\", then one labeled test set of 10,000 examples that the player owns.",
+      "inEvidence": "Ground-truth errors in popular benchmarks, with \"at least 3.3 percent across 10 common test sets, 2021\".",
+      "standing": "match",
+      "explanation": "The general statement names the same ten common test sets as the boundary. The player's own set is one specific labeled test set, and the setup gives its error count as a fact. The question does not say that all private test sets have this rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A check finds 300 wrong labels in 10,000, the labels are not corrected, and a model is scored against them.",
+      "inEvidence": "Audits found wrong ground-truth labels in test sets that are in use as benchmarks.",
+      "standing": "match",
+      "explanation": "The scenario is a test set with uncorrected wrong labels, which is the state that the audits describe. The 3 percent rate is a scenario detail close to the audited 3.3 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of wrong labels, and what a 99 percent match with all the labels shows about the model.",
+      "inEvidence": "The share of wrong labels or questions in each benchmark. The claim reports no measure of how models answer the examples with a wrong label.",
+      "standing": "match",
+      "explanation": "The finding supports the premise that test labels contain errors at about this rate. The answer needs no other research fact, because it follows from the numbers in the setup: the model differs from at most 100 labels, so it matches at least 200 of the 300 wrong labels. The question states this for one given result and not as a measured finding about models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Wrong labels make a very high match score a sign of repeated label errors, not of correct answers.",
+      "inEvidence": "Benchmarks \"carry many ground-truth errors\".",
+      "standing": "match",
+      "explanation": "Both treat the label as the thing that is wrong. The question does not say why the model repeats the errors, so it adds no cause that the claim does not give. The evidence supports none of the wrong answers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The 2021 figure is a minimum for ten common test sets, and the player's set has its own counted errors.",
+      "inEvidence": "The rate differs by benchmark: 6.49 percent of MMLU, at least 3.3 percent across 10 test sets, about 37 percent of BIRD and 27 percent of Spider.",
+      "standing": "match",
+      "explanation": "The answer depends on the 300 errors that the player counted, not on a rate carried over from another benchmark. The different rates in the boundary do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The audit \"estimated that at least 3.3 percent\" of the labels are wrong. The answer says \"on most examples with a wrong label\".",
+      "inEvidence": "Grade strong, with \"At least 3.3 percent across 10 common test sets, 2021\".",
+      "standing": "match",
+      "explanation": "The setup keeps the words \"estimated\" and \"at least\", so it is no more certain than the boundary. The firm answer is justified by the given counts, because at least 200 of 300 is most of them.",
+      "suggestedFix": ""
+    }
+  ]
+}

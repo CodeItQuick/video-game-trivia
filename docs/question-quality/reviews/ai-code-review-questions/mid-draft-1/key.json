@@ -1,0 +1,62 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "mid.ts",
+  "seed": "1797968823187",
+  "questions": [
+    {
+      "position": 84,
+      "questionKey": "idMDbYGHS8hC",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Generated Code Defects",
+        "Smell Rates"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how often an AI-authored commit introduces a static-analysis issue.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "what static analysis is"
+        ],
+        "essentialContext": [
+          "the commits are AI-authored",
+          "the share is for each of the five assistants",
+          "the study covers 2024 to 2026"
+        ],
+        "misconceptionTested": "AI-authored commits are almost free of static-analysis issues",
+        "evidenceClaimIds": [
+          "ai_code_review-06"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An assistant writes code that almost never has an analyzer issue.",
+            "whyPlausible": "Generated code usually has a tidy format and follows common patterns.",
+            "whyIncorrect": "More than 15 percent of the commits from each assistant introduced an issue.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An issue in an AI commit is a rare exception.",
+            "whyPlausible": "Developers look at a commit before they save it, and they can remove clear issues.",
+            "whyIncorrect": "Each assistant was above 15 percent, which is more than three times this range.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An issue is present in about one commit of ten.",
+            "whyPlausible": "This is a moderate guess for a person who knows that assistants make some mistakes.",
+            "whyIncorrect": "Each assistant was above 15 percent, so this range is too low.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

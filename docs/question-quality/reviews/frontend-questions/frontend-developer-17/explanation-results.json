@@ -1,0 +1,15 @@
+{
+  "bank": "frontend-questions",
+  "file": "frontend-developer.ts",
+  "results": [
+    {
+      "position": 17,
+      "questionKey": "ulTLNJsNPd9i",
+      "explanationKey": "8pBopyfbniTl",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "explanationKey": "RYJ0Mi1/QEYW",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It weighs fit against expertise, tooling and on-call knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The immediate standard and the familiar-stack answers are displayed.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "Diversity \"buys fit\" and charges for it, so both sides need assessment.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "Keeping the known stack skips the assessment \"by inertia\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It describes a trade-off without a study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "No boundary exists for this question.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "Ask whether the fit is worth the cost in skills and mobility.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup gives the languages, the databases and the hiring problem.",
+      "suggestedFix": ""
+    }
+  ]
+}

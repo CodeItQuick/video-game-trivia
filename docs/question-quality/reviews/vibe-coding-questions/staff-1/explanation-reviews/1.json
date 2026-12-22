@@ -1,0 +1,55 @@
+{
+  "explanationKey": "yVMDW7cvZ529",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The explanation makes the plan depend on the repair: \"If the repair is small, the team keeps the generated apps. If it is large, work by hand can be the better plan.\" This supports the marked answer, and no sentence supports another answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The 46 percent, the first try, the colleague and the work by hand are all in the setup. \"A larger number of tasks\" refers to a displayed answer by its content, not by a letter. The \"other 2026 benchmarks\" are a research finding, not a part of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: the score counts only apps that were \"fully correct on the first try\" and \"does not say if each other app had one small fault or did not work at all\". The colleague treats both cases as a total loss, so the size of the repair decides the plan.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the number of tasks, because a careful reader of a benchmark asks for the sample size. The explanation answers it directly: \"A larger number of tasks makes the 46 percent more certain, but it does not answer this question.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are the 46 percent and \"Other 2026 benchmarks also found that a whole app from a specification is unreliable\", and both match the evidence. The advice follows with \"so plan time for tests and repair\". The last sentence says that the comparison with work by hand \"is a conclusion, and the benchmark did not measure it\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The boundary is four benchmarks from 2026 on frontier models. The explanation gives the year and says that more than one benchmark agrees, and the setup names the model. It also says that the benchmark did not measure work by hand, which is the limit that matters most for this plan. The benchmark names change nothing for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns not to read a failed first try as a total loss, to compare the repair with work by hand, and to \"plan time for tests and repair\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the score, its meaning (\"fully correct\" on the \"first try\"), the 20 similar apps and the reason of the colleague (\"because the model fails on them\"). The explanation draws only on these facts and on research, and it gives the size of the repair as unknown.",
+      "suggestedFix": ""
+    }
+  ]
+}

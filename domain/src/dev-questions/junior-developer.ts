@@ -8,10 +8,10 @@ const juniorDeveloperQuestions = [
         e: 'Copy the filter setup from whichever page most resembles this one',
         mmr: 50,
         tags: ["Clarify Before Building", "Requirement Drift Check"],
-        explanation: 'The ticket is missing the one detail the work depends on, and no amount of care in the code ' +
-            'supplies it. Asking costs a minute; guessing costs the build plus the rebuild. Filtering by your best ' +
-            'guess and confirming after is the near miss: it is the same question asked later, when changing the ' +
-            'answer is more expensive. Building for every field is how a small ticket becomes a framework nobody asked for.'
+        explanation: 'The ticket is missing the one detail the work depends on, and no amount of care in the code supplies ' +
+            'it. Asking costs a minute; guessing costs the build plus the rebuild. A filter setup copied from a ' +
+            'similar page is still a guess, because that page\'s fields were chosen for a different list. Building ' +
+            'for every field is how a small ticket becomes a framework nobody asked for.'
     },
     {
         setup: "A teammate says that if the ticket is unclear you should just build your best guess, because asking questions makes you look junior.",
@@ -50,10 +50,10 @@ const juniorDeveloperQuestions = [
         e: 'Apply the fix that resolved the last search bug you saw',
         mmr: 55,
         tags: ["Clarify Before Building", "Yak-Shaving Within Scope"],
-        explanation: 'Without a reproduction you cannot tell a fix from a coincidence, because you have no way to ' +
-            'confirm the bug is gone. Reading the code for something obviously wrong is the near miss and often finds ' +
-            'a real defect, which may not be this one. Applying last time\'s fix assumes the same cause behind the ' +
-            'same symptom, which is the assumption the reproduction exists to test.'
+        explanation: 'Without a reproduction you cannot tell a fix from a coincidence, because you have no way to confirm ' +
+            'the bug is gone. A rewrite has the same problem at a much higher price. Applying last time\'s fix ' +
+            'assumes the same cause behind the same symptom, which is the assumption the reproduction exists to ' +
+            'test.'
     },
     {
         setup: "A junior dev gets a ticket for 'a confirmation modal before delete' and ships a modal with no text saying what is being deleted.",
@@ -79,9 +79,10 @@ const juniorDeveloperQuestions = [
         mmr: 60,
         tags: ["Clarify Before Building", "Right-Sized Technique"],
         explanation: 'Two conditions have to hold together, and the second is the one people drop: it is not enough to ' +
-            'feel confident, the cost of being wrong has to be small. Confidence plus easy-to-redo is the near miss and ' +
-            'gets it nearly right. The requester being unavailable is not a reason to guess, it is a reason to ask ' +
-            'asynchronously and carry on with something else.'
+            'feel confident, the cost of being wrong has to be small. A probable guess that is cheap to undo ' +
+            'loses little, but a costly wrong guess loses far more than the five-minute question. The requester ' +
+            'being unavailable is not a reason to guess, it is a reason to ask asynchronously and carry on with ' +
+            'something else.'
     },
     {
         setup: "You're told to 'improve the checkout page' with no further detail.",
@@ -92,10 +93,9 @@ const juniorDeveloperQuestions = [
         e: 'Which framework should the checkout page be rebuilt in?',
         mmr: 50,
         tags: ["Clarify Before Building", "Recognizing Done"],
-        explanation: 'Improve is a direction, not a target, and every other question here assumes the target is already ' +
-            'settled. Asking where to start is the near miss: it is a sensible question that only makes sense once you ' +
-            'know what is wrong. Ask what problem you are solving and the scope, the tests and often the deadline fall ' +
-            'out of the answer.'
+        explanation: 'Improve is a direction, not a target, and the questions about colours, tests and frameworks all ' +
+            'assume the target is already settled. Ask what problem you are solving and the scope, the tests and ' +
+            'often the deadline fall out of the answer.'
     },
     {
         setup: 'You finish a feature exactly as the ticket described, and the requester meant something different.',
@@ -120,10 +120,10 @@ const juniorDeveloperQuestions = [
         e: 'Build both versions and let QA decide which one to keep',
         mmr: 50,
         tags: ["Clarify Before Building", "Yak-Shaving Within Scope"],
-        explanation: 'The disagreement is information: somebody changed their mind and it did not propagate, and that ' +
-            'is worth surfacing whichever version you eventually build. Asking which is authoritative is the near miss ' +
-            'and settles this ticket without telling anyone the two artefacts have drifted. Picking one silently means ' +
-            'the same mismatch reaches the next person who reads them.'
+        explanation: 'The disagreement is information: somebody changed their mind and it did not propagate, and that is ' +
+            'worth surfacing whichever version you eventually build. When you raise it, say that the two ' +
+            'artefacts have drifted, so that both get corrected. Picking one silently means the same mismatch ' +
+            'reaches the next person who reads them.'
     },
     {
         setup: 'You are building from an assumption you have not said out loud to anyone.',
@@ -148,10 +148,9 @@ const juniorDeveloperQuestions = [
         e: 'Refactor it and rename the ticket to match the larger change',
         mmr: 50,
         tags: ["Yak-Shaving Within Scope", "Right-Sized Technique"],
-        explanation: 'A one-word fix and a component rewrite carry completely different risk, and bundling them means ' +
-            'the reviewer has to weigh both at once and the typo waits on the refactor. Filing it separately keeps the ' +
-            'observation without spending it now. The small contained cleanup is the near miss and is often fine; the ' +
-            'trouble is that contained is a judgement made by the person who wants to do the cleanup.'
+        explanation: 'A one-word fix and a component rewrite carry completely different risk, and bundling them means the ' +
+            'reviewer has to weigh both at once and the typo waits on the refactor. Filing it separately keeps ' +
+            'the observation without spending it now.'
     },
     {
         setup: 'A teammate uses the term yak-shaving in a retro and you are asked what it means.',
@@ -162,10 +161,9 @@ const juniorDeveloperQuestions = [
         e: 'Automating a task that only ever needs doing once',
         mmr: 40,
         tags: ["Yak-Shaving Within Scope", "Recognizing Done"],
-        explanation: 'The defining feature is the chain: each step genuinely blocks the one before it, so every ' +
-            'individual decision looks reasonable and the sequence takes your day. Drifting into unnecessary side work ' +
-            'is the near miss and is a different failure, because there the steps are optional rather than blocking. ' +
-            'Naming the chain is what lets someone stop halfway down it.'
+        explanation: 'The defining feature is the chain: each step genuinely blocks the one before it, so every individual ' +
+            'decision looks reasonable and the sequence takes your day. Automating a one-off task is a single ' +
+            'poor trade, not a chain. Naming the chain is what lets someone stop halfway down it.'
     },
     {
         setup: "You're asked to add a config value. To do it properly you upgrade the config library, migrate the whole file to a new format, then add your value.",
@@ -176,10 +174,10 @@ const juniorDeveloperQuestions = [
         e: 'The config library was the wrong choice from the start',
         mmr: 55,
         tags: ["Yak-Shaving Within Scope", "Right-Sized Technique"],
-        explanation: 'The word properly is doing the damage: it converted a one-line change into a migration, and now ' +
-            'a config value carries the risk of a library upgrade. The upgrade may well be worth doing, which is why ' +
-            'the near miss is close: it belongs in its own ticket where it can be reviewed as what it is. Bundled, ' +
-            'nobody can approve the small change without also approving the large one.'
+        explanation: 'The word properly is doing the damage: it converted a one-line change into a migration, and now a ' +
+            'config value carries the risk of a library upgrade. The upgrade may well be worth doing, but it ' +
+            'belongs in its own ticket where it can be reviewed as what it is. Bundled, nobody can approve the ' +
+            'small change without also approving the large one.'
     },
     {
         setup: "You're two hours into fixing one failing test and you are now rewriting the test framework's helper functions.",
@@ -191,9 +189,9 @@ const juniorDeveloperQuestions = [
         mmr: 55,
         tags: ["Yak-Shaving Within Scope", "Recognizing Done"],
         explanation: 'Two hours in, the thing to protect is the original goal, and the cheapest way to protect it is to ' +
-            'get back to the smallest change that makes the test pass. Writing the helpers down keeps what you learned ' +
-            'without spending more on it. Stopping the rewrite and getting the test green is the near miss and nearly ' +
-            'the same move; it just leaves the helper observation undocumented, so the next person rediscovers it.'
+            'get back to the smallest change that makes the test pass. Writing the helpers down keeps what you ' +
+            'learned without spending more on it; left undocumented, the next person rediscovers it. Handing the ' +
+            'rewrite to someone else spends their time on work nobody has agreed to yet.'
     },
     {
         setup: 'Setting up your dev environment for a small task, you find the setup scripts annoying and spend the afternoon rewriting them.',
@@ -204,10 +202,10 @@ const juniorDeveloperQuestions = [
         e: 'Only senior engineers should be permitted to touch setup scripts',
         mmr: 50,
         tags: ["Yak-Shaving Within Scope", "Right-Sized Technique"],
-        explanation: 'The friction is real and worth fixing, and an afternoon of it was never the plan for today. A ' +
-            'time box turns an open-ended detour into a bounded one, and the ticket makes sure the fix survives your ' +
-            'annoyance about it. Noting the pain and working around it is the near miss and loses the fix: friction ' +
-            'that everyone routes around never gets prioritised, because it stops looking like a cost.'
+        explanation: 'The friction is real and worth fixing, and an afternoon of it was never the plan for today. A time ' +
+            'box turns an open-ended detour into a bounded one, and the ticket makes sure the fix survives your ' +
+            'annoyance about it. Friction that everyone routes around never gets prioritised, because it stops ' +
+            'looking like a cost.'
     },
     {
         setup: 'A tangent you found mid-task is genuinely blocking your progress rather than merely interesting.',
@@ -233,9 +231,8 @@ const juniorDeveloperQuestions = [
         mmr: 50,
         tags: ["Yak-Shaving Within Scope", "Right-Sized Technique"],
         explanation: 'Being in the file is proximity, not relevance, and proximity is the weakest reason to change ' +
-            'something. Asking whether it unblocks you sorts the two cases immediately, and if it can wait then a ' +
-            'ticket costs a minute. In my way or just nearby is the near miss and asks the same thing slightly less ' +
-            'precisely, because it does not prompt you to consider when.'
+            'something, let alone to rewrite the whole file. Asking whether it unblocks you sorts the two cases ' +
+            'immediately, and if it can wait then a ticket costs a minute.'
     },
     {
         setup: "You're told to add a button and spend an hour picking the ideal icon library first.",
@@ -246,10 +243,10 @@ const juniorDeveloperQuestions = [
         e: 'This is a normal and expected part of adding any button',
         mmr: 45,
         tags: ["Yak-Shaving Within Scope", "Recognizing Done"],
-        explanation: 'The decision was cheap to change later and got the care a permanent decision deserves, which is ' +
-            'what turned an hour into research. Reversibility is the useful lens and it is why the near miss is so ' +
-            'close: treating a reversible choice as permanent is precisely the mechanism. Ask how hard it would be to ' +
-            'swap this out in a month, and most tooling decisions shrink to a few minutes.'
+        explanation: 'The decision was cheap to change later and got the care a permanent decision deserves, which is what ' +
+            'turned an hour into research. The ticket did not need to name a library, because a choice this ' +
+            'reversible can be made quickly by whoever does the work. Ask how hard it would be to swap this out ' +
+            'in a month, and most tooling decisions shrink to a few minutes.'
     },
     {
         setup: 'A teammate says they always fix everything they notice while in a file, because it is more efficient.',
@@ -260,10 +257,10 @@ const juniorDeveloperQuestions = [
         e: 'The extra edits slow the build more than they slow the review',
         mmr: 50,
         tags: ["Yak-Shaving Within Scope", "Requirement Drift Check"],
-        explanation: 'It is genuinely efficient for the person typing and pushes the cost onto review, where a diff ' +
-            'that should have been small now needs a reviewer to work out which parts are the task. The word quietly ' +
-            'matters: nobody agreed to the extra scope and it does not appear anywhere as a decision. Surprising the ' +
-            'reviewer is the near miss and is the same effect described from the other side.'
+        explanation: 'It is genuinely efficient for the person typing and pushes the cost onto review, where a diff that ' +
+            'should have been small now needs a reviewer to work out which parts are the task. The word quietly ' +
+            'matters: nobody agreed to the extra scope and it does not appear anywhere as a decision. Good tests ' +
+            'in the file lower the chance of a break, but they do not make the diff smaller.'
     },
     {
         setup: "A one-line CSS fix ships two days late because the dev also updated the design system's colour tokens, spacing scale and component docs.",
@@ -275,9 +272,10 @@ const juniorDeveloperQuestions = [
         mmr: 55,
         tags: ["Yak-Shaving Within Scope", "Right-Sized Technique"],
         explanation: 'A one-line fix should reach users in minutes, and the design-system work is a change of direction ' +
-            'that deserves discussion before implementation, not after. Splitting into two pull requests is the near ' +
-            'miss and fixes the review problem while still assuming the design-system change is agreed. As a proposal ' +
-            'it can be rejected cheaply, which is the point: it was never asked for.'
+            'that deserves discussion before implementation, not after. Keeping everything in one PR is what held ' +
+            'the fix back for two days. A ban on ever combining the two goes too far, because a fix that needs a ' +
+            'token change can correctly carry it; this one did not. As a proposal the larger work can be rejected ' +
+            'cheaply, which is the point: it was never asked for.'
     },
     {
         setup: "The ticket says 'display the user's name on the profile page.' It works, and you keep tweaking fonts and margins for another hour.",
@@ -302,10 +300,9 @@ const juniorDeveloperQuestions = [
         e: 'Nobody has reviewed it yet, so it cannot be judged either way',
         mmr: 40,
         tags: ["Recognizing Done", "Clarify Before Building"],
-        explanation: 'Two halves, and the second is what stops the drift: the criteria are met, and further work would ' +
-            'not fix anything that is actually wrong. Criteria met and nothing visibly broken is the near miss and is ' +
-            'weaker, because visibly broken is a much lower bar than fixes nothing real. Time spent and motivation are ' +
-            'facts about you rather than about the work.'
+        explanation: 'Two halves, and the second is what stops the drift: the criteria are met, and further work would not ' +
+            'fix anything that is actually wrong. The files you touched show where you worked, not whether the ' +
+            'behaviour meets the criteria. Time spent is a fact about you rather than about the work.'
     },
     {
         setup: 'A dev ships a form that validates every field, then keeps adding validation rules the ticket never asked for, delaying the release.',
@@ -316,10 +313,10 @@ const juniorDeveloperQuestions = [
         e: 'Validation should never be added unless somebody requests it',
         mmr: 50,
         tags: ["Recognizing Done", "Yak-Shaving Within Scope"],
-        explanation: 'The rules may all be good ideas and none of them was traded against the release date, because ' +
-            'nobody was asked. Growth after the requirement was met is the shape to notice, since that is the moment ' +
-            'the work stopped having a definition of finished. Sensible but unasked-for is the near miss and describes ' +
-            'the additions accurately without naming the timing, which is what made them cost a release.'
+        explanation: 'The rules may all be good ideas and none of them was traded against the release date, because nobody ' +
+            'was asked. Growth after the requirement was met is the shape to notice, since that is the moment the ' +
+            'work stopped having a definition of finished. The ticket is not at fault for leaving out rules that ' +
+            'nobody needed yet; propose them as a follow-up and release the form.'
     },
     {
         setup: "Your reviewer says this meets the ticket and to ship it, and you feel it could be more polished.",
@@ -330,10 +327,10 @@ const juniorDeveloperQuestions = [
         e: 'Push back and argue the reviewer has misjudged the scope',
         mmr: 45,
         tags: ["Recognizing Done", "Right-Sized Technique"],
-        explanation: 'Shipping and filing keeps both things true: the ticket is done, and your judgement about the ' +
-            'polish is recorded where it can be weighed against other work. Simply shipping is the near miss and ' +
-            'discards the observation, which is a small loss repeated often. The word worthwhile is the test the ' +
-            'follow-up has to pass, and many of these turn out not to.'
+        explanation: 'Shipping and filing keeps both things true: the ticket is done, and your judgement about the polish ' +
+            'is recorded where it can be weighed against other work. Working on until you are personally ' +
+            'satisfied delays a finished ticket for a standard nobody else agreed to. The follow-up still has to ' +
+            'prove it is worthwhile, and many of these turn out not to be.'
     },
     {
         setup: "You've hit every acceptance criterion, and a small edge case not mentioned in the ticket keeps bothering you.",
@@ -345,9 +342,9 @@ const juniorDeveloperQuestions = [
         mmr: 55,
         tags: ["Recognizing Done", "Clarify Before Building"],
         explanation: 'You have found something the requester does not know about, and they own the scope decision, not ' +
-            'you. Raising it then shipping their answer is the near miss and is nearly identical; the difference is ' +
-            'that it assumes shipping is the outcome rather than leaving that to them. Deciding either way silently, ' +
-            'whether by ignoring it or by blocking the release, takes their decision on their behalf.'
+            'you. Raise it without assuming that shipping is the outcome, and leave that to them. Deciding either ' +
+            'way silently, whether by ignoring it or by blocking the release, takes their decision on their ' +
+            'behalf.'
     },
     {
         setup: 'Continuing to refine a feature past its requirements costs time.',
@@ -358,10 +355,10 @@ const juniorDeveloperQuestions = [
         e: 'A guarantee that any reviewer will approve it on first pass',
         mmr: 50,
         tags: ["Recognizing Done", "Right-Sized Technique"],
-        explanation: 'Usually little is the honest shape: the returns fall off sharply once the requirement is met, ' +
-            'and the remaining gains are real but small and hard to predict. The absolute version, that it buys ' +
-            'nothing ever, is as wrong as the linear one and easier to argue against. A modest occasional improvement ' +
-            'is the near miss and is generous about how often it pays.'
+        explanation: 'Usually little is the honest shape: the returns fall off sharply once the requirement is met, and ' +
+            'the remaining gains are real but small and hard to predict. The absolute version, that it buys ' +
+            'nothing ever, is as wrong as the linear one and easier to argue against. Before you continue, name ' +
+            'the gain you expect and compare it with the next ticket.'
     },
     {
         setup: "You're not sure whether a task is finished.",
@@ -372,10 +369,10 @@ const juniorDeveloperQuestions = [
         e: 'Is there anything else nearby I could usefully improve?',
         mmr: 40,
         tags: ["Recognizing Done", "Clarify Before Building"],
-        explanation: 'The criteria are the only answer here written down before you started, which is what makes them ' +
-            'a check rather than an opinion formed after the fact. Have I done what was asked is the near miss and is ' +
-            'the same question without the artefact, so it is answered from memory. Hours and impressiveness measure ' +
-            'the effort and the author, not the work.'
+        explanation: 'The criteria are the only answer here written down before you started, which is what makes them a ' +
+            'check rather than an opinion formed after the fact. Read them again rather than answering from ' +
+            'memory. Hours and impressiveness measure the effort and the author, not the work, and what you could ' +
+            'improve nearby is a question about new work.'
     },
     {
         setup: "A dev keeps a small feature ticket open for two weeks, continually finding one more thing to improve, with no new requirement appearing.",
@@ -386,10 +383,10 @@ const juniorDeveloperQuestions = [
         e: 'A signal that the requester keeps quietly changing their mind',
         mmr: 55,
         tags: ["Recognizing Done", "Yak-Shaving Within Scope"],
-        explanation: 'No new requirement appeared, so the growth came from inside, and internally generated scope is ' +
-            'the hardest kind to see because every addition feels like conscientiousness. Work expanding to fill ' +
-            'unbounded time is the near miss and describes the same two weeks from the outside. The fix is a stopping ' +
-            'rule agreed with someone else, since a standard you set alone cannot tell you when to stop.'
+        explanation: 'No new requirement appeared, so the growth came from inside, not from a requester changing their ' +
+            'mind. Internally generated scope is the hardest kind to see because every addition feels like ' +
+            'conscientiousness. The fix is a stopping rule agreed with someone else, since a standard you set ' +
+            'alone cannot tell you when to stop.'
     },
     {
         setup: 'You finish a task, then keep finding small ways to make the code more correct with no bug or requirement behind the changes.',
@@ -400,10 +397,11 @@ const juniorDeveloperQuestions = [
         e: 'Running out of time before your next task is due to start',
         mmr: 45,
         tags: ["Recognizing Done", "Right-Sized Technique"],
-        explanation: 'The stop has to come from you and from something checkable, which is what the requirement is. ' +
-            'The absence of a bug behind the changes is the near miss and points at the same fact from the other ' +
-            'direction. Everything else on the list is an external interruption, and relying on one means the stopping ' +
-            'point is set by whoever happens to notice.'
+        explanation: 'The stop has to come from you and from something checkable, which is what the requirement is. The ' +
+            'absence of a bug behind the changes points at the same fact from the other direction: "more correct" ' +
+            'then changes nothing that anyone needs, so it does not justify the time. A teammate\'s word or the ' +
+            'start of your next task is an external interruption, and relying on one means the stopping point is ' +
+            'set by whoever or whatever happens to intervene.'
     },
     {
         setup: 'A teammate says they never consider something done until they cannot think of any more improvements.',
@@ -415,9 +413,10 @@ const juniorDeveloperQuestions = [
         mmr: 55,
         tags: ["Recognizing Done", "Yak-Shaving Within Scope"],
         explanation: 'The standard has no termination condition, so it does not set a high bar, it sets an unreachable ' +
-            'one, and in practice work stops when attention runs out instead. That the bar cannot be reached is the ' +
-            'near miss and says the same thing. A usable standard has to be something you can be finished against, ' +
-            'which is why criteria are written before the work rather than discovered during it.'
+            'one, and in practice work stops when attention runs out instead. Writing down each improvement you ' +
+            'skip is a good habit, but it does not make the list end. A usable standard has to be something you ' +
+            'can be finished against, which is why criteria are written before the work rather than discovered ' +
+            'during it.'
     },
     {
         setup: 'You just learned a state-management library in a tutorial, and your next ticket is a single toggle holding one boolean.',
@@ -428,10 +427,10 @@ const juniorDeveloperQuestions = [
         e: 'Whatever approach the last pull request you reviewed happened to use',
         mmr: 45,
         tags: ["Right-Sized Technique", "Yak-Shaving Within Scope"],
-        explanation: 'The library exists to coordinate state across many components that cannot easily reach each ' +
-            'other, and one boolean in one component is not that problem. Adopting it here adds indirection and a ' +
-            'dependency for a benefit that cannot appear. The simplest thing that works is the near miss and is the ' +
-            'same choice stated as a rule rather than as a reason, which matters when the next case is less clear-cut.'
+        explanation: 'The library exists to coordinate state across many components that cannot easily reach each other, ' +
+            'and one boolean in one component is not that problem. Adopting it here, or any other global store, ' +
+            'adds indirection and a dependency for a benefit that cannot appear. Keep the reason in mind and not ' +
+            'only the rule about simplicity, because the next case may be less clear-cut.'
     },
     {
         setup: 'A teammate uses a design pattern from a book they just read to solve a two-line problem.',
@@ -442,11 +441,11 @@ const juniorDeveloperQuestions = [
         e: 'A reviewer rejects it, so the cost is an extra round trip',
         mmr: 50,
         tags: ["Right-Sized Technique", "Recognizing Done"],
-        explanation: 'Patterns buy flexibility and charge for it in indirection, and at two lines there is nothing for ' +
-            'the flexibility to do, so only the charge lands. The cost is paid by every future reader rather than once ' +
-            'at review, which is why a longer pull request is the near miss: it names a one-off cost where the real ' +
-            'one recurs. Whether the pattern is well established is not the question; whether this problem has the ' +
-            'shape it addresses is.'
+        explanation: 'Patterns buy flexibility and charge for it in indirection, and at two lines there is nothing for the ' +
+            'flexibility to do, so only the charge lands. The cost is paid by every future reader rather than ' +
+            'once at review, which is why an extra round trip with the reviewer is not the main cost: it is a ' +
+            'one-off where the real one recurs. Whether the pattern is well established is not the question; ' +
+            'whether this problem has the shape it addresses is.'
     },
     {
         setup: 'A dev solves validate one form field by building a generic, pluggable validation framework for any future field type.',
@@ -457,11 +456,11 @@ const juniorDeveloperQuestions = [
         e: 'The framework needs maintaining long before anything actually uses it',
         mmr: 55,
         tags: ["Right-Sized Technique", "Yak-Shaving Within Scope"],
-        explanation: 'The framework is a bet that more field types are coming and that these are the right seams for ' +
-            'them, and both halves are guesses made at the point of least information. Building for fields that might ' +
-            'come is the near miss and states the same bet. When the second field does arrive it usually needs ' +
-            'something the framework did not anticipate, so the abstraction gets reworked anyway, having cost ' +
-            'maintenance in the meantime.'
+        explanation: 'The framework is a bet that more field types are coming and that these are the right seams for them, ' +
+            'and both halves are guesses made at the point of least information. When the second field does ' +
+            'arrive it usually needs something the framework did not anticipate, so the abstraction gets reworked ' +
+            'anyway. The maintenance in the meantime is a real cost, but it is a result of the mismatch, not the ' +
+            'mismatch itself.'
     },
     {
         setup: 'You want practice with recursion, and your ticket is to sum an array of ten numbers.',
@@ -472,10 +471,10 @@ const juniorDeveloperQuestions = [
         e: 'The size of the array is what decides the correct approach',
         mmr: 40,
         tags: ["Right-Sized Technique", "Clarify Before Building"],
-        explanation: 'Both goals are legitimate and they are not the same goal, and the code will be maintained by ' +
-            'people who did not share your learning objective. Naming whose benefit the choice serves is the whole ' +
-            'skill, and the near miss says it in the general form. Practice is worth having; the question is whether ' +
-            'production code is where it should happen on this particular task.'
+        explanation: 'Both goals are legitimate and they are not the same goal, and the code will be maintained by people ' +
+            'who did not share your learning objective. The size of the array does not settle it, because a plain ' +
+            'loop is the simpler choice for a sum at any length. Practice is worth having; the question is ' +
+            'whether production code is where it should happen on this particular task.'
     },
     {
         setup: 'You are wondering whether to use a task as a chance to practise a technique you just learned.',
@@ -486,10 +485,9 @@ const juniorDeveloperQuestions = [
         e: 'Whenever the sprint has enough slack to absorb the extra time',
         mmr: 50,
         tags: ["Right-Sized Technique", "Recognizing Done"],
-        explanation: 'The test is whether you would choose it if it were not new, which removes your enthusiasm from ' +
-            'the decision without banning learning on the job. The near miss states exactly that test in slightly ' +
-            'different words. Sprint slack is the tempting wrong answer: having time available says nothing about ' +
-            'whether the resulting code is the right code to leave behind.'
+        explanation: 'The test is whether you would choose it if it were not new, which removes your enthusiasm from the ' +
+            'decision without banning learning on the job. Sprint slack is the tempting wrong answer: having time ' +
+            'available says nothing about whether the resulting code is the right code to leave behind.'
     },
     {
         setup: "You're about to reach for a fancy new tool on a small task.",
@@ -500,10 +498,11 @@ const juniorDeveloperQuestions = [
         e: 'Is this more enjoyable to work with than the plain approach?',
         mmr: 45,
         tags: ["Right-Sized Technique", "Clarify Before Building"],
-        explanation: 'Every tool solves a specific problem, and the useful check is whether you have that problem ' +
-            'rather than whether the tool is good. Asking whether the plain approach would have worked is the near ' +
-            'miss and gets to the same place from the other end. Popularity and support quality matter once you have ' +
-            'established you need the category at all, and not before.'
+        explanation: 'Every tool solves a specific problem, and the useful check is whether you have that problem rather ' +
+            'than whether the tool is good. Asking whether the plain approach would have worked gets to the same ' +
+            'place from the other end. A senior engineer\'s approval says that you may use the tool, not that this ' +
+            'task needs it. Newness and support quality matter once you have established you need the category at ' +
+            'all, and not before.'
     },
     {
         setup: 'Your ticket needs a list of twelve items rendered, and you reach for a virtualisation library built for lists of a hundred thousand.',
@@ -514,10 +513,9 @@ const juniorDeveloperQuestions = [
         e: 'There is no issue as long as the library is actively maintained',
         mmr: 55,
         tags: ["Right-Sized Technique", "Yak-Shaving Within Scope"],
-        explanation: 'Virtualisation trades complexity for the ability to render far more rows than fit on screen, and ' +
-            'at twelve rows there is nothing to trade for. The near miss says the same thing in terms of size rather ' +
-            'than in terms of the problem, which matters because the general lesson is about matching a tool to a ' +
-            'problem. Bundle size is a real cost and the smaller one; the larger is the code nobody can change ' +
+        explanation: 'Virtualisation trades complexity for the ability to render far more rows than fit on screen, and at ' +
+            'twelve rows there is nothing to trade for. Active maintenance makes a library safer to depend on, ' +
+            'but it does not give you the problem it solves. The larger cost is the code nobody can change ' +
             'without understanding the library.'
     },
     {
@@ -529,10 +527,10 @@ const juniorDeveloperQuestions = [
         e: 'Advanced approaches take longer to write than simple ones do',
         mmr: 50,
         tags: ["Right-Sized Technique", "Recognizing Done"],
-        explanation: 'The habit picks the solution first and then finds work for it, which means the problem never ' +
-            'gets to influence the choice. Choosing the technique before understanding the problem is the near miss ' +
-            'and names the mechanism precisely. Keeping skills sharp is a real need and it is the developer\'s need, ' +
-            'so it should be met somewhere it does not charge the codebase rent.'
+        explanation: 'The habit picks the solution first and then finds work for it, which means the problem never gets to ' +
+            'influence the choice. Extra writing time can be one result, but the flaw would remain even if the ' +
+            'advanced version were quick to write. Keeping skills sharp is a real need and it is the developer\'s ' +
+            'need, so it should be met somewhere it does not charge the codebase rent.'
     },
     {
         setup: 'A dev builds a custom caching layer for a page that loads once per user per day, adding significant complexity.',
@@ -544,9 +542,9 @@ const juniorDeveloperQuestions = [
         mmr: 60,
         tags: ["Right-Sized Technique", "Yak-Shaving Within Scope"],
         explanation: 'A cache pays off when the same work is repeated often, and once per user per day is close to the ' +
-            'worst case for it: nearly every read is a miss, so you have added invalidation bugs and bought almost no ' +
-            'hits. Asking whether anyone would notice without it is the near miss and is a good instinct, phrased as a ' +
-            'guess where the traffic pattern is a fact you can look up.'
+            'worst case for it: nearly every read is a miss, so you have added invalidation bugs and bought ' +
+            'almost no hits. That it technically works does not pay for the complexity. The traffic pattern is a ' +
+            'fact you can look up, so look it up before you build.'
     },
     {
         setup: "You're excited about a new syntax feature and use it throughout a small pull request, including where the old syntax was clearer.",
@@ -557,10 +555,10 @@ const juniorDeveloperQuestions = [
         e: 'Whether the new syntax runs measurably faster at runtime',
         mmr: 45,
         tags: ["Right-Sized Technique", "Recognizing Done"],
-        explanation: 'Newness is a fact about your familiarity rather than about the code, and the two feel identical ' +
-            'from the inside while you are excited. Checking readability at each site is the near miss and is the ' +
-            'practical version of the same test. The scenario already says some places were clearer before, so the ' +
-            'answer is known and the habit overrode it.'
+        explanation: 'Newness is a fact about your familiarity rather than about the code, and the two feel identical from ' +
+            'the inside while you are excited. Linter support tells you whether you can use the syntax, not ' +
+            'whether you should. Check readability at each site: the scenario already says some places were ' +
+            'clearer before, so the answer is known and the habit overrode it.'
     },
     {
         setup: "You've been heads-down on a ticket for three days. The product priorities shifted on day two and you did not check back in.",
@@ -571,10 +569,10 @@ const juniorDeveloperQuestions = [
         e: 'Shifting priorities rarely affect work that is already underway',
         mmr: 55,
         tags: ["Requirement Drift Check", "Clarify Before Building"],
-        explanation: 'Technically complete and still wanted are different properties, and only the first survives ' +
-            'without contact. The risk compounds with time, which is why it is worth checking in on multi-day work ' +
-            'and rarely worth it on an afternoon. The near miss describes the same outcome in terms of the days spent ' +
-            'rather than the mismatch that caused it.'
+        explanation: 'Technically complete and still wanted are different properties, and only the first survives without ' +
+            'contact. A slipped estimate delays useful work, while a missed priority change can make the work ' +
+            'useless. The risk compounds with time, which is why it is worth checking in on multi-day work and ' +
+            'rarely worth it on an afternoon.'
     },
     {
         setup: 'A colleague asks why you re-confirm a requirement partway through a multi-day task rather than only at the start.',
@@ -599,10 +597,9 @@ const juniorDeveloperQuestions = [
         e: 'The business ought not to have changed course mid-project',
         mmr: 55,
         tags: ["Requirement Drift Check", "Clarify Before Building"],
-        explanation: 'The failure is the absence of a check, not the change itself, and the word nobody matters: this ' +
-            'is a process gap rather than one person\'s mistake. The near miss names the same gap in terms of elapsed ' +
-            'time. Blaming the business for changing course asks reality to hold still, which is the assumption that ' +
-            'made a two-week unchecked stretch feel safe.'
+        explanation: 'The failure is the absence of a check, not the change itself, and the word nobody matters: this is a ' +
+            'process gap rather than one person\'s mistake. Blaming the business for changing course asks reality ' +
+            'to hold still, which is the assumption that made a two-week unchecked stretch feel safe.'
     },
     {
         setup: 'A teammate says that once they start a ticket they do not look up until it is done, because checking in breaks focus.',
@@ -613,10 +610,10 @@ const juniorDeveloperQuestions = [
         e: 'They may miss minor updates, but rarely anything that matters',
         mmr: 50,
         tags: ["Requirement Drift Check", "Yak-Shaving Within Scope"],
-        explanation: 'Focus is genuinely valuable and the cost here is paid in whole days rather than in the minutes ' +
-            'the check would take. The near miss describes the mechanism, that no correction can arrive, which is the ' +
-            'reason the days are at risk. The answer about teammate visibility is the plausible wrong one: it frames a ' +
-            'risk to the person doing the work as a courtesy owed to others.'
+        explanation: 'Focus is genuinely valuable and the cost here is paid in whole days rather than in the minutes the ' +
+            'check would take. While they do not look up, no correction can arrive, which is the reason the days ' +
+            'are at risk. Checking in is not only a courtesy owed to teammates: the risk falls on the person ' +
+            'doing the work.'
     },
     {
         setup: 'Halfway through building a feature, you realise the original ask may have been a proxy for a different, more specific need.',
@@ -627,10 +624,10 @@ const juniorDeveloperQuestions = [
         e: 'Treat the written ticket as more reliable than your own read',
         mmr: 55,
         tags: ["Requirement Drift Check", "Clarify Before Building"],
-        explanation: 'You have information the requester does not: what the request looks like once someone tries to ' +
-            'build it. Surfacing it while the work is still cheap to redirect is the whole value, and the near miss ' +
-            'says the same with the emphasis on timing. Quietly redesigning is the dangerous option, because it acts ' +
-            'on your guess about their intent without ever letting them confirm it.'
+        explanation: 'You have information the requester does not: what the request looks like once someone tries to build ' +
+            'it. Surfacing it while the work is still cheap to redirect is the whole value. Quietly redesigning ' +
+            'is the dangerous option, because it acts on your guess about their intent without ever letting them ' +
+            'confirm it.'
     },
     {
         setup: 'Checking in mid-task costs a small interruption.',
@@ -641,10 +638,10 @@ const juniorDeveloperQuestions = [
         e: 'It matters most on tasks that have no written ticket at all',
         mmr: 50,
         tags: ["Requirement Drift Check", "Recognizing Done"],
-        explanation: 'The cost is not that you find out late, it is what you have already spent by then, and that ' +
-            'grows every day you do not look. Learning late is the near miss and leaves out the sunk work, which is ' +
-            'the part that makes it expensive. It also explains the asymmetry: the interruption costs the same on day ' +
-            'one and on day five, and prevents much more on day one.'
+        explanation: 'The cost is not that you find out late, it is what you have already spent by then, and that grows ' +
+            'every day you do not look. A written ticket does not protect you, because the need can move after it ' +
+            'is written. It also explains the asymmetry: the interruption costs the same on day one and on day ' +
+            'five, and prevents much more on day one.'
     },
     {
         setup: "You're two days into a week-long ticket and nothing seems to be going wrong.",
@@ -655,10 +652,10 @@ const juniorDeveloperQuestions = [
         e: 'Should I move to a more interesting ticket instead of this?',
         mmr: 45,
         tags: ["Requirement Drift Check", "Clarify Before Building"],
-        explanation: 'Two questions in one, and they fail independently: the work can still be the right priority ' +
-            'while the plan has gone stale, or the plan can be sound while something more urgent has appeared. Asking ' +
-            'whether it still solves the problem is the near miss and covers the second half only. Nothing seeming off ' +
-            'is exactly when the check is cheap, because you are not carrying bad news into it.'
+        explanation: 'Two questions in one, and they fail independently: the work can still be the right priority while ' +
+            'the plan has gone stale, or the plan can be sound while something more urgent has appeared. An early ' +
+            'code review checks how you are building it, not whether it is still wanted. Nothing seeming off is ' +
+            'exactly when the check is cheap, because you are not carrying bad news into it.'
     },
     {
         setup: "A feature ships matching the ticket, and the requester says it is not what they needed anymore. A related change was mentioned in a Slack thread the dev never saw.",
@@ -669,10 +666,10 @@ const juniorDeveloperQuestions = [
         e: 'Require every requirement change to go through the ticket system',
         mmr: 55,
         tags: ["Requirement Drift Check", "Yak-Shaving Within Scope"],
-        explanation: 'Any fix that depends on catching every message will fail, because the volume guarantees it, so ' +
-            'the workable version pulls rather than pushes: check the target at points you choose. The near miss says ' +
-            'the same and is slightly vaguer about when. Requiring all changes through the ticket system is the ' +
-            'tempting process answer and it fails the same way, since people will keep talking in chat.'
+        explanation: 'Any fix that depends on catching every message will fail, because the volume guarantees it, so the ' +
+            'workable version pulls rather than pushes: check the target at points you choose. Requiring all ' +
+            'changes through the ticket system is the tempting process answer and it fails the same way, since ' +
+            'people will keep talking in chat.'
     },
     {
         setup: "You're building toward a week-old spec, and a related decision was just made in a meeting you were not in.",
@@ -683,10 +680,9 @@ const juniorDeveloperQuestions = [
         e: 'Wait until somebody messages you directly about the decision',
         mmr: 50,
         tags: ["Requirement Drift Check", "Clarify Before Building"],
-        explanation: 'One targeted question costs a minute and is aimed at the specific overlap, where reading every ' +
-            'set of notes is unbounded and mostly irrelevant. Checking the decision against your spec yourself is the ' +
-            'near miss and is good, with the weakness that you are checking against your own reading of both. Waiting ' +
-            'to be told assumes someone in that meeting knew what you were building.'
+        explanation: 'One targeted question costs a minute and is aimed at the specific overlap, where reading every set ' +
+            'of notes is unbounded and mostly irrelevant. Waiting to be told assumes someone in that meeting knew ' +
+            'what you were building.'
     },
     {
         setup: 'A teammate says the ticket is the contract, and once it is written their job is to build exactly that and nothing more.',
@@ -697,10 +693,10 @@ const juniorDeveloperQuestions = [
         e: 'It works except where non-technical people wrote the ticket',
         mmr: 55,
         tags: ["Requirement Drift Check", "Recognizing Done"],
-        explanation: 'A ticket is a record of what somebody wanted at a moment, and it stops being accurate the ' +
-            'instant the need moves, however well it was written. The near miss makes the same point in terms of time. ' +
-            'The view is not lazy, it is defensible and it optimises for being blameless rather than for the work ' +
-            'being useful, which is the trade worth naming out loud.'
+        explanation: 'A ticket is a record of what somebody wanted at a moment, and it stops being accurate the instant ' +
+            'the need moves, however well it was written and whoever wrote it. The view is not lazy, it is ' +
+            'defensible and it optimises for being blameless rather than for the work being useful, which is the ' +
+            'trade worth naming out loud.'
     }
 ];
 

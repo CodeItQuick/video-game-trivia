@@ -1,0 +1,54 @@
+{
+  "questionKey": "b8j2Ctu0NiB/",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Claude Opus 4.6 builds whole web apps in a 2026 benchmark, and a team plans 20 similar apps with the same model.",
+      "inEvidence": "The claim says that \"Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks\". The boundary names ViBench, one of four 2026 benchmarks, with Opus 4.6 as a leading model.",
+      "standing": "match",
+      "explanation": "The model, the year and the artifact are the same. The setup says \"similar apps\", so the team case is an example of the studied tasks. The claim says \"app\" and not \"web app\", and this detail does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model builds each app on its first try. A colleague wants to write about half of the apps by hand because of the first-try result.",
+      "inEvidence": "The finding is about a whole working application from a specification, with the result counted at the first attempt.",
+      "standing": "match",
+      "explanation": "The setup keeps the studied condition with the words \"on its first try\". The plan of the colleague is an added detail of the scenario. The question does not say that the research studied apps that people wrote by hand.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The rate of fully correct first-try apps is 46 percent. This rate does not tell how much repair the other apps need.",
+      "inEvidence": "The measure is \"a fully correct app first time\". The claim gives no result about repair effort.",
+      "standing": "match",
+      "explanation": "The question reports the same measure. The correct answer names repair effort as a fact that is still necessary, not as a result of the research. That agrees with a measure that counts only fully correct first attempts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less than half of the first tries are fully correct, and the other apps are not fully correct at that point.",
+      "inEvidence": "The claim says that the work \"remains unreliable for frontier models\" and gives 46 percent for a fully correct app first time.",
+      "standing": "match",
+      "explanation": "The question keeps the direction of the finding. The words \"the model fails on them\" are the reason of the colleague, and the correct answer questions that reason. The question does not state an effect that the claim does not give.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives one benchmark, one model and the first-try measure. It asks for the missing fact.",
+      "inEvidence": "The boundary names four independent 2026 benchmarks and their models. The claim gives no repair effort and no comparison with apps that people wrote by hand.",
+      "standing": "match",
+      "explanation": "The limit that changes the decision is that the rate covers the first attempt only. The setup states this limit, and the correct answer depends on it. A player does not learn that repair is cheap or that the plan is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup states 46 percent as the result of one benchmark. The question asks which fact is needed most to judge the plan.",
+      "inEvidence": "The grade is strong, and the claim states the same 46 percent for the same model.",
+      "standing": "match",
+      "explanation": "The words \"in a 2026 benchmark\" keep the number inside its source. The word \"most\" ranks the four options for this decision and does not claim a research result. The evidence does not support a wrong answer as the better choice.",
+      "suggestedFix": ""
+    }
+  ]
+}

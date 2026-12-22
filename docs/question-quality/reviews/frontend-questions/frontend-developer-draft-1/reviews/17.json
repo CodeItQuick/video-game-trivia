@@ -1,0 +1,134 @@
+{
+  "questionKey": "DodTyqr1o/G7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A large study measured how much network latency changes for real users. In more than half of its samples, how many milliseconds did the latency vary by?",
+  "inferredObjective": "The player knows that latency for real users swings by a large amount, so a test on a fast and steady office network does not show what users get.",
+  "givenInformation": [
+    "The page is tested on a fast office network with a steady latency of 20 ms.",
+    "A large study measured how much network latency varied for real users.",
+    "The question asks for the size of the variation in most of the samples."
+  ],
+  "explanationOnly": [
+    "The name, date and size of the study.",
+    "The cause of the variation, such as queues in home routers, wireless links and mobile networks.",
+    "The way to test for it, such as network throttling with added jitter, or field measurements."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Full buffers on home and mobile links can add hundreds of milliseconds to a round trip. If the study compares the lowest and the highest latency of a connection, more than 100 ms is plausible for most samples. The setup also contrasts a steady 20 ms with real users, which suggests a surprising large value.",
+  "confidence": 0.68,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Variation means the span between the lowest and the highest latency of a connection or test, not the typical difference between consecutive packets.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The definition of variation that the study used."
+    },
+    {
+      "text": "The samples include connections under load or on slow access links, where queues build up.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "What one sample was, and if the connection carried a load when the study measured it."
+    },
+    {
+      "text": "Queues on home, wireless and mobile links can add 100 ms or more to a round trip.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The study measured real users and not a laboratory network.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Variation is jitter: the typical difference in latency from one packet to the next.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that variation is the difference between the lowest and the highest latency of one connection."
+    },
+    {
+      "reading": "Variation is the difference in latency between one user and another user.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement that the study measured the variation inside one connection."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Real users have home routers, wireless links and mobile networks. Their queues fill under load and add hundreds of milliseconds, so the span from lowest to highest latency exceeds 100 ms for most connections.",
+      "assumptions": ["Variation is the span from lowest to highest latency.", "The samples include links under load."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Queue delay on access links reaches this size, and nothing in the text contradicts a span measure.",
+      "resolvedBy": "The definition of variation and the load on the connection in the study."
+    },
+    {
+      "answer": "B",
+      "argument": "A wired link with no load can hold its latency almost constant.",
+      "assumptions": ["Most users have an idle wired link."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Wireless and shared access links of real users vary by more than 1 ms in ordinary use.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "On a good fixed line with little traffic, consecutive round trips differ by a few milliseconds.",
+      "assumptions": ["Variation is packet jitter.", "Most links are good fixed lines with little traffic."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It fits only good links with little traffic, and the setup contrasts real users with such a network.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Typical jitter on home wireless and mobile links is tens of milliseconds. Values over 100 ms occur, but they are peaks and not the state of most samples.",
+      "assumptions": ["Variation is a typical deviation or jitter, not the full span.", "Most samples are not under heavy load."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The text does not define variation, and tens of milliseconds is the correct size for typical jitter on consumer links.",
+      "resolvedBy": "The definition of variation and the load on the connection in the study."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "More than half of the samples of the study.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["vary", "samples"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup says \"how much network latency varied\" and does not define the variation. The span from lowest to highest latency supports \"Over 100 ms\". Typical jitter between packets supports \"10 to 99 ms\". A player who knows networks can defend both answers.",
+      "recommendation": "State the measure that the study used, for example the difference between the lowest and the highest latency of one connection."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question says \"most of the samples\" but the text does not say what a sample is, or if the connection was idle or under load. Load decides if the variation is some milliseconds or hundreds of milliseconds. The word can also mean the difference between users.",
+      "recommendation": "Say what one sample is, and if the connection carried traffic during the measurement."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a figure from one study. The setup describes a page test on a steady 20 ms network, but the question asks for no decision about that test, and the answer does not use the 20 ms.",
+      "recommendation": "Connect the question to the test, for example ask how much variation the player must add to the test network to match most of the samples."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,49 @@
+{
+  "questionKey": "qGnkYgzoUKHp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Waiting for the model takes 24 percent of a session. If the model answers in half the time and nothing else changes, by what share does the whole session shrink?",
+  "inferredObjective": "The player can apply Amdahl's law to a vendor claim: a speedup of one part shortens the whole only in proportion to the share of that part.",
+  "givenInformation": [
+    "The team's own sessions spend 24 percent of the time on waiting for the model.",
+    "The new model answers in half the time.",
+    "The vendor promises sessions of half the length.",
+    "The rest of the work does not change."
+  ],
+  "explanationOnly": [
+    "A 2025 study of seven vibe coding sessions found a wait share of more than 20 percent."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Only the 24 percent of wait time changes. Half of 24 percent is 12 percent of the session, and the other 76 percent stays the same.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The 24 percent is the share of session time that builders wait for the model.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The time that is not wait time stays the same.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The wait time falls in proportion to the answer time of the model.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The whole session scales with the speed of the model, as the vendor promises.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the wait is 24 percent of the session and that the rest of the work does not change." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The wait is 24 percent of the session. Half of it goes away, so the session loses 12 percent.", "assumptions": ["The rest of the work does not change."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from the measured share and the stated speedup.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The model is twice as fast, and the vendor promises sessions of half the length.", "assumptions": ["The full session is wait time."], "contradictsScenario": true, "standing": "wrong", "reason": "The team measured a wait of 24 percent, so 76 percent of the session does not get faster.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The wait is 24 percent of the session, and the faster model removes the wait.", "assumptions": ["The new model answers with no wait."], "contradictsScenario": true, "standing": "wrong", "reason": "The model answers in half the time, so half of the wait stays. 24 percent is the limit for a model with no wait at all.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Half of the 76 percent that is not wait time is 38 percent, so a player who halves the wrong part gets this number.", "assumptions": ["The speedup applies to the work that is not wait time."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the rest of the work does not change.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "shorter", "decidedBy": "The length of the team's current session, as a percentage of that length.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A 2025 study of seven vibe coding sessions found that builders waited for the model for more than 20 percent of the time\" gives a number that the answer does not use. The answer needs only the team's own 24 percent.",
+      "recommendation": "Move the study to the explanation, and say in the setup that the team's builders wait for the model for 24 percent of the session time."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,54 @@
+{
+  "questionKey": "xDzfvIgF7LiI",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Employees of one company who completed a yearly security awareness course.",
+      "inEvidence": "People who received awareness training, across the studies in a systematic review.",
+      "standing": "match",
+      "explanation": "\"All employees completed the yearly security awareness course\" is one specific case of people \"after awareness training\". The boundary names no group that excludes them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The course is complete, and a draft report says that employees now know what the course taught.",
+      "inEvidence": "The state after awareness training, when residual risk and knowledge gaps persist.",
+      "standing": "match",
+      "explanation": "The setup describes the period after the training, which is the period that the claim describes with \"persists after awareness training\". The yearly schedule and the board report are scenario details that do not change the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Knowledge of the course content, which the answers in a quiz after the course test most directly.",
+      "inEvidence": "Knowledge gaps after training, reported separately from phishing susceptibility after training.",
+      "standing": "match",
+      "explanation": "The report statement is about what employees \"know\", and the claim reports \"knowledge gaps\" as its own outcome. The claim does not say which instrument measured the gaps, and the question does not say that the review used a quiz. The choice of the quiz follows from the statement in the report, because the quiz is the only option that observes knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Completion of the course does not show that employees know the content, so the knowledge needs a test.",
+      "inEvidence": "Substantial knowledge gaps persist after the training.",
+      "standing": "match",
+      "explanation": "Both say that gaps can remain after the training. The question does not say that the training causes the gaps or that it has no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the 30 percent figure and does not say that thresholds vary by study.",
+      "inEvidence": "Thresholds vary by study and by what counts as susceptibility.",
+      "standing": "match",
+      "explanation": "The variation changes the size of a gap, not the measurement that tests knowledge. The player does not use the 30 percent figure as a threshold for the answer, so the missing limit does not change the answer or its use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Knowledge gaps \"were commonly above 30 percent\" in a systematic review.",
+      "inEvidence": "Knowledge gaps \"commonly\" above 30%, with a moderate grade.",
+      "standing": "match",
+      "explanation": "The setup keeps the word \"commonly\", names the source type and uses the past tense. It does not say that this company has a gap of that size.",
+      "suggestedFix": ""
+    }
+  ]
+}

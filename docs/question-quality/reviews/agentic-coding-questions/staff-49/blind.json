@@ -1,0 +1,31 @@
+{
+  "bank": "agentic-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797970080776",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "/8idCRtNeaBd",
+      "setup": "In a 2025 trial, a coding agent completed 75 percent of your tickets. Each ticket takes a skilled developer less than one hour. Next, you want the agent to build a feature that takes a skilled developer eight hours. The feature needs many different changes. The agent works alone in one run, with no time limit.",
+      "question": "What chance of success do you plan for?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A slightly lower chance, because an agent works faster than a person"
+        },
+        {
+          "label": "B",
+          "text": "About the same chance, because the agent and the code are the same"
+        },
+        {
+          "label": "C",
+          "text": "A much lower chance, because the work takes a person much longer"
+        },
+        {
+          "label": "D",
+          "text": "About the same chance, because the run has no time limit"
+        }
+      ]
+    }
+  ]
+}

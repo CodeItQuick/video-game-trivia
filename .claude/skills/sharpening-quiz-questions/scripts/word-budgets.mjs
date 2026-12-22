@@ -1,22 +1,53 @@
 // The word budgets of the three question formats, read from word-budgets.json.
 // QUIZ-1203. question-friction.mjs and short-form-stats.mjs both read the budgets
-// through this module, so that neither script holds a number of its own.
+// through this module, so that neither script holds a word budget of its own.
 //
 // A reason has a level. A `warning` is a value past a recommended budget, and it
 // does not fail a command. A `flag` is a value past a maximum. A flag fails the
 // command unless word-budgets.json records an exception for the question.
 
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { banksForGate } from '../../../../domain/scripts/read-bank.mjs';
 
-const CONFIG = new URL('./word-budgets.json', import.meta.url);
+const CONFIG = fileURLToPath(new URL('./word-budgets.json', import.meta.url));
 
 export const DISPLAYED = ['a', 'b', 'c', 'e'];
 
 const FORMAT_NAMES = { short: 'short form', standard: 'standard', scenario: 'scenario' };
 const REVIEW = 'review it, or record an exception in word-budgets.json';
 
+const isFilled = text => typeof text === 'string' && text.trim() !== '';
+
+/** Reads the budgets. An exception with an empty field is an error, because it excuses a flag and does not say why. */
 export function loadBudgets(path = CONFIG) {
-    return JSON.parse(readFileSync(path, 'utf8'));
+    const budgets = JSON.parse(readFileSync(path, 'utf8'));
+    for (const { file, question, reason } of budgets.exceptions) {
+        const missing = Object.entries({ file, question, reason }).filter(([, text]) => !isFilled(text)).map(([name]) => name);
+        if (missing.length) throw new Error(`${path}: the exception for '${question}' in ${file} has no ${missing.join(', ')}`);
+        // A bare `junior.ts` excuses the same question in each bank.
+        if (!/^[\w-]+-questions\/[\w-]+\.ts$/.test(file)) throw new Error(`${path}: the exception for '${question}' names ${file}, and it must name <bank folder>/<file>.ts`);
+    }
+    return budgets;
+}
+
+/**
+The banks and the budgets of a gate command. A bank or a budget file that the
+command cannot read stops it with exit code 2 and one line, as `banksForGate` does.
+*/
+export function readGateInput(target, budgetsPath) {
+    const banks = banksForGate(target);
+    try {
+        for (const { file, questions } of banks) {
+            const unreadable = questions.find(question => typeof question.setup !== 'string');
+            if (unreadable) throw new Error(`cannot read ${file}: question #${unreadable.index} has a setup that is not a text`);
+        }
+        return { banks, budgets: loadBudgets(budgetsPath) };
+    } catch (error) {
+        console.error(error.message);
+        return process.exit(2);
+    }
 }
 
 export function wordCount(text) {
@@ -27,6 +58,11 @@ function displayedAnswers(question) {
     return DISPLAYED.filter(letter => question.options[letter] !== undefined);
 }
 
+// `constructor` is a property of each object, so a plain lookup finds it.
+function isKnownFormat(format, budgets) {
+    return Object.hasOwn(budgets.formats, format);
+}
+
 /**
 The format that a question is measured as.
 
@@ -35,14 +71,14 @@ answer has few words, and standard if not. An unknown stated format is measured
 as if none was stated, and `formatReasons` flags it.
 */
 export function formatOf(question, budgets) {
-    if (budgets.formats[question.format]) return question.format;
+    if (isKnownFormat(question.format, budgets)) return question.format;
     const limit = budgets.undeclared.shortFormMaxAnswerWords;
     const isShort = displayedAnswers(question).every(letter => wordCount(question.options[letter]) <= limit);
     return isShort ? 'short' : 'standard';
 }
 
 export function formatReasons(question, budgets) {
-    if (!question.format || budgets.formats[question.format]) return [];
+    if (question.format === undefined || isKnownFormat(question.format, budgets)) return [];
     const known = Object.keys(budgets.formats).join(', ');
     return [{ level: 'flag', text: `unknown format '${question.format}' (use one of ${known})` }];
 }
@@ -102,8 +138,9 @@ export function answerReasons(question, budgets) {
 
 /** The recorded reason, when word-budgets.json holds an exception for this question. */
 export function exceptionFor(file, question, budgets) {
-    const path = file.replaceAll('\\', '/');
-    const entry = budgets.exceptions.find(one => path.endsWith(one.file) && one.question === question.question);
+    // The `/` keeps `security-questions/junior.ts` apart from `ai-security-questions/junior.ts`.
+    const path = resolve(file).replaceAll('\\', '/');
+    const entry = budgets.exceptions.find(one => path.endsWith(`/${one.file}`) && one.question === question.question);
     return entry?.reason;
 }
 

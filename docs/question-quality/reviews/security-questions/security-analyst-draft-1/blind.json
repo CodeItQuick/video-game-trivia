@@ -1,0 +1,31 @@
+{
+  "bank": "security-questions",
+  "file": "security-analyst.ts",
+  "seed": "1797968829495",
+  "questions": [
+    {
+      "position": 33,
+      "questionKey": "4Ja8TwuxqkMe",
+      "setup": "Leadership expects phishing susceptibility near zero after your full awareness programme. A systematic review states one level that susceptibility is commonly above after such training.",
+      "question": "Which level does the review state for phishing susceptibility?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "50 percent"
+        },
+        {
+          "label": "B",
+          "text": "1 percent"
+        },
+        {
+          "label": "C",
+          "text": "3 percent"
+        },
+        {
+          "label": "D",
+          "text": "10 percent"
+        }
+      ]
+    }
+  ]
+}

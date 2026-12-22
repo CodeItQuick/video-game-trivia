@@ -17,6 +17,9 @@ it.each([
     'About half',
     'About 60 percent',
     'It can fall',
+    'Accuracy can fall',
+    'No, long delays can raise it',
+    'Gains shrink, and accuracy can fall',
     'Unknown',
 ])('QQ005 flags the key %s', key => {
     const issues = issuesOf(qualified, { ...base, c: key });
@@ -27,6 +30,8 @@ it.each([
 it.each([
     ['a superlative', 'The most recent error'],
     ['an ability', 'The errors that a client can query'],
+    ['an ability in the passive voice', 'Fields can be queried'],
+    ['an absolute subject', 'Nobody can stop them'],
     ['a permission', 'What each user may see'],
     ['a comparison', 'They appear less often'],
     ['a subject', 'Doubts about the errors'],
@@ -41,6 +46,12 @@ it('QQ005 does not flag a qualified key when one wrong answer has a different qu
     const issues = issuesOf(qualified, { ...base, b: 'They partly stop', c: 'They usually stop' });
 
     expect(issues).toEqual([]);
+});
+
+it.each(['It can only fall', 'Latency can never fall', 'Latency can not fall', 'No tool can stop it'])('QQ005 does not read "%s" as a qualified answer', b => {
+    const issues = issuesOf(qualified, { ...base, b, c: 'They usually stop' });
+
+    expect(issues).toHaveLength(1);
 });
 
 it('QQ006 names the absolute words of each wrong answer', () => {

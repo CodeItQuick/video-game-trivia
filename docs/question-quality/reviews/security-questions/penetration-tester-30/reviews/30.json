@@ -1,0 +1,102 @@
+{
+  "questionKey": "fEABmz8XBw+g",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A client drops the digit and symbol rules but keeps an eight-character minimum. The studies that it cites compared policies with minimums of 12 to 16 characters against policies that emphasize digits and symbols. Do those studies support the claim that this plan gives stronger passwords?",
+  "inferredObjective": "The player can see that evidence for a long minimum length does not support a plan that only removes the composition rules and keeps a short minimum.",
+  "givenInformation": [
+    "The client wants stronger passwords.",
+    "The plan removes the required digit and symbol.",
+    "The minimum length stays at eight characters.",
+    "In the studies, policies that emphasize length gave stronger and more usable passwords than policies that emphasize digits and symbols.",
+    "The length policies in the studies had minimums of 12 to 16 characters."
+  ],
+  "explanationOnly": [
+    "The names of the studies",
+    "The size of the difference in guess resistance between the policies",
+    "The usability result, which the answer does not need"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The stronger passwords in the studies came from policies with minimums of 12 to 16 characters. The plan keeps eight characters and only removes a rule, so it is not the policy that the studies tested.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The length policies that gave the stronger passwords had minimums of 12 to 16 characters, and the plan keeps eight.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The studies that the setup describes do not include a policy of eight characters with no composition rule that gave stronger passwords.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Without a longer minimum, many people choose passwords near the minimum length, so the removal of a rule does not by itself add length.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks if the removal of composition rules is good advice in general, as current password guidance says.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks what the studies show about this plan, and the setup gives the minimums of the length policies."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The studies credit policies with minimums of 12 to 16 characters. The plan takes away the composition rule and does not add the length that the better policies had, so the result does not transfer to it.",
+      "assumptions": ["The studied length policies had longer minimums than the plan"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup states both the 12 to 16 character minimums and the unchanged eight-character minimum, and the gap between them is why the studies do not support the plan.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A digit and a symbol enlarge the character set, and at eight characters their removal can make passwords easier to guess.",
+      "assumptions": ["A strong password must contain a digit and a symbol"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that policies that emphasize length gave stronger passwords than policies that emphasize digits and symbols, so a digit and a symbol are not necessary for strength.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Composition rules annoy people, and a person who is free of them can choose a longer phrase that is easy to remember.",
+      "assumptions": ["People choose longer passwords when the composition rule goes away and the minimum stays at eight"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The studies as described required the length with a minimum of 12 to 16 characters. They do not report that people choose longer passwords on their own.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The digit and symbol policies did worse in the studies, and current guidance also tells teams to drop those rules, so their removal moves the client away from the weaker policy.",
+      "assumptions": ["The removal of the composition rule caused the gain in the studies, and not the longer minimum"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The better policies emphasized length, with minimums of 12 to 16 characters. The plan copies only the absence of the rule, and the studies do not show that this part alone gives strength.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "stronger",
+      "decidedBy": "The strength of passwords under the plan against passwords under the client's current policy, as the studies support it",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "GUWuYLdZlghp",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives see that conversations which people chose to share are a self-selected sample, and both pick data that represents the usual chat. The player finds the data that a shown result lacks, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question asks about 'the daily work of your team', and B is 'a random sample of the conversations that your team had'. C is about other people, D repeats the word 'choose' from the setup, and A counts conversations and not turns. General reasoning gives B.",
+      "suggestedFix": "Replace A with data from the team that shows turns and is still selected, such as the conversations of the most active users in the team last month. The player must then judge the selection, and not only match the team."
+    }
+  ]
+}

@@ -2503,32 +2503,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How many review papers held data on change causes?": [
-        {
-            "area": "customer_discovery",
-            "claimId": "customer_discovery-117",
-            "claim": "Requirements change comes mostly from changing customer needs, the developers' growing understanding of the product and changes in organization policy, and changes from organizational and vision sources cost the most.",
-            "grade": "moderate",
-            "boundary": "Industrial case studies. An SLR found only five papers with empirical data on causes of change (Bano et al. 2012).",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 179,
-                    "title": "Analysis of requirements volatility during software development life cycle",
-                    "url": "https://consensus.app/papers/details/w:86a8bdd2-21e8-4845-8975-96c7932fd393/?utm_source=claude_desktop",
-                    "authors": "Nurie Nurmuliani et al.",
-                    "year": 2004
-                },
-                {
-                    "n": 180,
-                    "title": "Towards an understanding of the causes and effects of software requirements change: two case studies",
-                    "url": "https://consensus.app/papers/details/w:ae1a9c4d-4209-44d6-ad81-9a9ac072e208/?utm_source=claude_desktop",
-                    "authors": "Sharon McGee et al.",
-                    "year": 2012
-                }
-            ]
-        }
-    ],
     "How many studies back the presentation-input finding?": [
         {
             "area": "customer_discovery",
@@ -10085,6 +10059,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:998e4ec0-4e23-4143-b084-c937dfa1c20f/?utm_source=claude_desktop",
                     "authors": "Chan Hyung Park and Markus Baer",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which parts of the model does this research support?": [
+        {
+            "area": "customer_discovery",
+            "claimId": "customer_discovery-117",
+            "claim": "Requirements change comes mostly from changing customer needs, the developers' growing understanding of the product and changes in organization policy, and changes from organizational and vision sources cost the most.",
+            "grade": "moderate",
+            "boundary": "Industrial case studies. An SLR found only five papers with empirical data on causes of change (Bano et al. 2012).",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 179,
+                    "title": "Analysis of requirements volatility during software development life cycle",
+                    "url": "https://consensus.app/papers/details/w:86a8bdd2-21e8-4845-8975-96c7932fd393/?utm_source=claude_desktop",
+                    "authors": "Nurie Nurmuliani et al.",
+                    "year": 2004
+                },
+                {
+                    "n": 180,
+                    "title": "Towards an understanding of the causes and effects of software requirements change: two case studies",
+                    "url": "https://consensus.app/papers/details/w:ae1a9c4d-4209-44d6-ad81-9a9ac072e208/?utm_source=claude_desktop",
+                    "authors": "Sharon McGee et al.",
+                    "year": 2012
                 }
             ]
         }

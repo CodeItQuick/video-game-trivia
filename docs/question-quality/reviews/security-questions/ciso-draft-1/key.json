@@ -1,0 +1,61 @@
+{
+  "bank": "security-questions",
+  "file": "ciso.ts",
+  "seed": "1797968828349",
+  "questions": [
+    {
+      "position": 51,
+      "questionKey": "U2GvdElm6Jdl",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Training"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how large the knowledge gaps commonly are after awareness training.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a chief information security officer",
+        "requiredKnowledge": [
+          "what security awareness training is"
+        ],
+        "essentialContext": [
+          "the measure is knowledge gaps, and not phishing susceptibility",
+          "the review states one level that the gaps are commonly above"
+        ],
+        "misconceptionTested": "awareness training closes almost every knowledge gap",
+        "evidenceClaimIds": [
+          "security-20"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Training closes almost every knowledge gap.",
+            "whyPlausible": "Staff complete the course and pass its test, so the programme looks complete.",
+            "whyIncorrect": "The review found knowledge gaps commonly above 30 percent after training.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Knowledge gaps are as small as the phishing susceptibility that remains.",
+            "whyPlausible": "The same review does give 10 percent for phishing susceptibility after training.",
+            "whyIncorrect": "The review gives a separate and higher level for knowledge gaps, 30 percent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Training teaches staff almost nothing.",
+            "whyPlausible": "Many security leaders see the same errors again after each course.",
+            "whyIncorrect": "The level that the review states is 30 percent, which is much lower than 80 percent.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

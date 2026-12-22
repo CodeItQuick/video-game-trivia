@@ -1,0 +1,50 @@
+{
+  "bank": "api-design-questions",
+  "file": "principal-api-architect.ts",
+  "seed": "1797969480065",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:58:43.391Z",
+  "results": [
+    {
+      "bank": "api-design-questions",
+      "file": "principal-api-architect.ts",
+      "position": 68,
+      "questionKey": "4YxWbWPhALQb",
+      "tags": [
+        "HTTP Semantics & Caching",
+        "HTTP Versions"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The suspicion is that the move to HTTP/2 made the pages late.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says \"You suspect the order of this browser\"."
+        },
+        {
+          "reading": "The suspicion is that this browser is worse than other browsers.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup names the order, not the browser as a whole, as the suspect."
+        }
+      ],
+      "inferredObjective": "The player can isolate one suspected cause in a performance problem: change only the order of the files, and hold the browser, the protocol and the files constant.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity",
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

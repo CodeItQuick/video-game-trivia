@@ -16,17 +16,54 @@ const staffQuestions = [
             'the failures.'
     },
     {
-        setup: 'Agents read design proposals from Kubernetes, React, Rust and other projects and had to find the flaws that maintainers raised.',
-        question: 'What share of critiques did the best agent find?',
-        a: 'Almost all',
-        b: 'About 80 percent',
-        c: 'Under half',
-        e: 'Under 5 percent',
+        format: 'standard',
+        setup: 'An AI agent reviews your design proposals. The authors confirm that 9 of 10 flaws that it reports are real. A colleague wants to stop the expert reviews because of this number. In a 2026 benchmark, the best agent found 44 percent of the flaws that maintainers of open-source projects had raised.',
+        question: 'What is the main error in the reasoning of your colleague?',
+        a: 'The number hides the time that authors spend on false reports',
+        b: 'The number depends on authors who defend their own proposals',
+        c: 'The number says nothing about the flaws that the agent missed',
+        e: 'The number gives the same weight to small and large flaws',
         mmr: 400,
         tags: ['Drafting & Reviewing Specs', 'Spec Review'],
-        explanation: 'On a 2026 benchmark built from historical RFC reviews, the best agent, GPT-5.4, matched 44.4 ' +
-            'percent of the omissions, ambiguities and wrong assumptions that expert maintainers raised. Agents are ' +
-            'not yet a substitute for review of the specification itself.'
+        explanation: 'The 9 of 10 counts only the flaws that the agent reported. It cannot show how many flaws stayed in the ' +
+            'proposal with no report. The benchmark measured that second number: the best agent, GPT-5.4, matched 44.4 ' +
+            'percent of the critiques that expert maintainers raised in historical reviews. So correct reports and many ' +
+            'missed flaws can occur together. Authors who defend their work reject real flaws, which makes 9 of 10 too ' +
+            'low, and that does not weaken the case of your colleague. The benchmark is one study of open-source ' +
+            'proposals, and its agents could not run code. That your team has a similar gap is a conclusion, so measure ' +
+            'it: compare the agent with the experts on the same proposals before you stop the expert reviews.',
+        intent: {
+            learningObjective: 'Distinguish the share of reported flaws that are real from the share of flaws that an agent finds, when an agent review is proposed in place of an expert review.',
+            assessmentType: 'evidence-interpretation',
+            intendedAudience: 'a staff engineer',
+            requiredKnowledge: ['what a design proposal is'],
+            essentialContext: ['9 of 10 reported flaws are real', 'the plan is to stop the expert reviews', 'the best agent of the benchmark found 44 percent of the flaws that maintainers raised'],
+            misconceptionTested: 'an agent whose reports are correct can replace the expert review of a design proposal',
+            evidenceClaimIds: ['agent_specs-27'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'False reports are the main risk of an agent review.',
+                    whyPlausible: 'Reviewers often complain about the false reports of automatic tools.',
+                    whyIncorrect: 'Only one report of 10 is false, and that cost does not decide if the agent can replace an expert.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'The bias of the authors makes the agent look better than it is.',
+                    whyPlausible: 'Authors do have an interest in how their own proposal is judged.',
+                    whyIncorrect: 'An author who defends a proposal rejects real flaws, so the true number is higher and not lower.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'A weight for each flaw makes the number sufficient for the decision.',
+                    whyPlausible: 'One large design flaw does cost more than many small ones.',
+                    whyIncorrect: 'A number with weights still counts only the reported flaws, and the experts are there for the other flaws.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'Your spec-driven workflow can require a requirement ID cited on every generated line.',

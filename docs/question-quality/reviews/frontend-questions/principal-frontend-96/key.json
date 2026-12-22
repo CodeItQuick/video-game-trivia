@@ -1,0 +1,64 @@
+{
+  "bank": "frontend-questions",
+  "file": "principal-frontend.ts",
+  "seed": "1797970026789",
+  "questions": [
+    {
+      "position": 96,
+      "questionKey": "r8W5VDGPmc/2",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Load & Field Performance",
+        "Network Latency"
+      ],
+      "intent": {
+        "learningObjective": "Choose a change that removes the queueing delay that an upload adds to other requests.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a principal frontend engineer",
+        "requiredKnowledge": [
+          "what network latency is",
+          "what a median is",
+          "the connections of one user share the internet link"
+        ],
+        "essentialContext": [
+          "queueing on a busy link added over 200 ms in the median",
+          "the delay appears only when an upload uses the full capacity of the link",
+          "the users accept slower uploads"
+        ],
+        "misconceptionTested": "a separate connection keeps the clicks away from the queue of the upload",
+        "evidenceClaimIds": [
+          "frontend-54"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The distance to the server causes most of the delay.",
+            "whyPlausible": "A closer server does make each round trip shorter.",
+            "whyIncorrect": "It saves 20 ms, and the queue adds much more. The delay appears only at full capacity, and the distance does not change.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Parallel connections make room for the clicks.",
+            "whyPlausible": "Parallel connections do make some transfers faster.",
+            "whyIncorrect": "The connections still fill the same link, so the queue stays or grows.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A separate connection has its own queue.",
+            "whyPlausible": "A separate connection does prevent a wait behind the upload data inside one connection.",
+            "whyIncorrect": "The packets of the two connections usually wait in the same buffer of the internet link.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

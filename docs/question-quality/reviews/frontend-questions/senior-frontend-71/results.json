@@ -1,0 +1,47 @@
+{
+  "bank": "frontend-questions",
+  "file": "senior-frontend.ts",
+  "seed": "1797970028235",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:08:16.422Z",
+  "results": [
+    {
+      "bank": "frontend-questions",
+      "file": "senior-frontend.ts",
+      "position": 71,
+      "questionKey": "ENa2hx3tPSmH",
+      "tags": [
+        "Rendering & Runtime Performance",
+        "Third-Party Ads"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The goal is a shorter load time, so time spent waiting for ad servers counts.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup and the question both name the work that Chrome does, not the load time."
+        },
+        {
+          "reading": "Half as many requests means that half of all ad resources go away, scripts included.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "Answer B names only the number of requests, and script volume and image data are separate offers in the same list."
+        }
+      ],
+      "inferredObjective": "The player knows that script execution, not network activity or image data, is the largest part of the browser work that ads cause, and can direct an optimization at it.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

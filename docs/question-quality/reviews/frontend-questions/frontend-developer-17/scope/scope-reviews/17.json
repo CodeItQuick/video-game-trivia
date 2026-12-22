@@ -1,0 +1,54 @@
+{
+  "questionKey": "ulTLNJsNPd9i",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Real users of a search page, in contrast to the developer on the office network. The study sentence is about \"the network latency of real users\".",
+      "inEvidence": "The claim is about \"real users\". The boundary names a large active measurement dataset and passive ISP data.",
+      "standing": "match",
+      "explanation": "The users of the search page are an example of the \"real users\" in the claim. The question attributes the finding to the same group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The page sends several requests while the user types and shows each reply when it arrives. Some users see results for an earlier text, and the office network does not show the problem.",
+      "inEvidence": "Two thirds of samples showed more than 100 ms of variation, and \"the worst clients saw ten times the variation of the best\". The finding is not tied to one type of application.",
+      "standing": "match",
+      "explanation": "The search page is a specific case in which requests cross the networks that the study measured. The difference between \"some users\" and the office network agrees with the large difference between the worst and the best clients.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The study sentence reports that \"network latency\" varied by more than 100 ms. The wrong results are a symptom that the setup describes, not a result that it attributes to the study.",
+      "inEvidence": "The claim reports variation of network latency. The boundary says that it \"measures network latency, not page load directly\".",
+      "standing": "match",
+      "explanation": "The question names the same measure and makes no statement about page load. The claim did not measure reply order or test the fix, but the setup gives the facts that the answer needs: each reply is shown on arrival, and results for an earlier text appear.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Latency that varies between requests lets a reply for an earlier text arrive late, so the page must ignore a reply that does not match the current text.",
+      "inEvidence": "Latency variation is large for real users, and it \"did not fall over six years while throughput rose\".",
+      "standing": "match",
+      "explanation": "The question uses large variation as the background for late replies, which is the direction of the claim. The correct answer accepts the variation and does not depend on a decrease of it. The claim supports no wrong answer: a pause of 50 ms is shorter than the variation of more than 100 ms.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question does not mention the single study, the datasets or load-induced queueing.",
+      "inEvidence": "The boundary names one study, load-induced queueing with more than 200 ms in the median when it occurs, and no direct measure of page load.",
+      "standing": "match",
+      "explanation": "None of these limits changes the answer. A reply that does not match the current text is wrong for each cause of the delay, and the question makes no statement about the cause or about page load.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"A study found that the network latency of real users often varied by more than 100 ms.\"",
+      "inEvidence": "The grade is moderate, from one study. Two thirds of samples showed more than 100 ms of variation.",
+      "standing": "match",
+      "explanation": "\"A study found\" shows that the source is one study, and \"often\" is a fair word for two thirds of samples. The firm word \"stops\" is about the page logic in the setup, not about the strength of the study.",
+      "suggestedFix": ""
+    }
+  ]
+}

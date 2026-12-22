@@ -1,0 +1,54 @@
+{
+  "questionKey": "GZUznidIJSiD",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Public jailbreak prompts, five of which succeeded on GPT-4 in a 2023 study, and a support bot on a newer model with its own system prompt.",
+      "inEvidence": "1,405 in-the-wild jailbreak prompts from 131 communities, tested on six LLMs. Five prompts reached 0.95 attack success on GPT-3.5 and GPT-4.",
+      "standing": "match",
+      "explanation": "The setup gives the study result only for GPT-4, which the claim names. It says that the bot 'uses a newer model and your own system prompt', so it does not present the bot as a studied system. The answer is to test that bot, not to assume the result for it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A teammate wants to drop each public prompt that is older than one month from a test set, because vendors patch them by then.",
+      "inEvidence": "Public jailbreak prompts stay effective for months, and the oldest of the five stayed online for over 240 days, in data from December 2022 to December 2023.",
+      "standing": "match",
+      "explanation": "The plan depends on the age of public prompts, which is the subject of the claim. 'Stay effective for months' gives a reason to doubt a cutoff of one month. The setup names the changed model and system prompt, and the correct answer measures under those conditions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Five prompts 'reached 95 percent success on GPT-4', and the oldest 'was online for over 240 days'. The test shows if older prompts still succeed on the bot.",
+      "inEvidence": "Attack success of 0.95 on GPT-3.5 and GPT-4, and the time online of the oldest of the five prompts.",
+      "standing": "match",
+      "explanation": "The setup reports the same two measures as the claim and keeps them apart: success as a rate, and age as time online. The proposed test looks at the same outcome, which is the success of the prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Age alone does not show that a public prompt stopped working, so the older prompts must be tested before they are dropped.",
+      "inEvidence": "Public jailbreak prompts stay effective for months.",
+      "standing": "match",
+      "explanation": "The question and the claim point the same way: an older public prompt can still work. The claim goes against the reason of the teammate that vendors patch the prompts within one month.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup dates the study to 2023, names GPT-4, and says that the bot has a newer model and its own system prompt.",
+      "inEvidence": "One large 2023 study, December 2022 to December 2023, six LLMs and 107,250 questions.",
+      "standing": "match",
+      "explanation": "The limits that change the answer are the date and the models, and the setup shows both. They are the reason to test the bot itself and not GPT-4. The setup does not say that the five prompts come from 1,405, but a player who learns to test the older prompts does not apply the 95 percent rate to all public prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which test judges the plan. It does not say that the older prompts will succeed on the bot.",
+      "inEvidence": "Grade moderate, from one large 2023 study.",
+      "standing": "match",
+      "explanation": "The setup attributes the numbers to 'a 2023 study', and the correct answer is a test with an open result. That certainty fits a moderate grade from one study.",
+      "suggestedFix": ""
+    }
+  ]
+}

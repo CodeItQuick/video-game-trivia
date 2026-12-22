@@ -1,0 +1,46 @@
+{
+  "bank": "frontend-questions",
+  "file": "ui-developer.ts",
+  "seed": "1797970029175",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:08:16.830Z",
+  "results": [
+    {
+      "bank": "frontend-questions",
+      "file": "ui-developer.ts",
+      "position": 94,
+      "questionKey": "ovmTjsyFuD8P",
+      "tags": [
+        "Frameworks & Tooling",
+        "Library Updates"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.94,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The team did not run a strong migration campaign with the owners.",
+          "resolvedBy": "A statement about whether the owners received a shutdown notice. A notice raises the share, but the setup mentions none and slow updates stay the best expectation."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The websites load a shared URL that always serves the newest version.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the owner of each website picks its version."
+        }
+      ],
+      "inferredObjective": "The player knows that websites update third-party JavaScript libraries very slowly, and so does not assume that old clients are gone before an API is turned off.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

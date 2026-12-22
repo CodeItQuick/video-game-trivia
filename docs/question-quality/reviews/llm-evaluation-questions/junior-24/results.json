@@ -1,0 +1,52 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "junior.ts",
+  "seed": "1797969536495",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:59:33.973Z",
+  "results": [
+    {
+      "bank": "llm-evaluation-questions",
+      "file": "junior.ts",
+      "position": 24,
+      "questionKey": "jlsThSOiH13q",
+      "tags": [
+        "Benchmark Validity",
+        "Vote Quality"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The current leaderboard can contain a share of poor votes similar to the 2024 case.",
+          "resolvedBy": "A statement of the share of poor votes on the current leaderboard. A test on the team's own work is still the best step without it."
+        },
+        {
+          "text": "The poor votes are random or they favor one model.",
+          "resolvedBy": "A short definition of a poor-quality vote, such as a random or a careless vote."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks only if the higher rank is a sufficient reason to switch, and a majority of good votes makes the rank correct.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that a 10 percent share of poor votes is sufficient to move a model by up to five places."
+        }
+      ],
+      "inferredObjective": "The player does not treat a small rank gap on a public vote leaderboard as proof that one model is better, and evaluates both models directly before a switch.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

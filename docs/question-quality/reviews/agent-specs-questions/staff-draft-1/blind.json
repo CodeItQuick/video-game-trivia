@@ -1,0 +1,31 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "seed": "1797968822074",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "UklQz3Zj/KxI",
+      "setup": "A 2026 benchmark gave agents design proposals from Kubernetes, React and other projects. Agents had to find the flaws that maintainers raised.",
+      "question": "What share of these flaws did the best agent find?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 45 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 95 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 5 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 80 percent"
+        }
+      ]
+    }
+  ]
+}

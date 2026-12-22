@@ -1,0 +1,55 @@
+{
+  "explanationKey": "WIg5w5PnZVVj",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"The trial must ask for whole apps\" supports the marked answer, in which both models build two past apps. No sentence supports a different answer or reverses the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The need for whole apps, the 16 models, the 45 percent limit and \"a harder set of single functions\" all match the displayed setup and answers. The explanation names no answer by letter or position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason: the team needs whole apps, and scores on single functions \"do not carry over\" to them. Thus only a trial on whole apps measures the necessary ability.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the functions of a past app one at a time learns that results on single functions \"do not carry over\" and that the trial must use \"the size of task that you will give to it\". This shows that a past app cut into functions is still the wrong size of task.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It attributes the 45 percent result to RAL-Bench, then says \"It did not test how to choose a model, so the trial is a conclusion from its result\". The reported findings do not go beyond the evidence claim.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "\"RAL-Bench gave the models no examples, and it used models of 2026\" gives the zero-shot condition and the year, and the text gives the 16 frontier models. The absent Web-Bench detail does not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"test a model on the size of task that you will give to it\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that the models \"will generate whole internal apps from a description\" and that the 99 and 96 percent scores come from single functions. The explanation adds only research details, not facts of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

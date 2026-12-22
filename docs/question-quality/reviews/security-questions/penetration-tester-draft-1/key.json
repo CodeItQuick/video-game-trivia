@@ -1,0 +1,117 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "seed": "1797968828900",
+  "questions": [
+    {
+      "position": 30,
+      "questionKey": "S7wjlxpdhtVk",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Passwords & Authentication",
+        "Passwords"
+      ],
+      "intent": {
+        "learningObjective": "Choose a minimum password length from the range that the studies of length policies tested.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a penetration tester",
+        "requiredKnowledge": [
+          "what a password policy is"
+        ],
+        "essentialContext": [
+          "the standard relies on length and has no required symbols or digits",
+          "the question asks for the minimums of the studied policies"
+        ],
+        "misconceptionTested": "a minimum of about eight characters is enough for a policy that relies on length",
+        "evidenceClaimIds": [
+          "security-28"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A policy that relies on length can keep a very short minimum.",
+            "whyPlausible": "Some old systems do accept passwords of this length.",
+            "whyIncorrect": "The studied length policies had minimums of 12 to 16 characters.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The usual minimum of eight characters is also the minimum of a length policy.",
+            "whyPlausible": "Many password forms ask for at least eight characters.",
+            "whyIncorrect": "The studied length policies started at 12 characters.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A policy without character-class rules needs a very long minimum to be strong.",
+            "whyPlausible": "A longer password is harder to guess.",
+            "whyIncorrect": "The studied policies gave stronger passwords with minimums of 12 to 16 characters.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 87,
+      "questionKey": "RX84iBGQ0b/V",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Phishing"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the phishing susceptibility that remains after training, to decide if a technical control can go.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a penetration tester",
+        "requiredKnowledge": [
+          "what phishing is",
+          "what email filtering does"
+        ],
+        "essentialContext": [
+          "the staff finished the training",
+          "the plan is to remove the email filtering",
+          "the review gives one lower limit for the common susceptibility"
+        ],
+        "misconceptionTested": "trained staff can replace the email filtering",
+        "evidenceClaimIds": [
+          "security-20"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Trained staff almost never fall for a phishing message.",
+            "whyPlausible": "Training programmes do teach staff to find the signs of phishing.",
+            "whyIncorrect": "The review found susceptibility commonly above one in 10 people after training.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Training leaves a small risk that a team can accept.",
+            "whyPlausible": "Training is a real control, so a small remaining risk sounds normal.",
+            "whyIncorrect": "The limit in the review is about three times as high.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Training has almost no effect, so half of the staff still fall for phishing.",
+            "whyPlausible": "A penetration tester often sees phishing succeed at trained companies.",
+            "whyIncorrect": "The review gives a limit of one in 10 people, not one in two.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

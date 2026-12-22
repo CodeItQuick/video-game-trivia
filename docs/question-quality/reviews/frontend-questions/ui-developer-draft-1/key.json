@@ -1,0 +1,61 @@
+{
+  "bank": "frontend-questions",
+  "file": "ui-developer.ts",
+  "seed": "1797968856635",
+  "questions": [
+    {
+      "position": 94,
+      "questionKey": "OrLftP7xnNpi",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Frameworks & Tooling",
+        "Library Updates"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the size of the website sample behind the finding on library lag.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a UI developer",
+        "requiredKnowledge": [
+          "what a client-side library is"
+        ],
+        "essentialContext": [
+          "the study measured the library lag of websites",
+          "the player checks the size of the sample"
+        ],
+        "misconceptionTested": "a study of websites covers only a small sample",
+        "evidenceClaimIds": [
+          "frontend-78"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Researchers examine each website by hand, so the sample is small.",
+            "whyPlausible": "A manual review of a website does limit the size of a sample.",
+            "whyIncorrect": "The study measured over 133,000 websites.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A few thousand popular websites are the usual sample.",
+            "whyPlausible": "A list of the most popular sites is an easy source for a study.",
+            "whyIncorrect": "The sample was more than ten times as large as this range.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An automatic scan covers some tens of thousands of websites.",
+            "whyPlausible": "A scan of this size is already a large study.",
+            "whyIncorrect": "The sample was over 133,000 websites, which is above this range.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

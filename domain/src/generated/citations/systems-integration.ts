@@ -3910,25 +3910,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What did measured availability show for many services?": [
-        {
-            "area": "systems_integration",
-            "claimId": "systems_integration-62",
-            "claim": "Cloud outages often affect several related services, some cascade during resolution, some impacts cross organizational boundaries, and measured availability of many cloud services was below 99 percent",
-            "grade": "moderate",
-            "boundary": "Public outage database, 2013",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 44,
-                    "title": "Cloud Incident Data: An Empirical Analysis",
-                    "url": "https://consensus.app/papers/details/w:9c636ab4-535e-40c1-9db7-6e69f7d665d1/?utm_source=claude_desktop",
-                    "authors": "Lance Fiondella",
-                    "year": 2013
-                }
-            ]
-        }
-    ],
     "What did more client and vendor coordination improve?": [
         {
             "area": "systems_integration",
@@ -9409,6 +9390,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:56e1902b-f1ce-44fc-bb03-60ca06760fde/?utm_source=claude_desktop",
                     "authors": "Wesley K. G. Assunção et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which number is the best basis for your promise?": [
+        {
+            "area": "systems_integration",
+            "claimId": "systems_integration-62",
+            "claim": "Cloud outages often affect several related services, some cascade during resolution, some impacts cross organizational boundaries, and measured availability of many cloud services was below 99 percent",
+            "grade": "moderate",
+            "boundary": "Public outage database, 2013",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Cloud Incident Data: An Empirical Analysis",
+                    "url": "https://consensus.app/papers/details/w:9c636ab4-535e-40c1-9db7-6e69f7d665d1/?utm_source=claude_desktop",
+                    "authors": "Lance Fiondella",
+                    "year": 2013
                 }
             ]
         }

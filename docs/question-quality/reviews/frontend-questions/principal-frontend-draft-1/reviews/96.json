@@ -1,0 +1,120 @@
+{
+  "questionKey": "r9De7P7++VJm",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One study measured the extra delay of packets that waited in full buffers on loaded links. In the cases where such waiting happened, what was the median extra delay?",
+  "inferredObjective": "The player knows the size of load-induced queueing delay (bufferbloat): it can add hundreds of milliseconds, so it can be larger than the base round trip.",
+  "givenInformation": [
+    "A latency study looked at packets that wait in busy network buffers.",
+    "The links were loaded.",
+    "This wait is called queueing.",
+    "The question asks for the median added delay, only for the cases where queueing occurred."
+  ],
+  "explanationOnly": [
+    "The name and the authors of the study.",
+    "The share of all samples that showed high latency variation.",
+    "The name bufferbloat, and the remedies such as active queue management."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall a study of latency variation for internet end users that reported load-induced queueing latency of more than 200 ms in the median when it occurred. Oversized buffers on slow access links make that size plausible.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study measured end-user access links on the public internet, and not data center, backbone or modern fiber links.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The type of link that the study measured, for example consumer access links."
+    },
+    {
+      "text": "The measurements come from a period when large unmanaged buffers on access links were common.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The years of the measurements."
+    },
+    {
+      "text": "The median counts only the cases with queueing, and not all traffic.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Oversized buffers on a slow link can hold hundreds of milliseconds of traffic.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The study measured fast links, such as data center links or modern fiber links, where a full buffer drains in a few milliseconds.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The type of link that the study measured."
+    },
+    {
+      "reading": "The question asks for the median over all packets, most of which do not wait.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"when it occurred\" limit the median to the cases with queueing."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Consumer access links often have oversized buffers. When a transfer fills such a buffer, a delay of several hundred milliseconds is normal, and a published study of end-user latency reports a median above 200 ms.",
+      "assumptions": ["The links are consumer access links.", "The buffers are large and have no active queue management."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known result for end-user links under load, and the setup limits the case to loaded links.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "On a fast link, a buffer drains in a few milliseconds or less, so the typical wait is very short.",
+      "assumptions": ["The links are data center or backbone links."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only for very fast links with small buffers, and the setup does not suggest them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Loaded cable, DSL and mobile links commonly add about 100 ms. Delays above 200 ms are the bad cases, so a median between 50 and 199 ms is a sound estimate.",
+      "assumptions": ["The study measured links with moderate buffers or a higher rate."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The text does not name the link type or the period. A person who knows loaded access links can observe this size, and no given fact makes answer A better.",
+      "resolvedBy": "The type of link and the years of the measurements."
+    },
+    {
+      "answer": "D",
+      "argument": "Modern links with active queue management keep the added delay at a few tens of milliseconds, also under load.",
+      "assumptions": ["The links use active queue management or have small buffers."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only when the buffers are managed well, and the setup does not suggest that.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"A latency study\" and \"loaded links\" do not say which links the study measured or when. The added delay depends on the link rate and the buffer size, so it goes from below 5 ms on a data center link to several hundred milliseconds on an old access link. A player who knows queueing can defend \"50 to 199 ms\" as well as \"Over 200 ms\".",
+      "recommendation": "Add the link type and the period to the setup, for example that the study measured the access links of internet end users, with the years. Add that the buffers were large if the study supports it."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"How much median delay did queueing add when it occurred?\" asks for one number from one study. The setup gives no decision that depends on the number.",
+      "recommendation": "Connect the number to a decision in the question, for example whether the added delay is small or large next to a typical base round trip that the setup states."
+    }
+  ],
+  "verdict": "reword"
+}

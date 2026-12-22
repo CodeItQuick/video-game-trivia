@@ -1,0 +1,28 @@
+{
+  "bank": "agentic-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "/8idCRtNeaBd",
+      "explanationKey": "yY9QYsh6Im9P",
+      "setup": "In a 2025 trial, a coding agent completed 75 percent of your tickets. Each ticket takes a skilled developer less than one hour. Next, you want the agent to build a feature that takes a skilled developer eight hours. The feature needs many different changes. The agent works alone in one run, with no time limit.",
+      "question": "What chance of success do you plan for?",
+      "correctAnswer": "A much lower chance, because the work takes a person much longer",
+      "wrongAnswers": {
+        "a": "About the same chance, because the agent and the code are the same",
+        "b": "About the same chance, because the run has no time limit",
+        "e": "A slightly lower chance, because an agent works faster than a person"
+      },
+      "explanation": "The success of an agent falls steeply with the time that a task takes a skilled person. In a test on 189 timed tasks, 2025 agents completed 70 to 80 percent of the tasks under one hour, and under 20 percent of the tasks over four hours. Your trial has only short tickets, so its 75 percent does not hold for eight hours of work. The same agent and the same code do not change that, because the length of the task is the difference. The study measured other tasks than yours, and newer agents can do longer work. So the low chance for this feature is our conclusion and not a measured result. Before you trust a success rate, compare the length of the tested tasks with the length of the next task.",
+      "evidence": [
+        {
+          "claimId": "agentic_coding-10",
+          "claim": "Agent success falls steeply with how long a task takes a skilled human: 70 to 80 percent on tasks under one hour against under 20 percent on tasks over four hours",
+          "grade": "moderate",
+          "boundary": "2025 frontier agents on 189 human-timed tasks. The 50 percent horizon for Claude 3.7 Sonnet was about 50 minutes. A reanalysis fits a constant failure rate per human minute. `prompting-64` owns the decay by step count"
+        }
+      ]
+    }
+  ]
+}

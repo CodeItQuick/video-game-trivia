@@ -1,0 +1,79 @@
+{
+  "bank": "frontend-questions",
+  "file": "frontend-developer.ts",
+  "seed": "1797968854903",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.550Z",
+  "results": [
+    {
+      "bank": "frontend-questions",
+      "file": "frontend-developer.ts",
+      "position": 17,
+      "questionKey": "DodTyqr1o/G7",
+      "tags": [
+        "Load & Field Performance",
+        "Network Latency"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "D",
+      "confidence": 0.68,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "Variation means the span between the lowest and the highest latency of a connection or test, not the typical difference between consecutive packets.",
+          "resolvedBy": "The definition of variation that the study used."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The samples include connections under load or on slow access links, where queues build up.",
+          "resolvedBy": "What one sample was, and if the connection carried a load when the study measured it."
+        },
+        {
+          "reason": "second-answer",
+          "text": "D: The text does not define variation, and tens of milliseconds is the correct size for typical jitter on consumer links.",
+          "resolvedBy": "The definition of variation and the load on the connection in the study."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "Variation means the span between the lowest and the highest latency of a connection or test, not the typical difference between consecutive packets.",
+          "resolvedBy": "The definition of variation that the study used."
+        },
+        {
+          "text": "The samples include connections under load or on slow access links, where queues build up.",
+          "resolvedBy": "What one sample was, and if the connection carried a load when the study measured it."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Variation is jitter: the typical difference in latency from one packet to the next.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement that variation is the difference between the lowest and the highest latency of one connection."
+        },
+        {
+          "reading": "Variation is the difference in latency between one user and another user.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A statement that the study measured the variation inside one connection."
+        }
+      ],
+      "inferredObjective": "The player knows that latency for real users swings by a large amount, so a test on a fast and steady office network does not show what users get.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

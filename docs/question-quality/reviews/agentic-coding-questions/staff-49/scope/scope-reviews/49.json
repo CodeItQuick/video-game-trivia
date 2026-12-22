@@ -1,0 +1,54 @@
+{
+  "questionKey": "/8idCRtNeaBd",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A coding agent from a 2025 trial, on tickets and a feature that are sized by the time of a skilled developer.",
+      "inEvidence": "2025 frontier agents on 189 human-timed tasks, sized by the time of a skilled human.",
+      "standing": "match",
+      "explanation": "The setup dates the agent with \"In a 2025 trial\", and the boundary says \"2025 frontier agents\". Both size the work by skilled human time. The tickets of one team are a specific example of such tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent completed tickets of less than one hour. Next it gets a feature of eight hours, alone in one run, with no time limit.",
+      "inEvidence": "Success on tasks under one hour is compared with success on tasks over four hours.",
+      "standing": "match",
+      "explanation": "\"Less than one hour\" and \"eight hours\" fall in the two duration groups of the claim, \"under one hour\" and \"over four hours\". The single run, the absent time limit and the many different changes are added details. The correct answer does not rest on them, because its reason is \"the work takes a person much longer\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The chance that the agent completes the work, after a completion rate of 75 percent on short tickets.",
+      "inEvidence": "The agent success rate on tasks, by the time that a skilled human needs.",
+      "standing": "match",
+      "explanation": "\"Completed 75 percent\" and \"chance of success\" are the same measure as \"agent success\". The 75 percent is inside the \"70 to 80 percent\" of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The chance is much lower when the work takes a person much longer.",
+      "inEvidence": "Agent success falls steeply with how long a task takes a skilled human.",
+      "standing": "match",
+      "explanation": "\"A much lower chance\" agrees with \"falls steeply\" and with the drop from 70 to 80 percent to under 20 percent. The word \"because\" gives human task time as the reason for the forecast, and the claim uses the same predictor.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names a 2025 trial and an eight-hour feature. It gives no horizon and no failure model.",
+      "inEvidence": "The boundary limits the result to 2025 frontier agents, gives a 50 percent horizon of about 50 minutes for one model, and leaves the decay by step count to another claim.",
+      "standing": "match",
+      "explanation": "The date limit is in the setup. The answer uses human time and not step count, so it stays out of the subject that `prompting-64` owns. The 50-minute horizon and the constant failure rate per human minute both agree with a much lower chance at eight hours.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The player selects a chance to plan for, and the answer is \"a much lower chance\" with no exact number.",
+      "inEvidence": "Moderate grade, with a large difference between 70 to 80 percent and under 20 percent.",
+      "standing": "match",
+      "explanation": "\"Plan for\" asks for an expectation and not for a guaranteed result. \"Much lower\" is no stronger than the measured difference, and a moderate grade supports an estimate of this type.",
+      "suggestedFix": ""
+    }
+  ]
+}

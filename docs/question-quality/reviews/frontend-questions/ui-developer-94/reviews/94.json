@@ -1,0 +1,109 @@
+{
+  "questionKey": "ovmTjsyFuD8P",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Six months after a new major version of a third-party browser library came out, what share of the 2,000 websites that used the old version moved to the new one, when each website owner controls the version?",
+  "inferredObjective": "The player knows that websites update third-party JavaScript libraries very slowly, and so does not assume that old clients are gone before an API is turned off.",
+  "givenInformation": [
+    "Many websites load the map library of the team.",
+    "The owner of each website picks the version.",
+    "Version 5 came out six months ago.",
+    "About 2,000 websites used version 4 at that time.",
+    "Only version 4 needs the old API.",
+    "The team wants to turn off the old API next month."
+  ],
+  "explanationOnly": [
+    "The name and the numbers of a study that measured how far websites lag behind library releases.",
+    "The advice to measure version 4 traffic before the API is turned off."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Each owner must act to change the version, and a working website gives the owner little reason to act. Websites commonly keep old JavaScript library versions for years, and a major version adds migration work. Six months is short against that lag.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The version does not change unless the website owner changes it.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the owner of each website picks its version."
+    },
+    {
+      "text": "Website owners usually leave a working third-party library at its old version for years.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The move from version 4 to version 5 is a major version change that can need code changes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The team did not run a strong migration campaign with the owners.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement about whether the owners received a shutdown notice. A notice raises the share, but the setup mentions none and slow updates stay the best expectation."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The websites load a shared URL that always serves the newest version.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the owner of each website picks its version."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Some websites have active teams that update dependencies and others are abandoned, so a split near the middle looks sensible.",
+      "assumptions": [
+        "About half of the websites have active developers.",
+        "Active developers update a third-party library within six months."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Active developers also leave a working library alone, so activity does not give an update within six months. Nothing in the setup supports a half share.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Six months is several release cycles for a team that maintains its website, and a new major version brings features and fixes.",
+      "assumptions": [
+        "Most owners watch for library releases and act on them within months."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Websites commonly run library versions that are years old, so most of them do not update within a few months.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The owner must act, the old version still works, and a major version costs migration work. Websites are known to run libraries that are years behind.",
+      "assumptions": [
+        "Owners do not update a working library without a strong reason."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with owner-controlled versions and with the known slow update of client-side libraries on the web.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Many hosted scripts, such as map scripts, come from a URL that the provider updates, so websites get new versions with no work.",
+      "assumptions": [
+        "The websites load an unpinned URL that serves the newest version."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that each owner picks the version, so the newest version does not arrive automatically.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

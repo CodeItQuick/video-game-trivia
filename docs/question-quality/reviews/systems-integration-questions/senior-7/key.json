@@ -1,0 +1,64 @@
+{
+  "bank": "systems-integration-questions",
+  "file": "senior.ts",
+  "seed": "1797969393683",
+  "questions": [
+    {
+      "position": 7,
+      "questionKey": "RMZ9tFTpBMSK",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Integration Failures",
+        "Availability"
+      ],
+      "intent": {
+        "learningObjective": "Base an availability promise on the measured availability of all the cloud services that an integration needs together.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior integration engineer",
+        "requiredKnowledge": [
+          "what availability means",
+          "a chain of services works only when each service works"
+        ],
+        "essentialContext": [
+          "each order needs all three services",
+          "the integration has no fallback",
+          "many cloud services measured below 99 percent",
+          "a year of measurements exists"
+        ],
+        "misconceptionTested": "an integration is as available as its providers promise, or as its weakest service",
+        "evidenceClaimIds": [
+          "systems_integration-62"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The promise of a provider is the availability that the provider delivers.",
+            "whyPlausible": "The promise is in a contract, and the provider pays when it misses the level.",
+            "whyIncorrect": "The study measured many services below 99 percent. Also, three services at 99.9 percent give less than 99.9 percent together.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A chain is as available as its weakest service.",
+            "whyPlausible": "The weakest service does cause the largest part of the lost time.",
+            "whyIncorrect": "An outage of one of the other two services stops the orders too, so the real level is lower.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A good service balances a weak service.",
+            "whyPlausible": "An average is a usual summary of several measurements.",
+            "whyIncorrect": "Each order needs all three services, so the average is higher than the level that the customer sees.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 84,
+      "questionKey": "tc91KRHgjf5w",
+      "setup": "A study ran static analysis on commits that AI coding assistants wrote. For each of five assistants, more than 15 percent of the commits introduced at least one issue. Your manager reads only this result and says: \"The assistants make our code worse than before.\"",
+      "question": "Which number do you need first to test this statement?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The share of commits by people that introduce such an issue"
+        },
+        {
+          "label": "B",
+          "text": "The share of these issues that a later commit removes"
+        },
+        {
+          "label": "C",
+          "text": "The share of these commits that come from your own assistant"
+        },
+        {
+          "label": "D",
+          "text": "The share of these issues that cause a failure in production"
+        }
+      ],
+      "written": {
+        "learningObjective": "Recognize that the rate of static-analysis issues in AI-authored commits needs a baseline before it supports a comparison.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what static analysis is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that a rate alone does not support a claim of 'worse', and asks for the baseline rate of commits by people.",
+        "selectedReason": "'Worse than before' is a comparison. The study gives only the rate for the assistants. The code before the assistants came from people, so the rate of the same issues in commits by people is the missing side of the comparison.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,43 @@
+{
+  "bank": "concurrency-questions",
+  "file": "systems-engineer.ts",
+  "seed": "1797969389192",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:03:00.395Z",
+  "results": [
+    {
+      "bank": "concurrency-questions",
+      "file": "systems-engineer.ts",
+      "position": 33,
+      "questionKey": "7g7hL1uGFRDN",
+      "tags": [
+        "Locks & Deadlock",
+        "Interrupt Deadlocks"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Security impact means only a loss of confidentiality, so a hang is only a reliability bug.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that any local user can trigger the bug and that two bugs of this type got an ID as public vulnerabilities."
+        }
+      ],
+      "inferredObjective": "The player knows that a self-deadlock between an interrupt handler and the code it interrupted hangs the processor, and that a hang which an unprivileged user can trigger is a denial-of-service vulnerability.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

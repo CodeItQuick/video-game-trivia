@@ -1,0 +1,43 @@
+{
+  "bank": "security-questions",
+  "file": "security-analyst.ts",
+  "questions": [
+    {
+      "position": 33,
+      "questionKey": "fuL/V61uM4qz",
+      "setup": "After a full awareness course, 14 percent of employees click the link in a simulated phishing message. Nobody measured the rate before the course. Leadership expected a rate near zero. A systematic review found that phishing susceptibility after training is commonly above 10 percent.",
+      "question": "Which conclusion about the 14 percent does the review support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The course failed, because the rate is above 10 percent"
+        },
+        {
+          "label": "B",
+          "text": "The message was too difficult, because such rates are rare after training"
+        },
+        {
+          "label": "C",
+          "text": "The target was unrealistic, because such rates are common after training"
+        },
+        {
+          "label": "D",
+          "text": "The course worked, because the rate is close to 10 percent"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a click rate after awareness training against the susceptibility that commonly remains.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a simulated phishing message is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can interpret a phishing simulation result against published norms: a residual click rate above 10 percent is normal after training, a near-zero expectation is not realistic, and one rate with no baseline does not show that the course worked or failed.",
+        "selectedReason": "The review says that rates above 10 percent are common after training. A rate of 14 percent is therefore ordinary, and an expectation near zero does not agree with the evidence. Without a baseline, the 14 percent cannot show that the course worked or failed. Answer B says that such rates are rare, which contradicts the review.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

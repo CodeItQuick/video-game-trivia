@@ -1,0 +1,54 @@
+{
+  "questionKey": "a3CipnAI3boz",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI agent that reviews the design proposals of a team. The cited number is about the best agent and the flaws that maintainers of open-source projects raised.",
+      "inEvidence": "Agents that review design proposals, compared with maintainer critiques in historical RFC reviews from Kubernetes, React, Rust, TVM and vLLM.",
+      "standing": "match",
+      "explanation": "The team is one example of the use of an agent on design proposals. The setup attributes the 44 percent to 'maintainers of open-source projects', which is the group that was studied, and does not claim that rate for the team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An agent reviews design proposals, authors confirm 9 of 10 reported flaws, and a colleague wants to stop the expert reviews.",
+      "inEvidence": "Agents reviewed design proposals, and their output was matched against the critiques that expert reviewers raised.",
+      "standing": "match",
+      "explanation": "The activity is the same: an agent reviews a design proposal in the place of an expert. The 9 of 10 confirmation is a detail of the scenario and is not presented as a research result. The finding still applies to the decision to stop the expert reviews.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The flaws that the agent missed, shown by the 44 percent of maintainer flaws that the best agent found.",
+      "inEvidence": "The share of the critiques raised by maintainers that the agent matched: 44.4 percent for the best agent.",
+      "standing": "match",
+      "explanation": "The share of expert critiques that an agent matched is a measure of what it finds and what it misses. The question keeps this measure apart from the share of reported flaws that are real, and that difference is the point of the correct answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "An agent can miss many flaws that experts raise, so the confirmed reports do not justify the end of the expert reviews.",
+      "inEvidence": "Agents find few of the deficiencies that expert reviewers find in a design proposal.",
+      "standing": "match",
+      "explanation": "Both say that the agent leaves out a large part of what expert reviewers find. The question does not reverse the comparison and adds no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names a 2026 benchmark, the best agent and maintainers of open-source projects. It does not name the absence of execution feedback.",
+      "inEvidence": "One 2026 benchmark on RFCs from five projects, without execution feedback. The about-half rate also appears on requirements documents.",
+      "standing": "match",
+      "explanation": "The setup gives the year, the single benchmark and the source of the flaws. The absence of execution feedback does not change the answer, because the answer is that the 9 of 10 number does not measure missed flaws.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'In a 2026 benchmark, the best agent found 44 percent'. The correct answer states only that the 9 of 10 number says nothing about missed flaws.",
+      "inEvidence": "Moderate grade, one benchmark, 44.4 percent for the best agent.",
+      "standing": "match",
+      "explanation": "The setup reports the number as the result of one benchmark in the past tense and does not make it a general rate. The firm wording of the answer is about what the 9 of 10 number measures, which follows from the setup, and not about the size of the research effect.",
+      "suggestedFix": ""
+    }
+  ]
+}

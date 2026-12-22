@@ -1,0 +1,28 @@
+{
+  "bank": "concurrency-questions",
+  "file": "systems-engineer.ts",
+  "questions": [
+    {
+      "position": 33,
+      "questionKey": "7g7hL1uGFRDN",
+      "explanationKey": "KI7o7bJn/6tC",
+      "setup": "In your Linux driver, an interrupt handler can wait for a spinlock that the interrupted code on the same processor holds. Any local user can trigger this. A tool found 76 unknown kernel deadlocks of this type. Developers fixed 46, and two got an ID as public vulnerabilities. The security team asks about the impact.",
+      "question": "Which impact do you report for your driver?",
+      "correctAnswer": "Denial of service, because a user can make the processor hang",
+      "wrongAnswers": {
+        "a": "No security impact, because the bug does not expose any data",
+        "b": "Memory corruption, because two pieces of code use one lock",
+        "e": "Higher privileges, because a user can run code in the kernel"
+      },
+      "explanation": "The handler waits for the lock, and the interrupted code cannot continue to release it. The processor hangs. Any local user can cause this, so the bug is a denial of service. That no data leaks is true, but availability is a part of security too. A tool found 76 unknown deadlocks of this type in the Linux kernel. Developers confirmed 53 and fixed 46, and two received CVE IDs. In a second study, 16 of 203 confirmed lock misuses in C systems code received CVE IDs. So most such bugs received no ID, and the impact on your driver is our conclusion from who can trigger it. When you find a deadlock, ask who can cause it.",
+      "evidence": [
+        {
+          "claimId": "concurrency-67",
+          "claim": "Lock misuse is a security problem as well as a correctness one: misplaced or missing locks cause denial of service and memory corruption and receive CVE IDs",
+          "grade": "moderate",
+          "boundary": "203 confirmed lock misuses in OpenSSL, the Linux kernel, PostgreSQL, MariaDB and others, with 16 CVE IDs assigned [6]. 76 previously unknown interrupt-based deadlocks in the Linux kernel, 53 confirmed, 46 fixed and 2 CVE IDs [7]. C systems code"
+        }
+      ]
+    }
+  ]
+}

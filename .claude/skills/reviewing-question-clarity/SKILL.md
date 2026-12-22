@@ -114,11 +114,11 @@ that resolves it. There are four reasons:
 - `no-answer`: no answer is `defensible`.
 
 A stated fact, prior knowledge and an `edge-case` answer do not fail a question. The
-schema check rejects a `keep` on a question that fails, and a `keep` with a blocker
-or a major finding.
+schema check rejects a `keep` on a question that fails, a `keep` with a blocker or a
+major finding, and a `keep` with another reading that the text does not remove.
 
 The script also prints each other reading with the information that removes it, and
-each question that a person who does not know the subject can answer. Last, it names
+tells if that information is in the text. It prints each question that a person who does not know the subject can answer. Last, it names
 the questions that need a second review.
 
 ### 6. Run a second review on each conflict
@@ -238,7 +238,8 @@ node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs --coun
 ```
 
 It prints one group of counts for each version of the brief, and a question counts one
-time in a version. New words make a new `questionKey`, so a reworded question counts again. A group holds, by bank, by topic and by defect category: the questions reviewed, the
+time in a version. If a question has more than one result in a version, the newest `date` in
+`results.json` counts, and a file with no date is the oldest. New words make a new `questionKey`, so a reworded question counts again. A group holds, by bank, by topic and by defect category: the questions reviewed, the
 questions where the reviewer chose an answer that is not the key, and the
 questions with a verdict that is not `keep`. A topic is a tag of the question. A
 defect category is one of the nine requirements of
@@ -252,7 +253,7 @@ the schema: each field is required, and no other field is allowed.
 | Field | Holds |
 |---|---|
 | `questionKey` | The key of the question, from `blind.json` |
-| `promptVersion` | The version of the brief: `reviewer-brief-6` |
+| `promptVersion` | The version of the brief: `reviewer-brief-7` |
 | `paraphrase` | The question in the words of the reviewer |
 | `inferredObjective` | What the question appears to test |
 | `givenInformation` | The facts that the text gives |
@@ -260,7 +261,7 @@ the schema: each field is required, and no other field is allowed.
 | `selectedAnswer`, `selectedReason`, `confidence` | The label that the reviewer chose, the reason, and a number from 0 to 1 |
 | `answerableWithoutKnowledge` | `true` when a careful reader who never worked with software can find this answer |
 | `assumptions` | Each thing that the answer needs: `text`, `kind` (`stated`, `prior-knowledge` or `missing`), `changesAnswer`, `resolvedBy`. The only place for a missing fact |
-| `otherReadings` | Each other reasonable reading: `reading`, the `answer` that it leads to, `resolvedBy` |
+| `otherReadings` | Each other reasonable reading: `reading`, the `answer` that it leads to, `removedByText`, `resolvedBy`. The schema check rejects a `keep` when the text does not remove a reading |
 | `answerDefenses` | Each of the four answers one time: `answer`, `argument`, `assumptions`, `contradictsScenario`, `standing` (`defensible`, `edge-case` or `wrong`), `reason`, `resolvedBy` |
 | `strongestCompetitor` | The label of the best answer after the selected one |
 | `comparisons` | Each comparing word of the question: `word`, `decidedBy`, `isStated`, `changesAnswer`, `resolvedBy` |
@@ -280,6 +281,7 @@ before you keep it:
    A second grader compared version 1 with `reviewer-brief-2` on 2026-12-22: each named 10 of 11, and each had 8 in `findings`.
    A third grader compared version 2 with `reviewer-brief-4` on 2026-12-22: 9 and 10 of 11, with 8 and 9 in `findings`.
    A fourth grader compared version 4 with `reviewer-brief-6` on 2026-12-22: 10 and 9 of 11, with 9 and 8 in `findings`. The one difference, a scenario that adds nothing, is a borderline decision of the grader.
+   A fifth grader read the reviews of `reviewer-brief-7` on 2026-12-22: 10 of 11, with 9 in `findings`.
 4. Count the verdict `keep` in each set. See the table.
 
 A change to `references/objective-brief.md` is a new `OBJECTIVE_PROMPT_VERSION`.
@@ -302,6 +304,7 @@ types, of questions 9 and 10, and those two flags look correct.
 | `reviewer-brief-5`, dropped | 1 | 7, fifth draft (`corrected-questions-brief-5`) |
 | `reviewer-brief-6` | 0 | 3, fifth draft (`corrected-questions-brief-6`) |
 | `reviewer-brief-6`, after a redraft of four | Not measured again | 10: see below (`corrected-questions-brief-6-redraft`) |
+| `reviewer-brief-7` | 0 | 6, one run of all ten on that redraft (`corrected-questions-brief-7`) |
 
 The rows with "after" a draft are the work loop and not a measure of the brief, because the new drafts
 answer the findings of the reviews. The target of QUIZ-1264 is eight, and the loop reached
@@ -313,6 +316,10 @@ does. Version 4 asked for one, and the fifth draft was written for that rule. Ve
 gave a `major` finding on `distractor-quality` to corrected questions 2, 3, 5 and 8, and
 the same finding again in a second run of those four. QUIZ-1276 then
 gave those four new wrong answers.
+
+**Compare `reviewer-brief-7` with 7, and not with 10.** Version 6 gave `keep` to seven of the
+same texts in its first run, and to ten after a second run. Version 7 rejects a `keep` when
+the text does not remove another reading. In its run, no `keep` had such a reading.
 
 **The row of 10 is the work loop too.** Each of the four redrafts got `keep` in two runs of
 two, after one to five drafts. Questions 4, 9 and 10 got `reword` in the first run and
@@ -405,7 +412,7 @@ a blind review, and never give a blind reviewer `explanations.json`.
 
 The script adds each status to `explanation-results.json`. Commit that file with
 `explanations.json` and `explanation-reviews/`. The approval belongs to
-`explanationKey`, a hash of the setup, the question, the answers and the explanation.
+`explanationKey`, a hash of the setup, the question, the answers, the explanation and the evidence claim ids.
 So each rewrite removes the approval, also a cosmetic one that keeps the `id`. Rule
 QQ031 of `npm run check-questions -- --since main` fails a new or changed question that
 has no explanation or no approval.

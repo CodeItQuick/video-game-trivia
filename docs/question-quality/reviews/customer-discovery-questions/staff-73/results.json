@@ -1,0 +1,49 @@
+{
+  "bank": "customer-discovery-questions",
+  "file": "staff.ts",
+  "seed": "1797970163736",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:10:06.800Z",
+  "results": [
+    {
+      "bank": "customer-discovery-questions",
+      "file": "staff.ts",
+      "position": 73,
+      "questionKey": "nidTzCh8YSy6",
+      "tags": [
+        "Stakeholders & Users",
+        "Requirements Change"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The weights are supported if they record how much research attention each cause got.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the model forecasts requirements change, so a weight must stand for an effect on change."
+        },
+        {
+          "reading": "The three causes are complete because the case studies found them in industry.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says 'most changes', which leaves other causes."
+        }
+      ],
+      "inferredObjective": "The player can separate evidence that a factor exists from evidence of how much it matters. The player knows that a count of papers that name a cause does not measure how many changes the cause produces.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "seed": "1797970219338",
+  "questions": [
+    {
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX",
+      "setup": "The email filter of a client stops 90 of every 100 phishing messages. Before a training course, employees fell for 24 percent of the messages that passed the filter. After the course, they fall for 12 percent. A systematic review found that phishing susceptibility, which studies measure in different ways, commonly stays above 10 percent after training. The client now wants to remove the filter, because the employees are trained. Assume that employees fall for the same share of the messages that the filter now stops.",
+      "question": "How many phishing messages succeed under this plan, compared with before the course?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About five times as many, because employees see ten times the messages"
+        },
+        {
+          "label": "B",
+          "text": "About as many, because the training makes up for the filter"
+        },
+        {
+          "label": "C",
+          "text": "About ten times as many, because the filter stops no messages"
+        },
+        {
+          "label": "D",
+          "text": "About half as many, because employees fall for half the share"
+        }
+      ]
+    }
+  ]
+}

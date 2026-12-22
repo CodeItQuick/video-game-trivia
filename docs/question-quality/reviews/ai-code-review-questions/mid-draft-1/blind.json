@@ -1,0 +1,31 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "mid.ts",
+  "seed": "1797968823187",
+  "questions": [
+    {
+      "position": 84,
+      "questionKey": "idMDbYGHS8hC",
+      "setup": "You decide if AI commits need static analysis. Researchers analyzed 302,600 such commits from five assistants between 2024 and 2026.",
+      "question": "What share of commits from each assistant introduced an issue?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Under 1 percent"
+        },
+        {
+          "label": "B",
+          "text": "Over 15 percent"
+        },
+        {
+          "label": "C",
+          "text": "1 to 5 percent"
+        },
+        {
+          "label": "D",
+          "text": "6 to 15 percent"
+        }
+      ]
+    }
+  ]
+}

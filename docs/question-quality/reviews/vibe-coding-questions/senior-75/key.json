@@ -1,0 +1,65 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1797970371443",
+  "questions": [
+    {
+      "position": 75,
+      "questionKey": "snqrzI/U5roq",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Violation Count"
+      ],
+      "intent": {
+        "learningObjective": "Choose a test that finds the accessibility faults of generated interfaces that a syntax checker cannot see.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior developer who uses generated code",
+        "requiredKnowledge": [
+          "blind people use a screen reader",
+          "what alt text is",
+          "a rule for code does not judge the meaning of a text"
+        ],
+        "essentialContext": [
+          "the goal is pages that blind people can use",
+          "the checker tests the code against rules and found few faults",
+          "the faults to find are texts that are present and do not help the user"
+        ],
+        "misconceptionTested": "a stricter automated checker finds what the first checker missed",
+        "evidenceClaimIds": [
+          "vibe_coding-73",
+          "vibe_coding-77"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A larger set of rules finds the faults that the first checker missed.",
+            "whyPlausible": "A larger set of rules does find more faults in the code.",
+            "whyIncorrect": "The alt text of the example is present and correct as code, so a rule for the code accepts it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An alt text that is unique describes its image.",
+            "whyPlausible": "A model that writes one general text for each image does repeat it, and the script finds the repetition.",
+            "whyIncorrect": "The script compares the texts with each other and not with the images. A text that occurs one time can still say nothing about its image.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A page that works with the keyboard works for blind people.",
+            "whyPlausible": "Many blind people use the keyboard, and this test does find links and buttons that they cannot reach.",
+            "whyIncorrect": "The tester sees the chart on the screen and does not hear or read its alt text.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

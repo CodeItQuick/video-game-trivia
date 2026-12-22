@@ -1,0 +1,31 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "seed": "1797970038149",
+  "questions": [
+    {
+      "position": 77,
+      "questionKey": "jp4XD88+C6uK",
+      "setup": "Your team wants to use a public AI app from a model hub. A colleague says that it needs no security check, because the hub made it public. A 2026 scan of over 970,000 public AI apps on model hubs found thousands that leaked credentials. It found hundreds with flaws that let an attacker run code, and tens with a planted backdoor.",
+      "question": "Which reply to the colleague does the scan support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Problems are rare in public hub apps, so this app needs no check"
+        },
+        {
+          "label": "B",
+          "text": "Most public hub apps have one of these problems, so this app probably does too"
+        },
+        {
+          "label": "C",
+          "text": "Some public hub apps have these problems, so being public does not clear this app"
+        },
+        {
+          "label": "D",
+          "text": "The scan covered the public hub apps, so the hub removed the apps with problems"
+        }
+      ]
+    }
+  ]
+}

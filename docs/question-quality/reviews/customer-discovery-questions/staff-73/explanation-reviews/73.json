@@ -1,0 +1,55 @@
+{
+  "explanationKey": "ozHdlxlngZkH",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says \"these causes are a good first list\" and that the paper count \"gives no weight and also no order of the weights\". Both parts match the marked answer, and no sentence supports another answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The three causes, the industrial case studies, the 2012 review, the five papers and the count of papers that name a cause are all in the setup. It names no answer by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason for each part. The causes are a first list because change \"comes mostly from\" them. The weights fail because the number of papers \"shows what researchers looked at\" and \"does not show how much change the cause brings\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer accepts the order of the weights. The explanation rejects it directly: a count of papers does not measure the change from a cause, \"so it gives no weight and also no order of the weights\". It also answers the complete list with \"'mostly' leaves other causes\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are attributed to \"Industrial case studies\" and \"a review of 2012\", and they match the evidence. The judgment is marked: \"The studies did not test a forecast model, so this judgment of the model is our conclusion.\" The last sentence reads as advice, not as a result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives each limit in the boundary: \"Industrial case studies\", the year 2012 and \"only five papers with empirical data\". It adds that \"Newer papers can also exist\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It ends with an action for work: \"Before you put published numbers into a model, ask what each number counts.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the three causes, \"most changes came from these causes\", the five papers and the weights by \"the number of papers that name it\". The explanation adds only the meaning of a paper count, which is subject knowledge.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "mid.ts",
+  "seed": "1797968857800",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.785Z",
+  "results": [
+    {
+      "bank": "llm-evaluation-questions",
+      "file": "mid.ts",
+      "position": 42,
+      "questionKey": "fEBZKvDXs/yW",
+      "tags": [
+        "Benchmark Validity",
+        "Label Noise"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The percentages are a change in the measured accuracy, in percentage points or relative to the score. The text does not say which.",
+          "resolvedBy": "The metric and the unit of the movement"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "\"Lower limit\" is the smallest movement that the audit can detect, not the low end of the range that it reported.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "Words that say that the audit reported a range and that the question asks for its low end"
+        }
+      ],
+      "inferredObjective": "The player recalls one number from one study. At best, the player knows that label noise moves a benchmark score by a few percent, which is enough to matter when two models are close.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    }
+  ]
+}

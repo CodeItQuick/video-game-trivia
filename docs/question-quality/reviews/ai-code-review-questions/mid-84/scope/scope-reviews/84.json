@@ -1,0 +1,54 @@
+{
+  "questionKey": "tc91KRHgjf5w",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Commits that AI coding assistants wrote, for each of five assistants. The manager applies the result to \"our code\", and the answer asks for commits by people.",
+      "inEvidence": "302,600 verified AI-authored commits from 6,299 repositories and five assistants.",
+      "standing": "match",
+      "explanation": "The setup gives the studied group correctly: \"commits that AI coding assistants wrote\" and \"each of five assistants\". The boundary names only \"AI-authored commits\", so commits by people are the group that is missing. The answer asks for that number and does not state a value for it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A study ran static analysis on the commits, and a manager reads only the headline result and makes a comparison with the time before the assistants.",
+      "inEvidence": "Static analysis of AI-authored commits in repositories, 2024-26.",
+      "standing": "match",
+      "explanation": "The setup describes the same study situation. The manager is an added scenario detail. The finding still applies, because the scenario is about how to read that result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of commits that introduced at least one issue that static analysis finds. The answer asks for the same measure, \"such an issue\", for commits by people.",
+      "inEvidence": "More than 15 percent of commits from every studied assistant introduced at least one static-analysis issue.",
+      "standing": "match",
+      "explanation": "The question keeps the measure of the claim: \"introduced at least one issue\" from \"static analysis\". The words \"such an issue\" keep the comparison on that same measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The result alone does not show that the assistants make the code worse. A comparison number is necessary first.",
+      "inEvidence": "The claim gives a rate for AI-authored commits only. It gives no rate for commits by people and no change over time.",
+      "standing": "match",
+      "explanation": "The question does not state that assistants are better or worse than people. It treats the statement \"worse than before\" as untested, and the claim contains no comparison that tests it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that static analysis found the issues. It does not say that most are code smells or that they are not confirmed failures.",
+      "inEvidence": "The issues are mostly code smells, and they \"are analyser findings, not confirmed failures\".",
+      "standing": "match",
+      "explanation": "The omitted limit does not change the answer. The limit makes the wrong answer about failures in production a useful later question, but that number describes only the AI commits and gives no comparison with \"before\". The same is true of the wrong answer about issues that a later commit removes. The evidence thus supports neither one as the first number.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports the result as the result of one study, and the answer names a number that is necessary to test a statement.",
+      "inEvidence": "Grade moderate, from one large set of commits and five assistants.",
+      "standing": "match",
+      "explanation": "The words \"A study ran\" and \"more than 15 percent\" say no more than the claim. The answer asks for more evidence and does not add a conclusion, so it is not more certain than a moderate grade permits.",
+      "suggestedFix": ""
+    }
+  ]
+}

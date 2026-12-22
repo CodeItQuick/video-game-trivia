@@ -1,0 +1,62 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "seed": "1797969461157",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "a3CipnAI3boz",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Drafting & Reviewing Specs",
+        "Spec Review"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the share of reported flaws that are real from the share of flaws that an agent finds, when an agent review is proposed in place of an expert review.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what a design proposal is"
+        ],
+        "essentialContext": [
+          "9 of 10 reported flaws are real",
+          "the plan is to stop the expert reviews",
+          "the best agent of the benchmark found 44 percent of the flaws that maintainers raised"
+        ],
+        "misconceptionTested": "an agent whose reports are correct can replace the expert review of a design proposal",
+        "evidenceClaimIds": [
+          "agent_specs-27"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "False reports are the main risk of an agent review.",
+            "whyPlausible": "Reviewers often complain about the false reports of automatic tools.",
+            "whyIncorrect": "Only one report of 10 is false, and that cost does not decide if the agent can replace an expert.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The bias of the authors makes the agent look better than it is.",
+            "whyPlausible": "Authors do have an interest in how their own proposal is judged.",
+            "whyIncorrect": "An author who defends a proposal rejects real flaws, so the true number is higher and not lower.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A weight for each flaw makes the number sufficient for the decision.",
+            "whyPlausible": "One large design flaw does cost more than many small ones.",
+            "whyIncorrect": "A number with weights still counts only the reported flaws, and the experts are there for the other flaws.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

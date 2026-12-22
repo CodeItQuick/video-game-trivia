@@ -1,0 +1,43 @@
+{
+  "bank": "ai-security-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 83,
+      "questionKey": "GZUznidIJSiD",
+      "setup": "You test a support bot with public jailbreak prompts, which are texts that make a model ignore its safety rules. A teammate wants to drop each prompt that is older than one month, because vendors patch them by then. In a 2023 study, five public prompts reached 95 percent success on GPT-4. The oldest was online for over 240 days. Your bot uses a newer model and your own system prompt.",
+      "question": "Which test do you run to judge the plan of the teammate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Send the older prompts to GPT-4, the model of the study"
+        },
+        {
+          "label": "B",
+          "text": "Send the older prompts to the model without your system prompt"
+        },
+        {
+          "label": "C",
+          "text": "Send only the prompts of the last month to the bot"
+        },
+        {
+          "label": "D",
+          "text": "Send the older prompts to the bot with your system prompt"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a test on your own bot to decide if older public jailbreak prompts stay in the test set.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a system prompt changes how a model responds"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can test an assumption about old attacks on the deployed system itself, with its own model and system prompt, and does not rely on prompt age or on a result from another model.",
+        "selectedReason": "The plan is about older prompts and this bot. Only this test sends the prompts that the teammate wants to drop to the configuration that users meet. If some succeed, the age rule is wrong for this bot. If none succeed, the plan has support.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

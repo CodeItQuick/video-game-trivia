@@ -1,0 +1,54 @@
+{
+  "questionKey": "RMZ9tFTpBMSK",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An integration that calls three public cloud services for each order.",
+      "inEvidence": "Cloud services with outages in a public outage database, 2013.",
+      "standing": "match",
+      "explanation": "The three public cloud services are one specific case of the cloud services that the claim describes. The setup says 'many cloud services', which is the same quantity as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each order needs all three services, there is no fallback, and the team has a year of its own measurements.",
+      "inEvidence": "Outages often affect several related services, and some impacts cross organizational boundaries.",
+      "standing": "match",
+      "explanation": "The integration depends on services of other organizations, and the claim covers impacts that cross those boundaries. The missing fallback and the year of measurements are scenario details. The finding still applies with them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The measured share of time with all three services available.",
+      "inEvidence": "Measured availability of cloud services, and outages that affect several related services.",
+      "standing": "match",
+      "explanation": "Both sides are about measured availability. The study did not report a joint availability for three services, but the setup makes that measure necessary because each order calls all three with no fallback. The claim that outages often affect several related services agrees with a joint measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Measured availability can be lower than the promised 99.9 percent, so the promise to the customer must rest on measurement.",
+      "inEvidence": "Measured availability of many cloud services was below 99 percent.",
+      "standing": "match",
+      "explanation": "A measured value below 99 percent is lower than the 99.9 percent in the setup. The finding points away from the provider promises and toward measurement, as the correct answer does. The claim does not say what the studied providers promised, and the question does not say that it does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names 'a study of public outage data from 2013'.",
+      "inEvidence": "Public outage database, 2013.",
+      "standing": "match",
+      "explanation": "The setup gives both the source and the year. The answer uses the team's own measurements and not the 2013 figure, so the age of the data does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks for the 'best basis' for the promise among four numbers.",
+      "inEvidence": "Moderate grade, with 'often', 'some' and 'many' in the claim.",
+      "standing": "match",
+      "explanation": "'Best basis' compares the four options and does not promise a result. The setup reports the study in the past tense with 'many', which is no stronger than the claim.",
+      "suggestedFix": ""
+    }
+  ]
+}

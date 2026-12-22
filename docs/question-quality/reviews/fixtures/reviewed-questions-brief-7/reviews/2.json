@@ -1,0 +1,117 @@
+{
+  "questionKey": "gu7txBcOzAou",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model never saw our internal Python library in training. Which one action does the most to let it write correct code that calls that library?",
+  "inferredObjective": "The player knows that a model lacks knowledge of a private API, and that the fix is to put the API's reference material in the context, not to change the prompt style or the sampling settings.",
+  "givenInformation": [
+    "The library is internal, niche and written in Python.",
+    "No public model was trained on the library.",
+    "The goal is that a model writes code that uses the library."
+  ],
+  "explanationOnly": [
+    "Without the documentation, a model tends to invent function names and parameters that look plausible.",
+    "Step-by-step reasoning and a lower temperature change how the model uses what it knows, and add no new facts.",
+    "Studies of code generation for private or rarely used libraries report gains from documentation retrieval."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The model lacks facts about the library's functions and signatures. Only the API documentation supplies those facts. The other three answers leave the model to guess the API.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "No public model was trained on the library, so the model does not know its API.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The library has API documentation that is accurate enough to use. Answer D itself implies that it exists.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Retrieved documentation is placed in the model's context, where the model can use it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The longer description can itself include the library's functions and signatures.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "Answer A says that the description is of the task, not of the library."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A vague request gives poor code. More detail about the inputs, the outputs and the constraints tells the model what to build, and the author can mention library details in it.",
+      "assumptions": [
+        "The longer description contains the names and signatures of the library's functions."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A description of the task says what to build. It does not tell the model which functions the library has, and that is the gap that the setup states.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Step-by-step reasoning helps a model on multi-step code tasks, and it can plan the calls before it writes them.",
+      "assumptions": [
+        "The model already knows the library's API and fails only at the logic."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that no model was trained on the library. Reasoning cannot produce the names of functions that the model never saw.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A lower temperature makes the output less random, so the model picks its most probable tokens and invents fewer unusual names.",
+      "assumptions": [
+        "The correct API calls are already the most probable output of the model."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "For an unseen library, the most probable output is still a guess. A lower temperature makes the same wrong guess more consistent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The documentation gives the model the real functions, parameters and return types that training did not give it.",
+      "assumptions": [
+        "The library has usable API documentation.",
+        "The retrieved text goes into the model's context."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that supplies the facts that the setup says are absent.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most helps",
+      "decidedBy": "How much the action increases the chance that the code calls the library's real API correctly. The text does not state this criterion, but the setup points to it.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the aim is code that calls the library correctly. Other reasonable criteria, such as code that runs or less rework, give the same answer."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that \"no public model was trained on\" the library, so the problem is absent knowledge of the library. \"Asking the model to think step by step\" and \"A lower sampling temperature\" add no information about the library, and a person with some knowledge sees that at once. Only \"A longer description of the task\" is a credible wrong answer. Answer D is also the only answer that names the library.",
+      "recommendation": "Replace answers B and C with actions that also appear to give the model knowledge of the library but give less of what it needs, for example material about the library that does not show its functions and signatures."
+    }
+  ],
+  "verdict": "reword"
+}

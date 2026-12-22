@@ -1,0 +1,63 @@
+{
+  "bank": "security-questions",
+  "file": "security-analyst.ts",
+  "seed": "1797969337082",
+  "questions": [
+    {
+      "position": 33,
+      "questionKey": "fuL/V61uM4qz",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Phishing"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a click rate after awareness training against the susceptibility that commonly remains.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a security analyst",
+        "requiredKnowledge": [
+          "what a simulated phishing message is"
+        ],
+        "essentialContext": [
+          "the rate after the course is 14 percent",
+          "nobody measured the rate before the course",
+          "leadership expected a rate near zero",
+          "the review found susceptibility commonly above 10 percent"
+        ],
+        "misconceptionTested": "a full awareness course brings phishing susceptibility near zero",
+        "evidenceClaimIds": [
+          "security-20"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A rate near the number in the review shows that the course had an effect.",
+            "whyPlausible": "The result looks normal beside the review, and normal sounds like success.",
+            "whyIncorrect": "Nobody measured the rate before the course, so the 14 percent can be the same as before.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The 10 percent in the review is a limit that a good course stays below.",
+            "whyPlausible": "Security reports often use a threshold as a pass mark.",
+            "whyIncorrect": "The review reports that rates above 10 percent are common after training. It does not set a target.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Trained employees rarely click, so a high rate comes from the test.",
+            "whyPlausible": "The difficulty of a simulated message does change the click rate.",
+            "whyIncorrect": "The review found such rates commonly after training, so the rate gives no sign of an unusual message.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "questionKey": "/8idCRtNeaBd",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A coding agent finished three quarters of tickets that each take a skilled developer under an hour. The same agent will now try, alone and in one run, a feature that takes a skilled developer eight hours. How does the expected chance of success compare with 75 percent?",
+  "inferredObjective": "The player knows that the success rate of a coding agent falls steeply as the human time for the task grows, so a rate measured on short tickets does not transfer to a long feature.",
+  "givenInformation": [
+    "The agent completed 75 percent of the tickets in a trial.",
+    "Each ticket takes a skilled developer less than one hour.",
+    "The next task takes a skilled developer eight hours.",
+    "The feature needs many different changes.",
+    "The agent works alone, in one run, with no time limit."
+  ],
+  "explanationOnly": [
+    "The trial was in 2025."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Agent success falls strongly as the time that a skilled person needs for the task grows. Eight hours is at least eight times the length of the measured tickets, and many different changes in one unattended run give errors more places to occur and add up.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The feature is much longer for a skilled person than the measured tickets.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The same agent does the feature, not a much stronger later one.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No person corrects the agent or splits the work during the run.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The human time for a task is a good predictor of agent success, and success falls steeply with it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The feature is a set of independent small changes, each like a trial ticket, so the 75 percent rate holds for each change.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks for the success of the one feature in one run. All the changes must succeed, so the chance for the whole is still much lower." },
+    { "reading": "The trial was in 2025, so the agent that builds the feature is a newer and stronger one.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says 'the agent', which is the agent of the trial." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A longer task is somewhat harder, and the speed of the agent offsets most of the extra length.", "assumptions": ["Speed offsets the difficulty of a longer task."], "contradictsScenario": false, "standing": "wrong", "reason": "Speed does not reduce the number of steps at which the agent can go wrong. The task is at least eight times longer, so the fall is large, not slight.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The trial measured this agent on this code, which is the best local evidence available, so its rate is the natural estimate.", "assumptions": ["Success depends on the agent and the code, and not on the size of the task."], "contradictsScenario": true, "standing": "wrong", "reason": "The trial measured only tickets under one hour. The new task differs in length and in the number of changes, and both lower success.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The time that a skilled person needs tracks agent success closely. An eight-hour feature is far outside the measured range, and an unattended run lets errors add up.", "assumptions": ["Agent success falls steeply with the human time for the task."], "contradictsScenario": false, "standing": "defensible", "reason": "The scenario gives the large change in human time, and people who use agents know that long tasks fail far more often than short ones.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Long tasks often fail because the agent runs out of time or budget. Without a limit, the agent can continue and correct itself until the work is complete.", "assumptions": ["Time is the main cause of failure on long tasks."], "contradictsScenario": false, "standing": "wrong", "reason": "Agents fail on long work because of wrong decisions, lost context and early claims of completion. More time does not remove these causes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "slightly lower / much lower / about the same", "decidedBy": "The 75 percent completion rate of the trial is the baseline, and the size of the fall decides between the answers.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "The reason does not support the claim. 'An agent works faster than a person' is a reason for an equal or higher chance, not for 'a slightly lower chance', so a player can drop the answer on its logic alone. Answers B and D stay plausible.",
+      "recommendation": "Give answer A a reason that supports a small fall, for example that the feature has only a few more steps than a ticket."
+    }
+  ],
+  "verdict": "keep"
+}

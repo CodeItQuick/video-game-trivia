@@ -2273,25 +2273,6 @@ exports.citations = {
             ]
         }
     ],
-    "What did automated per-instance tuning save without breaching service levels?": [
-        {
-            "area": "databases",
-            "claimId": "databases-73",
-            "claim": "Buffer-pool memory is the usual bottleneck of a cloud OLTP instance, and tuning it per instance cut memory 17 percent across 10,000 production instances without breaching response-time limits",
-            "grade": "moderate",
-            "boundary": "Over 10,000 OLTP cloud instances at one provider; buffer pool is the memory bottleneck there",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 86,
-                    "title": "iBTune: Individualized Buffer Tuning for Large-scale Cloud Databases",
-                    "url": "https://consensus.app/papers/details/81437a90fbef5cdd9a06b9982ee9592b/?utm_source=claude_desktop",
-                    "authors": "Jian Tan et al.",
-                    "year": 2019
-                }
-            ]
-        }
-    ],
     "What did automatic index management find to reclaim?": [
         {
             "area": "databases",
@@ -8629,6 +8610,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/4e6ffcf1a9c35b9f9f5626f331ce066f/?utm_source=claude_desktop",
                     "authors": "Haochen He et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which objection to this plan does the result support?": [
+        {
+            "area": "databases",
+            "claimId": "databases-73",
+            "claim": "Buffer-pool memory is the usual bottleneck of a cloud OLTP instance, and tuning it per instance cut memory 17 percent across 10,000 production instances without breaching response-time limits",
+            "grade": "moderate",
+            "boundary": "Over 10,000 OLTP cloud instances at one provider; buffer pool is the memory bottleneck there",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "iBTune: Individualized Buffer Tuning for Large-scale Cloud Databases",
+                    "url": "https://consensus.app/papers/details/81437a90fbef5cdd9a06b9982ee9592b/?utm_source=claude_desktop",
+                    "authors": "Jian Tan et al.",
+                    "year": 2019
                 }
             ]
         }

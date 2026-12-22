@@ -1,0 +1,14 @@
+{
+  "bank": "frontend-questions",
+  "file": "ui-developer.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 94,
+      "questionKey": "ovmTjsyFuD8P",
+      "sameConcept": true,
+      "reason": "Both objectives name the slow move of websites to a new release of a client-side library, and both ask the player to expect many old clients after some months. The reviewer adds the consequence for the API, which is a wider statement of the same concept. The text tests it: it gives the start state, the release and the six months, and asks how many of the 2,000 websites use version 5 now.",
+      "flags": []
+    }
+  ]
+}

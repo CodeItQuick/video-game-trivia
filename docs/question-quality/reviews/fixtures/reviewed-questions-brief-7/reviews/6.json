@@ -1,0 +1,143 @@
+{
+  "questionKey": "onvnG+F5tzjh",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark limits contamination because it gets new questions each month from recent sources. What accuracy did the best language models of 2024 get on that benchmark?",
+  "inferredObjective": "The player knows that strong models score well below the ceiling on a benchmark whose questions they cannot have seen in training, so a fresh benchmark still leaves room to tell models apart.",
+  "givenInformation": [
+    "The benchmark is contamination-limited.",
+    "It gets new questions each month.",
+    "The new questions come from new sources.",
+    "The models are the top models of 2024."
+  ],
+  "explanationOnly": [
+    "The name of the published benchmark, probably LiveBench.",
+    "The names of the models that were tested.",
+    "The task categories of the benchmark and how each one is scored."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The setup matches LiveBench, a 2024 benchmark with regular new questions from recent sources, whose authors reported that top models stayed below about 70 percent. The other answers also fall away: A and C state almost the same near-perfect score, and a top model does not score exactly at chance.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The benchmark is one specific published benchmark (LiveBench) and not the player's own benchmark or another refreshed one.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name or a short description of the published benchmark, with its task types."
+    },
+    {
+      "text": "The score is average accuracy over all tasks, not the score on one easy category.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The words 'overall accuracy' or 'average score' in the question."
+    },
+    {
+      "text": "New questions were not in the training data, so memorized answers do not raise the score.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The questions are hard enough that top models do not reach the ceiling without memorized answers.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The benchmark is the player's own ('You keep'), so its scores depend on the questions that the player wrote. An easy private set can give near-perfect scores.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement that the scores come from a published benchmark of this type."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Top 2024 models were near the ceiling on several older benchmarks, so a set of ordinary questions can also give more than 95 percent, even when the questions are new.",
+      "assumptions": ["The monthly questions are easy for a top model."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only for an easy question set. The published benchmark of this type was made hard, and its top scores were far below 95 percent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If models only repeat memorized answers, then questions that they never saw reduce them to a guess.",
+      "assumptions": ["Models have no ability apart from memorized answers.", "The questions have a fixed chance level."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Top 2024 models solve many new problems, so they score well above chance. A score of exactly chance is also not a plausible result for a group of models.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Top models generalize well, so new questions of a familiar type do not reduce their score, and they stay close to perfect.",
+      "assumptions": ["The monthly questions are easy for a top model."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs the same easy question set as answer A. Hard new questions in mathematics, code and reasoning left large gaps for 2024 models.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "New questions remove the help of memorized answers, and the published benchmark of this type reported top models below about 70 percent.",
+      "assumptions": ["The benchmark is the published one that the setup resembles.", "The score is the average over all tasks."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the published result for a benchmark with this design, and no other answer does.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "top",
+      "decidedBy": "The rank of the models by their score on the benchmark.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "The models that were tested, or the words 'the highest-scoring models'."
+    }
+  ],
+  "secondReadWords": ["contamination-limited", "it"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'You keep a contamination-limited benchmark' makes the benchmark the player's own, and then 'How did top 2024 models score on it?' asks for a published result. The text does not say which benchmark it is, how hard its questions are, or that the score is an overall average. On a private or easy set, a score above 95 percent is possible.",
+      "recommendation": "Say that the result comes from a published benchmark of this design, state its task types, and ask for the overall accuracy."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'How did top 2024 models score on it?' asks the player to recall one past number. The setup gives the player a benchmark to maintain, but no decision about that benchmark depends on the answer.",
+      "recommendation": "Ask what the player must expect or conclude about the scores when the questions are new, and keep the measured number for the explanation."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Above 95 percent' and 'Near 100 percent' are the same belief, and 'Exactly at chance' is not plausible for a top model. A person with some knowledge has only one real wrong belief to pick.",
+      "recommendation": "Replace answer C and answer B with two different plausible results, for example separate ranges between 70 and 95 percent."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The ranges of A and C overlap: a score near 100 percent is also above 95 percent. Only one answer can be marked, so a player removes both. 'Exactly' makes B an extreme claim, and D is the only answer left.",
+      "recommendation": "Use four ranges that do not overlap and that have the same form."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'contamination-limited' is a specialist term with no definition. A player who does not know it reads it twice before the link to training data is clear.",
+      "recommendation": "Replace the term with its meaning: the questions are too new to be in the training data of the models."
+    }
+  ],
+  "verdict": "reword"
+}

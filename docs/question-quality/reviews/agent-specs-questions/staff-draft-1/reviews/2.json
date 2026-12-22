@@ -1,0 +1,103 @@
+{
+  "questionKey": "UklQz3Zj/KxI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agents reviewed real design proposals from large open-source projects. Of the flaws that the maintainers raised, what percentage did the highest-scoring agent also find?",
+  "inferredObjective": "The player knows roughly how reliable the best current agent is as a reviewer of a design proposal, so that the player does not treat an agent review as a replacement for an expert review.",
+  "givenInformation": [
+    "The benchmark is from 2026.",
+    "The agents got design proposals from Kubernetes, React and other projects.",
+    "The agents had to find the flaws that maintainers raised.",
+    "The question asks for the share that the best agent found."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark",
+    "The name of the best agent and its model",
+    "The number of proposals and flaws",
+    "The scores of the other agents"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Maintainer objections often depend on project history and context that is not in the proposal, so a high share is unlikely. The best agents of 2026 are strong enough that a share near zero is also unlikely. A share a little below half fits both facts. This is an estimate, not a recalled result.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Many flaws that maintainers raise depend on project knowledge that an agent does not easily get from the proposal.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The flaws that maintainers raised are the reference list, and the score is the share of that list that the agent found.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The benchmark was hard enough, and its match rule strict enough, that the best agent stayed below half. The text does not name the benchmark or say how a match was scored.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the benchmark, or its rule for a match and the context that the agents got"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents find flaws that are visible in the text, such as a missing edge case. They miss flaws that depend on project history, compatibility promises and maintainer priorities. This gives a result near half.",
+      "assumptions": ["A large part of the maintainer flaws needs context outside the proposal"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the known gap between strong agents and expert reviewers on open-ended design work better than the other three values do.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The proposals and their discussions are public, so an agent can know them from training and repeat almost every objection.",
+      "assumptions": ["The agent memorized the discussions", "The benchmark did not control for this"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Almost full agreement with the maintainers on open-ended objections is not realistic. Even two expert reviewers do not raise the same list.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Design flaws in mature projects are subtle and need years of project context, so even the best agent finds almost none.",
+      "assumptions": ["Almost every flaw needs context that the agent does not have"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Proposals also have flaws that are visible in the text, such as missing failure cases, and the best agents of 2026 find a significant part of these.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The best agents of 2026 score high on many code benchmarks, and an agent can list many possible flaws, which increases the share that it finds.",
+      "assumptions": ["The benchmark did not penalize long lists of flaws", "Most flaws are visible in the proposal"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A high score on code tasks with tests does not transfer to open-ended design review, where the reference list depends on maintainer judgment.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The agent that found the largest share of the maintainer flaws",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What share of these flaws did the best agent find?\" asks for the result of one benchmark that the text does not name. A person who does design review with agents can exclude the extreme values, but must guess how hard the benchmark was to choose between 45 and 80 percent. No decision at work depends on the number itself. The useful knowledge is that the best agent misses more than half of the flaws, so an expert must still review the design.",
+      "recommendation": "Put the result in the setup, and make the question ask what a team must do with an agent review of a design because of that result."
+    }
+  ],
+  "verdict": "reword"
+}

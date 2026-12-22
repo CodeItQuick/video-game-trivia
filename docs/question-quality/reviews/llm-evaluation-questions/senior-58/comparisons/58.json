@@ -1,0 +1,13 @@
+{
+  "questionKey": "KWmQl8zCMEBO",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose the measurement that separates memorization from difficulty as causes of a benchmark gap. The question text tests this: the player picks the additional score that tests the claim that memorization explains the whole gap. The reviewer adds how the comparison works, which is a narrower statement of the same concept.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question answerable without knowledge, and the text supports that. The setup names both causes: 'Nobody compared the difficulty of the two benchmarks' and 'memorization of the old questions explains the whole gap'. Answer D then repeats both controls, 'rewritten' and 'at the same difficulty'. General reasoning about one changed variable gives the answer, and the player does not need to know about training cutoffs or memorized benchmarks.",
+      "suggestedFix": "Delete the sentence 'Nobody compared the difficulty of the two benchmarks' from the setup, and change answer D to 'The score on the old questions, rewritten in new words with the same meaning'. The player must then see the difficulty confound without help."
+    }
+  ]
+}

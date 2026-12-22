@@ -1,0 +1,31 @@
+{
+  "bank": "security-questions",
+  "file": "ciso.ts",
+  "seed": "1797968828349",
+  "questions": [
+    {
+      "position": 51,
+      "questionKey": "U2GvdElm6Jdl",
+      "setup": "After awareness training, you measure what staff still do not know. A systematic review states one level that knowledge gaps are commonly above after such training.",
+      "question": "Which level does the review state for knowledge gaps?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "80 percent"
+        },
+        {
+          "label": "B",
+          "text": "30 percent"
+        },
+        {
+          "label": "C",
+          "text": "10 percent"
+        },
+        {
+          "label": "D",
+          "text": "5 percent"
+        }
+      ]
+    }
+  ]
+}

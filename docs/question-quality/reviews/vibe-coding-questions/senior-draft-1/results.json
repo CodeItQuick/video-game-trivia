@@ -1,0 +1,81 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1797968831185",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:50.191Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 75,
+      "questionKey": "+Fc31nhOD167",
+      "tags": [
+        "Checking Unread Code",
+        "Violation Count"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "D",
+      "confidence": 0.5,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The analysis counted a small number of distinct violations for each interface, not each affected element.",
+          "resolvedBy": "The counting unit of the analysis: each affected element, or each type of violation in an interface."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The interfaces were small, such as one component or one short page.",
+          "resolvedBy": "The size or the kind of the interfaces in the sample."
+        },
+        {
+          "reason": "second-answer",
+          "text": "D: A rate of 17 for each interface agrees with every given fact when each element counts. No given fact makes B better.",
+          "resolvedBy": "The counting unit and the size of the interfaces."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The analysis counted a small number of distinct violations for each interface, not each affected element.",
+          "resolvedBy": "The counting unit of the analysis: each affected element, or each type of violation in an interface."
+        },
+        {
+          "text": "The interfaces were small, such as one component or one short page.",
+          "resolvedBy": "The size or the kind of the interfaces in the sample."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Each affected element counts as one violation, so one interface can hold many.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement of what counts as one violation."
+        },
+        {
+          "reading": "The question asks how many of the 300 interfaces held a violation.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question asks for violations in total, not for interfaces."
+        }
+      ],
+      "inferredObjective": "The player knows that generated interfaces often hold semantic accessibility faults that automated checks do not catch, and knows the size of that problem.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

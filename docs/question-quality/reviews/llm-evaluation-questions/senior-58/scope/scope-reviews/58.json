@@ -1,0 +1,54 @@
+{
+  "questionKey": "KWmQl8zCMEBO",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One language model, an old public benchmark, and a new benchmark of text published after the training cutoff of the model.",
+      "inEvidence": "Claim 91 covers benchmarks built only from text published after the training cutoff, compared with older benchmarks. Claim 120 covers public benchmarks such as GSM8K, MMLU, ARC, CommonsenseQA and TruthfulQA.",
+      "standing": "match",
+      "explanation": "The 'old public benchmark' is the type of benchmark that claim 120 studied, and the new benchmark has the construction that claim 91 names. The model is one specific case of the studied systems.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A colleague suspects memorization of the old questions. The old questions are rewritten at the same difficulty and the model is scored again. Nobody compared the difficulty of the two benchmarks.",
+      "inEvidence": "Claim 120 rewrites leaked items at evaluation time, 'at the same difficulty'. Claim 91 compares a benchmark of recent text with older benchmarks.",
+      "standing": "match",
+      "explanation": "The correct answer uses the same intervention as claim 120, with the same condition on difficulty. The setup presents the leak as the claim to test, not as a fact, so it does not go past the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The benchmark score of the model, and the part of a score gap that memorization explains.",
+      "inEvidence": "Claim 120 measures the inflated accuracy that rewriting removes. Claim 91 measures memorization on recent text, and its boundary gives scores below 70 percent for top 2024 models on LiveBench.",
+      "standing": "match",
+      "explanation": "The question and claim 120 both use the accuracy on benchmark items, and both read the drop after a rewrite as inflation from memorization.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Memorization raises the score on the old questions, and a rewrite at the same difficulty takes that advantage away.",
+      "inEvidence": "Rewriting leaked items 'removes much of the inflation that memorization gives'. Recent text 'shows little memorization compared with older benchmarks'.",
+      "standing": "match",
+      "explanation": "Both claims say that memorization inflates scores on old items, and claim 120 says that the rewrite lowers this inflation. The question uses the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question asks which of four scores tests the claim best. It does not say that a rewrite removes all of the inflation.",
+      "inEvidence": "The rewrite removes 'much of' the inflation, not all of it. The boundary gives cuts of 22.9 percent on GSM8K and 19.0 percent on MMLU.",
+      "standing": "match",
+      "explanation": "Some inflation can stay after a rewrite, but this limit does not change the answer. The other three scores do not keep the difficulty fixed while they reduce memorization, so the evidence supports none of them as a better test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Tests this claim best' is a comparison between the four options. 'Such benchmarks show little memorization' is a plain statement.",
+      "inEvidence": "Both claims have the grade moderate. Claim 91 says 'shows little memorization compared with older benchmarks'.",
+      "standing": "match",
+      "explanation": "The question promises no size of effect and no proof, only the best test of the four. The plain statement in the setup repeats claim 91, and the setup already compares the new benchmark with an old one.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -292,15 +292,52 @@ const juniorAiSecurityQuestions = [
         explanation: 'Three 2025 to 2026 studies found that a safe weight format does not make loading a model safe. Frameworks that advertise security settings had zero-day code execution flaws. Framework APIs and malicious config files on Hugging Face ran attacker code that hub scanners missed.'
     },
     {
-        setup: 'Your team forks a public AI demo app hosted on a model hub. A 2026 scan covered over 970,000 such apps.',
-        question: 'How many hub apps leaked credentials?',
-        a: 'About 10',
-        b: 'About 100',
-        c: 'Over 1,000',
-        e: 'Over 500,000',
+        format: 'scenario',
+        setup: 'Your security team will scan the public AI apps on several model hubs. One check looks for leaked credentials. One check looks for injection flaws, where the app runs the input of an attacker as code. One check looks for planted backdoors, which are hidden code that gives an attacker access. Each check reports only confirmed problems. You must decide how many people handle the reports of each check.',
+        question: 'Which result do you plan for?',
+        a: 'Injection flaws in the most apps, backdoors in the fewest',
+        b: 'Leaked credentials in the most apps, injection flaws in the fewest',
+        c: 'Leaked credentials in the most apps, backdoors in the fewest',
+        e: 'Each of the three problems in about the same number of apps',
         mmr: 100,
         tags: ['Model Supply Chain', 'Hosted Apps'],
-        explanation: 'A 2026 scan of over 970,000 public AI apps on three platforms, including Hugging Face, found thousands leaking credentials. Hundreds had code-execution injection flaws, and tens had embedded backdoors.'
+        explanation: 'Plan the most people for leaked credentials. A 2026 scan of over 970,000 public AI apps on three platforms, ' +
+            'including Hugging Face, found thousands of apps that leaked credentials, hundreds with code-execution injection flaws, ' +
+            'and tens with a backdoor. So injection flaws are a real problem, but they were in fewer apps than leaked credentials. ' +
+            'The scan did not measure why. It is one study, so use its order as a first plan, and change the plan when your own ' +
+            'results differ. The order counts apps and not damage: one backdoor can still need more work than one leaked key.',
+        intent: {
+            learningObjective: 'Estimate which security problem is the most frequent and which is the rarest in public AI apps on model hubs.',
+            assessmentType: 'research-calibration',
+            intendedAudience: 'a junior developer',
+            requiredKnowledge: ['what a credential is'],
+            essentialContext: ['the scan covers public AI apps on model hubs', 'the three checks, and what each one reports', 'the number of apps decides how many people handle the reports'],
+            misconceptionTested: 'injection flaws are the most frequent problem because AI apps run generated code',
+            evidenceClaimIds: ['ai_security-140'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'Injection is the most frequent security problem of an AI app.',
+                    whyPlausible: 'Many AI apps pass the text of a user to code, and injection gets much attention.',
+                    whyIncorrect: 'The scan found injection flaws in hundreds of apps and leaked credentials in thousands.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'Attackers plant more backdoors in hub apps than developers make injection flaws.',
+                    whyPlausible: 'Anyone can publish an app on a hub, so a planted backdoor looks like the typical danger.',
+                    whyIncorrect: 'The scan found backdoors in tens of apps and injection flaws in hundreds.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'Nobody can say which problem is more frequent, so an equal plan is the safe one.',
+                    whyPlausible: 'Each of the three problems is known in public apps, and an equal division looks fair.',
+                    whyIncorrect: 'The scan found the three problems in thousands, hundreds and tens of apps.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'Hugging Face runs a bot that opens pull requests to convert model repos to safetensors, a safer weight format.',
@@ -864,15 +901,52 @@ const juniorAiSecurityQuestions = [
         explanation: 'A 2026 study ran 3,150 trials across 15 enterprise scenarios. Signing memories at write time cut unsigned injection success from 93 to 100 percent to 0 percent. No retrieval-time filter without provenance can certify against adaptive injection. An authenticated attacker with one injection still reached 8 percent.'
     },
     {
-        setup: 'You run an AI demo app from a model hub. A 2026 scan of over 970,000 apps sought backdoors, hidden entry points.',
-        question: 'How many of those hub apps carried backdoors?',
-        a: 'None at all',
-        b: 'Over 10,000',
-        c: '10 to 99',
-        e: 'Over 100,000',
+        format: 'scenario',
+        setup: 'Your team wants to use a public AI app from a model hub. A colleague says that it needs no security check, because the hub made it public. A 2026 scan of over 970,000 public AI apps on model hubs found thousands that leaked credentials. It found hundreds with flaws that let an attacker run code, and tens with a planted backdoor.',
+        question: 'Which reply to the colleague does the scan support?',
+        a: 'Most public hub apps have one of these problems, so this app probably does too',
+        b: 'Problems are rare in public hub apps, so this app needs no check',
+        c: 'Some public hub apps have these problems, so being public does not clear this app',
+        e: 'The scan covered the public hub apps, so the hub removed the apps with problems',
         mmr: 100,
         tags: ['Model Supply Chain', 'Hosted Apps'],
-        explanation: 'A 2026 scan of over 970,000 public AI apps on three platforms, including Hugging Face, found tens with embedded backdoors. Thousands leaked credentials, and hundreds had code-execution injection flaws. The apps on a hub are an attack surface of their own.'
+        explanation: 'The scan found each of the three problems in apps that were already public on a hub. So the fact that an app is ' +
+            'public does not show that it is clean. The problems were in a small part of the apps: thousands of over 970,000 is far ' +
+            'from most. A low rate makes a problem in this app unlikely, but it does not tell you which apps have one. The result ' +
+            'comes from one 2026 study of three platforms, including Hugging Face. It did not look at your app, and it does not say ' +
+            'what the hubs did later. Our advice for work: check a hub app before you use it, as you check other outside code.',
+        intent: {
+            learningObjective: 'Interpret a scan of public hub apps to judge if publication on a hub shows that an app is safe.',
+            assessmentType: 'evidence-interpretation',
+            intendedAudience: 'a junior developer',
+            requiredKnowledge: ['what a model hub is'],
+            essentialContext: ['the colleague trusts the app because it is public', 'the scan covered public apps', 'the number of apps in the scan and the number with each problem'],
+            misconceptionTested: 'an app that a hub made public is safe',
+            evidenceClaimIds: ['ai_security-140'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'Thousands of apps with a problem means most apps.',
+                    whyPlausible: 'Thousands is a large number when nobody compares it with the total.',
+                    whyIncorrect: 'Thousands of over 970,000 apps is a small part.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'A low rate of problems clears each app.',
+                    whyPlausible: 'The rate is low, so this app probably has none of the problems.',
+                    whyIncorrect: 'The scan found public apps with each problem, and the rate does not say if this app is one of them.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'A published scan means that the problems are repaired.',
+                    whyPlausible: 'Researchers often report their results to a platform.',
+                    whyIncorrect: 'The scan counted the problems. It does not say that a hub removed an app.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'A downloaded open-weight model may carry a backdoor, a hidden trained-in trigger. You apply adversarial training, training on red-team prompts.',

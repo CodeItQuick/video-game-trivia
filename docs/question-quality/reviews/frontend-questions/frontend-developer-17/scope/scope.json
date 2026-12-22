@@ -1,0 +1,27 @@
+{
+  "bank": "frontend-questions",
+  "file": "frontend-developer.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "ulTLNJsNPd9i",
+      "setup": "Your search page sends a new request while the user types. The page shows each reply when it arrives. Some users see results for an earlier search text, and you never see this on the office network. A study found that the network latency of real users often varied by more than 100 ms.",
+      "question": "Which change stops the wrong results for these users?",
+      "correctAnswer": "Ignore a reply that does not match the current search text",
+      "wrongAnswers": [
+        "Send a request only after a typing pause of 50 ms",
+        "Move the search server closer to the users",
+        "Send a request again if its reply takes over 100 ms"
+      ],
+      "claims": [
+        {
+          "id": "frontend-54",
+          "claim": "Network latency varies a lot for real users: two thirds of samples showed more than 100 ms of variation, the worst clients saw ten times the variation of the best, and latency variation did not fall over six years while throughput rose.",
+          "grade": "moderate",
+          "boundary": "One study [76] over a large active measurement dataset and passive ISP data. Load-induced queueing explains a large part, with more than 200 ms in the median when it occurs. It measures network latency, not page load directly."
+        }
+      ]
+    }
+  ]
+}

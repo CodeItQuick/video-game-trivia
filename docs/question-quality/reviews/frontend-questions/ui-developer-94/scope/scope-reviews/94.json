@@ -1,0 +1,54 @@
+{
+  "questionKey": "ovmTjsyFuD8P",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "About 2,000 websites that load a team's map library, where \"the owner of each website picks its version\".",
+      "inEvidence": "Websites and their client-side libraries: 133,000 websites in [109], the Alexa Top 1M in [110] and the Tranco top 100,000 domains in [111].",
+      "standing": "match",
+      "explanation": "A map library that websites load is one example of the \"client-side libraries\" in the claim, and the group is websites in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Version 5 \"came out six months ago\", the websites used version 4 at that time, and each owner decides when to update.",
+      "inEvidence": "Websites \"lag behind the newest release\" by years. The boundary gives an average 531.2-day window after a patch release, and 5% to 20% of domains that update within 16 weeks.",
+      "standing": "match",
+      "explanation": "The setup describes the studied situation: a newer release exists and websites still use an older one. The claim covers \"the newest release\" in general, so it includes version 5. Six months is longer than 16 weeks, but it is much shorter than the 531.2-day average and the lag of years.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How many of the 2,000 websites use the new version after six months.",
+      "inEvidence": "The time that websites stay behind the newest release, and the share of domains that update dependencies within 16 weeks.",
+      "standing": "match",
+      "explanation": "The question asks for the share of websites that updated after a set time. The claim says that \"few update promptly\", and [111] measured such a share.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Few websites moved to version 5, \"because websites often stay years behind a new release\".",
+      "inEvidence": "Websites lag \"by years, and few update promptly\".",
+      "standing": "match",
+      "explanation": "Both say that most websites stay on the old version for a long time. The reason in the answer is the finding itself, and it adds no other cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The team wants to turn off an API that only version 4 needs. The question does not mention security.",
+      "inEvidence": "\"The security consequence is security ledger ground and is not claimed here\". The studies cover large sets of websites.",
+      "standing": "match",
+      "explanation": "The question makes no security statement, so it stays outside the excluded ground. The API gives a practical reason to ask about the lag, and the answer states no effect of the API change.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks what \"you expect\", and the answer says \"few\" and \"often\".",
+      "inEvidence": "The grade is strong, and three large measurements agree on a slow update.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation and gives no exact number. The words \"few\" and \"often\" are not stronger than \"few update promptly\" with a strong grade.",
+      "suggestedFix": ""
+    }
+  ]
+}

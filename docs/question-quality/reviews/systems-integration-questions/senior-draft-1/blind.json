@@ -1,0 +1,31 @@
+{
+  "bank": "systems-integration-questions",
+  "file": "senior.ts",
+  "seed": "1797968830607",
+  "questions": [
+    {
+      "position": 7,
+      "questionKey": "B9KDHZd6sDu6",
+      "setup": "You must promise an availability for an integration that uses several public cloud services. A study of a 2013 public outage database found many cloud services below one availability level.",
+      "question": "Which availability level did the study report?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "99 percent"
+        },
+        {
+          "label": "B",
+          "text": "90 percent"
+        },
+        {
+          "label": "C",
+          "text": "99.9 percent"
+        },
+        {
+          "label": "D",
+          "text": "99.99 percent"
+        }
+      ]
+    }
+  ]
+}

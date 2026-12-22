@@ -1,0 +1,55 @@
+{
+  "bank": "systems-integration-questions",
+  "file": "senior.ts",
+  "seed": "1797969393683",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:57:38.480Z",
+  "results": [
+    {
+      "bank": "systems-integration-questions",
+      "file": "senior.ts",
+      "position": 7,
+      "questionKey": "RMZ9tFTpBMSK",
+      "tags": [
+        "Integration Failures",
+        "Availability"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The measurements of the three services cover the same times, so the joint share can be calculated.",
+          "resolvedBy": "A statement that the three services were measured over the same period. Answer B already calls the joint share measured, so the answer does not change."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The promise must rest on a contractual commitment that the providers back, not on an estimate of real availability.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that each order needs all three services, that many services fell below 99 percent, and that own measurements exist. One provider's 99.9 percent also does not describe three services in series."
+        },
+        {
+          "reading": "The integration is only as good as its weakest link.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that each order calls all three services with no fallback, so outages of the other two services count too."
+        }
+      ],
+      "inferredObjective": "The player knows that hard dependencies in series are all necessary at the same time, so the availability of the whole is the joint availability, which is at most that of the weakest service. The player also prefers own measurements to a provider's promise.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

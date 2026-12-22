@@ -1,0 +1,15 @@
+{
+  "bank": "security-questions",
+  "file": "security-analyst.ts",
+  "results": [
+    {
+      "position": 33,
+      "questionKey": "fuL/V61uM4qz",
+      "explanationKey": "PDygLNW7cDYx",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

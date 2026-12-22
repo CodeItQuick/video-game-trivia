@@ -1,0 +1,17 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 24,
+      "questionKey": "uYblW0j5rtAC",
+      "claimIds": [
+        "pilot_delivery-151"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

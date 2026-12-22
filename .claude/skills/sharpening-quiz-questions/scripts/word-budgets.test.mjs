@@ -1,32 +1,42 @@
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
     answerReasons, exceptionFor, formatOf, formatReasons, loadBudgets, setupReasons, sortReasons, totalReasons, totalWords,
 } from './word-budgets.mjs';
 
-import { question, REVIEW, words } from './test-support.mjs';
+import { BUDGETS, question, REVIEW, words } from './test-support.mjs';
 
-const BUDGETS = loadBudgets();
+const PARENT = mkdtempSync(join(tmpdir(), 'word-budgets-'));
+after(() => rmSync(PARENT, { recursive: true, force: true }));
 
-test('the configuration holds the budget table of QUIZ-1203', () => {
-    assert.deepEqual(BUDGETS.formats, {
+function budgetsFileWith(exceptions) {
+    const file = join(mkdtempSync(join(PARENT, 'budgets-')), 'budgets.json');
+    writeFileSync(file, JSON.stringify({ ...BUDGETS, exceptions }));
+    return file;
+}
+
+test('the configuration holds the budget table of QUIZ-1203, and the limit of QUIZ-1260', () => {
+    assert.deepEqual(loadBudgets().formats, {
         short: {
             setupWords: { recommended: 22, max: 35 },
             answerWords: { recommendedMin: 1, recommendedMax: 5, max: 8 },
             totalWords: { recommended: 50, max: 75 },
-            questionWords: { max: 10 },
+            questionWords: { max: 10, maxWithNoSetup: 10 },
         },
         standard: {
             setupWords: { recommended: 35, max: 60 },
             answerWords: { recommendedMin: 3, recommendedMax: 10, max: 15 },
             totalWords: { recommended: 80, max: 120 },
-            questionWords: { max: 25 },
+            questionWords: { max: 25, maxWithNoSetup: 10 },
         },
         scenario: {
             setupWords: { recommended: 60, max: 100 },
             answerWords: { recommendedMin: 3, recommendedMax: 15, max: 25 },
             totalWords: { recommended: 120, max: 180 },
-            questionWords: { max: 25 },
+            questionWords: { max: 25, maxWithNoSetup: 10 },
         },
     });
 });
@@ -55,6 +65,27 @@ test('an unknown format is flagged, and the question is measured as if none was 
     assert.equal(formatOf(unknown, BUDGETS), 'short');
     assert.deepEqual(formatReasons(unknown, BUDGETS), [
         { level: 'flag', text: "unknown format 'essay' (use one of short, standard, scenario)" },
+    ]);
+});
+
+test('an unknown format with long answers is measured as standard', () => {
+    const unknown = question({ format: 'essay', options: { a: words(12), b: words(12), c: words(12), e: words(12) } });
+
+    assert.equal(formatOf(unknown, BUDGETS), 'standard');
+});
+
+test('a format with the name of an object property is unknown', () => {
+    const inherited = question({ format: 'constructor' });
+
+    assert.equal(formatOf(inherited, BUDGETS), 'short');
+    assert.deepEqual(formatReasons(inherited, BUDGETS), [
+        { level: 'flag', text: "unknown format 'constructor' (use one of short, standard, scenario)" },
+    ]);
+});
+
+test('an empty format is unknown', () => {
+    assert.deepEqual(formatReasons(question({ format: '' }), BUDGETS), [
+        { level: 'flag', text: "unknown format '' (use one of short, standard, scenario)" },
     ]);
 });
 
@@ -140,6 +171,59 @@ test('an exception is found by the end of the file path and the question text', 
     const budgets = { ...BUDGETS, exceptions: [{ file: 'demo-questions/junior.ts', question: 'What is the most likely cause?', reason: 'the dates are necessary' }] };
 
     assert.equal(exceptionFor('domain\\src\\demo-questions\\junior.ts', question(), budgets), 'the dates are necessary');
+});
+
+test('an exception for the same question in another file does not match', () => {
+    const budgets = { ...BUDGETS, exceptions: [{ file: 'demo-questions/senior.ts', question: 'What is the most likely cause?', reason: 'the dates are necessary' }] };
+
+    assert.equal(exceptionFor('domain/src/demo-questions/junior.ts', question(), budgets), undefined);
+});
+
+test('an exception for another question in the same file does not match', () => {
+    const budgets = { ...BUDGETS, exceptions: [{ file: 'demo-questions/junior.ts', question: 'What do you check first?', reason: 'the dates are necessary' }] };
+
+    assert.equal(exceptionFor('domain/src/demo-questions/junior.ts', question(), budgets), undefined);
+});
+
+test('an exception for security-questions does not match ai-security-questions', () => {
+    const budgets = { ...BUDGETS, exceptions: [{ file: 'security-questions/junior.ts', question: 'What is the most likely cause?', reason: 'the dates are necessary' }] };
+
+    assert.equal(exceptionFor('domain/src/ai-security-questions/junior.ts', question(), budgets), undefined);
+});
+
+test('an exception matches a path that starts at the bank folder', () => {
+    const budgets = { ...BUDGETS, exceptions: [{ file: 'security-questions/junior.ts', question: 'What is the most likely cause?', reason: 'the dates are necessary' }] };
+
+    assert.equal(exceptionFor('security-questions/junior.ts', question(), budgets), 'the dates are necessary');
+});
+
+test('an exception with a blank reason is an error that names the file and the question', () => {
+    const file = budgetsFileWith([{ file: 'demo-questions/junior.ts', question: 'Why?', reason: ' ' }]);
+
+    assert.throws(() => loadBudgets(file), /budgets\.json: the exception for 'Why\?' in demo-questions\/junior\.ts has no reason$/);
+});
+
+test('an exception with no reason field is an error', () => {
+    const file = budgetsFileWith([{ file: 'demo-questions/junior.ts', question: 'Why?' }]);
+
+    assert.throws(() => loadBudgets(file), /the exception for 'Why\?' in demo-questions\/junior\.ts has no reason$/);
+});
+
+for (const [name, exception] of [
+    ['file', { file: '', question: 'Why?', reason: 'the dates are necessary' }],
+    ['question', { file: 'demo-questions/junior.ts', reason: 'the dates are necessary' }],
+]) {
+    test(`an exception with no ${name} is an error`, () => {
+        const file = budgetsFileWith([exception]);
+
+        assert.throws(() => loadBudgets(file), new RegExp(`has no ${name}$`));
+    });
+}
+
+test('an exception that names a file and no bank folder is an error', () => {
+    const file = budgetsFileWith([{ file: 'junior.ts', question: 'Why?', reason: 'the dates are necessary' }]);
+
+    assert.throws(() => loadBudgets(file), /names junior\.ts, and it must name <bank folder>\/<file>\.ts$/);
 });
 
 test('a question with no recorded exception has none', () => {

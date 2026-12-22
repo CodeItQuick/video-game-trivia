@@ -1,0 +1,13 @@
+{
+  "questionKey": "RMZ9tFTpBMSK",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to base an availability promise on the measured availability of all the necessary services together. The text tests this, and the type practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that the integration \"calls three public cloud services for each order, and it has no fallback\", and answer B repeats the condition as \"with all three services available\". General reasoning about three necessary parts gives the key.",
+      "suggestedFix": "Remove \"and it has no fallback\" and describe what occurs to an order when one service does not answer, so that the player must infer that all three services are necessary at the same time."
+    }
+  ]
+}

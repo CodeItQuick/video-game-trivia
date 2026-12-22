@@ -1,0 +1,55 @@
+{
+  "explanationKey": "JAMo4H2kiBL+",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"the size of the customer base comes first\" supports the marked answer, the number of active customers each week. The finding keeps its direction: \"the gain weakens or reverses when the customer base is small or unstable\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The \"30 to 100 percent after a year\" and the A/B test are in the setup, and \"A long list of features\" matches the displayed answer about new features. The product and customer conditions are research findings, not parts of the question. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: \"An A/B test needs enough users in each group to show a difference\". That is a reason and not a repetition of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the number of planned features, because more features give more to test. The explanation accepts that point and then says why it is not enough: \"with few customers the tests give no clear result\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The argument about group size comes first as general knowledge. \"The research agrees:\" then introduces the finding, and the list after it matches the evidence claim. \"The study found\" marks the 30 to 100 percent, and the last sentence is plainly advice: \"Check these conditions before you put the gain into a proposal\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives both limits in the boundary: \"few startups adopted A/B testing\" and \"One of the two sources is a conference abstract\". It also keeps the period, \"after a year\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"Check these conditions before you put the gain into a proposal\" tells the player what to do at work, and the conditions are listed before it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the startup client, the A/B testing and the study result. The explanation adds only knowledge of the subject and research findings. \"with few customers\" is a condition and not a new fact about this client.",
+      "suggestedFix": ""
+    }
+  ]
+}

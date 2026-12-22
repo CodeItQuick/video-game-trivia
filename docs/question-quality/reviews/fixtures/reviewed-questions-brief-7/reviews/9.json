@@ -1,0 +1,125 @@
+{
+  "questionKey": "4B7LZ2/hNgUX",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A buyer compares AI vendors by their public privacy policies. The question asks what a study of the privacy policies of six leading AI model companies found.",
+  "inferredObjective": "The player knows that the published privacy policies of leading AI companies leave out important facts, so a comparison that uses only the policies is not sufficient.",
+  "givenInformation": [
+    "Procurement compares AI vendors.",
+    "The comparison uses the published privacy policies.",
+    "An analysis examined the policies of six frontier developers."
+  ],
+  "explanationOnly": [
+    "The name, authors and date of the analysis.",
+    "The names of the six developers.",
+    "The details that the policies left out, for example retention periods or the use of chats for training.",
+    "The number of policies in the analysis."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Published AI privacy policies are known to be vague about retention, training use and human review. The other three answers each claim that all six companies did the same thing, and known differences between vendors make each claim false. Several vendors use consumer chats for training by default, and retention periods differ.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The analysis examined the privacy policies, and not another type of policy such as a safety policy.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "At least one of the six developers uses chat data for training, and retention periods differ between developers.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The analysis is recent enough to describe the policies that procurement reads now.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The year of the analysis."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Frontier developers\" means software developers who work with new technology, and not companies that build the largest AI models.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup names AI vendors and their published privacy policies."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Large vendors have legal teams, and privacy law requires them to state retention periods. A colleague can expect each policy to give them in full.",
+      "assumptions": [
+        "All six developers state a retention period for each type of data."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Policies commonly use phrases such as \"as long as necessary\", so complete details from all six are not credible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Several vendors publish a 30-day period for deleted chats or for API logs. A colleague can take it for a standard of the industry.",
+      "assumptions": [
+        "The 30-day period applies to all chats and to all six developers."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The 30-day period usually applies to chats that the user deletes or to API data. Other chats stay for longer, and the periods differ between vendors.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Privacy policies use general words and leave out facts about retention, training and human review. A study that compares six of them finds these gaps.",
+      "assumptions": [
+        "The analysis checked the policies for completeness."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with what is known about these policies, and it is the only answer that does not need the same practice from all six developers.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Vendors promise business customers that they do not train on their data. A colleague in procurement can extend that promise to all chat data.",
+      "assumptions": [
+        "The promise for business products also applies to consumer chats at all six developers."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Several of these developers use consumer chats for training by default, so \"all excluded\" is false.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "frontier developers"
+  ],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Answers A, B and D each start with the absolute word \"All\". Only answer C has a different grammar and a qualifier, \"often\". A reader who knows nothing about AI vendors picks C from the form alone.",
+      "recommendation": "Remove \"All\" from answers A, B and D and give the four answers one grammar and one strength of claim, for example \"Policies usually ...\" in each."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The setup says \"AI vendors\" and the question says \"frontier developers\". The second term is jargon with no definition, and \"developers\" usually means programmers to this audience. The player reads the phrase twice to connect it to the vendors.",
+      "recommendation": "Replace \"six frontier developers' policies\" with \"six leading AI vendors' privacy policies\"."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the result of a study, \"What did an analysis ... find?\". It does not use the decision of the setup, which is how procurement compares vendors. The player can answer without the setup.",
+      "recommendation": "Connect the question to the scenario: ask what problem procurement meets when it relies on these policies, and keep the study for the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

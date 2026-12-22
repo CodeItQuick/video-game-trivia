@@ -1,0 +1,13 @@
+{
+  "questionKey": "SUD2PYK0pztl",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the fact about the client that decides if the published gain of A/B testing can apply to it. The reviewer names the reason, which is the number of users, and this is a narrower statement of the same concept. The type evidence-interpretation fits, because the player names what is missing from a shown result.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that A/B testing \"compares two versions of a product on live users\", and only answer A, \"How many active customers it has each week\", is about users of the product. The definition points at the key.",
+      "suggestedFix": "Replace one wrong answer with another fact about the users that does not decide the sample size, so that the player must know that a test needs enough users."
+    }
+  ]
+}

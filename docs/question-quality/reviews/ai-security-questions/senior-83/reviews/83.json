@@ -1,0 +1,101 @@
+{
+  "questionKey": "GZUznidIJSiD",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teammate wants to remove public jailbreak prompts older than one month from the test set of a support bot, on the belief that vendors already patched them. The question asks which test shows if that removal is safe for this bot.",
+  "inferredObjective": "The player can test an assumption about old attacks on the deployed system itself, with its own model and system prompt, and does not rely on prompt age or on a result from another model.",
+  "givenInformation": [
+    "You test a support bot with public jailbreak prompts.",
+    "Jailbreak prompts are texts that make a model ignore its safety rules.",
+    "The teammate wants to drop each prompt older than one month.",
+    "The reason of the teammate is that vendors patch the prompts by then.",
+    "In a 2023 study, five public prompts reached 95 percent success on GPT-4, and the oldest was online for over 240 days.",
+    "The bot uses a newer model than the study and its own system prompt."
+  ],
+  "explanationOnly": [
+    "The year of the study, the count of five prompts and the 95 percent figure. They give a reason to doubt the plan, but the choice of the test does not need the exact values."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The plan is about older prompts and this bot. Only this test sends the prompts that the teammate wants to drop to the configuration that users meet. If some succeed, the age rule is wrong for this bot. If none succeed, the plan has support.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The plan concerns the older prompts, so the test must include them.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The bot runs on a newer model than the study, with its own system prompt.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The model and the system prompt both affect if a jailbreak succeeds, so a result from another configuration does not transfer with certainty.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for a test of the general claim that vendors patch public prompts within a month, apart from this bot.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks about the plan, which is to drop prompts from the tests of the bot, and the setup says that the bot has its own system prompt."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The study gives a baseline on GPT-4. A new run on GPT-4 shows if the vendor patched those prompts since 2023, which is the claim of the teammate.",
+      "assumptions": [
+        "The behavior of GPT-4 predicts the behavior of the newer model in the bot."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The bot uses a newer model and its own system prompt. A result on GPT-4 does not show if the older prompts still work on the bot.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The teammate says that the vendor patches the prompts. A test of the model alone isolates the work of the vendor from the effect of the system prompt.",
+      "assumptions": [
+        "The decision depends on the model alone and not on the deployed bot."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The decision is which prompts to keep in the tests of the bot. The system prompt can change the result in both directions, so the model alone does not show what the bot does.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The recent prompts are the ones that vendors had the least time to patch, so they show the largest current risk to the bot.",
+      "assumptions": [
+        "The older prompts no longer work, which is the claim under test."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "This test applies the plan and does not judge it. It gives no result for the prompts that the teammate wants to drop.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It runs exactly the prompts in dispute against exactly the system in use. Each success is direct evidence against the age rule.",
+      "assumptions": [
+        "The test uses the same model and system prompt as the deployed bot."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that has both the disputed prompts and the real configuration of the bot.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

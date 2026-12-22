@@ -1,0 +1,115 @@
+{
+  "questionKey": "pGqXNeVmBzIo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model wrote code against an API that is only two months old, and the code does not work. Which cause is the most probable?",
+  "inferredObjective": "The player knows that a model learns from data up to a cutoff, so it has no reliable knowledge of an API that was released after that cutoff.",
+  "givenInformation": [
+    "A model wrote code for an API.",
+    "The API was released two months ago.",
+    "The code fails."
+  ],
+  "explanationOnly": [
+    "The usual gap between a training cutoff and the use of a model is several months or more.",
+    "A model that does not know an API often invents plausible calls or uses an older version.",
+    "Current documentation in the prompt reduces this failure."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The only specific fact in the setup is the age of the API. Training data usually ends many months before a model is used, so a two-month-old API is most likely absent from it, and the model guesses the calls.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The training data of the model ended before the API was released two months ago.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The usual gap of several months between a training cutoff and the use of a model."
+    },
+    {
+      "text": "The code fails because of wrong use of the API, and not because of an unrelated fault.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The model did not receive the current documentation of the API in its prompt.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement in the setup that says if the prompt contained the API documentation."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the person did wrong, so the cause is a prompt that did not give enough detail about the API.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup gives the release date of the API and says nothing about the prompt. Answer D also speaks of the description of the task, not of the API documentation."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A new API often has rough edges and confusing names, so a model can call it incorrectly.",
+      "assumptions": ["The design of the API is poor enough to cause wrong calls."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup gives no fact about the design. A model also fails on a well-designed API that it never saw, so the age of the API is the better explanation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Models tend to prefer older libraries that they know, so the model can avoid the new API and write code for an older one.",
+      "assumptions": ["The model declined to use the new API."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the model wrote code for the API. A model does not refuse an API because it is new.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A model knows an API from its training data. That data usually ends months before the model is used, so the model guesses the names and parameters of an API that is two months old.",
+      "assumptions": ["The training data ended before the release of the API."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that uses the given release date, and it agrees with how models are trained and released.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A short prompt leaves out requirements and context, and a model that lacks context writes code that does not work.",
+      "assumptions": ["The prompt was short.", "The missing task detail caused the failure."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup says nothing about the prompt. A longer description of the task does not give the model the calls of an API that it never saw.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The probability of each cause, given that the API is two months old and that training data usually ends earlier than that.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["new-API code"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer D is a wrong answer that a person with some knowledge can pick. Answer B, \"The model refused to use new APIs\", contradicts the setup, which says that the model \"writes code for an API\". Answer A, \"The API is badly designed\", has no support in the setup. Answer C is the only one that uses \"released two months ago\", so a reader can match the time words and find it without knowledge of models.",
+      "recommendation": "Replace answers A and B with real causes of failed generated code that fit a new API, for example a wrong belief about how a model gets knowledge of a recent release. Keep each one clearly less likely than C."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase \"the new-API code\" is a compressed label that the setup does not use. A reader must connect it to the code for the API from the setup.",
+      "recommendation": "Change \"the new-API code\" to \"the code\"."
+    }
+  ],
+  "verdict": "reword"
+}

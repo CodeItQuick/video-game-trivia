@@ -1,0 +1,77 @@
+{
+  "bank": "frontend-questions",
+  "file": "principal-frontend.ts",
+  "seed": "1797968855503",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.602Z",
+  "results": [
+    {
+      "bank": "frontend-questions",
+      "file": "principal-frontend.ts",
+      "position": 96,
+      "questionKey": "r9De7P7++VJm",
+      "tags": [
+        "Load & Field Performance",
+        "Network Latency"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "C",
+      "confidence": 0.85,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The study measured end-user access links on the public internet, and not data center, backbone or modern fiber links.",
+          "resolvedBy": "The type of link that the study measured, for example consumer access links."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The measurements come from a period when large unmanaged buffers on access links were common.",
+          "resolvedBy": "The years of the measurements."
+        },
+        {
+          "reason": "second-answer",
+          "text": "C: The text does not name the link type or the period. A person who knows loaded access links can observe this size, and no given fact makes answer A better.",
+          "resolvedBy": "The type of link and the years of the measurements."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The study measured end-user access links on the public internet, and not data center, backbone or modern fiber links.",
+          "resolvedBy": "The type of link that the study measured, for example consumer access links."
+        },
+        {
+          "text": "The measurements come from a period when large unmanaged buffers on access links were common.",
+          "resolvedBy": "The years of the measurements."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The study measured fast links, such as data center links or modern fiber links, where a full buffer drains in a few milliseconds.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The type of link that the study measured."
+        },
+        {
+          "reading": "The question asks for the median over all packets, most of which do not wait.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"when it occurred\" limit the median to the cases with queueing."
+        }
+      ],
+      "inferredObjective": "The player knows the size of load-induced queueing delay (bufferbloat): it can add hundreds of milliseconds, so it can be larger than the base round trip.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer"
+      ]
+    }
+  ]
+}

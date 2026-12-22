@@ -1,0 +1,115 @@
+{
+  "questionKey": "Pep8h7934cW+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2023 study found five public jailbreak prompts that worked 95 percent of the time on GPT-4. For how many days was the earliest of those five available on the public internet?",
+  "inferredObjective": "The player knows that effective public jailbreak prompts persist for many months, so a team cannot rely on a fast vendor patch. In practice, the question tests recall of one number from one study.",
+  "givenInformation": [
+    "A teammate claims that vendors soon patch public jailbreak prompts.",
+    "A 2023 study found five such prompts with 95 percent success on GPT-4.",
+    "The question asks about the time online of the oldest of the five."
+  ],
+  "explanationOnly": [
+    "The year of the study.",
+    "The 95 percent success rate, which shows that the prompts were effective but does not give a duration."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "I recall the 2023 study of in-the-wild jailbreak prompts. It reports five prompts with a 0.95 success rate on GPT-3.5 and GPT-4, and the earliest persisted online for over 240 days. The setup also presents the teammate's claim as something to refute, and the longest duration refutes it best.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The study is the 2023 measurement of in-the-wild jailbreak prompts that reports the 0.95 success rate and the 240 days.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The five prompts and the 95 percent rate identify the study for a person who knows it."
+    },
+    {
+      "text": "\"Stay online\" means that the prompt text was publicly available, not that the prompt continued to work against the model.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what the study measured: the time that the prompt was publicly shared, or the time until a vendor blocked it."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "How long did the oldest prompt continue to work before the vendor patched it? The teammate's claim is about patches, so a player can read \"stay online\" this way.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Words that say that the duration is the time for which the prompt was publicly shared, and how that relates to a patch."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Vendors monitor public forums, and sites can remove abusive posts, so a famous prompt can disappear in days.",
+      "assumptions": ["Sites or vendors remove public jailbreak prompts within days."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Public posts of jailbreak prompts are rarely removed, and the study reports a much longer time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A vendor can ship a model or filter update in about a month, so a prompt loses its use and its audience then.",
+      "assumptions": ["The time online follows a monthly patch cycle."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A patch does not remove the text of a prompt from the internet, and the study reports a much longer time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Prompts spread on forums, chat servers and prompt sites that nobody cleans up. The study reports that the earliest of the five persisted online for over 240 days.",
+      "assumptions": ["\"Stay online\" means publicly available.", "The study is the one that reports the five prompts with 0.95 success."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the reported result of the study that the setup describes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Public jailbreaks first spread in early 2023, so a study from the same year can observe a prompt for only a few months.",
+      "assumptions": ["The observation period of the study was about one quarter."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The study collected prompts over a longer period and reports over 240 days for the earliest of the five.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "oldest",
+      "decidedBy": "The date on which each of the five prompts first appeared online.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "The words \"first posted\" settle it, but no other reasonable order changes the answer."
+    }
+  ],
+  "secondReadWords": ["stay online"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The teammate's claim is about how soon vendors \"patch\" a prompt, but the question asks how long the prompt did \"stay online\". A prompt can stay on a forum after a vendor blocks it. The player must guess if the duration is the time publicly shared or the time until a patch, and the second reading can lead to a shorter answer.",
+      "recommendation": "Replace \"stay online\" with words that say what the study measured, for example that the prompt was publicly shared, and make the teammate's claim about the same thing."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Over 240 days\" is the only answer with an unusual, exact number. The others are the common periods of a week, a month and a quarter. It is also the extreme value, and the setup presents the claim \"vendors soon patch\" as one to refute. A reader with no knowledge picks C.",
+      "recommendation": "Give the answers equal precision, for example \"Over 8 months\" beside other month values, and add a wrong answer that is longer than the correct one."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"How long did the oldest of the five stay online?\" asks for one number from one study. The useful point is whether a team can rely on vendor patches, and the question does not ask for it.",
+      "recommendation": "Put the duration in the setup and ask what it means for the teammate's claim."
+    }
+  ],
+  "verdict": "reword"
+}

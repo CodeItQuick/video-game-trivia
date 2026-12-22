@@ -1,0 +1,55 @@
+{
+  "explanationKey": "icS1YAZBFv9p",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"They named organizational causes more than technical ones: governance\" and \"An open question about who decides is a governance problem\" both support the marked answer. No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The scenario facts that it uses are displayed: the plan, the link to the pharmacy software and its time, the hospital, and the question of who decides. The other settings, such as smart city projects, are reported as research. It names no answer by letter or position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason and not a repetition: studies name governance more than technical causes, an open question about who decides is a governance problem, \"and the plan names no task for it\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the late link to the pharmacy software. The explanation answers it directly: \"The link to the pharmacy software can take longer than planned, but the plan has time for it.\" It also says that technical causes are named less often.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "Findings are attributed with \"Studies looked at\", \"They named\" and \"Research ... also found\", and they match the two claims. The application to the hospital is marked as \"an expectation and not a certain result\". The last sentence is an instruction and does not read as a study result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It names the settings, including \"mobile robots at one manufacturer\", and says that \"The studies used interviews and cases, and none of them was in a hospital\". These are the limits that change how a player uses the answer. The interview counts and the years do not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence tells the player what to do: \"When a prototype works, put the decisions between the departments into the plan together with the engineering.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the validated robot, the move from one ward to the whole hospital, and a plan with tasks and time for three technical items only. \"The plan names no task for it\" and \"the plan has time for it\" both follow from that list.",
+      "suggestedFix": ""
+    }
+  ]
+}

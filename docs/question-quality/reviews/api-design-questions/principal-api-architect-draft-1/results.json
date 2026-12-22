@@ -1,0 +1,80 @@
+{
+  "bank": "api-design-questions",
+  "file": "principal-api-architect.ts",
+  "seed": "1797968826722",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.323Z",
+  "results": [
+    {
+      "bank": "api-design-questions",
+      "file": "principal-api-architect.ts",
+      "position": 68,
+      "questionKey": "cbULYzHr/7uJ",
+      "tags": [
+        "HTTP Semantics & Caching",
+        "HTTP Versions"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.9,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The slowdown is relative to the better, more complex prioritization schemes, and not to HTTP/1.1 or to no prioritization.",
+          "resolvedBy": "The setup names the baseline of the comparison."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The figure is the slowdown that naive schemes can reach in the tests, and not an average over all networks, pages and browsers.",
+          "resolvedBy": "The question says if it asks for the worst reported median slowdown or for the typical one, and under which network conditions."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "slower: The baseline of the comparison: the visual load time with a better prioritization scheme.",
+          "resolvedBy": "The setup names the baseline, for example browsers with complex prioritization."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The slowdown is relative to the better, more complex prioritization schemes, and not to HTTP/1.1 or to no prioritization.",
+          "resolvedBy": "The setup names the baseline of the comparison."
+        },
+        {
+          "text": "The figure is the slowdown that naive schemes can reach in the tests, and not an average over all networks, pages and browsers.",
+          "resolvedBy": "The question says if it asks for the worst reported median slowdown or for the typical one, and under which network conditions."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the typical slowdown over all tested networks and browsers, including fast networks where the order matters little.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "The words that the figure is how much slower the median could get, with the network conditions."
+        },
+        {
+          "reading": "The question compares naive HTTP/2 with HTTP/1.1.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "The name of the baseline: the browsers or schemes with complex prioritization."
+        }
+      ],
+      "inferredObjective": "The player knows that a naive HTTP/2 prioritization scheme can cost a large part of the visual load time, not a few percent.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "guess-resistance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

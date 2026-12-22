@@ -4,6 +4,8 @@
 //   node scripts/question-friction.mjs domain/src/software-testing-questions
 //   node scripts/question-friction.mjs domain/src/software-testing-questions/senior-tester.ts
 //
+// A second argument names another budget file, in place of word-budgets.json.
+//
 // Exits 1 when any question is flagged, so it can gate a commit. A warning does
 // not change the exit code.
 //
@@ -20,9 +22,8 @@
 
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { banksForGate } from '../../../../domain/scripts/read-bank.mjs';
 import {
-    exceptionFor, formatOf, formatReasons, loadBudgets, setupReasons, sortReasons, totalReasons, totalWords, wordCount,
+    exceptionFor, formatOf, formatReasons, readGateInput, setupReasons, sortReasons, totalReasons, totalWords, wordCount,
 } from './word-budgets.mjs';
 
 function sentencesOf(text) {
@@ -32,7 +33,7 @@ function sentencesOf(text) {
 /** Each reason that this gate has for one question, as `{ level, text }`. */
 export function frictionReasons(question, budgets) {
     const format = formatOf(question, budgets);
-    const maxStemWords = budgets.formats[format].questionWords.max;
+    const { max: maxStemWords, maxWithNoSetup } = budgets.formats[format].questionWords;
     const maxSetupSentences = budgets.shortFormOnly.maxSetupSentences;
     const stemWords = wordCount(question.question);
     const setupSentences = question.setup ? sentencesOf(question.setup).length : 0;
@@ -40,7 +41,7 @@ export function frictionReasons(question, budgets) {
     const reasons = [...formatReasons(question, budgets)];
     // A long stem with no setup at all is the signature of a prose question that
     // was never converted: the scenario is still inside the question sentence.
-    if (!question.setup && stemWords > maxStemWords) {
+    if (wordCount(question.setup) === 0 && stemWords > maxWithNoSetup) {
         reasons.push({ level: 'flag', text: `no setup, stem carries the scenario (${stemWords}w)` });
     }
     reasons.push(...setupReasons(question, budgets));
@@ -55,16 +56,16 @@ export function frictionReasons(question, budgets) {
 function main(argv) {
     const target = argv[2];
     if (!target) {
-        console.error('usage: node question-friction.mjs <file.ts|dir>');
+        console.error('usage: node question-friction.mjs <file.ts|dir> [budgets.json]');
         return 2;
     }
-    const budgets = loadBudgets();
+    const { banks, budgets } = readGateInput(target, argv[3]);
     let flagged = 0;
     let warned = 0;
     let excepted = 0;
     let total = 0;
 
-    for (const { file, questions } of banksForGate(target)) {
+    for (const { file, questions } of banks) {
         console.log(`\n${path.basename(file)}`);
         console.log('  #   format    setup  stem  total');
 

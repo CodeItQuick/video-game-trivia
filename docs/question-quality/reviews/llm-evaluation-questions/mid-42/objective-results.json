@@ -1,0 +1,20 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 42,
+      "questionKey": "rh0zuPHmocvc",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose which labels to check first when wrong labels can explain a small lead of one model. The blind review also states the mechanism: only the questions where exactly one model is correct contribute to the lead. That is a narrower statement of the same concept, and the question text tests it.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that the question is answerable without knowledge. The setup gives the only required knowledge: \"A score is the share of answers that match the labels.\" The question then asks about \"the lead\". General reasoning shows that questions where both models are correct, or both are wrong, add the same amount to each score. Only \"Questions where only one of the models was correct\" can make the lead.",
+          "suggestedFix": "Remove the sentence \"A score is the share of answers that match the labels.\" from the setup, so that the player must supply the required knowledge of how a benchmark compares an answer with a label. The written requiredKnowledge is also weak: it names only that definition. It must name the fact that questions with the same result for both models cancel in the difference."
+        }
+      ]
+    }
+  ]
+}

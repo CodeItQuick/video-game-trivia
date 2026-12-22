@@ -1,0 +1,54 @@
+{
+  "bank": "ai-workflow-questions",
+  "file": "junior.ts",
+  "seed": "1797969463763",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:58:27.722Z",
+  "results": [
+    {
+      "bank": "ai-workflow-questions",
+      "file": "junior.ts",
+      "position": 34,
+      "questionKey": "GUWuYLdZlghp",
+      "tags": [
+        "Task & Setting Fit",
+        "Usage Patterns"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "Last month was a normal month for the team, and the sample is not tiny.",
+          "resolvedBy": "The size of the sample and a statement that last month was typical. The other answers stay weaker without it."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks how much the team uses chat each day, because it says \"daily work\".",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the limit is three turns in each chat, so the count of chats does not test it."
+        },
+        {
+          "reading": "The question asks how to confirm the result of the study with more data.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question asks about the daily work of your team."
+        }
+      ],
+      "inferredObjective": "The player sees that conversations people chose to share are a self-selected sample from another population, and picks a representative sample of the team's own conversations before a policy is set.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

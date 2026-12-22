@@ -1,0 +1,31 @@
+{
+  "bank": "customer-discovery-questions",
+  "file": "staff.ts",
+  "seed": "1797970163736",
+  "questions": [
+    {
+      "position": 73,
+      "questionKey": "nidTzCh8YSy6",
+      "setup": "Your colleague builds a model that forecasts requirements change from three causes: customer needs, developer learning and company policy. In industrial case studies, most changes came from these causes. A 2012 review found five papers with data on the causes of change. Your colleague weights each cause by the number of papers that name it.",
+      "question": "Which parts of the model does this research support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The causes as a first list, but not their weights"
+        },
+        {
+          "label": "B",
+          "text": "The causes as a first list, and the order of their weights"
+        },
+        {
+          "label": "C",
+          "text": "The causes as a complete list, but not their weights"
+        },
+        {
+          "label": "D",
+          "text": "The causes as a first list, and also their weights"
+        }
+      ]
+    }
+  ]
+}

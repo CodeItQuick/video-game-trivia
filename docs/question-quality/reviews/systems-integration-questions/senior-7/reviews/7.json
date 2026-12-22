@@ -1,0 +1,138 @@
+{
+  "questionKey": "RMZ9tFTpBMSK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "My integration needs three cloud services for every order and fails if any one of them fails. I have a year of measurements. Which number do I use as the starting point for the availability that I promise to a customer?",
+  "inferredObjective": "The player knows that hard dependencies in series are all necessary at the same time, so the availability of the whole is the joint availability, which is at most that of the weakest service. The player also prefers own measurements to a provider's promise.",
+  "givenInformation": [
+    "The integration calls three public cloud services for each order.",
+    "The integration has no fallback.",
+    "A customer wants a promise of availability.",
+    "Each provider promises 99.9 percent.",
+    "A study of public outage data from 2013 found many cloud services below 99 percent.",
+    "A year of own measurements of all three services exists."
+  ],
+  "explanationOnly": [
+    "The 2013 study of public outage data. It supports the distrust of a provider's promise, but the own measurements already give a better source."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Each order needs all three services and there is no fallback, so the integration works only while all three are available. The measured share of that time is the ceiling of what the integration can deliver. An average or the weakest single service overstates it when outages do not overlap, and the providers' promise is not a measurement.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "An order fails if any one of the three services is unavailable.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Outages of the three services do not always overlap, so the joint availability can be lower than that of the weakest service.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Past measurements of a service predict its availability better than the provider's promise does.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The measurements of the three services cover the same times, so the joint share can be calculated.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the three services were measured over the same period. Answer B already calls the joint share measured, so the answer does not change."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The promise must rest on a contractual commitment that the providers back, not on an estimate of real availability.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that each order needs all three services, that many services fell below 99 percent, and that own measurements exist. One provider's 99.9 percent also does not describe three services in series."
+    },
+    {
+      "reading": "The integration is only as good as its weakest link.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that each order calls all three services with no fallback, so outages of the other two services count too."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It uses real measurements of all three services and summarizes them in one number, so no single bad service dominates.",
+      "assumptions": [
+        "The failure of one service affects only a part of the orders."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each order needs all three services. The average is at least as high as the weakest service, so it overstates the availability of the integration.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The integration works only when all three services work. This number measures exactly that condition, with own data, and it includes any overlap of outages.",
+      "assumptions": [
+        "Each order needs all three services.",
+        "The past year is a fair guide to the next period."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only number that matches the dependency structure of the setup and uses measured data.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The providers commit to 99.9 percent by contract, so a promise on that basis has a commitment behind it.",
+      "assumptions": [
+        "The providers meet their promises.",
+        "Three services in series keep the availability of one."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Three services at 99.9 percent give about 99.7 percent together when failures are independent. The setup also gives evidence that real availability can be far lower, and it offers own measurements.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A chain is as strong as its weakest link, so the lowest measured number is the cautious choice.",
+      "assumptions": [
+        "Every outage of the other two services falls inside an outage of the weakest service."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Outages of separate services usually fall at different times, so the integration is down more than the weakest service is. If all outages do overlap, answer B gives the same number, so D is never better.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How closely the number matches the availability that the integration can deliver. The setup implies this with the dependency on all three services and the promise to a customer, but it does not name the criterion. The most cautious number is another reasonable criterion, and it also leads to B, because the joint share is never higher than the other measured numbers.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"A customer wants a promise of its availability\", the nearest noun for \"its\" is the customer. The sense shows that it means the integration, so the answer does not change.",
+      "recommendation": "Replace \"its availability\" with \"the integration's availability\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A study of public outage data from 2013 found many cloud services below 99 percent\" adds no fact that the answer needs. The own measurements and the dependency on all three services already decide the answer.",
+      "recommendation": "Move the sentence about the study to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

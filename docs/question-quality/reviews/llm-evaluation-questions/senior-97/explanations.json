@@ -1,0 +1,28 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 97,
+      "questionKey": "78caFV3xHPZS",
+      "explanationKey": "31e5y9lf868a",
+      "setup": "A 2021 audit estimated that at least 3.3 percent of the labels in ten common test sets are wrong. You check your own test set of 10,000 examples and find 300 wrong labels. You did not correct them yet. A new model matches 99 percent of all the labels.",
+      "question": "What does this result show about the new model?",
+      "correctAnswer": "It repeats the error on most examples with a wrong label",
+      "wrongAnswers": {
+        "a": "It is wrong on about 1 percent of the examples",
+        "b": "It is correct on most examples with a wrong label",
+        "e": "It is correct on more examples than its score says"
+      },
+      "explanation": "The model differs from the labels on only 100 of the 10,000 examples. There are 300 wrong labels, so the model matches at least 200 of them, and each match is a wrong answer. The true accuracy is therefore lower than 99 percent. A wrong label can also hide a correct answer, but that happens on 100 examples at most. The 2021 audit estimated at least 3.3 percent wrong labels across ten common test sets. The rate of one test set can be different, so the count of your own set decides here. When a score is higher than the share of correct labels, correct the labels before you report the score.",
+      "evidence": [
+        {
+          "claimId": "llm_evaluation-101",
+          "claim": "Popular benchmarks carry many ground-truth errors: an estimated 6.49 percent of MMLU questions are wrong, and 57 percent of its Virology subset",
+          "grade": "strong",
+          "boundary": "MMLU-Redux, 2024. An item response theory audit of seven benchmarks with 114 models, 2026. At least 3.3 percent across 10 common test sets, 2021. About 37 percent of BIRD and 27 percent of Spider, 2026"
+        }
+      ]
+    }
+  ]
+}

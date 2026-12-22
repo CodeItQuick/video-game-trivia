@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797969431798",
+  "questions": [
+    {
+      "position": 5,
+      "questionKey": "H0kXMGv7TX+/",
+      "setup": "An AI app builder made a booking app for you. In a demo, one person booked a place, and the booking was still there the next day. A 2026 study scored the apps of six such platforms. The screens were polished, but no platform scored above 60 percent on engineering quality. Many customers will book on the first day.",
+      "question": "Which test is most likely to find a serious fault that the demo missed?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Open each screen in a second browser"
+        },
+        {
+          "label": "B",
+          "text": "Book a place as a new customer without help"
+        },
+        {
+          "label": "C",
+          "text": "Book the last free place from two accounts at once"
+        },
+        {
+          "label": "D",
+          "text": "Book a place on a phone with a small screen"
+        }
+      ]
+    }
+  ]
+}

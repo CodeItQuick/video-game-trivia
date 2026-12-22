@@ -1,0 +1,61 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "junior.ts",
+  "seed": "1797969536495",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "jlsThSOiH13q",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Benchmark Validity",
+        "Vote Quality"
+      ],
+      "intent": {
+        "learningObjective": "Decide how far a small rank difference on a vote leaderboard supports the choice of a model.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior evaluator of language models",
+        "requiredKnowledge": [
+          "what a leaderboard of language models is"
+        ],
+        "essentialContext": [
+          "a model moved by as many as five places when 10 percent of all votes were of poor quality",
+          "the two models are two places apart"
+        ],
+        "misconceptionTested": "a small share of poor votes cannot change the order of two models",
+        "evidenceClaimIds": [
+          "llm_evaluation-58"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A rank is reliable when most of the votes are good.",
+            "whyPlausible": "Most votes do come from people who try to judge the answers.",
+            "whyIncorrect": "Ten percent of poor votes was enough for a move of five places, and the gap is two places.",
+            "evidenceClaimId": "llm_evaluation-94"
+          },
+          {
+            "optionId": "b",
+            "misconception": "Poor votes are random, so a larger number of votes removes their effect.",
+            "whyPlausible": "Random errors do cancel out in a large sample.",
+            "whyIncorrect": "More votes do not remove poor votes that favor one model, and the share of poor votes can stay the same.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A rank difference that is not reliable shows that two models are equal.",
+            "whyPlausible": "The two models are close to each other on the leaderboard.",
+            "whyIncorrect": "An unreliable gap does not show equality. One of the two models can be much better on the tasks of the team.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

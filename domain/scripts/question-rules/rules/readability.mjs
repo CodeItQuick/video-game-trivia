@@ -30,8 +30,9 @@ const NOT_PROSE = [
 
 function proseOf(text) {
     let prose = text;
-    for (const pattern of NOT_PROSE) {prose = prose.replaceAll(pattern, ' ');}
-    return prose.replaceAll(/\s([.,;:?!)])/g, '$1').trim();
+    // A block on its own lines ends the sentence before it. A word such as `retry` is inside a sentence.
+    for (const pattern of NOT_PROSE) {prose = prose.replaceAll(pattern, match => match.includes('\n') ? ' . ' : ' ');}
+    return prose.replaceAll(/\s([.,;:?!)])/g, '$1').replace(/^[\s.]+(?=\s)/, '').trim();
 }
 
 /**
@@ -61,6 +62,9 @@ function isKnown(acronym, known) {
     return known.has(acronym) || acronym.split('-').every(piece => known.has(piece) || /^\d+$/.test(piece));
 }
 
+// "After an SLO breach, a page wakes you" starts with a phrase, and its comma starts no gloss.
+const INTRODUCTION = String.raw`(?:^|[.?!] )(?:After|At|Before|During|For|If|In|On|Once|Under|When|While|With)\b`;
+
 /**
 A text defines an acronym with a gloss next to it, or with the words that its letters come from.
 */
@@ -71,7 +75,8 @@ function isDefined(acronym, text, kinds) {
         String.raw`\w["”]? \(${name}\)`,
         String.raw`\b${name} \((?!\d)`,
         String.raw`\b${name}, (?:which|short|or|meaning)\b`,
-        String.raw`\b${name}(?: \w+)?, an?\b`,
+        String.raw`(?<!${INTRODUCTION}[^,.?!]*)\b${name}(?: \w+)?, an?\b`,
+        String.raw`\b${name}(?: \w+)?, an? [^,.?!]*,(?! (?:and|but|or|so|then)\b)`,
         String.raw`\b${name}, the (?:\w+ ){0,3}${kind}`,
         String.raw`\b(?:or|called|named|abbreviated) ${name}\b`,
         String.raw`\b${name} (?:is|are) (?:an?|the)\b`,

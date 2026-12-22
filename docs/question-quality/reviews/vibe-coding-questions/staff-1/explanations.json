@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "b8j2Ctu0NiB/",
+      "explanationKey": "yVMDW7cvZ529",
+      "setup": "In a 2026 benchmark, Claude Opus 4.6 built a fully correct web app on its first try in 46 percent of the tasks. Your team must deliver 20 similar apps with this model. A colleague wants to write about half of them by hand, because the model fails on them.",
+      "question": "Which fact do you need most to judge this plan?",
+      "correctAnswer": "How much repair the other generated apps need",
+      "wrongAnswers": {
+        "a": "How often a different model builds a fully correct app",
+        "b": "How long the model takes to generate one app",
+        "e": "How many tasks the benchmark gave to the model"
+      },
+      "explanation": "The score of 46 percent counts apps that were fully correct on the first try. It does not say if each other app had one small fault or did not work at all. The colleague treats both cases as a total loss. If the repair is small, the team keeps the generated apps. If it is large, work by hand can be the better plan. A larger number of tasks makes the 46 percent more certain, but it does not answer this question. Other 2026 benchmarks also found that a whole app from a specification is unreliable, so plan time for tests and repair. The comparison with work by hand is a conclusion, and the benchmark did not measure it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-13",
+          "claim": "Building a whole working application from a specification remains unreliable for frontier models: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent",
+          "grade": "strong",
+          "boundary": "Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero"
+        }
+      ]
+    }
+  ]
+}

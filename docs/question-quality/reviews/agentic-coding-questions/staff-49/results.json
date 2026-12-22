@@ -1,0 +1,49 @@
+{
+  "bank": "agentic-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797970080776",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:08:59.659Z",
+  "results": [
+    {
+      "bank": "agentic-coding-questions",
+      "file": "staff.ts",
+      "position": 49,
+      "questionKey": "/8idCRtNeaBd",
+      "tags": [
+        "Agent Loops & Tools",
+        "Task Length"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The feature is a set of independent small changes, each like a trial ticket, so the 75 percent rate holds for each change.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks for the success of the one feature in one run. All the changes must succeed, so the chance for the whole is still much lower."
+        },
+        {
+          "reading": "The trial was in 2025, so the agent that builds the feature is a newer and stronger one.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says 'the agent', which is the agent of the trial."
+        }
+      ],
+      "inferredObjective": "The player knows that the success rate of a coding agent falls steeply as the human time for the task grows, so a rate measured on short tickets does not transfer to a long feature.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "questionKey": "r8W5VDGPmc/2",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The users of a web app that uploads videos over their own internet links. The setup cites \"a study of real users\".",
+      "inEvidence": "The claim is about \"network latency\" for \"real users\", from \"a large active measurement dataset and passive ISP data\".",
+      "standing": "match",
+      "explanation": "The users of the web app are one specific case of real users on internet links. The claim covers \"real users\" and names no type of application that it excludes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The delay shows \"only when an upload uses the full capacity of the user's link\", and packets wait in the buffers of a busy link.",
+      "inEvidence": "The boundary names \"load-induced queueing\", with \"more than 200 ms in the median when it occurs\".",
+      "standing": "match",
+      "explanation": "An upload that fills the link is a load that makes packets wait in a queue. The setup says \"busy internet link\", which keeps the condition \"when it occurs\". The background upload is an added scenario detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The extra delay of the clicks, which the setup describes as \"such a delay\", that is, the delay from packets that wait in buffers.",
+      "inEvidence": "The study \"measures network latency, not page load directly\". Queueing adds more than 200 ms in the median when it occurs.",
+      "standing": "match",
+      "explanation": "The question asks only about the extra delay from the network queue. It makes no statement about page load time or about the total response time of a click.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A full link causes the queue and the delay, so an upload speed below the capacity removes the extra delay.",
+      "inEvidence": "The boundary says that \"load-induced queueing\" explains a large part of the latency variation. The load causes the queue, and the queue adds latency.",
+      "standing": "match",
+      "explanation": "The cause goes the same way in both. The claim does not report a test of a lower upload speed. The setup closes that step, because it says that the delay shows \"only when\" the upload uses the full capacity.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup limits the delay to the time when an upload fills the link, and says that the users accept slower uploads.",
+      "inEvidence": "Queueing explains \"a large part\" of the variation, not all of it. The 200 ms applies \"when it occurs\". The study does not measure page load directly.",
+      "standing": "match",
+      "explanation": "The question asks about \"the extra delay\" that comes with the full link, not about all latency variation. A player does not learn that a lower upload speed removes latency from other causes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup says that \"a study of real users found\" the median. The question asks which change \"removes the extra delay of the clicks\".",
+      "inEvidence": "The grade is moderate, and the boundary names one study.",
+      "standing": "match",
+      "explanation": "The setup attributes the number to one study and does not present it as a general law. The firm word \"removes\" applies to this app, where the setup gives the full link as the only condition for the delay.",
+      "suggestedFix": ""
+    }
+  ]
+}

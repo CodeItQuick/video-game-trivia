@@ -1,0 +1,57 @@
+{
+  "bank": "ai-workflow-questions",
+  "file": "junior.ts",
+  "seed": "1797968826146",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.278Z",
+  "results": [
+    {
+      "bank": "ai-workflow-questions",
+      "file": "junior.ts",
+      "position": 34,
+      "questionKey": "zwOkPD5iCA7u",
+      "tags": [
+        "Task & Setting Fit",
+        "Usage Patterns"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "A turn is one developer prompt together with the reply of ChatGPT, not each single message.",
+          "resolvedBy": "A definition of a turn in the setup or the question, as the study counted it."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "A turn is one developer prompt together with the reply of ChatGPT, not each single message.",
+          "resolvedBy": "A definition of a turn in the setup or the question, as the study counted it."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "A turn is each single message, so a prompt and its reply count as two turns. A conversation of three prompts then has six turns.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A definition of a turn as one prompt and its reply."
+        }
+      ],
+      "inferredObjective": "The player knows that real developer conversations with a chat assistant are usually very short, not long iterative sessions.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "Mb4krT8KeBbB",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a project with a validated prototype stalls for organizational causes more than for technical ones, and both ask the player to apply that to a rollout that did not happen yet. The reviewer adds that the plan covers only technical work, which is a narrower statement of the same concept. The text tests it: the robot 'passed its validation in one ward', and the player picks the most likely cause of a stall from one organizational cause, two technical causes and one supply cause. The type prediction fits, because the player goes forward from a start state and a plan to a likely result. The plan does not give the answer, because the supplier delay is also absent from it, and the software link and the errors in busy wards stay credible to a player who expects technical causes.",
+  "flags": []
+}

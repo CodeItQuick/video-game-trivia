@@ -1,0 +1,55 @@
+{
+  "explanationKey": "29Qui7NeCD1P",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It supports data on delivery cost and a plan that serves both sides.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It discusses the displayed objection, this quarter's delivery and a displayed answer by its words.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "Data gives \"both sides something to check\"; protected delivery gives \"a reason to support\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "It says endless amendment \"usually lost whatever made it worth doing\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports no research and presents its points as reasoning.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The evidence list is empty.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "Understand the objection first, bring cost data, and protect the team's delivery.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup gives the delivery concern; the unknown constraint is only a possibility (\"may know\").",
+      "suggestedFix": ""
+    }
+  ]
+}

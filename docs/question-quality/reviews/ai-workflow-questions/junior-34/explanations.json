@@ -1,0 +1,28 @@
+{
+  "bank": "ai-workflow-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 34,
+      "questionKey": "GUWuYLdZlghp",
+      "explanationKey": "wtLy/1c0LsZJ",
+      "setup": "A study read 2,547 ChatGPT conversations that developers chose to share on GitHub. Most had only one to three turns, where a developer writes and ChatGPT replies. Your manager wants to limit each chat at your company to three turns.",
+      "question": "Which data shows best if this limit fits the daily work of your team?",
+      "correctAnswer": "A random sample of the conversations that your team had last month",
+      "wrongAnswers": {
+        "a": "A larger set of conversations that developers shared on GitHub",
+        "b": "The conversations that your team members choose to show you",
+        "e": "The number of conversations that your team starts each day"
+      },
+      "explanation": "Developers chose which conversations to share, so the study does not show how long their other conversations were. A random sample from your team includes the long and the failed conversations that nobody chooses to show. A larger set from GitHub has the same problem as the first set, because people chose those conversations too. The study looked at 2,547 shared links from May 2023 to June 2024, and most conversations were short and had one clear task. That your team works differently is possible, and the study does not say so. Before you make a rule from a set of examples, ask how somebody selected the examples.",
+      "evidence": [
+        {
+          "claimId": "ai_workflow-105",
+          "claim": "Developer conversations with ChatGPT shared on GitHub are short and task-focused, mostly one to three turns, and serve implementation and maintenance far more than other activities",
+          "grade": "moderate",
+          "boundary": "2,547 shared conversation links, May 2023 to June 2024, ChatGPT. Observational, and limited to conversations that developers chose to share. Code generation and code modification were the most common tasks. Task & Setting Fit"
+        }
+      ]
+    }
+  ]
+}

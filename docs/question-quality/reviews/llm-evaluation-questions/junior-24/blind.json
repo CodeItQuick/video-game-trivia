@@ -1,0 +1,31 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "junior.ts",
+  "seed": "1797969536495",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "jlsThSOiH13q",
+      "setup": "On a public leaderboard, people vote for the better of two model answers. In 2024 data from it, a model moved by as many as five places when 10 percent of all votes were of poor quality. Your team uses the model in sixth place. A teammate wants to switch to the model in fourth place.",
+      "question": "What do you recommend to the team?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Test both models yourself, because poor votes can explain the gap"
+        },
+        {
+          "label": "B",
+          "text": "Switch now, because most votes on the leaderboard are good"
+        },
+        {
+          "label": "C",
+          "text": "Wait for more votes, because the poor votes then cancel out"
+        },
+        {
+          "label": "D",
+          "text": "Keep your model, because the two models are equally good"
+        }
+      ]
+    }
+  ]
+}

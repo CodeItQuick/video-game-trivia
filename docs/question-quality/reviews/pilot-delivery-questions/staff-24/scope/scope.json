@@ -1,0 +1,27 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "uYblW0j5rtAC",
+      "setup": "You take over a pilot and must make it a production system. Its requirements document gives a target for the response time. It says nothing about reliability. The customer accepted the pilot and reported no outage.",
+      "question": "What do you do first about the reliability of the production system?",
+      "correctAnswer": "Ask the customer for a target, because the document can omit a need",
+      "wrongAnswers": [
+        "Set no target, because the document lists the needs of the customer",
+        "Use the reliability of the pilot, because the customer accepted it",
+        "Use the target of a similar product, because its users are similar"
+      ],
+      "claims": [
+        {
+          "id": "pilot_delivery-151",
+          "claim": "Teams often leave important non-functional requirements undocumented: more than 22 percent of respondents did not document maintainability, reliability, usability or performance requirements that they called important.",
+          "grade": "moderate",
+          "boundary": "398 responses to the NaPiRE requirements engineering survey, 2019"
+        }
+      ]
+    }
+  ]
+}

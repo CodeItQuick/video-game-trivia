@@ -942,15 +942,54 @@ const aiCodeReviewMidQuestions = [
         explanation: 'In 2023, 62 percent of GPT-4 answers on 18 Java APIs misused the API in ways that leak resources or crash, and a 2025 study annotated 6,701 misuses. The API exists; the usage is wrong.'
     },
     {
-        setup: 'You track what AI-authored commits add to static-analysis reports across thousands of repositories.',
-        question: 'What share of commits introduced at least one issue?',
-        a: 'Under 1 percent',
-        b: 'About 5 percent',
-        c: 'Over 15 percent',
-        e: 'Over 90 percent',
+        format: 'standard',
+        setup: 'A study ran static analysis on commits that AI coding assistants wrote. For each of five assistants, more than 15 percent of the commits introduced at least one issue. Your manager reads only this result and says: "The assistants make our code worse than before."',
+        question: 'Which number do you need first to test this statement?',
+        a: 'The share of these issues that cause a failure in production',
+        b: 'The share of these commits that come from your own assistant',
+        c: 'The share of commits by people that introduce such an issue',
+        e: 'The share of these issues that a later commit removes',
         mmr: 200,
         tags: ['Generated Code Defects', 'Smell Rates'],
-        explanation: 'More than 15 percent of commits from every one of five assistants introduced at least one analyzer issue, mostly smells, in 302,600 commits from 2024-26, and 22.7 percent of the introduced issues survived. Analyzer findings, not confirmed failures.'
+        explanation: 'The words "worse than before" compare two states, and the result gives a number for only one of them. ' +
+            'Without the share for commits that people wrote, 15 percent can be higher, equal or lower than before. The ' +
+            'share of issues that cause a failure says how serious the issues are, but it also describes only the AI ' +
+            'commits. The study covered 302,600 AI-authored commits from 2024 to 2026. Most of the issues were code ' +
+            'smells, and 22.7 percent of the issues stayed in the latest revision. They are findings of an analyzer, and ' +
+            'not confirmed failures. The result is a good reason to analyze AI commits. Before you blame a tool for a ' +
+            'rate, measure the same rate without the tool.',
+        intent: {
+            learningObjective: 'Recognize that the rate of static-analysis issues in AI-authored commits needs a baseline before it supports a comparison.',
+            assessmentType: 'evidence-interpretation',
+            intendedAudience: 'a mid-level developer',
+            requiredKnowledge: ['what static analysis is'],
+            essentialContext: ['the study result covers only AI-authored commits', 'more than 15 percent of the commits of each assistant introduced an issue', 'the manager compares the code with the code from before the assistants'],
+            misconceptionTested: 'a high rate of issues in AI-authored commits shows that the assistants made the code worse',
+            evidenceClaimIds: ['ai_code_review-06'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'The seriousness of the issues shows if the code became worse.',
+                    whyPlausible: 'Many findings of an analyzer never cause a failure.',
+                    whyIncorrect: 'The number describes only the AI commits, so it gives no comparison with the code from before.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'The result does not apply until the team knows how much of the data is from its own assistant.',
+                    whyPlausible: 'Assistants do differ, and a team cares about its own tool.',
+                    whyIncorrect: 'The result holds for each of the five assistants, and the number gives no comparison with the code from before.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'Issues that stay in the code show that the assistants made it worse.',
+                    whyPlausible: 'An issue that is soon removed does cost less.',
+                    whyIncorrect: 'People also leave issues in the code, and the number does not say how many.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'Your pipeline samples several generated solutions and ships whichever passes first.',

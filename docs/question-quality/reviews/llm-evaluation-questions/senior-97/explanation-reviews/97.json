@@ -1,0 +1,55 @@
+{
+  "explanationKey": "31e5y9lf868a",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"the model matches at least 200 of them, and each match is a wrong answer\" gives at least 200 of 300 wrong labels, which is most of them. This is the marked answer. No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The 10,000 examples, the 300 wrong labels, the 99 percent and the 3.3 percent all appear in the setup. The 100 and the 200 follow from them. The explanation names no answer by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "The explanation gives the count behind the answer: the model differs from the labels on \"only 100 of the 10,000 examples\", so it can avoid at most 100 of the 300 wrong labels and must match at least 200.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer says that the model is correct on more examples than its score says. The explanation says \"The true accuracy is therefore lower than 99 percent\" and answers the usual reason for that choice: \"A wrong label can also hide a correct answer, but that happens on 100 examples at most.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "Only one sentence reports research: \"The 2021 audit estimated at least 3.3 percent wrong labels across ten common test sets.\" It agrees with the evidence. The count is arithmetic on the player's own set, and the last sentence is an instruction that is not attributed to the audit.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The explanation gives the year, the ten common test sets and the words \"estimated at least\". It adds that \"The rate of one test set can be different, so the count of your own set decides here.\" The other audits in the boundary do not change this answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives a condition and an action for work: \"When a score is higher than the share of correct labels, correct the labels before you report the score.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup gives each fact that the answer needs: 10,000 examples, 300 wrong labels, no correction yet, and a match with 99 percent of all the labels. The explanation only calculates from these facts.",
+      "suggestedFix": ""
+    }
+  ]
+}

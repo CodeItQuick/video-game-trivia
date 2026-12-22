@@ -1,0 +1,127 @@
+{
+  "questionKey": "uYblW0j5rtAC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "I must turn an accepted pilot into a production system. The requirements document has a response time target and no reliability requirement. Which step do I take first to settle how reliable the production system must be?",
+  "inferredObjective": "The player treats silence about a quality requirement as a gap to close with the customer. The player does not read it as proof that no need exists, and does not fill it with the behavior of the pilot or with a borrowed number.",
+  "givenInformation": [
+    "The player takes over a pilot and must make it a production system.",
+    "The requirements document gives a response time target.",
+    "The requirements document says nothing about reliability.",
+    "The customer accepted the pilot.",
+    "The customer reported no outage."
+  ],
+  "explanationOnly": [
+    "Evidence on how often requirements documents omit quality requirements such as reliability.",
+    "How the load, the users and the cost of an outage differ between a pilot and production.",
+    "How to express a reliability target, for example as an availability percentage over a period."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The document is silent about reliability, and silence does not show that the customer has no need. The customer knows what an outage costs in production, so the customer is the source for the target. The pilot and a similar product give at most an input to that conversation.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The requirements document has no reliability requirement.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Requirements documents often omit quality requirements that the customer still has.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Acceptance of a pilot does not show that its reliability is sufficient for production use.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The customer is available for a question.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for a provisional baseline to start from before a talk with the customer.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks about the reliability of the production system, and the setup gives no measured reliability for the pilot, only that no outage was reported."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The document covers response time and is silent about reliability. Only the customer can say what an outage costs in production, so I ask before I design for a level.",
+      "assumptions": [
+        "A requirements document can omit a real need.",
+        "The customer can take part in setting a target."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It closes the gap that the setup states, at the source that owns the need, and it assumes nothing that the setup does not support.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The customer used the pilot, accepted it and reported no outage. That level is demonstrated and acceptable, so production must at least match it.",
+      "assumptions": [
+        "Acceptance of the pilot included its reliability.",
+        "Production has the same load, users and outage cost as the pilot."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A pilot runs for a limited time with limited use, so no reported outage says little about production. The setup gives no measured level, and acceptance does not state a production need.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The document is the agreed scope. The customer wrote a response time target, so the customer knew how to state a quality need and chose not to state one for reliability.",
+      "assumptions": [
+        "The document is complete."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Requirements documents commonly omit quality needs that the customer takes for granted. With no target, the team cannot design or test for a sufficient level.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Customers often cannot name a reliability number. A target from a similar product gives a realistic level quickly.",
+      "assumptions": [
+        "A similar product with a known target exists.",
+        "Similar users have the same tolerance for an outage."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Similar users do not show that this customer has the same outage cost. The number is useful as a proposal to the customer, but the answer uses it in place of the customer's need.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The order of the work: the need must be known before a level is chosen or built.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says that the document \"says nothing about reliability\", and answer A gives the reason \"the document can omit a need\". A careful reader with no software experience connects the two and picks the answer that asks the customer.",
+      "recommendation": "Change the reason in answer A so that it does not repeat the gap that the setup states, for example by a reason about the cost of an outage in production."
+    }
+  ],
+  "verdict": "keep"
+}

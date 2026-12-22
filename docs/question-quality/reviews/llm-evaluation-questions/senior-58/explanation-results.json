@@ -1,0 +1,15 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "results": [
+    {
+      "position": 58,
+      "questionKey": "KWmQl8zCMEBO",
+      "explanationKey": "PdiR0Luj/EL3",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

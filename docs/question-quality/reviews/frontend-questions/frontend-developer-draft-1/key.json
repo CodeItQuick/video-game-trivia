@@ -1,0 +1,62 @@
+{
+  "bank": "frontend-questions",
+  "file": "frontend-developer.ts",
+  "seed": "1797968854903",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "DodTyqr1o/G7",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Load & Field Performance",
+        "Network Latency"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how much network latency varies for real users.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a frontend developer",
+        "requiredKnowledge": [
+          "what network latency is"
+        ],
+        "essentialContext": [
+          "the office network has a steady latency of 20 ms",
+          "the study measured real users",
+          "the question asks for most of the samples"
+        ],
+        "misconceptionTested": "the network of real users is as steady as an office network",
+        "evidenceClaimIds": [
+          "frontend-54"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Latency is a fixed property of a connection.",
+            "whyPlausible": "On a wired office network, the latency does stay almost constant.",
+            "whyIncorrect": "Two thirds of the samples varied by more than 100 ms.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Real networks add a few milliseconds of variation to the office value.",
+            "whyPlausible": "A few milliseconds is a usual variation on a good connection.",
+            "whyIncorrect": "Two thirds of the samples varied by more than 100 ms.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Real networks vary by about the size of the latency itself.",
+            "whyPlausible": "A variation of some tens of milliseconds is a careful guess for a mobile network.",
+            "whyIncorrect": "Two thirds of the samples were above this range.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

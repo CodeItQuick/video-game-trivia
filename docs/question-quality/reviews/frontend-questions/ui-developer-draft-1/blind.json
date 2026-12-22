@@ -1,0 +1,31 @@
+{
+  "bank": "frontend-questions",
+  "file": "ui-developer.ts",
+  "seed": "1797968856635",
+  "questions": [
+    {
+      "position": 94,
+      "questionKey": "OrLftP7xnNpi",
+      "setup": "A study measured how far websites lag behind the newest release of their client-side libraries. You check its sample before you use the result.",
+      "question": "How many websites did that library lag study measure?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "10,000 to 99,999"
+        },
+        {
+          "label": "B",
+          "text": "1,000 to 9,999"
+        },
+        {
+          "label": "C",
+          "text": "Over 100,000"
+        },
+        {
+          "label": "D",
+          "text": "Under 1,000"
+        }
+      ]
+    }
+  ]
+}

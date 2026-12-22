@@ -550,15 +550,54 @@ const staffQuestions = [
         explanation: 'Agents that gather context before their first edit and invest in validation succeed more often. These strategies belong to the agent rather than adapting to the task.'
     },
     {
-        setup: 'You choose which backlog tasks to delegate to current agents, by how long each takes a skilled human.',
-        question: 'Which tasks fit agents best?',
-        a: 'Over four hours',
-        b: 'Over one day',
-        c: 'Under one hour',
-        e: 'Any length',
+        format: 'standard',
+        setup: 'In a 2025 trial, a coding agent completed 75 percent of your tickets. Each ticket takes a skilled developer less than one hour. Next, you want the agent to build a feature that takes a skilled developer eight hours. The feature needs many different changes. The agent works alone in one run, with no time limit.',
+        question: 'What chance of success do you plan for?',
+        a: 'About the same chance, because the agent and the code are the same',
+        b: 'About the same chance, because the run has no time limit',
+        c: 'A much lower chance, because the work takes a person much longer',
+        e: 'A slightly lower chance, because an agent works faster than a person',
         mmr: 400,
         tags: ['Agent Loops & Tools', 'Task Length'],
-        explanation: 'Agent success falls steeply with how long a task takes a skilled human. Agents succeeded on most tasks under one hour and on few tasks over four hours.'
+        explanation: 'The success of an agent falls steeply with the time that a task takes a skilled person. In a test on 189 ' +
+            'timed tasks, 2025 agents completed 70 to 80 percent of the tasks under one hour, and under 20 percent of ' +
+            'the tasks over four hours. Your trial has only short tickets, so its 75 percent does not hold for eight ' +
+            'hours of work. The same agent and the same code do not change that, because the length of the task is ' +
+            'the difference. The study measured other tasks than yours, and newer agents can do longer work. So the ' +
+            'low chance for this feature is our conclusion and not a measured result. Before you trust a success ' +
+            'rate, compare the length of the tested tasks with the length of the next task.',
+        intent: {
+            learningObjective: 'Predict that an agent that completes most short tasks fails on most tasks that take a skilled person many hours.',
+            assessmentType: 'prediction',
+            intendedAudience: 'a staff engineer',
+            requiredKnowledge: ['what a coding agent is'],
+            essentialContext: ['the agent completed 75 percent of the short tickets', 'the feature takes a skilled developer eight hours and needs many different changes', 'the agent works alone in one run with no time limit'],
+            misconceptionTested: 'a success rate on short tasks also holds for a long task',
+            evidenceClaimIds: ['agentic_coding-10'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'The success rate of an agent belongs to the agent and the code, and not to the task.',
+                    whyPlausible: 'The trial used the real code of the team, so it looks like the best forecast.',
+                    whyIncorrect: 'The trial had only tasks under one hour, and success falls steeply when the task takes a person longer.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'An agent fails on long work only because its time ends.',
+                    whyPlausible: 'A run that stops at a limit does leave the work incomplete.',
+                    whyIncorrect: 'The limit is not the difference. The agents completed under 20 percent of the tasks over four hours.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'Work that is long for a person is short for a fast agent, so its success falls only a little.',
+                    whyPlausible: 'An agent does write code faster than a person, and a small loss looks careful.',
+                    whyIncorrect: 'The measured fall is steep: from 70 to 80 percent under one hour to under 20 percent over four hours.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'An audit of SWE-bench Lite finds issue texts that contain the exact ground-truth patch.',

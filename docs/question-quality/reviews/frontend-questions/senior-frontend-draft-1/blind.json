@@ -1,0 +1,31 @@
+{
+  "bank": "frontend-questions",
+  "file": "senior-frontend.ts",
+  "seed": "1797968856071",
+  "questions": [
+    {
+      "position": 71,
+      "questionKey": "zonX7UbtUh8X",
+      "setup": "A Chrome study measured the browser workload of page loads. It reported a lower limit for the share that third-party ads took.",
+      "question": "Which lower limit did the study report for the ads?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "2 percent"
+        },
+        {
+          "label": "B",
+          "text": "6 percent"
+        },
+        {
+          "label": "C",
+          "text": "50 percent"
+        },
+        {
+          "label": "D",
+          "text": "15 percent"
+        }
+      ]
+    }
+  ]
+}

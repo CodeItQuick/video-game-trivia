@@ -1,0 +1,121 @@
+{
+  "questionKey": "lXtZtx5RcdQ+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2025 study measured how much of seven live-streamed vibe coding sessions went to waiting for the model, and gave the result as 'at least X percent'. The question asks for X.",
+  "inferredObjective": "The player recalls one published figure, or estimates the size of the waiting cost in vibe coding.",
+  "givenInformation": [
+    "The study is from 2025.",
+    "It timed seven live-streamed vibe coding sessions.",
+    "It reported one lower limit for the share of session time that builders spent waiting for the model.",
+    "The question asks for that lower limit."
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "The number of sessions",
+    "The fact that the sessions were live-streamed"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Generation, tool runs and reruns make waiting a visible part of a session, so 1 or 5 percent looks too low. Builders also write prompts, test and read output, so a minimum of 80 percent looks too high. 20 percent is the most plausible figure. This is an estimate, not a deduction from the text.",
+  "confidence": 0.77,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study is one whose reported lower limit is 20 percent. The text does not name the study or give data that leads to the figure.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name and the reported result of the study, or session data from which the player can derive the share"
+    },
+    {
+      "text": "Waiting takes a substantial part of a vibe coding session, but not most of it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The question asks for the figure that the study reported, not for any number that is a true lower bound.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which percentage is a valid lower bound for the waiting share? Each number below the true share is then valid, so 1 and 5 percent are also true.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks which limit the study reported, and the setup says that it reported one."
+    },
+    {
+      "reading": "The lower limit is the share in the session with the least waiting, not a floor for the total or the average across sessions. A short session with little generation can then give a low figure.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that says if the limit applies to each session or to the time of all sessions together"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Models stream output quickly and a builder can read or plan during generation, so pure idle time can be very small in one session.",
+      "assumptions": ["Only idle time with no other activity counts as waiting", "The limit is the minimum of one session"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A session made of repeated prompts and generations has far more than 1 percent of waiting, and a floor of 1 percent is not a result that a study has reason to report.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each prompt starts a generation of seconds to minutes, and the builder repeats this cycle for the whole session. One fifth of the time is a plausible floor that leaves time for prompts, tests and review.",
+      "assumptions": ["The study reported 20 percent", "Waiting includes the time in which the model generates"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the prompt, wait and test cycle better than the other three figures. The text itself does not prove it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "In agentic sessions the model does nearly all the work, so the builder can wait for most of the session.",
+      "assumptions": ["Long autonomous runs dominate each session"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Builders also write prompts, run the app, debug and talk to viewers. A floor of 80 percent leaves too little time for that work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The figure is a floor, and a session with short edits and a fast model can have little waiting, so a careful study can report a low number.",
+      "assumptions": ["The limit is the minimum of the session with the least waiting", "Generations are short"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Repeated generation normally takes more than one twentieth of a session, so 20 percent fits better. Only the result of the study excludes 5 percent with certainty.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["one lower limit for the share of session time", "Which lower limit did the study report for waiting?"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "'Which lower limit did the study report' depends on the result of a study that the text does not name, and the setup gives no data that leads to it. A person who does vibe coding every day can only estimate the figure, and can choose 5 percent with good reason.",
+      "recommendation": "Give the reported figure in the setup and ask what follows from it, or give session times from which the player can calculate the share."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for one percentage to recall from a study of seven sessions. No decision at work depends on whether the reported floor was 5 or 20 percent.",
+      "recommendation": "Move the figure to the setup and ask for the decision that it supports, such as how to plan the work around the waiting time."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'One lower limit for the share of session time' needs a second read. It does not say if the limit is a floor for each session or for the time of all seven sessions together, and the first reading makes a low figure such as 5 percent more plausible.",
+      "recommendation": "Write 'at least what share of the time' and say if it applies to each session or to all sessions together."
+    }
+  ],
+  "verdict": "replace"
+}

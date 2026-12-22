@@ -1,0 +1,13 @@
+{
+  "questionKey": "nidTzCh8YSy6",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to decide what the published studies support in the forecast model: the causes as inputs, but not weights that come from a count of papers. The reviewer states the point more narrowly, and it matches the required knowledge that a count of papers does not measure the size of an effect. The question text tests this, because the four answers differ in what they accept: the list, its completeness, the order of the weights, or the weights.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review marks the question as answerable without knowledge, and the text agrees. The setup says that 'most changes came from these causes', so a careful reader rejects 'a complete list'. It also says that the colleague 'weights each cause by the number of papers that name it', and that only 'five papers' have data. General reasoning about counts then rejects the weights and their order. No knowledge of requirements change or of discovery work is necessary.",
+      "suggestedFix": "Keep the objective and the key. Remove 'five' from the setup if the evidence row permits it, and show the number of papers for each cause, if the source gives it. The order of the weights then looks supported, and the player must know that a count of papers does not measure the size of an effect. If the source does not give these numbers, the weak part is the written objective: its required knowledge is a general rule of reasoning, and it must name a decision that needs knowledge of requirements work."
+    }
+  ]
+}

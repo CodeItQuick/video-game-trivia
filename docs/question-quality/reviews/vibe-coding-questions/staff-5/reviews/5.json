@@ -1,0 +1,126 @@
+{
+  "questionKey": "H0kXMGv7TX+/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated booking app passed a demo with one user and one saved booking. Many customers will use it at launch. Which one of four tests has the best chance to show a serious defect that this demo did not show?",
+  "inferredObjective": "The player knows that a single-user demo cannot show a race condition, and picks a test of two simultaneous bookings for one remaining place.",
+  "givenInformation": [
+    "An AI app builder made the booking app.",
+    "In the demo, one person booked one place.",
+    "The booking was still there the next day, so the data persists.",
+    "The screens of apps from such platforms were polished.",
+    "Many customers will book on the first day."
+  ],
+  "explanationOnly": [
+    "A 2026 study scored the apps of six such platforms.",
+    "No platform scored above 60 percent on engineering quality."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The demo had one user, so it could not show what occurs when two requests compete for one place. Generated code often checks availability and then writes the booking with no transaction or constraint. The result is a double booking, which is serious and probable when many customers book on one day.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Many customers will book on the first day, so simultaneous bookings are realistic.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The demo had only one person, so it did not exercise simultaneous bookings.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The number of places is limited, so a double booking is a fault.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Generated apps often have no protection against two simultaneous writes, and a one-user test does not show this.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A serious fault is one that stops new customers from completion of a booking, so the test must be about ease of use.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the screens are polished and that engineering quality is the weak part, and it stresses the number of customers."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Browsers differ, and the demo probably used only one. A screen that fails in another browser blocks a group of customers.",
+      "assumptions": [
+        "The app uses features that fail in another common browser."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The test opens screens and makes no booking. The setup places the weakness in engineering and not in the screens, and modern browsers rarely differ enough to break a basic web app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The person in the demo possibly had help or an existing account. A new customer exercises sign-up and shows where people stop.",
+      "assumptions": [
+        "The person in the demo had help or knew the app.",
+        "The sign-up path or the flow has a serious defect."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is still one person who books one place, which is almost the path that the demo already passed. It mostly finds usability problems, and C exercises a condition that the demo could not show.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Two simultaneous requests for one place test whether the app checks and writes as one operation. A one-user demo never does this, and many customers on the first day make it probable.",
+      "assumptions": [
+        "Places are limited.",
+        "Simultaneous bookings occur on the first day."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only test with more than one user at the same time, which is the condition that differs between the demo and the launch. A failure sells one place twice.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Many customers book on a phone. A button that is off the screen stops them, and a demo on a large screen does not show this.",
+      "assumptions": [
+        "The demo used a large screen.",
+        "The layout fails on a small screen."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It tests the layout, and the setup says that the screens are polished. It repeats the one-user path and cannot find a fault in the booking logic.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The chance that the test exercises a condition that the one-person demo did not exercise, that the launch will bring, and that causes serious harm.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A 2026 study scored the apps of six such platforms\" and the figure \"no platform scored above 60 percent on engineering quality\" are not necessary for the answer. The one-person demo and the many customers on the first day decide it.",
+      "recommendation": "Move the study and its figure to the explanation. Keep one short statement that the screens are polished."
+    }
+  ],
+  "verdict": "keep"
+}

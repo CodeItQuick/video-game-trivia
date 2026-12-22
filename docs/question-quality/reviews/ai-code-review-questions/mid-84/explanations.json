@@ -1,0 +1,28 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 84,
+      "questionKey": "tc91KRHgjf5w",
+      "explanationKey": "70VMFu+Ha27z",
+      "setup": "A study ran static analysis on commits that AI coding assistants wrote. For each of five assistants, more than 15 percent of the commits introduced at least one issue. Your manager reads only this result and says: \"The assistants make our code worse than before.\"",
+      "question": "Which number do you need first to test this statement?",
+      "correctAnswer": "The share of commits by people that introduce such an issue",
+      "wrongAnswers": {
+        "a": "The share of these issues that cause a failure in production",
+        "b": "The share of these commits that come from your own assistant",
+        "e": "The share of these issues that a later commit removes"
+      },
+      "explanation": "The words \"worse than before\" compare two states, and the result gives a number for only one of them. Without the share for commits that people wrote, 15 percent can be higher, equal or lower than before. The share of issues that cause a failure says how serious the issues are, but it also describes only the AI commits. The study covered 302,600 AI-authored commits from 2024 to 2026. Most of the issues were code smells, and 22.7 percent of the issues stayed in the latest revision. They are findings of an analyzer, and not confirmed failures. The result is a good reason to analyze AI commits. Before you blame a tool for a rate, measure the same rate without the tool.",
+      "evidence": [
+        {
+          "claimId": "ai_code_review-06",
+          "claim": "More than 15 percent of commits from every studied AI coding assistant introduced at least one static-analysis issue, mostly code smells, and 22.7 percent of the introduced issues survived to the latest revision",
+          "grade": "moderate",
+          "boundary": "302,600 verified AI-authored commits from 6,299 repositories and five assistants, 2024-26. The issues are analyser findings, not confirmed failures"
+        }
+      ]
+    }
+  ]
+}

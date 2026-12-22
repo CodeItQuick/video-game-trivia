@@ -1,0 +1,15 @@
+{
+  "bank": "concurrency-questions",
+  "file": "systems-engineer.ts",
+  "results": [
+    {
+      "position": 33,
+      "questionKey": "7g7hL1uGFRDN",
+      "explanationKey": "KI7o7bJn/6tC",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

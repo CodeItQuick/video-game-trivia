@@ -1,0 +1,20 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 24,
+      "questionKey": "uYblW0j5rtAC",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to decide what to do about a quality requirement that the document does not mention. The reviewer states it more narrowly: treat the silence as a gap and close it with the customer. The question text tests this decision, because the document \"says nothing about reliability\" and the answers are four ways to handle that.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that the question is answerable without knowledge, and the text agrees. The setup points at the gap with \"It says nothing about reliability\". Answer A is the only answer that asks the person who has the need, and its reason, \"because the document can omit a need\", states the knowledge that the objective expects. The other three answers assume a target or drop it without a question to anyone, so general reasoning removes them.",
+          "suggestedFix": "Remove the reason \"because the document can omit a need\" from answer A, and shorten the reasons of the other answers in the same way. Then make at least one wrong answer also consult the customer or collect data, so that \"ask the customer\" alone does not show the key."
+        }
+      ]
+    }
+  ]
+}

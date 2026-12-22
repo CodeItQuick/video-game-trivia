@@ -1,0 +1,118 @@
+{
+  "questionKey": "X9kbBbMFAdnF",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model with no web or documentation access used a function name that a library replaced two months earlier. Which one fact about the model best tells you if the rename could be in its training data?",
+  "inferredObjective": "The player knows that a training cutoff limits what a model can know about a library, and compares the cutoff with the date of an API change. The player does not rely on the release date or on what the model says about itself.",
+  "givenInformation": [
+    "The library renamed its sign-in function in October 2025.",
+    "The model wrote code for the library in December 2025.",
+    "The model used the old function name.",
+    "The model has no access to the web or to documentation.",
+    "The goal is to know if the model saw the new name in training."
+  ],
+  "explanationOnly": [
+    "A model is released some time after its training data ends, so the release date is later than the cutoff.",
+    "A cutoff after October 2025 makes it possible, but not certain, that the model saw the new name.",
+    "Old names can stay dominant in training data after a rename.",
+    "A model can agree with a name that the user supplies, or invent details about it."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The rename has a known date. If the training data ends before October 2025, the model did not see the new name. If it ends later, the model possibly saw it. No other listed fact compares directly with the date of the rename.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The new name was not in public text before the rename in October 2025, for example in a beta or a deprecation notice.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The answer of a model about its own knowledge is not reliable evidence of what was in its training data.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The release date of a model is later than the end of its training data by a gap that varies.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The model has no web or documentation access, so training is the only source of the name.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Answer D means an open probe that does not supply the new name, such as a request for the current sign-in function. A correct new name in the reply is then direct evidence that the model saw it.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "Answer D says that you ask about the new name, so you supply it. The setup also says that the model already used the old name when it was free to choose."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A larger training set covers more libraries and more of their releases, so it is more likely to contain a small rename.",
+      "assumptions": [
+        "The training data continues past October 2025."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Size does not say when the data ends. A very large set that ends before October 2025 does not contain the new name.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The rename has a date. The end date of the training data shows directly if text from after the rename could be in the data.",
+      "assumptions": [
+        "The new name was not widely published before October 2025."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "An end date before October 2025 settles the question, and a later one shows that exposure was possible. No other listed fact gives this comparison.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The release date is easy to find. A model that was public before October 2025 did not have the new name in its original training data.",
+      "assumptions": [
+        "The model was released before the rename."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The release date is only an upper limit for the end of the training data. A model released in November 2025 can have data that ends many months earlier, so the end date is the better fact.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The question is about this one name, so a direct test is more specific than a date. Correct details about the new function suggest that the model saw it.",
+      "assumptions": [
+        "The reply contains correct details that the prompt did not supply.",
+        "The model does not guess or agree with the prompt."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The prompt supplies the new name, and a model can agree with it or invent details. A denial is not reliable either. The end date does not depend on the model's own statement.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How well the fact shows if the new name from October 2025 could be in the training data. The setup states this goal in its last sentence.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

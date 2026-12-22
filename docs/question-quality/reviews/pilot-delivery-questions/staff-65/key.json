@@ -1,0 +1,63 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "seed": "1797970302274",
+  "questions": [
+    {
+      "position": 65,
+      "questionKey": "Mb4krT8KeBbB",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Path to Production",
+        "Readiness Gap"
+      ],
+      "intent": {
+        "learningObjective": "Predict that a project stalls after a validated prototype for organizational causes more than for technical ones.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a staff delivery engineer",
+        "requiredKnowledge": [
+          "projects that succeed technically stall for organizational causes more than for technical ones"
+        ],
+        "essentialContext": [
+          "the robot passed its validation in one ward",
+          "the goal is daily use in the whole hospital",
+          "the tasks that the plan names are technical"
+        ],
+        "misconceptionTested": "after a validated prototype, only engineering work is left",
+        "evidenceClaimIds": [
+          "pilot_delivery-194",
+          "pilot_delivery-51"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A stall in this phase comes from integration work that is larger than planned.",
+            "whyPlausible": "Integration work often takes longer than the plan says.",
+            "whyIncorrect": "The studies name organizational causes more than technical ones, and the plan has time for the integration.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A prototype that works in one place usually fails in a larger one.",
+            "whyPlausible": "A busy ward is a harder place for a robot than a quiet one.",
+            "whyIncorrect": "Pilots that succeed technically still stall, and the studies name organizational causes more than technical ones.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A late delivery is the usual end of a project that needs more devices.",
+            "whyPlausible": "Hardware projects do wait for suppliers.",
+            "whyIncorrect": "A late delivery moves a date. The studies name governance, the interests of the people involved and changes to the work process as the causes of a stall.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

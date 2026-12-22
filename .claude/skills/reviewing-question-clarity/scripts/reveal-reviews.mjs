@@ -5,10 +5,12 @@
 //
 // The first form is the first step that reads key.json. It refuses to read it
 // while a review is missing or does not fit the schema, so each review is on
-// disk before the key is revealed. It writes results.json to the folder.
+// disk before the key is revealed. It writes results.json to the folder, with the
+// date and time of the run.
 //
 // The second form reads each results.json under the root, and prints the counts
 // by bank, by topic and by defect category, apart for each version of the brief.
+// The newest result of a question counts. A file with no date is older than one with a date.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
@@ -47,6 +49,15 @@ export function reveal(blind, key, reviews) {
             seriousCategories: categoriesOf(review.findings.filter(finding => finding.severity !== 'minor')),
         };
     });
+}
+
+/**
+ * The content of results.json. `now` gives the date of the run. QUIZ-1273. A second reveal of the
+ * same reviews keeps the date of `earlier`, because `--count` takes the newest result.
+ */
+export function resultsRecord(blind, results, now = () => new Date(), earlier = undefined) {
+    const date = isDeepStrictEqual(earlier?.results, results) ? earlier.date : now().toISOString();
+    return { bank: blind.bank, file: blind.file, seed: blind.seed, promptVersion: PROMPT_VERSION, date, results };
 }
 
 /** The reasons that a question needs a second blind review. QUIZ-1224. Empty when it needs none. */
@@ -101,10 +112,14 @@ export function counts(rows) {
     };
 }
 
-/** The rows of result files, by the version of the brief. A question counts one time in each version. */
+/**
+ * The rows of result files, by the version of the brief. A question counts one time in
+ * each version, with its newest result. Files with no date come first, in the order given.
+ */
 export function rowsByVersion(files) {
     const versions = {};
-    for (const { promptVersion, results } of files) {
+    const oldestFirst = files.toSorted((one, other) => (one.date ?? '').localeCompare(other.date ?? ''));
+    for (const { promptVersion, results } of oldestFirst) {
         versions[promptVersion] ??= new Map();
         for (const row of results) versions[promptVersion].set(`${row.bank}/${row.file} ${row.questionKey}`, row);
     }
@@ -150,12 +165,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
     const key = JSON.parse(readFileSync(join(folder, 'key.json'), 'utf8'));
     const results = reveal(blind, key, reviews);
-    writeFileSync(join(folder, 'results.json'), JSON.stringify({ bank: blind.bank, file: blind.file, seed: blind.seed, promptVersion: PROMPT_VERSION, results }, undefined, 2) + '\n');
+    const resultsFile = join(folder, 'results.json');
+    const earlier = existsSync(resultsFile) ? JSON.parse(readFileSync(resultsFile, 'utf8')) : undefined;
+    writeFileSync(resultsFile, JSON.stringify(resultsRecord(blind, results, undefined, earlier), undefined, 2) + '\n');
     for (const row of results) {
         const answer = row.agreesWithKey ? 'the key' : `slot ${row.selectedSlot}, not the key`;
         console.log(`#${row.position}  ${row.verdict.padEnd(8)}  chose ${answer}  ${row.categories.join(', ')}`);
         for (const one of row.contextFailures) console.log(`      fails, ${one.reason}: ${one.text} Resolved by: ${one.resolvedBy}`);
-        for (const one of row.otherReadings) console.log(`      other reading, leads to ${one.answer}: ${one.reading} Resolved by: ${one.resolvedBy}`);
+        for (const one of row.otherReadings) console.log(`      other reading, ${one.removedByText ? 'removed by the text' : 'still open'}, leads to ${one.answer}: ${one.reading} Resolved by: ${one.resolvedBy}`);
         if (row.answerableWithoutKnowledge) console.log('      a person who does not know the subject can pick this answer');
     }
     printCounts(results);

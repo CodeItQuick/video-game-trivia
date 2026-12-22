@@ -1,0 +1,44 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 58,
+      "questionKey": "KWmQl8zCMEBO",
+      "setup": "A model scores 91 percent on an old public benchmark. It scores 66 percent on a new benchmark, which uses only text published after the training cutoff of the model. Such benchmarks show little memorization. Nobody compared the difficulty of the two benchmarks. A colleague says that memorization of the old questions explains the whole gap.",
+      "question": "Which additional score of the model tests this claim best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The score on a second benchmark of recent text"
+        },
+        {
+          "label": "B",
+          "text": "The score on the hardest old questions, in their original words"
+        },
+        {
+          "label": "C",
+          "text": "The score on a second old public benchmark"
+        },
+        {
+          "label": "D",
+          "text": "The score on the old questions, rewritten at the same difficulty"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a comparison that separates memorization from difficulty when a model scores lower on a benchmark of recent text.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a training cutoff is",
+          "a model can memorize public benchmark questions"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate two confounded causes of a benchmark gap, memorization and difficulty, by choosing a measurement that removes the first and holds the second constant.",
+        "selectedReason": "The rewrite takes away the memorized wording and keeps the difficulty the same. If memorization explains the whole gap, the score falls to about 66 percent. If the score stays well above that, another cause such as difficulty explains part of the gap. The other three scores leave memorization and difficulty mixed.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -78,39 +78,6 @@ exports.citations = {
             ]
         }
     ],
-    "About how many websites did that library lag study measure?": [
-        {
-            "area": "frontend",
-            "claimId": "frontend-78",
-            "claim": "Websites lag behind the newest release of their client-side libraries by years, and few update promptly",
-            "grade": "strong",
-            "boundary": "[109] measured over 133,000 websites and found the lag in the order of years. [110] followed Alexa Top 1M for four years and measured an average 531.2-day window after a patch release. [111] found only 5% to 20% of the Tranco top 100,000 domains update dependencies within 16 weeks. The security consequence is security ledger ground and is not claimed here",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 109,
-                    "title": "Thou Shalt Not Depend on Me: Analysing the Use of Outdated JavaScript Libraries on the Web",
-                    "url": "https://consensus.app/papers/details/w:7c1873a5-4fd8-4f3f-99e7-3d2fdf249a83/?utm_source=claude_desktop",
-                    "authors": "Tobias Lauinger",
-                    "year": 2017
-                },
-                {
-                    "n": 110,
-                    "title": "A Longitudinal Study of Vulnerable Client-side Resources and Web Developers' Updating Behaviors",
-                    "url": "https://consensus.app/papers/details/w:43093373-6e6a-4c34-8037-9bcc7140c11b/?utm_source=claude_desktop",
-                    "authors": "Kyungchan Lim",
-                    "year": 2023
-                },
-                {
-                    "n": 111,
-                    "title": "Insecure Ingredients? Exploring Dependency Update Patterns of Bundled JavaScript Packages on the Web",
-                    "url": "https://consensus.app/papers/details/w:53a0333f-b3e5-4d80-91a3-d39ca0527c0b/?utm_source=claude_desktop",
-                    "authors": "Ben Swierzy",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "About how much of that compute did layout and painting take?": [
         {
             "area": "frontend",
@@ -2037,6 +2004,39 @@ exports.citations = {
             ]
         }
     ],
+    "How many of the 2,000 websites do you expect to use version 5 now?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-78",
+            "claim": "Websites lag behind the newest release of their client-side libraries by years, and few update promptly",
+            "grade": "strong",
+            "boundary": "[109] measured over 133,000 websites and found the lag in the order of years. [110] followed Alexa Top 1M for four years and measured an average 531.2-day window after a patch release. [111] found only 5% to 20% of the Tranco top 100,000 domains update dependencies within 16 weeks. The security consequence is security ledger ground and is not claimed here",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "Thou Shalt Not Depend on Me: Analysing the Use of Outdated JavaScript Libraries on the Web",
+                    "url": "https://consensus.app/papers/details/w:7c1873a5-4fd8-4f3f-99e7-3d2fdf249a83/?utm_source=claude_desktop",
+                    "authors": "Tobias Lauinger",
+                    "year": 2017
+                },
+                {
+                    "n": 110,
+                    "title": "A Longitudinal Study of Vulnerable Client-side Resources and Web Developers' Updating Behaviors",
+                    "url": "https://consensus.app/papers/details/w:43093373-6e6a-4c34-8037-9bcc7140c11b/?utm_source=claude_desktop",
+                    "authors": "Kyungchan Lim",
+                    "year": 2023
+                },
+                {
+                    "n": 111,
+                    "title": "Insecure Ingredients? Exploring Dependency Update Patterns of Bundled JavaScript Packages on the Web",
+                    "url": "https://consensus.app/papers/details/w:53a0333f-b3e5-4d80-91a3-d39ca0527c0b/?utm_source=claude_desktop",
+                    "authors": "Ben Swierzy",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How many of the 20 pages had harmful AJAX races?": [
         {
             "area": "frontend",
@@ -2603,25 +2603,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:1c2c439c-dc7d-4753-9b78-9a19fb9190e0/?utm_source=claude_desktop",
                     "authors": "Adrian Kunz",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "How much did network latency vary for real users?": [
-        {
-            "area": "frontend",
-            "claimId": "frontend-54",
-            "claim": "Network latency varies a lot for real users: two thirds of samples showed more than 100 ms of variation, the worst clients saw ten times the variation of the best, and latency variation did not fall over six years while throughput rose.",
-            "grade": "moderate",
-            "boundary": "One study [76] over a large active measurement dataset and passive ISP data. Load-induced queueing explains a large part, with more than 200 ms in the median when it occurs. It measures network latency, not page load directly.",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 76,
-                    "title": "Measuring Latency Variation in the Internet",
-                    "url": "https://consensus.app/papers/details/w:323eb6ff-35db-4e83-8511-2f9acfb591b9/?utm_source=claude_desktop",
-                    "authors": "Toke Høiland-Jørgensen",
-                    "year": 2016
                 }
             ]
         }
@@ -7312,25 +7293,6 @@ exports.citations = {
             ]
         }
     ],
-    "What share of that workload did the ads take?": [
-        {
-            "area": "frontend",
-            "claimId": "frontend-102",
-            "claim": "Third-party advertising takes more than 15% of the browser page-load workload, about 88% of that ad cost is JavaScript, and two well-known ad domains cause 35% of it",
-            "grade": "moderate",
-            "boundary": "One measurement study [63] in Chrome. On smartphones the ad cost was 7% lower. Top news sites included unknown third-party ads. It covers ads only, not analytics or other third-party scripts",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 63,
-                    "title": "adPerf: Characterizing the Performance of Third-party Ads",
-                    "url": "https://consensus.app/papers/details/w:3a3f66f7-f7c8-4c37-b885-720019c31748/?utm_source=claude_desktop",
-                    "authors": "Behnam Pourghassemi",
-                    "year": 2021
-                }
-            ]
-        }
-    ],
     "What share of the breaking changes appeared in documentation?": [
         {
             "area": "frontend",
@@ -8451,25 +8413,6 @@ exports.citations = {
             ]
         }
     ],
-    "When that queueing occurred, how much delay did it add in the median?": [
-        {
-            "area": "frontend",
-            "claimId": "frontend-54",
-            "claim": "Network latency varies a lot for real users: two thirds of samples showed more than 100 ms of variation, the worst clients saw ten times the variation of the best, and latency variation did not fall over six years while throughput rose.",
-            "grade": "moderate",
-            "boundary": "One study [76] over a large active measurement dataset and passive ISP data. Load-induced queueing explains a large part, with more than 200 ms in the median when it occurs. It measures network latency, not page load directly.",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 76,
-                    "title": "Measuring Latency Variation in the Internet",
-                    "url": "https://consensus.app/papers/details/w:323eb6ff-35db-4e83-8511-2f9acfb591b9/?utm_source=claude_desktop",
-                    "authors": "Toke Høiland-Jørgensen",
-                    "year": 2016
-                }
-            ]
-        }
-    ],
     "When were most JavaScript smells introduced?": [
         {
             "area": "frontend",
@@ -8987,6 +8930,63 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:539d1157-09d2-42f6-996c-0d22ee129b3c/?utm_source=claude_desktop",
                     "authors": "Jonathan K. Lazar",
                     "year": 2007
+                }
+            ]
+        }
+    ],
+    "Which change do you expect to reduce Chrome's work the most?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-102",
+            "claim": "Third-party advertising takes more than 15% of the browser page-load workload, about 88% of that ad cost is JavaScript, and two well-known ad domains cause 35% of it",
+            "grade": "moderate",
+            "boundary": "One measurement study [63] in Chrome. On smartphones the ad cost was 7% lower. Top news sites included unknown third-party ads. It covers ads only, not analytics or other third-party scripts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "adPerf: Characterizing the Performance of Third-party Ads",
+                    "url": "https://consensus.app/papers/details/w:3a3f66f7-f7c8-4c37-b885-720019c31748/?utm_source=claude_desktop",
+                    "authors": "Behnam Pourghassemi",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which change removes the extra delay of the clicks?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-54",
+            "claim": "Network latency varies a lot for real users: two thirds of samples showed more than 100 ms of variation, the worst clients saw ten times the variation of the best, and latency variation did not fall over six years while throughput rose.",
+            "grade": "moderate",
+            "boundary": "One study [76] over a large active measurement dataset and passive ISP data. Load-induced queueing explains a large part, with more than 200 ms in the median when it occurs. It measures network latency, not page load directly.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Measuring Latency Variation in the Internet",
+                    "url": "https://consensus.app/papers/details/w:323eb6ff-35db-4e83-8511-2f9acfb591b9/?utm_source=claude_desktop",
+                    "authors": "Toke Høiland-Jørgensen",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which change stops the wrong results for these users?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-54",
+            "claim": "Network latency varies a lot for real users: two thirds of samples showed more than 100 ms of variation, the worst clients saw ten times the variation of the best, and latency variation did not fall over six years while throughput rose.",
+            "grade": "moderate",
+            "boundary": "One study [76] over a large active measurement dataset and passive ISP data. Load-induced queueing explains a large part, with more than 200 ms in the median when it occurs. It measures network latency, not page load directly.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Measuring Latency Variation in the Internet",
+                    "url": "https://consensus.app/papers/details/w:323eb6ff-35db-4e83-8511-2f9acfb591b9/?utm_source=claude_desktop",
+                    "authors": "Toke Høiland-Jørgensen",
+                    "year": 2016
                 }
             ]
         }

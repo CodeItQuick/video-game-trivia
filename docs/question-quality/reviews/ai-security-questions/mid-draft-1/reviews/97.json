@@ -1,0 +1,108 @@
+{
+  "questionKey": "o2bIu2LYa0xK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 scan looked at more than 970,000 AI demo apps on a model hub. The question asks for the order of magnitude of the count of apps in which the scan found a flaw that lets an attacker run code.",
+  "inferredObjective": "The player knows, or can estimate, how common code-execution flaws are in public AI demo apps. The likely lesson is that a team must review a demo app before it forks the app.",
+  "givenInformation": [
+    "The team plans to fork a popular AI demo app from a model hub.",
+    "A 2026 scan covered over 970,000 such apps.",
+    "The question asks for the count of apps with code-execution flaws."
+  ],
+  "explanationOnly": [
+    "The name of the study and of the model hub",
+    "The exact count of vulnerable apps",
+    "The method that the scan used to detect and confirm a flaw",
+    "The way that a fork copies the flaw of the original app"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Demo apps are often quick prototypes that pass user input to eval, a shell, unsafe deserialization or an old UI framework. In a set of 970,000 apps, a rate of only about 0.1 percent already gives about 1,000 apps, so a count over 1,000 is the most plausible.",
+  "confidence": 0.6,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Demo apps often have weak input handling, so a rate above about 0.1 percent is plausible.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The count includes each app that the scan flagged, and not only the apps for which the researchers confirmed an exploit.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what the scan counted: flagged by static analysis, or confirmed as exploitable."
+    },
+    {
+      "text": "The scan looked for a broad set of code-execution flaws, and not for one narrow pattern or one known vulnerability.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The flaw types that the scan looked for."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the apps with a code-execution flaw that the researchers confirmed by hand.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement of whether the count is of flagged apps or of confirmed apps."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Researchers who confirm each exploit by hand often report a few dozen cases, even after a very large automated scan.",
+      "assumptions": ["The count holds only confirmed exploits.", "The confirmation was manual and strict."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The question asks how many apps had flaws, and the text does not suggest a small set confirmed by hand.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The hub runs each app in an isolated container and scans uploads, so almost no app keeps a serious flaw.",
+      "assumptions": ["The hub removes nearly all vulnerable apps.", "Isolation counts as the absence of a flaw."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Isolation limits the damage but does not remove the flaw from the code. Fewer than 10 in 970,000 prototype apps is not plausible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Demo apps are prototypes with little review. A rate of about 0.1 percent is enough to pass 1,000 apps in a set of this size.",
+      "assumptions": ["The scan counted flagged apps across several flaw types."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The size of the set and the known quality of demo code make this the most plausible range, although the text does not prove it.",
+      "resolvedBy": "The result of the scan and its definition of a flaw."
+    },
+    {
+      "answer": "D",
+      "argument": "A precise scan that reports only high-confidence flaws finds several hundred apps, because many demos only pass text to a model and do not run it as code.",
+      "assumptions": ["The scan was strict or looked for a narrow pattern.", "Most demo apps have no path from user input to code."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a strict scan method that the text does not mention.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"How many of those apps had code-execution flaws?\" depends on what the scan counted. The text does not say if the count is of apps that a tool flagged or of apps with a confirmed exploit, and it does not say which flaw types the scan covered. A person who knows AI security but did not read this scan can defend \"100 to 999\" as well as \"Over 1,000\".",
+      "recommendation": "State in the setup what the scan counted, for example flagged or confirmed flaws, and the flaw types that it looked for."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for one statistic of one scan. The team in the setup must decide how to fork the app safely, and that decision is the same for 50, 500 or 5,000 vulnerable apps. The scenario of the fork has no effect on the answer.",
+      "recommendation": "Move the count to the setup or the explanation, and ask what the team must do before it runs the fork."
+    }
+  ],
+  "verdict": "replace"
+}

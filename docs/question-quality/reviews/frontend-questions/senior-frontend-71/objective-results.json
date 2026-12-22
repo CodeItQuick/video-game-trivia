@@ -1,0 +1,14 @@
+{
+  "bank": "frontend-questions",
+  "file": "senior-frontend.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 71,
+      "questionKey": "ENa2hx3tPSmH",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to find the change to third-party ads that removes the most browser work. The blind review also names the reason, that script execution is the largest part of that work, which is a narrower statement of the same concept. The text tests it: the team can pick one of four changes, and the question asks which one reduces Chrome's work the most.",
+      "flags": []
+    }
+  ]
+}

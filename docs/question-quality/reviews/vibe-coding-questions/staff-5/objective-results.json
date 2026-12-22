@@ -1,0 +1,20 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 5,
+      "questionKey": "H0kXMGv7TX+/",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose a test that shows a fault that a polished demo hides. The reviewer names the case in the text, two bookings at one time, which is a narrower statement. The required knowledge of the author names the same mechanism. The written objective is wide and can name this mechanism. The type practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that \"one person booked a place\" and that \"Many customers will book on the first day\". Only answer C, \"from two accounts at once\", has more than one customer, so the contrast gives the key.",
+          "suggestedFix": "Remove \"Many customers will book on the first day\", or give the expected load as one plain fact among others, so that the player must think of simultaneous requests."
+        }
+      ]
+    }
+  ]
+}

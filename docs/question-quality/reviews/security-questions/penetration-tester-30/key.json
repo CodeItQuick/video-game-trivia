@@ -1,0 +1,62 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "seed": "1797969417755",
+  "questions": [
+    {
+      "position": 30,
+      "questionKey": "fEABmz8XBw+g",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Passwords & Authentication",
+        "Passwords"
+      ],
+      "intent": {
+        "learningObjective": "Judge if the evidence for length-based password policies supports a policy that removes character rules and keeps a short minimum.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a penetration tester",
+        "requiredKnowledge": [
+          "what a password policy is"
+        ],
+        "essentialContext": [
+          "the plan removes the digit and symbol rules",
+          "the minimum stays at eight characters",
+          "the studied length policies had minimums of 12 to 16 characters"
+        ],
+        "misconceptionTested": "a policy gets the benefit of the length studies when it only removes the character rules",
+        "evidenceClaimIds": [
+          "security-28"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The removal of the character rules is what makes passwords stronger.",
+            "whyPlausible": "The policies that emphasize digits and symbols did worse in the studies.",
+            "whyIncorrect": "The better policies had minimums of 12 to 16 characters, and the plan keeps eight.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "People use the freedom from character rules to choose longer passwords.",
+            "whyPlausible": "A long phrase is easier to type and remember when it needs no symbol.",
+            "whyIncorrect": "The studied policies required the length. The studies in the setup do not show that people add length when the minimum stays at eight.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A password without a digit and a symbol is weak.",
+            "whyPlausible": "Many password forms require both, and more kinds of characters do give more possible passwords.",
+            "whyIncorrect": "In the studies, policies that emphasize length gave stronger passwords than policies that emphasize digits and symbols.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

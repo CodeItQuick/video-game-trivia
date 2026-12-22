@@ -1,0 +1,44 @@
+{
+  "bank": "api-design-questions",
+  "file": "principal-api-architect.ts",
+  "questions": [
+    {
+      "position": 68,
+      "questionKey": "4YxWbWPhALQb",
+      "setup": "After a move to HTTP/2, your pages appear late in one browser. Browsers differ in the order in which they ask for files. In a lab study, some orders made pages appear over 25 percent later than other orders. You suspect the order of this browser. Your server can ignore it and choose the order itself.",
+      "question": "Which comparison tests your suspicion best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "This browser over HTTP/2, with two different orders of the same files"
+        },
+        {
+          "label": "B",
+          "text": "This browser over HTTP/1.1 and over HTTP/2, with the same files"
+        },
+        {
+          "label": "C",
+          "text": "This browser and a faster browser over HTTP/2, each with its own order"
+        },
+        {
+          "label": "D",
+          "text": "This browser over HTTP/2, on a fast network and on a slow network"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a test that separates the file order of one browser from the other causes of slow visual loading over HTTP/2.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "HTTP/2 sends many files over one connection",
+          "a fair comparison changes one thing"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can isolate one suspected cause in a performance problem: change only the order of the files, and hold the browser, the protocol and the files constant.",
+        "selectedReason": "The suspicion is about the order. Only A changes the order and holds the browser, the protocol and the files constant. The setup says that the server can set the order, so the test is possible. B changes the protocol, C changes the whole browser, and D changes the network.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

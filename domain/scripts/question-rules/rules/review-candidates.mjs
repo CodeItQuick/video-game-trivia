@@ -25,14 +25,19 @@ function unnamedStudy({ setup, question }, { studyNouns, studiesNouns, researchI
 }
 
 /**
-A capital inside the text counts as the name of the benchmark, because no list of benchmark names exists.
-The first word of a sentence is not a name.
+A name stands before the phrase, as in "HumanEval, a coding benchmark", or after it, as in "a benchmark named
+LiveBench". Another word with a capital, such as JavaScript, does not name the benchmark. After "In JavaScript,", only a second comma makes the phrase a gloss of the name.
 */
 function unnamedBenchmark(one, { benchmarkParts }) {
     const text = seen(one);
     const phrase = new RegExp(String.raw`\ban? (?:[\w-]+ ){0,2}benchmark\b(?! ${anyOf(benchmarkParts)})`, 'i').exec(text);
-    const isNamed = /(?<=[a-z,;] )[A-Z][\w-]*[A-Za-z]/.test(text);
-    if (!phrase || isNamed || !hasWord(one.question, ['did', 'was', 'were', 'find', 'found', 'score'])) {return [];}
+    if (!phrase) {return [];}
+    const before = text.slice(0, phrase.index);
+    const after = text.slice(phrase.index + phrase[0].length);
+    const isIntroduced = /(?:^|[.?!\s] ?)(?:At|For|In|On|Under|With) [^,.?!]*, $/.test(before);
+    const isNamed = (/\b[A-Z][\w-]+(?: \w+){0,2}, $/.test(before) && (!isIntroduced || after.startsWith(',')))
+        || /^(?:, [A-Z][\w-]+(?: [\w-]+){0,2}[,.?;]| (?:called|named) [A-Z][\w-]+)/.test(after);
+    if (isNamed || !hasWord(one.question, ['did', 'was', 'were', 'find', 'found', 'score'])) {return [];}
     const field = one.setup.includes(phrase[0]) ? 'setup' : 'question';
     return [{ field, message: `'${phrase[0]}' has no name, and the question asks for its result` }];
 }

@@ -1,0 +1,17 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 2,
+      "questionKey": "a3CipnAI3boz",
+      "claimIds": [
+        "agent_specs-27"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

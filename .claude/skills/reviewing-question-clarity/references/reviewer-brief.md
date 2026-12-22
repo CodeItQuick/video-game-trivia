@@ -1,6 +1,6 @@
 # Reviewer brief
 
-Version: `reviewer-brief-6`. `PROMPT_VERSION` in `scripts/review-schema.mjs` holds
+Version: `reviewer-brief-7`. `PROMPT_VERSION` in `scripts/review-schema.mjs` holds
 the same text. If you change the brief below, change both.
 
 Give a fresh agent the text between the two lines, with the two placeholders
@@ -53,7 +53,10 @@ Do these steps in order, and write nothing to the file before step 9.
    changes when the assumption is false. For a `missing` one, name the information
    that settles it.
 6. **Defense of each answer.** First list each other reasonable reading of the
-   question, the answer that it leads to, and the information that removes it.
+   question, the answer that it leads to, and the information that removes it. Set
+   `removedByText` to `true` when the setup or the question already gives that
+   information, so that a careful reader drops the reading. Set it to `false` when
+   the text must change to remove it.
    Then defend each of the four answers, your own too, as a colleague who picked it
    does. Use only the given facts and what a person who does this work knows. For
    each answer, write the strongest honest argument, the assumptions that make it
@@ -87,6 +90,7 @@ Do these steps in order, and write nothing to the file before step 9.
    not also a finding. Go back through your `missing` assumptions, your second
    `defensible` answer, your comparing words, your second-read words and your other
    readings, and write a finding for each one that a change of the question removes.
+   A reading with `removedByText` `true` needs no finding.
    Do the same if the question does not use the scenario of the setup. Then give the
    verdict.
 
@@ -118,7 +122,9 @@ The verdict is one of four:
 
 - `keep`: no blocker and no major finding. A `missing` assumption that changes
   your answer rules out `keep`. So does a second `defensible` answer, no
-  `defensible` answer, and a comparing word that nothing decides.
+  `defensible` answer, a comparing word that the text does not decide and whose other
+  reasonable choice changes your answer, and another reading with `removedByText`
+  `false`.
 - `reword`: the question tests something sound, and new words or one added fact
   remove each finding.
 - `replace`: the question tests nothing, or it has zero or two defensible answers
@@ -138,7 +144,7 @@ Use exactly these fields, and no other field:
 ```json
 {
   "questionKey": "<the questionKey of the question>",
-  "promptVersion": "reviewer-brief-6",
+  "promptVersion": "reviewer-brief-7",
   "paraphrase": "...",
   "inferredObjective": "...",
   "givenInformation": ["..."],
@@ -151,7 +157,7 @@ Use exactly these fields, and no other field:
     { "text": "...", "kind": "missing", "changesAnswer": true, "resolvedBy": "..." }
   ],
   "otherReadings": [
-    { "reading": "...", "answer": "B", "resolvedBy": "..." }
+    { "reading": "...", "answer": "B", "removedByText": true, "resolvedBy": "..." }
   ],
   "answerDefenses": [
     { "answer": "A", "argument": "...", "assumptions": ["..."], "contradictsScenario": false, "standing": "defensible", "reason": "...", "resolvedBy": "" },

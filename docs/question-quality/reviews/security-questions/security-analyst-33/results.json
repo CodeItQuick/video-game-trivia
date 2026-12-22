@@ -1,0 +1,50 @@
+{
+  "bank": "security-questions",
+  "file": "security-analyst.ts",
+  "seed": "1797969337082",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:56:29.283Z",
+  "results": [
+    {
+      "bank": "security-questions",
+      "file": "security-analyst.ts",
+      "position": 33,
+      "questionKey": "fuL/V61uM4qz",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Phishing"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The 10 percent in the review is a pass mark, and a course that ends above it failed.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that rates after training are commonly above 10 percent, so the figure describes the usual result and is not a pass mark."
+        },
+        {
+          "reading": "The 10 percent in the review is the normal result of a course that works, and 14 percent is near it.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that nobody measured the rate before the course, so no improvement can be shown."
+        }
+      ],
+      "inferredObjective": "The player can interpret a phishing simulation result against published norms: a residual click rate above 10 percent is normal after training, a near-zero expectation is not realistic, and one rate with no baseline does not show that the course worked or failed.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

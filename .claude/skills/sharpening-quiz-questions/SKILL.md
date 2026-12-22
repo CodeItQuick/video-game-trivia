@@ -20,7 +20,7 @@ Take a flag near the boundary as a prompt to look, not a verdict. If `c` cannot 
 - Valid: `a: 'Runner bug'   b: 'Timing jitter'   c: 'Leftover data'   e: 'Duplicate coverage'`
 - Invalid: the same four with `d: 'Overlapping assertions'` and `f: 'Missing dependency'` added. The app never shows them.
 
-**Explanation field:** write an `explanation` for each question that you write or change: one short paragraph that says why `c` is correct and why the other three are not. The app shows it after the player answers, right or wrong. An old question without one still works, so the type does not require it. Rule QQ031 of `npm run check-questions -- --since main` fails a new or changed question with no explanation, or with one that no review approved for the present words. The explanation review of `reviewing-question-clarity` gives that approval, after the blind review. When you write or revise an explanation, the two Hard Constraints below apply to it as they do to any other text, and keep it out of the length comparison: it is prose, not an option.
+**Explanation field:** write an `explanation` for each question that you write or change: one short paragraph that says why `c` is correct and why the other three are not. The app shows it after the player answers, right or wrong. An old question without one still works, so the type does not require it. Rule QQ031 of `npm run check-questions -- --since main` fails a new or changed question with no explanation, or with one that no review approved for the present words and evidence claims. The explanation review of `reviewing-question-clarity` gives that approval, after the blind review. When you write or revise an explanation, the two Hard Constraints below apply to it as they do to any other text, and keep it out of the length comparison: it is prose, not an option.
 
 ## Scope
 
@@ -334,13 +334,12 @@ anything.
 | `setup`, `question` and answers together | 50 words recommended, at most 75 |
 
 Every number is in `scripts/word-budgets.json`. The two scripts read that file
-and hold no number of their own. The Three Formats section gives the budgets of
+and hold no word budget of their own. The Three Formats section gives the budgets of
 the standard and the scenario format.
 
-The budget is read off `junior-tester.ts` and `mid-tester.ts`, the two files
-already in the short form and already comfortable to read, rather than chosen:
-their setups average 16.7 and 18.4 words, their stems 5.0 and 6.8, and their
-combined maximum is 26 and 31.
+The user's specification of 2026-12-21 gave the budgets for the setup, the answers and
+the total. The budget for the question sentence is older. QUIZ-1203 records both.
+`junior-tester.ts` and `mid-tester.ts` are examples of the short form that fit them.
 
 `explanation` is exempt and always will be. It is shown after the player answers,
 so it costs no answering time, and it is where the nuance a three-word option

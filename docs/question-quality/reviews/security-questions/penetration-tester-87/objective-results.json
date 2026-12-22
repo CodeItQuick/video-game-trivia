@@ -1,0 +1,20 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX",
+      "sameConcept": true,
+      "reason": "Both objectives combine the effect of the email filter with the susceptibility that remains after training, and both ask what the removal of the filter does to the number of successful phishing messages. The question text tests this: 10 messages at 24 percent become 100 messages at 12 percent. The type prediction fits, because the setup gives a start state, a change and the conditions, and a calculation decides the result.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup gives each number that the calculation needs: 'stops 90 of every 100', '24 percent', '12 percent', and 'Assume that employees fall for the same share of the messages that the filter now stops'. A player who knows nothing about phishing or filters calculates 2.4 against 12 and picks 'About five times as many'. The answer also states the less obvious step, 'because employees see ten times the messages'. The sentence about the systematic review is not necessary for the answer.",
+          "suggestedFix": "Remove the reasons from the four answers, so that the player must see alone that the number of delivered messages grows ten times. The calculation then still needs no security knowledge. The written objective is the weak part: its required knowledge is only 'what phishing is' and 'what an email filter does'. State in it that the player must combine exposure and susceptibility, or accept the question as a calculation."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "bank": "frontend-questions",
+  "file": "ui-developer.ts",
+  "questions": [
+    {
+      "position": 94,
+      "questionKey": "ovmTjsyFuD8P",
+      "explanationKey": "+z2qCzXIhLOL",
+      "setup": "Many websites load your team's map library, and the owner of each website picks its version. When version 5 came out six months ago, about 2,000 websites used version 4. Only version 4 needs an old API. Your team wants to turn off this API next month.",
+      "question": "How many of the 2,000 websites do you expect to use version 5 now?",
+      "correctAnswer": "Few of them, because websites often stay years behind a new release",
+      "wrongAnswers": {
+        "a": "Most of them, because websites usually update within a few months",
+        "b": "About half of them, because half of the websites have active developers",
+        "e": "Almost all of them, because most websites load the newest version automatically"
+      },
+      "explanation": "Three large studies found that websites lag behind the newest release of their libraries, and that few update promptly. One study of over 133,000 websites found a lag in the order of years. Another found that only 5 to 20 percent of the domains updated their dependencies within 16 weeks. So six months is too short to expect most of the websites on version 5. That most websites update within a few months is a common hope, and the measurements contradict it. The studies covered many libraries and not yours, so the forecast for your library is our conclusion. Count the requests to the old API before you turn it off, and plan for a long time with both versions.",
+      "evidence": [
+        {
+          "claimId": "frontend-78",
+          "claim": "Websites lag behind the newest release of their client-side libraries by years, and few update promptly",
+          "grade": "strong",
+          "boundary": "[109] measured over 133,000 websites and found the lag in the order of years. [110] followed Alexa Top 1M for four years and measured an average 531.2-day window after a patch release. [111] found only 5% to 20% of the Tranco top 100,000 domains update dependencies within 16 weeks. The security consequence is security ledger ground and is not claimed here"
+        }
+      ]
+    }
+  ]
+}

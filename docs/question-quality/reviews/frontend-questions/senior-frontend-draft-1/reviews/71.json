@@ -1,0 +1,113 @@
+{
+  "questionKey": "zonX7UbtUh8X",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study of page loads in Chrome said that third-party ads take at least some percentage of the browser's work. The question asks for that percentage.",
+  "inferredObjective": "The player recalls one number from one study. At best, the player knows the rough size of the cost of third-party ads in a page load.",
+  "givenInformation": [
+    "The study used Chrome.",
+    "The study measured the browser workload of page loads.",
+    "The study reported a lower limit for the share of third-party ads."
+  ],
+  "explanationOnly": [
+    "The name and the date of the study.",
+    "The part of the ad workload that is JavaScript."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a performance study of third-party ads in Chrome that put their cost at 15 percent or more of the page-load workload. The number also fits experience: ads are a visible cost, but half of all work as a minimum is too high.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study is the one that I recall, with a result of at least 15 percent.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the study, its date and the set of pages that it measured."
+    },
+    {
+      "text": "The lower limit is a conservative estimate of the typical share, not the smallest share that one page showed.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the number is an 'at least' estimate of the average share across the measured pages."
+    },
+    {
+      "text": "Third-party ads add scripts, layout and paint work that is a material part of a page load.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The lower limit is the smallest ad share that the study saw on any page, so a page with few ads sets it.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement that the number is an 'at least' estimate of the average share across the measured pages."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A lower limit is a floor. A page with one light ad spends very little of its work on ads, so the floor across pages is close to zero.",
+      "assumptions": ["The lower limit is the minimum across single pages."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only if the limit is a minimum per page. The setup speaks of the share that ads took in page loads as a whole, which fits an overall estimate better.",
+      "resolvedBy": "A statement of what the lower limit covers."
+    },
+    {
+      "answer": "B",
+      "argument": "The first-party framework, images and styles do most of the work of a page load, so a conservative figure for ads is a single digit.",
+      "assumptions": ["The measured pages carry few or light ads."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The published figure that I recall is 15 percent, and ad scripts are usually heavier than this answer implies.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "On news sites, an ad blocker often cuts the load work by about half, so ads can dominate the page.",
+      "assumptions": ["The measured pages are all heavy with ads."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Half of the work is possible for the worst pages, but it is too high as a lower limit for page loads in general.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The study of ad performance in Chrome that I recall reported at least 15 percent of the page-load workload. That is a material cost, and it is credible as a conservative figure.",
+      "assumptions": ["The question refers to that study.", "The lower limit is an overall estimate."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the published result that I recall, and no other answer matches a result that I know.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["lower limit for the share", "browser workload"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'Which lower limit did the study report' asks for one number from one study. No decision at work depends on 15 percent against 6 percent, and a skilled frontend developer who did not read the study must guess.",
+      "recommendation": "Give the reported share in the setup, and ask for a decision or a conclusion that follows from it."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'A Chrome study' does not identify the study, its date or its pages. The share of ads depends on the measured pages, so a person who knows the subject cannot derive the number.",
+      "recommendation": "State which kind of pages the study measured and when."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'A lower limit for the share that third-party ads took' has two readings: an 'at least' estimate of the overall share, or the smallest share on one page. The second reading leads to answer A.",
+      "recommendation": "Replace the phrase with 'the study found that third-party ads took at least a certain share of the total workload across the pages'."
+    }
+  ],
+  "verdict": "replace"
+}

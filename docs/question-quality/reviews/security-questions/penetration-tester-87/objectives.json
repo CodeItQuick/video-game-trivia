@@ -1,0 +1,44 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "questions": [
+    {
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX",
+      "setup": "The email filter of a client stops 90 of every 100 phishing messages. Before a training course, employees fell for 24 percent of the messages that passed the filter. After the course, they fall for 12 percent. A systematic review found that phishing susceptibility, which studies measure in different ways, commonly stays above 10 percent after training. The client now wants to remove the filter, because the employees are trained. Assume that employees fall for the same share of the messages that the filter now stops.",
+      "question": "How many phishing messages succeed under this plan, compared with before the course?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About five times as many, because employees see ten times the messages"
+        },
+        {
+          "label": "B",
+          "text": "About as many, because the training makes up for the filter"
+        },
+        {
+          "label": "C",
+          "text": "About ten times as many, because the filter stops no messages"
+        },
+        {
+          "label": "D",
+          "text": "About half as many, because employees fall for half the share"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict how the removal of an email filter changes the number of successful phishing messages when training leaves a remaining susceptibility.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what phishing is",
+          "what an email filter does"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can combine the effect of a technical control and the effect of training, and sees that a halved failure rate does not replace a filter that removes 90 percent of the exposure.",
+        "selectedReason": "Of 100 messages sent, 10 passed the filter before the course and 24 percent of them succeeded, which is 2.4. Without the filter, all 100 arrive and 12 percent succeed, which is 12. The ratio is 12 / 2.4 = 5.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,33 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 65,
+      "questionKey": "Mb4krT8KeBbB",
+      "setup": "A robot that carries medicine passed its validation in one ward. Six engineers have one year to bring it into daily use in the whole hospital. The plan has tasks and time for navigation, repairs and the link to the pharmacy software.",
+      "question": "What do studies of such projects suggest as the most likely cause of a stall?",
+      "correctAnswer": "The departments do not agree on who decides about the robot",
+      "wrongAnswers": [
+        "The link to the pharmacy software takes longer than planned",
+        "The robot makes more errors in wards with more people",
+        "The supplier delivers the other robots later than planned"
+      ],
+      "claims": [
+        {
+          "id": "pilot_delivery-194",
+          "claim": "Research technology often stalls between a validated prototype and use in an operational system, around readiness levels 4 to 7, and the causes there are cumulative and institutional, not only technical",
+          "grade": "moderate",
+          "boundary": "18 interviews in a deep tech ecosystem, a thesis, 2026, and aerospace practice with technology readiness levels, 2023"
+        },
+        {
+          "id": "pilot_delivery-51",
+          "claim": "Technology pilots that succeed technically often stall before organization-wide use, and the causes named are organizational (governance, stakeholder incentives, process change) more than technical.",
+          "grade": "moderate",
+          "boundary": "Qualitative studies of industrial extended reality (17 expert interviews, 2026), autonomous mobile robots at one manufacturer (2026), smart city AI and IoT initiatives (2021) and two scaled pilots at a pharmaceutical company (26 interviews, 2026). Enterprise generative AI is graded separately at pilot_delivery-46"
+        }
+      ]
+    }
+  ]
+}

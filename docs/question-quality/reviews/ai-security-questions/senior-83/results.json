@@ -1,0 +1,41 @@
+{
+  "bank": "ai-security-questions",
+  "file": "senior.ts",
+  "seed": "1797970007006",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:08:16.877Z",
+  "results": [
+    {
+      "bank": "ai-security-questions",
+      "file": "senior.ts",
+      "position": 83,
+      "questionKey": "GZUznidIJSiD",
+      "tags": [
+        "Prompt Injection & Leakage",
+        "Model Generations"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for a test of the general claim that vendors patch public prompts within a month, apart from this bot.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks about the plan, which is to drop prompts from the tests of the bot, and the setup says that the bot has its own system prompt."
+        }
+      ],
+      "inferredObjective": "The player can test an assumption about old attacks on the deployed system itself, with its own model and system prompt, and does not rely on prompt age or on a result from another model.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

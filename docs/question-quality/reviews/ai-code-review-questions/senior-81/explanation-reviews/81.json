@@ -1,0 +1,55 @@
+{
+  "explanationKey": "zrZBoL39ik7e",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"Tests on the merged code show how often that happens\" supports the marked answer, the test failure rate after a merge with no conflict. No sentence supports another answer or reverses the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The explanation discusses the simulated merges, the merges without a conflict, tests on the merged code, tests on the branch and the conflict rate of the player's own repository. All of these are in the displayed words. \"27.67 percent\" is the exact form of the displayed 28 percent. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: \"One change can rename a function while another change adds a call to the old name, and git reports nothing.\" So a merge without a conflict can still break the code, and only tests on the merged code show it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the pass rate of tests on a branch before its merge. The explanation answers it directly: \"Tests on the branch alone do not, because they run before the two changes meet.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"The study counted textual conflicts\" and \"It found them in 27.67 percent of the simulated merges\" match the evidence. \"That number does not say if the code of the other merges works\" marks where the finding stops, and \"The example of the renamed function comes from how git works, and not from the study\" marks the author's own part.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "\"The study used one dataset of agent pull requests from 2025 and 2026\" gives the population, the years and the single dataset, and \"simulated merges\" gives the method. The number of repositories changes nothing for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"Do not read \\\"no conflict\\\" as \\\"correct\\\"\" tells the player what to do, and the text says that tests on the merged code give the missing information.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the conflict rate, the plan to merge automatically when git reports no conflict, and the claim that the other 72 percent are safe. The explanation adds only knowledge of git, an example that it labels as such, and facts about the study.",
+      "suggestedFix": ""
+    }
+  ]
+}

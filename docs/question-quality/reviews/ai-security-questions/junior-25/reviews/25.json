@@ -1,0 +1,131 @@
+{
+  "questionKey": "NTY48bqqWnUN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team will scan public AI apps on model hubs for leaked credentials, injection flaws and planted backdoors. Which of the three will turn up in the most apps, and which in the fewest, so that the team can staff the follow-up work?",
+  "inferredObjective": "The player knows the relative frequency of three security problems in public AI apps: careless credential leaks are common, exploitable injection flaws are less common, and deliberate backdoors are rare.",
+  "givenInformation": [
+    "The scan covers public AI apps on several model hubs.",
+    "There are three checks: leaked credentials, injection flaws and planted backdoors.",
+    "An injection flaw is defined as an app that runs the input of an attacker as code.",
+    "A backdoor is defined as hidden code that gives an attacker access.",
+    "Each check reports only confirmed problems.",
+    "The result decides how many people handle the reports of each check."
+  ],
+  "explanationOnly": [
+    "The name of the study that measured these problems on model hubs",
+    "The number of apps in the study and the count for each problem",
+    "The names of the hubs"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Authors of demo apps often put an API key in public code by mistake, and this needs no special design of the app. An injection flaw needs a path from user input to code execution. A backdoor needs a malicious author, so it is the rarest.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Many public AI apps call a paid API or a hub API, and their authors often leave the key in the public code or its history.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A path from user input to code execution is present in fewer apps than an exposed key.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Few authors publish a deliberately malicious app, so mistakes outnumber backdoors.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A confirmed credential is a real key in public code, whether or not the key still works.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement of what makes a credential report confirmed: a real key, or a key that still works."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which check needs the most people, so the effort for each report counts as well as the number of apps.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "Each answer states only the number of apps with each problem."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The apps come from many authors with little review, so all three problems can be widespread, and an equal split is a neutral plan without data.",
+      "assumptions": ["The three problems have similar causes and similar frequency."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Two of the problems are accidents and one needs a malicious author. Their frequencies differ greatly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One pasted key is enough for a leak, and demo apps commonly need a key. Injection needs a specific unsafe code path. A backdoor needs intent.",
+      "assumptions": ["Keys in public code are more common than exploitable code execution paths.", "Malicious authors are a small minority."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with what security people see in public repositories: exposed secrets are frequent, exploitable flaws are less frequent, and planted malware is rare.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Public hubs are open to anyone, so attackers can upload many malicious apps, while a confirmed injection flaw needs a proven path from input to execution.",
+      "assumptions": ["Attackers upload more backdoored apps than honest authors upload apps with an injection flaw."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only during a mass upload of malicious apps, and the scenario does not suggest one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "AI apps often pass user input or model output to code execution or a shell, and their authors are often not security experts. Hubs offer secret storage and secret scans, which lower the number of leaked keys.",
+      "assumptions": ["Unsafe execution of input is more common than an exposed key.", "The secret storage and the scans of the hubs stop most leaks."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Most demo apps only pass input to a model and do not run it as code. Keys still leak in large numbers on platforms that offer secret storage and scans.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most apps",
+      "decidedBy": "The number of apps with at least one confirmed problem of that type",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "fewest",
+      "decidedBy": "The number of apps with at least one confirmed problem of that type",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Each check reports only confirmed problems\" does not say what confirms a leaked credential. It can be a real key in the code, or only a key that still works. The second meaning lowers the credential count and gives some support to answer D, although it does not change my answer.",
+      "recommendation": "Say what confirms a credential report, for example that the key is real."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"Leaked credentials in the most apps\" is in B and C, and \"backdoors in the fewest\" is in B and D. Only B holds both repeated parts, so a player who counts the repeats can pick B without knowledge.",
+      "recommendation": "Change one part of C or D so that B is not the only answer with both repeated parts."
+    }
+  ],
+  "verdict": "keep"
+}

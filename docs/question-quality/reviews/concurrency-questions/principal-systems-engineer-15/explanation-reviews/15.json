@@ -1,0 +1,55 @@
+{
+  "explanationKey": "fL/4H6UGzlYV",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says of the network wait that \"this deadlock needs a new design\", which supports the marked answer. The study sentence names deadlocks with I/O, in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "\"The reply handler\", \"the deadlock from two lock orders\", \"29 percent\" and \"these four bugs\" all match displayed words. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: a transaction \"cannot take back a message on the network\", and the handler \"cannot finish its part while the first transaction waits for it\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the other deadlock. The text says that it \"is tempting, but transactions remove the locks and their order\", so the player learns why the change fixes it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"The study judged\" marks the finding, and the main cases agree with the claim. \"The match with these four bugs is our conclusion\" marks the inference, and the advice is a plain instruction with no credit to the study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "\"The bugs came from only three programs, so the share in your code can differ\" gives the full boundary and its effect for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"Sort your known bugs by cause before you pay for such a change\" is an action for work, and \"a network call outside the critical section\" gives a design for this bug.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that each critical section becomes a transaction that is undone and repeated after a conflict, and the answer gives the network wait. The explanation adds only subject knowledge, such as that a sent message cannot be taken back.",
+      "suggestedFix": ""
+    }
+  ]
+}

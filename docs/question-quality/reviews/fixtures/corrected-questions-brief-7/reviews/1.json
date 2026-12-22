@@ -1,0 +1,127 @@
+{
+  "questionKey": "CYezYcYUDdU6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A vendor's controlled experiment shows a large speed gain on a set task with an AI coding assistant. Compared with that gain, what gain does the research as a whole predict for our developers on their normal work?",
+  "inferredObjective": "The player can transfer a result from a controlled experiment to daily work, and knows that measured gains from AI coding assistants are usually smaller in real work than on a set task.",
+  "givenInformation": [
+    "The company plans to give an AI coding assistant to its developers.",
+    "The evidence is one controlled experiment that a vendor shows.",
+    "In the experiment, developers finished a set task much faster with the assistant.",
+    "The company's developers will use the assistant for normal work on company code."
+  ],
+  "explanationOnly": [
+    "The names and the effect sizes of the controlled experiments and of the field studies.",
+    "The trial in which experienced open-source developers were slower with AI tools on their own repositories.",
+    "The share of a developer's time that is spent on writing code."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A set task is usually small, self-contained and new, which suits an assistant. Normal work has existing code, review, coordination and unclear requirements. Field studies of AI assistants generally report smaller gains than the well-known set-task experiments, but the results as a whole do not support a flat zero.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The gain in the answers is the gain in speed that the experiment measured.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Normal work on company code differs from the set task: it has more context, more existing code and more work that is not coding.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Research across field settings finds a positive gain on average, although single studies find no gain or a loss.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The company's developers are a usual mix, and are not only experts in a large, mature codebase. For such experts the evidence is less favorable, but a smaller gain stays the better general expectation than no gain caused by review.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The experience of the developers with the company code."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks about the delivery performance of the whole company, not the speed of developers on their work.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup measures how fast developers finish a task, and the answers compare a gain with that gain."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A controlled comparison of similar groups isolates the effect of the assistant, so the measured effect is real and is the best number available.",
+      "assumptions": [
+        "The effect does not depend on the type of task.",
+        "The set task represents normal work."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Similar groups show that the assistant caused the gain in the experiment. They do not show that the gain transfers to other work, and the setup says that the work is different.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Developers must read, test and correct generated code. One trial with experienced developers on their own repositories found that they were slower with AI tools, and some team data shows longer reviews.",
+      "assumptions": [
+        "The review cost is as large as the time saved in most teams.",
+        "The developers are experts in a mature codebase, so the assistant saves them little time."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Some studies support a zero or negative result for specific groups, but field experiments in companies also report gains. The scenario does not suggest the special group, and research does not show that review generally removes the full gain.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Controlled experiments use short, self-contained tasks that suit the assistant. Normal work includes existing code, review and coordination, so the effect shrinks. Field studies generally report smaller gains.",
+      "assumptions": [
+        "Normal work differs from the set task.",
+        "Field results are positive on average and smaller than set-task results."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the contrast in the setup and the general pattern of the research, and it does not need a special group of developers.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Company code has much boilerplate and many repeated patterns, and an assistant completes repeated patterns well.",
+      "assumptions": [
+        "Repeated patterns take most of the time in normal work.",
+        "The set task had fewer repeated patterns than normal work."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Set tasks in these experiments are often standard code that suits an assistant. Much of normal work is not the typing of repeated code, and field studies do not generally find larger gains.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "smaller / larger / about the same (in the answers)",
+      "decidedBy": "The size of the speed gain, compared with the gain in the vendor's experiment.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup contrasts \"a set task\" with \"their normal work on company code\" and says that \"a vendor\" shows the experiment. A careful reader with no software knowledge can infer from general doubt about sales evidence that the real gain is smaller, and can pick C without the research that the question asks about.",
+      "recommendation": "Remove the vendor as the source, for example \"You read one controlled experiment\", so that the setup gives one cue less."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,31 @@
+{
+  "bank": "frontend-questions",
+  "file": "ui-developer.ts",
+  "seed": "1797970029175",
+  "questions": [
+    {
+      "position": 94,
+      "questionKey": "ovmTjsyFuD8P",
+      "setup": "Many websites load your team's map library, and the owner of each website picks its version. When version 5 came out six months ago, about 2,000 websites used version 4. Only version 4 needs an old API. Your team wants to turn off this API next month.",
+      "question": "How many of the 2,000 websites do you expect to use version 5 now?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About half of them, because half of the websites have active developers"
+        },
+        {
+          "label": "B",
+          "text": "Most of them, because websites usually update within a few months"
+        },
+        {
+          "label": "C",
+          "text": "Few of them, because websites often stay years behind a new release"
+        },
+        {
+          "label": "D",
+          "text": "Almost all of them, because most websites load the newest version automatically"
+        }
+      ]
+    }
+  ]
+}

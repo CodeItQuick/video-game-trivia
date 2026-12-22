@@ -1,0 +1,28 @@
+{
+  "bank": "systems-integration-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 7,
+      "questionKey": "RMZ9tFTpBMSK",
+      "explanationKey": "74NXD9QqkOeG",
+      "setup": "Your integration calls three public cloud services for each order, and it has no fallback. A customer wants a promise of its availability. Each provider promises 99.9 percent. A study of public outage data from 2013 found many cloud services below 99 percent. You have a year of your own measurements of all three services.",
+      "question": "Which number is the best basis for your promise?",
+      "correctAnswer": "The measured share of time with all three services available",
+      "wrongAnswers": {
+        "a": "The availability that the three providers promise",
+        "b": "The measured availability of the weakest service",
+        "e": "The average of the measured availability of the three services"
+      },
+      "explanation": "Each order needs all three services, so the integration works only when all three work at the same time. That share is at most the availability of the weakest service, and it is lower when the services fail at different times. The weakest service is tempting as a basis, but it leaves out the outages of the other two. The study found a measured availability below 99 percent for many cloud services in a public outage database. The data is from 2013, so it does not describe your services today. The study reports no promised levels. Our conclusion is that measured availability can be low, so a promise alone is a weak basis. The calculation for three services is also our conclusion, and not a result of the study. Measure the services that you depend on before you promise a level.",
+      "evidence": [
+        {
+          "claimId": "systems_integration-62",
+          "claim": "Cloud outages often affect several related services, some cascade during resolution, some impacts cross organizational boundaries, and measured availability of many cloud services was below 99 percent",
+          "grade": "moderate",
+          "boundary": "Public outage database, 2013"
+        }
+      ]
+    }
+  ]
+}

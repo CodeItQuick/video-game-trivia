@@ -1,0 +1,17 @@
+{
+  "bank": "agentic-coding-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 49,
+      "questionKey": "/8idCRtNeaBd",
+      "claimIds": [
+        "agentic_coding-10"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "questionKey": "jp4XD88+C6uK",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A public AI app from a model hub, and the \"over 970,000 public AI apps on model hubs\" that the scan covered.",
+      "inEvidence": "\"AI apps hosted on model hubs\", from \"a scan of over 970,000 public AI apps\" across three platforms, including Hugging Face.",
+      "standing": "match",
+      "explanation": "The app in the scenario is one case of the group that the scan studied: a public AI app on a model hub. The setup gives the same count and the same type of app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team wants to use a public hub app, and a colleague says that it needs no security check because the hub made it public.",
+      "inEvidence": "The scan looked at apps that were already public on model hubs and found security problems in some of them.",
+      "standing": "match",
+      "explanation": "The scanned apps were public and some still had problems, so the finding applies directly to the colleague's reason, \"because the hub made it public\". The planned use by a team is a scenario detail that does not change the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Thousands of apps \"leaked credentials\", hundreds had \"flaws that let an attacker run code\", and tens had \"a planted backdoor\".",
+      "inEvidence": "\"thousands leaking credentials, hundreds with code-execution injection flaws, and tens with embedded backdoors\".",
+      "standing": "match",
+      "explanation": "The setup names the same three problems with the same orders of magnitude, in plain words. The correct answer refers only to \"these problems\" and adds no other measure, such as harm to users.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Some public apps have these problems, so public status does not clear an app.",
+      "inEvidence": "The scan found the problems in public apps, and the claim calls these apps \"an attack surface of their own\".",
+      "standing": "match",
+      "explanation": "The answer follows from the existence of public apps with problems. It does not say that public status causes the problems, or that public apps are worse than other apps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup speaks of one 2026 scan of apps on \"model hubs\" and does not say that it covered three platforms.",
+      "inEvidence": "\"One 2026 study across three platforms, including Hugging Face\".",
+      "standing": "match",
+      "explanation": "The setup shows that the result is from one 2026 scan. The missing platform count does not change the answer, because the answer only says that public status is not proof of safety and gives no rate for a specific hub.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Some public hub apps have these problems\", and public status \"does not clear this app\". The question asks which reply the scan supports.",
+      "inEvidence": "Moderate grade, from one study that found thousands, hundreds and tens of affected apps among over 970,000.",
+      "standing": "match",
+      "explanation": "The word \"some\" fits the counts, and the answer does not say that this app has a problem. The question ties the answer to the scan, which fits a moderate grade from one study.",
+      "suggestedFix": ""
+    }
+  ]
+}

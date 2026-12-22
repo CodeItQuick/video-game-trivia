@@ -1,0 +1,55 @@
+{
+  "explanationKey": "8pBopyfbniTl",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The words \"it compares each reply with the current search text\" describe the marked answer, and no sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The search page, the \"typing pause of 50 ms\", the 100 ms variation and the office network are all in the displayed words. The \"two thirds of its samples\" is a research finding. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the cause: \"the reply to an older request can arrive after the reply to a newer one\". The page \"must stay correct in each order\", so a comparison with the current text is necessary.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The typing pause is the strongest wrong answer, because a debounce is a common change to a search box. The explanation says that it reduces requests but \"is shorter than that variation, so an older reply can still arrive last\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The finding of \"more than 100 ms of latency variation in two thirds of its samples\" agrees with the evidence. The text then says \"The advice about the page is a conclusion from that result\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the limit that matters to the player: \"The study measured network latency, and not search pages\". It also speaks of one study only. The queueing cause in the boundary does not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns to compare each reply with the current search text, and to \"add a variable delay to find this defect\" in a test on a steady network.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that the page sends a new request while the user types, that each reply shows when it arrives, that the office network hides the defect and that latency varies by more than 100 ms. The order of replies is knowledge of the subject.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "seed": "1797968828900",
+  "questions": [
+    {
+      "position": 30,
+      "questionKey": "S7wjlxpdhtVk",
+      "setup": "Your new password standard drops the required symbols and digits and relies on length. In studies, such length policies gave stronger and more usable passwords.",
+      "question": "Which minimum lengths did the studied policies use?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "20 to 24 characters"
+        },
+        {
+          "label": "B",
+          "text": "12 to 16 characters"
+        },
+        {
+          "label": "C",
+          "text": "8 to 10 characters"
+        },
+        {
+          "label": "D",
+          "text": "5 to 7 characters"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "RX84iBGQ0b/V",
+      "setup": "Your staff finished an awareness programme, and you plan to remove the email filtering. A systematic review gives one lower limit for the common phishing susceptibility after such training.",
+      "question": "Which lower limit does the review give?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One in 30 people"
+        },
+        {
+          "label": "B",
+          "text": "One in 10 people"
+        },
+        {
+          "label": "C",
+          "text": "One in two people"
+        },
+        {
+          "label": "D",
+          "text": "One in 100 people"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "questionKey": "+Fc31nhOD167",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 study looked for meaning-level accessibility faults in 300 interfaces that three commercial models generated. The question asks for the approximate total count of those faults.",
+  "inferredObjective": "The player knows that generated interfaces often hold semantic accessibility faults that automated checks do not catch, and knows the size of that problem.",
+  "givenInformation": [
+    "The team ships generated user interfaces that pass automated accessibility checks.",
+    "A 2026 analysis searched 300 interfaces from three commercial models.",
+    "The analysis searched for semantic violations, such as meaningless alt text.",
+    "The question asks for the total over all 300 interfaces."
+  ],
+  "explanationOnly": [
+    "The year of the analysis",
+    "The number of commercial models"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Automated checks confirm that alt text exists, not that it has meaning, so semantic faults are common. About 500 is between one and two for each interface, which is plausible. The choice between B and D is an estimate.",
+  "confidence": 0.5,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Automated accessibility checks do not judge if alt text or a label has meaning.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The analysis counted a small number of distinct violations for each interface, not each affected element.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The counting unit of the analysis: each affected element, or each type of violation in an interface."
+    },
+    {
+      "text": "The interfaces were small, such as one component or one short page.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The size or the kind of the interfaces in the sample."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Each affected element counts as one violation, so one interface can hold many.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement of what counts as one violation."
+    },
+    {
+      "reading": "The question asks how many of the 300 interfaces held a violation.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks for violations in total, not for interfaces."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The interfaces pass automated checks and current models know the accessibility rules, so semantic faults are rare.",
+      "assumptions": ["A pass on automated checks shows good semantics."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Automated checks do not judge meaning. One fault in 30 interfaces is too low for generated markup with generic alt text and labels.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Checks miss meaning, so most interfaces hold a fault or two. That gives about 500 over 300 interfaces.",
+      "assumptions": ["The interfaces are small, or the analysis counts each type of fault one time for each interface."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A rate of 1.7 for each interface agrees with every given fact and with practice. The text does not make it better than D with certainty.",
+      "resolvedBy": "The counting unit and the size of the interfaces."
+    },
+    {
+      "answer": "C",
+      "argument": "Models write good markup most of the time, so one interface in six has a semantic fault.",
+      "assumptions": ["Semantic faults are uncommon in generated interfaces."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Generic alt text, vague link text and wrong roles are common in generated markup, so a rate of one in six is too low.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A full page has many images, links, headings and controls. A count of each affected element gives about 17 for each interface.",
+      "assumptions": ["The interfaces are full pages.", "The analysis counts each affected element."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A rate of 17 for each interface agrees with every given fact when each element counts. No given fact makes B better.",
+      "resolvedBy": "The counting unit and the size of the interfaces."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["semantic violations"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"About 500\" and \"About 5,000\" are both defensible. They are 1.7 and 17 violations for each interface, and an accessibility expert can expect either rate. Only a person who read the analysis can choose.",
+      "recommendation": "Ask for the conclusion that the total supports, not for the total."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say what counts as one violation or how large an interface is. A count of each affected element points to D, and a count of each type of fault points to B.",
+      "recommendation": "State the counting unit and the kind of interface."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How many violations did the 300 interfaces hold in total?\" asks for a study figure to recall. The team of the setup makes the same decision, to review the meaning by hand, at 500 or at 5,000.",
+      "recommendation": "Ask what the team must do or conclude after the automated checks pass."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The first sentence describes a team that ships interfaces that pass checks, but the question asks only about the analysis and does not use the team.",
+      "recommendation": "Make the question depend on the situation of the team, or delete the sentence."
+    }
+  ],
+  "verdict": "replace"
+}

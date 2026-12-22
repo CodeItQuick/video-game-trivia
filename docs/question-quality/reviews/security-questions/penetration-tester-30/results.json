@@ -1,0 +1,41 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "seed": "1797969417755",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:57:34.117Z",
+  "results": [
+    {
+      "bank": "security-questions",
+      "file": "penetration-tester.ts",
+      "position": 30,
+      "questionKey": "fEABmz8XBw+g",
+      "tags": [
+        "Passwords & Authentication",
+        "Passwords"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks if the removal of composition rules is good advice in general, as current password guidance says.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question asks what the studies show about this plan, and the setup gives the minimums of the length policies."
+        }
+      ],
+      "inferredObjective": "The player can see that evidence for a long minimum length does not support a plan that only removes the composition rules and keeps a short minimum.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

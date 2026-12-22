@@ -1,0 +1,54 @@
+{
+  "questionKey": "uYblW0j5rtAC",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A requirements document for a software pilot that must become a production system.",
+      "inEvidence": "Teams and their requirements documentation, from 398 responses to the NaPiRE requirements engineering survey, 2019.",
+      "standing": "match",
+      "explanation": "The question is about one software requirements document. The claim is about what \"teams often leave\" out of such documentation. The pilot is a specific case, and the boundary does not exclude it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The document gives a target for the response time and \"says nothing about reliability\". The customer accepted the pilot and reported no outage.",
+      "inEvidence": "Respondents did not document maintainability, reliability, usability or performance requirements that they called important.",
+      "standing": "match",
+      "explanation": "The state in the setup is a document with no reliability requirement, and the claim names reliability as one of the undocumented types. The takeover, the acceptance and the absence of a reported outage are added details. They do not stop the finding from applying.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The reason in the correct answer is that \"the document can omit a need\".",
+      "inEvidence": "The survey measured whether requirements that respondents called important were documented.",
+      "standing": "match",
+      "explanation": "An important requirement that is not documented is a need that the document omits, so the reason and the measure are the same. The survey did not measure the result of a question to the customer. The answer does not claim such a result, and the question is only the way to find the omitted need.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Silence in the document does not show that the customer has no reliability need.",
+      "inEvidence": "Requirements can be important and also undocumented.",
+      "standing": "match",
+      "explanation": "Both go the same way: the absence of a requirement from the document is not evidence that it is unimportant. The finding also contradicts the wrong answer that sets no target \"because the document lists the needs of the customer\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no number, no year and no survey name.",
+      "inEvidence": "398 responses to one survey in 2019, with a share of more than 22 percent.",
+      "standing": "match",
+      "explanation": "The boundary gives the source and the size of the survey. It names no limit that changes the answer. A player who learns to ask about a missing reliability requirement does not apply the finding outside requirements documents.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the document can omit a need\"",
+      "inEvidence": "Grade moderate, with more than 22 percent of respondents who did not document such requirements.",
+      "standing": "match",
+      "explanation": "The word \"can\" states a possibility, not a rule or a frequency. A share of more than 22 percent at a moderate grade supports a possibility.",
+      "suggestedFix": ""
+    }
+  ]
+}

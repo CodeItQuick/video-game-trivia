@@ -1,0 +1,43 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 42,
+      "questionKey": "rh0zuPHmocvc",
+      "setup": "On a commonsense benchmark, your new model scores 83 percent and your old model scores 81 percent. A score is the share of answers that match the labels. A 2024 audit found that label noise, such as wrong labels, moved ChatGPT's estimated performance on such benchmarks by more than 4 percent. Your team can check only some of the labels.",
+      "question": "Which questions do you check first to learn if wrong labels caused the lead?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Questions from a random sample of the full benchmark"
+        },
+        {
+          "label": "B",
+          "text": "Questions where only one of the models was correct"
+        },
+        {
+          "label": "C",
+          "text": "Questions where both models gave the correct answer"
+        },
+        {
+          "label": "D",
+          "text": "Questions where both models gave the same wrong answer"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the labels to check when label noise can explain a small lead of one model.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "how a benchmark compares the answer of a model with a label"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that the gap between two models on one test set comes only from the questions where exactly one model scores, so a limited label check starts with those questions.",
+        "selectedReason": "Questions that both models got right or both got wrong add the same amount to each score, so they cancel in the difference. The 2-point lead is the count of questions that only the new model got right minus the count that only the old model got right. A wrong label in this group can remove or reverse the lead, so a limited check starts there.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,17 @@
+{
+  "bank": "ai-security-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 83,
+      "questionKey": "GZUznidIJSiD",
+      "claimIds": [
+        "ai_security-56"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

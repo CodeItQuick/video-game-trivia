@@ -1,0 +1,55 @@
+{
+  "explanationKey": "PdiR0Luj/EL3",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"Rewritten questions of the same difficulty change only the first of the two\" supports the marked answer. The direction is also correct: a score near 91 percent speaks against memorization, and a score near 66 percent supports it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The scores 91 and 66 percent, the two benchmarks, the unknown difficulty and \"a second benchmark of recent text\" are all in the displayed question. The figures 22.9 and 19.0 percent are presented as results of a 2024 study. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: the benchmarks \"differ in two ways\", and the rewritten questions change only the exposure and keep the difficulty. It also says how to read each possible score.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the second benchmark of recent text, because the setup says that such benchmarks show little memorization. The explanation says that it \"repeats the problem, because its difficulty is also unknown\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are attributed to \"Studies from 2023 and 2024\" and \"A 2024 study\", and they match the evidence. The text then says \"the choice of the test is a conclusion from their results\". The last sentence is an instruction and does not read as a study result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the years, limits the two reductions to \"one math benchmark\" and \"one knowledge benchmark\", and says \"The studies did not test the model of this case\". The benchmark names in the boundary do not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"Before you blame memorization for a gap, compare questions of equal difficulty.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the old public benchmark, the text after the training cutoff, both scores, and \"Nobody compared the difficulty of the two benchmarks\". The explanation adds only reasoning and research findings.",
+      "suggestedFix": ""
+    }
+  ]
+}

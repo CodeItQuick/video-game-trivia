@@ -110,9 +110,14 @@ key, or give the wrong answer the detail that its own belief has.
 
 Write one entry in `intent.distractors` for each of `a`, `b` and `e`. Do this for
 each question that you write or change, also when no wrong answer changed. Write an
-entry again when its answer changes, because the check sees only that an entry is
-there. Write it before you decide that the answer is good. The type is
-`DistractorIntent` in `domain/src/question-intent.ts`.
+entry again when its answer changes. Rule QQ028 fails a changed answer whose entry kept
+the same words, and two answers that changed places without their entries. Write the
+entry before you decide that the answer is good. The type is `DistractorIntent` in
+`domain/src/question-intent.ts`.
+
+**A typing correction keeps its entry.** Pin the old key of the question in `id` before
+the edit, as section 5 of `references/intent-and-identity.md` says. Rule QQ028 then
+accepts the old entry.
 
 | Field | What to write |
 |---|---|

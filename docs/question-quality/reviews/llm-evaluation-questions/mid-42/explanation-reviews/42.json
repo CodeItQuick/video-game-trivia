@@ -1,0 +1,55 @@
+{
+  "explanationKey": "eDBgZ+rP8HIW",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"The lead comes only from the questions where one model matched the label and the other did not\" describes the marked answer, and no sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The lead, the same-answer cases, the random sample and the 2024 audit with \"more than 4 percent\" are all in the displayed text. \"Audits of other benchmarks\" is a supporting finding, and no answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: only these questions make the lead, and \"A wrong label on such a question can give a point to the wrong model.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The random sample is the strongest wrong answer. The text says that it \"estimates how many labels are wrong, but it spends most of the time on questions that do not affect the lead\", which is the reason that it is not first when the team can check only some labels.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings carry \"found that\" and stay inside the evidence. The advice is marked as the author's: \"The choice of questions is our conclusion from how a score is counted.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The 4 percent figure carries its year, model and domain: \"The 2024 audit\", \"commonsense performance of ChatGPT\". The gap finding is limited to \"other benchmarks\". The names of those benchmarks do not change which questions a player checks, because the choice follows from how a score is counted.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"Before you report a small lead, check the labels that produce it.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the two scores, the definition of a score as matches with the labels, the possible wrong labels and the limit on how many labels the team can check. The explanation adds only reasoning and research findings.",
+      "suggestedFix": ""
+    }
+  ]
+}

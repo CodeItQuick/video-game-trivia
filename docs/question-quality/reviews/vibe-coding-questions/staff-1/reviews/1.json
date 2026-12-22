@@ -1,0 +1,134 @@
+{
+  "questionKey": "b8j2Ctu0NiB/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model builds a fully correct app on the first try a little under half of the time. A colleague concludes that the team must write about half of 20 apps by hand. Which missing fact matters most when you decide if that plan is sensible?",
+  "inferredObjective": "The player sees that a first-try pass rate counts only fully correct results. An app that is not fully correct can need a small repair, so the rate alone does not justify a hand-written replacement.",
+  "givenInformation": [
+    "The model built a fully correct web app on its first try in 46 percent of the benchmark tasks.",
+    "The team must deliver 20 similar apps.",
+    "The team uses this same model.",
+    "The colleague wants to write about half of the apps by hand.",
+    "The reason of the colleague is that the model fails on them."
+  ],
+  "explanationOnly": [
+    "The benchmark is from 2026.",
+    "The model is Claude Opus 4.6."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The 46 percent counts only apps that were fully correct on the first try. The other 54 percent can be almost correct or unusable. If the repair is small, it costs less than hand-written work and the plan is wasteful. If the repair is large, the plan can be sensible. No other listed fact separates these two cases.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The benchmark result applies to the apps of the team.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": "The setup says that the 20 apps are similar."
+    },
+    {
+      "text": "The team uses this model and does not choose another one.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the team must deliver the apps with this model."
+    },
+    {
+      "text": "The team can repair a generated app that is not fully correct, and does not have to discard it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The team can estimate the cost to write one app by hand, and can compare the repair with it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which fact shows if the 46 percent is a reliable number?",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks about the plan to write apps by hand, not about the precision of the benchmark."
+    },
+    {
+      "reading": "Which fact shows if the team has a better option than this model?",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the team must deliver the apps with this model."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The plan treats an app that is not fully correct as a total loss. The amount of repair tells if that is true, and it is the direct alternative to hand-written work.",
+      "assumptions": [
+        "The team can repair a generated app.",
+        "The team can estimate the cost of hand-written work."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The choice is between repair and hand-written work for the apps that are not fully correct. A small repair defeats the plan and a large repair supports it, so this fact can reverse the decision.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The number of 'about half' comes from one percentage. If the benchmark had few tasks, the true rate can be far from 46 percent and the split of the 20 apps is wrong.",
+      "assumptions": [
+        "The benchmark is small enough to make the rate unreliable.",
+        "An app that is not fully correct must be written by hand."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The task count changes only the confidence in the 46 percent. With an exact rate, the team still does not know if a failed app needs a small repair or a full rewrite.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If another model builds a fully correct app much more often, the team can use it and write fewer apps by hand.",
+      "assumptions": [
+        "The team is free to change the model."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup fixes the model. A rate for another model also leaves open what to do with its own incorrect apps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If generation is quick, the team can generate each app several times and keep a correct one, so hand-written work is not necessary.",
+      "assumptions": [
+        "A new attempt has a good chance to succeed after a failure.",
+        "The team can detect a correct app at low cost."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Generation time is usually small next to the time to write an app by hand. It does not tell how far a failed app is from correct, or if a second attempt succeeds.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How much the fact can change the decision to write about half of the apps by hand.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "because the model fails on them"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words 'because the model fails on them' can suggest that the colleague already knows which apps fail. The benchmark gives only a rate, so nobody knows that before generation. The answer stays the same.",
+      "recommendation": "Say that the colleague expects the model to fail on about half of the apps."
+    }
+  ],
+  "verdict": "keep"
+}

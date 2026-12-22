@@ -1,0 +1,569 @@
+{
+  "bank": "dev-questions",
+  "file": "junior-developer.ts",
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "hHVSnlBQnwde",
+      "explanationKey": "vWvHfy+kytI3",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"Building your best guess and confirming after is the same question asked later\" rebuts an option to build first and confirm later. No displayed answer offers that. It stands beside the rebuttal of the displayed every-field answer, so it reads as one of the choices.",
+          "suggestedFix": "Replace that sentence with one about the displayed answer: a filter copied from a similar page is still a guess about the fields."
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "GmZ0TUJ7gkfm",
+      "explanationKey": "ygofT1P9xUNq",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"Reading the code for something obviously wrong often finds a real defect, which may not be this one\" rebuts an option to read the code first. The displayed wrong answers are a rewrite, a closed ticket and last time's fix.",
+          "suggestedFix": "Delete the sentence about reading the code, or replace it with one about the displayed rewrite or closed ticket."
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "MzYFavHIXJZ+",
+      "explanationKey": "FoZD1905CrFW",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "explains-key",
+          "reason": "\"it is not enough to feel confident, the cost of being wrong has to be small\" repeats the two conditions of the answer. No sentence says why a clear reading and a cheap mistake make the guess worth it.",
+          "suggestedFix": "Add the reason in one clause: a probable guess that is cheap to undo loses little, but a costly wrong guess loses more than the five-minute question."
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "vB6gM2RuWlSp",
+      "explanationKey": "ofpQSV186NFu",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"Where to start is a sensible question too, but it only makes sense once you know what is wrong\" evaluates a question about where to start. The displayed wrong answers ask only about colour, tests and framework.",
+          "suggestedFix": "Delete the sentence that begins \"Where to start is a sensible question too\"."
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "yMPfv3Trp6I1",
+      "explanationKey": "WFoLj/iQ04jn",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"A small contained cleanup is often fine; the trouble is that contained is a judgement\" comments on the word \"contained\" and on a small cleanup. The setup and every displayed answer speak only of a whole-component refactor.",
+          "suggestedFix": "Delete the last sentence, about the small contained cleanup."
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "sffUBK/OYkr1",
+      "explanationKey": "gGx60pNvokvc",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"Drifting into unnecessary side work is a different failure\" rejects a definition that no displayed answer gives. It stands beside the rebuttal of the displayed automation answer, so it reads as another choice. It can also confuse a player, because the marked answer says \"tangents\".",
+          "suggestedFix": "Delete the sentence about unnecessary side work."
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "qBEmZwG6E0LT",
+      "explanationKey": "phrZmh7oiN7V",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The strongest wrong answer is the absolute rule \"Design system work should never travel alongside any bug fix\", which is close to the marked answer. The explanation argues only for separation (\"Keeping everything in one PR is what held the fix back\"), so a player who picked the rule reads support for it and never learns why it is wrong.",
+          "suggestedFix": "Add one clause that says why the absolute rule fails: a fix that needs a token change can correctly carry it, and a ban does not say what to do with the larger work."
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "JfxmKwwO11Z6",
+      "explanationKey": "mv7psEpD4wob",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"Nothing visibly broken is a much lower bar than fixes nothing real, so do not stop at the first\" compares the marked answer with a signal that no displayed answer gives. \"The first\" can also be read as the first half of the marked answer, which is the acceptance criteria.",
+          "suggestedFix": "Delete the sentence that begins \"Nothing visibly broken\"."
+        },
+        {
+          "check": "answers-distractor",
+          "reason": "The strongest wrong answer is \"You have touched every file that relates to the feature\". The explanation rejects only the time answer (\"Time spent is a fact about you rather than about the work\"). Nothing says why coverage of the files does not show that the work is done.",
+          "suggestedFix": "Add one clause: the number of files that you touched shows where you worked, not whether the behaviour meets the criteria."
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "CwmTnV15BAAg",
+      "explanationKey": "ugbM3+1A86SB",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The strongest wrong answer is \"Nothing should stop you, because more correct code justifies the time\". The explanation starts from \"The stop has to come from you\", so it assumes that a stop is necessary. It then rejects only the teammate and the next task. It never says why more correct code does not justify the time.",
+          "suggestedFix": "Add one clause: with no bug or requirement behind a change, \"more correct\" has no effect that anyone needs, so it does not pay for the time."
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "IYtk45liBMpI",
+      "explanationKey": "17N8qWRl56rE",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The explanation rejects only 'Newness and support quality'. It says nothing about approval by a senior engineer, so a player who picked that answer does not learn why approval is not the first question.",
+          "suggestedFix": "Add a short clause that approval says the tool is permitted, not that this task needs it."
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "/Ui3rizKbMZX",
+      "explanationKey": "CzVgnCEj4XRh",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "'Bundle size is a real cost and the smaller one' weighs and rejects an answer that the player does not see. No setup, question or answer mentions bundle size.",
+          "suggestedFix": "Delete the bundle size clause and keep the point that the library makes the code harder to change."
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "yZ89AI6CGNqH",
+      "explanationKey": "IQDDnPr6Qrf1",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "'Checking the decision against your spec yourself is good, with the weakness that...' grades an option that is not among the displayed answers. The player sees no answer about a comparison done alone.",
+          "suggestedFix": "Delete the sentence about checking the decision against your spec yourself."
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "questionKey": "hHVSnlBQnwde",
+      "explanationKey": "No2XjDc3Lfm/",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 4,
+      "questionKey": "GmZ0TUJ7gkfm",
+      "explanationKey": "I2JSa+bnwjXD",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 6,
+      "questionKey": "MzYFavHIXJZ+",
+      "explanationKey": "P5NIZiUg1Que",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 7,
+      "questionKey": "vB6gM2RuWlSp",
+      "explanationKey": "/b7Q5mVZyGe8",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 9,
+      "questionKey": "vrh6Pw4qUN7Z",
+      "explanationKey": "rDgDESjGOR/H",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 11,
+      "questionKey": "yMPfv3Trp6I1",
+      "explanationKey": "xPghP3Nmmv7C",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 12,
+      "questionKey": "sffUBK/OYkr1",
+      "explanationKey": "IDHwm+Z7aSqa",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 13,
+      "questionKey": "BdNh9yJm7z2v",
+      "explanationKey": "UKVDGWJYXBnp",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 14,
+      "questionKey": "TIBOpZvHWMVE",
+      "explanationKey": "gGritkp0pjYb",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 15,
+      "questionKey": "7jQ387yLtLUP",
+      "explanationKey": "5rKLirXB/nBw",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 17,
+      "questionKey": "MUgWSY2PX3kH",
+      "explanationKey": "6CN9xIuyUOSo",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 18,
+      "questionKey": "A8mIy8Ru88Wj",
+      "explanationKey": "v5ktLDX2Tfdz",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 19,
+      "questionKey": "2K94ZCR+GZxg",
+      "explanationKey": "CaOFbDwncmUH",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 20,
+      "questionKey": "qBEmZwG6E0LT",
+      "explanationKey": "Vxvszh4jXDru",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 22,
+      "questionKey": "JfxmKwwO11Z6",
+      "explanationKey": "xn1U2F3+xXdP",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 23,
+      "questionKey": "L+ODpPjxT5VO",
+      "explanationKey": "wWFZYMhIQQBg",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 24,
+      "questionKey": "Y16EFx7qsELI",
+      "explanationKey": "W36nXqaf7jgp",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 25,
+      "questionKey": "ur/QidQwSvxR",
+      "explanationKey": "NmLEHjuUC5VN",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 26,
+      "questionKey": "gOcABfJcqD/c",
+      "explanationKey": "eNSx5qbH2WKd",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 27,
+      "questionKey": "LwsLZoCDAJ4c",
+      "explanationKey": "FqkvrmG3TgpO",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 28,
+      "questionKey": "8HsDX+Fmacmi",
+      "explanationKey": "5ZJu4Nl8805Q",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 29,
+      "questionKey": "CwmTnV15BAAg",
+      "explanationKey": "QS2f2IdU46Nb",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 30,
+      "questionKey": "mBADvzxVEtOo",
+      "explanationKey": "Vq9/yizQl3Xs",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 31,
+      "questionKey": "+jntaDiAtnhe",
+      "explanationKey": "T0Hc9g0Qq0pk",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 32,
+      "questionKey": "n8Fsv9PG+SRV",
+      "explanationKey": "n7U2yb/AyBFp",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 33,
+      "questionKey": "IMQASProsjef",
+      "explanationKey": "isbIz/kP0Fw2",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 34,
+      "questionKey": "uhainzvmpt5A",
+      "explanationKey": "PqVpVLBERFic",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 35,
+      "questionKey": "GxivZN9MDlbX",
+      "explanationKey": "14aWTqRjHWii",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 36,
+      "questionKey": "IYtk45liBMpI",
+      "explanationKey": "rmOX4acxXSsq",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 37,
+      "questionKey": "/Ui3rizKbMZX",
+      "explanationKey": "9T49LAE0eoFn",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 38,
+      "questionKey": "RvsGdftfeft5",
+      "explanationKey": "UqUVXs0OOsSL",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 39,
+      "questionKey": "3vBXUcwpID/6",
+      "explanationKey": "A0/R8EaAVfHZ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 40,
+      "questionKey": "eDGVgfBwIlBw",
+      "explanationKey": "4qYSs47yNV+t",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 41,
+      "questionKey": "Pr33n5z45KJP",
+      "explanationKey": "9agzGUnCbtJw",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 43,
+      "questionKey": "526TH4I9rXM2",
+      "explanationKey": "3w669oDIbVjD",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 44,
+      "questionKey": "0WqZjiUsds5n",
+      "explanationKey": "uECwzw8g9sGK",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 45,
+      "questionKey": "zC66yIZFBCz9",
+      "explanationKey": "cNxkpS4B/SQ+",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 46,
+      "questionKey": "P4V896pkIT0/",
+      "explanationKey": "8Dq4tJwjCmZs",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 47,
+      "questionKey": "Ac+mZuY4ylUm",
+      "explanationKey": "+Z2g7qv0AM0v",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 48,
+      "questionKey": "50OU0chNM91d",
+      "explanationKey": "ftWpygVRn8gq",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 49,
+      "questionKey": "yZ89AI6CGNqH",
+      "explanationKey": "nAflZV3AaRbM",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 50,
+      "questionKey": "ZJQJPu568B5o",
+      "explanationKey": "EeBLwDhYlp9E",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

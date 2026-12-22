@@ -1,0 +1,31 @@
+{
+  "bank": "ai-workflow-questions",
+  "file": "junior.ts",
+  "seed": "1797968826146",
+  "questions": [
+    {
+      "position": 34,
+      "questionKey": "zwOkPD5iCA7u",
+      "setup": "Researchers study 2,547 developer conversations with ChatGPT that were shared on GitHub between 2023 and 2024.",
+      "question": "How long were most of these conversations?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "10 to 20 turns"
+        },
+        {
+          "label": "B",
+          "text": "1 to 3 turns"
+        },
+        {
+          "label": "C",
+          "text": "30 to 50 turns"
+        },
+        {
+          "label": "D",
+          "text": "5 to 9 turns"
+        }
+      ]
+    }
+  ]
+}

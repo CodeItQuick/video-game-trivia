@@ -1,0 +1,125 @@
+{
+  "questionKey": "pscrHW569MWZ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2012 systematic review looked for papers with empirical data on why requirements change. The question asks for the number of such papers that it found.",
+  "inferredObjective": "The player recalls the paper count of one review. The probable intent is that the player knows how thin the empirical evidence on the causes of requirements change is.",
+  "givenInformation": [
+    "A colleague plans a causal model of requirements change.",
+    "A systematic review from 2012 searched for papers with empirical data on the causes of change."
+  ],
+  "explanationOnly": [
+    "The authors and the title of the review.",
+    "The search period and the inclusion criteria of the review.",
+    "The causes of change that the included papers report.",
+    "The consequence for the colleague: a causal model rests on little published data."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Empirical research on the causes of requirements change was sparse in 2012, and systematic reviews of narrow software engineering topics often keep only a few papers. A very small count is also the result that matters to a person who plans a causal model. I do not recall the exact count with certainty.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The review is the one that kept only a handful of papers on the causes of requirements change.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The authors or the title of the 2012 review."
+    },
+    {
+      "text": "The count is the number of papers that passed the inclusion criteria, not the number of search hits.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Empirical studies of the causes of requirements change were rare in 2012.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the number of candidate papers that the search returned before the selection.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words \"with such data\" limit the count to papers with empirical data on causes."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The topic is narrow, and the review accepts only papers with empirical data on causes. Few teams record why a requirement changed, so few papers qualify.",
+      "assumptions": [
+        "The review applied the empirical-data criterion strictly.",
+        "Published empirical work on causes was rare in 2012."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The narrow topic and the empirical-data criterion fit a very small count better than the larger counts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Many systematic reviews in software engineering keep about 20 papers. Requirements volatility was studied for decades before 2012.",
+      "assumptions": [
+        "The review counted general volatility studies as data on causes."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Most volatility studies measure the amount or the effect of change, not its causes, so fewer papers qualify.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Requirements change is a central problem of software projects, so a large literature is plausible.",
+      "assumptions": [
+        "The review counted papers that discuss change without data on causes."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question counts only papers with empirical data on causes, and 100 such papers is too many for this narrow topic in 2012.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A broad search over several digital libraries can keep about 50 papers on a well-known problem.",
+      "assumptions": [
+        "Empirical studies of causes were common before 2012."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Empirical studies of causes were not common before 2012, so a much smaller count fits better.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "such data"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "blocker",
+      "explanation": "\"How many papers with such data did the review find?\" asks for a count to recall. A person who manages requirements well does not know the count of one review and can get the question wrong. No decision depends on whether the count is 5 or 20.",
+      "recommendation": "Give the count in the setup, and ask what it means for the colleague's plan."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"A 2012 systematic review\" does not identify the review. More than one review can match, and the count depends on which review it is.",
+      "recommendation": "Name the authors or the title of the review in the setup."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Your colleague plans a causal model of requirements change\" is not used. The question asks only about the review, so the answer is the same without this sentence.",
+      "recommendation": "Make the question depend on the colleague's plan, or delete the sentence."
+    }
+  ],
+  "verdict": "replace"
+}

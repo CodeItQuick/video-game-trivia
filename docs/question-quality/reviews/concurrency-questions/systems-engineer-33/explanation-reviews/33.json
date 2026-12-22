@@ -1,0 +1,55 @@
+{
+  "explanationKey": "KI7o7bJn/6tC",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"The processor hangs. Any local user can cause this, so the bug is a denial of service\" supports the marked answer, and no sentence supports a different answer. The low share of CVE IDs is reported, but it does not make the marked answer false.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The handler, the interrupted code, the local user, and the numbers 76, 46 and two all match the setup. \"That no data leaks is true\" refers to a displayed answer by its content, not by a letter. The 53 confirmed bugs and the 16 of 203 are research findings, not parts of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: \"The handler waits for the lock, and the interrupted code cannot continue to release it.\" It then connects the hang to a local user who can cause it, which makes it a denial of service.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer says that there is no security impact because no data is exposed. \"That no data leaks is true, but availability is a part of security too\" accepts the true part and shows the error.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The study counts match the evidence, and \"the impact on your driver is our conclusion from who can trigger it\" marks the inference. The last sentence is advice and does not read as a study result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It names the populations, \"in the Linux kernel\" and \"C systems code\", and it says that \"most such bugs received no ID\". The names of the other projects in the boundary change nothing for a player with a Linux driver.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"When you find a deadlock, ask who can cause it\" tells the player what to do at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that the handler can wait for a lock that the interrupted code on the same processor holds, and that \"Any local user can trigger this\". The hang follows from knowledge of the subject.",
+      "suggestedFix": ""
+    }
+  ]
+}

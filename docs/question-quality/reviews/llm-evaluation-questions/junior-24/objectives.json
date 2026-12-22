@@ -1,0 +1,43 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "jlsThSOiH13q",
+      "setup": "On a public leaderboard, people vote for the better of two model answers. In 2024 data from it, a model moved by as many as five places when 10 percent of all votes were of poor quality. Your team uses the model in sixth place. A teammate wants to switch to the model in fourth place.",
+      "question": "What do you recommend to the team?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Test both models yourself, because poor votes can explain the gap"
+        },
+        {
+          "label": "B",
+          "text": "Switch now, because most votes on the leaderboard are good"
+        },
+        {
+          "label": "C",
+          "text": "Wait for more votes, because the poor votes then cancel out"
+        },
+        {
+          "label": "D",
+          "text": "Keep your model, because the two models are equally good"
+        }
+      ],
+      "written": {
+        "learningObjective": "Decide how far a small rank difference on a vote leaderboard supports the choice of a model.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a leaderboard of language models is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player does not treat a small rank gap on a public vote leaderboard as proof that one model is better, and evaluates both models directly before a switch.",
+        "selectedReason": "The gap is two places, and poor votes moved a model by up to five places. The rank gap is therefore not reliable evidence, and a direct test of both models gives the evidence that the decision needs.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,44 @@
+{
+  "bank": "systems-integration-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 7,
+      "questionKey": "RMZ9tFTpBMSK",
+      "setup": "Your integration calls three public cloud services for each order, and it has no fallback. A customer wants a promise of its availability. Each provider promises 99.9 percent. A study of public outage data from 2013 found many cloud services below 99 percent. You have a year of your own measurements of all three services.",
+      "question": "Which number is the best basis for your promise?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The average of the measured availability of the three services"
+        },
+        {
+          "label": "B",
+          "text": "The measured share of time with all three services available"
+        },
+        {
+          "label": "C",
+          "text": "The availability that the three providers promise"
+        },
+        {
+          "label": "D",
+          "text": "The measured availability of the weakest service"
+        }
+      ],
+      "written": {
+        "learningObjective": "Base an availability promise on the measured availability of all the cloud services that an integration needs together.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what availability means",
+          "a chain of services works only when each service works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that hard dependencies in series are all necessary at the same time, so the availability of the whole is the joint availability, which is at most that of the weakest service. The player also prefers own measurements to a provider's promise.",
+        "selectedReason": "Each order needs all three services and there is no fallback, so the integration works only while all three are available. The measured share of that time is the ceiling of what the integration can deliver. An average or the weakest single service overstates it when outages do not overlap, and the providers' promise is not a measurement.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

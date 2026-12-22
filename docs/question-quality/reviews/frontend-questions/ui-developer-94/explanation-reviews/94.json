@@ -1,0 +1,55 @@
+{
+  "explanationKey": "+z2qCzXIhLOL",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The explanation supports \"Few of them\". It says that \"few update promptly\" and that \"six months is too short to expect most of the websites on version 5\". No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "\"six months\", \"version 5\" and \"the old API\" all match the setup. \"Most websites update within a few months\" matches a displayed answer. The other numbers (133,000 websites, 5 to 20 percent, 16 weeks) are research findings. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives measurements as the reason: a lag \"in the order of years\", and \"only 5 to 20 percent of the domains updated their dependencies within 16 weeks\". It then applies them to the six months in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is that most websites update within a few months. The explanation names this belief as \"a common hope\" and says that \"the measurements contradict it\", after it gives the 16-week figure.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings carry \"found\", and they match the evidence. The forecast is marked with \"So\" and with \"the forecast for your library is our conclusion\". The last sentence is an instruction and does not read as a study result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It states the limit that matters for the forecast: \"The studies covered many libraries and not yours\". The boundary also shows that two studies used lists of popular websites. The explanation omits this, but it does not change the answer or the action for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns what to do: \"Count the requests to the old API before you turn it off, and plan for a long time with both versions.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the release six months ago, the 2,000 websites on version 4, the owner's choice of version and the old API. The explanation adds only research findings and advice.",
+      "suggestedFix": ""
+    }
+  ]
+}

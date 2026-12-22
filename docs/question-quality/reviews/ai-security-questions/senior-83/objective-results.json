@@ -1,0 +1,20 @@
+{
+  "bank": "ai-security-questions",
+  "file": "senior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 83,
+      "questionKey": "GZUznidIJSiD",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to test older public jailbreak prompts on their own deployed bot before the team drops them. The reviewer adds that prompt age and a result from another model are not sufficient, which is a wider statement of the same concept. The question text asks for that choice of test.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "General reasoning gives the answer. The plan is about the older prompts and \"your bot\", and the setup says that the bot has \"a newer model and your own system prompt\". Only \"Send the older prompts to the bot with your system prompt\" names both the older prompts and the full bot. Each other answer visibly changes one part: \"GPT-4, the model of the study\", \"without your system prompt\" or \"only the prompts of the last month\". A player can match these parts and does not need to know that a system prompt changes how a model responds.",
+          "suggestedFix": "Remove \"and your own system prompt\" from the last sentence of the setup, and remove \"with your system prompt\" from answer D, so that it says \"Send the older prompts to the bot\". The player must then know why the test without the system prompt in answer B does not represent the bot."
+        }
+      ]
+    }
+  ]
+}

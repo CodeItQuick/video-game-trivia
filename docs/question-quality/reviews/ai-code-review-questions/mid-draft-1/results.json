@@ -1,0 +1,75 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "mid.ts",
+  "seed": "1797968823187",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.045Z",
+  "results": [
+    {
+      "bank": "ai-code-review-questions",
+      "file": "mid.ts",
+      "position": 84,
+      "questionKey": "idMDbYGHS8hC",
+      "tags": [
+        "Generated Code Defects",
+        "Smell Rates"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.85,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "An issue is any problem that static analysis reports, code smells included, and not only a bug or a security vulnerability.",
+          "resolvedBy": "A definition of issue in the text, for example a code smell, bug or security problem that static analysis reports."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The researchers found the issues with static analysis tools, and not with bug reports or human review.",
+          "resolvedBy": "A statement of the detection method in the setup."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "An issue is any problem that static analysis reports, code smells included, and not only a bug or a security vulnerability.",
+          "resolvedBy": "A definition of issue in the text, for example a code smell, bug or security problem that static analysis reports."
+        },
+        {
+          "text": "The researchers found the issues with static analysis tools, and not with bug reports or human review.",
+          "resolvedBy": "A statement of the detection method in the setup."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "An issue is a real defect or a security vulnerability that the commit put into the code, so the count excludes style problems and code smells.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A definition of issue that names code smells as part of the count."
+        },
+        {
+          "reading": "The question asks for five different shares, one for each assistant.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The answers give one range each, so one range must hold for all five assistants."
+        }
+      ],
+      "inferredObjective": "The player knows roughly how often AI-authored commits introduce issues that static analysis finds, and can use that rate to decide if a static analysis gate is worth its cost.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

@@ -58,8 +58,9 @@ to a reviewed question. This skill is step 1.
 - **Owns:** the technical research claims, and the grade of each claim.
 - **Input:** one area, and its ledger in `docs/research/practice/` if one exists.
 - **Output:** a graded ledger that `validate-ledger.mjs` passes, and a list of flagged questions.
-- **Next:** `converting-a-bank-to-categories` for a bank with free tags, or
-  `keying-a-bank-to-its-ledger` to link the questions to the claims.
+- **Next:** at L2 or better, `converting-a-bank-to-categories` for a bank with free
+  tags, or `keying-a-bank-to-its-ledger` to link the questions to the claims. Below L2,
+  another run of this skill for the next level.
 
 **When two rules conflict, `docs/question-quality/precedence.md` decides.** The
 order is: factual correctness, exactly one defensible answer, sufficient

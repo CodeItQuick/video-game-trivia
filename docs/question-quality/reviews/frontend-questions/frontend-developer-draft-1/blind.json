@@ -1,0 +1,31 @@
+{
+  "bank": "frontend-questions",
+  "file": "frontend-developer.ts",
+  "seed": "1797968854903",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "DodTyqr1o/G7",
+      "setup": "You test your page on a fast office network with a steady latency of 20 ms. A large study measured how much network latency varied for real users.",
+      "question": "How much did latency vary in most of the samples?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Over 100 ms"
+        },
+        {
+          "label": "B",
+          "text": "Under 1 ms"
+        },
+        {
+          "label": "C",
+          "text": "1 to 9 ms"
+        },
+        {
+          "label": "D",
+          "text": "10 to 99 ms"
+        }
+      ]
+    }
+  ]
+}

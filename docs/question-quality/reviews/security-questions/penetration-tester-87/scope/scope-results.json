@@ -1,0 +1,17 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX",
+      "claimIds": [
+        "security-20"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

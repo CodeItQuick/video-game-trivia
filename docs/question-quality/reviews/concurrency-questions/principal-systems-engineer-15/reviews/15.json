@@ -1,0 +1,89 @@
+{
+  "questionKey": "xsK0eS/r7bwY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "All critical sections become transactions that roll back and retry on conflict. Of the four listed bugs, which one does this change most likely fail to fix?",
+  "inferredObjective": "The player knows the limit of transactional memory: it gives atomicity and isolation for memory and removes lock-order deadlock, but it cannot safely contain a wait for external I/O, which cannot be undone or repeated.",
+  "givenInformation": [
+    "Transactions replace all locks.",
+    "Each critical section, with or without a lock today, becomes one transaction.",
+    "After a conflict, a transaction is undone and repeated.",
+    "A teammate expects the change to fix all four known bugs.",
+    "The question asks for the bug that most likely requires a different fix."
+  ],
+  "explanationOnly": [
+    "A study of three programs judged that transactional memory would not have fixed 29 percent of their concurrency bugs."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The critical section contains a network exchange. A transaction can undo memory writes, but it cannot undo a sent message or safely repeat it, and the wait itself stays inside the transaction. The code must move the wait out of the critical section. The other three bugs are lock-order deadlock and atomicity failures on memory, which transactions remove.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Network I/O cannot be undone and safely repeated by a memory transaction.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The unlocked counter update and the two related field accesses are critical sections that become transactions.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The two locks in opposite orders disappear, because transactions replace the locks.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The two threads in the lock-order bug do only memory work under their locks, because the answer names no I/O.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which bug needs a fix that differs from the usual lock-based fix, or from the fix of the other three bugs today?", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the teammate expects this one change to fix all four bugs, so a different fix means one other than transactions." }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The thread waits for an external event inside the critical section. A transaction around it cannot roll back the network traffic, and a retry can repeat the request. The fix is to move the wait out of the critical section.",
+      "assumptions": ["Network I/O is outside the control of the transactional memory system."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only bug with an action that a transaction cannot undo and repeat, and the only one where a wait on an outside event remains after the locks go.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A deadlock is an ordering problem and not an atomicity problem, so the usual fix is a global lock order.",
+      "assumptions": ["The two locks stay in the code after the change."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup replaces the locks with transactions. Without locks there is no lock order, and a conflict ends in an undo and a repeat.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The counter possibly has no lock today, so a replacement of locks does not touch it. An atomic increment is the simpler fix.",
+      "assumptions": ["Code without a lock does not become a transaction."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that critical sections without a lock today also become transactions. Two conflicting increments then cause one to repeat, and no update is lost.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The bug involves several variables and a reader, so protection of single accesses is not enough. The developer must know that the fields belong together.",
+      "assumptions": ["The two writes do not share one transaction, or the reader is not in a transaction."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each critical section becomes one transaction, so both writes become visible together and the reader cannot see the state between them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Whether the described transactions, which are undone and repeated after a conflict, remove the cause of the bug.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A study of three programs judged that it would not have fixed 29 percent of their concurrency bugs\" gives no fact that separates the four answers. It only says that some bugs remain, and the question already implies that.",
+      "recommendation": "Move the sentence about the study to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

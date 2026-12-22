@@ -1,0 +1,49 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "seed": "1797969461157",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:58:27.146Z",
+  "results": [
+    {
+      "bank": "agent-specs-questions",
+      "file": "staff.ts",
+      "position": 2,
+      "questionKey": "a3CipnAI3boz",
+      "tags": [
+        "Drafting & Reviewing Specs",
+        "Spec Review"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The main error is that the source of the number is biased, because the authors judge flaws in their own work.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The authors confirmed 9 of 10 flaws in their own proposals. A defensive author rejects flaws, so this bias makes the number too low, not too high."
+        },
+        {
+          "reading": "The main error is that a count of flaws ignores how serious each flaw is.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The colleague wants to stop the expert reviews, and the setup gives the share of flaws that the best agent found. Both point to coverage, not to severity."
+        }
+      ],
+      "inferredObjective": "The player can tell precision (how many reported flaws are real) from recall (how many real flaws are reported), and knows that high precision does not justify the removal of a second review.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

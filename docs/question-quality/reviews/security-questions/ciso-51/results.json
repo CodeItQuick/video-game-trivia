@@ -1,0 +1,44 @@
+{
+  "bank": "security-questions",
+  "file": "ciso.ts",
+  "seed": "1797969334424",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:03:50.758Z",
+  "results": [
+    {
+      "bank": "security-questions",
+      "file": "ciso.ts",
+      "position": 51,
+      "questionKey": "xDzfvIgF7LiI",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Training"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks if the course made the company safer.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the statement is about what employees know, and the question asks about that statement."
+        }
+      ],
+      "inferredObjective": "The player can separate course completion from knowledge, and can match a claim about knowledge to a measurement of knowledge instead of a measurement of effort, confidence or later incidents.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity",
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

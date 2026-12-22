@@ -1,0 +1,28 @@
+{
+  "bank": "frontend-questions",
+  "file": "senior-frontend.ts",
+  "questions": [
+    {
+      "position": 71,
+      "questionKey": "ENa2hx3tPSmH",
+      "explanationKey": "0KW5+eOm1typ",
+      "setup": "Third-party ads take a large share of the work that Chrome does to load your page. Your team wants to reduce this work and keep the ads. The ad network offers four changes, and you can pick one.",
+      "question": "Which change do you expect to reduce Chrome's work the most?",
+      "correctAnswer": "Half as much JavaScript in the ads",
+      "wrongAnswers": {
+        "a": "Half as much image data in the ads",
+        "b": "Half as many network requests for the ads",
+        "e": "Half as much response time from the ad servers"
+      },
+      "explanation": "A measurement study in Chrome found that third-party ads took more than 15 percent of the browser's work during a page load. About 88 percent of that ad cost was JavaScript. Half of 88 percent is 44 percent, and all other parts of the ads together are about 12 percent. So half as much JavaScript saves more work than any other change on the list. Smaller images are the usual first choice, but they can change only a part of the 12 percent. The study did not test these changes, so the comparison is a conclusion from its numbers. It is one study, it covered ads only, and the ad cost was 7 percent lower on smartphones. Profile your own page, and look at the scripts of the ads first.",
+      "evidence": [
+        {
+          "claimId": "frontend-102",
+          "claim": "Third-party advertising takes more than 15% of the browser page-load workload, about 88% of that ad cost is JavaScript, and two well-known ad domains cause 35% of it",
+          "grade": "moderate",
+          "boundary": "One measurement study [63] in Chrome. On smartphones the ad cost was 7% lower. Top news sites included unknown third-party ads. It covers ads only, not analytics or other third-party scripts"
+        }
+      ]
+    }
+  ]
+}

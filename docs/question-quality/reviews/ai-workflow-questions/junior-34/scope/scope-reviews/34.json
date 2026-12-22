@@ -1,0 +1,54 @@
+{
+  "questionKey": "GUWuYLdZlghp",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The setup names 2,547 ChatGPT conversations that developers chose to share on GitHub. The decision is about the chats of one team at a company.",
+      "inEvidence": "The boundary names 2,547 shared conversation links with ChatGPT, limited to conversations that developers chose to share.",
+      "standing": "match",
+      "explanation": "The setup gives the studied group correctly with the words \"chose to share on GitHub\". The question does not apply the result to the team. The correct answer asks for data from the team itself, because the team is not the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A manager wants to use the result for shared conversations as a limit on all daily chats at the company.",
+      "inEvidence": "The study observed conversations that developers chose to share. It did not observe all daily chats, and it did not study a limit.",
+      "standing": "match",
+      "explanation": "The scenario differs from the studied situation on purpose, and that difference is the point of the question. The correct answer does not say that the finding holds for daily chats. It asks for a sample of \"the conversations that your team had\", which agrees with the boundary \"limited to conversations that developers chose to share\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The setup reports the number of turns in each conversation. The question asks which data shows if a limit of three turns fits the daily work.",
+      "inEvidence": "The claim reports conversation length, \"mostly one to three turns\", and the types of task.",
+      "standing": "match",
+      "explanation": "The setup reports the same measure as the claim, the number of turns. The question does not turn this measure into a result about quality or productivity. A sample of the team's conversations shows the same measure for the team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most shared conversations had one to three turns. The question states no effect of a short chat or of a limit.",
+      "inEvidence": "The claim says that shared conversations are short, mostly one to three turns. The study is observational.",
+      "standing": "match",
+      "explanation": "The words \"Most had only one to three turns\" agree with \"mostly one to three turns\". The setup gives the limit as the wish of the manager, not as a cause of better work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that developers chose to share the conversations. It does not give the dates of the study.",
+      "inEvidence": "The boundary gives May 2023 to June 2024, ChatGPT, observational, and limited to conversations that developers chose to share.",
+      "standing": "match",
+      "explanation": "The limit that decides the answer is the choice to share, and the setup states it. The same limit rules out the larger GitHub set and the conversations that team members choose to show. The missing dates do not change the answer, because the player learns to examine current data from the team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports what one study found. The question asks which of four data sources \"shows best\" if the limit fits.",
+      "inEvidence": "The grade is moderate, and the study is observational with a self-selected set of conversations.",
+      "standing": "match",
+      "explanation": "The words \"A study read\" and \"Most had\" report one result and do not make it a general rule. The word \"best\" compares only the four answers. The question asks the player to check local data before the player trusts the result, which agrees with a moderate grade.",
+      "suggestedFix": ""
+    }
+  ]
+}

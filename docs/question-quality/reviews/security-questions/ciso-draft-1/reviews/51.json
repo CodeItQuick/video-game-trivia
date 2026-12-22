@@ -1,0 +1,154 @@
+{
+  "questionKey": "U2GvdElm6Jdl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A systematic review says that, after security awareness training, knowledge gaps are usually larger than some percentage. The question asks which percentage the review gives.",
+  "inferredObjective": "Recall of one number from one unnamed systematic review. At best, the player knows that a substantial part of the knowledge is still missing after awareness training.",
+  "givenInformation": [
+    "Staff completed awareness training.",
+    "You measure what staff still do not know after the training.",
+    "A systematic review states one level, and knowledge gaps are commonly above that level after such training."
+  ],
+  "explanationOnly": [
+    "The name, the date and the scope of the systematic review.",
+    "How the studies in the review measured a knowledge gap."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Awareness training is known to leave a substantial gap, so 5 or 10 percent looks too low to be worth a statement. A gap commonly above 80 percent means that the training taught almost nothing, which is not credible. 30 percent is the plausible middle. This is an estimate and not knowledge of the review.",
+  "confidence": 0.6,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The unnamed review gives 30 percent as its level.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The identity of the review and the figure that it reports."
+    },
+    {
+      "text": "The percentage is the share of knowledge items that staff get wrong, and not the share of staff who have some gap.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of the knowledge gap measure: percent of what, and measured how."
+    },
+    {
+      "text": "Awareness training leaves a substantial part of the knowledge missing.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The measurement is after the training.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The level is the share of staff who still have at least one knowledge gap after the training.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement of what the percentage counts: staff, or knowledge items."
+    },
+    {
+      "reading": "The question asks for any level that the gaps are above, so a lower level is also true.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the review states one level, and the question asks for that level."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Awareness training is often weak. If the figure counts staff who still miss at least one topic, most staff have a gap, and a level of 80 percent is credible.",
+      "assumptions": [
+        "The percentage counts staff with at least one gap."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only if the measure counts staff with any gap. As a share of the knowledge, it means that training taught almost nothing, and awareness training usually raises knowledge scores more than that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Training raises knowledge but leaves a substantial part missing. A gap above 30 percent is large enough for a review to report and small enough to agree with some learning.",
+      "assumptions": [
+        "The percentage is the share of knowledge that is still missing.",
+        "The review reports 30 percent."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is the most plausible figure, but neither the given facts nor the usual knowledge of this work establishes it. Only the unnamed review does.",
+      "resolvedBy": "The figure in the review and the definition of its knowledge gap measure."
+    },
+    {
+      "answer": "C",
+      "argument": "A cautious review can state a low floor that almost all of its studies exceed. A gap above 10 percent after training is easy to believe.",
+      "assumptions": [
+        "The review reports a low floor and not a typical size."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only if the review chose a low floor. The text does not suggest that, and it does not exclude it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "No training reaches everyone, so gaps are above 5 percent in nearly every organization.",
+      "assumptions": [
+        "The review reports a minimum that is almost always exceeded."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A remaining gap of about 5 percent describes nearly complete learning. A person who runs awareness training knows that the usual gap is much larger, so a higher level describes it better."
+      ,
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "commonly above",
+      "decidedBy": "The figure that the unnamed review reports.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The identity of the review, its figure, and what the percentage counts."
+    }
+  ],
+  "secondReadWords": [
+    "states one level that knowledge gaps are commonly above after such training",
+    "level",
+    "knowledge gaps"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"Which level does the review state\" depends only on the text of an unnamed review. A person who runs awareness training can estimate that the gap is substantial, but cannot establish 30 percent over 10 percent, or over 80 percent if the figure counts staff. No answer is fully correct from the given facts.",
+      "recommendation": "Replace the request for the figure with a decision that follows from the finding, for example what to do when large gaps remain after training."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Knowledge gaps\" has no unit. The percentage can be the share of items that staff get wrong or the share of staff with at least one gap. The second reading makes 80 percent credible.",
+      "recommendation": "State what the percentage counts."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for one number to recall from a review. The setup says that you measure what staff do not know, but no decision depends on the number, and the measurement is not used.",
+      "recommendation": "Give the finding in the setup and ask for the action or the conclusion that it supports."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"states one level that knowledge gaps are commonly above after such training\" needs a second read. The word \"level\" does not say that it is a percentage floor, and \"above\" is far from its object.",
+      "recommendation": "Write the clause directly: \"A systematic review found that knowledge gaps after such training are commonly above a certain percentage.\""
+    }
+  ],
+  "verdict": "replace"
+}

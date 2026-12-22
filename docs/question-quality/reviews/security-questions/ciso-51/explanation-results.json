@@ -1,0 +1,15 @@
+{
+  "bank": "security-questions",
+  "file": "ciso.ts",
+  "results": [
+    {
+      "position": 51,
+      "questionKey": "xDzfvIgF7LiI",
+      "explanationKey": "8Q1zUN6L2mNA",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

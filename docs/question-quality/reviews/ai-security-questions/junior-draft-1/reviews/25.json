@@ -1,0 +1,62 @@
+{
+  "questionKey": "cTlmmqou0J6l",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 scan looked at more than 970,000 public AI demo apps on a model hub. In which size range is the number of those apps that exposed credentials?",
+  "inferredObjective": "The player recalls, or estimates, the count of credential leaks that one scan reported. The likely intent is that the player knows that exposed secrets in public demo apps are common enough to check for.",
+  "givenInformation": [
+    "The team forks a public AI demo app from a model hub.",
+    "A 2026 scan covered over 970,000 such apps."
+  ],
+  "explanationOnly": [
+    "The name of the hub and the authors of the scan",
+    "The exact count of apps that leaked credentials",
+    "The types of credential that the scan found and where it found them",
+    "The advice to keep keys in the secret store of the hub and to rotate an exposed key"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Hardcoded keys are common in public code. In a population of over 970,000 apps, each other range means a leak rate of about 0.1% or less, which is too low to be plausible.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Public demo apps often contain hardcoded API keys.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The count is of apps in the 2026 scan, not of all hub apps at all times.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The scan counted each app with an exposed credential, and not only credentials that it proved to be live or of one type.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the scan counted as a leaked credential" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks only for apps whose leaked credentials the scan confirmed as valid, which is a smaller count.", "answer": "B", "removedByText": false, "resolvedBy": "A statement of what the scan counted as a leaked credential" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Secrets in public code are common, and over 970,000 apps were scanned. A leak rate of only about 0.1% already gives a count near 1,000.", "assumptions": ["Demo app authors hardcode keys at a rate similar to authors of other public code"], "contradictsScenario": false, "standing": "defensible", "reason": "The scale of the scan and the known frequency of hardcoded secrets make a count over 1,000 the most plausible one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The hub offers a secret store and can scan for secrets, and a strict scan counts only confirmed live keys. Some hundreds of apps can remain.", "assumptions": ["The scan counted only confirmed live credentials", "The secret controls of the hub stop most leaks"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a strict definition of a leak that the text does not suggest.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The hub blocks nearly all secrets before an app becomes public, so only some dozens remain.", "assumptions": ["The hub blocks nearly all secrets"], "contradictsScenario": false, "standing": "wrong", "reason": "It means about one app in 10,000 or fewer, which is far below what is known of secrets in public code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Demo apps often need no key, and the hub handles secrets for the author.", "assumptions": ["Almost no demo app calls a paid API with a hardcoded key"], "contradictsScenario": false, "standing": "wrong", "reason": "Many demo apps call external model APIs that need keys, so fewer than 10 leaks in over 970,000 apps is not plausible.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How many hub apps leaked credentials?\" asks for one statistic of one scan. The setup says that the team forks an app, but the question does not use the fork. No decision of the team depends on whether the count is 500 or 5,000.",
+      "recommendation": "Ask what the team must do about credentials in the fork, and move the count to the explanation."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The text does not say what the scan counted as \"leaked credentials\". A count of all exposed secrets and a count of confirmed live keys can fall in different ranges, for example A and B.",
+      "recommendation": "Say what the scan counted, for example apps with an exposed credential of any type."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "After \"over 970,000 such apps\", the answers \"10 to 99\" and \"Under 10\" mean almost no leaks. A person with some knowledge drops both, so only \"100 to 999\" remains as a plausible wrong answer. The scale of the setup points to \"Over 1,000\".",
+      "recommendation": "If the count stays, use ranges that are plausible for 970,000 apps, with at least one range above the true count."
+    }
+  ],
+  "verdict": "replace"
+}

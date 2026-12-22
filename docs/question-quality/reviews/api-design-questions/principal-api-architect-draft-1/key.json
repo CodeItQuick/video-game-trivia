@@ -1,0 +1,62 @@
+{
+  "bank": "api-design-questions",
+  "file": "principal-api-architect.ts",
+  "seed": "1797968826722",
+  "questions": [
+    {
+      "position": 68,
+      "questionKey": "cbULYzHr/7uJ",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "HTTP Semantics & Caching",
+        "HTTP Versions"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how much a naive HTTP/2 prioritization scheme slows the visual load of a page.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a principal API architect",
+        "requiredKnowledge": [
+          "what HTTP/2 stream prioritization is"
+        ],
+        "essentialContext": [
+          "the scheme is naive",
+          "the measure is the median visual load time",
+          "the tests are from 2017 and 2018"
+        ],
+        "misconceptionTested": "the prioritization scheme of a browser has almost no effect on load time",
+        "evidenceClaimIds": [
+          "api_design-95"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The order of the streams has almost no effect, because all of them share one connection.",
+            "whyPlausible": "The same number of bytes arrives with each scheme.",
+            "whyIncorrect": "The median visual load was over 25 percent slower.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A bad scheme costs a little, but nobody notices it.",
+            "whyPlausible": "A browser needs only a few files to show the first part of a page.",
+            "whyIncorrect": "The measured loss was more than five times as large.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A bad scheme costs a moderate part of the gain of HTTP/2.",
+            "whyPlausible": "A person who knows that order matters can still expect a moderate loss.",
+            "whyIncorrect": "The measured loss was over 25 percent.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

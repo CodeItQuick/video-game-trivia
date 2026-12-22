@@ -1,0 +1,15 @@
+{
+  "explanationKey": "kDjfOxrp9pkS",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An upload below that capacity leaves the queue short\" supports the marked answer, and no sentence supports a different answer or reverses the finding.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The full-capacity upload, the clicks, the 200 ms median and the separate TCP connection are all in the displayed words. \"Your own tests\" is a loose name for the observation in the setup that the clicks show the delay only at full capacity, and it adds no different scenario. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: at full capacity \"the packets of a click then wait in a queue behind the packets of the upload\", and an upload below that capacity leaves the queue short.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer is the separate TCP connection. The explanation says that \"its packets usually wait in the same buffer of the same link\", so the player learns why it does not remove the delay.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"In the study\" introduces the findings, and they match the evidence: more than 200 ms in the median when queueing occurred, and a large part of the variation. \"It did not test this fix, so the fix is a conclusion\" marks the advice as an inference.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It speaks of one study, keeps the condition \"when it occurred\", and says that the study \"measured network latency, and not page load\". These are the limits in the boundary that change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to keep a background upload below the link capacity, not to expect help from a separate connection, and to \"measure the click delay before and after the change\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the delay occurs only when an upload uses the full capacity of the link, that packets wait in buffers, and that users accept slower uploads. The explanation adds only subject knowledge about shared queues and the research finding.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "questionKey": "RbflxhBSRMPG",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two models that will generate whole internal apps. The setup says that RAL-Bench tested \"16 other models\".",
+      "inEvidence": "\"RAL-Bench with 16 frontier models in 2026\" on application-level generation, and Web-Bench in 2025.",
+      "standing": "match",
+      "explanation": "Both are about models that generate whole applications. The words \"16 other models\" say openly that models A and B were not in the study. Internal apps are one specific case of whole applications.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The models generate whole apps \"from a description\". Their scores on single functions are 99 and 96 percent.",
+      "inEvidence": "Zero-shot generation of applications, against near-saturated function-level scores such as \"a HumanEval Pass@1 of 99.4 percent\".",
+      "standing": "match",
+      "explanation": "Generation from a description fits the zero-shot condition, and the setup describes no repair rounds or human help. Scores of 99 and 96 percent fit \"near-saturated function-level scores\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The setup gives a \"functional score\" on whole applications and a share of solved tasks on single functions. The answer is a trial that builds whole apps.",
+      "inEvidence": "\"no model of 16 exceeded a 45 percent functional score on application-level generation\".",
+      "standing": "match",
+      "explanation": "The setup names the same measure and the same limit of 45 percent. The correct answer tests the same kind of output, a whole application, and it claims no result for another measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A high score on single functions does not settle the choice for whole apps, so a trial on whole apps helps most.",
+      "inEvidence": "\"Near-saturated function-level scores do not carry over to whole applications\".",
+      "standing": "match",
+      "explanation": "The answer follows the direction of the finding. The two wrong answers about single functions stay at the level that does not carry over. The evidence does not support the wrong answer about faults in code, because it studied generation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the year, the benchmark and the number of models. It does not say \"zero-shot\" and does not name Web-Bench.",
+      "inEvidence": "RAL-Bench in 2026 with 16 frontier models, zero-shot, and Web-Bench in 2025.",
+      "standing": "match",
+      "explanation": "The setup states the main limits. The words \"from a description\" keep the player in a situation near to zero-shot generation, so the missing term does not send the player outside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which trial helps you most to choose between the two models?\" The setup reports the benchmark result as a result of 2026.",
+      "inEvidence": "Grade \"moderate\", from two benchmarks.",
+      "standing": "match",
+      "explanation": "The question compares four trials and does not promise that the best one predicts later results. The setup ties the number to one named benchmark and one year, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ]
+}

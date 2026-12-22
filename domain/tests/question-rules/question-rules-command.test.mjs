@@ -1,11 +1,12 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const COMMAND = path.join(import.meta.dirname, '../../scripts/question-rules.mjs');
+const SKILL = path.join(import.meta.dirname, '../../../.claude/skills/sharpening-quiz-questions/scripts');
 const FIXTURES = path.join(import.meta.dirname, '../../../docs/question-quality/fixtures');
 
 const clean = { question: 'Which one?', a: 'one', b: 'two', c: 'three', e: 'four' };
@@ -45,6 +46,25 @@ describe('node domain/scripts/question-rules.mjs', { timeout: 30_000 }, () => {
             + 'QQ001 Error: 1\n2 question(s) checked, 1 issue(s), 0 accepted\n',
         );
         expect(status).toBe(1);
+    });
+
+    it('exits 0 on an accepted Error, and prints the reason', () => {
+        writeBank([twice]);
+        const scripts = path.join(root, 'domain/scripts');
+        cpSync(path.dirname(COMMAND), scripts, { recursive: true });
+        cpSync(SKILL, path.join(root, '.claude/skills/sharpening-quiz-questions/scripts'), { recursive: true });
+        writeFileSync(path.join(scripts, 'question-rules/rules/qq001.json'), JSON.stringify({
+            severity: { QQ001: 'Error' },
+            accepted: [{ rule: 'QQ001', file: 'domain/src/area-questions/rookie.ts', question: 'Which other one?', reason: 'The case counts here' }],
+        }));
+
+        const { status, stdout } = spawnSync(process.execPath, [path.join(scripts, 'question-rules.mjs'), '--rule', 'QQ001'], { cwd: root, env: environment, encoding: 'utf8' });
+
+        expect(stdout).toBe(
+            "QQ001 Error  domain/src/area-questions/rookie.ts #1 b: the answer 'One.' is the same as the answer a, 'one' (accepted: The case counts here)\n\n"
+            + '1 question(s) checked, 0 issue(s), 1 accepted\n',
+        );
+        expect(status).toBe(0);
     });
 
     it('exits 0 on a Warning only', () => {

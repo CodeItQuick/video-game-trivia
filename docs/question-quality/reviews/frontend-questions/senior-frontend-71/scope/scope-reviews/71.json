@@ -1,0 +1,54 @@
+{
+  "questionKey": "ENa2hx3tPSmH",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Third-party ads on a page that Chrome loads.",
+      "inEvidence": "Third-party advertising, in one measurement study in Chrome. The boundary covers ads only, not analytics or other third-party scripts.",
+      "standing": "match",
+      "explanation": "The setup names \"Third-party ads\" and \"Chrome\", which are the studied content and the studied browser. It does not extend the result to other third-party scripts or to other browsers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Chrome loads a page with third-party ads. The team keeps the ads and picks one of four changes to them.",
+      "inEvidence": "The study measured the browser workload during page load on pages with third-party ads.",
+      "standing": "match",
+      "explanation": "The setup says \"the work that Chrome does to load your page\", which is the measured situation. The choice between four changes is a scenario detail that applies the measured cost split to one case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The amount of work that Chrome does to load the page.",
+      "inEvidence": "The share of the browser page-load workload that ads take, and the share of that ad cost that is JavaScript.",
+      "standing": "match",
+      "explanation": "The question asks about \"Chrome's work\", which is the browser workload in the claim. It does not promise a shorter load time, less data or more revenue.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A cut of half the JavaScript in the ads reduces Chrome's work more than a cut of half the image data, the requests or the server response time.",
+      "inEvidence": "About 88% of the ad cost is JavaScript, so all other ad work together is about 12%.",
+      "standing": "match",
+      "explanation": "The study measured the split of the cost and did not test a cut. The split still supports the order of the answers: JavaScript holds about 88% of the cost, and no other change can remove more than the remaining 12% or so directly. The question asks only which change is largest, not for an exact saving.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no device and no type of site.",
+      "inEvidence": "On smartphones the ad cost was 7% lower. Top news sites included unknown third-party ads. The result covers ads only.",
+      "standing": "match",
+      "explanation": "The smartphone limit changes the size of the ad cost, and the claim gives no sign that it changes which part is largest. The limit to ads is kept, because the question and the answer both say \"ads\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which change do you expect to reduce Chrome's work the most?\" The setup says that ads take \"a large share\" of the work.",
+      "inEvidence": "Moderate grade, one measurement study. Ads take more than 15% of the workload, and about 88% of the ad cost is JavaScript.",
+      "standing": "match",
+      "explanation": "\"Do you expect\" asks for a prediction, not a guaranteed result, which fits a moderate grade. \"A large share\" is a loose description of more than 15%, it describes this one page, and the correct answer does not depend on it.",
+      "suggestedFix": ""
+    }
+  ]
+}

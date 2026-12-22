@@ -1,0 +1,31 @@
+{
+  "bank": "databases-questions",
+  "file": "principal-data-engineer.ts",
+  "seed": "1797968854373",
+  "questions": [
+    {
+      "position": 82,
+      "questionKey": "eYK8RfdvHTid",
+      "setup": "You run ten thousand cloud OLTP database instances, and each has a manually configured buffer pool. One provider tuned the pools of such a fleet automatically, instance by instance.",
+      "question": "How much memory did the tuning save within response-time limits?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 50 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 80 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 2 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 17 percent"
+        }
+      ]
+    }
+  ]
+}

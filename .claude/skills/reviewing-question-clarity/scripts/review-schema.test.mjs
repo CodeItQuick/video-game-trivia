@@ -247,6 +247,26 @@ test('a keep verdict on a question that fails for context is a problem', () => {
     ]);
 });
 
+test('a keep verdict with another reading that the text does not remove is a problem', () => {
+    const review = { ...VALID, otherReadings: [{ reading: 'Which test runs first?', answer: 'B', removedByText: false, resolvedBy: 'Name the order.' }] };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), [
+        'review.verdict is keep, and the text does not remove another reading: Which test runs first?',
+    ]);
+});
+
+test('a keep verdict with another reading that the text removes is valid', () => {
+    const review = { ...VALID, otherReadings: [{ reading: 'Which test runs first?', answer: 'B', removedByText: true, resolvedBy: 'The setup gives the order.' }] };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), []);
+});
+
+test('a keep verdict with a comparing word that nothing states and that changes no answer is valid', () => {
+    const review = { ...VALID, comparisons: [{ word: 'most useful', decidedBy: 'The shortest time.', isStated: false, changesAnswer: false, resolvedBy: '' }] };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), []);
+});
+
 test('a keep verdict with two defensible answers is a problem', () => {
     const review = { ...VALID, answerDefenses: defending(SECOND) };
 

@@ -1926,25 +1926,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How long were most of these conversations?": [
-        {
-            "area": "ai_workflow",
-            "claimId": "ai_workflow-105",
-            "claim": "Developer conversations with ChatGPT shared on GitHub are short and task-focused, mostly one to three turns, and serve implementation and maintenance far more than other activities",
-            "grade": "moderate",
-            "boundary": "2,547 shared conversation links, May 2023 to June 2024, ChatGPT. Observational, and limited to conversations that developers chose to share. Code generation and code modification were the most common tasks. Task & Setting Fit",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 128,
-                    "title": "Unveiling the Role of ChatGPT in Software Development: Insights from Developer–ChatGPT Interactions on GitHub",
-                    "url": "https://consensus.app/papers/details/b1ed3adc51cb5adcbaac58daca456f9b/?utm_source=claude_desktop",
-                    "authors": "Rui-Yin Li et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "How many more pull requests did adopters merge?": [
         {
             "area": "ai_workflow",
@@ -7414,6 +7395,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/25a598dc315f5626b65b6fd6b493a1c5/?utm_source=claude_desktop",
                     "authors": "Elise Paradis et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which data shows best if this limit fits the daily work of your team?": [
+        {
+            "area": "ai_workflow",
+            "claimId": "ai_workflow-105",
+            "claim": "Developer conversations with ChatGPT shared on GitHub are short and task-focused, mostly one to three turns, and serve implementation and maintenance far more than other activities",
+            "grade": "moderate",
+            "boundary": "2,547 shared conversation links, May 2023 to June 2024, ChatGPT. Observational, and limited to conversations that developers chose to share. Code generation and code modification were the most common tasks. Task & Setting Fit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Unveiling the Role of ChatGPT in Software Development: Insights from Developer–ChatGPT Interactions on GitHub",
+                    "url": "https://consensus.app/papers/details/b1ed3adc51cb5adcbaac58daca456f9b/?utm_source=claude_desktop",
+                    "authors": "Rui-Yin Li et al.",
+                    "year": 2025
                 }
             ]
         }

@@ -1,0 +1,62 @@
+{
+  "bank": "solution-scoping-questions",
+  "file": "staff.ts",
+  "seed": "1797969378559",
+  "questions": [
+    {
+      "position": 75,
+      "questionKey": "SUD2PYK0pztl",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Proofs of Concept & Prototypes",
+        "A/B Testing"
+      ],
+      "intent": {
+        "learningObjective": "Identify the fact about a startup that decides if the reported gain of A/B testing can apply to it.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff engineer who scopes solutions",
+        "requiredKnowledge": [
+          "an A/B test compares the behavior of two groups of users"
+        ],
+        "essentialContext": [
+          "the client is a startup",
+          "A/B testing compares two versions on live users",
+          "adopters improved by 30 to 100 percent after a year"
+        ],
+        "misconceptionTested": "a startup with many new features gets the most from A/B testing",
+        "evidenceClaimIds": [
+          "solution_scoping-199"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "More features to test give more gain.",
+            "whyPlausible": "A client with no changes does have nothing to test.",
+            "whyIncorrect": "With few customers, a test of a feature gives no clear result, whatever the number of features.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A startup that grows quickly gets the gain of the study.",
+            "whyPlausible": "Growth does show that customers want the product.",
+            "whyIncorrect": "Past growth does not say if the client has enough customers now to compare two versions.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A practice that competitors use works for the client too.",
+            "whyPlausible": "Competitors do often have similar customers.",
+            "whyIncorrect": "The use by competitors does not show their result or the number of customers of the client.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

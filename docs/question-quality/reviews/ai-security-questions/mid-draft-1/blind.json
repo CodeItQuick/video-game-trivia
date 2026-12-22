@@ -1,0 +1,31 @@
+{
+  "bank": "ai-security-questions",
+  "file": "mid.ts",
+  "seed": "1797968824963",
+  "questions": [
+    {
+      "position": 97,
+      "questionKey": "o2bIu2LYa0xK",
+      "setup": "Your team plans to fork a popular AI demo app from a model hub. A 2026 scan covered over 970,000 such apps.",
+      "question": "How many of those apps had code-execution flaws?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "10 to 99"
+        },
+        {
+          "label": "B",
+          "text": "Under 10"
+        },
+        {
+          "label": "C",
+          "text": "Over 1,000"
+        },
+        {
+          "label": "D",
+          "text": "100 to 999"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "explanationKey": "Qtdb48Wl3cKA",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"A fair test of the file order changes the order and nothing else\" describes the marked answer: one browser, HTTP/2, two orders of the same files. The research sentences point the same way, because they name the order as a cause of slow pages.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "\"The comparison with a faster browser\" is a displayed answer, and the explanation names it by its content and not by a letter. The browser, the protocol, the network and the file order are all in the displayed words. The study details are research support and not scenario facts.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: \"The same browser, protocol and network stay, so a difference in load time comes from the order.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer compares HTTP/1.1 with HTTP/2, because the problem started after the move. The explanation says that the test \"changes the order and nothing else\" and that the same \"protocol\" stays, so the player learns that a change of protocol breaks the test. It also says that the cause is mainly \"the implementation, and not because of the protocol\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"The study found\" opens the findings, and they match the evidence, with \"mainly\" and \"median visual load times\" kept. \"The design of the test is our conclusion\" marks the inference. The last sentence is a command to the player and does not read as a result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives each limit in the boundary: \"browsers and servers from 2017 and 2018 on emulated networks with 40 pages\". It also says what the limit means for the player: \"so measure your own pages\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns to change only the suspected factor, to \"measure your own pages\", and \"Before you leave a protocol, test the implementation.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the facts that the answer needs: the late pages in one browser over HTTP/2, the suspected order, and \"Your server can ignore it and choose the order itself.\" The explanation adds only test logic and research findings.",
+      "suggestedFix": ""
+    }
+  ]
+}

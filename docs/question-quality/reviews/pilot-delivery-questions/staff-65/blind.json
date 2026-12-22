@@ -1,0 +1,31 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "seed": "1797970302274",
+  "questions": [
+    {
+      "position": 65,
+      "questionKey": "Mb4krT8KeBbB",
+      "setup": "A robot that carries medicine passed its validation in one ward. Six engineers have one year to bring it into daily use in the whole hospital. The plan has tasks and time for navigation, repairs and the link to the pharmacy software.",
+      "question": "What do studies of such projects suggest as the most likely cause of a stall?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The link to the pharmacy software takes longer than planned"
+        },
+        {
+          "label": "B",
+          "text": "The supplier delivers the other robots later than planned"
+        },
+        {
+          "label": "C",
+          "text": "The departments do not agree on who decides about the robot"
+        },
+        {
+          "label": "D",
+          "text": "The robot makes more errors in wards with more people"
+        }
+      ]
+    }
+  ]
+}

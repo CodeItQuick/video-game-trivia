@@ -1,0 +1,18 @@
+{
+  "questionKey": "fuL/V61uM4qz",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to interpret a click rate after training against the susceptibility that commonly remains. The reviewer adds the missing baseline, which is a wider statement of the same concept. The type evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The key repeats the setup. The setup says that susceptibility after training \"is commonly above 10 percent\", and answer C says \"such rates are common after training\". Answer B says \"such rates are rare\", which contradicts the same sentence. A player can match the words.",
+      "suggestedFix": "Remove the reason from each answer, so that the key says only that the target was unrealistic and the player must connect it to the review."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup gives the review result and says \"Nobody measured the rate before the course\", which rules out answers A and D. General reasoning then leaves answer C.",
+      "suggestedFix": "Remove the sentence that nobody measured the rate before the course, and show only the data that the team has, so that the player must notice the missing baseline."
+    }
+  ]
+}

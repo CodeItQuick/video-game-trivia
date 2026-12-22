@@ -1,0 +1,43 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "questions": [
+    {
+      "position": 30,
+      "questionKey": "fEABmz8XBw+g",
+      "setup": "A client wants stronger passwords. Its plan removes the required digit and symbol from the password policy, and the minimum stays at eight characters. The client bases the plan on studies of password policies. In the studies, policies that emphasize length gave stronger and more usable passwords than policies that emphasize digits and symbols. The length policies had minimums of 12 to 16 characters.",
+      "question": "Do the studies show that this plan gives stronger passwords?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "No, because the plan does not increase the minimum length"
+        },
+        {
+          "label": "B",
+          "text": "No, because strong passwords need a digit and a symbol"
+        },
+        {
+          "label": "C",
+          "text": "Yes, because people choose longer passwords without such rules"
+        },
+        {
+          "label": "D",
+          "text": "Yes, because the plan removes the required digit and symbol"
+        }
+      ],
+      "written": {
+        "learningObjective": "Judge if the evidence for length-based password policies supports a policy that removes character rules and keeps a short minimum.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a password policy is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that evidence for a long minimum length does not support a plan that only removes the composition rules and keeps a short minimum.",
+        "selectedReason": "The stronger passwords in the studies came from policies with minimums of 12 to 16 characters. The plan keeps eight characters and only removes a rule, so it is not the policy that the studies tested.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

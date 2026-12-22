@@ -1,0 +1,28 @@
+{
+  "bank": "concurrency-questions",
+  "file": "principal-systems-engineer.ts",
+  "questions": [
+    {
+      "position": 15,
+      "questionKey": "xsK0eS/r7bwY",
+      "explanationKey": "fL/4H6UGzlYV",
+      "setup": "Your team plans to replace its locks with transactional memory. Each critical section, with or without a lock today, becomes one transaction. After a conflict, a transaction is undone and repeated. A teammate expects this change to fix all four known bugs. A study of three programs judged that it would not have fixed 29 percent of their concurrency bugs.",
+      "question": "Which bug most likely requires a different fix?",
+      "correctAnswer": "A thread waits for a network reply under a lock that the reply handler needs",
+      "wrongAnswers": {
+        "a": "Two threads take the same two locks in opposite orders, and both stop",
+        "b": "Two threads add to one counter together, and one update is lost",
+        "e": "A thread changes two related fields, and another reads between the changes"
+      },
+      "explanation": "A transaction can undo a change in memory, but it cannot take back a message on the network. The reply handler also cannot finish its part while the first transaction waits for it. So this deadlock needs a new design, such as a network call outside the critical section. The study judged that transactional memory would not have fixed 29 percent of the bugs. Long critical sections and deadlocks with condition variables and I/O were the main cases. The deadlock from two lock orders is tempting, but transactions remove the locks and their order. The bugs came from only three programs, so the share in your code can differ. The match with these four bugs is our conclusion. Sort your known bugs by cause before you pay for such a change.",
+      "evidence": [
+        {
+          "claimId": "concurrency-24",
+          "claim": "Transactional memory would not have fixed 29 percent of the studied concurrency bugs, especially long critical sections and deadlocks with condition variables and I/O",
+          "grade": "moderate",
+          "boundary": "Bugs from three concurrent programs"
+        }
+      ]
+    }
+  ]
+}

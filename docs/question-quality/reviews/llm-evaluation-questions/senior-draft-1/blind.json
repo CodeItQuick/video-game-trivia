@@ -1,0 +1,55 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "seed": "1797968858348",
+  "questions": [
+    {
+      "position": 58,
+      "questionKey": "u6eW2Y0ANat3",
+      "setup": "LiveBench is a language model benchmark. It adds new questions each month, to limit the questions that a model saw in training.",
+      "question": "What score did the top 2024 models reach on LiveBench?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "70 to 80 percent"
+        },
+        {
+          "label": "B",
+          "text": "81 to 90 percent"
+        },
+        {
+          "label": "C",
+          "text": "Below 70 percent"
+        },
+        {
+          "label": "D",
+          "text": "Above 90 percent"
+        }
+      ]
+    },
+    {
+      "position": 97,
+      "questionKey": "NgIZjbVa4a3O",
+      "setup": "A 2021 audit searched ten common vision, language and audio test sets for label errors. It gave its estimate as a lower limit.",
+      "question": "Which lower limit did it estimate for the error rate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "0.1 percent"
+        },
+        {
+          "label": "B",
+          "text": "3.3 percent"
+        },
+        {
+          "label": "C",
+          "text": "33.5 percent"
+        },
+        {
+          "label": "D",
+          "text": "12.5 percent"
+        }
+      ]
+    }
+  ]
+}

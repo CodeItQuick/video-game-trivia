@@ -1,0 +1,28 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 77,
+      "questionKey": "jp4XD88+C6uK",
+      "explanationKey": "qScRXnF+lZJz",
+      "setup": "Your team wants to use a public AI app from a model hub. A colleague says that it needs no security check, because the hub made it public. A 2026 scan of over 970,000 public AI apps on model hubs found thousands that leaked credentials. It found hundreds with flaws that let an attacker run code, and tens with a planted backdoor.",
+      "question": "Which reply to the colleague does the scan support?",
+      "correctAnswer": "Some public hub apps have these problems, so being public does not clear this app",
+      "wrongAnswers": {
+        "a": "Most public hub apps have one of these problems, so this app probably does too",
+        "b": "Problems are rare in public hub apps, so this app needs no check",
+        "e": "The scan covered the public hub apps, so the hub removed the apps with problems"
+      },
+      "explanation": "The scan found each of the three problems in apps that were already public on a hub. So the fact that an app is public does not show that it is clean. The problems were in a small part of the apps: thousands of over 970,000 is far from most. A low rate makes a problem in this app unlikely, but it does not tell you which apps have one. The result comes from one 2026 study of three platforms, including Hugging Face. It did not look at your app, and it does not say what the hubs did later. Our advice for work: check a hub app before you use it, as you check other outside code.",
+      "evidence": [
+        {
+          "claimId": "ai_security-140",
+          "claim": "AI apps hosted on model hubs are an attack surface of their own: a scan of over 970,000 public AI apps found thousands leaking credentials, hundreds with code-execution injection flaws, and tens with embedded backdoors",
+          "grade": "moderate",
+          "boundary": "One 2026 study across three platforms, including Hugging Face"
+        }
+      ]
+    }
+  ]
+}

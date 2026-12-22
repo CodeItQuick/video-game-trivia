@@ -1,0 +1,62 @@
+{
+  "bank": "databases-questions",
+  "file": "principal-data-engineer.ts",
+  "seed": "1797970012355",
+  "questions": [
+    {
+      "position": 82,
+      "questionKey": "ip8M2G1TDx3D",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Storage & Durability",
+        "Buffer Pool"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that a memory saving across a fleet, from separate tuning, does not give a safe cut for each instance.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a principal data engineer",
+        "requiredKnowledge": [
+          "what a buffer pool is"
+        ],
+        "essentialContext": [
+          "the provider tuned each instance separately",
+          "the 17 percent is the result across 10,000 instances",
+          "the colleague plans an equal cut for each instance"
+        ],
+        "misconceptionTested": "an average saving across a fleet is a safe setting for each instance",
+        "evidenceClaimIds": [
+          "databases-73"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A few very large cuts make the total, so the usual cut is smaller.",
+            "whyPlausible": "That pattern is common when a few instances have far too much memory.",
+            "whyIncorrect": "The result gives only the total, and many different sets of cuts give the same total.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Many instances have far too much memory, and a few instances with no cut lower the total.",
+            "whyPlausible": "Manual sizes are often too large, so a larger cut looks possible.",
+            "whyIncorrect": "The result gives only the total, and it does not say how the cuts were spread.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An equal cut is less efficient, so it saves less memory.",
+            "whyPlausible": "Separate tuning does look like the reason for the full saving.",
+            "whyIncorrect": "A cut of 17 percent in each pool removes 17 percent of all pool memory. The problem is the response times, and not the total.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797969400223",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "b8j2Ctu0NiB/",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "End-to-End Success"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a first-try success rate for whole apps by what it leaves out about the apps that are not fully correct.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff engineer who uses generated code",
+        "requiredKnowledge": [
+          "what a benchmark for models is"
+        ],
+        "essentialContext": [
+          "the score counts fully correct apps only",
+          "the score counts the first try only",
+          "the colleague plans to write the other apps by hand"
+        ],
+        "misconceptionTested": "an app that is not fully correct on the first try has no value",
+        "evidenceClaimIds": [
+          "vibe_coding-13"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The choice of the model decides the plan.",
+            "whyPlausible": "A model with a higher score does leave fewer apps to correct.",
+            "whyIncorrect": "The team uses this model, and a second score also does not say what the other apps need.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The generation time decides if the model saves work.",
+            "whyPlausible": "A slow model does cost time.",
+            "whyIncorrect": "The time to generate an app does not say if the result is easier to repair than to write.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The plan is wrong only if the benchmark is too small.",
+            "whyPlausible": "A small number of tasks does make a score less certain.",
+            "whyIncorrect": "A more certain score still does not say how far the other apps are from correct.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

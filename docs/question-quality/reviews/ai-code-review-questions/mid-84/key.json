@@ -1,0 +1,62 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "mid.ts",
+  "seed": "1797969462514",
+  "questions": [
+    {
+      "position": 84,
+      "questionKey": "tc91KRHgjf5w",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Generated Code Defects",
+        "Smell Rates"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that the rate of static-analysis issues in AI-authored commits needs a baseline before it supports a comparison.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "what static analysis is"
+        ],
+        "essentialContext": [
+          "the study result covers only AI-authored commits",
+          "more than 15 percent of the commits of each assistant introduced an issue",
+          "the manager compares the code with the code from before the assistants"
+        ],
+        "misconceptionTested": "a high rate of issues in AI-authored commits shows that the assistants made the code worse",
+        "evidenceClaimIds": [
+          "ai_code_review-06"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The seriousness of the issues shows if the code became worse.",
+            "whyPlausible": "Many findings of an analyzer never cause a failure.",
+            "whyIncorrect": "The number describes only the AI commits, so it gives no comparison with the code from before.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The result does not apply until the team knows how much of the data is from its own assistant.",
+            "whyPlausible": "Assistants do differ, and a team cares about its own tool.",
+            "whyIncorrect": "The result holds for each of the five assistants, and the number gives no comparison with the code from before.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Issues that stay in the code show that the assistants made it worse.",
+            "whyPlausible": "An issue that is soon removed does cost less.",
+            "whyIncorrect": "People also leave issues in the code, and the number does not say how many.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

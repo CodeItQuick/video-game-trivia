@@ -1,0 +1,13 @@
+{
+  "questionKey": "r8W5VDGPmc/2",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives name the queue that an upload builds in the buffer of a full link, and both ask for the change that removes it. The reviewer also names the cure, a sending rate below the capacity, which is a narrower statement of the same concept. The question text tests this: it asks which change removes the extra delay of the clicks.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that the delay appears \"only when an upload uses the full capacity of the user's link\" and that \"Your users accept slower uploads\". The key, \"Keep the upload speed below the capacity of the internet link\", reverses the first condition and spends the permission of the second. A player can match these words without knowledge of how a queue in a buffer delays other requests, and does not need to know why a separate TCP connection fails.",
+      "suggestedFix": "Change \"but only when an upload uses the full capacity of the user's link\" to \"but only while an upload runs\", and delete \"Your users accept slower uploads.\" The player must then connect the full buffer to the upload speed."
+    }
+  ]
+}

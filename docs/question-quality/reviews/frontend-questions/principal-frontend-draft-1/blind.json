@@ -1,0 +1,31 @@
+{
+  "bank": "frontend-questions",
+  "file": "principal-frontend.ts",
+  "seed": "1797968855503",
+  "questions": [
+    {
+      "position": 96,
+      "questionKey": "r9De7P7++VJm",
+      "setup": "A latency study looked at packets that wait in busy network buffers on loaded links, which is called queueing.",
+      "question": "How much median delay did queueing add when it occurred?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Over 200 ms"
+        },
+        {
+          "label": "B",
+          "text": "Under 5 ms"
+        },
+        {
+          "label": "C",
+          "text": "50 to 199 ms"
+        },
+        {
+          "label": "D",
+          "text": "5 to 49 ms"
+        }
+      ]
+    }
+  ]
+}

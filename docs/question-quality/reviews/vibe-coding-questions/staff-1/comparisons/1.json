@@ -1,0 +1,13 @@
+{
+  "questionKey": "b8j2Ctu0NiB/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to see that a first-try rate of fully correct apps says nothing about the state of the other apps. The text tests this, and the type evidence-interpretation fits, because the player names the fact that the result leaves out.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The plan is to write apps by hand \"because the model fails on them\", and only answer A, \"How much repair the other generated apps need\", is about those apps. General reasoning about the plan gives the key.",
+      "suggestedFix": "Change one wrong answer to another fact about the apps that are not fully correct which does not decide the plan, so that the subject of the answer does not show the key."
+    }
+  ]
+}

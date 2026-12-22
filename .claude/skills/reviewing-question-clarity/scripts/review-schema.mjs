@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const PROMPT_VERSION = 'reviewer-brief-6';
+export const PROMPT_VERSION = 'reviewer-brief-7';
 export const LABELS = ['A', 'B', 'C', 'D'];
 // The nine requirements of docs/question-quality/precedence.md, in its order.
 export const CATEGORIES = [
@@ -37,7 +37,7 @@ const assumption = {
     type: 'object',
     properties: { text, kind: { type: 'string', enum: ASSUMPTION_KINDS }, changesAnswer: flag, resolvedBy: maybeText },
 };
-const otherReading = { type: 'object', properties: { reading: text, answer: label, resolvedBy: text } };
+const otherReading = { type: 'object', properties: { reading: text, answer: label, removedByText: flag, resolvedBy: text } };
 const answerDefense = {
     type: 'object',
     properties: {
@@ -167,6 +167,8 @@ export function reviewProblems(review, blindQuestion) {
     if (review.verdict === 'keep' && serious) problems.push(`review.verdict is keep, and a finding is a ${serious.severity}`);
     const failures = contextFailures(review);
     if (review.verdict === 'keep' && failures.length > 0) problems.push(`review.verdict is keep, and the review fails for context: ${failures[0].text}`);
+    const openReading = review.otherReadings.find(one => !one.removedByText);
+    if (review.verdict === 'keep' && openReading) problems.push(`review.verdict is keep, and the text does not remove another reading: ${openReading.reading}`);
     const unresolved = [...failures, ...review.assumptions.filter(one => one.kind === 'missing' && !one.changesAnswer)]
         .filter(one => one.resolvedBy.trim() === '');
     problems.push(...unresolved.map(one => `review names no information that resolves '${one.text}'`));

@@ -1,0 +1,54 @@
+{
+  "questionKey": "nidTzCh8YSy6",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Requirements changes in software work, with the evidence placed \"in industrial case studies\".",
+      "inEvidence": "Requirements change, from \"industrial case studies\".",
+      "standing": "match",
+      "explanation": "The setup names the same subject and the same source of evidence. The colleague's model is one example of a use of that evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A colleague builds a forecast model from three causes: \"customer needs, developer learning and company policy\". The colleague weights each cause by the number of papers that name it.",
+      "inEvidence": "Change comes mostly from \"changing customer needs, the developers' growing understanding of the product and changes in organization policy\".",
+      "standing": "match",
+      "explanation": "The three causes in the model are the three causes in the claim, in shorter words. The forecast model and its weights are details of the scenario. The answer does not say that the research tested a forecast.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The source of most changes: \"most changes came from these causes\". The answer rejects weights that come from a count of papers.",
+      "inEvidence": "The source of most changes: \"comes mostly from\". The claim also names the sources that cost the most.",
+      "standing": "match",
+      "explanation": "The setup reports the measure that the claim reports. The claim gives no share for each cause and does not present a count of papers as a measure of size, so the answer \"not their weights\" agrees with it. The question does not use the cost result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The three causes lead to requirements change.",
+      "inEvidence": "\"Requirements change comes mostly from\" the three causes.",
+      "standing": "match",
+      "explanation": "The question and the claim put the same causes before the same effect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"A 2012 review found five papers with data on the causes of change.\" The answer accepts the causes only \"as a first list\".",
+      "inEvidence": "\"An SLR found only five papers with empirical data on causes of change (Bano et al. 2012).\"",
+      "standing": "match",
+      "explanation": "The setup states the main limit, and the answer depends on it. \"Mostly\" in the claim leaves room for other causes, so \"a first list\" fits and \"a complete list\" does not. The missing cost result does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The research supports the causes \"as a first list, but not their weights\".",
+      "inEvidence": "The grade is \"moderate\", and only five papers have empirical data on the causes.",
+      "standing": "match",
+      "explanation": "\"A first list\" is a careful statement that fits a moderate grade and a small number of papers. The question does not claim that the list is final or that the model forecasts well.",
+      "suggestedFix": ""
+    }
+  ]
+}

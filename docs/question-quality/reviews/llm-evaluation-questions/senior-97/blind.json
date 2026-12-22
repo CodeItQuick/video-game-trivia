@@ -1,0 +1,31 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "seed": "1797969394315",
+  "questions": [
+    {
+      "position": 97,
+      "questionKey": "78caFV3xHPZS",
+      "setup": "A 2021 audit estimated that at least 3.3 percent of the labels in ten common test sets are wrong. You check your own test set of 10,000 examples and find 300 wrong labels. You did not correct them yet. A new model matches 99 percent of all the labels.",
+      "question": "What does this result show about the new model?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is correct on more examples than its score says"
+        },
+        {
+          "label": "B",
+          "text": "It repeats the error on most examples with a wrong label"
+        },
+        {
+          "label": "C",
+          "text": "It is correct on most examples with a wrong label"
+        },
+        {
+          "label": "D",
+          "text": "It is wrong on about 1 percent of the examples"
+        }
+      ]
+    }
+  ]
+}

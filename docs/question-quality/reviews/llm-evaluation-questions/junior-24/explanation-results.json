@@ -1,0 +1,15 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 24,
+      "questionKey": "jlsThSOiH13q",
+      "explanationKey": "FYsflwtMB4nD",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

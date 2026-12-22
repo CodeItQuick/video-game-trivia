@@ -1,0 +1,43 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "seed": "1797969394315",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:57:28.579Z",
+  "results": [
+    {
+      "bank": "llm-evaluation-questions",
+      "file": "senior.ts",
+      "position": 97,
+      "questionKey": "78caFV3xHPZS",
+      "tags": [
+        "Benchmark Validity",
+        "Test Set Errors"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The 99 percent is a score against the true answers, so the model is wrong on 1 percent of the examples.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the labels are not corrected and that the model matches 99 percent of all the labels."
+        }
+      ],
+      "inferredObjective": "The player can see that a score above the share of correct labels means agreement with wrong labels, so a very high score on a noisy test set is not evidence of true accuracy.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

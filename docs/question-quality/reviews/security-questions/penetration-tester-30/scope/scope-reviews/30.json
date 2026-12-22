@@ -1,0 +1,54 @@
+{
+  "questionKey": "fEABmz8XBw+g",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A client's password policy, compared with the policies in studies of password policies.",
+      "inEvidence": "Password policies that emphasise length or character-class complexity, in lab and online studies of policy variants.",
+      "standing": "match",
+      "explanation": "The question is about a password policy and what the policy studies show. The client is one specific case of the studied object, a password policy.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The plan removes the required digit and symbol, and 'the minimum stays at eight characters'. The setup says that the studied length policies 'had minimums of 12 to 16 characters'.",
+      "inEvidence": "The boundary says 'length policies had minimums of 12 to 16 characters'.",
+      "standing": "match",
+      "explanation": "The plan is outside the studied length policies, but the question asks exactly that. The answer 'No' does not apply the finding to the eight-character policy. It says that the studies do not show the benefit for this plan, and the boundary supports that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "'stronger passwords' in the question, and 'stronger and more usable passwords' in the setup.",
+      "inEvidence": "Passwords that are 'both stronger and more usable'.",
+      "standing": "match",
+      "explanation": "Password strength is one of the two measures in the claim, and the setup reports both measures as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Policies that emphasize length gave stronger passwords than policies that emphasize digits and symbols. The plan fails because it 'does not increase the minimum length'.",
+      "inEvidence": "Policies emphasising length produce stronger and more usable passwords than policies emphasising character-class complexity.",
+      "standing": "match",
+      "explanation": "The setup keeps the direction of the claim. The answer names the missing part, the longer minimum, which is what the studied length policies had. The claim does not support the wrong answers: it does not credit the removal of the rules alone, and it does not say that a strong password needs a digit and a symbol.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup states the minimums of 12 to 16 characters and contrasts them with the minimum of eight.",
+      "inEvidence": "'Lab and online studies of policy variants; length policies had minimums of 12 to 16 characters'.",
+      "standing": "match",
+      "explanation": "The limit that decides the answer is in the setup. The question does not name the lab and online setting, but that omission does not change the answer or lead a player to apply the finding to a shorter minimum.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Do the studies show that this plan gives stronger passwords?' with the answer 'No'.",
+      "inEvidence": "Grade 'strong', for length policies with minimums of 12 to 16 characters.",
+      "standing": "match",
+      "explanation": "The question asks only what the studies show. The answer does not say that the plan gives weaker passwords, so it is no more certain than the claim and its boundary permit.",
+      "suggestedFix": ""
+    }
+  ]
+}

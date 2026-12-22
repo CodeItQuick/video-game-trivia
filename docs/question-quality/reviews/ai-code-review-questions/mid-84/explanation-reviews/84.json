@@ -1,0 +1,15 @@
+{
+  "explanationKey": "70VMFu+Ha27z",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Without the share for commits that people wrote, 15 percent can be higher, equal or lower than before\" supports the marked answer, the share of commits by people that introduce such an issue. No sentence supports a different answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The quoted words \"worse than before\" and the 15 percent are in the setup, and \"the share of issues that cause a failure\" is a displayed answer. The 302,600 commits and the 22.7 percent are presented as study findings, not as parts of the question. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: \"worse than before\" compares two states, and \"the result gives a number for only one of them\". The share for people is the missing number.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer is the share of issues that cause a production failure. The explanation says that this share \"says how serious the issues are, but it also describes only the AI commits\", so the player learns that it gives no comparison.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings are introduced with \"The study covered\" and agree with the evidence: 302,600 commits, mostly code smells, 22.7 percent that stayed. \"The result is a good reason to analyze AI commits\" and \"Before you blame a tool for a rate\" read as the author's advice, not as results.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the population and the period, \"302,600 AI-authored commits from 2024 to 2026\", and the important limit, \"findings of an analyzer, and not confirmed failures\". The setup gives the five assistants. The omitted repository count changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Before you blame a tool for a rate, measure the same rate without the tool\" tells the player what to do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the facts that the answer needs: the rate covers only commits by AI assistants, the manager reads only this result, and the manager says \"worse than before\". The explanation adds only research findings and reasoning.", "suggestedFix": "" }
+  ]
+}

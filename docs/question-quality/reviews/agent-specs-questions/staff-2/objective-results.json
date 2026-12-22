@@ -1,0 +1,20 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 2,
+      "questionKey": "a3CipnAI3boz",
+      "sameConcept": true,
+      "reason": "Both objectives separate the share of reported flaws that are real from the share of all flaws that the agent reports. Both apply the difference to the plan to stop a second review. The player says what a shown number does not support, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup puts '9 of 10 flaws that it reports are real' beside 'the best agent found 44 percent of the flaws'. The second number points at the missed flaws, and only answer C names 'the flaws that the agent missed'. General reasoning is sufficient.",
+          "suggestedFix": "Remove the last sentence of the setup, about the 44 percent. The player must then see without help that the 9 of 10 covers only the reported flaws."
+        }
+      ]
+    }
+  ]
+}

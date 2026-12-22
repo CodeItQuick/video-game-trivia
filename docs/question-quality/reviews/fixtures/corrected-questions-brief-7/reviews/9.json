@@ -1,0 +1,119 @@
+{
+  "questionKey": "FmBRqLK3Sg/U",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Someone reads the 2025 consumer chat privacy policies of six US AI model companies to tabulate how chats are stored and used. Which statement describes what those policies turn out to say, or not say?",
+  "inferredObjective": "The player knows that the public privacy policies of consumer AI chat products are not a complete account of data handling, and that a time limit on storage or a training opt-out by default cannot be assumed.",
+  "givenInformation": [
+    "The year is 2025.",
+    "The comparison covers six US companies that develop AI models.",
+    "The source is the public privacy policy of each consumer chat product.",
+    "The goal is a table of how each company stores and uses chats."
+  ],
+  "explanationOnly": [
+    "The name and authors of the study that compared the policies.",
+    "The names of the six companies.",
+    "Which companies train on chats by default and which keep chats with no time limit."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Consumer chat products of the large US developers generally use chats for training unless the user opts out, so D is false. Some of them state no fixed limit for storage, so A is not true of the group. They differ in opt-outs, human review and other points, so B is false. Policies of this type are often vague about how chats are used in training, which leaves C.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Consumer chat products of large US AI developers generally use chats for model training by default in 2025.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "At least some of the companies keep chats with no stated time limit.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The word 'They' in each answer describes the six policies as a group, and not only some of them.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A quantifier in the question or the answers, such as 'all six' or 'most of the six'."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which statement is true of at least some of the policies that the colleague reads?",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A quantifier that says how many of the six policies the statement must describe."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Several large providers publish a storage period, such as a deletion window of about 30 days after the user deletes a chat, and privacy law pushes companies to state retention periods or criteria.",
+      "assumptions": [
+        "A period stated by some companies is enough for the statement to be true.",
+        "A deletion window counts as a time limit for how long chats are kept."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Some of the large products keep chats until the user deletes them, or give no fixed limit, so the statement is not true of the group.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Privacy policies share much standard legal text, so a reader can expect the retention period to be the main difference.",
+      "assumptions": [
+        "All six companies have the same rules for training, opt-out and human review."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The companies also differ in opt-out controls, human review, and the combination of chats with data from other products. The word 'only' makes the statement false.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The policies use broad phrases such as 'to improve our services'. A person who fills in a table finds gaps about training, review and removal of personal data.",
+      "assumptions": [
+        "Facts about training on chats and about human review count as important."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Broad wording and gaps are common in these policies, and each other answer states something that is false for the group.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Business and API products of the same companies exclude customer data from training by default, and a person who knows those terms can expect the same for the chat product.",
+      "assumptions": [
+        "The consumer terms match the business terms."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the products are consumer chat products, and those generally train on chats unless the user opts out.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "They"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks 'What do you expect to find in the policies?' and each answer starts with 'They'. No word says if the statement must be true of all six policies, of most, or of some. A player who knows that some companies publish a storage period can defend answer A under the 'some' reading.",
+      "recommendation": "Add a quantifier to the question that the evidence supports, for example 'What do you expect to be true of the six policies as a group?'."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words 'important facts about the use of chats' do not say which facts or who finds them important. Almost any policy leaves out something, so the answer is hard to prove false.",
+      "recommendation": "Name the type of fact that is absent, for example how chats are used in training."
+    }
+  ],
+  "verdict": "reword"
+}

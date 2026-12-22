@@ -28,21 +28,40 @@ function withoutTypes(text) {
     }
 }
 
+// The comments and the imports at the top of a file. An import line inside a template is text,
+// and an import below another statement is an error.
+const TOP = /^(?:\s+|\/\/.*|\/\*[^]*?\*\/|import\s[^;]*;)*/;
+const EXPORT_INSIDE_TEXT = /__bankExports\.\w+ = |= __bankExports\.\w/;
+
 /**
 Runs the text of a bank, and gives what it exports. A bank is data, so it needs no import.
+Each line keeps its number, because an error names it.
 */
 function exportsOf(javascript) {
     const body = javascript
-        .replaceAll(/^[ \t]*import\s[^;]*;/gm, '')
-        .replaceAll(/^[ \t]*export default\s/gm, 'exported.default = ')
-        .replaceAll(/^[ \t]*export const (\w+)/gm, 'const $1 = exported.$1');
+        .replace(TOP, top => top.replaceAll(/[^\n]/g, ' '))
+        .replaceAll(/^[ \t]*export default\s/gm, '__bankExports.default = ')
+        .replaceAll(/^[ \t]*export const (\w+)/gm, 'const $1 = __bankExports.$1');
     const exported = {};
-    compileFunction(body, ['exported'])(exported);
+    compileFunction(body, ['__bankExports'])(exported);
     return exported;
 }
 
-const isQuestionList = value =>
-    Array.isArray(value) && value.length > 0 && value.every(one => typeof one?.question === 'string');
+const isFilled = text => typeof text === 'string' && text.trim() !== '';
+// One readable question, or one item with a key, makes a list a list of questions. Each other item then has to be one.
+const isQuestionList = value => Array.isArray(value) && value.some(one => one?.question !== undefined || one?.c !== undefined);
+
+/**
+Adds the line to an error, when Node gives one: the type stripper starts the stack with it.
+*/
+function withLine(read) {
+    try {
+        return read();
+    } catch (error) {
+        const line = /(?:^:(\d+)\n)|(?:<anonymous>:(\d+):\d+)/.exec(error.stack)?.slice(1).find(Boolean);
+        throw line ? new Error(`line ${line}: ${error.message}`, { cause: error }) : error;
+    }
+}
 
 /**
 Reads the text of a bank file.
@@ -52,16 +71,22 @@ Reads the text of a bank file.
 module cannot read is an error, and never an empty bank.
 */
 export function readBankText(text) {
-    const javascript = withoutTypes(text.replace(/^\u{FEFF}/u, ''));
+    const javascript = withLine(() => withoutTypes(text.replace(/^\u{FEFF}/u, '')));
     if (!QUESTION_FIELD.test(javascript)) {return { kind: 'none', questions: [] };}
-    const exported = exportsOf(javascript);
-    const list = [exported.default, ...Object.values(exported)].find(value => isQuestionList(value));
+    const exported = withLine(() => exportsOf(javascript));
+    const lists = new Set(Object.values(exported).filter(value => isQuestionList(value)));
+    if (lists.size > 1) {throw new Error('it exports two lists of questions, and a bank file holds one');}
+    const [list] = lists;
     if (!list) {throw new Error('it holds a question, but it exports no list in which each item has a question');}
+    // `findIndex` visits an array hole, and `every` does not.
+    const unreadable = list.findIndex(one => !isFilled(one?.question));
+    if (unreadable !== -1) {throw new Error(`question #${unreadable + 1} has no text in the question`);}
     if (list.every(one => one.c === undefined)) {return { kind: 'survey', questions: [] };}
     for (const [index, one] of list.entries()) {
-        const missing = DISPLAYED.filter(slot => typeof one[slot] !== 'string');
+        const missing = DISPLAYED.filter(slot => !isFilled(one[slot]));
         if (missing.length > 0) {throw new Error(`question #${index + 1} has no text in the answer ${missing.join(', ')}`);}
     }
+    if (EXPORT_INSIDE_TEXT.test(JSON.stringify(list))) {throw new Error('a question holds a line of code that starts with an export, and this reader changes it');}
     return { kind: 'bank', questions: list };
 }
 

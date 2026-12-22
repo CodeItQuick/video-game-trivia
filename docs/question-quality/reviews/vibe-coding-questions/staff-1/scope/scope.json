@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "b8j2Ctu0NiB/",
+      "setup": "In a 2026 benchmark, Claude Opus 4.6 built a fully correct web app on its first try in 46 percent of the tasks. Your team must deliver 20 similar apps with this model. A colleague wants to write about half of them by hand, because the model fails on them.",
+      "question": "Which fact do you need most to judge this plan?",
+      "correctAnswer": "How much repair the other generated apps need",
+      "wrongAnswers": [
+        "How often a different model builds a fully correct app",
+        "How long the model takes to generate one app",
+        "How many tasks the benchmark gave to the model"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-13",
+          "claim": "Building a whole working application from a specification remains unreliable for frontier models: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent",
+          "grade": "strong",
+          "boundary": "Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero"
+        }
+      ]
+    }
+  ]
+}

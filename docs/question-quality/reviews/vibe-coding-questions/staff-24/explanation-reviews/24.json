@@ -1,0 +1,55 @@
+{
+  "explanationKey": "ccmw4rY0PRdI",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"The waiting time is 24 percent of a session. Half of it is 12 percent, and the other work stays the same\" gives the marked answer, about 12 percent shorter. No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The 24 percent, the halved answer time, the vendor promise, the 2025 study, the seven sessions and the 20 percent are all in the setup. \"That is why the team measured its own sessions\" adds a motive that the setup does not state, but the measurement itself is displayed and the motive changes nothing in the question. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the calculation and not only the result: only the 24 percent of waiting is halved, \"and the other work stays the same\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked 24 percent removed all of the waiting. \"The waiting time is 24 percent of a session. Half of it is 12 percent\" shows that only half of it goes away. The explanation also answers the 50 percent choice: the promise \"is true for the answer time only, and not for the whole session\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The finding is reported as \"In the 2025 study, builders waited for over 20 percent of the session time\", which matches the evidence. The rest is marked: \"The calculation is a conclusion from that measurement, and the study did not test a faster model\". The last sentence reads as advice and not as a result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "\"The study is small, with seven live-streamed sessions and the tools of that year\" gives the sample, the setting and the year. The count of 254 prompts and the study method change nothing for the player, because the answer uses the team's own measurement.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"Before you pay for speed, measure how much of the work is waiting\" tells the player what to do before a purchase.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The answer needs three facts: 24 percent of waiting, answers in half the time, and no change in the other work. The setup gives all three, the last as \"The rest of the work does not change\".",
+      "suggestedFix": ""
+    }
+  ]
+}

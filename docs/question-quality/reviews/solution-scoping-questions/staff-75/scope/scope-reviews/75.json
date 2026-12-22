@@ -1,0 +1,54 @@
+{
+  "questionKey": "SUD2PYK0pztl",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A startup client that considers A/B testing.",
+      "inEvidence": "The claim is about \"startups that adopt A/B testing\".",
+      "standing": "match",
+      "explanation": "The client is a startup, and startups are the group in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The startup did not start A/B testing yet. The number of active customers each week tells the most about its chance of a gain.",
+      "inEvidence": "The gain \"weakens or reverses when the customer base is small or unstable, the product is not modular, or customers differ widely\".",
+      "standing": "match",
+      "explanation": "A weekly count of active customers is a direct measure of the size of the customer base, which is a condition in the claim. The decision to adopt is the situation that the finding describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The chance of an improvement in startup performance of 30 to 100 percent after a year.",
+      "inEvidence": "\"Adopters improved performance by 30 to 100 percent after a year\".",
+      "standing": "match",
+      "explanation": "The setup gives the same measure, the same range and the same period as the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The size of the active customer base changes the chance of the gain. The question does not state the direction in words, but the answer implies that few customers lower the chance.",
+      "inEvidence": "The gain \"weakens or reverses\" when the customer base is small.",
+      "standing": "match",
+      "explanation": "The answer uses the customer base as a condition on the gain, and the claim does the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives the average gain from the study and asks what decides if this client can expect it. It does not say that few startups adopted.",
+      "inEvidence": "\"Few startups adopted\", and \"Howell is a conference abstract\". The claim also names modularity and differences between customers as conditions.",
+      "standing": "match",
+      "explanation": "The question teaches the main limit, which is that the average gain does not apply to each startup. The other two conditions are not in the wrong answers, so they do not compete with the correct answer. The low adoption does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The fact \"tells you most about its chance of such a gain\", in a choice of four facts.",
+      "inEvidence": "The grade is moderate, and one source is a conference abstract. The claim names the size of the customer base, but it does not rank its conditions.",
+      "standing": "match",
+      "explanation": "The word \"most\" compares the four facts in the options, and only the correct answer is a condition in the claim. The word \"chance\" does not promise a gain, which agrees with a moderate grade.",
+      "suggestedFix": ""
+    }
+  ]
+}

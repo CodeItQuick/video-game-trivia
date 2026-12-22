@@ -1,0 +1,126 @@
+{
+  "questionKey": "KWmQl8zCMEBO",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model scores 25 points lower on a benchmark of post-cutoff text than on an old public one. A colleague blames memorization for all 25 points, but the new benchmark can also be harder. Which one further score best shows whether memorization alone accounts for the gap?",
+  "inferredObjective": "The player can separate two confounded causes of a benchmark gap, memorization and difficulty, by choosing a measurement that removes the first and holds the second constant.",
+  "givenInformation": [
+    "The model scores 91 percent on an old public benchmark.",
+    "The model scores 66 percent on a new benchmark that uses only text published after its training cutoff.",
+    "Benchmarks of post-cutoff text show little memorization.",
+    "Nobody compared the difficulty of the two benchmarks.",
+    "The claim is that memorization of the old questions explains the whole gap."
+  ],
+  "explanationOnly": [
+    "The name of a study that rewrote benchmark questions and measured the drop in score.",
+    "The size of the drop that such studies found."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The rewrite takes away the memorized wording and keeps the difficulty the same. If memorization explains the whole gap, the score falls to about 66 percent. If the score stays well above that, another cause such as difficulty explains part of the gap. The other three scores leave memorization and difficulty mixed.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The difficulty of the two benchmarks is not known to be equal, so difficulty is a rival cause.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The rewritten questions have the same difficulty as the old ones.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A rewrite removes most of the benefit of memorization, although a model can still recall some content behind new words.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for a score that shows whether the low result on recent text repeats.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The claim is about the cause of the whole gap, and the setup says that nobody compared the difficulty."
+    },
+    {
+      "reading": "The question asks for a score that shows whether the high result on old public questions repeats.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The claim is about the cause of the whole gap between these two benchmarks, not about old benchmarks in general."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One new benchmark can be unusually hard. A second benchmark with little memorization shows whether the low score is typical of unseen text.",
+      "assumptions": [
+        "The second recent benchmark has the same difficulty as the old one."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The difficulty of the second recent benchmark is also unknown against the old one. A low score fits both memorization and difficulty, so it does not test the claim as well as D.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The hardest old questions bring difficulty into the test. A high score on them suggests that difficulty does not lower the score of this model.",
+      "assumptions": [
+        "The model did not memorize the hardest old questions."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The original words keep the possible memorization in place. A high score can come from memory or from skill, so the two causes stay mixed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If the model also scores about 91 percent on another old public benchmark, the pattern of high scores on old material supports memorization.",
+      "assumptions": [
+        "The second old benchmark was memorized to the same degree and has the difficulty of the new benchmark."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The model can have memorized the second old benchmark too, and its difficulty is unknown. The score does not separate the two causes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The rewrite changes only the familiarity of the questions and holds the difficulty constant. The fall from 91 percent estimates the part that memorization explains, and the claim predicts a fall to about 66 percent.",
+      "assumptions": [
+        "The rewrite keeps the difficulty, as the answer states.",
+        "The rewrite removes most of the help from memorized wording."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only score that changes memorization while difficulty stays the same, so it is the only one that can clearly contradict the claim about the whole gap.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How well the score separates memorization from difficulty as the cause of the whole gap.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "Such benchmarks"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Such benchmarks show little memorization\" follows a passage that names two benchmarks, and a benchmark does not itself memorize. The reader must work out that the sentence means that models have memorized little of a benchmark of post-cutoff text.",
+      "recommendation": "Replace the sentence with \"A model has memorized little of such recent text.\""
+    }
+  ],
+  "verdict": "keep"
+}

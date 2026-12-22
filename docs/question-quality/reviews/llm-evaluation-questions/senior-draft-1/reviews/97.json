@@ -1,0 +1,124 @@
+{
+  "questionKey": "NgIZjbVa4a3O",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2021 study looked for wrong labels in ten well-known test sets. What is the smallest share of wrong labels that it said these sets have, taken together?",
+  "inferredObjective": "The player knows roughly how common label errors are in popular benchmark test sets: a few percent, not close to zero and not a third.",
+  "givenInformation": [
+    "The audit is from 2021.",
+    "It searched ten common test sets for label errors.",
+    "The test sets cover vision, language and audio.",
+    "The estimate is a lower limit."
+  ],
+  "explanationOnly": [
+    "The year of the audit",
+    "The types of data: vision, language and audio"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The known audit of ten benchmark test sets estimated an average of at least 3.3 percent label errors. The size also fits experience: curated benchmarks have a few percent of wrong labels.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The error rate is the average across the ten test sets, not the rate of the cleanest set or of one named set.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The word \"average\" in the question, for example the average error rate across the ten sets."
+    },
+    {
+      "text": "The estimate is a lower limit, so the real rate can be higher.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Well-known curated test sets still contain a few percent of wrong labels.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The lower limit is the floor over the ten sets: each set has at least this error rate. The cleanest set, a digit image set, has a rate of only about 0.1 to 0.2 percent.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The question says that the rate is the average across the ten sets."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Common test sets are curated and widely used, so errors are rare. The cleanest of the ten sets has a rate near this value, so it is a floor for all of them.",
+      "assumptions": [
+        "The lower limit applies to each set and not to the average."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is near the rate of the cleanest set only. The setup describes one estimate for the ten sets, and the rate across them is much higher.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The audit reported an average of at least 3.3 percent label errors across the ten test sets. A few percent is also what practitioners find when they check labels by hand.",
+      "assumptions": [
+        "The error rate is the average across the ten sets."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the published average estimate, and the audit gave it as a lower limit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Crowd labels are noisy, and some web-scale data has very high noise.",
+      "assumptions": [
+        "Test sets are as noisy as raw web labels."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "With a third of the labels wrong, models could not reach the measured accuracy of well over 90 percent on several of these sets.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Labels from crowd workers are often wrong, and some sets with ambiguous items have a rate near 10 percent.",
+      "assumptions": [
+        "The noisiest sets are typical of the ten."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Even the noisiest of the ten sets had an estimate of about 10 percent, so the figure across the ten is well below 12.5 percent.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "Which lower limit did it estimate for the error rate?"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"The error rate\" does not say which rate. The setup names ten test sets, and their rates differ from about 0.1 percent to about 10 percent. A player who reads \"lower limit\" as the floor over the ten sets has a reason to pick 0.1 percent.",
+      "recommendation": "Say that the rate is the average across the ten test sets."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Which lower limit did it estimate\" asks for one published number to recall. No decision at work is in the text, although the size of the label error matters when a team compares two models with close scores.",
+      "recommendation": "Connect the number to a decision, such as whether a small score gap between two models on such a test set can be trusted."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Which lower limit did it estimate for the error rate?\" needs a second read, because \"lower limit\" comes before the thing that it limits and \"it\" refers back to the audit.",
+      "recommendation": "Ask for the smallest share of wrong labels that the audit estimated."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,135 @@
+{
+  "questionKey": "u6eW2Y0ANat3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In which percentage band was the score of the best language models of 2024 on the LiveBench benchmark?",
+  "inferredObjective": "The player recalls one published result: the top models scored below 70 percent on LiveBench. A possible wider point is that a benchmark with fresh questions leaves room above the best models, but the question does not ask for that.",
+  "givenInformation": [
+    "LiveBench is a language model benchmark.",
+    "It adds new questions each month.",
+    "The purpose of the new questions is to limit the questions that a model saw in training.",
+    "The question is about the top models of 2024."
+  ],
+  "explanationOnly": [
+    "The monthly addition of questions explains why the benchmark exists, but it does not give the score.",
+    "The name LiveBench identifies the source of the number and teaches no practice."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "I recall that the LiveBench paper of 2024 describes the benchmark as difficult and reports that the top models scored below 70 percent.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The score is the one in the original 2024 paper, and not a later leaderboard of the same year.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The date or the release of the leaderboard, for example the original paper of June 2024."
+    },
+    {
+      "text": "The score is the average over all the LiveBench categories, and not the score in one category.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The words 'average score over all categories' in the question."
+    },
+    {
+      "text": "Models of that time scored lower on questions that they did not see in training than on older public benchmarks.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the best score on the leaderboard at the end of 2024, when reasoning models were available.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The date or the release of the leaderboard."
+    },
+    {
+      "reading": "The question asks for the best score that a top model reached in any one category, such as coding or language.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement that the score is the average over all categories."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The best models improved quickly in 2024. Reasoning models arrived late in the year, and I recall an overall score in the seventies for the best one on the leaderboard at that time.",
+      "assumptions": ["The score comes from the leaderboard at the end of 2024."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The published paper result is below 70 percent. A score in this band needs a late 2024 leaderboard, which the text does not name and does not exclude.",
+      "resolvedBy": "The date or the release of the leaderboard."
+    },
+    {
+      "answer": "B",
+      "argument": "Top models of 2024 scored between 80 and 90 percent on well-known public benchmarks such as MMLU, so a similar score here is plausible.",
+      "assumptions": ["LiveBench is as easy for these models as the older public benchmarks."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "LiveBench uses new and harder questions, and the published overall scores of 2024 were lower than this band.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The LiveBench paper reports that the top models scored below 70 percent. New questions remove the gain from questions seen in training, and the tasks are hard.",
+      "assumptions": ["The score is the overall average in the original 2024 paper."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the published result of the benchmark authors in 2024.",
+      "resolvedBy": "The date or the release of the leaderboard."
+    },
+    {
+      "answer": "D",
+      "argument": "The top models of 2024 scored above 90 percent on some older benchmarks, such as GSM8K, so a very high score is possible.",
+      "assumptions": ["The benchmark is saturated."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "LiveBench was not saturated in 2024. No top model had an overall score near 90 percent.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "top",
+      "decidedBy": "The rank by overall LiveBench score at one date. The text gives the year only.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The date or the release of the leaderboard."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "'The top 2024 models' does not say which leaderboard of 2024. The original paper reports scores below 70 percent, but I recall that a reasoning model scored in the seventies at the end of the year. A player who knows the later leaderboard picks A.",
+      "recommendation": "Name the date or the source of the score, for example the original LiveBench paper of June 2024."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'What score' does not say if the score is the average over all categories or the score in one category. LiveBench has several categories, and a top model scores higher in some of them than its average.",
+      "recommendation": "Say that the score is the average over all categories."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for a percentage band from one benchmark in one past year. No decision at work depends on the number, and the number is out of date. The useful idea is in the setup, which is about questions seen in training, and the question does not test it.",
+      "recommendation": "Replace the recall of the score with a decision that depends on the effect of questions seen in training."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The question does not use the scenario. 'It adds new questions each month, to limit the questions that a model saw in training' does not lead a player to one of the four bands.",
+      "recommendation": "Make the question depend on this fact, or delete the sentence."
+    }
+  ],
+  "verdict": "replace"
+}

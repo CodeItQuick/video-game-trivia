@@ -1,0 +1,27 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "a3CipnAI3boz",
+      "setup": "An AI agent reviews your design proposals. The authors confirm that 9 of 10 flaws that it reports are real. A colleague wants to stop the expert reviews because of this number. In a 2026 benchmark, the best agent found 44 percent of the flaws that maintainers of open-source projects had raised.",
+      "question": "What is the main error in the reasoning of your colleague?",
+      "correctAnswer": "The number says nothing about the flaws that the agent missed",
+      "wrongAnswers": [
+        "The number hides the time that authors spend on false reports",
+        "The number depends on authors who defend their own proposals",
+        "The number gives the same weight to small and large flaws"
+      ],
+      "claims": [
+        {
+          "id": "agent_specs-27",
+          "claim": "Agents find few of the deficiencies that expert reviewers find in a design proposal: the best, GPT-5.4, matched 44.4 percent of the critiques maintainers raised in historical RFC reviews",
+          "grade": "moderate",
+          "boundary": "Tasks from Kubernetes, React, Rust, TVM and vLLM RFCs, 2026. One benchmark, without execution feedback. The about-half rate is not specific to RFCs: on requirements documents the best of ten 2026 OpenAI and Anthropic models found a median 47 percent of expert-identified issues"
+        }
+      ]
+    }
+  ]
+}

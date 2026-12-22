@@ -1,0 +1,13 @@
+{
+  "questionKey": "snqrzI/U5roq",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a rule-based checker cannot judge if alt text conveys the content of an image, and that a person who reviews the pages with a screen reader can. The written objective is a little wider, because it names accessibility faults in general. The text tests that concept: the player picks the test that finds a fault of meaning after a checker found few faults. The answers are four tests that a team can run, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review marks the question as answerable without knowledge, and the text agrees. The setup says that the checker \"tests the code against rules\" and shows the fault, \"a picture on our page\" on a chart of prices. General reasoning then shows that a person must judge the words. Answer C repeats the method that already missed the fault, B looks only for duplicates, and D is about the keyboard. Only A names an \"accessibility expert\" who reviews the pages, so it also sounds like the strongest answer.",
+      "suggestedFix": "Remove \"which tests the code against rules\" from the setup, so that the player must know the limit of a checker. Remove \"expert\" from answer A, for example \"A tester goes through the pages with a screen reader\", so that A and D differ only in the tool and the player must know what a screen reader reveals."
+    }
+  ]
+}

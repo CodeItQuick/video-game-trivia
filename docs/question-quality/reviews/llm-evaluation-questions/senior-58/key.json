@@ -1,0 +1,65 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "seed": "1797970132387",
+  "questions": [
+    {
+      "position": 58,
+      "questionKey": "KWmQl8zCMEBO",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "intent": {
+        "learningObjective": "Choose a comparison that separates memorization from difficulty when a model scores lower on a benchmark of recent text.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a senior evaluator of language models",
+        "requiredKnowledge": [
+          "what a training cutoff is",
+          "a model can memorize public benchmark questions"
+        ],
+        "essentialContext": [
+          "the new questions are from text after the training cutoff",
+          "the model scores lower on the new benchmark",
+          "nobody compared the difficulty of the two benchmarks",
+          "the claim is that memorization explains the whole gap"
+        ],
+        "misconceptionTested": "a lower score on recent questions is a direct measure of memorization",
+        "evidenceClaimIds": [
+          "llm_evaluation-91",
+          "llm_evaluation-120"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A second high score on old questions proves memorization.",
+            "whyPlausible": "A repeated pattern does look like stronger evidence.",
+            "whyIncorrect": "The model possibly saw this benchmark too, and a high score also fits easy questions.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A second low score on recent questions proves memorization of the old ones.",
+            "whyPlausible": "The result does show that the low score is not an accident of one benchmark.",
+            "whyIncorrect": "The recent questions can be harder than the old ones, so a low score fits both explanations.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A test on hard questions shows the effect of difficulty.",
+            "whyPlausible": "Difficulty is the other explanation of the gap.",
+            "whyIncorrect": "The model possibly saw these questions in the same words, so the score mixes memorization and difficulty.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

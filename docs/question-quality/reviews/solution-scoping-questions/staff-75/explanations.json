@@ -1,0 +1,28 @@
+{
+  "bank": "solution-scoping-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 75,
+      "questionKey": "SUD2PYK0pztl",
+      "explanationKey": "JAMo4H2kiBL+",
+      "setup": "A startup client wants to pay for A/B testing, which compares two versions of a product on live users. The client shows you a study. In it, startups that adopted A/B testing improved their performance by 30 to 100 percent after a year.",
+      "question": "Which fact about the client tells you most about its chance of such a gain?",
+      "correctAnswer": "How many active customers it has each week",
+      "wrongAnswers": {
+        "a": "How many new features it plans for this year",
+        "b": "How much its sales grew in the last year",
+        "e": "How many of its competitors run A/B tests"
+      },
+      "explanation": "An A/B test needs enough users in each group to show a difference, so the size of the customer base comes first. The research agrees: the gain weakens or reverses when the customer base is small or unstable, the product is not modular, or the customers differ widely. A long list of features gives the client more to test, but with few customers the tests give no clear result. The study found gains of 30 to 100 percent after a year, and few startups adopted A/B testing. One of the two sources is a conference abstract. Check these conditions before you put the gain into a proposal.",
+      "evidence": [
+        {
+          "claimId": "solution_scoping-199",
+          "claim": "Startups that adopt A/B testing improve their performance on average, but the gain weakens or reverses when the customer base is small or unstable, the product is not modular, or customers differ widely.",
+          "grade": "moderate",
+          "boundary": "Koning: adopters improved performance by 30 to 100 percent after a year, but few startups adopted. Howell is a conference abstract."
+        }
+      ]
+    }
+  ]
+}

@@ -891,15 +891,55 @@ const principalDataEngineerQuestions = [
         explanation: 'Automated tuners achieved performance gains of up to 44 percent for MySQL and 40 percent for PostgreSQL over default configurations across various workloads, and a manual-reading tuner reached 30 percent over the best prior alternative in sixteen times less time. Defaults are set for compatibility; the gains are benchmark gains and the direction transfers to real workloads.'
     },
     {
-        setup: 'You run a fleet of ten thousand cloud OLTP instances and each has a manually configured buffer pool.',
-        question: 'What did automated per-instance tuning save without breaching service levels?',
-        a: 'Nothing at all',
-        b: 'About two percent',
-        c: 'Over seventeen percent',
-        e: 'Over half of it',
+        format: 'standard',
+        setup: 'A cloud provider tuned the buffer pool size of each OLTP instance separately. Memory use across its 10,000 production instances fell by 17 percent, and response times stayed within their limits. Your colleague now plans to cut the buffer pool of each of your OLTP instances by 17 percent.',
+        question: 'Which objection to this plan does the result support?',
+        a: 'Most instances need a cut that is smaller than 17 percent',
+        b: 'Most instances can take a cut that is larger than 17 percent',
+        c: 'The total does not show a safe cut for any single instance',
+        e: 'An equal cut of 17 percent saves less than 17 percent in total',
         mmr: 400,
         tags: ['Storage & Durability', 'Buffer Pool'],
-        explanation: 'Deployed for more than 10,000 OLTP cloud database instances, per-instance buffer tuning used similar workloads to find each instance\'s tolerable miss ratio and a pairwise model to predict the response-time upper bound before adjusting, and safely reduced the memory footprint by more than 17 percent compared with manual configuration. Memory was the bottleneck resource, and the hand-set sizes were mostly too large.'
+        explanation: 'The provider chose a size for each instance, and the 17 percent is the sum of all those choices. It is ' +
+            'possible that some instances lost much more memory and that others lost none. The result does not report ' +
+            'that. So the total does not show what one instance can lose before its response times pass the limit. It ' +
+            'also does not show that most instances need a smaller cut or a larger cut, because many different sets ' +
+            'of cuts give the same total. The result comes from over 10,000 instances at one provider, where buffer ' +
+            'pool memory was the bottleneck, so your own fleet can save more or less. The study did not test an equal ' +
+            'cut. This objection is our conclusion from how the provider tuned. Copy the method, which is a size for ' +
+            'each instance, and not the number.',
+        intent: {
+            learningObjective: 'Recognize that a memory saving across a fleet, from separate tuning, does not give a safe cut for each instance.',
+            assessmentType: 'evidence-interpretation',
+            intendedAudience: 'a principal data engineer',
+            requiredKnowledge: ['what a buffer pool is'],
+            essentialContext: ['the provider tuned each instance separately', 'the 17 percent is the result across 10,000 instances', 'the colleague plans an equal cut for each instance'],
+            misconceptionTested: 'an average saving across a fleet is a safe setting for each instance',
+            evidenceClaimIds: ['databases-73'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'A few very large cuts make the total, so the usual cut is smaller.',
+                    whyPlausible: 'That pattern is common when a few instances have far too much memory.',
+                    whyIncorrect: 'The result gives only the total, and many different sets of cuts give the same total.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'Many instances have far too much memory, and a few instances with no cut lower the total.',
+                    whyPlausible: 'Manual sizes are often too large, so a larger cut looks possible.',
+                    whyIncorrect: 'The result gives only the total, and it does not say how the cuts were spread.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'An equal cut is less efficient, so it saves less memory.',
+                    whyPlausible: 'Separate tuning does look like the reason for the full saving.',
+                    whyIncorrect: 'A cut of 17 percent in each pool removes 17 percent of all pool memory. The problem is the response times, and not the total.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'You are deciding between funding a bigger database server and an application data-access review.',

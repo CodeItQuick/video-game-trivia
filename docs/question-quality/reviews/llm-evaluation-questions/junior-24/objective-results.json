@@ -1,0 +1,26 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 24,
+      "questionKey": "jlsThSOiH13q",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to decide how much a small rank gap on a vote leaderboard supports a switch of model. The blind review adds the direct test of both models, which is the action in the key. The answers are recommendations, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup says that a model moved 'by as many as five places' when votes were of poor quality, and the gap is sixth to fourth place. Answer A repeats this: 'because poor votes can explain the gap'. A reader who compares five with two has the answer.",
+          "suggestedFix": "Remove the reason from each answer, so that the player must connect the size of the movement to the gap without help.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. 'Test both models yourself' is the generally careful choice, and 'Switch now' and 'the two models are equally good' are overclaims that general reasoning rejects.",
+          "suggestedFix": "Replace 'Switch now' with a closer action that also gathers evidence, such as a comparison of the two models on a second public vote leaderboard."
+        }
+      ]
+    }
+  ]
+}

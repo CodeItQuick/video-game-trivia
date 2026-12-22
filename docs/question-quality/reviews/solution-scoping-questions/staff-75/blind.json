@@ -1,0 +1,31 @@
+{
+  "bank": "solution-scoping-questions",
+  "file": "staff.ts",
+  "seed": "1797969378559",
+  "questions": [
+    {
+      "position": 75,
+      "questionKey": "SUD2PYK0pztl",
+      "setup": "A startup client wants to pay for A/B testing, which compares two versions of a product on live users. The client shows you a study. In it, startups that adopted A/B testing improved their performance by 30 to 100 percent after a year.",
+      "question": "Which fact about the client tells you most about its chance of such a gain?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many active customers it has each week"
+        },
+        {
+          "label": "B",
+          "text": "How many new features it plans for this year"
+        },
+        {
+          "label": "C",
+          "text": "How much its sales grew in the last year"
+        },
+        {
+          "label": "D",
+          "text": "How many of its competitors run A/B tests"
+        }
+      ]
+    }
+  ]
+}

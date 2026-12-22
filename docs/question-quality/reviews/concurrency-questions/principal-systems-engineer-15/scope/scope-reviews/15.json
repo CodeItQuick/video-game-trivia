@@ -1,0 +1,54 @@
+{
+  "questionKey": "xsK0eS/r7bwY",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team's program with four known concurrency bugs. The setup cites \"a study of three programs\" and \"29 percent of their concurrency bugs\".",
+      "inEvidence": "The claim is about \"the studied concurrency bugs\". The boundary is \"Bugs from three concurrent programs\".",
+      "standing": "match",
+      "explanation": "The four bugs are specific examples of concurrency bugs in a lock-based program. The setup ties the 29 percent to the three studied programs and does not extend the number to all software.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Critical sections become transactions that are undone and repeated after a conflict. In the correct answer, a thread \"waits for a network reply under a lock that the reply handler needs\".",
+      "inEvidence": "Transactional memory would not have fixed some bugs, \"especially long critical sections and deadlocks with condition variables and I/O\".",
+      "standing": "match",
+      "explanation": "The thread holds the lock and waits for the reply, and the handler needs that lock before it can process the reply. That is a deadlock that involves I/O, which the claim names as a case that transactional memory does not fix.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which bug \"requires a different fix\" when transactional memory replaces the locks.",
+      "inEvidence": "The share and the kinds of studied bugs that transactional memory \"would not have fixed\".",
+      "standing": "match",
+      "explanation": "The question and the claim use the same measure: whether transactional memory fixes the bug. The question makes no statement about speed, cost or effort.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The deadlock on a network reply is the bug that transactional memory most likely leaves in place.",
+      "inEvidence": "Deadlocks with I/O are among the bugs that transactional memory \"would not have fixed\".",
+      "standing": "match",
+      "explanation": "Both say that transactional memory fails for this kind of bug. The claim supports none of the wrong answers: it names no lock-order deadlock, lost update or read between two related changes as a bug that stays.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says \"A study of three programs\" and gives the 29 percent as a share of \"their concurrency bugs\".",
+      "inEvidence": "The boundary is \"Bugs from three concurrent programs\".",
+      "standing": "match",
+      "explanation": "The only limit in the boundary is present in the setup, so a player sees how narrow the source is.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which bug \"most likely\" requires a different fix, and the setup says that the study \"judged\" the result.",
+      "inEvidence": "The grade is moderate, and the claim says \"especially\" for the kinds of bugs that it names.",
+      "standing": "match",
+      "explanation": "\"Most likely\" and \"judged\" present the result as a tendency and not as a certain rule. That fits a moderate grade and the word \"especially\".",
+      "suggestedFix": ""
+    }
+  ]
+}

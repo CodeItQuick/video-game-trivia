@@ -2,17 +2,48 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const staffQuestions = [
     {
-        setup: 'A 2026 benchmark scored whether each model built a fully correct web app on its first try, from user-facing requirements only.',
-        question: 'How often did Claude Opus 4.6 succeed?',
-        a: 'Above 90 percent',
-        b: 'About 75 percent',
-        c: 'Under 50 percent',
-        e: 'Under 5 percent',
+        format: 'standard',
+        setup: 'In a 2026 benchmark, Claude Opus 4.6 built a fully correct web app on its first try in 46 percent of the tasks. Your team must deliver 20 similar apps with this model. A colleague wants to write about half of them by hand, because the model fails on them.',
+        question: 'Which fact do you need most to judge this plan?',
+        a: 'How often a different model builds a fully correct app',
+        b: 'How long the model takes to generate one app',
+        c: 'How much repair the other generated apps need',
+        e: 'How many tasks the benchmark gave to the model',
         mmr: 400,
         tags: ['Whole-App Generation', 'End-to-End Success'],
-        explanation: 'Opus 4.6 built a fully correct app first time in 46 percent of tasks, and it led with GPT-5.2. Three ' +
-            'other 2026 benchmarks put whole-app and whole-project success between about 27 and 62 percent. ' +
-            'Reliable zero-to-one building is not yet what any model delivers.'
+        explanation: 'The score of 46 percent counts apps that were fully correct on the first try. It does not say if each other app had one small fault or did not work at all. The colleague treats both cases as a total loss. If the repair is small, the team keeps the generated apps. If it is large, work by hand can be the better plan. A larger number of tasks makes the 46 percent more certain, but it does not answer this question. Other 2026 benchmarks also found that a whole app from a specification is unreliable, so plan time for tests and repair. The comparison with work by hand is a conclusion, and the benchmark did not measure it.',
+        intent: {
+            learningObjective: 'Interpret a first-try success rate for whole apps by what it leaves out about the apps that are not fully correct.',
+            assessmentType: 'evidence-interpretation',
+            intendedAudience: 'a staff engineer who uses generated code',
+            requiredKnowledge: ['what a benchmark for models is'],
+            essentialContext: ['the score counts fully correct apps only', 'the score counts the first try only', 'the colleague plans to write the other apps by hand'],
+            misconceptionTested: 'an app that is not fully correct on the first try has no value',
+            evidenceClaimIds: ['vibe_coding-13'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'The choice of the model decides the plan.',
+                    whyPlausible: 'A model with a higher score does leave fewer apps to correct.',
+                    whyIncorrect: 'The team uses this model, and a second score also does not say what the other apps need.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'The generation time decides if the model saves work.',
+                    whyPlausible: 'A slow model does cost time.',
+                    whyIncorrect: 'The time to generate an app does not say if the result is easier to repair than to write.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'The plan is wrong only if the benchmark is too small.',
+                    whyPlausible: 'A small number of tasks does make a score less certain.',
+                    whyIncorrect: 'A more certain score still does not say how far the other apps are from correct.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'A 2026 benchmark of generated web apps compared how often different automated evaluators agreed, step by step.',
@@ -54,17 +85,48 @@ const staffQuestions = [
             'behavior to look for when choosing how to build without reading code.'
     },
     {
-        setup: 'In 2026, six AI app builder platforms were scored on the engineering quality of apps they generated in three domains.',
-        question: 'What was the best engineering quality score?',
-        a: 'Above 90 percent',
-        b: 'About 80 percent',
-        c: 'Under 60 percent',
-        e: 'Under 10 percent',
+        format: 'standard',
+        setup: 'An AI app builder made a booking app for you. In a demo, one person booked a place, and the booking was still there the next day. A 2026 study scored the apps of six such platforms. The screens were polished, but no platform scored above 60 percent on engineering quality. Many customers will book on the first day.',
+        question: 'Which test is most likely to find a serious fault that the demo missed?',
+        a: 'Book a place on a phone with a small screen',
+        b: 'Open each screen in a second browser',
+        c: 'Book the last free place from two accounts at once',
+        e: 'Book a place as a new customer without help',
         mmr: 400,
         tags: ['Prototype to Production', 'Builder Platforms'],
-        explanation: 'No platform scored above 60 percent on engineering quality, and concurrency handling fell as low ' +
-            'as 6 percent. The platforms produced polished user interfaces over absent or broken backends. The ' +
-            'authors call the results descriptive of their sample.'
+        explanation: 'The test with two accounts looks at the backend, which must give the last place to only one of them. A demo with one person cannot show that fault. In the 2026 study, the platforms produced polished user interfaces over absent or broken backends. No platform scored above 60 percent on engineering quality, and concurrency handling fell as low as 6 percent. A test as a new customer can find a step that is not clear, but it repeats the path of the demo. The study covered six platforms, and its authors describe only that sample. So it says where to look first, and not that your app has this fault.',
+        intent: {
+            learningObjective: 'Choose a test that looks behind the polished interface of an app from an AI app builder.',
+            assessmentType: 'practical-application',
+            intendedAudience: 'a staff engineer who uses generated code',
+            requiredKnowledge: ['what an AI app builder platform is', 'two requests can change the same data at one time'],
+            essentialContext: ['one person used the app in the demo', 'the booking was stored', 'the screens are polished and the engineering quality is low', 'many customers will use the app'],
+            misconceptionTested: 'an app that works for one person in a demo is ready for many customers',
+            evidenceClaimIds: ['vibe_coding-12'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'The most serious faults of a generated app are on small screens.',
+                    whyPlausible: 'A layout can break on a phone.',
+                    whyIncorrect: 'The study found polished screens, and the weak part was the engineering behind them.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'A second browser shows the faults that the demo missed.',
+                    whyPlausible: 'Browsers do show some pages differently.',
+                    whyIncorrect: 'This test looks at the screens again, and the screens are the strong part of such apps.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'Problems of a new user are the largest risk of a generated app.',
+                    whyPlausible: 'A new user does find steps that are not clear.',
+                    whyIncorrect: 'One customer at a time repeats the path of the demo, and does not test the engineering under load.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'Your team plans to grow a vibe-coded app for a year by prompting the same model for each new feature.',
@@ -176,15 +238,48 @@ const staffQuestions = [
         explanation: 'Three qualitative studies found vibe coding is a spectrum. Some builders rely on the AI almost entirely without inspecting code, while others read and adapt what it generates. A study that lumps them together measures a blend.'
     },
     {
-        setup: 'Models score near the ceiling on function-level coding benchmarks. A colleague says a benchmark leader will build a working app.',
-        question: 'How did 16 models score on whole applications?',
-        a: 'Nearly perfect',
-        b: 'About 75 percent',
-        c: 'Under 45 percent',
-        e: 'Under 5 percent',
+        format: 'standard',
+        setup: 'You choose between two models that will generate whole internal apps from a description. Model A solves 99 percent of the tasks in a benchmark of single functions, and model B solves 96 percent. In 2026, the benchmark RAL-Bench tested 16 other models on whole applications. No model got a functional score above 45 percent.',
+        question: 'Which trial helps you most to choose between the two models?',
+        a: 'Both models solve a harder set of single functions',
+        b: 'Both models write the functions of a past app one at a time',
+        c: 'Both models build two of your past apps from a description',
+        e: 'Both models find the faults in the code of a past app',
         mmr: 400,
         tags: ['Whole-App Generation', 'Function to Application'],
-        explanation: 'No model of 16 exceeded a 45 percent functional score on application-level generation in RAL-Bench. Web-Bench in 2025 found the same gap against a HumanEval Pass@1 of 99.4 percent. Function-level scores do not carry over to whole applications.'
+        explanation: 'The team needs whole apps, so the trial must ask for whole apps. In RAL-Bench, none of 16 frontier models exceeded a functional score of 45 percent on application-level generation. Models score almost 100 percent on single functions, and these scores do not carry over. A harder set of single functions can separate the two models, but it separates them on the wrong task. RAL-Bench gave the models no examples, and it used models of 2026. It did not test how to choose a model, so the trial is a conclusion from its result. At work, test a model on the size of task that you will give to it.',
+        intent: {
+            learningObjective: 'Choose a trial of whole applications when the known scores are for single functions.',
+            assessmentType: 'practical-application',
+            intendedAudience: 'a staff engineer who uses generated code',
+            requiredKnowledge: ['what a coding benchmark is'],
+            essentialContext: ['the models will generate whole apps from a description', 'the known scores are for single functions', 'no model of 16 scored above 45 percent on whole applications'],
+            misconceptionTested: 'the model that leads the function-level benchmarks builds the better app',
+            evidenceClaimIds: ['vibe_coding-43'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'The model that leads the coding benchmarks builds the better app.',
+                    whyPlausible: 'The two scores are close, and a harder set does separate the models.',
+                    whyIncorrect: 'A better score on single functions does not carry over to whole applications.',
+                    evidenceClaimId: 'vibe_coding-64',
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'An app is only the sum of its functions.',
+                    whyPlausible: 'The functions come from a real app of the team.',
+                    whyIncorrect: 'A person already divided the app into functions, so the trial leaves out the work of a whole app.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'A model that understands an app can also build one.',
+                    whyPlausible: 'The trial does use the code of a whole app.',
+                    whyIncorrect: 'The team needs a model that builds apps, and the trial measures how well it reads finished code.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'In 2026, frontier agents built systems of 1,000 to 10,000 lines from precise, authoritative standards documents.',
@@ -275,15 +370,48 @@ const staffQuestions = [
         explanation: 'Agents lost coherence across sessions until project knowledge was written down. In 11,579 IDE chat sessions, developers started new sessions to refresh context and kept plans in persistent files. As a project grows, the builder manages the model\'s context on purpose.'
     },
     {
-        setup: 'A 2025 study timed seven live-streamed vibe coding sessions from start to finish.',
-        question: 'How much session time went to waiting for the model?',
-        a: 'Almost none',
-        b: 'Over 80 percent',
-        c: 'Over 20 percent',
-        e: 'Under 1 percent',
+        format: 'standard',
+        setup: 'A 2025 study of seven vibe coding sessions found that builders waited for the model for more than 20 percent of the time. Your team measures its own sessions and finds 24 percent. A vendor offers a model that answers in half the time, and promises sessions of half the length. The rest of the work does not change.',
+        question: 'How much shorter do you expect a session to become?',
+        a: 'About 50 percent shorter',
+        b: 'About 24 percent shorter',
+        c: 'About 12 percent shorter',
+        e: 'About 38 percent shorter',
         mmr: 400,
         tags: ['Iteration & Repair', 'Waiting'],
-        explanation: 'Builders spent over 20 percent of session time waiting for the model, and for some participants nearly 40 percent of prompts repeated an earlier intent. Production traces of 2026 agents put the long waits at the user instead, so the figure belongs to 2025 streamed chat sessions.'
+        explanation: 'The waiting time is 24 percent of a session. Half of it is 12 percent, and the other work stays the same. The promise of the vendor is true for the answer time only, and not for the whole session. In the 2025 study, builders waited for over 20 percent of the session time. The study is small, with seven live-streamed sessions and the tools of that year. That is why the team measured its own sessions. The calculation is a conclusion from that measurement, and the study did not test a faster model. Before you pay for speed, measure how much of the work is waiting.',
+        intent: {
+            learningObjective: 'Predict how much a faster model shortens a vibe coding session from the share of time that builders wait.',
+            assessmentType: 'prediction',
+            intendedAudience: 'a staff engineer who uses generated code',
+            requiredKnowledge: ['a faster step shortens only its own part of the work'],
+            essentialContext: ['24 percent of the session is waiting', 'the new model halves the waiting time', 'the rest of the work does not change', 'the vendor promises half the session length'],
+            misconceptionTested: 'a model that is two times as fast makes the whole session two times as fast',
+            evidenceClaimIds: ['vibe_coding-07'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'A model that is two times as fast halves the whole session.',
+                    whyPlausible: 'The model writes the code, so its speed can seem to set the speed of the session.',
+                    whyIncorrect: 'Only the waiting time becomes shorter, and it is 24 percent of the session.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'A faster model removes the waiting time.',
+                    whyPlausible: 'The full waiting time is the largest possible gain.',
+                    whyIncorrect: 'The new model still needs half of the waiting time.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'The faster model halves the work of the builder.',
+                    whyPlausible: 'Half of the other 76 percent is 38 percent.',
+                    whyIncorrect: 'The rest of the work does not change, and only the waiting time becomes shorter.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'A 2026 crowdsourced study gave 103 participants AI explanations of errors and measured their debugging.',

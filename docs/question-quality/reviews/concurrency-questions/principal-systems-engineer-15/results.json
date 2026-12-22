@@ -1,0 +1,43 @@
+{
+  "bank": "concurrency-questions",
+  "file": "principal-systems-engineer.ts",
+  "seed": "1797970030008",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:08:17.190Z",
+  "results": [
+    {
+      "bank": "concurrency-questions",
+      "file": "principal-systems-engineer.ts",
+      "position": 15,
+      "questionKey": "xsK0eS/r7bwY",
+      "tags": [
+        "Locks & Deadlock",
+        "Transactional Memory"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Which bug needs a fix that differs from the usual lock-based fix, or from the fix of the other three bugs today?",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the teammate expects this one change to fix all four bugs, so a different fix means one other than transactions."
+        }
+      ],
+      "inferredObjective": "The player knows the limit of transactional memory: it gives atomicity and isolation for memory and removes lock-order deadlock, but it cannot safely contain a wait for external I/O, which cannot be undone or repeated.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

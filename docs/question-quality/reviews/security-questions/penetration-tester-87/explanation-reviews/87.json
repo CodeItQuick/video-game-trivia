@@ -1,0 +1,55 @@
+{
+  "explanationKey": "lLkS1PrVUW3B",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The calculation goes from \"about 2.4 messages\" to \"12 messages\" and concludes \"That is five times as many\", which is the marked answer. No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The numbers 10 of 100, 24 percent and 12 percent match the setup. \"The answer of ten times\" is a displayed answer, and the explanation names it by its content and not by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It shows both factors: \"10 passed the filter\" at 24 percent before, and \"all 100 arrive\" at 12 percent under the plan. The player sees how ten times the messages and half the share give five times the successes.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is ten times as many, because it sees the lost filter. The explanation says that it \"counts the lost filter and forgets that the training halved the share\". The calculation also shows why half as many is wrong, because all 100 messages arrive.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"The systematic review found that susceptibility commonly stays above 10 percent after training\" agrees with the evidence claim. The explanation then says that the comparison \"is our calculation, and not a result of the review\", and \"So do not plan for a share near zero\" reads as a conclusion from the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the limit in the boundary: \"the level varies by study and by what counts as susceptibility\". It also says that the numbers of the client are an example and that the equal share is an assumption.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It gives an action for work: \"Before a client removes one control, calculate what the other control leaves\". It also tells the player not to plan for a share near zero after training.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the 90 of 100 filter rate, the 24 and 12 percent shares, the removal of the filter and the assumption of an equal share for the stopped messages. The explanation only calculates from these facts.",
+      "suggestedFix": ""
+    }
+  ]
+}

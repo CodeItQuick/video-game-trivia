@@ -1,0 +1,55 @@
+{
+  "explanationKey": "wtLy/1c0LsZJ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"A random sample from your team includes the long and the failed conversations that nobody chooses to show\" supports the marked answer, and no sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The random sample, the larger GitHub set and the 2,547 conversations are all in the displayed text. The dates and \"one clear task\" are research details, and no answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: a random sample from the team also includes \"the long and the failed conversations that nobody chooses to show\", while the study holds only conversations that developers chose to share.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the conversations that team members choose to show. The words \"the long and the failed conversations that nobody chooses to show\" tell that player what such a set leaves out, and the last sentence repeats the point about selection.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"The study looked at 2,547 shared links\" and \"most conversations were short and had one clear task\" report the finding and match the evidence. \"The study does not say so\" marks what it leaves open, and \"Before you make a rule\" reads as the advice of the author.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the limit that decides the answer, \"Developers chose which conversations to share\", and also the size and the period, \"2,547 shared links from May 2023 to June 2024\". The setup already names ChatGPT.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"Before you make a rule from a set of examples, ask how somebody selected the examples\" is an action that a player can use at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that developers chose to share the conversations and that the manager wants a limit of three turns. The explanation adds only research details and knowledge about sampling.",
+      "suggestedFix": ""
+    }
+  ]
+}

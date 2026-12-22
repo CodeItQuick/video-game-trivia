@@ -1,0 +1,116 @@
+{
+  "questionKey": "jlsThSOiH13q",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teammate wants to replace the sixth-place model with the fourth-place model of a public vote leaderboard. Poor votes moved a model by up to five places. What must the team do about the switch?",
+  "inferredObjective": "The player does not treat a small rank gap on a public vote leaderboard as proof that one model is better, and evaluates both models directly before a switch.",
+  "givenInformation": [
+    "The leaderboard ranks models by the votes of people who compare two answers.",
+    "In 2024 data, a model moved by as many as five places when 10 percent of all votes were of poor quality.",
+    "The team uses the model in sixth place.",
+    "The teammate wants the model in fourth place, which is two places higher."
+  ],
+  "explanationOnly": [
+    "The year of the data, 2024"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The gap is two places, and poor votes moved a model by up to five places. The rank gap is therefore not reliable evidence, and a direct test of both models gives the evidence that the decision needs.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A two-place gap is inside the movement that poor votes can cause.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The team can run its own test of both models.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The current leaderboard can contain a share of poor votes similar to the 2024 case.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement of the share of poor votes on the current leaderboard. A test on the team's own work is still the best step without it."
+    },
+    {
+      "text": "The poor votes are random or they favor one model.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A short definition of a poor-quality vote, such as a random or a careless vote."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks only if the higher rank is a sufficient reason to switch, and a majority of good votes makes the rank correct.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that a 10 percent share of poor votes is sufficient to move a model by up to five places."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Poor votes can move a model farther than the two places between these models. A test of both models gives direct evidence for the team's decision.",
+      "assumptions": [
+        "The team can test both models."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The two-place gap is smaller than the five-place movement, so the rank does not settle the choice. A direct test does.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If 90 percent of the votes are good, the rank mostly shows real preference, and the higher model is the better bet.",
+      "assumptions": [
+        "A majority of good votes keeps the order of near models correct."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup shows a movement of up to five places while 90 percent of the votes were good. A good majority does not protect a two-place gap.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "More votes reduce random noise. If the poor votes are random, they favor no model, and the order becomes stable.",
+      "assumptions": [
+        "The poor votes are random and favor no model.",
+        "The team can wait."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The effect comes from the share of poor votes, and more votes do not lower that share. A one-sided error stays. A stable public rank also does not show which model does the team's work better, and a test shows it now.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The gap is inside the noise, so there is no proof of a gain, and a switch has a cost.",
+      "assumptions": [
+        "A gap inside the noise means that the models are equal."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An unreliable gap does not show that the models are equally good. It shows only that the rank does not tell which one is better.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "of poor quality"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup does not say what makes a vote \"of poor quality\". A player who considers answer C asks if these votes are random or favor one model. The best answer does not change, but the player stops to think about it.",
+      "recommendation": "Add a few words that say what a poor-quality vote is, for example a vote that a person gives without care."
+    }
+  ],
+  "verdict": "keep"
+}

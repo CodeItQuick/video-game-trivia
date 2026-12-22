@@ -1,0 +1,43 @@
+{
+  "bank": "customer-discovery-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 73,
+      "questionKey": "nidTzCh8YSy6",
+      "setup": "Your colleague builds a model that forecasts requirements change from three causes: customer needs, developer learning and company policy. In industrial case studies, most changes came from these causes. A 2012 review found five papers with data on the causes of change. Your colleague weights each cause by the number of papers that name it.",
+      "question": "Which parts of the model does this research support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The causes as a first list, but not their weights"
+        },
+        {
+          "label": "B",
+          "text": "The causes as a first list, and the order of their weights"
+        },
+        {
+          "label": "C",
+          "text": "The causes as a complete list, but not their weights"
+        },
+        {
+          "label": "D",
+          "text": "The causes as a first list, and also their weights"
+        }
+      ],
+      "written": {
+        "learningObjective": "Decide what a small set of published studies can give a forecast model of requirements change.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a count of papers does not measure the size of an effect"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate evidence that a factor exists from evidence of how much it matters. The player knows that a count of papers that name a cause does not measure how many changes the cause produces.",
+        "selectedReason": "The case studies attribute most changes to these causes, so the causes are a reasonable start. 'Most' leaves other causes, so the list is not complete. A count of papers shows how often authors name a cause, not how many changes it produces, and five papers are few. Thus neither the weights nor their order has support.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,97 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "seed": "1797968858879",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.879Z",
+  "results": [
+    {
+      "bank": "pilot-delivery-questions",
+      "file": "staff.ts",
+      "position": 24,
+      "questionKey": "POJ3G2JWmOG3",
+      "tags": [
+        "Handover Documentation",
+        "Quality Requirements"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.6,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The share is a noticeable minority and not a large majority. The text does not name the survey or say how it counted a respondent, so a person who knows the subject cannot derive the number.",
+          "resolvedBy": "The name of the survey, and whether the share counts respondents who left any important quality requirement undocumented or is the lowest share over the separate quality attributes."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The share is a noticeable minority and not a large majority. The text does not name the survey or say how it counted a respondent, so a person who knows the subject cannot derive the number.",
+          "resolvedBy": "The name of the survey, and whether the share counts respondents who left any important quality requirement undocumented or is the lowest share over the separate quality attributes."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The share counts each respondent who left at least one important quality requirement undocumented, so it can be a large majority.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A statement of how the survey counted a respondent and what the lower limit covers."
+        },
+        {
+          "reading": "The lower limit is the smallest share over the separate quality attributes, so it can be a small number.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "A statement of how the survey counted a respondent and what the lower limit covers."
+        }
+      ],
+      "inferredObjective": "It appears to test recall of one published number. At most, it tests a sense of how common it is to leave important quality requirements undocumented.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "pilot-delivery-questions",
+      "file": "staff.ts",
+      "position": 65,
+      "questionKey": "T1ASzURvhC1f",
+      "tags": [
+        "Path to Production",
+        "Readiness Gap"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows the 'valley of death': the gap between a laboratory proof and an operational system, usually placed at TRL 4 to 7.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    }
+  ]
+}

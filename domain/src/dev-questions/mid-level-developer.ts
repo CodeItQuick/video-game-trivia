@@ -24,9 +24,9 @@ const midLevelDeveloperQuestions = [
         mmr: 160,
         tags: ["Architecture & Design Patterns", "Testing & Quality Assurance"],
         explanation: 'The mechanism is that the class stops choosing its own collaborators, so whoever constructs it can ' +
-            'pass a real one, a fake one, or a different implementation. Easier testing is the benefit most people name ' +
-            'and it is a consequence rather than the definition, which is why it is the near miss. A container is one way ' +
-            'to do the supplying and is not required: passing an argument is dependency injection.'
+            'pass a real one, a fake one, or a different implementation. Easier testing is the benefit most ' +
+            'people name and it is a consequence rather than the definition. A container is one way to do the ' +
+            'supplying and is not required: passing an argument is dependency injection.'
     },
     {
         setup: 'A colleague quotes SOLID in review and you want to be sure you agree on the first letter.',
@@ -38,9 +38,9 @@ const midLevelDeveloperQuestions = [
         mmr: 155,
         tags: ["Architecture & Design Patterns"],
         explanation: 'One reason to change is the original formulation and it is sharper than the popular paraphrase, ' +
-            'because reasons to change are about who asks for the change rather than about how many things the code ' +
-            'does. Doing one job is the near miss and is the version most people carry: it collapses as soon as you try ' +
-            'to say how big a job is. Substitution and Segregation are the L and the I.'
+            'doing one job, because reasons to change are about who asks for the change rather than about how ' +
+            'many things the code does. The paraphrase collapses as soon as you try to say how big a job is. ' +
+            'Separation of Concerns is a related idea but not one of the five letters, and Substitution is the L.'
     },
     {
         setup: 'A ticket asks you to add authorization to an endpoint that already checks a login.',
@@ -52,9 +52,8 @@ const midLevelDeveloperQuestions = [
         mmr: 145,
         tags: ["API Design & Communication"],
         explanation: 'Identity first, then permission, and the order matters because you cannot decide what somebody may ' +
-            'do until you know who they are. The near miss states the same split in fewer words. The confusion worth ' +
-            'avoiding is treating a successful login as permission to reach everything, which is how endpoints end up ' +
-            'protected by authentication alone.'
+            'do until you know who they are. The confusion worth avoiding is treating a successful login as ' +
+            'permission to reach everything, which is how endpoints end up protected by authentication alone.'
     },
     {
         setup: 'A function you return from another function still reads a variable that went out of scope.',
@@ -66,9 +65,10 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The outer function has returned and its variables are still reachable, because the inner function ' +
-            'holds a live reference to that scope rather than a copy of the values. That distinction is what makes ' +
-            'closures useful for state and what makes them a common source of surprise in loops. The near miss describes ' +
-            'the same thing and implies copying, which is exactly the mental model that produces those surprises.'
+            'holds a live reference to that scope rather than a copy of the values. That distinction is what ' +
+            'makes closures useful for state and what makes them a common source of surprise in loops. Outside ' +
+            'code cannot reach those variables directly, but that privacy is a result of the closure and not what ' +
+            'it is.'
     },
     {
         setup: 'A teammate calls a container a lightweight virtual machine and you are asked what it really provides.',
@@ -80,9 +80,8 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["DevOps & Infrastructure"],
         explanation: 'The value is that the environment ships with the code, so the thing you tested is the thing that ' +
-            'runs. What it does not carry is its own operating system: containers share the host kernel, which is the ' +
-            'whole difference from a virtual machine and the reason they start in milliseconds. The near miss says the ' +
-            'same in terms of travel rather than of running identically.'
+            'runs. What it does not carry is its own operating system: containers share the host kernel, which is ' +
+            'the whole difference from a virtual machine and the reason they start so quickly.'
     },
     {
         setup: 'An architect cites CAP to justify a design and you want to state it precisely.',
@@ -93,10 +92,11 @@ const midLevelDeveloperQuestions = [
         e: 'Partition tolerance is optional for any system inside one datacentre',
         mmr: 180,
         tags: ["Distributed Systems & Microservices"],
-        explanation: 'The theorem is conditional: the trade appears only while the network is partitioned, and the rest ' +
-            'of the time a system can be both consistent and available. Pick any two is the famous phrasing and is the ' +
-            'near miss here, because it implies a permanent three-way choice and invites teams to describe themselves as ' +
-            'AP or CP as though partitions were always happening. Partition tolerance is not really optional either: ' +
+        explanation: 'The theorem is conditional: the trade appears only while the network is partitioned, and the rest of ' +
+            'the time a system can be both consistent and available. During a partition, a node that cannot reach ' +
+            'its peers must either answer with possibly stale data or refuse to answer. The famous phrasing, pick ' +
+            'any two, implies a permanent three-way choice and invites teams to describe themselves as AP or CP ' +
+            'as though partitions were always happening. Partition tolerance is not really optional either: ' +
             'networks fail inside datacentres too.'
     },
     {
@@ -109,9 +109,9 @@ const midLevelDeveloperQuestions = [
         mmr: 150,
         tags: ["API Design & Communication"],
         explanation: 'PUT means here is the resource, use this, so any field you omit is being set to absent. PATCH ' +
-            'describes a change to apply. The near miss states the same rule from the payload side. The property people ' +
-            'get backwards is idempotence: PUT is idempotent because sending it twice leaves the same state, while a ' +
-            'PATCH that increments a counter is not.'
+            'describes a change to apply. The property people get backwards is idempotence: PUT is idempotent ' +
+            'because sending it twice leaves the same state, while a PATCH that increments a counter is not. A ' +
+            'PATCH body is often smaller, but that is a side effect and not the difference to choose by.'
     },
     {
         setup: 'A pure function in a hot path is called repeatedly with the same handful of arguments.',
@@ -122,10 +122,10 @@ const midLevelDeveloperQuestions = [
         e: 'Reserving memory up front so allocation never blocks later',
         mmr: 165,
         tags: ["Performance & Optimization"],
-        explanation: 'The result is keyed by the arguments, which is what separates memoization from caching in general ' +
-            'and what makes it safe only for functions whose output depends on nothing else. The near miss omits the ' +
-            'per-input part, and that is where the bugs come from: memoizing a function that reads a clock or a database ' +
-            'returns yesterday\'s answer forever.'
+        explanation: 'The result is keyed by the arguments, which is what separates memoization from caching in general, ' +
+            'such as keeping a value in memory rather than on disk. It is also what makes it safe only for ' +
+            'functions whose output depends on nothing else. That is where the bugs come from: memoizing a ' +
+            'function that reads a clock or a database returns yesterday\'s answer forever.'
     },
     {
         setup: 'Traffic has grown past what one application server can handle and you add a second.',
@@ -136,10 +136,11 @@ const midLevelDeveloperQuestions = [
         e: 'To distribute queries evenly across the database replicas',
         mmr: 160,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"],
-        explanation: 'Spreading the traffic is the job, and the part that makes it useful in practice is the health ' +
-            'check: a balancer that keeps sending requests to a failing instance has turned one broken server into a ' +
-            'fraction of all requests failing. The near miss describes the routing without the spreading. Database ' +
-            'replicas are balanced too, by a different component in front of them.'
+        explanation: 'Spreading the traffic is the job: each server then handles only a share of the requests, so the ' +
+            'second one adds capacity. The part that makes it useful in practice is the health check: a balancer ' +
+            'that keeps sending requests to a failing instance has turned one broken server into a fraction of ' +
+            'all requests failing. Some balancers can queue requests briefly, but that is an extra and not the ' +
+            'purpose. Database replicas are balanced too, by a different component in front of them.'
     },
     {
         setup: 'You have several independent async calls and must decide how to combine them.',
@@ -164,10 +165,10 @@ const midLevelDeveloperQuestions = [
         e: 'To compress table data so that it occupies fewer pages',
         mmr: 155,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
-        explanation: 'An index is a separate structure the engine can walk to reach the rows it wants, rather than ' +
-            'reading everything and discarding most of it. The near miss names the trade correctly and skips what the ' +
-            'index actually is, which matters when you have to decide which columns to cover. Uniqueness is a constraint ' +
-            'an index can enforce, not the reason indexes exist.'
+        explanation: 'An index is a separate structure the engine can walk to reach the rows it wants, rather than reading ' +
+            'everything and discarding most of it. It normally holds the indexed columns and a way to find each ' +
+            'row, not a second copy of the table. Every write must also update it, which matters when you have to ' +
+            'decide which columns to cover.'
     },
     {
         setup: 'Several parts of the UI need to update when one object changes, and you want them decoupled from it.',
@@ -193,9 +194,9 @@ const midLevelDeveloperQuestions = [
         mmr: 150,
         tags: ["API Design & Communication"],
         explanation: 'Automatic transmission is the property that decides the choice: anything in a cookie is added to ' +
-            'every matching request whether you need it there or not, which costs bandwidth and is exactly what you want ' +
-            'for a session identifier. The near miss states the same fact more briefly. HttpOnly cookies are the ones ' +
-            'JavaScript cannot read, and that is a flag you set rather than a property of cookies.'
+            'every matching request whether you need it there or not, which costs bandwidth and is exactly what ' +
+            'you want for a session identifier. localStorage holds more than a cookie, but browsers still cap it, ' +
+            'usually at around five megabytes.'
     },
     {
         setup: 'A bug appears only under load, and two requests read then write the same row.',
@@ -207,9 +208,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Concurrency & Async Programming"],
         explanation: 'Two ingredients are needed: shared state, and no ordering guarantee over the access to it. Remove ' +
-            'either and the race disappears, which is why the two fixes are locking and not sharing. The near miss says ' +
-            'the same without naming the shared state. Starvation is a different failure: there the order is enforced ' +
-            'and someone never gets a turn.'
+            'either and the race disappears, which is why the two fixes are locking and not sharing. No request ' +
+            'is dropped here: both run, and one write can overwrite the other. Starvation is a different failure: ' +
+            'there the access is controlled and someone never gets a turn.'
     },
     {
         setup: 'Every route in your service needs the same logging and authentication work done around it.',
@@ -220,10 +221,9 @@ const midLevelDeveloperQuestions = [
         e: 'To handle authentication, which is the one concern it addresses',
         mmr: 160,
         tags: ["Architecture & Design Patterns", "API Design & Communication"],
-        explanation: 'Middleware wraps the handler, so it sees the request on the way in and the response on the way ' +
-            'out, and that both-sides property is what lets one function time a request or catch its errors. The near ' +
-            'miss names the purpose and misses the after half. Authentication and compression are things middleware ' +
-            'commonly does rather than what it is.'
+        explanation: 'Middleware wraps the handler, so it sees the request on the way in and the response on the way out, ' +
+            'and that both-sides property is what lets one function time a request or catch its errors. ' +
+            'Authentication and compression are things middleware commonly does rather than what it is.'
     },
     {
         setup: 'You are designing a type that several classes will share and must choose the mechanism.',
@@ -248,10 +248,10 @@ const midLevelDeveloperQuestions = [
         e: 'When threads run so slowly that the system appears to have stopped',
         mmr: 180,
         tags: ["Concurrency & Async Programming"],
-        explanation: 'Each participant is waiting for something another participant holds, so the cycle can never break ' +
-            'on its own. The near miss names the cycle, which is the same condition stated more generally. The practical ' +
-            'consequence is the standard prevention: acquire locks in a globally consistent order, and a cycle becomes ' +
-            'impossible to form.'
+        explanation: 'Each participant is waiting for something another participant holds, so the cycle can never break on ' +
+            'its own. A process that is repeatedly denied a resource is starved instead: the others still make ' +
+            'progress. The practical consequence is the standard prevention: acquire locks in a globally ' +
+            'consistent order, and a cycle becomes impossible to form.'
     },
     {
         setup: 'Profiling shows a large share of request time spent opening database connections.',
@@ -262,10 +262,10 @@ const midLevelDeveloperQuestions = [
         e: 'To encrypt the channel between the application and its database',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
-        explanation: 'Opening a connection costs a handshake and often authentication, and doing it per query wastes ' +
-            'most of the request. The near miss describes the pool without naming what it saves. A pool also bounds ' +
-            'concurrency as a side effect, which is why an undersized pool shows up as queuing that looks like a slow ' +
-            'database rather than a slow application.'
+        explanation: 'Opening a connection costs a handshake and often authentication, and doing it per query can waste a ' +
+            'large share of the request. Spreading queries across replicas is load balancing, which is a separate ' +
+            'job. A pool also bounds concurrency as a side effect, which is why an undersized pool shows up as ' +
+            'queuing that looks like a slow database rather than a slow application.'
     },
     {
         setup: 'Capacity is running out and you must decide between a bigger machine and more machines.',
@@ -276,10 +276,11 @@ const midLevelDeveloperQuestions = [
         e: 'Vertical scaling means adding read replicas behind the primary',
         mmr: 160,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"],
-        explanation: 'Out versus up, and the real difference is what each demands of the software: vertical needs ' +
-            'nothing and runs into a ceiling, horizontal has no ceiling and requires the application to tolerate many ' +
-            'instances. That is why stateless design and horizontal scaling are usually discussed together. Cost does ' +
-            'not favour one uniformly, which makes the first answer the confident wrong one.'
+        explanation: 'Out versus up, and the real difference is what each demands of the software: vertical needs nothing ' +
+            'and runs into a hardware ceiling, horizontal goes much further and requires the application to ' +
+            'tolerate many instances. That is why stateless design and horizontal scaling are usually discussed ' +
+            'together. Cost does not favour one uniformly, which makes the claim that horizontal is cheaper at ' +
+            'every size the confident wrong one.'
     },
     {
         setup: 'A search box fires a request on every keystroke and your API is being hammered.',
@@ -305,8 +306,8 @@ const midLevelDeveloperQuestions = [
         mmr: 185,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"],
         explanation: 'The point is that retries, transport security and tracing move out of application code, so the ' +
-            'behaviour is consistent and changing it does not mean redeploying every service. The near miss names the ' +
-            'usual implementation, a sidecar per service, which is how most meshes do it rather than what a mesh is. ' +
+            'behaviour is consistent and changing it does not mean redeploying every service. A sidecar proxy per ' +
+            'service is the usual implementation, which is how most meshes do it rather than what a mesh is. ' +
             'Service discovery and dashboards are pieces a mesh typically includes.'
     },
     {
@@ -318,10 +319,10 @@ const midLevelDeveloperQuestions = [
         e: 'Pessimistic locking applies to databases and never to in-memory state',
         mmr: 175,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
-        explanation: 'Optimistic locking takes no lock at all: it reads a version, and refuses the write if the version ' +
-            'moved underneath it. That is why it needs a retry path and why it wins when conflicts are rare. The near ' +
-            'miss names the assumption behind each rather than the mechanism, which is the part that decides what your ' +
-            'code has to handle.'
+        explanation: 'Optimistic locking takes no lock while the user edits: it reads a version, and refuses the write if ' +
+            'the version moved underneath it. That is why it needs a retry path and why it wins when conflicts ' +
+            'are rare. Pessimistic locking takes its lock before the change, so the second user waits and there ' +
+            'is no conflict left to detect after the commit.'
     },
     {
         setup: 'You want one public entry point in front of several internal services.',
@@ -333,9 +334,8 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["DevOps & Infrastructure", "Distributed Systems & Microservices"],
         explanation: 'Reverse is the operative word: a forward proxy acts for the client reaching out, a reverse proxy ' +
-            'acts for the servers being reached. Once it is there it can also terminate TLS, cache, route by path and ' +
-            'balance load, which is why those often get given as the definition. The near miss says entry point, which ' +
-            'is true and does not distinguish it from a gateway or a balancer.'
+            'acts for the servers being reached. Once it is there it can also terminate TLS, cache, route by path ' +
+            'and balance load, which is why those often get given as the definition.'
     },
     {
         setup: 'A configuration object is needed in many places and someone proposes a Singleton.',
@@ -347,9 +347,10 @@ const midLevelDeveloperQuestions = [
         mmr: 160,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Two properties, and the second is the one that causes trouble: global access means any code can ' +
-            'reach it, so dependencies stop appearing in constructors and tests cannot substitute it. The near miss ' +
-            'gives only the single-instance half, which is the harmless part. If you need exactly one instance, ' +
-            'constructing it once and injecting it gets you that without the global reach.'
+            'reach it, so dependencies stop appearing in constructors and tests cannot easily substitute it. The ' +
+            'single instance is the harmless part, and one instance per thread would already break it. If you ' +
+            'need exactly one instance, constructing it once and injecting it gets you that without the global ' +
+            'reach.'
     },
     {
         setup: 'A write succeeds on one replica and a read against another still returns the old value.',
@@ -362,8 +363,9 @@ const midLevelDeveloperQuestions = [
         tags: ["Distributed Systems & Microservices"],
         explanation: 'The guarantee is convergence given a pause in writes, which is weaker than it first sounds: on a ' +
             'system that never stops being written to, there is no moment at which every replica is guaranteed to ' +
-            'agree. The near miss captures the staleness and softens the condition. What the model does not do is ' +
-            'abandon consistency, and designing as though it did produces bugs the model would have let you avoid.'
+            'agree. Sending reads to a primary can return current data, but that is a separate routing choice and ' +
+            'not what this model promises. What the model does not do is abandon consistency, and designing as ' +
+            'though it did produces bugs the model would have let you avoid.'
     },
     {
         setup: 'Users far from your datacentre report that images and scripts load slowly.',
@@ -374,10 +376,11 @@ const midLevelDeveloperQuestions = [
         e: 'To compress and resize images automatically before delivery',
         mmr: 155,
         tags: ["Performance & Optimization", "DevOps & Infrastructure"],
-        explanation: 'Distance costs time that no amount of server capacity recovers, so the fix is to put a copy ' +
-            'closer to the user. The near miss says the same thing in terms of caching. The limit worth knowing is that ' +
-            'this helps content that can be shared between users, and personalised responses either miss the cache or ' +
-            'need care to avoid serving one user another user\'s page.'
+        explanation: 'Distance costs time that no amount of server capacity recovers, so the fix is to put a copy closer ' +
+            'to the user. Routing each user to the least busy origin shares the load, but the content still ' +
+            'travels the full distance. The limit worth knowing is that this helps content that can be shared ' +
+            'between users, and personalised responses either miss the cache or need care to avoid serving one ' +
+            'user another user\'s page.'
     },
     {
         setup: 'You are told a service must be stateless before it can run behind an autoscaler.',
@@ -388,10 +391,9 @@ const midLevelDeveloperQuestions = [
         e: 'Stateless applications cannot be scaled out across many instances',
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices"],
-        explanation: 'Stateless does not mean there is no state, it means the instance does not hold it, so any instance ' +
-            'can serve any request and losing one costs nothing. The state moved to a database or a cache. The near miss ' +
-            'describes the behaviour without that relocation, which is the part that makes autoscaling and rolling ' +
-            'deploys safe.'
+        explanation: 'Stateless does not mean there is no state, it means the instance does not hold it, on disk or in ' +
+            'memory, so any instance can serve any request and losing one costs nothing. The state moved to a ' +
+            'database or a cache. That relocation is the part that makes autoscaling and rolling deploys safe.'
     },
     {
         setup: 'A caller needs one of several concrete implementations and you want it not to name them.',
@@ -402,10 +404,9 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern that builds a complex object one step at a time',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'The caller asks for a thing that satisfies an interface and never mentions which implementation, ' +
-            'so adding a new one does not change the calling code. The near miss says construction moves elsewhere, ' +
-            'which is true of several patterns and does not name the benefit. Building an object step by step is the ' +
-            'Builder, which is the pattern most often confused with this one.'
+        explanation: 'The caller asks for a thing that satisfies an interface and never mentions which implementation, so ' +
+            'adding a new one does not change the calling code. Building an object step by step is the Builder, ' +
+            'which is the pattern most often confused with this one.'
     },
     {
         setup: 'One service must trigger work in another and should not wait for it to finish.',
@@ -416,10 +417,10 @@ const midLevelDeveloperQuestions = [
         e: 'To keep a permanent, searchable record of application logs',
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "Concurrency & Async Programming"],
-        explanation: 'The sender finishes when the message is accepted, so the receiver can be slow, restarting or ' +
-            'briefly absent without the sender failing. The near miss names the buffering, which is the mechanism ' +
-            'delivering that independence. What you buy in exchange is that the work now happens later and possibly ' +
-            'more than once, so consumers have to tolerate duplicates.'
+        explanation: 'The sender finishes when the message is accepted, so the receiver can be slow, restarting or briefly ' +
+            'absent without the sender failing. Many queues also redeliver a failed message, but that is a ' +
+            'feature and not the purpose. What you buy in exchange is that the work now happens later and ' +
+            'possibly more than once, so consumers have to tolerate duplicates.'
     },
     {
         setup: 'You are choosing between a signed token and a server-side session for your API.',
@@ -445,9 +446,9 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'One interface, several implementations, chosen when the code runs rather than when it is written, ' +
-            'which is what replaces a growing conditional with a lookup. The near miss says the caller supplies the ' +
-            'behaviour and describes the usual usage rather than the structure. In a language with first-class ' +
-            'functions the whole pattern is often just a function parameter.'
+            'which is what replaces a growing conditional with a lookup. The caller usually supplies the ' +
+            'implementation; the pattern does not measure which one is fastest or feed one into the next. In a ' +
+            'language with first-class functions the whole pattern is often just a function parameter.'
     },
     {
         setup: 'The same customer address is copied into three tables and they have started to disagree.',
@@ -458,10 +459,10 @@ const midLevelDeveloperQuestions = [
         e: 'To reduce the number of joins a typical query has to perform',
         mmr: 160,
         tags: ["Database & Data Persistence"],
-        explanation: 'One fact, one place, so an update cannot leave two copies disagreeing. The near miss names the ' +
-            'technique and not the guarantee. Note the direction of the trade: normalising adds joins rather than ' +
-            'removing them, and denormalising deliberately reintroduces duplication to avoid those joins, accepting the ' +
-            'update problem in exchange.'
+        explanation: 'One fact, one place, so an update cannot leave two copies disagreeing. Here, keep the address in one ' +
+            'table and reference it from the others. Note the direction of the trade: normalising adds joins ' +
+            'rather than removing them, and denormalising deliberately reintroduces duplication to avoid those ' +
+            'joins, accepting the update problem in exchange.'
     },
     {
         setup: 'A payment provider needs to tell your system when a charge settles, and polling is wasteful.',
@@ -473,9 +474,9 @@ const midLevelDeveloperQuestions = [
         mmr: 155,
         tags: ["API Design & Communication"],
         explanation: 'The direction is inverted: you publish a URL and the provider calls you, so you learn about the ' +
-            'event when it happens instead of asking repeatedly. The near miss states the inversion without the ' +
-            'triggering event. The consequences are that your endpoint must be publicly reachable, must verify the ' +
-            'sender, and must tolerate the same event arriving twice.'
+            'event when it happens instead of asking repeatedly. No connection stays open between events. The ' +
+            'consequences are that your endpoint must be publicly reachable, must verify the sender, and must ' +
+            'tolerate the same event arriving twice.'
     },
     {
         setup: 'You copy an object, change a nested field on the copy, and the original changes too.',
@@ -487,9 +488,9 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'A shallow copy duplicates the outer object and copies the references inside it, so both objects ' +
-            'point at the same nested values and a change through one is visible through the other. That is precisely ' +
-            'the surprise in the scenario. The near miss says top level versus everything, which is the same rule ' +
-            'without naming the sharing that causes the bug.'
+            'point at the same nested values and a change through one is visible through the other. That is ' +
+            'precisely the surprise in the scenario. A deep copy clones the nested objects too, so it behaves ' +
+            'differently and does not only cost more memory: a change to the copy leaves the original alone.'
     },
     {
         setup: 'An order and its stock decrement must both happen, or neither.',
@@ -501,10 +502,10 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Database & Data Persistence"],
         explanation: 'All or nothing is the guarantee, and it is what stops a crash between two statements leaving an ' +
-            'order with no stock decrement. The near miss names atomicity, which is one of the four properties a ' +
-            'transaction gives you alongside consistency, isolation and durability. Locking is a mechanism the engine ' +
-            'may use to deliver isolation, not the purpose, and holding locks for the whole transaction is a cost to ' +
-            'keep short rather than a goal.'
+            'order with no stock decrement. Batching statements into one round trip is about speed and does not ' +
+            'promise that. Atomicity is one of the four properties a transaction gives you, alongside ' +
+            'consistency, isolation and durability. A transaction does not make a long query release its ' +
+            'connection sooner, so keep the work inside it short.'
     },
     {
         setup: 'A third-party library exposes an interface your code cannot call directly.',
@@ -515,10 +516,11 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern that separates an abstraction from its implementation',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'The adapter exists because two things that should fit do not, and it translates between them ' +
-            'without either side changing. The near miss says the same from the client\'s point of view. It is worth ' +
-            'separating from its neighbours: a Decorator keeps the same interface and adds behaviour, a Facade ' +
-            'simplifies a subsystem, and a Proxy keeps the interface and controls access.'
+        explanation: 'The adapter exists because two things that should fit do not, and it translates between them without ' +
+            'either side changing. In the scenario, write a small class with the interface your code expects and ' +
+            'let it call the library. It is worth separating from its neighbours: a Decorator keeps the same ' +
+            'interface and adds behaviour, a Facade simplifies a subsystem, and a Proxy keeps the interface and ' +
+            'controls access.'
     },
     {
         setup: 'A downstream service is timing out and every call to it now ties up one of your threads.',
@@ -530,9 +532,9 @@ const midLevelDeveloperQuestions = [
         mmr: 185,
         tags: ["Distributed Systems & Microservices"],
         explanation: 'After enough failures the breaker opens and calls fail immediately without touching the network, ' +
-            'which protects you from exhausting threads and protects the struggling dependency from the load. It also ' +
-            'gives the dependency room to recover, which retrying takes away. The near miss names failing fast, which ' +
-            'is the effect. Retrying is the behaviour a breaker exists to interrupt.'
+            'which protects you from exhausting threads and protects the struggling dependency from the load. It ' +
+            'also gives the dependency room to recover, which retrying takes away. Failing fast is the effect; ' +
+            'containing the failure is the purpose. Retrying is the behaviour a breaker exists to interrupt.'
     },
     {
         setup: 'You are storing user passwords and must choose how to protect them.',
@@ -557,10 +559,10 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern that hides a subsystem behind one simplified interface',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Sharing the interface is what makes decorators stackable: each one wraps the last and callers ' +
-            'cannot tell how many are there. The near miss names the benefit, avoiding subclassing, without the ' +
-            'property that delivers it. Do not confuse it with the language feature of the same name, which is ' +
-            'annotation syntax and a different thing entirely.'
+        explanation: 'Sharing the interface is what makes decorators stackable: each one wraps the last and callers cannot ' +
+            'tell how many are there. It also avoids subclassing. A Facade offers a new, simpler interface ' +
+            'instead. Do not confuse the pattern with the language feature of the same name, which is annotation ' +
+            'syntax and a different thing entirely.'
     },
     {
         setup: 'Your in-memory cache has reached its size limit and must make room for a new entry.',
@@ -586,9 +588,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"],
         explanation: 'Synchronous buys durability with latency: nothing is acknowledged until a second node has it, so ' +
-            'losing the primary loses nothing, and every write pays the round trip. Asynchronous reverses both. The near ' +
-            'miss states the mechanism without the consequence, and the consequence is the decision: how much recent ' +
-            'data you can afford to lose.'
+            'losing the primary loses nothing, and every write pays the round trip. Asynchronous reverses both, ' +
+            'so the replica can fall behind and it is not the more reliable choice. The consequence is the ' +
+            'decision: how much recent data you can afford to lose.'
     },
     {
         setup: 'You need an undo feature, and each user action must be recorded so it can be reversed.',
@@ -599,9 +601,10 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern that hands work to the next handler in a chain',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Once an action is an object rather than a call, it can be stored, queued, logged and reversed, ' +
-            'which is what makes undo and job queues fall out of the same idea. The near miss names the transformation ' +
-            'without what it buys. Separating reads from writes is CQRS, which is a related idea at architecture scale.'
+        explanation: 'Once an action is an object rather than a call, it can be stored, queued, logged and reversed, which ' +
+            'is what makes undo and job queues fall out of the same idea. For undo, give each command a method ' +
+            'that reverses it and keep the executed ones in a list. Separating reads from writes is CQRS, which ' +
+            'is a related idea at architecture scale.'
     },
     {
         setup: 'One client is issuing thousands of requests a minute and degrading the service for others.',
@@ -612,10 +615,10 @@ const midLevelDeveloperQuestions = [
         e: 'To block distributed attacks, which is the threat it exists for',
         mmr: 165,
         tags: ["API Design & Communication", "Performance & Optimization"],
-        explanation: 'Per client and per window are both load-bearing: a global cap would punish everyone for one ' +
-            'caller, and a cap with no time dimension is just a total. The near miss says the same thing as a quota. ' +
-            'Rate limiting helps against abuse and is not primarily an attack defence, since a distributed attack ' +
-            'arrives from many clients each staying under the limit.'
+        explanation: 'Per client and per window are both load-bearing: a global cap would punish everyone for one caller, ' +
+            'and a cap with no time dimension is just a total. Here, limit the noisy client and the others keep ' +
+            'their service. Rate limiting helps against abuse and is not primarily an attack defence, since a ' +
+            'distributed attack arrives from many clients each staying under the limit.'
     },
     {
         setup: 'You are writing a unit test and need to stand in for a collaborator.',
@@ -627,9 +630,9 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Testing & Quality Assurance"],
         explanation: 'A stub answers questions so the code under test can run; a mock additionally has expectations and ' +
-            'can fail the test on its own. The near miss states the same split briefly. The practical consequence is ' +
-            'coupling: a mock asserting an exact call sequence pins the implementation, so a refactor that changes ' +
-            'nothing observable still breaks the test.'
+            'can fail the test on its own. Both replace a collaborator, never the unit itself, and both are ' +
+            'common in unit tests. The practical consequence is coupling: a mock asserting an exact call sequence ' +
+            'pins the implementation, so a refactor that changes nothing observable still breaks the test.'
     },
     {
         setup: 'Your domain code is full of query strings and you want the storage details out of it.',
@@ -641,9 +644,9 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"],
         explanation: 'Collection-like is the useful half: the domain asks for objects as though from an in-memory ' +
-            'collection, and where they come from is not its business. The near miss names the hiding without that ' +
-            'shape, and the shape is what keeps the interface from becoming a thin wrapper over SQL. Object-relational ' +
-            'mapping and unit of work are neighbours a repository is often built on.'
+            'collection, and where they come from is not its business. That shape is what keeps the interface ' +
+            'from becoming a thin wrapper over SQL. Object-relational mapping and unit of work are neighbours a ' +
+            'repository is often built on. Mapping fields onto columns is the mapper\'s job, not the repository\'s.'
     },
     {
         setup: 'A release must be reversible within seconds if anything goes wrong.',
@@ -655,9 +658,8 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["DevOps & Infrastructure"],
         explanation: 'Two complete environments, one live, and the release is a switch, so going back is another switch ' +
-            'rather than a rebuild. The near miss names exactly why you would want it. Do not confuse it with canary ' +
-            'releasing, which sends a slice of real traffic to the new version to measure it, and with A/B testing, ' +
-            'which runs both to compare outcomes.'
+            'rather than a rebuild. Do not confuse it with canary releasing, which sends a slice of real traffic ' +
+            'to the new version to measure it, or with A/B testing, which runs both to compare outcomes.'
     },
     {
         setup: 'Mobile clients complain that every screen needs three calls and returns fields they discard.',
@@ -668,10 +670,10 @@ const midLevelDeveloperQuestions = [
         e: 'GraphQL can only be served on top of a relational database',
         mmr: 170,
         tags: ["API Design & Communication"],
-        explanation: 'The client describing what it wants is the difference, and it is what removes both the ' +
-            'over-fetching and the multiple round trips in the scenario. The near miss describes the surface shape that ' +
-            'results. What you give up is the easy caching that fixed URLs provide, and you take on the risk of a ' +
-            'client requesting something expensive.'
+        explanation: 'The client describing what it wants is the difference, and it is what removes both the over-fetching ' +
+            'and the multiple round trips in the scenario. The saved round trips come from asking for everything ' +
+            'in one query, not from caching. What you give up is the easy caching that fixed URLs provide, and ' +
+            'you take on the risk of a client requesting something expensive.'
     },
     {
         setup: 'You want to add access checks and lazy loading in front of an existing object.',
@@ -696,10 +698,9 @@ const midLevelDeveloperQuestions = [
         e: 'To compress table files so the database occupies less disk',
         mmr: 180,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"],
-        explanation: 'Each shard holds a slice of the rows, so capacity grows with the number of shards, which ' +
-            'replication cannot do because every replica holds everything. The near miss says the same in the ' +
-            'partitioning vocabulary. The cost is the shard key: queries that do not include it must ask every shard, ' +
-            'and cross-shard joins and transactions become hard or unavailable.'
+        explanation: 'Each shard holds a slice of the rows, so capacity grows with the number of shards, which replication ' +
+            'cannot do because every replica holds everything. The cost is the shard key: queries that do not ' +
+            'include it must ask every shard, and cross-shard joins and transactions become hard or unavailable.'
     },
     {
         setup: 'A client times out mid-request, retries, and you must ensure it is not charged twice.',
@@ -710,9 +711,10 @@ const midLevelDeveloperQuestions = [
         e: 'An operation guaranteed to complete within a fixed time budget',
         mmr: 175,
         tags: ["API Design & Communication"],
-        explanation: 'One call or five leave the same state, which is what makes retrying safe when the client cannot ' +
-            'tell whether the first attempt landed. The near miss names the reason you want it. Idempotent is not the ' +
-            'same as read-only: a delete changes state and is idempotent, because deleting twice leaves the same result.'
+        explanation: 'One call or five leave the same state, which is what makes retrying safe when the client cannot tell ' +
+            'whether the first attempt landed. A charge is not idempotent by itself, so send a key that every ' +
+            'retry repeats and the server can recognise. Idempotent is not the same as read-only: a delete ' +
+            'changes state and is idempotent, because deleting twice leaves the same result.'
     },
     {
         setup: 'A request may be handled by any of several processors and you do not want the caller choosing.',
@@ -723,10 +725,10 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern that stores pending requests until a worker is free',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'The chain stops at the first handler that takes the request, so the sender does not know which ' +
-            'one will and handlers can be reordered or added freely. The near miss omits the stopping, which is the ' +
-            'part that separates it from the Observer, where every listener is notified. A pipeline where each stage ' +
-            'feeds the next is a different arrangement, since there nothing terminates early.'
+        explanation: 'The chain stops at the first handler that takes the request, so the sender does not know which one ' +
+            'will and handlers can be reordered or added freely. The stopping is the part that separates it from ' +
+            'the Observer, where every listener is notified. A pipeline where each stage feeds the next is a ' +
+            'different arrangement, since there nothing terminates early.'
     },
     {
         setup: 'Several reports repeat the same complex join and you want one definition of it.',
@@ -737,10 +739,10 @@ const midLevelDeveloperQuestions = [
         e: 'To take a consistent snapshot of tables for backup purposes',
         mmr: 160,
         tags: ["Database & Data Persistence"],
-        explanation: 'A view is a saved query wearing the shape of a table, so it runs when queried and stores no rows ' +
-            'of its own. The near miss states the same as a virtual table. The option describing a stored, refreshed ' +
-            'copy is a materialised view, which is the genuinely different thing: it trades freshness for speed and ' +
-            'does occupy disk.'
+        explanation: 'A view is a saved query wearing the shape of a table, so it runs when queried and stores no rows of ' +
+            'its own. Expect one definition for all the reports, not a faster join. A stored, refreshed copy is a ' +
+            'materialised view, which is the genuinely different thing: it trades freshness for speed and does ' +
+            'occupy disk.'
     },
     {
         setup: 'You are choosing a transport for a live video stream where late packets are useless.',
@@ -752,9 +754,9 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["Distributed Systems & Microservices"],
         explanation: 'TCP guarantees delivery and order and pays with handshakes, acknowledgements and head-of-line ' +
-            'blocking; UDP guarantees nothing and is therefore fast and lossy. The near miss states the mechanism. For ' +
-            'live media the guarantee is a liability: a retransmitted frame arrives after the moment it belonged to, so ' +
-            'dropping it is the better outcome.'
+            'blocking; UDP guarantees nothing and is therefore fast and lossy. UDP does not retransmit lost ' +
+            'packets at all, in order or out of it. For live media the guarantee is a liability: a retransmitted ' +
+            'frame arrives after the moment it belonged to, so dropping it is the better outcome.'
     },
     {
         setup: 'Three report generators share the same overall sequence and differ only in two steps.',
@@ -765,10 +767,10 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern that defers instantiation of a product to its subclasses',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'The parent owns the order and the child owns the steps, which is exactly the shape in the ' +
-            'scenario. The near miss says the same thing from the subclass side. Compare Strategy, which swaps the ' +
-            'whole algorithm and uses composition: Template Method uses inheritance, so it is more rigid and cheaper ' +
-            'when the sequence genuinely never varies.'
+        explanation: 'The parent owns the order and the child owns the steps, which is exactly the shape in the scenario. ' +
+            'Letting subclasses decide which product to create is Factory Method, which is about creation and not ' +
+            'about a sequence. Compare Strategy, which swaps the whole algorithm and uses composition: Template ' +
+            'Method uses inheritance, so it is more rigid and cheaper when the sequence genuinely never varies.'
     },
     {
         setup: 'A team proposes moving business rules into the database so every client shares them.',
@@ -780,9 +782,10 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["Database & Data Persistence"],
         explanation: 'Logic runs where the data is, so a batch of work costs one round trip instead of many, and every ' +
-            'client gets the same rules. The near miss names the placement rather than the execution. The costs are ' +
-            'worth stating with the benefits: procedures are harder to version, test and review than application code, ' +
-            'which is why the practice fell out of fashion rather than being disproved.'
+            'client gets the same rules. The procedure runs each time it is called, so it is not a cache of ' +
+            'results. The costs are worth stating with the benefits: procedures are harder to version, test and ' +
+            'review than application code, which is why the practice fell out of fashion rather than being ' +
+            'disproved.'
     },
     {
         setup: 'You need one class to reuse behaviour from another and are choosing how to connect them.',
@@ -793,10 +796,10 @@ const midLevelDeveloperQuestions = [
         e: 'Inheritance is the more flexible of the two under changing requirements',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Composition holds a reference and delegates, so what it uses can change at runtime and the ' +
-            'coupling is to an interface. Inheritance fixes the relationship at compile time and exposes the parent\'s ' +
-            'internals to the child. The near miss gives the has-a and is-a shorthand, which is the memorable version ' +
-            'and does not say why one is more flexible. Composition usually costs more lines, not fewer.'
+        explanation: 'Composition holds a reference and delegates, so what it uses can change at runtime and the coupling ' +
+            'is to an interface. Inheritance fixes the relationship at compile time and exposes the parent\'s ' +
+            'internals to the child. The has-a and is-a shorthand is the memorable version and does not say why ' +
+            'composition is the more flexible of the two.'
     },
     {
         setup: 'An order object behaves differently when draft, paid or shipped, and the conditionals are spreading.',
@@ -808,9 +811,10 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Each state becomes an object holding the behaviour for that state, so the conditionals disappear ' +
-            'into the type and adding a state means adding a class. The near miss describes the visible effect. ' +
-            'Structurally this is nearly identical to Strategy, and the difference is who chooses: in State the object ' +
-            'transitions itself, in Strategy the caller supplies the behaviour.'
+            'into the type and adding a state means adding a class. Saving a snapshot to restore later is ' +
+            'Memento, which does not change how the object behaves. Structurally State is nearly identical to ' +
+            'Strategy, and the difference is who chooses: in State the object transitions itself, in Strategy the ' +
+            'caller supplies the behaviour.'
     },
     {
         setup: 'You need to change a response shape that existing mobile clients already depend on.',
@@ -822,9 +826,9 @@ const midLevelDeveloperQuestions = [
         mmr: 160,
         tags: ["API Design & Communication"],
         explanation: 'You cannot make every client upgrade at once, especially a mobile one, so the old contract has to ' +
-            'keep working while a new one exists. The near miss states the same in terms of serving both. The cost is ' +
-            'that every version is code you maintain, which is why additive changes that need no new version are worth ' +
-            'preferring where they are possible.'
+            'keep working while a new one exists. Signalling that an endpoint will be removed is deprecation, ' +
+            'which is a separate step. The cost is that every version is code you maintain, which is why additive ' +
+            'changes that need no new version are worth preferring where they are possible.'
     },
     {
         setup: 'A tester is writing cases without reading the implementation, and you are asked what that is called.',
@@ -835,10 +839,10 @@ const midLevelDeveloperQuestions = [
         e: 'White-box tests run faster because they skip the user interface',
         mmr: 165,
         tags: ["Testing & Quality Assurance"],
-        explanation: 'The difference is what the test is allowed to know, not how it is run, so either can be automated ' +
-            'or manual. The near miss states it as knowledge of the code. The trade is real: white-box can target ' +
-            'specific branches and breaks when the internals change, while black-box survives refactoring and cannot ' +
-            'tell you which path went untested.'
+        explanation: 'The difference is what the test is allowed to know, not how it is run, so either can be automated or ' +
+            'manual. The tester in the scenario is doing black-box testing. The trade is real: white-box can ' +
+            'target specific branches and breaks when the internals change, while black-box survives refactoring ' +
+            'and cannot tell you which path went untested.'
     },
     {
         setup: 'You must add several new operations across a fixed set of node types in a syntax tree.',
@@ -849,10 +853,11 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern that caches traversal results to avoid rewalking a structure',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Adding an operation means adding one visitor rather than editing every node class, which is ' +
-            'exactly right when the set of types is stable and the set of operations keeps growing. The trade runs the ' +
-            'other way too: adding a node type means touching every visitor, so the pattern is a poor fit where types ' +
-            'change often. The near miss names the placement without that trade.'
+        explanation: 'Adding an operation means adding one visitor rather than editing every node class, which is exactly ' +
+            'right when the set of types is stable and the set of operations keeps growing. The trade runs the ' +
+            'other way too: adding a node type means touching every visitor, so the pattern is a poor fit where ' +
+            'types change often. A uniform way to walk a collection is Iterator, which does not move operations ' +
+            'out of the classes.'
     },
     {
         setup: 'Every update to an orders table must also write an audit row, whatever wrote the order.',
@@ -864,9 +869,10 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["Database & Data Persistence"],
         explanation: 'The trigger fires on the data change itself, so it cannot be bypassed by a client that forgets, ' +
-            'which is the guarantee the scenario wants. The near miss says the same without naming the events. The ' +
-            'reason to be careful is the same property: logic that runs invisibly does not appear in the application ' +
-            'code anyone is reading when they try to explain what happened.'
+            'which is the guarantee the scenario wants. It runs the code you wrote for that change, such as the ' +
+            'audit row here, and it is not a backup. The reason to be careful is the same property: logic that ' +
+            'runs invisibly does not appear in the application code anyone is reading when they try to explain ' +
+            'what happened.'
     },
     {
         setup: 'You must decide where a draft form value lives so it survives a refresh but not a new tab.',
@@ -878,9 +884,9 @@ const midLevelDeveloperQuestions = [
         mmr: 160,
         tags: ["API Design & Communication"],
         explanation: 'Three stores, three lifetimes: a cookie rides along with requests, sessionStorage is scoped to the ' +
-            'one tab and dies with it, localStorage stays until something clears it. The near miss compresses the same ' +
-            'three facts. For the scenario, sessionStorage is the fit, because surviving a refresh and not leaking into ' +
-            'a second tab is exactly its lifetime.'
+            'one tab and dies with it, localStorage stays until something clears it. For the scenario, ' +
+            'sessionStorage is the fit, because surviving a refresh and not leaking into a second tab is exactly ' +
+            'its lifetime.'
     },
     {
         setup: 'Eight UI components each hold references to each other so they can stay in sync.',
@@ -891,10 +897,11 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern broadcasting an event to every registered subscriber',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Every component knows the mediator and none knows the others, which turns a web of references ' +
-            'into a star and is what makes the eight components in the scenario tractable. The near miss says the same ' +
-            'from the mediator\'s side. The risk to watch is that the mediator accumulates all the coordination logic ' +
-            'and becomes the object nobody wants to open.'
+        explanation: 'Every component knows the mediator and none knows the others, which turns a web of references into a ' +
+            'star and is what makes the eight components in the scenario tractable. Broadcasting an event to ' +
+            'every subscriber is Observer; a mediator decides which component must react. The risk to watch is ' +
+            'that the mediator accumulates all the coordination logic and becomes the object nobody wants to ' +
+            'open.'
     },
     {
         setup: 'A colleague argues containers and virtual machines are the same idea at different sizes.',
@@ -905,10 +912,11 @@ const midLevelDeveloperQuestions = [
         e: 'Virtual machines start faster because there is no image to unpack',
         mmr: 175,
         tags: ["DevOps & Infrastructure"],
-        explanation: 'The shared kernel is the whole difference and everything else follows from it: containers start ' +
-            'in milliseconds because there is no boot, and they isolate less strongly because the kernel is common ' +
-            'ground. The near miss names the two layers being virtualised. Options a and b state the relationship ' +
-            'backwards, which is the most common way this gets misremembered.'
+        explanation: 'The shared kernel is the whole difference and everything else follows from it: containers start in ' +
+            'milliseconds because there is no boot, and they isolate less strongly because the kernel is common ' +
+            'ground. To say that containers isolate at the hardware level, or that a virtual machine reuses the ' +
+            'host kernel, states the relationship backwards, which is the most common way this gets ' +
+            'misremembered.'
     },
     {
         setup: 'A fetch from your web app to an API on another domain fails in the browser and succeeds from curl.',
@@ -919,10 +927,11 @@ const midLevelDeveloperQuestions = [
         e: 'A policy governing which sites are permitted to set cookies',
         mmr: 165,
         tags: ["API Design & Communication"],
-        explanation: 'The enforcement is in the browser, which is exactly why curl is unaffected, and what is blocked ' +
-            'is your script reading the response rather than the request reaching the server. The near miss says ' +
-            'controls which origins may call, which is close and slightly wrong in a way that matters: for a simple ' +
-            'request the call still happens. CORS is not a server firewall and is not authentication.'
+        explanation: 'The enforcement is in the browser, which is exactly why curl is unaffected, and what is blocked is ' +
+            'your script reading the response rather than the request reaching the server. To say that CORS ' +
+            'controls which origins may call is close and slightly wrong in a way that matters: for a simple ' +
+            'request the call still happens. CORS is not a server firewall and is not authentication. The fix is ' +
+            'a response header from the API that allows your origin.'
     },
     {
         setup: 'An editor needs an undo history and the object being edited should not expose its internals.',
@@ -934,9 +943,10 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The originator produces the snapshot and only it can read one back, so the caretaker holding the ' +
-            'history never sees inside. That encapsulation is the point rather than the saving. The near miss names the ' +
-            'snapshot without it. Recording each change as a replayable event is event sourcing, which reaches the same ' +
-            'goal by keeping the operations instead of the states.'
+            'history never sees inside. That encapsulation is the point rather than the saving. For the editor, ' +
+            'store a snapshot before each edit and restore the latest one on undo. Recording each change as a ' +
+            'replayable event is event sourcing, which reaches the same goal by keeping the operations instead of ' +
+            'the states.'
     },
     {
         setup: 'An orders table holds a customer id and you want the database to reject ids that do not exist.',
@@ -948,9 +958,9 @@ const midLevelDeveloperQuestions = [
         mmr: 155,
         tags: ["Database & Data Persistence"],
         explanation: 'The constraint is checked on write, so an order pointing at a customer that never existed is ' +
-            'rejected rather than discovered later by a report. The near miss names the property, referential ' +
-            'integrity, which is the same guarantee in its formal term. A foreign key does not create an index for you ' +
-            'in every engine, and it does not make joins happen automatically.'
+            'rejected rather than discovered later by a report. The formal term for this guarantee is referential ' +
+            'integrity. A foreign key does not create an index for you in every engine, and it does not make ' +
+            'joins happen automatically. Check what your engine does before you rely on an index.'
     },
     {
         setup: 'A spec mentions both OAuth and JWT and a teammate treats them as alternatives.',
@@ -962,9 +972,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["API Design & Communication"],
         explanation: 'They sit at different layers, so they are not alternatives at all: OAuth describes how one party ' +
-            'grants another limited access, and JWT is one way to encode the token that results. An OAuth flow can ' +
-            'issue opaque tokens instead, and a JWT can be used with no OAuth anywhere. Option a states the pair the ' +
-            'wrong way round, which is the usual slip.'
+            'grants another limited access, and JWT is one way to encode the token that results. An OAuth flow ' +
+            'can issue opaque tokens instead, and a JWT can be used with no OAuth anywhere. A JWT can carry ' +
+            'authorization claims too. Calling OAuth the token format is the usual slip.'
     },
     {
         setup: 'A feature needs users to write simple filter rules that your code then evaluates.',
@@ -976,9 +986,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Rules become classes and evaluation is a walk over the resulting tree, which is tidy for a small ' +
-            'grammar and grows badly: one class per rule stops being pleasant somewhere around a real language. The ' +
-            'near miss describes the goal rather than the structure. A parser generator solves a neighbouring problem, ' +
-            'turning grammar text into parsing code.'
+            'grammar and grows badly: one class per rule stops being pleasant somewhere around a real language. ' +
+            'Nothing is compiled ahead of time: each rule object evaluates itself. A parser generator solves a ' +
+            'neighbouring problem, turning grammar text into parsing code.'
     },
     {
         setup: 'A client exceeds its allowed request rate and you must decide what the API does next.',
@@ -989,10 +999,10 @@ const midLevelDeveloperQuestions = [
         e: 'To compress large responses so they consume less outbound bandwidth',
         mmr: 165,
         tags: ["API Design & Communication", "Performance & Optimization"],
-        explanation: 'Throttling is what happens once the limit is hit, and the two responses are to delay or to ' +
-            'reject, usually with a status telling the client when to try again. The near miss names the fairness goal ' +
-            'the enforcement serves. Rejecting on server load is load shedding, which is a different trigger: capacity ' +
-            'rather than an individual quota.'
+        explanation: 'Throttling is what happens once the limit is hit, and the two responses are to delay or to reject, ' +
+            'usually with a status telling the client when to try again. Fairness between clients is the goal the ' +
+            'enforcement serves. Rejecting on server load is load shedding, which is a different trigger: ' +
+            'capacity rather than an individual quota.'
     },
     {
         setup: 'Your suite is fast and green, and a bug appears where two components meet.',
@@ -1003,10 +1013,11 @@ const midLevelDeveloperQuestions = [
         e: 'Integration tests are run against the production environment directly',
         mmr: 160,
         tags: ["Testing & Quality Assurance"],
-        explanation: 'Isolation is the axis, and the scenario is what isolation costs: every unit can be correct while ' +
-            'the seam between them is wrong, because no unit test ever exercised the seam. The near miss states the ' +
-            'same distinction. Option b has the doubles the wrong way round, which is worth spotting since doubles are ' +
-            'the mechanism that produces the isolation.'
+        explanation: 'Isolation is the axis, and the scenario is what isolation costs: every unit can be correct while the ' +
+            'seam between them is wrong, because no unit test ever exercised the seam. Add a test that runs the ' +
+            'two components together. Doubles belong to unit tests and real dependencies to integration tests, ' +
+            'not the other way round, which is worth spotting since doubles are the mechanism that produces the ' +
+            'isolation.'
     },
     {
         setup: 'A document editor creates one object per character and memory is climbing.',
@@ -1017,10 +1028,11 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern that evicts the least recently used objects under pressure',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"],
-        explanation: 'State splits in two: the part shared by many instances, such as a glyph and its font, is held ' +
-            'once, and the part unique to each, such as its position, is passed in or stored per instance. The near ' +
-            'miss uses the formal term for the shared half. The shared state has to be immutable, since one object ' +
-            'mutating it would change every user of it at once.'
+        explanation: 'State splits in two: the part shared by many instances, such as a glyph and its font, is held once, ' +
+            'and the part unique to each, such as its position, is passed in or stored per instance. Deferring ' +
+            'creation until first use is lazy initialisation, which still ends with a full object per character. ' +
+            'The shared state has to be immutable, since one object mutating it would change every user of it at ' +
+            'once.'
     },
     {
         setup: 'A query filtering on one column reads the whole table every time it runs.',
@@ -1031,10 +1043,10 @@ const midLevelDeveloperQuestions = [
         e: 'To enforce that the filtered column contains no duplicate values',
         mmr: 160,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
-        explanation: 'The index gives the engine a route to the matching rows, so cost tracks the number of matches ' +
-            'rather than the size of the table. The near miss states the same effect. Worth knowing when it will not ' +
-            'help: wrapping the column in a function, leading wildcards, and filters matching most of the table all ' +
-            'send the planner back to a scan.'
+        explanation: 'The index gives the engine a route to the matching rows, so cost tracks the number of matches rather ' +
+            'than the size of the table. Ordering rows and enforcing uniqueness are separate jobs an index can ' +
+            'do. Worth knowing when it will not help: wrapping the column in a function, leading wildcards, and ' +
+            'filters matching most of the table all send the planner back to a scan.'
     },
     {
         setup: 'A team debates splitting a growing application into separately deployed services.',
@@ -1046,9 +1058,8 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices"],
         explanation: 'Independent deployment is the property that matters, since it is what lets teams release without ' +
-            'coordinating and what forces every call between them to become a network call. The near miss says the same ' +
-            'in terms of codebases, which is not quite it: a monolith can live in many repositories and still ship as ' +
-            'one unit. Monoliths do scale horizontally, and more services are harder to operate rather than simpler.'
+            'coordinating and what forces every call between them to become a network call. Monoliths do scale ' +
+            'horizontally: you run more copies of the whole unit behind a load balancer.'
     },
     {
         setup: 'You have three renderers and four output devices, and subclassing every pair is getting out of hand.',
@@ -1059,10 +1070,10 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern converting an existing interface into a different expected one',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Two hierarchies joined by composition turn a multiplying problem into an adding one: three plus ' +
-            'four classes rather than twelve. That combinatorial relief is when to reach for it. The near miss names ' +
-            'the independence without the two hierarchies that deliver it. It is easily confused with Adapter, and the ' +
-            'difference is intent: Bridge is designed in, Adapter is retrofitted.'
+        explanation: 'Two hierarchies joined by composition turn a multiplying problem into an adding one: three plus four ' +
+            'classes rather than twelve. That combinatorial relief is when to reach for it. The pattern is easily ' +
+            'confused with Adapter, which converts an existing interface, and the difference is intent: Bridge is ' +
+            'designed in, Adapter is retrofitted.'
     },
     {
         setup: 'A new service needs to reach the database and you are filling in its configuration.',
@@ -1074,9 +1085,9 @@ const midLevelDeveloperQuestions = [
         mmr: 150,
         tags: ["Database & Data Persistence"],
         explanation: 'One string carries everything the driver needs: address, database, credentials and options. The ' +
-            'near miss says where and how without the credentials, and the credentials are the part with consequences. ' +
-            'Nothing about the format encrypts anything, which is why a connection string in source control is a ' +
-            'leaked password and belongs in the environment or a secret store.'
+            'credentials are the part with consequences. Nothing about the format encrypts anything, which is why ' +
+            'a connection string in source control is a leaked password and belongs in the environment or a ' +
+            'secret store.'
     },
     {
         setup: 'A product page can tolerate a slightly stale stock count and the checkout cannot.',
@@ -1088,9 +1099,9 @@ const midLevelDeveloperQuestions = [
         mmr: 180,
         tags: ["Distributed Systems & Microservices"],
         explanation: 'Strong costs coordination and latency on every read or write; eventual is cheap and available and ' +
-            'may hand back a value that has been superseded. The near miss states the same pair. The useful move is the ' +
-            'one in the scenario: choose per operation rather than per system, since most products contain both kinds ' +
-            'of read.'
+            'may hand back a value that has been superseded. Financial data usually belongs on the strong side, ' +
+            'because a stale balance is a wrong one. The useful move is the one in the scenario: choose per ' +
+            'operation rather than per system, since most products contain both kinds of read.'
     },
     {
         setup: 'A file tree contains files and folders, and your code branches on which it is at every step.',
@@ -1102,9 +1113,9 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'A folder and a file answer the same interface, so asking for a size works on either and the ' +
-            'branching in the scenario disappears. The near miss names the outcome, no special cases. The cost is that ' +
-            'the shared interface has to include operations that only make sense on containers, so leaves end up with ' +
-            'methods that do nothing or refuse.'
+            'branching in the scenario disappears. Applying an operation at each node of a tree is closer to ' +
+            'Visitor. The cost is that the shared interface has to include operations that only make sense on ' +
+            'containers, so leaves end up with methods that do nothing or refuse.'
     },
     {
         setup: 'A search box builds its SQL by concatenating whatever the user typed.',
@@ -1115,10 +1126,11 @@ const midLevelDeveloperQuestions = [
         e: 'To convert query results into the types the application expects',
         mmr: 165,
         tags: ["Database & Data Persistence", "API Design & Communication"],
-        explanation: 'The query is parsed before the values arrive, so a value can never become part of the statement ' +
-            'and injection has nothing to exploit. That is a structural guarantee, not filtering, which is why it beats ' +
-            'escaping user input by hand. The near miss names the same mechanism and its benefit. Reuse of the parsed ' +
-            'plan is a genuine performance side effect rather than the reason to use them.'
+        explanation: 'The query is parsed before the values arrive, so a value can never become part of the statement and ' +
+            'injection has nothing to exploit. That is a structural guarantee, not filtering, which is why it ' +
+            'beats escaping user input by hand. For the search box, bind the typed text as a parameter; a check ' +
+            'against the schema would not stop the injection. Reuse of the parsed plan is a genuine performance ' +
+            'side effect rather than the reason to use them.'
     },
     {
         setup: 'A user pastes a URL that should open one item inside a nested view of your app.',
@@ -1129,10 +1141,11 @@ const midLevelDeveloperQuestions = [
         e: 'Deep linking holds more state in memory than shallow routing does',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'They answer different questions and are often used together: shallow routing is about updating ' +
-            'the URL without a full reload, deep linking is about a URL addressing something specific inside the app. ' +
-            'The near miss states both halves. Option a inverts the first, and the whole point of deep linking is that ' +
-            'the link works from outside, which makes option b the confident wrong one.'
+        explanation: 'They answer different questions and are often used together: shallow routing updates the browser ' +
+            'history while the page stays loaded, and a deep link carries enough in the URL for the app to open ' +
+            'one specific item. To say that shallow routing loads a fresh page inverts the first. The whole point ' +
+            'of deep linking is that the link works from outside, as the pasted URL must here, which makes "only ' +
+            'within an application" the confident wrong claim.'
     },
     {
         setup: 'A constructor takes eleven arguments, most optional, and call sites are unreadable.',
@@ -1144,9 +1157,9 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Each step is named, so the eleven arguments become eleven readable calls and the invalid ' +
-            'combinations can be rejected before anything is constructed. The near miss says in stages, which is the ' +
-            'same idea without the naming that does the work. Factory answers which class to create; Builder answers ' +
-            'how to configure one whose class you already know.'
+            'combinations can be rejected before anything is constructed. One constructor call that takes ' +
+            'everything is the problem in the scenario, not the pattern. Factory answers which class to create; ' +
+            'Builder answers how to configure one whose class you already know.'
     },
     {
         setup: 'Nightly, records from three operational systems must land in a reporting warehouse.',
@@ -1158,9 +1171,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Database & Data Persistence"],
         explanation: 'Three steps, and the middle one is the reason the acronym exists: source systems disagree about ' +
-            'shape, units and identifiers, and the transform reconciles them. The near miss states the same without ' +
-            'naming the steps. The modern variant reverses the last two into ELT, loading raw data and transforming ' +
-            'inside the warehouse, which is cheaper when storage is cheap.'
+            'shape, units and identifiers, and the transform reconciles them. A scheduled copy of files would ' +
+            'leave those differences in place. The modern variant reverses the last two into ELT, loading raw ' +
+            'data and transforming inside the warehouse, which is cheaper when storage is cheap.'
     },
     {
         setup: 'A marketing page must appear quickly and be readable by a crawler that runs little JavaScript.',
@@ -1172,9 +1185,9 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"],
         explanation: 'Where the markup is built decides what arrives first: finished HTML is visible and crawlable ' +
-            'immediately, a shell is not until the script has downloaded and run. The near miss states the timing. The ' +
-            'trade runs the other way after the first paint, since a client-rendered app navigates by fetching data ' +
-            'rather than whole pages.'
+            'immediately, a shell is not until the script has downloaded and run. For the marketing page, send ' +
+            'finished HTML, not JSON for the browser to convert. The trade runs the other way after the first ' +
+            'paint, since a client-rendered app navigates by fetching data rather than whole pages.'
     },
     {
         setup: 'Every new record needs the same twenty defaults that one existing record already has.',
@@ -1185,10 +1198,11 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern that chooses which subclass to instantiate at runtime',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Cloning a configured instance is cheaper than reconstructing one, and it means the caller does ' +
-            'not need to know the concrete class or the twenty defaults. The near miss names the mechanism without the ' +
-            'configured part, which is where the value is. The catch is copy depth: a shallow clone shares nested ' +
-            'objects, so the new record can end up editing the original\'s state.'
+        explanation: 'Cloning a configured instance is cheaper than reconstructing one, and it means the caller does not ' +
+            'need to know the concrete class or the twenty defaults. The configured part is where the value is. ' +
+            'Inheriting from a shared parent object is JavaScript\'s prototype chain, not this pattern. The catch ' +
+            'is copy depth: a shallow clone shares nested objects, so the new record can end up editing the ' +
+            'original\'s state.'
     },
     {
         setup: 'A colleague asks what a database actually promises when it says a transaction committed.',
@@ -1200,9 +1214,9 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Database & Data Persistence"],
         explanation: 'Four guarantees: all or nothing, constraints still hold, concurrent transactions do not see each ' +
-            'other half-done, and a commit survives a crash. The near miss summarises them as correctness under ' +
-            'failure. Isolation is the one that is negotiable in practice: engines offer levels, and most default to ' +
-            'something weaker than full serialisability for throughput.'
+            'other half-done, and a commit survives a crash. Isolation is the one that is negotiable in practice: ' +
+            'engines offer levels, and most default to something weaker than full serialisability for throughput. ' +
+            'Check the level your engine uses, and remember that levels adjust only one of the four.'
     },
     {
         setup: 'One version of a routine lists the steps to filter a collection and another states the condition.',
@@ -1227,10 +1241,10 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern converting one interface into another a client expects',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'One method the three callers can use, with the ordering held in one place instead of copied ' +
-            'three times. The near miss says the same as an entry point. A facade simplifies without preventing: the ' +
-            'subsystem stays reachable for callers that need more, which is what separates it from a Proxy controlling ' +
-            'access and an Adapter translating an interface.'
+        explanation: 'One method the three callers can use, with the ordering held in one place instead of copied three ' +
+            'times. A facade simplifies without preventing: the subsystem stays reachable for callers that need ' +
+            'more, which is what separates it from a Proxy controlling access and an Adapter translating an ' +
+            'interface.'
     },
     {
         setup: 'A dashboard aggregate takes nine seconds to compute and is read hundreds of times an hour.',
@@ -1241,10 +1255,10 @@ const midLevelDeveloperQuestions = [
         e: 'To split a wide table into narrower ones that normalise better',
         mmr: 175,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
-        explanation: 'The results are stored, so the nine seconds is paid on refresh rather than on every read. The near ' +
-            'miss adds the cost that comes with that, staleness, which is the thing to decide about: how old an answer ' +
-            'the dashboard can accept sets the refresh schedule. Option a describes an ordinary view, which is the ' +
-            'thing a materialized view is defined against.'
+        explanation: 'The results are stored, so the nine seconds is paid on refresh rather than on every read. The cost ' +
+            'that comes with that is staleness, which is the thing to decide about: how old an answer the ' +
+            'dashboard can accept sets the refresh schedule. A virtual table computed on each read is an ordinary ' +
+            'view, which is the thing a materialized view is defined against.'
     },
     {
         setup: 'Tapping a like button leaves the icon unchanged for 400 milliseconds while the request completes.',
@@ -1256,9 +1270,9 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"],
         explanation: 'Optimistic rendering bets the request will succeed and shows the result immediately, which is what ' +
-            'removes the 400 milliseconds. The revert path is not optional: without it a failed request leaves the ' +
-            'interface asserting something untrue. The near miss states the ordering without that obligation, and ' +
-            'option e denies it outright.'
+            'removes the 400 milliseconds. Waiting until the server confirms is the pessimistic behaviour. The ' +
+            'revert path is not optional: without it a failed request leaves the interface asserting something ' +
+            'untrue. To say that optimistic updates have no rollback path denies that obligation outright.'
     },
     {
         setup: 'Your app must render an entire widget set for either a light or a dark theme, never a mixture.',
@@ -1269,10 +1283,10 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern assembling one complex product through successive steps',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'The word doing the work is families: one factory produces a matching set, so you cannot ' +
-            'accidentally combine a light button with a dark panel. That is the difference from a plain Factory, which ' +
-            'makes one kind of thing. The near miss says the same in terms of sets. Option a is the language-level ' +
-            'reading of abstract rather than the pattern.'
+        explanation: 'The word doing the work is families: one factory produces a matching set, so you cannot accidentally ' +
+            'combine a light button with a dark panel. Choose the factory for the theme once, and every widget it ' +
+            'makes will match. That is the difference from a plain Factory, which makes one kind of thing. A ' +
+            'factory class declared abstract is the language-level reading of the word rather than the pattern.'
     },
     {
         setup: 'A report joins six tables and the team proposes copying the customer name onto the orders table.',
@@ -1284,9 +1298,10 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'Deliberately is the word that separates this from a badly designed schema: the duplication is ' +
-            'chosen, with the update problem accepted in exchange for the join saved. The near miss names the trade. ' +
-            'The obligation it creates is real, since a customer changing their name now means updating every copy, ' +
-            'and forgetting one is how reports start disagreeing.'
+            'chosen, with the update problem accepted in exchange for the join saved. Writes do more work, not ' +
+            'less, so faster writes are not the purpose. The obligation it creates is real, since a customer ' +
+            'changing their name now means updating every copy, and forgetting one is how reports start ' +
+            'disagreeing.'
     },
     {
         setup: 'You must run untrusted customer code and are choosing the isolation boundary.',
@@ -1297,10 +1312,10 @@ const midLevelDeveloperQuestions = [
         e: 'Containers are the more secure option for running untrusted code',
         mmr: 175,
         tags: ["DevOps & Infrastructure"],
-        explanation: 'A container is separated by kernel features while sharing that kernel, so a kernel vulnerability ' +
-            'is a path between containers; a virtual machine has its own kernel behind a hypervisor, which is a much ' +
-            'smaller surface. For untrusted code that difference decides it. The near miss states where each boundary ' +
-            'sits. Options a, b and e all invert the relationship.'
+        explanation: 'A container is separated by kernel features while sharing that kernel, so a kernel vulnerability is ' +
+            'a path between containers; a virtual machine has its own kernel behind a hypervisor, which is a much ' +
+            'smaller surface. For untrusted code that difference decides it. To say that each container has its ' +
+            'own kernel, or that virtual machines rely on namespaces, inverts the relationship.'
     },
     {
         setup: 'Callers need to walk a collection whose storage might change from an array to a tree.',
@@ -1312,9 +1327,8 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Without exposing the representation is the clause that matters: callers get one element after ' +
-            'another and never learn whether they came from an array or a tree, so the storage can change underneath ' +
-            'them. The near miss says the same more plainly. Laziness is something iterators often enable rather than ' +
-            'part of the definition.'
+            'another and never learn whether they came from an array or a tree, so the storage can change ' +
+            'underneath them. Laziness is something iterators often enable rather than part of the definition.'
     },
     {
         setup: 'The database is unreachable and requests are piling up waiting for connections.',
@@ -1325,10 +1339,10 @@ const midLevelDeveloperQuestions = [
         e: 'To recycle connections so the pool never hands out a stale one',
         mmr: 160,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
-        explanation: 'Without a bound, an unreachable database converts into threads blocked forever and an outage ' +
-            'that spreads to everything sharing the pool. The near miss names the intent. Note the distinction from a ' +
-            'statement timeout, which bounds a query that is running: this one bounds the wait to get a connection at ' +
-            'all, and a healthy service usually wants both.'
+        explanation: 'Without a bound, an unreachable database converts into threads blocked forever and an outage that ' +
+            'spreads to everything sharing the pool. Note the distinction from a statement timeout, which bounds ' +
+            'a query that is running: this one bounds the wait to get a connection at all, and a healthy service ' +
+            'usually wants both.'
     },
     {
         setup: 'An order spans three services and must not leave stock reserved when payment fails.',
@@ -1340,9 +1354,10 @@ const midLevelDeveloperQuestions = [
         mmr: 185,
         tags: ["Distributed Systems & Microservices", "Architecture & Design Patterns"],
         explanation: 'A saga commits each step for real and undoes earlier ones with compensating actions when a later ' +
-            'step fails, so nothing is held and other users see intermediate states. Two-phase commit keeps everyone ' +
-            'locked until all participants agree, which gives atomicity and blocks if the coordinator dies. The near ' +
-            'miss names both strategies. Options a and e state the properties backwards.'
+            'step fails, so nothing is held and other users see intermediate states. For the order, a failed ' +
+            'payment triggers a step that releases the stock. Two-phase commit keeps everyone locked until all ' +
+            'participants agree, which gives atomicity and blocks if the coordinator dies. To say that a saga ' +
+            'holds locks for longer states the properties backwards.'
     },
     {
         setup: 'Your business rules import the Postgres client directly and you are asked to invert that.',
@@ -1354,9 +1369,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Both sides depend on an interface, and the important detail is who owns it: the business rules ' +
-            'declare the interface they need, and the database code implements it, which is what reverses the arrow. ' +
-            'The near miss states it as policy and details. Dependency injection, option e, is a technique often used ' +
-            'to satisfy this and is not the same principle.'
+            'declare the interface they need, and the database code implements it, which is what reverses the ' +
+            'arrow. Dependency injection, where every dependency is passed in rather than constructed inside, is ' +
+            'a technique often used to satisfy this and is not the same principle.'
     },
     {
         setup: 'An orchestrator needs to know when to route traffic to a new instance and when to restart it.',
@@ -1368,9 +1383,8 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"],
         explanation: 'Alive and ready are two different questions and the scenario needs both: liveness failing means ' +
-            'restart me, readiness failing means keep traffic away for now. Conflating them is the common mistake, ' +
-            'because a service that is briefly busy gets killed instead of drained. The near miss covers the readiness ' +
-            'half only.'
+            'restart me, readiness failing means keep traffic away for now. Conflating them is the common ' +
+            'mistake, because a service that is briefly busy gets killed instead of drained.'
     },
     {
         setup: 'A deployment is under CPU pressure and you must choose between more pods and bigger ones.',
@@ -1382,8 +1396,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["DevOps & Infrastructure"],
         explanation: 'Count versus size. The practical difference is disruption: adding pods leaves the running ones ' +
-            'alone, while changing a pod\'s resources generally means replacing it, which is why the two are awkward to ' +
-            'run together on the same workload. The near miss states the same pair. Option a inverts them.'
+            'alone, while changing a pod\'s resources generally means replacing it, which is why the two are ' +
+            'awkward to run together on the same workload. To say that horizontal autoscaling changes CPU limits ' +
+            'while vertical adds replicas inverts them.'
     },
     {
         setup: 'Every caller of a lookup has to check for null before using the result.',
@@ -1394,10 +1409,10 @@ const midLevelDeveloperQuestions = [
         e: 'A guard clause that returns early whenever an argument is null',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'The absent case is represented by a real object that does nothing harmful, so callers stop ' +
-            'branching and the neutral behaviour lives in one place. The near miss states the caller\'s experience. ' +
-            'Option b describes an option or maybe type, which solves the same problem by the opposite move: making ' +
-            'absence explicit rather than invisible.'
+        explanation: 'The absent case is represented by a real object that does nothing harmful, so callers stop branching ' +
+            'and the neutral behaviour lives in one place. Use it only where doing nothing is a safe answer. A ' +
+            'wrapper type for a value that may be absent is an option or maybe type, which solves the same ' +
+            'problem by the opposite move: making absence explicit rather than invisible.'
     },
     {
         setup: 'A report query works and takes eleven seconds, and the plan shows a sequential scan.',
@@ -1409,8 +1424,10 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'The answer must not change; only the cost of reaching it. That constraint is what makes the ' +
-            'execution plan the tool rather than intuition, since the plan says which step is expensive and why. The ' +
-            'near miss states the same rule. Reformatting SQL is a readability change and has no effect on the plan.'
+            'execution plan the tool rather than intuition, since the plan says which step is expensive and why. ' +
+            'Here, check first whether an index can replace the sequential scan. Compressing the result set only ' +
+            'shortens the transfer and leaves the expensive scan as it is. Reformatting SQL is a readability ' +
+            'change and has no effect on the plan.'
     },
     {
         setup: 'An endpoint kicks off a report that takes two minutes and the client is holding the connection open.',
@@ -1422,9 +1439,9 @@ const midLevelDeveloperQuestions = [
         mmr: 160,
         tags: ["API Design & Communication", "Concurrency & Async Programming"],
         explanation: 'Whether the caller waits is the difference. For the scenario the asynchronous shape is the fit: ' +
-            'accept the request, return an identifier immediately, and let the client poll or be called back, so no ' +
-            'connection is held for two minutes. The near miss says the same. The cost is that the client now has to ' +
-            'track work it cannot see finish.'
+            'accept the request, return an identifier immediately, and let the client poll or be called back, so ' +
+            'no connection is held for two minutes. Not waiting is no guarantee of delivery, since the queued ' +
+            'work can still fail. The cost is that the client now has to track work it cannot see finish.'
     },
     {
         setup: 'Creating a database connection or a worker thread costs milliseconds and happens thousands of times.',
@@ -1435,10 +1452,10 @@ const midLevelDeveloperQuestions = [
         e: 'A technique that allocates a large block of memory in one go',
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"],
-        explanation: 'The cost of construction is paid once per object rather than once per use, which is why ' +
-            'connection pools exist. The near miss describes the borrow-and-return mechanism. The obligation it creates ' +
-            'is resetting state: an object handed back dirty leaks one caller\'s data into the next, which is the bug ' +
-            'pools are most known for.'
+        explanation: 'The cost of construction is paid once per object rather than once per use, which is why connection ' +
+            'pools exist. Sharing one instance across the application is a singleton, while a pool lends each of ' +
+            'its objects to one caller at a time. The obligation a pool creates is resetting state: an object ' +
+            'handed back dirty leaks one caller\'s data into the next, which is the bug pools are most known for.'
     },
     {
         setup: 'Twelve services each implement their own authentication and rate limiting, slightly differently.',
@@ -1449,10 +1466,11 @@ const midLevelDeveloperQuestions = [
         e: 'To cache every response so that backends are rarely called at all',
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "API Design & Communication"],
-        explanation: 'Concerns every service needs and none should own move to the edge, so they are implemented once ' +
-            'and consistently. The near miss names that motivation. The risk to watch is the gateway becoming a place ' +
-            'where business logic accumulates, at which point it is a single point of failure that every team has to ' +
-            'coordinate through.'
+        explanation: 'Concerns every service needs and none should own move to the edge, so they are implemented once and ' +
+            'consistently. A registry of reachable services is service discovery, which a gateway can consult ' +
+            'when it routes. Caching responses is something a gateway can do, not the reason to have one. The ' +
+            'risk to watch is the gateway becoming a place where business logic accumulates, at which point it is ' +
+            'a single point of failure that every team has to coordinate through.'
     },
     {
         setup: 'Two subscribers attach to the same stream and one of them receives nothing that arrived earlier.',
@@ -1464,9 +1482,10 @@ const midLevelDeveloperQuestions = [
         mmr: 180,
         tags: ["Concurrency & Async Programming"],
         explanation: 'A cold observable starts its work for each subscriber, so every subscriber sees the sequence from ' +
-            'the beginning; a hot one is already running and shares it, so a late subscriber misses whatever happened ' +
-            'before it arrived, which is the scenario. The near miss describes that consequence. This is the usual ' +
-            'cause of an HTTP call firing twice because two components subscribed.'
+            'the beginning; a hot one is already running and shares it, so a late subscriber misses whatever ' +
+            'happened before it arrived, which is the scenario. Whether values arrive synchronously or ' +
+            'asynchronously is a separate matter. Cold execution is the usual cause of an HTTP call firing twice ' +
+            'because two components subscribed.'
     },
     {
         setup: 'Eligibility rules keep multiplying and each report combines them slightly differently.',
@@ -1477,10 +1496,10 @@ const midLevelDeveloperQuestions = [
         e: 'A fluent interface for assembling database queries programmatically',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Each rule is an object that can answer whether something satisfies it, and because they are ' +
-            'objects they combine, so a new report is a combination rather than new code. The near miss names the ' +
-            'mechanism, predicates that compose. The usual complication is translating a composed specification into a ' +
-            'query rather than filtering in memory.'
+        explanation: 'Each rule is an object that can answer whether something satisfies it, and because they are objects ' +
+            'they combine, so a new report is a combination rather than new code. Validating input at the ' +
+            'boundary is one place to use such a rule, not what the pattern is. The usual complication is ' +
+            'translating a composed specification into a query rather than filtering in memory.'
     },
     {
         setup: 'The server loses power mid-transaction and restarts with the data files partly updated.',
@@ -1491,10 +1510,10 @@ const midLevelDeveloperQuestions = [
         e: 'To batch small writes so the disk sees fewer, larger operations',
         mmr: 180,
         tags: ["Database & Data Persistence"],
-        explanation: 'Before is the entire idea: the intention is durable ahead of the change, so recovery can replay ' +
-            'what was committed and roll back what was not. That is how the D in ACID is actually delivered. The near ' +
-            'miss states the ordering as the cause. Replication commonly ships the same log, which is a use of it ' +
-            'rather than its purpose.'
+        explanation: 'Before is the entire idea: the intention is durable ahead of the change, so recovery can replay what ' +
+            'was committed and roll back what was not. That is how the D in ACID is actually delivered. ' +
+            'Replication commonly ships the same log, which is a use of it rather than its purpose. After a ' +
+            'crash, expect the database to replay the log before it accepts work.'
     },
     {
         setup: 'One API names things and uses HTTP verbs on them; another exposes endpoints named for actions.',
@@ -1505,10 +1524,10 @@ const midLevelDeveloperQuestions = [
         e: 'RPC is faster in every case because its payloads are always smaller',
         mmr: 170,
         tags: ["API Design & Communication"],
-        explanation: 'Nouns against verbs. REST gets uniform semantics and cacheability from the small fixed method ' +
-            'set, and pays when an operation does not fit the shape of acting on a resource. RPC says exactly what it ' +
-            'does and gives up those uniform properties. The near miss states the same contrast. RPC over HTTP is ' +
-            'common, so option a is wrong on a point people often assume.'
+        explanation: 'Nouns against verbs. REST gets uniform semantics and cacheability from the small fixed method set, ' +
+            'and pays when an operation does not fit the shape of acting on a resource. RPC says exactly what it ' +
+            'does and gives up those uniform properties. RPC over HTTP is common, so the idea that RPC requires ' +
+            'its own binary transport is wrong, although people often assume it.'
     },
     {
         setup: 'A rarely used component costs half a second to construct and is created on every page load.',
@@ -1520,9 +1539,10 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"],
         explanation: 'Nothing is built until it is needed, so the pages that never touch the component pay nothing. ' +
-            'The near miss states the same deferral. Two costs come with it: the first caller absorbs the half second, ' +
-            'and under concurrency two callers can both find it missing and construct it, which is why lazy ' +
-            'initialisation and locking usually appear together.'
+            'Keeping a result for later reuse is caching, while the lazy part is the delay before the first ' +
+            'creation. Two costs come with it: the first caller absorbs the half second, and under concurrency ' +
+            'two callers can both find it missing and construct it, which is why lazy initialisation and locking ' +
+            'usually appear together.'
     },
     {
         setup: 'Reporting queries are slowing down the same database that serves customer writes.',
@@ -1533,10 +1553,10 @@ const midLevelDeveloperQuestions = [
         e: 'To encrypt data at rest without slowing the primary database',
         mmr: 170,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"],
-        explanation: 'Every replica holds the whole dataset, so reads distribute and writes still go to one place, ' +
-            'which is why replicas help this scenario and do nothing for write capacity. The near miss adds the ' +
-            'consequence that decides where they can be used: replication lag means a read straight after a write may ' +
-            'not see it. Sharding, option b, is the answer to write volume.'
+        explanation: 'Every replica holds the whole dataset, so reads distribute and writes still go to one place, which ' +
+            'is why replicas help this scenario and do nothing for write capacity. One consequence decides where ' +
+            'they can be used: replication lag means a read straight after a write may not see it. Splitting the ' +
+            'rows so each server holds a distinct subset is sharding, which is the answer to write volume.'
     },
     {
         setup: 'A helper sorts the list you passed it, and the caller finds its own list reordered.',
@@ -1547,10 +1567,11 @@ const midLevelDeveloperQuestions = [
         e: 'Immutable structures always consume more memory than mutable ones',
         mmr: 160,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'In place is the phrase that matters, and the scenario is the cost of it: sharing a mutable ' +
-            'structure means every holder can be surprised by every other. The near miss states the consequence for ' +
-            'immutable values. Immutability is what makes sharing across threads safe without locks, so option b has ' +
-            'the safety exactly backwards.'
+        explanation: 'In place is the phrase that matters, and the scenario is the cost of it: sharing a mutable structure ' +
+            'means every holder can be surprised by every other. Immutability is what makes sharing across ' +
+            'threads safe without locks, so the claim that mutable structures are the safe ones to share has it ' +
+            'exactly backwards. An immutable update makes a new version, but versions can share their unchanged ' +
+            'parts, so they do not always use more memory.'
     },
     {
         setup: 'Prices are stored as floating-point numbers and totals are off by a cent.',
@@ -1561,10 +1582,10 @@ const midLevelDeveloperQuestions = [
         e: 'A wrapper ensuring decimal precision is preserved in calculations',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Carrying the currency with the amount is half the value and the arithmetic is the other half: ' +
-            'the type can refuse to add dollars to euros, and can round and allocate in one audited place. The near ' +
-            'miss says model it as a type. Precision, option e, is a real requirement the pattern usually satisfies ' +
-            'with integer minor units, and it is not the whole idea.'
+        explanation: 'Carrying the currency with the amount is half the value and the arithmetic is the other half: the ' +
+            'type can refuse to add dollars to euros, and can round and allocate in one audited place. Decimal ' +
+            'precision is a real requirement the pattern usually satisfies with integer minor units, and a ' +
+            'wrapper that only preserves precision is not the whole idea.'
     },
     {
         setup: 'The same expensive lookup query runs unchanged hundreds of times a minute.',
@@ -1575,10 +1596,10 @@ const midLevelDeveloperQuestions = [
         e: 'To reorganise tables so that the common queries touch fewer rows',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
-        explanation: 'The stored result skips the work entirely, which is a bigger saving than skipping the parse. ' +
-            'The near miss states the same effect. Option b describes plan caching, a different and complementary ' +
-            'mechanism. The hard part is invalidation: a cached result must be discarded when the underlying rows ' +
-            'change, which is why several engines abandoned built-in query caches.'
+        explanation: 'The stored result skips the work entirely, which is a bigger saving than skipping the parse. Holding ' +
+            'the compiled plan is plan caching, a different and complementary mechanism. The hard part is ' +
+            'invalidation: a cached result must be discarded when the underlying rows change, which is why ' +
+            'several engines abandoned built-in query caches.'
     },
     {
         setup: 'Two transactions read the same row, both modify it, and one update disappears.',
@@ -1589,10 +1610,10 @@ const midLevelDeveloperQuestions = [
         e: 'Pessimistic control keeps no state, so nothing has to be released',
         mmr: 180,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
-        explanation: 'Both prevent the lost update in the scenario and they do it at opposite ends: optimistic detects ' +
-            'the clash at commit and asks the loser to retry, pessimistic prevents it by locking and makes the second ' +
-            'transaction wait. The near miss names the assumption each is tuned for. Option f overstates optimistic ' +
-            'control: it detects the conflict rather than eliminating it, which is why a retry path is mandatory.'
+        explanation: 'Both prevent the lost update in the scenario and they do it at opposite ends: optimistic detects the ' +
+            'clash at commit and asks the loser to retry, pessimistic prevents it by locking and makes the second ' +
+            'transaction wait. Optimistic control detects the conflict rather than eliminating it, which is why a ' +
+            'retry path is mandatory.'
     },
     {
         setup: 'A guest customer has no account, and every method now begins by checking for that.',
@@ -1604,9 +1625,9 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'A GuestCustomer type answers the same interface with the guest behaviour built in, so the checks ' +
-            'disappear from every caller into one class. The near miss names the mechanism, polymorphism instead of a ' +
-            'conditional. This is the same family as the null object pattern, which is the special case where the ' +
-            'special thing is absence.'
+            'disappear from every caller into one class. The mechanism is polymorphism instead of a conditional, ' +
+            'so a branch at the top of each method is what the pattern removes. This is the same family as the ' +
+            'null object pattern, which is the special case where the special thing is absence.'
     },
     {
         setup: 'An events table holds five years of rows and almost every query asks about last month.',
@@ -1631,10 +1652,11 @@ const midLevelDeveloperQuestions = [
         e: 'Load balancing can only ever be done on the client side',
         mmr: 175,
         tags: ["Distributed Systems & Microservices"],
-        explanation: 'Two steps in sequence, and they are usually implemented together, which is why they get ' +
-            'conflated: discovery produces the list, balancing selects from it. The near miss states the same order. ' +
-            'Option a swaps them, which is the mistake worth catching, since a system can have discovery with no ' +
-            'balancing at all.'
+        explanation: 'Two steps in sequence, and they are usually implemented together, which is why they get conflated: ' +
+            'discovery produces the list, balancing selects from it. Addresses change as instances come and go, ' +
+            'so something must track the live ones before a choice is possible. Saying that discovery spreads the ' +
+            'traffic and balancing keeps the address list swaps them, which is the mistake worth catching, since ' +
+            'a system can have discovery with no balancing at all.'
     },
     {
         setup: 'An auditor asks not just what an account balance is now, but how it reached that figure.',
@@ -1646,9 +1668,9 @@ const midLevelDeveloperQuestions = [
         mmr: 185,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"],
         explanation: 'Nothing is overwritten: the events are the truth and current state is a fold over them, so the ' +
-            'auditor\'s question is answerable by construction and you can rebuild state as of any past moment. The ' +
-            'near miss names that inversion. An audit table, option e, records history alongside a mutable current row, ' +
-            'which is the conventional approach and can disagree with itself.'
+            'auditor\'s question is answerable by construction and you can rebuild state as of any past moment. A ' +
+            'separate audit table records history alongside a mutable current row, which is the conventional ' +
+            'approach and can disagree with itself.'
     },
     {
         setup: 'A table that is heavily updated keeps growing on disk even though the row count is flat.',
@@ -1659,10 +1681,10 @@ const midLevelDeveloperQuestions = [
         e: 'To take a consistent backup while the database keeps serving',
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
-        explanation: 'In a multi-version engine an update writes a new row version and leaves the old one behind, which ' +
-            'is exactly the growth in the scenario. Vacuum reclaims those and refreshes the statistics the planner ' +
-            'relies on, and the second half matters as much: stale statistics produce bad plans. The near miss covers ' +
-            'the space and not the statistics.'
+        explanation: 'In a multi-version engine an update writes a new row version and leaves the old one behind, which is ' +
+            'exactly the growth in the scenario. Vacuum reclaims those and, when it runs with analyze, refreshes ' +
+            'the statistics the planner relies on. The second half matters as much: stale statistics produce bad ' +
+            'plans. Rebuilding every index is a separate maintenance operation.'
     },
     {
         setup: 'Your integration checks a partner API every thirty seconds and almost always finds nothing new.',
@@ -1674,9 +1696,10 @@ const midLevelDeveloperQuestions = [
         mmr: 165,
         tags: ["API Design & Communication"],
         explanation: 'Pull against push. Polling wastes most of its requests and is simple, needs nothing publicly ' +
-            'reachable, and cannot silently stop. Webhooks are efficient and timely and require an endpoint that is ' +
-            'reachable, verified and tolerant of retries. The near miss states the same contrast. Option f overstates ' +
-            'polling\'s reliability, since anything changing twice between polls is still missed.'
+            'reachable, and cannot silently stop. Webhooks are efficient and timely and require an endpoint that ' +
+            'is reachable, verified and tolerant of retries. They do not need a connection held open, because ' +
+            'each event arrives as its own request. Polling is not fully reliable either, since anything changing ' +
+            'twice between polls is still missed.'
     },
     {
         setup: 'A legacy system must be replaced and cannot be taken offline for the rewrite.',
@@ -1688,9 +1711,10 @@ const midLevelDeveloperQuestions = [
         mmr: 180,
         tags: ["Architecture & Design Patterns", "DevOps & Infrastructure"],
         explanation: 'A facade in front routes each capability to whichever system owns it now, and capabilities move ' +
-            'across one at a time until nothing routes to the old system. Every step is releasable and reversible, ' +
-            'which the branch rewrite in option b is not. The near miss states the incremental property. Option e is ' +
-            'blue-green, which switches versions of the same system rather than migrating between two.'
+            'across one at a time until nothing routes to the old system. Every step is releasable and ' +
+            'reversible, which a rewrite on a branch is not. Two identical environments with traffic switched ' +
+            'between them is blue-green, which switches versions of the same system rather than migrating between ' +
+            'two.'
     },
     {
         setup: 'A bulk import must not interleave with other writes to the same table.',
@@ -1701,10 +1725,11 @@ const midLevelDeveloperQuestions = [
         e: 'To hold a table steady while a backup of it is taken',
         mmr: 165,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
-        explanation: 'Ordering the access is what protects the data, and a table lock is the blunt version: correct, ' +
-            'and it stops everyone rather than only the conflicting writer. The near miss describes row-level locking, ' +
-            'which is the finer-grained tool and the usual default. Permissions, option a, are access control and a ' +
-            'different mechanism entirely.'
+        explanation: 'Ordering the access is what protects the data, and a table lock is the blunt version: correct, and ' +
+            'it stops everyone rather than only the conflicting writer. Row-level locking is the finer-grained ' +
+            'tool and the usual default. Holding a table steady for a backup is one use of a lock, not its ' +
+            'purpose. Restricting which users may read a table is access control and a different mechanism ' +
+            'entirely.'
     },
     {
         setup: 'You have two datacentres and must decide whether the second one serves traffic.',
@@ -1716,9 +1741,10 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"],
         explanation: 'Active-active uses the capacity you are paying for and proves continuously that the second site ' +
-            'works, at the cost of handling writes in two places. Active-passive is simpler and carries the risk that ' +
-            'the standby is never exercised until the day it matters. The near miss states the same split. Option a ' +
-            'inverts it and option f has the hardware argument backwards.'
+            'works, at the cost of handling writes in two places. Active-passive is simpler and carries the risk ' +
+            'that the standby is never exercised until the day it matters. Either design can replicate ' +
+            'synchronously or asynchronously, so replication does not tell them apart. Saying that active-active ' +
+            'keeps one node idle inverts the two.'
     },
     {
         setup: 'Your write model is a normalised set of tables and the read side needs a wide denormalised view.',
@@ -1729,10 +1755,11 @@ const midLevelDeveloperQuestions = [
         e: 'A repository split into one interface for reads and one for writes',
         mmr: 185,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Two models rather than two databases: separate stores are one way to do it and are not required, ' +
-            'which makes option b the tempting overstatement. The near miss states the separation in the pattern\'s own ' +
-            'vocabulary. Option a is command query separation, the method-level rule this is named after. CQRS and ' +
-            'event sourcing pair well and neither requires the other.'
+        explanation: 'One model cannot suit both normalised writes and wide denormalised reads, so each side gets its own. ' +
+            'That means two models rather than two databases: separate stores are one way to do it and are not ' +
+            'required, which makes requiring them the tempting overstatement. The rule that a method must not ' +
+            'both return data and change state is command query separation, the method-level rule this is named ' +
+            'after. Splitting a repository into two interfaces is not enough while both share one model.'
     },
     {
         setup: 'A report reads rows that another transaction later rolls back.',
@@ -1743,10 +1770,12 @@ const midLevelDeveloperQuestions = [
         e: 'To encrypt each transaction so other sessions cannot observe it',
         mmr: 180,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
-        explanation: 'Each level permits a named set of anomalies: dirty reads, which is the scenario, then ' +
-            'non-repeatable reads, then phantoms. The near miss names the trade the levels exist to let you make, since ' +
-            'stricter isolation costs concurrency. Most engines default to something short of full serialisability, so ' +
-            'the anomalies your code must tolerate are a choice somebody already made.'
+        explanation: 'Each level permits a named set of anomalies: dirty reads, which is the scenario and the case of ' +
+            'uncommitted work, then non-repeatable reads and phantoms, which come from work another transaction ' +
+            'has committed. The levels exist to let you make a trade, since stricter isolation costs concurrency. ' +
+            'They decide what is visible between transactions, not which schemas a connection can reach, and they ' +
+            'encrypt nothing. Most engines default to something short of full serialisability, so the anomalies ' +
+            'your code must tolerate are a choice somebody already made.'
     },
     {
         setup: 'One proxy sits on the corporate network for outbound traffic, another in front of your servers.',
@@ -1757,9 +1786,10 @@ const midLevelDeveloperQuestions = [
         e: 'Reverse proxies exist purely to cache responses close to users',
         mmr: 170,
         tags: ["DevOps & Infrastructure", "Distributed Systems & Microservices"],
-        explanation: 'Who the proxy represents is the whole distinction, and the near miss puts it memorably: one hides ' +
-            'the client from the server, the other hides the servers from the client. Everything else follows. Load ' +
-            'balancing is a reverse-proxy job, so option f is exactly backwards, and both kinds can terminate TLS.'
+        explanation: 'Who the proxy represents is the whole distinction: one hides the client from the server, the other ' +
+            'hides the servers from the client. Everything else follows. Load balancing is a reverse-proxy job, ' +
+            'and so is caching close to users, but neither is its only purpose. Both kinds can terminate TLS, so ' +
+            'that does not tell them apart.'
     },
     {
         setup: 'Classes call a global registry to fetch whatever collaborator they need.',
@@ -1771,9 +1801,10 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The class pulls its dependencies instead of being handed them, which is the difference from ' +
-            'dependency injection and the reason it is often called an anti-pattern: the dependencies no longer appear ' +
-            'in the constructor, so you cannot tell what a class needs without reading its body. The near miss ' +
-            'describes the lookup. Option a is service discovery, a network concern with a similar name.'
+            'dependency injection and the reason it is often called an anti-pattern: the dependencies no longer ' +
+            'appear in the constructor, so you cannot tell what a class needs without reading its body. ' +
+            'Discovering the network addresses of running services is service discovery, a network concern with a ' +
+            'similar name.'
     },
     {
         setup: 'Under load your service exhausts the database connection limit and other applications are refused.',
@@ -1786,8 +1817,8 @@ const midLevelDeveloperQuestions = [
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'The maximum is the one that matters here, because it is what stops one service consuming the ' +
             'database\'s whole connection budget. Idle timeouts and lifetimes matter for a different reason: a ' +
-            'connection held too long can be silently dropped by a firewall and fail on next use. The near miss names ' +
-            'the sizing and omits the recycling.'
+            'connection held too long can be silently dropped by a firewall and fail on next use. Choosing which ' +
+            'replica to connect to is a routing decision, not a matter of pool size.'
     },
     {
         setup: 'A CPU-heavy job must run in parallel and the language has a global interpreter lock.',
@@ -1798,10 +1829,10 @@ const midLevelDeveloperQuestions = [
         e: 'A process pool is the safer choice in every situation',
         mmr: 175,
         tags: ["Concurrency & Async Programming"],
-        explanation: 'Shared memory makes threads cheap to start and cheap to communicate between, and it is what ' +
-            'requires locking. Separate address spaces make processes expensive and independent, which is what sidesteps ' +
-            'an interpreter lock for CPU-bound work. The near miss states the same trade. Options a and b invert the ' +
-            'relationship.'
+        explanation: 'Shared memory makes threads cheap to start and cheap to communicate between, and it is what requires ' +
+            'locking. Separate address spaces make processes expensive and independent, which is what sidesteps ' +
+            'an interpreter lock for CPU-bound work. Saying that process pools share memory, or that they cannot ' +
+            'run on several cores, inverts the relationship.'
     },
     {
         setup: 'One request touches four repositories and each saves immediately, so a later failure leaves half-written data.',
@@ -1813,9 +1844,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"],
         explanation: 'Nothing is written until the end, so the four repositories contribute to one commit and the ' +
-            'half-written state in the scenario cannot occur. The near miss states the same in terms of the tracking ' +
-            'object. Option b is the failure being described rather than the fix: a transaction per call is exactly ' +
-            'what leaves partial data behind.'
+            'half-written state in the scenario cannot occur. Opening a transaction around every repository call ' +
+            'is the failure being described rather than the fix: a transaction per call is exactly what leaves ' +
+            'partial data behind.'
     },
     {
         setup: 'A query is slow and you want to know what the engine intends to do before you change anything.',
@@ -1826,10 +1857,10 @@ const midLevelDeveloperQuestions = [
         e: 'To lay the result set out in a more readable column format',
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
-        explanation: 'The plan is the engine telling you its strategy and its estimates, which turns tuning from ' +
-            'guesswork into reading. The near miss names the single most common thing you look for. The detail worth ' +
-            'carrying: those are estimates, and when they diverge wildly from reality the cause is usually stale ' +
-            'statistics, which is why the analyze variant that reports actual rows is the more useful one.'
+        explanation: 'The plan is the engine telling you its strategy and its estimates, which turns tuning from guesswork ' +
+            'into reading. It does not report how long the query took last time. The detail worth carrying: those ' +
+            'are estimates, and when they diverge wildly from reality the cause is usually stale statistics, ' +
+            'which is why the analyze variant that reports actual rows is the more useful one.'
     },
     {
         setup: 'A user posts a comment then a reply to it, and another user sees the reply before the comment.',
@@ -1842,8 +1873,10 @@ const midLevelDeveloperQuestions = [
         tags: ["Distributed Systems & Microservices"],
         explanation: 'Causal consistency rules out exactly the anomaly in the scenario: operations that depend on each ' +
             'other are seen in order, while unrelated ones may be seen in any order. That makes it stronger than ' +
-            'eventual and weaker than strong. The near miss states the same. It is tracked with logical clocks and ' +
-            'version vectors rather than synchronised time, so option f names the fragile approach it avoids.'
+            'eventual and weaker than strong, so it does not promise that every replica agrees immediately. The ' +
+            'two differ in the order they guarantee, not in how many replicas an operation contacts. It is ' +
+            'tracked with logical clocks and version vectors rather than synchronised time, which is the fragile ' +
+            'approach it avoids.'
     },
     {
         setup: 'A collision routine must behave differently for every pairing of two shape types.',
@@ -1854,10 +1887,10 @@ const midLevelDeveloperQuestions = [
         e: 'A pattern where a handler delegates to a second handler in turn',
         mmr: 180,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Ordinary method calls dispatch on one runtime type, the receiver, and overload resolution uses ' +
-            'the static type of the argument, which is why option b is not the same thing. Two chained calls let both ' +
-            'runtime types participate. The near miss names that mechanism. This is how the Visitor pattern works ' +
-            'underneath.'
+        explanation: 'Ordinary method calls dispatch on one runtime type, the receiver, and overload resolution uses the ' +
+            'static type of the argument, which is why overloading a method on two parameter types is not the ' +
+            'same thing. Two chained calls let both runtime types participate. This is how the Visitor pattern ' +
+            'works underneath.'
     },
     {
         setup: 'A bad deployment corrupted data at 14:05 and the last full backup is from midnight.',
@@ -1868,10 +1901,10 @@ const midLevelDeveloperQuestions = [
         e: 'To compress the database files so backups transfer more quickly',
         mmr: 180,
         tags: ["Database & Data Persistence", "DevOps & Infrastructure"],
-        explanation: 'Restore the midnight backup, replay the archived log up to 14:04, and stop. Without the archive ' +
-            'your only options are midnight or nothing. The near miss names the capability, point-in-time recovery. ' +
-            'Option a describes the default behaviour that archiving exists to prevent, since a database recycles log ' +
-            'segments once they are no longer needed for crash recovery.'
+        explanation: 'Restore the midnight backup, replay the archived log up to 14:04, and stop. That capability is ' +
+            'called point-in-time recovery. Without the archive your only options are midnight or nothing. ' +
+            'Deleting old log segments is the default behaviour that archiving guards against, since a database ' +
+            'recycles log segments once they are no longer needed for crash recovery.'
     },
     {
         setup: 'Your database pods come back with new names and empty volumes after a restart.',
@@ -1882,10 +1915,11 @@ const midLevelDeveloperQuestions = [
         e: 'Deployments roll out faster because they skip the readiness check',
         mmr: 180,
         tags: ["DevOps & Infrastructure"],
-        explanation: 'A Deployment treats pods as interchangeable, which is right for stateless replicas and wrong for ' +
-            'a database, and is exactly the symptom in the scenario. A StatefulSet gives stable identity, stable ' +
-            'storage and ordered start and stop. The near miss states the principle behind both. Options a, b and f ' +
-            'all invert a real property.'
+        explanation: 'A Deployment treats pods as interchangeable, which is right for stateless replicas and wrong for a ' +
+            'database, and is exactly the symptom in the scenario. A StatefulSet gives stable identity, stable ' +
+            'storage and ordered start and stop. So the claims that a StatefulSet cannot mount persistent ' +
+            'volumes, or that it replaces pods in parallel while a Deployment goes in order, invert real ' +
+            'properties.'
     },
     {
         setup: 'One request loads the same customer through two code paths and gets two objects that disagree.',
@@ -1897,9 +1931,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"],
         explanation: 'One instance per row per session, so the two code paths in the scenario hold the same object and ' +
-            'cannot diverge. Saving a query is a side benefit rather than the purpose. The near miss states the reuse. ' +
-            'The scope is the important limit: per session, not per process, which is what option e gets wrong and why ' +
-            'it is not a general cache.'
+            'cannot diverge. Saving a query is a side benefit rather than the purpose. The scope is the important ' +
+            'limit: per session, not per process, which is what an instance shared for the life of the process ' +
+            'gets wrong and why it is not a general cache.'
     },
     {
         setup: 'After a crash the database takes twenty minutes to start, replaying log records.',
@@ -1911,9 +1945,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Database & Data Persistence"],
         explanation: 'Recovery only has to replay from the last checkpoint, so checkpointing more often shortens the ' +
-            'twenty minutes and costs steady write traffic while the system is healthy. That trade is the whole tuning ' +
-            'decision. The near miss states the effect. Option a is a savepoint, which is a transaction-level feature ' +
-            'with a similar name.'
+            'twenty minutes and costs steady write traffic while the system is healthy. That trade is the whole ' +
+            'tuning decision. A point a transaction can be rolled back to is a savepoint, which is a ' +
+            'transaction-level feature with a similar name.'
     },
     {
         setup: 'One uploaded file must be processed by four independent handlers, then their results combined.',
@@ -1924,9 +1958,11 @@ const midLevelDeveloperQuestions = [
         e: 'Fan-in consumes more memory because it must buffer every reply',
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "Architecture & Design Patterns"],
-        explanation: 'The scenario is both halves in sequence, which is how they usually appear: fan out the work, fan ' +
-            'in the results. The near miss names the two directions. The hard part is always the fan-in, because ' +
-            'something has to know how many replies to expect and what to do when one never arrives.'
+        explanation: 'The scenario is both halves in sequence, which is how they usually appear: fan out the work, fan in ' +
+            'the results. Saying that fan-out sends to one consumer and fan-in to many reverses the two. Fan-out ' +
+            'does copy the message, but fan-in combines replies and does not promise that each one is delivered ' +
+            'once. The hard part is always the fan-in, because something has to know how many replies to expect ' +
+            'and what to do when one never arrives.'
     },
     {
         setup: 'Your entity classes have grown save and load methods and now import the database driver.',
@@ -1938,9 +1974,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"],
         explanation: 'The mapper knows about both sides and neither side knows about the mapper, which is what lets the ' +
-            'domain model be shaped by the business and the schema by the database. The near miss states the domain ' +
-            'half. Option b is Active Record, the pattern in the scenario and the direct alternative. Option f is the ' +
-            'Repository, which often sits in front of a mapper.'
+            'domain model be shaped by the business and the schema by the database. An entity that knows how to ' +
+            'save and load itself is Active Record, the pattern in the scenario and the direct alternative. A ' +
+            'Repository often sits in front of a mapper.'
     },
     {
         setup: 'A shared reporting table holds rows for many tenants and each must see only their own.',
@@ -1951,10 +1987,10 @@ const midLevelDeveloperQuestions = [
         e: 'To split rows across partitions according to who owns them',
         mmr: 175,
         tags: ["Database & Data Persistence"],
-        explanation: 'The policy is applied by the database, so a query that forgets its tenant filter still returns ' +
-            'only that tenant\'s rows. That is the value: the guarantee does not depend on every query being written ' +
-            'correctly. The near miss describes the observable effect. Option b is ordinary table-level permissions, ' +
-            'which cannot express within a table.'
+        explanation: 'The policy is applied by the database, so a query that forgets its tenant filter still returns only ' +
+            'that tenant\'s rows. That is the value: the guarantee does not depend on every query being written ' +
+            'correctly. Granting or revoking access to whole tables is ordinary table-level permissions, which ' +
+            'cannot express a rule about rows within a table.'
     },
     {
         setup: 'A risky release should reach a small share of real users before everyone gets it.',
@@ -1965,10 +2001,11 @@ const midLevelDeveloperQuestions = [
         e: 'Canary consumes more resources because both versions run indefinitely',
         mmr: 175,
         tags: ["DevOps & Infrastructure"],
-        explanation: 'Blue-green optimises for rollback speed and moves everyone together, so a defect reaches all ' +
-            'users for however long it takes to notice. Canary optimises for blast radius and takes longer to complete. ' +
-            'The scenario asks for canary. The near miss states the same pair. Blue-green has no downtime at cutover, ' +
-            'which is one of its selling points, so option f is the confident wrong answer.'
+        explanation: 'Blue-green optimises for rollback speed and moves everyone together, so a defect reaches all users ' +
+            'for however long it takes to notice. Canary optimises for blast radius and takes longer to complete. ' +
+            'The scenario asks for canary. Saying that blue-green shifts traffic gradually while canary switches ' +
+            'all at once swaps the two. Blue-green has no downtime at cutover, which is one of its selling ' +
+            'points.'
     },
     {
         setup: 'Some documents in a library also support digital signing and most do not.',
@@ -1980,9 +2017,10 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
         explanation: 'A client asks an object whether it supports an interface and uses it if the answer is yes, which ' +
-            'keeps the base type small instead of adding methods most implementations must refuse. The near miss names ' +
-            'the goal without the runtime query that delivers it. The cost is that the type system stops telling you ' +
-            'what an object can do, so the check moves to runtime.'
+            'keeps the base type small instead of adding methods most implementations must refuse. A language ' +
+            'feature that adds methods to a type gives them to every instance, with nothing to query at runtime. ' +
+            'A wrapper around every call is a decorator, which clients do not query for anything. The cost is ' +
+            'that the type system stops telling you what an object can do, so the check moves to runtime.'
     },
     {
         setup: 'The planner keeps choosing a sequential scan although you know an index would be faster.',
@@ -1993,10 +2031,11 @@ const midLevelDeveloperQuestions = [
         e: 'To specify the format in which the result should be returned',
         mmr: 175,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
-        explanation: 'A hint overrides the optimiser, and that is a decision frozen at the moment you wrote it. The ' +
-            'near miss names the usual specific use. Treat it as a last resort: the planner adapts as data volumes and ' +
-            'statistics change and your hint does not, so a hint that helps today is a plan that cannot improve. Check ' +
-            'for stale statistics before reaching for one.'
+        explanation: 'A hint overrides the optimiser, and that is a decision frozen at the moment you wrote it. Expected ' +
+            'rows are only an input to the choice of plan, while a hint is there to change the choice. Treat it ' +
+            'as a last resort: the planner adapts as data volumes and statistics change and your hint does not, ' +
+            'so a hint that helps today is a plan that cannot improve. Check for stale statistics before reaching ' +
+            'for one.'
     },
     {
         setup: 'A sequence of four dependent async calls is nested four levels deep and hard to follow.',
@@ -2007,10 +2046,10 @@ const midLevelDeveloperQuestions = [
         e: 'Callbacks are more reliable because no promise machinery is involved',
         mmr: 165,
         tags: ["Concurrency & Async Programming"],
-        explanation: 'The same asynchrony, written differently: nothing about concurrency changes, only the shape of ' +
-            'the code and how errors travel. That second part is the practical win, since await lets ordinary ' +
-            'try and catch work where callbacks need an error argument checked at every level. The near miss describes ' +
-            'the readability difference the scenario is suffering from.'
+        explanation: 'The same asynchrony, written differently: nothing about concurrency changes, only the shape of the ' +
+            'code and how errors travel. That second part is the practical win, since await lets ordinary try and ' +
+            'catch work where callbacks need an error argument checked at every level. The first part, ' +
+            'readability, is what the scenario is suffering from.'
     },
     {
         setup: 'A framework must treat certain classes differently and they share no behaviour.',
@@ -2021,10 +2060,10 @@ const midLevelDeveloperQuestions = [
         e: 'A field on the class recording which category it belongs to',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'The interface declares nothing and exists so code can test whether a type implements it, which ' +
-            'puts the fact in the type system where the compiler can see it. The near miss states that purpose. Option ' +
-            'f describes annotations or attributes, which have largely replaced markers because they carry parameters ' +
-            'and a marker cannot.'
+        explanation: 'The interface declares nothing and exists so code can test whether a type implements it, which puts ' +
+            'the fact in the type system where the compiler can see it. An interface holding constants has ' +
+            'members, so it is not a marker. Annotations or attributes have largely replaced markers because they ' +
+            'carry parameters and a marker cannot.'
     },
     {
         setup: 'A brief network blip makes one request fail, and retrying it immediately succeeds.',
@@ -2037,8 +2076,8 @@ const midLevelDeveloperQuestions = [
         tags: ["Database & Data Persistence", "DevOps & Infrastructure"],
         explanation: 'Transient is the word that bounds it: retrying helps a blip and makes a genuine outage worse by ' +
             'adding load to something already struggling. That is why retries need backoff, a cap, and ideally a ' +
-            'circuit breaker above them. The near miss names the benefit without that limit, which is the part people ' +
-            'skip when they add a retry loop.'
+            'circuit breaker above them. That limit is the part people skip when they add a retry loop. Spreading ' +
+            'connections across replicas is load balancing, which does not repeat a failed attempt.'
     },
     {
         setup: 'A deployment replaces pods and some in-flight requests return errors during the rollout.',
@@ -2050,9 +2089,9 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["DevOps & Infrastructure"],
         explanation: 'Stop taking new work, finish what is in hand, then exit, which is exactly what the scenario is ' +
-            'missing. The near miss names draining. In practice this means handling the termination signal and ' +
-            'failing readiness before liveness, so the platform stops routing before the process stops answering. ' +
-            'Options b, e and f each invert a real property.'
+            'missing. Finishing the work in hand is called draining. In practice this means handling the ' +
+            'termination signal and failing readiness before liveness, so the platform stops routing before the ' +
+            'process stops answering. A forced shutdown does not flush buffers or preserve in-memory state.'
     },
     {
         setup: 'Several specialised analysers each contribute partial results toward recognising a signal.',
@@ -2063,10 +2102,10 @@ const midLevelDeveloperQuestions = [
         e: 'A region of memory two processes map so both can read it',
         mmr: 180,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'No component calls another; each watches the shared store, contributes what it can, and the ' +
-            'solution accumulates. That suits problems with no known solution path, which is why it appears in speech ' +
-            'and image recognition. The near miss states the same arrangement. It differs from an event bus in that ' +
-            'the shared state persists rather than messages passing through.'
+        explanation: 'No component calls another; each watches the shared store, contributes what it can, and the solution ' +
+            'accumulates. That suits problems with no known solution path, which is why it appears in speech and ' +
+            'image recognition. It differs from an event bus in that the shared state persists rather than ' +
+            'messages passing through.'
     },
     {
         setup: 'One runaway analytical query holds resources for twenty minutes and blocks other work.',
@@ -2077,10 +2116,10 @@ const midLevelDeveloperQuestions = [
         e: 'To make the planner favour plans that complete inside the budget',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
-        explanation: 'A bound on execution converts an unbounded outage into one failed query. The near miss states the ' +
-            'same. Note how it differs from its neighbours: an idle timeout closes unused connections and a connection ' +
-            'timeout bounds the wait to obtain one, so a service that wants to stay responsive under database trouble ' +
-            'usually sets all three.'
+        explanation: 'A bound on execution converts an unbounded outage into one failed query. Note how it differs from ' +
+            'its neighbours: an idle timeout closes unused connections and a connection timeout bounds the wait ' +
+            'to obtain one, so a service that wants to stay responsive under database trouble usually sets all ' +
+            'three.'
     },
     {
         setup: 'A computed dashboard total could be cached, and so could the pages the query reads.',
@@ -2092,9 +2131,10 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Performance & Optimization", "Architecture & Design Patterns"],
         explanation: 'They sit at different distances from the work: an application cache holds the finished answer and ' +
-            'avoids the round trip entirely, while a buffer cache holds pages and still requires the query to run. The ' +
-            'near miss names that consequence. The application cache saves more and is the one that has to solve ' +
-            'invalidation, which is why the saving is not free.'
+            'avoids the round trip entirely, while a buffer cache holds pages and still requires the query to ' +
+            'run. Saying that the application stores pages and the database stores objects swaps them. The ' +
+            'application cache saves more and is the one that has to solve invalidation, which is why the saving ' +
+            'is not free.'
     },
     {
         setup: 'A per-request identifier must be reachable deep in a call stack without threading it through every argument.',
@@ -2105,10 +2145,12 @@ const midLevelDeveloperQuestions = [
         e: 'A primitive threads use to coordinate access to a shared value',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"],
-        explanation: 'Global access with per-thread values, so nothing is shared and no locking is needed. The near ' +
-            'miss names that consequence. Two cautions: values must be cleared when a pooled thread is reused, or one ' +
-            'request sees another\'s identifier, and the pattern does not survive asynchronous code that moves between ' +
-            'threads mid-request.'
+        explanation: 'Global access with per-thread values, so nothing is shared and no locking is needed. The single ' +
+            'access point is what defines the pattern: it can hold just an identifier, and a private copy of a ' +
+            'whole object does not by itself give deep code a way to reach it. A primitive that coordinates ' +
+            'access to a shared value solves a different problem. Two cautions: values must be cleared when a ' +
+            'pooled thread is reused, or one request sees another\'s identifier, and the pattern does not survive ' +
+            'asynchronous code that moves between threads mid-request.'
     },
     {
         setup: 'Nobody remembers to run maintenance and tables slowly bloat until queries degrade.',
@@ -2120,9 +2162,9 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'The same work as a manual vacuum, triggered by thresholds rather than by a person, which is the ' +
-            'point in the scenario. The near miss names the outcome. The failure to know about is autovacuum falling ' +
-            'behind on a heavily updated table: it is tuned for a gentle background pace, and on a hot table that pace ' +
-            'loses to the rate of dead rows.'
+            'point in the scenario. It frees dead rows for reuse and does not defragment the physical files. The ' +
+            'failure to know about is autovacuum falling behind on a heavily updated table: it is tuned for a ' +
+            'gentle background pace, and on a hot table that pace loses to the rate of dead rows.'
     },
     {
         setup: 'Loading fifty orders then reading each order\'s customer issues fifty-one queries.',
@@ -2134,9 +2176,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'Fifty-one round trips become two, and the win is latency rather than data volume: each trip costs ' +
-            'the network regardless of how little it returns. The near miss states the same in trips. Options a and b ' +
-            'invert the pair. The reason it happens so often is that lazy loading makes each individual query ' +
-            'invisible at the call site.'
+            'the network regardless of how little it returns. Calling N+1 the optimisation, or saying that batch ' +
+            'loading issues one query per row, inverts the pair. The reason it happens so often is that lazy ' +
+            'loading makes each individual query invisible at the call site.'
     },
     {
         setup: 'An upload must be validated, resized, watermarked and stored, each step independent.',
@@ -2147,10 +2189,10 @@ const midLevelDeveloperQuestions = [
         e: 'A model where data flows continuously rather than in batches',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
-        explanation: 'Each stage knows only its input and output, so stages can be reordered, reused and tested alone, ' +
-            'and the pipeline is assembled from outside. The near miss states the connection rule. Option b describes ' +
-            'Chain of Responsibility, where stages route; here nothing routes, everything flows through. Unix pipelines ' +
-            'are the canonical example.'
+        explanation: 'Each stage knows only its input and output, so stages can be reordered, reused and tested alone, and ' +
+            'the pipeline is assembled from outside. A pattern where each stage decides what runs next describes ' +
+            'Chain of Responsibility, where stages route; here nothing routes, everything flows through. Unix ' +
+            'pipelines are the canonical example.'
     },
     {
         setup: 'You are configuring how many replicas must confirm a write before your code proceeds.',
@@ -2161,10 +2203,10 @@ const midLevelDeveloperQuestions = [
         e: 'To batch small writes together so the disk sees fewer operations',
         mmr: 175,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"],
-        explanation: 'It is a durability dial: acknowledge from one node and you are fast and can lose the write if ' +
-            'that node dies, require a majority and you are slower and survive a failure. The near miss frames it as ' +
-            'the choice you are making. This is the practical, per-operation face of the consistency trade rather than ' +
-            'a property of the whole system.'
+        explanation: 'It is a durability dial: acknowledge from one node and you are fast and can lose the write if that ' +
+            'node dies, require a majority and you are slower and survive a failure. The isolation level is a ' +
+            'separate setting, about what concurrent transactions see of each other. This is the practical, ' +
+            'per-operation face of the consistency trade rather than a property of the whole system.'
     },
     {
         setup: 'A row carries a number that increments on every update, and writes compare it before saving.',
@@ -2175,10 +2217,10 @@ const midLevelDeveloperQuestions = [
         e: 'A version stamp holds a lock on the row until the write completes',
         mmr: 180,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
-        explanation: 'They are not alternatives at all, which is what option a gets wrong: the strategy is to detect ' +
-            'conflicts at write time, and a version stamp is the usual way to detect them. The near miss states the ' +
-            'same relationship. A hash or a last-modified value can play the same role, and a counter is preferred ' +
-            'because wall-clock times can collide or move backwards.'
+        explanation: 'They are not alternatives at all, so calling them competing strategies is wrong: the strategy is to ' +
+            'detect conflicts at write time, and a version stamp is the usual way to detect them. It is compared ' +
+            'at save time and holds no lock on the row. A hash or a last-modified value can play the same role, ' +
+            'and a counter is preferred because wall-clock times can collide or move backwards.'
     },
     {
         setup: 'A request arrives to start a job that is already running, and queueing it would be wrong.',
@@ -2190,9 +2232,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"],
         explanation: 'Returning immediately and doing nothing is the whole behaviour, and it suits requests that are ' +
-            'pointless to repeat, such as starting an already-running job or saving an unchanged document. The near ' +
-            'miss names the decision. Option b is the guarded suspension pattern, the alternative response to the same ' +
-            'situation: wait instead of decline.'
+            'pointless to repeat, such as starting an already-running job or saving an unchanged document. ' +
+            'Blocking the caller until the object becomes ready is the guarded suspension pattern, the ' +
+            'alternative response to the same situation: wait instead of decline.'
     },
     {
         setup: 'A read must decide whether it may return a value that a later failure could roll back.',
@@ -2204,8 +2246,9 @@ const midLevelDeveloperQuestions = [
         mmr: 175,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"],
         explanation: 'The read side of the same dial as write concern: you can accept whatever the local node has, or ' +
-            'demand data acknowledged by a majority and therefore safe from rollback. The near miss names the ' +
-            'staleness half and misses the durability half, which is the part the scenario turns on.'
+            'demand data acknowledged by a majority and therefore safe from rollback. Staleness is only half of ' +
+            'it, and durability is the half the scenario turns on. How long a read may run before the server ' +
+            'cancels it is a timeout, which is a separate setting.'
     },
     {
         setup: 'Two people open the same record in a web form and both save an hour later.',
@@ -2217,9 +2260,9 @@ const midLevelDeveloperQuestions = [
         mmr: 185,
         tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices", "Concurrency & Async Programming"],
         explanation: 'Offline means the lock spans several requests, which a database transaction cannot do, so the ' +
-            'application has to hold it. Pessimistic tells the second person up front and needs an expiry, or a closed ' +
-            'browser tab locks the record forever. Optimistic lets both work and disappoints one at save time. The near ' +
-            'miss states when each intervenes.'
+            'application has to hold it. Pessimistic tells the second person up front and needs an expiry, or a ' +
+            'closed browser tab locks the record forever. Optimistic lets both work and disappoints one at save ' +
+            'time, so it does not block other editors from opening the record.'
     },
     {
         setup: 'Requests must run in a controlled order rather than whenever each caller happens to arrive.',
@@ -2231,8 +2274,8 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"],
         explanation: 'One object owns the policy, so ordering rules live in a single place instead of being negotiated ' +
-            'between callers. The near miss names that centralisation. Do not confuse the pattern with the everyday ' +
-            'meaning of the word: a cron framework, option e, is a scheduler in the calendar sense and this is about ' +
+            'between callers. Do not confuse the pattern with the everyday meaning of the word: a framework for ' +
+            'recurring jobs with a cron expression is a scheduler in the calendar sense and this is about ' +
             'controlling execution order in general.'
     },
     {
@@ -2244,10 +2287,9 @@ const midLevelDeveloperQuestions = [
         e: 'To raise throughput by letting more transactions run concurrently',
         mmr: 175,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
-        explanation: 'Locking the aggregate rather than each row means the group is protected as a unit and there is ' +
-            'one lock to acquire and release. The near miss names the bookkeeping saving. The cost is the opposite of ' +
-            'option e: coarser locks reduce concurrency, because a transaction interested in one line item now waits ' +
-            'for the whole order.'
+        explanation: 'Locking the aggregate rather than each row means the group is protected as a unit and there is one ' +
+            'lock to acquire and release. The cost is the opposite of raised throughput: coarser locks reduce ' +
+            'concurrency, because a transaction interested in one line item now waits for the whole order.'
     },
     {
         setup: 'An UPDATE takes locks you never asked for, and elsewhere you write SELECT FOR UPDATE.',
@@ -2259,9 +2301,10 @@ const midLevelDeveloperQuestions = [
         mmr: 170,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
         explanation: 'Who asks is the difference. Implicit locks are why a plain UPDATE is already safe against a ' +
-            'concurrent UPDATE, and explicit ones exist for the case the engine cannot infer: reading a row now with ' +
-            'the intention of writing it later in the same transaction. The near miss states the same. Option a ' +
-            'reverses the terms.'
+            'concurrent UPDATE, and explicit ones exist for the case the engine cannot infer: reading a row now ' +
+            'with the intention of writing it later in the same transaction. An UPDATE inside a transaction takes ' +
+            'its implicit locks too, so being in a transaction does not separate them. Saying that the developer ' +
+            'writes the implicit locks reverses the terms.'
     }
 ];
 

@@ -1,0 +1,17 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 24,
+      "questionKey": "jlsThSOiH13q",
+      "claimIds": [
+        "llm_evaluation-58"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

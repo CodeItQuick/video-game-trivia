@@ -1,0 +1,116 @@
+{
+  "questionKey": "B1ghrfjTfTvT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A chatbot contradicts itself when a user rewords a question. Its small, untuned model is replaced by a larger, instruction-tuned model of the same family. Does the contradiction between rewordings become more frequent, less frequent, or stay the same?",
+  "inferredObjective": "The player knows that larger and instruction-tuned models tend to give more consistent facts across paraphrases of one question than small untuned models, although the problem does not disappear.",
+  "givenInformation": [
+    "The chatbot states different facts when one question is asked in different words.",
+    "The small model is replaced by a larger model of the same family.",
+    "Only the larger model is instruction-tuned.",
+    "Instruction-tuned means that the model was also trained to follow requests."
+  ],
+  "explanationOnly": [
+    "The study that measured consistency across paraphrases, and its models and sizes.",
+    "The size of the improvement, and the fact that some sensitivity to wording remains.",
+    "Which part of the effect comes from size and which part comes from tuning."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A larger model holds facts more firmly, so different wordings reach the same fact more often. Instruction tuning trains the model on many phrasings of requests, so it responds to the intent more than to the surface form. Both changes point to fewer changes of fact.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The larger model is instruction-tuned and the small model is not.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Larger and instruction-tuned models tend to be more consistent across paraphrases of a factual question.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The sampling settings, the prompt and the rest of the chatbot stay the same, because the setup names the model as the only change.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for an absolute rate of change, not for a comparison with the old model.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The word \"now\" and the four answers, which all compare with the time before the replacement."
+    },
+    {
+      "reading": "The question asks about variation in the phrasing of the reply, not in the facts.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup and the question both say that the facts change."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Models of one family share most of their training text, so they share the same gaps and the same conflicting statements. Sensitivity to the prompt is also known to remain in large tuned models.",
+      "assumptions": [
+        "Consistency depends on the training text only, and not on size or tuning."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Similar text does not give equal recall. A larger model retains more facts from the same text, and tuning changes how it responds to a request. Sensitivity that remains is not sensitivity at the same rate.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A larger model has a wider command of language and can produce more varied text, so its replies can differ more between two wordings.",
+      "assumptions": [
+        "Variety of phrasing leads to variety of facts."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Variety of phrasing is not variety of facts. The question asks about the facts, and better recall makes those more stable.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Instruction tuning makes a model attend closely to the request, so a small change in the request can change the reply. A leading question can also push a tuned model to agree with the user.",
+      "assumptions": [
+        "The different wordings carry different instructions or a suggested answer."
+      ],
+      "contradictsScenario": true,
+      "standing": "edge-case",
+      "reason": "The argument holds when the wordings push toward different answers. The setup describes one question in different words, and tuning on many phrasings makes the model respond to the shared intent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Size improves recall of facts, and tuning exposes the model to many phrasings of the same kind of request. Both reduce the effect of the wording on the fact.",
+      "assumptions": [
+        "The general trend for larger and tuned models holds for this family.",
+        "The model is the only change in the chatbot."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The question asks what to expect, so the general trend is enough. The answer claims a reduction and does not claim that the problem ends.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"How often do you expect the stated facts to change with the wording now?\" asks for a rate, but each answer gives a comparison with the old model (\"As often as before\", \"More often\", \"Less often\"). The player learns only from the answers that a comparison is wanted.",
+      "recommendation": "Name the comparison in the question, for example with the words \"compared with the small model\" in place of \"now\"."
+    }
+  ],
+  "verdict": "keep"
+}

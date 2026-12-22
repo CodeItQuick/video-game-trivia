@@ -1,0 +1,64 @@
+{
+  "bank": "api-design-questions",
+  "file": "principal-api-architect.ts",
+  "seed": "1797969480065",
+  "questions": [
+    {
+      "position": 68,
+      "questionKey": "4YxWbWPhALQb",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "HTTP Semantics & Caching",
+        "HTTP Versions"
+      ],
+      "intent": {
+        "learningObjective": "Choose a test that separates the file order of one browser from the other causes of slow visual loading over HTTP/2.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a principal API architect",
+        "requiredKnowledge": [
+          "HTTP/2 sends many files over one connection",
+          "a fair comparison changes one thing"
+        ],
+        "essentialContext": [
+          "the pages are late in one browser",
+          "browsers ask for different orders",
+          "the server can choose the order",
+          "the suspicion is about the order"
+        ],
+        "misconceptionTested": "a comparison with HTTP/1.1 or with another browser shows the effect of the file order",
+        "evidenceClaimIds": [
+          "api_design-95"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A problem that starts after a move to HTTP/2 is tested by a return to HTTP/1.1.",
+            "whyPlausible": "The pages became late after the move, so the old protocol is a natural baseline.",
+            "whyIncorrect": "The two protocols differ in more than the file order, such as the number of connections. A difference does not show which part causes it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A faster browser with its own file order shows the effect of that order.",
+            "whyPlausible": "The two browsers do request different orders over the same protocol.",
+            "whyIncorrect": "Two browsers also differ in how they read and draw a page, so the comparison does not isolate the order.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A slow network shows if the file order is the cause.",
+            "whyPlausible": "The order of the files matters more when the bandwidth is low.",
+            "whyIncorrect": "Each page loads more slowly on a slow network, and the order is the same in both runs.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

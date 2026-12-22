@@ -1,0 +1,63 @@
+{
+  "bank": "frontend-questions",
+  "file": "ui-developer.ts",
+  "seed": "1797970029175",
+  "questions": [
+    {
+      "position": 94,
+      "questionKey": "ovmTjsyFuD8P",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Frameworks & Tooling",
+        "Library Updates"
+      ],
+      "intent": {
+        "learningObjective": "Predict how slowly websites move to a new release of a client-side library.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a UI developer",
+        "requiredKnowledge": [
+          "what a client-side library is",
+          "a library can call an API"
+        ],
+        "essentialContext": [
+          "the owner of each website picks the version",
+          "version 5 came out six months ago",
+          "the team wants to turn off the API that version 4 needs"
+        ],
+        "misconceptionTested": "most websites update a library within a few months of a new release",
+        "evidenceClaimIds": [
+          "frontend-78"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Most websites update a library within a few months of a new release.",
+            "whyPlausible": "A team with a regular update schedule does update that fast.",
+            "whyIncorrect": "Large measurements found a lag in the order of years, and few websites that update promptly.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Each website with active developers updates its libraries.",
+            "whyPlausible": "A website with no developers does stay on its old version.",
+            "whyIncorrect": "Active developers also leave old libraries in place. The measured share of prompt updates is far below half.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Websites receive a new library version with no action by the owner.",
+            "whyPlausible": "A website can use a link that always points to the newest version.",
+            "whyIncorrect": "The owner of each website picks its version, so a new release changes nothing until the owner acts.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

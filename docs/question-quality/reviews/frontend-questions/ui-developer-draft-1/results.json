@@ -1,0 +1,58 @@
+{
+  "bank": "frontend-questions",
+  "file": "ui-developer.ts",
+  "seed": "1797968856635",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.692Z",
+  "results": [
+    {
+      "bank": "frontend-questions",
+      "file": "ui-developer.ts",
+      "position": 94,
+      "questionKey": "OrLftP7xnNpi",
+      "tags": [
+        "Frameworks & Tooling",
+        "Library Updates"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.85,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The study is the well-known 2017 crawl of about 133,000 websites, and not another study of library lag.",
+          "resolvedBy": "The name or the authors and year of the study, or a description of its method and site list."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The study is the well-known 2017 crawl of about 133,000 websites, and not another study of library lag.",
+          "resolvedBy": "The name or the authors and year of the study, or a description of its method and site list."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question refers to a different, smaller study of library lag, for example one that crawled only the top 10,000 or so sites.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "The identity of the study, or its method and site list."
+        }
+      ],
+      "inferredObjective": "The player recalls the sample size of one specific published study. The setup suggests a skill in the appraisal of evidence, but the question does not test that skill.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

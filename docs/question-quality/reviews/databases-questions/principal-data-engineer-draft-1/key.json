@@ -1,0 +1,63 @@
+{
+  "bank": "databases-questions",
+  "file": "principal-data-engineer.ts",
+  "seed": "1797968854373",
+  "questions": [
+    {
+      "position": 82,
+      "questionKey": "eYK8RfdvHTid",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Storage & Durability",
+        "Buffer Pool"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the memory that automatic buffer-pool tuning saves across a large database fleet.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a principal data engineer",
+        "requiredKnowledge": [
+          "what a buffer pool is",
+          "what an OLTP database is"
+        ],
+        "essentialContext": [
+          "the pools were configured manually",
+          "the tuning was automatic for each instance",
+          "response times stayed within limits"
+        ],
+        "misconceptionTested": "most of a manually sized buffer pool is waste",
+        "evidenceClaimIds": [
+          "databases-73"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Manual sizes are already near the best value.",
+            "whyPlausible": "Experienced administrators do size the pools with care.",
+            "whyIncorrect": "The tuning cut 17 percent of the memory, so the manual sizes were not that close.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Half of a manually sized pool is unused.",
+            "whyPlausible": "People do add a large safety margin when they set a size by hand.",
+            "whyIncorrect": "The measured saving was 17 percent, about a third of this value.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A buffer pool gives almost no benefit, so tuning can remove most of it.",
+            "whyPlausible": "Some instances of a large fleet have very little load.",
+            "whyIncorrect": "The measured saving across the fleet was 17 percent.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

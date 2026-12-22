@@ -1,0 +1,43 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "senior.ts",
+  "seed": "1797970010470",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:08:59.929Z",
+  "results": [
+    {
+      "bank": "ai-code-review-questions",
+      "file": "senior.ts",
+      "position": 81,
+      "questionKey": "njSUgVEaCU3d",
+      "tags": [
+        "Pull Request Outcomes",
+        "Conflict Rates"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks if the result of the study applies to the repository of the team.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup states the conclusion: the other 72 percent of the merges in the study are safe. A local conflict rate says nothing about the safety of those merges."
+        }
+      ],
+      "inferredObjective": "The player knows that a merge without a textual conflict can still break the code, and can name the measurement that shows how often this happens.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}
