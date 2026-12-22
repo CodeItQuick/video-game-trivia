@@ -2,13 +2,13 @@
 //
 // `corrects` names the fixture. An agent wrote each version from the ledger row of the
 // claim in `evidenceClaimIds`, to remove the defects of the fixture. No bank holds these
-// questions. The user approved nine on 2026-12-22: `approvedByUser` is true. On the same
-// day, the user approved new wrong answers for four of the nine (QUIZ-1276): API
+// questions. The user approved all ten on 2026-12-22: `approvedByUser` is true. On the same
+// day, the user approved new wrong answers for four of the ten (QUIZ-1276): API
 // documentation, Recently released API, External guardrails and Regenerated tests.
 //
-// Each of the ten got the verdict `keep` from `reviewer-brief-6`. Privacy policies waits
-// for the approval of the user. One review of two says that its key is the only broad and
-// skeptical answer, so a person can guess it.
+// Each of the ten got the verdict `keep` from `reviewer-brief-6`. The user approved
+// Privacy policies with a known weak point: one review of two says that its key is the only
+// broad and skeptical answer, so a person can guess it.
 //
 // The file has the shape of a bank, so `npm run blind-questions` and the gates read it.
 const correctedQuestions = [
@@ -283,7 +283,7 @@ const correctedQuestions = [
     },
     {
         corrects: 'Privacy policies',
-        approvedByUser: false,
+        approvedByUser: true,
         format: 'standard',
         setup: 'In 2025, your colleague compares six US companies that develop AI models. For each one, your colleague reads the public privacy policy of its consumer chat product. The goal is a table of how each company stores and uses chats.',
         question: 'What do you expect to find in the policies?',

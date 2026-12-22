@@ -380,9 +380,10 @@ wider than its evidence" of Replit debugging. Each fixture has
 one candidate for four rows. The alternates are `ai-workflow-questions/mid.ts#83` for
 AI productivity, `context-retrieval-questions/junior.ts#64` for API documentation,
 `prompting-questions/staff.ts#68` for Model stability, and
-`agent-specs-questions/junior.ts#52` and `#1` for Ambiguous tickets. The user approved nine
-corrected versions on 2026-12-22 (QUIZ-1264). The user must confirm each match and approve each corrected
-version before this ticket is done.
+`agent-specs-questions/junior.ts#52` and `#1` for Ambiguous tickets. The user approved all
+ten corrected versions on 2026-12-22 (QUIZ-1264, QUIZ-1276). Privacy policies was the last
+one, and the user approved it with its known weak point: its key is the only skeptical
+answer. The user must still confirm each match before this ticket is done.
 
 **Value alone:** ten known defects have a file that a check can be run against.
 
@@ -1582,8 +1583,8 @@ the answer.
 **Type:** Spike | **Priority:** P1 | **Status:** ✅ Done
 **Shipped:** 2026-12-22. `docs/question-quality/fixtures/corrected-questions.ts` holds the ten
 corrected versions, and the user approved nine. `reviewer-brief-4` gave `keep` to 4 of 10 on
-its first pass and to 9 of 10 after more drafts. Privacy policies stays unapproved, as a
-question that is known to fail.
+its first pass and to 9 of 10 after more drafts. The user approved Privacy policies later on
+the same day, with its known weak point.
 **Discovered by:** the skill evaluation for QUIZ-1222 on 2026-12-22. Ten fresh
 reviewers read the ten fixtures of QUIZ-1198, and each one gave `reword` or `replace`.
 
@@ -1618,7 +1619,7 @@ Privacy policies has a real `major` finding: its key is the only broad and skept
 AI productivity got a second review, because the first one stated a factual defect. The
 ledger row supports the key, so the investigation cleared it.
 
-**The user approved nine on 2026-12-22:** all except Privacy policies.
+**The user approved nine on 2026-12-22,** and Privacy policies later on the same day.
 
 **Value alone:** a `reword` verdict is worth the time to read, because a good
 question gets `keep`.
@@ -1801,8 +1802,8 @@ wrong answer, and each got `keep` from `reviewer-brief-6` in two runs of two. Qu
 did not change. The present ten have ten `keep` verdicts, and questions 1, 6 and 7 have one
 run each. The reviews are in
 `docs/question-quality/reviews/fixtures/corrected-questions-brief-6-redraft/` and
-`corrected-questions-brief-6-redraft-again/`. Privacy policies still waits for the approval
-of the user, in QUIZ-1198.
+`corrected-questions-brief-6-redraft-again/`. The user approved Privacy policies later on
+the same day, as it is.
 **Discovered by:** the measurement of `reviewer-brief-6` for QUIZ-1274 on 2026-12-22.
 
 The user approved the ten corrected questions when the brief asked for one credible wrong
