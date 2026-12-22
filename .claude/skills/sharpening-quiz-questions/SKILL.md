@@ -107,7 +107,7 @@ Three rules:
 2. **Match the voice.** If the others are active, `c` is active. Passive voice in one option is almost always the scar of a length edit.
 3. **Match the opening.** All four should open the same way: all bare verbs, or all `A/An <noun>`, or all full clauses. Mixing one in is the tell.
 
-The block above is the invalid example for all three rules. The valid `c` for that block keeps the connector, the voice and the opening of the other three:
+The block above is the invalid example for rule 2. A `c` that says `so` where the others say `since` is the invalid example for rule 1, and a `c` that opens with a bare verb is the one for rule 3. The valid `c` for that block keeps the connector, the voice and the opening of the other three:
 
 ```
 c: 'Property-based testing, since it checks rules against generated inputs'
