@@ -1,6 +1,6 @@
 {
     "severity": {
-        "QQ033": "Error"
+        "QQ033": "Warning"
     },
     "settings": {
         "tolerance": {
@@ -9,7 +9,7 @@
             "cap": 7.5
         },
         "relativeAfter": "^ (?:faster|slower|more|less|fewer|higher|lower|longer|shorter|greater|smaller|larger|cheaper|increase|decrease|reduction|drop|gain|improvement|rise|fall|boost|speedup|relative)\\b",
-        "relativeBefore": "\\b(?:rose|fell|grew|dropped|increased|decreased|reduced|improved|cut|raised|lowered|shrank|declined|by)\\s*$",
+        "relativeBefore": "\\b(?:rose|fell|grew|dropped|increased|decreased|reduced|improved|cut|raised|lowered|shrank|declined)\\s*$",
         "relativeQuestion": "\\b(?:how much|by how much) (?:faster|slower|more|less|fewer|higher|lower|longer|shorter|larger|smaller|better|worse|cheaper)\\b|\\bby how much\\b|\\bwhat (?:speedup|speed-up|reduction|increase|improvement|gain|drop)\\b",
         "shareQuestion": "\\b(?:what|which) (?:share|proportion|fraction|percentage|percent|part)\\b|\\bhow many of\\b",
         "notWhole": [
@@ -29,7 +29,8 @@
             "them",
             "it"
         ],
-        "version": "\\b(?:GPT|Claude|Gemini|Llama|Codex|Copilot|version|v\\d|release)\\b",
+        "wholeEnds": "(?:^|\\s)(?:and|or|but|while|when|where|which|that|who|in|on|at|with|for|from|to|by|against|is|are|was|were|had|has|have)(?![\\w-]).*$",
+        "version": "\\b(?:(?:GPT|Claude|Gemini|Llama|Codex|version)(?:[ -]?(?:Sonnet|Opus|Haiku|Code))?[ -]?\\d|v\\d)",
         "negations": [
             "neither",
             "nor",
@@ -83,7 +84,7 @@
             "exceeded",
             "exceeding"
         ],
-        "models": "\\b(?:models?|LLMs?|GPT|Claude|Gemini|Llama|Codex|Copilot|Cursor|agents?)\\b"
+        "models": "\\b(?:(?<!\\b(?:prediction|predictive|clinical|mental|cost|data|memory|process|maturity|risk|threat) )models?(?! generation applies)|(?<!\\bno )LLMs?|GPT|Claude|Gemini|Llama|Codex|Copilot|Cursor|agents?)\\b"
     },
     "accepted": []
 }

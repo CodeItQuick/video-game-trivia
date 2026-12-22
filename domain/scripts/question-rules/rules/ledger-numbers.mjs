@@ -15,8 +15,10 @@
 // - A claim about models that names a year was measured then. A question with no date or
 //   version goes to review, because only a reader knows if the year changes the result.
 // - A count with no unit, such as "nine studies", is not compared.
-// - The rule gives an Error only when the claim column holds one number in the unit of the key,
+// - The rule gives a Warning only when the claim column holds one number in the unit of the key,
 //   with no "no" or "not" before it. Every other case that it cannot decide goes to review.
+// - It gives no Error: the one number of a claim can measure something else than the key does,
+//   such as the top two against the middle four, and only a reader sees that.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { URL } from 'node:url';
@@ -54,11 +56,11 @@ export function keyClaims({ raw, bank, file, index }, claimsOf) {
 }
 
 // "60 of the 100 prompts", and not "pass@200 of 77.0 percent", whose 77.0 is the measure.
-const COUNT_OF = /(?<![\w@.])(\d+) of (?:the )?(\d+)(?![.\d]| ?(?:%|percent|points)\b)/g;
+const COUNT_OF = /(?<![\w@.])(\d+) of (?:the )?(\d+)(?!\.?\d| ?(?:%|percent|points)\b)/g;
 const JOINS = [', and', ',', ' and', ' or', ' to', ' against', ' vs.', ' vs', ' versus'].map(join => join.replace('.', String.raw`\.`));
-const UNITS_AFTER = ['%', 'percentage points', 'percent', 'points', 'ms', 'seconds', 'minutes', 'hours', 'days', 'weeks', 'times', 'x'];
+const UNITS_AFTER = ['percentage points', 'percent', 'points', 'ms', 'seconds', 'minutes', 'hours', 'days', 'weeks', 'times', 'x'];
 // A bare number, not a year, that a joined number with a unit follows.
-const UNIT_AFTER = new RegExp(String.raw`(?<![\d.])((?!(?:19|20)\d\d\b)\d+(?:\.\d+)?)(?=(?:${JOINS.join('|')}) (?:about |around )?\d+(?:\.\d+)? ?(${UNITS_AFTER.join('|')})\b)`, 'g');
+const UNIT_AFTER = new RegExp(String.raw`(?<![\d.])((?!(?:19|20)\d\d\b)\d+(?:\.\d+)?)(?=(?:${JOINS.join('|')}) (?:about |around )?\d+(?:\.\d+)? ?(%|(?:${UNITS_AFTER.join('|')})\b))`, 'g');
 
 /**
 The text with the forms the reader does not know. "60 of the 100 prompts" is a share, as "60
@@ -74,17 +76,21 @@ function normalized(text) {
     return result;
 }
 
-function changeOf(text, { start, end }, settings) {
+// "Differed by 20 percent" is a change, and "used by 61 percent of the teams" is a share.
+function changeOf(text, { start, end, isCount }, settings) {
     const before = text.slice(0, start);
     const after = text.slice(end);
     if (new RegExp(settings.relativeAfter, 'i').test(after) || new RegExp(settings.relativeBefore, 'i').test(before)) {return RELATIVE;}
-    return /^ of\b/i.test(after) ? 'share' : undefined;
+    if (isCount || /^ of\b/i.test(after)) {return 'share';}
+    return /^by\b/i.test(text.slice(start, end)) ? RELATIVE : undefined;
 }
 
 const stem = word => word.toLowerCase().replace(/['’]s?$/, '').replace(/s$/, '');
 
-function wholeOf(text, { end }, settings) {
-    const words = /^ of ((?:[\w'’-]+ ?){1,4})/i.exec(text.slice(end))?.[1].trim().split(' ') ?? [];
+// "61 percent of the prompts" and "60 out of 100 prompts" count prompts.
+function wholeOf(text, { end, isCount }, settings) {
+    const phrase = (isCount ? /^ (?:of )?((?:[\w'’-]+ ?){1,4})/i : /^ of ((?:[\w'’-]+ ?){1,4})/i).exec(text.slice(end))?.[1] ?? '';
+    const words = phrase.replace(new RegExp(settings.wholeEnds, 'i'), '').split(' ').filter(Boolean);
     const content = words.filter(word => !settings.notWhole.includes(word.toLowerCase()));
     return content.slice(0, 2);
 }
@@ -115,7 +121,7 @@ function derivedOf(text, quantities) {
     });
 }
 
-const NEGATED = /\b(?:no|not|never|none|neither|nor|without)\b(?:\W+\w+){0,5}\W*$/i;
+const NEGATED = /\b(?:no|not|never|none|neither|nor|without|cannot|\w+n['’]t)\b(?:\W+\w+){0,5}\W*$/i;
 
 function numbersOf(claim, settings) {
     return [['claim', claim.claim], ['boundary', claim.boundary]].flatMap(([column, original]) => {
@@ -152,13 +158,17 @@ const decimalsOf = number => String(number).split('.', 2)[1]?.length ?? 0;
 const rounded = (number, decimals) => Number(number.toFixed(decimals));
 
 /**
-How far a rounded answer reaches: `fraction` of its number, and for a percentage at least
-`floor` and at most `cap` points. "About 3 percent" reaches 0.6 points, and "about half" 7.5.
+How far a rounded answer can be from a measured number: `fraction` of the measured number, and
+for a percentage at least `floor` and at most `cap` points. An answer to 4 percent is within 0.8
+points, and an answer to 61 percent within 7.5.
 */
 function toleranceOf({ unit, low, high }, { tolerance }) {
     const share = tolerance.fraction * Math.max(Math.abs(Number.isFinite(low) ? low : 0), Math.abs(Number.isFinite(high) ? high : 0));
     return SHARES.has(unit) ? Math.min(tolerance.cap, Math.max(tolerance.floor, share)) : share;
 }
+
+// 3 - 2.4 is more than 0.6 in a double, so a limit has room for the last digits.
+const isNear = (answer, measured, settings) => Math.abs(measured.low - answer.low) <= toleranceOf(measured, settings) + 1e-9;
 
 function inside(measured, range) {
     const isLowIn = measured.low > range.low || (measured.low === range.low && (!range.isLowOpen || Boolean(measured.isLowOpen)));
@@ -175,7 +185,7 @@ function meets(measured, range) {
 // "About 5 to 6 percent" reaches past its ends. A limit in a claim, such as "no more than 5
 // percent", is met by "under 5 percent".
 function keyRange(key, measured, settings) {
-    const reach = key.isApproximate ? toleranceOf(key, settings) : 0;
+    const reach = key.isApproximate ? toleranceOf(measured, settings) : 0;
     const range = { ...key, low: key.low - reach, high: key.high + reach };
     return isPoint(measured) ? range : { ...range, isLowOpen: false, isHighOpen: false };
 }
@@ -188,7 +198,7 @@ function holds(key, measured, settings) {
     if (key.kind === 'range') {return inside(measured, keyRange(key, measured, settings));}
     if (!isPoint(measured)) {return;}
     if (key.kind === 'exact') {return rounded(measured.low, decimalsOf(key.low)) === key.low;}
-    return Math.abs(measured.low - key.low) <= toleranceOf(key, settings);
+    return isNear(key, measured, settings);
 }
 
 /**
@@ -200,14 +210,13 @@ function alsoHolds(wrong, key, measured, settings) {
     if (!isPoint(measured)) {return wrong.kind === 'range' && inside(measured, wrong);}
     if (wrong.kind === 'range') {return meets(measured, wrong);}
     if (wrong.kind === 'exact') {return rounded(measured.low, decimalsOf(wrong.low)) === wrong.low;}
-    const isNear = Math.abs(measured.low - wrong.low) <= toleranceOf(wrong, settings);
     const isNoFarther = !isPoint(key) || Math.abs(measured.low - wrong.low) <= Math.abs(measured.low - key.low);
-    return isNear && isNoFarther;
+    return isNear(wrong, measured, settings) && isNoFarther;
 }
 
 /**
 The one number of the claim column, read and not derived, with no negation before it. In `unit`
-when it is given. Only this number can make an Error.
+when it is given. Only this number can make a Warning.
 */
 function soleOf(measured, unit) {
     const inClaim = measured.filter(one => !one.isPlain && !one.isDerived && one.column === 'claim' && (unit === undefined || one.unit === unit));
@@ -256,13 +265,22 @@ function isClearMiss(key, numbers, measured, settings) {
     return numbers.length === 1 && numbers[0] === only && !plainHeld && holds(key, only, settings) === false;
 }
 
+// "About 59 percent of prompts" and "about 60 percent" count the same. "Slower" and "faster" do not,
+// and two answers that each name a different noun do not.
+function countSame(one, two, { directions }) {
+    const directionsOf = words => words.filter(word => directions.includes(word)).join(',');
+    const nounsOf = words => words.filter(word => !directions.includes(word)).join(',');
+    const nouns = [nounsOf(one.words), nounsOf(two.words)];
+    return directionsOf(one.words) === directionsOf(two.words) && (nouns[0] === nouns[1] || nouns.includes(''));
+}
+
 function heldIssues(question, key, held, settings) {
     // A key that holds two numbers of the claim does not say which one it means.
     if (held.length !== 1) {return [];}
     const [measured] = held;
-    const sameWords = WRONG.map(slot => ({ slot, ...answerOf(question.options[slot], settings) }))
-        .filter(one => one.only?.unit === key.unit && one.only.words.join(',') === key.words.join(','));
-    return sameWords
+    const comparableAnswers = WRONG.map(slot => ({ slot, ...answerOf(question.options[slot], settings) }))
+        .filter(one => one.only?.unit === key.unit && countSame(one.only, key, settings));
+    return comparableAnswers
         .filter(wrong => alsoHolds(wrong.only, key, measured, settings))
         .map(wrong => ({ field: wrong.slot, message: `the answer '${wrong.answer}' holds '${measured.text}' of the claim ${measured.claimId}, as the key does` }));
 }
