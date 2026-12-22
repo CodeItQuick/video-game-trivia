@@ -5,7 +5,8 @@
 //
 // A target is a bank file, a folder, or one question such as rookie.ts#3. With no
 // target, the command checks each bank. With `--since`, it checks only the questions
-// that are new or changed since the branch left that ref.
+// that are new or changed since the branch left that ref. A change to any field counts, because
+// the rules read the explanation and the format too.
 //
 // It exits 1 when an Error is present, 0 for a Warning or a Review only, and 2 when it
 // cannot run. Plain Node runs it, with no build and no node_modules. No rule calls an
@@ -15,7 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { mergeBase, questionsAt } from './bank-history.mjs';
 import { checkBanks, loadRules } from './question-rules/engine.mjs';
-import { bankFolders, readBanks, wordsOf } from './read-bank.mjs';
+import { bankFolders, readBanks } from './read-bank.mjs';
 
 const REPOSITORY = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ONE_QUESTION = /^(.+\.ts)#(\d+)$/;
@@ -38,11 +39,13 @@ function changedSince(root, gitReference, questions) {
     const byFile = Map.groupBy(questions, one => one.file);
     const changed = [...byFile].flatMap(([file, now]) => {
         const base = questionsAt(root, commit, path.resolve(file), now.map(one => one.raw));
-        const baseWords = new Set(base.map(raw => wordsOf(raw)));
-        return now.filter(one => !baseWords.has(wordsOf(one.raw)));
+        const baseTexts = new Set(base.map(raw => JSON.stringify(raw)));
+        return now.filter(one => !baseTexts.has(JSON.stringify(one.raw)));
     });
     return new Set(changed);
 }
+
+const placeOf = one => `${path.resolve(one.file)}#${one.index}`;
 
 function textOf({ questionCount, issues, reports, surveys }) {
     const lines = issues.map(one => {
@@ -69,15 +72,17 @@ async function main() {
     const root = path.resolve(values.root ?? REPOSITORY);
     const rules = await loadRules(values.rule?.split(','));
     const targets = (positionals.length > 0 ? positionals : bankFolders(root)).map(target => banksOf(target));
-    const all = targets.flatMap(one => one.questions);
+    // Two targets can hold the same question, such as a file and its folder.
+    const all = new Map(targets.flatMap(one => one.questions).map(one => [placeOf(one), one])).values().toArray();
+    const askedPlaces = new Set(targets.flatMap(one => one.questions.filter(question => one.isAsked(question)).map(question => placeOf(question))));
     const changed = values.since === undefined ? undefined : changedSince(root, values.since, all);
-    const asked = new Set(targets.flatMap(one => one.questions.filter(question => one.isAsked(question) && (changed?.has(question) ?? true))));
+    const asked = new Set(all.filter(one => askedPlaces.has(placeOf(one)) && (changed?.has(one) ?? true)));
 
     const pathInRepository = file => path.relative(root, path.resolve(file)).replaceAll('\\', '/');
     const result = {
         questionCount: asked.size,
         ...checkBanks(rules, all, { isAsked: one => asked.has(one), pathInRepository }),
-        surveys: targets.flatMap(one => one.surveys.map(file => pathInRepository(file))),
+        surveys: [...new Set(targets.flatMap(one => one.surveys.map(file => pathInRepository(file))))],
     };
     console.log(values.json ? JSON.stringify(result, undefined, 2) : textOf(result));
     return result.issues.some(one => one.severity === 'Error' && !one.accepted) ? 1 : 0;

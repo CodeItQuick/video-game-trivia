@@ -130,4 +130,5 @@ Import these. Do not write them again.
 | Sentences of a text, and the words, commas and clauses of a sentence | `sentencesOf` and `countsOf` of `stem-stats.mjs` in the same folder |
 | The four answer letters | `DISPLAYED` of `domain/scripts/read-bank.mjs` |
 
-The ids QQ027, QQ028, QQ029 and QQ031 are in use in `domain/scripts/check-questions.ts`.
+The ids QQ027, QQ028, QQ029 and QQ031 are in use in `domain/scripts/check-questions.ts`, and QQ030
+in `compare-objectives.mjs` of the `reviewing-question-clarity` skill.

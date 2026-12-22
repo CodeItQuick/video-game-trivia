@@ -85,6 +85,26 @@ describe('node domain/scripts/question-rules.mjs', { timeout: 30_000 }, () => {
         });
     });
 
+    it('checks a question again when only its explanation changed', () => {
+        writeBank([clean, twice]);
+        git('init', '--quiet', '--initial-branch=main');
+        git('add', '.');
+        git('commit', '--quiet', '--no-verify', '-m', 'step');
+        writeBank([{ ...clean, explanation: 'Because three is one.' }, twice]);
+
+        const { stdout } = run('--since', 'main', '--rule', 'QQ001');
+
+        expect(stdout).toBe('\n1 question(s) checked, 0 issue(s), 0 accepted\n');
+    });
+
+    it('checks a question one time when two targets hold it', () => {
+        writeBank([twice, clean]);
+
+        const { stdout } = run('--rule', 'QQ001', 'domain/src/area-questions/rookie.ts#1', 'domain/src/area-questions');
+
+        expect(stdout).toContain('2 question(s) checked, 1 issue(s), 0 accepted');
+    });
+
     it.each([
         ['a ref that git does not know', ['--since', 'nowhere'], "'nowhere' is not one"],
         ['a rule that does not exist', ['--rule', 'QQ999'], 'no rule has the id QQ999'],
