@@ -47,6 +47,23 @@ That is form, not substance — use `sharpening-quiz-questions`, which owns it.
 Run this one first. It decides what an item should be about; the other decides
 how it should read.
 
+## Place in the question workflow
+
+`docs/question-quality/workflow.md` shows the whole route from a research claim
+to a reviewed question. This skill is step 1.
+
+- **Owns:** the work-style items, and the evidence for each work-style factor.
+- **Input:** one work-style factor and its 11 items.
+- **Output:** a cited note in `docs/research/work-style/`, with a verdict for each item.
+- **Next:** `sharpening-quiz-questions` for the form of an item, after an instruction to
+  apply the verdicts. `validate-bank.mjs` is the check.
+
+**When two rules conflict, `docs/question-quality/precedence.md` decides.** The
+order is: factual correctness, exactly one defensible answer, sufficient
+information, comprehension, practical relevance, distractor quality, resistance
+to guesses, brevity, consistent style. A lower requirement never overrides a
+higher one. Report a conflict that you cannot resolve. Do not pick silently.
+
 ## Invariants
 
 These break silently. Check them before and after any edit, with

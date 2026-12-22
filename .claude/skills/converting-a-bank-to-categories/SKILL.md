@@ -62,6 +62,23 @@ wiring a new quiz into the app (`adding-a-quiz`).
 A conversion normally runs *alongside* a ledger, not after it. Which one goes
 first is decided in step 1 and is the single most consequential choice here.
 
+## Place in the question workflow
+
+`docs/question-quality/workflow.md` shows the whole route from a research claim
+to a reviewed question. This skill is step 2.
+
+- **Owns:** the categories of a bank, its topic picker, and the size of each authoring round.
+- **Input:** a bank with free tags, and its ledger.
+- **Output:** `<area>-categories.ts`, two tags a question, and the guards of the bank.
+- **Next:** `keying-a-bank-to-its-ledger` for the evidence of each new question, then
+  `sharpening-quiz-questions` for its words. `bank-grid.mjs` is the check.
+
+**When two rules conflict, `docs/question-quality/precedence.md` decides.** The
+order is: factual correctness, exactly one defensible answer, sufficient
+information, comprehension, practical relevance, distractor quality, resistance
+to guesses, brevity, consistent style. A lower requirement never overrides a
+higher one. Report a conflict that you cannot resolve. Do not pick silently.
+
 ## Scope
 
 **In:** the vocabulary, the retag, the bank guard test, and the picker, for a

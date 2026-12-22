@@ -41,6 +41,32 @@ dimension set, and that repetition stays inside the file you started on. To
 revise a second file, prompt first and start again. A run that walks a directory
 produces a diff nobody can review.
 
+## Place in the question workflow
+
+`docs/question-quality/workflow.md` shows the whole route from a research claim
+to a reviewed question. This skill is step 4.
+
+- **Owns:** the words of a question and its answers.
+- **Input:** one bank file, and the claim that each question keys. `keying-a-bank-to-its-ledger` owns that link.
+- **Output:** the revised `RawQuestion` text of that file, and the gate counts before and after.
+- **Next:** the checks of step 5 on that page. After them comes the blind review of
+  `reviewing-question-clarity`. QUIZ-1222 makes that skill, so until it exists the
+  checks are the last step.
+
+**When two rules conflict, `docs/question-quality/precedence.md` decides.** The
+order is: factual correctness, exactly one defensible answer, sufficient
+information, comprehension, practical relevance, distractor quality, resistance
+to guesses, brevity, consistent style. A lower requirement never overrides a
+higher one. Report a conflict that you cannot resolve. Do not pick silently.
+
+Three edits are never allowed, whatever a gate reports:
+
+- Do not remove necessary context to reach a word count. Use a wider format, or
+  report the flag.
+- Do not change a fact to make a sentence easier to read. Split the sentence.
+- Do not write a defective distractor to reach an answer length. Filler, a
+  changed meaning, and an answer that is also true are all defects.
+
 ## Hard Constraints
 
 These are not dimensions to trade off against each other. Every question must satisfy both, on every pass.
@@ -344,10 +370,10 @@ Not for: single one-off questions (just write them carefully), or files that alr
 |---|---|
 | Can the answer be guessed from form? | Is the evidence reaching the player? |
 | One bank's `RawQuestion` text | The whole cycle: ledger, grading, four tiers |
-| Never opens the ledger | Owns `ENABLED_AREAS` and the `Questions` column |
+| Reads the claim that a question keys, and never grades a claim | Owns `ENABLED_AREAS` and the `Questions` column |
 | `short-form-stats.mjs` and four more | `validate-citation-wiring.mjs` |
 
-Short-Form Conversion below is step 5 of that skill. Two things it does not tell
+Short-Form Conversion above is step 5 of that skill. Two things it does not tell
 you and that skill does: converting a bank straight after an L1 research pass
 gives you no `folklore` claims to draw distractors from, and the gate loop moves
 flags rather than clearing them — trimming an option to the word cap regularly

@@ -50,6 +50,23 @@ full of references that resolve to nothing at runtime, which is the state
 | Any registered quiz | Technical practice areas | `work_style` only | Any `RawQuestion` bank |
 | Registry, factory, views, build | Claims ledger | Research note | Rewrites |
 
+## Place in the question workflow
+
+`docs/question-quality/workflow.md` shows the whole route from a research claim
+to a reviewed question. This skill is step 1.
+
+- **Owns:** the technical research claims, and the grade of each claim.
+- **Input:** one area, and its ledger in `docs/research/practice/` if one exists.
+- **Output:** a graded ledger that `validate-ledger.mjs` passes, and a list of flagged questions.
+- **Next:** `converting-a-bank-to-categories` for a bank with free tags, or
+  `keying-a-bank-to-its-ledger` to link the questions to the claims.
+
+**When two rules conflict, `docs/question-quality/precedence.md` decides.** The
+order is: factual correctness, exactly one defensible answer, sufficient
+information, comprehension, practical relevance, distractor quality, resistance
+to guesses, brevity, consistent style. A lower requirement never overrides a
+higher one. Report a conflict that you cannot resolve. Do not pick silently.
+
 ## Scope
 
 **In, in priority order:** `devops`, `software_testing`, `code_quality`,

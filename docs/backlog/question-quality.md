@@ -137,7 +137,14 @@ uses.
 ---
 
 ### QUIZ-1196 · Show the question workflow on one page, with the inputs and outputs of each skill
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `docs/question-quality/workflow.md` shows the six steps from a
+research claim to a reviewed question, with the owner, the input, the output, the check
+and the next step of each. Each of the five question skills has a section 'Place in the
+question workflow' with the same four facts. The page names `reviewing-question-clarity`
+as step 6, and says that QUIZ-1222 makes it. The two seam tables said that
+`sharpening-quiz-questions` never opens the ledger, and its conversion steps read it.
+The tables now say that it reads a claim and never grades one.
 **Discovered by:** the user's specification on 2026-12-21, section E89.3.
 
 The seams between the skills are in tables inside each skill. No page shows the
@@ -162,7 +169,12 @@ next.
 ---
 
 ### QUIZ-1197 · Give every question skill one quality precedence
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `docs/question-quality/precedence.md` holds the table, one
+example for each of the eight neighbor pairs, the three edits that are never allowed,
+and the four items of a conflict report. Each of the five question skills links to it
+and gives the order in one sentence. `sharpening-quiz-questions` also lists the three
+edits.
 **Discovered by:** the user's specification on 2026-12-21, section E89.4. The
 length gate of `sharpening-quiz-questions` already pushes a gloss out of an
 answer, and its text warns against that.
@@ -1749,8 +1761,8 @@ one is written.
 |----|-------|------|----------|-----------|
 | QUIZ-1194 | Check the question skill files with one command | E89 Question Authoring Skill Maintenance | P0 | Yes |
 | QUIZ-1195 | Remove the six-answer examples and the rules that disagree | E89 Question Authoring Skill Maintenance | P0 | Yes |
-| QUIZ-1196 | Show the question workflow on one page, with the inputs and outputs of each skill | E89 Question Authoring Skill Maintenance | P0 | No |
-| QUIZ-1197 | Give every question skill one quality precedence | E89 Question Authoring Skill Maintenance | P0 | No |
+| QUIZ-1196 | Show the question workflow on one page, with the inputs and outputs of each skill | E89 Question Authoring Skill Maintenance | P0 | Yes |
+| QUIZ-1197 | Give every question skill one quality precedence | E89 Question Authoring Skill Maintenance | P0 | Yes |
 | QUIZ-1198 | Record the ten reviewed questions as fixtures, each with its defect and a corrected version | E101 Question Quality Regression Suite | P0 | No |
 | QUIZ-1199 | Keep a set of 100 questions, with a part that no rule is tuned on | E101 Question Quality Regression Suite | P0 | No |
 | QUIZ-1200 | Measure the deterministic checks against the set | E101 Question Quality Regression Suite | P1 | No |

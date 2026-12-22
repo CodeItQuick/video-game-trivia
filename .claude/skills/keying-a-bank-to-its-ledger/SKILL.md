@@ -46,7 +46,7 @@ into the app (that is `adding-a-quiz`).
 |---|---|---|
 | What does the evidence say? | Is the evidence reaching the player? | Can the answer be guessed from form? |
 | The ledger | The wiring between them | The `RawQuestion` text |
-| Stops before `domain/src/` | Owns `ENABLED_AREAS` and the reference column | Never opens the ledger |
+| Stops before `domain/src/` | Owns `ENABLED_AREAS` and the reference column | Reads the keyed claim, and never grades a claim |
 | `validate-ledger.mjs` | `validate-citation-wiring.mjs` | `short-form-stats.mjs` and four more |
 
 Use all three in order. This one is the checklist that spans them.
@@ -58,6 +58,24 @@ area with no ledger must open one *before* its retag, because `claim-budget.mjs`
 reads a ledger and the first tags together and reports nothing without both. An
 area that already has a ledger retags first. That table lives in step 1 of the
 other skill.
+
+## Place in the question workflow
+
+`docs/question-quality/workflow.md` shows the whole route from a research claim
+to a reviewed question. This skill is step 3.
+
+- **Owns:** the link from a question to its evidence: the `Questions` column of a ledger
+  and `ENABLED_AREAS`.
+- **Input:** a ledger at L2 or better from `evidence-based-practice-questions`, and one bank.
+- **Output:** a `Questions` reference for each keyed claim, and citations that reach the player.
+- **Next:** `sharpening-quiz-questions` for the words of each question.
+  `validate-citation-wiring.mjs` is the check.
+
+**When two rules conflict, `docs/question-quality/precedence.md` decides.** The
+order is: factual correctness, exactly one defensible answer, sufficient
+information, comprehension, practical relevance, distractor quality, resistance
+to guesses, brevity, consistent style. A lower requirement never overrides a
+higher one. Report a conflict that you cannot resolve. Do not pick silently.
 
 ## Scope
 

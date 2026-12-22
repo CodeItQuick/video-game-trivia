@@ -1,0 +1,67 @@
+# The question workflow
+
+This page shows the route from a research claim to a reviewed question. Each
+step has one skill that owns it. QUIZ-1196 wrote it on 2026-12-22.
+
+When two rules of these skills ask for opposite edits,
+[precedence.md](precedence.md) says which rule wins.
+
+## The route
+
+```mermaid
+flowchart TD
+    A[Step 1: Research a claim] --> B[Step 2: Group the bank into categories]
+    B --> C[Step 3: Link a question to its evidence]
+    C --> D[Step 4: Write the words of the question]
+    D --> E[Step 5: Run the checks]
+    E --> F[Step 6: Review the question blind]
+    F -->|reword| D
+    F -->|keep| G[The question is reviewed]
+```
+
+Text form: research a claim, group the bank into categories, link a question to
+its evidence, write the words, run the checks, review the question blind. A
+review that asks for new words sends the question back to step 4.
+
+## The steps
+
+| Step | Skill | Owns | Input | Output | Check | Next |
+|---|---|---|---|---|---|---|
+| 1 | `evidence-based-practice-questions` | The technical research claims | An area, and its ledger if one exists | A graded ledger in `docs/research/practice/<area>.md` | `validate-ledger.mjs` | Step 2 for a bank with free tags, or step 3 |
+| 1 | `research-backed-questions` | The work-style items | One work-style factor | A cited note in `docs/research/work-style/<factor>.md`, and a verdict for each item | `validate-bank.mjs` | Step 4, on an instruction to apply |
+| 2 | `converting-a-bank-to-categories` | The categories of a bank, and its topic picker | A bank with free tags, and its ledger | `<area>-categories.ts`, two tags a question, and the size of each authoring round | `bank-grid.mjs` | Step 3 |
+| 3 | `keying-a-bank-to-its-ledger` | The link from a question to its evidence | A ledger at L2 or better, and a bank | A `Questions` reference for each keyed claim, and the area in `ENABLED_AREAS` | `validate-citation-wiring.mjs` | Step 4 |
+| 4 | `sharpening-quiz-questions` | The words of a question and its answers | One bank file, and the claim that each question keys | The revised `RawQuestion` text of that file | The scripts of step 5 | Step 5 |
+| 5 | No skill | The deterministic checks | One bank file or folder | A count of flags for each check | See the list below | Step 6 |
+| 6 | `reviewing-question-clarity` | The blind review of a question | The blind form of a question, with no key | A review with a verdict: keep, reword, replace or escalate | The review itself | Step 4 for a reword, or the end |
+
+`reviewing-question-clarity` does not exist yet. QUIZ-1222 makes it. Until then,
+step 5 is the last step, and a person reads the questions.
+
+`adding-a-quiz` is not on this route. It wires a bank into the app, and it does
+not change a question.
+
+## The checks of step 5
+
+Run each command from the repository root. `S` is
+`.claude/skills/sharpening-quiz-questions/scripts`.
+
+| Check | Command | Measures |
+|---|---|---|
+| Skill files | `node $S/validate-question-skills.mjs` | The question skills themselves |
+| Friction | `node $S/question-friction.mjs <bank>` | The words that a player reads before an answer |
+| Short form | `node $S/short-form-stats.mjs <bank>` | Short answers that mean the same thing |
+| Answer length | `node $S/answer-length-stats.mjs <file>` | A key that is longer than the wrong answers |
+| Answer shape | `node $S/option-parallelism.mjs <bank>` | A key with a different grammar from the wrong answers |
+| Stem | `node $S/stem-stats.mjs <bank>` | A question sentence that is too long |
+| Ledger | `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md` | The ledger and its references |
+| Citations | `npm run check:citations` | Each reference resolves to a question |
+| Build | `cd domain && npm test -- --run && npm run build && npm run lint` | The `RawQuestion` shape |
+
+## The rules that every step keeps
+
+- A question has four answers: `a`, `b`, `c` and `e`. The key is `c`.
+- A question is appended, or overwritten at its index. It is never inserted or
+  deleted, because a ledger reference is a position (QUIZ-226).
+- A skill works on one bank file for each run.
+- Only a `strong` or a `moderate` claim keys an answer.
