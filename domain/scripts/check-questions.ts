@@ -14,27 +14,19 @@
 //     npm run check-questions -- --keys src/devops-questions/rookie.ts
 //
 // It reads domain/src through ts-node, not the compiled dist (QUIZ-879).
-import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { changedWithoutObjective, changedWithoutRationale, idProblems, intentProblems, keyOf, type BankFile } from './checks/question-check.js';
+import { mergeBase, questionsAt } from './bank-history.mjs';
 import { explanationProblems, explanationStatuses } from './checks/explanation-check.js';
 import { questionsOf, questionsOfText } from './load-bank.js';
-import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
+import { BANKS_FOLDER } from './read-bank.mjs';
 
 const DOMAIN = path.join(__dirname, '..');
 const ROOT = path.join(DOMAIN, '..');
-const SRC = path.join(DOMAIN, 'src');
+const SRC = path.join(ROOT, BANKS_FOLDER);
 const LEDGERS = path.join(ROOT, 'docs/research/practice');
 const BANK_FOLDER = /-questions$/;
-
-function git(gitArguments: string[]): string {
-    // The developer runs this check, with the git of the developer.
-    // eslint-disable-next-line sonarjs/no-os-command-from-path
-    return execFileSync('git', gitArguments, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
-}
-
-const withoutCarriageReturns = (value: string): string => value.replaceAll('\r\n', '\n');
 
 /**
 Each claim of the ledger of the area, with the source numbers that it cites.
@@ -46,23 +38,6 @@ function claimSourcesOf(folder: string): Map<string, string[]> {
     const rows = readFileSync(ledger, 'utf8').matchAll(new RegExp(String.raw`^\| (${area}-\d+) \|.*`, 'gm'));
     // The cells: an empty one, the id, the claim, the grade, the boundary, the sources.
     return new Map([...rows].map(row => [row[1]!, row[0].split('|', 6)[5]?.match(/\[\d+\]/g) ?? []]));
-}
-
-/**
-The questions that a file held at a git ref. A file that the ref does not have
-held none. `current` saves the load of a file that did not change.
-*/
-function questionsAt(gitReference: string, current: BankFile): RawQuestion[] {
-    const pathInRepository = `domain/src/${current.file}`;
-    let text: string;
-    try {
-        text = git(['show', `${gitReference}:${pathInRepository}`]);
-    } catch {
-        return [];
-    }
-    const now = readFileSync(path.join(SRC, current.file), 'utf8');
-    const isSameText = withoutCarriageReturns(now) === withoutCarriageReturns(text);
-    return isSameText ? current.questions : questionsOfText(text);
 }
 
 const keysAt = process.argv.indexOf('--keys');
@@ -86,12 +61,10 @@ const sinceAt = process.argv.indexOf('--since');
 let since: string | undefined;
 if (sinceAt !== -1) {
     const gitReference = process.argv[sinceAt + 1] ?? '';
-    // The merge base, so a question that the ref changed later is not a change of this branch.
-    // A ref that git does not know gives each file an empty base, and then each question is a problem.
     try {
-        since = git(['merge-base', gitReference, 'HEAD']).trim();
-    } catch {
-        console.error(`--since needs a git ref that shares history with HEAD, and '${gitReference}' is not one`);
+        since = mergeBase(ROOT, gitReference);
+    } catch (error) {
+        console.error((error as Error).message);
         process.exit(1);
     }
 }
@@ -108,7 +81,7 @@ for (const folder of folders) {
     if (!since) {continue;}
     for (const one of files) {
         if (one.questions.length === 0) {continue;}
-        const base = questionsAt(since, one);
+        const base = questionsAt(ROOT, since, path.join(SRC, one.file), one.questions);
         problems.push(...changedWithoutObjective(one, base), ...changedWithoutRationale(one, base), ...explanationProblems(one, base, statuses));
     }
 }

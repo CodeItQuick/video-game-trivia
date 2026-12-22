@@ -64,9 +64,19 @@ Run each command from the repository root. `S` is
 | Answer length | `node $S/answer-length-stats.mjs <file>` | A key that is longer than the wrong answers |
 | Answer shape | `node $S/option-parallelism.mjs <bank>` | A key with a different grammar from the wrong answers |
 | Stem | `node $S/stem-stats.mjs <bank>` | A question sentence that is too long |
+| Rules | `node domain/scripts/question-rules.mjs [<bank> ...]` | Each rule with an id, such as QQ001 for two answers that are the same |
 | Ledger | `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md` | The ledger and its references |
 | Citations | `npm run check:citations` | Each reference resolves to a question |
 | Build | `cd domain && npm test -- --run && npm run build && npm run lint` | The `RawQuestion` shape |
+
+The rules command takes a file, a folder, one question such as `rookie.ts#3`, or
+nothing for all banks. `--since main` checks only the changed questions, `--rule QQ001`
+runs one rule, and `--json` prints JSON. It exits 1 on an Error, and 0 for a Warning or a
+Review. [The guide of the rules](../../domain/scripts/question-rules/README.md) says how
+to add a rule, change a severity or accept one question.
+
+Each command of this list that takes a bank reads it with `domain/scripts/read-bank.mjs`.
+A gate script exits 2 for a survey, or for a file that it cannot read.
 
 ## The rules that every step keeps
 

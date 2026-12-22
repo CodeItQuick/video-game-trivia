@@ -23,7 +23,7 @@ export default [
   sonarjs.configs.recommended,
   unicorn.configs.recommended,
   {
-    files: ['**/*.ts'],
+    files: ['**/*.ts', '**/*.d.mts'],
     languageOptions: {
       parser,
       parserOptions: {

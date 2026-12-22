@@ -22,11 +22,8 @@
 // Pass --all to see deviations in a, b and e as well. They are reported for
 // context and never counted as flags.
 
-import fs from 'node:fs';
 import path from 'node:path';
-
-const DISPLAYED = ['a', 'b', 'c', 'e'];
-const FIELD = /^\s*(a|b|c|d|e|f):\s*(['"])((?:\\.|(?!\2).)*)\2,?\s*$/;
+import { banksForGate } from '../../../../domain/scripts/read-bank.mjs';
 
 // "is checked", "are generated", "was written", "gets flagged".
 const PASSIVE = /\b(is|are|was|were|be|been|being|gets|get)\s+(\w+(?:ed|en))\b/i;
@@ -38,11 +35,6 @@ const target = args.find(a => !a.startsWith('--'));
 if (!target) {
     console.error('usage: node option-parallelism.mjs <file.ts|dir>');
     process.exit(2);
-}
-
-function filesUnder(p) {
-    if (fs.statSync(p).isFile()) return [p];
-    return fs.readdirSync(p).filter(n => n.endsWith('.ts')).map(n => path.join(p, n));
 }
 
 // The grammatical shape an option opens with. Options in one question should
@@ -81,24 +73,11 @@ function oddOneOut(valueByLetter) {
     return null;
 }
 
-function parseQuestions(src) {
-    const collected = { a: [], b: [], c: [], d: [], e: [], f: [] };
-    for (const line of src.split('\n')) {
-        const m = line.match(FIELD);
-        if (m) collected[m[1]].push(m[3].replace(/\\'/g, "'").replace(/\\"/g, '"'));
-    }
-    const n = Math.min(...DISPLAYED.map(l => collected[l].length));
-    return Array.from({ length: n }, (_, i) =>
-        Object.fromEntries(DISPLAYED.map(l => [l, collected[l][i]]))
-    );
-}
-
 let flagged = 0;
 let total = 0;
 
-for (const file of filesUnder(target)) {
-    const questions = parseQuestions(fs.readFileSync(file, 'utf8'));
-    questions.forEach((options, i) => {
+for (const { file, questions } of banksForGate(target)) {
+    questions.forEach(({ options }, i) => {
         total++;
         const reasons = [];
 

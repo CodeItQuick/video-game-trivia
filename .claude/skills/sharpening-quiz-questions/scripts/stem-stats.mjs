@@ -7,14 +7,13 @@
 //
 // Exits 1 when any stem is flagged, so it can gate a commit.
 
-import fs from 'node:fs';
 import path from 'node:path';
+import { banksForGate } from '../../../../domain/scripts/read-bank.mjs';
 
 const MAX_WORDS_PER_SENTENCE = 25;
 const MAX_COMMAS_PER_SENTENCE = 1;
 const MAX_SUBORDINATORS_PER_SENTENCE = 1;
 
-const STEM = /question:\s*'((?:[^'\\]|\\.)*)'/g;
 // `that` is deliberately absent: as a determiner ("that row") it is not a clause,
 // and telling the two apart needs a parser rather than a word list.
 const SUBORDINATOR_SOURCE = String.raw`\b(which|who|whose|even though|although|though|since|while|after|before|when|because|whereas|rather than|instead of)\b`;
@@ -25,11 +24,6 @@ const target = process.argv[2];
 if (!target) {
     console.error('usage: node stem-stats.mjs <file.ts|dir>');
     process.exit(2);
-}
-
-function filesUnder(p) {
-    if (fs.statSync(p).isFile()) return [p];
-    return fs.readdirSync(p).filter(n => n.endsWith('.ts')).map(n => path.join(p, n));
 }
 
 function sentencesOf(stem) {
@@ -73,10 +67,8 @@ function questionIsFused(stem) {
 let flagged = 0;
 let total = 0;
 
-for (const file of filesUnder(target)) {
-    const src = fs.readFileSync(file, 'utf8');
-    const stems = [...src.matchAll(STEM)].map(m => m[1].replace(/\\'/g, "'"));
-    stems.forEach((stem, i) => {
+for (const { file, questions } of banksForGate(target)) {
+    questions.forEach(({ question: stem }, i) => {
         total++;
         const reasons = reasonsFor(stem);
         if (questionIsFused(stem)) reasons.push('question fused with setup');

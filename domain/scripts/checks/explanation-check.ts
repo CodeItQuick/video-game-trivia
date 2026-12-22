@@ -2,7 +2,8 @@ import { hash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { RawQuestion } from '../../src/questioners/tiered-questioner.js';
-import { wordsOf, type BankFile } from './question-check.js';
+import { wordsOf } from '../read-bank.mjs';
+import type { BankFile } from './question-check.js';
 
 const explanationOf = (raw: RawQuestion): string => (raw.explanation ?? '').trim();
 

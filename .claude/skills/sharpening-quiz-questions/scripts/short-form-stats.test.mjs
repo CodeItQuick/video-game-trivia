@@ -28,6 +28,7 @@ function bankOf(answers) {
         e: '${answers[3]}',
     },
 ];
+export default questions;
 `;
 }
 

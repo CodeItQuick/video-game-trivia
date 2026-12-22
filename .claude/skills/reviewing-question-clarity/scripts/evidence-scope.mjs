@@ -17,6 +17,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { readBankFile } from '../../../../domain/scripts/read-bank.mjs';
 import { questionKey } from '../../../../domain/src/question-key.ts';
 import { parseLedger } from '../../evidence-based-practice-questions/scripts/validate-ledger.mjs';
 import { readEach, schemaProblems } from './review-schema.mjs';
@@ -134,11 +135,11 @@ function claimsOfArea(area) {
     return ledgers.get(area);
 }
 
-async function prepare(bankFile, folder, only) {
+function prepare(bankFile, folder, only) {
     const reviews = join(folder, 'scope-reviews');
     if (existsSync(reviews) && readdirSync(reviews).length > 0) fail([`${reviews}: holds the reviews of an earlier run. Use a new folder.`]);
-    const bank = (await import(pathToFileURL(bankFile).href)).default;
-    if (!Array.isArray(bank) || bank.length === 0 || bank.some(raw => typeof raw.c !== 'string')) fail([`${bankFile}: is not a bank of four-answer questions`]);
+    const { kind, questions: bank } = readBankFile(bankFile);
+    if (kind !== 'bank') fail([`${bankFile}: is not a bank of four-answer questions`]);
     const unknown = (only ?? []).filter(position => !bank[position - 1]);
     if (unknown.length > 0) fail([`--only names a position that the bank does not have: ${unknown.join(', ')}`]);
     const source = { bank: basename(dirname(bankFile)), file: basename(bankFile) };
@@ -186,6 +187,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (!folder || (given.includes('--prepare') && !existsSync(bankFile))) {
         fail(['usage: node evidence-scope.mjs --prepare <bank file> --out <folder> [--only 3,7], or node evidence-scope.mjs <folder>']);
     }
-    if (bankFile) await prepare(resolve(bankFile), resolve(folder), valueOf('--only')?.split(',').map(Number));
+    if (bankFile) prepare(resolve(bankFile), resolve(folder), valueOf('--only')?.split(',').map(Number));
     else check(resolve(folder));
 }
