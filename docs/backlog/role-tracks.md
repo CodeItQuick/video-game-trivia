@@ -3735,7 +3735,9 @@ stays the same.
 ---
 
 ### QUIZ-1280 · The browser test of lesson progress can leave before the lesson is complete
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-22 in `b4459eeb`. The helper waits for the request with `completed: true`.
+Both tests of the file passed 20 times of 20, and the full browser suite passes.
 **Discovered by:** `npm run e2e` on 2026-12-22, in the last checks of E94. The test "a completed
 lesson stays complete after a reload" of `e2e/progress.spec.ts` failed one time in the full
 run, and then in 1 of 5 repeats. It reads `0/5` where it expects `1/5`.
@@ -3996,5 +3998,5 @@ scroll.
 | QUIZ-1140 | Decide what a branch completed before attempts were kept shows | E78 Progress You Can See | P2 | Yes |
 | QUIZ-1141 | Decide whether the next lesson shows before any quiz | E78 Progress You Can See | P3 | Yes |
 | QUIZ-1146 | Keep the case of an acronym in a topic name | E47 Track Page Polish | P3 | No |
-| QUIZ-1280 | The browser test of lesson progress can leave before the lesson is complete | E80 Progress That Stays | P2 | No |
+| QUIZ-1280 | The browser test of lesson progress can leave before the lesson is complete | E80 Progress That Stays | P2 | Yes |
 **Shipped:** 2026-12-19. Row `solution_scoping-48` now reads "Using prototype code as production code", as its sources [60] and [61] describe. The bank explanation in `senior.ts` and two lesson strings carried the same reversed wording and now match the row. The citations are regenerated (`d26c342d`).
