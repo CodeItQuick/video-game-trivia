@@ -1385,7 +1385,13 @@ QQ025, an answer that names the position of another answer.
 ---
 
 ### QUIZ-1216 · Find numeric answers that overlap or mix units
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `rules/numeric-answers.mjs` holds QQ002, QQ003 and QQ004.
+"LiveBench" fails, and its corrected version passes. On all banks: 34 QQ002 Errors, 0
+QQ003, and 93 QQ004, of which 65 have the severity Review. All 34 overlaps are true, and
+QUIZ-1277 holds them. "About X" is one point, so it never gives an Error. A backward
+range that ends at a plain 1, such as "5 to 1", reads as a ratio. Of 20 QQ004 issues, an
+agent judged about 14 true.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.3 and rules
 QQ002 to QQ004. The fixture "LiveBench" of QUIZ-1198 has answer ranges that
@@ -1411,7 +1417,12 @@ number fails a command.
 ---
 
 ### QUIZ-1217 · Find a key that is the only qualified or the only moderate answer
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `rules/qualified-key.mjs` holds QQ005, QQ006 and QQ007, and its
+JSON file holds the two word lists. "Model stability" and "Privacy policies" each get a
+warning. On all banks: 526 QQ005, 428 QQ006 and 405 QQ007. An agent judged 17, 20 and 17
+of 20 true. An absolute word is in 18.2% of the distractors and in 4.8% of the keys. A
+qualifier is in 13.4% of the keys and in 10.7% of the distractors.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.4 and rules
 QQ005 to QQ007. The skill names this tell as "lexical hedging bias", and checks it
@@ -1434,7 +1445,13 @@ by a skim.
 ---
 
 ### QUIZ-1218 · Find vocabulary that only the stem and the key share
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `rules/shared-vocabulary.mjs` holds QQ009. On all banks it gives
+690 warnings, and an agent judged 17 of 20 true before its last correction. "Rare" means
+not in the fixed word lists of the JSON file. The criterion on a different term is met in
+a narrow form: the three wrong answers end with one word that the key lacks. The rule
+does not find a synonym or a different term in another position. It gives no warning
+when a wrong answer has a word of the question that the key lacks.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.5 and rule
 QQ009.
@@ -1506,6 +1523,29 @@ be defective.
 - A semantic defect that a review confirms can still block a question
 - The ticket gives the precision of each nomination rule against the set of
   QUIZ-1199
+
+---
+
+### QUIZ-1277 · Separate the answers of 34 questions that overlap
+**Type:** Bug | **Priority:** P2
+**Depends on:** QUIZ-1216
+**Discovered by:** rule QQ002 on 2026-12-22, on all 11,345 bank questions. I read the 34
+results, and each overlap is true.
+
+A player who picks "Over 90 percent" also picks a value of the key "Over 15 percent", so
+the key and a wrong answer can both be true. In 24 of the 34, the key overlaps. In 10,
+only two wrong answers overlap. The command below lists them, and `check-questions`
+does not run this rule, so no build fails today.
+
+    node domain/scripts/question-rules.mjs --rule QQ002
+
+**Value alone:** no question of the app has two numeric answers that can both be true.
+
+**Acceptance Criteria:**
+- The command gives no Error, and no question is accepted without a reason
+- Each corrected question keeps its position, its objective and its claim
+- Each corrected question passes the checks of step 5 and the reviews of
+  `docs/question-quality/workflow.md`
 
 ---
 
@@ -2650,9 +2690,9 @@ one is written.
 | QUIZ-1275 | An old rationale passes the check after its wrong answer changes | E93 Improve Distractor Quality | P3 | No |
 | QUIZ-1214 | Read every bank through one reader | E94 Automated Question Quality Analysis | P0 | Yes |
 | QUIZ-1215 | Run rules with an id, a severity and JSON output | E94 Automated Question Quality Analysis | P0 | Yes |
-| QUIZ-1216 | Find numeric answers that overlap or mix units | E94 Automated Question Quality Analysis | P0 | No |
-| QUIZ-1217 | Find a key that is the only qualified or the only moderate answer | E94 Automated Question Quality Analysis | P1 | No |
-| QUIZ-1218 | Find vocabulary that only the stem and the key share | E94 Automated Question Quality Analysis | P1 | No |
+| QUIZ-1216 | Find numeric answers that overlap or mix units | E94 Automated Question Quality Analysis | P0 | Yes |
+| QUIZ-1217 | Find a key that is the only qualified or the only moderate answer | E94 Automated Question Quality Analysis | P1 | Yes |
+| QUIZ-1218 | Find vocabulary that only the stem and the key share | E94 Automated Question Quality Analysis | P1 | Yes |
 | QUIZ-1219 | Find sentences that are hard to read, and answers too short to mean one thing | E94 Automated Question Quality Analysis | P1 | No |
 | QUIZ-1220 | Nominate candidates for the semantic review | E94 Automated Question Quality Analysis | P2 | No |
 | QUIZ-1221 | Write the blind form of a question, with a seeded shuffle | E95 Independent Question Clarity Review | P0 | Yes |
@@ -2706,3 +2746,4 @@ one is written.
 | QUIZ-1273 | The review counter keeps the last result in folder order, and not the newest | E95 Independent Question Clarity Review | P3 | No |
 | QUIZ-1274 | The reviewer brief accepts two clearly wrong answers, and the writing rules do not | E95 Independent Question Clarity Review | P2 | Yes |
 | QUIZ-1276 | Four corrected fixtures have fewer than two credible wrong answers | E95 Independent Question Clarity Review | P2 | Yes |
+| QUIZ-1277 | Separate the answers of 34 questions that overlap | E94 Automated Question Quality Analysis | P2 | No |
