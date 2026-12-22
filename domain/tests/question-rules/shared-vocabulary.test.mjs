@@ -66,6 +66,12 @@ describe('a key that restates the question', () => {
     });
 });
 
+it('names the word when the wrong answer has only a common word of the question', () => {
+    const issues = issuesOf(rule, { ...base, setup: 'Your team stores the archive on tape.', a: 'The team calendar', c: 'Tape robots' });
+
+    expect(issues).toEqual([{ index: 1, field: 'c', message: "only the key repeats 'tape' from the setup or the question" }]);
+});
+
 describe('a key that does not have the last word of the wrong answers', () => {
     it('quotes the word', () => {
         const issues = issuesOf(rule, { ...base, ...agents, c: 'Editor and terminal' });

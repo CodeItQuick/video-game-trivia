@@ -87,8 +87,12 @@ function restatement({ answers }, { restatement: limits }) {
 /**
 A wrong answer with a word of the question that the key does not have attracts a guess too, so
 then the key does not stand out. This is the usual case of a question that names two choices.
+A common word such as "team" attracts nobody.
 */
-const attractsToWrong = ({ answers }) => WRONG.some(slot => answers[slot].shared.some(form => !answers.c.words.has(form)));
+function attractsToWrong({ answers }, { commonWords }) {
+    const common = stemsOf(commonWords);
+    return WRONG.some(slot => answers[slot].shared.some(form => !answers.c.words.has(form) && !common.has(form)));
+}
 
 /**
 A word or a phrase that only the question and the key have.
@@ -116,7 +120,7 @@ function oddTerm({ answers }) {
 function checkQuestion(question, settings) {
     const overlap = overlapOf(question, settings);
     // A key that restates the question also repeats its words, so one issue is enough for both.
-    const echo = attractsToWrong(overlap) ? undefined : restatement(overlap, settings) ?? repetition(overlap, settings);
+    const echo = attractsToWrong(overlap, settings) ? undefined : restatement(overlap, settings) ?? repetition(overlap, settings);
     const messages = [echo, oddTerm(overlap)];
     return messages.filter(Boolean).map(message => ({ field: 'c', message }));
 }
