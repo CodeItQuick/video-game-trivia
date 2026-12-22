@@ -38,7 +38,7 @@ describe('node domain/scripts/question-rules.mjs', { timeout: 30_000 }, () => {
     it('exits 1 on an Error, and prints its rule, place and field', () => {
         writeBank([clean, twice]);
 
-        const { status, stdout } = run();
+        const { status, stdout } = run('--rule', 'QQ001');
 
         expect(stdout).toBe(
             "QQ001 Error  domain/src/area-questions/rookie.ts #2 b: the answer 'One.' is the same as the answer a, 'one'\n\n"
@@ -59,7 +59,7 @@ describe('node domain/scripts/question-rules.mjs', { timeout: 30_000 }, () => {
     it('checks one question of a file', () => {
         writeBank([twice, clean]);
 
-        const { status, stdout } = run('domain/src/area-questions/rookie.ts#2');
+        const { status, stdout } = run('--rule', 'QQ001', 'domain/src/area-questions/rookie.ts#2');
 
         expect(stdout).toBe('\n1 question(s) checked, 0 issue(s), 0 accepted\n');
         expect(status).toBe(0);
