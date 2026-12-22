@@ -51,7 +51,26 @@ describe('QQ033', () => {
     it('names a percentage that the key gives as percentage points', () => {
         const issues = issuesFor('Success rose by 20 percent', 'About 20 points', { words: { question: 'What did success do?' } });
 
-        expect(issues).toEqual([{ field: 'c', message: "the key 'About 20 points' is in percentage points, and the claim reports 'by 20 percent' in percent" }]);
+        expect(issues).toEqual([{ field: 'c', message: "the key 'About 20 points' is in percentage points, and the claim reports 'by 20 percent' in percent", isReview: false }]);
+    });
+
+    it.each([
+        ['a negated number', 'Success did not rise by 20 percent', 'One study of students', 'About 20 points'],
+        ['a number of the boundary', 'Success rose', 'In one study success rose by 20 percent', 'About 20 points'],
+        ['one of two numbers', 'Success rose 20 percent in one team and 12 percent in another', 'One study of students', 'About 20 points'],
+        ['a negated share', 'Developers felt faster with the tool', 'It does not show that 30 percent of the users improved', 'About 30 percent faster'],
+    ])('sends to review a confusion of units or kinds with %s', (_, claim, boundary, key) => {
+        const issues = numberIssues(questionOf(key, { words: { question: 'How did they do?' } }), [claimOf(claim, boundary)], settings);
+
+        expect(issues.map(issue => issue.isReview)).toEqual([true]);
+    });
+
+    it('sends to review a key that a filter by kind would leave with one number', () => {
+        const claim = 'Task time fell 30 percent, and 10 percent of tasks failed';
+
+        const [issue] = issuesFor(claim, 'About 30 percent', { words: { question: 'What percentage of task time did the tool save?' } });
+
+        expect(issue).toMatchObject({ field: 'c', isReview: true, message: expect.stringContaining('cannot find the number') });
     });
 
     it('names a share that the key gives as a relative change', () => {

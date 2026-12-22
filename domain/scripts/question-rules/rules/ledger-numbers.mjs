@@ -203,6 +203,15 @@ function alsoHolds(wrong, key, measured, settings) {
     return isNear && isNoFarther;
 }
 
+/**
+The one number of the claim column, read and not derived, with no negation before it. In `unit`
+when it is given. Only this number can make an Error.
+*/
+function soleOf(measured, unit) {
+    const inClaim = measured.filter(one => !one.isPlain && !one.isDerived && one.column === 'claim' && (unit === undefined || one.unit === unit));
+    return inClaim.length === 1 && !inClaim[0].isNegated ? inClaim[0] : undefined;
+}
+
 const listed = numbers => numbers.slice(0, 3).map(one => `'${one.text}' (${one.claimId})`).join(', ');
 const isSame = (one, two) => Math.abs(one.low - two.low) < 1e-9 && Math.abs(one.high - two.high) < 1e-9;
 
@@ -221,7 +230,7 @@ function comparable(question, key, measured, settings) {
     const sameUnit = read.filter(one => one.unit === key.unit);
     if (sameUnit.length === 0) {
         const confused = read.find(one => SHARES.has(one.unit) && SHARES.has(key.unit) && !one.isDerived && isSame(one, key));
-        if (confused) {return { issue: { message: `the key '${c}' is in ${NAMES[key.unit]}, and the claim reports '${confused.text}' in ${NAMES[confused.unit]}` } };}
+        if (confused) {return { issue: { message: `the key '${c}' is in ${NAMES[key.unit]}, and the claim reports '${confused.text}' in ${NAMES[confused.unit]}`, isReview: soleOf(measured) !== confused } };}
         const given = read.length > 0 ? `it gives ${listed(read)}` : 'it gives no number with a unit';
         return { issue: { message: `the claim gives no number in ${NAMES[key.unit]} for the key '${c}': ${given}`, isReview: true } };
     }
@@ -232,17 +241,17 @@ function comparable(question, key, measured, settings) {
     const message = confused
         ? `the key '${c}' reads as a ${change}, and the claim reports '${confused.text}' as a ${confused.change}`
         : `the key '${c}' reads as a ${change}, and the claim gives only ${listed(sameUnit)}`;
-    return { issue: { message, isReview: !confused } };
+    return { issue: { message, isReview: !confused || soleOf(measured, key.unit) !== confused } };
 }
 
 /**
-True when no reading of the claim can hold the key: one number in the claim column, read and
-not derived, with no negation before it, and no plain number that the key would hold in its own unit.
+True when no reading of the claim can hold the key: the sole number of the claim column in the
+unit of the key, before any filter by kind, and no plain number that the key would hold in its own unit.
 */
 function isClearMiss(key, numbers, measured, settings) {
-    const [only] = numbers;
+    const only = soleOf(measured, key.unit);
     const plainHeld = measured.some(one => one.isPlain && holds(key, { ...one, kind: 'exact' }, settings));
-    return numbers.length === 1 && only.column === 'claim' && !only.isNegated && !only.isDerived && !plainHeld && holds(key, only, settings) === false;
+    return numbers.length === 1 && numbers[0] === only && !plainHeld && holds(key, only, settings) === false;
 }
 
 function heldIssues(question, key, held, settings) {
