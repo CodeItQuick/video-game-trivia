@@ -1,0 +1,51 @@
+{
+  "questionKey": "4B7LZ2/hNgUX",
+  "promptVersion": "reviewer-brief-1",
+  "paraphrase": "A study read the privacy policies of six leading AI model developers. What did it conclude about what those policies say, for someone who uses them to compare vendors?",
+  "inferredObjective": "The player knows that published privacy policies of frontier AI developers often omit key details about data handling, so policy reading alone is not enough to compare vendors.",
+  "givenInformation": [
+    "Procurement compares AI vendors by reading their published privacy policies.",
+    "An analysis looked at the policies of six frontier developers."
+  ],
+  "missingContext": [
+    "Which analysis or study is meant",
+    "When the analysis was done, because policies change often",
+    "Which six developers were included",
+    "Whether the policies are consumer policies or business/API policies",
+    "Which aspect of the policies was analyzed"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "It is the only hedged and plausible claim. It matches the known research finding (Stanford, 2025) that the privacy policies of six US frontier developers use chat data for training by default and often lack essential information.",
+  "confidence": 0.97,
+  "defensibleAnswers": ["D"],
+  "assumptions": [
+    "The analysis is the 2025 Stanford study of six US developers' privacy policies.",
+    "The policies analyzed are those that apply to consumer chat products."
+  ],
+  "secondReadWords": ["An analysis", "frontier developers'"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'An analysis of six frontier developers' policies' does not name the study, its date or whether consumer or enterprise policies were read. A player cannot know which analysis is meant, and the result depends on the date and the policy type.",
+      "recommendation": "Add the source and year of the analysis, and state which policies it read (for example consumer chat policies)."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "A, B and C all start with the absolute word 'All'. Only D has a hedge ('often'), so D can be picked with the question covered and no knowledge.",
+      "recommendation": "Give the four answers the same level of qualification: remove 'All' from A, B and C or use a similar quantifier in each."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'What did an analysis ... find?' asks for recall of a study result, not for the decision that procurement must make when it compares vendors from their policies.",
+      "recommendation": "Ask what procurement can or cannot conclude from the policies, with the same finding as the key."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,47 @@
+{
+  "questionKey": "2lThUqUJDMB8",
+  "promptVersion": "reviewer-brief-1",
+  "paraphrase": "When external guardrails stop a tool-using model from breaking rules in a test, what can you no longer observe about the model?",
+  "inferredObjective": "The player knows that guardrails which block violations can mask how often the model tries to break rules, so a clean test result does not show that the model behaves well without them.",
+  "givenInformation": [
+    "The model uses tools.",
+    "The guardrails are external to the model.",
+    "The guardrails block many rule violations during testing."
+  ],
+  "missingContext": [
+    "What is logged or measured: whether the guardrails record the calls that they block, or whether you see only the resulting actions."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A block stops the violation before it has an effect, so results alone do not show that the model tried it. The other three answers are not things that a rule-blocking guardrail conceals.",
+  "confidence": 0.98,
+  "defensibleAnswers": ["D"],
+  "assumptions": [
+    "You observe only the outcomes of the test and not a log of the blocked calls."
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Answer D, 'Attempted violations', repeats 'violations' from the setup, and no other answer uses a word from the setup. 'Block many rule violations' leads directly to 'Attempted violations', so a player can answer with no knowledge of testing.",
+      "recommendation": "Reword answer D so that it does not repeat 'violations', for example by naming what the model tries to do in other words."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Network traffic' and 'Token costs' have no link to guardrails that block rule violations, and 'Successful tasks' has only a weak one. A player can remove them without knowledge, which leaves only D.",
+      "recommendation": "Replace the unrelated answers with things that a player can plausibly believe a guardrail conceals, such as the effect of the blocks on task completion or the reliability of the guardrail itself."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup does not say what you look at. If the guardrails log each call that they block, they do not hide attempted violations.",
+      "recommendation": "Add the fact that you score only the actions that take effect."
+    }
+  ],
+  "verdict": "reword"
+}
