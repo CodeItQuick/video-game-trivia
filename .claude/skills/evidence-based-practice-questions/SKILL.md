@@ -362,15 +362,18 @@ Check with
 - **A keyed answer traces to a `strong` or `moderate` claim.** `folklore` and
   `contested` may not key; `unsupported` may not be used at all.
 - **No `RawQuestion` schema change.** Traceability lives in the ledger's
-  `Questions` column. The schema is `question`, `a`-`f`, `mmr`, `tags`,
-  `explanation` and `setup`. `setup` holds the scenario a question asks about, so
+  `Questions` column. The schema is `question`, `a`, `b`, `c`, `e`, `mmr`,
+  `tags`, `explanation` and `setup`. `setup` holds the scenario a question asks about, so
   the stem can stay one sentence; banks that keep the scenario in the stem simply
   omit it. `sharpening-quiz-questions` owns when to use it.
 - **`domain/src` is the source.** `server/src/domain/dist/` changes only by
   running `npm run build` in `domain/`.
-- **Tier files hold exactly 10 questions.** A question carries exactly four
-  answers, `a`, `b`, `c` and `e`. `c` is the only correct one, and there is no
-  partial credit.
+- **A tier file starts at 10 questions and grows only by an append.** A depth
+  epic appends rounds to it (`converting-a-bank-to-categories`, step 7), and most
+  tier files now hold 100. A question is appended, or overwritten at its index.
+  It is never inserted or deleted, because a ledger reference is a position.
+- **A question carries exactly four answers**, `a`, `b`, `c` and `e`. `c` is the
+  only correct one, and there is no partial credit.
 
 ## Process
 
@@ -418,13 +421,15 @@ questions, nothing else.
 ### 6. Author questions (only when asked)
 
 One tier file per invocation, prompting between files. Replacing existing
-tool-recall questions is in scope: the tiers are full at 10 questions, so
-evidence-based questions displace rather than accumulate.
+tool-recall questions is in scope: in a tier file of 10, an evidence-based
+question overwrites a tool-recall question at its index. A depth epic appends
+instead (`converting-a-bank-to-categories`, step 7).
 
 Two constraints bind every question written here, stem and answers alike:
 
-- **No em dashes.** Use a comma, a colon, a semicolon, or two sentences.
-  `grep -n "—" <file>` must come back empty.
+- **No em dashes and no en dashes.** Use a comma or two sentences. A colon is
+  allowed only when all four answers use one (`sharpening-quiz-questions`, Hard
+  Constraint 1). `grep -n "—\|–" <file>` must come back empty.
 - **Gloss the technical terms the candidate needs in order to answer**, inline
   and in the fewest words that carry it. This quiz measures the distance between
   a belief and the evidence, not whether the candidate shares your vocabulary.

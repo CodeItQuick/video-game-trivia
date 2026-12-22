@@ -13,9 +13,12 @@ Multiple-choice question banks written in one pass tend to leak the answer throu
 
 Take a flag near the boundary as a prompt to look, not a verdict. If `c` cannot be trimmed inside the shape the other options use (see Option Parallelism), leave the length alone and sharpen a distractor instead, or accept the flag. Contorting `c` to satisfy this gate is what breaks the other two.
 
-**Confirmed baseline:** running `scripts/answer-length-stats.mjs` against this repo's own `software-testing-questions/*.ts` files showed `c` and `d` averaging 2x the word count of the wrong answers, with every question flagged. This is the default failure mode, so assume it's present until measured otherwise.
+**Confirmed baseline:** running `scripts/answer-length-stats.mjs` against this repo's own `software-testing-questions/*.ts` files showed `c` averaging 2x the word count of the wrong answers, with every question flagged. This is the default failure mode, so assume it's present until measured otherwise.
 
-**Answer format:** a question carries exactly four answers: `a`, `b`, `c` and `e`, shuffled before display. `c` is the only correct one. There is no partial credit.
+**Answer format:** a question carries exactly four answers: `a`, `b`, `c` and `e`, shuffled before display. `c` is the only correct one. There is no partial credit. The slots `d` and `f` do not exist: `RawQuestion` in `domain/src/questioners/tiered-questioner.ts` has no such field, so the build rejects them.
+
+- Valid: `a: 'Runner bug'   b: 'Timing jitter'   c: 'Leftover data'   e: 'Duplicate coverage'`
+- Invalid: the same four with `d: 'Overlapping assertions'` and `f: 'Missing dependency'` added. The app never shows them.
 
 **Explanation field:** a question may also carry an optional `explanation`, one short paragraph saying why `c` is correct and why the other three are not. It is shown after the player answers, right or wrong. It is optional per question, so a bank without it behaves exactly as before. When you write or revise one, the two Hard Constraints below apply to it as they do to any other text, and keep it out of the length comparison: it is prose, not an option.
 
@@ -46,6 +49,9 @@ These are not dimensions to trade off against each other. Every question must sa
 
 The colon is the same tell wearing a different hat, and banning only the em dash just moves the habit: `Snapshot testing: saving output and flagging later changes` sitting beside three options of the form `X testing, since it <verb>` marks itself without being read. A colon is fine when every option uses one. It is a leak when only `c` does, so `scripts/option-parallelism.mjs` checks for it directly.
 
+- Valid: `c: 'Snapshot testing, since it saves output and flags later changes'`, beside three options of the same form.
+- Invalid: `c: 'Snapshot testing: saving output and flagging later changes'` or `c: 'Snapshot testing — it saves output'`, beside the same three.
+
 **2. Explain the technical terms a candidate needs in order to understand the question.** The quiz measures judgement, not vocabulary recall. A candidate who knows the practice but not your name for it should still be able to answer.
 
 - Gloss the term inline, in the fewest words that carry it: "a mock, a scripted stand-in object", "the build server that runs the suite on every change", "a race condition, where the result depends on which operation lands first".
@@ -53,6 +59,8 @@ The colon is the same tell wearing a different hat, and banning only the em dash
 - **Never gloss the term the question is testing.** If the stem describes snapshot testing and asks what it is called, defining it in the stem hands over the answer. Same for "What is a test fixture?" Gloss the *supporting* terms only.
 - **Do not gloss a term inside a distractor if the gloss makes it self-evidently wrong.** That converts a real distractor into a free elimination. Gloss it once in the stem, then let all four options use it bare.
 - Product and tool names that carry no load (Postgres, `new Date()`) need no gloss. Terms load-bearing for the reasoning do.
+- Valid: `setup: 'Your suite uses a mock, a scripted stand-in object, for the payment service.'` The question then tests what the team does with it.
+- Invalid: `question: 'What is a mock?'` with the gloss `a scripted stand-in object` in the setup. The gloss is the answer.
 
 ## Option Parallelism
 
@@ -73,6 +81,12 @@ Three rules:
 2. **Match the voice.** If the others are active, `c` is active. Passive voice in one option is almost always the scar of a length edit.
 3. **Match the opening.** All four should open the same way: all bare verbs, or all `A/An <noun>`, or all full clauses. Mixing one in is the tell.
 
+The block above is the invalid example for all three rules. The valid `c` for that block keeps the connector, the voice and the opening of the other three:
+
+```
+c: 'Property-based testing, since it checks rules against generated inputs'
+```
+
 `scripts/option-parallelism.mjs` measures all three, plus the colon rule from Hard Constraint 1. Two narrowings keep it from firing on everything, and both matter:
 
 - It flags only the **odd one out**, so three options must agree and one must not. Four different shapes are fine. Variety is not a tell; a lone deviation is.
@@ -89,9 +103,17 @@ Answer-length parity pushes every gloss, qualifier and hedge out of `c` and into
 Four rules, drawn from the ASD-STE100 style this repo uses elsewhere:
 
 1. **Split the setup from the question.** Scenario sentences first, the interrogative last and alone. Never fold the question into the same sentence as the facts it depends on.
+   - Valid: `You rename a private helper method. A test breaks. What does the break tell you?`
+   - Invalid: `What does it tell you when a test breaks after you rename a private helper method?`
 2. **25 words maximum per sentence.** There is no cap on sentence count, so split rather than compress. Three 12-word sentences beat one 36-word sentence.
-3. **One subordinate clause per sentence, and no appositives.** `A test breaks after you rename a private helper method, one nothing outside the class calls, even though the feature behaves the same.` carries three ideas at once. Give each its own sentence.
-4. **Condition before action.** "After the rename, a test breaks", not "A test breaks after the rename". The reader should never have to revise a picture already built.
+   - Valid: `Your team ships once a month. Each release takes two days of manual checks. Which change shortens the release most?`
+   - Invalid: the same facts in one sentence of 30 words that ends with the question.
+3. **One subordinate clause per sentence, and no appositives.**
+   - Valid: `You rename a private helper method. Nothing outside the class calls it. A test breaks, and the feature behaves the same.`
+   - Invalid: `A test breaks after you rename a private helper method, one nothing outside the class calls, even though the feature behaves the same.` It carries three ideas at once.
+4. **Condition before action.** The reader should never have to revise a picture already built.
+   - Valid: `After the rename, a test breaks.`
+   - Invalid: `A test breaks after the rename.`
 
 A gloss required by Hard Constraint 2 still belongs in the stem. Give it its own sentence rather than bolting it onto the scenario.
 
@@ -102,10 +124,20 @@ Some banks use the short form: **`setup` carries the scenario, `question` is one
 The failure mode this form actually has is **two options that mean the same thing**, so the question has no single answer. Five rules:
 
 1. **Two answer shapes only.** *Next move* — the answer is a 1-3 word action. *Calibration* — the answer is a magnitude. Both still measure how far a belief sits from the research findings, which prose distractors used to carry.
-2. **Never a pure vocabulary item.** "Which term is this?" is what the short form degrades into if unwatched. Symptom-to-cause is allowed only when all six cause names are genuinely disjoint. "Shared state" and "Order dependence" are not.
+   - Valid: `Quarantine the test` (next move), `About a quarter` (calibration).
+   - Invalid: `It depends on context`, which is not an action and not a magnitude.
+2. **Never a pure vocabulary item.** "Which term is this?" is what the short form degrades into if unwatched. Symptom-to-cause is allowed only when all four cause names are genuinely disjoint.
+   - Valid: `What is the most likely cause?` with `Leftover data`, `Runner bug`, `Timing jitter`, `Duplicate coverage`.
+   - Invalid: `Which term names this?`, or a cause list that holds both `Shared state` and `Order dependence`.
 3. **All four options share a shape.** All actions, or all magnitudes.
-4. **No two options collapse.** A shared head noun is fine and wanted — "False positive" / "False negative" is parallelism. What is banned is two options whose *differing* words are synonyms.
-5. **The scenario lives in `setup`, never in the stem.** A stem under eight words with no `setup` has no referent at all.
+   - Valid: `About half`, `About a quarter`, `Almost none`, `Nearly all`.
+   - Invalid: `About half`, `About a quarter`, `Almost none`, `Rerun the survey`.
+4. **No two options collapse.** A shared head noun is fine and wanted. What is banned is two options whose *differing* words are synonyms.
+   - Valid: `False positive` beside `False negative`. The words that differ are opposites.
+   - Invalid: `Flaky test` beside `Intermittent test`. The words that differ mean the same thing.
+5. **The scenario lives in `setup`, never in the stem.** A stem of eight words or fewer with no `setup` has no referent at all, and `short-form-stats.mjs` flags it.
+   - Valid: `setup: 'Your test passes alone and fails in the suite.'` with `question: 'What is the most likely cause?'`
+   - Invalid: `question: 'What is the most likely cause?'` with no `setup`.
 
 The nuance the long distractors used to carry now lives in `explanation`. It matters more in this form, not less.
 
@@ -141,9 +173,11 @@ numbers: the ledger holds the citation, the player sees the finding.
 
 ### 5. Record the reference
 
-Add `<file>#<index>:<role>` to the claim's `Questions` column. Roles are `key`,
-`d` and `distractor`; only `strong` and `moderate` may key, and a question may
-have exactly one keyed claim.
+Add `<file>#<index>:<role>` to the claim's `Questions` column. Use the role `key`
+or `distractor`. Only `strong` and `moderate` may key, and a question may have
+exactly one keyed claim. Some ledgers hold a third role, `d`, from the time when
+a question had a `d` answer. `validate-ledger.mjs` still reads it. Do not write
+it on a new reference, because no question has that answer now.
 
 **Never reorder or drop a question.** Ledger references are `file#index`, so a
 moved question silently re-points at someone else's claim.
@@ -173,7 +207,6 @@ for a question having moved.
 question: 'Your test passes when you run it alone. In the suite it runs right
            after test_create_user, and there it fails. What does that tell you?'
 c:        'The tests aren\'t independent, because one leaves behind data the other picks up'
-d:        'A shared fixture or global variable is causing the order-dependence'
 ```
 
 After:
@@ -182,8 +215,8 @@ After:
 setup:    'Your test passes when you run it alone. In the suite it runs right
            after test_create_user, and there it fails.'
 question: 'What is the most likely cause?'
-c:        'Leftover data'        a: 'Runner bug'       b: 'Timing jitter'
-d:        'Overlapping assertions'  e: 'Duplicate coverage'  f: 'Missing dependency'
+a:        'Runner bug'           b: 'Timing jitter'
+c:        'Leftover data'        e: 'Duplicate coverage'
 ```
 
 `c` is "Leftover data" rather than "Shared state" on purpose: "Shared state" and
@@ -265,8 +298,8 @@ The cause is named in two words, and the reader diagnoses rather than recalls.
 setup:    'Your test passes when you run it alone. In the suite it runs right
            after test_create_user, and there it fails.'
 question: 'What is the most likely cause?'
-a: 'Runner bug'            b: 'Timing jitter'         c: 'Leftover data'
-d: 'Overlapping assertions'  e: 'Duplicate coverage'  f: 'Missing dependency'
+a: 'Runner bug'            b: 'Timing jitter'
+c: 'Leftover data'         e: 'Duplicate coverage'
 ```
 
 **Shot 2 — folklore against the finding.** `junior-tester.ts#6`, keys `-42` with
@@ -278,24 +311,24 @@ so none of them can be eliminated on shape.
 setup:    'A teammate says your suite should be mostly unit tests, because that
            is the shape the test pyramid prescribes.'
 question: 'What do measured project suites show?'
-a: 'Close agreement'       b: 'Gradual convergence'   c: 'Rare agreement'
-d: 'Perfect inversion'     e: 'Exact proportions'     f: 'Universal adoption'
+a: 'Close agreement'       b: 'Gradual convergence'
+c: 'Rare agreement'        e: 'Exact proportions'
 ```
 
-**Shot 3 — calibration.** `mid-tester.ts#9`, keys `-45`. Six magnitudes on one
+**Shot 3 — calibration.** `mid-tester.ts#9`, keys `-45`. Four magnitudes on one
 scale. The player is not asked to recall a number, only to place their own
 estimate against the measurement, so a wrong answer says how far off they are.
 
 ```
 setup:    'Your team believes it spends about half of its working time on testing.'
 question: 'What did measurement of real developers show?'
-a: 'About half'            b: 'About three quarters'  c: 'About a quarter'
-d: 'Almost none'           e: 'Nearly all'            f: 'About two thirds'
+a: 'About half'            b: 'About three quarters'
+c: 'About a quarter'       e: 'Nearly all'
 ```
 
 Each shot fixes one thing the prose form kept breaking: Shot 1 that a cause needs
 two words, Shot 2 that the folklore belongs to a character in the setup, Shot 3
-that six points on one scale beat six paraphrases of one idea.
+that four points on one scale beat four paraphrases of one idea.
 
 ## When to Use
 
@@ -343,7 +376,7 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 | **Format monotony** | Every stem is "What is X?" / "What does X mean?" | Track format per question; aim for a mix (see below), and keep pure recall well under half the file |
 | **Conversational tone** | Stems read like textbook definitions, not something you'd ask a person | Rewrite stems as scenario/reaction/judgment prompts where the topic supports it |
 | **Option parallelism** | One option breaks the grammatical shape the other three share: passive voice, a different connector, a colon-gloss | `scripts/option-parallelism.mjs <dir>`, which flags only a lone deviant `c`. See Option Parallelism below |
-| **Stem readability** | The stem is one long sentence carrying the scenario, its qualifiers and the question at once | `scripts/stem-stats.mjs <dir>`, which flags a sentence over 25 words, 2+ commas, or 3+ subordinate clauses. See Stem Rules below |
+| **Stem readability** | The stem is one long sentence carrying the scenario, its qualifiers and the question at once | `scripts/stem-stats.mjs <dir>`, which flags a sentence over 25 words, 2+ commas, 2+ subordinate clauses, or an appositive. See Stem Rules below |
 
 **Question format variety** (mix across a 10-question tier, don't force every question into a novel format):
 - **Knowledge-recall**: "What is X?" (keep some, since self-assessments still need a factual floor)

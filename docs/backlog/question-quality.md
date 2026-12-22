@@ -97,7 +97,22 @@ run.
 ---
 
 ### QUIZ-1195 · Remove the six-answer examples and the rules that disagree
-**Type:** Bug | **Priority:** P0
+**Type:** Bug | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. Each worked example of `sharpening-quiz-questions` has four
+answers, and `validate-question-skills.mjs` fails a fenced example with the slot `d` or
+`f`. The three shots pass `short-form-stats.mjs` and `question-friction.mjs`, and the
+prose example passes `option-parallelism.mjs`, `answer-length-stats.mjs` and
+`stem-stats.mjs`. Disagreements removed: six answers in the worked example and the three
+shots. 'Six cause names' and 'six magnitudes' against four answers. The schema `a`-`f`
+in `evidence-based-practice-questions`. 'A stem under eight words' against the script,
+which flags eight or fewer. '3+ subordinate clauses' against `stem-stats.mjs`, which
+flags two. 'Tier files hold exactly 10 questions' in two skills against the appended
+rounds of `converting-a-bank-to-categories`. 'Use a colon' in
+`evidence-based-practice-questions` against Hard Constraint 1. The ledger role `d` is
+kept, because 16 references use it, and the skill now says not to write it. Each Hard
+Constraint, parallelism rule, stem rule and short-form rule has one valid and one
+invalid example. The 42-word total of the Friction Budget has no script check, and
+QUIZ-1203 replaces that table.
 **Discovered by:** a read of `sharpening-quiz-questions/SKILL.md` on 2026-12-21,
 for section E89.2 of the user's specification.
 
@@ -1733,7 +1748,7 @@ one is written.
 | ID | Title | Epic | Priority | Complete? |
 |----|-------|------|----------|-----------|
 | QUIZ-1194 | Check the question skill files with one command | E89 Question Authoring Skill Maintenance | P0 | Yes |
-| QUIZ-1195 | Remove the six-answer examples and the rules that disagree | E89 Question Authoring Skill Maintenance | P0 | No |
+| QUIZ-1195 | Remove the six-answer examples and the rules that disagree | E89 Question Authoring Skill Maintenance | P0 | Yes |
 | QUIZ-1196 | Show the question workflow on one page, with the inputs and outputs of each skill | E89 Question Authoring Skill Maintenance | P0 | No |
 | QUIZ-1197 | Give every question skill one quality precedence | E89 Question Authoring Skill Maintenance | P0 | No |
 | QUIZ-1198 | Record the ten reviewed questions as fixtures, each with its defect and a corrected version | E101 Question Quality Regression Suite | P0 | No |

@@ -102,8 +102,9 @@ Check with
 - **No folklore claims exist at L1.** L1 enumerates findings; the beliefs those
   findings correct are added at L2. Converting a bank straight after L1 yields
   zero folklore distractors and a tier that tests recall.
-- **A tier holds exactly ten questions and a graded ledger holds far more
-  claims.** `security` finished with 7 of 55 claims uncovered per tier's worth,
+- **A first conversion keys ten questions a tier, and a graded ledger holds far
+  more claims.** A tier file grows past ten only by the appended rounds of
+  `converting-a-bank-to-categories`. `security` finished with 7 of 55 claims uncovered per tier's worth,
   `system_design` with 6 of 52. Uncovered claims are the designed outcome, not a
   coverage failure, and covering one means displacing a keyed question.
 - **`**Status:** ✅ Done` goes on the `**Type:** … | **Priority:** …` line.** On
