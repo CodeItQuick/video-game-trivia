@@ -2,9 +2,9 @@
 //
 // `corrects` names the fixture. An agent wrote each version from the ledger row of the
 // claim in `evidenceClaimIds`, to remove the defects of the fixture. No bank holds these
-// questions. The user approved six on 2026-12-22: `approvedByUser` is true.
+// questions. The user approved seven on 2026-12-22: `approvedByUser` is true.
 //
-// Those six and Model stability got the verdict `keep` in a blind review. These three have
+// Those seven got the verdict `keep` in a blind review. These three have
 // an open `major` finding: AI productivity, because its key does not say larger than what,
 // Regenerated tests, because the setup does not say what the model reads, and Privacy
 // policies, because the key is the only answer that names a gap.
@@ -79,7 +79,7 @@ const correctedQuestions = [
     },
     {
         corrects: 'Model stability',
-        approvedByUser: false,
+        approvedByUser: true,
         format: 'standard',
         setup: 'Your chatbot states different facts when users ask one question in different words. You replace its small model with a larger model of the same family. Only the larger model is instruction-tuned, which means that it was also trained to follow requests.',
         question: 'How often do you expect the stated facts to change with the wording now?',
