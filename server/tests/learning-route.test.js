@@ -247,6 +247,15 @@ describe('GET /api/retention', () => {
         ]);
     });
 
+    it('says how many are due, when the next one is, and which review is not finished', async () => {
+        await seedAnswer('returner', SAMPLING_QUESTION, { answeredAt: '2026-06-01T00:00:00.000Z' });
+        await seedAnswer('returner', FABRICATION_QUESTION, { isCorrect: true, answeredAt: '2026-06-10T00:00:00.000Z' });
+        const { body } = await postJson(server.app, '/api/practice?player_id=returner', { mode: 'review' });
+
+        const { due, nextReviewAt, unfinished } = await retentionOf('returner');
+        expect([due, nextReviewAt, unfinished]).toEqual([1, '2026-06-11T00:00:00.000Z', { id: body.id, mode: 'review', left: 1, total: 1 }]);
+    });
+
     it('limits every number to one topic', async () => {
         await seedAnswer('focused', SAMPLING_QUESTION);
         await seedAnswer('focused', CONFIDENCE_QUESTION);

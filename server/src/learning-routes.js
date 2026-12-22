@@ -146,7 +146,7 @@ const mistakeRow = mistake => ({
     changes: mistake.changes,
     wrongCount: mistake.wrongCount,
     lastWrongAt: mistake.lastWrong.answeredAt,
-    correctedBy: mistake.correctedBy,
+    correctedBy: mistake.correctedBy ?? absent,
     isAnswerKnown: mistake.lastWrong.chosenAnswer !== null,
     review: reviewOf(mistake.lastWrong)
 });
@@ -608,6 +608,9 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             const difficult = items.filter(item => item.failures >= DIFFICULT_MISSES).toSorted((first, second) => second.failures - first.failures);
             return {
                 enough: ENOUGH_REVIEWS,
+                due: dueNow,
+                nextReviewAt: isoOrNull(nextReviewAfter(items, now)),
+                unfinished: await unfinishedSession(playerId, 'review', learnerState) ?? absent,
                 windows: retentionWindows(delayedReviews, now),
                 topics: groups.values().toArray(),
                 inReview: items.length,
