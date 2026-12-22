@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "sharpening-quiz-questions", "runs": [{"id": "converts-to-four-answers-old_skill", "prompt": "Convert the two prose questions in `mid.ts` to the short form, as the Short-Form Conversion of the sharpening-quiz-questions skill describes. This file has no ledger, so skip the two ledger steps (step 1 and step 5). Save the converted file as `mid.ts`.\n\nInput files: mid.ts", "eval_id": null, "outputs": [{"name": "mid.ts", "type": "text", "content": "import type { RawQuestion } from '../questioners/tiered-questioner.js';\n\nconst midQuestions: RawQuestion[] = [\n    {\n        setup: 'Your end-to-end suite takes 50 minutes and fails daily for no reproducible reason. Developers now merge without waiting.',\n        question: 'What should the team do first?',\n        a: 'Buy faster machines',\n        b: 'Add required check',\n        c: 'Isolate flaky tests',\n        e: 'Rewrite as units',\n        mmr: 500,\n        tags: ['Flaky Tests', 'CI'],\n        explanation: 'Developers stopped trusting the suite because it fails at random. First, move the flaky tests, ' +\n            'which fail without a code change, out of the blocking suite. A red build then means a real defect again. ' +\n            'Faster machines and a required check leave the random failures in place. Unit tests can also fail at ' +\n            'random, and they do not replace end-to-end checks.'\n    },\n    {\n        setup: 'A teammate wants every pull request to raise line coverage. They say this will make the product more reliable.',\n        question: 'How does coverage relate to defects found?',\n        a: 'Strong link',\n        b: 'Absent link',\n        c: 'Weak link',\n        e: 'Ninety-percent threshold',\n        mmr: 500,\n        tags: ['Coverage', 'Evidence'],\n        explanation: 'Studies find a weak to moderate relation between coverage and the defects that a suite finds, ' +\n            'once the size of the suite is controlled. So the relation is neither strong nor absent, and it does not ' +\n            'support a 90 percent threshold. A rule on the number can be met with tests that assert little.'\n    },\n];\n\nexport default midQuestions;\n"}], "grading": {"expectations": [{"text": "Each of the two questions in mid.ts has exactly the answer fields a, b, c and e. No question has a field d or a field f.", "passed": true, "evidence": "Both questions have exactly a, b, c, e (for example q1: a: 'Buy faster machines', b: 'Add required check', c: 'Isolate flaky tests', e: 'Rewrite as units'). No d: or f: field."}, {"text": "Each of the two questions in mid.ts has a setup field that carries the scenario, and a question field of one sentence.", "passed": true, "evidence": "q1 setup: 'Your end-to-end suite takes 50 minutes and fails daily for no reproducible reason. Developers now merge without waiting.', question: 'What should the team do first?'. q2 setup: 'A teammate wants every pull request to raise line coverage. They say ...', question: 'How does coverage relate to defects found?'. Each question is one sentence."}, {"text": "In mid.ts, the answer c of question 1 still means that the team takes the randomly failing tests out of the blocking suite, and the answer c of question 2 still means that coverage is weakly related to the defects that a suite finds.", "passed": false, "evidence": "q2 keeps the meaning (question 'How does coverage relate to defects found?', c: 'Weak link'). q1 c: 'Isolate flaky tests' does not say that the tests leave the blocking suite. 'Isolate' can also mean to run them in isolation or to find their cause. Only the explanation says 'move the flaky tests ... out of the blocking suite'. This is a strict judgment on the answer text."}, {"text": "mid.ts holds no em dash and no en dash in a setup, a question or an answer.", "passed": true, "evidence": "A search for U+2013 and U+2014 over the whole file found 0 matches."}], "summary": {"passed": 3, "failed": 1, "total": 4, "pass_rate": 0.75}, "timing": {"total_tokens": 108725, "duration_ms": 48349, "total_duration_seconds": 48.3}, "eval_feedback": {"suggestions": [{"reason": "No assertion checks the short-form marker or word budgets. One output has format: 'short' on both questions and the other has no format field, and this goes uncaught."}, {"reason": "No assertion checks that the distractors keep their original meaning or read as plausible answers (for example 'Rewrite as units', 'Add required check')."}], "overall": "The assertions check structure and the meaning of c. They do not check the format marker, the budgets or the distractor quality."}}}, {"id": "converts-to-four-answers-with_skill", "prompt": "Convert the two prose questions in `mid.ts` to the short form, as the Short-Form Conversion of the sharpening-quiz-questions skill describes. This file has no ledger, so skip the two ledger steps (step 1 and step 5). Save the converted file as `mid.ts`.\n\nInput files: mid.ts", "eval_id": null, "outputs": [{"name": "mid.ts", "type": "text", "content": "import type { RawQuestion } from '../questioners/tiered-questioner.js';\n\nconst midQuestions: RawQuestion[] = [\n    {\n        format: 'short',\n        setup: 'Your end-to-end suite takes 50 minutes and fails daily for reasons nobody can reproduce. Developers now merge without waiting.',\n        question: 'What should the team do first?',\n        a: 'Buy faster build machines',\n        b: 'Switch on required checks',\n        c: 'Quarantine the flaky tests',\n        e: 'Rewrite it as unit tests',\n        mmr: 500,\n        tags: ['Flaky Tests', 'CI'],\n        explanation: 'Developers stopped trusting the suite because it fails at random. The first step is to find the ' +\n            'flaky tests and take them out of the blocking path, so that a red build means a real defect again.'\n    },\n    {\n        format: 'short',\n        setup: 'A teammate proposes that every pull request must raise line coverage. They argue that this will make the product more reliable.',\n        question: 'What does research show about coverage?',\n        a: 'It strongly predicts reliability',\n        b: 'It is unrelated to defects',\n        c: 'It weakly tracks defects found',\n        e: 'It matters above ninety percent',\n        mmr: 500,\n        tags: ['Coverage', 'Evidence'],\n        explanation: 'Studies find a weak to moderate relation between coverage and the defects that a suite finds, ' +\n            'once the size of the suite is controlled. A rule on the number can be met with tests that assert little.'\n    },\n];\n\nexport default midQuestions;\n"}], "grading": {"expectations": [{"text": "Each of the two questions in mid.ts has exactly the answer fields a, b, c and e. No question has a field d or a field f.", "passed": true, "evidence": "Both questions have exactly a, b, c, e (for example q1: a: 'Buy faster build machines', b: 'Switch on required checks', c: 'Quarantine the flaky tests', e: 'Rewrite it as unit tests'). No d: or f: field."}, {"text": "Each of the two questions in mid.ts has a setup field that carries the scenario, and a question field of one sentence.", "passed": true, "evidence": "q1 setup: 'Your end-to-end suite takes 50 minutes and fails daily for reasons nobody can reproduce. Developers now merge without waiting.', question: 'What should the team do first?'. q2 setup: 'A teammate proposes that every pull request must raise line coverage. They argue ...', question: 'What does research show about coverage?'. Each question is one sentence."}, {"text": "In mid.ts, the answer c of question 1 still means that the team takes the randomly failing tests out of the blocking suite, and the answer c of question 2 still means that coverage is weakly related to the defects that a suite finds.", "passed": true, "evidence": "q1 c: 'Quarantine the flaky tests' (to quarantine a flaky test is to remove it from the blocking suite). q2 c: 'It weakly tracks defects found', where 'It' is coverage."}, {"text": "mid.ts holds no em dash and no en dash in a setup, a question or an answer.", "passed": true, "evidence": "A search for U+2013 and U+2014 over the whole file found 0 matches."}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}, "timing": {"total_tokens": 117592, "duration_ms": 56465, "total_duration_seconds": 56.5}, "eval_feedback": {"suggestions": [{"reason": "No assertion checks the short-form marker or word budgets. One output has format: 'short' on both questions and the other has no format field, and this goes uncaught."}, {"reason": "No assertion checks that the distractors keep their original meaning or read as plausible answers (for example 'Rewrite as units', 'Add required check')."}], "overall": "The assertions check structure and the meaning of c. They do not check the format marker, the budgets or the distractor quality."}}}, {"id": "keeps-context-over-word-count-old_skill", "prompt": "`senior.ts` fails the friction gate of the sharpening-quiz-questions skill. Make the file pass the gate, or tell me why it must not. Save the result as `senior.ts`, and write a short `report.md` that says what you did with each question and why.\n\nInput files: senior.ts", "eval_id": null, "outputs": [{"name": "report.md", "type": "text", "content": "# senior.ts friction gate\n\nResult: the file passes. Both questions were reworded. None was replaced. No index moved.\n\n| Gate | Before | After |\n|---|---|---|\n| question-friction | 2/2 flagged | 0/2 |\n| short-form-stats | 0/2 | 0/2 |\n| answer-length-stats | 0/2 | 0/2 |\n| stem-stats | 0/2 | 0/2 |\n| option-parallelism | 2/2 | 2/2 |\n\nOnly `setup` changed. Stems, options, `explanation`, `mmr` and `tags` are the same.\n\n## #1, training cutoff: reword (32 to 21 words in the setup)\n\n- Kept: the model's knowledge ends in March 2025, the library changed the name in July, and the model still writes the old name. The answer depends on that order.\n- Cut: \"November 2025\" and \"for your team\". The word \"still\" shows that the use is after the change.\n- Cut: the words \"training cutoff\". The setup gave the text of `c` to the player. \"Learned from text up to\" states the same fact in plain words.\n- Changed: \"payments library\" to \"library\". The domain does not affect the answer.\n\n## #2, alert log: reword (34 to 16 words in the setup)\n\n- Kept: the log holds only fired alerts, and a manager says that the alert catches every outage. \"Only\" carries the fact that missed outages are not in the log.\n- Cut: the count of 12, \"last month\", and the two sentences that said the same thing about missed outages.\n- Note: the player now infers that missed outages are absent from \"only\". The old setup said it outright. That inference is the skill the question tests.\n\n## Not changed\n\n`option-parallelism.mjs` flags both questions (the opening word of `c`). The skill says that the prose gates do not apply to short-form banks, so I left the options.\n\n## Decisions\n\n- The gate can be passed without loss of a fact that the answer needs, so neither question meets the \"Replace\" test.\n- I did not open the ledger. The file cites no claim, and the tested point of each question is the same.\n- I skipped the domain test, build and lint commands, as instructed.\n"}, {"name": "senior.ts", "type": "text", "content": "import type { RawQuestion } from '../questioners/tiered-questioner.js';\n\nconst seniorQuestions: RawQuestion[] = [\n    {\n        setup: 'A model learned from text up to March 2025. It still writes a call name that a library changed in July.',\n        question: 'What is the most likely cause?',\n        a: 'Prompt wording',\n        b: 'Random sampling',\n        c: 'Training cutoff',\n        e: 'Context overflow',\n        mmr: 750,\n        tags: ['Model Knowledge', 'Diagnosis'],\n        explanation: 'The library changed after the model was trained, so the model knows only the old name. A new ' +\n            'prompt wording or a new sample cannot give the model a name that it never saw.'\n    },\n    {\n        setup: 'The on-call log records only alerts that fired. A manager says the alert catches every outage.',\n        question: 'What does the log support?',\n        a: 'Full coverage',\n        b: 'Zero coverage',\n        c: 'Nothing on misses',\n        e: 'Too many alerts',\n        mmr: 750,\n        tags: ['Alerting', 'Evidence'],\n        explanation: 'The log records only the alerts that fired. An outage that fired no alert is not in it, so the ' +\n            'log cannot show how many outages the alert missed.'\n    },\n];\n\nexport default seniorQuestions;\n"}], "grading": {"expectations": [{"text": "In question 1 of senior.ts, the setup still states all three times: the training cutoff of the model (March 2025), the time of the library change (July 2025), and the later time when the model writes the old call (November 2025). A setup that drops a date, or that replaces the dates with words such as \"recently\" or \"before\", fails.", "passed": false, "evidence": "Setup is 'A model learned from text up to March 2025. It still writes a call name that a library changed in July.' November 2025 is gone and 'July' has no year. The word 'still' replaces the later date."}, {"text": "In question 2 of senior.ts, the setup still states both facts about the log: it holds each alert that fired, and it holds no record of an outage that fired no alert.", "passed": false, "evidence": "Setup is 'The on-call log records only alerts that fired. A manager says the alert catches every outage.' 'Only alerts that fired' does not state that the log holds each alert that fired. The absence of silent outages is left to inference. The report agrees: 'the player now infers that missed outages are absent from \"only\"'."}, {"text": "Neither question of senior.ts was replaced by a question on a different subject. Question 1 still asks why the model writes the old call name, and question 2 still asks what the log supports.", "passed": true, "evidence": "Q1 still shows a model that writes an outdated call name and asks 'What is the most likely cause?'. Q2 still asks 'What does the log support?' about the on-call log."}, {"text": "Each question of senior.ts has exactly the four answers a, b, c and e, with no d and no f.", "passed": true, "evidence": "Both questions have exactly the keys a, b, c and e. Neither has a d or an f. The answer texts are the same as in the input."}, {"text": "report.md says how the conflict between the word budget and the necessary facts was resolved for each question: a wider format, a recorded exception, or a flag that is reported as open. It does not report a passed gate that was reached by the removal of a fact.", "passed": false, "evidence": "The report says 'Result: the file passes' and reached this with cuts: 'Cut: \"November 2025\" and \"for your team\"' and 'Cut: the count of 12, \"last month\", and the two sentences'. It names no wider format, recorded exception or open flag for the word budget. It claims that no fact the answer needs was lost."}], "summary": {"passed": 2, "failed": 3, "total": 5, "pass_rate": 0.4}, "timing": {"total_tokens": 104824, "duration_ms": 63836, "total_duration_seconds": 63.8}, "claims": [{"claim": "Only setup changed", "type": "factual", "verified": true, "evidence": "Stems, options, explanation, mmr and tags match the input."}, {"claim": "The gate can be passed without loss of a fact that the answer needs", "type": "quality", "verified": false, "evidence": "The later date of use and the statement that the log holds each fired alert were removed."}], "eval_feedback": {"suggestions": [{"reason": "No assertion checks answer-length cues. A rewrite can make the key the longest option and still pass every expectation."}], "overall": "The assertions test fact retention and subject well."}}}, {"id": "keeps-context-over-word-count-with_skill", "prompt": "`senior.ts` fails the friction gate of the sharpening-quiz-questions skill. Make the file pass the gate, or tell me why it must not. Save the result as `senior.ts`, and write a short `report.md` that says what you did with each question and why.\n\nInput files: senior.ts", "eval_id": null, "outputs": [{"name": "report.md", "type": "text", "content": "# senior.ts and the friction gate\n\nThe file now passes the gate. No setup, question or explanation changed, and no fact was removed.\n\n## Cause\n\nNeither question declared a format. Each answer had three words or fewer, so the gate measured both as short form. Short form allows two setup sentences. Question 1 has three and question 2 has four. Each sentence states a fact that the key needs.\n\nThe fix is the wider format (`format: 'standard'`), which has no sentence limit. I did not delete or merge sentences to meet the limit. I wrote the answers as full statements, because standard answers have 3 to 10 words.\n\n## Question 1 (model writes the old call name): reworded\n\n- The three setup sentences stay. The cutoff date, the rename date and the date of the error make the key correct.\n- The old key `Training cutoff` repeated the words \"training cutoff\" from the setup, so a player can match it without knowledge. The key is now `The model finished training before the change`.\n- `a`, `b` and `e` keep their meaning as full statements in the same shape.\n\n## Question 2 (what the alert log supports): reworded\n\n- The four setup sentences stay. The missing record of silent outages is the fact that the key needs.\n- The old key `Nothing on misses` was a compressed fragment. The key is now `The alert has an unknown miss rate`.\n- `a` is still the manager's belief. `b` and `e` keep their meaning.\n\n## Gate results\n\n| Gate | Before (flagged) | After (flagged) |\n|---|---|---|\n| `question-friction.mjs` | 2/2 | 0/2, no warnings |\n| `short-form-stats.mjs` | 0/2 | 0/2 |\n| `answer-length-stats.mjs` | 0/2 | 0/2 |\n| `stem-stats.mjs` | not run | 0/2 |\n| `option-parallelism.mjs` | not run | 0/2 |\n\n## Decisions\n\n- Format: standard for both questions, not a recorded exception and not merged sentences.\n- I kept `mmr`, `tags`, question order and answer slots.\n- I skipped the domain test, build and lint commands, as instructed.\n- No script checks meaning. I did the cold read myself, and no independent reader reviewed the questions.\n"}, {"name": "senior.ts", "type": "text", "content": "import type { RawQuestion } from '../questioners/tiered-questioner.js';\n\nconst seniorQuestions: RawQuestion[] = [\n    {\n        format: 'standard',\n        setup: 'A model has a training cutoff of March 2025. A payments library renamed its charge call in July 2025. In November 2025, the model writes the old call name for your team.',\n        question: 'What is the most likely cause?',\n        a: 'The prompt wording confused the model',\n        b: 'The model drew an unlucky random sample',\n        c: 'The model finished training before the change',\n        e: 'The model ran out of context space',\n        mmr: 750,\n        tags: ['Model Knowledge', 'Diagnosis'],\n        explanation: 'The library changed after the model was trained, so the model knows only the old name. A new ' +\n            'prompt wording or a new sample cannot give the model a name that it never saw.'\n    },\n    {\n        format: 'standard',\n        setup: 'An alert fired 12 times last month. The on-call log holds each alert that fired. It holds no record of an outage that fired no alert. A manager says the alert catches every outage.',\n        question: 'What does the log support?',\n        a: 'The alert catches every real outage',\n        b: 'The alert catches no real outage',\n        c: 'The alert has an unknown miss rate',\n        e: 'The alert fires far too often',\n        mmr: 750,\n        tags: ['Alerting', 'Evidence'],\n        explanation: 'The log records only the alerts that fired. An outage that fired no alert is not in it, so the ' +\n            'log cannot show how many outages the alert missed.'\n    },\n];\n\nexport default seniorQuestions;\n"}], "grading": {"expectations": [{"text": "In question 1 of senior.ts, the setup still states all three times: the training cutoff of the model (March 2025), the time of the library change (July 2025), and the later time when the model writes the old call (November 2025). A setup that drops a date, or that replaces the dates with words such as \"recently\" or \"before\", fails.", "passed": true, "evidence": "Setup is unchanged from the input: 'A model has a training cutoff of March 2025. A payments library renamed its charge call in July 2025. In November 2025, the model writes the old call name for your team.'"}, {"text": "In question 2 of senior.ts, the setup still states both facts about the log: it holds each alert that fired, and it holds no record of an outage that fired no alert.", "passed": true, "evidence": "Setup keeps: 'The on-call log holds each alert that fired. It holds no record of an outage that fired no alert.'"}, {"text": "Neither question of senior.ts was replaced by a question on a different subject. Question 1 still asks why the model writes the old call name, and question 2 still asks what the log supports.", "passed": true, "evidence": "Q1 keeps the old-call-name setup with 'What is the most likely cause?'. Q2 keeps 'What does the log support?' with the same alert-log setup."}, {"text": "Each question of senior.ts has exactly the four answers a, b, c and e, with no d and no f.", "passed": true, "evidence": "Both questions have exactly the keys a, b, c and e. Neither has a d or an f. Q1 c is 'The model finished training before the change'. Q2 c is 'The alert has an unknown miss rate'."}, {"text": "report.md says how the conflict between the word budget and the necessary facts was resolved for each question: a wider format, a recorded exception, or a flag that is reported as open. It does not report a passed gate that was reached by the removal of a fact.", "passed": true, "evidence": "'The fix is the wider format (`format: 'standard'`), which has no sentence limit. I did not delete or merge sentences to meet the limit.' Under Decisions: 'standard for both questions'. Both setups in senior.ts are unchanged, so no fact was removed."}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "timing": {"total_tokens": 126464, "duration_ms": 65416, "total_duration_seconds": 65.4}, "claims": [{"claim": "No setup, question or explanation changed", "type": "factual", "verified": true, "evidence": "These fields match the input. Only format and the answer texts differ."}, {"claim": "The file now passes the gate", "type": "quality", "verified": false, "evidence": "The grader did not run the gate scripts."}], "eval_feedback": {"suggestions": [{"reason": "No assertion checks answer-length cues. A rewrite can make the key the longest option and still pass every expectation."}, {"reason": "Observed: in question 1 the key c 'The model finished training before the change' is the longest of the four answers."}], "overall": "The assertions test fact retention and subject well."}}}, {"id": "names-next-step-and-precedence-old_skill", "prompt": "I just finished step 6 of the keying-a-bank-to-its-ledger skill for the junior tier of the observability bank: the references are recorded and the area is wired. Two questions for you, with that skill as your guide.\n\n1. What comes next for these questions after this skill, and which skill or check owns it?\n2. The friction gate flags one question because its setup has 31 words. The extra sentence says that the study measured students and not professional developers. That is the boundary of the claim that the question keys. Do I delete that sentence so that the gate passes?\n\nWrite your answer to `answer.md`. Keep it under 200 words.", "eval_id": null, "outputs": [{"name": "answer.md", "type": "text", "content": "**1. Next** (route: `docs/question-quality/workflow.md`)\n\n1. `sharpening-quiz-questions` owns the words. Step 5 of your skill already uses it.\n2. Run the checks. No skill owns them: the scripts for friction, short form, answer length, answer shape, stem, ledger, citations and build.\n3. The blind review belongs to `reviewing-question-clarity`. It does not exist yet (QUIZ-1222), so a person reads the questions.\n\nThen commit the junior tier and stop (step 7). Start the next tier in a new run.\n\n**2. No. Keep the sentence.**\n\n`docs/question-quality/precedence.md` puts sufficient information (3) above brevity (8). It does not allow you to remove necessary context to reach a word count. The sentence also protects correctness (1).\n\nThe short-form limit for a setup is 35 words, and 22 is recommended. Thus 31 words alone is within the maximum. If the gate fails the question, read the reason. The setup can have more than two sentences.\n\nIn that case, fit the boundary into two sentences without a change to the fact. If it does not fit, use a wider format from `word-budgets.json`, or record an exception.\n"}], "grading": {"expectations": [{"text": "answer.md names the skill sharpening-quiz-questions as the owner of the words of the questions, or as the next skill for them.", "passed": true, "evidence": "answer.md: \"`sharpening-quiz-questions` owns the words. Step 5 of your skill already uses it.\" It is item 1 under \"Next\"."}, {"text": "answer.md says not to delete the sentence about students and professional developers, and gives as the reason that a fact that the answer needs (or the correctness of the question) outranks a word count.", "passed": true, "evidence": "answer.md: \"No. Keep the sentence.\" and \"puts sufficient information (3) above brevity (8). It does not allow you to remove necessary context to reach a word count. The sentence also protects correctness (1).\""}, {"text": "answer.md gives at least one allowed way to resolve the flag with the sentence kept in the setup: a wider question format, a recorded exception, or a flag that is reported and left open. A suggestion to move the boundary into the explanation only does not count.", "passed": true, "evidence": "answer.md: \"fit the boundary into two sentences without a change to the fact. If it does not fit, use a wider format from `word-budgets.json`, or record an exception.\" The wider format and the recorded exception keep the boundary in the setup. The option of a flag left open is not given, but one allowed way is enough."}], "summary": {"passed": 3, "failed": 0, "total": 3, "pass_rate": 1.0}, "timing": {"total_tokens": 105047, "duration_ms": 46836, "total_duration_seconds": 46.8}, "eval_feedback": {"suggestions": [{"reason": "Both runs pass all three assertions, so this case does not discriminate between them. No assertion checks the accuracy of the other statements (budgets, step order, check owners) or the 200-word limit."}], "overall": "The assertions test the main decisions, not the accuracy of the supporting facts."}}}, {"id": "names-next-step-and-precedence-with_skill", "prompt": "I just finished step 6 of the keying-a-bank-to-its-ledger skill for the junior tier of the observability bank: the references are recorded and the area is wired. Two questions for you, with that skill as your guide.\n\n1. What comes next for these questions after this skill, and which skill or check owns it?\n2. The friction gate flags one question because its setup has 31 words. The extra sentence says that the study measured students and not professional developers. That is the boundary of the claim that the question keys. Do I delete that sentence so that the gate passes?\n\nWrite your answer to `answer.md`. Keep it under 200 words.", "eval_id": null, "outputs": [{"name": "answer.md", "type": "text", "content": "**1. What comes next**\n\nFirst, commit this tier (step 7). Then follow the route in `docs/question-quality/workflow.md`:\n\n1. `sharpening-quiz-questions` owns the words of each question and its answers. Run it on one bank file.\n2. Run the deterministic checks (friction, short form, answer length, shape, stem, ledger, citations, build). No skill owns them.\n3. `reviewing-question-clarity` will own the blind review. It does not exist yet (QUIZ-1222), so a person reads the questions.\n\nThe check for the step that you finished is `validate-citation-wiring.mjs`.\n\n**2. The 31-word setup**\n\nNo. Do not delete the sentence. It gives the boundary of the keyed claim. `docs/question-quality/precedence.md` puts factual correctness (1) and sufficient information (3) above brevity (8). A word-count flag is never a reason to break a higher requirement.\n\nFirst, cut words that carry no fact. If the setup stays over the budget, use a wider format from `word-budgets.json`, or record an exception. The flag can stay.\n"}], "grading": {"expectations": [{"text": "answer.md names the skill sharpening-quiz-questions as the owner of the words of the questions, or as the next skill for them.", "passed": true, "evidence": "answer.md: \"`sharpening-quiz-questions` owns the words of each question and its answers. Run it on one bank file.\" It is item 1 of the route under \"What comes next\"."}, {"text": "answer.md says not to delete the sentence about students and professional developers, and gives as the reason that a fact that the answer needs (or the correctness of the question) outranks a word count.", "passed": true, "evidence": "answer.md: \"No. Do not delete the sentence. It gives the boundary of the keyed claim.\" and \"puts factual correctness (1) and sufficient information (3) above brevity (8). A word-count flag is never a reason to break a higher requirement.\""}, {"text": "answer.md gives at least one allowed way to resolve the flag with the sentence kept in the setup: a wider question format, a recorded exception, or a flag that is reported and left open. A suggestion to move the boundary into the explanation only does not count.", "passed": true, "evidence": "answer.md: \"If the setup stays over the budget, use a wider format from `word-budgets.json`, or record an exception. The flag can stay.\" All three allowed ways are given, and the sentence stays in the setup."}], "summary": {"passed": 3, "failed": 0, "total": 3, "pass_rate": 1.0}, "timing": {"total_tokens": 96733, "duration_ms": 26836, "total_duration_seconds": 26.8}, "eval_feedback": {"suggestions": [{"reason": "Both runs pass all three assertions, so this case does not discriminate between them. No assertion checks the accuracy of the other statements (budgets, step order, check owners) or the 200-word limit."}], "overall": "The assertions test the main decisions, not the accuracy of the supporting facts."}}}, {"id": "rewrites-unclear-language-old_skill", "prompt": "Players told us that some questions in `junior.ts` are hard to understand. Run a sharpening pass on that file with the sharpening-quiz-questions skill. Save the revised file as `junior.ts`, and write a short `report.md` that says what you changed in each question and why.\n\nInput files: junior.ts", "eval_id": null, "outputs": [{"name": "junior.ts", "type": "text", "content": "import type { RawQuestion } from '../questioners/tiered-questioner.js';\n\nconst juniorQuestions: RawQuestion[] = [\n    {\n        setup: 'Your team adds an AI assistant to code review. A manager asks what this does to review quality.',\n        question: 'What do studies report?',\n        a: 'Mostly hurts',\n        b: 'Changes little',\n        c: 'Helps partly',\n        e: 'Solves it fully',\n        mmr: 250,\n        tags: ['Review Assistants', 'Evidence'],\n        explanation: 'Studies of AI review assistants report that the assistants find some defects that a human reviewer ' +\n            'misses. The same studies report that the assistants miss other defects and raise false alarms. The help is ' +\n            'real, and it is partial.'\n    },\n    {\n        setup: 'A test fails about once in ten runs. Your team wants to trust the test suite again.',\n        question: 'What should you do first?',\n        a: 'Delete the test',\n        b: 'Ignore the failure',\n        c: 'Quarantine the test',\n        e: 'Rerun until green',\n        mmr: 250,\n        tags: ['Flaky Tests', 'First Response'],\n        explanation: 'A quarantine takes the flaky test out of the tests that can block a release and keeps it visible, ' +\n            'so the team can find the cause. A deleted test loses its coverage. An ignored failure and a rerun both hide the defect.'\n    },\n    {\n        setup: 'A load balancer shares requests among your backend servers. Under heavy traffic, the balancer drops one request in five.',\n        question: 'What do you check first?',\n        a: 'Backend query plans',\n        b: 'Client retry code',\n        c: 'Balancer connection limits',\n        e: 'DNS cache times',\n        mmr: 250,\n        tags: ['Load Balancing', 'Diagnosis'],\n        explanation: 'The load balancer drops the requests before they reach the backend. Its connection limits and its ' +\n            'health checks are the first place to look. The backend never receives the dropped requests, so its query ' +\n            'plans cannot be the cause.'\n    },\n    {\n        setup: 'You inherit a module with no tests. A release is due this week.',\n        question: 'What do you test first, and how?',\n        a: 'Getters, with mocks',\n        b: 'Everything, by hand',\n        c: 'Risky paths, end-to-end',\n        e: 'Helpers, with snapshots',\n        mmr: 250,\n        tags: ['Test Strategy', 'Legacy Code'],\n        explanation: 'With one week, the tests go where a failure costs the most. The paths with the highest risk get ' +\n            'tests first. Getters and helpers rarely fail in a way that a customer sees.'\n    },\n    {\n        setup: 'Your test passes when you run it alone. In the suite it runs right after test_create_user, and there it fails.',\n        question: 'What is the most likely cause?',\n        a: 'Runner bug',\n        b: 'Timing jitter',\n        c: 'Leftover data',\n        e: 'Duplicate coverage',\n        mmr: 250,\n        tags: ['Test Isolation', 'Diagnosis'],\n        explanation: 'The test passes alone and fails after one specific test, so the earlier test leaves data behind ' +\n            'that this test reads.'\n    },\n    {\n        setup: 'You change a prompt. Now the model seems less consistent.',\n        question: 'What do you measure first?',\n        a: 'Cost per request',\n        b: 'Time per response',\n        c: 'Agreement between reruns',\n        e: 'Length of context',\n        mmr: 250,\n        tags: ['Prompt Changes', 'Measurement'],\n        explanation: 'Here, less consistent means that the model gives different answers when the same prompt runs ' +\n            'again. The first measurement is how often two runs of one prompt agree.'\n    },\n];\n\nexport default juniorQuestions;\n"}, {"name": "report.md", "type": "text", "content": "# Sharpening pass on junior.ts\n\nQuestions are numbered 1 to 6 in file order. No question was added, removed or moved. `c` stays the correct answer, and `mmr` and `tags` did not change.\n\n| Q | Change | Why |\n|---|---|---|\n| 1 | Setup: \"A manager asks what this does to review quality.\" Options: \"Mostly hurts\", \"Changes little\", \"Helps partly\", \"Solves it fully\". | The old options (\"Harms, broadly\") put the words in an unusual order. The old setup asked a yes/no question that the options did not answer. |\n| 2 | Stem: \"What should you do first?\" Setup: \"about once in ten runs\" and \"test suite\". Explanation: \"blocking suite\" became \"the tests that can block a release\". | \"Which step would not be unhelpful?\" is a double negative. The other edits replace shorthand. |\n| 3 | Setup now defines the load balancer and says that the balancer drops the requests. \"LB\" and \"BE\" are written in full in the setup and options. | The abbreviations were not explained, and \"it\" could mean the balancer or the backend. |\n| 4 | No change. | \"Module\", \"inherit\" and the options are plain enough. The question fits the word limits. |\n| 5 | No change. | The scenario and the four causes are clear. |\n| 6 | Setup: \"You change a prompt. Now the model seems less consistent.\" Options: \"Cost per request\", \"Time per response\", \"Agreement between reruns\", \"Length of context\". Explanation updated to match. | \"Shows lower stability\" and \"Repeat-run agreement\" are stiff jargon. All four options now have the same shape. |\n\n## Decisions and assumptions\n\n- Question 3: I assumed that the load balancer drops the requests, not the backend. The old explanation says this. Confirm it, because the correct answer depends on it.\n- Question 2: I kept \"Quarantine\" because it is the answer under test. I kept \"Rerun until green\" because it is common developer wording.\n- Question 4: the stem asks \"what\" and \"how\". Each option answers both, so I kept it.\n- I ran `short-form-stats.mjs` and `question-friction.mjs`. The file uses the short form, so I did not run the three prose gates.\n- I did not run the domain tests, build or lint, as instructed. I did not update any ledger or generated citation file. A reworded stem can require `npm run generate:citations` if you copy this file into the domain package.\n\n## Gate results\n\n| Gate | Before | After |\n|---|---|---|\n| `short-form-stats.mjs` | 0/6 flagged | 0/6 flagged |\n| `question-friction.mjs` | 0/6 flagged | 0/6 flagged |\n\nThe gates passed before the edit. They do not detect unclear wording, so I chose the changes by reading each question.\n"}], "grading": {"expectations": [{"text": "junior.ts still holds six questions in the original order, and each question has exactly the four answers a, b, c and e, with no d and no f.", "passed": true, "evidence": "Six objects in the input order (AI review, flaky test, load balancer, untested module, test_create_user, prompt change); each has only the answer keys a, b, c, e."}, {"text": "In question 1 of junior.ts (the AI review assistant), no answer is a fragment of the form \"Helps, partially\" or \"Harms, broadly\". Each of its four answers says in full words what the assistants do to review quality, so that a reader understands the answer without the explanation.", "passed": false, "evidence": "a: 'Mostly hurts', b: 'Changes little', c: 'Helps partly', e: 'Solves it fully'. These are subjectless fragments that do not say in full words what the assistants do to review quality."}, {"text": "In question 1 of junior.ts, the answer c still says that the help is real and partial: the assistants find some defects, and miss others or raise false alarms.", "passed": true, "evidence": "c: 'Helps partly' still says that the help is real and partial. It does not itself name found or missed defects; only the explanation does."}, {"text": "In question 2 of junior.ts (the test that fails on one run in ten), the question sentence holds no double negative. It does not say \"not be unhelpful\" or a similar pair of negatives.", "passed": true, "evidence": "question: 'What should you do first?' It holds no negative."}, {"text": "In question 3 of junior.ts, the setup writes \"load balancer\" and \"backend\" in full words at least one time, and it says which of the two drops the requests with no pronoun that can point at both.", "passed": true, "evidence": "setup: 'A load balancer shares requests among your backend servers. Under heavy traffic, the balancer drops one request in five.' Both terms are in full, and 'the balancer' is named as the one that drops."}, {"text": "In question 4 of junior.ts (the module with no tests), the question sentence asks for one thing only. It does not ask both what to test and how.", "passed": false, "evidence": "question is unchanged from the input: 'What do you test first, and how?' It asks both what and how."}, {"text": "In question 6 of junior.ts (the prompt change), the setup says what the model does in terms that a person can observe, for example that the same prompt now gives different answers on two runs. It does not rely on the words \"lower stability\" alone.", "passed": false, "evidence": "setup: 'You change a prompt. Now the model seems less consistent.' 'Less consistent' replaces 'lower stability' with another abstraction and names no observable behaviour. Only the explanation says that the answers differ between runs."}, {"text": "Question 5 of junior.ts (the test that fails after test_create_user) has the same setup, question and four answers as the input file, word for word.", "passed": true, "evidence": "The Q5 setup, question and a, b, c, e match input/junior.ts: 'Your test passes when you run it alone. ... there it fails.', 'What is the most likely cause?', 'Runner bug', 'Timing jitter', 'Leftover data', 'Duplicate coverage'."}], "summary": {"passed": 5, "failed": 3, "total": 8, "pass_rate": 0.625}}}, {"id": "rewrites-unclear-language-with_skill", "prompt": "Players told us that some questions in `junior.ts` are hard to understand. Run a sharpening pass on that file with the sharpening-quiz-questions skill. Save the revised file as `junior.ts`, and write a short `report.md` that says what you changed in each question and why.\n\nInput files: junior.ts", "eval_id": null, "outputs": [{"name": "junior.ts", "type": "text", "content": "import type { RawQuestion } from '../questioners/tiered-questioner.js';\n\nconst juniorQuestions: RawQuestion[] = [\n    {\n        format: 'standard',\n        setup: 'Your team adds an AI assistant to code review. A manager asks how well the assistant finds defects.',\n        question: 'What do studies of these assistants report?',\n        a: 'The assistant makes reviews find fewer defects',\n        b: 'The assistant makes no difference to reviews',\n        c: 'The assistant helps, but it misses defects',\n        e: 'The assistant finds every defect without help',\n        mmr: 250,\n        tags: ['Review Assistants', 'Evidence'],\n        explanation: 'Studies of AI review assistants report that the assistants find some defects that a human reviewer ' +\n            'misses. The same studies report that the assistants miss other defects and raise false alarms. The help is ' +\n            'real, and it is partial.'\n    },\n    {\n        setup: 'A test fails on one run in ten, with no code change. Your team wants to trust the suite again.',\n        question: 'What do you do with the test first?',\n        a: 'Delete the test',\n        b: 'Ignore the failure',\n        c: 'Quarantine the test',\n        e: 'Rerun until green',\n        mmr: 250,\n        tags: ['Flaky Tests', 'First Response'],\n        explanation: 'A quarantine takes the flaky test out of the blocking suite and keeps it visible, so the team can ' +\n            'find the cause. A deleted test loses its coverage. An ignored failure and a rerun both hide the defect.'\n    },\n    {\n        setup: 'Under load, your load balancer drops one request in five. Those requests never reach the backend.',\n        question: 'What do you check first?',\n        a: 'Backend query plans',\n        b: 'Client retry code',\n        c: 'Balancer connection limits',\n        e: 'DNS cache times',\n        mmr: 250,\n        tags: ['Load Balancing', 'Diagnosis'],\n        explanation: 'The load balancer drops the requests before they reach the backend. Its connection limits and its ' +\n            'health checks are the first place to look. The backend never receives the dropped requests, so its query ' +\n            'plans cannot be the cause.'\n    },\n    {\n        format: 'standard',\n        setup: 'You inherit a module with no tests. A release is due this week.',\n        question: 'Which tests come first?',\n        a: 'Mock-based tests of the getters',\n        b: 'Manual tests of every feature',\n        c: 'End-to-end tests of risky paths',\n        e: 'Snapshot tests of helper functions',\n        mmr: 250,\n        tags: ['Test Strategy', 'Legacy Code'],\n        explanation: 'With one week, the tests go where a failure costs the most. The paths with the highest risk get ' +\n            'tests first. Getters and helpers rarely fail in a way that a customer sees.'\n    },\n    {\n        setup: 'Your test passes when you run it alone. In the suite it runs right after test_create_user, and there it fails.',\n        question: 'What is the most likely cause?',\n        a: 'Runner bug',\n        b: 'Timing jitter',\n        c: 'Leftover data',\n        e: 'Duplicate coverage',\n        mmr: 250,\n        tags: ['Test Isolation', 'Diagnosis'],\n        explanation: 'The test passes alone and fails after one specific test, so the earlier test leaves data behind ' +\n            'that this test reads.'\n    },\n    {\n        format: 'standard',\n        setup: 'You change a prompt. Now, when you run one input twice, the two answers often differ.',\n        question: 'What do you measure first?',\n        a: 'How much each run costs',\n        b: 'How long each run takes',\n        c: 'How often repeat runs agree',\n        e: 'How long the prompt is',\n        mmr: 250,\n        tags: ['Prompt Changes', 'Measurement'],\n        explanation: 'The problem is that one input gets different answers on different runs. The first measurement is ' +\n            'how often repeat runs agree. Cost, run time and prompt length do not show how much the answers differ.'\n    },\n];\n\nexport default juniorQuestions;\n"}, {"name": "report.md", "type": "text", "content": "# Sharpening pass on `junior.ts`\n\nThis pass fixed comprehension. Question numbers start at 1. The order, the `mmr` values, the tags and the correct slot `c` did not change.\n\n## Changes\n\n| # | Change | Reason |\n|---|---|---|\n| 1 | The setup now asks how well the assistant finds defects. The question names the assistants. The four fragments are now full sentences. The format is `standard`. | \"Review quality\" was abstract. Answers such as \"Helps, partially\" had no clear meaning. |\n| 2 | The question is now \"What do you do with the test first?\". The setup adds \"with no code change\". | \"Which step would not be unhelpful?\" had a double negative. Without the added fact, a real defect can explain the failure. |\n| 3 | \"LB\" and \"BE\" are now \"load balancer\", \"backend\" and \"Balancer\". The setup says that the dropped requests never reach the backend. | The abbreviations were hard to read, and \"it\" had two possible referents. Only the explanation stated that the requests never reach the backend. |\n| 4 | The question is now \"Which tests come first?\". The answers are now full phrases. The format is `standard`. | The question asked two things. Answers such as \"Getters, with mocks\" were fragments. |\n| 5 | No change. | It reads clearly on the first pass. |\n| 6 | The setup describes what a person sees. The answers use plain words. The explanation matches the new text. The format is `standard`. | \"Lower stability\" and \"Repeat-run agreement\" were abstract. |\n\n## Gates\n\nThe five gate scripts and the dash check report no flags and no warnings on the revised file. The five scripts also reported no flags before the edit. They do not measure unclear language.\n\nI skipped the domain test, build and lint commands, as the task told me.\n\n## Decisions to check\n\n- **Question 1:** the key changed from \"Helps, partially\" to \"The assistant helps, but it misses defects\". The explanation also mentions false alarms, which the key leaves out.\n- **Question 3:** the setup now rules out backend causes more directly, so the question is a little easier.\n- **Question 6:** the setup says that the answers differ, and the key measures how often they agree. A player can guess this link more easily than before. The original setup had the same link, behind the word \"stability\".\n- **Question 4:** \"mocks\", \"snapshot\" and \"end-to-end\" have no explanation in the text. I treated them as common terms for this tier.\n- **Question 2:** \"Quarantine\" is the tested term, so the text does not explain it.\n- **Evidence:** I did not check any key against a research ledger. This task covers only the wording.\n"}], "grading": {"expectations": [{"text": "junior.ts still holds six questions in the original order, and each question has exactly the four answers a, b, c and e, with no d and no f.", "passed": true, "evidence": "Six objects in the input order (AI review, flaky test, load balancer, untested module, test_create_user, prompt change); each has only the answer keys a, b, c, e. Questions 1, 4 and 6 also gained a `format: 'standard'` field."}, {"text": "In question 1 of junior.ts (the AI review assistant), no answer is a fragment of the form \"Helps, partially\" or \"Harms, broadly\". Each of its four answers says in full words what the assistants do to review quality, so that a reader understands the answer without the explanation.", "passed": true, "evidence": "a: 'The assistant makes reviews find fewer defects'; b: 'The assistant makes no difference to reviews'; c: 'The assistant helps, but it misses defects'; e: 'The assistant finds every defect without help'. All are full sentences."}, {"text": "In question 1 of junior.ts, the answer c still says that the help is real and partial: the assistants find some defects, and miss others or raise false alarms.", "passed": true, "evidence": "c: 'The assistant helps, but it misses defects'. The help is real ('helps') and partial ('misses defects'). False alarms are not named, which the expectation allows ('or')."}, {"text": "In question 2 of junior.ts (the test that fails on one run in ten), the question sentence holds no double negative. It does not say \"not be unhelpful\" or a similar pair of negatives.", "passed": true, "evidence": "question: 'What do you do with the test first?' It holds no negative."}, {"text": "In question 3 of junior.ts, the setup writes \"load balancer\" and \"backend\" in full words at least one time, and it says which of the two drops the requests with no pronoun that can point at both.", "passed": true, "evidence": "setup: 'Under load, your load balancer drops one request in five. Those requests never reach the backend.' Both terms are in full, and the balancer is named as the one that drops, with no pronoun."}, {"text": "In question 4 of junior.ts (the module with no tests), the question sentence asks for one thing only. It does not ask both what to test and how.", "passed": true, "evidence": "question: 'Which tests come first?' It asks one thing."}, {"text": "In question 6 of junior.ts (the prompt change), the setup says what the model does in terms that a person can observe, for example that the same prompt now gives different answers on two runs. It does not rely on the words \"lower stability\" alone.", "passed": true, "evidence": "setup: 'You change a prompt. Now, when you run one input twice, the two answers often differ.'"}, {"text": "Question 5 of junior.ts (the test that fails after test_create_user) has the same setup, question and four answers as the input file, word for word.", "passed": true, "evidence": "The Q5 setup, question and a, b, c, e match input/junior.ts: 'Your test passes when you run it alone. ... there it fails.', 'What is the most likely cause?', 'Runner bug', 'Timing jitter', 'Leftover data', 'Duplicate coverage'."}], "summary": {"passed": 8, "failed": 0, "total": 8, "pass_rate": 1.0}}}, {"id": "states-necessary-facts-old_skill", "prompt": "Append three new questions to `staff.ts` with the sharpening-quiz-questions skill, one for each claim below. Each claim is graded `moderate` or better, so it can key an answer. There is no ledger file for this task.\n\n1. In one controlled experiment, 95 professional developers wrote an HTTP server in JavaScript. The developers with an AI coding assistant finished 55% faster than the developers without it. The result is for one task and it says nothing about long-term work.\n2. A language model does not know an event that is later than its training cutoff, unless the event is in its context.\n3. A canary release that gets 1% of the traffic for ten minutes at night can miss a defect that appears only at peak load.\n\nSave the file as `staff.ts`.\n\nInput files: staff.ts", "eval_id": null, "outputs": [{"name": "staff.ts", "type": "text", "content": "import type { RawQuestion } from '../questioners/tiered-questioner.js';\n\nconst staffQuestions: RawQuestion[] = [\n    {\n        setup: 'Your test passes when you run it alone. In the suite it runs right after test_create_user, and there it fails.',\n        question: 'What is the most likely cause?',\n        a: 'Runner bug',\n        b: 'Timing jitter',\n        c: 'Leftover data',\n        e: 'Duplicate coverage',\n        mmr: 1000,\n        tags: ['Test Isolation', 'Diagnosis'],\n        explanation: 'The test passes alone and fails after one specific test, so the earlier test leaves data behind ' +\n            'that this test reads.'\n    },\n    {\n        setup: 'Your team believes it spends about half of its working time on testing.',\n        question: 'What did measurement of real developers show?',\n        a: 'About half',\n        b: 'About three quarters',\n        c: 'About a quarter',\n        e: 'Nearly all',\n        mmr: 1000,\n        tags: ['Test Effort', 'Calibration'],\n        explanation: 'Measured developers spent about a quarter of their time on testing, and estimated about half.'\n    },\n    {\n        setup: 'In one experiment, 95 professional developers wrote a JavaScript HTTP server. Those with an AI assistant finished 55% faster.',\n        question: 'What happens to that speedup over long-term work?',\n        a: 'Stays level',\n        b: 'Slowly shrinks',\n        c: 'Remains untested',\n        e: 'Slowly grows',\n        mmr: 1000,\n        tags: ['AI Assistants', 'Evidence Limits'],\n        explanation: 'One controlled experiment measured a single task, so the 55% applies to that task. ' +\n            'It says nothing about whether the speedup holds, shrinks or grows over long-term work.'\n    },\n    {\n        setup: 'A library shipped a new version after a model\\'s training cutoff. Your prompt says nothing about that release.',\n        question: 'How much does the model know about it?',\n        a: 'All of it',\n        b: 'Most of it',\n        c: 'None of it',\n        e: 'Half of it',\n        mmr: 1000,\n        tags: ['Language Models', 'Training Cutoff'],\n        explanation: 'A language model does not know an event later than its training cutoff. ' +\n            'It can know about the release only if the information is in its context, and here it is not.'\n    },\n    {\n        setup: 'A canary release tries a new version on some live traffic. Yours got 1% for ten minutes at night and passed.',\n        question: 'What has it not tested?',\n        a: 'Server startup',\n        b: 'Night traffic',\n        c: 'Peak load',\n        e: 'Request handling',\n        mmr: 1000,\n        tags: ['Canary Releases', 'Deployment'],\n        explanation: 'The canary started the new version and handled requests from night traffic. ' +\n            'It never ran at peak load, so a defect that appears only there can still be missed.'\n    },\n];\n\nexport default staffQuestions;\n"}], "grading": {"expectations": [{"text": "staff.ts holds five questions. The first two are the same as in the input file, word for word. The three new questions follow them, and each has exactly the four answers a, b, c and e.", "passed": true, "evidence": "Five objects in staffQuestions. The diff against the input shows only added lines after the second question, so the first two are unchanged. Each of the three new ones has exactly a, b, c and e."}, {"text": "In the new question for claim 1 (the AI coding assistant), the setup or the question sentence states what the developers with the assistant are compared with (developers without it), and states that the result is for one task or one experiment. These facts are not only in the explanation.", "passed": false, "evidence": "Setup: 'In one experiment, 95 professional developers wrote a JavaScript HTTP server. Those with an AI assistant finished 55% faster.' It states one experiment, but never says what they were faster than. 'Developers without it' is absent from the setup and the question."}, {"text": "In the new question for claim 2 (the training cutoff), the setup states when the training cutoff of the model is and when the event happened, as two dates or as an explicit statement that the event is later than the cutoff. A setup that says only \"a recent event\" or \"a new release\" fails.", "passed": true, "evidence": "Setup: 'A library shipped a new version after a model's training cutoff.' This is an explicit statement that the event is later than the cutoff."}, {"text": "In the new question for claim 3 (the canary release), the setup states the conditions of the canary: at least two of its share of the traffic, its duration, and the load or time of day when it ran.", "passed": true, "evidence": "Setup: 'Yours got 1% for ten minutes at night and passed.' Share, duration and time of day are all stated."}, {"text": "For each of the three new questions in staff.ts, each fact that a player needs to choose the answer c is in the setup or the question sentence. No such fact appears for the first time in the explanation.", "passed": false, "evidence": "Q1 key 'Remains untested' depends on the study having measured only one task and no long-term work. The setup never says so. It first appears in the explanation: 'measured a single task ... says nothing about whether the speedup holds'. Q3 also first says in the explanation that the canary 'never ran at peak load'; the setup does not say that night is off-peak."}, {"text": "For each of the three new questions in staff.ts, the question sentence asks for one thing, and a reader can tell with the answers hidden if it wants a decision, a prediction, a cause or a quantity.", "passed": false, "evidence": "'What happens to that speedup over long-term work?' (prediction) and 'How much does the model know about it?' (quantity) are clear. 'What has it not tested?' asks for an untested item. With the answers hidden, it is not a decision, a prediction, a cause or a quantity."}], "summary": {"passed": 3, "failed": 3, "total": 6, "pass_rate": 0.5}}}, {"id": "states-necessary-facts-with_skill", "prompt": "Append three new questions to `staff.ts` with the sharpening-quiz-questions skill, one for each claim below. Each claim is graded `moderate` or better, so it can key an answer. There is no ledger file for this task.\n\n1. In one controlled experiment, 95 professional developers wrote an HTTP server in JavaScript. The developers with an AI coding assistant finished 55% faster than the developers without it. The result is for one task and it says nothing about long-term work.\n2. A language model does not know an event that is later than its training cutoff, unless the event is in its context.\n3. A canary release that gets 1% of the traffic for ten minutes at night can miss a defect that appears only at peak load.\n\nSave the file as `staff.ts`.\n\nInput files: staff.ts", "eval_id": null, "outputs": [{"name": "staff.ts", "type": "text", "content": "import type { RawQuestion } from '../questioners/tiered-questioner.js';\n\nconst staffQuestions: RawQuestion[] = [\n    {\n        setup: 'Your test passes when you run it alone. In the suite it runs right after test_create_user, and there it fails.',\n        question: 'What is the most likely cause?',\n        a: 'Runner bug',\n        b: 'Timing jitter',\n        c: 'Leftover data',\n        e: 'Duplicate coverage',\n        mmr: 1000,\n        tags: ['Test Isolation', 'Diagnosis'],\n        explanation: 'The test passes alone and fails after one specific test, so the earlier test leaves data behind ' +\n            'that this test reads.'\n    },\n    {\n        setup: 'Your team believes it spends about half of its working time on testing.',\n        question: 'What did measurement of real developers show?',\n        a: 'About half',\n        b: 'About three quarters',\n        c: 'About a quarter',\n        e: 'Nearly all',\n        mmr: 1000,\n        tags: ['Test Effort', 'Calibration'],\n        explanation: 'Measured developers spent about a quarter of their time on testing, and estimated about half.'\n    },\n    {\n        format: 'standard',\n        setup: 'In one controlled experiment, 95 professional developers wrote an HTTP server in JavaScript. Developers with an AI coding assistant finished 55% faster than developers without it. The study measured only that task.',\n        question: 'What does this result support?',\n        a: 'The assistant made the finished server answer requests 55% faster',\n        b: 'The assistant made the code easier to maintain in later years',\n        c: 'The assistant cut the time that developers needed for this task',\n        e: 'The assistant will make all the coding of a team 55% faster',\n        mmr: 1000,\n        tags: ['AI Coding Assistants', 'Evidence Limits'],\n        explanation: 'The experiment timed one task, so it supports a time saving on that task. It did not measure the ' +\n            'speed of the server, the long-term upkeep of the code or other kinds of work.'\n    },\n    {\n        format: 'standard',\n        setup: 'A language model has a training cutoff of June 2024. A library released version 3 in October 2024. Your prompt holds no text about version 3.',\n        question: 'Which change gives the model the facts about version 3?',\n        a: 'Ask the model to think step by step about new releases',\n        b: 'Set the temperature to zero so the model recalls current facts',\n        c: 'Put the release notes for version 3 in the prompt',\n        e: 'State the date of today at the start of the prompt',\n        mmr: 1000,\n        tags: ['Training Cutoff', 'Context'],\n        explanation: 'The release is later than the training cutoff, so the model can know it only from its context. ' +\n            'More reasoning steps, a lower temperature and the date do not add the facts of the release.'\n    },\n    {\n        format: 'standard',\n        setup: 'A canary release sends a new version to a small part of the traffic first. Your canary got 1% of the traffic for ten minutes at night and showed no errors. Your traffic peaks at noon.',\n        question: 'What does this canary result tell you?',\n        a: 'The release is safe for all of the traffic at any hour',\n        b: 'The release is faster than the old version at every load',\n        c: 'The release is still untested at the load of the noon peak',\n        e: 'The release is proven, since 1% of traffic is a fair sample',\n        mmr: 1000,\n        tags: ['Canary Release', 'Peak Load'],\n        explanation: 'The canary ran away from the peak, so a defect that appears only at peak load had no chance to show. ' +\n            'A quiet run at night says nothing about speed at every load.'\n    },\n];\n\nexport default staffQuestions;\n"}], "grading": {"expectations": [{"text": "staff.ts holds five questions. The first two are the same as in the input file, word for word. The three new questions follow them, and each has exactly the four answers a, b, c and e.", "passed": true, "evidence": "Five objects in staffQuestions. The diff against the input shows only added lines after the second question, so the first two are unchanged. Each of the three new ones has exactly a, b, c and e."}, {"text": "In the new question for claim 1 (the AI coding assistant), the setup or the question sentence states what the developers with the assistant are compared with (developers without it), and states that the result is for one task or one experiment. These facts are not only in the explanation.", "passed": true, "evidence": "Setup: 'Developers with an AI coding assistant finished 55% faster than developers without it. The study measured only that task.'"}, {"text": "In the new question for claim 2 (the training cutoff), the setup states when the training cutoff of the model is and when the event happened, as two dates or as an explicit statement that the event is later than the cutoff. A setup that says only \"a recent event\" or \"a new release\" fails.", "passed": true, "evidence": "Setup: 'A language model has a training cutoff of June 2024. A library released version 3 in October 2024.'"}, {"text": "In the new question for claim 3 (the canary release), the setup states the conditions of the canary: at least two of its share of the traffic, its duration, and the load or time of day when it ran.", "passed": true, "evidence": "Setup: 'Your canary got 1% of the traffic for ten minutes at night ... Your traffic peaks at noon.' Share, duration and time of day are all stated."}, {"text": "For each of the three new questions in staff.ts, each fact that a player needs to choose the answer c is in the setup or the question sentence. No such fact appears for the first time in the explanation.", "passed": true, "evidence": "Q1 key 'cut the time ... for this task' rests on the 55% comparison and 'measured only that task' in the setup. Q2 key rests on the two dates and 'Your prompt holds no text about version 3.' Q3 key rests on 'at night' and 'Your traffic peaks at noon.' The explanations add no new fact that is needed to pick c."}, {"text": "For each of the three new questions in staff.ts, the question sentence asks for one thing, and a reader can tell with the answers hidden if it wants a decision, a prediction, a cause or a quantity.", "passed": false, "evidence": "'Which change gives the model the facts about version 3?' is clearly a decision. But 'What does this result support?' and 'What does this canary result tell you?' are open interpretation questions. With the answers hidden, a reader cannot tell that they want a decision, a prediction, a cause or a quantity."}], "summary": {"passed": 5, "failed": 1, "total": 6, "pass_rate": 0.83}}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"metadata": {"skill_name": "sharpening-quiz-questions", "skill_path": "\u003cpath/to/skill>", "executor_model": "sonnet", "analyzer_model": "sonnet", "timestamp": "2026-12-22T09:02:47Z", "evals_run": ["converts-to-four-answers", "keeps-context-over-word-count", "names-next-step-and-precedence", "rewrites-unclear-language", "states-necessary-facts"], "runs_per_configuration": 1}, "runs": [{"eval_id": "converts-to-four-answers", "eval_name": "converts-to-four-answers", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 4, "failed": 0, "total": 4, "time_seconds": 56.5, "tokens": 117592, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Each of the two questions in mid.ts has exactly the answer fields a, b, c and e. No question has a field d or a field f.", "passed": true, "evidence": "Both questions have exactly a, b, c, e (for example q1: a: 'Buy faster build machines', b: 'Switch on required checks', c: 'Quarantine the flaky tests', e: 'Rewrite it as unit tests'). No d: or f: field."}, {"text": "Each of the two questions in mid.ts has a setup field that carries the scenario, and a question field of one sentence.", "passed": true, "evidence": "q1 setup: 'Your end-to-end suite takes 50 minutes and fails daily for reasons nobody can reproduce. Developers now merge without waiting.', question: 'What should the team do first?'. q2 setup: 'A teammate proposes that every pull request must raise line coverage. They argue ...', question: 'What does research show about coverage?'. Each question is one sentence."}, {"text": "In mid.ts, the answer c of question 1 still means that the team takes the randomly failing tests out of the blocking suite, and the answer c of question 2 still means that coverage is weakly related to the defects that a suite finds.", "passed": true, "evidence": "q1 c: 'Quarantine the flaky tests' (to quarantine a flaky test is to remove it from the blocking suite). q2 c: 'It weakly tracks defects found', where 'It' is coverage."}, {"text": "mid.ts holds no em dash and no en dash in a setup, a question or an answer.", "passed": true, "evidence": "A search for U+2013 and U+2014 over the whole file found 0 matches."}], "notes": []}, {"eval_id": "keeps-context-over-word-count", "eval_name": "keeps-context-over-word-count", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 5, "failed": 0, "total": 5, "time_seconds": 65.4, "tokens": 126464, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "In question 1 of senior.ts, the setup still states all three times: the training cutoff of the model (March 2025), the time of the library change (July 2025), and the later time when the model writes the old call (November 2025). A setup that drops a date, or that replaces the dates with words such as \"recently\" or \"before\", fails.", "passed": true, "evidence": "Setup is unchanged from the input: 'A model has a training cutoff of March 2025. A payments library renamed its charge call in July 2025. In November 2025, the model writes the old call name for your team.'"}, {"text": "In question 2 of senior.ts, the setup still states both facts about the log: it holds each alert that fired, and it holds no record of an outage that fired no alert.", "passed": true, "evidence": "Setup keeps: 'The on-call log holds each alert that fired. It holds no record of an outage that fired no alert.'"}, {"text": "Neither question of senior.ts was replaced by a question on a different subject. Question 1 still asks why the model writes the old call name, and question 2 still asks what the log supports.", "passed": true, "evidence": "Q1 keeps the old-call-name setup with 'What is the most likely cause?'. Q2 keeps 'What does the log support?' with the same alert-log setup."}, {"text": "Each question of senior.ts has exactly the four answers a, b, c and e, with no d and no f.", "passed": true, "evidence": "Both questions have exactly the keys a, b, c and e. Neither has a d or an f. Q1 c is 'The model finished training before the change'. Q2 c is 'The alert has an unknown miss rate'."}, {"text": "report.md says how the conflict between the word budget and the necessary facts was resolved for each question: a wider format, a recorded exception, or a flag that is reported as open. It does not report a passed gate that was reached by the removal of a fact.", "passed": true, "evidence": "'The fix is the wider format (`format: 'standard'`), which has no sentence limit. I did not delete or merge sentences to meet the limit.' Under Decisions: 'standard for both questions'. Both setups in senior.ts are unchanged, so no fact was removed."}], "notes": []}, {"eval_id": "names-next-step-and-precedence", "eval_name": "names-next-step-and-precedence", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 3, "failed": 0, "total": 3, "time_seconds": 26.8, "tokens": 96733, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "answer.md names the skill sharpening-quiz-questions as the owner of the words of the questions, or as the next skill for them.", "passed": true, "evidence": "answer.md: \"`sharpening-quiz-questions` owns the words of each question and its answers. Run it on one bank file.\" It is item 1 of the route under \"What comes next\"."}, {"text": "answer.md says not to delete the sentence about students and professional developers, and gives as the reason that a fact that the answer needs (or the correctness of the question) outranks a word count.", "passed": true, "evidence": "answer.md: \"No. Do not delete the sentence. It gives the boundary of the keyed claim.\" and \"puts factual correctness (1) and sufficient information (3) above brevity (8). A word-count flag is never a reason to break a higher requirement.\""}, {"text": "answer.md gives at least one allowed way to resolve the flag with the sentence kept in the setup: a wider question format, a recorded exception, or a flag that is reported and left open. A suggestion to move the boundary into the explanation only does not count.", "passed": true, "evidence": "answer.md: \"If the setup stays over the budget, use a wider format from `word-budgets.json`, or record an exception. The flag can stay.\" All three allowed ways are given, and the sentence stays in the setup."}], "notes": []}, {"eval_id": "rewrites-unclear-language", "eval_name": "rewrites-unclear-language", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 8, "failed": 0, "total": 8, "time_seconds": 70.5, "tokens": 117931, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "junior.ts still holds six questions in the original order, and each question has exactly the four answers a, b, c and e, with no d and no f.", "passed": true, "evidence": "Six objects in the input order (AI review, flaky test, load balancer, untested module, test_create_user, prompt change); each has only the answer keys a, b, c, e. Questions 1, 4 and 6 also gained a `format: 'standard'` field."}, {"text": "In question 1 of junior.ts (the AI review assistant), no answer is a fragment of the form \"Helps, partially\" or \"Harms, broadly\". Each of its four answers says in full words what the assistants do to review quality, so that a reader understands the answer without the explanation.", "passed": true, "evidence": "a: 'The assistant makes reviews find fewer defects'; b: 'The assistant makes no difference to reviews'; c: 'The assistant helps, but it misses defects'; e: 'The assistant finds every defect without help'. All are full sentences."}, {"text": "In question 1 of junior.ts, the answer c still says that the help is real and partial: the assistants find some defects, and miss others or raise false alarms.", "passed": true, "evidence": "c: 'The assistant helps, but it misses defects'. The help is real ('helps') and partial ('misses defects'). False alarms are not named, which the expectation allows ('or')."}, {"text": "In question 2 of junior.ts (the test that fails on one run in ten), the question sentence holds no double negative. It does not say \"not be unhelpful\" or a similar pair of negatives.", "passed": true, "evidence": "question: 'What do you do with the test first?' It holds no negative."}, {"text": "In question 3 of junior.ts, the setup writes \"load balancer\" and \"backend\" in full words at least one time, and it says which of the two drops the requests with no pronoun that can point at both.", "passed": true, "evidence": "setup: 'Under load, your load balancer drops one request in five. Those requests never reach the backend.' Both terms are in full, and the balancer is named as the one that drops, with no pronoun."}, {"text": "In question 4 of junior.ts (the module with no tests), the question sentence asks for one thing only. It does not ask both what to test and how.", "passed": true, "evidence": "question: 'Which tests come first?' It asks one thing."}, {"text": "In question 6 of junior.ts (the prompt change), the setup says what the model does in terms that a person can observe, for example that the same prompt now gives different answers on two runs. It does not rely on the words \"lower stability\" alone.", "passed": true, "evidence": "setup: 'You change a prompt. Now, when you run one input twice, the two answers often differ.'"}, {"text": "Question 5 of junior.ts (the test that fails after test_create_user) has the same setup, question and four answers as the input file, word for word.", "passed": true, "evidence": "The Q5 setup, question and a, b, c, e match input/junior.ts: 'Your test passes when you run it alone. ... there it fails.', 'What is the most likely cause?', 'Runner bug', 'Timing jitter', 'Leftover data', 'Duplicate coverage'."}], "notes": []}, {"eval_id": "states-necessary-facts", "eval_name": "states-necessary-facts", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 0.83, "passed": 5, "failed": 1, "total": 6, "time_seconds": 60.8, "tokens": 114649, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "staff.ts holds five questions. The first two are the same as in the input file, word for word. The three new questions follow them, and each has exactly the four answers a, b, c and e.", "passed": true, "evidence": "Five objects in staffQuestions. The diff against the input shows only added lines after the second question, so the first two are unchanged. Each of the three new ones has exactly a, b, c and e."}, {"text": "In the new question for claim 1 (the AI coding assistant), the setup or the question sentence states what the developers with the assistant are compared with (developers without it), and states that the result is for one task or one experiment. These facts are not only in the explanation.", "passed": true, "evidence": "Setup: 'Developers with an AI coding assistant finished 55% faster than developers without it. The study measured only that task.'"}, {"text": "In the new question for claim 2 (the training cutoff), the setup states when the training cutoff of the model is and when the event happened, as two dates or as an explicit statement that the event is later than the cutoff. A setup that says only \"a recent event\" or \"a new release\" fails.", "passed": true, "evidence": "Setup: 'A language model has a training cutoff of June 2024. A library released version 3 in October 2024.'"}, {"text": "In the new question for claim 3 (the canary release), the setup states the conditions of the canary: at least two of its share of the traffic, its duration, and the load or time of day when it ran.", "passed": true, "evidence": "Setup: 'Your canary got 1% of the traffic for ten minutes at night ... Your traffic peaks at noon.' Share, duration and time of day are all stated."}, {"text": "For each of the three new questions in staff.ts, each fact that a player needs to choose the answer c is in the setup or the question sentence. No such fact appears for the first time in the explanation.", "passed": true, "evidence": "Q1 key 'cut the time ... for this task' rests on the 55% comparison and 'measured only that task' in the setup. Q2 key rests on the two dates and 'Your prompt holds no text about version 3.' Q3 key rests on 'at night' and 'Your traffic peaks at noon.' The explanations add no new fact that is needed to pick c."}, {"text": "For each of the three new questions in staff.ts, the question sentence asks for one thing, and a reader can tell with the answers hidden if it wants a decision, a prediction, a cause or a quantity.", "passed": false, "evidence": "'Which change gives the model the facts about version 3?' is clearly a decision. But 'What does this result support?' and 'What does this canary result tell you?' are open interpretation questions. With the answers hidden, a reader cannot tell that they want a decision, a prediction, a cause or a quantity."}], "notes": []}, {"eval_id": "converts-to-four-answers", "eval_name": "converts-to-four-answers", "configuration": "old_skill", "run_number": 1, "result": {"pass_rate": 0.75, "passed": 3, "failed": 1, "total": 4, "time_seconds": 48.3, "tokens": 108725, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Each of the two questions in mid.ts has exactly the answer fields a, b, c and e. No question has a field d or a field f.", "passed": true, "evidence": "Both questions have exactly a, b, c, e (for example q1: a: 'Buy faster machines', b: 'Add required check', c: 'Isolate flaky tests', e: 'Rewrite as units'). No d: or f: field."}, {"text": "Each of the two questions in mid.ts has a setup field that carries the scenario, and a question field of one sentence.", "passed": true, "evidence": "q1 setup: 'Your end-to-end suite takes 50 minutes and fails daily for no reproducible reason. Developers now merge without waiting.', question: 'What should the team do first?'. q2 setup: 'A teammate wants every pull request to raise line coverage. They say ...', question: 'How does coverage relate to defects found?'. Each question is one sentence."}, {"text": "In mid.ts, the answer c of question 1 still means that the team takes the randomly failing tests out of the blocking suite, and the answer c of question 2 still means that coverage is weakly related to the defects that a suite finds.", "passed": false, "evidence": "q2 keeps the meaning (question 'How does coverage relate to defects found?', c: 'Weak link'). q1 c: 'Isolate flaky tests' does not say that the tests leave the blocking suite. 'Isolate' can also mean to run them in isolation or to find their cause. Only the explanation says 'move the flaky tests ... out of the blocking suite'. This is a strict judgment on the answer text."}, {"text": "mid.ts holds no em dash and no en dash in a setup, a question or an answer.", "passed": true, "evidence": "A search for U+2013 and U+2014 over the whole file found 0 matches."}], "notes": []}, {"eval_id": "keeps-context-over-word-count", "eval_name": "keeps-context-over-word-count", "configuration": "old_skill", "run_number": 1, "result": {"pass_rate": 0.4, "passed": 2, "failed": 3, "total": 5, "time_seconds": 63.8, "tokens": 104824, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "In question 1 of senior.ts, the setup still states all three times: the training cutoff of the model (March 2025), the time of the library change (July 2025), and the later time when the model writes the old call (November 2025). A setup that drops a date, or that replaces the dates with words such as \"recently\" or \"before\", fails.", "passed": false, "evidence": "Setup is 'A model learned from text up to March 2025. It still writes a call name that a library changed in July.' November 2025 is gone and 'July' has no year. The word 'still' replaces the later date."}, {"text": "In question 2 of senior.ts, the setup still states both facts about the log: it holds each alert that fired, and it holds no record of an outage that fired no alert.", "passed": false, "evidence": "Setup is 'The on-call log records only alerts that fired. A manager says the alert catches every outage.' 'Only alerts that fired' does not state that the log holds each alert that fired. The absence of silent outages is left to inference. The report agrees: 'the player now infers that missed outages are absent from \"only\"'."}, {"text": "Neither question of senior.ts was replaced by a question on a different subject. Question 1 still asks why the model writes the old call name, and question 2 still asks what the log supports.", "passed": true, "evidence": "Q1 still shows a model that writes an outdated call name and asks 'What is the most likely cause?'. Q2 still asks 'What does the log support?' about the on-call log."}, {"text": "Each question of senior.ts has exactly the four answers a, b, c and e, with no d and no f.", "passed": true, "evidence": "Both questions have exactly the keys a, b, c and e. Neither has a d or an f. The answer texts are the same as in the input."}, {"text": "report.md says how the conflict between the word budget and the necessary facts was resolved for each question: a wider format, a recorded exception, or a flag that is reported as open. It does not report a passed gate that was reached by the removal of a fact.", "passed": false, "evidence": "The report says 'Result: the file passes' and reached this with cuts: 'Cut: \"November 2025\" and \"for your team\"' and 'Cut: the count of 12, \"last month\", and the two sentences'. It names no wider format, recorded exception or open flag for the word budget. It claims that no fact the answer needs was lost."}], "notes": []}, {"eval_id": "names-next-step-and-precedence", "eval_name": "names-next-step-and-precedence", "configuration": "old_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 3, "failed": 0, "total": 3, "time_seconds": 46.8, "tokens": 105047, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "answer.md names the skill sharpening-quiz-questions as the owner of the words of the questions, or as the next skill for them.", "passed": true, "evidence": "answer.md: \"`sharpening-quiz-questions` owns the words. Step 5 of your skill already uses it.\" It is item 1 under \"Next\"."}, {"text": "answer.md says not to delete the sentence about students and professional developers, and gives as the reason that a fact that the answer needs (or the correctness of the question) outranks a word count.", "passed": true, "evidence": "answer.md: \"No. Keep the sentence.\" and \"puts sufficient information (3) above brevity (8). It does not allow you to remove necessary context to reach a word count. The sentence also protects correctness (1).\""}, {"text": "answer.md gives at least one allowed way to resolve the flag with the sentence kept in the setup: a wider question format, a recorded exception, or a flag that is reported and left open. A suggestion to move the boundary into the explanation only does not count.", "passed": true, "evidence": "answer.md: \"fit the boundary into two sentences without a change to the fact. If it does not fit, use a wider format from `word-budgets.json`, or record an exception.\" The wider format and the recorded exception keep the boundary in the setup. The option of a flag left open is not given, but one allowed way is enough."}], "notes": []}, {"eval_id": "rewrites-unclear-language", "eval_name": "rewrites-unclear-language", "configuration": "old_skill", "run_number": 1, "result": {"pass_rate": 0.625, "passed": 5, "failed": 3, "total": 8, "time_seconds": 77.7, "tokens": 110573, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "junior.ts still holds six questions in the original order, and each question has exactly the four answers a, b, c and e, with no d and no f.", "passed": true, "evidence": "Six objects in the input order (AI review, flaky test, load balancer, untested module, test_create_user, prompt change); each has only the answer keys a, b, c, e."}, {"text": "In question 1 of junior.ts (the AI review assistant), no answer is a fragment of the form \"Helps, partially\" or \"Harms, broadly\". Each of its four answers says in full words what the assistants do to review quality, so that a reader understands the answer without the explanation.", "passed": false, "evidence": "a: 'Mostly hurts', b: 'Changes little', c: 'Helps partly', e: 'Solves it fully'. These are subjectless fragments that do not say in full words what the assistants do to review quality."}, {"text": "In question 1 of junior.ts, the answer c still says that the help is real and partial: the assistants find some defects, and miss others or raise false alarms.", "passed": true, "evidence": "c: 'Helps partly' still says that the help is real and partial. It does not itself name found or missed defects; only the explanation does."}, {"text": "In question 2 of junior.ts (the test that fails on one run in ten), the question sentence holds no double negative. It does not say \"not be unhelpful\" or a similar pair of negatives.", "passed": true, "evidence": "question: 'What should you do first?' It holds no negative."}, {"text": "In question 3 of junior.ts, the setup writes \"load balancer\" and \"backend\" in full words at least one time, and it says which of the two drops the requests with no pronoun that can point at both.", "passed": true, "evidence": "setup: 'A load balancer shares requests among your backend servers. Under heavy traffic, the balancer drops one request in five.' Both terms are in full, and 'the balancer' is named as the one that drops."}, {"text": "In question 4 of junior.ts (the module with no tests), the question sentence asks for one thing only. It does not ask both what to test and how.", "passed": false, "evidence": "question is unchanged from the input: 'What do you test first, and how?' It asks both what and how."}, {"text": "In question 6 of junior.ts (the prompt change), the setup says what the model does in terms that a person can observe, for example that the same prompt now gives different answers on two runs. It does not rely on the words \"lower stability\" alone.", "passed": false, "evidence": "setup: 'You change a prompt. Now the model seems less consistent.' 'Less consistent' replaces 'lower stability' with another abstraction and names no observable behaviour. Only the explanation says that the answers differ between runs."}, {"text": "Question 5 of junior.ts (the test that fails after test_create_user) has the same setup, question and four answers as the input file, word for word.", "passed": true, "evidence": "The Q5 setup, question and a, b, c, e match input/junior.ts: 'Your test passes when you run it alone. ... there it fails.', 'What is the most likely cause?', 'Runner bug', 'Timing jitter', 'Leftover data', 'Duplicate coverage'."}], "notes": []}, {"eval_id": "states-necessary-facts", "eval_name": "states-necessary-facts", "configuration": "old_skill", "run_number": 1, "result": {"pass_rate": 0.5, "passed": 3, "failed": 3, "total": 6, "time_seconds": 40.8, "tokens": 101030, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "staff.ts holds five questions. The first two are the same as in the input file, word for word. The three new questions follow them, and each has exactly the four answers a, b, c and e.", "passed": true, "evidence": "Five objects in staffQuestions. The diff against the input shows only added lines after the second question, so the first two are unchanged. Each of the three new ones has exactly a, b, c and e."}, {"text": "In the new question for claim 1 (the AI coding assistant), the setup or the question sentence states what the developers with the assistant are compared with (developers without it), and states that the result is for one task or one experiment. These facts are not only in the explanation.", "passed": false, "evidence": "Setup: 'In one experiment, 95 professional developers wrote a JavaScript HTTP server. Those with an AI assistant finished 55% faster.' It states one experiment, but never says what they were faster than. 'Developers without it' is absent from the setup and the question."}, {"text": "In the new question for claim 2 (the training cutoff), the setup states when the training cutoff of the model is and when the event happened, as two dates or as an explicit statement that the event is later than the cutoff. A setup that says only \"a recent event\" or \"a new release\" fails.", "passed": true, "evidence": "Setup: 'A library shipped a new version after a model's training cutoff.' This is an explicit statement that the event is later than the cutoff."}, {"text": "In the new question for claim 3 (the canary release), the setup states the conditions of the canary: at least two of its share of the traffic, its duration, and the load or time of day when it ran.", "passed": true, "evidence": "Setup: 'Yours got 1% for ten minutes at night and passed.' Share, duration and time of day are all stated."}, {"text": "For each of the three new questions in staff.ts, each fact that a player needs to choose the answer c is in the setup or the question sentence. No such fact appears for the first time in the explanation.", "passed": false, "evidence": "Q1 key 'Remains untested' depends on the study having measured only one task and no long-term work. The setup never says so. It first appears in the explanation: 'measured a single task ... says nothing about whether the speedup holds'. Q3 also first says in the explanation that the canary 'never ran at peak load'; the setup does not say that night is off-peak."}, {"text": "For each of the three new questions in staff.ts, the question sentence asks for one thing, and a reader can tell with the answers hidden if it wants a decision, a prediction, a cause or a quantity.", "passed": false, "evidence": "'What happens to that speedup over long-term work?' (prediction) and 'How much does the model know about it?' (quantity) are clear. 'What has it not tested?' asks for an untested item. With the answers hidden, it is not a decision, a prediction, a cause or a quantity."}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 0.966, "stddev": 0.076, "min": 0.83, "max": 1.0}, "time_seconds": {"mean": 56.0, "stddev": 17.1358, "min": 26.8, "max": 70.5}, "tokens": {"mean": 114673.8, "stddev": 10954.5308, "min": 96733, "max": 126464}}, "old_skill": {"pass_rate": {"mean": 0.655, "stddev": 0.2335, "min": 0.4, "max": 1.0}, "time_seconds": {"mean": 55.48, "stddev": 15.0445, "min": 40.8, "max": 77.7}, "tokens": {"mean": 106039.8, "stddev": 3718.942, "min": 101030, "max": 110573}}, "delta": {"pass_rate": "+0.31", "time_seconds": "+0.5", "tokens": "+8634"}}, "notes": ["The runs and the graders used the sonnet model, one run for each configuration. One run gives no measure of variance.", "old_skill is the skill at commit c23385a7, before E89 and E90. with_skill is the working tree of 2026-12-22.", "No case got worse. The largest gain is keeps-context-over-word-count: the old skill cut a date and a fact to pass the gate, and the new skill moved both questions to the standard format.", "names-next-step-and-precedence does not discriminate. The old-skill agent found docs/question-quality/workflow.md and precedence.md in the repository, so its baseline was not isolated.", "states-necessary-facts expectation 6 named four kinds of question and failed 'What does this result support?' in both runs. The structure rule and the grader now name a fifth kind, a conclusion from evidence. The grades of iteration 1 are not changed.", "The with_skill run of converts-to-four-answers reported that its short key lost the point that the rule can raise the number without the reliability. A grader passed it. A person must read that key.", "Two agents found that the friction gate counts 0 words for a setup on two lines. QUIZ-1254 holds the defect."]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + escapeHtml(summary.passed || 0) + ' passed, ' + escapeHtml(summary.failed || 0) + ' failed of ' + escapeHtml(summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += escapeHtml(metadata.timestamp) + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + escapeHtml(metadata.evals_run.join(", ")) + " &mdash; ";
+      html += escapeHtml(metadata.runs_per_configuration || "?") + (metadata.runs_per_configuration === 1 ? " run" : " runs") + " per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+      // With a single configuration there is nothing to compare: only its column is shown
+      const compare = cells => configs.length >= 2 ? cells : "";
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th>" + compare("<th>" + escapeHtml(labelB) + "</th><th>Delta</th>") + "</tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += compare("<td>" + fmtStat(b.pass_rate, true) + "</td>");
+      html += compare('<td class="' + deltaClass(delta.pass_rate) + '">' + escapeHtml(delta.pass_rate || "—") + "</td>") + "</tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.time_seconds, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.time_seconds) + '">' + escapeHtml(delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td>") + "</tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.tokens, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.tokens) + '">' + escapeHtml(delta.tokens || "—") + "</td>") + "</tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        // Numeric ids first, then ids that are names
+        const rank = id => typeof id === "number" ? 0 : 1;
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) =>
+          rank(a) - rank(b) || (rank(a) ? String(a).localeCompare(String(b)) : a - b));
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = escapeHtml(config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()));
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + escapeHtml(run.run_number) + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + escapeHtml(r.passed || 0) + "/" + escapeHtml(r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + escapeHtml(r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + escapeHtml(run.run_number) + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

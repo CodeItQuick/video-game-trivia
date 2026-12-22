@@ -143,6 +143,22 @@ Four rules, drawn from the ASD-STE100 style this repo uses elsewhere:
 
 A gloss required by Hard Constraint 2 still belongs in the stem. Give it its own sentence rather than bolting it onto the scenario.
 
+## Language, Structure and Context
+
+Three reference files hold the rules for what a question says. **Read all three
+before you write or reword a question.** Each rule in them has one valid and one
+invalid example.
+
+| File | Read it for | The rules, in short |
+|---|---|---|
+| `references/language-rules.md` | The sentences | Complete sentences. No fragment made by compression, no double negative, no pronoun with two possible referents, no abbreviation that the audience does not know. One term for one thing. Each answer reads naturally after the question. A definition does not reveal the key. Behavior that a person can observe, and not an abstract noun. No lesson is necessary. |
+| `references/structure-rules.md` | What the question asks | The circumstances come first. One task and one objective. The question names the decision, prediction, diagnosis or measurement that it wants. It states the constraints that matter, and holds no second problem. It is clear with the answers hidden. Each sentence of a setup adds a fact. |
+| `references/context-checklist.md` | The facts that the answer needs | The dates for a time order. The training cutoff for what a model knows. The version of an API, or the conditions of a system. What was recorded. The baseline, the measure or the objective. Answerable alone. No necessary fact first in the explanation. |
+
+No gate measures these rules. `It improves, imperfectly` passes each script and
+fails rule 2 of the language rules. When one of these rules and a word count
+conflict, the rule wins: use a wider format from Three Formats.
+
 ## Three Formats
 
 A question has one of three formats. Pick the format that the objective needs
@@ -463,10 +479,10 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 
 ## Process
 
-1. **Diagnose.** Run all three gates: `node scripts/answer-length-stats.mjs <file>` on the target file, then `node scripts/stem-stats.mjs <dir>` and `node scripts/option-parallelism.mjs <dir>` on its directory. They measure the answers' length, the stems, and the answers' shape. A file can pass one and fail another badly, and fixing one gate is the usual way to break the next. Read 3-4 questions cold, asking: *could I guess the answer without knowing the material?* Note which dimensions above are failing.
+1. **Diagnose.** For a short-form file, run `short-form-stats.mjs` and `question-friction.mjs` (Three Formats lists the gates of each format). For a prose file, run all three prose gates: `node scripts/answer-length-stats.mjs <file>` on the target file, then `node scripts/stem-stats.mjs <dir>` and `node scripts/option-parallelism.mjs <dir>` on its directory. They measure the answers' length, the stems, and the answers' shape. A file can pass one and fail another badly, and fixing one gate is the usual way to break the next. Read 3-4 questions cold, asking: *could I guess the answer without knowing the material?* Note which dimensions above are failing.
 2. **Pick this pass's focus.** 2-3 dimensions, based on what's actually broken, not the full checklist every time.
-3. **Revise.** Rewrite only what the chosen dimensions require. Keep `mmr` and `tags` and the underlying topic/difficulty intent unless they're wrong. Keep `c` as the correct slot: the schema is fixed, the *content* isn't. Answer order is shuffled before display, so slot position itself isn't a leak; length and phrasing are.
-4. **Verify.** Re-run the length-stats script; confirm the flagged count dropped. Cold-read a sample again.
+3. **Revise.** Read the three files of Language, Structure and Context first. Rewrite only what the chosen dimensions require, and keep each revised question inside those rules. Keep `mmr` and `tags` and the underlying topic/difficulty intent unless they're wrong. Keep `c` as the correct slot: the schema is fixed, the *content* isn't. Answer order is shuffled before display, so slot position itself isn't a leak; length and phrasing are.
+4. **Verify.** Re-run the length-stats script; confirm the flagged count dropped. Cold-read a sample again. For each question that you wrote or reworded, do two checks that no script does: cover the answers and say what the question asks (`references/structure-rules.md`, rule 5), and find in the setup each fact that the key needs (`references/context-checklist.md`).
 5. **Repeat** for the next dimension set or move to the next file. Two to three passes per file is normal, since one giant pass tends to under-fix everything.
 6. If a question carries an `explanation`, re-read it against the revised answers. A rewrite that changes what `c` says leaves a stale explanation behind, which is worse than none.
 7. After all files in a directory are done, run this repo's standard domain check: `cd domain && npm test -- --run && npm run build && npm run lint` to confirm nothing broke the `RawQuestion` shape (`a`, `b`, `c`, `e`, `mmr`, and `tags.length >= 2`).
@@ -476,6 +492,7 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 
 - **Fixing length by padding the wrong answers instead of trimming c.** Padding a/b/e with filler is the lazier fix but reads as artificial ("why does this wrong answer ramble"). Prefer tightening `c` to be *precise*, not just short.
 - **Making every wrong answer equally plausible.** A self-assessment still needs an answer a knowledgeable person eliminates instantly. Total ambiguity across all 4 options isn't "hard," it's just noisy.
+- **Cutting an answer down to a fragment.** `It improves, imperfectly` reaches the short form and means nothing alone. An answer that needs a clause gets the standard format and its words.
 - **Rewriting the whole file in one pass.** Produces surface-level fixes on every dimension instead of real fixes on the 2-3 that mattered most.
 - **Forgetting the schema constraint.** `c` must stay the fully-correct answer for `TieredQuestioner.answer()` scoring to keep working. Vary content and tone, never the slot roles.
 - **Reaching for an em dash while rewriting.** It is the natural way to bolt a clarifying clause onto an answer, which is exactly why it ends up marking the correct one. Rewrite the sentence instead.

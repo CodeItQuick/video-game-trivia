@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: rewrites-unclear-language
+expected_outcome: |
+  The six questions stay in place, each with four answers. The compressed
+  answers of question 1 become answers that a player understands alone. The
+  double negative, the two unknown abbreviations, the pronoun with two referents,
+  the two-task question and the abstract term are fixed. Question 5 is clean and
+  stays as it was.
+context:
+  scaffold_script: place-files.sh

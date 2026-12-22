@@ -410,7 +410,16 @@ measure the question against that format.
 ---
 
 ### QUIZ-1204 · Write the natural language and terminology rules, each with a pass and a fail
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22.
+`.claude/skills/sharpening-quiz-questions/references/language-rules.md` holds eleven
+rules, each with a valid and an invalid example. `SKILL.md` names the file in the
+section "Language, Structure and Context" and in step 3 of the process. Fresh agents ran
+five cases with the skill of `c23385a7` and with the new skill, and fresh graders scored
+them: 16 of 26 checks before, 25 of 26 after, and no case got worse. The cases are in
+`evals/` of the skill, and the results are in
+`docs/notes/sharpening-quiz-questions-eval-iteration-1.html`. The runs used the sonnet
+model, one run for each side.
 **Depends on:** QUIZ-1197
 **Discovered by:** the user's specification on 2026-12-21, sections E90.2 and
 E90.3. The fixtures "Ambiguous tickets" and "Model stability" of QUIZ-1198 show
@@ -442,7 +451,12 @@ sentence a person says.
 ---
 
 ### QUIZ-1205 · Write the structure rules: one task, stated limits, clear without the answers
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22.
+`.claude/skills/sharpening-quiz-questions/references/structure-rules.md` holds seven
+rules, each with a valid and an invalid example. The evaluation of QUIZ-1204 covers this
+file. Its graders failed "What does this result support?" against rule 3, so the rule
+now names a fifth kind of question, a conclusion from evidence.
 **Depends on:** QUIZ-1197
 **Discovered by:** the user's specification on 2026-12-21, section E90.4. The
 Stem Rules of the skill cover sentence length, and not what the question asks.
@@ -460,6 +474,28 @@ Stem Rules of the skill cover sentence length, and not what the question asks.
   wanted, and a diagnosis gives symptoms
 - Each sentence of a setup adds a fact or necessary context
 - Each rule has one valid and one invalid example
+
+---
+
+### QUIZ-1254 · The friction gate reads a setup on two lines as no setup
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the skill evaluation of QUIZ-1204 on 2026-12-22. Two fresh agents
+each wrote a `setup` as two strings joined by `+`, and each found that the gate
+counted 0 words.
+
+`question-friction.mjs` reads a `setup` with one pattern for one line. A setup that
+ends a line with `' +` does not match, so the gate counts 0 words for it and
+passes it. `short-form-stats.mjs` reads questions with the same parser. The parser
+at `c23385a7`, before E90, has the same defect. On 2026-12-22, 26 setups in
+`domain/src/*-questions/` end a line with `' +`.
+
+**Value alone:** a long setup cannot pass the word budget because of a line break.
+
+**Acceptance Criteria:**
+- A setup on two or more lines gets the same word count as the same text on one
+  line, and a test proves it
+- The gate fails a file that it cannot read, and does not report 0 words
+- The ticket lists the banks whose flag count changed
 
 ---
 
@@ -592,7 +628,14 @@ guess at what the author assumed.
 states.
 
 ### QUIZ-1210 · List the facts that an answer depends on, at authoring time
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22.
+`.claude/skills/sharpening-quiz-questions/references/context-checklist.md` holds eight
+lines, each with a valid and an invalid example. The evaluation of QUIZ-1204 has two
+cases on it. In `keeps-context-over-word-count` the old skill cut a date and a fact to
+pass the gate, and the new skill kept both in a wider format. In
+`states-necessary-facts` the new skill stated the baseline and the single task, and the
+old skill left them in the explanation.
 **Depends on:** QUIZ-1197
 **Discovered by:** the user's specification on 2026-12-21, sections E92.1 and
 E92.4. The fixtures "Recently released API" and "External guardrails" of
@@ -1783,13 +1826,13 @@ one is written.
 | QUIZ-1201 | Measure the semantic review against the set | E101 Question Quality Regression Suite | P1 | No |
 | QUIZ-1202 | Measure reported confusion before and after | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1203 | Read the word budgets of three formats from one file | E90 Improve Question Readability and Natural Language | P0 | Yes |
-| QUIZ-1204 | Write the natural language and terminology rules, each with a pass and a fail | E90 Improve Question Readability and Natural Language | P0 | No |
-| QUIZ-1205 | Write the structure rules: one task, stated limits, clear without the answers | E90 Improve Question Readability and Natural Language | P0 | No |
+| QUIZ-1204 | Write the natural language and terminology rules, each with a pass and a fail | E90 Improve Question Readability and Natural Language | P0 | Yes |
+| QUIZ-1205 | Write the structure rules: one task, stated limits, clear without the answers | E90 Improve Question Readability and Natural Language | P0 | Yes |
 | QUIZ-1206 | Decide how a question keeps its identity after a rewording | E91 Learning Objectives and Question Intent | P0 | No |
 | QUIZ-1207 | Give each new question a written intent that the player never receives | E91 Learning Objectives and Question Intent | P0 | No |
 | QUIZ-1208 | Make a rewrite read the intent first, and keep it | E91 Learning Objectives and Question Intent | P0 | No |
 | QUIZ-1209 | Compare the objective that a reviewer infers with the written one | E91 Learning Objectives and Question Intent | P1 | No |
-| QUIZ-1210 | List the facts that an answer depends on, at authoring time | E92 Sufficient Context and Unambiguous Questions | P0 | No |
+| QUIZ-1210 | List the facts that an answer depends on, at authoring time | E92 Sufficient Context and Unambiguous Questions | P0 | Yes |
 | QUIZ-1211 | Make the review list each assumption and say which are missing | E92 Sufficient Context and Unambiguous Questions | P0 | No |
 | QUIZ-1212 | Give each distractor of a new question a rationale | E93 Improve Distractor Quality | P0 | No |
 | QUIZ-1213 | Replace the distractor rules of the skill with the plausibility and consistency rules | E93 Improve Distractor Quality | P1 | No |
@@ -1830,3 +1873,4 @@ one is written.
 | QUIZ-1248 | Measure every bank, and change none | E103 Existing Question Bank Remediation | P1 | No |
 | QUIZ-1249 | Rank the questions by how much they need a fix | E103 Existing Question Bank Remediation | P1 | No |
 | QUIZ-1250 | Fix one bank as the pilot, and file the other banks from its cost | E103 Existing Question Bank Remediation | P1 | No |
+| QUIZ-1254 | The friction gate reads a setup on two lines as no setup | E90 Improve Question Readability and Natural Language | P2 | No |
