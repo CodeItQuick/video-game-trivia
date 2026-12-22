@@ -19,6 +19,7 @@ const properties = defineProps<{ hostAddress: string; track?: string }>();
 
 type Retention = {
   enough: number;
+  sessionLength: number;
   due: number;
   nextReviewAt: string | null;
   unfinished: Unfinished | null;
@@ -96,7 +97,7 @@ const placeOf = (row: { branch: string; topic: string | null }) => (row.topic ? 
 
       <section class="reviews-due mb-8 p-4 rounded-lg border border-border bg-surface" aria-labelledby="reviews-due">
         <h2 id="reviews-due" class="font-heading text-(length:--type-lg) font-bold mb-2" aria-live="polite">{{ countOf(retention.due, 'review') }} due now</h2>
-        <PracticeStart v-if="retention.due > 0" :host-address="hostAddress" mode="review" :available="retention.due" :scope="scope" :track="track" :is-secondary="retention.unfinished !== null" />
+        <PracticeStart v-if="retention.due > 0" :host-address="hostAddress" mode="review" :available="retention.due" :scope="scope" :saved-length="retention.sessionLength" :track="track" :is-secondary="retention.unfinished !== null" />
         <p v-else-if="retention.nextReviewAt" class="reviews-next">The next review is on {{ dateTimeText(retention.nextReviewAt) }}.</p>
         <p v-else>Nothing is in review for this subject.</p>
       </section>

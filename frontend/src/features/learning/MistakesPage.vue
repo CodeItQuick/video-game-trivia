@@ -5,6 +5,7 @@ import QuestionReview from '../../components/QuestionReview.vue';
 import PracticeStart from './PracticeStart.vue';
 import SubjectFilter from './SubjectFilter.vue';
 import { useLessonIndex } from './lesson-index';
+import { withTrack } from '../../lesson-link';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { dateText, sentenceCase } from '../../progress';
 import {
@@ -26,6 +27,10 @@ const FILTERS = ['track', 'type', 'topic', 'status', 'sort', 'q'] as const;
 type Filters = Partial<Record<(typeof FILTERS)[number], string>>;
 const linked = new URLSearchParams(globalThis.location.search);
 const filters = ref<Filters>(Object.fromEntries(FILTERS.map(name => [name, linked.get(name) || undefined])));
+
+// The track that the player came from, for the way back. It is not a filter.
+const from = linked.get('from') || undefined;
+const trackBack = computed(() => from ?? filters.value.track);
 
 const page = ref<MistakesResponse>();
 const mistakes = ref<MistakeRow[]>([]);
@@ -68,6 +73,7 @@ watch(filters, () => {
     const value = filters.value[name];
     if (value) {query.set(name, value);}
   }
+  if (from) {query.set('from', from);}
   const rest = query.toString();
   globalThis.history.replaceState(globalThis.history.state, '', rest ? `?mistakes&${rest}` : '?mistakes');
   void load();
@@ -111,6 +117,7 @@ onUnmounted(() => {
 
 <template>
   <div class="mistakes-page max-w-3xl mx-auto">
+    <a v-if="from" :href="withTrack('/', from)" class="mistakes-back text-link text-(length:--type-sm) mb-2">Back to the track</a>
     <h1 class="font-heading text-(length:--type-xl) leading-snug font-bold mb-2">Your mistakes</h1>
     <p class="mb-6 text-text-secondary">Every quiz question that you answered wrong, with the reason. Practice does not change a quiz score.</p>
 
@@ -135,7 +142,7 @@ onUnmounted(() => {
 
       <section v-if="page.unfinished" class="mistakes-unfinished mb-6 p-4 rounded-lg border-2 border-sage bg-surface flex flex-wrap items-center justify-between gap-3">
         <p>You have a practice session with {{ countOf(page.unfinished.left, 'question') }} left of {{ page.unfinished.total }}.</p>
-        <AppButton :href="practiceHref(page.unfinished.id, filters.track)">Continue</AppButton>
+        <AppButton :href="practiceHref(page.unfinished.id, trackBack)">Continue</AppButton>
       </section>
 
       <section aria-labelledby="mistakes-filters" class="mb-6">
@@ -171,7 +178,7 @@ onUnmounted(() => {
       <section v-if="page.practicable > 0" class="mistakes-practice mb-8 p-4 rounded-lg border border-border bg-surface" aria-labelledby="mistakes-practice">
         <h2 id="mistakes-practice" class="font-heading text-(length:--type-lg) font-bold mb-2">Practice them</h2>
         <p v-if="isListNarrowed" class="text-(length:--type-sm) text-text-secondary">To practice, clear the search and set the status to every status. A role, a branch or a topic can stay.</p>
-        <PracticeStart v-else :host-address="hostAddress" mode="practice" :available="page.practicable" :scope="scope" :track="filters.track" :is-secondary="page.unfinished !== null" />
+        <PracticeStart v-else :host-address="hostAddress" mode="practice" :available="page.practicable" :scope="scope" :saved-length="page.sessionLength" :track="trackBack" :is-secondary="page.unfinished !== null" />
       </section>
 
       <h2 class="mistakes-found font-heading text-(length:--type-lg) font-bold mb-2" aria-live="polite">{{ countOf(page.found, 'question') }}</h2>

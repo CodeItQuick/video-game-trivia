@@ -113,7 +113,7 @@ describe('LearningDashboard', () => {
     const mistakesHref = hrefAt(wrapper, '.learning-numbers__mistakes a');
     const reviewsHref = hrefAt(wrapper, '.learning-numbers__reviews a');
     expect(numbers).toEqual(['5 open mistakes', '12 reviews due', '3 overdue by a day or more', 'Today: 2 of 10 reviews']);
-    expect([mistakesHref, reviewsHref]).toEqual(['?mistakes&status=open', '?reviews&track=ai-assisted-developer']);
+    expect([mistakesHref, reviewsHref]).toEqual(['?mistakes=&status=open&from=ai-assisted-developer', '?reviews&track=ai-assisted-developer']);
   });
 
   it('says when the next review is, when none is due', async () => {
@@ -173,13 +173,18 @@ describe('LearningDashboard suggestions', () => {
     expect(restored).toEqual([true]);
   });
 
-  it('says that a choice was not saved', async () => {
+  it('says that a choice was not saved, and saves the same one again', async () => {
     const wrapper = await mountWith({}, { 'POST /api/learning-settings': { status: 503 } });
     await wrapper.get('.learning-next__dismiss').trigger('click');
     await flushPromises();
 
     const error = textAt(wrapper, '.learning-error');
-    expect(error).toBe('Your choice was not saved. Try again.');
+    await wrapper.get('.error-dismiss').trigger('click');
+    await flushPromises();
+
+    const dismissed = bodiesTo('/api/learning-settings').map(body => body.dismiss);
+    expect(error).toBe('Your choice was not saved.');
+    expect(dismissed).toEqual(['lesson:tokens', 'lesson:tokens']);
   });
 });
 

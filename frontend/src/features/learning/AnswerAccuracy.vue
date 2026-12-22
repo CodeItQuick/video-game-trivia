@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { sentenceCase } from '../../progress';
-import { shareText, timeZone, useLearningApi, type Tally } from '../../learning';
+import { mistakesHref, shareText, timeZone, useLearningApi, type Tally } from '../../learning';
 import type { LearningResponse } from './learning-types';
 
 /**
@@ -43,7 +43,7 @@ const stateText = (title: string): string => {
 };
 const accuracyText = (tally: Tally | undefined): string => (tally ? shareText(tally) : 'No answers yet');
 const lessonsHref = (title: string) => properties.topics.find(topic => topic.title === title)?.href;
-const practiceTopicHref = (title: string) => `?${new URLSearchParams({ mistakes: '', type: properties.questionerType, topic: title })}`;
+const practiceTopicHref = (title: string) => mistakesHref({ type: properties.questionerType, topic: title, from: properties.trackId });
 </script>
 
 <template>

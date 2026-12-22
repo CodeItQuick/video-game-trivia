@@ -7,7 +7,7 @@ import { useLessonIndex } from './lesson-index';
 import { withTrack } from '../../lesson-link';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { dateTimeText } from '../../progress';
-import { countOf, practiceHref, shareText, startPractice, useLearningApi, type PracticeMode } from '../../learning';
+import { countOf, mistakesHref, practiceHref, shareText, startPractice, statusOf, useLearningApi, type PracticeMode } from '../../learning';
 import type { QuestionReviewData } from '../../components/question-review-types';
 
 /**
@@ -53,8 +53,8 @@ const practice = ref<Session>();
 const reply = ref<Reply>();
 const error = ref<string>();
 const isSending = ref(false);
-// The answer to send again after a failure.
-const failedAnswer = ref<number>();
+// What "Try again" repeats. Undefined when a second try cannot work.
+const retry = ref<() => Promise<void>>();
 
 // Each screen replaces the one before it, so the focus moves to its heading.
 const heading = ref<HTMLElement>();
@@ -71,8 +71,10 @@ const load = async () => {
     reply.value = undefined;
     if (!properties.backLabel) {document.title = pageTitle(TITLES[loaded.mode]);}
     await focusHeading();
-  } catch {
-    error.value = 'The session did not load. Your answers are saved. Try again.';
+  } catch (error_) {
+    const isMissing = statusOf(error_) === 404;
+    error.value = isMissing ? 'This session does not exist for you now. It can belong to another account.' : 'The session did not load. Your answers are saved. Try again.';
+    retry.value = isMissing ? undefined : load;
   }
 };
 
@@ -81,21 +83,18 @@ const answer = async (index: number) => {
   if (!question || isSending.value) {return;}
   isSending.value = true;
   error.value = undefined;
-  failedAnswer.value = undefined;
   try {
     const { status, body } = await api.post<Reply>(`/api/practice/${encodeURIComponent(properties.sessionId)}/answers`, { questionKey: question.key, answerIndex: index });
     if (status !== 200) {throw new Error(`Server error: ${status}`);}
     reply.value = body;
     await focusHeading();
   } catch {
-    failedAnswer.value = index;
+    retry.value = () => answer(index);
     error.value = 'Your answer was not saved. Send it again.';
   } finally {
     isSending.value = false;
   }
 };
-
-const retry = () => (failedAnswer.value === undefined ? load() : answer(failedAnswer.value));
 
 const position = computed(() => {
   const answered = reply.value?.answered ?? (practice.value?.answered ?? 0) + 1;
@@ -107,6 +106,7 @@ const reviewAgain = async () => {
   const started = await startPractice(api, { mode: 'review' });
   isSending.value = false;
   error.value = started.error;
+  retry.value = reviewAgain;
   if (started.id) {globalThis.location.assign(practiceHref(started.id, properties.track));}
 };
 
@@ -122,8 +122,14 @@ onUnmounted(() => {
   <div class="practice-page max-w-3xl mx-auto text-left">
     <div v-if="error" class="error-banner mb-4" role="alert">
       <span>{{ error }}</span>
-      <button type="button" class="error-dismiss" :disabled="isSending" @click="retry">Try again</button>
+      <button v-if="retry" type="button" class="error-dismiss" :disabled="isSending" @click="retry?.()">Try again</button>
     </div>
+
+    <!-- Nothing below is drawn after a failed load, so the way out is here. -->
+    <template v-if="error && !practice">
+      <AppButton v-if="backLabel" class="practice-back" variant="secondary" @click="emit('back')">{{ backLabel }}</AppButton>
+      <AppButton v-else class="practice-track" variant="secondary" :href="trackHref">Back to the track</AppButton>
+    </template>
 
     <p v-if="!practice && !error" class="practice-loading text-text-secondary" role="status">Loading the session…</p>
 
@@ -150,7 +156,7 @@ onUnmounted(() => {
         <AppButton v-if="backLabel" class="practice-back" @click="emit('back')">{{ backLabel }}</AppButton>
         <template v-else>
           <AppButton v-if="practice.mode === 'review' && practice.results.due > 0" class="practice-again" :disabled="isSending" @click="reviewAgain">Review more</AppButton>
-          <AppButton v-if="practice.mode === 'practice'" class="practice-mistakes" href="?mistakes">Back to your mistakes</AppButton>
+          <AppButton v-if="practice.mode === 'practice'" class="practice-mistakes" :href="mistakesHref({ from: track })">Back to your mistakes</AppButton>
           <AppButton class="practice-track" variant="secondary" :href="trackHref">Back to the track</AppButton>
         </template>
       </div>

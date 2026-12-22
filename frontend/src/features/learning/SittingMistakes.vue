@@ -17,12 +17,16 @@ const found = ref<MistakesResponse>();
 const error = ref<string>();
 const isStarting = ref(false);
 
+// What "Try again" repeats: the load or the start, whichever failed.
+const failed = ref<() => Promise<void>>();
+
 const load = async () => {
   error.value = undefined;
   try {
     found.value = await api.get<MistakesResponse>('/api/mistakes', { sitting: properties.sitting });
   } catch {
     error.value = 'Your wrong answers did not load.';
+    failed.value = load;
   }
 };
 
@@ -31,7 +35,10 @@ const start = async () => {
   error.value = undefined;
   const started = await startPractice(api, { mode: 'practice', size: 'all', scope: { sitting: properties.sitting } });
   isStarting.value = false;
-  if (started.error) {error.value = started.error;}
+  if (started.error) {
+    error.value = started.error;
+    failed.value = start;
+  }
   if (started.id) {emit('practice', started.id);}
 };
 
@@ -47,7 +54,7 @@ onMounted(() => {
     <template v-else>
       <div v-if="error" class="error-banner mb-4" role="alert">
         <span>{{ error }}</span>
-        <button type="button" class="error-dismiss" @click="load">Try again</button>
+        <button type="button" class="error-dismiss" @click="failed?.()">Try again</button>
       </div>
       <template v-if="found?.mistakes.length">
         <h2 class="font-heading text-(length:--type-lg) font-bold mb-3">What you got wrong</h2>

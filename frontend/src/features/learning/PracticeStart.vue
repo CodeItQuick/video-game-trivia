@@ -14,6 +14,10 @@ const properties = defineProps<{
   */
   available: number;
   scope?: PracticeScope;
+  /**
+  The length that the player saved. QUIZ-1185.
+  */
+  savedLength?: number;
   track?: string;
   /**
   True beside an unfinished session, whose button takes the accent.
@@ -25,7 +29,7 @@ const SIZES = [5, 10, 20, 'all'] as const;
 
 const api = useLearningApi(properties.hostAddress);
 const groupName = useId();
-const size = ref<(typeof SIZES)[number]>(10);
+const size = ref<(typeof SIZES)[number]>(SIZES.find(option => option === properties.savedLength) ?? 10);
 const isStarting = ref(false);
 const error = ref<string>();
 

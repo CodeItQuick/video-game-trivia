@@ -49,7 +49,7 @@ describe('AnswerAccuracy', () => {
     const lessons = hrefAt(wrapper, '.answer-accuracy__weak a:first-child');
     const practice = hrefAt(wrapper, '.answer-accuracy__weak a:last-child');
     expect(weak).toEqual(['Personas']);
-    expect([lessons, practice]).toEqual(['?lessons=prompting#Personas', '?mistakes=&type=prompting&topic=Personas']);
+    expect([lessons, practice]).toEqual(['?lessons=prompting#Personas', '?mistakes=&type=prompting&topic=Personas&from=ai-assisted-developer']);
   });
 
   it('says that a branch has no answers, and not 0%', async () => {

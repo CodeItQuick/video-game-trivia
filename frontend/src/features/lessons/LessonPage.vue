@@ -84,6 +84,7 @@ const load = async () => {
       throw new Error(message);
     }
     lesson.value = await response.json();
+    openAtSavedStep();
     void loadSeeLessonTitle();
     const isLastStep = stepIndex.value === steps.value.length - 1;
     void recordProgress(isLastStep);
@@ -233,6 +234,18 @@ watch(() => finishedByStep.close, isDone => {
   void recordProgress(true);
 });
 const stepHref = (index: number) => withTrack(`?lesson=${encodeURIComponent(lessonId)}&step=${index + 1}`, lesson.value?.trackId);
+
+/**
+QUIZ-1186. A link that names no step opens a started lesson where the player
+left it. The address then names that step, so Back returns to it.
+*/
+const openAtSavedStep = () => {
+  const savedStep = lesson.value?.step;
+  const isStepNamed = new URLSearchParams(globalThis.location.search).has('step');
+  if (isStepNamed || !savedStep || savedStep > steps.value.length) {return;}
+  currentStep.value = savedStep;
+  globalThis.history.replaceState(globalThis.history.state, '', stepHref(savedStep - 1));
+};
 
 // QUIZ-673. A step change is a history entry, not a page load. A modified click still opens a new tab.
 const pageTop = ref<HTMLElement>();

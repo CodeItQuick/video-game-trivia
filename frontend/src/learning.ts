@@ -40,6 +40,7 @@ export type MistakesResponse = {
   totals: { all: number; unresolved: number; corrected: number; retained: number };
   found: number;
   practicable: number;
+  sessionLength: number;
   mistakes: MistakeRow[];
   filters: SubjectFilters;
   unfinished: Unfinished | null;
@@ -71,6 +72,11 @@ The time zone of the browser, because "today" is a local date.
 */
 export const timeZone = (): string => new Intl.DateTimeFormat().resolvedOptions().timeZone;
 
+/**
+The status of a request that the server refused, or undefined when it never answered.
+*/
+export const statusOf = (error: unknown): number | undefined => (error as { status?: number }).status;
+
 export type LearningApi = {
   get: <T>(path: string, parameters?: Record<string, string | undefined>) => Promise<T>;
   post: <T>(path: string, body: Record<string, unknown>) => Promise<{ status: number; body: T }>;
@@ -94,7 +100,7 @@ export function useLearningApi(hostAddress: string): LearningApi {
   return {
     get: async (path, parameters = {}) => {
       const response = await send(path, parameters, {});
-      if (!response.ok) {throw new Error(`Server error: ${response.status}`);}
+      if (!response.ok) {throw Object.assign(new Error(`Server error: ${response.status}`), { status: response.status });}
       return response.json();
     },
     post: async (path, body) => {
@@ -105,6 +111,15 @@ export function useLearningApi(hostAddress: string): LearningApi {
 }
 
 export const practiceHref = (id: string, track?: string | null): string => withTrack(`?practice=${encodeURIComponent(id)}`, track);
+
+/**
+The mistakes page, with the track that the player came from. It is not the
+`track` of the address, which narrows the list to one role.
+*/
+export const mistakesHref = (address: { from?: string; status?: string; type?: string; topic?: string }): string => {
+  const named = Object.entries(address).filter(([, value]) => value) as [string, string][];
+  return `?${new URLSearchParams([['mistakes', ''], ...named])}`;
+};
 
 /**
 Starts a session. One that is not finished is replaced only after the player

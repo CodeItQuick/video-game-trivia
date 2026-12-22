@@ -58,6 +58,18 @@ describe('SittingMistakes', () => {
     expect(texts).toEqual(['Every answer is right. There is nothing to practice.']);
   });
 
+  it('starts the practice again after a failed start', async () => {
+    stubApi({ 'GET /api/mistakes': { body: listing([mistake('Q1')]) }, 'POST /api/practice': [{ status: 503 }, { body: { id: 'practice-1' } }] });
+    const wrapper = await mountMistakes();
+    await wrapper.get('.sitting-mistakes__practice').trigger('click');
+    await flushPromises();
+    await wrapper.get('.error-dismiss').trigger('click');
+    await flushPromises();
+
+    const handedOver = wrapper.emitted('practice');
+    expect(handedOver).toEqual([['practice-1']]);
+  });
+
   it('says that the list did not load', async () => {
     stubApi({ 'GET /api/mistakes': { status: 503 } });
     const wrapper = await mountMistakes();

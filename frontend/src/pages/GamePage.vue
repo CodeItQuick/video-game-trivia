@@ -97,12 +97,21 @@ QUIZ-628. Why "Play again" did not start. Cleared by any start.
 */
 const replayError = ref<string | null>(absent);
 
+/**
+QUIZ-1174. Practice of the mistakes of the sitting on screen. It covers the
+results, which wait behind it with the same score.
+*/
+const resultsPractice = ref<string>();
+
 const onGameCreated = (
   newSessionId: string,
   newQuestionerType: string,
   newNotice: string | null = absent,
 ) => {
   gameInstance.value = true;
+  // The navbar can leave the results without a restart, so a new quiz clears them.
+  gameOver.value = false;
+  resultsPractice.value = undefined;
   sessionId.value = newSessionId;
   questionerType.value = newQuestionerType;
   // QUIZ-155. Carried onto the sitting rather than shown on the page that
@@ -116,12 +125,6 @@ const onGameOver = (mmr: number, correct: number) => {
   finalMMR.value = mmr;
   correctAnswers.value = correct;
 };
-
-/**
-QUIZ-1174. Practice of the mistakes of the sitting on screen. It covers the
-results, which wait behind it with the same score.
-*/
-const resultsPractice = ref<string>();
 
 const onRestart = () => {
   // QUIZ-120. Finishing returns to the track, which is where every sitting
@@ -153,7 +156,6 @@ const onReplay = async () => {
     replayError.value = started.error;
     return;
   }
-  gameOver.value = false;
   finalMMR.value = 0;
   onGameCreated(started.sessionId, type, started.notice);
 };

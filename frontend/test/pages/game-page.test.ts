@@ -498,6 +498,20 @@ describe('GamePage - the learning pages', () => {
     expect([resultsShown, practiced]).toEqual([false, 'practice-1']);
   });
 
+  it('shows a new quiz after the player left the practice by the navbar', async () => {
+    const wrapper = mountMain();
+    await playToGameOver(wrapper);
+    await emitFrom(wrapper, 'GameOver', 'practice', 'practice-1');
+    await emitFrom(wrapper, 'Navbar', 'itemClick', 'backend-developer');
+    await flushPromises();
+    await emitFrom(wrapper, 'RoleTrack', 'gameCreated', 'session-43', 'developer');
+    await flushPromises();
+
+    const played = propertyOf(wrapper, 'GamePlay', 'sessionId');
+    const practiceShown = isShown(wrapper, 'PracticePage');
+    expect([played, practiceShown]).toEqual(['session-43', false]);
+  });
+
   it('returns from the practice to the same results', async () => {
     const wrapper = mountMain();
     await playToGameOver(wrapper);

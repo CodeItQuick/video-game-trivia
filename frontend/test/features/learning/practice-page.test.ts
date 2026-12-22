@@ -113,7 +113,7 @@ describe('PracticePage', () => {
   });
 
   it('says that the session did not load', async () => {
-    stubApi({ [SESSION]: { status: 404 } });
+    stubApi({ [SESSION]: { status: 503 } });
     const wrapper = await mountPage();
 
     const error = textAt(wrapper, '[role="alert"] span');
@@ -122,6 +122,37 @@ describe('PracticePage', () => {
 });
 
 describe('PracticePage results', () => {
+  it('gives a way back to the results when the session did not load', async () => {
+    stubApi({ [SESSION]: { status: 503 } });
+    const wrapper = await mountPage({ backLabel: 'Back to your results' });
+    await wrapper.get('.practice-back').trigger('click');
+
+    const returns = wrapper.emitted('back');
+    expect(returns).toHaveLength(1);
+  });
+
+  it('offers the track and no second try for a session that does not exist', async () => {
+    stubApi({ [SESSION]: { status: 404 } });
+    const wrapper = await mountPage({ track: 'forward-deployment-engineer' });
+
+    const retries = wrapper.findAll('.error-dismiss');
+    const href = hrefAt(wrapper, '.practice-track');
+    expect(retries).toHaveLength(0);
+    expect(href).toBe('/?track=forward-deployment-engineer');
+  });
+
+  it('starts the next review again after a failed start', async () => {
+    const assign = stubLocation();
+    stubApi({ [SESSION]: { body: finished('review', { due: 6 }) }, 'POST /api/practice': [{ status: 503 }, { body: { id: 's-2' } }] });
+    const wrapper = await mountPage();
+    await wrapper.get('.practice-again').trigger('click');
+    await flushPromises();
+    await wrapper.get('.error-dismiss').trigger('click');
+    await flushPromises();
+
+    expect(assign).toHaveBeenCalledWith('?practice=s-2');
+  });
+
   it('says how many mistakes a practice corrected', async () => {
     stubApi({ [SESSION]: { body: finished('practice') } });
     const wrapper = await mountPage();

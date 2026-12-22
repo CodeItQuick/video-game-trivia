@@ -4,7 +4,7 @@ import AppButton from '../../components/AppButton.vue';
 import StudySettings from './StudySettings.vue';
 import { withTrack } from '../../lesson-link';
 import { dateTimeText, sentenceCase } from '../../progress';
-import { countOf, practiceHref, startPractice, timeZone, useLearningApi, type PracticeMode } from '../../learning';
+import { countOf, mistakesHref, practiceHref, startPractice, timeZone, useLearningApi, type PracticeMode } from '../../learning';
 import type { Activity, LearningResponse } from './learning-types';
 
 /**
@@ -30,6 +30,8 @@ const api = useLearningApi(properties.hostAddress);
 const learning = ref<LearningResponse>();
 const loadError = ref(false);
 const actionError = ref<string>();
+// What "Try again" repeats after a failure.
+const failedAction = ref<() => Promise<void>>();
 const isBusy = ref(false);
 const shown = ref(0);
 
@@ -78,6 +80,7 @@ const startSession = async (mode: PracticeMode, size?: number) => {
   const started = await startPractice(api, { mode, size });
   isBusy.value = false;
   actionError.value = started.error;
+  failedAction.value = () => startSession(mode, size);
   if (started.id) {globalThis.location.assign(practiceHref(started.id, properties.trackId));}
 };
 
@@ -105,7 +108,8 @@ const save = async (changes: Record<string, unknown>) => {
     if (status !== 200) {throw new Error(`Server error: ${status}`);}
     await load();
   } catch {
-    actionError.value = 'Your choice was not saved. Try again.';
+    actionError.value = 'Your choice was not saved.';
+    failedAction.value = () => save(changes);
   } finally {
     isBusy.value = false;
   }
@@ -154,7 +158,10 @@ const PATH_WORDS = { weak: 'Needs work', known: 'Known', next: 'Next', later: 'L
           </template>
           <p v-else>There is nothing to suggest now. Choose any branch below.</p>
         </div>
-        <p v-if="actionError" class="learning-error mt-3 text-error-text text-(length:--type-sm)" role="alert">{{ actionError }}</p>
+        <div v-if="actionError" class="error-banner mt-3" role="alert">
+          <span class="learning-error">{{ actionError }}</span>
+          <button type="button" class="error-dismiss" @click="failedAction?.()">Try again</button>
+        </div>
       </div>
 
       <p v-if="continueWith" class="learning-continue mt-3 text-(length:--type-sm)">
@@ -165,7 +172,7 @@ const PATH_WORDS = { weak: 'Needs work', known: 'Known', next: 'Next', later: 'L
 
       <ul v-if="!learning.isNew" class="learning-numbers mt-4 flex flex-col gap-1 text-(length:--type-sm)">
         <li class="learning-numbers__mistakes">
-          <a class="text-link tabular-nums" href="?mistakes&status=open">{{ countOf(learning.openMistakes, 'open mistake') }}</a>
+          <a class="text-link tabular-nums" :href="mistakesHref({ status: 'open', from: trackId })">{{ countOf(learning.openMistakes, 'open mistake') }}</a>
         </li>
         <li class="learning-numbers__reviews flex flex-wrap items-center gap-x-3">
           <a class="text-link tabular-nums" :href="withTrack('?reviews', trackId)">{{ countOf(learning.reviews.due, 'review') }} due</a>

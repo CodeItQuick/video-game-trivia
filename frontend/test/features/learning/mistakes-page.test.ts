@@ -162,6 +162,27 @@ describe('MistakesPage practice', () => {
     expect([start, estimate]).toEqual(['Start 5 questions', 'About 5 minutes, an estimate']);
   });
 
+  it('starts at the length that the player saved', async () => {
+    stubApi({ [`GET ${LIST}`]: { body: listing([mistake('Q1')], { practicable: 7, sessionLength: 5 }) } });
+    const wrapper = await mountPage();
+
+    const start = textAt(wrapper, '.practice-start__go');
+    expect(start).toBe('Start 5 questions');
+  });
+
+  it('keeps the track that the player came from, and does not filter by it', async () => {
+    const assign = stubLocation('?mistakes&from=forward-deployment-engineer');
+    stubApi({ [`GET ${LIST}`]: { body: seven }, [`POST ${PRACTICE}`]: { body: { id: 'practice-1' } } });
+    const wrapper = await mountPage();
+    const back = hrefAt(wrapper, '.mistakes-back');
+    await wrapper.get('.practice-start__go').trigger('click');
+    await flushPromises();
+
+    const [body] = bodiesTo(PRACTICE);
+    expect([back, body.scope]).toEqual(['/?track=forward-deployment-engineer', {}]);
+    expect(assign).toHaveBeenCalledWith('?practice=practice-1&track=forward-deployment-engineer');
+  });
+
   it('opens a session of the chosen subject', async () => {
     const assign = stubLocation('?mistakes&type=prompting');
     stubApi({ [`GET ${LIST}`]: { body: seven }, [`POST ${PRACTICE}`]: { body: { id: 'practice-1' } } });
