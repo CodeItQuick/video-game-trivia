@@ -350,7 +350,13 @@ This epic runs second, because each later epic needs a set to measure against.
 a recall number against the same set as the change before it.
 
 ### QUIZ-1198 · Record the ten reviewed questions as fixtures, each with its defect and a corrected version
-**Type:** Spike | **Priority:** P0
+**Type:** Spike | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, three files in `docs/question-quality/fixtures/`.
+`reviewed-questions.ts` holds the ten originals with their defects, and the user confirmed
+each match and intent. `corrected-questions.ts` holds the ten corrected versions, and the
+user approved each one. `rule-exceptions.ts` holds five questions that a check flags
+without a good reason, and the user accepted them. Two of the five are good as a whole.
+The other three have defects that a blind review found, and the file names them.
 **Discovered by:** the user's specification on 2026-12-21, section E101.2. The
 review that found the ten questions is not in the repository.
 
@@ -370,7 +376,7 @@ review that found the ten questions is not in the repository.
 A search on 2026-12-21 found "LiveBench" in the LLM evaluation bank and "Replit"
 in the Vibe Coding bank. The other eight need a search by topic.
 
-**Partly recorded 2026-12-22, and still open.** QUIZ-1222 needed the fixtures, so
+**How the fixtures were found.** QUIZ-1222 needed the fixtures, so
 `docs/question-quality/fixtures/reviewed-questions.ts` holds one question for each
 row, copied from its bank by position, with its defects. Each defect says if a reader
 with no key can see it. Three defects are not visible to such a reader: the defect of
@@ -383,11 +389,9 @@ AI productivity, `context-retrieval-questions/junior.ts#64` for API documentatio
 `agent-specs-questions/junior.ts#52` and `#1` for Ambiguous tickets. The user approved all
 ten corrected versions on 2026-12-22 (QUIZ-1264, QUIZ-1276). Privacy policies was the last
 one, and the user approved it with its known weak point: its key is the only skeptical
-answer. The user confirmed the ten matches and their intents on the same day.
-
-**One criterion is open:** the set holds no legitimate exception to a rule. A search of
-`docs/question-quality/` on 2026-12-22 found none, and the `exceptions` list of
-`word-budgets.json` is empty.
+answer. The user confirmed the ten matches and their intents on the same day. A blind
+review of ten bank questions that a check flags gave `keep` to one, so a flagged question
+that is good as a whole is rare.
 
 **Value alone:** ten known defects have a file that a check can be run against.
 
@@ -432,6 +436,11 @@ that nobody tunes on shows whether the rule works on a question it never met.
 **Type:** Feature | **Priority:** P1
 **Depends on:** QUIZ-1198, QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E101.3.
+
+**Found on 2026-12-22, for QUIZ-1198.** The scripts of `sharpening-quiz-questions` read
+0 questions from `reviewed-questions.ts` and exit with no error. They read single quotes
+and plain keys, and that file has double quotes. Change the form of the file first.
+`rule-exceptions.ts` holds five known false flags of these scripts.
 
 **Value alone:** a new rule comes with the number of true defects that it finds
 and the number of good questions that it flags.
@@ -2580,7 +2589,7 @@ one is written.
 | QUIZ-1195 | Remove the six-answer examples and the rules that disagree | E89 Question Authoring Skill Maintenance | P0 | Yes |
 | QUIZ-1196 | Show the question workflow on one page, with the inputs and outputs of each skill | E89 Question Authoring Skill Maintenance | P0 | Yes |
 | QUIZ-1197 | Give every question skill one quality precedence | E89 Question Authoring Skill Maintenance | P0 | Yes |
-| QUIZ-1198 | Record the ten reviewed questions as fixtures, each with its defect and a corrected version | E101 Question Quality Regression Suite | P0 | No |
+| QUIZ-1198 | Record the ten reviewed questions as fixtures, each with its defect and a corrected version | E101 Question Quality Regression Suite | P0 | Yes |
 | QUIZ-1199 | Keep a set of 100 questions, with a part that no rule is tuned on | E101 Question Quality Regression Suite | P0 | No |
 | QUIZ-1200 | Measure the deterministic checks against the set | E101 Question Quality Regression Suite | P1 | No |
 | QUIZ-1201 | Measure the semantic review against the set | E101 Question Quality Regression Suite | P1 | No |
