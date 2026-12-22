@@ -370,6 +370,20 @@ review that found the ten questions is not in the repository.
 A search on 2026-12-21 found "LiveBench" in the LLM evaluation bank and "Replit"
 in the Vibe Coding bank. The other eight need a search by topic.
 
+**Partly recorded 2026-12-22, and still open.** QUIZ-1222 needed the fixtures, so
+`docs/question-quality/fixtures/reviewed-questions.ts` holds one question for each
+row, copied from its bank by position, with its defects. Each defect says if a reader
+with no key can see it. Three defects are not visible to such a reader: the defect of
+Regenerated tests, the "different population" of Privacy policies and the "claim
+wider than its evidence" of Replit debugging. Each fixture has
+`confirmedByUser: false` and a `matchConfidence`. The search by topic gave more than
+one candidate for four rows. The alternates are `ai-workflow-questions/mid.ts#83` for
+AI productivity, `context-retrieval-questions/junior.ts#64` for API documentation,
+`prompting-questions/staff.ts#68` for Model stability, and
+`agent-specs-questions/junior.ts#52` and `#1` for Ambiguous tickets. No fixture has a
+corrected version. The user must confirm each match and approve each corrected
+version before this ticket is done.
+
 **Value alone:** ten known defects have a file that a check can be run against.
 
 **Acceptance Criteria:**
@@ -1266,9 +1280,18 @@ by an agent that saw the key.
 disagreement with the key is on record.
 
 ### QUIZ-1221 · Write the blind form of a question, with a seeded shuffle
-**Type:** Feature | **Priority:** P0
-**Depends on:** QUIZ-1214
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, commit 49e2406d. `npm run blind-questions -- <bank file> --out
+<folder> [--seed <text>] [--only 3,7]` in `domain/` writes `blind.json` and `key.json`.
+`domain/scripts/checks/blind-form.ts` orders the four answers by the sha1 hash of the
+seed, the question key and the slot, so one seed gives one order. Each file records the
+seed. `domain/tests/blind-form.test.ts` has 7 tests, and one proves that the blind form
+holds no slot name, key, explanation, citation, claim, intent or tag. Mutation of
+`blind-form.ts`: 28 of 28 killed.
 **Discovered by:** the user's specification on 2026-12-21, section E95.1.
+**Dependency removed 2026-12-22:** the ticket depended on QUIZ-1214. The script reads
+a bank file with the loader of the domain (`domain/scripts/load-bank.ts`), so it does
+not need the shared loader of QUIZ-1214.
 
 In a bank file the key is always the slot `c`. A reviewer that reads the file
 knows the answer from the field name.
@@ -1287,7 +1310,23 @@ knows the answer from the field name.
 ---
 
 ### QUIZ-1222 · Review a blind question in a fresh agent, with structured output
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. The skill `.claude/skills/reviewing-question-clarity/` has
+`SKILL.md`, the brief `references/reviewer-brief.md` (`reviewer-brief-1`),
+`scripts/review-schema.mjs` and `scripts/reveal-reviews.mjs`, with 26 tests. The review
+has five fields more than the interface above, because the criteria ask for them:
+`paraphrase`, `givenInformation`, `selectedReason`, `secondReadWords` and
+`answerShownByForm`. A finding also has a `category`, one of the nine requirements of
+`precedence.md`. `reveal-reviews.mjs` reads `key.json` only when each review passes the
+schema, and `--count` counts by bank, topic and category. Evaluation on the ten
+fixtures, model sonnet, one run for each cell, graded by nine fresh agents against the
+11 defects that a reader with no key can see: 9 of 11 with the brief, 8 of 11 with a
+plain prompt. The ten reviews with the brief passed the schema on the first run, and
+each reviewer chose the key. So the brief adds little recall, and its value is the
+structured review that the scripts can check and count. Both prompts missed the
+statistical term of AI productivity and the short answers of Ambiguous tickets. The
+reviews are in `docs/question-quality/reviews/fixtures/reviewed-questions/`. QUIZ-1264
+holds the limit of this evaluation: no good question is in the set.
 **Depends on:** QUIZ-1221
 **Discovered by:** the user's specification on 2026-12-21, sections E95.2 and
 E95.5. The user chose fresh Claude Code agents as the reviewer on 2026-12-21.
@@ -1327,6 +1366,31 @@ the answer.
   recommendation
 - The results can be counted by bank, by topic and by defect category
 - A skill evaluation on the fixtures of QUIZ-1198 runs in fresh agents
+
+---
+
+### QUIZ-1264 · The blind review gave no fixture the verdict `keep`, and no good question measures it
+**Type:** Spike | **Priority:** P1
+**Discovered by:** the skill evaluation for QUIZ-1222 on 2026-12-22. Ten fresh
+reviewers read the ten fixtures of QUIZ-1198, and each one gave `reword` or `replace`.
+
+Each fixture has a known defect, so ten verdicts that are not `keep` are correct.
+But the fixture Regenerated tests has no defect that a reader with no key can see, and
+its reviewer wrote two major findings. Seven of the ten reviews have a
+`guess-resistance` finding and eight have a `sufficient-information` finding. No
+question that a person approved is in the set. So the evaluation shows that the
+reviewer finds defects, and it does not show that the reviewer passes a good question.
+A reviewer that fails each question gives the same result.
+
+**Value alone:** a `reword` verdict is worth the time to read, because a good
+question gets `keep`.
+
+**Acceptance Criteria:**
+- The fixtures of QUIZ-1198 hold the corrected versions that the user approved
+- A fresh reviewer reads each corrected version with `reviewer-brief-1`
+- The ticket records how many corrected versions got `keep`
+- If fewer than eight of ten got `keep`, the brief changes, `promptVersion`
+  changes, and the two sets run again
 
 ---
 
@@ -2151,8 +2215,8 @@ one is written.
 | QUIZ-1218 | Find vocabulary that only the stem and the key share | E94 Automated Question Quality Analysis | P1 | No |
 | QUIZ-1219 | Find sentences that are hard to read, and answers too short to mean one thing | E94 Automated Question Quality Analysis | P1 | No |
 | QUIZ-1220 | Nominate candidates for the semantic review | E94 Automated Question Quality Analysis | P2 | No |
-| QUIZ-1221 | Write the blind form of a question, with a seeded shuffle | E95 Independent Question Clarity Review | P0 | No |
-| QUIZ-1222 | Review a blind question in a fresh agent, with structured output | E95 Independent Question Clarity Review | P0 | No |
+| QUIZ-1221 | Write the blind form of a question, with a seeded shuffle | E95 Independent Question Clarity Review | P0 | Yes |
+| QUIZ-1222 | Review a blind question in a fresh agent, with structured output | E95 Independent Question Clarity Review | P0 | Yes |
 | QUIZ-1223 | Make the reviewer defend each answer, and fail a question with zero or two defensible ones | E95 Independent Question Clarity Review | P0 | No |
 | QUIZ-1224 | Run a second review on a conflict, and send what is left to the user | E95 Independent Question Clarity Review | P1 | No |
 | QUIZ-1225 | Check a question against the population, condition and outcome of its ledger row | E96 Evidence and Scenario Alignment | P0 | No |
@@ -2191,3 +2255,4 @@ one is written.
 | QUIZ-1261 | The workflow page routes work that its own rules do not fit | E89 Question Authoring Skill Maintenance | P3 | No |
 | QUIZ-1262 | Read an authored id as the key of a question | E91 Learning Objectives and Question Intent | P0 | Yes |
 | QUIZ-1263 | Two graders gave one question two verdicts on the same assertion | E89 Question Authoring Skill Maintenance | P3 | No |
+| QUIZ-1264 | The blind review gave no fixture the verdict `keep`, and no good question measures it | E95 Independent Question Clarity Review | P1 | No |
