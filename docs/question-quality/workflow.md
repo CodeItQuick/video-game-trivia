@@ -10,30 +10,39 @@ When two rules of these skills ask for opposite edits,
 
 ```mermaid
 flowchart TD
-    A[Step 1: Research a claim] --> B[Step 2: Group the bank into categories]
-    B --> C[Step 3: Link a question to its evidence]
+    A[Step 1: Research a claim] -->|bank with free tags| B[Step 2: Group the bank into categories]
+    A -->|bank with categories| C[Step 3: Link a question to its evidence]
+    B --> C
     C --> D[Step 4: Write the words of the question]
     D --> E[Step 5: Run the checks]
     E --> F[Step 6: Review the question blind]
-    F -->|reword| D
+    F -->|reword or replace| D
     F -->|keep| G[The question is reviewed]
+    F -->|escalate| H[The user decides]
 ```
 
-Text form: research a claim, group the bank into categories, link a question to
-its evidence, write the words, run the checks, review the question blind. A
-review that asks for new words sends the question back to step 4.
+Text form: research a claim, group the bank into categories if it has free tags,
+link a question to its evidence, write the words, run the checks, review the
+question blind. A review that asks for new words or a new question sends the
+question back to step 4. An escalated question goes to the user.
+
+**A work-style item leaves this route after step 1.** It is a statement that a
+person rates, so it has no answers, no key and no claim. Steps 2, 3, 5 and 6 do not
+apply. `validate-bank.mjs` of `research-backed-questions` is its only check. On an
+instruction to apply a verdict, step 4 changes the words of the item with the
+language rules only, and `validate-bank.mjs` runs again.
 
 ## The steps
 
 | Step | Skill | Owns | Input | Output | Check | Next |
 |---|---|---|---|---|---|---|
 | 1 | `evidence-based-practice-questions` | The technical research claims | An area, and its ledger if one exists | A graded ledger in `docs/research/practice/<area>.md` | `validate-ledger.mjs` | Step 2 for a bank with free tags, or step 3 |
-| 1 | `research-backed-questions` | The work-style items | One work-style factor | A cited note in `docs/research/work-style/<factor>.md`, and a verdict for each item | `validate-bank.mjs` | Step 4, on an instruction to apply |
+| 1 | `research-backed-questions` | The work-style items | One work-style factor | A cited note in `docs/research/work-style/<factor>.md`, and a verdict for each item | `validate-bank.mjs` | Step 4 for the words only, on an instruction to apply. Then the end |
 | 2 | `converting-a-bank-to-categories` | The categories of a bank, and its topic picker | A bank with free tags, and its ledger | `<area>-categories.ts`, two tags a question, and the size of each authoring round | `bank-grid.mjs` | Step 3 |
 | 3 | `keying-a-bank-to-its-ledger` | The link from a question to its evidence | A ledger at L2 or better, and a bank | A `Questions` reference for each keyed claim, and the area in `ENABLED_AREAS` | `validate-citation-wiring.mjs` | Step 4 |
 | 4 | `sharpening-quiz-questions` | The words of a question and its answers | One bank file, and the claim that each question keys | The revised `RawQuestion` text of that file | The scripts of step 5 | Step 5 |
 | 5 | No skill | The deterministic checks | One bank file or folder | A count of flags for each check | See the list below | Step 6 |
-| 6 | `reviewing-question-clarity` | The blind review of a question | The blind form of a question, with no key | A review with a verdict: keep, reword, replace or escalate | The review itself | Step 4 for a reword, or the end |
+| 6 | `reviewing-question-clarity` | The blind review of a question | The blind form of a question, with no key | A review with a verdict: keep, reword, replace or escalate | The review itself | Step 4 for a reword or a replace, the user for an escalate, or the end for a keep |
 
 `reviewing-question-clarity` gives each question to a fresh agent that does not
 know the key. A question gets a second blind review when the first answer is not the
@@ -80,8 +89,10 @@ A gate script exits 2 for a survey, or for a file that it cannot read.
 
 ## The rules that every step keeps
 
-- A question has four answers: `a`, `b`, `c` and `e`. The key is `c`.
+- A question has four answers: `a`, `b`, `c` and `e`. The key is `c`. A work-style
+  item has none.
 - A question is appended, or overwritten at its index. It is never inserted or
   deleted, because a ledger reference is a position (QUIZ-226).
-- A skill works on one bank file for each run.
+- A skill works on one bank file for each run. `converting-a-bank-to-categories` is
+  the exception: it gives all tier files of one bank their tags in one run.
 - Only a `strong` or a `moderate` claim keys an answer.
