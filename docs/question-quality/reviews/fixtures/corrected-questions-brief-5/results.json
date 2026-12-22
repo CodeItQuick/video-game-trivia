@@ -1,0 +1,312 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264-4",
+  "promptVersion": "reviewer-brief-5",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 1,
+      "questionKey": "CYezYcYUDdU6",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows not to carry a speed gain from a controlled task over to everyday work, and expects a smaller effect in the field.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 2,
+      "questionKey": "rTxHi2ar9y/V",
+      "tags": [
+        "Code & Repository Context",
+        "API Documentation"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a model cannot know a private library from training, and that the fix is to put information about the library into its context.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 3,
+      "questionKey": "4BZR/sEJObnl",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can trace an outdated API call in model-written code to the training cutoff of the model: the model cannot know about later changes unless it gets them as input.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 4,
+      "questionKey": "B1ghrfjTfTvT",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.7,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Will the upgrade solve the problem? A player who expects it to persist picks the no-change answer.",
+          "answer": "B",
+          "resolvedBy": "The words 'How often' with 'now' ask for the change in frequency, not for a cure."
+        }
+      ],
+      "inferredObjective": "The player knows how model size and instruction tuning affect the consistency of factual answers across paraphrases.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "consistent-style",
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 5,
+      "questionKey": "dx2H9Xg+pM6E",
+      "tags": [
+        "Guardrails & Permissions",
+        "Tool Affordance"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can separate the behavior of the agent from the protection of the guardrail, and knows that blocked attempts must be counted to judge the agent.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 6,
+      "questionKey": "MM4VmNnskih0",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that at its release LiveBench was far from saturated, so that the best models scored well below 90 percent and a 90 percent target was not realistic.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 7,
+      "questionKey": "Hw5dQgwrnxk7",
+      "tags": [
+        "Gaps & Clarification",
+        "Recognize Versus Act"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "Know that coding agents can recognize ambiguity but usually do not ask about it unprompted, so the user must tell them when to ask.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 8,
+      "questionKey": "3OyIOo2fz+Ba",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that generated tests can take their expected values from outdated documents, so a failing test can be wrong while the code is correct.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 9,
+      "questionKey": "FmBRqLK3Sg/U",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The policies are those in force in late 2025, after changes to training defaults during that year",
+          "resolvedBy": "The month of 2025 in which the policies are read"
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "Knows that the privacy policies of consumer chat products do not fully disclose how chats are used, so a policy alone cannot be relied on to know what happens to pasted data.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 10,
+      "questionKey": "uR4ZcbKlaLG5",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging Share"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.6,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The study meant is the one whose debugging share the author took, and the player knows its figure.",
+          "resolvedBy": "The share of prompts that the study counted as debugging, or facts in the setup from which it follows."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The study meant is the one whose debugging share the author took, and the player knows its figure.",
+          "resolvedBy": "The share of prompts that the study counted as debugging, or facts in the setup from which it follows."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks how many prompts the study recommends to reserve, although a study that counts prompts observes and does not recommend.",
+          "answer": "A",
+          "resolvedBy": "Ask what share the study's students spent on debugging."
+        }
+      ],
+      "inferredObjective": "Know that debugging takes a large share of prompts when an AI writes the code, far more than a 10 percent reserve.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

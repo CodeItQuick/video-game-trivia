@@ -13,7 +13,7 @@ export const defense = (answer, standing = 'wrong', fields = {}) => ({
 /** A review with no defect that picks D. */
 export const VALID = {
     questionKey: 'Ejt4I3JOPmor',
-    promptVersion: 'reviewer-brief-4',
+    promptVersion: 'reviewer-brief-6',
     paraphrase: 'A test fails only when it runs after one other test. Why?',
     inferredObjective: 'Diagnose state that one test leaves for the next test.',
     givenInformation: ['The test passes alone', 'It fails after test_create_user'],

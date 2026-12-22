@@ -1,0 +1,47 @@
+{
+  "questionKey": "FmBRqLK3Sg/U",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "In 2025 a colleague reads the consumer chat privacy policies of six US AI developers to tabulate how each stores and uses chats. What will the colleague find in them?",
+  "inferredObjective": "The player knows that public privacy policies of consumer AI chat products are not enough to establish how chats are stored and used: they train on chats by default in many cases and leave key practices unclear.",
+  "givenInformation": [
+    "The year is 2025.",
+    "Six US companies that develop AI models are compared.",
+    "The source is the public privacy policy of each consumer chat product.",
+    "The goal is a table of how each company stores and uses chats."
+  ],
+  "explanationOnly": [
+    "The name of the 2025 Stanford study of the privacy policies of six US developers.",
+    "The finding that all six used chat data for training by default.",
+    "The finding that some keep chat data indefinitely."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Privacy policies of consumer chat products are commonly vague or silent about training, retention, de-identification and human review. A 2025 study of six US developers reported this, with training on chats by default in all six and unlimited retention in some.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The policies are those of the large US developers, such as the ones a 2025 study compared.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A fact is important when the table of storage and use needs it.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "In 2025 consumer chat products did not all exclude chats from training by default.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Companies want user trust, so consumer chats are not used for training unless the user opts in.", "assumptions": ["Consumer products follow the same default as business and API products."], "contradictsScenario": false, "standing": "wrong", "reason": "In 2025 several major consumer chat products used chats for training unless the user opted out.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Privacy policies are general legal documents, often split across linked pages, and leave training, retention and review practices unclear.", "assumptions": ["The policies are not written to fill a detailed comparison table."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches what people who read these policies find, and the other answers make stronger claims that do not hold.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Privacy law asks companies to state retention periods, and many say deleted chats are removed within 30 days.", "assumptions": ["Every one of the six states a limit that applies to all chats."], "contradictsScenario": false, "standing": "wrong", "reason": "The 30-day periods mostly apply to deleted chats. Some policies allow indefinite retention or give no fixed period.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The products are similar, so only the retention period varies.", "assumptions": ["All six have the same training, review and sharing practices."], "contradictsScenario": false, "standing": "wrong", "reason": "Companies differ in training opt-out, use of sensitive data, children's data and de-identification.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "B is the only answer that says the policies fall short. A, C and D each state a tidy, specific property of all the policies, and D has the absolute word \"only\". A reader with no software knowledge picks \"They leave out important facts about the use of chats\" from the general belief that privacy policies are incomplete.",
+      "recommendation": "Make one wrong answer also a believable criticism or limit of the policies, and remove \"only\" from D."
+    }
+  ],
+  "verdict": "reword"
+}

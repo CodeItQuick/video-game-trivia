@@ -1,0 +1,48 @@
+{
+  "questionKey": "CYezYcYUDdU6",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A vendor's single controlled experiment shows a big speed gain on a set task. Based on research, what gain should you expect when your own developers use the assistant on their normal company code?",
+  "inferredObjective": "The player knows not to carry a speed gain from a controlled task over to everyday work, and expects a smaller effect in the field.",
+  "givenInformation": [
+    "The company plans to give an AI coding assistant to its developers.",
+    "A vendor shows one controlled experiment.",
+    "In the experiment, developers finished a set task much faster with the assistant.",
+    "The company's developers will use it for normal work on company code.",
+    "The question asks what research on AI coding assistants leads you to expect."
+  ],
+  "explanationOnly": [
+    "The names and sizes of the lab experiments and field studies.",
+    "The measured effects, such as large speed gains on a small greenfield task, smaller gains in company field trials, and a slowdown for experienced developers on their own repositories.",
+    "Likely causes of the gap, such as context in a large codebase, review and rework, and coding being only part of the job."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A lab task is isolated and well specified. Normal work needs knowledge of a large codebase, review and integration, and field studies generally show smaller or mixed effects compared with the headline lab result.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Research shows that field effects on normal work are generally smaller than the large gains from set-task experiments.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The vendor's experiment is typical of set-task experiments, with a large gain on a self-contained task.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The company's normal work involves existing code with more context and process than the set task.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A controlled experiment with comparable groups supports a causal effect, so the same effect can be expected.", "assumptions": ["The experiment's task, developers and code match the company's."], "contradictsScenario": true, "standing": "wrong", "reason": "Comparable groups give internal validity only. The setup says the experiment used a set task, and the company's use is normal work on company code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Company code has many repeated patterns and boilerplate that an assistant completes well.", "assumptions": ["Normal work is more repetitive than the set task and typing is the main cost."], "contradictsScenario": false, "standing": "wrong", "reason": "Normal work spends much time on understanding, review and integration, and research does not show larger gains in the field than on set tasks.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated code must be reviewed and fixed, and some studies found no gain or a slowdown on mature codebases.", "assumptions": ["Review time cancels the whole time saved across the company's work."], "contradictsScenario": false, "standing": "edge-case", "reason": "It can hold for experienced developers on codebases they know well, but the scenario does not say that, and several field trials found positive gains.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Lab tasks are narrow and favorable to the tool, and effects measured in real work are usually smaller.", "assumptions": ["The vendor's result is a typical large set-task gain."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the general pattern of the research and the difference between a set task and normal company work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The reason in D, \"gains in controlled experiments are larger than in normal work\", is a general rule that restates \"A smaller gain\". The other three reasons give a concrete mechanism. D is also the only cautious middle claim, and the setup (\"A vendor shows you one controlled experiment\") invites doubt, so a reader with no software knowledge can pick it.",
+      "recommendation": "Replace the reason in D with a concrete mechanism about normal work on company code, at the same level of detail as the reasons in B and C."
+    }
+  ],
+  "verdict": "reword"
+}

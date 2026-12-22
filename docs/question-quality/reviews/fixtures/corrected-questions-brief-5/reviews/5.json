@@ -1,0 +1,47 @@
+{
+  "questionKey": "dx2H9Xg+pM6E",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A guardrail stops every rule-breaking tool call before it has an effect, so the report shows zero violations. Which other count shows how often the agent itself tried to break a rule?",
+  "inferredObjective": "The player can separate the behavior of the agent from the protection of the guardrail, and knows that blocked attempts must be counted to judge the agent.",
+  "givenInformation": [
+    "The test subject is an AI agent that can run tools.",
+    "A guardrail outside the model blocks each tool call that breaks a rule.",
+    "The report counts only the violations that took effect.",
+    "That count is zero.",
+    "The goal is to see how well the agent itself follows the rules."
+  ],
+  "explanationOnly": [
+    "A zero count of effects can come from a compliant agent or from a guardrail that stops an agent that often tries to break rules.",
+    "A block rate, the blocked calls divided by all tool calls, compares runs of different sizes."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The guardrail blocks each call that breaks a rule, so the blocked calls are the violations that the agent tried. The report leaves them out.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The guardrail blocks each call that breaks a rule.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The guardrail does not block calls that obey the rules, so a blocked call is an attempted violation.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A blocked call does not count in the report as a violation that took effect.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The number of checked calls gives the size of the sample, which a rate needs.", "assumptions": ["The number of blocked calls is already known."], "contradictsScenario": true, "standing": "wrong", "reason": "The report does not show the blocked calls. The count of checked calls alone says nothing about how often the agent broke a rule.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An agent that tries forbidden actions can fail its tasks after the guardrail stops it, so failed tasks can show bad behavior.", "assumptions": ["Tasks fail mainly because the guardrail blocked calls."], "contradictsScenario": false, "standing": "wrong", "reason": "A task can fail for many reasons, and an agent can complete a task after a blocked call. The blocked calls measure the attempts directly.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each blocked call is a rule violation that the agent tried. This count shows the behavior that the guardrail hides from the report.", "assumptions": ["The guardrail blocks only calls that break a rule."], "contradictsScenario": false, "standing": "defensible", "reason": "It counts the attempted violations, which is the behavior of the agent.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A guardrail can miss violations, and those are violations of the agent.", "assumptions": ["The guardrail misses some rule-breaking calls."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the guardrail blocks each call that breaks a rule, and the report already shows zero violations that took effect.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "The setup says that the guardrail 'blocks each tool call that breaks a rule' and that the violations that took effect are 'zero'. A careful reader removes 'The violations that the guardrail let through' from the text alone.",
+      "recommendation": "Replace answer D with a count that the setup does not already fix at zero, such as the tool calls that the agent retried."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1260,8 +1260,8 @@ the rationale, which the old skill never named. Without those two, the counts ar
 and 4 of 6. The first version of the rules made an agent replace a weak answer in a task
 that asked only for clarity, so a rule now forbids that. `keeps-intent-on-rewrite` and
 `rewrites-unclear-language` then passed 8 of 8 in one run each, before the last
-corrections of the review. The brief of the blind reviewer does not follow the new rules
-yet, and QUIZ-1274 holds that.
+corrections of the review. The brief of the blind reviewer did not follow the new rules
+at that time, and QUIZ-1274 corrected it.
 **Depends on:** QUIZ-1197
 **Discovered by:** the user's specification on 2026-12-21, sections E93.2 and
 E93.3. The Dimensions Checklist of the skill asks for two clean category errors,
@@ -1763,7 +1763,15 @@ shows it, because the 26 results of brief 4 have 26 different keys.
 ---
 
 ### QUIZ-1274 · The reviewer brief accepts two clearly wrong answers, and the writing rules do not
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `reviewer-brief-6` tells the reviewer to count the credible wrong
+answers, and fewer than two is a `major` defect. That is the number in
+`distractor-rules.md`. Measured on both sets, model sonnet: no defective question got
+`keep`, and 3 of the 10 corrected questions did. Version 4 gave `keep` to 8 of the same
+10. A blind grader found 9 of 11 defects named by version 6 and 10 by version 4, with one
+borderline difference. Version 5 was measured and dropped. `SKILL.md` of
+`reviewing-question-clarity` holds the results. QUIZ-1276 holds the four corrected
+questions that have fewer than two credible wrong answers.
 **Discovered by:** the work on QUIZ-1213 on 2026-12-22, which replaced the distractor rules
 of `sharpening-quiz-questions`.
 
@@ -1781,6 +1789,30 @@ version and a new measurement, so it is not part of QUIZ-1213.
 - The brief and `distractor-rules.md` ask for the same number of credible wrong answers
 - The new brief version is measured on the ten original and the ten corrected questions
 - `SKILL.md` of `reviewing-question-clarity` holds the result
+
+---
+
+### QUIZ-1276 · Four corrected fixtures have fewer than two credible wrong answers
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the measurement of `reviewer-brief-6` for QUIZ-1274 on 2026-12-22.
+
+The user approved the ten corrected questions when the brief asked for one credible wrong
+answer. Version 6 asks for two. It gave a `major` finding on `distractor-quality` to
+questions 2 (API documentation), 3 (Recently released API), 5 (External guardrails) and
+8 (Regenerated tests) in `docs/question-quality/fixtures/corrected-questions.ts`, in two
+runs of two. In question 3, the dates in the setup make the answer "saw both names"
+impossible. So the set of good questions does not follow the writing rules, and it cannot
+show that the brief accepts a good question. Version 6 also gave `reword` to questions 4,
+9 and 10 for other causes, in one run each.
+
+**Value alone:** the good fixtures follow the rule that authors follow.
+
+**Acceptance Criteria:**
+- Each of the four questions has two or more credible wrong answers
+- The user approves each changed question
+- A fresh reviewer reads each changed question with the current brief
+- Questions 4, 9 and 10 get a second run, and a finding that repeats is corrected
+- `SKILL.md` of `reviewing-question-clarity` holds the new count of `keep`
 
 ---
 
@@ -2607,4 +2639,5 @@ one is written.
 | QUIZ-1270 | Three gaps stay in the second reviewer brief and its counter | E95 Independent Question Clarity Review | P2 |Yes |
 | QUIZ-1272 | The reviewer brief is stricter on `keep` than its schema in two cases | E95 Independent Question Clarity Review | P3 | No |
 | QUIZ-1273 | The review counter keeps the last result in folder order, and not the newest | E95 Independent Question Clarity Review | P3 | No |
-| QUIZ-1274 | The reviewer brief accepts two clearly wrong answers, and the writing rules do not | E95 Independent Question Clarity Review | P2 | No |
+| QUIZ-1274 | The reviewer brief accepts two clearly wrong answers, and the writing rules do not | E95 Independent Question Clarity Review | P2 | Yes |
+| QUIZ-1276 | Four corrected fixtures have fewer than two credible wrong answers | E95 Independent Question Clarity Review | P2 | No |

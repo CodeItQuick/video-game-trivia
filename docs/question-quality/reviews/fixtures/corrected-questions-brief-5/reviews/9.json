@@ -1,0 +1,48 @@
+{
+  "questionKey": "FmBRqLK3Sg/U",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "If someone read the consumer chat privacy policies of six US AI developers in 2025 to tabulate how chats are stored and used, what would that person find?",
+  "inferredObjective": "Knows that the privacy policies of consumer chat products do not fully disclose how chats are used, so a policy alone cannot be relied on to know what happens to pasted data.",
+  "givenInformation": [
+    "The year is 2025",
+    "Six US companies that develop AI models are compared",
+    "Only the public privacy policy of each consumer chat product is read",
+    "The goal is a table of how each company stores and uses chats"
+  ],
+  "explanationOnly": [
+    "The name of a 2025 study of frontier developers' privacy policies (Stanford, King et al.)",
+    "The names of the six companies",
+    "That the developers train on consumer chats by default unless the user opts out",
+    "That some developers keep chat data for long or unlimited periods"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A 2025 analysis of six US developers found that their policies give incomplete information on the collection, training use and retention of chats. A is false for consumer products in late 2025, C does not hold for every company, and D is implausible.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The answers describe all or most of the six policies, not one of them", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The policies are those in force in late 2025, after changes to training defaults during that year", "kind": "missing", "changesAnswer": false, "resolvedBy": "The month of 2025 in which the policies are read" },
+    { "text": "Consumer terms differ from business and API terms, and the consumer terms often allow training", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Companies want user trust, so training on chats is opt-in.", "assumptions": ["Consumer chats are excluded from training unless the user agrees"], "contradictsScenario": false, "standing": "wrong", "reason": "In 2025 the large US developers used consumer chats for training by default or moved to do so, with an opt-out.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Privacy policies are general documents that spread details over subpolicies and leave gaps on training, retention and sensitive data.", "assumptions": ["The policies do not fully answer the questions of the table"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the published analysis and the usual state of such policies.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Privacy law pushes companies to state retention periods, and several state periods such as 30 days after deletion.", "assumptions": ["Each policy states a fixed limit on how long chats are kept"], "contradictsScenario": false, "standing": "wrong", "reason": "Several policies keep chats as long as needed or until the user deletes them, so a limit is not set by all.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The products are similar, so only the retention period varies.", "assumptions": ["Training use, opt-out and human review are the same at all six"], "contradictsScenario": false, "standing": "wrong", "reason": "The companies differ in training defaults, opt-outs, human review and other uses.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "B, \"They leave out important facts about the use of chats\", is the only broad, skeptical claim that is very hard to disprove. A and C are specific promises by the company, and D has the absolute word \"only\". A reader with no software knowledge can pick B from the general belief that privacy policies are vague.",
+      "recommendation": "Make B name a concrete gap, and give at least one wrong answer the same skeptical tone with a specific claim; remove \"only\" from D."
+    }
+  ],
+  "verdict": "reword"
+}

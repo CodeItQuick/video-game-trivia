@@ -1,0 +1,48 @@
+{
+  "questionKey": "B1ghrfjTfTvT",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A chatbot gives different facts for different phrasings of one question. After a move from a small model to a larger, instruction-tuned model of the same family, will the facts change with the phrasing less often, as often, or more often, and why?",
+  "inferredObjective": "The player knows that larger, instruction-tuned models are on average less sensitive to the wording of a question than small untuned ones.",
+  "givenInformation": [
+    "The chatbot states different facts when one question is asked in different words.",
+    "The small model is replaced with a larger model of the same family.",
+    "Only the larger model is instruction-tuned."
+  ],
+  "explanationOnly": [
+    "Published comparisons of how stable answers are to rephrasing as models are scaled up and instruction-tuned.",
+    "The improvement is an average, and some rephrasings still change the answer."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Scaling and instruction tuning both tend to make answers more stable across natural phrasings, although they do not remove the variation.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Larger and instruction-tuned models of one family are on average less sensitive to rephrasing.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The comparison is an average over many questions, not a promise for each question.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The variation comes from the wording and not mainly from random sampling.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A larger tuned model has seen more phrasings and was trained to find the intent of a request, so rewording moves its answer less often.", "assumptions": ["The average trend for scaled and tuned models applies to this family."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the general behavior of such models and claims a lower frequency, not the end of the problem.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both models learned from similar text, so the gaps and conflicts in their knowledge stay, and rephrasing still exposes them.", "assumptions": ["Sensitivity to wording depends on the training text only."], "contradictsScenario": false, "standing": "wrong", "reason": "Size and instruction tuning change how a model responds to phrasing, even with similar pretraining text.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Instruction tuning makes a model attend closely to the request, so small differences in wording can change what it states.", "assumptions": ["Closer attention to instructions means more sensitivity to surface wording."], "contradictsScenario": false, "standing": "wrong", "reason": "Instruction tuning tends to map different phrasings of one intent to more similar answers. Following the meaning of a request is not the same as following its exact words.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A larger model has a wider range of expression, so its outputs differ more from one phrasing to another.", "assumptions": ["Variety of text means variety of stated facts."], "contradictsScenario": false, "standing": "wrong", "reason": "Variety of style is not a change of facts, and larger models usually answer factual questions more consistently.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "How often", "decidedBy": "The rate at which stated facts change between wordings.", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "larger", "decidedBy": "Model size within one family.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "A is the only answer whose reason repeats both changes of the setup (\"a larger tuned model\"). C uses only \"tuned\" and D only \"larger\". A is also the only answer in which the upgrade helps, so a reader with no software knowledge can pick it.",
+      "recommendation": "Remove \"larger tuned\" from answer A, so that its reason does not collect both facts of the setup, for example \"Less often, because such a model reacts less to the wording\", and give at least one other reason the same reference to the new model."
+    }
+  ],
+  "verdict": "reword"
+}

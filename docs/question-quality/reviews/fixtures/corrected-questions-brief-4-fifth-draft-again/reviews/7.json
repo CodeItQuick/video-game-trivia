@@ -1,0 +1,42 @@
+{
+  "questionKey": "Hw5dQgwrnxk7",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "Coding agents can mostly tell that a ticket is ambiguous. When they then work on such a ticket, can ask questions, and got no instruction about when to ask, what do they typically do?",
+  "inferredObjective": "Know that coding agents tend not to ask for clarification on their own, even when they can recognise ambiguity, so the user must tell them when to ask or check their assumptions.",
+  "givenInformation": [
+    "The year is 2026.",
+    "Coding agents labelled 100 tickets as clear or ambiguous, and most labels are correct.",
+    "The same agents then work on the ambiguous tickets.",
+    "An agent can ask a question at any time.",
+    "No instruction says when to ask."
+  ],
+  "explanationOnly": [
+    "The study or benchmark that measured how often agents ask.",
+    "The measured rate of clarifying questions.",
+    "The models and tools that were tested."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Without an instruction, coding agents usually fill the gaps with their own assumptions and write code, although they can identify the ambiguity when asked to label it.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "No instruction from the user tells the agent when to ask.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agent can ask a question during the work.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Coding agents of this period, in their default behaviour, tend to proceed on assumptions and rarely ask unprompted.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The agents can recognise ambiguity, so they ask before they write code.", "assumptions": ["Recognition of ambiguity in a labelling task carries over to the work.", "The tool makes the agent ask by default."], "contradictsScenario": false, "standing": "wrong", "reason": "Without an instruction, agents usually do not turn that recognition into a question.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An agent can cover two interpretations with two versions.", "assumptions": ["The agent offers alternatives by default."], "contradictsScenario": false, "standing": "wrong", "reason": "Agents seldom produce two implementations unless the user asks for them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Agents are inclined to complete the task, so they choose an interpretation and write code.", "assumptions": ["Default agent behaviour favours progress over clarification."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual behaviour of coding agents that have no instruction about questions.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An agent that sees the ambiguity can stop and report it.", "assumptions": ["The agent treats ambiguity as a reason to stop."], "contradictsScenario": false, "standing": "wrong", "reason": "Agents rarely abandon a ticket because it is underspecified.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "usually", "decidedBy": "The frequency of each behaviour across ambiguous tickets.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

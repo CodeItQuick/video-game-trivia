@@ -1,0 +1,39 @@
+{
+  "questionKey": "4BZR/sEJObnl",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A model with no access to current sources wrote code that uses a library function name from before a rename. What caused the model to use the old name?",
+  "inferredObjective": "The player can trace an outdated API call in model-written code to the training cutoff of the model: the model cannot know about later changes unless it gets them as input.",
+  "givenInformation": [
+    "The training cutoff of the model is June 2025.",
+    "The library renamed its sign-in function in October 2025.",
+    "The model wrote the code in December 2025.",
+    "The model had no access to the web or to documentation.",
+    "The code uses the old function name and fails."
+  ],
+  "explanationOnly": [
+    "The model does not learn new facts after training unless they are in its context.",
+    "Current documentation or the changelog of the library in the context can give the model the new name."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The training cutoff (June 2025) is before the rename (October 2025), and the model had no other source. It could only know the old name.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A training cutoff means that the training data holds nothing after that date.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The model got no information about the rename in its context.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The old name was the correct name up to the training cutoff.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Models often invent function names that look correct, and a failed call is a usual sign of this.", "assumptions": ["The name that the model used never existed."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup calls it the old function name, so the name was real and was not invented.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A model tends to produce the name that occurs most in its training data, and an old name has more examples than a new one.", "assumptions": ["The new name was in the training data."], "contradictsScenario": true, "standing": "wrong", "reason": "The rename in October 2025 is after the June 2025 cutoff, so the model did not see the new name.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The training data ends before the rename, and the model had no web or documentation.", "assumptions": ["A training cutoff limits what the model knows."], "contradictsScenario": false, "standing": "defensible", "reason": "The given dates and the lack of other sources fully explain the old name.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If the prompt had told the model about the rename, the model could have used the new name or could have warned the user.", "assumptions": ["The prompt did not mention the change.", "A note about the change is enough to prevent the old name."], "contradictsScenario": false, "standing": "wrong", "reason": "A missing note is not why the model holds the old name. Also, a note that the library changed does not give the new name.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,53 @@
+{
+  "questionKey": "3OyIOo2fz+Ba",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "An agent correctly changed a discount from 10 to 15 percent. A language model then wrote tests from the new code and older project documents, and several fail. What is the likeliest reason?",
+  "inferredObjective": "The player can recognize that generated tests which draw on stale documentation may assert the old behavior, so a failure does not necessarily show a defect in the code.",
+  "givenInformation": [
+    "An agent changed a discount from 10 to 15 percent, as the ticket asked",
+    "The new code was checked and gives 15 percent",
+    "A language model then wrote new tests",
+    "The model read the new code and the older project documents",
+    "Several of the new tests fail"
+  ],
+  "explanationOnly": [
+    "Any research on how language models use outdated documents to derive expected test results"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The code is confirmed to give 15 percent, and the model also read older documents, which predate the change and so describe 10 percent. Tests whose expected values come from those documents fail.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The older documents describe the 10 percent discount", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A model that sees 10 percent in the documents and 15 percent in the code could think both apply and expect a combined discount.", "assumptions": ["The model treats the two figures as separate discounts"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing suggests two stacked discounts. The ticket changes one value, so an expectation of the old value is more likely.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The older documents state the old discount, and the model took expected values from them.", "assumptions": ["The older documents describe 10 percent"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains several failures with the facts given: verified new code and outdated source material.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated tests sometimes invent inputs that the code rejects.", "assumptions": ["The model produced invalid inputs"], "contradictsScenario": false, "standing": "edge-case", "reason": "No fact about inputs is given, and the model read the new code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated tests can share state and fail by order.", "assumptions": ["The tests share mutable state"], "contradictsScenario": false, "standing": "edge-case", "reason": "No fact suggests shared state. The setup points to the discount change.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The facts of the setup: the code is verified and the documents are older than the change", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The phrases \"changes a discount from 10 to 15 percent\" and \"older project documents\" let a careful reader with no software experience pick the answer about \"the result from before the change\".",
+      "recommendation": "Keep as is if the question is meant to test inference from the facts. Otherwise say \"project documents\" without \"older\"."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Inputs that the code does not accept\" and \"the order in which they run\" have no link to the discount change or the documents. Only the answer about applying both discounts is tempting.",
+      "recommendation": "Replace one of the unrelated answers with a cause that involves the documents or the change."
+    }
+  ],
+  "verdict": "keep"
+}

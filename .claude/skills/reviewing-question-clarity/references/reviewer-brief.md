@@ -1,6 +1,6 @@
 # Reviewer brief
 
-Version: `reviewer-brief-4`. `PROMPT_VERSION` in `scripts/review-schema.mjs` holds
+Version: `reviewer-brief-6`. `PROMPT_VERSION` in `scripts/review-schema.mjs` holds
 the same text. If you change the brief below, change both.
 
 Give a fresh agent the text between the two lines, with the two placeholders
@@ -100,15 +100,15 @@ A finding has five fields:
   - `sufficient-information`: a fact that the answer needs is not in the text.
   - `comprehension`: a player does not understand a term or a sentence on the first read.
   - `practical-relevance`: the question asks for a fact to recall, and no decision at work depends on it.
-  - `distractor-quality`: the wrong answers have no relation to the question, or no real person believes them. One wrong answer that a person with some knowledge can pick is enough. The other two can be clearly wrong.
+  - `distractor-quality`: count the wrong answers that a person with some knowledge can pick after they read the setup. Fewer than two is a defect. Do not count an answer that leaves the problem of the setup unsolved in a way that this person sees at once. A wrong answer that is a joke, or a term from another subject, is also a defect, whatever the count.
   - `guess-resistance`: the form of the answers shows the marked answer.
   - `brevity`: a sentence adds no fact that the answer needs.
   - `consistent-style`: the answers do not have one grammar or one level of detail.
 - `severity`: `blocker` when a player who knows the subject can get the question
   wrong or cannot answer it. `major` when the player must guess an assumption that
   changes the answer, reads a part twice, sees the answer in the form of the
-  answers (step 8), or finds no wrong answer that a person with some knowledge can
-  pick. `minor` for the rest. A question that a careful reader answers from the
+  answers (step 8), or finds fewer than two wrong answers that a person with some
+  knowledge can pick. `minor` for the rest. A question that a careful reader answers from the
   facts of the setup has at most a `minor` finding for that.
 - `explanation`: what is wrong, with the words of the question that show it.
 - `recommendation`: the smallest change that removes the defect. Do not write a
@@ -138,7 +138,7 @@ Use exactly these fields, and no other field:
 ```json
 {
   "questionKey": "<the questionKey of the question>",
-  "promptVersion": "reviewer-brief-4",
+  "promptVersion": "reviewer-brief-6",
   "paraphrase": "...",
   "inferredObjective": "...",
   "givenInformation": ["..."],

@@ -1,0 +1,57 @@
+{
+  "questionKey": "IF6rlqPailMG",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "Agents do well when a test asks them to say whether a ticket is clear or ambiguous. When they get a real ambiguous ticket as work to do, what is their usual behavior?",
+  "inferredObjective": "The player knows that an agent that can recognize ambiguity when asked often does not act on it during real work, so a classification evaluation does not predict whether the agent asks for clarification.",
+  "givenInformation": [
+    "An evaluation asks agents to label tickets as clear or ambiguous.",
+    "The agents score well on that evaluation.",
+    "The question is about their behavior on live ambiguous tickets."
+  ],
+  "explanationOnly": [
+    "The study or benchmark that compared labeling with behavior.",
+    "The share of live ambiguous tickets on which the agents asked or proceeded."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Coding and task agents tend to start work on an underspecified request and fill the gap with an assumption, even when the same model can label the request as ambiguous when that is the question.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "On a live ticket the agent is not asked whether the ticket is ambiguous. It is only asked to do the work.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agents have no strong instruction to ask before they act when a ticket is ambiguous.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the live agents run with no instruction to ask for clarification." },
+    { "text": "The agents are current general language-model agents, which lean toward completing a task.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agents have a channel on live tickets through which they can ask.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement that the agents can reply to the ticket author." }
+  ],
+  "otherReadings": [
+    { "reading": "The live agents keep the labeling step, so they label each ticket first and then act on the label.", "answer": "B", "resolvedBy": "A statement that the live agents get only the task, with no labeling step." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Agents that score well at detecting ambiguity can be oversensitive and can raise questions on many tickets.", "assumptions": ["The agents are tuned or instructed to ask at any doubt."], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the text suggests such a tuning, and the usual tendency of agents is to act.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agents showed that they can tell an ambiguous ticket from a clear one, so they ask on the ambiguous ones.", "assumptions": ["Skill at labeling transfers to behavior during work."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who does this work knows that recognition when asked does not make an agent ask on its own.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An agent that sees an unclear ticket can decline to act for safety.", "assumptions": ["The agents treat ambiguity as a reason to refuse."], "contradictsScenario": false, "standing": "wrong", "reason": "Agents rarely refuse ordinary work tickets because they are unclear.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Agents are biased toward task completion, so they pick one interpretation and continue.", "assumptions": ["The live agents get the ticket as work, with no prompt to judge its clarity."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known gap between recognizing ambiguity and acting on it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "mostly", "decidedBy": "How often each behavior occurs on live ambiguous tickets. The text names no measurement, so the player uses general knowledge of agent behavior.", "isStated": false, "changesAnswer": false, "resolvedBy": "General knowledge that agents lean toward action." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The behavior on \"live ambiguous tickets\" depends on whether the agents are told to ask when a ticket is unclear. The setup does not say. An agent with such an instruction can behave as in A or B.",
+      "recommendation": "Add one fact to the setup or question: the live agents receive the ticket as work, with no instruction to judge its clarity or to ask."
+    },
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Proceed anyway\" is the only answer with a word, \"anyway\", that implies a contrast with what the agents know. It matches the twist that \"they score well\" sets up, so a player can pick it without knowledge of agents.",
+      "recommendation": "Remove \"anyway\" and give the answer the same plain form as the others, for example \"Proceed\"."
+    }
+  ],
+  "verdict": "reword"
+}

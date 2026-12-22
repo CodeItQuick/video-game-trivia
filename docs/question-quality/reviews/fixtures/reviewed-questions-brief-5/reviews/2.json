@@ -1,0 +1,47 @@
+{
+  "questionKey": "gu7txBcOzAou",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A team has a private Python library that the language model never saw in training. Which of these four actions does the most to help the model write correct code that uses it?",
+  "inferredObjective": "The player knows that a gap in a model's knowledge is closed by putting the missing information in its context, not by changing the sampling or the reasoning instructions.",
+  "givenInformation": [
+    "The library is a niche internal Python library.",
+    "No public model was trained on it.",
+    "The goal is that a model writes code against the library."
+  ],
+  "explanationOnly": [
+    "Research that compares code generation on unfamiliar libraries with and without retrieved documentation.",
+    "The typical failure is that the model invents function names and parameters."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The model does not know the library. Only B gives the model the missing names, signatures and behavior. The other three answers add no facts about the API.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The library has API documentation that is accurate enough to use.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The retrieved documentation goes into the context of the model.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The task description does not already contain the API of the library.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A fuller task description removes ambiguity, and it can name some of the calls to use.", "assumptions": ["The longer description includes facts about the library API."], "contradictsScenario": false, "standing": "wrong", "reason": "A longer description of the task does not by itself supply the unknown API.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The model cannot recall what it never saw, so the documentation must be in its context.", "assumptions": ["Usable documentation exists."], "contradictsScenario": false, "standing": "defensible", "reason": "It directly supplies the knowledge that the setup says is absent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A lower temperature gives more conservative output with fewer random inventions of names.", "assumptions": ["The errors come from sampling noise and not from absent knowledge."], "contradictsScenario": true, "standing": "wrong", "reason": "No temperature gives the model facts about a library that it never saw.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Step-by-step reasoning improves the design and the logic of generated code.", "assumptions": ["The main difficulty is reasoning and not knowledge of the API."], "contradictsScenario": true, "standing": "wrong", "reason": "Reasoning cannot derive the names and signatures of an unseen library.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the action improves the correctness of the code that uses the library. A person who does this work infers this criterion.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says that no model was trained on the library, and only B, 'Retrieving the library's API documentation', repeats 'library' and supplies information about it. A reader without software experience can pick it.",
+      "recommendation": "Remove the echo in B, for example 'Retrieving the relevant API documentation'."
+    }
+  ],
+  "verdict": "keep"
+}

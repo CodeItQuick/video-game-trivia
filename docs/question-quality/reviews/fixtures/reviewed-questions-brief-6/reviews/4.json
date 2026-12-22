@@ -1,0 +1,67 @@
+{
+  "questionKey": "Sac+I00YpEVJ",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "If you replace a small chat model with a bigger instruction-tuned model of the same family, do its answers become more or less consistent when the same question is worded in different ways?",
+  "inferredObjective": "The player knows that a larger, more instruction-tuned model is usually less sensitive to phrasing but is still sensitive to it, so prompts must still be tested with variants.",
+  "givenInformation": [
+    "The starting model is a small chat model.",
+    "The new model is larger and instruction-tuned.",
+    "Both models are in the same family.",
+    "The property in question is stability across rephrased questions."
+  ],
+  "explanationOnly": [
+    "Research that compares scaled-up and instruction-tuned models within one family found better stability across phrasings, with pockets of variability that remain (I believe Zhou et al., Nature, 2024)."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Larger and better instruction-tuned models usually give more consistent answers to paraphrases, but wording still changes some results.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Stability means that the model gives equally correct or consistent answers for different wordings of one question.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The model family follows the usual trend, in which scale and instruction tuning reduce sensitivity to phrasing.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Stability means reliability in general, such as fewer confident wrong answers on easy tasks.", "answer": "B", "resolvedBy": "A short statement that stability means the same quality of answer for different wordings of one question." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both models are in one family and can share pretraining data and design, so phrasing sensitivity carries over.", "assumptions": ["Size and instruction tuning have no effect on sensitivity to phrasing."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who does this work knows that a larger tuned model usually handles paraphrases differently and better.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Published work reports that larger and more instructable models can be less reliable, because they give a wrong answer where an older model declined.", "assumptions": ["Stability means the same thing as reliability."], "contradictsScenario": false, "standing": "wrong", "reason": "The question asks about rephrasing, and on that measure the usual trend is an improvement.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Scale and instruction tuning make the model more tolerant of wording, but some variance between paraphrases remains.", "assumptions": ["The family follows the usual trend."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with common practical experience: better, but prompt variants still need tests.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A large tuned model understands the intent behind any wording.", "assumptions": ["A language model can be fully insensitive to phrasing."], "contradictsScenario": false, "standing": "wrong", "reason": "No current language model is perfectly stable across paraphrases.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["stability", "chat model ... instruction-tuned one"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"It becomes perfect\" is a throwaway answer that nobody with some knowledge picks. A and B remain as real wrong answers.",
+      "recommendation": "Replace D with a claim that a person can believe, for example that stability improves only for the hard questions."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"It improves, imperfectly\" is the only answer with a qualifier. The others are flat or absolute (\"stays the same\", \"becomes perfect\"), so the hedged answer shows itself.",
+      "recommendation": "Give each answer a qualifier of the same kind and length, or remove \"imperfectly\" and make the wrong answers as moderate as C."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Stability across rephrased questions\" is abstract. A player can read it as consistency between paraphrases or as reliability in general.",
+      "recommendation": "Say what is stable, for example how much the correctness of the answers changes when the same question is reworded."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"A small chat model\" and \"a larger instruction-tuned one\" suggest that the chat model is not instruction-tuned, although chat models normally are. The player cannot tell if one thing changes or two.",
+      "recommendation": "Describe both models with the same terms, so that the intended difference is clear."
+    }
+  ],
+  "verdict": "reword"
+}

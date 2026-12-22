@@ -1,0 +1,56 @@
+{
+  "questionKey": "IF6rlqPailMG",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "Agents do well on a test that asks them to say whether a ticket is clear or ambiguous. When they work on real ambiguous tickets, what do they usually do?",
+  "inferredObjective": "Know that an agent that can recognize ambiguity when asked often does not act on it during a task, so a classification evaluation does not measure whether the agent asks for clarification.",
+  "givenInformation": [
+    "The evaluation asks agents to label tickets as clear or ambiguous.",
+    "The agents score well on that evaluation.",
+    "The question is about their behavior on live tickets that are ambiguous."
+  ],
+  "explanationOnly": [
+    "The study or measurement that compares ambiguity labelling with clarification behavior.",
+    "The reason for the gap: a labelling prompt asks for the judgment directly, and a working task rewards completion."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Agents tend to make an assumption and continue the task, even when they can identify the same ambiguity when asked directly. A good labelling score does not carry over to asking.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The live agents have no instruction, tool gate or training that makes them stop and ask on ambiguity.", "kind": "missing", "changesAnswer": true, "resolvedBy": "State what the live agent is told about asking, for example that it can ask but no rule tells it when." },
+    { "text": "Labelling an ambiguity when asked and acting on it during a task are different behaviors, and agents tend to continue.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A live ticket is one the agent is assigned to complete, not one it is asked to classify.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The evaluation is valid, so the live behavior matches the score and the agents ask when a ticket is ambiguous.", "answer": "B", "resolvedBy": "Knowledge that a classification score does not measure behavior during a task." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Agents that are good at seeing ambiguity can see it in many tickets and ask about each one.", "assumptions": ["The agent is tuned or instructed to ask whenever it has any doubt."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs an instruction or tuning that the scenario does not suggest. Also, the question is about tickets that are ambiguous, where a question is appropriate.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agents score well at telling clear from ambiguous, so they know when to ask.", "assumptions": ["Recognition on a labelling task turns into a clarifying question during real work."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who does this work knows that agents often continue without asking, although they can label the ambiguity.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An agent that sees an ambiguous ticket can decline to do it.", "assumptions": ["The agent treats ambiguity as a reason to refuse."], "contradictsScenario": false, "standing": "edge-case", "reason": "Refusal is associated with unsafe or impossible requests, not with unclear tickets. It needs an unusual policy.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Agents are built to complete tasks. They fill the gap with a guess and continue, even if they can name the gap when asked.", "assumptions": ["No added instruction makes the agent stop and ask."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what people see in agent work, and it explains why the question points at the good evaluation score.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "mostly", "decidedBy": "The usual frequency of each behavior in agents on ambiguous tasks, which the reader takes from experience or published measurements.", "isStated": false, "changesAnswer": true, "resolvedBy": "State what the live agent is told about asking." }
+  ],
+  "secondReadWords": ["live ambiguous tickets"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The text does not say what the agents are told to do on live work. An agent with a rule to ask on ambiguity can behave as in B or A, so 'what do they mostly do?' depends on a condition that the player must guess.",
+      "recommendation": "Add one fact to the setup: on live tickets the agent can ask, but no rule tells it when to ask."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In 'live ambiguous tickets' the two adjectives stack, and 'live' can need a second read.",
+      "recommendation": "Write 'On real tickets that are ambiguous'."
+    }
+  ],
+  "verdict": "reword"
+}

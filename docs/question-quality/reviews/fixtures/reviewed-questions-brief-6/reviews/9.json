@@ -1,0 +1,66 @@
+{
+  "questionKey": "4B7LZ2/hNgUX",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "The question asks what one study concluded after it examined the privacy policies of six leading AI model developers.",
+  "inferredObjective": "The player knows, or suspects, that AI vendors' privacy policies often leave out important facts about data handling, so a buyer cannot rely on the policy text alone.",
+  "givenInformation": [
+    "Procurement compares AI vendors by reading their published privacy policies.",
+    "An analysis examined the policies of six frontier developers."
+  ],
+  "explanationOnly": [
+    "The name, authors and date of the analysis.",
+    "The names of the six developers.",
+    "Which details the policies left out, for example retention periods or the use of chat data for training.",
+    "What procurement must do when a policy is silent, for example ask the vendor or put the term in the contract."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "C is the only hedged claim. The other three say that all six developers did the same thing, which is unlikely for six companies.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The question refers to one particular analysis, which the text does not name or date.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The name or the year of the analysis." },
+    { "text": "Vendor privacy policies differ from each other and often omit details of data handling.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A 30-day deletion window is a common figure in vendor data terms, so a player can think that all six use it.", "assumptions": ["All six developers state the same 30-day deletion period for chats."], "contradictsScenario": false, "standing": "wrong", "reason": "Retention terms differ between vendors, products and account settings, so a uniform 30-day deletion is much less credible than C.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Business and API terms often exclude customer data from training, and a player can extend that to chat data.", "assumptions": ["All six developers exclude chat data from training in their published policies."], "contradictsScenario": false, "standing": "wrong", "reason": "Several major consumer chat products use chat data for training by default or with a setting, so C is better.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Privacy policies are usually general and spread over several documents, so key facts about retention and training are often absent or unclear.", "assumptions": ["The analysis judged the policies against a set of details that a reader needs."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what a person who reads these policies sees, and it claims no uniformity across six companies.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Privacy law requires a statement about retention, so a player can think that all six give complete details.", "assumptions": ["All six developers state every retention period in full."], "contradictsScenario": false, "standing": "wrong", "reason": "Policies commonly give open terms such as keeping data as long as necessary, so C is better.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["frontier developers"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "All three wrong answers claim that all six developers did the same favorable thing. A person with some knowledge of vendor terms rejects 'All deleted chats after 30 days', 'All excluded chat data from training' and 'All gave complete retention details', so fewer than two wrong answers are credible.",
+      "recommendation": "Replace the wrong answers with findings that are partial and plausible, hedged in the same way as C."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "A, B and D start with 'All' and state an absolute. Only C has a qualifier, 'often', so the form alone shows C.",
+      "recommendation": "Give all four answers the same kind of quantifier."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'What did an analysis of six frontier developers' policies find?' asks for the recall of a study result. It does not use the procurement task of the setup, such as what procurement can or cannot conclude from a published policy.",
+      "recommendation": "Ask what procurement must expect or do when it compares vendors from the policies, and keep the study for the explanation."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "'an analysis' names no study and no year, and vendor policies change often, so a player cannot know which result the question means.",
+      "recommendation": "Add the year or the source of the analysis."
+    }
+  ],
+  "verdict": "reword"
+}

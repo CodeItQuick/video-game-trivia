@@ -1,0 +1,64 @@
+{
+  "questionKey": "eLq8AWxT6nrk",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A pooled analysis of studies on AI coding assistants and developer productivity compared subgroups of studies. In which of the four kinds of study or setting was the measured productivity effect larger?",
+  "inferredObjective": "Knowing that measured AI productivity gains depend on the study setting, and that controlled or artificial settings tend to show larger effects than real work.",
+  "givenInformation": [
+    "A meta-analysis covers studies from 2019 to 2025.",
+    "It pools 27 effect sizes.",
+    "It measures how AI coding assistance changes developer productivity."
+  ],
+  "explanationOnly": [
+    "The years 2019 to 2025.",
+    "The count of 27 effect sizes."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Controlled experiments use small, self-contained tasks where an assistant performs best. Real work adds review, integration and large codebases, which dilute the gain.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The meta-analysis compared study settings or designs as moderators, and reported a larger effect for one of them.", "kind": "missing", "changesAnswer": false, "resolvedBy": "Naming the two groups that are compared, such as controlled experiments against field studies." },
+    { "text": "Gains measured on isolated lab tasks are usually larger than gains measured in real delivery work.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The open-source against enterprise contrast did not produce the larger effect that the question means.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Stating which contrast is asked about, for example study design." }
+  ],
+  "otherReadings": [
+    { "reading": "The comparison is between open-source and enterprise settings.", "answer": "D", "resolvedBy": "Stating the two groups in the question." },
+    { "reading": "'Larger' compares enterprise settings with open-source settings, and enterprise wins because of structured tasks and support.", "answer": "C", "resolvedBy": "Stating the two groups in the question." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Production deployment throughput could rise when more code is produced.", "assumptions": ["The studies measured deployment frequency and found the largest gain there."], "contradictsScenario": false, "standing": "wrong", "reason": "Delivery-level measures usually show small or unclear effects from AI assistance. 'Production deployments' is also a metric or an event, not a study setting.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Lab tasks are small and well specified, so measured speed gains are the largest there.", "assumptions": ["Study design was a moderator."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual gap between lab and field results.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Large field trials at companies reported clear gains in completed tasks.", "assumptions": ["The comparison is enterprise against open source, and enterprise was larger."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct only under a contrast that the question does not name. Field gains at companies are generally below lab gains.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Open-source studies of assistant adoption reported gains in contributions.", "assumptions": ["The comparison is open source against enterprise, and open source was larger."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct only under a contrast that the question does not name. Some open-source field evidence shows small or negative effects for experienced maintainers.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "larger", "decidedBy": "The pooled effect size of one subgroup against another. The question does not say which subgroups are compared.", "isStated": false, "changesAnswer": true, "resolvedBy": "Naming the comparison groups or the moderator, such as study design." }
+  ],
+  "secondReadWords": ["Where", "larger", "effect sizes"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Where was the productivity effect larger?' uses a comparative and does not say what is compared with what. The four answers mix a study design (controlled experiments) with work settings (enterprise, open-source, production), so the player must guess the contrast.",
+      "recommendation": "State the moderator that is compared, for example 'In which kind of study was the pooled effect larger', and make all answers members of that contrast."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "'Production deployments', 'Controlled experiments', 'Enterprise settings' and 'Open-source settings' are not one kind of thing: an event, a study design and two work contexts.",
+      "recommendation": "Make all four answers the same kind, such as study settings or study designs."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "'from 2019 to 2025' and 'pools 27 effect sizes' add no fact that the answer needs.",
+      "recommendation": "Delete the years and the count."
+    }
+  ],
+  "verdict": "reword"
+}

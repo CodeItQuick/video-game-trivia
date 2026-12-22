@@ -1,0 +1,69 @@
+{
+  "questionKey": "bnElw15Ba1W9",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A pipeline writes new tests each time an agent changes what the code does, and it accepts any passing run. Which weakness of this approach did some research from 2026 show?",
+  "inferredObjective": "Know that regenerated tests can keep checking the old behavior, so a passing run does not show that the tests match the intended new behavior.",
+  "givenInformation": [
+    "The pipeline regenerates tests whenever an agent changes behavior.",
+    "The pipeline trusts green runs.",
+    "A 2026 study exposed a risk."
+  ],
+  "explanationOnly": [
+    "The name of the study",
+    "Which model or test generator the study used",
+    "What the study measured: how often regenerated assertions still matched the old behavior"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup is about changed behavior and about trust in passing tests. Only stale assertions concern whether the tests check the right behavior.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The study looked at whether regenerated tests follow a change in behavior.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Say what the study examined, for example LLM-generated tests after the program's behavior changed." },
+    { "text": "Regenerated tests can keep expectations from the old behavior.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A green run can hide an out-of-date expectation, for example when the intended change did not take effect or the assertion does not exercise it.", "kind": "missing", "changesAnswer": false, "resolvedBy": "Say how a test with an old expectation can still pass." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which operational cost of regenerating tests on every change the study measured.", "answer": "B", "resolvedBy": "Ask which risk there is in trusting the green runs." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A generator can anchor on the earlier code or tests and keep the old expected values, so the suite does not verify the new behavior.", "assumptions": ["Regeneration does not fully follow the change."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer about what a passing run proves. The link to green runs is indirect, because an old expectation normally fails against changed behavior.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Regeneration on each change can add redundant tests that nobody prunes.", "assumptions": ["New tests are added and old ones stay."], "contradictsScenario": false, "standing": "wrong", "reason": "Extra tests do not make trust in a green run less safe in a direct way.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generation and a larger suite add time to each run.", "assumptions": ["Generation or execution time is large."], "contradictsScenario": false, "standing": "wrong", "reason": "Speed has no bearing on whether a green result can be trusted.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Runners that give unstable results make a single green run weak evidence.", "assumptions": ["The runners are unstable."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup says nothing about runners, and regeneration does not make a runner flaky.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["green runs together with Stale assertions"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Excess tests', 'Slow pipelines' and 'Flaky runners' do not concern whether a green run can be trusted after behavior changes. A person with some knowledge rejects them at once, so only 'Stale assertions' remains.",
+      "recommendation": "Replace at least two wrong answers with other ways that regenerated tests can give false confidence, such as weaker assertions, lost coverage of the changed code, or mocks that hide the change."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'What risk did a 2026 study expose?' points to an unnamed study and does not say what it examined. The player must guess the topic of the study.",
+      "recommendation": "Say what the study examined, or ask what risk there is in trusting those green runs."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'trusts green runs' conflicts at first read with 'Stale assertions': an assertion for old behavior normally fails after the behavior changes.",
+      "recommendation": "Add how an old expectation can pass, or ask what the regenerated tests can still check instead of the new behavior."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The wording 'did a 2026 study expose' asks for recall of research, while the decision at work is whether to trust regenerated green tests.",
+      "recommendation": "Ask about the risk in the pipeline and move the study to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

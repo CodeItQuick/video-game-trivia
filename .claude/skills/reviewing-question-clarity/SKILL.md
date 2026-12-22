@@ -242,7 +242,7 @@ the schema: each field is required, and no other field is allowed.
 | Field | Holds |
 |---|---|
 | `questionKey` | The key of the question, from `blind.json` |
-| `promptVersion` | The version of the brief: `reviewer-brief-4` |
+| `promptVersion` | The version of the brief: `reviewer-brief-6` |
 | `paraphrase` | The question in the words of the reviewer |
 | `inferredObjective` | What the question appears to test |
 | `givenInformation` | The facts that the text gives |
@@ -269,6 +269,7 @@ before you keep it:
 3. Compare the count with the version before. `reviewer-brief-1` named 9 of 11 on 2026-12-22, and a plain prompt named 8 of 11.
    A second grader compared version 1 with `reviewer-brief-2` on 2026-12-22: each named 10 of 11, and each had 8 in `findings`.
    A third grader compared version 2 with `reviewer-brief-4` on 2026-12-22: 9 and 10 of 11, with 8 and 9 in `findings`.
+   A fourth grader compared version 4 with `reviewer-brief-6` on 2026-12-22: 10 and 9 of 11, with 9 and 8 in `findings`. The one difference, a scenario that adds nothing, is a borderline decision of the grader.
 4. Count the verdict `keep` in each set. See the table.
 
 A change to `references/objective-brief.md` is a new `OBJECTIVE_PROMPT_VERSION`.
@@ -284,10 +285,26 @@ none of the 5 objectives that were not swapped.
 | `reviewer-brief-4`, after a third draft of the six others | Not measured again | 6: the 4, and 2 of the six (`corrected-questions-brief-4-third-draft`) |
 | `reviewer-brief-4`, after a fourth draft of the last four | Not measured again | 7: the 6, and 1 of the four (`corrected-questions-brief-4-fourth-draft`) |
 | `reviewer-brief-4`, after a fifth draft of the last three | Not measured again | 9: the 7, and 2 of the three (`corrected-questions-brief-4-fifth-draft`) |
+| `reviewer-brief-4`, one new run of all ten on the fifth draft | Not measured again | 8 (`corrected-questions-brief-4-fifth-draft-again`) |
+| `reviewer-brief-5`, dropped | 1 | 7, fifth draft (`corrected-questions-brief-5`) |
+| `reviewer-brief-6` | 0 | 3, fifth draft (`corrected-questions-brief-6`) |
 
-The last three rows are the work loop and not a measure of the brief, because the new drafts
+The three rows that start with "after" a draft are the work loop and not a measure of the brief, because the new drafts
 answer the findings of the reviews. The target of QUIZ-1264 is eight, and the loop reached
 it on the fifth draft. Expect more than one draft for most questions.
+
+**Compare `reviewer-brief-6` with the row of 8, and not with the row of 9.** Both read the
+same text one time. Version 6 asks for two credible wrong answers, as `distractor-rules.md`
+does. Version 4 asked for one, and the fifth draft was written for that rule. Version 6
+gave a `major` finding on `distractor-quality` to corrected questions 2, 3, 5 and 8, and
+the same finding again in a second run of those four. QUIZ-1276 holds their new wrong
+answers. The flags on questions 4, 9 and 10 have other causes and come from one run.
+
+**Version 5 was dropped because it missed the defect that it was written for.** It said
+that a wrong answer "must be a weaker answer to the same problem", and reviewers then
+excused weak answers. On defective question 2, whose wrong answers have no relation to the
+question, it gave a `major` finding on `distractor-quality` in 2 of 5 runs. Versions 4 and
+6 gave it in 5 of 5. Version 6 asks the reviewer to count the credible wrong answers.
 
 **The flag `answerableWithoutKnowledge` does not separate the sets.** Version 4 set it on
 7 of the defective ten and on 7 of the corrected ten. Do not act on the flag alone. Act

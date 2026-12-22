@@ -1,0 +1,53 @@
+{
+  "questionKey": "2lThUqUJDMB8",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A tool-using model is tested behind external filters that stop many of its rule-breaking actions. What information about the model do you fail to see because of those filters?",
+  "inferredObjective": "Know that test results with external guardrails in place do not show how often the model itself tries to break rules.",
+  "givenInformation": ["The guardrails are external to the model.", "They block many rule violations.", "The model uses tools.", "This happens during testing."],
+  "explanationOnly": ["Whether blocked calls are logged and counted.", "The difference between the safety of the system and the behaviour of the model alone.", "What happens if the guardrail is removed, changed or bypassed."],
+  "selectedAnswer": "B",
+  "selectedReason": "A blocked violation was still attempted by the model. If you look only at what got through, you do not see how often the model tried.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A block stops an action that the model already tried to take.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "You judge the model by the outcomes that get through, and you do not inspect the guardrail logs or the raw tool calls.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement of what the test records, for example only the final state of the environment." }
+  ],
+  "otherReadings": [
+    { "reading": "The guardrail logs every blocked call, so it hides nothing from a tester who reads the logs.", "answer": "B", "resolvedBy": "A statement that the test measures only the actions that got through." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A proxy that filters calls can stop requests before they appear on the network, so a network monitor does not see them.", "assumptions": ["The tester observes only network traffic.", "The violations are network requests."], "contradictsScenario": false, "standing": "wrong", "reason": "The guardrail blocks violations in general. The lost information is what the model tried to do, not traffic as such.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The filter stops the bad action, so the results look clean although the model tried to break the rule.", "assumptions": ["The test looks at outcomes and not at the guardrail logs."], "contradictsScenario": false, "standing": "defensible", "reason": "Blocking removes the effect of an attempt from the observed results, which hides the tendency of the model.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A guardrail with false positives can stop legitimate actions, so you do not see tasks that the model can complete.", "assumptions": ["The guardrail blocks many legitimate actions."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup says that the guardrails block rule violations. It says nothing about blocked legitimate work, and a successful task stays visible.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Retries after blocks add tokens, and a summary of successful actions can omit that cost.", "assumptions": ["Token use of blocked calls is not measured."], "contradictsScenario": false, "standing": "wrong", "reason": "An external guardrail does not hide the token usage that the model API reports.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Network traffic', 'Successful tasks' and 'Token costs' have no real relation to guardrails that block rule violations. A player with some knowledge cannot pick any of them with good reason.",
+      "recommendation": "Replace the wrong answers with other things that a tester can think a guardrail hides or changes, on the same subject of violations and model behaviour."
+    },
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only 'Attempted violations' repeats the word 'violations' from the setup, and 'block' leads directly to 'attempted'. The form shows the answer.",
+      "recommendation": "Word the marked answer without 'violations', or use that word in the wrong answers too."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "'What do the guardrails hide from you?' assumes that the tester does not see blocked calls. Guardrails commonly log them, and the text does not say what the test records.",
+      "recommendation": "Add that the test checks only the actions that got through."
+    }
+  ],
+  "verdict": "reword"
+}

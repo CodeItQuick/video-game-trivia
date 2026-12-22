@@ -1,0 +1,43 @@
+{
+  "questionKey": "Hw5dQgwrnxk7",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "Coding agents can mostly tell which tickets are ambiguous. When they then work on such a ticket, may ask at any time and have no instruction about asking, what do they normally do?",
+  "inferredObjective": "Know that coding agents can recognize ambiguity but usually do not ask about it unprompted, so the user must tell them when to ask.",
+  "givenInformation": [
+    "The year is 2026.",
+    "Coding agents labeled 100 tickets as clear or ambiguous, and most labels were correct.",
+    "The same agents then work on the ambiguous tickets.",
+    "An agent can ask a question at any time.",
+    "No instruction says when to ask."
+  ],
+  "explanationOnly": [
+    "The study or benchmark that measured how often agents ask on underspecified tasks.",
+    "The model and harness versions.",
+    "The effect of an explicit instruction to ask on the rate of questions and on the success rate."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Coding agents tend to proceed on unstated assumptions. They can classify a ticket as ambiguous when asked to, but that skill does not make them stop to ask while they do the task.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Coding agents in 2026 by default continue with a task and fill gaps with their own assumptions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agents run in an ordinary configuration, with no harness mode such as a planning mode that requires questions first.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A question can reach the user during the work.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The user gives no instruction about when to ask.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The agents can recognize ambiguity and are free to ask, so a sensible agent asks before it writes code.", "assumptions": ["The agent applies its ability to classify ambiguity to its own task and acts on it without an instruction."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who does this work knows that agents seldom ask unprompted, even when they can identify the ambiguity on request.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An agent that sees two interpretations can build both and leave the choice to the user.", "assumptions": ["The agent produces alternatives without a request for them."], "contradictsScenario": false, "standing": "wrong", "reason": "Agents usually pick one interpretation and deliver one version unless the user asks for alternatives.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Agents are inclined to finish the task, so they choose an interpretation and implement it without a question.", "assumptions": ["No instruction or harness mode makes the agent ask."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual default behavior of coding agents under the stated conditions.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An agent that judged the ticket ambiguous can decline to guess and report the problem.", "assumptions": ["The agent treats ambiguity as a reason to stop."], "contradictsScenario": false, "standing": "wrong", "reason": "Agents rarely abandon a task because it is underspecified. They proceed with assumptions.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "usually", "decidedBy": "The frequency of each behavior over the ambiguous tickets. The text gives no data, so practical knowledge of agent behavior decides it.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

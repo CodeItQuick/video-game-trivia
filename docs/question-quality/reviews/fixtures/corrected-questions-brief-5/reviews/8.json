@@ -1,0 +1,48 @@
+{
+  "questionKey": "3OyIOo2fz+Ba",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A discount was correctly changed from 10 to 15 percent. A language model then wrote tests after it read the new code and older documents, and several tests fail. What probably causes the failures?",
+  "inferredObjective": "The player knows that generated tests can take their expected values from outdated documents, so a failing test can be wrong while the code is correct.",
+  "givenInformation": [
+    "The ticket asks to change a discount from 10 to 15 percent.",
+    "The new code was checked and gives 15 percent.",
+    "A language model then writes new tests.",
+    "The model reads the new code and the older project documents.",
+    "Several of the new tests fail."
+  ],
+  "explanationOnly": [
+    "Research on how language models derive expected test values from code and from documentation"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The code is verified as correct, and the model also read older documents. These probably still state 10 percent, so the tests expect the old result.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The code gives the correct 15 percent result.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The older documents still describe the 10 percent discount.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A language model can take expected values from documents even when the code differs.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model sees 10 percent in the documents and 15 percent in the code, and it can treat them as two discounts that stack.", "assumptions": ["The model reads the two sources as separate discounts."], "contradictsScenario": false, "standing": "edge-case", "reason": "The ticket changes one discount. Nothing suggests that the documents describe a second discount.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The older documents predate the change, so expected values that come from them are the old ones. The code now gives a different result.", "assumptions": ["The older documents state the 10 percent discount."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the change, the verified code and the older documents, and it explains several failures.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated tests often use invented inputs that the code rejects.", "assumptions": ["The model misread the input types or ranges."], "contradictsScenario": false, "standing": "edge-case", "reason": "The model read the new code, and nothing suggests that the accepted inputs are unclear.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated tests can share state and fail because of their run order.", "assumptions": ["The tests share mutable state."], "contradictsScenario": false, "standing": "edge-case", "reason": "The scenario gives no shared state, and this cause does not use the discount change or the older documents.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The facts of the setup: verified new code and older documents that the model reads.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"The tests depend on the order in which they run\" is a general test fault. It has no link to the discount change or to the older documents, so a player can remove it quickly.",
+      "recommendation": "Replace answer D with a weaker cause that is linked to the change or to the documents."
+    }
+  ],
+  "verdict": "keep"
+}

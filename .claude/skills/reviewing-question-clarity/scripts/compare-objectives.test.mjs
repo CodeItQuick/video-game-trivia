@@ -231,7 +231,7 @@ test('the count of reveal-reviews.mjs does not read objective-results.json', () 
     const { status, stdout } = spawnSync(process.execPath, [REVEAL, '--count', root], { encoding: 'utf8' });
 
     assert.equal(status, 0);
-    assert.match(stdout, /^\nreviewer-brief-4: 2 reviewed question\(s\)/);
+    assert.match(stdout, /^\nreviewer-brief-6: 2 reviewed question\(s\)/);
 });
 
 test('the check fails when a comparison is missing', () => {

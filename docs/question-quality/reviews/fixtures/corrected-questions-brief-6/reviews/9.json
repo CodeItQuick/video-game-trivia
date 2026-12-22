@@ -1,0 +1,49 @@
+{
+  "questionKey": "FmBRqLK3Sg/U",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A colleague reads the 2025 consumer chat privacy policies of six US AI developers to tabulate how each stores and uses chats. What will the policies show?",
+  "inferredObjective": "The player knows that the privacy policies of consumer AI chat products do not fully disclose how chats are used and kept, so a policy alone cannot answer these questions.",
+  "givenInformation": [
+    "The year is 2025.",
+    "Six US companies that develop AI models are compared.",
+    "The source is the public privacy policy of each consumer chat product.",
+    "The goal is a table of how each company stores and uses chats."
+  ],
+  "explanationOnly": [
+    "The name and authors of a published analysis of these policies.",
+    "The names of the six companies.",
+    "Which companies train on chats by default and how a user opts out.",
+    "Which companies keep chats with no stated end date."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Consumer privacy policies are often vague or incomplete about training, retention and human review, and details sit in other pages. In 2025 several large developers trained on consumer chats by default, so A is false. Retention is not limited in every policy, so C is unsafe, and the companies differ in more than retention, so D is false.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The six companies are the large US developers of consumer chat products.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "'They' means the policies in general, most or all of the six.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "In 2025 at least some of these companies trained on consumer chats by default.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Not all of the policies give a definite retention limit for all chats.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Companies want user trust, and business and API products commonly exclude data from training by default.", "assumptions": ["Consumer chat products follow the same default as business products."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup names consumer chat products, and in 2025 several large developers used consumer chats for training unless the user opted out.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Privacy policies use broad language and often omit what is trained on, how long data is kept and who reads it.", "assumptions": ["The omissions are common across the six policies."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches how these policies are written and is better supported than the other three.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Privacy law pushes companies to state retention periods, and many state one for deleted chats, such as 30 days.", "assumptions": ["Every policy sets a limit that covers all chats."], "contradictsScenario": false, "standing": "edge-case", "reason": "A limit often applies only to deleted or flagged chats, and some policies allow retention for as long as needed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The products are similar, so the main visible difference in a table can be the retention period.", "assumptions": ["All six companies use chats in the same way."], "contradictsScenario": false, "standing": "wrong", "reason": "The companies differ in training defaults, opt-out controls, human review and data sharing.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'They leave out important facts about the use of chats' is the only broad, hard-to-disprove claim. A, C and D each state a precise policy property, and D adds the absolute word 'only'. A reader with no software experience can pick B as the familiar complaint about privacy policies.",
+      "recommendation": "Make the wrong answers as general and plausible as B, and remove 'only' from D."
+    }
+  ],
+  "verdict": "reword"
+}

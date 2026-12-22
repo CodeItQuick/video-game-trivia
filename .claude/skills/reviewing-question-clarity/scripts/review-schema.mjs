@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const PROMPT_VERSION = 'reviewer-brief-4';
+export const PROMPT_VERSION = 'reviewer-brief-6';
 export const LABELS = ['A', 'B', 'C', 'D'];
 // The nine requirements of docs/question-quality/precedence.md, in its order.
 export const CATEGORIES = [

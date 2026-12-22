@@ -1,0 +1,45 @@
+{
+  "questionKey": "CYezYcYUDdU6",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A vendor shows one experiment in which developers did a set task much faster with an AI assistant. Based on research, how will the gain in daily work on company code compare with that result, and why?",
+  "inferredObjective": "The player knows that a speed gain from an experiment on a set task does not transfer in full to normal work on an existing codebase.",
+  "givenInformation": [
+    "The company plans to give an AI coding assistant to its developers.",
+    "A vendor shows one controlled experiment.",
+    "In the experiment, developers finished a set task much faster with the assistant.",
+    "The company's developers will use it for normal work on company code."
+  ],
+  "explanationOnly": [
+    "The names of the studies, for example a lab study of GitHub Copilot, field experiments at large companies and the METR study of experienced open-source developers.",
+    "The size of the gain in each study."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Lab studies on small set tasks report large speed gains. Field studies of normal work report smaller or mixed effects, because real work has large codebases, context, review and integration.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Research on normal work shows smaller gains than the large gains on set tasks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The experiment's task is simpler and more self-contained than normal work on company code.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A controlled experiment with comparable groups gives a causal estimate, so the gain is real.", "assumptions": ["The set task represents normal work at the company."], "contradictsScenario": false, "standing": "wrong", "reason": "Similar groups give internal validity only. They do not show that the gain transfers to other tasks and code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Assistants are good at repeated patterns and boilerplate, which company code often has.", "assumptions": ["Normal work is mostly repeated patterns that the assistant completes well."], "contradictsScenario": false, "standing": "wrong", "reason": "Normal work needs context of a large codebase, and research does not show larger gains there than on set tasks.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Review load can grow with more generated code, and one study found experienced developers slower with AI on their own repositories.", "assumptions": ["Review time cancels all of the time that developers save."], "contradictsScenario": false, "standing": "edge-case", "reason": "Some settings show no gain, but research does not show that review removes the gain as a rule. Field experiments report positive gains.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Large gains come from small set tasks. Studies of normal work show smaller or mixed effects.", "assumptions": ["The company's normal work is like the work in the field studies."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the evidence and the difference that the setup describes between a set task and normal company work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The reason 'gains in controlled experiments are larger than in normal work' says the answer again as a general rule, while B and C give a mechanism. It also contrasts 'controlled experiments' with 'normal work', although a controlled experiment can study normal work.",
+      "recommendation": "Tie the reason to the difference between the tasks, for example 'because a set task is more self-contained than work on company code'."
+    }
+  ],
+  "verdict": "keep"
+}

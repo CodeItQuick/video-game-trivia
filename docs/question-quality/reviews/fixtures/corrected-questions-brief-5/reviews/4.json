@@ -1,0 +1,54 @@
+{
+  "questionKey": "B1ghrfjTfTvT",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A chatbot gives different facts for rephrasings of one question. After a move from a small model to a larger, instruction-tuned model of the same family, will this happen more, less or as often?",
+  "inferredObjective": "The player knows how model size and instruction tuning affect the consistency of factual answers across paraphrases.",
+  "givenInformation": [
+    "The chatbot states different facts for different wordings of one question.",
+    "The small model is replaced with a larger model of the same family.",
+    "Only the larger model is instruction-tuned."
+  ],
+  "explanationOnly": [
+    "Research results that measure consistency across paraphrases for models of different size and tuning."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Larger and instruction-tuned models usually answer more consistently across paraphrases, although the variation does not disappear.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Larger, instruction-tuned models are on average less sensitive to paraphrase than small base models of the same family.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The question asks for the general tendency, not a guarantee for each fact of this chatbot.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Will the upgrade solve the problem? A player who expects it to persist picks the no-change answer.", "answer": "B", "resolvedBy": "The words 'How often' with 'now' ask for the change in frequency, not for a cure." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A larger model holds facts more firmly, and instruction tuning makes it read a request for its intent, so rephrasings change the facts less often.", "assumptions": ["The usual trend with scale and tuning holds for this model family."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual behavior of larger tuned models and claims only a reduction, not a cure.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The training text is similar, so the gaps in knowledge and the sensitivity to wording stay. An upgrade is not a fix for inconsistency.", "assumptions": ["Size and tuning have no effect on consistency.", "The facts in question are as poorly learned by the larger model as by the small one."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct only if the gain from size and tuning is negligible for these facts. A larger model usually learns more from similar text.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A tuned model obeys the request closely, so a change in wording or framing can change what it states.", "assumptions": ["Instruction tuning increases sensitivity to phrasing of factual questions."], "contradictsScenario": false, "standing": "wrong", "reason": "To follow requests is to follow their intent. Tuning does not usually make factual answers less consistent.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A larger model can express more, so its outputs differ more between prompts.", "assumptions": ["Variety of expression causes variety of facts."], "contradictsScenario": false, "standing": "wrong", "reason": "Varied style is different from varied facts, and larger models usually have firmer factual knowledge.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "How often ... now", "decidedBy": "The rate with the larger model against the rate with the small model, as the usual tendency of larger tuned models.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A reader with no software knowledge can pick 'Less often' from the belief that an upgrade improves things. A also is the only answer that names both changes of the setup, 'a larger tuned model'.",
+      "recommendation": "Remove 'tuned' from A, or name both changes in a wrong answer too."
+    },
+    {
+      "part": "answer A",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The reason 'a larger tuned model reacts less to the wording' only repeats the outcome 'Less often'. The other answers give a cause that is different from the outcome.",
+      "recommendation": "Replace the reason in A with a cause, for example firmer knowledge of the facts."
+    }
+  ],
+  "verdict": "keep"
+}

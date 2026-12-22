@@ -1,0 +1,47 @@
+{
+  "questionKey": "rTxHi2ar9y/V",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A coding assistant invents functions of a private internal Python library. Which of four changes does the most to make its calls to that library correct?",
+  "inferredObjective": "The player knows that an assistant cannot know a private library from training, and that the fix is to put the library's actual interface into its context.",
+  "givenInformation": [
+    "The team uses an internal Python library.",
+    "The library is not public.",
+    "The coding assistant writes calls to library functions that do not exist."
+  ],
+  "explanationOnly": [
+    "A private library is absent from the model's training data, so the model guesses plausible names.",
+    "The language is Python."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The assistant has no knowledge of a non-public library. The documentation is the only option that gives it the real function names and signatures.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The documentation is accurate and lists the functions and their signatures.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The assistant can read material that the player gives to it, in its context or through retrieval.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The assistant does not already have the documentation or the library source in its context.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The invented functions come from missing information. The documentation supplies the real interface.", "assumptions": ["The documentation is accurate and the assistant can read it."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option that adds the missing facts about the library.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Invented calls can come from a mix of versions, so the version number narrows the choice.", "assumptions": ["The model saw several versions of the library in training."], "contradictsScenario": true, "standing": "wrong", "reason": "The library is not public, so a version number gives the assistant nothing that it knows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A larger model makes fewer errors in code and invents less.", "assumptions": ["The errors come from weak reasoning and not from missing information."], "contradictsScenario": true, "standing": "wrong", "reason": "No model size supplies the interface of a private library.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An assistant with tool access can search the installed package and correct calls that fail the check.", "assumptions": ["The assistant has access to the library source or can run the code."], "contradictsScenario": false, "standing": "edge-case", "reason": "The instruction helps only if the assistant has something to check against, and the scenario does not suggest that it has.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the change increases the correctness of the calls to the library.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "After 'internal Python library that is not public', a person with some knowledge sees at once that 'Tell the assistant the version', 'Use a larger model' and 'Tell the assistant to check each library call' give no information about the library. Only A does, so fewer than two wrong answers can be picked, and a reader without software experience can also find A.",
+      "recommendation": "Replace at least two wrong answers with changes that also give the assistant information about the library but less usefully than the documentation, for example a written list of past mistakes or code with a similar public library."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "CYezYcYUDdU6",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A vendor's single controlled experiment shows a large speedup on a set task. According to research, how will the gain in your developers' everyday work on company code compare with that result, and why?",
+  "inferredObjective": "The player knows that a speed gain from a controlled experiment on a set task usually overstates the gain in everyday work, and does not plan on the vendor's figure.",
+  "givenInformation": [
+    "The company plans to give an AI coding assistant to its developers.",
+    "A vendor shows one controlled experiment.",
+    "In the experiment, developers finished a set task much faster with the assistant.",
+    "The company's developers will use the assistant for normal work on company code.",
+    "The question asks what research on AI coding assistants leads you to expect."
+  ],
+  "explanationOnly": [
+    "Lab trials with a small, self-contained task reported large speed gains.",
+    "Field experiments at companies reported smaller gains in output.",
+    "At least one trial with experienced developers on their own mature repositories found a slowdown.",
+    "Normal work includes understanding existing code, review, integration and waiting, which an assistant speeds up less than writing new code."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Field evidence on everyday work shows smaller and more variable gains than lab trials on set tasks. Company code needs context that the assistant and the set task do not have.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The set task in the experiment was simpler and more self-contained than normal work on company code.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Research on field use reports smaller gains than the lab trials on set tasks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A controlled experiment with similar groups isolates the effect of the assistant, so the effect is real and will carry over.", "assumptions": ["The task and the developers in the experiment represent the company's work and staff."], "contradictsScenario": false, "standing": "wrong", "reason": "Similar groups show that the assistant caused the gain on that task. They do not show that the gain transfers to other work.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Company code has many repeated patterns and conventions that an assistant can complete.", "assumptions": ["Writing repeated code is most of the developers' time.", "The assistant follows the company's patterns well."], "contradictsScenario": false, "standing": "wrong", "reason": "Normal work includes much reading, debugging and coordination, and field studies do not report gains above the lab figures.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated code must be reviewed and corrected, and review can become the bottleneck that absorbs the saved time.", "assumptions": ["The added review time is at least as large as the time saved."], "contradictsScenario": false, "standing": "edge-case", "reason": "Some settings show no gain or a slowdown, but several field experiments found a positive gain, so zero is not the general expectation.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Lab trials use bounded tasks that suit the assistant. Field gains on real code are smaller.", "assumptions": ["The set task is easier for the assistant than normal work."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the general pattern of the research and with the gap between a set task and company code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "A, B and C give a cause in the situation. D's reason, 'gains in controlled experiments are larger than in normal work', only restates 'A smaller gain' as a general rule, so it stands out and explains nothing.",
+      "recommendation": "Give D a cause at the same level as the others, for example that a set task leaves out much of the work on company code."
+    }
+  ],
+  "verdict": "keep"
+}

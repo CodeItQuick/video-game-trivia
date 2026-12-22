@@ -1,0 +1,40 @@
+{
+  "questionKey": "4BZR/sEJObnl",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A library renamed a function after a model's training data ended, and the model, with no way to look anything up, wrote the old name. What is the cause?",
+  "inferredObjective": "The player knows that a model does not know about library changes made after its training cutoff unless that information is given to it.",
+  "givenInformation": [
+    "The model has a training cutoff of June 2025.",
+    "The library renamed its sign-in function in October 2025.",
+    "The model writes code for the library in December 2025.",
+    "The model has no access to the web or to documentation.",
+    "The code uses the old function name and fails."
+  ],
+  "explanationOnly": [
+    "The kind of function that was renamed (sign-in)."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The rename came four months after the training cutoff, so the model learned only the old name, and it had no web or documentation access to learn the new one.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A model learns nothing from events after its training cutoff.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The library and its old function name were in the training data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model had no access to the web or to documentation.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the person who wrote the prompt could have done to prevent the failure.", "answer": "D", "resolvedBy": "The question asks why the model uses the old name, and the setup gives the training cutoff and the rename date." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Models often invent function names that look plausible.", "assumptions": ["The name that the model wrote never existed."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the model used the old name, which was a real name before October 2025.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A model tends to produce the form that appears most often in its training data, and an old name has more uses than a new one.", "assumptions": ["The new name appeared in the training data before June 2025."], "contradictsScenario": true, "standing": "wrong", "reason": "The rename happened in October 2025, after the cutoff, and nothing suggests that the new name was published earlier.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Training ended in June 2025 and the rename came in October 2025, so the old name is the only one that the model knows.", "assumptions": ["The old name was in the training data."], "contradictsScenario": false, "standing": "defensible", "reason": "The dates and the lack of web and documentation access explain the failure fully.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A prompt that stated the rename and the new name would let the model write correct code.", "assumptions": ["The prompt did not mention the change."], "contradictsScenario": false, "standing": "wrong", "reason": "A missing note in the prompt is only a missed remedy. The model uses the old name because its training ended before the rename.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

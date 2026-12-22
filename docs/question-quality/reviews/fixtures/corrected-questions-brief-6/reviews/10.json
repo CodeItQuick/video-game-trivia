@@ -1,0 +1,56 @@
+{
+  "questionKey": "uR4ZcbKlaLG5",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A team has 100 AI prompts to build a web app and reserves 10 for debugging. Based on the share of debugging prompts that a 2025 study of 19 students on Replit found, how many of the 100 must the team expect to use for debugging?",
+  "inferredObjective": "The player knows that debugging takes a large share of the prompts in AI-assisted app building, far more than a small reserve such as 10 percent.",
+  "givenInformation": [
+    "The team has 100 prompts to build a web app on Replit, where an AI model writes the code.",
+    "The plan keeps 10 prompts for debugging.",
+    "A 2025 study counted the prompts of 19 students who built apps on Replit.",
+    "The study counted each request to find or fix an error as debugging."
+  ],
+  "explanationOnly": [
+    "The name and authors of the study",
+    "The debugging share that the study measured, and its spread between students",
+    "The level of experience of the students and the tasks that they built"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "In AI-assisted app building by students, a large part of the prompts goes to finding and fixing errors. 60 percent is a plausible measured share. 10 is the plan that the scenario puts in doubt, and 90 leaves almost no prompts to build the app.",
+  "confidence": 0.6,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study measured a debugging share near 60 percent. The text gives no result of the study and does not identify it.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the study, or its measured share" },
+    { "text": "Debugging takes much more than 10 percent of the prompts when an AI model writes the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The share that the 19 students showed applies to this student team and its app.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The word 'suggest' asks for a budget that the study recommends, not for the share that it observed.", "answer": "A", "resolvedBy": "A question that asks for the number that matches the share of debugging prompts in the study" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Novices who let an AI write code spend most of their prompts on errors and repeated fixes, so about 60 of 100 is realistic.", "assumptions": ["The measured share is near 60 percent"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees best with the known pattern that debugging is the largest activity in this kind of work.", "resolvedBy": "" },
+    { "answer": "B", "argument": "About a third of the prompts for debugging is a large share, and the rest stays for features and design.", "assumptions": ["The measured share is near 30 percent"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct only if the students met fewer errors than is usual for this kind of work. The text does not exclude this, because it gives no result of the study.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Students who do not read the code can loop on the same errors for almost all of their prompts.", "assumptions": ["The measured share is near 90 percent"], "contradictsScenario": false, "standing": "wrong", "reason": "A share of 90 percent leaves only 10 prompts to build the app, which is not a likely average for 19 students who built apps.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A good first prompt and a capable model give few errors, so the plan of 10 is enough.", "assumptions": ["The measured share is near 10 percent"], "contradictsScenario": false, "standing": "wrong", "reason": "Errors in generated code are frequent, so a share of 10 percent is much lower than a person who does this work expects.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["What number of debugging prompts does the study suggest for this plan"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The answer is the result of 'A 2025 study' of 19 students, but the text does not identify the study or give any fact about its result. A player who knows that debugging takes a large share cannot decide between 'About 30' and 'About 60' and must guess.",
+      "recommendation": "Identify the study by its authors or title, or widen the gap so that only one answer agrees with general knowledge of the work, for example remove the 30 option in favor of a value near the plan."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'What number of debugging prompts does the study suggest for this plan?' says that the study recommends a budget. The setup says only that the study counted prompts.",
+      "recommendation": "Ask which number agrees with the share of debugging prompts that the study counted."
+    }
+  ],
+  "verdict": "reword"
+}
