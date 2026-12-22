@@ -1,5 +1,6 @@
 import { hash } from 'node:crypto';
 import type { RawQuestion } from '../../src/questioners/tiered-questioner.js';
+import type { QuestionIntent } from '../../src/question-intent.js';
 import { keyOf } from './question-check.js';
 
 const SLOTS = ['a', 'b', 'c', 'e'] as const;
@@ -19,7 +20,8 @@ export type BlindQuestion = {
 };
 
 /**
-What the reviewer must not read: the slot behind each label, and the correct label.
+What the reviewer must not read: the slot behind each label, the correct label
+and the written intent, which `compare-objectives.mjs` reads after the review.
 */
 export type BlindKey = {
     position: number;
@@ -27,6 +29,7 @@ export type BlindKey = {
     slots: Record<string, string>;
     correct: string;
     tags: string[];
+    intent?: QuestionIntent;
 };
 
 /**
@@ -46,7 +49,7 @@ export function blindForm(questions: Positioned[], seed: string): { blind: Blind
         const answers = order.map((slot, index) => ({ label: LABELS[index]!, text: raw[slot] }));
         const slots = Object.fromEntries(order.map((slot, index) => [LABELS[index]!, slot]));
         blind.push({ position, questionKey, setup: raw.setup ?? '', question: raw.question, answers });
-        key.push({ position, questionKey, slots, correct: LABELS[order.indexOf('c')]!, tags: raw.tags ?? [] });
+        key.push({ position, questionKey, slots, correct: LABELS[order.indexOf('c')]!, tags: raw.tags ?? [], ...(raw.intent && { intent: raw.intent }) });
     }
     return { blind, key };
 }

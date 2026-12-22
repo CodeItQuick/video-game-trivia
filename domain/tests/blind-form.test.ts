@@ -48,7 +48,7 @@ describe('blindForm', () => {
         expect(text).not.toMatch(/"[abce]"|explanation|rows behind|tags|Test Isolation|intent|Diagnose|software_testing-14|mmr|correct|slots/);
     });
 
-    it('names the slot behind each label, the correct label and the tags in the key', () => {
+    it('names the slot behind each label, the correct label, the tags and the intent in the key', () => {
         const { key } = blindForm([{ position: 3, raw: suiteQuestion }], 'seed-1');
 
         expect(key).toEqual([{
@@ -57,6 +57,14 @@ describe('blindForm', () => {
             slots: { A: 'e', B: 'b', C: 'a', D: 'c' },
             correct: 'D',
             tags: ['Test Isolation'],
+            intent: {
+                learningObjective: 'Diagnose shared state between two tests.',
+                assessmentType: 'diagnosis',
+                intendedAudience: 'a junior tester',
+                requiredKnowledge: ['what a test suite is'],
+                essentialContext: ['the test passes alone'],
+                evidenceClaimIds: ['software_testing-14'],
+            },
         }]);
     });
 
@@ -76,6 +84,12 @@ describe('blindForm', () => {
         const { blind, key } = blindForm([{ position: 1, raw: plainQuestion }], 'seed-1');
 
         expect([blind[0]?.setup, key[0]?.tags]).toEqual(['', []]);
+    });
+
+    it('gives a question with no intent a key with no intent field', () => {
+        const { key } = blindForm([{ position: 1, raw: plainQuestion }], 'seed-1');
+
+        expect(Object.keys(key[0]!)).toEqual(['position', 'questionKey', 'slots', 'correct', 'tags']);
     });
 
     it('uses the id of a question as its key', () => {
