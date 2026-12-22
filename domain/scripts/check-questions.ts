@@ -6,6 +6,7 @@
 // or changed since the branch left that ref must state a learning objective,
 // and a rationale for each wrong answer.
 //     npm run check-questions -- --since main
+// Rule QQ031 asks for an explanation too, with an approved review of the present words.
 //
 // With `--keys <bank file>` it prints the key of each question of that file, and
 // checks nothing. An author copies a key into an `id` before a cosmetic edit.
@@ -16,6 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { changedWithoutObjective, changedWithoutRationale, idProblems, intentProblems, keyOf, type BankFile } from './checks/question-check.js';
+import { explanationProblems, explanationStatuses } from './checks/explanation-check.js';
 import { questionsOf, questionsOfText } from './load-bank.js';
 import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
 
@@ -89,6 +91,7 @@ if (sinceAt !== -1) {
     }
 }
 const problems: string[] = [];
+const statuses = explanationStatuses(path.join(ROOT, 'docs/question-quality/reviews'));
 let questionCount = 0;
 
 for (const folder of folders) {
@@ -101,7 +104,7 @@ for (const folder of folders) {
     for (const one of files) {
         if (one.questions.length === 0) {continue;}
         const base = questionsAt(since, one);
-        problems.push(...changedWithoutObjective(one, base), ...changedWithoutRationale(one, base));
+        problems.push(...changedWithoutObjective(one, base), ...changedWithoutRationale(one, base), ...explanationProblems(one, base, statuses));
     }
 }
 
