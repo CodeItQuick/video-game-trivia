@@ -321,6 +321,46 @@ question, it gave a `major` finding on `distractor-quality` in 2 of 5 runs. Vers
 7 of the defective ten and on 7 of the corrected ten. Do not act on the flag alone. Act
 on a `major` finding.
 
+## Explanation review
+
+Run this review after step 8, when the words of the question no longer change. It
+finds an explanation that contradicts the key, or that belongs to an earlier version
+of the question. The reviewer sees the key. So never give this review to the agent of
+a blind review, and never give a blind reviewer `explanations.json`.
+
+1. Write the input. The command refuses while the blind review of the folder is not recorded.
+
+   ```
+   cd domain
+   npm run explanation-input -- src/<area>-questions/<file>.ts --out ../docs/question-quality/reviews/<area>-questions/<file> --only 12,13,14
+   ```
+
+2. Read `references/explanation-brief.md`. For each question of `explanations.json`,
+   spawn one fresh agent with the brief, word for word. Fill the question object and
+   the output file, `<folder>/explanation-reviews/<position>.json`, as an absolute path.
+3. Check the reviews. Do not repair a review yourself. Send it to a new agent.
+
+   ```
+   node .claude/skills/reviewing-question-clarity/scripts/explanation-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+   ```
+
+| Status | Means | What to do |
+|---|---|---|
+| `approved` | Each of the eight checks passes | Nothing |
+| `revise` | The explanation is true, and it leaves out something that a player needs | Change the explanation, and review it again |
+| `blocked` | The explanation contradicts the key, or it is stale. The script exits 1 | The question does not ship until the explanation is correct and reviewed again |
+
+The script adds each status to `explanation-results.json`. Commit that file with
+`explanations.json` and `explanation-reviews/`. The approval belongs to
+`explanationKey`, a hash of the setup, the question, the answers and the explanation.
+So each rewrite removes the approval, also a cosmetic one that keeps the `id`. Rule
+QQ031 of `npm run check-questions -- --since main` fails a new or changed question that
+has no explanation or no approval.
+
+`explanation-brief-1` read four questions one time each on 2026-12-22. It blocked the
+two whose explanation was changed to be contradictory or stale. Of the two that were not
+changed, it approved one and gave `revise` to the other.
+
 ## The report
 
 Give the user:

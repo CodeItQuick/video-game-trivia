@@ -41,7 +41,9 @@ key, when the question fails, or when the first review escalates it or states a 
 defect. A conflict between the two reviews gets an investigation. Its result is a
 blocked question, a cleared question, or a question for the user. Then another agent
 compares the objective that the reviewer inferred with the `intent` of the question.
-The reviews are in `docs/question-quality/reviews/`.
+The reviews are in `docs/question-quality/reviews/`. Last, one more agent, which sees the
+key, reviews the explanation. Rule QQ031 of `check-questions --since` fails a new or changed
+question until that review approves its present words.
 
 `adding-a-quiz` is not on this route. It wires a bank into the app, and it does
 not change a question.

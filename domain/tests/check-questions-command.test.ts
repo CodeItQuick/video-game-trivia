@@ -49,7 +49,8 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         repository.writeBank([which]);
         repository.commit();
         repository.git('switch', '--quiet', '--create', 'topic');
-        repository.writeBank([which, { ...other, intent }]);
+        repository.writeBank([which, { ...other, intent, explanation: 'Because x is true.' }]);
+        repository.write('docs/question-quality/reviews/area/explanation-results.json', '{"results":[{"explanationKey":"5AcPOM4EMebV","status":"approved"}]}');
         repository.commit();
         repository.git('switch', '--quiet', 'main');
         repository.writeBank([{ ...which, question: 'Which one of these?' }]);
@@ -72,7 +73,8 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
 
         expect(run.errors).toContain('QQ027 area-questions/rookie.ts #2: a new or changed question has no learning objective');
         expect(run.errors).toContain('QQ028 area-questions/rookie.ts #2: no rationale for the wrong answer a, b, e.');
-        expect(run.output).toBe('2 questions in 1 banks checked, 2 problem(s)\n');
+        expect(run.errors).toContain('QQ031 area-questions/rookie.ts #2: a new or changed question has no explanation');
+        expect(run.output).toBe('2 questions in 1 banks checked, 3 problem(s)\n');
         expect(run.exitCode).toBe(1);
     });
 

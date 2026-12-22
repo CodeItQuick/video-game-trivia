@@ -11,6 +11,7 @@ const COPIED = [
     'scripts/check-questions.ts',
     'scripts/load-bank.ts',
     'scripts/checks/question-check.ts',
+    'scripts/checks/explanation-check.ts',
     'src/question.ts',
     'src/question-key.ts',
     'src/question-intent.ts',

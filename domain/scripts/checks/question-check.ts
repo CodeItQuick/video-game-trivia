@@ -102,7 +102,7 @@ function problemsOfDistractor(one: DistractorIntent, all: DistractorIntent[], cl
     return problems;
 }
 
-const wordsOf = (raw: RawQuestion): string => JSON.stringify([raw.setup ?? '', raw.question, raw.a, raw.b, raw.c, raw.e]);
+export const wordsOf = (raw: RawQuestion): string => JSON.stringify([raw.setup ?? '', raw.question, raw.a, raw.b, raw.c, raw.e]);
 
 /**
 Rule QQ027. A question whose words are not in the base version of its file is
