@@ -270,6 +270,7 @@ describe('intentProblems of the distractors', () => {
         ['an empty whyPlausible', { ...inventedB, whyPlausible: '' }, "the rationale of the answer 'b' has no whyPlausible"],
         ['an empty whyIncorrect', { ...inventedB, whyIncorrect: '' }, "the rationale of the answer 'b' has no whyIncorrect"],
         ['no source', { ...inventedB, isInvented: false }, "the rationale of the answer 'b' names no claim and is not marked isInvented"],
+        ['neither source field', { ...inventedB, isInvented: undefined }, "the rationale of the answer 'b' names no claim and is not marked isInvented"],
         ['two sources', { ...folkloreA, isInvented: true }, "the rationale of the answer 'a' is marked isInvented and names the claim 'area-2'"],
         ['an unknown claim', { ...folkloreA, evidenceClaimId: 'area-9' }, "the rationale of the answer 'a' names the claim 'area-9', which is not in the ledger of the area"],
         ['an empty claim', { ...folkloreA, evidenceClaimId: '' }, "the rationale of the answer 'a' names the claim '', which is not in the ledger of the area"],
@@ -302,6 +303,16 @@ describe('changedWithoutRationale, rule QQ028', () => {
 
         expect(problems).toEqual([
             'QQ028 x-questions/a.ts #2: no rationale for the wrong answer a, b, e. Write it, or replace an answer that has none',
+        ]);
+    });
+
+    it('fails a changed question whose intent has no distractors field', () => {
+        const changed = { ...which, c: 'changed', intent };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [changed] }, [which]);
+
+        expect(problems).toEqual([
+            'QQ028 x-questions/a.ts #1: no rationale for the wrong answer a, b, e. Write it, or replace an answer that has none',
         ]);
     });
 
