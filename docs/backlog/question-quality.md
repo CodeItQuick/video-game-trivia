@@ -207,6 +207,106 @@ that a script measures, which is the word count.
 
 ---
 
+### QUIZ-1255 · The skill check passes frontmatter that a YAML parser rejects
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+`validate-question-skills.mjs` reads frontmatter with its own patterns. It passes
+four inputs that the `yaml` package rejects: a double quote inside a double-quoted
+value, a single quote inside a single-quoted value, two `name` keys, and a quote
+that the next line does not close. It counts `description: ""` as a description.
+It reports a problem for valid YAML: a quoted value on two lines, a comment after a
+value, a nested `metadata` key and a flow list. The five skills pass both the script
+and the parser today, so the defect is latent.
+
+**Value alone:** a skill that fails to load also fails the check.
+
+**Acceptance Criteria:**
+- The script fails each of the four invalid inputs, and a test holds each one
+- The script passes each of the four valid inputs, and a test holds each one
+- An empty description is a problem
+- The ticket says if the script uses a YAML parser, and where that parser comes from
+
+---
+
+### QUIZ-1256 · The skill check misses a missing file under four path forms
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+`missingReferences` reports no problem for a missing file when the path starts
+with `examples/`, `evals/`, a skill name or `./`. Real references of two of these
+forms exist: `examples/formats.ts`, and
+`sharpening-quiz-questions/scripts/answer-length-stats.mjs` in
+`converting-a-bank-to-categories`. The script also reports a false problem for a
+path with a `#anchor`, for a path before a `!`, and for a backticked tag such as
+`testing-strategy`, which it reads as a skill. `--root` with no value prints a
+`TypeError` stack. The check for the slots `d` and `f` does not read a `~~~` fence,
+a double-quoted value or two keys on one line. No skill uses those today.
+
+**Value alone:** a skill that names a file that is gone fails the check, and a
+valid skill does not.
+
+**Acceptance Criteria:**
+- A missing file under each of the four path forms is a problem, and a test holds
+  each form
+- A path with an anchor, a path before punctuation and a backticked tag are not
+  problems, and a test holds each one
+- `--root` with no value prints one line that says what is missing, and exits 1
+
+---
+
+### QUIZ-1257 · Six mutants of the skill check pass its tests
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+Six changes to `validate-question-skills.mjs` leave all 18 tests green: the slot
+`f` removed from the pattern, the ` #` check removed, the `PLAIN_START` check
+removed, the problem "belongs to no key" removed, `inFence &&` removed, and
+`domain/scripts` removed from the script folders. The exit code test covers only a
+missing `SKILL.md`, and no test shows that a problem inside a skill exits 1. The
+Shipped note of QUIZ-1194 says that the test has one skill for each failure. That
+is true for the failures that the acceptance criteria name, and false for these.
+
+**Value alone:** a change that weakens the check fails a test.
+
+**Acceptance Criteria:**
+- Each of the six mutants fails one test or more
+- A test shows that a problem inside a skill file makes the command exit 1
+
+---
+
+### QUIZ-1261 · The workflow page routes work that its own rules do not fit
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+`docs/question-quality/workflow.md` sends a work-style item to step 4 and step 5
+and says that each step keeps four answers. A work-style item has no answers, and
+four of the five gates print `0/0` for it. Step 6 names four verdicts, and the page
+routes only keep and reword. The page says "one bank file for each run", and
+`converting-a-bank-to-categories` retags four tier files in one run. The diagram
+shows only step 1 to 2 to 3, and the table lets step 1 go to step 3 or 4.
+`precedence.md` says that the word counts measure brevity, which is false for the
+band spread and the answer length. `keying-a-bank-to-its-ledger` still names "the
+three-word cap". `evidence-based-practice-questions` names its output and next step
+with no rung condition. `sharpening-quiz-questions/SKILL.md` says that the budget
+"is read off" two bank files, and that the scripts "hold no number of their own".
+
+**Value alone:** an agent that follows the page does not meet a step that cannot
+apply to its work.
+
+**Acceptance Criteria:**
+- The page says which steps a work-style item skips
+- The replace and escalate verdicts have a next step, or the page says that
+  QUIZ-1233 owns them
+- The "one bank file" rule names its exception
+- Each stale sentence above is correct or is gone
+
+---
+
 ## E101 — Question Quality Regression Suite
 
 A fixed set of good and bad questions shows whether a change to the tooling finds
@@ -503,6 +603,88 @@ at `c23385a7`, before E90, has the same defect. On 2026-12-22, 26 setups in
 - A setup on two or more lines gets the same word count as the same text on one
   line, and a test proves it
 - The gate fails a file that it cannot read, and does not report 0 words
+- The ticket lists the banks whose flag count changed
+
+---
+
+### QUIZ-1258 · The question gates skip a line that they cannot read
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+QUIZ-1254 made the parser stop on a `setup` that it cannot read. It still skips a
+`question`, an answer or a `format` that it cannot read, counts 0 words, and exits
+0. Six inputs prove it: an answer or a question in backticks, an answer with a
+comment after it, `format: 'scenario' as const`, and `format` with a comment. A
+`setup` that continues with a `+` at the start of the next line is read as its
+first line only, 20 words for 60. With `}, {` on one line, a `format` goes to the
+previous question. A `setup` below its `question` goes to the next question. The
+error for a setup names no file and prints a stack. `format: 'constructor'` stops
+the gate with a `TypeError`. An exception with an empty `reason` excuses a flag,
+and its file is matched with no folder boundary. No bank has one of these lines
+today, so each defect is latent.
+
+**Value alone:** a question that the gate cannot read is an error, and not a pass.
+
+**Acceptance Criteria:**
+- Each input above stops the gate with an error or gets its true word count, and
+  a test holds each one
+- An error names the file and the question
+- An exception with no reason is a problem
+- An exception for `security-questions/junior.ts` does not match
+  `ai-security-questions/junior.ts`
+
+---
+
+### QUIZ-1259 · Mutants of the budget gates pass their tests
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+These changes leave all 70 tests of the gate scripts green. In `exceptionFor`, the
+file is not compared, or the question is not compared. In `formatOf`, an unknown
+format with long answers is measured as short. In both `main` functions, the
+exception is not passed. In `question-friction.mjs:107`, `>` becomes `>=`. In
+`short-form-stats.mjs`, the 25-word stem flag is removed, the sentence count runs
+only for the short form, or the 8-word limit of a bare stem is removed. One test
+name says "four words" for an answer of five. One test filters out three flags of
+its own fixture. The tests of the budget logic read the live `word-budgets.json`,
+so a change to a number by QUIZ-1202 breaks tests of logic that did not change. A
+comment in `short-form-stats.mjs` says that a 2/2 split is not a flag, and it is
+one.
+
+**Value alone:** a change that weakens a gate fails a test.
+
+**Acceptance Criteria:**
+- Each mutant above fails one test or more
+- A test runs each command with a recorded exception, and reads the exit code
+- The boundary tests use a budget that the test supplies
+- The false comment and the false test name are correct
+
+---
+
+### QUIZ-1260 · A prose question with no setup gets no flag for a stem that carries the scenario
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+Before E90, `question-friction.mjs` flagged a question with no setup and a long
+stem: "no setup, stem carries the scenario". `SKILL.md` calls it "the flag that
+matters most". Since QUIZ-1203, a question with prose answers and no `format` is
+standard, and the flag is for the short form only. A one-sentence stem of 20 words
+with no setup now passes `question-friction.mjs` and `short-form-stats.mjs`. The
+budget table of QUIZ-1203 has no row for the words of a question, so the ticket
+did not ask for the flag. The same change removed the shape and band flags from
+533 bank questions with an answer of four or five words. QUIZ-1203 requires that,
+and its Shipped note says so.
+
+**Value alone:** a scenario that is inside the question sentence gets a flag in
+each format.
+
+**Acceptance Criteria:**
+- `word-budgets.json` holds a limit for the words of a question with no setup, for
+  the standard and scenario formats
+- A standard question past that limit with no setup gets the flag
 - The ticket lists the banks whose flag count changed
 
 ---
@@ -1882,3 +2064,10 @@ one is written.
 | QUIZ-1249 | Rank the questions by how much they need a fix | E103 Existing Question Bank Remediation | P1 | No |
 | QUIZ-1250 | Fix one bank as the pilot, and file the other banks from its cost | E103 Existing Question Bank Remediation | P1 | No |
 | QUIZ-1254 | The friction gate reads a setup on two lines as no setup | E90 Improve Question Readability and Natural Language | P2 | Yes |
+| QUIZ-1255 | The skill check passes frontmatter that a YAML parser rejects | E89 Question Authoring Skill Maintenance | P2 | No |
+| QUIZ-1256 | The skill check misses a missing file under four path forms | E89 Question Authoring Skill Maintenance | P2 | No |
+| QUIZ-1257 | Six mutants of the skill check pass its tests | E89 Question Authoring Skill Maintenance | P3 | No |
+| QUIZ-1258 | The question gates skip a line that they cannot read | E90 Improve Question Readability and Natural Language | P2 | No |
+| QUIZ-1259 | Mutants of the budget gates pass their tests | E90 Improve Question Readability and Natural Language | P3 | No |
+| QUIZ-1260 | A prose question with no setup gets no flag for a stem that carries the scenario | E90 Improve Question Readability and Natural Language | P2 | No |
+| QUIZ-1261 | The workflow page routes work that its own rules do not fit | E89 Question Authoring Skill Maintenance | P3 | No |
