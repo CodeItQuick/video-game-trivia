@@ -120,6 +120,7 @@ describe('GET /api/track quiz attempts', () => {
 
         const openTopics = topics.filter(topic => topic.lessonsCompleted !== topic.lessonCount);
         expect(lessonCount - lessonsCompleted).toBe(0);
-        expect({ openTopics, nextLesson }).toEqual({ openTopics: [], nextLesson: null });
+        expect(openTopics).toEqual([]);
+        expect(nextLesson).toBeNull();
     });
 });
