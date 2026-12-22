@@ -215,9 +215,10 @@ function check(folder) {
             console.log(`      ${kind} is overstated, ${severity}: ${explanation} Fix: ${suggestedFix}`);
         }
     }
-    const failed = results.filter(row => !row.passes).length;
-    console.log(`${results.length} question(s) reviewed, ${failed} outside the evidence, ${withoutClaim.length} with no claim`);
-    if (failed > 0) process.exit(1);
+    const outside = results.filter(row => row.flags.length > 0).length;
+    const overstatedOnly = results.filter(row => row.flags.length === 0 && row.overstated.length > 0).length;
+    console.log(`${results.length} question(s) reviewed, ${outside} outside the evidence, ${overstatedOnly} only overstated, ${withoutClaim.length} with no claim`);
+    if (results.some(row => !row.passes)) process.exit(1);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

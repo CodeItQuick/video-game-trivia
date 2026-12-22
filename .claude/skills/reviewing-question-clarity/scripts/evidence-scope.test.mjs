@@ -136,6 +136,12 @@ test('a review with a missing overstatement, or a material one with no fix, is r
     ]);
 });
 
+test('a review with a minor overstatement and no fix is refused', () => {
+    const review = withOverstatement({ kind: 'likelihood', severity: 'minor' });
+
+    assert.deepEqual(scopeProblems(review, QUESTION), ['review names no fix for the likelihood, which is minor']);
+});
+
 test('a review with a design that is not one of the five is refused', () => {
     const review = { ...MATCH, design: { kind: 'survey', basis: 'One company' } };
 
@@ -189,7 +195,7 @@ test('the check exits 1 with the reason for a question outside its evidence', ()
     assert.equal(checked.stdout,
         '#8  fails  ai_code_review-69  observational\n' +
         '      population is wider: The study read one company. Fix: Name the company.\n' +
-        '1 question(s) reviewed, 1 outside the evidence, 0 with no claim\n');
+        '1 question(s) reviewed, 1 outside the evidence, 0 only overstated, 0 with no claim\n');
     assert.equal(checked.status, 1);
 });
 
@@ -199,7 +205,7 @@ test('the check exits 0 for a question inside its evidence', () => {
 
     const checked = run(folder);
 
-    assert.equal(checked.stdout, '#8  passes  ai_code_review-69  observational\n1 question(s) reviewed, 0 outside the evidence, 0 with no claim\n');
+    assert.equal(checked.stdout, '#8  passes  ai_code_review-69  observational\n1 question(s) reviewed, 0 outside the evidence, 0 only overstated, 0 with no claim\n');
     assert.equal(checked.status, 0);
 });
 
@@ -212,8 +218,21 @@ test('the check exits 1 with the reason for a material overstatement', () => {
     assert.equal(checked.stdout,
         '#8  fails  ai_code_review-69  observational\n' +
         '      cause is overstated, material: An association is stated as a cause. Fix: Say what the study found.\n' +
-        '1 question(s) reviewed, 1 outside the evidence, 0 with no claim\n');
+        '1 question(s) reviewed, 0 outside the evidence, 1 only overstated, 0 with no claim\n');
     assert.equal(checked.status, 1);
+});
+
+test('the check exits 0 for a minor overstatement, and prints it', () => {
+    const folder = preparedFolder();
+    answer(folder, withOverstatement({ kind: 'likelihood', severity: 'minor', explanation: 'It says "will".', suggestedFix: 'Say "usually".' }));
+
+    const checked = run(folder);
+
+    assert.equal(checked.stdout,
+        '#8  passes  ai_code_review-69  observational\n' +
+        '      likelihood is overstated, minor: It says "will". Fix: Say "usually".\n' +
+        '1 question(s) reviewed, 0 outside the evidence, 0 only overstated, 0 with no claim\n');
+    assert.equal(checked.status, 0);
 });
 
 test('the check exits 1 while a review is missing, and writes no result', () => {
