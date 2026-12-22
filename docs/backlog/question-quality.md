@@ -1316,6 +1316,10 @@ with no rule id and no JSON.
 **The measure.** One command reports each defect with its rule, its bank, its
 file, its question and its field.
 
+**Reviewed:** 2026-12-22, by `adversarial-pr-review` on `1ac1b51f..9416e5ff`. The report is
+`docs/notes/2026-12-22-e94-adversarial-review.md`. Of 49 findings, 46 stand, and none is a
+blocker. The three major ones are corrected. QUIZ-1279 holds the small ones that stay open.
+
 ### QUIZ-1214 · Read every bank through one reader
 **Type:** Refactor | **Priority:** P0 | **Status:** ✅ Done
 **Shipped:** 2026-12-22. `domain/scripts/read-bank.mjs` is the one reader. Plain Node and
@@ -1387,11 +1391,11 @@ QQ025, an answer that names the position of another answer.
 ### QUIZ-1216 · Find numeric answers that overlap or mix units
 **Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Shipped:** 2026-12-22. `rules/numeric-answers.mjs` holds QQ002, QQ003 and QQ004.
-"LiveBench" fails, and its corrected version passes. On all banks: 34 QQ002 Errors, 0
-QQ003, and 93 QQ004, of which 65 have the severity Review. All 34 overlaps are true, and
+"LiveBench" fails, and its corrected version passes. On all banks: 35 QQ002 Errors, 0
+QQ003, and 140 QQ004, of which 112 have the severity Review. All 35 overlaps are true, and
 QUIZ-1277 holds them. "About X" is one point, so it never gives an Error. A backward
 range that ends at a plain 1, such as "5 to 1", reads as a ratio. Of 20 QQ004 issues, an
-agent judged about 14 true.
+agent judged about 14 true, before the review of the epic added 47 for amounts in words.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.3 and rules
 QQ002 to QQ004. The fixture "LiveBench" of QUIZ-1198 has answer ranges that
@@ -1447,11 +1451,11 @@ by a skim.
 ### QUIZ-1218 · Find vocabulary that only the stem and the key share
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Shipped:** 2026-12-22. `rules/shared-vocabulary.mjs` holds QQ009. On all banks it gives
-690 warnings, and an agent judged 17 of 20 true before its last correction. "Rare" means
+864 warnings. An agent judged 17 of 20 true, and 18 of 20 in the 174 that the review added. "Rare" means
 not in the fixed word lists of the JSON file. The criterion on a different term is met in
 a narrow form: the three wrong answers end with one word that the key lacks. The rule
 does not find a synonym or a different term in another position. It gives no warning
-when a wrong answer has a word of the question that the key lacks.
+when a wrong answer has a word of the question that the key lacks, if that word is not common.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.5 and rule
 QQ009.
@@ -1478,7 +1482,9 @@ command.
 QQ017. QQ015 reads the counts of `stem-stats.mjs`, and also holds the warning on dense
 technical terms. On all banks: 339 QQ010, 27 QQ013, 248 QQ015, 48 QQ016 and 84 QQ017. An
 agent judged 15 of 20, 20 of 27, 18 of 20, 20 of 20 and 10 of 20 true. The report gives
-the sentence length of each part and a reading grade, and the grade decides nothing.
+the sentence length of each part and a reading grade, and the grade decides nothing. QQ017 is
+narrower than its criterion: it finds a short answer whose two parts have no joining word. It
+does not test for a clause, because 8,922 questions have a short noun phrase as an answer.
 **Depends on:** QUIZ-1203, QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.6 and rules
 QQ010, QQ013 and QQ015 to QQ017. `stem-stats.mjs` already counts sentence length,
@@ -1509,7 +1515,8 @@ front of a reviewer.
 QQ020, QQ022, QQ023, QQ024 and QQ026, each with severity Review. One agent, who was not
 blind, read a sample for each rule and judged 14 to 17 of 20 true, and 20 of 30 for QQ022.
 QQ024 is a count. QQ020, QQ023 and QQ026 find one part of their defect. A question that
-two rules or more nominate says so in its message: 221 questions.
+two rules or more nominate says so in its message: 233 questions. The review of the epic made
+QQ011 and QQ020 wider, to 619 and 280 questions.
 Four ids have no rule, because no signal found a true defect in more than about one of
 four questions: QQ014 (3 of 11), QQ018 (5 of 20), QQ019 (5 of 20, and 8 of 40 by chance)
 and QQ021 (2 of 20). The blind review finds those defects. The precision against the set
@@ -1540,14 +1547,14 @@ be defective.
 
 ---
 
-### QUIZ-1277 · Separate the answers of 34 questions that overlap
+### QUIZ-1277 · Separate the answers of 35 questions that overlap
 **Type:** Bug | **Priority:** P2
 **Depends on:** QUIZ-1216
-**Discovered by:** rule QQ002 on 2026-12-22, on all 11,345 bank questions. I read the 34
-results, and each overlap is true.
+**Discovered by:** rule QQ002 on 2026-12-22, on all 11,345 bank questions. I read the
+results, and each overlap is true. The review of E94 found the 35th.
 
 A player who picks "Over 90 percent" also picks a value of the key "Over 15 percent", so
-the key and a wrong answer can both be true. In 24 of the 34, the key overlaps. In 10,
+the key and a wrong answer can both be true. In 24 of the 35, the key overlaps. In 11,
 only two wrong answers overlap. The command below lists them, and `check-questions`
 does not run this rule, so no build fails today.
 
@@ -1581,6 +1588,40 @@ on the screen.
 - No explanation speaks of an answer that the question does not have
 - A rule of `question-rules.mjs` finds both cases, and the ticket gives its count
 - Each changed explanation passes the explanation review of `reviewing-question-clarity`
+
+---
+
+### QUIZ-1279 · Small gaps stay in the question rules
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of E94 on 2026-12-22
+(`docs/notes/2026-12-22-e94-adversarial-review.md`). A second agent confirmed each one.
+
+A rule is silent in these cases:
+
+- QQ004: "An hour" is not a number, in about 32 answers. It also misses mixed units when
+  words stand beside the number, in 8 questions.
+- QQ005: "can" after a noun is not a qualifier, in about 40 questions. A plain `can` in the
+  list is wrong, because "an error that a client can query" is an ability.
+- QQ010: "SLO report" and ", a page wakes" count as definitions, in about 12 questions.
+- QQ012: each word with a capital, such as JavaScript, counts as the name of the benchmark.
+  In a sample of 20 silent questions, about 16 had no name.
+- QQ031: an approval stays when only the evidence claims change.
+
+A rule is wrong in these cases:
+
+- QQ013: one negative in each of two clauses gives a warning, in 4 of 27.
+- QQ015: a block of code joins two sentences. No bank has one today.
+
+The reader uses only the first of two lists in one file, and it changes an import line
+inside a template literal. No bank has either. No command test has an accepted question,
+and some mutants of `numeric-answers.mjs` still pass its tests.
+
+**Value alone:** each corrected case is one more defect that a command finds, or one false
+warning less.
+
+**Acceptance Criteria:**
+- Each case above has a test, or this ticket says why the rule keeps it
+- The ticket gives the count of each changed rule before and after
 
 ---
 
@@ -2781,5 +2822,6 @@ one is written.
 | QUIZ-1273 | The review counter keeps the last result in folder order, and not the newest | E95 Independent Question Clarity Review | P3 | No |
 | QUIZ-1274 | The reviewer brief accepts two clearly wrong answers, and the writing rules do not | E95 Independent Question Clarity Review | P2 | Yes |
 | QUIZ-1276 | Four corrected fixtures have fewer than two credible wrong answers | E95 Independent Question Clarity Review | P2 | Yes |
-| QUIZ-1277 | Separate the answers of 34 questions that overlap | E94 Automated Question Quality Analysis | P2 | No |
+| QUIZ-1277 | Separate the answers of 35 questions that overlap | E94 Automated Question Quality Analysis | P2 | No |
 | QUIZ-1278 | Old explanations speak of an answer that the player does not see | E94 Automated Question Quality Analysis | P2 | No |
+| QUIZ-1279 | Small gaps stay in the question rules | E94 Automated Question Quality Analysis | P3 | No |
