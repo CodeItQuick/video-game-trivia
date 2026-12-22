@@ -13,7 +13,7 @@ Hunted: 7 chunks, 27 findings. After the merge of duplicates: 20 claims,
         17 stand, 3 refuted.
 ```
 
-QUIZ-1228 stays open until the findings against QQ033 are fixed, filed or accepted.
+The findings against QQ033 kept QUIZ-1228 open. All 15 are now fixed: see "What was done".
 QUIZ-1227 is done: its findings are a test gap and two wrong sentences.
 
 ## Stand: QQ033 gives an Error that its own contract does not allow
@@ -86,6 +86,27 @@ exits 1.
   design.
 - An empty `basis` for an `unknown` design is refused. Refuted: the schema refuses every
   empty text on purpose, and the template asks for words.
+
+## What was done
+
+On 2026-12-22, after the review. No fresh agent reviewed these fixes.
+
+- 1 to 3: fixed first, in `afdb0cdb` and `36b4e312`. The fix of 3 stopped the rule from reading "44 of
+  61." at the end of a sentence, which made the correct key of `principal-api-architect.ts` #63 an
+  Error. That is fixed also.
+- 4: QQ033 gives a Warning and no Error. The rule cannot see that a number measures something else.
+- 5: a word that ends in "n't", and "cannot", negate a number.
+- 6: the tolerance is a fraction of the measured number, as the header said.
+- 7: "by 20 percent" is a relative change, and "by 61 percent of the teams" is a share.
+- 8: "60 of the 100 prompts" is a share of prompts. The name of a whole also stops at a word such as "and".
+- 9: a wrong answer is compared when it or the key names no noun, or when both name the same one.
+- 10: a version needs a number, so "Copilot" and "version control" hide no date review. A claim with
+  "No model generation applies", "no LLM" or a clinical prediction model asks for no date.
+- 11: a `%` needs no word boundary after it.
+- 12: each listed mutation now fails a test. So do 18 more, one or more for each fix above.
+- 13 to 15: two tests, a summary line that counts "only overstated" apart, and the two sentences.
+
+On all banks, QQ033 went from 3 Errors and 447 Reviews to 2 Warnings and 465 Reviews.
 
 ## Not reviewed
 
