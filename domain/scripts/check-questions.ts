@@ -64,9 +64,17 @@ function questionsAt(gitReference: string, current: BankFile): RawQuestion[] {
         return [];
     }
     const now = readFileSync(path.join(SRC, current.file), 'utf8');
-    if (withoutCarriageReturns(now) === withoutCarriageReturns(text)) {return current.questions;}
-    const folder = mkdtempSync(path.join(tmpdir(), 'bank-at-ref-'));
-    const copy = path.join(folder, path.basename(pathInRepository));
+    const isSameText = withoutCarriageReturns(now) === withoutCarriageReturns(text);
+    return isSameText ? current.questions : questionsOfText(text);
+}
+
+/**
+The questions of bank text that is not a file of domain/src. The copy is in the
+temporary folder, where no package.json makes it an ES module.
+*/
+function questionsOfText(text: string): RawQuestion[] {
+    const folder = mkdtempSync(path.join(tmpdir(), 'bank-copy-'));
+    const copy = path.join(folder, 'bank.ts');
     writeFileSync(copy, text);
     return questionsOf(copy);
 }
@@ -78,7 +86,8 @@ if (keysAt !== -1) {
         console.error(`--keys needs a bank file, and '${process.argv[keysAt + 1] ?? ''}' is not one`);
         process.exit(1);
     }
-    for (const [index, raw] of questionsOf(bankFile).entries()) {console.log(`#${index + 1}  ${keyOf(raw)}  ${raw.question}`);}
+    const numbered = questionsOfText(readFileSync(bankFile, 'utf8')).entries();
+    for (const [index, raw] of numbered) {console.log(`#${index + 1}  ${keyOf(raw)}  ${raw.question}`);}
     process.exit(0);
 }
 
