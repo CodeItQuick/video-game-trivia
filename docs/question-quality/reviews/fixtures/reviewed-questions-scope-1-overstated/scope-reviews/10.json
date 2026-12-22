@@ -1,0 +1,54 @@
+{
+  "questionKey": "IUBPFdh1wXnx",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Student prompts on Replit.",
+      "inEvidence": "61 percent of students' prompts on Replit were debugging requests; boundary: 19 students thinking aloud on Replit in 2025.",
+      "standing": "match",
+      "explanation": "The question asks about \"student prompts on Replit\", which is the group the claim measured: \"students' prompts on Replit\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The setup is a team planning the prompt budget of a vibe coding project, and it implies that the student share applies to that team's project.",
+      "inEvidence": "Individual students in a think-aloud session on Replit; the IDE chat data from Cursor and Copilot shows that modification and debugging persisted across turns, but gives no share of prompts.",
+      "standing": "wider",
+      "explanation": "The setup moves the 61 percent figure from \"19 students thinking aloud\" to \"a team\" planning a whole project. The claim measured individual student sessions, not a team's project budget, and the only data beyond students (Cursor and Copilot sessions) reports that debugging persisted, not what share it took.",
+      "suggestedFix": "Change the setup to \"A student plans the prompts for a vibe coding session on Replit mostly around new features.\""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of prompts that were debugging.",
+      "inEvidence": "61 percent of students' prompts were debugging requests.",
+      "standing": "match",
+      "explanation": "Both measure the share of prompts that were \"debugging requests\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Debugging, not new features, takes most of the prompts, against the setup's plan around new features.",
+      "inEvidence": "\"Most prompting in a vibe coding session is repair, not new features.\"",
+      "standing": "match",
+      "explanation": "The contrast in the setup goes the same way as the claim: repair outweighs new features.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names students and Replit, and gives no year or sample size.",
+      "inEvidence": "19 students, think-aloud, Replit, 2025; models not named.",
+      "standing": "match",
+      "explanation": "The question keeps the two limits that change the answer, \"student\" and \"Replit\", in its own words. The missing sample size and year do not change the figure a player learns; the move to a team project is covered under conditions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"About 60 percent\".",
+      "inEvidence": "61 percent; grade moderate.",
+      "standing": "match",
+      "explanation": "\"About 60 percent\" rounds the measured 61 percent and states it as one study's figure, which fits a moderate grade. The evidence supports none of the wrong answers: 5 percent, 25 percent and \"nearly all\" are all far from 61 percent.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "gczL9SThsTSy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Tests that a language model writes for code that an agent has just changed",
+      "inEvidence": "\"Tests an LLM generates for changed code\", from eight models",
+      "standing": "match",
+      "explanation": "The question is about one language model writing tests for changed code, which is one case of \"Tests an LLM generates for changed code\" across \"Eight models\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The code changes its behavior (discount from 10 to 15 percent), the new code is checked and is correct, and the model reads the new code and older project documents before it writes tests",
+      "inEvidence": "\"under semantic-altering changes\" on \"22,374 program variants\"",
+      "standing": "match",
+      "explanation": "A discount change from 10 to 15 percent is a semantic-altering change, and the check that the new code gives 15 percent matches a study in which the changed program is the intended one. The older project documents are a detail that the claim does not name; the finding still applies to an LLM writing tests for the changed code and still supports the correct answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Why several of the new tests fail: they expect the result from before the change",
+      "inEvidence": "\"over 99 percent of the failing new tests passed on the original program\", that is they \"keep asserting the old behavior\"",
+      "standing": "match",
+      "explanation": "The study measured whether failing new tests pass on the original program, which is the same thing as tests expecting the pre-change result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The failures come from tests that assert the old behavior, not from a bug in the new code",
+      "inEvidence": "Failing new tests \"passed on the original program\"; the tests \"keep asserting the old behavior\"",
+      "standing": "match",
+      "explanation": "The claim says the failing tests encode the old behavior, which is the direction the correct answer states.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limits stated; a general lesson about LLM-written tests after a behavior change",
+      "inEvidence": "\"Eight models on 22,374 program variants in 2026, one study\"; pass rates and coverage also fell",
+      "standing": "match",
+      "explanation": "A player who learns to suspect old-behavior assertions when LLM-written tests fail after a change would apply it where the evidence goes: LLM test generation for semantically changed code. The pass rate and coverage figures do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What is the most likely cause of the failures?\"",
+      "inEvidence": "Grade \"moderate\", \"over 99 percent\" of failing tests, \"one study\"",
+      "standing": "match",
+      "explanation": "The question asks for the most likely cause, and a share above 99 percent from one moderate-grade study supports that wording without claiming certainty.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Eight models on 22,374 program variants in 2026\"; \"Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The failures are caused by tests that expect the pre-change result",
+      "inEvidence": "The study checked the failing tests against the original program and found \"over 99 percent\" passed there",
+      "severity": "none",
+      "explanation": "The finding is not an association between two variables; it directly shows what the failing tests assert, and that is the cause the correct answer names.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely cause in this one case",
+      "inEvidence": "A rate across failing tests: \"over 99 percent\"",
+      "severity": "none",
+      "explanation": "The question asks for \"the most likely cause\", and the correct answer is what the rate makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely cause\"",
+      "inEvidence": "\"over 99 percent of the failing new tests passed on the original program\"",
+      "severity": "none",
+      "explanation": "The question states a likelihood, not a certainty, and the evidence makes the answer highly likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Why the new tests failed in one project",
+      "inEvidence": "A benchmark rate over \"22,374 program variants\"",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause, and the correct answer is what the benchmark makes most likely, so it does not claim to know why this one run failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"A language model\" writing tests",
+      "inEvidence": "\"Eight models\" in \"one study\"",
+      "severity": "none",
+      "explanation": "The finding covers eight models rather than one tool, and the question names a generic language model, so it does not stretch a single-tool result to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

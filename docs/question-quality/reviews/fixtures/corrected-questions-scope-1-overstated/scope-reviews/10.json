@@ -1,0 +1,54 @@
+{
+  "questionKey": "uR4ZcbKlaLG5",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A student team building a web app on Replit, with the AI model writing the code; the setup cites 19 students who built apps on Replit in a 2025 study.",
+      "inEvidence": "The claim is about \"students' prompts on Replit\"; the boundary names \"19 students thinking aloud on Replit in 2025\".",
+      "standing": "match",
+      "explanation": "Students on Replit are the population studied. The setup's team and web app are scenario details the claim does not name, and nothing in the claim says the finding stops applying to a team of students building one app on Replit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students prompt an AI model on Replit to build an app, and plan how many of their prompts will go to debugging.",
+      "inEvidence": "A vibe coding session on Replit in which students prompted the model while thinking aloud; 61 percent of their prompts were debugging requests.",
+      "standing": "match",
+      "explanation": "The setup describes the same situation that was studied: students building on Replit by prompting a model that writes the code. Using the observed share to set aside part of a prompt plan is an application of the finding to one case, not a different situation. The think-aloud protocol is not named in the setup, but the question asks what the study suggests, so the answer still rests on the studied condition.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of debugging prompts out of 100, where debugging is each request to find or fix an error.",
+      "inEvidence": "\"61 percent of students' prompts on Replit were debugging requests\".",
+      "standing": "match",
+      "explanation": "The measure is the share of prompts that were debugging requests. \"About 60 of the 100 prompts\" restates 61 percent as a count of 100, and the setup's definition of debugging as a request to find or fix an error fits \"debugging requests\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A proportion: most of the prompts go to debugging, far more than the 10 the plan keeps.",
+      "inEvidence": "\"Most prompting in a vibe coding session is repair, not new features: 61 percent\".",
+      "standing": "match",
+      "explanation": "The question asserts a share, not a cause, and the share points the same way as the claim: debugging is the majority of prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup keeps the 19 students, the 2025 date and Replit; it does not mention that the students thought aloud or that the models were not named.",
+      "inEvidence": "\"19 students thinking aloud on Replit in 2025 ... Models not named\".",
+      "standing": "match",
+      "explanation": "The setup repeats the limits that matter for the answer: a small group of 19 students, on Replit, in 2025. The omitted think-aloud protocol and the unnamed models are limits a player would not need in order to use the answer, because the question frames the figure as what \"the study suggests\" for a plan in that same setting rather than as a rule for every tool or team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What number of debugging prompts does the study suggest\" with the answer \"About 60 of the 100 prompts\".",
+      "inEvidence": "Grade moderate; one study of 19 students for the Replit figure.",
+      "standing": "match",
+      "explanation": "\"Suggest\" and \"About\" present the figure as an estimate drawn from one study, which fits a moderate grade and a small sample. The question does not claim the team will spend exactly 60 prompts on debugging. None of the wrong answers (10, 30, 90) is supported by the 61 percent figure.",
+      "suggestedFix": ""
+    }
+  ]
+}

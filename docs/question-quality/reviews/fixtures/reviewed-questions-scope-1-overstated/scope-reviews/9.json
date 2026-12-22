@@ -1,0 +1,54 @@
+{
+  "questionKey": "4B7LZ2/hNgUX",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The published privacy policies of six frontier AI developers, read by a procurement team comparing vendors.",
+      "inEvidence": "The privacy policies of all six US frontier AI developers, for their 2025 consumer products.",
+      "standing": "match",
+      "explanation": "\"six frontier developers' policies\" names the same six developers and the same artifact, their privacy policies. Leaving out \"US\" does not move the answer to another group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Procurement comparing AI vendors, the situation in which an organization chooses a provider and its terms.",
+      "inEvidence": "\"Policy analysis of 2025 consumer products\"; \"enterprise or API terms were not analyzed\".",
+      "standing": "wider",
+      "explanation": "The setup puts the finding in a vendor purchase, where the terms that govern the organization's data are usually the enterprise or API terms. The boundary says those terms \"were not analyzed\", so the finding covers the consumer policies only and does not show that the terms procurement relies on lack essential details.",
+      "suggestedFix": "Change the setup to a consumer case, for example: \"A team checks how consumer AI chat apps handle chat data by reading the providers' published privacy policies.\""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the policies contain the essential details.",
+      "inEvidence": "\"their privacy policies often lack essential information\".",
+      "standing": "match",
+      "explanation": "\"Policies often lacked essential details\" restates the measured outcome, the completeness of the policy text, not a claim about data practice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The policies are missing details, not complete.",
+      "inEvidence": "The policies \"often lack essential information\"; the developers train on chat data by default and some retain it indefinitely.",
+      "standing": "match",
+      "explanation": "The correct answer goes the same way as the claim. Each wrong answer is the opposite of a part of the claim (training by default, incomplete information, indefinite retention), so the evidence supports none of them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is named; the lesson a player takes is that reading AI vendors' published policies for procurement leaves essential details missing.",
+      "inEvidence": "Consumer products from 2025 only; \"enterprise or API terms were not analyzed\"; the analysis grades what providers do \"as written\".",
+      "standing": "wider",
+      "explanation": "In the procurement frame a player would apply the lesson to the enterprise and API contracts that a purchase rests on, which is exactly where the boundary says the evidence does not go.",
+      "suggestedFix": "Say \"consumer\" in the question: \"What did an analysis of six frontier developers' consumer privacy policies find?\""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"often lacked\", a hedged frequency rather than \"always\".",
+      "inEvidence": "Grade \"moderate\"; the claim says \"often lack\".",
+      "standing": "match",
+      "explanation": "The answer keeps the claim's own hedge \"often\" and states a written-policy finding, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ]
+}

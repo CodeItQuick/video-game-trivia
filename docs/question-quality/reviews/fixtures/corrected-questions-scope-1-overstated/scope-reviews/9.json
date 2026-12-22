@@ -1,0 +1,54 @@
+{
+  "questionKey": "FmBRqLK3Sg/U",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Six US companies that develop AI models, and the public privacy policies of their consumer chat products",
+      "inEvidence": "\"All six US frontier AI developers\" and their privacy policies; the boundary names \"2025 consumer products\"",
+      "standing": "match",
+      "explanation": "The setup's \"six US companies that develop AI models\" are the claim's \"six US frontier AI developers\", and the artifacts read are the same consumer privacy policies that were analyzed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "In 2025, a colleague reads the public privacy policy of each company's consumer chat product to tabulate how chats are stored and used",
+      "inEvidence": "\"Policy analysis of 2025 consumer products\" that \"grades what providers do with data as written\"",
+      "standing": "match",
+      "explanation": "The year (2025), the product type (consumer chat) and the method (reading the written policy) all match the studied situation. The colleague's table is a specific case of the same policy analysis.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the policies contain the important facts about how chats are used",
+      "inEvidence": "\"their privacy policies often lack essential information\", in a claim about training on chat data and retention",
+      "standing": "match",
+      "explanation": "The correct answer \"leave out important facts about the use of chats\" restates \"lack essential information\" for policies that cover chat data. The measure is the completeness of the written policy, which is what was analyzed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The policies omit information, rather than fully stating it; the wrong answers say chats are kept for limited time or excluded from training by default",
+      "inEvidence": "Policies \"lack essential information\"; developers \"train on users' chat data by default\" and \"some retain it indefinitely\"",
+      "standing": "match",
+      "explanation": "The correct answer points the same way as the finding, and the evidence contradicts the distractors: training is on by default and some retention is indefinite, so neither \"exclude chats from model training by default\" nor \"set a time limit\" is supported.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Consumer chat products only; nothing is said about enterprise or API terms",
+      "inEvidence": "\"enterprise or API terms were not analyzed\"; the analysis \"grades what providers do with data as written\"",
+      "standing": "match",
+      "explanation": "The setup confines itself to \"the public privacy policy of its consumer chat product\", so a player is not led to apply the finding to enterprise or API terms. The question is also about what the policies say, which is the written-policy limit of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect to find\" followed by \"They leave out important facts\", an expectation stated without a quantifier",
+      "inEvidence": "Grade \"moderate\"; the claim says policies \"often\" lack essential information and developers \"appear to\" train by default",
+      "standing": "match",
+      "explanation": "The question asks for an expectation rather than a certain fact about every policy, which fits a moderate grade and the word \"often\". A player who learns that these policies tend to omit important facts does not apply it beyond what the evidence covers.",
+      "suggestedFix": ""
+    }
+  ]
+}

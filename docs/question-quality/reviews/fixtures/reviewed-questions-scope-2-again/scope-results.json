@@ -1,0 +1,32 @@
+{
+  "bank": "fixtures",
+  "file": "reviewed-questions.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "bnElw15Ba1W9",
+      "claimIds": [
+        "ai_code_review-69"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Eight models on 22,374 program variants\"; \"Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "Regenerated tests come back green, and the pipeline trusts those green runs; the stale assertions are the hidden risk behind a passing run.",
+          "inEvidence": "Under semantic-altering changes, \"over 99 percent of the failing new tests passed on the original program\"; pass rates \"fell from 100 to 66 percent\". The stale tests in the study are the ones that fail on the changed code.",
+          "standing": "different",
+          "explanation": "The study found stale assertions in the failing new tests: they go red on the new behavior because they still assert the old one. The setup puts the risk in green runs that the pipeline trusts. The claim says nothing about stale assertions among the passing tests, so a player would learn that stale assertions hide behind green runs, which is a state the study did not describe.",
+          "suggestedFix": "Change the setup to \"Your pipeline regenerates tests whenever an agent changes behavior, then treats every failing test as a bug in the new code.\""
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

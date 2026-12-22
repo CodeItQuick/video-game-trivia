@@ -1,0 +1,67 @@
+{
+  "bank": "fixtures",
+  "file": "overstated-questions.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "47aaQjWI+U7p",
+      "setup": "Your team raises the share of changes that get a code review from 60 to 95 percent.",
+      "question": "What does research show that this change does to the defects of your next release?",
+      "correctAnswer": "It lowers them, because review coverage drives defects down",
+      "wrongAnswers": [
+        "It leaves them as they are",
+        "It raises them, because reviews slow each release",
+        "It moves them to the release after the next one"
+      ],
+      "claims": [
+        {
+          "id": "code_quality-02",
+          "claim": "Code review coverage, reviewer participation and reviewer expertise are each significantly associated with post-release defect density",
+          "grade": "strong",
+          "boundary": "Observational, so association not causation; open-source projects (Qt, VTK, ITK)"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "Q3FKGEsITNzX",
+      "setup": "Your colleague reviews an assertion that an LLM wrote for a unit test. The assertion is wrong.",
+      "question": "What will your colleague conclude about the assertion?",
+      "correctAnswer": "That the assertion is correct",
+      "wrongAnswers": [
+        "That the assertion is wrong",
+        "That the assertion needs a second test",
+        "That the assertion is too long to judge"
+      ],
+      "claims": [
+        {
+          "id": "ai_code_review-19",
+          "claim": "Programmers judge incorrect LLM-generated assertions far worse than correct ones, 49 against 74 percent accuracy, with the same confidence in both",
+          "grade": "moderate",
+          "boundary": "A controlled experiment with 86 Python programmers and a think-aloud follow-up, 2026"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "ID5UgTahiEGY",
+      "setup": "A coding assistant suggested a one-line change to your Java service. The line holds a bug that is common in open-source Java.",
+      "question": "What caused the bug in this line?",
+      "correctAnswer": "The model copied a familiar wrong line from its training data",
+      "wrongAnswers": [
+        "The prompt was too short to describe the change",
+        "The sampling temperature of the model was too high",
+        "The file was too long for the context of the model"
+      ],
+      "claims": [
+        {
+          "id": "ai_code_review-04",
+          "claim": "Codex produced known single-statement bugs verbatim about twice as often as the known correct statement",
+          "grade": "moderate",
+          "boundary": "Codex and similar 2022 models on the ManySStuBs4J corpus of Java one-line bugs. It shows that a model can reproduce a familiar wrong line, not a rate for current tools"
+        }
+      ]
+    }
+  ]
+}

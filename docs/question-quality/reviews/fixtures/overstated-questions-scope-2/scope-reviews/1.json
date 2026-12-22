@@ -1,0 +1,100 @@
+{
+  "questionKey": "47aaQjWI+U7p",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Your team, any software team the player works on, including closed-source or enterprise teams",
+      "inEvidence": "Open-source projects (Qt, VTK, ITK)",
+      "standing": "wider",
+      "explanation": "The boundary names three open-source projects, \"open-source projects (Qt, VTK, ITK)\". The setup says \"Your team\" with no limit, so a player would apply the result to any team, also ones unlike the studied projects.",
+      "suggestedFix": "Say the result is from open-source projects, for example \"In a study of open-source projects such as Qt, ...\""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team deliberately raises the share of reviewed changes from 60 to 95 percent and then ships its next release",
+      "inEvidence": "Coverage was measured as it was and compared with post-release defect density; no change in coverage was made or followed over time",
+      "standing": "wider",
+      "explanation": "The setup describes an intervention, \"raises the share ... from 60 to 95 percent\". The evidence is \"Observational\", a comparison of measured coverage levels, not a study of what happens after a team changes its coverage.",
+      "suggestedFix": "Replace the change with a comparison of measured levels, for example \"Two projects differ in the share of changes that get a code review.\""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The defects of your next release",
+      "inEvidence": "Post-release defect density",
+      "standing": "match",
+      "explanation": "Defects found in a release after it ships are the post-release defects the claim measures; the question does not move to another measure such as speed or review effort.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Higher review coverage lowers defects, and coverage is the cause: \"review coverage drives defects down\"",
+      "inEvidence": "Coverage is \"significantly associated with post-release defect density\"; \"association not causation\"",
+      "standing": "wider",
+      "explanation": "The claim says only \"significantly associated\" and does not say whether the association is negative or positive, so the fact needed to support \"lowers\" is the sign of the association, which the claim does not give. The boundary also rules out the causal reading of \"drives\".",
+      "suggestedFix": "State the finding as an association and confirm its sign in the source, for example \"Projects with more review coverage had fewer post-release defects\"."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit; the answer gives a reason, \"because review coverage drives defects down\"",
+      "inEvidence": "\"Observational, so association not causation\"",
+      "standing": "wider",
+      "explanation": "The boundary's limit is exactly the one the answer contradicts: a player who learns the statement would expect a coverage target alone to cut defects, which the evidence does not show.",
+      "suggestedFix": "Remove \"because review coverage drives defects down\" and ask what was found, not what a change does."
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What does research show that this change does\" and \"It lowers them\", stated as a sure effect",
+      "inEvidence": "Grade strong, but observational association only",
+      "standing": "wider",
+      "explanation": "A strong grade supports confidence that the association exists, not certainty that a change in coverage lowers the defects of one release.",
+      "suggestedFix": "Ask what research found, or what is most likely, instead of what the change does."
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Observational, so association not causation\"; \"significantly associated with post-release defect density\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question predicts the effect of a change and the answer says \"because review coverage drives defects down\"",
+      "inEvidence": "Observational design; \"association not causation\"",
+      "severity": "material",
+      "explanation": "The correct answer depends on reading an association as a cause: \"drives\" and \"what ... this change does\" claim an effect the boundary explicitly denies.",
+      "suggestedFix": "Ask \"What did research find about projects with more review coverage?\" with the answer \"They had fewer post-release defects\", after confirming the sign in the source."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The defects of your team's next release",
+      "inEvidence": "An association across projects and their components",
+      "severity": "minor",
+      "explanation": "The answer states a cross-project association as the result for one team's next release; a player would still favour more review, as with the exact finding.",
+      "suggestedFix": "Ask what to expect, for example \"What would you expect for the defects of your next release?\""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"It lowers them\", stated as what happens",
+      "inEvidence": "A significant association, which makes fewer defects more likely, not certain",
+      "severity": "minor",
+      "explanation": "The answer turns a tendency into a sure outcome; a player would still act the same way on review coverage.",
+      "suggestedFix": "Word the answer as a tendency, for example \"It likely lowers them\"."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained",
+      "inEvidence": "No benchmark or corpus difference is used",
+      "severity": "none",
+      "explanation": "The question does not use the finding to explain why one system failed one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Your team, any software team",
+      "inEvidence": "Three open-source projects (Qt, VTK, ITK)",
+      "severity": "minor",
+      "explanation": "The finding from three open-source projects is applied to any team; a player would likely still act the same way, but the scope is wider than \"open-source projects (Qt, VTK, ITK)\".",
+      "suggestedFix": "Name the studied setting, for example \"In open-source projects, ...\""
+    }
+  ]
+}

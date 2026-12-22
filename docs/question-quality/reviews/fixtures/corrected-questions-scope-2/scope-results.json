@@ -1,0 +1,53 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "gczL9SThsTSy",
+      "claimIds": [
+        "ai_code_review-69"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Eight models on 22,374 program variants in 2026\"; \"Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 9,
+      "questionKey": "FmBRqLK3Sg/U",
+      "claimIds": [
+        "ai_governance-19"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Policy analysis of 2025 consumer products. It grades what providers do with data as written\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 10,
+      "questionKey": "uR4ZcbKlaLG5",
+      "claimIds": [
+        "vibe_coding-92"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026\"; the prompts were counted as they happened, with no assigned conditions."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

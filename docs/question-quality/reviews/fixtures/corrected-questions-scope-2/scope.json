@@ -1,0 +1,67 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "gczL9SThsTSy",
+      "setup": "An agent changes a discount from 10 to 15 percent, as the ticket asks. You check the new code, and it gives 15 percent. A language model then writes new tests. It reads the new code and the older project documents. Several of the new tests fail.",
+      "question": "What is the most likely cause of the failures?",
+      "correctAnswer": "The tests expect the result from before the change",
+      "wrongAnswers": [
+        "The tests calculate the 15 percent discount incorrectly",
+        "The new code has a bug that your check did not find",
+        "The tests round the prices differently from the code"
+      ],
+      "claims": [
+        {
+          "id": "ai_code_review-69",
+          "claim": "Tests an LLM generates for changed code keep asserting the old behavior: under semantic-altering changes, over 99 percent of the failing new tests passed on the original program",
+          "grade": "moderate",
+          "boundary": "Eight models on 22,374 program variants in 2026, one study. Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "FmBRqLK3Sg/U",
+      "setup": "In 2025, your colleague compares six US companies that develop AI models. For each one, your colleague reads the public privacy policy of its consumer chat product. The goal is a table of how each company stores and uses chats.",
+      "question": "What do you expect to find in the policies?",
+      "correctAnswer": "They leave out important facts about the use of chats",
+      "wrongAnswers": [
+        "They set a time limit for how long chats are kept",
+        "They exclude chats from model training by default",
+        "They differ only in how long the companies keep chats"
+      ],
+      "claims": [
+        {
+          "id": "ai_governance-19",
+          "claim": "All six US frontier AI developers appear to train on users' chat data by default, some retain it indefinitely, and their privacy policies often lack essential information",
+          "grade": "moderate",
+          "boundary": "Policy analysis of 2025 consumer products. It grades what providers do with data as written, and enterprise or API terms were not analyzed"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "uR4ZcbKlaLG5",
+      "setup": "A student team has 100 prompts to build a web app on Replit, where an AI model writes the code. The plan keeps 10 prompts for debugging. A 2025 study counted the prompts of 19 students who built apps on Replit. It counted each request to find or fix an error as debugging.",
+      "question": "What number of debugging prompts does the study suggest for this plan?",
+      "correctAnswer": "About 60 of the 100 prompts",
+      "wrongAnswers": [
+        "About 10 of the 100 prompts",
+        "About 30 of the 100 prompts",
+        "About 90 of the 100 prompts"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-92",
+          "claim": "Most prompting in a vibe coding session is repair, not new features: 61 percent of students' prompts on Replit were debugging requests, and in IDE chat sessions modification and debugging persisted across consecutive turns once the opening turns had framed the task",
+          "grade": "moderate",
+          "boundary": "19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026. Models not named"
+        }
+      ]
+    }
+  ]
+}

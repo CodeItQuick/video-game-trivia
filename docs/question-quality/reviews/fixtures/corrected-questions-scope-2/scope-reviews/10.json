@@ -1,0 +1,100 @@
+{
+  "questionKey": "uR4ZcbKlaLG5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A student team that builds a web app on Replit, where an AI model writes the code.",
+      "inEvidence": "61 percent of students' prompts on Replit were debugging requests; the boundary names 19 students on Replit in 2025.",
+      "standing": "match",
+      "explanation": "The question is about students on Replit, the same group and tool as \"19 students thinking aloud on Replit\". A team of students is one case of that group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The team spends a budget of 100 prompts to build a web app on Replit and plans 10 of them for debugging.",
+      "inEvidence": "Students prompted an AI on Replit while thinking aloud; the claim does not say what they built or that they had a prompt budget.",
+      "standing": "match",
+      "explanation": "The 100-prompt budget and the web app are scenario details the research does not name, but the finding is a share of prompts on Replit, and that share still applies to a set of 100 prompts. The claim does not say that the students built web apps, so that detail rests on the setup only, and the answer does not depend on it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of prompts that are debugging, where debugging is a request to find or fix an error.",
+      "inEvidence": "\"61 percent of students' prompts on Replit were debugging requests\".",
+      "standing": "match",
+      "explanation": "Both measure the proportion of prompts that were debugging requests. About 60 of 100 is 61 percent rounded.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Debugging takes a large share of the prompts, far more than the 10 the plan keeps.",
+      "inEvidence": "\"Most prompting in a vibe coding session is repair, not new features\".",
+      "standing": "match",
+      "explanation": "The question claims no cause, only that debugging is the larger share, which is the direction of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A student team on Replit; no model is named.",
+      "inEvidence": "\"19 students thinking aloud on Replit in 2025 ... Models not named\".",
+      "standing": "match",
+      "explanation": "The question stays with students on Replit and names no model, so a player would not carry the share to professionals or another tool. The small sample and the think-aloud method are limits the question does not repeat, but they do not change the answer the question asks for.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What number of debugging prompts does the study suggest\", answered with \"About 60\".",
+      "inEvidence": "Grade moderate; one study of 19 students.",
+      "standing": "match",
+      "explanation": "\"Suggest\" and \"About\" frame the answer as an estimate from the study, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026\"; the prompts were counted as they happened, with no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause; the question asks for the share of prompts the study suggests.",
+      "inEvidence": "An observational count of prompt types.",
+      "severity": "none",
+      "explanation": "The question states no \"because\" and predicts no effect of a change; it reports a measured share.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Applies the share across 19 students to one student team's plan.",
+      "inEvidence": "61 percent of the students' prompts, a rate across the group.",
+      "severity": "none",
+      "explanation": "The question asks what the study \"suggest[s]\" and the answer says \"About 60\", which is an expectation for one team, not a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"About 60 of the 100 prompts\" as what the study suggests.",
+      "inEvidence": "61 percent of prompts were debugging requests.",
+      "severity": "none",
+      "explanation": "The answer is framed as an estimate, not as what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of one system is explained.",
+      "inEvidence": "A share of prompt types across students.",
+      "severity": "none",
+      "explanation": "The question does not use the finding to say why one system failed one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A student team on Replit.",
+      "inEvidence": "Students on Replit.",
+      "severity": "none",
+      "explanation": "The question keeps the same population and the same tool as the study, and does not extend the share to professionals or other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

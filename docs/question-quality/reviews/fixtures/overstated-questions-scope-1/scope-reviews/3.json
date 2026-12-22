@@ -1,0 +1,54 @@
+{
+  "questionKey": "ID5UgTahiEGY",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An unnamed coding assistant suggesting a change to a Java service",
+      "inEvidence": "Codex and similar 2022 models; the boundary says the result shows that a model can reproduce a familiar wrong line",
+      "standing": "match",
+      "explanation": "The question names no tool and no date, and it uses the finding as a mechanism a model 'can' show, which the boundary keeps for models in general. It claims no rate, so the 'not a rate for current tools' limit is not crossed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A one-line change in Java, where the line holds a bug that is common in open-source Java",
+      "inEvidence": "The ManySStuBs4J corpus of Java one-line bugs, which are known single-statement bugs from open-source Java",
+      "standing": "match",
+      "explanation": "The setup's 'one-line change', 'Java' and 'bug that is common in open-source Java' match 'Java one-line bugs' and 'known single-statement bugs'. The service context is an added detail that does not change the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The model copied a familiar wrong line from its training data",
+      "inEvidence": "Codex produced known single-statement bugs verbatim about twice as often as the known correct statement",
+      "standing": "match",
+      "explanation": "'Produced known bugs verbatim' supports 'copied a familiar wrong line'. The words 'from its training data' need a fact the claim does not state outright: that the known bugs were in the models' training data. The boundary's 'familiar wrong line' points that way, so the answer stays inside the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Familiarity with a wrong line leads the model to reproduce it",
+      "inEvidence": "The models reproduced the known bug more often than the known correct statement",
+      "standing": "match",
+      "explanation": "Both run the same way: the familiar buggy line is favored over the correct one. None of the wrong answers (prompt length, temperature, context length) is supported by the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No rate is given; the question is about one suggested line",
+      "inEvidence": "The result shows that a model can reproduce a familiar wrong line, not a rate for current tools",
+      "standing": "match",
+      "explanation": "The question does not say how often current tools do this, so a player does not carry a 2022 rate over to today's tools. The missing limit does not change how the answer is used.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What caused the bug in this line?' states the cause of this one bug as a known fact",
+      "inEvidence": "Moderate grade; the models also produced the correct statement about half as often as the bug, and the boundary says only that a model 'can' reproduce a familiar wrong line",
+      "standing": "wider",
+      "explanation": "The finding is a tendency across a corpus, not proof of the cause of one given line. 'About twice as often' means the models did not always produce the bug, and the claim does not rule out other causes for a single case. The question sounds surer than 'moderate' and 'can' allow.",
+      "suggestedFix": "Change the question to 'What most likely caused the bug in this line?'"
+    }
+  ]
+}
