@@ -26,29 +26,54 @@ export const QUESTION_SKILLS = [
     'reviewing-question-clarity',
 ];
 
+// The frontmatter patterns are not a full YAML parser. No package.json of this repo
+// declares one, and a transitive copy can go away with any install. QUIZ-1255.
+// ponytail: a bad escape in double quotes, and an error inside a nested key, pass.
+// Use a parser when a package.json declares one.
+const REQUIRED = ['name', 'description'];
 const BLOCK_SCALAR = /^[|>][+-]?$/;
+const QUOTED = String.raw`"(?:[^"\\]|\\[\s\S])*"|'(?:[^']|'')*'`;
+const COMMENT = String.raw`(?:\s+#.*)?`;
+const CLOSED_QUOTE = new RegExp(`^(?:${QUOTED})${COMMENT}$`);
+const EARLY_QUOTE = new RegExp(`^(?:${QUOTED})`);
+const LIST_ITEM = String.raw`(?:${QUOTED}|[^\s'"[\]{},#&*!|>%@\`][^[\]{},#]*)`;
+const FLOW_LIST = new RegExp(String.raw`^\[\s*(?:${LIST_ITEM}\s*(?:,\s*${LIST_ITEM}\s*)*,?\s*)?\]${COMMENT}$`);
+const EMPTY = new RegExp(String.raw`^(?:[|>][+-]?|"\s*"|'\s*'|~|null)?${COMMENT}$`);
 const PLAIN_START = /^[[\]{},&*!|>'"%@`#]|^[-?:]\s/;
-const PATH_ROOTS = String.raw`\.claude|docs|domain|server|frontend|e2e|scripts|references|assets`;
-const PATH = new RegExp(String.raw`(?<![\w./<>*$-])((?:${PATH_ROOTS})/[^\s\`'"()[\],;]+)`, 'g');
+const SKILL_FOLDERS = 'scripts|references|assets|examples|evals';
+const PATH_ROOTS = String.raw`\.claude|docs|domain|server|frontend|e2e|${SKILL_FOLDERS}`;
+// A path that starts with a skill name has a skill folder or SKILL.md next.
+const PATH_START = String.raw`\./|(?:${PATH_ROOTS})/|[a-z0-9-]+/(?=(?:${SKILL_FOLDERS})/|SKILL\.md)`;
+const PATH = new RegExp(String.raw`(?<![\w./<>*$-])((?:${PATH_START})[^\s\`'"()[\],;]+)`, 'g');
 const BARE_SCRIPT = /(?<![\w./<>*$-])([\w-]+\.mjs)\b/g;
-// ponytail: a backticked name counts as a skill only when it starts with a gerund
-// or ends with -questions, which is how each skill of this repo is named. A skill
-// with another name shape is not checked; widen the pattern when one appears.
+// ponytail: a backticked name counts as a skill only when it ends with -questions or
+// starts with a gerund and has three words. A gerund with one more word can be a tag,
+// such as testing-strategy, so it counts only next to the word "skill". A skill with
+// another name shape is not checked; widen the pattern when one appears.
 // A name that ends with a number is a claim id, such as prompting-26.
-const SKILL_NAME = /`((?:[a-z]+ing-[a-z0-9-]*[a-z])|(?:[a-z0-9-]+-questions))`/g;
-const HIDDEN_SLOT = /^\s*(?:[abce]:\s*'[^']*'\s+)*([df]):\s*['"]/;
+const SKILL_NAME = /`([a-z]+ing-[a-z0-9]+-[a-z0-9-]*[a-z]|[a-z0-9-]+-questions)`|(?<=\bskill\s+)`([a-z]+ing-[a-z]+)`|`([a-z]+ing-[a-z]+)`(?=\s+skill\b)/g;
+const FENCE = /^\s*(```|~~~)/;
+const HIDDEN_SLOT = /^[\s{]*(?:[abce]:\s*(?:'[^']*'|"[^"]*")[\s,]+)*([df]):\s*['"]/;
+
+/** The value and the lines below it, one line for each. */
+function fieldText({ value, body }) {
+    return [value, ...body].join('\n').trim();
+}
 
 /** The problems of one scalar value, as YAML reads it. */
 function scalarProblems(key, field) {
     const { value, body } = field;
     if (BLOCK_SCALAR.test(value)) return [];
-    if (value.startsWith('"') || value.startsWith("'")) {
-        const quote = value[0];
-        const closed = value.length > 1 && value.endsWith(quote) && body.length === 0;
-        return closed ? [] : [`${key} starts with a quote that is not closed`];
+    const raw = fieldText(field);
+    if (/^["']/.test(raw)) {
+        if (CLOSED_QUOTE.test(raw)) return [];
+        return [EARLY_QUOTE.test(raw) ? `${key} has text after its closing quote` : `${key} starts with a quote that is not closed`];
     }
-    const text = [value, ...body].join(' ');
-    const special = /:\s|:$/.test(text) ? '": "' : / #/.test(text) ? '" #"' : PLAIN_START.test(text) ? text[0] : '';
+    const isRequired = REQUIRED.includes(key);
+    if (!isRequired && (FLOW_LIST.test(raw) || (!value && body.length))) return [];
+    // A comment after a value is valid. In a description it is text that YAML drops, so it stays a problem.
+    const text = key === 'description' ? raw : raw.replace(/\s#.*$/, '');
+    const special = /:\s|:$/.test(text) ? '": "' : /\s#/.test(text) ? '" #"' : PLAIN_START.test(text) ? text[0] : '';
     if (!special) return [];
     return [`${key} has the special YAML character ${special} and is not quoted or a multiline string`];
 }
@@ -77,20 +102,21 @@ export function readFrontmatter(text) {
             continue;
         }
         key = match[1];
+        if (Object.hasOwn(fields, key)) problems.push(`frontmatter has the key ${key} more than one time`);
         fields[key] = { value: (match[2] ?? '').trim(), body: [] };
     }
 
-    for (const required of ['name', 'description']) {
+    for (const required of REQUIRED) {
         const field = fields[required];
-        if (!field || (!field.value && field.body.length === 0)) problems.push(`frontmatter has no ${required}`);
+        if (!field || EMPTY.test(fieldText(field))) problems.push(`frontmatter has no ${required}`);
     }
     for (const [name, field] of Object.entries(fields)) problems.push(...scalarProblems(name, field));
     return { fields, problems };
 }
 
-/** A path as the file names it, without a line number, a question index or a full stop. */
+/** A path as the file names it, without a line number, an anchor or the punctuation after it. */
 function cleanPath(raw) {
-    return raw.replace(/[#:]\d.*$/, '').replace(/[.:]+$/, '');
+    return raw.replace(/#.*$|:\d.*$/, '').replace(/[.:!?]+$/, '');
 }
 
 function isPlaceholder(path) {
@@ -110,7 +136,8 @@ export function missingReferences(text, skillDir, root) {
     for (const [, raw] of text.matchAll(PATH)) {
         const path = cleanPath(raw);
         if (isPlaceholder(raw) || isPlaceholder(path)) continue;
-        if (!existsSync(join(skillDir, path)) && !existsSync(join(root, path))) problems.add(`names ${path}, which does not exist`);
+        const folders = [skillDir, root, join(root, '.claude', 'skills')];
+        if (!folders.some(folder => existsSync(join(folder, path)))) problems.add(`names ${path}, which does not exist`);
     }
 
     const folders = scriptFolders(root);
@@ -118,7 +145,8 @@ export function missingReferences(text, skillDir, root) {
         if (!folders.some(folder => existsSync(join(folder, script)))) problems.add(`names the script ${script}, which no scripts folder holds`);
     }
 
-    for (const [, name] of text.matchAll(SKILL_NAME)) {
+    for (const match of text.matchAll(SKILL_NAME)) {
+        const name = match[1] ?? match[2] ?? match[3];
         const isSkill = existsSync(join(root, '.claude', 'skills', name, 'SKILL.md'));
         const isBank = existsSync(join(root, 'domain', 'src', name));
         if (!isSkill && !isBank) problems.add(`names the skill ${name}, which does not exist`);
@@ -129,10 +157,11 @@ export function missingReferences(text, skillDir, root) {
 /** A worked example that shows the slot d or f. The app shows a, b, c and e only. */
 export function hiddenSlots(text) {
     const problems = [];
-    let inFence = false;
+    let inFence = '';
     text.split(/\r?\n/).forEach((line, index) => {
-        if (line.trimStart().startsWith('```')) {
-            inFence = !inFence;
+        const fence = line.match(FENCE)?.[1];
+        if (fence && (!inFence || fence === inFence)) {
+            inFence = inFence ? '' : fence;
             return;
         }
         const slot = inFence && line.match(HIDDEN_SLOT);
@@ -188,6 +217,10 @@ export function checkSkill(root, name) {
 
 function main(argv) {
     const rootFlag = argv.indexOf('--root');
+    if (rootFlag !== -1 && !argv[rootFlag + 1]) {
+        console.error('--root needs the path of a repository after it');
+        return 1;
+    }
     const here = dirname(fileURLToPath(import.meta.url));
     const root = rootFlag === -1 ? resolve(here, '..', '..', '..', '..') : resolve(argv[rootFlag + 1]);
 
