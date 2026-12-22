@@ -1537,6 +1537,24 @@ A reviewer that fails each question gives the same result.
 ten questions that a reader can answer with no knowledge of the concept. So that flag
 does not separate a good question from a bad one either.
 
+**Measured on 2026-12-22**, model sonnet, one fresh agent for each question. The two
+sets are `reviewed-questions.ts` and `corrected-questions.ts` in
+`docs/question-quality/fixtures/`. The reviewer chose the key in each review.
+
+| Brief | `keep`, originals | `keep`, corrected | No-knowledge flag, corrected |
+|---|---|---|---|
+| 3 | 0 of 10 | 0 of 10, first draft | 7 of 10 |
+| 4 | 1 of 10 | 4 of 10, second draft | 7 of 10 |
+| 4 | not run again | 6 of 10, third draft of six | 7 of 10 |
+
+The brief changed two times, and the target of eight is not reached. The loop stopped
+there, because more drafts fit the questions to the reviewer and do not measure the brief.
+The four that failed have a real `major` finding: the form shows the key in AI productivity,
+Model stability and Privacy policies, and no wrong answer is believable in Regenerated tests.
+
+**Open:** the user approves or changes the ten corrected versions, and new words for the
+four get a review.
+
 **Value alone:** a `reword` verdict is worth the time to read, because a good
 question gets `keep`.
 
@@ -1551,7 +1569,10 @@ question gets `keep`.
 ---
 
 ### QUIZ-1270 · Three gaps stay in the second reviewer brief and its counter
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, commit 72c5b7c7. `missingContext` is gone, and `assumptions` is the
+only place for a missing fact. The schema rejects `keep` with a missing fact that changes
+the answer, which is the rule of QUIZ-1211. `--count` prints one count for each brief version.
 **Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
 (`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). No refuter read these cases.
 
@@ -1575,7 +1596,14 @@ next run of QUIZ-1264.
 ---
 
 ### QUIZ-1223 · Make the reviewer defend each answer, and fail a question with zero or two defensible ones
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, commit 72c5b7c7 and the review fixes after it. `reviewer-brief-4` asks for
+a defense of each of the four answers, with its assumptions, its standing (`defensible`,
+`edge-case` or `wrong`) and the reason, and for the strongest competitor. It asks what
+decides each comparing word. `review-schema.mjs` fails a question with zero or two
+defensible answers, and it rejects `keep` for one. The block names the change that
+resolves it. Brief 4 names 10 of the 11 visible defects of the fixtures, and brief 2
+names 9 for the same grader. Review: `docs/notes/2026-12-22-e95-adversarial-review.md`.
 **Depends on:** QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, sections E95.3 and
 E92.3. Nothing checks that a key is true today, so each depth epic needs a key
@@ -1603,7 +1631,14 @@ for the second one written down.
 ---
 
 ### QUIZ-1224 · Run a second review on a conflict, and send what is left to the user
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, commit 72c5b7c7 and the review fixes after it. `reveal-reviews.mjs` names each
+question that needs a second blind review. `scripts/compare-reviews.mjs` compares the
+answers, the objectives and the missing facts, and gives a status: `agreed`, `blocked`,
+`to-investigate`, `cleared` or `for-the-user`. It exits 1 while a conflict has no
+investigation. Run on the originals of the fixtures: four needed a second review, three
+were blocked by both reviews, and the investigation of the fourth, Regenerated tests,
+found a factual defect. No question went to the user. Review: `docs/notes/2026-12-22-e95-adversarial-review.md`.
 **Depends on:** QUIZ-1223
 **Discovered by:** the user's specification on 2026-12-21, section E95.4.
 
@@ -1619,6 +1654,46 @@ for the second one written down.
 - A disagreement alone does not mean that the key is wrong
 - Agreement between reviewers does not override a confirmed factual defect
 - A disagreement that stays open goes to the user, with both reviews
+
+---
+
+### QUIZ-1272 · The reviewer brief is stricter on `keep` than its schema in two cases
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the adversarial review of E95 on 2026-12-22
+(`docs/notes/2026-12-22-e95-adversarial-review.md`). Both cases are in
+`reviewed-questions-brief-4/reviews/7.json`, the one `keep` on a defective question.
+
+- The brief says that a comparing word that nothing decides rules out `keep`. The schema
+  and QUIZ-1223 also ask that the answer changes.
+- The brief asks for a finding for each other reading that a change of the question
+  removes. A `keep` with such a reading and no finding passes.
+
+The first case needs new words in the brief. That is a new `promptVersion`, so do it with
+the next measurement of QUIZ-1264. Do not reject each other reading: some name a reading
+that the text already removes.
+
+**Value alone:** a `keep` means the same thing in the brief and in the schema.
+
+**Acceptance Criteria:**
+- The brief and the schema give one rule for a comparing word that nothing states
+- A reviewer says if the text already removes another reading, and `keep` fails if not
+- The new brief is measured on the two sets of fixtures
+
+---
+
+### QUIZ-1273 · The review counter keeps the last result in folder order, and not the newest
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of E95 on 2026-12-22
+(`docs/notes/2026-12-22-e95-adversarial-review.md`). One question with two
+results in two folders `run-9` and `run-10` counts the result of `run-9`. No present data
+shows it, because the 26 results of brief 4 have 26 different keys.
+
+**Value alone:** the count of verdicts holds the present verdict of each question.
+
+**Acceptance Criteria:**
+- `results.json` holds the date of the run
+- `reveal-reviews.mjs --count` keeps the newest result of a question in a brief version
+- A test has the newer result in the folder that comes first
 
 ---
 
@@ -2397,8 +2472,8 @@ one is written.
 | QUIZ-1220 | Nominate candidates for the semantic review | E94 Automated Question Quality Analysis | P2 | No |
 | QUIZ-1221 | Write the blind form of a question, with a seeded shuffle | E95 Independent Question Clarity Review | P0 | Yes |
 | QUIZ-1222 | Review a blind question in a fresh agent, with structured output | E95 Independent Question Clarity Review | P0 | Yes |
-| QUIZ-1223 | Make the reviewer defend each answer, and fail a question with zero or two defensible ones | E95 Independent Question Clarity Review | P0 | No |
-| QUIZ-1224 | Run a second review on a conflict, and send what is left to the user | E95 Independent Question Clarity Review | P1 | No |
+| QUIZ-1223 | Make the reviewer defend each answer, and fail a question with zero or two defensible ones | E95 Independent Question Clarity Review | P0 |Yes |
+| QUIZ-1224 | Run a second review on a conflict, and send what is left to the user | E95 Independent Question Clarity Review | P1 |Yes |
 | QUIZ-1225 | Check a question against the population, condition and outcome of its ledger row | E96 Evidence and Scenario Alignment | P0 | No |
 | QUIZ-1226 | Check an explanation against its key and its answers | E96 Evidence and Scenario Alignment | P0 | No |
 | QUIZ-1227 | Flag a cause, a certainty or a population that the evidence does not support | E96 Evidence and Scenario Alignment | P1 | No |
@@ -2441,4 +2516,6 @@ one is written.
 | QUIZ-1267 | The question check command is silent or wrong in five cases | E91 Learning Objectives and Question Intent | P2 | No |
 | QUIZ-1268 | Mutants of the question check pass its tests | E91 Learning Objectives and Question Intent | P3 | No |
 | QUIZ-1269 | The rewrite procedure misses three checks, and two graders pass a wrong report | E91 Learning Objectives and Question Intent | P3 | No |
-| QUIZ-1270 | Three gaps stay in the second reviewer brief and its counter | E95 Independent Question Clarity Review | P2 | No |
+| QUIZ-1270 | Three gaps stay in the second reviewer brief and its counter | E95 Independent Question Clarity Review | P2 |Yes |
+| QUIZ-1272 | The reviewer brief is stricter on `keep` than its schema in two cases | E95 Independent Question Clarity Review | P3 | No |
+| QUIZ-1273 | The review counter keeps the last result in folder order, and not the newest | E95 Independent Question Clarity Review | P3 | No |

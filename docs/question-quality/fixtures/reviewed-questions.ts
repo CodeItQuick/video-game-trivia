@@ -4,7 +4,8 @@
 // did not confirm a match yet: `confirmedByUser` is false, and `matchConfidence` is
 // the confidence of the search. `defects` holds the defect of the ticket, its category
 // from docs/question-quality/precedence.md, and `visibleBlind`: false when a reader
-// needs the evidence to see the defect. No fixture has a corrected version yet.
+// needs the evidence to see the defect. corrected-questions.ts holds a
+// corrected version of each fixture, and the user did not approve them yet.
 // QUIZ-1209 wrote each `intent` from the old words and the explanation. The user did
 // not confirm those either, and `evidenceClaimIds` is empty because nobody looked.
 //

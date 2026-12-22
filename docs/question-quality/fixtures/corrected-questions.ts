@@ -1,8 +1,13 @@
 // A corrected version of each fixture in reviewed-questions.ts. QUIZ-1264 and QUIZ-1198.
 //
 // `corrects` names the fixture. An agent wrote each version from the ledger row of the
-// claim in `evidenceClaimIds`, and removed the defects of the fixture. The user did not
+// claim in `evidenceClaimIds`, to remove the defects of the fixture. The user did not
 // approve one yet: `approvedByUser` is false. No bank holds these questions.
+//
+// Six got the verdict `keep` in a blind review. These four have an open `major` finding:
+// AI productivity, Model stability and Privacy policies, because the form shows the key,
+// and Regenerated tests, because no wrong answer is believable. The key of AI productivity
+// lost the word `short` after its last review.
 //
 // The file has the shape of a bank, so `npm run blind-questions` and the gates read it.
 const correctedQuestions = [
@@ -14,7 +19,7 @@ const correctedQuestions = [
         question: 'What does research on AI coding assistants lead you to expect at your company?',
         a: 'About the same gain, because the experiment had a control group',
         b: 'A larger gain, because normal work repeats more code patterns',
-        c: 'A smaller gain, because short experimental tasks show larger effects than normal work',
+        c: 'A smaller gain, because experimental tasks show larger effects than normal work',
         e: 'No gain, because the review of new code takes all the saved time',
         mmr: 100,
         tags: ['Productivity & Measurement', 'Measurement'],
@@ -120,6 +125,7 @@ const correctedQuestions = [
         corrects: 'LiveBench',
         approvedByUser: false,
         format: 'standard',
+        // The subjects are from the abstract of the paper, arXiv 2406.19314, and not from the ledger row.
         setup: 'LiveBench is a public benchmark for language models. It asks math, coding and reasoning questions. It adds new questions regularly, so that a model did not see them in training. When LiveBench came out in June 2024, your manager wanted a model with an overall score of 90 percent.',
         question: 'How did the best models at that time compare with this target?',
         a: 'Most of them scored above the target',
@@ -136,7 +142,7 @@ const correctedQuestions = [
             essentialContext: ['what LiveBench measures', 'new questions limit contamination', 'the target is an overall score of 90 percent', 'the scores are from June 2024'],
             evidenceClaimIds: ['llm_evaluation-91'],
         },
-        explanation: 'The best models of 2024 scored below 70 percent on LiveBench. A benchmark with new questions gives lower scores than an old one, because a model cannot repeat an answer that it saw in training. A target of 90 percent excluded every model.',
+        explanation: 'The best models of 2024 scored below 70 percent on LiveBench. A benchmark built from new text shows little memorization compared with older benchmarks. So a low score there says more about the model. A target of 90 percent excluded every model.',
     },
     {
         corrects: 'Ambiguous tickets',
@@ -158,7 +164,7 @@ const correctedQuestions = [
             essentialContext: ['the agents label ambiguity well', 'an agent can ask at any time', 'the agents get no instruction about when to ask'],
             evidenceClaimIds: ['agent_specs-14'],
         },
-        explanation: 'Studies of 2025 and 2026 agents found that a model can recognize an ambiguous request when you ask it to judge the request. The same model rarely acts on that when it does the work. A good labeling score does not show that an agent will ask.',
+        explanation: 'A study of 2026 models found that they can recognize an ambiguous request when you ask them to judge it. They rarely act on that when they do the work. A good labeling score does not show that an agent will ask.',
     },
     {
         corrects: 'Regenerated tests',
@@ -208,6 +214,8 @@ const correctedQuestions = [
         corrects: 'Replit debugging',
         approvedByUser: false,
         format: 'standard',
+        // How the study counted is from its Table 1, arXiv 2507.22614: `Prompting to address an error, bug,
+        // or system failure`. The ledger row does not hold it.
         setup: 'A student team has 100 prompts to build a web app on Replit, where an AI model writes the code. The plan keeps 10 prompts for debugging. A 2025 study counted the prompts of 19 students who built apps on Replit. It counted each request to find or fix an error as debugging.',
         question: 'What number of debugging prompts does the study suggest for this plan?',
         a: 'About 10 of the 100 prompts',
