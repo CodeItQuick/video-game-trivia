@@ -22,6 +22,8 @@ describe('QQ002', () => {
         ['a range with a hyphen', '1-5 percent', '4–9 percent'],
         ['the end of the scale', 'Near 100 percent', 'Above 95 percent'],
         ['an exact key inside a range', 'Exactly 30 percent', 'Under half'],
+        ['a limit after the number', '50 percent at most', '40 percent or greater'],
+        ['money with one scale for two numbers', '$5 to 10 million', 'Over $8 million'],
     ])('flags %s', (_, key, wrong) => {
         const issues = issuesOf(overlap, withPair(key, wrong));
 
@@ -39,6 +41,7 @@ describe('QQ002', () => {
         ['an exact wrong answer inside the key', 'Over 80 percent', 'Exactly 100 percent'],
         ['a change from one number to another', 'It rose from 50 to 87 percent', 'It rose from 60 to 70 percent'],
         ['names that hold digits', 'GPT-4 to GPT-5', 'HTTP 429 over HTTP/2'],
+        ['money with one scale for two numbers', '$5 to 10 million', 'Over $20 million'],
     ])('does not flag %s', (_, key, wrong) => {
         const issues = issuesOf(overlap, withPair(key, wrong));
 
@@ -49,6 +52,18 @@ describe('QQ002', () => {
         const issues = issuesOf(overlap, { ...withPair('2000 to 2025', '2010 to 2012'), question: 'Over which years did the studies appear?' });
 
         expect(issues).toEqual([]);
+    });
+
+    it('compares two spans when the question asks for a range of values', () => {
+        const issues = issuesOf(overlap, { ...withPair('5 to 10%', '1 to 5%'), question: 'What range do you give?' });
+
+        expect(issues).toHaveLength(1);
+    });
+
+    it('compares two ranges with a unit when another answer is a ratio', () => {
+        const issues = issuesOf(overlap, { ...withPair('10 to 20 percent', '15 to 30 percent'), a: 'Ten to one' });
+
+        expect(issues).toHaveLength(1);
     });
 });
 
@@ -63,6 +78,7 @@ describe('QQ003', () => {
         ['equal ends', '10 to 10 percent'],
         ['a second unit that is larger', '500 ms to 2 seconds'],
         ['a scale that the two numbers share', '5 to 10 million'],
+        ['a scale of the second number only', '900,000 to 1 million'],
         ['a fall', 'It fell from 50 to 20 percent'],
         ['a ratio', 'About 269 to one'],
         ['a short year', '2016-18'],
@@ -103,6 +119,24 @@ describe('QQ004', () => {
         const issues = issuesOf(units, { ...words, c });
 
         expect(issues).toEqual([{ index: 1, field: 'c', message: `the rule cannot read the number in '${c}'`, isReview: true }]);
+    });
+
+    it.each(['A few percent', 'Several hours', 'A few thousand', 'Dozens'])('asks for a review of %s beside a number', c => {
+        const issues = issuesOf(units, { ...words, c, e: 'About 40' });
+
+        expect(issues).toEqual([{ index: 1, field: 'c', message: `the range '${c}' has no clear ends`, isReview: true }]);
+    });
+
+    it('accepts an amount in words when no answer has a number', () => {
+        const issues = issuesOf(units, { ...words, c: 'A few hours' });
+
+        expect(issues).toEqual([]);
+    });
+
+    it('asks for a review of chance when the setup has a different number', () => {
+        const issues = issuesOf(units, { ...words, setup: 'You ask 40 people. Each one can guess.', c: 'Exactly at chance' });
+
+        expect(issues).toHaveLength(1);
     });
 
     it('asks for a review of chance with no number', () => {

@@ -5,16 +5,18 @@
         "below": ["under", "below", "less than", "fewer than", "lower than", "<"],
         "atLeast": ["at least", "no less than", "no fewer than", "a minimum of", "≥", ">="],
         "atMost": ["at most", "no more than", "a maximum of", "≤", "<="],
-        "orMore": ["or more", "or higher", "or above", "and up", "+"],
-        "orLess": ["or less", "or fewer", "or lower", "or below"],
+        "orMore": ["or more", "or higher", "or above", "or greater", "and up", "at least", "+"],
+        "orLess": ["or less", "or fewer", "or lower", "or below", "at most"],
         "about": ["about", "around", "roughly", "approximately", "some", "~"],
         "near": ["near", "nearly", "close to", "almost"],
         "maximum": ["up to", "as many as", "as much as"],
         "exact": ["exactly", "only", "just", "precisely"],
         "fillers": ["by", "well", "just", "only", "slightly", "far"],
         "vagueCounts": ["a few", "several"],
+        "vagueUnits": ["percent", "percentage points", "points", "seconds", "minutes", "hours", "days", "weeks", "months", "years", "hundred", "thousand", "million"],
+        "vagueAmounts": ["dozens", "hundreds", "thousands", "millions"],
         "nearPercent": 5,
-        "asksForSpan": "\\brange\\b|\\b(which|what) years\\b"
+        "asksForSpan": "\\b(which|what) years\\b"
     },
     "accepted": []
 }

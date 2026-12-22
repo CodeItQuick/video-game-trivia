@@ -122,8 +122,11 @@ function pairOf(value, next, answer, settings) {
     const isChange = /\bfrom (?:about |around |roughly )?$/i.test(before);
     const isShortYear = /^\d{4}$/.test(value.text) && /^\d\d$/.test(next.text);
     if (!isJoined || isChange || isShortYear) {return;}
-    // The second number names the unit and the scale of the two: "5 to 10 million dollars".
-    const first = value.unit ? value : { ...value, factor: next.factor, scale: value.scale === 1 ? next.scale : value.scale, unit: next.unit };
+    // The second number names the unit and the scale of the two: "5 to 10 million dollars" and
+    // "$5 to 10 million". "900,000 to 1 million" has a full first number.
+    const isShort = value.scale === 1 && value.number < 1000 && !(value.unit && next.unit);
+    const scaled = isShort ? { ...value, scale: next.scale } : value;
+    const first = value.unit ? scaled : { ...scaled, factor: next.factor, unit: next.unit };
     const second = next.unit ? next : { ...next, factor: value.factor, unit: value.unit };
     if (first.unit !== second.unit) {return;}
     const { start, isApproximate } = operatorBefore(before.slice(0, between?.index), settings);
@@ -172,7 +175,7 @@ const isRatio = ({ only }) => only?.isPair === true && only.unit === undefined &
 
 function readAll(options, settings) {
     const answers = DISPLAYED.map(slot => ({ slot, answer: options[slot], ...read(options[slot], settings) }));
-    return answers.every(one => !isRatio(one)) ? answers : answers.map(one => one.only?.isPair ? { ...one, quantities: [], only: { ...one.only, kind: 'ratio' } } : one);
+    return answers.every(one => !isRatio(one)) ? answers : answers.map(one => one.only?.isPair && one.only.unit === undefined ? { ...one, quantities: [], only: { ...one.only, kind: 'ratio' } } : one);
 }
 
 const isPlain = ({ only }) => only !== undefined && /^(?:of\b.*)?$/.test(only.counted);
@@ -247,9 +250,9 @@ function keyInRange(answers) {
 const CHANCE = /\b(?:at|near|above|below|than|beyond|to|about|beat|around) (?:random )?(?:chance|guess(?:ing|es)?)\b(?! (?:to|that|of)\b)/i;
 
 function forReview({ setup, question }, answers, settings) {
-    const vague = new RegExp(String.raw`\b(?:${escaped(settings.vagueCounts)}) (?:hundred )?(?:percent|percentage points|points)\b`, 'i');
+    const vague = new RegExp(String.raw`\b(?:(?:${escaped(settings.vagueCounts)}) (?:hundred |thousand |million )?(?:${escaped(settings.vagueUnits)})|(?:${escaped(settings.vagueAmounts)}))\b`, 'i');
     const plain = answers.filter(one => isPlain(one)).length;
-    const isChanceKnown = /\b(?:chance|guess\w*)\b/i.test(`${setup} ${question}`) && /\d|\bhalf\b/.test(`${setup} ${question}`);
+    const isChanceKnown = `${setup} ${question}`.split(/(?<=[.?!])\s/).some(one => /\b(?:chance|guess\w*)\b/i.test(one) && /\d|\bhalf\b/.test(one));
     return answers.flatMap(({ slot, answer, quantities, unread, only }) => {
         const loose = quantities.find(one => one.isApproximate && one.isPair)?.text ?? (plain > 0 ? vague.exec(answer)?.[0] : undefined);
         const isUnread = unread.length > 0 || (plain >= 2 && !only && /\d|percent/.test(answer) && !loose);
