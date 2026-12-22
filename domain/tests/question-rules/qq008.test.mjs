@@ -23,6 +23,17 @@ it('does not flag a key that is one word of four longer', () => {
     expect(issues).toEqual([]);
 });
 
+it.each([
+    ['accepts 17% more words', 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen', 0],
+    ['flags 25% more words', 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen', 1],
+])('%s when the wrong answers have twelve words', (_, key, count) => {
+    const twelve = `${four} ${four} ${four}`;
+
+    const issues = issuesOf(rule, { question: 'Which one?', a: twelve, b: twelve, c: key, e: twelve });
+
+    expect(issues).toHaveLength(count);
+});
+
 it('does not measure a short-form question', () => {
     const issues = issuesOf(rule, { question: 'Which one?', a: 'One', b: 'Two', c: 'One two three', e: 'Four' });
 
