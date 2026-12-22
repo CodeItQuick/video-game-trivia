@@ -123,12 +123,12 @@ describe('LearningDashboard', () => {
     expect(next).toContain('Next review: 11 Jun 2026');
   });
 
-  it('introduces the page to a new player, with no numbers', async () => {
+  it('tells a new player where to start, with no numbers', async () => {
     const wrapper = await mountDashboard({ isNew: true });
 
-    const intro = textAt(wrapper, '.learning-intro');
+    const heading = textAt(wrapper, '#learning-heading');
     const numbers = wrapper.findAll('.learning-numbers');
-    expect(intro).toContain('AI-Assisted Developer');
+    expect(heading).toBe('Start here');
     expect(numbers).toHaveLength(0);
   });
 

@@ -413,13 +413,13 @@ describe('RoleTrack', () => {
     ]);
   });
 
-  it('says the order is a recommendation', async () => {
+  it('says what a branch is to a player who started', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
     const trackSubtitle = wrapper.find('.track-subtitle');
     const trackSubtitleText = trackSubtitle.text();
-    expect(trackSubtitleText).toBe('Every branch of the role, in a recommended order. Each one tests what you know of one subject.');
+    expect(trackSubtitleText).toBe('Each branch tests what you know of one subject.');
   });
 
   // QUIZ-668. Twelve "Not started" chips repeated one fact on a new player's page.
@@ -663,6 +663,14 @@ describe('RoleTrack role counts', () => {
 // QUIZ-1187.
 describe('RoleTrack and the dashboard', () => {
   const NEW_PLAYER = { ...TRACK, rating: { score: 0, complete: 0, rateable: 3 }, branches: [branch('fundamentals', 'Fundamentals', 'developer')] };
+
+  it('tells a new player what the page is for', async () => {
+    mockFetchJson(NEW_PLAYER);
+    const wrapper = await mountTrack();
+
+    const subtitle = wrapper.get('.track-subtitle').text();
+    expect(subtitle).toContain('Read a short lesson, take a quiz');
+  });
 
   it('shows a new player no row of zeros', async () => {
     mockFetchJson(NEW_PLAYER);

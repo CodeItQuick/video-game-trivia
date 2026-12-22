@@ -3,8 +3,10 @@
     <header class="track-header">
       <h1 class="track-title">{{ track?.label ?? 'Role track' }}</h1>
       <div class="track-title-bar" aria-hidden="true" />
-      <p class="track-subtitle">
-        Every branch of the role, in a recommended order. Each one tests what you know of one subject.
+      <!-- QUIZ-1187. One blurb: what the page is for, until the player starts. -->
+      <p v-if="track" class="track-subtitle">
+        <template v-if="isStarted">Each branch tests what you know of one subject.</template>
+        <template v-else>Learn what the {{ track.label }} role needs, one branch at a time. Read a short lesson, take a quiz, and this page tells you what to practice and when to review it.</template>
       </p>
 
       <!-- QUIZ-122. The coverage sits with the score on purpose: a high number
@@ -599,10 +601,12 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 }
 
 .track-subtitle {
+  max-width: 60ch;
+  text-wrap: balance;
   font-family: var(--font-body);
   font-size: var(--type-base);
   color: var(--color-text-secondary);
-  margin: 0;
+  margin: 0 auto;
 }
 
 .track-score {
