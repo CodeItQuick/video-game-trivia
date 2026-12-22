@@ -953,7 +953,14 @@ player meets it.
 ---
 
 ### QUIZ-1265 · The mistakes page marks no correct answer after a cosmetic edit of that answer
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `reviewOf` in `server/src/learning-routes.js` compares the stored
+texts with the bank. If the bank does not hold one of them, the review shows the stored
+texts only, as it does for a question that left the bank. The two other wrong answers do
+not show then, because the history does not store them. Four tests in
+`server/tests/practice-route.test.js` cover a reworded correct answer, a reworded chosen
+answer, both, and the results and the repeated answer of a practice session. Each one
+fails without the fix.
 **Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
 (`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced it.
 
@@ -2429,7 +2436,7 @@ one is written.
 | QUIZ-1262 | Read an authored id as the key of a question | E91 Learning Objectives and Question Intent | P0 | Yes |
 | QUIZ-1263 | Two graders gave one question two verdicts on the same assertion | E89 Question Authoring Skill Maintenance | P3 | No |
 | QUIZ-1264 | The blind review gave no fixture the verdict `keep`, and no good question measures it | E95 Independent Question Clarity Review | P1 | No |
-| QUIZ-1265 | The mistakes page marks no correct answer after a cosmetic edit of that answer | E91 Learning Objectives and Question Intent | P1 | No |
+| QUIZ-1265 | The mistakes page marks no correct answer after a cosmetic edit of that answer | E91 Learning Objectives and Question Intent | P1 | Yes |
 | QUIZ-1266 | A material edit of the setup alone keeps the old key | E91 Learning Objectives and Question Intent | P1 | No |
 | QUIZ-1267 | The question check command is silent or wrong in five cases | E91 Learning Objectives and Question Intent | P2 | No |
 | QUIZ-1268 | Mutants of the question check pass its tests | E91 Learning Objectives and Question Intent | P3 | No |

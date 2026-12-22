@@ -20,7 +20,8 @@ Three steps differ from the skill.
 
 ## The findings on the E91 code
 
-None is fixed. The project rule asks for approval before a bug fix. No bank
+None was fixed in the review, because the project rule asks for approval before a
+bug fix. The user then approved the fix of QUIZ-1265. No bank
 question has an `id` or an `intent` today, so each defect is latent.
 
 1. **[major]** `server/src/learning-routes.js:67-85` — after a cosmetic edit of an
@@ -28,7 +29,7 @@ question has an `id` or an `intent` today, so each defect is latent.
    Evidence: `GET /api/mistakes` with the correct answer reworded gave
    `correctAnswerIndex` -1. With both answers reworded, both indexes were -1. The
    second cosmetic example of ADR 0006 is this case.
-   Fix: show the stored text when the bank does not hold it. **Filed** as QUIZ-1265.
+   Fix: show the stored text when the bank does not hold it. **Fixed** as QUIZ-1265.
 2. **[major]** `sharpening-quiz-questions/references/intent-and-identity.md:150` and
    ADR 0006 — a material edit of the setup alone keeps the old key.
    Evidence: a changed fact in the setup of `junior-tester.ts` question 3 gave
