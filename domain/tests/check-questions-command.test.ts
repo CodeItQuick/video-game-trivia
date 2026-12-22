@@ -10,6 +10,9 @@ const intent = {
     requiredKnowledge: [],
     essentialContext: [],
     evidenceClaimIds: ['area-1'],
+    distractors: ['a', 'b', 'e'].map(optionId => ({
+        optionId, misconception: 'A belief', whyPlausible: 'A reason', whyIncorrect: 'A fact', isInvented: true,
+    })),
 };
 
 // Each run starts git and ts-node, which take seconds on a busy computer.
@@ -60,7 +63,7 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         expect(repository.bankCopies()).toEqual([]);
     });
 
-    it('exits 1 with --since for a question that the branch added with no objective', () => {
+    it('exits 1 with --since for a question that the branch added with no intent', () => {
         repository.writeBank([which]);
         repository.commit();
         repository.writeBank([which, other]);
@@ -68,7 +71,8 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         const run = repository.check('--since', 'main');
 
         expect(run.errors).toContain('QQ027 area-questions/rookie.ts #2: a new or changed question has no learning objective');
-        expect(run.output).toBe('2 questions in 1 banks checked, 1 problem(s)\n');
+        expect(run.errors).toContain('QQ028 area-questions/rookie.ts #2: no rationale for the wrong answer a, b, e.');
+        expect(run.output).toBe('2 questions in 1 banks checked, 2 problem(s)\n');
         expect(run.exitCode).toBe(1);
     });
 

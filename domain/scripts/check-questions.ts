@@ -2,8 +2,9 @@
 // Fails the domain build when a bank breaks an id rule of ADR 0006 (QUIZ-1262)
 // or holds an intent that is not valid (QUIZ-1207).
 //
-// With `--since <git ref>` it also runs rule QQ027: a bank question that is new
-// or changed since the branch left that ref must state a learning objective.
+// With `--since <git ref>` it also runs rules QQ027 and QQ028: a bank question that is new
+// or changed since the branch left that ref must state a learning objective,
+// and a rationale for each wrong answer.
 //     npm run check-questions -- --since main
 //
 // With `--keys <bank file>` it prints the key of each question of that file, and
@@ -14,7 +15,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { changedWithoutObjective, idProblems, intentProblems, keyOf, type BankFile } from './checks/question-check.js';
+import { changedWithoutObjective, changedWithoutRationale, idProblems, intentProblems, keyOf, type BankFile } from './checks/question-check.js';
 import { questionsOf, questionsOfText } from './load-bank.js';
 import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
 
@@ -99,7 +100,8 @@ for (const folder of folders) {
     if (!since) {continue;}
     for (const one of files) {
         if (one.questions.length === 0) {continue;}
-        problems.push(...changedWithoutObjective(one, questionsAt(since, one)));
+        const base = questionsAt(since, one);
+        problems.push(...changedWithoutObjective(one, base), ...changedWithoutRationale(one, base));
     }
 }
 

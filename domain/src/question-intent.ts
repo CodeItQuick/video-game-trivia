@@ -12,6 +12,23 @@ export const ASSESSMENT_TYPES: readonly string[] = [
 ];
 
 /**
+Why one wrong answer is in the question. QUIZ-1212. It holds `evidenceClaimId`
+or `isInvented`, and never the two together.
+*/
+export type DistractorIntent = {
+    // The wrong answer: 'a', 'b' or 'e'.
+    optionId: string;
+    // The false belief of a player who picks this answer.
+    misconception: string;
+    whyPlausible: string;
+    whyIncorrect: string;
+    // The ledger row that documents the belief. A `folklore` row is the usual one.
+    evidenceClaimId?: string;
+    // True when no ledger row documents the belief, and the author made it up.
+    isInvented?: boolean;
+};
+
+/**
 What a question is meant to test. QUIZ-1207.
 
 The author writes it in the bank file, inside the question. It moves with the
@@ -32,4 +49,6 @@ export type QuestionIntent = {
     misconceptionTested?: string;
     // Claim ids of the ledger of the area, such as software_testing-16.
     evidenceClaimIds: string[];
+    // One entry for each of a, b and e. Rule QQ028 asks for them on a new or changed question.
+    distractors?: DistractorIntent[];
 };

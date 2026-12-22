@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changedWithoutObjective, idProblems, intentProblems, keyOf } from '../scripts/checks/question-check.js';
+import { changedWithoutObjective, changedWithoutRationale, idProblems, intentProblems, keyOf } from '../scripts/checks/question-check.js';
 
 const which = { question: 'Which one?', a: 'a', b: 'b', c: 'c', e: 'e' };
 const other = { question: 'Other one?', a: 'v', b: 'w', c: 'x', e: 'z' };
@@ -15,6 +15,15 @@ const intent = {
     evidenceClaimIds: ['area-1'],
 };
 const claims = new Set(['area-1', 'area-2']);
+const folkloreA = {
+    optionId: 'a', misconception: 'The runner decides the result', whyPlausible: 'The failure shows only in the suite',
+    whyIncorrect: 'The runner runs each test the same way', evidenceClaimId: 'area-2',
+};
+const inventedB = {
+    optionId: 'b', misconception: 'Slow tests fail', whyPlausible: 'A slow test can pass a time limit',
+    whyIncorrect: 'The setup names no time limit', isInvented: true,
+};
+const inventedE = { ...inventedB, optionId: 'e' };
 
 describe('keyOf', () => {
     it('gives the text hash of a question with no id', () => {
@@ -243,5 +252,85 @@ describe('changedWithoutObjective, rule QQ027', () => {
         const problems = changedWithoutObjective({ file: 'x-questions/new.ts', questions: [which] }, []);
 
         expect(problems).toEqual(['QQ027 x-questions/new.ts #1: a new or changed question has no learning objective']);
+    });
+});
+
+describe('intentProblems of the distractors', () => {
+    it('reports nothing for a documented belief and two invented ones', () => {
+        const question = { ...which, intent: { ...intent, distractors: [folkloreA, inventedB, inventedE] } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual([]);
+    });
+
+    it.each([
+        ['the correct answer', { ...inventedB, optionId: 'c' }, "the rationale of the answer 'c' is not for one of a, b, e"],
+        ['an empty misconception', { ...inventedB, misconception: ' ' }, "the rationale of the answer 'b' has no misconception"],
+        ['an empty whyPlausible', { ...inventedB, whyPlausible: '' }, "the rationale of the answer 'b' has no whyPlausible"],
+        ['an empty whyIncorrect', { ...inventedB, whyIncorrect: '' }, "the rationale of the answer 'b' has no whyIncorrect"],
+        ['no source', { ...inventedB, isInvented: false }, "the rationale of the answer 'b' names no claim and is not marked isInvented"],
+        ['two sources', { ...folkloreA, isInvented: true }, "the rationale of the answer 'a' is marked isInvented and names the claim 'area-2'"],
+        ['an unknown claim', { ...folkloreA, evidenceClaimId: 'area-9' }, "the rationale of the answer 'a' names the claim 'area-9', which is not in the ledger of the area"],
+        ['an empty claim', { ...folkloreA, evidenceClaimId: '' }, "the rationale of the answer 'a' names the claim '', which is not in the ledger of the area"],
+    ])('reports a rationale with %s', (_name, distractor, problem) => {
+        const question = { ...which, intent: { ...intent, distractors: [distractor] } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual([`x-questions/a.ts #1: ${problem}`]);
+    });
+
+    it('reports a second rationale for one answer', () => {
+        const question = { ...which, intent: { ...intent, distractors: [inventedB, { ...inventedB }] } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual(["x-questions/a.ts #1: the rationale of the answer 'b' is there two times"]);
+    });
+});
+
+describe('changedWithoutRationale, rule QQ028', () => {
+    it('passes an old question that has no rationale and did not change', () => {
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [which] }, [which]);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('fails a new question with no intent, and names the three wrong answers', () => {
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [which, other] }, [which]);
+
+        expect(problems).toEqual([
+            'QQ028 x-questions/a.ts #2: no rationale for the wrong answer a, b, e. Write it, or replace an answer that has none',
+        ]);
+    });
+
+    it('names only the wrong answer that has no rationale', () => {
+        const changed = { ...which, c: 'changed', intent: { ...intent, distractors: [folkloreA, inventedE] } };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [changed] }, [which]);
+
+        expect(problems).toEqual([
+            'QQ028 x-questions/a.ts #1: no rationale for the wrong answer b. Write it, or replace an answer that has none',
+        ]);
+    });
+
+    it('passes a changed question with a rationale for each wrong answer', () => {
+        const changed = { ...which, c: 'changed', intent: { ...intent, distractors: [folkloreA, inventedB, inventedE] } };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [changed] }, [which]);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('fails a question that lost one rationale while its words stayed', () => {
+        const before = { ...which, intent: { ...intent, distractors: [folkloreA, inventedB] } };
+        const after = { ...which, intent: { ...intent, distractors: [folkloreA] } };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [after] }, [before]);
+
+        expect(problems).toEqual([
+            'QQ028 x-questions/a.ts #1: no rationale for the wrong answer b. Write it, or replace an answer that has none',
+        ]);
     });
 });

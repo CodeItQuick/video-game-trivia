@@ -1,6 +1,7 @@
 import { Question } from '../../src/question.js';
 import { textKey } from '../../src/question-key.js';
 import { ASSESSMENT_TYPES } from '../../src/question-intent.js';
+import type { DistractorIntent } from '../../src/question-intent.js';
 import type { RawQuestion } from '../../src/questioners/tiered-questioner.js';
 
 export type BankFile = { file: string; questions: RawQuestion[] };
@@ -75,6 +76,29 @@ function problemsOfIntent({ where, raw }: Placed, claimIds: ReadonlySet<string>)
         ...unknownClaims.map((claimId): [boolean, string] => [true, `the claim '${claimId}' is not in the ledger of the area`]),
     ];
     const problems = checks.filter(([failed]) => failed).map(([, text]) => `${where}: ${text}`);
+    const distractors = intent.distractors ?? [];
+    const ofDistractors = distractors.flatMap(one => problemsOfDistractor(one, distractors, claimIds));
+    return [...problems, ...ofDistractors.map(text => `${where}: ${text}`)];
+}
+
+const WRONG_ANSWERS = ['a', 'b', 'e'] as const;
+
+function problemsOfDistractor(one: DistractorIntent, all: DistractorIntent[], claimIds: ReadonlySet<string>): string[] {
+    const name = `the rationale of the answer '${one.optionId}'`;
+    const isWrongAnswer = WRONG_ANSWERS.some(slot => slot === one.optionId);
+    const isRepeated = all.find(other => other.optionId === one.optionId) !== one;
+    const claimId = one.evidenceClaimId;
+    const checks: [boolean, string][] = [
+        [!isWrongAnswer, `${name} is not for one of ${WRONG_ANSWERS.join(', ')}`],
+        [isRepeated, `${name} is there two times`],
+        [isBlank(one.misconception), `${name} has no misconception`],
+        [isBlank(one.whyPlausible), `${name} has no whyPlausible`],
+        [isBlank(one.whyIncorrect), `${name} has no whyIncorrect`],
+        [claimId === undefined && one.isInvented !== true, `${name} names no claim and is not marked isInvented`],
+        [claimId !== undefined && one.isInvented === true, `${name} is marked isInvented and names the claim '${claimId}'`],
+        [claimId !== undefined && !claimIds.has(claimId), `${name} names the claim '${claimId}', which is not in the ledger of the area`],
+    ];
+    const problems = checks.filter(([failed]) => failed).map(([, text]) => text);
     return problems;
 }
 
@@ -94,6 +118,24 @@ export function changedWithoutObjective(current: BankFile, base: RawQuestion[]):
         const words = wordsOf(raw);
         if (!baseWords.has(words)) {problems.push(`QQ027 ${where}: a new or changed question has no learning objective`);}
         if (wordsWithObjective.has(words)) {problems.push(`QQ027 ${where}: the learning objective of the question was deleted`);}
+    }
+    return problems;
+}
+
+const slotsWithRationale = (raw: RawQuestion): Set<string> => new Set(raw.intent?.distractors?.map(one => one.optionId));
+
+/**
+Rule QQ028. Each wrong answer of a new or changed question has a rationale. A
+question with the same words keeps each rationale that it had in the base. QUIZ-1212.
+*/
+export function changedWithoutRationale(current: BankFile, base: RawQuestion[]): string[] {
+    const slotsInBase = new Map(base.map(raw => [wordsOf(raw), slotsWithRationale(raw)]));
+    const problems: string[] = [];
+    for (const { where, raw } of placed([current])) {
+        const needed = slotsInBase.get(wordsOf(raw)) ?? new Set<string>(WRONG_ANSWERS);
+        const present = slotsWithRationale(raw);
+        const missing = WRONG_ANSWERS.filter(slot => needed.has(slot) && !present.has(slot));
+        if (missing.length > 0) {problems.push(`QQ028 ${where}: no rationale for the wrong answer ${missing.join(', ')}. Write it, or replace an answer that has none`);}
     }
     return problems;
 }
