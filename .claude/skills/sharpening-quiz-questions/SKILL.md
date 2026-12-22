@@ -129,13 +129,13 @@ Answer-length parity pushes every gloss, qualifier and hedge out of `c` and into
 Four rules, drawn from the ASD-STE100 style this repo uses elsewhere:
 
 1. **Split the setup from the question.** Scenario sentences first, the interrogative last and alone. Never fold the question into the same sentence as the facts it depends on.
-   - Valid: `You rename a private helper method. A test breaks. What does the break tell you?`
+   - Valid: `setup: 'You rename a private helper method. A test breaks.'` then `question: 'What does the break tell you?'`
    - Invalid: `What does it tell you when a test breaks after you rename a private helper method?`
-2. **25 words maximum per sentence.** There is no cap on sentence count, so split rather than compress. Three 12-word sentences beat one 36-word sentence.
-   - Valid: `Your team ships once a month. Each release takes two days of manual checks. Which change shortens the release most?`
+2. **25 words maximum per sentence.** A `setup` has no cap on sentence count, so split rather than compress. Three 12-word sentences beat one 36-word sentence. The `question` stays one sentence, and `short-form-stats.mjs` flags a second one in each format.
+   - Valid: `setup: 'Your team ships once a month. Each release takes two days of manual checks.'` then `question: 'Which change shortens the release most?'`
    - Invalid: the same facts in one sentence of 30 words that ends with the question.
 3. **One subordinate clause per sentence, and no appositives.**
-   - Valid: `You rename a private helper method. Nothing outside the class calls it. A test breaks, and the feature behaves the same.`
+   - Valid: `setup: 'You rename a private helper method. Nothing outside the class calls it. A test breaks, and the feature behaves the same.'`
    - Invalid: `A test breaks after you rename a private helper method, one nothing outside the class calls, even though the feature behaves the same.` It carries three ideas at once.
 4. **Condition before action.** The reader should never have to revise a picture already built.
    - Valid: `After the rename, a test breaks.`
