@@ -130,8 +130,8 @@ function clausesOf(sentence) {
     return countsOf(sentence).clauses - (isAsking ? 1 : 0);
 }
 
-// The brackets of a call such as `all()` and of a gloss such as `(SLO)` add no thought.
-const parenthesesOf = sentence => (sentence.match(/\((?!\)|[A-Z][A-Z0-9-]*s?\))/g) ?? []).length;
+// The brackets of a call such as `all()` or `O(n)` and of a gloss such as `(SLO)` add no thought.
+const parenthesesOf = sentence => (sentence.match(/(?<!\w)\((?!\)|[A-Z][A-Z0-9-]*s?\))/g) ?? []).length;
 
 /**
 The part of a sentence that has the most technical terms, over `span` words.
@@ -215,7 +215,7 @@ print a value past a recommended budget, and the report gives its count.
 */
 function budgetReasons(question) {
     const prose = inProse(question);
-    const format = formatOf(prose, budgets);
+    const format = formatOf(question, budgets);
     const { max } = budgets.formats[format].questionWords;
     const words = wordCount(prose.question);
     const ofQuestion = words > max ? [{ level: 'flag', budget: true, text: `question is ${words}w (maximum ${max} for the format '${format}')` }] : [];
@@ -237,7 +237,7 @@ function budgetReport(questions) {
     const within = questions.filter(one => pastBudget(one).length === 0);
     return {
         'questions past a maximum': questions.length - within.length,
-        'questions past a recommended budget only': within.filter(one => budgetReasons(one).length > 0).length,
+        'questions past a recommended budget only': within.filter(one => budgetReasons(one).some(reason => !isPastMaximum(reason))).length,
     };
 }
 
@@ -297,7 +297,7 @@ export const rules = [{
     report: budgetReport,
 }, {
     id: 'QQ017',
-    title: 'A very short answer is compressed, and it is not a clause',
+    title: 'A very short answer leaves out how its two parts connect',
     passes: { ...base, a: 'It gets worse', b: 'It becomes perfect', c: 'It improves', e: 'It stays the same' },
     fails: { ...base, a: 'It gets worse', b: 'It becomes perfect', c: 'It improves, imperfectly', e: 'It stays the same' },
     checkQuestion: compressedAnswers,

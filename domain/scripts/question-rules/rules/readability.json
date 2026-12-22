@@ -35,10 +35,10 @@
             "family", "families"
         ],
         "doubleNegatives": [
-            "\\b(?:not|never|cannot|\\w+n't) (?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to)\\b)[\\w'-]+ )?(?:fail to|lack|avoid|refuse)\\b",
-            "\\b(?:not|never|cannot|\\w+n't) (?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to)\\b)[\\w'-]+ )?(?:un(?!i|der|til|less|do|re?lated|published|answered)\\w+|impossible|incorrect|irrelevant|inaccurate|insignificant)\\b",
+            "\\b(?:not|never|cannot|\\w+n't) (?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to)\\b)[\\w'-]+ )?(?:fails? to|lacks?|avoids?|refuses?)\\b",
+            "\\b(?:not|never|cannot|\\w+n't) (?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to)\\b)[\\w'-]+ )?(?:un(?!i(?!mp)|der|til|less|do|re?lated|published|answered)\\w+|impossible|incorrect|irrelevant|inaccurate|insignificant)\\b",
             "\\b(?:not|never|cannot|neither|\\w+n't) (?!only\\b)(?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to)\\b)[\\w'-]+ ){0,3}(?:no|none|nothing|never|not)\\b",
-            "\\bless un(?!i|der|til|less)\\w+\\b"
+            "\\bless un(?!i(?!mp)|der|til|less)\\w+\\b"
         ],
         "negativeQuestion": "^(?:which|what|who)\\b.*\\b(?:not|never|cannot|\\w+n't)\\b",
         "negativeAnswer": "^(?:not|never|cannot|don't|do not|does not|doesn't)\\b",

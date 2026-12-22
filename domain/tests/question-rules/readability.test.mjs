@@ -24,6 +24,13 @@ it.each([
     ['a gloss in an answer', { setup: 'Your team missed its SLO.', c: 'The SLO, a target for the service' }],
     ['the words of its letters', { setup: 'The service level objective is 99 percent.', c: 'The SLO of the team' }],
     ['the kind of thing it is', { setup: 'You test the model on the BEIR benchmark.' }],
+    ['a gloss with "which"', { setup: 'Your team has an SLO, which is a target.' }],
+    ['a gloss after one more word', { setup: 'Your team uses an SLO target, a limit for the cache.' }],
+    ['the kind after a comma', { setup: 'You ask about the BEIR, the first benchmark.' }],
+    ['the kind before it', { setup: 'You run the benchmark BEIR.' }],
+    ['a target with this name', { setup: 'Your team has a target called SLO.' }],
+    ['a sentence that says what it is', { setup: 'The SLO is a target.' }],
+    ['a sentence that says what it means', { setup: 'SLO means a target.' }],
     ['a question that asks for its meaning', { question: 'What does SLO stand for?' }],
 ])('QQ010 accepts %s', (_, change) => {
     const issues = issuesOf(acronyms, { ...base, ...change });
@@ -57,6 +64,18 @@ it('QQ013 quotes the two negatives and the sentence', () => {
     const issues = issuesOf(negatives, { ...base, setup: 'The cache works. The bundler keeps code that it cannot prove unreachable.' });
 
     expect(issues).toEqual([{ index: 1, field: 'setup', message: "'cannot prove unreachable' has two negatives in 'The bundler keeps code that it cannot prove unreachable.'" }]);
+});
+
+it.each([
+    'The test does not fail to run.',
+    'The test never fails to break.',
+    'The change is not unimportant.',
+    'The team cannot name no owner.',
+    'The change makes the test less unreliable.',
+])('QQ013 finds the two negatives in %s', setup => {
+    const issues = issuesOf(negatives, { ...base, setup });
+
+    expect(issues.map(({ field }) => field)).toEqual(['setup']);
 });
 
 it.each([
@@ -116,7 +135,7 @@ it('QQ015 does not count the word that asks the question as a clause', () => {
 it('QQ015 counts two parentheses, and not a call or an acronym', () => {
     const issues = issuesOf(sentences, {
         ...base,
-        setup: 'The service level objective (SLO) of all() and race() is high.',
+        setup: 'The service level objective (SLO) of all(), O(n) and race(first) is high.',
         explanation: 'The cache (in memory) and the disk (on the server) failed.',
     });
 
@@ -131,6 +150,16 @@ it('QQ015 finds five technical terms in ten words', () => {
 
 it('QQ015 accepts four technical terms and a list of HTTP methods', () => {
     const issues = issuesOf(sentences, { ...base, setup: 'The shard replica mutex blocks a snapshot. The API has GET, PUT, POST, PATCH and DELETE.' });
+
+    expect(issues).toEqual([]);
+});
+
+it.each([
+    ['a formula in brackets', String.raw`\(x = ${words(30)}\)`],
+    ['a formula in square brackets', String.raw`\[x = ${words(30)}\]`],
+    ['a formula in two dollar signs', `$$x = ${words(30)}$$`],
+])('QQ015 leaves %s out of the word count', (_, formula) => {
+    const issues = issuesOf(sentences, { ...base, setup: `${formula} ${words(25)}.` });
 
     expect(issues).toEqual([]);
 });
@@ -184,6 +213,14 @@ it('QQ016 reports a value past a recommended budget and gives no issue', () => {
 
     expect(issues).toEqual([]);
     expect(report).toEqual({ 'questions past a maximum': 0, 'questions past a recommended budget only': 1 });
+});
+
+it('QQ016 takes the format from the words of the answers with their code', () => {
+    const code = '`run the test and stop`';
+
+    const issues = issuesOf(budgets, { question: `${words(12)}?`, a: code, b: code, c: code, e: code });
+
+    expect(issues).toEqual([]);
 });
 
 it.each([
