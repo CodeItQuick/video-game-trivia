@@ -1,0 +1,54 @@
+{
+  "questionKey": "gczL9SThsTSy",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "New tests that a language model writes for code that was changed.",
+      "inEvidence": "Tests an LLM generates for changed code: eight models on 22,374 program variants.",
+      "standing": "match",
+      "explanation": "The question says 'A language model then writes new tests' for changed code, which is the studied artifact ('Tests an LLM generates for changed code'). The discount code is one example of a program variant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A change alters behavior (10 to 15 percent), the new code is checked as correct, and the model reads the new code and older project documents.",
+      "inEvidence": "Tests generated for changed code under semantic-altering changes. The claim does not say what material the models were given.",
+      "standing": "match",
+      "explanation": "A change from 10 to 15 percent is a semantic-altering change. The older documents are a detail that the claim does not name, and the finding that tests 'keep asserting the old behavior' still applies and still supports the answer. The claim does not give the input of the models, so it does not show what effect the older documents have.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Several of the new tests fail, and the failing tests expect the earlier result.",
+      "inEvidence": "Over 99 percent of the failing new tests passed on the original program.",
+      "standing": "match",
+      "explanation": "Both are about the new tests that fail on the changed code and what those tests assert.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The failures occur because the tests expect the behavior from before the change.",
+      "inEvidence": "The tests 'keep asserting the old behavior', and the failing tests passed on the original program.",
+      "standing": "match",
+      "explanation": "The correct answer states the same cause as the claim: the expectation in the test follows the old behavior, and the new code is not the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "After a checked change of behavior, look first for old expectations in failing generated tests.",
+      "inEvidence": "Eight models, one study in 2026. Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent.",
+      "standing": "match",
+      "explanation": "The player applies the statement to model-written tests after a change of behavior, which is where the evidence goes. The coverage result and the pass rates do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The old expectation is the 'most likely' cause, not the only cause.",
+      "inEvidence": "Grade moderate, one study. Over 99 percent of the failing new tests passed on the original program.",
+      "standing": "match",
+      "explanation": "'Most likely' leaves room for other causes and agrees with a share of over 99 percent from one study of moderate grade.",
+      "suggestedFix": ""
+    }
+  ]
+}

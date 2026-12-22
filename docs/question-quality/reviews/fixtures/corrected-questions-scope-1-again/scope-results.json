@@ -1,0 +1,17 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "gczL9SThsTSy",
+      "claimIds": [
+        "ai_code_review-69"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

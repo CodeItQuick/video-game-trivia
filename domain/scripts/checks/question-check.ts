@@ -56,35 +56,61 @@ export function idProblems(files: BankFile[]): string[] {
 const isBlank = (text: string | undefined): boolean => !text || text.trim() === '';
 
 /**
-The schema of an intent, past what the type checks. QUIZ-1207. `claimIds` holds
-the claims of the ledger of the area.
+The schema of an intent, past what the type checks. QUIZ-1207. `claims` holds
+the claims of the ledger of the area, with the sources of each one.
 */
-export function intentProblems(files: BankFile[], claimIds: ReadonlySet<string>): string[] {
-    const problems = placed(files).flatMap(one => problemsOfIntent(one, claimIds));
+export function intentProblems(files: BankFile[], claims: ReadonlyMap<string, string[]>): string[] {
+    const problems = placed(files).flatMap(one => [...problemsOfIntent(one), ...evidenceProblems(one, claims)]);
     return problems;
 }
 
-function problemsOfIntent({ where, raw }: Placed, claimIds: ReadonlySet<string>): string[] {
+// A question of these types asks what the research says, so it needs a claim.
+const RESEARCH_TYPES = new Set(['evidence-interpretation', 'research-calibration']);
+
+/**
+Rule QQ029. Each claim that a question names is in the ledger, and the evidence of
+the key has a source. QUIZ-1225. A folklore claim has none, so it can document a
+wrong answer and not the key. This rule does not show that the question agrees with
+the claim: `evidence-scope.mjs` of the clarity skill prepares that review.
+*/
+function evidenceProblems({ where, raw }: Placed, claims: ReadonlyMap<string, string[]>): string[] {
+    if (!raw.intent) {return [];}
+    const { assessmentType, evidenceClaimIds, distractors = [] } = raw.intent;
+    const problems: string[] = [];
+    if (RESEARCH_TYPES.has(assessmentType) && evidenceClaimIds.length === 0) {
+        problems.push(`the assessmentType is '${assessmentType}', and the intent names no claim`);
+    }
+    for (const claimId of evidenceClaimIds) {
+        const sources = claims.get(claimId);
+        if (!sources) {problems.push(`the claim '${claimId}' is not in the ledger of the area`);}
+        if (sources?.length === 0) {problems.push(`the claim '${claimId}' names no source in the ledger`);}
+    }
+    for (const { optionId, evidenceClaimId } of distractors) {
+        if (evidenceClaimId === undefined || claims.has(evidenceClaimId)) {continue;}
+        problems.push(`the rationale of the answer '${optionId}' names the claim '${evidenceClaimId}', which is not in the ledger of the area`);
+    }
+    return problems.map(problem => `QQ029 ${where}: ${problem}`);
+}
+
+function problemsOfIntent({ where, raw }: Placed): string[] {
     const intent = raw.intent;
     if (!intent) {return [];}
     const lists = [...intent.requiredKnowledge, ...intent.essentialContext];
-    const unknownClaims = intent.evidenceClaimIds.filter(claimId => !claimIds.has(claimId));
     const checks: [boolean, string][] = [
         [isBlank(intent.learningObjective), 'the intent has no learningObjective'],
         [!ASSESSMENT_TYPES.includes(intent.assessmentType), `the assessmentType '${intent.assessmentType}' is not one of ${ASSESSMENT_TYPES.join(', ')}`],
         [isBlank(intent.intendedAudience), 'the intent has no intendedAudience'],
         [lists.some(entry => isBlank(entry)), 'the intent has an empty entry in a list'],
-        ...unknownClaims.map((claimId): [boolean, string] => [true, `the claim '${claimId}' is not in the ledger of the area`]),
     ];
     const problems = checks.filter(([failed]) => failed).map(([, text]) => `${where}: ${text}`);
     const distractors = intent.distractors ?? [];
-    const ofDistractors = distractors.flatMap(one => problemsOfDistractor(one, distractors, claimIds));
+    const ofDistractors = distractors.flatMap(one => problemsOfDistractor(one, distractors));
     return [...problems, ...ofDistractors.map(text => `${where}: ${text}`)];
 }
 
 const WRONG_ANSWERS = ['a', 'b', 'e'] as const;
 
-function problemsOfDistractor(one: DistractorIntent, all: DistractorIntent[], claimIds: ReadonlySet<string>): string[] {
+function problemsOfDistractor(one: DistractorIntent, all: DistractorIntent[]): string[] {
     const name = `the rationale of the answer '${one.optionId}'`;
     const isWrongAnswer = WRONG_ANSWERS.some(slot => slot === one.optionId);
     const isRepeated = all.find(other => other.optionId === one.optionId) !== one;
@@ -97,7 +123,6 @@ function problemsOfDistractor(one: DistractorIntent, all: DistractorIntent[], cl
         [isBlank(one.whyIncorrect), `${name} has no whyIncorrect`],
         [claimId === undefined && one.isInvented !== true, `${name} names no claim and is not marked isInvented`],
         [claimId !== undefined && one.isInvented === true, `${name} is marked isInvented and names the claim '${claimId}'`],
-        [claimId !== undefined && !claimIds.has(claimId), `${name} names the claim '${claimId}', which is not in the ledger of the area`],
     ];
     const problems = checks.filter(([failed]) => failed).map(([, text]) => text);
     return problems;

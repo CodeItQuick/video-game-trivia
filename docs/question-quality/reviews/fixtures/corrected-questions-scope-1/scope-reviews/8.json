@@ -1,0 +1,54 @@
+{
+  "questionKey": "gczL9SThsTSy",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Tests that a language model writes for code that an agent changed in a software project.",
+      "inEvidence": "Tests that LLMs generate for changed code, from eight models on 22,374 program variants.",
+      "standing": "match",
+      "explanation": "The scenario is one case of \"Tests an LLM generates for changed code\". The claim does not limit the finding in a way that excludes this case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A change of behavior (a discount from 10 to 15 percent) that is checked as correct. The model then reads the new code and the older project documents and writes new tests, and several fail.",
+      "inEvidence": "\"under semantic-altering changes\", new tests for the changed code failed, and over 99 percent of those passed on the original program. The claim does not say what the models read.",
+      "standing": "match",
+      "explanation": "A new discount value is a semantic-altering change, and the new tests are written for the changed code. The older documents are an added detail that the claim does not name, and they do not point to a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The failing tests expect the result from before the change.",
+      "inEvidence": "Over 99 percent of the failing new tests passed on the original program, and they \"keep asserting the old behavior\".",
+      "standing": "match",
+      "explanation": "The correct answer states the same measure: what the failing tests assert.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The failures come from tests that hold the old behavior, not from a defect in the new code.",
+      "inEvidence": "The failing tests passed on the original program and \"keep asserting the old behavior\".",
+      "standing": "match",
+      "explanation": "The cause in the correct answer is the one that the claim gives. No wrong answer has support in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "In this situation, a player looks first for tests that expect the old behavior.",
+      "inEvidence": "Eight models, 22,374 program variants, 2026, one study. Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent.",
+      "standing": "match",
+      "explanation": "No limit in the boundary changes the answer for a case of changed behavior with new LLM tests. The coverage figure is not part of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the most likely cause\", which is a statement of probability and not of certainty.",
+      "inEvidence": "Grade moderate, one study, with over 99 percent of the failing new tests passing on the original program.",
+      "standing": "match",
+      "explanation": "The words \"most likely\" fit a large share in one study of moderate grade.",
+      "suggestedFix": ""
+    }
+  ]
+}

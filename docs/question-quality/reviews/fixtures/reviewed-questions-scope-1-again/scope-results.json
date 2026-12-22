@@ -1,0 +1,26 @@
+{
+  "bank": "fixtures",
+  "file": "reviewed-questions.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "bnElw15Ba1W9",
+      "claimIds": [
+        "ai_code_review-69"
+      ],
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "Tests are regenerated after a change in behavior, and the pipeline then trusts green runs.",
+          "inEvidence": "Under semantic-altering changes, the stale tests were failing tests: over 99 percent of the failing new tests passed on the original program. The claim says nothing about green runs.",
+          "standing": "different",
+          "explanation": "The change in behavior matches the study. The state 'then trusts green runs' does not: the finding shows old-behavior assertions as failures on the changed program, not as something that a green run hides. A player can learn that stale assertions pass unnoticed in green runs.",
+          "suggestedFix": "Replace 'then trusts green runs' in the setup with a clause about failures, for example: 'Your pipeline has an LLM regenerate tests whenever an agent changes behavior, and some new tests fail.'"
+        }
+      ]
+    }
+  ]
+}

@@ -321,6 +321,86 @@ question, it gave a `major` finding on `distractor-quality` in 2 of 5 runs. Vers
 7 of the defective ten and on 7 of the corrected ten. Do not act on the flag alone. Act
 on a `major` finding.
 
+## Evidence scope review
+
+This review asks if a question says more than its ledger row, or something else. A
+reference that resolves (rule QQ029 of `npm run check-questions`) is not proof of
+agreement. The agent of this review sees the key, so it is not part of the blind
+review: never give it a blind question, and never give a blind reviewer a file of
+this review.
+
+1. Prepare the input. `--only` takes the positions of the new and changed questions.
+
+   ```
+   node .claude/skills/reviewing-question-clarity/scripts/evidence-scope.mjs --prepare domain/src/<area>-questions/<file>.ts --out docs/question-quality/reviews/<area>-questions/<file>/scope --only 12,13
+   ```
+
+   The script writes `scope.json`: each question with its correct answer, and each
+   claim with its grade and its boundary. The claims come from `evidenceClaimIds`. If
+   that list is empty, they come from the ledger rows that name the question as `key`.
+   The script names each question with no claim. Report those, because nothing reviews them.
+
+2. Read `references/evidence-scope-brief.md`. For each question of `scope.json`, spawn
+   one fresh agent with the brief, word for word, the question object, and the output
+   file `<folder>/scope-reviews/<position>.json`. Give it no explanation and no known defect.
+
+3. Check the reviews. Do not repair one yourself. Send the question to a new agent.
+
+   ```
+   node .claude/skills/reviewing-question-clarity/scripts/evidence-scope.mjs <folder>
+   ```
+
+The script writes `scope-results.json`. It exits 1 when a question fails. A question
+fails when one of the population, the conditions, the outcome, the direction, the limits
+or the certainty is `wider` than the evidence or `different` from it. Read the ledger row,
+then give the fix to `sharpening-quiz-questions`. If the row is the weak part, use
+`evidence-based-practice-questions`.
+
+A change to the brief is a new `SCOPE_PROMPT_VERSION`. Run question 8 of both files in
+`docs/question-quality/fixtures/` two times before you keep it. `evidence-scope-brief-1`
+failed the defective version in 2 of 2 runs on 2026-12-22, for its conditions, and
+passed the corrected version in 2 of 2.
+
+## Explanation review
+
+Run this review after step 8, when the words of the question no longer change. It
+finds an explanation that contradicts the key, or that belongs to an earlier version
+of the question. The reviewer sees the key. So never give this review to the agent of
+a blind review, and never give a blind reviewer `explanations.json`.
+
+1. Write the input. The command refuses while the blind review of the folder is not recorded.
+
+   ```
+   cd domain
+   npm run explanation-input -- src/<area>-questions/<file>.ts --out ../docs/question-quality/reviews/<area>-questions/<file> --only 12,13,14
+   ```
+
+2. Read `references/explanation-brief.md`. For each question of `explanations.json`,
+   spawn one fresh agent with the brief, word for word. Fill the question object and
+   the output file, `<folder>/explanation-reviews/<position>.json`, as an absolute path.
+3. Check the reviews. Do not repair a review yourself. Send it to a new agent.
+
+   ```
+   node .claude/skills/reviewing-question-clarity/scripts/explanation-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+   ```
+
+| Status | Means | What to do |
+|---|---|---|
+| `approved` | Each of the eight checks passes | Nothing |
+| `revise` | The explanation is true, and it leaves out something that a player needs | Change the explanation, and review it again |
+| `blocked` | The explanation contradicts the key, or it is stale. The script exits 1 | The question does not ship until the explanation is correct and reviewed again |
+
+The script adds each status to `explanation-results.json`. Commit that file with
+`explanations.json` and `explanation-reviews/`. The approval belongs to
+`explanationKey`, a hash of the setup, the question, the answers and the explanation.
+So each rewrite removes the approval, also a cosmetic one that keeps the `id`. Rule
+QQ031 of `npm run check-questions -- --since main` fails a new or changed question that
+has no explanation or no approval.
+
+`explanation-brief-1` read four questions one time each on 2026-12-22. It blocked the
+two whose explanation was changed to be contradictory or stale. Of the two that were not
+changed, it approved one and gave `revise` to the other.
+
 ## The report
 
 Give the user:

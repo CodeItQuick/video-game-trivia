@@ -1853,7 +1853,15 @@ tests" of QUIZ-1198 has tests that pass, on evidence about tests that fail.
 **The measure.** A question that says more than its ledger row is blocked.
 
 ### QUIZ-1225 · Check a question against the population, condition and outcome of its ledger row
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. Rule QQ029 in `domain/scripts/checks/question-check.ts` fails a
+claim that is not in the ledger, a claim with no source as evidence of the key, and an
+`evidence-interpretation` or `research-calibration` question that names no claim. The
+"Evidence scope review" of `reviewing-question-clarity`, with `evidence-scope.mjs` and
+`evidence-scope-brief.md`, compares a question with the boundary of its claim. In fresh
+agents, the original "Regenerated tests" failed 2 of 2 runs, and the corrected version
+passed 2 of 2. A question of another type can name no claim. The script reports it when no
+ledger row names it.
 **Depends on:** QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, section E96.1. The
 generated citations hold a `boundary` for each claim, and no check reads it
@@ -1879,7 +1887,13 @@ before it ships.
 ---
 
 ### QUIZ-1226 · Check an explanation against its key and its answers
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. Rule QQ031 in `domain/scripts/checks/explanation-check.ts` fails a
+new or changed question with no explanation or no approved review of its present words. The
+"Explanation review" of `reviewing-question-clarity` makes eight checks with the key
+visible. The approval belongs to a hash of the words and the explanation, so each rewrite
+removes it. In fresh agents, one run each, the review blocked a contradictory and a stale
+explanation, approved one unchanged explanation and gave `revise` to another.
 **Depends on:** QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, section E96.4. Step 6
 of the skill warns that a rewrite leaves a stale explanation, and nothing checks
@@ -2619,8 +2633,8 @@ one is written.
 | QUIZ-1222 | Review a blind question in a fresh agent, with structured output | E95 Independent Question Clarity Review | P0 | Yes |
 | QUIZ-1223 | Make the reviewer defend each answer, and fail a question with zero or two defensible ones | E95 Independent Question Clarity Review | P0 |Yes |
 | QUIZ-1224 | Run a second review on a conflict, and send what is left to the user | E95 Independent Question Clarity Review | P1 |Yes |
-| QUIZ-1225 | Check a question against the population, condition and outcome of its ledger row | E96 Evidence and Scenario Alignment | P0 | No |
-| QUIZ-1226 | Check an explanation against its key and its answers | E96 Evidence and Scenario Alignment | P0 | No |
+| QUIZ-1225 | Check a question against the population, condition and outcome of its ledger row | E96 Evidence and Scenario Alignment | P0 | Yes |
+| QUIZ-1226 | Check an explanation against its key and its answers | E96 Evidence and Scenario Alignment | P0 | Yes |
 | QUIZ-1227 | Flag a cause, a certainty or a population that the evidence does not support | E96 Evidence and Scenario Alignment | P1 | No |
 | QUIZ-1228 | Check a numeric answer against the number in the ledger | E96 Evidence and Scenario Alignment | P1 | No |
 | QUIZ-1229 | Guess each key from the answers alone, with thirteen strategies | E99 Answer Leakage and Guessability Evaluation | P1 | No |

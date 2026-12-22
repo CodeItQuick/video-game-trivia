@@ -10,6 +10,7 @@
     "check-lessons": "ts-node --project scripts/tsconfig.json scripts/check-lessons.ts",
     "check-questions": "ts-node --transpile-only --project scripts/tsconfig.json scripts/check-questions.ts",
     "blind-questions": "ts-node --transpile-only --project scripts/tsconfig.json scripts/blind-questions.ts",
+    "explanation-input": "ts-node --transpile-only --project scripts/tsconfig.json scripts/explanation-input.ts",
     "claims-without-lesson": "ts-node --project scripts/tsconfig.json scripts/claims-without-lesson.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

@@ -1,0 +1,27 @@
+{
+  "bank": "fixtures",
+  "file": "reviewed-questions.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "bnElw15Ba1W9",
+      "setup": "Your pipeline regenerates tests whenever an agent changes behavior, then trusts green runs.",
+      "question": "What risk did a 2026 study expose?",
+      "correctAnswer": "Stale assertions",
+      "wrongAnswers": [
+        "Slow pipelines",
+        "Flaky runners",
+        "Excess tests"
+      ],
+      "claims": [
+        {
+          "id": "ai_code_review-69",
+          "claim": "Tests an LLM generates for changed code keep asserting the old behavior: under semantic-altering changes, over 99 percent of the failing new tests passed on the original program",
+          "grade": "moderate",
+          "boundary": "Eight models on 22,374 program variants in 2026, one study. Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent"
+        }
+      ]
+    }
+  ]
+}
