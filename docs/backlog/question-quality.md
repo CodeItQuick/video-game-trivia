@@ -2172,7 +2172,16 @@ it.
 ---
 
 ### QUIZ-1227 · Flag a cause, a certainty or a population that the evidence does not support
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. Version 2 of `evidence-scope-brief.md` in `reviewing-question-clarity`
+asks the reviewer for the design of the research (experimental, observational, benchmark, mixed
+or unknown) and for the severity of five overstatements: a cause, an individual, a likelihood, a
+diagnosis and a generalization. `evidence-scope.mjs` fails a question with a `material` one and
+prints a `minor` one as a note. `docs/question-quality/fixtures/overstated-questions.ts` holds a
+cause, an individual and a diagnosis fixture. In fresh agents, the corrected fixtures passed 4 of
+4 runs and the defective and overstated ones failed 7 of 7. The diagnosis fixture failed on its
+certainty, and its `diagnosis` was only `minor`. The runs are in
+`docs/question-quality/reviews/fixtures/*-scope-2*`.
 **Depends on:** QUIZ-1225
 **Discovered by:** the user's specification on 2026-12-21, section E96.2. The
 fixtures "Privacy policies" and "Replit debugging" of QUIZ-1198 each widen a
@@ -2197,6 +2206,9 @@ finding.
 
 ### QUIZ-1228 · Check a numeric answer against the number in the ledger
 **Type:** Feature | **Priority:** P1
+**Review:** 2026-12-22. Rule QQ033 is in `domain/scripts/question-rules/rules/ledger-numbers.mjs`, and the
+adversarial review in `docs/notes/2026-12-22-e96-adversarial-review.md` found 12 defects of QQ033 that stand. Each
+is fixed, filed or accepted before this ticket is done.
 **Depends on:** QUIZ-1216, QUIZ-1225
 **Discovered by:** the user's specification on 2026-12-21, section E96.3.
 
@@ -2879,6 +2891,26 @@ coverage of the claim. Only one reader read each reference, so the list is not f
 - A belief that the setup states has a written rule: the ledger README says if it counts
 - The ledger validator and `npm run check:citations` pass
 
+### QUIZ-1285 · Two numeric keys do not hold the number of their claim
+**Type:** Bug | **Priority:** P2
+**Discovered by:** rule QQ033 of QUIZ-1228 on 2026-12-22, on all banks. Each is an Error of
+`node domain/scripts/question-rules.mjs --rule QQ033`, so the command exits 1 on all banks until
+they are fixed or accepted. The player learns a number that the evidence of the question does
+not give.
+
+- `domain/src/llm-apis-questions/senior.ts` #90: the key is "Degradation of up to 2.7 times", and
+  the claim llm_apis-117 is about reuse of a prefix, "by up to 756 times". The ledger reference
+  probably names the wrong claim.
+- `domain/src/llm-evaluation-questions/senior.ts` #100: the key is "27 to 48 percent" for the middle
+  four, and the claim llm_evaluation-55 gives only the 68 percent of the top two.
+
+**Value alone:** two questions stop teaching a number that their evidence does not hold.
+
+**Acceptance Criteria:**
+- Each question names the claim that holds its number, or its key holds the number of its claim
+- `node domain/scripts/question-rules.mjs --rule QQ033` gives no Error
+- The ledger validator and `npm run check:citations` pass
+
 ### QUIZ-1282 · Some old developer questions have a doubtful key or an arguable wrong answer
 **Type:** Bug | **Priority:** P2
 **Discovered by:** the writers of QUIZ-1278 on 2026-12-22, who read 529 questions of
@@ -2948,7 +2980,7 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1224 | Run a second review on a conflict, and send what is left to the user | E95 Independent Question Clarity Review | P1 |Yes |
 | QUIZ-1225 | Check a question against the population, condition and outcome of its ledger row | E96 Evidence and Scenario Alignment | P0 | Yes |
 | QUIZ-1226 | Check an explanation against its key and its answers | E96 Evidence and Scenario Alignment | P0 | Yes |
-| QUIZ-1227 | Flag a cause, a certainty or a population that the evidence does not support | E96 Evidence and Scenario Alignment | P1 | No |
+| QUIZ-1227 | Flag a cause, a certainty or a population that the evidence does not support | E96 Evidence and Scenario Alignment | P1 | Yes |
 | QUIZ-1228 | Check a numeric answer against the number in the ledger | E96 Evidence and Scenario Alignment | P1 | No |
 | QUIZ-1229 | Guess each key from the answers alone, with thirteen strategies | E99 Answer Leakage and Guessability Evaluation | P1 | No |
 | QUIZ-1230 | Report leakage with an interval, a sample size and the questions that cause it | E99 Answer Leakage and Guessability Evaluation | P1 | No |
@@ -3000,3 +3032,4 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1282 | Some old developer questions have a doubtful key or an arguable wrong answer | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1283 | Rare inputs still get a wrong result from the question tools | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1284 | 129 ledger references name a belief that no wrong answer states | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1285 | Two numeric keys do not hold the number of their claim | E103 Existing Question Bank Remediation | P2 | No |
