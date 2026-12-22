@@ -96,7 +96,7 @@ question.
 
 Explain a term that the player needs and possibly does not know. Do not explain
 the term that the question tests. Hard Constraint 2 of `SKILL.md` gives the
-details and one more pair of examples.
+details and one more invalid example.
 
 - Valid: `setup: 'Your suite uses a mock, a scripted stand-in object, for the payment service.'` The question then asks what the team must check.
 - Invalid: `setup: 'Your suite uses a mock for the payment service.'` at the entry tier, where the question depends on what a mock is and does not test that term.
