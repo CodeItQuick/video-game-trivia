@@ -14,7 +14,8 @@ const ranked = rankedReports(await createLearnerStore().reports());
 if (ranked.length === 0) {console.log('No reports.');}
 for (const question of ranked) {
     console.log(`\n${question.reports.length} × [${question.questionerType}] ${question.questionText}`);
+    // A player wrote the comment. Escaped, it cannot forge a line or move the cursor.
     for (const report of question.reports) {
-        console.log(`  ${report.reportedAt.slice(0, 10)} ${report.reason}${report.comment ? `: ${report.comment}` : ''}`);
+        console.log(`  ${report.reportedAt.slice(0, 10)} ${report.reason}${report.comment ? `: ${JSON.stringify(report.comment)}` : ''}`);
     }
 }
