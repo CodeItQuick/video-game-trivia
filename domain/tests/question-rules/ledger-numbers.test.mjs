@@ -86,6 +86,7 @@ describe('QQ033', () => {
         ['a change from one number to another', 'Perfect runs rose from 28 to 89 percent', 'Rose threefold'],
         ['a number whose unit follows the next number', 'Accuracy was 49 against 74 percent on the prompts', 'About 49 percent'],
         ['a limit of the claim that the key repeats', 'The overhead was no more than 5 percent of the prompts', 'Under 5 percent'],
+        ['a measure after a pass@k', 'Plan search reached a pass@200 of 77.0 percent on the tasks', 'About 77 percent'],
         ['a claim that exceeds a multiple', 'The loss can exceed three times the average', 'Over triple'],
     ])('passes %s', (_, claim, key) => {
         const issues = issuesFor(claim, key, { wrong: { a: 'About 5 percent', b: 'Under 1 percent', e: 'Exactly 100 percent' } });

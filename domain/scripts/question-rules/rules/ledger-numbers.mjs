@@ -53,6 +53,8 @@ export function keyClaims({ raw, bank, file, index }, claimsOf) {
     return folder.endsWith('-questions') ? claimsOf(folder.replace(/-questions$/, '').replaceAll('-', '_')).filter(claim => isKey(claim)) : [];
 }
 
+// "60 of the 100 prompts", and not "pass@200 of 77.0 percent", whose 77.0 is the measure.
+const COUNT_OF = /(?<![\w@.])(\d+) of (?:the )?(\d+)(?![.\d]| ?(?:%|percent|points)\b)/g;
 const JOINS = [', and', ',', ' and', ' or', ' to', ' against', ' vs.', ' vs', ' versus'].map(join => join.replace('.', String.raw`\.`));
 const UNITS_AFTER = ['%', 'percentage points', 'percent', 'points', 'ms', 'seconds', 'minutes', 'hours', 'days', 'weeks', 'times', 'x'];
 // A bare number, not a year, that a joined number with a unit follows.
@@ -63,7 +65,7 @@ The text with the forms the reader does not know. "60 of the 100 prompts" is a s
 out of 100" is. In "49 against 74 percent" and "85, 55 and 40 percent", each number is a percentage.
 */
 function normalized(text) {
-    let result = text.replaceAll(/\b(\d+) of (?:the )?(\d+)\b/g, '$1 out of $2').replaceAll(/\bnear-(?=\d)/g, 'near ');
+    let result = text.replaceAll(COUNT_OF, '$1 out of $2').replaceAll(/\bnear-(?=\d)/g, 'near ');
     for (let pass = 0; pass < 5; pass += 1) {
         const next = result.replaceAll(UNIT_AFTER, (_, number, unit) => (unit === '%' ? `${number}%` : `${number} ${unit}`));
         if (next === result) {break;}
