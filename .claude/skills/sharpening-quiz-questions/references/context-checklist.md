@@ -88,7 +88,7 @@ request that the guardrail allowed.
 
 A benchmark is a baseline too. Name the benchmark and say what it measures.
 
-- Valid: `'LiveBench is a benchmark that adds new questions regularly, to limit the questions that a model saw in training.'`
+- Valid: `'LiveBench measures the accuracy of a model on reasoning, math and coding questions. It adds new questions regularly, to limit the questions that a model saw in training.'`
 - Invalid: `'On a well-known benchmark, the model scored 70%.'`
 
 ## 6. Answerable alone
