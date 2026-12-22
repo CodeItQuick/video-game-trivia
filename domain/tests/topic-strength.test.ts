@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { quizAccuracy, retentionWindows, topicStrengths } from '../src/topic-strength';
 import { answer } from './support/answers';
+import absentValues from './fixtures/absent.json';
+
+const { absent } = absentValues;
 
 const answers = (count: number, fields = {}) => Array.from({ length: count }, () => answer(fields));
 const right = (count: number, fields = {}) => answers(count, { isCorrect: true, ...fields });
@@ -23,6 +26,11 @@ describe('topicStrengths', () => {
 
     it('leaves out the rows copied from before the history', () => {
         const strengths = topicStrengths(wrong(10, { source: 'earlier' }));
+        expect(strengths).toEqual([]);
+    });
+
+    it('leaves out an answer with no topic', () => {
+        const strengths = topicStrengths(wrong(10, { topic: absent }));
         expect(strengths).toEqual([]);
     });
 

@@ -71,6 +71,11 @@ describe('reviewSchedule', () => {
         expect(items.map(item => [item.itemId, item.lastQuestionKey])).toEqual([['SEC-01', 'question-b']]);
     });
 
+    it('remembers two topics of one quiz apart', () => {
+        const { items } = reviewSchedule([answer({ questionerType: 'security', topic: 'Reviews' }), answer({ questionerType: 'security', topic: 'Risk' })]);
+        expect(items[0]!.places.map(place => place.topic)).toEqual(['Reviews', 'Risk']);
+    });
+
     it('remembers every quiz that asked about a claim', () => {
         const { items } = reviewSchedule([
             answer({ questionerType: 'code-quality', topic: 'Reviews' }), answer({ questionerType: 'security', topic: 'Risk' }), answer({ questionerType: 'security', topic: 'Risk' }),

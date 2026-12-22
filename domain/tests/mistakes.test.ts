@@ -62,6 +62,17 @@ describe('mistakesOf', () => {
         expect([mistake!.wrongCount, mistake!.lastWrong.chosenAnswer]).toEqual([2, 'A firewall']);
     });
 
+    it('stays unresolved after a second wrong answer, with no new change', () => {
+        const [mistake] = mistakesOf([WRONG, answer({ answeredAt: '2026-01-05T00:00:00.000Z' })]);
+        expect(mistake!.changes.map(change => change.status)).toEqual(['unresolved']);
+    });
+
+    it('leaves the practice queue again after a reopened mistake is right', () => {
+        const wrongAgain = answer({ answeredAt: '2026-01-03T00:00:00.000Z' });
+        const status = statusOf(WRONG, CORRECTED_AT_ONCE, wrongAgain, right('2026-01-04T00:00:00.000Z'));
+        expect(status).toBe('corrected');
+    });
+
     it('is corrected by another question on the claim in practice, and names it', () => {
         const other = right('2026-01-01T00:01:00.000Z', { questionKey: 'question-b', questionText: 'Which query is safe?' });
         const [mistake] = mistakesOf([WRONG, other]);

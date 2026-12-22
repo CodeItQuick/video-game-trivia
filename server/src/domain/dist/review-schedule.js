@@ -42,7 +42,6 @@ function answeredOnce(previous, event) {
         nextReviewAt: previous?.nextReviewAt ?? at,
         interval: previous?.interval ?? 0,
         streak: previous?.streak ?? 0,
-        successes: (previous?.successes ?? 0) + (event.isCorrect ? 1 : 0),
         failures: (previous?.failures ?? 0) + (event.isCorrect ? 0 : 1),
     };
     if (!event.isCorrect) {

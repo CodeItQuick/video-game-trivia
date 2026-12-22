@@ -147,6 +147,28 @@ describe('curriculumActivities', () => {
         expect(activity!.reason).toBe('The next quiz of your track.');
     });
 
+    it.each([
+        ['personal', 'lesson:weak topic-1'],
+        ['recommended', 'lesson:new topic-1'],
+    ] as const)('starts the %s path at %s', (path, expected) => {
+        const branches = [branch('one', { topics: [topic('new topic'), topic('weak topic')] })];
+        const [activity] = curriculumActivities(facts({ branches, strengths: [strength('weak topic', 3, 'weak')], path }));
+        expect(activity!.id).toBe(expected);
+    });
+
+    it('offers no quiz of a known topic on the personal path while a new topic is left', () => {
+        const known = topic('known topic', { lessons: [lesson('read', true)] });
+        const branches = [branch('one', { topics: [known, topic('new topic')] })];
+        const activities = curriculumActivities(facts({ branches, strengths: [strength('known topic', 9, 'known')], path: 'personal' }));
+        expect(idsOf(activities)).toEqual(['lesson:new topic-1']);
+    });
+
+    it('describes a whole-branch quiz by its name and its time', () => {
+        const branches = [branch('one', { topics: [topic('finished topic', FINISHED)], nextLesson: absent })];
+        const [activity] = curriculumActivities(facts({ branches }));
+        expect([activity!.kind, activity!.title, activity!.minutes, activity!.reason]).toEqual(['branch-quiz', 'Whole-branch quiz: Branch one', 10, 'Every topic of this branch is complete.']);
+    });
+
     it('offers the known topics on the personal path once no other is left', () => {
         const branches = [branch('one', { topics: [topic('known topic')] })];
         const [activity] = curriculumActivities(facts({ branches, strengths: [strength('known topic', 9, 'known')], path: 'personal' }));
@@ -192,6 +214,27 @@ describe('personalPath', () => {
             'Comes after Branch one.',
             'You know this: 9 of your last 10 answers were right.',
         ]);
+    });
+
+    it('leaves out a locked branch, a branch with no quiz and a finished topic', () => {
+        const path = personalPath([COMPLETE, branch('locked', { locked: true }), branch('planned', { questionerType: absent }), branch('one')], []);
+        expect(path.map(entry => entry.topic)).toEqual(['one topic']);
+    });
+
+    it('brings back a finished topic that became weak', () => {
+        const finished = branch('one', { topics: [topic('finished topic', FINISHED)] });
+        const path = personalPath([finished], [strength('finished topic', 3, 'weak')]);
+        expect(path.map(entry => entry.state)).toEqual(['weak']);
+    });
+
+    it('keeps a passed topic whose lessons are not all read', () => {
+        const path = personalPath([branch('one', { topics: [topic('passed topic', { passed: true })] })], []);
+        expect(path.map(entry => entry.topic)).toEqual(['passed topic']);
+    });
+
+    it('does not take the strength of a topic with the same name in another quiz', () => {
+        const path = personalPath([branch('two', { topics: [topic('shared name')] })], [strength('shared name', 3, 'weak')]);
+        expect(path.map(entry => entry.state)).toEqual(['next']);
     });
 
     it('names only the branches that still hold a topic back', () => {

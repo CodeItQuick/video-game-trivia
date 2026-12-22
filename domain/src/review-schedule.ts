@@ -35,7 +35,6 @@ export type ReviewItem = {
     interval: number;
     // Correct answers in a row that counted, so an early one does not.
     streak: number;
-    successes: number;
     failures: number;
 };
 
@@ -77,7 +76,6 @@ function answeredOnce(previous: ReviewItem | undefined, event: AnswerEvent): Rev
         nextReviewAt: previous?.nextReviewAt ?? at,
         interval: previous?.interval ?? 0,
         streak: previous?.streak ?? 0,
-        successes: (previous?.successes ?? 0) + (event.isCorrect ? 1 : 0),
         failures: (previous?.failures ?? 0) + (event.isCorrect ? 0 : 1),
     };
     if (!event.isCorrect) {
