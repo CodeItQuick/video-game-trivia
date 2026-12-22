@@ -1049,7 +1049,11 @@ each case.
 ---
 
 ### QUIZ-1268 · Mutants of the question check pass its tests
-**Type:** Test | **Priority:** P3
+**Type:** Test | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `domain/tests/check-questions-command.test.ts` runs the command in a
+small temporary git repository and reads its exit code, for the plain run, `--since` and
+`--keys`. `question-check.test.ts` gained a case for each other mutant. Each of the nine
+mutants, the six of this ticket and three of the QUIZ-1267 fixes, failed at least one test.
 **Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
 (`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced
 each case, and all 1308 domain tests stayed green for the first two.
@@ -2534,7 +2538,7 @@ one is written.
 | QUIZ-1265 | The mistakes page marks no correct answer after a cosmetic edit of that answer | E91 Learning Objectives and Question Intent | P1 | Yes |
 | QUIZ-1266 | A material edit of the setup alone keeps the old key | E91 Learning Objectives and Question Intent | P1 |Yes |
 | QUIZ-1267 | The question check command is silent or wrong in five cases | E91 Learning Objectives and Question Intent | P2 |Yes |
-| QUIZ-1268 | Mutants of the question check pass its tests | E91 Learning Objectives and Question Intent | P3 | No |
+| QUIZ-1268 | Mutants of the question check pass its tests | E91 Learning Objectives and Question Intent | P3 |Yes |
 | QUIZ-1269 | The rewrite procedure misses three checks, and two graders pass a wrong report | E91 Learning Objectives and Question Intent | P3 | No |
 | QUIZ-1270 | Three gaps stay in the second reviewer brief and its counter | E95 Independent Question Clarity Review | P2 |Yes |
 | QUIZ-1272 | The reviewer brief is stricter on `keep` than its schema in two cases | E95 Independent Question Clarity Review | P3 | No |

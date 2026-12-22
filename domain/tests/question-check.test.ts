@@ -23,6 +23,12 @@ describe('keyOf', () => {
         expect(key).toBe('OeEdsz2vfPkU');
     });
 
+    it('gives the text hash of a question with an empty id', () => {
+        const key = keyOf({ ...which, id: '' });
+
+        expect(key).toBe('OeEdsz2vfPkU');
+    });
+
     it('gives the id of a question that has one', () => {
         const key = keyOf({ ...other, id: 'OeEdsz2vfPkU-kept' });
 
@@ -72,6 +78,18 @@ describe('idProblems', () => {
         expect(problems).toEqual([
             "x-questions/a.ts #1: the id 'AAAAAAAAAAAA' is also the id of x-questions/b.ts #2",
             "x-questions/b.ts #2: the id 'AAAAAAAAAAAA' is also the id of x-questions/a.ts #1",
+        ]);
+    });
+
+    it('reports each of two questions of one file that share an id', () => {
+        const first = { ...which, id: 'AAAAAAAAAAAA' };
+        const second = { ...other, id: 'AAAAAAAAAAAA' };
+
+        const problems = idProblems([{ file: 'x-questions/a.ts', questions: [first, second] }]);
+
+        expect(problems).toEqual([
+            "x-questions/a.ts #1: the id 'AAAAAAAAAAAA' is also the id of x-questions/a.ts #2",
+            "x-questions/a.ts #2: the id 'AAAAAAAAAAAA' is also the id of x-questions/a.ts #1",
         ]);
     });
 
@@ -147,6 +165,14 @@ describe('intentProblems', () => {
         expect(problems).toEqual(['x-questions/a.ts #1: the intent has an empty entry in a list']);
     });
 
+    it('reports an empty entry in the list of required knowledge', () => {
+        const question = { ...which, intent: { ...intent, requiredKnowledge: [' '] } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual(['x-questions/a.ts #1: the intent has an empty entry in a list']);
+    });
+
     it('reports a claim that the ledger of the area does not hold', () => {
         const question = { ...which, intent: { ...intent, evidenceClaimIds: ['area-2', 'area-9', 'other-1'] } };
 
@@ -177,6 +203,14 @@ describe('changedWithoutObjective, rule QQ027', () => {
         const after = { ...which, setup: 'The test passes when it runs alone.' };
 
         const problems = changedWithoutObjective({ file: 'x-questions/a.ts', questions: [after] }, [before]);
+
+        expect(problems).toEqual(['QQ027 x-questions/a.ts #1: a new or changed question has no learning objective']);
+    });
+
+    it.each(['question', 'a', 'b', 'c', 'e'])('fails a question whose %s alone changed', field => {
+        const changed = { ...which, [field]: 'changed' };
+
+        const problems = changedWithoutObjective({ file: 'x-questions/a.ts', questions: [changed] }, [which]);
 
         expect(problems).toEqual(['QQ027 x-questions/a.ts #1: a new or changed question has no learning objective']);
     });
