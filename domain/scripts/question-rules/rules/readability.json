@@ -1,0 +1,71 @@
+{
+    "severity": {
+        "QQ010": "Warning",
+        "QQ013": "Warning",
+        "QQ015": "Warning",
+        "QQ016": "Warning",
+        "QQ017": "Review"
+    },
+    "settings": {
+        "knownAcronyms": [
+            "2FA", "ACID", "AI", "AJAX", "AM", "AMD", "API", "ARM", "ASCII", "AST", "AWS", "B2B", "B2C", "BBC", "BDD",
+            "BSD", "CD", "CDN", "CEO", "CFO", "CI", "CIO", "CISO", "CLI", "COBOL", "CORS", "CPU", "CRM", "CRUD", "CS", "CSRF",
+            "CSS", "CSV", "CTO", "CV", "CVE", "DB", "DBA", "DDD", "DNS", "DOM", "DRY", "ERP", "ETL", "EU", "FAQ", "FIFO",
+            "FTP", "GB", "GC", "GCP", "GDPR", "GIF", "GNU", "GPL", "GPT", "GPU", "GUI", "HDD", "HR", "HTML", "HTTP",
+            "HTTPS", "I/O", "IAM", "IBM", "ID", "IDE", "IEEE", "II", "III", "IO", "IP", "ISO", "IT", "IV", "JAR", "JDK",
+            "JIT", "JPEG", "JS", "JSON", "JVM", "JWT", "KB", "KISS", "KPI", "LAN", "LGTM", "LIFO", "LLM", "LLVM", "LRU", "MATLAB", "MB", "MCP",
+            "MFA", "MIT", "ML", "MR", "MVC", "MVP", "NASA", "NAT", "NLP", "NVIDIA", "OCR", "OK", "OKR", "OOP", "ORM", "OS", "OSS",
+            "OTP", "OWASP", "PB", "PC", "PDF", "PDFS", "PHD", "PHP", "PII", "PIN", "PM", "PNG", "PR", "QA", "QR", "RAG",
+            "RAM", "README", "REST", "RFC", "ROI", "ROM", "RPC", "SAAS", "SDK", "SLA", "SMS", "SMTP", "SOAP", "SOLID",
+            "SQL", "SRE", "SSD", "SSH", "SSL", "SSO", "SVG", "TB", "TCP", "TDD", "TLS", "TODO", "TS", "TSV", "TTL", "TV", "UDP",
+            "UI", "UK", "UML", "UN", "URI", "URL", "US", "USA", "USB", "UTC", "UTF", "UUID", "UX", "VI", "VII", "VM", "VP",
+            "VPN", "WAN", "WIP", "XML", "XSS", "YAGNI", "YAML"
+        ],
+        "codeWords": [
+            "GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "SELECT", "INSERT", "UPDATE", "FROM", "WHERE",
+            "JOIN", "ORDER", "GROUP", "BY", "LIMIT", "OFFSET", "NULL", "NOT", "AND", "OR", "IS", "IN", "IF", "EXPLAIN",
+            "CREATE", "ALTER", "DROP", "TABLE", "UNIQUE", "PRIMARY", "KEY", "CHECK", "LIKE", "USE", "FOR", "ALL", "TRUE",
+            "FALSE", "DEBUG", "INFO", "WARN", "ERROR", "CLAUDE", "AGENTS", "CONTRIBUTING", "SKILL", "MAX", "MIN", "SUM",
+            "COUNT", "OPTIMIZE", "VACUUM", "SERIALIZABLE", "BEGIN", "COMMIT"
+        ],
+        "kinds": [
+            "benchmark", "dataset", "leaderboard", "corpus", "model", "tool", "toolkit", "framework", "library",
+            "protocol", "format", "standard", "score", "metric", "survey", "study", "report", "course", "language",
+            "database", "simulator", "tournament", "conference", "theorem",
+            "family", "families"
+        ],
+        "doubleNegatives": [
+            "\\b(?:not|never|cannot|\\w+n't) (?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to)\\b)[\\w'-]+ )?(?:fail to|lack|avoid|refuse)\\b",
+            "\\b(?:not|never|cannot|\\w+n't) (?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to)\\b)[\\w'-]+ )?(?:un(?!i|der|til|less|do|re?lated|published|answered)\\w+|impossible|incorrect|irrelevant|inaccurate|insignificant)\\b",
+            "\\b(?:not|never|cannot|neither|\\w+n't) (?!only\\b)(?:(?!(?:and|or|but|nor|only|that|which|who|because|when|if|so|while|than|to)\\b)[\\w'-]+ ){0,3}(?:no|none|nothing|never|not)\\b",
+            "\\bless un(?!i|der|til|less)\\w+\\b"
+        ],
+        "negativeQuestion": "^(?:which|what|who)\\b.*\\b(?:not|never|cannot|\\w+n't)\\b",
+        "negativeAnswer": "^(?:not|never|cannot|don't|do not|does not|doesn't)\\b",
+        "maxSentenceWords": { "setup": 25, "question": 25, "answer": 25, "explanation": 40 },
+        "maxClauses": 2,
+        "maxParentheses": 1,
+        "reportedLongSentence": 25,
+        "technicalTerms": [
+            "algorithm", "async", "asynchronous", "atomic", "atomicity", "authentication", "backoff", "bytecode", "cache",
+            "callback", "canary", "cardinality", "checksum", "coherence", "compaction", "compiler", "concurrency",
+            "consensus", "container", "coroutine", "cursor", "daemon", "deadlock", "decoder", "deserialization",
+            "embedding", "encoder", "encryption", "endpoint", "eviction", "failover", "fencing", "fine-tuning", "fsync",
+            "gradient", "hash", "heap", "hydration", "idempotency", "idempotent", "index", "inference", "invalidation",
+            "isolation", "kernel", "latency", "linearizability", "linearizable", "livelock", "lock", "locking", "logit",
+            "memoization", "middleware", "migration", "multiplexing", "mutex", "namespace", "opcode", "optimizer",
+            "orchestration", "partition", "partitioning", "payload", "polymorphism", "pointer", "proxy", "quantization",
+            "quorum", "recursion", "reentrant", "replica", "replication", "rollback", "sandbox", "schema", "semaphore",
+            "serializability", "serializable", "shard", "sharding", "snapshot", "socket", "softmax", "syscall",
+            "telemetry", "tensor", "thread", "throughput", "token", "tokenizer", "transaction", "transformer",
+            "transpiler", "tuple", "vector", "webhook", "write-ahead"
+        ],
+        "denseSpan": 10,
+        "denseTerms": 4,
+        "shortAnswerWords": 3,
+        "jointedAnswers": 2,
+        "joint": "[^\\d,][,;:] ?\\D| [-–—] ",
+        "clearJoint": "^(?:yes|no|none|never|neither|both)\\b|,.*,|, (?:not|but|and|or|then|so|if|because|since|except|yet)\\b"
+    },
+    "accepted": []
+}
