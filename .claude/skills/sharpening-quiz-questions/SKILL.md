@@ -145,12 +145,16 @@ A gloss required by Hard Constraint 2 still belongs in the stem. Give it its own
 
 ## Language, Structure and Context
 
-Five reference files hold the rules for what a question says and what an edit
-keeps. **Read all five before you write or reword a question.** Each rule in them
-has one valid and one invalid example.
+Six reference files hold the rules for what a question says and what an edit
+keeps. **Read all six before you write or reword a question.** Each rule in them
+has an example that is valid and one that is not.
+
+**A new question names its assessment type in `intent.assessmentType`.** Pick the type
+before you write the setup, because each type needs different facts there.
 
 | File | Read it for | The rules, in short |
 |---|---|---|
+| `references/assessment-types.md` | The kind of thinking that the question tests | One type for each question: an action, a cause, a limit of an idea, a result, a conclusion or a size. What the setup of each type must give, and how each type fails. `examples/assessment-types.ts` has three complete questions for each type. |
 | `references/language-rules.md` | The sentences | Complete sentences. No fragment made by compression, no double negative, no pronoun with two possible referents, no abbreviation that the audience does not know. One term for one thing. Each answer reads naturally after the question. A definition does not reveal the key. Behavior that a person can observe, and not an abstract noun. No lesson is necessary. |
 | `references/structure-rules.md` | What the question asks | The circumstances come first. One task and one objective. The question names the decision, prediction, diagnosis or measurement that it wants. It states the constraints that matter, and holds no second problem. It is clear with the answers hidden. Each sentence of a setup adds a fact. |
 | `references/distractor-rules.md` | The wrong answers | Each wrong answer fits the scenario and answers the question. Two or more are credible to a player with part of the knowledge. None is absurd, a joke or a term from another subject, and an easier one still relates to the objective. The four answers share grammar, detail and units. The key is not the only answer of its kind. No padding. Each of `a`, `b` and `e` has a rationale in `intent.distractors`. |
@@ -483,7 +487,7 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 
 1. **Diagnose.** For a short-form file, run `short-form-stats.mjs` and `question-friction.mjs` (Three Formats lists the gates of each format). For a standard or scenario file, run those two and the three prose gates: `node scripts/answer-length-stats.mjs <file>` on the target file, then `node scripts/stem-stats.mjs <dir>` and `node scripts/option-parallelism.mjs <dir>` on its directory. The three measure the answers' length, the stems, and the answers' shape. A file can pass one and fail another badly, and fixing one gate is the usual way to break the next. Read 3-4 questions cold, asking: *could I guess the answer without knowing the material?* Note which dimensions above are failing.
 2. **Pick this pass's focus.** 2-3 dimensions, based on what's actually broken, not the full checklist every time.
-3. **Revise.** Read the five files of Language, Structure and Context first. For each question, read its `intent` before you change a word, or write one from the old words (`references/intent-and-identity.md`). Rewrite only what the chosen dimensions require, and keep each revised question inside those rules. Keep `mmr` and `tags` and the underlying topic/difficulty intent unless they're wrong. Keep `c` as the correct slot: the schema is fixed, the *content* isn't. Answer order is shuffled before display, so slot position itself isn't a leak; length and phrasing are.
+3. **Revise.** Read the six files of Language, Structure and Context first. For each question, read its `intent` before you change a word, or write one from the old words (`references/intent-and-identity.md`). Rewrite only what the chosen dimensions require, and keep each revised question inside those rules. Keep `mmr` and `tags` and the underlying topic/difficulty intent unless they're wrong. Keep `c` as the correct slot: the schema is fixed, the *content* isn't. Answer order is shuffled before display, so slot position itself isn't a leak; length and phrasing are.
 4. **Verify.** Re-run the length-stats script; confirm the flagged count dropped. Cold-read a sample again. For each question that you wrote or reworded, do two checks that no script does: cover the answers and say what the question asks (`references/structure-rules.md`, rule 5), and find in the setup each fact that the key needs (`references/context-checklist.md`). For each question that you wrote or changed, write a rationale for each of `a`, `b` and `e` in `intent.distractors`, also for an answer that you did not change (`references/distractor-rules.md`, rule 9). Then compare the result with the intent, say for each changed question if the edit is cosmetic or material, and run `npm run check-questions -- --since main` in `domain/`.
 5. **Repeat** for the next dimension set or move to the next file. Two to three passes per file is normal, since one giant pass tends to under-fix everything.
 6. If a question carries an `explanation`, re-read it against the revised answers. A rewrite that changes what `c` says leaves a stale explanation behind, which is worse than none.

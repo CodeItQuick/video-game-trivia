@@ -5,9 +5,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkSkill, QUESTION_SKILLS } from './validate-question-skills.mjs';
+import { assessmentTypeProblems, checkSkill, QUESTION_SKILLS } from './validate-question-skills.mjs';
 
-const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'validate-question-skills.mjs');
+const HERE = dirname(fileURLToPath(import.meta.url));
+const SCRIPT = join(HERE, 'validate-question-skills.mjs');
+const TYPE_EXAMPLES = join(HERE, '..', 'examples', 'assessment-types.ts');
 
 const VALID = `---
 name: demo
@@ -44,9 +46,27 @@ function repoWith(skillText) {
     return root;
 }
 
+const TYPE_LIST = `export const ASSESSMENT_TYPES: readonly string[] = [
+    'diagnosis',
+    'prediction',
+];
+`;
+const TYPE_SECTIONS = '# Types\n\n## `diagnosis`\n\n## `prediction`\n\n## When a claim is necessary\n';
+const DIAGNOSIS = "            assessmentType: 'diagnosis',\n";
+const PREDICTION = "            assessmentType: 'prediction',\n";
+const SIX_EXAMPLES = DIAGNOSIS.repeat(3) + PREDICTION.repeat(3);
+
+/** Writes the type list, the reference file and the examples, with two types that agree unless a test changes one. */
+function writeTypes(root, { list = TYPE_LIST, sections = TYPE_SECTIONS, examples = SIX_EXAMPLES } = {}) {
+    write(root, 'domain/src/question-intent.ts', list);
+    write(root, '.claude/skills/sharpening-quiz-questions/references/assessment-types.md', sections);
+    write(root, '.claude/skills/sharpening-quiz-questions/examples/assessment-types.ts', examples);
+    return root;
+}
+
 /** A repository where each question skill is a valid one. */
 function repoWithEachQuestionSkill() {
-    const root = repoWith(VALID);
+    const root = writeTypes(repoWith(VALID));
     for (const name of QUESTION_SKILLS) {
         write(root, `.claude/skills/${name}/SKILL.md`, VALID.replace('name: demo', `name: ${name}`));
         write(root, `.claude/skills/${name}/scripts/count.mjs`, '');
@@ -156,6 +176,71 @@ test('a worked example with the slot d is a problem', () => {
         '.claude/skills/demo/SKILL.md: line 12 shows the answer slot d, which the app never displays',
     ]);
 });
+
+test('a type with a section and three examples has no problem', () => {
+    const root = writeTypes(repoWith(VALID));
+
+    assert.deepEqual(assessmentTypeProblems(root), []);
+});
+
+test('a new type of the list with no section and no example is two problems', () => {
+    const root = writeTypes(repoWith(VALID), { list: TYPE_LIST.replace("    'prediction',", "    'prediction',\n    'estimation',") });
+
+    assert.deepEqual(assessmentTypeProblems(root), [
+        '.claude/skills/sharpening-quiz-questions/references/assessment-types.md: has no section for the type estimation',
+        '.claude/skills/sharpening-quiz-questions/examples/assessment-types.ts: has 0 example(s) of the type estimation, and 3 are necessary',
+    ]);
+});
+
+test('a type with two examples is a problem', () => {
+    const root = writeTypes(repoWith(VALID), { examples: DIAGNOSIS.repeat(2) + PREDICTION.repeat(3) });
+
+    assert.deepEqual(assessmentTypeProblems(root), [
+        '.claude/skills/sharpening-quiz-questions/examples/assessment-types.ts: has 2 example(s) of the type diagnosis, and 3 are necessary',
+    ]);
+});
+
+test('a type that left the list is a problem in the reference file and in the examples', () => {
+    const root = writeTypes(repoWith(VALID), { list: TYPE_LIST.replace("    'prediction',\n", '') });
+
+    assert.deepEqual(assessmentTypeProblems(root), [
+        '.claude/skills/sharpening-quiz-questions/references/assessment-types.md: has a section for prediction, which is not in domain/src/question-intent.ts',
+        '.claude/skills/sharpening-quiz-questions/examples/assessment-types.ts: has an example of prediction, which is not in domain/src/question-intent.ts',
+    ]);
+});
+
+test('a type list that the script cannot read is a problem', () => {
+    const root = writeTypes(repoWith(VALID), { list: 'export const OTHER = [];\n' });
+
+    assert.deepEqual(assessmentTypeProblems(root), [
+        'domain/src/question-intent.ts: has no ASSESSMENT_TYPES list that this script can read',
+    ]);
+});
+
+test('a repository with no type files names each absent file', () => {
+    const root = repoWith(VALID);
+
+    assert.deepEqual(assessmentTypeProblems(root), [
+        'domain/src/question-intent.ts: does not exist',
+        '.claude/skills/sharpening-quiz-questions/references/assessment-types.md: does not exist',
+        '.claude/skills/sharpening-quiz-questions/examples/assessment-types.ts: does not exist',
+    ]);
+});
+
+for (const [gate, summary] of [
+    ['question-friction.mjs', '0/18 questions flagged, 0 with a warning only, 0 with a recorded exception'],
+    ['short-form-stats.mjs', '0/18 questions flagged, 0 with a warning only, 0 with a recorded exception'],
+    ['answer-length-stats.mjs', 'when that average is under 10 words): 0/18'],
+    ['option-parallelism.mjs', '0/18 questions flagged'],
+    ['stem-stats.mjs', '0/18 stems flagged'],
+]) {
+    test(`${gate} finds no flag in the worked examples of the types`, () => {
+        const run = spawnSync(process.execPath, [join(HERE, gate), TYPE_EXAMPLES], { encoding: 'utf8' });
+
+        assert.equal(run.status, 0);
+        assert.ok(run.stdout.includes(summary), run.stdout);
+    });
+}
 
 test('the command exits 0 when each question skill is valid', () => {
     const root = repoWithEachQuestionSkill();
