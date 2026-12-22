@@ -28,6 +28,20 @@ describe('keyOf', () => {
 
         expect(key).toBe('OeEdsz2vfPkU-kept');
     });
+
+    // ADR 0006, the third material example: junior-tester.ts question 3.
+    it('keeps the key when only the setup changes, until the author writes a new id', () => {
+        const answers = { a: 'Runner bug', b: 'Timing jitter', c: 'Leftover data', e: 'Duplicate coverage' };
+        const changed = {
+            ...answers,
+            setup: 'Your test passes when you run it alone. In the suite it fails after each test that writes to the database.',
+            question: 'What is the most likely cause?',
+        };
+
+        const keys = [keyOf(changed), keyOf({ ...changed, id: 'Ejt4I3JOPmor-2' })];
+
+        expect(keys).toEqual(['Ejt4I3JOPmor', 'Ejt4I3JOPmor-2']);
+    });
 });
 
 describe('idProblems', () => {

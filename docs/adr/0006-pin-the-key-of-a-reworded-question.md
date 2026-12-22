@@ -1,6 +1,7 @@
 # Pin the key of a question when its words change and its meaning does not
 
-**Status:** accepted by the user on 2026-12-22. QUIZ-1206 proposed it.
+**Status:** accepted by the user on 2026-12-22. QUIZ-1206 proposed it. The user accepted
+the rule for a material edit that leaves the hash the same on the same day (QUIZ-1266).
 
 The key of a question is a hash of its stem and its answers
 (`domain/src/question-key.ts`). Each edit of those words gives a new key. The
@@ -29,8 +30,12 @@ it has one, and the hash of its text when it has none.**
 - Before the first cosmetic edit of a question, the author writes
   `id: '<the key before the edit>'` into the question. The key then stays the
   same through that edit and each later cosmetic edit.
-- A material edit removes the `id`, or never adds one. The question gets the hash
-  of its new text.
+- A material edit of the question or an answer removes the `id`, or never adds one.
+  The question gets the hash of its new text.
+- A material edit that leaves the question and the four answers the same, such as a
+  changed fact in the setup, does not change the hash. The author writes a new `id`:
+  the present key with `-2` after it. If the present key ends with such a number, the
+  author adds one to it.
 - An `id` is unique in its bank. It is never equal to the hash of a different
   question in that bank. A check fails the build on each case.
 - `loadQuestions` reads the `id` for the key only. The question payload and the
@@ -69,7 +74,7 @@ answer changes from a fragment to full words. It asserts the same thing.
 - Before: `c: 'Leftover data'`
 - After: `c: 'Data that the earlier test left behind'`
 
-### Two material examples
+### Three material examples
 
 `junior-tester.ts`, question 2. The setup changes a fact, and the key changes
 with it.
@@ -85,11 +90,17 @@ coverage gate, so the author checks that reference in the same commit.
 - Before: `a: 'Defects prevented'`
 - After: `a: 'Branches executed'`
 
+`junior-tester.ts`, question 3. Only the setup changes. The answers and the key
+`'Leftover data'` stay, so the hash stays, and the author writes a new `id`.
+
+- Before: `'Your test passes when you run it alone. In the suite it runs right after test_create_user, and there it fails.'`, with the key `Ejt4I3JOPmor`.
+- After: `'Your test passes when you run it alone. In the suite it fails after each test that writes to the database.'`, with `id: 'Ejt4I3JOPmor-2'`.
+
 ## What each kind of edit does
 
 | | Cosmetic edit | Material edit |
 |---|---|---|
-| `question_key` | The same. The `id` holds it. | New. It is the hash of the new text. |
+| `question_key` | The same. The `id` holds it. | New. It is the hash of the new text, or a new `id` when the hash stays. |
 | `retired_at` | Not set. The seed updates the row in place. | The seed sets it on the old row (QUIZ-1152), and adds a new row. |
 | Ledger reference | The same. The author writes the question over its own position. | The position holds the new question. The author checks each reference to that position in the same commit, and removes or changes each one that is no longer true. |
 | Review approval | The approval of the answer and of the evidence stays. The clarity review runs again, because it read the old words. | Each approval is removed. |
@@ -147,6 +158,10 @@ The decision here does not block it: the stamp writes the same values.
 **Keep a table of old key to new key.** Rejected. It is a second record that can
 disagree with the files, and each reader of a key must follow the chain.
 
+**Put the setup in the hash.** Rejected by the user in QUIZ-1266. A changed setup then
+always gives a new key, and no author can forget it. But the key of each question that
+has a setup changes one time, and each player loses the history with it.
+
 **Take the position in the file as the identifier.** Rejected. QUIZ-226 shows
 what an insert does to a position.
 
@@ -156,7 +171,12 @@ what an insert does to a position.
 QUIZ-1208 makes the rewrite skill write the `id` and report the kind. The review
 of E95 reads a changed question whose key did not change.
 
-**A forgotten `id` is safe.** The question gets a new key, as it does today.
+**A forgotten `id` on a cosmetic edit is safe.** The question gets a new key, as it does
+today.
+
+**A forgotten `id` on a material edit of the setup alone is not safe.** The old answers
+of a player join to the new question, and no check finds it. The report of the rewrite
+skill names the `id` of each such edit, and a reviewer reads it there.
 
 **A kept `id` on a material edit is the dangerous case.** The history of one
 question then joins to another. The rule "not sure means material" and the

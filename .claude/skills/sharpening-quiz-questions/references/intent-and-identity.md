@@ -147,11 +147,37 @@ the keys, write the committed version to a temporary file with
 delete it.
 A setup is not in the hash, so a cosmetic edit of the setup alone needs no `id`.
 
-**Material edit.** Remove the `id` if the question has one, and add none. The
-question gets the hash of its new words, and it is a new question to each player.
+**Material edit of the question or an answer.** Remove the `id` if the question has
+one, and add none. The question gets the hash of its new words, and it is a new
+question to each player.
+
+**Material edit that leaves the question and the four answers the same.** A changed
+fact in the setup is the usual case. The hash stays the same, so the question keeps
+the history of the old one unless you give it a new `id`:
+
+1. Print the keys of the file, as above.
+2. If the key has no number at its end, write the key with `-2` after it as the `id`.
+3. If the key ends with such a number, write the same key with the next number.
+
+Do not remove the `id` in this case. The question can then get back a key that it had
+before. In question 3 of `junior-tester.ts`, the setup loses `test_create_user` and
+gets a wider condition:
+
+```
+id:    'Ejt4I3JOPmor-2',
+setup: 'Your test passes when you run it alone. In the suite it fails after each
+        test that writes to the database.'
+```
+
+Run `--keys` again. It must print the new key:
+
+```
+#3  Ejt4I3JOPmor-2  What is the most likely cause?
+```
 
 - Valid: a grammar fix of answer `c`, with `id: '<the key before the edit>'`.
 - Invalid: a new correct answer, with the `id` of the old question kept. The history of one question now joins to a different question.
+- Invalid: a new fact in the setup, with no new `id`. The same thing happens, and no check finds it.
 
 ## 6. A replacement
 
@@ -159,7 +185,7 @@ A replacement is a material edit of the whole question. Write the new question
 over the same position, as Triage says. Then:
 
 - Write a new intent for the new question.
-- Give it no `id`.
+- Give it no `id`, and remove the old one.
 - In the ledger, clear the reference of the claim that the old question keyed,
   and add the reference to the claim that the new question keys.
 
@@ -168,7 +194,8 @@ over the same position, as Triage says. Then:
 For each question that you changed, the report says:
 
 - The kind: cosmetic, material or replacement.
-- The `id`: written, kept, removed or not necessary.
+- The `id`: written, kept, removed or not necessary. For a material edit of the setup
+  alone, the old key and the new `id`.
 - The intent: read, or written from the old words.
 - Each of the four kept values that changed, with the old value and the reason.
 - Each check that the edit asks for: an evidence check, a review, a ledger

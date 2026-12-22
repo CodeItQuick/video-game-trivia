@@ -985,7 +985,14 @@ old mistake.
 ---
 
 ### QUIZ-1266 · A material edit of the setup alone keeps the old key
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. The user chose a new authored `id`, and not the setup in the hash.
+ADR 0006 and section 5 of `intent-and-identity.md` say it: when a material edit leaves the
+question and the answers the same, the author writes the present key with `-2`, or the next
+number, as the `id`. The old rule "remove the `id`" gave the old key back in this case. No
+production code changed, because an `id` already decides the key. A test in
+`question-check.test.ts` and `--keys` on the example show `Ejt4I3JOPmor-2`. No check finds
+a forgotten `id`: the report of the rewrite names it.
 **Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
 (`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced it.
 
@@ -2519,7 +2526,7 @@ one is written.
 | QUIZ-1263 | Two graders gave one question two verdicts on the same assertion | E89 Question Authoring Skill Maintenance | P3 | No |
 | QUIZ-1264 | The blind review gave no fixture the verdict `keep`, and no good question measures it | E95 Independent Question Clarity Review | P1 |Yes |
 | QUIZ-1265 | The mistakes page marks no correct answer after a cosmetic edit of that answer | E91 Learning Objectives and Question Intent | P1 | Yes |
-| QUIZ-1266 | A material edit of the setup alone keeps the old key | E91 Learning Objectives and Question Intent | P1 | No |
+| QUIZ-1266 | A material edit of the setup alone keeps the old key | E91 Learning Objectives and Question Intent | P1 |Yes |
 | QUIZ-1267 | The question check command is silent or wrong in five cases | E91 Learning Objectives and Question Intent | P2 | No |
 | QUIZ-1268 | Mutants of the question check pass its tests | E91 Learning Objectives and Question Intent | P3 | No |
 | QUIZ-1269 | The rewrite procedure misses three checks, and two graders pass a wrong report | E91 Learning Objectives and Question Intent | P3 | No |
