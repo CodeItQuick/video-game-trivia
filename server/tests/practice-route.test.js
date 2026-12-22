@@ -157,6 +157,21 @@ describe('POST /api/practice for mistakes', () => {
         expect(question.key).not.toBe(SAMPLING_QUESTION);
     });
 
+    it('asks a question of another quiz when its own quiz has no other on the claim', async () => {
+        await seedAnswer('shared-claim', 'aU3SJeiePQvE', { claimId: 'system_design-02', questionerType: 'software-testing', topic: 'Test Design' });
+        const id = await startedId('shared-claim', { mode: 'practice' });
+        const session = await learnerOfApp().sessionById(id);
+        expect(session.items.map(item => item.questionerType)).toEqual(['system-design']);
+    });
+
+    it('stays in the quiz asked for, and repeats the question', async () => {
+        await seedAnswer('one-quiz', 'aU3SJeiePQvE', { claimId: 'system_design-02', questionerType: 'software-testing', topic: 'Test Design' });
+        const id = await startedId('one-quiz', { mode: 'practice', scope: { type: 'software-testing' } });
+
+        const { question } = await practiceOf('one-quiz', id);
+        expect(question.key).toBe('aU3SJeiePQvE');
+    });
+
     it('sends the question with no answer key', async () => {
         await seedAnswer('no-peeking', SAMPLING_QUESTION);
         const id = await startedId('no-peeking', { mode: 'practice' });

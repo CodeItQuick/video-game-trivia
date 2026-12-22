@@ -1,6 +1,7 @@
 import { test, expect, type Page, type Response } from '@playwright/test';
 import { LESSON_TRACK as TRACK, answerOptions, forgetLessonSteps, openTrack, playToGameOver, startBranch } from './support/candidate';
 import { trackBranches } from './support/quiz-catalog';
+import seeded from './support/seeded-players.json' with { type: 'json' };
 
 /**
  * E86 to E88. One player from a first visit to a wrong answer, its practice
@@ -48,6 +49,39 @@ test('a wrong answer is practiced from the results, and the session waits for it
     await page.locator('#nav-mistakes').click();
     await page.locator('.mistakes-unfinished a').click();
     await expect(page.locator('.practice-position')).toContainText('Question 2 of');
+});
+
+/** Opens the browser as a player whose history `seed-answers.cjs` wrote. */
+const arriveAs = (page: Page, playerId: string) =>
+    page.addInitScript(id => localStorage.setItem('quiz.playerId', id), playerId);
+
+const answerSeededQuestion = async (page: Page) => {
+    await answerOptions(page).filter({ hasText: seeded.SEEDED_QUESTION.rightAnswer }).click();
+    await page.locator('.practice-next').click();
+};
+
+// QUIZ-1173. The measure of E87: a mistake that a practice corrects.
+test('a right answer in a practice corrects the mistake', async ({ page }) => {
+    await arriveAs(page, seeded.PRACTICE_PLAYER);
+    await page.goto('/?mistakes');
+    await page.locator('.practice-start__go').click();
+    await answerSeededQuestion(page);
+    await expect(page.locator('.practice-results__facts')).toContainText('1 mistake corrected');
+
+    await page.locator('.practice-mistakes').click();
+    await expect(page.locator('.mistake__status')).toContainText('Corrected');
+});
+
+// QUIZ-1180, QUIZ-1183.
+test('a due review is answered, and the page says what it changed', async ({ page }) => {
+    await arriveAs(page, seeded.REVIEW_PLAYER);
+    await page.goto('/?reviews');
+    await page.locator('.practice-start__go').click();
+    await answerSeededQuestion(page);
+
+    const facts = page.locator('.practice-results__facts');
+    await expect(facts).toContainText('1 claim remembered');
+    await expect(facts).toContainText('0 reviews still due');
 });
 
 // QUIZ-1181, QUIZ-1184. Every answer of today is due later, so there is a date.

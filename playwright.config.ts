@@ -1,4 +1,7 @@
+import path from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
+
+const seedAnswers = path.resolve('e2e/support/seed-answers.cjs').replaceAll('\\', '/');
 
 /**
  * End-to-end tests against the dev servers (QUIZ-052).
@@ -41,7 +44,9 @@ export default defineConfig({
             command: 'npm run start:server',
             // A set variable beats server/.env, so these keep billing off.
             // With the Stripe keys on, every paid branch locks (QUIZ-967).
-            env: { STRIPE_SECRET_KEY: '', STRIPE_WEBHOOK_SECRET: '', STRIPE_PRICE_ID: '' },
+            // With no database, the players of the specs stay in the memory of the
+            // server, and `seed-answers.cjs` can give two of them a past.
+            env: { STRIPE_SECRET_KEY: '', STRIPE_WEBHOOK_SECRET: '', STRIPE_PRICE_ID: '', DATABASE_URL: '', NODE_OPTIONS: `--require "${seedAnswers}"` },
             url: 'http://localhost:3000/api/',
             reuseExistingServer: false,
             timeout: 60_000,

@@ -1,8 +1,8 @@
 const crypto = require('node:crypto');
 const { mistakesOf, isOpen, questionToAsk } = require('./domain/dist/mistakes');
-const { reviewSchedule, dueItems, isOverdue, nextReviewAfter } = require('./domain/dist/review-schedule');
+const { reviewSchedule, dueItems, isOverdue, nextReviewAfter, recalledItems, difficultItems, reviewsOnDays } = require('./domain/dist/review-schedule');
 const { topicStrengths, quizAccuracy, retentionWindows } = require('./domain/dist/topic-strength');
-const { recommendedActivities, curriculumActivities, openLessonActivity, personalPath, DEFAULT_SESSION, MINUTES_PER_QUESTION } = require('./domain/dist/recommendation');
+const { recommendedActivities, curriculumActivities, openLessonActivity, personalPath, reviewsToOffer, DEFAULT_SESSION, MINUTES_PER_QUESTION } = require('./domain/dist/recommendation');
 const { itemIdOf, timeOf } = require('./domain/dist/answer-history');
 const { trackById, roleTracks } = require('./domain/dist/role-track');
 const { allLessons } = require('./domain/dist/lessons/index');
@@ -18,8 +18,6 @@ const MAX_DAILY_TARGET = 200;
 const REPORT_REASONS = new Set(['wrong-answer', 'unclear', 'outdated', 'other']);
 const MAX_COMMENT = 1000;
 const ENOUGH_REVIEWS = 10;
-const RECALLED_STREAK = 5;
-const DIFFICULT_MISSES = 3;
 const HISTORY_LIMIT = 50;
 const UPCOMING_DAYS = 7;
 const DAY = 86_400_000;
@@ -156,12 +154,17 @@ const mistakeRow = (mistake, shown = mistake.lastWrong) => ({
 });
 
 /**
-The questions that can test an item now: from every open quiz that asked about
-it, and only from the ones in scope when a scope is given.
+The questions that can test an item now: first from the open quizzes that asked
+about it, then from every other open quiz that cites its claim. None when each
+quiz that asked about it is locked or out of scope.
 */
-const candidatesFor = (item, isLocked, inScope = () => true) => {
+const candidatesFor = (item, isLocked, scope = {}) => {
+    const inScope = scopeFilter(scope);
     const places = (item.places ?? [item]).filter(place => !isLocked(place.questionerType) && inScope(place));
-    const types = new Set(places.map(place => place.questionerType));
+    if (places.length === 0) {return [];}
+    const isQuizInScope = scopeFilter({ track: scope.track, type: scope.type });
+    const others = item.claimId ? branchLabels.keys().filter(questionerType => questionerType && !isLocked(questionerType) && isQuizInScope({ questionerType })) : [];
+    const types = new Set([...places.map(place => place.questionerType), ...others]);
     return [...types].flatMap(questionerType => questionsFor({ ...item, questionerType }));
 };
 
@@ -171,12 +174,11 @@ const isItemInScope = (item, inScope) => item.places.some(place => inScope(place
 One question for each item, never the same one twice.
 */
 const chooseQuestions = (wanted, scope, { events, isLocked }) => {
-    const inScope = scopeFilter(scope);
     const lastSeen = new Map(events.map(event => [event.questionKey, timeOf(event)]));
     const used = new Set();
     const chosen = [];
     for (const { item, lastAskedKey } of wanted) {
-        const free = candidatesFor(item, isLocked, inScope).filter(entry => !used.has(entry.key));
+        const free = candidatesFor(item, isLocked, scope).filter(entry => !used.has(entry.key));
         const entry = questionToAsk(free, lastAskedKey, lastSeen);
         if (!entry) {continue;}
         used.add(entry.key);
@@ -185,7 +187,7 @@ const chooseQuestions = (wanted, scope, { events, isLocked }) => {
     return chosen;
 };
 
-const wantedItems = (mode, scope, { events, mistakes, askable, canAsk }) => {
+const wantedItems = (mode, scope, { events, mistakes, askable, canAsk }, now) => {
     const inScope = scopeFilter(scope);
     if (mode === 'practice') {
         const sittingKeys = scope.sitting ? wrongInSitting(events, scope.sitting) : undefined;
@@ -195,7 +197,7 @@ const wantedItems = (mode, scope, { events, mistakes, askable, canAsk }) => {
     }
     const items = askable.filter(item => isItemInScope(item, inScope));
     const ordered = mode === 'review'
-        ? dueItems(items, Date.now())
+        ? dueItems(items, now)
         : items.toSorted((first, second) => first.lastReviewAt - second.lastReviewAt);
     return ordered.map(item => ({ item: { ...item, questionKey: item.lastQuestionKey }, lastAskedKey: item.lastQuestionKey }));
 };
@@ -273,11 +275,11 @@ True when the player completed a lesson of the role.
 */
 const hasReadLesson = branches => branches.flatMap(branch => branch.topics).flatMap(topic => topic.lessons).some(lesson => lesson.completed);
 
-const reviewsWanted = (due, reviewedToday, settings) => {
-    if (settings.reviewsOff) {return 0;}
-    const underTarget = settings.dailyTarget ? Math.max(settings.dailyTarget - reviewedToday, 0) : Infinity;
-    return Math.min(due, underTarget, settings.sessionLength ?? DEFAULT_SESSION);
-};
+/**
+True when a score of the role is older than the history, or beside it.
+*/
+const hasQuizProgress = branches =>
+    branches.some(branch => branch.branchQuiz || branch.progress?.progress > 0 || branch.topics.some(topic => topic.taken));
 
 const isTarget = value => value === null || (Number.isSafeInteger(value) && value >= 1 && value <= MAX_DAILY_TARGET);
 const SETTING_RULES = {
@@ -287,20 +289,8 @@ const SETTING_RULES = {
     path: value => value === 'recommended' || value === 'personal'
 };
 
-/**
-How many of the last delayed reviews of each item were right in a row.
-*/
-const recallStreaks = delayedReviews => {
-    const streaks = new Map();
-    for (const event of delayedReviews) {
-        const itemId = itemIdOf(event);
-        streaks.set(itemId, event.isCorrect ? (streaks.get(itemId) ?? 0) + 1 : 0);
-    }
-    return streaks;
-};
-
-const claimText = item => {
-    const [entry] = questionsFor({ ...item, questionKey: item.lastQuestionKey });
+const claimText = (item, isLocked) => {
+    const [entry] = candidatesFor({ ...item, questionKey: item.lastQuestionKey }, isLocked);
     const citation = entry?.question.citations().find(candidate => candidate.claimId === item.claimId);
     return citation?.claim ?? entry?.question.message() ?? '';
 };
@@ -458,7 +448,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             if (unfinished && replace !== true) {return reply.code(409).send({ error: 'A session is not finished', unfinished });}
 
             const limit = await sizeOf(size, playerId);
-            const wanted = wantedItems(mode, scope ?? {}, learnerState).slice(0, limit);
+            const wanted = wantedItems(mode, scope ?? {}, learnerState, Date.now()).slice(0, limit);
             const items = chooseQuestions(wanted, scope ?? {}, learnerState);
             if (items.length === 0) {return reply.code(404).send({ error: 'There is nothing to practice here now' });}
 
@@ -520,7 +510,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             const branches = studyBranches(view.branches);
             const [openLesson, ...sessions] = await Promise.all([
                 openLessonOf(playerId, branches),
-                unfinishedSession(playerId, 'review', learnerState),
+                settings.reviewsOff ? undefined : unfinishedSession(playerId, 'review', learnerState),
                 unfinishedSession(playerId, 'practice', learnerState),
                 unfinishedSession(playerId, 'mixed', learnerState)
             ]);
@@ -533,7 +523,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             const openMistakes = mistakes.filter(mistake => isOpen(mistake) && canAsk(mistake)).length;
             const trackTypes = typesOfTrack(track.id);
             const strengths = topicStrengths(events).filter(strength => trackTypes.has(strength.questionerType));
-            const wanted = reviewsWanted(due.length, reviewedToday, settings);
+            const wanted = reviewsToOffer(due.length, reviewedToday, settings);
             const facts = {
                 branches,
                 openSessions: sessions.filter(Boolean),
@@ -547,13 +537,14 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             const dismissed = settings.dismissed?.day === today ? settings.dismissed.ids : [];
             const activities = recommendedActivities(facts);
             const [next] = curriculumActivities(facts);
+            const continueWith = openLesson ? openLessonActivity(openLesson) : next;
             const branchIdOf = new Map(track.branches.map(branch => [branch.questionerType, branch.id]));
             return {
-                isNew: events.length === 0 && !openLesson && !hasReadLesson(branches),
+                isNew: events.length === 0 && !openLesson && !hasReadLesson(branches) && !hasQuizProgress(view.branches),
                 role: track.label,
                 activities: activities.filter(activity => !dismissed.includes(activity.id)),
                 dismissed: activities.filter(activity => dismissed.includes(activity.id)).length,
-                continueWith: openLesson ? openLessonActivity(openLesson) : next ?? absent,
+                continueWith: continueWith && !dismissed.includes(continueWith.id) ? continueWith : absent,
                 reviews: {
                     due: due.length,
                     overdue: due.filter(item => isOverdue(item, now)).length,
@@ -605,10 +596,8 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             const now = Date.now();
             const timeZone = timeZoneOf(request.query.tz);
             const today = localDay(now, timeZone);
-            const dueDays = items.filter(item => item.nextReviewAt > now).map(item => localDay(item.nextReviewAt, timeZone));
-            const dueNow = dueItems(items, now).length;
-            const streaks = recallStreaks(delayedReviews);
-            const itemIds = new Set(items.map(item => item.itemId));
+            const week = Array.from({ length: UPCOMING_DAYS }, (_, index) => dayAfter(today, index));
+            const recalled = recalledItems(delayedReviews);
             const reviewPlaces = learnerState.items.flatMap(item => item.places);
 
             const groups = new Map();
@@ -619,29 +608,27 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             }
 
             const sessions = new Map();
-            const reviewAnswers = learnerState.events.filter(candidate => candidate.source === 'review' && inScope(candidate));
+            const unfinished = await unfinishedSession(playerId, 'review', learnerState);
+            const reviewAnswers = learnerState.events.filter(candidate => candidate.source === 'review' && candidate.sessionId !== unfinished?.id && inScope(candidate));
             for (const event of reviewAnswers) {
                 const session = sessions.get(event.sessionId) ?? { id: event.sessionId, answered: 0, correct: 0 };
+                // Set again, so the review that ended last is the last one.
+                sessions.delete(event.sessionId);
                 sessions.set(event.sessionId, { ...session, at: event.answeredAt, answered: session.answered + 1, correct: session.correct + (event.isCorrect ? 1 : 0) });
             }
 
-            const difficult = items.filter(item => item.failures >= DIFFICULT_MISSES).toSorted((first, second) => second.failures - first.failures);
             return {
                 enough: ENOUGH_REVIEWS,
                 sessionLength: await sizeOf(undefined, playerId),
-                due: dueNow,
+                due: dueItems(items, now).length,
                 nextReviewAt: isoOrNull(nextReviewAfter(items, now)),
-                unfinished: await unfinishedSession(playerId, 'review', learnerState) ?? absent,
+                unfinished: unfinished ?? absent,
                 windows: retentionWindows(delayedReviews, now),
                 topics: groups.values().toArray(),
                 inReview: items.length,
-                recalled: [...streaks].filter(([itemId, streak]) => streak >= RECALLED_STREAK && itemIds.has(itemId)).length,
-                difficult: difficult.map(item => ({ claim: claimText(item), misses: item.failures, branch: labelOf(item.questionerType), topic: item.topic })),
-                upcoming: Array.from({ length: UPCOMING_DAYS }, (_, index) => {
-                    const day = dayAfter(today, index);
-                    const later = dueDays.filter(dueDay => dueDay === day).length;
-                    return { day, count: later + (index === 0 ? dueNow : 0) };
-                }),
+                recalled: items.filter(item => recalled.has(item.itemId)).length,
+                difficult: difficultItems(items).map(item => ({ claim: claimText(item, learnerState.isLocked), misses: item.failures, branch: labelOf(item.questionerType), topic: item.topic })),
+                upcoming: reviewsOnDays(items, now, week, time => localDay(time, timeZone)),
                 history: sessions.values().toArray().toReversed().slice(0, HISTORY_LIMIT),
                 filters: {
                     roles: roleTracks.map(({ id, label }) => ({ id, label })),

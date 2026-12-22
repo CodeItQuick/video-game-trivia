@@ -1,7 +1,8 @@
+import { enableAutoUnmount, flushPromises } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import AnswerAccuracy from '../../../src/features/learning/AnswerAccuracy.vue';
 import { HOST } from '../../support/api';
-import { stubApi } from '../../support/learning-api';
+import { queriesTo, stubApi } from '../../support/learning-api';
 import { hrefAt, textAt, textsAt } from '../../support/lesson-wrapper';
 import { mountAndFlush } from '../../support/mounting';
 
@@ -9,6 +10,7 @@ import { mountAndFlush } from '../../support/mounting';
 QUIZ-1188 and QUIZ-1192.
 */
 afterEach(() => vi.unstubAllGlobals());
+enableAutoUnmount(afterEach);
 
 const TOPICS = ['Personas', 'Chain of Thought', 'Few Shot', 'Format'].map(title => ({ title, href: `?lessons=prompting#${title}` }));
 const strength = (topic: string, state: string, answered: number, correct: number, questionerType = 'prompting') =>
@@ -28,6 +30,16 @@ describe('AnswerAccuracy', () => {
 
     const share = textAt(wrapper, '.answer-accuracy__branch strong');
     expect(share).toBe('63% (15 of 24)');
+  });
+
+  it('loads again when the Back button restores the page', async () => {
+    await mountAccuracy();
+    const restored = Object.assign(new Event('pageshow'), { persisted: true });
+    globalThis.dispatchEvent(restored);
+    await flushPromises();
+
+    const queries = queriesTo('/api/learning');
+    expect(queries).toHaveLength(2);
   });
 
   it('says of each topic its share and its state', async () => {

@@ -66,6 +66,18 @@ export const MINUTES_PER_QUESTION = 1;
 export const QUIZ_QUESTIONS = 10;
 export const DEFAULT_SESSION = 10;
 
+export type ReviewChoices = { reviewsOff?: boolean; dailyTarget?: number | null; sessionLength?: number };
+
+/**
+How many reviews to offer now: the due ones, up to one session and up to what
+is left of the daily target. None when the player turned reviews off. QUIZ-1185.
+*/
+export function reviewsToOffer(due: number, reviewedToday: number, { reviewsOff, dailyTarget, sessionLength = DEFAULT_SESSION }: ReviewChoices): number {
+    if (reviewsOff) {return 0;}
+    const underTarget = dailyTarget ? Math.max(dailyTarget - reviewedToday, 0) : Infinity;
+    return Math.min(due, underTarget, sessionLength);
+}
+
 const plural = (count: number, noun: string): string => `${count} ${noun}${count === 1 ? '' : 's'}`;
 
 /**
@@ -297,7 +309,7 @@ export function recommendedActivities(facts: LearnerFacts): Activity[] {
     if (facts.openLesson) {activities.push(openLessonActivity(facts.openLesson));}
     if (facts.reviewsWanted > 0) {
         const count = facts.reviewsWanted;
-        activities.push({ id: 'review', kind: 'review', title: `Review ${plural(count, 'claim')}`, reason: 'They are due, and a review now helps you to remember them.', minutes: count * MINUTES_PER_QUESTION, count });
+        activities.push({ id: 'review', kind: 'review', title: `Review ${plural(count, 'claim')}`, reason: count === 1 ? 'It is due, and a review now helps you to remember it.' : 'They are due, and a review now helps you to remember them.', minutes: count * MINUTES_PER_QUESTION, count });
     }
     if (facts.openMistakes > 0) {
         const count = Math.min(facts.openMistakes, DEFAULT_SESSION);

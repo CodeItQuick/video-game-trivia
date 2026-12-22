@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { sentenceCase } from '../../progress';
-import { mistakesHref, shareText, timeZone, useLearningApi, type Tally } from '../../learning';
+import { mistakesHref, shareText, timeZone, useFreshOnReturn, useLearningApi, type Tally } from '../../learning';
 import type { LearningResponse } from './learning-types';
 
 /**
@@ -28,6 +28,7 @@ const load = async () => {
   }
 };
 onMounted(load);
+useFreshOnReturn(load);
 
 const accuracy = computed(() => learning.value?.accuracy[properties.questionerType]);
 // The server sends the weakest first.

@@ -122,6 +122,41 @@ True when a due item has waited a day or more.
 */
 export const isOverdue = (item: ReviewItem, now: number): boolean => now - item.nextReviewAt >= DAY;
 
+const RECALLED_STREAK = 5;
+const DIFFICULT_MISSES = 3;
+
+/**
+The items whose last five delayed reviews, or more, were all right. QUIZ-1184.
+*/
+export function recalledItems(delayedReviews: readonly AnswerEvent[]): Set<string> {
+    const streaks = new Map<string, number>();
+    for (const event of delayedReviews) {
+        const itemId = itemIdOf(event);
+        streaks.set(itemId, event.isCorrect ? (streaks.get(itemId) ?? 0) + 1 : 0);
+    }
+    const itemIds = Array.from(streaks, ([itemId]) => itemId);
+    const recalled = itemIds.filter(itemId => streaks.get(itemId)! >= RECALLED_STREAK);
+    return new Set(recalled);
+}
+
+/**
+The items missed three times or more, the one missed most often first. QUIZ-1184.
+*/
+export function difficultItems(items: readonly ReviewItem[]): ReviewItem[] {
+    const difficult = items.filter(item => item.failures >= DIFFICULT_MISSES);
+    difficult.sort((first, second) => second.failures - first.failures);
+    return difficult;
+}
+
+/**
+How many items are due on each of `days`, the first of which is today. What is
+due already counts today. `dayOf` names the day of a time where the player is.
+*/
+export function reviewsOnDays(items: readonly ReviewItem[], now: number, days: readonly string[], dayOf: (time: number) => string): { day: string; count: number }[] {
+    const dueDays = items.map(item => dayOf(Math.max(item.nextReviewAt, now)));
+    return days.map(day => ({ day, count: dueDays.filter(dueDay => dueDay === day).length }));
+}
+
 /**
 When the next item becomes due after `now`, or undefined when none is waiting.
 */

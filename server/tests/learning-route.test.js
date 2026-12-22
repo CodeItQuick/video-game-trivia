@@ -47,6 +47,14 @@ describe('GET /api/learning', () => {
         expect([learning.isNew, learning.role, learning.continueWith.kind, learning.continueWith.branch]).toEqual([true, 'AI-Assisted Developer', 'lesson', 'How LLMs Work']);
     });
 
+    it('does not call a player new whose quiz is older than the history', async () => {
+        await sitDrafted(server.app, 'old-hand', [], 5);
+        await historyOfApp().forget('old-hand');
+
+        const { isNew } = await learningOf('old-hand');
+        expect(isNew).toBe(false);
+    });
+
     it('counts the open mistakes and the due reviews', async () => {
         await seedAnswer('counter', SAMPLING_QUESTION, { answeredAt: '2026-06-01T00:00:00.000Z' });
         await seedAnswer('counter', CONFIDENCE_QUESTION, { answeredAt: '2026-06-10T11:55:00.000Z' });
@@ -198,6 +206,24 @@ describe('POST /api/learning-settings', () => {
         expect([kindsOf(learning).includes('review'), learning.reviews.due]).toEqual([false, 1]);
     });
 
+    it('offers no unfinished review either when the player turned them off', async () => {
+        await seedAnswer('left-it', SAMPLING_QUESTION, { answeredAt: '2026-06-01T00:00:00.000Z' });
+        await postJson(server.app, '/api/practice?player_id=left-it', { mode: 'review' });
+        await choose('left-it', { reviewsOff: true });
+
+        const learning = await learningOf('left-it');
+        expect(kindsOf(learning)).toEqual(['practice', 'lesson', 'mixed']);
+    });
+
+    it('does not name a dismissed lesson as the one to continue', async () => {
+        const [lesson] = await firstLessonsOf('no-lesson');
+        await openStep('no-lesson', lesson.id, 2);
+        await choose('no-lesson', { dismiss: `lesson:${lesson.id}` });
+
+        const { continueWith } = await learningOf('no-lesson');
+        expect(continueWith).toBeNull();
+    });
+
     it('counts today where the player is', async () => {
         // 9 June, 23:00 in New York, which is 10 June in UTC.
         await seedAnswer('new-yorker', SAMPLING_QUESTION, { source: 'review', answeredAt: '2026-06-10T03:00:00.000Z' });
@@ -294,6 +320,16 @@ describe('GET /api/retention', () => {
             { id: 'review-1', answered: 1, correct: 1, at: '2025-06-09T00:00:00.000Z' },
             { id: 'review-0', answered: 1, correct: 0, at: '2025-06-01T00:00:00.000Z' },
         ]);
+    });
+
+    it('leaves a review that is not finished out of the list', async () => {
+        await seedAnswer('halfway', SAMPLING_QUESTION, { answeredAt: '2026-06-01T00:00:00.000Z' });
+        await seedAnswer('halfway', CONFIDENCE_QUESTION, { answeredAt: '2026-06-01T00:00:00.000Z' });
+        const { body } = await postJson(server.app, '/api/practice?player_id=halfway', { mode: 'review' });
+        await answerNext(server.app, 'halfway', body.id, true);
+
+        const { history, unfinished } = await retentionOf('halfway');
+        expect([history, unfinished.left]).toEqual([[], 1]);
     });
 });
 

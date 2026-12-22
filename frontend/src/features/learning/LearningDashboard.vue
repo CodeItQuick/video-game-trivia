@@ -167,7 +167,7 @@ const PATH_WORDS = { weak: 'Needs work', known: 'Known', next: 'Next', later: 'L
       <p v-if="continueWith" class="learning-continue mt-3 text-(length:--type-sm)">
         <a v-if="hrefOf(continueWith)" class="text-link" :href="hrefOf(continueWith)">Continue: {{ continueWith.title }}</a>
         <AppButton v-else variant="text" :disabled="isBusy || starting" @click="start(continueWith)">Continue: {{ continueWith.title }}</AppButton>
-        <span class="text-text-secondary"> · {{ placeOf(continueWith) }} · {{ countOf(continueWith.minutes, 'minute') }} left</span>
+        <span class="text-text-secondary"> · {{ placeOf(continueWith) }} · {{ countOf(continueWith.minutes, 'minute') }}{{ (continueWith.step ?? 1) > 1 ? ' left' : '' }}</span>
       </p>
 
       <ul v-if="!learning.isNew" class="learning-numbers mt-4 flex flex-col gap-1 text-(length:--type-sm)">
@@ -175,12 +175,13 @@ const PATH_WORDS = { weak: 'Needs work', known: 'Known', next: 'Next', later: 'L
           <a class="text-link tabular-nums" :href="mistakesHref({ status: 'open', from: trackId })">{{ countOf(learning.openMistakes, 'open mistake') }}</a>
         </li>
         <li class="learning-numbers__reviews flex flex-wrap items-center gap-x-3">
-          <a class="text-link tabular-nums" :href="withTrack('?reviews', trackId)">{{ countOf(learning.reviews.due, 'review') }} due</a>
-          <span v-if="learning.reviews.overdue > 0" class="learning-numbers__overdue tabular-nums">{{ learning.reviews.overdue }} overdue by a day or more</span>
+          <a class="text-link tabular-nums" :href="withTrack('?reviews', trackId)">{{ countOf(learning.reviews.due, 'review') }} due<span v-if="learning.reviews.overdue > 0" class="learning-numbers__overdue">, {{ learning.reviews.overdue }} overdue by a day or more</span></a>
           <span v-if="learning.reviews.due === 0 && learning.reviews.nextReviewAt" class="learning-numbers__next">Next review: {{ dateTimeText(learning.reviews.nextReviewAt) }}</span>
           <AppButton v-if="learning.reviews.due > 0 && activity?.kind !== 'review'" class="learning-numbers__start" variant="text" :disabled="isBusy" @click="startSession('review')">Start a review</AppButton>
         </li>
-        <li v-if="learning.settings.dailyTarget" class="learning-numbers__target tabular-nums">Today: {{ learning.reviews.reviewedToday }} of {{ countOf(learning.settings.dailyTarget, 'review') }}</li>
+        <li v-if="learning.settings.dailyTarget" class="learning-numbers__target">
+          <a class="text-link tabular-nums" :href="withTrack('?reviews', trackId)">Today: {{ learning.reviews.reviewedToday }} of {{ countOf(learning.settings.dailyTarget, 'review') }}</a>
+        </li>
       </ul>
 
       <details v-if="learning.settings.path === 'personal' && learning.path.length > 0" class="learning-path mt-4 text-(length:--type-sm)" open>

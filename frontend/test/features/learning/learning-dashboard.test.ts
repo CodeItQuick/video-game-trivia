@@ -109,10 +109,10 @@ describe('LearningDashboard', () => {
     const reviews = { due: 12, overdue: 3, nextReviewAt: absent, reviewedToday: 2, minutes: 12 };
     const wrapper = await mountDashboard({ openMistakes: 5, reviews, settings: { ...LEARNING.settings, dailyTarget: 10 } });
 
-    const numbers = textsAt(wrapper, '.learning-numbers a, .learning-numbers__overdue, .learning-numbers__target');
+    const numbers = textsAt(wrapper, '.learning-numbers a');
     const mistakesHref = hrefAt(wrapper, '.learning-numbers__mistakes a');
     const reviewsHref = hrefAt(wrapper, '.learning-numbers__reviews a');
-    expect(numbers).toEqual(['5 open mistakes', '12 reviews due', '3 overdue by a day or more', 'Today: 2 of 10 reviews']);
+    expect(numbers).toEqual(['5 open mistakes', '12 reviews due, 3 overdue by a day or more', 'Today: 2 of 10 reviews']);
     expect([mistakesHref, reviewsHref]).toEqual(['?mistakes=&status=open&from=ai-assisted-developer', '?reviews&track=ai-assisted-developer']);
   });
 

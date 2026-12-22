@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dueItems, isOverdue, nextReviewAfter, reviewSchedule, type ReviewItem } from '../src/review-schedule';
+import { difficultItems, dueItems, isOverdue, nextReviewAfter, recalledItems, reviewSchedule, reviewsOnDays, type ReviewItem } from '../src/review-schedule';
 import { answer } from './support/answers';
 import absentValues from './fixtures/absent.json';
 
@@ -121,6 +121,27 @@ describe('dueItems', () => {
         expect(due).toEqual([]);
     });
 
+    it.each([
+        [1, '2026-01-02T00:00:00.000Z'],
+        [2, '2026-01-05T00:00:00.000Z'],
+        [3, '2026-01-12T00:00:00.000Z'],
+        [4, '2026-01-26T00:00:00.000Z'],
+        [5, '2026-02-25T00:00:00.000Z'],
+        [6, '2026-04-26T00:00:00.000Z'],
+        [7, '2026-07-25T00:00:00.000Z'],
+        [8, '2027-01-21T00:00:00.000Z'],
+    ])('holds an item with %i right answers at its due time, and not one second before', (count, dueAt) => {
+        const item = itemAfter(...ON_TIME.slice(0, count).map(time => right(time)));
+        const early = dueItems([item], at(dueAt) - 1000);
+        const onTime = dueItems([item], at(dueAt));
+        expect([early.length, onTime.length]).toEqual([0, 1]);
+    });
+
+    it('holds a missed item at its due time', () => {
+        const due = dueItems([itemAfter(wrong('2026-01-01T00:00:00.000Z'))], at('2026-01-01T00:10:00.000Z'));
+        expect(due).toHaveLength(1);
+    });
+
     it('puts the most overdue first, then the one missed most often', () => {
         const due = dueItems(items, at('2026-01-01T00:10:00.000Z'));
         expect(due.map(item => item.itemId)).toEqual(['OLDEST', 'TWO-MISSES', 'ONE-MISS']);
@@ -136,6 +157,42 @@ describe('isOverdue', () => {
     ])('at %s answers %s for an item due on 2 January', (now, expected) => {
         const isLate = isOverdue(item, at(now));
         expect(isLate).toBe(expected);
+    });
+});
+
+const reviews = (...results: boolean[]) => results.map(isCorrect => answer({ isCorrect, source: 'review' }));
+
+describe('recalledItems', () => {
+    it.each([
+        ['five right in a row', reviews(false, true, true, true, true, true), ['SEC-01']],
+        ['four right in a row', reviews(true, true, true, true), []],
+        ['a miss after five', reviews(true, true, true, true, true, false), []],
+    ])('decides after %s', (_name, delayedReviews, expected) => {
+        const recalled = recalledItems(delayedReviews);
+        expect([...recalled]).toEqual(expected);
+    });
+});
+
+const misses = (claimId: string, count: number) => Array.from({ length: count }, () => wrong('2026-01-01T00:00:00.000Z', { claimId }));
+
+describe('difficultItems', () => {
+    it('holds the items missed three times or more, the worst first', () => {
+        const { items } = reviewSchedule([...misses('TWO', 2), ...misses('THREE', 3), ...misses('FOUR', 4)]);
+        const difficult = difficultItems(items);
+        expect(difficult.map(item => item.itemId)).toEqual(['FOUR', 'THREE']);
+    });
+});
+
+describe('reviewsOnDays', () => {
+    it('counts what is due already today, and leaves out a later day', () => {
+        const { items } = reviewSchedule([
+            right('2026-01-01T00:00:00.000Z', { claimId: 'LATE' }),
+            right('2026-01-09T06:00:00.000Z', { claimId: 'TODAY' }),
+            right('2026-01-10T06:00:00.000Z', { claimId: 'TOMORROW' }),
+            right('2026-01-11T06:00:00.000Z', { claimId: 'AFTER' }),
+        ]);
+        const days = reviewsOnDays(items, at('2026-01-10T07:00:00.000Z'), ['2026-01-10', '2026-01-11'], time => new Date(time).toISOString().slice(0, 10));
+        expect(days).toEqual([{ day: '2026-01-10', count: 2 }, { day: '2026-01-11', count: 1 }]);
     });
 });
 

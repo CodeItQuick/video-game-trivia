@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.openLessonActivity = exports.DEFAULT_SESSION = exports.QUIZ_QUESTIONS = exports.MINUTES_PER_QUESTION = void 0;
+exports.reviewsToOffer = reviewsToOffer;
 exports.openBranches = openBranches;
 exports.personalPath = personalPath;
 exports.curriculumActivities = curriculumActivities;
@@ -12,6 +13,17 @@ One fixed time a question, for every estimate. The page calls it an estimate.
 exports.MINUTES_PER_QUESTION = 1;
 exports.QUIZ_QUESTIONS = 10;
 exports.DEFAULT_SESSION = 10;
+/**
+How many reviews to offer now: the due ones, up to one session and up to what
+is left of the daily target. None when the player turned reviews off. QUIZ-1185.
+*/
+function reviewsToOffer(due, reviewedToday, { reviewsOff, dailyTarget, sessionLength = exports.DEFAULT_SESSION }) {
+    if (reviewsOff) {
+        return 0;
+    }
+    const underTarget = dailyTarget ? Math.max(dailyTarget - reviewedToday, 0) : Infinity;
+    return Math.min(due, underTarget, sessionLength);
+}
 const plural = (count, noun) => `${count} ${noun}${count === 1 ? '' : 's'}`;
 /**
 True for a branch that must be complete before the ones that depend on it. A
@@ -232,7 +244,7 @@ function recommendedActivities(facts) {
     }
     if (facts.reviewsWanted > 0) {
         const count = facts.reviewsWanted;
-        activities.push({ id: 'review', kind: 'review', title: `Review ${plural(count, 'claim')}`, reason: 'They are due, and a review now helps you to remember them.', minutes: count * exports.MINUTES_PER_QUESTION, count });
+        activities.push({ id: 'review', kind: 'review', title: `Review ${plural(count, 'claim')}`, reason: count === 1 ? 'It is due, and a review now helps you to remember it.' : 'They are due, and a review now helps you to remember them.', minutes: count * exports.MINUTES_PER_QUESTION, count });
     }
     if (facts.openMistakes > 0) {
         const count = Math.min(facts.openMistakes, exports.DEFAULT_SESSION);

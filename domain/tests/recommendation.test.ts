@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { curriculumActivities, personalPath, recommendedActivities, type LearnerFacts, type StudyBranch, type StudyTopic } from '../src/recommendation';
+import { curriculumActivities, personalPath, recommendedActivities, reviewsToOffer, type LearnerFacts, type StudyBranch, type StudyTopic } from '../src/recommendation';
 import type { TopicStrength } from '../src/topic-strength';
 import absentValues from './fixtures/absent.json';
 
@@ -42,6 +42,20 @@ const EVERYTHING = facts({
 
 const idsOf = (activities: { id: string }[]): string[] => activities.map(activity => activity.id);
 
+describe('reviewsToOffer', () => {
+    it.each([
+        ['one session at most', 90, 0, {}, 10],
+        ['the length that the player chose', 90, 0, { sessionLength: 20 }, 20],
+        ['only what is due', 3, 0, {}, 3],
+        ['what is left of the target', 90, 4, { dailyTarget: 6 }, 2],
+        ['nothing past the target', 90, 9, { dailyTarget: 6 }, 0],
+        ['nothing when reviews are off', 90, 0, { reviewsOff: true }, 0],
+    ])('offers %s', (_name, due, reviewedToday, choices, expected) => {
+        const offered = reviewsToOffer(due, reviewedToday, choices);
+        expect(offered).toBe(expected);
+    });
+});
+
 describe('recommendedActivities', () => {
     it('follows the order of the epic', () => {
         const activities = recommendedActivities(EVERYTHING);
@@ -52,6 +66,14 @@ describe('recommendedActivities', () => {
         const first = recommendedActivities(EVERYTHING);
         const second = recommendedActivities(EVERYTHING);
         expect(second).toEqual(first);
+    });
+
+    it.each([
+        [1, 'Review 1 claim', 'It is due, and a review now helps you to remember it.'],
+        [5, 'Review 5 claims', 'They are due, and a review now helps you to remember them.'],
+    ])('names a review of %i', (reviewsWanted, title, reason) => {
+        const [activity] = recommendedActivities(facts({ reviewsWanted }));
+        expect([activity!.title, activity!.reason]).toEqual([title, reason]);
     });
 
     it('says how many questions are left in an open session', () => {
