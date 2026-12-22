@@ -2,7 +2,7 @@
 // holds them. Each one rests on a real ledger row and says more than it in one way that the
 // evidence scope review checks: a cause, a rate as certain for one person, and a diagnosis
 // from a corpus. `overstates` names that way. The questions of reviewed-questions.ts cover
-// the fourth way, a population that is too wide (Privacy policies and Replit debugging).
+// another way, a generalization to a population that is too wide (Privacy policies and Replit debugging).
 //
 // The file has the shape of a bank, so `evidence-scope.mjs --prepare` reads it.
 const overstatedQuestions = [

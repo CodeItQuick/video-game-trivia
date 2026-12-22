@@ -389,9 +389,9 @@ time, before you keep it. Version 2 was measured on 2026-12-22, in
 `docs/question-quality/reviews/fixtures/*-scope-2*`. The corrected questions passed in all
 4 runs, and the defective and overstated ones failed in all 7. The cause fixture failed on
 a material `cause`, and the individual fixture on a material `individual` and
-`likelihood`. The diagnosis fixture failed on its certainty and its limits, and its
-`diagnosis` was `minor`, because the same answer is the most likely cause. Version 1 also
-failed the 5 defective questions, with no design and no named overstatement.
+`likelihood`. The diagnosis fixture failed on its population, its limits and its certainty,
+and its `diagnosis` was `minor`, because the same answer is the most likely cause. Version 1
+also failed the same 6 questions in 7 runs, with no design and no named overstatement.
 
 ## Explanation review
 
