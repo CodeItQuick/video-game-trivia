@@ -1,0 +1,86 @@
+{
+  "questionKey": "IUBPFdh1wXnx",
+  "promptVersion": "reviewer-brief-2",
+  "paraphrase": "In data on students who built software on Replit by prompting an AI, what fraction of their prompts asked for debugging help?",
+  "inferredObjective": "Know that debugging, not new features, takes a large share of the prompts in vibe coding.",
+  "givenInformation": [
+    "A team plans its prompt budget for a vibe coding project mostly around new features.",
+    "The figure concerns student prompts on Replit.",
+    "The category measured is debugging."
+  ],
+  "missingContext": [
+    "Which study or dataset the figure comes from, and its date.",
+    "Which students were measured (course level, experience, sample size).",
+    "What counts as a debugging prompt, and if testing is included.",
+    "Which Replit tool and task the students used."
+  ],
+  "explanationOnly": [
+    "The share of the other prompt categories in the same data.",
+    "How the result compares with professional developers."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The setup suggests that the team underrates debugging, so the share is large. 'Nearly all' is not plausible, which leaves about 60 percent. I recall student vibe coding research on Replit in which testing and debugging were most of the interactions, but I do not recall the exact figure with certainty.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": true,
+  "defensibleAnswers": ["D"],
+  "assumptions": [
+    { "text": "The figure comes from one particular study of students on Replit, not from Replit usage in general.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name and date of the study." },
+    { "text": "'Debugging' uses the coding scheme of that study, for example with or without testing and error messages that are pasted in.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The definition of a debugging prompt." },
+    { "text": "The setup is meant to show a plan that underrates debugging.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The share counts only prompts that are purely debugging, and leaves out testing and mixed prompts.", "answer": "A", "resolvedBy": "The definition of a debugging prompt." }
+  ],
+  "wrongAnswerConditions": [
+    { "answer": "A", "circumstances": "A study with a narrow debugging category, or with a large share of feature and question prompts.", "fitsScenario": true, "equallyDefensible": false, "resolvedBy": "The name of the study and its definition of debugging." },
+    { "answer": "B", "circumstances": "A tool that finds and fixes its own errors, so students rarely ask.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "C", "circumstances": "A task that only asks students to fix broken code.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["prompt budget", "student prompts on Replit were debugging"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "'What share of student prompts on Replit were debugging?' names no study, date, student group or definition. The figure depends on all of them, and it reads as a claim about every student prompt on Replit.",
+      "recommendation": "Name the study or describe its sample (who, which course, which task), and say what it counted as debugging."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The player must recall one percentage from one study. The decision in the setup, how to plan a prompt budget, needs only that debugging takes a large share.",
+      "recommendation": "Ask what the finding means for the team's prompt budget, not for the exact percentage."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup is about 'A team', but the question measures 'student prompts'. The player must guess that the student result applies to the team.",
+      "recommendation": "Make the people in the setup match the people in the data."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Plans its prompt budget ... mostly around new features' signals that the plan is wrong and that debugging is a large share. A player with no knowledge can drop 5 percent and 'Nearly all' and choose 60 percent.",
+      "recommendation": "Remove the hint that the plan favors new features, or use answers that are all large shares."
+    },
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Nearly all' is not believable, because a project must have prompts that build something before there is anything to debug.",
+      "recommendation": "Replace it with a numeric share that a person can believe."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Three answers have the form 'About N percent', and C is 'Nearly all'.",
+      "recommendation": "Give C the same numeric form."
+    }
+  ],
+  "verdict": "reword"
+}

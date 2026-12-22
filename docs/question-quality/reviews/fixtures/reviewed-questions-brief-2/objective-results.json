@@ -1,0 +1,148 @@
+{
+  "bank": "fixtures",
+  "file": "reviewed-questions.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "eLq8AWxT6nrk",
+      "sameConcept": true,
+      "reason": "Both objectives say that the measured productivity effect of AI coding assistance is larger in controlled experiments than in real work.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "\"Controlled experiments\" is the only research setting among three field settings, and the common expectation that lab gains exceed real gains gives the answer.",
+          "suggestedFix": "Make all four answers comparable kinds of evidence setting, so that the lab option does not stand out."
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "gu7txBcOzAou",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to see that an unseen library must be supplied to the model in its context, here by retrieval of its documentation.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that \"no public model was trained on\" the library, and only \"Retrieving the library's API documentation\" supplies information about it.",
+          "suggestedFix": "Replace the weak answers with other ways to supply context about the library that are less effective than its API documentation."
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "pGqXNeVmBzIo",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to explain wrong code for a new API by the training cutoff of the model.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "\"released two months ago\" points directly to \"The API came after the model's training data\", and the other answers are not plausible.",
+          "suggestedFix": "Remove the release age from the setup and give a symptom from which the player must infer the training gap, with plausible competing causes."
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "Sac+I00YpEVJ",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to predict that a larger instruction-tuned model is more stable under rephrasing but not fully stable.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "\"It improves, imperfectly\" is the only moderate answer, and \"perfect\", \"stays the same\" and \"gets worse\" fall to general reasoning.",
+          "suggestedFix": "Make the wrong answers as qualified and as plausible as the key."
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "2lThUqUJDMB8",
+      "sameConcept": true,
+      "reason": "Both objectives say that a guardrail which blocks violations hides how often the model attempts them.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that guardrails \"block many rule violations\", and \"Attempted violations\" is the only answer that relates to blocked violations.",
+          "suggestedFix": "Make all answers about model behavior or safety measurements, so that more than one is a plausible thing that blocking hides."
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "onvnG+F5tzjh",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to estimate that top models score well below saturation on a contamination-limited benchmark.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The answers alone give it: \"Above 95 percent\" and \"Near 100 percent\" overlap, \"Exactly at chance\" is not credible for top models, and only \"Below 70 percent\" remains.",
+          "suggestedFix": "Use separate, plausible score ranges that do not overlap."
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "IF6rlqPailMG",
+      "sameConcept": true,
+      "reason": "Both objectives separate the recognition of an ambiguous ticket from the decision to ask about it.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The contrast between \"they score well\" on labelling and \"what do they mostly do\" signals a failure to act, and \"Proceed anyway\" is the familiar agent behavior.",
+          "suggestedFix": "Offer other plausible gaps between labelling and live behavior with equal detail, so that the setup does not signal the key."
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "bnElw15Ba1W9",
+      "sameConcept": true,
+      "reason": "Both objectives say that regenerated tests can keep old expectations, so a green run does not prove the new behavior.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "\"Stale assertions\" is the only answer about what the tests check, which decides if \"trusts green runs\" is safe.",
+          "suggestedFix": "Make all four answers risks to the meaning of a green run."
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "4B7LZ2/hNgUX",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to judge that published privacy policies often omit information that a buyer needs.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "Three answers are universal claims with \"All\", and \"Policies often lacked essential details\" is the only cautious one.",
+          "suggestedFix": "Write all four answers with the same degree of qualification."
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "IUBPFdh1wXnx",
+      "sameConcept": false,
+      "reason": "The written objective asks the player to plan a project around repair prompts, but the text asks only for the share of student prompts that one study measured.",
+      "flags": [
+        {
+          "kind": "different-concept",
+          "explanation": "\"What share of student prompts on Replit were debugging?\" asks for recall of a measurement, and no planning choice is made, although the setup mentions a prompt budget.",
+          "suggestedFix": "Ask what the team must change in its prompt budget, with the answers as planning choices. If recall of the share is intended, the written objective is the weak part."
+        },
+        {
+          "kind": "research-trivia",
+          "explanation": "The player must recall a figure for \"student prompts on Replit\", and \"About 60 percent\" or \"About 25 percent\" matters only as a reading of that study.",
+          "suggestedFix": "Ask whether repair takes a minor or a major part of the budget, not the percentage from the study.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup implies that the team underrates debugging, \"About 5 percent\" repeats that error and \"Nearly all\" is not plausible. The reviewer reached \"About 60 percent\" mostly by this reasoning.",
+          "suggestedFix": "Remove the hint \"mostly around new features\" from the setup, or make the answers planning choices that are all plausible."
+        }
+      ]
+    }
+  ]
+}

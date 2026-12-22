@@ -1,0 +1,13 @@
+{
+  "questionKey": "4B7LZ2/hNgUX",
+  "promptVersion": "objective-brief-1",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to judge that published privacy policies often omit information that a buyer needs.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "Three answers are universal claims with \"All\", and \"Policies often lacked essential details\" is the only cautious one.",
+      "suggestedFix": "Write all four answers with the same degree of qualification."
+    }
+  ]
+}

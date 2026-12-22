@@ -1,0 +1,65 @@
+{
+  "questionKey": "eLq8AWxT6nrk",
+  "promptVersion": "reviewer-brief-2",
+  "paraphrase": "A meta-analysis combined results on how AI coding assistance affects developer productivity. In which kind of setting or study did it find the bigger effect?",
+  "inferredObjective": "The player knows that the measured productivity effect of AI coding assistance depends on the context of the measurement, probably that controlled experiments show larger gains than real work does.",
+  "givenInformation": [
+    "The source is a meta-analysis of studies from 2019 to 2025.",
+    "It pools 27 effect sizes.",
+    "The outcome is the change in developer productivity with AI coding assistance."
+  ],
+  "missingContext": [
+    "The comparison: larger in which setting than in which other setting.",
+    "The moderator that the analysis compared: study design (experiment or field) or setting (open-source or enterprise).",
+    "How productivity was measured."
+  ],
+  "explanationOnly": [
+    "The name and authors of the meta-analysis.",
+    "The pooled effect size and its interval."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Controlled experiments use short, well-defined tasks and usually report larger gains than field or production work, where review, integration and existing code reduce the gain.",
+  "confidence": 0.65,
+  "answerableWithoutKnowledge": true,
+  "defensibleAnswers": ["B", "D"],
+  "assumptions": [
+    { "text": "The analysis compared controlled experiments with field or production settings.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The two groups that the question compares." },
+    { "text": "The experimental studies showed a larger effect than the field studies.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The effect is a productivity gain, so a larger effect means more gain.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question compares open-source with enterprise settings.", "answer": "B", "resolvedBy": "A statement of the two groups that are compared." },
+    { "reading": "The question compares production deployments with controlled experiments.", "answer": "D", "resolvedBy": "A statement of the two groups that are compared." }
+  ],
+  "wrongAnswerConditions": [
+    { "answer": "A", "circumstances": "The pooled studies show more gain in production deployments than in experiments.", "fitsScenario": true, "equallyDefensible": false, "resolvedBy": "The result of the analysis for study design." },
+    { "answer": "B", "circumstances": "The analysis compared open-source with enterprise settings and open-source showed the larger effect. This can be true at the same time as D.", "fitsScenario": true, "equallyDefensible": true, "resolvedBy": "A statement of the two groups that are compared." },
+    { "answer": "C", "circumstances": "The analysis compared settings and enterprise showed the larger effect.", "fitsScenario": true, "equallyDefensible": false, "resolvedBy": "A statement of the two groups that are compared." }
+  ],
+  "secondReadWords": ["pools 27 effect sizes", "Where"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"Where was the productivity effect larger?\" gives no comparison. The answers mix two dimensions: study design (controlled experiments, production deployments) and organisation setting (open-source, enterprise). One answer from each dimension can be true at the same time.",
+      "recommendation": "Name the two groups in the question and remove the answers from the other dimension."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The general belief that lab experiments show larger effects than real work points to \"Controlled experiments\" with no knowledge of this meta-analysis.",
+      "recommendation": "Make the answers carry the direction and the size of the difference, so that general reasoning about lab studies is not enough."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Open-source settings\" and \"Enterprise settings\" name places. \"Controlled experiments\" names a study method and \"Production deployments\" names an event, so they do not all answer \"Where\".",
+      "recommendation": "Write all answers as the same kind of thing with one grammar."
+    }
+  ],
+  "verdict": "reword"
+}

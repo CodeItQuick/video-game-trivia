@@ -1,0 +1,23 @@
+{
+  "questionKey": "IUBPFdh1wXnx",
+  "promptVersion": "objective-brief-1",
+  "sameConcept": false,
+  "reason": "The written objective asks the player to plan a project around repair prompts, but the text asks only for the share of student prompts that one study measured.",
+  "flags": [
+    {
+      "kind": "different-concept",
+      "explanation": "\"What share of student prompts on Replit were debugging?\" asks for recall of a measurement, and no planning choice is made, although the setup mentions a prompt budget.",
+      "suggestedFix": "Ask what the team must change in its prompt budget, with the answers as planning choices. If recall of the share is intended, the written objective is the weak part."
+    },
+    {
+      "kind": "research-trivia",
+      "explanation": "The player must recall a figure for \"student prompts on Replit\", and \"About 60 percent\" or \"About 25 percent\" matters only as a reading of that study.",
+      "suggestedFix": "Ask whether repair takes a minor or a major part of the budget, not the percentage from the study."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup implies that the team underrates debugging, \"About 5 percent\" repeats that error and \"Nearly all\" is not plausible. The reviewer reached \"About 60 percent\" mostly by this reasoning.",
+      "suggestedFix": "Remove the hint \"mostly around new features\" from the setup, or make the answers planning choices that are all plausible."
+    }
+  ]
+}

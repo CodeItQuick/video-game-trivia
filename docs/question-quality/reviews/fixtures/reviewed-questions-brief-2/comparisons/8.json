@@ -1,0 +1,13 @@
+{
+  "questionKey": "bnElw15Ba1W9",
+  "promptVersion": "objective-brief-1",
+  "sameConcept": true,
+  "reason": "Both objectives say that regenerated tests can keep old expectations, so a green run does not prove the new behavior.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "\"Stale assertions\" is the only answer about what the tests check, which decides if \"trusts green runs\" is safe.",
+      "suggestedFix": "Make all four answers risks to the meaning of a green run."
+    }
+  ]
+}

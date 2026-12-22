@@ -1,0 +1,13 @@
+{
+  "questionKey": "eLq8AWxT6nrk",
+  "promptVersion": "objective-brief-1",
+  "sameConcept": true,
+  "reason": "Both objectives say that the measured productivity effect of AI coding assistance is larger in controlled experiments than in real work.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "\"Controlled experiments\" is the only research setting among three field settings, and the common expectation that lab gains exceed real gains gives the answer.",
+      "suggestedFix": "Make all four answers comparable kinds of evidence setting, so that the lab option does not stand out."
+    }
+  ]
+}

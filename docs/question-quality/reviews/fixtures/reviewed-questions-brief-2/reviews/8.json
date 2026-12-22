@@ -1,0 +1,70 @@
+{
+  "questionKey": "bnElw15Ba1W9",
+  "promptVersion": "reviewer-brief-2",
+  "paraphrase": "A pipeline writes new tests each time an agent changes how the code behaves, and it accepts a passing run as proof. Which weakness of this practice did a 2026 study find?",
+  "inferredObjective": "The player knows that regenerated tests can fail to follow a behavior change, so a passing run does not prove that the tests check the new behavior.",
+  "givenInformation": [
+    "A pipeline regenerates tests when an agent changes behavior.",
+    "The pipeline trusts green runs.",
+    "A study from 2026 found a risk."
+  ],
+  "missingContext": [
+    "Which study, and what it measured.",
+    "What the generator reads when it writes the new tests: the changed code, the old tests or a specification.",
+    "If 'behavior' is the behavior of the code under test or of the agent."
+  ],
+  "explanationOnly": [
+    "The name and authors of the study.",
+    "The models and benchmarks in the study."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "It is the only answer about what the tests check, which is what decides if a green run can be trusted. Regenerated tests can keep expectations from the old behavior.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "defensibleAnswers": ["C"],
+  "assumptions": [
+    { "text": "An agent changes the behavior of the code under test.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The study found that regenerated tests stay aligned with the old behavior, not that they copy the new behavior with its defects.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The finding of the study, or a scenario fact that shows the regenerated tests still expect the old behavior." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the general risk of this pipeline: new tests take the changed code as the truth, so a defect passes. No answer says this, and C is the nearest answer although it says the opposite.", "answer": "C", "resolvedBy": "A fact about what the study observed in the regenerated assertions." }
+  ],
+  "wrongAnswerConditions": [
+    { "answer": "A", "circumstances": "The study measured the time that test generation adds to each run.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "B", "circumstances": "The study measured results that change between runs on the same code.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "D", "circumstances": "The study measured growth of the suite with redundant tests after each regeneration.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["agent changes behavior", "Stale assertions"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "The scenario 'regenerates tests ... then trusts green runs' first suggests that the new tests copy the new behavior, defects included. 'Stale assertions' says the opposite, and an assertion for old behavior normally fails on changed behavior, so the run is not green. The player must guess which mechanism the author means.",
+      "recommendation": "Add the one fact that makes a stale assertion pass, for example that the regenerated tests still expect the old behavior while the run is green."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'What risk did a 2026 study expose?' asks what a study reported. The player cannot know which study, and the decision at work depends on the risk, not on the study.",
+      "recommendation": "Ask what risk this pipeline has, and move the study to the explanation."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Slow pipelines', 'Flaky runners' and 'Excess tests' do not relate to trust in green runs. A player with no knowledge of the subject can remove them and select 'Stale assertions'.",
+      "recommendation": "Replace them with other reasons why a green run of regenerated tests can mislead, such as weak assertions or lower coverage of the changed code."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'an agent changes behavior' can mean that the agent changes the behavior of the code or that the behavior of the agent changes.",
+      "recommendation": "Say that an agent changes the behavior of the code."
+    }
+  ],
+  "verdict": "reword"
+}

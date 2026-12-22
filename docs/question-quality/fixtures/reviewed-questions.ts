@@ -5,6 +5,8 @@
 // the confidence of the search. `defects` holds the defect of the ticket, its category
 // from docs/question-quality/precedence.md, and `visibleBlind`: false when a reader
 // needs the evidence to see the defect. No fixture has a corrected version yet.
+// QUIZ-1209 wrote each `intent` from the old words and the explanation. The user did
+// not confirm those either, and `evidenceClaimIds` is empty because nobody looked.
 //
 // The file has the shape of a bank, so `npm run blind-questions` reads it.
 const reviewedQuestions = [
@@ -31,6 +33,18 @@ const reviewedQuestions = [
             "Productivity & Measurement",
             "Measurement"
         ],
+        "intent": {
+            "learningObjective": "Know that AI coding assistance shows a larger productivity effect in controlled experiments than in field settings.",
+            "assessmentType": "evidence-interpretation",
+            "intendedAudience": "a junior developer",
+            "requiredKnowledge": [
+                "what a meta-analysis is"
+            ],
+            "essentialContext": [
+                "the meta-analysis pools studies of AI coding assistance"
+            ],
+            "evidenceClaimIds": []
+        },
         "explanation": "A meta-analysis of 23 studies, 2019 to 2025 and from Codex to 2025 assistants, found a moderate effect, g = 0.33, with wide heterogeneity. It was larger in controlled experiments and smaller in open-source and enterprise settings."
     },
     {
@@ -56,6 +70,18 @@ const reviewedQuestions = [
             "Code & Repository Context",
             "API Documentation"
         ],
+        "intent": {
+            "learningObjective": "Choose retrieval of the documentation when a model must use a library that it never saw in training.",
+            "assessmentType": "practical-application",
+            "intendedAudience": "a junior developer",
+            "requiredKnowledge": [
+                "what retrieval means for a language model"
+            ],
+            "essentialContext": [
+                "no public model was trained on the library"
+            ],
+            "evidenceClaimIds": []
+        },
         "explanation": "Studies from 2022 to 2026 found that retrieving API documentation lets code models use libraries they never saw in training, with gains from 52 percent relative to 83 to 220 percent on less-common Python libraries."
     },
     {
@@ -81,6 +107,18 @@ const reviewedQuestions = [
             "Hallucination & Fabrication",
             "Knowledge Cutoff"
         ],
+        "intent": {
+            "learningObjective": "Diagnose wrong code for a new API as a gap in the training data of the model.",
+            "assessmentType": "diagnosis",
+            "intendedAudience": "a mid-level developer",
+            "requiredKnowledge": [
+                "a model has a training cutoff"
+            ],
+            "essentialContext": [
+                "the API was released two months ago"
+            ],
+            "evidenceClaimIds": []
+        },
         "explanation": "In 2025, models scored 32.5 percent on Rust APIs released after their knowledge cutoff against 56.1 percent before it. Retrieval of current documentation narrowed the gap."
     },
     {
@@ -111,6 +149,18 @@ const reviewedQuestions = [
             "Prompt Format & Wording",
             "Model Scale"
         ],
+        "intent": {
+            "learningObjective": "Predict how stable the answers of a larger, instruction-tuned model are when a question is rephrased.",
+            "assessmentType": "prediction",
+            "intendedAudience": "a mid-level developer",
+            "requiredKnowledge": [
+                "what instruction tuning is"
+            ],
+            "essentialContext": [
+                "the new model is larger and instruction-tuned"
+            ],
+            "evidenceClaimIds": []
+        },
         "explanation": "A 2024 Nature study of GPT, LLaMA and BLOOM families found that scaling up and instruction tuning improved stability across natural phrasings of the same question, but pockets of variability persisted at every difficulty level."
     },
     {
@@ -136,6 +186,18 @@ const reviewedQuestions = [
             "Guardrails & Permissions",
             "Tool Affordance"
         ],
+        "intent": {
+            "learningObjective": "Recognize that a guardrail that blocks violations also hides how often the model attempts them.",
+            "assessmentType": "conceptual-understanding",
+            "intendedAudience": "a senior developer",
+            "requiredKnowledge": [
+                "what an external guardrail does"
+            ],
+            "essentialContext": [
+                "the guardrails block violations during testing"
+            ],
+            "evidenceClaimIds": []
+        },
         "explanation": "Executable tools raised rule violations sharply over text-only chat with the rules unchanged. External guardrails hid part of the attempted violations, so a clean log can understate what the model tried."
     },
     {
@@ -166,6 +228,18 @@ const reviewedQuestions = [
             "Benchmark Contamination",
             "Monthly Refresh"
         ],
+        "intent": {
+            "learningObjective": "Estimate how well top models score on a benchmark that limits contamination.",
+            "assessmentType": "research-calibration",
+            "intendedAudience": "a senior developer",
+            "requiredKnowledge": [
+                "what benchmark contamination is"
+            ],
+            "essentialContext": [
+                "the benchmark gets new questions each month"
+            ],
+            "evidenceClaimIds": []
+        },
         "explanation": "LiveBench in 2024 drew questions from recent competitions, papers and news and scored them against objective answers. Top models stayed below 70 percent, and LatestEval in 2023 showed negligible memorization on recent texts."
     },
     {
@@ -191,6 +265,18 @@ const reviewedQuestions = [
             "Gaps & Clarification",
             "Recognize Versus Act"
         ],
+        "intent": {
+            "learningObjective": "Separate the ability to label a ticket as ambiguous from the decision to ask about it.",
+            "assessmentType": "prediction",
+            "intendedAudience": "a staff engineer",
+            "requiredKnowledge": [
+                "what an underspecified ticket is"
+            ],
+            "essentialContext": [
+                "the agents score well at labeling"
+            ],
+            "evidenceClaimIds": []
+        },
         "explanation": "Four independent studies from 2025 and 2026 found that agents struggle to tell clear tasks from underspecified ones in practice. Models in 2026 recognized ambiguity when asked to judge it but rarely acted on it. A labeling score does not measure the decision to ask."
     },
     {
@@ -216,6 +302,18 @@ const reviewedQuestions = [
             "Verification & Tests",
             "Change Awareness"
         ],
+        "intent": {
+            "learningObjective": "Recognize that tests regenerated after a behavior change can encode the old behavior.",
+            "assessmentType": "diagnosis",
+            "intendedAudience": "a staff engineer",
+            "requiredKnowledge": [
+                "what an assertion is"
+            ],
+            "essentialContext": [
+                "the pipeline regenerates tests when behavior changes"
+            ],
+            "evidenceClaimIds": []
+        },
         "explanation": "Across eight models and 22,374 variants, over 99 percent of failing tests generated for semantically changed code passed on the original program. Regenerated tests can encode the behavior you meant to change."
     },
     {
@@ -246,6 +344,18 @@ const reviewedQuestions = [
             "Privacy & Data Use",
             "Data Use"
         ],
+        "intent": {
+            "learningObjective": "Judge how much a published privacy policy tells a buyer about the data practices of an AI vendor.",
+            "assessmentType": "evidence-interpretation",
+            "intendedAudience": "a staff engineer",
+            "requiredKnowledge": [
+                "what a retention period is"
+            ],
+            "essentialContext": [
+                "the buyer reads published policies"
+            ],
+            "evidenceClaimIds": []
+        },
         "explanation": "All six appeared to train on chat data by default, some kept it indefinitely, and the policies often lacked essential information about their practices. The analysis covered 2025 consumer policies, not the enterprise or API terms a company signs."
     },
     {
@@ -276,6 +386,18 @@ const reviewedQuestions = [
             "Iteration & Repair",
             "Debugging Share"
         ],
+        "intent": {
+            "learningObjective": "Plan a vibe coding project with most of its prompts spent on repair.",
+            "assessmentType": "practical-application",
+            "intendedAudience": "a staff engineer",
+            "requiredKnowledge": [
+                "what vibe coding is"
+            ],
+            "essentialContext": [
+                "the team plans its budget around new features"
+            ],
+            "evidenceClaimIds": []
+        },
         "explanation": "Most prompting in a vibe coding session is repair: 61 percent of the prompts of students on Replit were debugging requests. In IDE chat sessions, modification and debugging persisted across consecutive turns once the opening turns had framed the task."
     }
 ];

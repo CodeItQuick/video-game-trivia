@@ -1,0 +1,13 @@
+{
+  "questionKey": "Sac+I00YpEVJ",
+  "promptVersion": "objective-brief-1",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to predict that a larger instruction-tuned model is more stable under rephrasing but not fully stable.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "\"It improves, imperfectly\" is the only moderate answer, and \"perfect\", \"stays the same\" and \"gets worse\" fall to general reasoning.",
+      "suggestedFix": "Make the wrong answers as qualified and as plausible as the key."
+    }
+  ]
+}

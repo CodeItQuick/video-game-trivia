@@ -1,0 +1,13 @@
+{
+  "questionKey": "IF6rlqPailMG",
+  "promptVersion": "objective-brief-1",
+  "sameConcept": true,
+  "reason": "Both objectives separate the recognition of an ambiguous ticket from the decision to ask about it.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The contrast between \"they score well\" on labelling and \"what do they mostly do\" signals a failure to act, and \"Proceed anyway\" is the familiar agent behavior.",
+      "suggestedFix": "Offer other plausible gaps between labelling and live behavior with equal detail, so that the setup does not signal the key."
+    }
+  ]
+}
