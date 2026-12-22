@@ -63,6 +63,7 @@ it('QQ010 does not take a kind of thing after a preposition for a gloss', () => 
 it.each([
     ['a report about it', 'You open the SLO report.'],
     ['the start of the sentence', 'After an SLO breach, a page wakes you.'],
+    ['the start of a sentence with two clauses', 'After an SLO breach, a page wakes you, and you fix it.'],
 ])('QQ010 does not take %s for a gloss', (_, setup) => {
     const issues = issuesOf(acronyms, { ...base, setup });
 

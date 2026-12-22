@@ -11,7 +11,7 @@
 // not change the exit code.
 //
 // Every budget is in word-budgets.json, one set for each of the three formats.
-// This script holds no number of its own. QUIZ-1203. The shape checks apply to a
+// This script holds no word budget of its own. QUIZ-1203. The shape checks apply to a
 // short-form question only, because a longer answer has no single shape.
 //
 // Why this exists: stem-stats.mjs, option-parallelism.mjs and
@@ -168,7 +168,7 @@ export function shortFormReasons(question, budgets) {
     const stemWords = wordCount(question.question);
     if (stemWords > budgets.anyFormat.maxQuestionSentenceWords) reasons.push(flag(`stem is ${stemWords}w`));
     // A stem this short cannot name its own scenario, so it needs a setup.
-    if (isShort && !question.setup && stemWords <= budgets.shortFormOnly.bareQuestionWords) {
+    if (isShort && wordCount(question.setup) === 0 && stemWords <= budgets.shortFormOnly.bareQuestionWords) {
         reasons.push(flag('bare stem with no setup'));
     }
     return reasons;

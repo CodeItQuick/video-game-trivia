@@ -1,12 +1,13 @@
 // The word budgets of the three question formats, read from word-budgets.json.
 // QUIZ-1203. question-friction.mjs and short-form-stats.mjs both read the budgets
-// through this module, so that neither script holds a number of its own.
+// through this module, so that neither script holds a word budget of its own.
 //
 // A reason has a level. A `warning` is a value past a recommended budget, and it
 // does not fail a command. A `flag` is a value past a maximum. A flag fails the
 // command unless word-budgets.json records an exception for the question.
 
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { banksForGate } from '../../../../domain/scripts/read-bank.mjs';
 
@@ -25,6 +26,8 @@ export function loadBudgets(path = CONFIG) {
     for (const { file, question, reason } of budgets.exceptions) {
         const missing = Object.entries({ file, question, reason }).filter(([, text]) => !isFilled(text)).map(([name]) => name);
         if (missing.length) throw new Error(`${path}: the exception for '${question}' in ${file} has no ${missing.join(', ')}`);
+        // A bare `junior.ts` excuses the same question in each bank.
+        if (!/^[\w-]+-questions\/[\w-]+\.ts$/.test(file)) throw new Error(`${path}: the exception for '${question}' names ${file}, and it must name <bank folder>/<file>.ts`);
     }
     return budgets;
 }
@@ -136,7 +139,7 @@ export function answerReasons(question, budgets) {
 /** The recorded reason, when word-budgets.json holds an exception for this question. */
 export function exceptionFor(file, question, budgets) {
     // The `/` keeps `security-questions/junior.ts` apart from `ai-security-questions/junior.ts`.
-    const path = `/${file.replaceAll('\\', '/')}`;
+    const path = resolve(file).replaceAll('\\', '/');
     const entry = budgets.exceptions.find(one => path.endsWith(`/${one.file}`) && one.question === question.question);
     return entry?.reason;
 }

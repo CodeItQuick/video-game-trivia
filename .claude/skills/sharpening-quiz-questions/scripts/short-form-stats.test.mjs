@@ -176,7 +176,7 @@ test('the command exits 1 on a flag', () => {
 });
 
 test('the command exits 0 on a flag that has a recorded exception', () => {
-    const exceptions = [{ file: 'junior.ts', question: 'What is the most likely cause?', reason: 'the dates are necessary' }];
+    const exceptions = [{ file: 'demo-questions/junior.ts', question: 'What is the most likely cause?', reason: 'the dates are necessary' }];
     const run = runOn(SCRIPT, bankOf([words(16), 'A change in the timing', 'Data that a test left', 'A test that runs twice']), PARENT, { ...BUDGETS, exceptions });
 
     assert.equal(run.status, 0);
@@ -185,9 +185,9 @@ test('the command exits 0 on a flag that has a recorded exception', () => {
 });
 
 test('the command exits 2 on an exception with no reason', () => {
-    const exceptions = [{ file: 'junior.ts', question: 'What is the most likely cause?', reason: '' }];
+    const exceptions = [{ file: 'demo-questions/junior.ts', question: 'What is the most likely cause?', reason: '' }];
     const run = runOn(SCRIPT, bankOf(['Runner bug', 'Timing jitter', 'Leftover data', 'Duplicate coverage']), PARENT, { ...BUDGETS, exceptions });
 
     assert.equal(run.status, 2);
-    assert.match(run.stderr, /the exception for 'What is the most likely cause\?' in junior\.ts has no reason/);
+    assert.match(run.stderr, /the exception for 'What is the most likely cause\?' in demo-questions\/junior\.ts has no reason/);
 });

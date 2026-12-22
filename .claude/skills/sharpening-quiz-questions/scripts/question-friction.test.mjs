@@ -114,6 +114,12 @@ test('a standard question past the limit with no setup is flagged as a scenario 
     ]);
 });
 
+test('a setup of spaces is no setup', () => {
+    const reasons = frictionReasons(question({ format: 'standard', setup: ' ', question: words(20) }), BUDGETS);
+
+    assert.ok(reasons.some(({ level, text }) => level === 'flag' && text === 'no setup, stem carries the scenario (20w)'));
+});
+
 test('a scenario question at the limit with no setup has no reason', () => {
     assert.deepEqual(frictionReasons(question({ format: 'scenario', setup: '', question: words(14) }), BUDGETS), []);
 });
@@ -159,7 +165,7 @@ test('the command exits 1 on a flag', () => {
 });
 
 test('the command exits 0 on a flag that has a recorded exception', () => {
-    const exceptions = [{ file: 'junior.ts', question: 'What is the most likely cause?', reason: 'the dates are necessary' }];
+    const exceptions = [{ file: 'demo-questions/junior.ts', question: 'What is the most likely cause?', reason: 'the dates are necessary' }];
     const run = runOn(SCRIPT, BANK.replace('Your test passes alone. In the suite it fails.', words(36)), PARENT, { ...BUDGETS, exceptions });
 
     assert.equal(run.status, 0);
@@ -168,12 +174,12 @@ test('the command exits 0 on a flag that has a recorded exception', () => {
 });
 
 test('the command exits 2 on an exception with no reason, and prints one line', () => {
-    const exceptions = [{ file: 'junior.ts', question: 'What is the most likely cause?', reason: '' }];
+    const exceptions = [{ file: 'demo-questions/junior.ts', question: 'What is the most likely cause?', reason: '' }];
     const run = runOn(SCRIPT, BANK, PARENT, { ...BUDGETS, exceptions });
 
     assert.equal(run.status, 2);
     assert.equal(run.stdout, '');
-    assert.match(run.stderr, /^\S.*budgets\.json: the exception for 'What is the most likely cause\?' in junior\.ts has no reason\n$/);
+    assert.match(run.stderr, /^\S.*budgets\.json: the exception for 'What is the most likely cause\?' in demo-questions\/junior\.ts has no reason\n$/);
 });
 
 test('the command flags a standard question of 20 words with no setup, with the budgets of the skill', () => {

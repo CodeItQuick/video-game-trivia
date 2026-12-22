@@ -37,7 +37,7 @@ const UNITS = [
 const WORD = `(?:${TENS.join('|')})(?:-(?:${SMALL.slice(1, 10).join('|')}))?|${SMALL.toReversed().join('|')}`;
 const DIGITS = String.raw`(?!0\d)\d+(?:,\d{3})*(?:\.\d+)?`;
 // "About an hour" is one hour. "Hundreds a day" is a rate, and "a second reviewer" is not a time.
-const ONE_UNIT = String.raw`(?<=^(?:(?:about|around|roughly|over|under|above|below|nearly|almost|at least|at most|less than|more than|up to|exactly|only|just|by|well) )*)an?(?= (?:percent|points?|minute|hour|day|week|month|year|second(?=$|[,.;]| (?:or|per|each)\b))\b(?!-))`;
+const ONE_UNIT = String.raw`(?<=^(?:(?:about|around|roughly|approximately|over|under|above|below|beyond|near|nearly|almost|close to|at least|at most|less than|more than|no less than|no more than|a minimum of|a maximum of|up to|within|exactly|precisely|only|just|by|well|slightly|far) )*)an?(?= (?:percent|points?(?! of\b)|minute|hour|day|week|month|year|second(?=$|[,.;]| (?:or|per|each)\b))\b(?!-))`;
 const VALUE = new RegExp([
     String.raw`(?<![\w.,/:^$€£]|(?<!\d)-)(?:`,
     String.raw`(?<part>half|(?:an?|one|two|three|four)[ -](?:third|quarter|fifth|tenth)s?)(?! an?\b)`,

@@ -16,6 +16,8 @@ const LETTER = new RegExp([
     // A call such as `f(b)` has a letter before the bracket.
     String.raw`|(?<!\w)\([a-f]\)`,
 ].join(''), 'gi');
+// "(a) it reads and (b) it writes" is a list, and "(a) and (b) are old" is not.
+const LIST = /(?<!\w)\(a\) (?!(?:and|or|is|was|does|has)\b)\w.*(?<!\w)\(b\) (?!(?:is|are|was|were|does|do|has|have)\b)\w/i;
 // The term of security and retrieval is "a near miss", "near misses" or "near-miss clones".
 const REMOVED = /\bthe near miss\b/gi;
 
@@ -32,9 +34,10 @@ A phrase that the question or an answer also holds is a term of the question, su
 option b of a command.
 */
 function checkQuestion({ setup, question, options, explanation }) {
-    const shown = [setup, question, ...DISPLAYED.map(slot => options[slot])].join('\n').toLowerCase();
+    const shown = [setup, question, ...DISPLAYED.map(slot => options[slot])].join('\n');
+    const isShown = phrase => new RegExp(String.raw`(?<!\w)${RegExp.escape(phrase)}(?!\w)`, 'i').test(shown);
     const messagesOf = (sentence, pattern, messageOf) => (sentence.match(pattern) ?? [])
-        .filter(phrase => !shown.includes(phrase.toLowerCase()))
+        .filter(phrase => !isShown(phrase) && !(LIST.test(sentence) && /^\([a-f]\)$/i.test(phrase)))
         .map(phrase => ({ field: 'explanation', message: `${messageOf(phrase)} in '${sentence}'` }));
     return sentencesOf(explanation).flatMap(sentence => [
         ...messagesOf(sentence, LETTER, letterMessage),

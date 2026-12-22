@@ -114,11 +114,11 @@ that resolves it. There are four reasons:
 - `no-answer`: no answer is `defensible`.
 
 A stated fact, prior knowledge and an `edge-case` answer do not fail a question. The
-schema check rejects a `keep` on a question that fails, and a `keep` with a blocker
-or a major finding.
+schema check rejects a `keep` on a question that fails, a `keep` with a blocker or a
+major finding, and a `keep` with another reading that the text does not remove.
 
 The script also prints each other reading with the information that removes it, and
-each question that a person who does not know the subject can answer. Last, it names
+tells if that information is in the text. It prints each question that a person who does not know the subject can answer. Last, it names
 the questions that need a second review.
 
 ### 6. Run a second review on each conflict

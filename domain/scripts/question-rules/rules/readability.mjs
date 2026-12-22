@@ -76,7 +76,7 @@ function isDefined(acronym, text, kinds) {
         String.raw`\b${name} \((?!\d)`,
         String.raw`\b${name}, (?:which|short|or|meaning)\b`,
         String.raw`(?<!${INTRODUCTION}[^,.?!]*)\b${name}(?: \w+)?, an?\b`,
-        String.raw`\b${name}(?: \w+)?, an? [^,.?!]*,`,
+        String.raw`\b${name}(?: \w+)?, an? [^,.?!]*,(?! (?:and|but|or|so|then)\b)`,
         String.raw`\b${name}, the (?:\w+ ){0,3}${kind}`,
         String.raw`\b(?:or|called|named|abbreviated) ${name}\b`,
         String.raw`\b${name} (?:is|are) (?:an?|the)\b`,

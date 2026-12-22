@@ -157,7 +157,7 @@ const slotsWithRationale = (raw: RawQuestion): Set<string> => new Set(raw.intent
 function rationalesOf(raw: RawQuestion): { slot: string; answer: string; rationale: string }[] {
     const entries = raw.intent?.distractors ?? [];
     return WRONG_ANSWERS.flatMap(slot => entries.filter(one => one.optionId === slot).map(one => ({
-        slot, answer: raw[slot], rationale: JSON.stringify([one.misconception, one.whyPlausible, one.whyIncorrect]),
+        slot, answer: raw[slot], rationale: JSON.stringify([one.misconception, one.whyPlausible, one.whyIncorrect].map(text => text.trim().replaceAll(/\s+/g, ' '))),
     })));
 }
 

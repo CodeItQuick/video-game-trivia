@@ -36,14 +36,17 @@ const QUOTED = String.raw`"(?:[^"\\]|\\[\s\S])*"|'(?:[^']|'')*'`;
 const COMMENT = String.raw`(?:\s+#.*)?`;
 const CLOSED_QUOTE = new RegExp(`^(?:${QUOTED})${COMMENT}$`);
 const EARLY_QUOTE = new RegExp(`^(?:${QUOTED})`);
-const LIST_ITEM = String.raw`(?:${QUOTED}|[^\s'"[\]{},#&*!|>%@\`][^[\]{},#]*)`;
+// An item ends before the space that follows it. If both patterns take that space, a list that does
+// not close takes twice the time for each item.
+const LIST_ITEM = String.raw`(?:${QUOTED}|[^\s'"[\]{},#&*!|>%@\`](?:[^[\]{},#]*[^\s[\]{},#])?)`;
 const FLOW_LIST = new RegExp(String.raw`^\[\s*(?:${LIST_ITEM}\s*(?:,\s*${LIST_ITEM}\s*)*,?\s*)?\]${COMMENT}$`);
 const EMPTY = new RegExp(String.raw`^(?:[|>][+-]?|"\s*"|'\s*'|~|null)?${COMMENT}$`);
-const PLAIN_START = /^[[\]{},&*!|>'"%@`#]|^[-?:]\s/;
+const PLAIN_START = /^[[\]{},&*!|>'"%@`#]|^[-?:](?:\s|$)/;
 const SKILL_FOLDERS = 'scripts|references|assets|examples|evals';
 const PATH_ROOTS = String.raw`\.claude|docs|domain|server|frontend|e2e|${SKILL_FOLDERS}`;
-// A path that starts with a skill name has a skill folder or SKILL.md next.
-const PATH_START = String.raw`\./|(?:${PATH_ROOTS})/|[a-z0-9-]+/(?=(?:${SKILL_FOLDERS})/|SKILL\.md)`;
+// A path that starts with a skill name has a skill folder or a file next.
+const PATH_START = String.raw`\./|(?:${PATH_ROOTS})/|[a-z0-9-]+/(?=(?:${SKILL_FOLDERS})/|SKILL\.md|[\w-]+\.(?:md|mjs|json)\b)`;
+const ROOT_FOLDER = new RegExp(`^(?:${PATH_ROOTS})/`);
 const PATH = new RegExp(String.raw`(?<![\w./<>*$-])((?:${PATH_START})[^\s\`'"()[\],;]+)`, 'g');
 const BARE_SCRIPT = /(?<![\w./<>*$-])([\w-]+\.mjs)\b/g;
 // ponytail: a backticked name counts as a skill only when it ends with -questions or
@@ -51,9 +54,9 @@ const BARE_SCRIPT = /(?<![\w./<>*$-])([\w-]+\.mjs)\b/g;
 // such as testing-strategy, so it counts only next to the word "skill". A skill with
 // another name shape is not checked; widen the pattern when one appears.
 // A name that ends with a number is a claim id, such as prompting-26.
-const SKILL_NAME = /`([a-z]+ing-[a-z0-9]+-[a-z0-9-]*[a-z]|[a-z0-9-]+-questions)`|(?<=\bskill\s+)`([a-z]+ing-[a-z]+)`|`([a-z]+ing-[a-z]+)`(?=\s+skill\b)/g;
+const SKILL_NAME = /`([a-z]+ing-[a-z0-9]+-[a-z0-9-]*[a-z]|[a-z0-9-]+-questions)`|(?<=\b[Ss]kills?:?\s+)`([a-z]+ing-[a-z]+)`|`([a-z]+ing-[a-z]+)`(?=\s+skills?\b)/g;
 const FENCE = /^\s*(```|~~~)/;
-const HIDDEN_SLOT = /^[\s{]*(?:[abce]:\s*(?:'[^']*'|"[^"]*")[\s,]+)*([df]):\s*['"]/;
+const HIDDEN_SLOT = /^[\s{]*(?:\w+:\s*(?:'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`[^`]*`)[\s,]+)*([df]):\s*['"`]/;
 
 /** The value and the lines below it, one line for each. */
 function fieldText({ value, body }) {
@@ -136,7 +139,11 @@ export function missingReferences(text, skillDir, root) {
     for (const [, raw] of text.matchAll(PATH)) {
         const path = cleanPath(raw);
         if (isPlaceholder(raw) || isPlaceholder(path)) continue;
-        const folders = [skillDir, root, join(root, '.claude', 'skills')];
+        const skills = join(root, '.claude', 'skills');
+        const [owner, ...rest] = path.split('/');
+        // `demo-questions/junior.md` names a file of a skill only when the skill exists.
+        if (rest.length === 1 && owner !== '.' && !ROOT_FOLDER.test(path) && rest[0] !== 'SKILL.md' && !existsSync(join(skills, owner))) continue;
+        const folders = [skillDir, root, skills];
         if (!folders.some(folder => existsSync(join(folder, path)))) problems.add(`names ${path}, which does not exist`);
     }
 

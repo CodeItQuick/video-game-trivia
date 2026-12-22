@@ -209,6 +209,23 @@ test('an exception with no reason field is an error', () => {
     assert.throws(() => loadBudgets(file), /the exception for 'Why\?' in demo-questions\/junior\.ts has no reason$/);
 });
 
+for (const [name, exception] of [
+    ['file', { file: '', question: 'Why?', reason: 'the dates are necessary' }],
+    ['question', { file: 'demo-questions/junior.ts', reason: 'the dates are necessary' }],
+]) {
+    test(`an exception with no ${name} is an error`, () => {
+        const file = budgetsFileWith([exception]);
+
+        assert.throws(() => loadBudgets(file), new RegExp(`has no ${name}$`));
+    });
+}
+
+test('an exception that names a file and no bank folder is an error', () => {
+    const file = budgetsFileWith([{ file: 'junior.ts', question: 'Why?', reason: 'the dates are necessary' }]);
+
+    assert.throws(() => loadBudgets(file), /names junior\.ts, and it must name <bank folder>\/<file>\.ts$/);
+});
+
 test('a question with no recorded exception has none', () => {
     assert.equal(exceptionFor('domain/src/demo-questions/junior.ts', question(), BUDGETS), undefined);
 });

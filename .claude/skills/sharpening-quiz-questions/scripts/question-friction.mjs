@@ -41,7 +41,7 @@ export function frictionReasons(question, budgets) {
     const reasons = [...formatReasons(question, budgets)];
     // A long stem with no setup at all is the signature of a prose question that
     // was never converted: the scenario is still inside the question sentence.
-    if (!question.setup && stemWords > maxWithNoSetup) {
+    if (wordCount(question.setup) === 0 && stemWords > maxWithNoSetup) {
         reasons.push({ level: 'flag', text: `no setup, stem carries the scenario (${stemWords}w)` });
     }
     reasons.push(...setupReasons(question, budgets));

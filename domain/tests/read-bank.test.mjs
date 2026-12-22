@@ -63,6 +63,26 @@ describe('readBankText', () => {
             .toThrow('question #2 has no text in the question');
     });
 
+    it.each([
+        ['a number', `[{ question: 42, ${answers} }]`, 1],
+        ['spaces', `[{ question: ' ', ${answers} }]`, 1],
+        ['an empty place in the list', `[{ question: 'Which?', ${answers} },, { question: 'What?', ${answers} }]`, 2],
+    ])('names the position of a question that is %s', (_, list, position) => {
+        expect(() => readBankText(`export default ${list};`)).toThrow(`question #${position} has no text in the question`);
+    });
+
+    it('throws on a second list that it cannot read', () => {
+        const text = `export const easy = [{ question: 'Which?', ${answers} }];\nexport default [{ qestion: 'What?', ${answers} }];`;
+
+        expect(() => readBankText(text)).toThrow('it exports two lists of questions, and a bank file holds one');
+    });
+
+    it('reads a setup that holds the word exported in code', () => {
+        const read = readBankText(`export default [{ setup: 'It does exported.total = 1.', question: 'Which?', ${answers} }];`);
+
+        expect(read.questions).toHaveLength(1);
+    });
+
     it('throws on two lists of questions in one file', () => {
         const text = `export const easy = [{ question: 'Which?', ${answers} }];\nexport default [{ question: 'What?', ${answers} }];`;
 

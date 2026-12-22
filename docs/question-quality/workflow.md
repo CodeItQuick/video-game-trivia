@@ -27,10 +27,11 @@ question blind. A review that asks for new words or a new question sends the
 question back to step 4. An escalated question goes to the user.
 
 **A work-style item leaves this route after step 1.** It is a statement that a
-person rates, so it has no answers, no key and no claim. Steps 2, 3, 5 and 6 do not
-apply. `validate-bank.mjs` of `research-backed-questions` is its only check. On an
+person rates, so it has no answers, no key and no claim. Steps 2, 3 and 6 do not
+apply. Of step 5, only the Build row applies, together with `validate-bank.mjs` of
+`research-backed-questions`. On an
 instruction to apply a verdict, step 4 changes the words of the item with the
-language rules only, and `validate-bank.mjs` runs again.
+language rules only, and those checks run again.
 
 ## The steps
 
@@ -52,7 +53,7 @@ blocked question, a cleared question, or a question for the user. Then another a
 compares the objective that the reviewer inferred with the `intent` of the question.
 The reviews are in `docs/question-quality/reviews/`. Last, one more agent, which sees the
 key, reviews the explanation. Rule QQ031 of `check-questions --since` fails a new or changed
-question until that review approves its present words.
+question until that review approves its present words and evidence claims.
 
 Before the explanation review, the "Evidence scope review" of the same skill also sees the key. It
 compares each question with the claim and the boundary of its ledger row.

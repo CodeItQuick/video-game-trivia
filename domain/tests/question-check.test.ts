@@ -391,6 +391,16 @@ describe('changedWithoutRationale, rule QQ028', () => {
         ]);
     });
 
+    it('fails a wrong answer that changed while its rationale got only a space', () => {
+        const spacedB = { ...inventedB, misconception: ` ${inventedB.misconception} ` };
+        const before = { ...which, intent: withRationales };
+        const after = { ...before, b: 'changed', intent: { ...intent, distractors: [folkloreA, spacedB, rationaleE] } };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [after] }, [before]);
+
+        expect(problems).toHaveLength(1);
+    });
+
     it('fails two wrong answers that changed places while their rationales stayed', () => {
         const before = { ...which, intent: withRationales };
         const after = { ...before, a: 'b', b: 'a' };

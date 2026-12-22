@@ -48,6 +48,12 @@ it('QQ005 does not flag a qualified key when one wrong answer has a different qu
     expect(issues).toEqual([]);
 });
 
+it.each(['It can only fall', 'Latency can never fall', 'Latency can not fall', 'No tool can stop it'])('QQ005 does not read "%s" as a qualified answer', b => {
+    const issues = issuesOf(qualified, { ...base, b, c: 'They usually stop' });
+
+    expect(issues).toHaveLength(1);
+});
+
 it('QQ006 names the absolute words of each wrong answer', () => {
     const issues = issuesOf(moderate, absolute);
 

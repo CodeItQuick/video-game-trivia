@@ -232,9 +232,10 @@ question whose objective was deleted (rule QQ027). Rule QQ028 does the same for 
 rationale of each wrong answer. It also fails a wrong answer that changed while its
 rationale kept the same words. For a typing correction, pin the old key in `id`
 (section 5), and the rationale can stay. Rule QQ031 does the same for the `explanation`, which also
-needs an approved review of the present words. A cosmetic edit also counts as a change. The command
+needs an approved review of the present words and evidence claims. A cosmetic edit also counts as a change. The command
 also fails an intent that is not valid, a rationale that is not complete, a claim id
 that is not in the ledger of the area, an `id` that two questions of one bank share,
 and an `id` that has not the shape of a key. It compares with the commit where your
-branch left `main`. A wrong `id` of the correct shape passes, so copy the key and do
+branch left `main`, so it does not see a rationale that your branch wrote and then left
+behind. Run it with `--since HEAD` too, before each commit. A wrong `id` of the correct shape passes, so copy the key and do
 not type it.

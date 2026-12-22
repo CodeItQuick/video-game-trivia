@@ -170,6 +170,22 @@ test('the content of results.json holds the date and time of the run', () => {
     assert.equal(date, '2026-12-22T09:30:00.000Z');
 });
 
+test('a second reveal of the same reviews keeps the date of the first', () => {
+    const first = resultsRecord(BLIND, [{ verdict: 'keep' }], () => new Date('2026-12-21T09:30:00.000Z'));
+
+    const { date } = resultsRecord(BLIND, [{ verdict: 'keep' }], () => new Date('2026-12-22T09:30:00.000Z'), first);
+
+    assert.equal(date, '2026-12-21T09:30:00.000Z');
+});
+
+test('a reveal of a changed review has its own date', () => {
+    const first = resultsRecord(BLIND, [{ verdict: 'keep' }], () => new Date('2026-12-21T09:30:00.000Z'));
+
+    const { date } = resultsRecord(BLIND, [{ verdict: 'reword' }], () => new Date('2026-12-22T09:30:00.000Z'), first);
+
+    assert.equal(date, '2026-12-22T09:30:00.000Z');
+});
+
 let root;
 before(() => {
     root = mkdtempSync(join(tmpdir(), 'reveal-reviews-'));

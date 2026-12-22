@@ -8,7 +8,7 @@
 // and a rationale for each wrong answer. A wrong answer that changed needs a new
 // rationale, unless the `id` of the question pins its old key (a cosmetic edit).
 //     npm run check-questions -- --since main
-// Rule QQ031 asks for an explanation too, with an approved review of the present words.
+// Rule QQ031 asks for an explanation too, with an approved review of the present words and claims.
 //
 // With `--keys <bank file>` it prints the key of each question of that file, and
 // checks nothing. An author copies a key into an `id` before a cosmetic edit.

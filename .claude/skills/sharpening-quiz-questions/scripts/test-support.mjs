@@ -1,7 +1,7 @@
 // Helpers that the tests of the gate scripts share.
 
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** The words that end each flag past a maximum. */
@@ -58,7 +58,8 @@ Runs a gate script on a bank file with the given text, in a new folder under `pa
 The script reads the given budgets, and not word-budgets.json.
 */
 export function runOn(script, bankText, parent, budgets = BUDGETS) {
-    const folder = mkdtempSync(join(parent, 'bank-'));
+    const folder = join(mkdtempSync(join(parent, 'run-')), 'demo-questions');
+    mkdirSync(folder);
     const file = join(folder, 'junior.ts');
     const budgetsFile = join(folder, 'budgets.json');
     writeFileSync(file, bankText);

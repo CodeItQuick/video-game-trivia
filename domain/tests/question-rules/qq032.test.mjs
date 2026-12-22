@@ -35,6 +35,18 @@ it.each([
     expect(issues.map(issue => issue.message)).toEqual([`${phrase} names an answer by its letter in '${explanation}'`]);
 });
 
+it('finds a letter that occurs only inside longer words of the question', () => {
+    const issues = issuesOf(rule, { ...base, question: 'How is platform adoption best measured?', explanation: 'Option b is old.' });
+
+    expect(issues).toHaveLength(1);
+});
+
+it('finds two answers that a sentence names by their letters', () => {
+    const issues = issuesOf(rule, { ...base, explanation: 'Both (a) and (b) are old.' });
+
+    expect(issues).toHaveLength(2);
+});
+
 it.each([
     ['an article', 'It answers a question that nobody asked.'],
     ['an article after a choice', 'It is the choice a team makes.'],
@@ -42,6 +54,7 @@ it.each([
     ['one near miss', 'The alert was a near miss.'],
     ['a call', 'The cache calls f(b) first.'],
     ['a longer word', 'Use option b-tree or option B2.'],
+    ['a list with letters', 'The tool does two things: (a) it reads and (b) it writes.'],
     ['no explanation', ''],
 ])('does not flag %s', (_, explanation) => {
     const issues = issuesOf(rule, { ...base, explanation });

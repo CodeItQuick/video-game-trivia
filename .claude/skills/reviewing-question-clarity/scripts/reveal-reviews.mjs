@@ -51,9 +51,13 @@ export function reveal(blind, key, reviews) {
     });
 }
 
-/** The content of results.json. `now` gives the date of the run. QUIZ-1273. */
-export function resultsRecord(blind, results, now = () => new Date()) {
-    return { bank: blind.bank, file: blind.file, seed: blind.seed, promptVersion: PROMPT_VERSION, date: now().toISOString(), results };
+/**
+ * The content of results.json. `now` gives the date of the run. QUIZ-1273. A second reveal of the
+ * same reviews keeps the date of `earlier`, because `--count` takes the newest result.
+ */
+export function resultsRecord(blind, results, now = () => new Date(), earlier = undefined) {
+    const date = isDeepStrictEqual(earlier?.results, results) ? earlier.date : now().toISOString();
+    return { bank: blind.bank, file: blind.file, seed: blind.seed, promptVersion: PROMPT_VERSION, date, results };
 }
 
 /** The reasons that a question needs a second blind review. QUIZ-1224. Empty when it needs none. */
@@ -161,12 +165,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
     const key = JSON.parse(readFileSync(join(folder, 'key.json'), 'utf8'));
     const results = reveal(blind, key, reviews);
-    writeFileSync(join(folder, 'results.json'), JSON.stringify(resultsRecord(blind, results), undefined, 2) + '\n');
+    const resultsFile = join(folder, 'results.json');
+    const earlier = existsSync(resultsFile) ? JSON.parse(readFileSync(resultsFile, 'utf8')) : undefined;
+    writeFileSync(resultsFile, JSON.stringify(resultsRecord(blind, results, undefined, earlier), undefined, 2) + '\n');
     for (const row of results) {
         const answer = row.agreesWithKey ? 'the key' : `slot ${row.selectedSlot}, not the key`;
         console.log(`#${row.position}  ${row.verdict.padEnd(8)}  chose ${answer}  ${row.categories.join(', ')}`);
         for (const one of row.contextFailures) console.log(`      fails, ${one.reason}: ${one.text} Resolved by: ${one.resolvedBy}`);
-        for (const one of row.otherReadings) console.log(`      other reading, leads to ${one.answer}: ${one.reading} Resolved by: ${one.resolvedBy}`);
+        for (const one of row.otherReadings) console.log(`      other reading, ${one.removedByText ? 'removed by the text' : 'still open'}, leads to ${one.answer}: ${one.reading} Resolved by: ${one.resolvedBy}`);
         if (row.answerableWithoutKnowledge) console.log('      a person who does not know the subject can pick this answer');
     }
     printCounts(results);

@@ -117,6 +117,8 @@ describe('QQ004', () => {
 
     it.each([
         ['an hour', 'About an hour', 'About 30 percent'],
+        ['an hour after two words', 'No more than an hour', 'About 30 percent'],
+        ['an hour as a limit', 'Within an hour', 'About 30 percent'],
         ['a second', 'Over a second', 'About 30 percent'],
         ['a point', 'By a point', 'Exactly double'],
         ['words beside the number', 'Ten percent slower', 'About four times'],
@@ -128,6 +130,7 @@ describe('QQ004', () => {
 
     it.each([
         ['a second thing', 'A second reviewer'],
+        ['a point of contact', 'A point of contact'],
         ['a rate', 'Hundreds a day'],
         ['a longer word', 'A day-long outage'],
         ['a number in a longer answer', 'It used up to 3 times the memory of the host'],
