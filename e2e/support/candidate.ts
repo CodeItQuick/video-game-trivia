@@ -106,7 +106,9 @@ async function waitForNextQuestion(page: Page, previousPosition: string | null) 
         const over = await gameOverBanner(page).isVisible();
         if (over) return;
 
-        expect(await positionInSitting(page).textContent()).not.toBe(previousPosition);
+        // The counter is gone after the last answer. Without a limit this read
+        // waits for it past the 15 seconds, and never looks at the banner again.
+        expect(await positionInSitting(page).textContent({ timeout: 1_000 })).not.toBe(previousPosition);
     }).toPass({ timeout: 15_000 });
 }
 

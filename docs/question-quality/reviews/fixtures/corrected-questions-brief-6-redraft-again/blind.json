@@ -1,0 +1,103 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "more than one run, see SKILL.md",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "PHPkEQrZ/AoU",
+      "setup": "Your team uses an internal Python library that is not public. Your coding assistant writes calls to library functions that do not exist.",
+      "question": "Which change helps the assistant most to write correct calls to the library?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Give the assistant the documentation of a similar library"
+        },
+        {
+          "label": "B",
+          "text": "Give the assistant the error messages of its calls"
+        },
+        {
+          "label": "C",
+          "text": "Give the assistant the library documentation"
+        },
+        {
+          "label": "D",
+          "text": "Give the assistant a list of the function names"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "X9kbBbMFAdnF",
+      "setup": "A library renamed its sign-in function in October 2025. In December 2025, a model writes code for this library and uses the old function name. The model has no access to the web or to documentation. You want to know if it saw the new name in training.",
+      "question": "Which fact about the model helps you most to decide?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Its answer when you ask about the new name"
+        },
+        {
+          "label": "B",
+          "text": "The date of its public release"
+        },
+        {
+          "label": "C",
+          "text": "The end date of its training data"
+        },
+        {
+          "label": "D",
+          "text": "The size of its training data"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "AMOAu1A+j9VE",
+      "setup": "You test an AI agent that can run tools. A guardrail outside the model blocks each tool call that breaks a rule. Your report counts only the rule violations that took effect, and it shows zero. Your manager wants to remove the guardrail.",
+      "question": "Which result tells you most about how the agent acts without the guardrail?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool calls that the guardrail checked"
+        },
+        {
+          "label": "B",
+          "text": "The tool calls that the guardrail blocked"
+        },
+        {
+          "label": "C",
+          "text": "The tool calls that the agent tried again after a failure"
+        },
+        {
+          "label": "D",
+          "text": "The plans that the agent wrote before each tool call"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "gczL9SThsTSy",
+      "setup": "An agent changes a discount from 10 to 15 percent, as the ticket asks. You check the new code, and it gives 15 percent. A language model then writes new tests. It reads the new code and the older project documents. Several of the new tests fail.",
+      "question": "What is the most likely cause of the failures?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tests round the prices differently from the code"
+        },
+        {
+          "label": "B",
+          "text": "The tests calculate the 15 percent discount incorrectly"
+        },
+        {
+          "label": "C",
+          "text": "The new code has a bug that your check did not find"
+        },
+        {
+          "label": "D",
+          "text": "The tests expect the result from before the change"
+        }
+      ]
+    }
+  ]
+}

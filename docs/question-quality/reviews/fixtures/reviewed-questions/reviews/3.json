@@ -1,0 +1,64 @@
+{
+  "questionKey": "pGqXNeVmBzIo",
+  "promptVersion": "reviewer-brief-1",
+  "paraphrase": "A model wrote code against an API that is two months old, and the code does not work. What is the most probable cause?",
+  "inferredObjective": "The player knows that a model has a training cutoff and cannot reliably write code for an API released after it unless the documentation is supplied.",
+  "givenInformation": [
+    "A model writes the code.",
+    "The API was released two months ago.",
+    "The code fails."
+  ],
+  "missingContext": [
+    "The training cutoff of the model.",
+    "Whether the model had the API documentation or a search tool.",
+    "The error that the code produced."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "An API that is two months old is very probably newer than the training data of the model, so the model guesses names and parameters.",
+  "confidence": 0.99,
+  "defensibleAnswers": ["B"],
+  "assumptions": [
+    "The model did not receive the documentation of the API in its context and could not look it up.",
+    "The training cutoff of the model is more than two months old."
+  ],
+  "secondReadWords": ["new-API code"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "No wrong answer is a serious rival. 'Released two months ago' points directly to the training data, so a player can answer by eliminating 'badly designed' and 'refused' with almost no knowledge.",
+      "recommendation": "Replace the weak wrong answers with causes that a developer does suspect for failed generated code, and that the given facts do not make most likely."
+    },
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'The model refused to use new APIs' contradicts the setup, which says that the model wrote code for the new API. No player can believe it.",
+      "recommendation": "Replace it with a cause that is consistent with a model that did write the code."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'The API is badly designed' has no link to the fact in the setup that the API is new, and few players believe that design is the most likely cause.",
+      "recommendation": "Replace it with a technical cause that is related to the failed call."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup does not say whether the model had the API documentation or a search tool. With either one, the training cutoff is no longer the obvious cause.",
+      "recommendation": "Add that the model received no documentation for the API."
+    },
+    {
+      "part": "question",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "'the new-API code' repeats the setup and is an awkward compound that can slow the reader.",
+      "recommendation": "Shorten the question to 'What most likely made the code fail?'"
+    }
+  ],
+  "verdict": "reword"
+}

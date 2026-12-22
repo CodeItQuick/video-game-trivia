@@ -1,0 +1,49 @@
+{
+  "questionKey": "3OyIOo2fz+Ba",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A discount was correctly changed from 10 to 15 percent. A language model then wrote tests from the new code and older project documents, and several of them fail. Why do they most probably fail?",
+  "inferredObjective": "The player knows that a model that writes tests can take expected values from out-of-date documents, so a failing new test can show a wrong expectation and not a defect in the code.",
+  "givenInformation": [
+    "An agent changed a discount from 10 to 15 percent, as the ticket asked.",
+    "The player checked the new code, and it gives 15 percent.",
+    "A language model then wrote new tests.",
+    "The model read the new code and the older project documents.",
+    "Several of the new tests fail."
+  ],
+  "explanationOnly": [
+    "A model can prefer the text of a specification or document over the behavior of the code when it sets an expected value.",
+    "A failing generated test needs a check of its expected value before a change to the code."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The code is checked and gives 15 percent. The one other source that the model read is older than the change, so it probably states 10 percent. Tests that take their expected values from it fail.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The code is correct after the change.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The older project documents still describe the 10 percent discount.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A model can take expected values from documents, although it also reads the code.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated tests often share state, and then they fail because of their run order.", "assumptions": ["The tests share mutable state."], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the scenario points to shared state or to run order, and the old documents give a more direct cause.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The documents are older than the change, so the tests probably expect the 10 percent result, and the checked code gives 15 percent.", "assumptions": ["The older documents state the old discount.", "The model takes expected values from them."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses both given facts: the code is correct, and the model read documents from before the change.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A model can invent inputs that the code rejects.", "assumptions": ["The model misreads the input rules although it read the code."], "contradictsScenario": false, "standing": "edge-case", "reason": "The model read the new code, and the scenario gives no sign of input errors.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The model read two sources with different discounts and could apply the two together.", "assumptions": ["The model treats the two values as two separate discounts that add."], "contradictsScenario": false, "standing": "edge-case", "reason": "This needs an unusual mistake. A simple use of the old value is much more probable.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The facts of the setup: the code is checked and correct, and the model read documents that are older than the change.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A reader with no software experience can link \"older project documents\" to \"the result from before the change\" and pick the answer from the text alone.",
+      "recommendation": "Replace \"older project documents\" with \"project documents\", and add a neutral fact that shows that the ticket did not include a document update. Keep the current text if the link is the intended test."
+    }
+  ],
+  "verdict": "keep"
+}

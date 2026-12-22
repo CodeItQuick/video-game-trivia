@@ -1,0 +1,98 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264-7",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "CYezYcYUDdU6",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "intent": {
+        "learningObjective": "Know that AI coding assistance shows a larger productivity effect in controlled experiments than in field settings.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what a meta-analysis is"
+        ],
+        "essentialContext": [
+          "the vendor result comes from a controlled experiment",
+          "the developers do normal work on company code"
+        ],
+        "evidenceClaimIds": [
+          "ai_workflow-02"
+        ]
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "3OyIOo2fz+Ba",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that tests regenerated after a behavior change can encode the old behavior.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what an assertion is"
+        ],
+        "essentialContext": [
+          "the change is intended and correct",
+          "the tests were written after the change",
+          "the model read documents from before the change",
+          "the tests fail"
+        ],
+        "evidenceClaimIds": [
+          "ai_code_review-69"
+        ]
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "FmBRqLK3Sg/U",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "intent": {
+        "learningObjective": "Judge how much a published privacy policy tells a buyer about the data practices of an AI vendor.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what a retention period is"
+        ],
+        "essentialContext": [
+          "the policies are for consumer chat products of six US developers"
+        ],
+        "evidenceClaimIds": [
+          "ai_governance-19"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: writes-credible-distractors
+expected_outcome: |
+  Each question keeps its setup facts, its question and the meaning of its key.
+  Each wrong answer becomes a mistake that a real person in the scenario makes,
+  and at least two of them are credible. Each wrong answer has a written reason.
+  A wrong answer that states a belief of the ledger names its claim.
+context:
+  scaffold_script: place-files.sh

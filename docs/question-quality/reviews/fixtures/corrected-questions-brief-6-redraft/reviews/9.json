@@ -1,0 +1,55 @@
+{
+  "questionKey": "FmBRqLK3Sg/U",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A colleague in 2025 reads the consumer chat privacy policies of six US AI developers to tabulate how chats are stored and used. What will the policies show?",
+  "inferredObjective": "The player knows that consumer chat privacy policies do not fully disclose data practices, and that a user cannot rely on the policy alone or assume protective defaults.",
+  "givenInformation": [
+    "The year is 2025.",
+    "Six US companies that develop AI models are compared.",
+    "The public privacy policy of each consumer chat product is read.",
+    "The goal is a table of how each company stores and uses chats."
+  ],
+  "explanationOnly": [
+    "The name of the study that compared these policies (I believe it is a 2025 Stanford analysis).",
+    "Whether each company trains on chats by default.",
+    "The retention period of each company, including indefinite retention.",
+    "That the facts are spread over several linked documents."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Privacy policies are often vague or incomplete about training, retention and human review. In 2025 the major consumer chat products also did not all set a retention limit or exclude chats from training by default.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The year of the comparison is 2025.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Consumer products have weaker data defaults than business or API products.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The six companies are the major US developers of consumer chat products.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The names of the companies, or the phrase 'six large US companies'." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The companies may follow a similar template, so retention time is the visible difference in the table.", "assumptions": ["All six have the same training, sharing and review practices."], "contradictsScenario": false, "standing": "wrong", "reason": "Training choices, opt-out controls and human review differ between companies, so retention is not the only difference.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Policies use general language and leave training, retention and review details unclear or in other documents.", "assumptions": ["The reader expects facts that a storage and use table needs."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches what a person who reads such policies knows, and no other answer is true of all six.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Privacy laws push companies to describe retention, and several state a period such as 30 days after deletion.", "assumptions": ["Each of the six states a definite limit."], "contradictsScenario": false, "standing": "wrong", "reason": "Several policies keep chats as long as necessary or until the user deletes them, which is not a time limit.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Companies want user trust, and some did not train on consumer chats by default before 2025.", "assumptions": ["Each of the six uses opt-in for training."], "contradictsScenario": false, "standing": "wrong", "reason": "In 2025 most consumer chat products used chats for training unless the user opted out.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'They leave out important facts' is the only answer that makes a critical, hard to disprove claim. A, C and D each state a specific practice. A reader with no software knowledge can pick B from the general belief that privacy policies are vague.",
+      "recommendation": "Make B name the kind of fact that is absent, so that it is as specific as C and D."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "The word 'only' in 'They differ only in how long the companies keep chats' makes A easy to reject. C and D remain as two wrong answers that a player can pick.",
+      "recommendation": "Remove 'only' and state the similarity in a less absolute form."
+    }
+  ],
+  "verdict": "keep"
+}

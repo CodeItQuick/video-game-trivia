@@ -1,0 +1,69 @@
+{
+  "questionKey": "onvnG+F5tzjh",
+  "promptVersion": "reviewer-brief-1",
+  "paraphrase": "A benchmark limits training data contamination by adding new questions each month from new sources. What scores did the best models of 2024 get on it?",
+  "inferredObjective": "Recall that a fresh, contamination-limited benchmark (it appears to be LiveBench) was still hard for the best models of 2024, which scored far from saturation.",
+  "givenInformation": [
+    "The benchmark is contamination-limited",
+    "It gets monthly questions from new sources",
+    "The scores asked for are those of top models in 2024"
+  ],
+  "missingContext": [
+    "The name of the benchmark",
+    "The point in 2024, or the release of the benchmark, at which the scores were measured",
+    "The metric behind the percentages and the task categories",
+    "The chance level for the questions"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The description matches LiveBench, which reported that the best models scored below about 70 percent when it was released in 2024. A benchmark built to resist contamination is also unlikely to be saturated or to leave top models at chance.",
+  "confidence": 0.97,
+  "defensibleAnswers": ["D"],
+  "assumptions": [
+    "The benchmark is LiveBench",
+    "The scores are the overall accuracy that the benchmark reported in 2024"
+  ],
+  "secondReadWords": [
+    "contamination-limited",
+    "You keep",
+    "it"
+  ],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks for the results of one specific benchmark, but the setup only describes it: \"a contamination-limited benchmark\" with \"monthly questions from new sources\". The player must guess that this is LiveBench. A benchmark with this design can have any score, depending on how hard its questions are.",
+      "recommendation": "Name the benchmark and the time of the reported scores."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"You keep a ... benchmark fresh\" says that the player maintains the benchmark, but \"How did top 2024 models score on it?\" asks for published historical results. A player cannot know from their own benchmark what the question expects, and must read it again.",
+      "recommendation": "Replace \"You keep\" with a statement about the named published benchmark."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How did top 2024 models score on it?\" asks for recall of a dated score. No decision at work depends on it, and the fact is already out of date for newer models.",
+      "recommendation": "Ask for the decision or the conclusion that the result supports, not for the 2024 score."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Above 95 percent\" and \"Near 100 percent\" overlap and mean almost the same, so a player rejects both. \"Exactly at chance\" is not credible for top models. Only \"Below 70 percent\" remains, so the player can answer with no knowledge of the benchmark.",
+      "recommendation": "Use score bands that do not overlap and that are each credible."
+    },
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "No real person believes that top 2024 models scored \"Exactly at chance\". The word \"Exactly\" makes it less credible.",
+      "recommendation": "Replace it with a credible score band."
+    }
+  ],
+  "verdict": "replace"
+}

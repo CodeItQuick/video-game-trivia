@@ -1,0 +1,78 @@
+{
+  "questionKey": "4B7LZ2/hNgUX",
+  "promptVersion": "reviewer-brief-2",
+  "paraphrase": "A study read the privacy policies of six leading AI model companies. Which of the four statements was its result?",
+  "inferredObjective": "Knows that the published privacy policies of major AI developers often leave out important information about data handling, so reading them is not enough to compare vendors.",
+  "givenInformation": [
+    "Procurement compares AI vendors by reading their published privacy policies.",
+    "An analysis looked at the policies of six frontier developers."
+  ],
+  "missingContext": [
+    "Which analysis is meant.",
+    "When the policies were read. Vendor policies change often.",
+    "Whether the policies are for consumer chat products or for business and API agreements, which procurement usually buys."
+  ],
+  "explanationOnly": [
+    "The authors and title of the study.",
+    "The names of the six developers.",
+    "Which details were absent, for example retention periods, training use or handling of sensitive data."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "It matches what I know of published work on frontier developers' privacy policies, which reported long or unclear retention, training on chat data by default and poor transparency. It is also the only cautious claim among three universal ones.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "defensibleAnswers": ["D"],
+  "assumptions": [
+    {
+      "text": "The analysis is a study of consumer chat privacy policies of US frontier developers, such as the 2025 Stanford one.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The name or year of the analysis and the product tier that it covered."
+    },
+    {
+      "text": "Published privacy policies rarely state every data practice in full.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "wrongAnswerConditions": [
+    { "answer": "A", "circumstances": "An analysis that found every policy stated its retention periods in full.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "B", "circumstances": "An analysis of an offering where all six vendors commit to 30-day deletion.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "C", "circumstances": "An analysis limited to business or API terms, where chat data is commonly excluded from training by default.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "A, B and C each begin with \"All\" and make a clean universal claim. Only D is hedged (\"often\"). A player can pick D with no knowledge of the subject.",
+      "recommendation": "Give all four answers the same degree of qualification, and remove \"All\" from A, B and C or add a comparable claim to each."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What did an analysis ... find?\" asks for recall of a study result. No decision is asked for, and the procurement situation in the setup plays no part in choosing an answer.",
+      "recommendation": "Ask what procurement can rely on or must do given that setup, and move the study to the explanation."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"an analysis of six frontier developers' policies\" does not say which analysis, when, or whether it covered consumer or business terms. Business terms often differ on training use, which bears on C.",
+      "recommendation": "Add the year and state that consumer chat policies were analyzed, or drop the reference to the study."
+    },
+    {
+      "part": "answer D",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "D starts with the subject \"Policies\" and a hedge, while A, B and C share the pattern \"All\" plus a past-tense verb.",
+      "recommendation": "Write all four answers with one grammatical pattern."
+    }
+  ],
+  "verdict": "reword"
+}

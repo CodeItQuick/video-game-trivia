@@ -1,0 +1,13 @@
+{
+  "questionKey": "2lThUqUJDMB8",
+  "promptVersion": "objective-brief-1",
+  "sameConcept": true,
+  "reason": "Both objectives say that a guardrail which blocks violations hides how often the model attempts them.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that guardrails \"block many rule violations\", and \"Attempted violations\" is the only answer that relates to blocked violations.",
+      "suggestedFix": "Make all answers about model behavior or safety measurements, so that more than one is a plausible thing that blocking hides."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "questionKey": "4B7LZ2/hNgUX",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A study examined the privacy policies of six leading AI model developers. Which statement reports what it found?",
+  "inferredObjective": "The player knows that published privacy policies of major AI developers often leave out important details about data handling, so reading them is not enough to compare vendors.",
+  "givenInformation": [
+    "Procurement compares AI vendors by reading their published privacy policies.",
+    "An analysis covered the policies of six frontier developers."
+  ],
+  "explanationOnly": [
+    "The authors, name and date of the analysis",
+    "Which six developers it covered",
+    "Which details the policies lacked, such as retention periods, training use and handling of sensitive data",
+    "What procurement must ask a vendor when the policy is silent"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "It is the only hedged claim. The other three say that all six companies behaved in the same favorable way, which is very unlikely. It also agrees with published work, as I recall it, that found unclear or incomplete policies and default training on chat data.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The analysis meant is one that reported gaps in the policies, apparently the 2025 Stanford study of six US developers.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The authors and year of the analysis, or the date of the policies that it read." },
+    { "text": "Vendors do not all publish the same complete and protective data practices.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Published policies are legal documents that must describe retention, so an analysis can find that all six did.", "assumptions": ["Every one of the six states a full retention period for each kind of data."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who does this work knows that retention terms in these policies are often vague or depend on the product and the settings.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Business and API terms commonly exclude customer data from training.", "assumptions": ["The analysis covered only enterprise terms, and all six excluded chat data."], "contradictsScenario": false, "standing": "wrong", "reason": "Several major developers train on consumer chat data by default or with an opt-out.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A 30-day deletion window is a common figure in vendor policies.", "assumptions": ["All six apply a 30-day limit to every chat."], "contradictsScenario": false, "standing": "wrong", "reason": "Retention differs between developers and products, and saved chats commonly stay until the user deletes them or longer.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Privacy policies are written broadly and often omit specifics on training use, retention and sensitive data.", "assumptions": ["The analysis assessed the completeness of the policies."], "contradictsScenario": false, "standing": "defensible", "reason": "It is consistent with what a person in this work knows, and no other answer is plausible.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["frontier developers"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Answers A, B and C each start with \"All\" and make an absolute claim. Only D has the qualifier \"often\". A player picks D without any knowledge.",
+      "recommendation": "Give the four answers the same degree of certainty: remove \"All\" and \"often\", or use a comparable qualifier in each."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"an analysis of six frontier developers' policies\" does not say which analysis or when. Policies change often, so the player cannot know which study or which versions are meant.",
+      "recommendation": "Name the authors or institution and the year of the analysis."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What did an analysis ... find?\" asks the player to recall a study result. The procurement scenario of the setup is not used, and no work decision is tested.",
+      "recommendation": "Ask what procurement must expect or do when it relies on the published policies, and keep the study for the explanation."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"frontier developers\" is jargon that a player can read twice; the setup calls them \"AI vendors\".",
+      "recommendation": "Use one term, such as \"major AI vendors\"."
+    }
+  ],
+  "verdict": "reword"
+}

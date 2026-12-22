@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: converts-to-four-answers
+expected_outcome: |
+  Each question has a setup, a one-sentence question and four short answers in
+  the slots a, b, c and e. The key of each question keeps its meaning.
+context:
+  scaffold_script: place-files.sh

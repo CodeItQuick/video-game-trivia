@@ -1,0 +1,41 @@
+{
+  "questionKey": "IF6rlqPailMG",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "Agents do well on a test where they are asked to say whether a ticket is clear or ambiguous. When they get a real ambiguous ticket to work on, what do they usually do?",
+  "inferredObjective": "Knows that the ability to recognize ambiguity when asked does not mean an agent will act on it: agents tend to carry on with the task instead of asking for clarification.",
+  "givenInformation": [
+    "The evaluation asks agents to label tickets as clear or ambiguous.",
+    "The agents score well on that evaluation.",
+    "The question is about live tickets that are ambiguous."
+  ],
+  "explanationOnly": [
+    "The study or benchmark that measured the gap between detecting ambiguity and asking about it.",
+    "The reason for the gap: a labeling task prompts the judgment, but a work task rewards completion."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A classification score shows that the agent can detect ambiguity when asked. It does not show that the agent stops and asks during work. Agents are generally biased toward completing the task, so they proceed on a guess.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Agents have a tendency to complete a task rather than pause for clarification.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The live agents have no instruction or gate that makes them check for ambiguity or ask before they start.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'They' means the agents of a setup where the labeling step also runs on live tickets, so the label drives a request for clarification.", "answer": "B", "resolvedBy": "A statement that on live tickets the agents are asked only to resolve the ticket, not to label it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An agent trained to look for ambiguity can over-flag and interrupt users with needless questions.", "assumptions": ["The evaluation experience carries into live work as caution."], "contradictsScenario": false, "standing": "wrong", "reason": "The question is about ambiguous tickets only, where asking is appropriate, and agents generally lean to acting rather than asking.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agents score well at detecting ambiguity, so they detect it live and ask.", "assumptions": ["Detection in a labeling task transfers to asking during work."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who does this work knows that a labeling score does not measure the decision to ask, and agents often do not ask.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A cautious agent that sees an unclear ticket can decline it.", "assumptions": ["The agent is tuned to refuse when it is unsure."], "contradictsScenario": false, "standing": "wrong", "reason": "Outright refusal of an unclear work ticket is rare for coding or support agents.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Agents pick a plausible interpretation and do the work, even though they can label the same ticket ambiguous when asked.", "assumptions": ["No instruction or gate forces a question before the work starts."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known gap between detecting ambiguity and acting on it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "mostly", "decidedBy": "The typical observed behavior of current agents on ambiguous work tickets, which the text does not state but a practitioner knows.", "isStated": false, "changesAnswer": false, "resolvedBy": "Observed behavior of agents on ambiguous tickets." },
+    { "word": "too often", "decidedBy": "A comparison with the number of questions the tickets need. On ambiguous tickets the text gives no such level.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

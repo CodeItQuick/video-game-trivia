@@ -1,0 +1,48 @@
+{
+  "questionKey": "gczL9SThsTSy",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A discount was correctly raised from 10 to 15 percent. A language model then wrote tests from the new code and from old documents, and several tests fail. What is the most probable reason?",
+  "inferredObjective": "The player can recognize that tests generated from outdated documents can expect the old behavior, so a failing test does not always show a code bug.",
+  "givenInformation": [
+    "An agent changed a discount from 10 to 15 percent, as the ticket asks",
+    "You checked the new code and it gives 15 percent",
+    "A language model wrote new tests afterward",
+    "The model read the new code and the older project documents",
+    "Several of the new tests fail"
+  ],
+  "explanationOnly": [
+    "A generated test takes its expected values from what the model reads, and stale documents can override the code",
+    "A failing generated test needs a check against the ticket before anyone changes the code"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The code is checked and gives 15 percent. The model also read older documents, which probably state 10 percent, so its tests expect the old result.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The older project documents still describe the 10 percent discount", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model took some expected values from those documents and not only from the code", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A new percentage can give fractions of a cent, and tests that round another way fail.", "assumptions": ["The prices give fractions at 15 percent", "The tests use another rounding rule"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the facts mentions prices or rounding, and the old documents give a more direct cause.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Language models can make arithmetic errors in expected values.", "assumptions": ["The model used 15 percent but computed wrong values in several tests"], "contradictsScenario": false, "standing": "edge-case", "reason": "Several arithmetic errors on a simple percentage are less probable than values taken from stale documents.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A manual check covers few inputs, so the new tests can reach a case that the check missed.", "assumptions": ["The code is wrong for inputs that the check did not use"], "contradictsScenario": false, "standing": "edge-case", "reason": "The check showed 15 percent, and the mention of older documents points to a cause in the tests.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The model read older documents that state the old discount and wrote expected values from them.", "assumptions": ["The documents were not updated with the change"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the stated fact about older documents and agrees with the checked code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which cause the stated facts support best: checked code and older documents as a test source", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "The words \"older project documents\" lead directly to \"the result from before the change\" in D. A reader with no software experience can match them. A is also a weak wrong answer, because nothing in the setup mentions prices or rounding.",
+      "recommendation": "Change \"older project documents\" to \"project documents\", and add one fact that lets a player infer that they were not updated, for example that the ticket changed only the code."
+    }
+  ],
+  "verdict": "keep"
+}

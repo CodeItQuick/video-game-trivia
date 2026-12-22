@@ -1,0 +1,60 @@
+{
+  "questionKey": "4B7LZ2/hNgUX",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A study read the privacy policies of six leading AI model developers. Which of the four statements was one of its findings?",
+  "inferredObjective": "The player knows, or suspects, that AI vendors' published privacy policies often leave out important details about how user data is handled, so reading them is not enough to compare vendors.",
+  "givenInformation": [
+    "Procurement compares AI vendors by reading their published privacy policies.",
+    "An analysis looked at the policies of six frontier developers."
+  ],
+  "explanationOnly": [
+    "The name, authors and date of the analysis",
+    "Which six developers were included",
+    "Which details the policies lacked",
+    "What the policies said about training on chat data and about retention periods"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The other three answers are uniform 'All ...' claims that are reassuring and unlikely across six vendors. Developers are widely known to differ, and many train on consumer chats by default and keep some data longer than 30 days. A published analysis of these policies reported that essential information was often missing.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The analysis is the one that examined the privacy policies of six US frontier AI developers and reported gaps in disclosure.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The authors or institution and the year of the analysis" },
+    { "text": "Vendors differ in retention and training practices, and several train on consumer chats by default.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The policies meant are those that cover consumer chat products, not enterprise or API contracts.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement of which policies the analysis read" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "30 days is a common deletion window that vendors state for deleted chats.", "assumptions": ["All six developers stated the same 30-day limit with no exceptions."], "contradictsScenario": false, "standing": "wrong", "reason": "Retention practices differ between vendors and have exceptions for safety, legal holds and training, so a uniform rule across six is very unlikely.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Vendors often promise not to train on business customer data.", "assumptions": ["All six excluded all chat data from training, consumer chats included."], "contradictsScenario": false, "standing": "wrong", "reason": "Several major developers train on consumer chats by default or with a setting, so the claim is not true for all six.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Privacy policies are often vague and spread over several documents, and an analysis of six developers would be expected to find missing details.", "assumptions": ["The analysis assessed how complete the policies were."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what is known about vendor privacy documentation and with the reported findings of such an analysis.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Privacy laws require some disclosure of retention, so vendors could have documented it fully.", "assumptions": ["All six published complete retention periods for all data types."], "contradictsScenario": false, "standing": "wrong", "reason": "Retention statements are commonly partial or open-ended, so complete details from all six is very unlikely.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "A, B and D all start with the absolute word 'All'. C alone is hedged ('often') and is the only vague, cautious claim, so a player can pick it from the form without knowing anything about AI vendors.",
+      "recommendation": "Give the wrong answers the same hedging as C, for example 'Policies often ...' or 'Most ...', and remove 'All' from them."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'What did an analysis ... find?' asks for the recall of a study result. The setup's procurement comparison is not needed to answer, although the finding could affect how procurement compares vendors.",
+      "recommendation": "Ask what the finding means for procurement's comparison of the policies, and give the finding as a fact."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "'an analysis of six frontier developers' policies' does not say which analysis, from when, or whether the policies are consumer or enterprise ones. Policies change often, so a finding without a date cannot be placed.",
+      "recommendation": "Add the year of the analysis and say that it read the consumer chat privacy policies."
+    }
+  ],
+  "verdict": "reword"
+}

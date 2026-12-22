@@ -1,0 +1,70 @@
+{
+  "questionKey": "Sac+I00YpEVJ",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "If you replace a small model with a bigger, instruction-tuned model of the same family, do its answers become more consistent when the same question is worded in different ways?",
+  "inferredObjective": "Know that a larger, instruction-tuned model is less sensitive to rephrasing but is still sensitive, so prompt variants must still be tested after an upgrade.",
+  "givenInformation": [
+    "The starting model is a small chat model.",
+    "The new model is larger and instruction-tuned.",
+    "Both models are in the same family.",
+    "The property in question is stability across rephrased questions."
+  ],
+  "explanationOnly": [
+    "The study or benchmark that measured the effect of scale and instruction tuning on rephrasing",
+    "The size of the improvement",
+    "The kinds or difficulty of tasks where instability remains"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Larger and better instruction-tuned models are generally less sensitive to wording, but changes of wording can still change their answers.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Stability means that the model gives equally correct or equivalent answers to different wordings of one question.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The larger model follows the usual trend, in which size and instruction tuning reduce sensitivity to wording without removing it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The small chat model is not instruction-tuned, so the move changes both the size and the training method.", "answer": "C", "resolvedBy": "State whether the small model is also instruction-tuned." },
+    { "reading": "Stability means identical output text for each wording.", "answer": "C", "resolvedBy": "Say that the property is the correctness of the answers across wordings." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Sensitivity to wording is a property of language models in general, and a larger model of the same family keeps it.", "assumptions": ["Neither size nor instruction tuning changes sensitivity to wording."], "contradictsScenario": false, "standing": "wrong", "reason": "The usual result is that larger, instruction-tuned models are less sensitive to wording.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Heavier tuning can make a model commit to confident answers that change with small cues in the wording, especially on some tasks.", "assumptions": ["The tasks are ones where the tuned model is more sensitive than the small model."], "contradictsScenario": false, "standing": "edge-case", "reason": "Regressions happen on particular tasks or versions, but the scenario suggests none.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Size and instruction tuning make the model better at reading intent, so wording matters less, but it still matters.", "assumptions": ["The family follows the usual trend."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches both the usual trend and the known remaining sensitivity of large models.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A model that is large and tuned enough understands every wording in the same way.", "assumptions": ["Instruction tuning removes all sensitivity to wording."], "contradictsScenario": false, "standing": "wrong", "reason": "No current language model is fully insensitive to wording.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["stability across rephrased questions", "chat model to a larger instruction-tuned one"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only \"It improves, imperfectly\" has a qualifier. A, B and D are flat or absolute (\"stays the same\", \"becomes perfect\"), so a reader with no software knowledge picks the hedged middle answer.",
+      "recommendation": "Give each answer a qualifier of the same kind and length, or remove \"imperfectly\" and make the difference between the answers a difference of fact."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"stability across rephrased questions\" is abstract and does not say what is stable: the output text, the meaning or the correctness. The player reads it twice.",
+      "recommendation": "Say that it is how consistently the model answers correctly when one question is worded in different ways."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"a small chat model\" and \"a larger instruction-tuned one\" suggest that the small model is not instruction-tuned, but chat models usually are. It is not clear whether only the size changes.",
+      "recommendation": "Name both changes in parallel terms, for example state whether the small model is also instruction-tuned."
+    },
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"It becomes perfect\" is not credible to a person with some knowledge.",
+      "recommendation": "Replace it with a weaker but believable claim about the same effect."
+    }
+  ],
+  "verdict": "reword"
+}

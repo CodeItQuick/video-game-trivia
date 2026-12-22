@@ -1,0 +1,14 @@
+{
+    "severity": { "QQ025": "Error" },
+    "settings": {
+        "patterns": [
+            "\\b(of|all|both|none) the (above|below)\\b",
+            "^(all|both|none|neither|either|see|as) (above|below)\\.?$",
+            "\\b(answers?|options?|choices?) \\(?((?-i:[A-F])\\b|[1-6]\\)?\\.?$)",
+            "^((all|both|none|neither|either|same) (of |as )?)?the (first|second|third|fourth|last|previous|next|other) ((two|three) )?(answer|option|choice)s?\\.?$",
+            "^(both |either |neither |only )?\\(?[a-f]\\)?(, \\(?[a-f]\\)?)*,? (and|or|nor) \\(?[a-f]\\)?\\.?$",
+            "^(both|only) [1-6] and [1-6]\\.?$"
+        ]
+    },
+    "accepted": []
+}

@@ -1,0 +1,129 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "more than one run, see SKILL.md",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "PHPkEQrZ/AoU",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Code & Repository Context",
+        "API Documentation"
+      ],
+      "intent": {
+        "learningObjective": "Choose retrieval of the documentation when a model must use a library that it never saw in training.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what retrieval means for a language model"
+        ],
+        "essentialContext": [
+          "the library is internal and not public",
+          "the assistant invents functions"
+        ],
+        "evidenceClaimIds": [
+          "context_retrieval-120"
+        ]
+      }
+    },
+    {
+      "position": 3,
+      "questionKey": "X9kbBbMFAdnF",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose wrong code for a new API as a gap in the training data of the model.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a model has a training cutoff"
+        ],
+        "essentialContext": [
+          "the training cutoff is before the change",
+          "the model has no access to documentation"
+        ],
+        "evidenceClaimIds": [
+          "llm_fundamentals-80"
+        ]
+      }
+    },
+    {
+      "position": 5,
+      "questionKey": "AMOAu1A+j9VE",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Guardrails & Permissions",
+        "Tool Affordance"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that a guardrail that blocks violations also hides how often the model attempts them.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "what an external guardrail does"
+        ],
+        "essentialContext": [
+          "the report counts only violations that took effect",
+          "the guardrail is outside the model"
+        ],
+        "evidenceClaimIds": [
+          "agentic_coding-37"
+        ]
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "gczL9SThsTSy",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that tests regenerated after a behavior change can encode the old behavior.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what an assertion is"
+        ],
+        "essentialContext": [
+          "the change is intended and correct",
+          "the tests were written after the change",
+          "the model read documents from before the change",
+          "the tests fail"
+        ],
+        "evidenceClaimIds": [
+          "ai_code_review-69"
+        ]
+      }
+    }
+  ]
+}

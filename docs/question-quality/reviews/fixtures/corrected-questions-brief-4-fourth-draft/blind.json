@@ -1,0 +1,103 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264-6",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "+hVLDkL9N3a/",
+      "setup": "Your company plans to give an AI coding assistant to its developers. A vendor shows you one controlled experiment. In it, developers finished a set task much faster with the assistant. Your developers will use it for their normal work on company code.",
+      "question": "What does research on AI coding assistants lead you to expect at your company?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About the same gain, because the experiment had a control group"
+        },
+        {
+          "label": "B",
+          "text": "A smaller gain, because controlled experiments show larger effects"
+        },
+        {
+          "label": "C",
+          "text": "No gain, because the review of new code takes the saved time"
+        },
+        {
+          "label": "D",
+          "text": "A larger gain, because normal work repeats more code patterns"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "B1ghrfjTfTvT",
+      "setup": "Your chatbot states different facts when users ask one question in different words. You replace its small model with a larger model of the same family. Only the larger model is instruction-tuned, which means that it was also trained to follow requests.",
+      "question": "How often do you expect the stated facts to change with the wording now?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "More often, because a larger model writes more varied text"
+        },
+        {
+          "label": "B",
+          "text": "Less often, because a larger tuned model reacts less to the wording"
+        },
+        {
+          "label": "C",
+          "text": "As often as before, because both models learned from similar text"
+        },
+        {
+          "label": "D",
+          "text": "More often, because a tuned model follows the exact wording"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "KsZrYLuWhhXl",
+      "setup": "An agent changes a discount from 10 to 15 percent, as the ticket asks. You check the new code, and it gives 15 percent. A language model then writes new tests for this code. Several of the new tests fail.",
+      "question": "What is the most likely cause of the failures?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tests depend on the order in which they run"
+        },
+        {
+          "label": "B",
+          "text": "The tests expect the result from before the change"
+        },
+        {
+          "label": "C",
+          "text": "The tests check cases that the ticket does not name"
+        },
+        {
+          "label": "D",
+          "text": "The tests use inputs that the code does not accept"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "1xROhnIkO8+5",
+      "setup": "In 2025, your colleague compares six US companies that develop AI models. For each one, your colleague reads the public privacy policy of its consumer chat product. The goal is a table of how each company stores and uses chats.",
+      "question": "What do you expect to find in the policies?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They exclude chats from model training by default"
+        },
+        {
+          "label": "B",
+          "text": "They leave out facts that the table needs"
+        },
+        {
+          "label": "C",
+          "text": "They give a time limit for each type of stored chat"
+        },
+        {
+          "label": "D",
+          "text": "They ask for consent before each use of a chat"
+        }
+      ]
+    }
+  ]
+}

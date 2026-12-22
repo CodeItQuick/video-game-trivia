@@ -61,15 +61,18 @@ function withTexts(events) {
 }
 
 /**
-What `QuestionReview` draws for one answer. `answers` is the order to show. An
-answer to a question that left the bank shows the texts it was stored with.
+What `QuestionReview` draws for one answer. `answers` is the order to show. When
+the question left the bank, or an `id` kept its key while an answer was reworded,
+the review shows the texts that the player saw, and no other answer.
 */
 function reviewOf(event, answers) {
     const entry = entryFor(event.questionerType, event.questionKey);
-    const stored = [event.chosenAnswer, event.correctAnswer].filter(Boolean);
-    const inBank = entry ? ANSWER_SLOTS.map(slot => entry.question.answer(slot)) : [...new Set(stored)];
+    const stored = new Set([event.chosenAnswer, event.correctAnswer].filter(Boolean));
+    const inBank = new Set(entry ? ANSWER_SLOTS.map(slot => entry.question.answer(slot)) : []);
+    const isInBank = stored.isSubsetOf(inBank);
     // Sorted, because the bank keeps the right answer in one place.
-    const shown = answers ?? inBank.toSorted((first, second) => first.localeCompare(second));
+    const sorted = [...(isInBank ? inBank : stored)].toSorted((first, second) => first.localeCompare(second));
+    const shown = isInBank && answers ? answers : sorted;
     return {
         questionerType: event.questionerType,
         questionKey: event.questionKey,

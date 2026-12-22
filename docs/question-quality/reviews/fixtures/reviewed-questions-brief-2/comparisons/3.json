@@ -1,0 +1,13 @@
+{
+  "questionKey": "pGqXNeVmBzIo",
+  "promptVersion": "objective-brief-1",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to explain wrong code for a new API by the training cutoff of the model.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "\"released two months ago\" points directly to \"The API came after the model's training data\", and the other answers are not plausible.",
+      "suggestedFix": "Remove the release age from the setup and give a symptom from which the player must infer the training gap, with plausible competing causes."
+    }
+  ]
+}

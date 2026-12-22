@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.questionKey = questionKey;
+exports.textKey = textKey;
 const node_crypto_1 = require("node:crypto");
 const ANSWER_SLOTS = [0, 1, 2, 3, 4, 5];
 /**
@@ -14,8 +15,22 @@ because an insert renumbers everything after it.
 
 The answers are part of the key because two questions can share a stem.
 QUIZ-883 moved it from the server into the domain.
+
+An authored `id` wins over the content. An author writes it before a cosmetic
+edit, so the key stays the same when only the words change. ADR 0006.
 */
 function questionKey(question) {
+    const id = question.id?.();
+    if (id) {
+        return id;
+    }
+    const key = textKey(question);
+    return key;
+}
+/**
+The hash of the stem and the answers, with no regard for an `id`.
+*/
+function textKey(question) {
     const message = question.message();
     const answers = ANSWER_SLOTS.map(slot => question.answer(slot));
     const parts = [message, ...answers];

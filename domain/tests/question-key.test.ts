@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Question } from '../src/question.js';
-import { questionKey } from '../src/question-key.js';
+import { questionKey, textKey } from '../src/question-key.js';
 
 type Answers = [string, string, string, string, string, string];
 
@@ -42,5 +42,44 @@ describe('questionKey', () => {
         const secondKey = questionKey(second);
 
         expect(firstKey).not.toBe(secondKey);
+    });
+
+    // ADR 0006. A cosmetic edit keeps the key of the old words in an id.
+    it('gives the id as the key of a reworded question that carries one', () => {
+        const reworded: Answers = [...firstTesterAnswers];
+        reworded[2] = 'Ask the requester to name the fields first';
+        const question = new Question("What's your first move?", reworded, 100, [], '', [], '', 'hHVSnlBQnwde');
+
+        const key = questionKey(question);
+
+        expect(key).toBe('hHVSnlBQnwde');
+    });
+
+    it('gives the key of the text to a question with an empty id', () => {
+        const question = new Question("What's your first move?", firstTesterAnswers, 100, [], '', [], '', '');
+
+        const key = questionKey(question);
+
+        expect(key).toBe('hHVSnlBQnwde');
+    });
+
+    // A caller in the server can hold a question that came before the id.
+    it('gives the key of the text to an object with no id function', () => {
+        const answers = ['a', 'b', 'c', '', 'e', ''];
+        const plain = { message: () => 'Which one?', answer: (slot: number) => answers[slot] };
+
+        const key = questionKey(plain);
+
+        expect(key).toBe('OeEdsz2vfPkU');
+    });
+});
+
+describe('textKey', () => {
+    it('gives the hash of the text with no regard for an id', () => {
+        const question = new Question("What's your first move?", firstTesterAnswers, 100, [], '', [], '', 'pinned');
+
+        const key = textKey(question);
+
+        expect(key).toBe('hHVSnlBQnwde');
     });
 });

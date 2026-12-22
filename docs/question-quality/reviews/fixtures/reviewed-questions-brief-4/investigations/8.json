@@ -1,0 +1,7 @@
+{
+  "questionKey": "bnElw15Ba1W9",
+  "cause": "factual-defect",
+  "sameObjective": true,
+  "explanation": "The claim ai_code_review-69 is about new tests that fail: more than 99 percent of them passed on the original program. The scenario describes tests that pass, so the evidence does not support the key for this scenario. The second reviewer cannot see the ledger, and the agreement on the key does not clear the question.",
+  "fix": "Describe regenerated tests that fail after an intended change, and ask what the failures show."
+}

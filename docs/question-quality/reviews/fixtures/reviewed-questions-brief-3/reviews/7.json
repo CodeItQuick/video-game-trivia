@@ -1,0 +1,56 @@
+{
+  "questionKey": "IF6rlqPailMG",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "Agents do well on a test where they are told to label a ticket as clear or ambiguous. When they are instead actually working on an ambiguous ticket, what do they usually do?",
+  "inferredObjective": "Know that a good score on classifying ambiguity does not show that an agent will stop and ask for clarification while it does a task; agents mostly go ahead on their own assumptions.",
+  "givenInformation": [
+    "An evaluation asks agents to label tickets as clear or ambiguous.",
+    "The agents score well on it.",
+    "The question is about live ambiguous tickets and what agents mostly do."
+  ],
+  "explanationOnly": [
+    "The study or benchmark that compared labeling ambiguity with asking during a task.",
+    "The models and agent setup measured, and the rate at which they asked for clarification."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Agents can recognize ambiguity when asked about it, but during a task they tend to fill the gaps with assumptions and carry on instead of asking.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "On live tickets the agents are doing the work and are not asked to judge ambiguity.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Current agents tend not to ask for clarification unprompted, even when they can detect ambiguity.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The live agent has no instruction or tool that makes it ask before it acts.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the live agents may ask questions but are not told when to." }
+  ],
+  "otherReadings": [
+    { "reading": "'What do they mostly do' means how the agents label live tickets, so a good eval score carries over and they identify and act on ambiguity.", "answer": "A", "resolvedBy": "A statement that on live tickets the agents are asked to resolve the ticket, not to label it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The agents score well at spotting ambiguity, so when they meet it they ask.", "assumptions": ["Recognizing ambiguity when prompted carries over to asking during a task."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who works with agents knows that classification skill does not reliably become asking behavior.", "resolvedBy": "" },
+    { "answer": "B", "argument": "During a task the agent aims to finish and fills unclear points with assumptions, whatever it can label in an eval.", "assumptions": ["The live agent is not told to ask."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known behavior of agents that are given an underspecified task.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An agent that is tuned to detect ambiguity, or told to ask when unsure, can over-ask.", "assumptions": ["The live prompt or harness pushes strongly toward asking."], "contradictsScenario": false, "standing": "edge-case", "reason": "Over-asking occurs only with configuration that the scenario does not mention.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A cautious agent that sees ambiguity declines the ticket.", "assumptions": ["The agent treats ambiguity as a reason to refuse."], "contradictsScenario": false, "standing": "wrong", "reason": "Agents rarely refuse ordinary work tickets because they are ambiguous.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "mostly", "decidedBy": "The typical observed frequency of agent behavior; no source or measurement is named.", "isStated": false, "changesAnswer": false, "resolvedBy": "A named measurement or setup of the live agents." }
+  ],
+  "secondReadWords": ["live ambiguous tickets", "they"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The text does not say whether the agents on 'live ambiguous tickets' are told to ask, or can ask. With an ask-first instruction, 'Ask reliably' or 'Ask too often' can be true.",
+      "recommendation": "Add that the live agents are able to ask but are only told to resolve the ticket."
+    },
+    {
+      "part": "question",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The setup says 'they score well', and the question then turns to 'live' tickets. This signals a gap between the eval and real behavior, so a reader with no software knowledge can rule out 'Ask reliably' and pick the failure to ask, 'Proceed anyway'.",
+      "recommendation": "Remove the cue that the good score is misleading, for example ask about behavior on the tickets without stressing the contrast, or make another answer an equally plausible gap (such as asking about the wrong points)."
+    }
+  ],
+  "verdict": "reword"
+}

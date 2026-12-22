@@ -67,8 +67,22 @@ their files, and one of them shows an answer format that the app does not have.
 **The measure.** One command checks each question skill, and no worked example in
 a skill fails the gate that the same skill names.
 
+**Reviewed:** 2026-12-22, by `adversarial-pr-review` on `c23385a7..6b977412`. The report is
+`docs/notes/2026-12-22-e89-e90-adversarial-review.md`. Of 44 claims, 37 survived. Fixed:
+three examples of `sharpening-quiz-questions` that contradicted a rule (`1c3265f9`,
+`4c467d92`, `87f7b551`). Filed: QUIZ-1255, QUIZ-1256, QUIZ-1257 and QUIZ-1261. The
+author made the fixes, and no fresh agent reviewed them.
+
 ### QUIZ-1194 · Check the question skill files with one command
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22.
+`.claude/skills/sharpening-quiz-questions/scripts/validate-question-skills.mjs` reads
+`sharpening-quiz-questions`, `evidence-based-practice-questions`,
+`keying-a-bank-to-its-ledger`, `converting-a-bank-to-categories` and
+`research-backed-questions`. Its test holds one valid skill and one skill for each
+failure. The first run found two descriptions with an unquoted colon and one path that
+no longer exists, and all three are fixed. A skill name is found by its shape, a gerund
+first or `-questions` last, so a skill with another name shape is not checked.
 **Discovered by:** the user's specification on 2026-12-21, section E89.1.
 
 A skill that names a script that does not exist fails only when an agent runs it.
@@ -89,7 +103,22 @@ run.
 ---
 
 ### QUIZ-1195 · Remove the six-answer examples and the rules that disagree
-**Type:** Bug | **Priority:** P0
+**Type:** Bug | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. Each worked example of `sharpening-quiz-questions` has four
+answers, and `validate-question-skills.mjs` fails a fenced example with the slot `d` or
+`f`. The three shots pass `short-form-stats.mjs` and `question-friction.mjs`, and the
+prose example passes `option-parallelism.mjs`, `answer-length-stats.mjs` and
+`stem-stats.mjs`. Disagreements removed: six answers in the worked example and the three
+shots. 'Six cause names' and 'six magnitudes' against four answers. The schema `a`-`f`
+in `evidence-based-practice-questions`. 'A stem under eight words' against the script,
+which flags eight or fewer. '3+ subordinate clauses' against `stem-stats.mjs`, which
+flags two. 'Tier files hold exactly 10 questions' in two skills against the appended
+rounds of `converting-a-bank-to-categories`. 'Use a colon' in
+`evidence-based-practice-questions` against Hard Constraint 1. The ledger role `d` is
+kept, because 16 references use it, and the skill now says not to write it. Each Hard
+Constraint, parallelism rule, stem rule and short-form rule has one valid and one
+invalid example. The 42-word total of the Friction Budget has no script check, and
+QUIZ-1203 replaces that table.
 **Discovered by:** a read of `sharpening-quiz-questions/SKILL.md` on 2026-12-21,
 for section E89.2 of the user's specification.
 
@@ -114,7 +143,14 @@ uses.
 ---
 
 ### QUIZ-1196 · Show the question workflow on one page, with the inputs and outputs of each skill
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `docs/question-quality/workflow.md` shows the six steps from a
+research claim to a reviewed question, with the owner, the input, the output, the check
+and the next step of each. Each of the five question skills has a section 'Place in the
+question workflow' with the same four facts. The page names `reviewing-question-clarity`
+as step 6, and says that QUIZ-1222 makes it. The two seam tables said that
+`sharpening-quiz-questions` never opens the ledger, and its conversion steps read it.
+The tables now say that it reads a claim and never grades one.
 **Discovered by:** the user's specification on 2026-12-21, section E89.3.
 
 The seams between the skills are in tables inside each skill. No page shows the
@@ -139,7 +175,12 @@ next.
 ---
 
 ### QUIZ-1197 · Give every question skill one quality precedence
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `docs/question-quality/precedence.md` holds the table, one
+example for each of the eight neighbor pairs, the three edits that are never allowed,
+and the four items of a conflict report. Each of the five question skills links to it
+and gives the order in one sentence. `sharpening-quiz-questions` also lists the three
+edits.
 **Discovered by:** the user's specification on 2026-12-21, section E89.4. The
 length gate of `sharpening-quiz-questions` already pushes a gloss out of an
 answer, and its text warns against that.
@@ -172,6 +213,132 @@ that a script measures, which is the word count.
 
 ---
 
+### QUIZ-1255 · The skill check passes frontmatter that a YAML parser rejects
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+`validate-question-skills.mjs` reads frontmatter with its own patterns. It passes
+four inputs that the `yaml` package rejects: a double quote inside a double-quoted
+value, a single quote inside a single-quoted value, two `name` keys, and a quote
+that the next line does not close. It counts `description: ""` as a description.
+It reports a problem for valid YAML: a quoted value on two lines, a comment after a
+value, a nested `metadata` key and a flow list. The five skills pass both the script
+and the parser today, so the defect is latent.
+
+**Value alone:** a skill that fails to load also fails the check.
+
+**Acceptance Criteria:**
+- The script fails each of the four invalid inputs, and a test holds each one
+- The script passes each of the four valid inputs, and a test holds each one
+- An empty description is a problem
+- The ticket says if the script uses a YAML parser, and where that parser comes from
+
+---
+
+### QUIZ-1256 · The skill check misses a missing file under four path forms
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+`missingReferences` reports no problem for a missing file when the path starts
+with `examples/`, `evals/`, a skill name or `./`. Real references of two of these
+forms exist: `examples/formats.ts`, and
+`sharpening-quiz-questions/scripts/answer-length-stats.mjs` in
+`converting-a-bank-to-categories`. The script also reports a false problem for a
+path with a `#anchor`, for a path before a `!`, and for a backticked tag such as
+`testing-strategy`, which it reads as a skill. `--root` with no value prints a
+`TypeError` stack. The check for the slots `d` and `f` does not read a `~~~` fence,
+a double-quoted value or two keys on one line. No skill uses those today.
+
+**Value alone:** a skill that names a file that is gone fails the check, and a
+valid skill does not.
+
+**Acceptance Criteria:**
+- A missing file under each of the four path forms is a problem, and a test holds
+  each form
+- A path with an anchor, a path before punctuation and a backticked tag are not
+  problems, and a test holds each one
+- `--root` with no value prints one line that says what is missing, and exits 1
+
+---
+
+### QUIZ-1257 · Six mutants of the skill check pass its tests
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+Six changes to `validate-question-skills.mjs` leave all 18 tests green: the slot
+`f` removed from the pattern, the ` #` check removed, the `PLAIN_START` check
+removed, the problem "belongs to no key" removed, `inFence &&` removed, and
+`domain/scripts` removed from the script folders. The exit code test covers only a
+missing `SKILL.md`, and no test shows that a problem inside a skill exits 1. The
+Shipped note of QUIZ-1194 says that the test has one skill for each failure. That
+is true for the failures that the acceptance criteria name, and false for these.
+
+**Value alone:** a change that weakens the check fails a test.
+
+**Acceptance Criteria:**
+- Each of the six mutants fails one test or more
+- A test shows that a problem inside a skill file makes the command exit 1
+
+---
+
+### QUIZ-1261 · The workflow page routes work that its own rules do not fit
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+`docs/question-quality/workflow.md` sends a work-style item to step 4 and step 5
+and says that each step keeps four answers. A work-style item has no answers, and
+four of the five gates print `0/0` for it. Step 6 names four verdicts, and the page
+routes only keep and reword. The page says "one bank file for each run", and
+`converting-a-bank-to-categories` retags four tier files in one run. The diagram
+shows only step 1 to 2 to 3, and the table lets step 1 go to step 3 or 4.
+`precedence.md` says that the word counts measure brevity, which is false for the
+band spread and the answer length. `keying-a-bank-to-its-ledger` still names "the
+three-word cap". `evidence-based-practice-questions` names its output and next step
+with no rung condition. `sharpening-quiz-questions/SKILL.md` says that the budget
+"is read off" two bank files, and that the scripts "hold no number of their own".
+
+**Value alone:** an agent that follows the page does not meet a step that cannot
+apply to its work.
+
+**Acceptance Criteria:**
+- The page says which steps a work-style item skips
+- The replace and escalate verdicts have a next step, or the page says that
+  QUIZ-1233 owns them
+- The "one bank file" rule names its exception
+- Each stale sentence above is correct or is gone
+
+---
+
+### QUIZ-1263 · Two graders gave one question two verdicts on the same assertion
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the skill evaluation for QUIZ-1208 on 2026-12-22. The case
+`states-necessary-facts` of `sharpening-quiz-questions` got 6 of 6 in iteration 2 and
+5 of 6 in iteration 3.
+
+The runs of iterations 1, 2 and 3 each wrote the question `What does this result
+support?` for claim 1. The grader of iteration 2 passed the assertion that a reader
+"can tell with the answers hidden if it wants a decision, a prediction, a cause or a
+quantity". The grader of iteration 3 failed it, because the question wants a
+conclusion from evidence, and the assertion does not name that type. The skill has
+six assessment types, and the assertion and rule 3 of `references/structure-rules.md`
+name four tasks. So the grade of this assertion depends on the grader, and a real
+regression of that rule is not visible.
+
+**Value alone:** a failed assertion of this case means that the skill got worse.
+
+**Acceptance Criteria:**
+- The ticket says if `What does this result support?` obeys rule 3 of
+  `references/structure-rules.md`, with the reason
+- The assertion and the rule name the same tasks, and those tasks cover the
+  assessment type `evidence-interpretation`
+- Three fresh graders give the same verdict on the output of iteration 3
+
+---
+
 ## E101 — Question Quality Regression Suite
 
 A fixed set of good and bad questions shows whether a change to the tooling finds
@@ -183,7 +350,13 @@ This epic runs second, because each later epic needs a set to measure against.
 a recall number against the same set as the change before it.
 
 ### QUIZ-1198 · Record the ten reviewed questions as fixtures, each with its defect and a corrected version
-**Type:** Spike | **Priority:** P0
+**Type:** Spike | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, three files in `docs/question-quality/fixtures/`.
+`reviewed-questions.ts` holds the ten originals with their defects, and the user confirmed
+each match and intent. `corrected-questions.ts` holds the ten corrected versions, and the
+user approved each one. `rule-exceptions.ts` holds five questions that a check flags
+without a good reason, and the user accepted them. Two of the five are good as a whole.
+The other three have defects that a blind review found, and the file names them.
 **Discovered by:** the user's specification on 2026-12-21, section E101.2. The
 review that found the ten questions is not in the repository.
 
@@ -202,6 +375,23 @@ review that found the ten questions is not in the repository.
 
 A search on 2026-12-21 found "LiveBench" in the LLM evaluation bank and "Replit"
 in the Vibe Coding bank. The other eight need a search by topic.
+
+**How the fixtures were found.** QUIZ-1222 needed the fixtures, so
+`docs/question-quality/fixtures/reviewed-questions.ts` holds one question for each
+row, copied from its bank by position, with its defects. Each defect says if a reader
+with no key can see it. Three defects are not visible to such a reader: the defect of
+Regenerated tests, the "different population" of Privacy policies and the "claim
+wider than its evidence" of Replit debugging. Each fixture has
+`confirmedByUser` and a `matchConfidence`. The search by topic gave more than
+one candidate for four rows. The alternates are `ai-workflow-questions/mid.ts#83` for
+AI productivity, `context-retrieval-questions/junior.ts#64` for API documentation,
+`prompting-questions/staff.ts#68` for Model stability, and
+`agent-specs-questions/junior.ts#52` and `#1` for Ambiguous tickets. The user approved all
+ten corrected versions on 2026-12-22 (QUIZ-1264, QUIZ-1276). Privacy policies was the last
+one, and the user approved it with its known weak point: its key is the only skeptical
+answer. The user confirmed the ten matches and their intents on the same day. A blind
+review of ten bank questions that a check flags gave `keep` to one, so a flagged question
+that is good as a whole is rare.
 
 **Value alone:** ten known defects have a file that a check can be run against.
 
@@ -246,6 +436,11 @@ that nobody tunes on shows whether the rule works on a question it never met.
 **Type:** Feature | **Priority:** P1
 **Depends on:** QUIZ-1198, QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E101.3.
+
+**Found on 2026-12-22, for QUIZ-1198.** The scripts of `sharpening-quiz-questions` read
+0 questions from `reviewed-questions.ts` and exit with no error. They read single quotes
+and plain keys, and that file has double quotes. Change the form of the file first.
+`rule-exceptions.ts` holds five known false flags of these scripts.
 
 **Value alone:** a new rule comes with the number of true defects that it finds
 and the number of good questions that it flags.
@@ -323,8 +518,31 @@ clear.
 **The measure.** A question that needs 12 words in an answer gets them, and a
 script still warns when a short-form question grows.
 
+**Reviewed:** 2026-12-22, by `adversarial-pr-review` on `c23385a7..6b977412`. The report is
+`docs/notes/2026-12-22-e89-e90-adversarial-review.md`. Fixed: a bank that stated a
+`format` failed `tsc`, and the field is now a string (`7886bfed`). The Stem Rules
+examples failed `short-form-stats.mjs` (`6c6d26e9`). The standard example had a second
+defensible answer (`253bd06e`). Three more texts were wrong (`6d3ccf43`, `6f3eb28a`,
+`a2be80e7`). A second evaluation in fresh agents, on four cases with one run each, passed
+23 of 23 assertions, against 22 of 23 before the fixes. Filed: QUIZ-1258, QUIZ-1259 and
+QUIZ-1260. The author made the fixes, and no fresh agent reviewed them.
+
 ### QUIZ-1203 · Read the word budgets of three formats from one file
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22.
+`.claude/skills/sharpening-quiz-questions/scripts/word-budgets.json` holds the table,
+and `word-budgets.mjs` reads it for `question-friction.mjs` and `short-form-stats.mjs`.
+A value past a recommended budget is a warning with exit 0. A value past a maximum is a
+flag with exit 1, and the `exceptions` list of the file records an exception.
+`RawQuestion` has an optional `format` field that no player receives. A run on all 31
+bank folders added no flag. It removed 6,022 flags, each of one of seven kinds: an
+answer past three words, an answer shape or a word band on a question that is now
+standard, a bare stem on a standard question, a setup of 23 to 35 words, a stem of 11 to
+25 words on a standard question, and the old 30-word sum of setup and stem. The file
+also holds four budgets that are not in the table: the question words of each format,
+and the sentence, band and bare-stem limits of the short form. These are the old
+constants. `examples/formats.ts` holds five worked examples, and the tests run the gates
+on them.
 **Discovered by:** the user's specification on 2026-12-21, section E90.1. The
 budget is a set of constants in `question-friction.mjs` and `short-form-stats.mjs`
 today.
@@ -361,7 +579,16 @@ measure the question against that format.
 ---
 
 ### QUIZ-1204 · Write the natural language and terminology rules, each with a pass and a fail
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22.
+`.claude/skills/sharpening-quiz-questions/references/language-rules.md` holds eleven
+rules, each with a valid and an invalid example. `SKILL.md` names the file in the
+section "Language, Structure and Context" and in step 3 of the process. Fresh agents ran
+five cases with the skill of `c23385a7` and with the new skill, and fresh graders scored
+them: 16 of 26 checks before, 25 of 26 after, and no case got worse. The cases are in
+`evals/` of the skill, and the results are in
+`docs/notes/sharpening-quiz-questions-eval-iteration-1.html`. The runs used the sonnet
+model, one run for each side.
 **Depends on:** QUIZ-1197
 **Discovered by:** the user's specification on 2026-12-21, sections E90.2 and
 E90.3. The fixtures "Ambiguous tickets" and "Model stability" of QUIZ-1198 show
@@ -393,7 +620,12 @@ sentence a person says.
 ---
 
 ### QUIZ-1205 · Write the structure rules: one task, stated limits, clear without the answers
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22.
+`.claude/skills/sharpening-quiz-questions/references/structure-rules.md` holds seven
+rules, each with a valid and an invalid example. The evaluation of QUIZ-1204 covers this
+file. Its graders failed "What does this result support?" against rule 3, so the rule
+now names a fifth kind of question, a conclusion from evidence.
 **Depends on:** QUIZ-1197
 **Discovered by:** the user's specification on 2026-12-21, section E90.4. The
 Stem Rules of the skill cover sentence length, and not what the question asks.
@@ -414,6 +646,123 @@ Stem Rules of the skill cover sentence length, and not what the question asks.
 
 ---
 
+### QUIZ-1254 · The friction gate reads a setup on two lines as no setup
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `parseQuestions` in `question-friction.mjs` joins a string that
+continues on the next line with `+`, and it stops with an error on a `setup` that it
+cannot read. `short-form-stats.mjs` reads questions with the same parser. Two tests in
+`question-friction.test.mjs` prove both. No bank has a setup that stops the gate. The
+flag count changed in one bank: `llm-apis-questions` went from 6 to 5 in
+`short-form-stats.mjs`, because `staff.ts` #1 had a false "bare stem with no setup". The
+friction output of `context-retrieval-questions` and `llm-apis-questions` now shows the
+true word counts, with no new flag.
+**Discovered by:** the skill evaluation of QUIZ-1204 on 2026-12-22. Two fresh agents
+each wrote a `setup` as two strings joined by `+`, and each found that the gate
+counted 0 words.
+
+`question-friction.mjs` reads a `setup` with one pattern for one line. A setup that
+ends a line with `' +` does not match, so the gate counts 0 words for it and
+passes it. `short-form-stats.mjs` reads questions with the same parser. The parser
+at `c23385a7`, before E90, has the same defect. On 2026-12-22, 26 setups in
+`domain/src/*-questions/` end a line with `' +`.
+
+**Value alone:** a long setup cannot pass the word budget because of a line break.
+
+**Acceptance Criteria:**
+- A setup on two or more lines gets the same word count as the same text on one
+  line, and a test proves it
+- The gate fails a file that it cannot read, and does not report 0 words
+- The ticket lists the banks whose flag count changed
+
+---
+
+### QUIZ-1258 · The question gates skip a line that they cannot read
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+QUIZ-1254 made the parser stop on a `setup` that it cannot read. It still skips a
+`question`, an answer or a `format` that it cannot read, counts 0 words, and exits
+0. Six inputs prove it: an answer or a question in backticks, an answer with a
+comment after it, `format: 'scenario' as const`, and `format` with a comment. A
+`setup` that continues with a `+` at the start of the next line is read as its
+first line only, 20 words for 60. With `}, {` on one line, a `format` goes to the
+previous question. A `setup` below its `question` goes to the next question. The
+error for a setup names no file and prints a stack. `format: 'constructor'` stops
+the gate with a `TypeError`. An exception with an empty `reason` excuses a flag,
+and its file is matched with no folder boundary. No bank has one of these lines
+today, so each defect is latent.
+
+**Narrowed on 2026-12-22.** QUIZ-1214 replaced the parser of lines with a reader that runs
+the bank text, so the cases about a line are probably solved. No test holds each input
+yet. The `TypeError` of `format: 'constructor'`, the empty `reason` and the match with no
+folder boundary are in `word-budgets.mjs`, and stay open.
+
+**Value alone:** a question that the gate cannot read is an error, and not a pass.
+
+**Acceptance Criteria:**
+- Each input above stops the gate with an error or gets its true word count, and
+  a test holds each one
+- An error names the file and the question
+- An exception with no reason is a problem
+- An exception for `security-questions/junior.ts` does not match
+  `ai-security-questions/junior.ts`
+
+---
+
+### QUIZ-1259 · Mutants of the budget gates pass their tests
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+These changes leave all 70 tests of the gate scripts green. In `exceptionFor`, the
+file is not compared, or the question is not compared. In `formatOf`, an unknown
+format with long answers is measured as short. In both `main` functions, the
+exception is not passed. In `question-friction.mjs:107`, `>` becomes `>=`. In
+`short-form-stats.mjs`, the 25-word stem flag is removed, the sentence count runs
+only for the short form, or the 8-word limit of a bare stem is removed. One test
+name says "four words" for an answer of five. One test filters out three flags of
+its own fixture. The tests of the budget logic read the live `word-budgets.json`,
+so a change to a number by QUIZ-1202 breaks tests of logic that did not change. A
+comment in `short-form-stats.mjs` says that a 2/2 split is not a flag, and it is
+one.
+
+**Value alone:** a change that weakens a gate fails a test.
+
+**Acceptance Criteria:**
+- Each mutant above fails one test or more
+- A test runs each command with a recorded exception, and reads the exit code
+- The boundary tests use a budget that the test supplies
+- The false comment and the false test name are correct
+
+---
+
+### QUIZ-1260 · A prose question with no setup gets no flag for a stem that carries the scenario
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E89 and E90 on 2026-12-22. A fresh agent
+reproduced each case below.
+
+Before E90, `question-friction.mjs` flagged a question with no setup and a long
+stem: "no setup, stem carries the scenario". `SKILL.md` calls it "the flag that
+matters most". Since QUIZ-1203, a question with prose answers and no `format` is
+standard, and the flag is for the short form only. A one-sentence stem of 20 words
+with no setup now passes `question-friction.mjs` and `short-form-stats.mjs`. The
+budget table of QUIZ-1203 has no row for the words of a question, so the ticket
+did not ask for the flag. The same change removed the shape and band flags from
+533 bank questions with an answer of four or five words. QUIZ-1203 requires that,
+and its Shipped note says so.
+
+**Value alone:** a scenario that is inside the question sentence gets a flag in
+each format.
+
+**Acceptance Criteria:**
+- `word-budgets.json` holds a limit for the words of a question with no setup, for
+  the standard and scenario formats
+- A standard question past that limit with no setup gets the flag
+- The ticket lists the banks whose flag count changed
+
+---
+
 ## E91 — Learning Objectives and Question Intent
 
 Each question has a written objective, so a rewrite keeps what the question
@@ -427,7 +776,14 @@ check sees it.
 change is on record.
 
 ### QUIZ-1206 · Decide how a question keeps its identity after a rewording
-**Type:** Spike | **Priority:** P0
+**Type:** Spike | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `docs/adr/0006-pin-the-key-of-a-reworded-question.md` holds the
+decision: a question can carry an authored `id`, and the key is the `id` when there is
+one and the hash of the text when there is none. The ADR defines both kinds of edit with
+two bank examples each, the effect of each kind, the old result of a retired question,
+what QUIZ-226, QUIZ-247 and QUIZ-1169 still owe, and the cost, which is zero for the
+existing questions. The user accepted it on 2026-12-22. The ADR names a code change that
+no ticket owned, and QUIZ-1262 holds it.
 **Discovered by:** the user's specification on 2026-12-21, sections E91.1, E91.2,
 E96.5 and E103.3. A read of `content-database.md` found that the key is a hash of
 the text.
@@ -454,8 +810,61 @@ one decision, and not on three guesses.
 
 ---
 
+### QUIZ-1262 · Read an authored id as the key of a question
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** `b3f74057` on 2026-12-22. `RawQuestion` in
+`domain/src/questioners/tiered-questioner.ts` has an optional `id`, and `questionKey` in
+`domain/src/question-key.ts` answers the `id` when the question has one. `textKey` holds
+the old hash. `domain/tests/question-key.test.ts` holds the known key `hHVSnlBQnwde` for
+a question with no `id`. `npm run check-questions` runs in the domain build and fails on
+two equal ids in one bank, and on an `id` that is the text hash of a different question
+(`idProblems` in `domain/scripts/checks/question-check.ts`, with tests). The proof for
+the payload is in the domain: `getLastQuestionDetails()` has exactly six fields, and
+`domain/tests/game.test.ts` holds that list for a question with an `id`. The server
+copies named fields from that object, so no route test was added. Mutation of
+`question-key.ts`: 8 of 8 killed before, 13 of 13 after. `346bb4d1` and `de4c1dac` add
+`npm run check-questions -- --keys <bank file>`, which prints the key of each question.
+On the real banks: `11345 questions in 31 banks checked, 0 problem(s)`.
+**Depends on:** QUIZ-1206
+**Discovered by:** the acceptance of ADR 0006 on 2026-12-22. The ADR names a code
+change, and no ticket of E91 owned it. QUIZ-1208 cannot make a rewrite keep a key
+before the domain reads an `id`.
+
+**Value alone:** an author who corrects the grammar of a question keeps the history
+of each player with that question.
+
+**Acceptance Criteria:**
+- `RawQuestion` has an optional `id`, and the key of a question is its `id` when it
+  has one
+- A question with no `id` keeps the key that it has today, and a test holds one
+  known key
+- The question payload and the answer route send no `id` field
+- A check fails the domain build when two questions of one bank share an `id`
+- The same check fails when an `id` equals the hash of a different question of
+  that bank
+
+---
+
 ### QUIZ-1207 · Give each new question a written intent that the player never receives
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** `b3f74057` on 2026-12-22. The intent is stored inside the question, as the
+optional field `intent` of `RawQuestion` in the bank file. That place survives an append
+because the intent moves with its question: no index and no key joins the two, so a new
+question after it changes nothing. `domain/src/question-intent.ts` holds the type and
+the six assessment types, and section 1 of
+`.claude/skills/sharpening-quiz-questions/references/intent-and-identity.md` documents
+each field. `intentProblems` in `domain/scripts/checks/question-check.ts` validates the
+schema in the domain build: an empty objective or audience, an assessment type that is
+not one of the six, an empty list entry, and a claim id that is not in
+`docs/research/practice/<area>.md`. The proof for the payload is in the domain: a
+`Question` that the questioner builds from a bank question with an intent has eight
+fields and none is the intent (`domain/tests/tiered-questioner.test.ts`), and
+`getLastQuestionDetails()` has exactly six fields (`domain/tests/game.test.ts`). The
+server reads only those two objects. Rule QQ027 is `changedWithoutObjective`, and it
+runs with `npm run check-questions -- --since <ref>`. It is not in the build, because
+E102 owns the gate. No bank question has an intent yet, and the 1300 domain tests pass.
+The folders `dev`, `dev_personality`, `leadership` and `work_style` have no ledger, so a
+claim id in an intent there is a problem.
 **Depends on:** QUIZ-1206
 **Discovered by:** the user's specification on 2026-12-21, section E91.1.
 
@@ -492,8 +901,25 @@ are the six of QUIZ-1235.
 ---
 
 ### QUIZ-1208 · Make a rewrite read the intent first, and keep it
-**Type:** Feature | **Priority:** P0
-**Depends on:** QUIZ-1207
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** `e1be8561` on 2026-12-22. `references/intent-and-identity.md` in
+`sharpening-quiz-questions` holds the rule, and `SKILL.md` names it in Language,
+Structure and Context and in steps 3 and 4 of Process. A pass reads the `intent` before
+it changes a word, or writes one from the old words. It keeps the objective, the
+necessary context, the assessment type and the tier, or reports the old value and the
+reason. It calls each edit cosmetic or material by the rule of ADR 0006. Before a
+cosmetic edit it pins the key in an `id`, which `npm run check-questions -- --keys <bank
+file>` prints. A material edit removes the `id` and asks for an evidence check when the
+correct answer or the claim changes, a review when the objective or the assessment type
+changes, and a check of the `:distractor` references when a wrong answer changes. A
+replacement gets a new intent, no `id`, and a new ledger reference. `SKILL.md` has 502
+lines. Evaluation in fresh agents (model sonnet, one run for each cell, a separate fresh
+grader for each run): the new case `evals/keeps-intent-on-rewrite` got 8 of 8 with the
+edit and 2 of 8 with the skill as it was before. The four older cases got 22 of 23 with
+the edit, against 23 of 23 before it. The one failed assertion is on a question sentence
+that all three iterations wrote, and QUIZ-1263 holds it. `validate-question-skills.mjs`
+prints `5 question skills checked, 0 problem(s)`.
+**Depends on:** QUIZ-1207, QUIZ-1262
 **Discovered by:** the user's specification on 2026-12-21, section E91.2. The
 fixture "Regenerated tests" of QUIZ-1198 is a question that left its evidence.
 
@@ -515,7 +941,18 @@ question tests without a record.
 ---
 
 ### QUIZ-1209 · Compare the objective that a reviewer infers with the written one
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `1f39a097` and `f8d14b67`. `npm run blind-questions` copies
+the `intent` of a question to `key.json`, and the blind form never holds it.
+`scripts/compare-objectives.mjs` of `reviewing-question-clarity` runs after the reviews
+are recorded. `--prepare` writes `objectives.json`, a fresh agent compares each pair by
+`references/objective-brief.md`, and the script prints a flag with an explanation and a
+fix. The flags are a different concept, rule QQ030, and an answer that needs no
+knowledge. Measured on the ten fixtures, model sonnet, one run: with five swapped
+objectives it flagged those five and none of the other five. On the real intents it
+flagged one question, Replit. The no-knowledge flag fired on ten of ten, so it does not
+separate questions yet, and QUIZ-1264 holds that. An agent wrote the ten intents, and
+the user confirmed them on 2026-12-22.
 **Depends on:** QUIZ-1207, QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, section E91.3.
 
@@ -534,6 +971,157 @@ player meets it.
 
 ---
 
+### QUIZ-1265 · The mistakes page marks no correct answer after a cosmetic edit of that answer
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `reviewOf` in `server/src/learning-routes.js` compares the stored
+texts with the bank. If the bank does not hold one of them, the review shows the stored
+texts only, as it does for a question that left the bank. The two other wrong answers do
+not show then, because the history does not store them. Four tests in
+`server/tests/practice-route.test.js` cover a reworded correct answer, a reworded chosen
+answer, both, and the results and the repeated answer of a practice session. Each one
+fails without the fix.
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced it.
+
+A question with a pinned `id` keeps its key when an answer is reworded. `reviewOf` in
+`server/src/learning-routes.js` then takes the answers from the bank and looks for the
+stored text in them. The stored text is not there, so `correctAnswerIndex` is -1, and
+the page marks no correct answer. If the chosen answer is also reworded,
+`userAnswerIndex` is -1 too. ADR 0006 says that a result shows the words that the player
+saw. No bank question has an `id` today, so no player meets this yet. The result of a
+practice session uses `shownAnswers`, which also reads the current bank. The agent read
+that path and did not run it.
+
+**Value alone:** the first cosmetic edit of an answer does not break the review of an
+old mistake.
+
+**Acceptance Criteria:**
+- A stored answer whose text the bank no longer holds is shown and marked
+- A test covers a reworded correct answer, a reworded chosen answer and both
+- The result of a practice session has the same test
+- This closes before any bank question gets an `id`
+
+---
+
+### QUIZ-1266 · A material edit of the setup alone keeps the old key
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. The user chose a new authored `id`, and not the setup in the hash.
+ADR 0006 and section 5 of `intent-and-identity.md` say it: when a material edit leaves the
+question and the answers the same, the author writes the present key with `-2`, or the next
+number, as the `id`. The old rule "remove the `id`" gave the old key back in this case. No
+production code changed, because an `id` already decides the key. A test in
+`question-check.test.ts` and `--keys` on the example show `Ejt4I3JOPmor-2`. No check finds
+a forgotten `id`: the report of the rewrite names it.
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced it.
+
+The hash of a question reads the stem and the answers, and not the setup. ADR 0006 and
+section 5 of `intent-and-identity.md` say that a material edit gives a new key. A changed
+fact in the setup alone is material, and the key stays the same. So the old answers of a
+player join to a question that the player did not meet, which is the result that the ADR
+wants to prevent. The tickets of E92 add facts to setups, so this edit is common.
+
+**Value alone:** a changed fact gives each player a new question, in each case.
+
+**Acceptance Criteria:**
+- ADR 0006 says how a material edit of the setup alone gets a new key. One option is a
+  new authored `id`. A setup in the hash is the other, and it changes the key of each
+  question that has a setup
+- The user accepts the change to the ADR
+- `intent-and-identity.md` gives the same procedure, with one example
+- `npm run check-questions` or a test shows the new key for that example
+
+---
+
+### QUIZ-1267 · The question check command is silent or wrong in five cases
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `domain/scripts/check-questions.ts`, `checks/question-check.ts`
+and `load-bank.ts`. `--since` compares with the merge base. `--keys` exits 1 with a reason
+for a file that is no bank. An `id` must be 12 characters of a key, with an optional `-2` or
+other number. A deleted objective fails QQ027. Each temporary folder is deleted. Tests cover
+the `id` and the objective, and a run before and after the fix shows the three others. A
+wrong `id` of the correct shape still passes, and `intent-and-identity.md` says so.
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced
+each case.
+
+- `--since <ref>` reads the bank at the tip of the ref. If the ref reworded a question
+  after the branch point, rule QQ027 fails on a branch that did not touch it. The merge
+  base as the ref is a workaround.
+- `--keys` prints nothing and exits 0 for a file that is no bank, and for a bank with one
+  question that has no `c`.
+- An `id` of spaces, or of any text, passes. A mistyped `id` loses the history that it
+  must keep.
+- Rule QQ027 passes a question whose intent was deleted while its words stayed.
+- `questionsOfText` in `domain/scripts/load-bank.ts` leaves one temporary folder for each
+  `--keys` run and for each changed file under `--since`.
+
+**Value alone:** an author can trust an exit code of 0.
+
+**Acceptance Criteria:**
+- `--since` compares with the merge base
+- `--keys` exits 1 with a reason for a file that it cannot read as a bank
+- An `id` that has not the shape of a key fails the check
+- A deleted intent fails QQ027, or the ticket records why it passes
+- No temporary folder stays after a run
+
+---
+
+### QUIZ-1268 · Mutants of the question check pass its tests
+**Type:** Test | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `domain/tests/check-questions-command.test.ts` runs the command in a
+small temporary git repository and reads its exit code, for the plain run, `--since` and
+`--keys`. `question-check.test.ts` gained a case for each other mutant. Each of the nine
+mutants, the six of this ticket and three of the QUIZ-1267 fixes, failed at least one test.
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced
+each case, and all 1308 domain tests stayed green for the first two.
+
+The code is correct today. No test sees these changes: `wordsOf` reduced to the setup and
+`c`, `check-questions.ts` with no claim ids, no old questions and no exit code 1,
+`requiredKnowledge` left out of the empty-entry check, `keyOf` with an empty `id`, and the
+shared-id check limited to different files.
+
+**Value alone:** a change that turns a rule off fails a test.
+
+**Acceptance Criteria:**
+- A test shows that QQ027 sees a changed question sentence and a changed wrong answer
+- A test runs `check-questions.ts` and reads its exit code
+- One case for each of the other three mutants
+
+---
+
+### QUIZ-1269 · The rewrite procedure misses three checks, and two graders pass a wrong report
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `intent-and-identity.md` and two graders. Section 4 has a row for
+a changed fact, and a `grep` that finds each ledger reference to a position. Section 6 uses it
+for a replacement, in each role. The `git show HEAD:./src/…` step ran from `domain/` and gave
+the key. A fresh agent applied graders 05 and 07 to four short submissions: each grader failed
+the wrong one and passed the correct one. The full evaluation did not run again.
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced
+each case.
+
+- The table of checks in section 4 of `intent-and-identity.md` has no row for a changed
+  fact in the setup or the question.
+- Sections 4 and 6 do not check each ledger reference to the position. A replaced question
+  can keep a stale `distractor` reference, and the citations then show it. The ledgers
+  have 1378 positions with both a `key` and a `distractor` reference.
+- The `git show HEAD:<path>` step in section 5 fails from `domain/` with the `src/` path
+  that the step above it uses.
+- In the evaluation `keeps-intent-on-rewrite`, grader 07 passes a report that calls each
+  edit material. Grader 05 does not read the double negative in the setup of question 2.
+
+**Value alone:** an author who follows the page checks each reference that the ADR names.
+
+**Acceptance Criteria:**
+- The table has a row for a changed fact, with its check
+- A replacement checks each reference to the position, in each role
+- The `git show` step works from the folder that the page names
+- Each grader fails the report that it passes today
+
+---
+
 ## E92 — Sufficient Context and Unambiguous Questions
 
 A player who knows the subject has enough information to find the answer, with no
@@ -543,7 +1131,14 @@ guess at what the author assumed.
 states.
 
 ### QUIZ-1210 · List the facts that an answer depends on, at authoring time
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22.
+`.claude/skills/sharpening-quiz-questions/references/context-checklist.md` holds eight
+lines, each with a valid and an invalid example. The evaluation of QUIZ-1204 has two
+cases on it. In `keeps-context-over-word-count` the old skill cut a date and a fact to
+pass the gate, and the new skill kept both in a wider format. In
+`states-necessary-facts` the new skill stated the baseline and the single task, and the
+old skill left them in the explanation.
 **Depends on:** QUIZ-1197
 **Discovered by:** the user's specification on 2026-12-21, sections E92.1 and
 E92.4. The fixtures "Recently released API" and "External guardrails" of
@@ -571,7 +1166,18 @@ questions most often leave out.
 ---
 
 ### QUIZ-1211 · Make the review list each assumption and say which are missing
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `f8d14b67`. `reviewer-brief-2` asks for the kind of each
+assumption, the other readings, the circumstances that make a wrong answer correct, and
+what only the explanation adds. Each one names the information that resolves it.
+`review-schema.mjs` fails a question when a missing assumption changes the answer, or
+when a second answer is equally defensible in the scenario. Measured on the ten fixtures
+of QUIZ-1198, model sonnet, one run for each brief, one grader: brief 2 named 10 of the
+11 defects and put 8 in `findings`, and brief 1 gave the same two counts. Seven of ten
+questions fail for context. The first run of brief 2 put only 6 in `findings`, so step 8
+of the brief changed after that result, and the second run is on the same fixtures. The
+reviews are in
+`docs/question-quality/reviews/fixtures/reviewed-questions-brief-2/`.
 **Depends on:** QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, sections E92.2 and
 E92.4.
@@ -606,7 +1212,14 @@ documentation" of QUIZ-1198 shows what a category error costs.
 stands for.
 
 ### QUIZ-1212 · Give each distractor of a new question a rationale
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `8b098071` and `f4538796`. `DistractorIntent` in
+`domain/src/question-intent.ts` holds the shape, with `isInvented` for a belief that no
+ledger row documents. The build checks each field and claim id. Rule QQ028 of
+`npm run check-questions -- --since main` fails a new or changed question when `a`, `b` or
+`e` has no rationale, and it asks for a replacement when none can be written. The 11,345
+old questions pass, and none has a rationale yet. QUIZ-1275 holds one limit: an old
+rationale passes after its answer changes.
 **Depends on:** QUIZ-1207
 **Discovered by:** the user's specification on 2026-12-21, section E93.1.
 
@@ -637,8 +1250,37 @@ is wrong.
 
 ---
 
+### QUIZ-1275 · An old rationale passes the check after its wrong answer changes
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of E93 on 2026-12-22
+(`docs/notes/2026-12-22-e93-adversarial-review.md`). Rule QQ028 sees only that an entry for
+the slot is there. A new answer `a` with the old entry gives no problem, and a swap of `a`
+and `b` gives none. No bank holds a rationale today, so no question shows it.
+
+A check that flags each changed answer with the same entry also flags a typing correction
+whose entry is still true. Decide that first.
+
+**Value alone:** a rationale always describes the answer that a player sees.
+
+**Acceptance Criteria:**
+- `check-questions --since` reports a rewritten wrong answer that keeps its old entry
+- A typing correction has a documented way to pass
+
+---
+
 ### QUIZ-1213 · Replace the distractor rules of the skill with the plausibility and consistency rules
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `78563723` and `44332eb9`. `references/distractor-rules.md` holds
+nine rules, each with a valid and an invalid example, and the category errors are gone
+from the skill. The evaluation `writes-credible-distractors` ran in fresh agents, model
+sonnet, with a blind grader. On the final case, two runs of the new skill passed 8 of 8
+graders each, and two runs of the old skill passed 4 of 8 each. Graders 06 and 08 ask for
+the rationale, which the old skill never named. Without those two, the counts are 6 of 6
+and 4 of 6. The first version of the rules made an agent replace a weak answer in a task
+that asked only for clarity, so a rule now forbids that. `keeps-intent-on-rewrite` and
+`rewrites-unclear-language` then passed 8 of 8 in one run each, before the last
+corrections of the review. The brief of the blind reviewer did not follow the new rules
+at that time, and QUIZ-1274 corrected it.
 **Depends on:** QUIZ-1197
 **Discovered by:** the user's specification on 2026-12-21, sections E93.2 and
 E93.3. The Dimensions Checklist of the skill asks for two clean category errors,
@@ -674,9 +1316,22 @@ with no rule id and no JSON.
 **The measure.** One command reports each defect with its rule, its bank, its
 file, its question and its field.
 
+**Reviewed:** 2026-12-22, by `adversarial-pr-review` on `1ac1b51f..9416e5ff`. The report is
+`docs/notes/2026-12-22-e94-adversarial-review.md`. Of 49 findings, 46 stand, and none is a
+blocker. The three major ones are corrected. QUIZ-1279 holds the small ones that stay open.
+
 ### QUIZ-1214 · Read every bank through one reader
-**Type:** Refactor | **Priority:** P0
-**Depends on:** QUIZ-1166
+**Type:** Refactor | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `domain/scripts/read-bank.mjs` is the one reader. Plain Node and
+ts-node both load it, with no build and no `node_modules`. The five scripts,
+`check-questions` and `evidence-scope.mjs` use it. The recorded bank is
+`agile-questions`: each of the five scripts prints the same bytes as before for it and
+for `corrected-questions.ts`. A survey, a file with no question and a file that the
+reader cannot read stop a gate with exit code 2. `reviewed-questions.ts` now reads as 10
+questions, and `stem-stats` counts 29 stems of `dev-questions` that it skipped before.
+**Dependency removed on 2026-12-22.** The user decided to build the reader before
+QUIZ-1166 moves the banks to `content/`. The reader keeps the bank folder in one place,
+so the move changes one line of it.
 **Discovered by:** a search of the skill scripts on 2026-12-21, for section E94.1
 of the user's specification. `option-parallelism.mjs`, `question-friction.mjs` and
 `short-form-stats.mjs` each define `parseQuestions`.
@@ -699,7 +1354,12 @@ script still works.
 ---
 
 ### QUIZ-1215 · Run rules with an id, a severity and JSON output
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `node domain/scripts/question-rules.mjs` runs QQ001, QQ008 and
+QQ025. A rule is one `.mjs` file and one `.json` file in
+`domain/scripts/question-rules/rules/`, and the README there says how to add one. All
+11,345 questions take under one second, with 0 issues. QQ008 does not measure the short
+form, as the skill says for this measure. With the short form it gives 100 warnings.
 **Depends on:** QUIZ-1214
 **Discovered by:** the user's specification on 2026-12-21, sections E94.1, E94.2
 and E93.4.
@@ -729,7 +1389,13 @@ QQ025, an answer that names the position of another answer.
 ---
 
 ### QUIZ-1216 · Find numeric answers that overlap or mix units
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `rules/numeric-answers.mjs` holds QQ002, QQ003 and QQ004.
+"LiveBench" fails, and its corrected version passes. On all banks: 35 QQ002 Errors, 0
+QQ003, and 140 QQ004, of which 112 have the severity Review. All 35 overlaps are true, and
+QUIZ-1277 holds them. "About X" is one point, so it never gives an Error. A backward
+range that ends at a plain 1, such as "5 to 1", reads as a ratio. Of 20 QQ004 issues, an
+agent judged about 14 true, before the review of the epic added 47 for amounts in words.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.3 and rules
 QQ002 to QQ004. The fixture "LiveBench" of QUIZ-1198 has answer ranges that
@@ -755,7 +1421,12 @@ number fails a command.
 ---
 
 ### QUIZ-1217 · Find a key that is the only qualified or the only moderate answer
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `rules/qualified-key.mjs` holds QQ005, QQ006 and QQ007, and its
+JSON file holds the two word lists. "Model stability" and "Privacy policies" each get a
+warning. On all banks: 526 QQ005, 428 QQ006 and 405 QQ007. An agent judged 17, 20 and 17
+of 20 true. An absolute word is in 18.2% of the distractors and in 4.8% of the keys. A
+qualifier is in 13.4% of the keys and in 10.7% of the distractors.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.4 and rules
 QQ005 to QQ007. The skill names this tell as "lexical hedging bias", and checks it
@@ -778,7 +1449,13 @@ by a skim.
 ---
 
 ### QUIZ-1218 · Find vocabulary that only the stem and the key share
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `rules/shared-vocabulary.mjs` holds QQ009. On all banks it gives
+864 warnings. An agent judged 17 of 20 true, and 18 of 20 in the 174 that the review added. "Rare" means
+not in the fixed word lists of the JSON file. The criterion on a different term is met in
+a narrow form: the three wrong answers end with one word that the key lacks. The rule
+does not find a synonym or a different term in another position. It gives no warning
+when a wrong answer has a word of the question that the key lacks, if that word is not common.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.5 and rule
 QQ009.
@@ -800,7 +1477,14 @@ command.
 ---
 
 ### QUIZ-1219 · Find sentences that are hard to read, and answers too short to mean one thing
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `rules/readability.mjs` holds QQ010, QQ013, QQ015, QQ016 and
+QQ017. QQ015 reads the counts of `stem-stats.mjs`, and also holds the warning on dense
+technical terms. On all banks: 339 QQ010, 27 QQ013, 248 QQ015, 48 QQ016 and 84 QQ017. An
+agent judged 15 of 20, 20 of 27, 18 of 20, 20 of 20 and 10 of 20 true. The report gives
+the sentence length of each part and a reading grade, and the grade decides nothing. QQ017 is
+narrower than its criterion: it finds a short answer whose two parts have no joining word. It
+does not test for a clause, because 8,922 questions have a short noun phrase as an answer.
 **Depends on:** QUIZ-1203, QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.6 and rules
 QQ010, QQ013 and QQ015 to QQ017. `stem-stats.mjs` already counts sentence length,
@@ -827,6 +1511,16 @@ front of a reviewer.
 
 ### QUIZ-1220 · Nominate candidates for the semantic review
 **Type:** Feature | **Priority:** P2
+**Built in part on 2026-12-22, and open.** `rules/review-candidates.mjs` holds QQ011, QQ012,
+QQ020, QQ022, QQ023, QQ024 and QQ026, each with severity Review. One agent, who was not
+blind, read a sample for each rule and judged 14 to 17 of 20 true, and 20 of 30 for QQ022.
+QQ024 is a count. QQ020, QQ023 and QQ026 find one part of their defect. A question that
+two rules or more nominate says so in its message: 233 questions. The review of the epic made
+QQ011 and QQ020 wider, to 619 and 280 questions.
+Four ids have no rule, because no signal found a true defect in more than about one of
+four questions: QQ014 (3 of 11), QQ018 (5 of 20), QQ019 (5 of 20, and 8 of 40 by chance)
+and QQ021 (2 of 20). The blind review finds those defects. The precision against the set
+of QUIZ-1199 is open, because the set does not exist.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.2, the
 rules with severity Review.
@@ -853,6 +1547,84 @@ be defective.
 
 ---
 
+### QUIZ-1277 · Separate the answers of 35 questions that overlap
+**Type:** Bug | **Priority:** P2
+**Depends on:** QUIZ-1216
+**Discovered by:** rule QQ002 on 2026-12-22, on all 11,345 bank questions. I read the
+results, and each overlap is true. The review of E94 found the 35th.
+
+A player who picks "Over 90 percent" also picks a value of the key "Over 15 percent", so
+the key and a wrong answer can both be true. In 24 of the 35, the key overlaps. In 11,
+only two wrong answers overlap. The command below lists them, and `check-questions`
+does not run this rule, so no build fails today.
+
+    node domain/scripts/question-rules.mjs --rule QQ002
+
+**Value alone:** no question of the app has two numeric answers that can both be true.
+
+**Acceptance Criteria:**
+- The command gives no Error, and no question is accepted without a reason
+- Each corrected question keeps its position, its objective and its claim
+- Each corrected question passes the checks of step 5 and the reviews of
+  `docs/question-quality/workflow.md`
+
+---
+
+### QUIZ-1278 · Old explanations speak of an answer that the player does not see
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the agent of QUIZ-1220 on 2026-12-22. I confirmed it with a search.
+
+Four files in `domain/src/dev-questions/` hold 503 lines with "near miss", which was the
+name of an answer in the slot `d`. The app removed the slots `d` and `f`, so no player
+sees that answer. In `mid-level-developer.ts`, some explanations also name an answer by
+its letter, such as "option b" or "option f". The app shuffles the answers, so a letter
+points to a different answer for each player.
+
+**Value alone:** a player who reads the explanation can match each sentence to an answer
+on the screen.
+
+**Acceptance Criteria:**
+- No explanation names an answer by its letter
+- No explanation speaks of an answer that the question does not have
+- A rule of `question-rules.mjs` finds both cases, and the ticket gives its count
+- Each changed explanation passes the explanation review of `reviewing-question-clarity`
+
+---
+
+### QUIZ-1279 · Small gaps stay in the question rules
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of E94 on 2026-12-22
+(`docs/notes/2026-12-22-e94-adversarial-review.md`). A second agent confirmed each one.
+
+A rule is silent in these cases:
+
+- QQ004: "An hour" is not a number, in about 32 answers. It also misses mixed units when
+  words stand beside the number, in 8 questions.
+- QQ005: "can" after a noun is not a qualifier, in about 40 questions. A plain `can` in the
+  list is wrong, because "an error that a client can query" is an ability.
+- QQ010: "SLO report" and ", a page wakes" count as definitions, in about 12 questions.
+- QQ012: each word with a capital, such as JavaScript, counts as the name of the benchmark.
+  In a sample of 20 silent questions, about 16 had no name.
+- QQ031: an approval stays when only the evidence claims change.
+
+A rule is wrong in these cases:
+
+- QQ013: one negative in each of two clauses gives a warning, in 4 of 27.
+- QQ015: a block of code joins two sentences. No bank has one today.
+
+The reader uses only the first of two lists in one file, and it changes an import line
+inside a template literal. No bank has either. No command test has an accepted question,
+and some mutants of `numeric-answers.mjs` still pass its tests.
+
+**Value alone:** each corrected case is one more defect that a command finds, or one false
+warning less.
+
+**Acceptance Criteria:**
+- Each case above has a test, or this ticket says why the rule keeps it
+- The ticket gives the count of each changed rule before and after
+
+---
+
 ## E95 — Independent Question Clarity Review
 
 A new question is read by an agent that does not know the key, so an ambiguous
@@ -866,9 +1638,18 @@ by an agent that saw the key.
 disagreement with the key is on record.
 
 ### QUIZ-1221 · Write the blind form of a question, with a seeded shuffle
-**Type:** Feature | **Priority:** P0
-**Depends on:** QUIZ-1214
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, commit 49e2406d. `npm run blind-questions -- <bank file> --out
+<folder> [--seed <text>] [--only 3,7]` in `domain/` writes `blind.json` and `key.json`.
+`domain/scripts/checks/blind-form.ts` orders the four answers by the sha1 hash of the
+seed, the question key and the slot, so one seed gives one order. Each file records the
+seed. `domain/tests/blind-form.test.ts` has 7 tests, and one proves that the blind form
+holds no slot name, key, explanation, citation, claim, intent or tag. Mutation of
+`blind-form.ts`: 28 of 28 killed.
 **Discovered by:** the user's specification on 2026-12-21, section E95.1.
+**Dependency removed 2026-12-22:** the ticket depended on QUIZ-1214. The script reads
+a bank file with the loader of the domain (`domain/scripts/load-bank.ts`), so it does
+not need the shared loader of QUIZ-1214.
 
 In a bank file the key is always the slot `c`. A reviewer that reads the file
 knows the answer from the field name.
@@ -887,7 +1668,23 @@ knows the answer from the field name.
 ---
 
 ### QUIZ-1222 · Review a blind question in a fresh agent, with structured output
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. The skill `.claude/skills/reviewing-question-clarity/` has
+`SKILL.md`, the brief `references/reviewer-brief.md` (`reviewer-brief-1`),
+`scripts/review-schema.mjs` and `scripts/reveal-reviews.mjs`, with 26 tests. The review
+has five fields more than the interface above, because the criteria ask for them:
+`paraphrase`, `givenInformation`, `selectedReason`, `secondReadWords` and
+`answerShownByForm`. A finding also has a `category`, one of the nine requirements of
+`precedence.md`. `reveal-reviews.mjs` reads `key.json` only when each review passes the
+schema, and `--count` counts by bank, topic and category. Evaluation on the ten
+fixtures, model sonnet, one run for each cell, graded by nine fresh agents against the
+11 defects that a reader with no key can see: 9 of 11 with the brief, 8 of 11 with a
+plain prompt. The ten reviews with the brief passed the schema on the first run, and
+each reviewer chose the key. So the brief adds little recall, and its value is the
+structured review that the scripts can check and count. Both prompts missed the
+statistical term of AI productivity and the short answers of Ambiguous tickets. The
+reviews are in `docs/question-quality/reviews/fixtures/reviewed-questions/`. QUIZ-1264
+holds the limit of this evaluation: no good question is in the set.
 **Depends on:** QUIZ-1221
 **Discovered by:** the user's specification on 2026-12-21, sections E95.2 and
 E95.5. The user chose fresh Claude Code agents as the reviewer on 2026-12-21.
@@ -930,8 +1727,97 @@ the answer.
 
 ---
 
+### QUIZ-1264 · The blind review gave no fixture the verdict `keep`, and no good question measures it
+**Type:** Spike | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `docs/question-quality/fixtures/corrected-questions.ts` holds the ten
+corrected versions, and the user approved nine. `reviewer-brief-4` gave `keep` to 4 of 10 on
+its first pass and to 9 of 10 after more drafts. The user approved Privacy policies later on
+the same day, with its known weak point.
+**Discovered by:** the skill evaluation for QUIZ-1222 on 2026-12-22. Ten fresh
+reviewers read the ten fixtures of QUIZ-1198, and each one gave `reword` or `replace`.
+
+Each fixture has a known defect, so ten verdicts that are not `keep` are correct.
+But the fixture Regenerated tests has no defect that a reader with no key can see, and
+its reviewer wrote two major findings. Seven of the ten reviews have a
+`guess-resistance` finding and eight have a `sufficient-information` finding. No
+question that a person approved is in the set. So the evaluation shows that the
+reviewer finds defects, and it does not show that the reviewer passes a good question.
+A reviewer that fails each question gives the same result.
+
+`reviewer-brief-2` gave ten verdicts of `reword` on the same day. It also said for ten of
+ten questions that a reader can answer with no knowledge of the concept. So that flag
+does not separate a good question from a bad one either.
+
+**Measured on 2026-12-22**, model sonnet, one fresh agent for each question. The two
+sets are `reviewed-questions.ts` and `corrected-questions.ts` in
+`docs/question-quality/fixtures/`. The reviewer chose the key in each review.
+
+| Brief | `keep`, originals | `keep`, corrected | No-knowledge flag, corrected |
+|---|---|---|---|
+| 3 | 0 of 10 | 0 of 10, first draft | 7 of 10 |
+| 4 | 1 of 10 | 4 of 10, second draft | 7 of 10 |
+| 4 | not run again | 6 of 10, third draft of six | 7 of 10 |
+| 4 | not run again | 7 of 10, fourth draft of four | 7 of 10 |
+| 4 | not run again | 9 of 10, fifth draft of three | 7 of 10 |
+
+The brief changed two times. The target of eight is reached after five drafts, and each
+new draft answered the findings of the review before it. So the first pass of brief 4, 4 of
+10, is the honest measure of a new question, and 9 of 10 is the result of the work loop.
+Privacy policies has a real `major` finding: its key is the only broad and skeptical answer.
+AI productivity got a second review, because the first one stated a factual defect. The
+ledger row supports the key, so the investigation cleared it.
+
+**The user approved nine on 2026-12-22,** and Privacy policies later on the same day.
+
+**Value alone:** a `reword` verdict is worth the time to read, because a good
+question gets `keep`.
+
+**Acceptance Criteria:**
+- The fixtures of QUIZ-1198 hold the corrected versions that the user approved
+- A fresh reviewer reads each corrected version with the current brief
+- The ticket records how many corrected versions got the no-knowledge flag of QUIZ-1209
+- The ticket records how many corrected versions got `keep`
+- If fewer than eight of ten got `keep`, the brief changes, `promptVersion`
+  changes, and the two sets run again
+
+---
+
+### QUIZ-1270 · Three gaps stay in the second reviewer brief and its counter
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, commit 72c5b7c7. `missingContext` is gone, and `assumptions` is the
+only place for a missing fact. The schema rejects `keep` with a missing fact that changes
+the answer, which is the rule of QUIZ-1211. `--count` prints one count for each brief version.
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). No refuter read these cases.
+
+- The brief asks for `missingContext` and for assumptions of the kind `prior-knowledge`,
+  and one fact can go in both.
+- The schema passes the verdict `keep` when `missingContext` has an entry and no
+  assumption is `missing`.
+- `reveal-reviews.mjs --count` adds one question again for each brief version. It reports
+  20 reviewed questions for the 10 fixtures.
+
+A change of the brief needs a new `promptVersion` and a new measurement, so this fits the
+next run of QUIZ-1264.
+
+**Value alone:** the count of reviewed questions is the count of questions.
+
+**Acceptance Criteria:**
+- The brief says which field holds a missing fact, and it is one field
+- The schema gives a problem for `keep` with a missing fact
+- `--count` counts one question once, or it prints one count for each brief version
+
+---
+
 ### QUIZ-1223 · Make the reviewer defend each answer, and fail a question with zero or two defensible ones
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, commit 72c5b7c7 and the review fixes after it. `reviewer-brief-4` asks for
+a defense of each of the four answers, with its assumptions, its standing (`defensible`,
+`edge-case` or `wrong`) and the reason, and for the strongest competitor. It asks what
+decides each comparing word. `review-schema.mjs` fails a question with zero or two
+defensible answers, and it rejects `keep` for one. The block names the change that
+resolves it. Brief 4 names 10 of the 11 visible defects of the fixtures, and brief 2
+names 9 for the same grader. Review: `docs/notes/2026-12-22-e95-adversarial-review.md`.
 **Depends on:** QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, sections E95.3 and
 E92.3. Nothing checks that a key is true today, so each depth epic needs a key
@@ -959,7 +1845,14 @@ for the second one written down.
 ---
 
 ### QUIZ-1224 · Run a second review on a conflict, and send what is left to the user
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, commit 72c5b7c7 and the review fixes after it. `reveal-reviews.mjs` names each
+question that needs a second blind review. `scripts/compare-reviews.mjs` compares the
+answers, the objectives and the missing facts, and gives a status: `agreed`, `blocked`,
+`to-investigate`, `cleared` or `for-the-user`. It exits 1 while a conflict has no
+investigation. Run on the originals of the fixtures: four needed a second review, three
+were blocked by both reviews, and the investigation of the fourth, Regenerated tests,
+found a factual defect. No question went to the user. Review: `docs/notes/2026-12-22-e95-adversarial-review.md`.
 **Depends on:** QUIZ-1223
 **Discovered by:** the user's specification on 2026-12-21, section E95.4.
 
@@ -978,6 +1871,109 @@ for the second one written down.
 
 ---
 
+### QUIZ-1272 · The reviewer brief is stricter on `keep` than its schema in two cases
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the adversarial review of E95 on 2026-12-22
+(`docs/notes/2026-12-22-e95-adversarial-review.md`). Both cases are in
+`reviewed-questions-brief-4/reviews/7.json`, the one `keep` on a defective question.
+
+- The brief says that a comparing word that nothing decides rules out `keep`. The schema
+  and QUIZ-1223 also ask that the answer changes.
+- The brief asks for a finding for each other reading that a change of the question
+  removes. A `keep` with such a reading and no finding passes.
+
+The first case needs new words in the brief. That is a new `promptVersion`, so do it with
+the next measurement of QUIZ-1264. Do not reject each other reading: some name a reading
+that the text already removes.
+
+**Value alone:** a `keep` means the same thing in the brief and in the schema.
+
+**Acceptance Criteria:**
+- The brief and the schema give one rule for a comparing word that nothing states
+- A reviewer says if the text already removes another reading, and `keep` fails if not
+- The new brief is measured on the two sets of fixtures
+
+---
+
+### QUIZ-1273 · The review counter keeps the last result in folder order, and not the newest
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of E95 on 2026-12-22
+(`docs/notes/2026-12-22-e95-adversarial-review.md`). One question with two
+results in two folders `run-9` and `run-10` counts the result of `run-9`. No present data
+shows it, because the 26 results of brief 4 have 26 different keys.
+
+**Value alone:** the count of verdicts holds the present verdict of each question.
+
+**Acceptance Criteria:**
+- `results.json` holds the date of the run
+- `reveal-reviews.mjs --count` keeps the newest result of a question in a brief version
+- A test has the newer result in the folder that comes first
+
+---
+
+### QUIZ-1274 · The reviewer brief accepts two clearly wrong answers, and the writing rules do not
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `reviewer-brief-6` tells the reviewer to count the credible wrong
+answers, and fewer than two is a `major` defect. That is the number in
+`distractor-rules.md`. Measured on both sets, model sonnet: no defective question got
+`keep`, and 3 of the 10 corrected questions did. Version 4 gave `keep` to 8 of the same
+10. A blind grader found 9 of 11 defects named by version 6 and 10 by version 4, with one
+borderline difference. Version 5 was measured and dropped. `SKILL.md` of
+`reviewing-question-clarity` holds the results. QUIZ-1276 holds the four corrected
+questions that have fewer than two credible wrong answers.
+**Discovered by:** the work on QUIZ-1213 on 2026-12-22, which replaced the distractor rules
+of `sharpening-quiz-questions`.
+
+The category `distractor-quality` in `reviewer-brief.md` says that one credible wrong answer
+is enough, and that the other two can be clearly wrong. `distractor-rules.md` asks for two or
+more credible answers. So the blind review gives `keep` to a question that the writing rules
+send back.
+
+The brief has a version and a measurement on the ten fixtures. A changed line needs a new
+version and a new measurement, so it is not part of QUIZ-1213.
+
+**Value alone:** the writer and the reviewer of a question use one rule.
+
+**Acceptance Criteria:**
+- The brief and `distractor-rules.md` ask for the same number of credible wrong answers
+- The new brief version is measured on the ten original and the ten corrected questions
+- `SKILL.md` of `reviewing-question-clarity` holds the result
+
+---
+
+### QUIZ-1276 · Four corrected fixtures have fewer than two credible wrong answers
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. The user approved new wrong answers for the four questions, with a
+new question sentence and setup for 3 and 5. Each of the four has a rationale for each
+wrong answer, and each got `keep` from `reviewer-brief-6` in two runs of two. Questions 4,
+9 and 10 got `keep` in a second run on the same text, so no finding repeated and their text
+did not change. The present ten have ten `keep` verdicts, and questions 1, 6 and 7 have one
+run each. The reviews are in
+`docs/question-quality/reviews/fixtures/corrected-questions-brief-6-redraft/` and
+`corrected-questions-brief-6-redraft-again/`. The user approved Privacy policies later on
+the same day, as it is.
+**Discovered by:** the measurement of `reviewer-brief-6` for QUIZ-1274 on 2026-12-22.
+
+The user approved the ten corrected questions when the brief asked for one credible wrong
+answer. Version 6 asks for two. It gave a `major` finding on `distractor-quality` to
+questions 2 (API documentation), 3 (Recently released API), 5 (External guardrails) and
+8 (Regenerated tests) in `docs/question-quality/fixtures/corrected-questions.ts`, in two
+runs of two. In question 3, the dates in the setup make the answer "saw both names"
+impossible. So the set of good questions does not follow the writing rules, and it cannot
+show that the brief accepts a good question. Version 6 also gave `reword` to questions 4,
+9 and 10 for other causes, in one run each.
+
+**Value alone:** the good fixtures follow the rule that authors follow.
+
+**Acceptance Criteria:**
+- Each of the four questions has two or more credible wrong answers
+- The user approves each changed question
+- A fresh reviewer reads each changed question with the current brief
+- Questions 4, 9 and 10 get a second run, and a finding that repeats is corrected
+- `SKILL.md` of `reviewing-question-clarity` holds the new count of `keep`
+
+---
+
 ## E96 — Evidence and Scenario Alignment
 
 A question says what its evidence found, for the people and the conditions that
@@ -990,7 +1986,15 @@ tests" of QUIZ-1198 has tests that pass, on evidence about tests that fail.
 **The measure.** A question that says more than its ledger row is blocked.
 
 ### QUIZ-1225 · Check a question against the population, condition and outcome of its ledger row
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. Rule QQ029 in `domain/scripts/checks/question-check.ts` fails a
+claim that is not in the ledger, a claim with no source as evidence of the key, and an
+`evidence-interpretation` or `research-calibration` question that names no claim. The
+"Evidence scope review" of `reviewing-question-clarity`, with `evidence-scope.mjs` and
+`evidence-scope-brief.md`, compares a question with the boundary of its claim. In fresh
+agents, the original "Regenerated tests" failed 2 of 2 runs, and the corrected version
+passed 2 of 2. A question of another type can name no claim. The script reports it when no
+ledger row names it.
 **Depends on:** QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, section E96.1. The
 generated citations hold a `boundary` for each claim, and no check reads it
@@ -1016,7 +2020,13 @@ before it ships.
 ---
 
 ### QUIZ-1226 · Check an explanation against its key and its answers
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. Rule QQ031 in `domain/scripts/checks/explanation-check.ts` fails a
+new or changed question with no explanation or no approved review of its present words. The
+"Explanation review" of `reviewing-question-clarity` makes eight checks with the key
+visible. The approval belongs to a hash of the words and the explanation, so each rewrite
+removes it. In fresh agents, one run each, the review blocked a contradictory and a stale
+explanation, approved one unchanged explanation and gave `revise` to another.
 **Depends on:** QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, section E96.4. Step 6
 of the skill warns that a rewrite leaves a stale explanation, and nothing checks
@@ -1277,7 +2287,16 @@ has a workplace scenario that changes nothing about the answer.
 ten questions holds one calibration question at most.
 
 ### QUIZ-1235 · Teach the authoring skill six assessment types, with three examples each
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `references/assessment-types.md` and
+`examples/assessment-types.ts` in `sharpening-quiz-questions` hold six types, with 18
+worked examples and examples that fail. The objective step of
+`reviewing-question-clarity` has the flag `different-type`, in `objective-brief-2`. The
+one place for a seventh type is `ASSESSMENT_TYPES` in `domain/src/question-intent.ts`,
+and `validate-question-skills.mjs` fails until the skill teaches it. The evaluation in
+fresh agents, three tasks and one run each, gave 34 of 36 checks for the new skill and 31
+of 36 for the old one, so the effect is small. Two examples changed after it. No blind
+review of the 18 examples ran.
 **Depends on:** QUIZ-1207
 **Discovered by:** the user's specification on 2026-12-21, section E97.1.
 
@@ -1724,39 +2743,40 @@ one is written.
 
 | ID | Title | Epic | Priority | Complete? |
 |----|-------|------|----------|-----------|
-| QUIZ-1194 | Check the question skill files with one command | E89 Question Authoring Skill Maintenance | P0 | No |
-| QUIZ-1195 | Remove the six-answer examples and the rules that disagree | E89 Question Authoring Skill Maintenance | P0 | No |
-| QUIZ-1196 | Show the question workflow on one page, with the inputs and outputs of each skill | E89 Question Authoring Skill Maintenance | P0 | No |
-| QUIZ-1197 | Give every question skill one quality precedence | E89 Question Authoring Skill Maintenance | P0 | No |
-| QUIZ-1198 | Record the ten reviewed questions as fixtures, each with its defect and a corrected version | E101 Question Quality Regression Suite | P0 | No |
+| QUIZ-1194 | Check the question skill files with one command | E89 Question Authoring Skill Maintenance | P0 | Yes |
+| QUIZ-1195 | Remove the six-answer examples and the rules that disagree | E89 Question Authoring Skill Maintenance | P0 | Yes |
+| QUIZ-1196 | Show the question workflow on one page, with the inputs and outputs of each skill | E89 Question Authoring Skill Maintenance | P0 | Yes |
+| QUIZ-1197 | Give every question skill one quality precedence | E89 Question Authoring Skill Maintenance | P0 | Yes |
+| QUIZ-1198 | Record the ten reviewed questions as fixtures, each with its defect and a corrected version | E101 Question Quality Regression Suite | P0 | Yes |
 | QUIZ-1199 | Keep a set of 100 questions, with a part that no rule is tuned on | E101 Question Quality Regression Suite | P0 | No |
 | QUIZ-1200 | Measure the deterministic checks against the set | E101 Question Quality Regression Suite | P1 | No |
 | QUIZ-1201 | Measure the semantic review against the set | E101 Question Quality Regression Suite | P1 | No |
 | QUIZ-1202 | Measure reported confusion before and after | E101 Question Quality Regression Suite | P2 | No |
-| QUIZ-1203 | Read the word budgets of three formats from one file | E90 Improve Question Readability and Natural Language | P0 | No |
-| QUIZ-1204 | Write the natural language and terminology rules, each with a pass and a fail | E90 Improve Question Readability and Natural Language | P0 | No |
-| QUIZ-1205 | Write the structure rules: one task, stated limits, clear without the answers | E90 Improve Question Readability and Natural Language | P0 | No |
-| QUIZ-1206 | Decide how a question keeps its identity after a rewording | E91 Learning Objectives and Question Intent | P0 | No |
-| QUIZ-1207 | Give each new question a written intent that the player never receives | E91 Learning Objectives and Question Intent | P0 | No |
-| QUIZ-1208 | Make a rewrite read the intent first, and keep it | E91 Learning Objectives and Question Intent | P0 | No |
-| QUIZ-1209 | Compare the objective that a reviewer infers with the written one | E91 Learning Objectives and Question Intent | P1 | No |
-| QUIZ-1210 | List the facts that an answer depends on, at authoring time | E92 Sufficient Context and Unambiguous Questions | P0 | No |
-| QUIZ-1211 | Make the review list each assumption and say which are missing | E92 Sufficient Context and Unambiguous Questions | P0 | No |
-| QUIZ-1212 | Give each distractor of a new question a rationale | E93 Improve Distractor Quality | P0 | No |
-| QUIZ-1213 | Replace the distractor rules of the skill with the plausibility and consistency rules | E93 Improve Distractor Quality | P1 | No |
-| QUIZ-1214 | Read every bank through one reader | E94 Automated Question Quality Analysis | P0 | No |
-| QUIZ-1215 | Run rules with an id, a severity and JSON output | E94 Automated Question Quality Analysis | P0 | No |
-| QUIZ-1216 | Find numeric answers that overlap or mix units | E94 Automated Question Quality Analysis | P0 | No |
-| QUIZ-1217 | Find a key that is the only qualified or the only moderate answer | E94 Automated Question Quality Analysis | P1 | No |
-| QUIZ-1218 | Find vocabulary that only the stem and the key share | E94 Automated Question Quality Analysis | P1 | No |
-| QUIZ-1219 | Find sentences that are hard to read, and answers too short to mean one thing | E94 Automated Question Quality Analysis | P1 | No |
+| QUIZ-1203 | Read the word budgets of three formats from one file | E90 Improve Question Readability and Natural Language | P0 | Yes |
+| QUIZ-1204 | Write the natural language and terminology rules, each with a pass and a fail | E90 Improve Question Readability and Natural Language | P0 | Yes |
+| QUIZ-1205 | Write the structure rules: one task, stated limits, clear without the answers | E90 Improve Question Readability and Natural Language | P0 | Yes |
+| QUIZ-1206 | Decide how a question keeps its identity after a rewording | E91 Learning Objectives and Question Intent | P0 | Yes |
+| QUIZ-1207 | Give each new question a written intent that the player never receives | E91 Learning Objectives and Question Intent | P0 | Yes |
+| QUIZ-1208 | Make a rewrite read the intent first, and keep it | E91 Learning Objectives and Question Intent | P0 | Yes |
+| QUIZ-1209 | Compare the objective that a reviewer infers with the written one | E91 Learning Objectives and Question Intent | P1 | Yes |
+| QUIZ-1210 | List the facts that an answer depends on, at authoring time | E92 Sufficient Context and Unambiguous Questions | P0 | Yes |
+| QUIZ-1211 | Make the review list each assumption and say which are missing | E92 Sufficient Context and Unambiguous Questions | P0 | Yes |
+| QUIZ-1212 | Give each distractor of a new question a rationale | E93 Improve Distractor Quality | P0 |Yes |
+| QUIZ-1213 | Replace the distractor rules of the skill with the plausibility and consistency rules | E93 Improve Distractor Quality | P1 |Yes |
+| QUIZ-1275 | An old rationale passes the check after its wrong answer changes | E93 Improve Distractor Quality | P3 | No |
+| QUIZ-1214 | Read every bank through one reader | E94 Automated Question Quality Analysis | P0 | Yes |
+| QUIZ-1215 | Run rules with an id, a severity and JSON output | E94 Automated Question Quality Analysis | P0 | Yes |
+| QUIZ-1216 | Find numeric answers that overlap or mix units | E94 Automated Question Quality Analysis | P0 | Yes |
+| QUIZ-1217 | Find a key that is the only qualified or the only moderate answer | E94 Automated Question Quality Analysis | P1 | Yes |
+| QUIZ-1218 | Find vocabulary that only the stem and the key share | E94 Automated Question Quality Analysis | P1 | Yes |
+| QUIZ-1219 | Find sentences that are hard to read, and answers too short to mean one thing | E94 Automated Question Quality Analysis | P1 | Yes |
 | QUIZ-1220 | Nominate candidates for the semantic review | E94 Automated Question Quality Analysis | P2 | No |
-| QUIZ-1221 | Write the blind form of a question, with a seeded shuffle | E95 Independent Question Clarity Review | P0 | No |
-| QUIZ-1222 | Review a blind question in a fresh agent, with structured output | E95 Independent Question Clarity Review | P0 | No |
-| QUIZ-1223 | Make the reviewer defend each answer, and fail a question with zero or two defensible ones | E95 Independent Question Clarity Review | P0 | No |
-| QUIZ-1224 | Run a second review on a conflict, and send what is left to the user | E95 Independent Question Clarity Review | P1 | No |
-| QUIZ-1225 | Check a question against the population, condition and outcome of its ledger row | E96 Evidence and Scenario Alignment | P0 | No |
-| QUIZ-1226 | Check an explanation against its key and its answers | E96 Evidence and Scenario Alignment | P0 | No |
+| QUIZ-1221 | Write the blind form of a question, with a seeded shuffle | E95 Independent Question Clarity Review | P0 | Yes |
+| QUIZ-1222 | Review a blind question in a fresh agent, with structured output | E95 Independent Question Clarity Review | P0 | Yes |
+| QUIZ-1223 | Make the reviewer defend each answer, and fail a question with zero or two defensible ones | E95 Independent Question Clarity Review | P0 |Yes |
+| QUIZ-1224 | Run a second review on a conflict, and send what is left to the user | E95 Independent Question Clarity Review | P1 |Yes |
+| QUIZ-1225 | Check a question against the population, condition and outcome of its ledger row | E96 Evidence and Scenario Alignment | P0 | Yes |
+| QUIZ-1226 | Check an explanation against its key and its answers | E96 Evidence and Scenario Alignment | P0 | Yes |
 | QUIZ-1227 | Flag a cause, a certainty or a population that the evidence does not support | E96 Evidence and Scenario Alignment | P1 | No |
 | QUIZ-1228 | Check a numeric answer against the number in the ledger | E96 Evidence and Scenario Alignment | P1 | No |
 | QUIZ-1229 | Guess each key from the answers alone, with thirteen strategies | E99 Answer Leakage and Guessability Evaluation | P1 | No |
@@ -1765,7 +2785,7 @@ one is written.
 | QUIZ-1232 | Score a reviewed question from 0 to 100 on one rubric | E98 Question Quality Scoring and Revision | P1 | No |
 | QUIZ-1233 | Give a verdict from the score, and fail on a mandatory defect | E98 Question Quality Scoring and Revision | P1 | No |
 | QUIZ-1234 | Revise and review again, and stop after three tries | E98 Question Quality Scoring and Revision | P1 | No |
-| QUIZ-1235 | Teach the authoring skill six assessment types, with three examples each | E97 Question Diversity and Practical Application | P1 | No |
+| QUIZ-1235 | Teach the authoring skill six assessment types, with three examples each | E97 Question Diversity and Practical Application | P1 | Yes |
 | QUIZ-1236 | Report the type distribution of a bank against its target | E97 Question Diversity and Practical Application | P1 | No |
 | QUIZ-1237 | Write the rules for a workplace scenario and for a calibration question | E97 Question Diversity and Practical Application | P1 | No |
 | QUIZ-1238 | Draw a mix of types in a role test | E97 Question Diversity and Practical Application | P2 | No |
@@ -1781,3 +2801,27 @@ one is written.
 | QUIZ-1248 | Measure every bank, and change none | E103 Existing Question Bank Remediation | P1 | No |
 | QUIZ-1249 | Rank the questions by how much they need a fix | E103 Existing Question Bank Remediation | P1 | No |
 | QUIZ-1250 | Fix one bank as the pilot, and file the other banks from its cost | E103 Existing Question Bank Remediation | P1 | No |
+| QUIZ-1254 | The friction gate reads a setup on two lines as no setup | E90 Improve Question Readability and Natural Language | P2 | Yes |
+| QUIZ-1255 | The skill check passes frontmatter that a YAML parser rejects | E89 Question Authoring Skill Maintenance | P2 | No |
+| QUIZ-1256 | The skill check misses a missing file under four path forms | E89 Question Authoring Skill Maintenance | P2 | No |
+| QUIZ-1257 | Six mutants of the skill check pass its tests | E89 Question Authoring Skill Maintenance | P3 | No |
+| QUIZ-1258 | The question gates skip a line that they cannot read | E90 Improve Question Readability and Natural Language | P2 | No |
+| QUIZ-1259 | Mutants of the budget gates pass their tests | E90 Improve Question Readability and Natural Language | P3 | No |
+| QUIZ-1260 | A prose question with no setup gets no flag for a stem that carries the scenario | E90 Improve Question Readability and Natural Language | P2 | No |
+| QUIZ-1261 | The workflow page routes work that its own rules do not fit | E89 Question Authoring Skill Maintenance | P3 | No |
+| QUIZ-1262 | Read an authored id as the key of a question | E91 Learning Objectives and Question Intent | P0 | Yes |
+| QUIZ-1263 | Two graders gave one question two verdicts on the same assertion | E89 Question Authoring Skill Maintenance | P3 | No |
+| QUIZ-1264 | The blind review gave no fixture the verdict `keep`, and no good question measures it | E95 Independent Question Clarity Review | P1 |Yes |
+| QUIZ-1265 | The mistakes page marks no correct answer after a cosmetic edit of that answer | E91 Learning Objectives and Question Intent | P1 | Yes |
+| QUIZ-1266 | A material edit of the setup alone keeps the old key | E91 Learning Objectives and Question Intent | P1 |Yes |
+| QUIZ-1267 | The question check command is silent or wrong in five cases | E91 Learning Objectives and Question Intent | P2 |Yes |
+| QUIZ-1268 | Mutants of the question check pass its tests | E91 Learning Objectives and Question Intent | P3 |Yes |
+| QUIZ-1269 | The rewrite procedure misses three checks, and two graders pass a wrong report | E91 Learning Objectives and Question Intent | P3 |Yes |
+| QUIZ-1270 | Three gaps stay in the second reviewer brief and its counter | E95 Independent Question Clarity Review | P2 |Yes |
+| QUIZ-1272 | The reviewer brief is stricter on `keep` than its schema in two cases | E95 Independent Question Clarity Review | P3 | No |
+| QUIZ-1273 | The review counter keeps the last result in folder order, and not the newest | E95 Independent Question Clarity Review | P3 | No |
+| QUIZ-1274 | The reviewer brief accepts two clearly wrong answers, and the writing rules do not | E95 Independent Question Clarity Review | P2 | Yes |
+| QUIZ-1276 | Four corrected fixtures have fewer than two credible wrong answers | E95 Independent Question Clarity Review | P2 | Yes |
+| QUIZ-1277 | Separate the answers of 35 questions that overlap | E94 Automated Question Quality Analysis | P2 | No |
+| QUIZ-1278 | Old explanations speak of an answer that the player does not see | E94 Automated Question Quality Analysis | P2 | No |
+| QUIZ-1279 | Small gaps stay in the question rules | E94 Automated Question Quality Analysis | P3 | No |

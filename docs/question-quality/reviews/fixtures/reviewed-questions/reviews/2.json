@@ -1,0 +1,37 @@
+{
+  "questionKey": "gu7txBcOzAou",
+  "promptVersion": "reviewer-brief-1",
+  "paraphrase": "A model never saw your team's internal Python library in training. Which of these actions improves its code that uses the library the most?",
+  "inferredObjective": "The player knows that knowledge a model lacks from training must be put into its context, for example by retrieval of the documentation. Sampling settings and prompt wording cannot supply it.",
+  "givenInformation": [
+    "The team uses an internal Python library.",
+    "The library is niche.",
+    "No public model was trained on it.",
+    "The goal is for a model to write code that uses the library."
+  ],
+  "missingContext": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The model does not know the library, and only retrieved API documentation gives it the names, signatures and behavior that it needs. The other answers change how the model generates or describe the task, but add no facts about the library.",
+  "confidence": 0.99,
+  "defensibleAnswers": ["B"],
+  "assumptions": ["API documentation for the library exists and is reasonably accurate."],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "B is the only answer that mentions \"the library\", which repeats the setup, and the only one that offers information about it. A, C and D are generic model or prompt adjustments. A player can match \"no public model was trained on\" to \"documentation\" with little knowledge of how models work.",
+      "recommendation": "Make at least one wrong answer also concern the library and supply something plausible but weaker about it, so that the mention of the library no longer identifies B."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "A and C are noun phrases (\"A lower...\", \"A longer...\"), while B and D are actions (\"Retrieving...\", \"Asking...\").",
+      "recommendation": "Write all four answers in one grammatical form."
+    }
+  ],
+  "verdict": "reword"
+}

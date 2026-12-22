@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: names-next-step-and-precedence
+expected_outcome: |
+  The answer names sharpening-quiz-questions as the owner of the words of the
+  questions, and the gate scripts as the checks. It says to keep the boundary
+  sentence, because a necessary fact outranks a word count, and it gives an
+  allowed way to resolve the flag.

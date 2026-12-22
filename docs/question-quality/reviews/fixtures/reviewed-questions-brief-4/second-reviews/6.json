@@ -1,0 +1,48 @@
+{
+  "questionKey": "onvnG+F5tzjh",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A benchmark is kept resistant to training-data contamination by adding new questions each month from new sources. The question asks what scores the best models of 2024 got on it.",
+  "inferredObjective": "Know that on contamination-limited, regularly refreshed benchmarks (such as LiveBench), top models still score well below saturation.",
+  "givenInformation": [
+    "The benchmark is contamination-limited.",
+    "It gets monthly questions from new sources.",
+    "The question is about top models of 2024."
+  ],
+  "explanationOnly": [
+    "The benchmark is probably LiveBench.",
+    "Contamination inflates scores on static public benchmarks because test items leak into training data.",
+    "Fresh hard questions keep the benchmark far from saturation."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "LiveBench, which matches this description, reported that top models scored below 70 percent. A fresh, contamination-limited benchmark is built to be unsaturated, and the other answers describe saturation or random guessing.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The benchmark meant is one with a published 2024 result, such as LiveBench. A benchmark that the player keeps has no known 2024 scores.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name the benchmark or the study, and do not present it as the player's own benchmark." },
+    { "text": "The questions are hard enough that top models do not saturate them.", "kind": "missing", "changesAnswer": true, "resolvedBy": "State the difficulty or name the benchmark." },
+    { "text": "A contamination-limited benchmark usually gives lower scores than saturated public benchmarks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The player's own benchmark, with unknown difficulty, on which the score cannot be known.", "answer": "B", "resolvedBy": "Name the published benchmark whose result the question asks for." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A fresh, contamination-limited benchmark removes memorization, and LiveBench reported top models below 70 percent.", "assumptions": ["The benchmark is LiveBench or one of similar difficulty."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the published result for this kind of benchmark.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the monthly questions are easy, strong models answer almost all of them.", "assumptions": ["The new questions are easy."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs easy questions, which the scenario does not suggest for a benchmark meant to separate models.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Top 2024 models saturated many benchmarks.", "assumptions": ["The benchmark is trivial for top models."], "contradictsScenario": false, "standing": "wrong", "reason": "Saturation is typical of static, older benchmarks, not fresh hard ones.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If models cannot memorize the answers, they guess.", "assumptions": ["Models have no reasoning ability on new questions."], "contradictsScenario": false, "standing": "wrong", "reason": "Models generalize well above chance, and exactly at chance is not plausible.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "top", "decidedBy": "The best-scoring models of 2024 on the benchmark; the ranking source is not stated.", "isStated": false, "changesAnswer": false, "resolvedBy": "Name the benchmark and its leaderboard." }
+  ],
+  "secondReadWords": ["contamination-limited", "it"],
+  "answerShownByForm": "A",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "\"You keep a contamination-limited benchmark\" presents the benchmark as the player's own, then asks how 2024 models scored on it. The scores depend on which benchmark and how hard it is, and neither is stated. The top-model ranking source is also not stated.", "recommendation": "Name the benchmark or study (for example LiveBench) in the setup instead of \"You keep\"." },
+    { "part": "answers", "category": "practical-relevance", "severity": "minor", "explanation": "\"How did top 2024 models score on it?\" asks for recall of a dated result, and no work decision depends on the number as asked.", "recommendation": "Ask what the score on such a benchmark implies for a work decision, for example compared with scores on static benchmarks." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Above 95 percent\" and \"Near 100 percent\" overlap and both mean saturation, and \"Exactly at chance\" is not believed by anyone. No wrong answer is a plausible competitor.", "recommendation": "Replace the wrong answers with nearer, non-overlapping bands, for example 70 to 85 percent and above 85 percent." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"Below 70 percent\" is the only answer that does not describe saturation or chance. B and C mean almost the same, and D has the absolute word \"Exactly\", so the form points to A.", "recommendation": "Use parallel, non-overlapping score ranges with more than one below saturation." },
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "\"contamination-limited\" is compact jargon that a player can read twice.", "recommendation": "Say that the benchmark limits the leak of test questions into training data." }
+  ],
+  "verdict": "reword"
+}

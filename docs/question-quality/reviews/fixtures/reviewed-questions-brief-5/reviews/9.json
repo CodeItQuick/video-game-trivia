@@ -1,0 +1,58 @@
+{
+  "questionKey": "4B7LZ2/hNgUX",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A study examined the privacy policies of six leading AI model developers. Which statement was one of its findings?",
+  "inferredObjective": "The player knows that the privacy policies of frontier AI developers often leave out important details about data handling, so reading them is not enough to compare vendors.",
+  "givenInformation": [
+    "Procurement compares AI vendors by reading their published privacy policies.",
+    "An analysis covered the policies of six frontier developers."
+  ],
+  "explanationOnly": [
+    "The authors, title and date of the analysis.",
+    "Which six developers it covered.",
+    "That consumer policies and enterprise terms can differ."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "It is the only answer without the universal 'All', and a finding that policies omit details is far more plausible than six companies behaving identically. It also matches what I recall of a 2025 Stanford analysis of six US developers' policies.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The analysis meant is the 2025 study of six US frontier developers' privacy policies (King et al.).", "kind": "missing", "changesAnswer": false, "resolvedBy": "The authors or the year of the analysis." },
+    { "text": "Vendor privacy policies commonly differ from one another and leave practices unclear.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A 30 day deletion window is a figure that several vendors publish for deleted chats.", "assumptions": ["All six developers state the same 30 day limit."], "contradictsScenario": false, "standing": "wrong", "reason": "Retention terms differ among vendors, and some keep data much longer, so a universal 30 day deletion is not credible.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Enterprise and API terms often exclude customer data from training.", "assumptions": ["All six policies exclude chat data from training, including consumer chats."], "contradictsScenario": false, "standing": "wrong", "reason": "Several developers train on consumer chats by default or through an opt-out.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Privacy policies are written broadly and often do not say how long data is kept, how it is used or how it is de-identified.", "assumptions": ["The analysis judged the completeness of the policies."], "contradictsScenario": false, "standing": "defensible", "reason": "It is consistent with how vendor policies are written and with the study as I recall it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Privacy law requires a developer to describe retention, so a policy can be expected to cover it.", "assumptions": ["All six policies state complete retention terms."], "contradictsScenario": false, "standing": "wrong", "reason": "Retention statements in these policies are commonly vague or open-ended.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "A, B and D begin with the absolute word 'All'. Only C has a hedge, 'often'. A player picks C from the form alone.",
+      "recommendation": "Remove 'All' and 'often' from the answers, or give all four the same kind of qualifier."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'What did an analysis of six frontier developers' policies find?' asks for the recall of a study result. The procurement scenario of the setup is not used: no decision is asked for.",
+      "recommendation": "Ask what the finding means for the procurement comparison in the setup."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "'an analysis' does not say which analysis or when. Policies change, and a player cannot know which study is meant. The answer does not change for a careful player.",
+      "recommendation": "Add the year of the analysis."
+    }
+  ],
+  "verdict": "reword"
+}

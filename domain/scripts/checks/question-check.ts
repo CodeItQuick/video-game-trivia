@@ -1,0 +1,170 @@
+import { Question } from '../../src/question.js';
+import { textKey } from '../../src/question-key.js';
+import { ASSESSMENT_TYPES } from '../../src/question-intent.js';
+import type { DistractorIntent } from '../../src/question-intent.js';
+import { wordsOf } from '../read-bank.mjs';
+import type { RawQuestion } from '../../src/questioners/tiered-questioner.js';
+
+export type BankFile = { file: string; questions: RawQuestion[] };
+
+type Placed = { where: string; raw: RawQuestion; hash: string };
+
+function hashOf(raw: RawQuestion): string {
+    // The same six slots that TieredQuestioner.loadQuestions gives a Question.
+    const question = new Question(raw.question, [raw.a, raw.b, raw.c, '', raw.e, '']);
+    const hash = textKey(question);
+    return hash;
+}
+
+/**
+The key that a player record holds for this question: its id, or the hash of its text.
+*/
+export function keyOf(raw: RawQuestion): string {
+    const key = raw.id || hashOf(raw);
+    return key;
+}
+
+function placed(files: BankFile[]): Placed[] {
+    const all = files.flatMap(({ file, questions }) =>
+        questions.map((raw, index) => ({ where: `${file} #${index + 1}`, raw, hash: hashOf(raw) })));
+    return all;
+}
+
+// A key of textKey, and the number that a material edit of the setup alone adds.
+const ID_SHAPE = /^[A-Za-z0-9+/]{12}(-\d+)?$/;
+
+/**
+The three id rules of ADR 0006, for the files of one bank. An `id` has the shape
+of a key, it is unique in its bank, and it is never the text hash of a different
+question of that bank.
+*/
+export function idProblems(files: BankFile[]): string[] {
+    const all = placed(files);
+    const withId = all.filter(one => one.raw.id);
+    const problems = all
+        .filter(({ raw }) => raw.id !== undefined && !ID_SHAPE.test(raw.id))
+        .map(({ where, raw }) => `${where}: the id '${raw.id}' has not the shape of a key, such as Ejt4I3JOPmor or Ejt4I3JOPmor-2`);
+    for (const one of withId) {
+        const sameId = withId.find(other => other !== one && other.raw.id === one.raw.id);
+        if (sameId) {problems.push(`${one.where}: the id '${one.raw.id}' is also the id of ${sameId.where}`);}
+        const sameHash = all.find(other => other !== one && other.hash === one.raw.id);
+        if (sameHash) {problems.push(`${one.where}: the id '${one.raw.id}' is the text hash of ${sameHash.where}`);}
+    }
+    return problems;
+}
+
+const isBlank = (text: string | undefined): boolean => !text || text.trim() === '';
+
+/**
+The schema of an intent, past what the type checks. QUIZ-1207. `claims` holds
+the claims of the ledger of the area, with the grade of each one.
+*/
+export function intentProblems(files: BankFile[], claims: ReadonlyMap<string, string>): string[] {
+    const problems = placed(files).flatMap(one => [...problemsOfIntent(one), ...evidenceProblems(one, claims)]);
+    return problems;
+}
+
+// A question of these types asks what the research says, so it needs a claim.
+const RESEARCH_TYPES = new Set(['evidence-interpretation', 'research-calibration']);
+// Many folklore claims cite the source that refutes them, so a source does not make a claim evidence.
+const EVIDENCE_GRADES = new Set(['strong', 'moderate']);
+
+/**
+Rule QQ029. Each claim that a question names is in the ledger, and the evidence of
+the key has the grade strong or moderate. QUIZ-1225. A folklore claim can document a
+wrong answer and not the key. This rule does not show that the question agrees with
+the claim: `evidence-scope.mjs` of the clarity skill prepares that review.
+*/
+function evidenceProblems({ where, raw }: Placed, claims: ReadonlyMap<string, string>): string[] {
+    if (!raw.intent) {return [];}
+    const { assessmentType, evidenceClaimIds, distractors = [] } = raw.intent;
+    const problems: string[] = [];
+    if (RESEARCH_TYPES.has(assessmentType) && evidenceClaimIds.length === 0) {
+        problems.push(`the assessmentType is '${assessmentType}', and the intent names no claim`);
+    }
+    for (const claimId of evidenceClaimIds) {
+        const grade = claims.get(claimId);
+        if (grade === undefined) {
+            problems.push(`the claim '${claimId}' is not in the ledger of the area`);
+        } else if (!EVIDENCE_GRADES.has(grade)) {
+            problems.push(`the claim '${claimId}' has the grade '${grade}', and the evidence of the key is strong or moderate`);
+        }
+    }
+    for (const { optionId, evidenceClaimId } of distractors) {
+        if (evidenceClaimId === undefined || claims.has(evidenceClaimId)) {continue;}
+        problems.push(`the rationale of the answer '${optionId}' names the claim '${evidenceClaimId}', which is not in the ledger of the area`);
+    }
+    return problems.map(problem => `QQ029 ${where}: ${problem}`);
+}
+
+function problemsOfIntent({ where, raw }: Placed): string[] {
+    const intent = raw.intent;
+    if (!intent) {return [];}
+    const lists = [...intent.requiredKnowledge, ...intent.essentialContext];
+    const checks: [boolean, string][] = [
+        [isBlank(intent.learningObjective), 'the intent has no learningObjective'],
+        [!ASSESSMENT_TYPES.includes(intent.assessmentType), `the assessmentType '${intent.assessmentType}' is not one of ${ASSESSMENT_TYPES.join(', ')}`],
+        [isBlank(intent.intendedAudience), 'the intent has no intendedAudience'],
+        [lists.some(entry => isBlank(entry)), 'the intent has an empty entry in a list'],
+    ];
+    const problems = checks.filter(([failed]) => failed).map(([, text]) => `${where}: ${text}`);
+    const distractors = intent.distractors ?? [];
+    const ofDistractors = distractors.flatMap(one => problemsOfDistractor(one, distractors));
+    return [...problems, ...ofDistractors.map(text => `${where}: ${text}`)];
+}
+
+const WRONG_ANSWERS = ['a', 'b', 'e'] as const;
+
+function problemsOfDistractor(one: DistractorIntent, all: DistractorIntent[]): string[] {
+    const name = `the rationale of the answer '${one.optionId}'`;
+    const isWrongAnswer = WRONG_ANSWERS.some(slot => slot === one.optionId);
+    const isRepeated = all.find(other => other.optionId === one.optionId) !== one;
+    const claimId = one.evidenceClaimId;
+    const checks: [boolean, string][] = [
+        [!isWrongAnswer, `${name} is not for one of ${WRONG_ANSWERS.join(', ')}`],
+        [isRepeated, `${name} is there two times`],
+        [isBlank(one.misconception), `${name} has no misconception`],
+        [isBlank(one.whyPlausible), `${name} has no whyPlausible`],
+        [isBlank(one.whyIncorrect), `${name} has no whyIncorrect`],
+        [claimId === undefined && one.isInvented !== true, `${name} names no claim and is not marked isInvented`],
+        [claimId !== undefined && one.isInvented === true, `${name} is marked isInvented and names the claim '${claimId}'`],
+    ];
+    const problems = checks.filter(([failed]) => failed).map(([, text]) => text);
+    return problems;
+}
+
+/**
+Rule QQ027. A question whose words are not in the base version of its file is
+new or changed, and it must state a learning objective. QUIZ-1207. A question
+with the same words keeps the objective that it had in the base. QUIZ-1267.
+*/
+export function changedWithoutObjective(current: BankFile, base: RawQuestion[]): string[] {
+    const baseWords = new Set(base.map(raw => wordsOf(raw)));
+    const wordsWithObjective = new Set(base.filter(raw => !isBlank(raw.intent?.learningObjective)).map(raw => wordsOf(raw)));
+    const withoutObjective = placed([current]).filter(({ raw }) => isBlank(raw.intent?.learningObjective));
+    const problems: string[] = [];
+    for (const { where, raw } of withoutObjective) {
+        const words = wordsOf(raw);
+        if (!baseWords.has(words)) {problems.push(`QQ027 ${where}: a new or changed question has no learning objective`);}
+        if (wordsWithObjective.has(words)) {problems.push(`QQ027 ${where}: the learning objective of the question was deleted`);}
+    }
+    return problems;
+}
+
+const slotsWithRationale = (raw: RawQuestion): Set<string> => new Set(raw.intent?.distractors?.map(one => one.optionId));
+
+/**
+Rule QQ028. Each wrong answer of a new or changed question has a rationale. A
+question with the same words keeps each rationale that it had in the base. QUIZ-1212.
+*/
+export function changedWithoutRationale(current: BankFile, base: RawQuestion[]): string[] {
+    const slotsInBase = new Map(base.map(raw => [wordsOf(raw), slotsWithRationale(raw)]));
+    const problems: string[] = [];
+    for (const { where, raw } of placed([current])) {
+        const needed = slotsInBase.get(wordsOf(raw)) ?? new Set<string>(WRONG_ANSWERS);
+        const present = slotsWithRationale(raw);
+        const missing = WRONG_ANSWERS.filter(slot => needed.has(slot) && !present.has(slot));
+        if (missing.length > 0) {problems.push(`QQ028 ${where}: no rationale for the wrong answer ${missing.join(', ')}. Write it, or replace an answer that has none`);}
+    }
+    return problems;
+}

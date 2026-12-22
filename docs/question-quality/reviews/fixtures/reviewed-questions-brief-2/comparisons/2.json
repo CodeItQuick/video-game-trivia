@@ -1,0 +1,13 @@
+{
+  "questionKey": "gu7txBcOzAou",
+  "promptVersion": "objective-brief-1",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to see that an unseen library must be supplied to the model in its context, here by retrieval of its documentation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that \"no public model was trained on\" the library, and only \"Retrieving the library's API documentation\" supplies information about it.",
+      "suggestedFix": "Replace the weak answers with other ways to supply context about the library that are less effective than its API documentation."
+    }
+  ]
+}

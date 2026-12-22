@@ -1,0 +1,46 @@
+{
+  "questionKey": "rTxHi2ar9y/V",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A coding assistant invents functions when it calls a team's private Python library. Which of four changes does the most to make its calls correct?",
+  "inferredObjective": "The player knows that a model cannot know a private library from training, and that the fix is to put information about the library into its context.",
+  "givenInformation": [
+    "The library is an internal Python library that is not public",
+    "The coding assistant writes calls to library functions that do not exist",
+    "The goal is correct calls to the library"
+  ],
+  "explanationOnly": [
+    "A model does not have a private library in its training data, so it guesses function names that sound plausible",
+    "Retrieval, context files or access to the source are ways to supply the documentation"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The assistant lacks information about which functions exist. The documentation supplies that information. The other changes add no list of the real functions.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Documentation for the library exists and describes its real functions", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The assistant does not already have the documentation or the library source in its context", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The invented calls come from missing knowledge of a private library. The documentation gives the real function names and signatures.", "assumptions": ["Documentation exists and is reasonably current"], "contradictsScenario": false, "standing": "defensible", "reason": "It supplies the exact information that is missing.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A version number stops the assistant from mixing functions of different releases.", "assumptions": ["The assistant knows the library by version"], "contradictsScenario": true, "standing": "wrong", "reason": "The library is not public, so a version number tells the assistant nothing about its functions.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A larger model invents less and follows naming patterns better.", "assumptions": ["The errors come from weak reasoning and not from missing information"], "contradictsScenario": true, "standing": "wrong", "reason": "A larger model also does not know a private library.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An assistant that can read the installed source can check each call and remove the invented ones.", "assumptions": ["The assistant has tools to read or run the library"], "contradictsScenario": false, "standing": "wrong", "reason": "An instruction to check gives no source of truth. The text gives no access to the source, so documentation is the better change.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the change increases the correctness of the calls to the library", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "A careful reader without software knowledge can answer from the setup. The library 'is not public' and the assistant invents functions, so 'Give the assistant the library documentation' is the only answer that supplies the missing information. 'Tell the assistant the version of the library' and 'Use a larger model for the library calls' are weak for the same reason.",
+      "recommendation": "Replace one weak wrong answer, for example answer B, with another way to supply information that is less useful than the documentation."
+    }
+  ],
+  "verdict": "keep"
+}

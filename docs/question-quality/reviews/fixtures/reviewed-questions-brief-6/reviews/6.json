@@ -1,0 +1,88 @@
+{
+  "questionKey": "onvnG+F5tzjh",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A benchmark limits training-data contamination by adding new questions every month from new sources. The question asks what scores the best models of 2024 got on this benchmark.",
+  "inferredObjective": "The player recalls, or infers, that the best 2024 models did not saturate a fresh, contamination-limited benchmark (it appears to be LiveBench).",
+  "givenInformation": [
+    "The benchmark is contamination-limited.",
+    "It gets monthly questions from new sources.",
+    "The models in question are the top models of 2024."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark or study (apparently LiveBench).",
+    "The exact top score and the model that got it.",
+    "Why contamination inflates scores on static public benchmarks.",
+    "How the answers are graded."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The description matches LiveBench, which reported that top models stayed below 70 percent. A fresh benchmark that limits contamination is also unlikely to be saturated.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The benchmark is the published one (LiveBench), not a benchmark that the player built.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name the benchmark or the study." },
+    { "text": "'Top 2024 models' means the models that were available when the results were published in mid 2024, not the models released late in 2024.", "kind": "missing", "changesAnswer": false, "resolvedBy": "State the month or the release of the results." },
+    { "text": "'Score' means the overall average across categories, not the score of one category.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Say 'overall average score'." },
+    { "text": "A benchmark with fresh, contamination-limited questions is harder to saturate than a static public one.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The score on the player's own private benchmark, which the text cannot tell.", "answer": "A", "resolvedBy": "Name the published benchmark and remove 'You keep'." },
+    { "reading": "The best score on any one category of the benchmark by the end of 2024.", "answer": "B", "resolvedBy": "Say 'overall average score' and give the date of the results." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Unseen questions from new sources remove memorized answers, and the published LiveBench results put the best models under 70 percent.", "assumptions": ["The benchmark is LiveBench or one like it.", "The score is the overall average at publication."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the published result and with the purpose of a fresh benchmark.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Top 2024 models saturated many well-known benchmarks, and some categories can be easy for them.", "assumptions": ["The benchmark is easy or one category is measured."], "contradictsScenario": false, "standing": "wrong", "reason": "A benchmark that limits contamination is kept up to date so that it is not saturated, and the published overall scores were far lower.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Strong models can answer almost all factual questions from new sources.", "assumptions": ["The questions are trivial for top models."], "contradictsScenario": false, "standing": "wrong", "reason": "No useful benchmark is kept at the ceiling, and the published scores were far lower.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without contamination, a model has nothing to recall and can only guess.", "assumptions": ["All earlier benchmark skill was memorization."], "contradictsScenario": false, "standing": "wrong", "reason": "Models reason about unseen questions, so they score above chance. 'Exactly' at chance is not credible.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "top", "decidedBy": "The ranking of 2024 models on the benchmark. The date of the ranking is not stated.", "isStated": false, "changesAnswer": false, "resolvedBy": "State the date of the results." }
+  ],
+  "secondReadWords": ["contamination-limited", "it"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'You keep a contamination-limited benchmark' makes it the player's own benchmark, but 'How did top 2024 models score on it?' asks for a published result. The benchmark or study is not named.",
+      "recommendation": "Remove 'You keep' and name the benchmark whose results the question asks about."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'How did top 2024 models score on it?' asks for a past number to recall. No decision at work depends on it, and the result goes out of date.",
+      "recommendation": "Ask what a fresh, contamination-limited benchmark lets you conclude or decide that a static public benchmark does not."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Above 95 percent' and 'Near 100 percent' say the same thing and contradict the purpose of a fresh benchmark. 'Exactly at chance' is not credible. A person with some knowledge can pick fewer than two wrong answers.",
+      "recommendation": "Replace the wrong answers with distinct outcomes that are credible, for example a middle range such as 80 to 90 percent."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Above 95 percent' and 'Near 100 percent' overlap and drop out as a pair, and 'Exactly at chance' drops out for its absolute word. 'Below 70 percent' is left.",
+      "recommendation": "Use numeric ranges that do not overlap and are all plausible."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "'Score' does not say overall average or a category, and 'top 2024 models' does not say at which date in 2024.",
+      "recommendation": "Say 'overall average score' and give the month of the results."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'contamination-limited' is a term that a player can read twice. It does not say what is contaminated.",
+      "recommendation": "Say that the questions are unlikely to be in the training data of the models."
+    }
+  ],
+  "verdict": "reword"
+}

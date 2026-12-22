@@ -1,0 +1,231 @@
+{
+  "bank": "fixtures",
+  "file": "reviewed-questions.ts",
+  "seed": "quiz-1222",
+  "promptVersion": "reviewer-brief-1",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 1,
+      "questionKey": "eLq8AWxT6nrk",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "confidence": 0.6,
+      "verdict": "reword",
+      "categories": [
+        "consistent-style",
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 2,
+      "questionKey": "gu7txBcOzAou",
+      "tags": [
+        "Code & Repository Context",
+        "API Documentation"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "confidence": 0.99,
+      "verdict": "reword",
+      "categories": [
+        "consistent-style",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 3,
+      "questionKey": "pGqXNeVmBzIo",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "confidence": 0.99,
+      "verdict": "reword",
+      "categories": [
+        "brevity",
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 4,
+      "questionKey": "Sac+I00YpEVJ",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "confidence": 0.97,
+      "verdict": "reword",
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 5,
+      "questionKey": "2lThUqUJDMB8",
+      "tags": [
+        "Guardrails & Permissions",
+        "Tool Affordance"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "confidence": 0.98,
+      "verdict": "reword",
+      "categories": [
+        "distractor-quality",
+        "guess-resistance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 6,
+      "questionKey": "onvnG+F5tzjh",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "confidence": 0.97,
+      "verdict": "replace",
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 7,
+      "questionKey": "IF6rlqPailMG",
+      "tags": [
+        "Gaps & Clarification",
+        "Recognize Versus Act"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "confidence": 0.97,
+      "verdict": "reword",
+      "categories": [
+        "distractor-quality",
+        "guess-resistance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 8,
+      "questionKey": "bnElw15Ba1W9",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "confidence": 0.95,
+      "verdict": "reword",
+      "categories": [
+        "distractor-quality",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 9,
+      "questionKey": "4B7LZ2/hNgUX",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "confidence": 0.97,
+      "verdict": "reword",
+      "categories": [
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 10,
+      "questionKey": "IUBPFdh1wXnx",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging Share"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "confidence": 0.92,
+      "verdict": "reword",
+      "categories": [
+        "consistent-style",
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "questionKey": "uR4ZcbKlaLG5",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A team has a budget of 100 prompts to build an app with an AI coding agent and reserves 10 for debugging. Going by the share of debugging prompts that a 2025 study of student Replit users measured, how many of the 100 prompts does the team need for debugging?",
+  "inferredObjective": "The player knows that debugging takes most of the prompts when an AI writes the code, and budgets for it.",
+  "givenInformation": [
+    "The team has 100 prompts to build a web app on Replit, where an AI model writes the code.",
+    "The plan reserves 10 prompts for debugging.",
+    "A 2025 study counted the prompts of 19 students who built apps on Replit.",
+    "The study counted each request to find or fix an error as debugging."
+  ],
+  "explanationOnly": [
+    "The name and authors of the study.",
+    "The exact measured percentages for debugging and for the other prompt types.",
+    "The experience level of the students and the length of the task."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Studies of vibe coding with students report that testing and debugging make up most of the interactions, at roughly six in ten. A plan of 10 percent is far too low.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study measured a debugging share of about 60 percent of prompts.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The share among the students is applied proportionally to the team's budget of 100 prompts.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "AI-written code often breaks, and a novice can spend nearly the whole budget on repairs.", "assumptions": ["Almost every prompt after the first few is a repair request."], "contradictsScenario": false, "standing": "wrong", "reason": "A share of 90 percent leaves almost no prompts to build the features, which is far above what studies of this work report.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The AI model fixes many of its own errors, so a small reserve is enough.", "assumptions": ["Debugging takes a small share of the prompts."], "contradictsScenario": false, "standing": "wrong", "reason": "People who build with AI agents spend far more than one prompt in ten on errors.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Most of the work with an AI coding agent is to test the result and ask for fixes, and students in particular loop on errors.", "assumptions": ["The study measured a share near 60 percent."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the reported finding that testing and debugging dominate the prompts of students in vibe coding.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Most prompts ask for features or changes, and about a third repair errors.", "assumptions": ["Feature requests outnumber debugging requests by about two to one."], "contradictsScenario": false, "standing": "wrong", "reason": "The reported share of debugging in student vibe coding is well above one third.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["keeps"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In 'The plan keeps 10 prompts for debugging', the word 'keeps' can read as 'retains from an earlier plan' before it reads as 'sets aside'.",
+      "recommendation": "Replace 'keeps' with 'reserves'."
+    }
+  ],
+  "verdict": "keep"
+}

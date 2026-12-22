@@ -1,0 +1,101 @@
+{
+  "questionKey": "2lThUqUJDMB8",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "During testing, an outside layer stops many of the rule-breaking actions of a model that uses tools. Because of that layer, what can the tester no longer see?",
+  "inferredObjective": "The player knows that external guardrails mask the behavior of the model, so test results with guardrails on do not show how often the model itself tries to break the rules.",
+  "givenInformation": [
+    "A model uses tools.",
+    "The model is under test.",
+    "External guardrails block many rule violations by the model.",
+    "The guardrails hide something from the tester."
+  ],
+  "explanationOnly": [
+    "Whether the guardrails log the attempts that they block.",
+    "That the rate of attempts shows what the model does if a guardrail fails or is not there."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The guardrails stop violations before they take effect, so an outcome-only view does not show how often the model tried. No other answer has a link to blocking rule violations.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The test observes outcomes, and the attempts that the guardrails block are not logged or reported to the tester.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what the test measures, for example that it checks only the actions that took effect."
+    },
+    {
+      "text": "A blocked violation is still an attempt by the model, and it shows how the model behaves without the guardrail.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A blocked violation leaves no effect in the environment, so a tester who looks at results cannot see that the model tried it, and can think that the model obeys the rules.",
+      "assumptions": ["The test looks at effects and not at the log of blocked calls."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Guardrails act on violations, so attempted violations are the only listed thing that they can mask.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A guardrail that stops an outbound call also stops the traffic of that call, so the tester never sees it on the network.",
+      "assumptions": ["The violations are network calls and the tester watches only the network."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup speaks of rule violations in general, and the lost traffic is only one form of an attempted violation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A guardrail layer can run its own model calls whose cost does not show in the usage of the tested model.",
+      "assumptions": ["The guardrail is billed apart from the tested model and the tester tracks only the model."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Blocking a violation does not remove the token usage of the model, which the tester can still measure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A guardrail with false positives can block valid actions, so a task that the model can do does not succeed.",
+      "assumptions": ["The guardrail blocks valid actions."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the guardrails block rule violations. A successful task also stays visible in the results.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["hide"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Attempted violations\" is the only answer that repeats a word of the setup (\"rule violations\") and the only one with a link to blocking. A reader with no software knowledge finds it.",
+      "recommendation": "Remove the shared word from answer A, and make the wrong answers name other things about rule-following that a tester can believe the guardrails mask."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Network traffic\", \"Token costs\" and \"Successful tasks\" have almost no relation to what blocking rule violations can hide, so few real testers believe them.",
+      "recommendation": "Replace them with beliefs about the model that are close to the topic, for example other effects of guardrails on test results."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"What do the guardrails hide from you?\" depends on whether blocked calls are logged. Many guardrail layers log each block, and then the attempts are not hidden. The setup does not say what the test observes.",
+      "recommendation": "Add one fact that says the test checks only the actions that took effect."
+    }
+  ],
+  "verdict": "reword"
+}

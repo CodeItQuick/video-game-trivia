@@ -1,0 +1,61 @@
+{
+  "questionKey": "ZAkzRIp8ERbj",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A controlled experiment showed a large speedup with an AI coding assistant on a short task. Based on research, how will the gain in daily work on company code compare with that result?",
+  "inferredObjective": "The player can judge how far a result from a short controlled task transfers to daily work, and expects a smaller effect there.",
+  "givenInformation": [
+    "The company plans to give an AI coding assistant to developers.",
+    "The evidence shown is one controlled experiment.",
+    "In the experiment, developers finished a short task much faster with the assistant.",
+    "The company's developers will use it for normal work on company code."
+  ],
+  "explanationOnly": [
+    "The names and sizes of the controlled and field studies",
+    "The speedup found in the short-task experiment and the smaller or negative effects found in field or real-repository studies",
+    "Why normal work differs: existing codebase context, review, integration, and time not spent on writing code"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Short, self-contained tasks favor the assistant. Field studies of normal work generally show smaller gains than the best-known short-task experiment, and at least one study of experienced developers on their own repositories measured a slowdown.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The experiment's short task differs from normal work on company code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Normal work includes existing code, context and activities other than writing new code, which limit the gain.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Field research on normal work still finds, on the whole, some gain, although the results are mixed.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Company code has many repeated patterns and boilerplate, and an assistant that sees the repository can complete them well.", "assumptions": ["Normal work is more repetitive than the experimental task", "Repetition is what limits or drives the total time"], "contradictsScenario": false, "standing": "wrong", "reason": "A short controlled task is usually self-contained and favorable to the assistant. Normal work adds context, review and non-coding time, and research does not show a larger gain there.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A short new task is the best case. Daily work needs codebase knowledge, integration and review, so the effect shrinks.", "assumptions": ["The experimental task is easier for the assistant than normal work"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the gap between short-task experiments and studies of normal work, and it uses the difference that the setup gives.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A controlled experiment supports a causal claim, so the effect is real and will appear at the company.", "assumptions": ["Internal validity implies that the effect size transfers to other tasks and code"], "contradictsScenario": false, "standing": "wrong", "reason": "A control group shows cause in the tested setting. It does not show that the size of the effect transfers to a different kind of work.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated code needs careful review, and one study of experienced developers on familiar repositories found no speedup.", "assumptions": ["Review cost equals or exceeds the saved time in all normal work"], "contradictsScenario": false, "standing": "wrong", "reason": "Several field studies report a positive gain, so a total loss of the saved time is not a general expectation.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "B is clearly the longest answer, and its reason 'short experimental tasks show larger effects than normal work' repeats the contrast of the setup ('short task' against 'normal work') and states the conclusion in full. The other reasons are shorter and weaker, so the form points to B.",
+      "recommendation": "Make the four answers equal in length and detail, for example cut the reason of B to the length of the others without the words 'short experimental tasks'."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "D uses the absolute claim 'all the saved time', and C rests only on 'had a control group'. A player with some knowledge rejects both fast, and A is only a little more tempting.",
+      "recommendation": "Soften D to a claim that a real skeptic makes, such as that review takes most of the saved time, while B stays clearly better."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The number in 'to 200 developers' adds no fact that the answer needs.",
+      "recommendation": "Remove the number."
+    }
+  ],
+  "verdict": "reword"
+}

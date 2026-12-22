@@ -1,0 +1,65 @@
+{
+  "questionKey": "eLq8AWxT6nrk",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A meta-analysis pooled 27 effect sizes on AI coding assistance and productivity. In which kind of study or setting was the measured effect bigger? The question does not say what it is bigger than.",
+  "inferredObjective": "Know that productivity gains from AI coding assistance measured under controlled conditions tend to be larger than gains seen in real-world work.",
+  "givenInformation": [
+    "The source is a meta-analysis of studies from 2019 to 2025",
+    "It pools 27 effect sizes",
+    "It measures how AI coding assistance changes developer productivity",
+    "The effect was larger in one place than in another"
+  ],
+  "explanationOnly": [
+    "The years 2019 to 2025",
+    "The count of 27 effect sizes",
+    "The name of the meta-analysis"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Controlled experiments usually use small, well-defined tasks with few outside constraints, so they tend to show larger effects than field work.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The comparison is between controlled experiments and field or real-world studies, not between enterprise and open-source settings", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name the two groups that are compared" },
+    { "text": "This meta-analysis found the usual pattern of larger effects under controlled conditions", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name the meta-analysis or its subgroup result" },
+    { "text": "Controlled tasks are narrower than production work, which tends to raise the measured gain", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The comparison is between enterprise and open-source settings", "answer": "D", "resolvedBy": "State the two groups that are compared" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Gains could compound in real delivery work where assistance is used every day on routine code.", "assumptions": ["Production measurements showed a larger gain than the other group"], "contradictsScenario": false, "standing": "wrong", "reason": "Review, integration and existing code usually dilute gains in production, so controlled results are more likely larger.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Isolated, well-specified tasks are where assistants save the most time.", "assumptions": ["The comparison is controlled against field studies", "The pooled data follow the usual pattern"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the common gap between laboratory and field effects, and no other answer has a stronger general basis.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Enterprises give training, licenses and repetitive code, which can raise gains.", "assumptions": ["The comparison is enterprise against open source", "Enterprise gains were larger"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only if the subgroup is by organization type and favors enterprises, which the text does not suggest.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Open-source work is often self-contained and uses popular public code that models know well.", "assumptions": ["The comparison is open source against enterprise", "Open-source gains were larger"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only if the subgroup is by organization type and favors open source, which the text does not suggest.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "larger", "decidedBy": "The subgroup results of the meta-analysis, against a comparison group that is not named", "isStated": false, "changesAnswer": true, "resolvedBy": "State what the effect was larger than" }
+  ],
+  "secondReadWords": ["Where was the productivity effect larger", "effect sizes"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Where was the productivity effect larger?\" does not say larger than where. The answers hold two possible comparisons (controlled against production, enterprise against open source), so the player must guess which one is meant.",
+      "recommendation": "Name the two groups that are compared, and offer answers that belong to that comparison."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for one subgroup result of one meta-analysis, and no decision at work is in the text.",
+      "recommendation": "Tie the question to a decision, such as what gain to expect in your own team from an experiment result."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"from 2019 to 2025\" and \"27 effect sizes\" add no fact that the answer needs.",
+      "recommendation": "Delete the years and the count."
+    }
+  ],
+  "verdict": "reword"
+}

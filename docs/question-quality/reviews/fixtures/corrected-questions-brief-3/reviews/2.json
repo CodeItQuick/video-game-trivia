@@ -1,0 +1,54 @@
+{
+  "questionKey": "Co4E68jg2/dJ",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A coding assistant invents functions for a private library that its model never saw. Which change does the most to make its calls to that library correct?",
+  "inferredObjective": "The player knows that a model cannot know a private API from training, so the facts about that API must go into its context.",
+  "givenInformation": [
+    "The team uses an internal Python library that is not public.",
+    "No model was trained on the library.",
+    "The coding assistant writes calls to library functions that do not exist.",
+    "The goal is correct calls to the library."
+  ],
+  "explanationOnly": [
+    "The invention of functions or APIs by a model is often called hallucination.",
+    "Retrieval of documentation or source code into the context is a usual way to supply private API facts."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The model lacks the names and signatures of the library. Only the documentation supplies them. The other changes add no fact about the library.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Documentation for the library exists and describes its real functions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The assistant can receive the documentation and use it when it writes code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model has no training data on the library, so the documentation gives it the real function names and signatures.", "assumptions": ["The documentation exists and is accurate."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that adds facts about the library.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Examples in the prompt steer the output of a model, so Python examples can improve the code that it writes.", "assumptions": ["The errors come from weak Python skill."], "contradictsScenario": true, "standing": "wrong", "reason": "Common Python code holds no calls to the internal library.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A larger model invents functions less often and follows the naming patterns in the open files better.", "assumptions": ["The larger model knows or can infer the library."], "contradictsScenario": true, "standing": "wrong", "reason": "No model was trained on the library, so a larger model has the same gap.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A check step lets the assistant find a call that does not exist and correct it, if it can search the source or run the code.", "assumptions": ["The assistant has tools that show the real library."], "contradictsScenario": false, "standing": "wrong", "reason": "The instruction to check supplies no source of truth, and the question does not give the assistant such a tool.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How far the change increases the number of correct calls to the library.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The words \"not public\" and \"No model was trained on it\" say that the assistant lacks knowledge of the library. Only \"Give the assistant the library documentation\" supplies knowledge of the library. A reader with no software experience can find the answer. The sentence \"No model was trained on it\" also rules out C directly.",
+      "recommendation": "Delete the sentence \"No model was trained on it.\""
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "A is the only answer that gives the assistant information about the library. \"Add examples of common Python code to the prompt\" has no link to an internal library, so few players believe it. A player removes the wrong answers from the text alone.",
+      "recommendation": "Replace answer B with a wrong change that also concerns the library, so that A is not the only answer about it."
+    }
+  ],
+  "verdict": "reword"
+}

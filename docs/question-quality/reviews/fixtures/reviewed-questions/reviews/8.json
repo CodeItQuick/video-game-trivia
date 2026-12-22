@@ -1,0 +1,50 @@
+{
+  "questionKey": "bnElw15Ba1W9",
+  "promptVersion": "reviewer-brief-1",
+  "paraphrase": "A pipeline rewrites the tests each time an agent changes what the code does, and accepts a passing run as proof. Which problem with this did a 2026 study find?",
+  "inferredObjective": "The player knows that a green run of regenerated tests is not proof of correctness, because the generated assertions can fail to follow the changed behavior.",
+  "givenInformation": [
+    "A pipeline regenerates tests whenever an agent changes behavior.",
+    "The pipeline trusts green runs.",
+    "A 2026 study exposed a risk."
+  ],
+  "missingContext": [
+    "Which 2026 study.",
+    "What the study measured, and on which models and code.",
+    "Whether the behavior change is intended or a defect."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "It is the only answer about what a passing test proves. Regenerated tests can keep assertions that reflect the old behavior or do not check the new behavior.",
+  "confidence": 0.95,
+  "defensibleAnswers": ["C"],
+  "assumptions": [
+    "The study examined tests that a language model generated after the code changed.",
+    "\"Stale assertions\" means assertions that still describe the behavior before the change."
+  ],
+  "secondReadWords": ["Stale assertions"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"What risk did a 2026 study expose?\" does not identify the study or what it measured. A player cannot know which finding is meant and must infer it. \"Stale assertions\" is also not expected when the tests are regenerated after each change, so the player needs the study's result to see how this occurs.",
+      "recommendation": "Add one fact that states what the study observed about the regenerated tests, or what it compared, without naming the answer."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The words \"did a 2026 study expose\" ask the player to recall a publication. The work decision is whether to trust green runs.",
+      "recommendation": "Ask what risk the pipeline has, and remove the reference to the study."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Slow pipelines\", \"Flaky runners\" and \"Excess tests\" do not make a green run misleading, but the setup says that the pipeline \"trusts green runs\". A player can select \"Stale assertions\" with no knowledge of the study.",
+      "recommendation": "Replace the three wrong answers with other ways that a green run of regenerated tests can mislead."
+    }
+  ],
+  "verdict": "reword"
+}

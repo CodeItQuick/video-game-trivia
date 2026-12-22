@@ -1843,6 +1843,24 @@ The cost: one warning that no fix can clear, and the rule cannot be raised to
 
 ---
 
+### QUIZ-1271 · The server lint reports three errors in its test files
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the check run of QUIZ-1265 on 2026-12-22. `npm run lint:server` exits 1,
+and that change did not touch the three files.
+
+`QUIZ` in `server/tests/drafted-topics.test.js` and in `server/tests/requeue.test.js` is
+one body in two places (`no-copied-helper`, two errors).
+`server/tests/support/under-conversion.js` line 15 gives an empty array to a collection
+(`unicorn/no-useless-collection-argument`). A command that is always red hides a new error.
+
+**Value alone:** `npm run lint:server` exits 0, so a new error is visible.
+
+**Acceptance Criteria:**
+- `npm run lint:server` reports 0 errors, with no rule off
+- The server tests pass
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                           | Priority | Complete? |
@@ -1916,3 +1934,4 @@ The cost: one warning that no fix can clear, and the rule cannot be raised to
 | QUIZ-948 | validate-quiz reads a missing statistics file as empty | E67 Machine Checks for Agent Code              | P4 | No |
 | QUIZ-949 | No test types an empty line into the console prompts | E67 Machine Checks for Agent Code              | P4 | No |
 | QUIZ-950 | Decide the one vue/no-v-html report in FlowGraphic | E67 Machine Checks for Agent Code              | P4 | No |
+| QUIZ-1271 | The server lint reports three errors in its test files | E67 Machine Checks for Agent Code | P3 | No |

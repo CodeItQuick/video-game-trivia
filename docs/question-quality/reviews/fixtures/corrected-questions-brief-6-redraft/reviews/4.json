@@ -1,0 +1,48 @@
+{
+  "questionKey": "B1ghrfjTfTvT",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A chatbot gives different facts for rewordings of the same question. The small model is swapped for a larger, instruction-tuned model of the same family. Will the facts now vary with wording more often, less often or as often as before?",
+  "inferredObjective": "Know that scaling up and instruction tuning tend to make a model's answers more stable across paraphrases of one question.",
+  "givenInformation": ["The chatbot states different facts for different wordings of one question", "The small model is replaced by a larger model of the same family", "Only the larger model is instruction-tuned", "Instruction-tuned means also trained to follow requests"],
+  "explanationOnly": ["Studies that compare paraphrase stability across model sizes and across base and tuned models", "Instability does not disappear in larger tuned models", "Sampling settings also cause differences between answers"],
+  "selectedAnswer": "A",
+  "selectedReason": "In general, larger models and instruction-tuned models give more consistent answers across natural rewordings, although some instability remains.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The expectation is a general tendency across many questions, not a guarantee for each one", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Larger and instruction-tuned models are on average less sensitive to paraphrase", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Sampling settings and the system prompt stay comparable after the swap", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Scale gives better recall of facts and tuning gives better handling of varied phrasings, so rewordings change the stated facts less often.", "assumptions": ["The general trend holds for this family"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches what is generally observed for scaled and tuned models.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A tuned model is trained to follow what the user writes, so small differences in wording can steer the content.", "assumptions": ["Instruction following increases sensitivity of factual content to phrasing"], "contradictsScenario": false, "standing": "wrong", "reason": "Instruction tuning generally helps a model map different phrasings to the same intent. Following framing does not make stated facts vary more overall.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A larger model has a richer vocabulary and produces more diverse text, so answers differ more.", "assumptions": ["Variety of style carries over to variety of facts"], "contradictsScenario": false, "standing": "wrong", "reason": "Varied style is not varied fact, and larger models generally recall facts more consistently.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both models learned from similar data, so they hold the same knowledge and the same weak spots.", "assumptions": ["Training text alone decides paraphrase stability"], "contradictsScenario": false, "standing": "wrong", "reason": "Capacity and tuning also affect stability, not only the training text.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "larger", "decidedBy": "Model size within one family", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "How often", "decidedBy": "Frequency of changed facts against the small model", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Only the larger model is instruction-tuned"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A is the only answer in which the swap helps (\"Less often\"). A reader with no software knowledge expects a \"larger\" model that was also \"trained to follow requests\" to do better, and picks A.",
+      "recommendation": "Add a second plausible answer that starts with \"Less often\" but gives a wrong reason, in place of C."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Only the larger model is instruction-tuned\" makes the player stop to infer that the old small model was not tuned.",
+      "recommendation": "Say that the small model is not instruction-tuned and the larger one is."
+    }
+  ],
+  "verdict": "keep"
+}

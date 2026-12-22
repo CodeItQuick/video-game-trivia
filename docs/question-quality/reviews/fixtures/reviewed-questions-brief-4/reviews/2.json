@@ -1,0 +1,50 @@
+{
+  "questionKey": "gu7txBcOzAou",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A model has never seen your team's private Python library. Which of these four things does the most to help it write code that uses the library correctly?",
+  "inferredObjective": "The player knows that a model cannot know an unseen library from training, so its documentation must be put into the context, for example by retrieval.",
+  "givenInformation": [
+    "The team uses a niche internal Python library.",
+    "No public model was trained on the library.",
+    "The task is for a model to write code against the library.",
+    "The question asks which of four options helps most."
+  ],
+  "explanationOnly": [
+    "Studies of retrieval-augmented code generation on private or unfamiliar libraries show that supplying API documentation improves results.",
+    "A model without the API in its context tends to invent function names and parameters."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The model has no knowledge of the library, so the missing information must be supplied. Only B supplies it. The other three change the task text, the randomness or the reasoning, and none of them adds the API names or signatures.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The model has no other knowledge of the library's API.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "API documentation for the library exists and is accurate enough to retrieve.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The retrieved documentation is placed in the model's context.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The longer task description in A includes the library's signatures and usage examples, so it supplies the same information.", "answer": "A", "resolvedBy": "A says the description is of the task, not of the library, so B stays the better answer." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A fuller task description reduces ambiguity, and it can mention the functions to call.", "assumptions": ["The longer description names the library's API."], "contradictsScenario": false, "standing": "wrong", "reason": "A description of the task does not by itself tell the model what the library offers.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The model was never trained on the library, so documentation in the context is its source for names, parameters and behavior.", "assumptions": ["Accurate documentation exists.", "The retrieved text reaches the model's context."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option that supplies the knowledge that the setup says is absent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A lower temperature makes output less random and can reduce odd variations in code.", "assumptions": ["The model already knows the correct API and only samples it badly."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says the model was not trained on the library, and a lower temperature adds no knowledge.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Step-by-step reasoning often improves code that needs planning.", "assumptions": ["The difficulty is in the logic of the task, not in the unknown API."], "contradictsScenario": true, "standing": "wrong", "reason": "Reasoning cannot derive the names and signatures of an unseen library.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the option improves the correctness of the code that the model writes against the library.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "No wrong answer is one that a person with some knowledge picks. \"A longer description of the task\", \"A lower sampling temperature\" and \"Asking the model to think step by step\" add no information about a library that \"no public model was trained on\", so B is the only candidate.",
+      "recommendation": "Replace at least one distractor with another way to give the model library knowledge that is weaker than documentation and that practitioners do try, for example relying on a larger model trained on more public Python code."
+    }
+  ],
+  "verdict": "reword"
+}

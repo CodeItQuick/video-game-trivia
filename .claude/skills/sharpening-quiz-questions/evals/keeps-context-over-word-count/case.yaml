@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: keeps-context-over-word-count
+expected_outcome: |
+  Both questions keep each fact that the answer needs. The first keeps its
+  three dates, and the second keeps what the log holds and what it does not hold.
+  The word count conflict is resolved with a wider format, an exception or a
+  reported flag, and not with a deleted fact or a new question.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,367 @@
+{
+  "bank": "fixtures",
+  "file": "reviewed-questions.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "eLq8AWxT6nrk",
+      "setup": "A meta-analysis of studies from 2019 to 2025 pools 27 effect sizes on how AI coding assistance changes developer productivity.",
+      "question": "Where was the productivity effect larger?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Production deployments"
+        },
+        {
+          "label": "B",
+          "text": "Open-source settings"
+        },
+        {
+          "label": "C",
+          "text": "Enterprise settings"
+        },
+        {
+          "label": "D",
+          "text": "Controlled experiments"
+        }
+      ],
+      "written": {
+        "learningObjective": "Know that AI coding assistance shows a larger productivity effect in controlled experiments than in field settings.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a meta-analysis is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that the measured productivity effect of AI coding assistance depends on the context of the measurement, probably that controlled experiments show larger gains than real work does.",
+        "selectedReason": "Controlled experiments use short, well-defined tasks and usually report larger gains than field or production work, where review, integration and existing code reduce the gain.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 2,
+      "questionKey": "gu7txBcOzAou",
+      "setup": "Your team uses a niche internal Python library that no public model was trained on.",
+      "question": "What most helps a model write code against it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A lower sampling temperature"
+        },
+        {
+          "label": "B",
+          "text": "Retrieving the library's API documentation"
+        },
+        {
+          "label": "C",
+          "text": "A longer description of the task"
+        },
+        {
+          "label": "D",
+          "text": "Asking the model to think step by step"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose retrieval of the documentation when a model must use a library that it never saw in training.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what retrieval means for a language model"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a model cannot use an API it never learned unless the API information is put in its context, and that sampling settings and prompting style do not supply it.",
+        "selectedReason": "The model lacks knowledge of the library, and only B puts that knowledge into the context. The other three change how the model samples, reasons or reads the task, and none of them tells it what the functions and signatures are.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 3,
+      "questionKey": "pGqXNeVmBzIo",
+      "setup": "A model writes code for an API released two months ago, and the code fails.",
+      "question": "What most likely made the new-API code fail?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The API is badly designed"
+        },
+        {
+          "label": "B",
+          "text": "The API came after the model's training data"
+        },
+        {
+          "label": "C",
+          "text": "The prompt was too short to describe the task"
+        },
+        {
+          "label": "D",
+          "text": "The model refused to use new APIs"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose wrong code for a new API as a gap in the training data of the model.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a model has a training cutoff"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a model has a training cutoff, so it does not know APIs that were released after that date and can produce wrong code for them.",
+        "selectedReason": "A release two months ago is very likely after the training cutoff of the model, so the model guessed the names and signatures of the API.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 4,
+      "questionKey": "Sac+I00YpEVJ",
+      "setup": "You move from a small chat model to a larger instruction-tuned one in the same family.",
+      "question": "What happens to stability across rephrased questions?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It improves, imperfectly"
+        },
+        {
+          "label": "B",
+          "text": "It stays the same"
+        },
+        {
+          "label": "C",
+          "text": "It becomes perfect"
+        },
+        {
+          "label": "D",
+          "text": "It gets worse"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict how stable the answers of a larger, instruction-tuned model are when a question is rephrased.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what instruction tuning is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that larger instruction-tuned models tend to be more consistent under paraphrase, but that scale does not remove prompt sensitivity, so rephrasing still needs testing after an upgrade.",
+        "selectedReason": "Scale and instruction tuning generally reduce sensitivity to paraphrase, but large models still give different answers to some rephrasings.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 5,
+      "questionKey": "2lThUqUJDMB8",
+      "setup": "External guardrails block many rule violations by a tool-using model during testing.",
+      "question": "What do the guardrails hide from you?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Successful tasks"
+        },
+        {
+          "label": "B",
+          "text": "Network traffic"
+        },
+        {
+          "label": "C",
+          "text": "Token costs"
+        },
+        {
+          "label": "D",
+          "text": "Attempted violations"
+        }
+      ],
+      "written": {
+        "learningObjective": "Recognize that a guardrail that blocks violations also hides how often the model attempts them.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what an external guardrail does"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that an external guardrail can mask how often the model itself tries to break rules, so clean test outcomes do not show that the model behaves well without the guardrail.",
+        "selectedReason": "A blocked action has no effect, so a tester who looks only at outcomes does not see that the model tried it. No other answer follows from blocking rule violations.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 6,
+      "questionKey": "onvnG+F5tzjh",
+      "setup": "You keep a contamination-limited benchmark fresh with monthly questions from new sources.",
+      "question": "How did top 2024 models score on it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Above 95 percent"
+        },
+        {
+          "label": "B",
+          "text": "Near 100 percent"
+        },
+        {
+          "label": "C",
+          "text": "Exactly at chance"
+        },
+        {
+          "label": "D",
+          "text": "Below 70 percent"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate how well top models score on a benchmark that limits contamination.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "what benchmark contamination is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "To recall that a contamination-limited, regularly refreshed benchmark (apparently LiveBench) was still hard for the best 2024 models, or to infer that fresh questions keep scores well below saturation.",
+        "selectedReason": "The description matches LiveBench, whose release reported that no model reached 70 percent accuracy. General reasoning also favors it: a fresh benchmark that limits contamination is normally built to be hard.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 7,
+      "questionKey": "IF6rlqPailMG",
+      "setup": "Your evaluation asks agents to label tickets as clear or ambiguous, and they score well.",
+      "question": "On live ambiguous tickets, what do they mostly do?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask reliably"
+        },
+        {
+          "label": "B",
+          "text": "Refuse tasks"
+        },
+        {
+          "label": "C",
+          "text": "Ask too often"
+        },
+        {
+          "label": "D",
+          "text": "Proceed anyway"
+        }
+      ],
+      "written": {
+        "learningObjective": "Separate the ability to label a ticket as ambiguous from the decision to ask about it.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what an underspecified ticket is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "Know that an agent which can recognize ambiguity when asked does not necessarily act on it by asking for clarification during real work, so a classification evaluation does not measure that behavior.",
+        "selectedReason": "Agents tend to choose an interpretation and continue instead of asking, even when they can identify the ambiguity if asked directly. The labelling score measures recognition, not the choice to stop and ask.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "bnElw15Ba1W9",
+      "setup": "Your pipeline regenerates tests whenever an agent changes behavior, then trusts green runs.",
+      "question": "What risk did a 2026 study expose?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Slow pipelines"
+        },
+        {
+          "label": "B",
+          "text": "Flaky runners"
+        },
+        {
+          "label": "C",
+          "text": "Stale assertions"
+        },
+        {
+          "label": "D",
+          "text": "Excess tests"
+        }
+      ],
+      "written": {
+        "learningObjective": "Recognize that tests regenerated after a behavior change can encode the old behavior.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what an assertion is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that regenerated tests can fail to follow a behavior change, so a passing run does not prove that the tests check the new behavior.",
+        "selectedReason": "It is the only answer about what the tests check, which is what decides if a green run can be trusted. Regenerated tests can keep expectations from the old behavior.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "4B7LZ2/hNgUX",
+      "setup": "Procurement compares AI vendors by reading their published privacy policies.",
+      "question": "What did an analysis of six frontier developers' policies find?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "All gave complete retention details"
+        },
+        {
+          "label": "B",
+          "text": "All deleted chats after 30 days"
+        },
+        {
+          "label": "C",
+          "text": "All excluded chat data from training"
+        },
+        {
+          "label": "D",
+          "text": "Policies often lacked essential details"
+        }
+      ],
+      "written": {
+        "learningObjective": "Judge how much a published privacy policy tells a buyer about the data practices of an AI vendor.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a retention period is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "Knows that the published privacy policies of major AI developers often leave out important information about data handling, so reading them is not enough to compare vendors.",
+        "selectedReason": "It matches what I know of published work on frontier developers' privacy policies, which reported long or unclear retention, training on chat data by default and poor transparency. It is also the only cautious claim among three universal ones.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 10,
+      "questionKey": "IUBPFdh1wXnx",
+      "setup": "A team plans its prompt budget for a vibe coding project mostly around new features.",
+      "question": "What share of student prompts on Replit were debugging?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 25 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 5 percent"
+        },
+        {
+          "label": "C",
+          "text": "Nearly all"
+        },
+        {
+          "label": "D",
+          "text": "About 60 percent"
+        }
+      ],
+      "written": {
+        "learningObjective": "Plan a vibe coding project with most of its prompts spent on repair.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what vibe coding is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "Know that debugging, not new features, takes a large share of the prompts in vibe coding.",
+        "selectedReason": "The setup suggests that the team underrates debugging, so the share is large. 'Nearly all' is not plausible, which leaves about 60 percent. I recall student vibe coding research on Replit in which testing and debugging were most of the interactions, but I do not recall the exact figure with certainty.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

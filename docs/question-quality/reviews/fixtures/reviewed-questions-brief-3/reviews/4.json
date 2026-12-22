@@ -1,0 +1,57 @@
+{
+  "questionKey": "Sac+I00YpEVJ",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "If you replace a small chat model with a bigger, instruction-tuned model from the same family, do its answers become more or less consistent when the same question is worded differently?",
+  "inferredObjective": "The player knows that scaling up and instruction tuning reduce sensitivity to how a question is phrased but do not remove it, so phrasing variations still need testing after a model upgrade.",
+  "givenInformation": [
+    "The starting model is a small chat model.",
+    "The new model is larger and instruction-tuned.",
+    "Both models are in the same family.",
+    "The property asked about is stability across rephrased questions."
+  ],
+  "explanationOnly": [
+    "The name of a study that measured sensitivity to phrasing across model sizes.",
+    "The model family and the sizes compared.",
+    "How stability was measured, for example agreement or accuracy variance across paraphrases."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Larger instruction-tuned models are generally less sensitive to rewording than small ones, but paraphrases can still change their answers, especially on harder questions.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Larger, instruction-tuned models in a family are on average more consistent across paraphrases than small ones.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Some sensitivity to phrasing remains in the larger model.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "'Stability' means that the answers or their correctness stay consistent when the question is reworded.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The general trend holds for this unnamed model family and its tasks.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The model family, the task set and the measure of stability, or the study that reports them." }
+  ],
+  "otherReadings": [
+    { "reading": "'Stability' means that repeated runs of the same prompt give the same output, so it depends on sampling settings and not on model size.", "answer": "D", "resolvedBy": "A statement that stability means the same answer for different wordings of one question." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A large instruction-tuned model follows intent well, so rewording no longer matters.", "assumptions": ["The larger model is fully invariant to phrasing."], "contradictsScenario": false, "standing": "wrong", "reason": "No language model is perfectly invariant to paraphrase.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Instruction tuning can make a model follow surface cues of the wording more closely, so rewording changes more answers.", "assumptions": ["Tuning increases sensitivity to phrasing more than scale reduces it."], "contradictsScenario": false, "standing": "edge-case", "reason": "It can occur for a particular family or task, but the usual trend is the opposite.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Scale and instruction tuning make the model recognise more paraphrases as the same request, while some variation remains.", "assumptions": ["The usual scaling trend applies to this family."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the general behaviour of model families and claims no more than that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Phrasing sensitivity is a property of language models in general, so a size change does not remove or reduce it.", "assumptions": ["Size and tuning have no measurable effect on paraphrase sensitivity."], "contradictsScenario": false, "standing": "wrong", "reason": "Larger tuned models in a family usually show measurably better consistency.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["stability across rephrased questions"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only 'It improves, imperfectly' has a hedge. 'It becomes perfect' is absurd on its face, and the hedged middle answer can be picked with no knowledge of models.",
+      "recommendation": "Give the answers the same level of qualification, for example remove ', imperfectly' or add a comparable qualifier to the other answers, and replace 'It becomes perfect' with a claim that a person could believe."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'stability across rephrased questions' is an abstract phrase. A player can read it twice, or take 'stability' to mean the same output on repeated runs.",
+      "recommendation": "Say that it is how consistent the answers are when the same question is worded differently."
+    }
+  ],
+  "verdict": "reword"
+}

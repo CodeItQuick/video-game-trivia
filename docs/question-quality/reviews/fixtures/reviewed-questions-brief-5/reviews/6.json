@@ -1,0 +1,71 @@
+{
+  "questionKey": "onvnG+F5tzjh",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A benchmark limits training-data contamination by adding new questions from new sources each month. The question asks what scores the best models of 2024 got on it.",
+  "inferredObjective": "Recall the headline result of one contamination-limited benchmark (apparently LiveBench): even top models scored fairly low.",
+  "givenInformation": [
+    "The benchmark is contamination-limited.",
+    "New questions from new sources are added monthly.",
+    "The question is about top models of 2024."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark.",
+    "The categories and difficulty of the questions.",
+    "How answers are scored."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The description matches LiveBench, which reported that top models scored below 70 percent at its 2024 release. A fresh, hard benchmark is not saturated.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The benchmark is LiveBench or one of similar difficulty.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the benchmark." },
+    { "text": "The scores are those reported in mid-2024, not those of models released late in 2024.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The date of the reported result." },
+    { "text": "Fresh questions remove the score inflation that comes from memorized test items.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'It' is any benchmark that is kept fresh in this way, such as one the player runs, so its difficulty is unknown.", "answer": "A", "resolvedBy": "The name of the published benchmark." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A benchmark that limits contamination and is hard leaves top models well short of the ceiling. LiveBench reported this.", "assumptions": ["The benchmark is hard, as LiveBench is."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the published result for the benchmark that fits the description.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Strong models saturate many benchmarks, and freshness alone does not make questions hard.", "assumptions": ["The new questions are easy."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs an easy benchmark, which the scenario does not suggest.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If the monthly questions are simple factual items, top models can answer almost all of them.", "assumptions": ["The new questions are trivial for top models."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a saturated benchmark, and nobody keeps such a benchmark to separate top models.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If all earlier success was memorization, unseen questions give chance results.", "assumptions": ["Models cannot generalize to unseen questions.", "All questions have a defined chance level."], "contradictsScenario": false, "standing": "wrong", "reason": "Top models solve many unseen problems, so they score well above chance.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "top", "decidedBy": "The best-scoring models of 2024. The month and the leaderboard are not stated.", "isStated": false, "changesAnswer": false, "resolvedBy": "The benchmark and the date of the result." }
+  ],
+  "secondReadWords": ["contamination-limited", "it"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'a contamination-limited benchmark' does not say which benchmark or how hard it is. Freshness alone does not fix the score level, so the player must guess that 'it' is a specific hard benchmark. 'You keep' also suggests the player's own benchmark, which has no known 2024 scores.",
+      "recommendation": "Name the published benchmark and remove the 'You keep' framing."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Above 95 percent' and 'Near 100 percent' say almost the same thing, and 'Exactly at chance' is not credible for top models. Fewer than two distinct wrong answers can be picked.",
+      "recommendation": "Replace the wrong answers with distinct score levels that a knowledgeable player can believe, and remove 'Exactly at chance'."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "B and C overlap and can be removed together. 'Exactly at chance' has an absolute qualifier. Only 'Below 70 percent' remains, and it is also the only answer with a wide, safe range.",
+      "recommendation": "Use non-overlapping ranges of the same form."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'How did top 2024 models score on it?' asks for recall of a dated leaderboard figure. No work decision depends on the number.",
+      "recommendation": "Ask what a player concludes or does with results from a fresh benchmark, in place of the 2024 figure."
+    }
+  ],
+  "verdict": "replace"
+}

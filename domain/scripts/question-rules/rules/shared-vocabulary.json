@@ -1,0 +1,32 @@
+{
+    "severity": { "QQ009": "Warning" },
+    "settings": {
+        "restatement": { "minimumWords": 2, "minimumPercent": 60, "minimumLead": 30 },
+        "stopWords": [
+            "a", "an", "the", "this", "that", "these", "those", "it", "its", "they", "them", "their",
+            "there", "he", "she", "we", "you", "your", "i", "me", "my", "our", "us", "his",
+            "her", "who", "whom", "whose", "which", "what", "when", "where", "why", "how", "is", "are",
+            "was", "were", "be", "been", "being", "am", "do", "does", "did", "done", "doing", "have",
+            "has", "had", "having", "can", "could", "will", "would", "shall", "should", "may", "might", "must",
+            "and", "or", "but", "nor", "so", "yet", "if", "then", "than", "as", "at", "by",
+            "for", "from", "in", "into", "of", "off", "on", "onto", "out", "over", "per", "to",
+            "up", "with", "without", "within", "about", "after", "before", "between", "during", "through", "under", "until",
+            "while", "because", "since", "once", "also", "too", "only", "just", "even", "still", "both", "either",
+            "neither", "each", "every", "any", "all", "some", "no", "not", "none", "nothing", "more", "most",
+            "less", "least", "few", "fewer", "many", "much", "same", "other", "another", "such", "own", "very",
+            "one", "ones", "two", "three", "cannot", "never", "rarely",
+            "sometimes", "often", "usually", "always", "well"
+        ],
+        "commonWords": [
+            "100", "add", "agent", "ai", "answer", "api", "ask", "benchmark", "bug", "build", "call", "change",
+            "check", "client", "code", "common", "compare", "cost", "count", "customer", "data", "design", "developer", "effect",
+            "engineer", "error", "file", "find", "first", "fix", "half", "help", "improve", "keep", "large", "long",
+            "make", "measure", "model", "name", "new", "number", "old", "output", "page", "plan", "problem", "program",
+            "project", "prompt", "quality", "query", "question", "rate", "read", "real", "report", "request", "result", "review",
+            "run", "say", "score", "service", "set", "several", "share", "show", "single", "size", "stay", "study",
+            "system", "task", "team", "teammate", "test", "time", "tool", "use", "user", "vendor", "whether", "work",
+            "write", "wrong", "year"
+        ]
+    },
+    "accepted": []
+}

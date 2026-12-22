@@ -1,0 +1,13 @@
+{
+  "questionKey": "onvnG+F5tzjh",
+  "promptVersion": "objective-brief-1",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to estimate that top models score well below saturation on a contamination-limited benchmark.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The answers alone give it: \"Above 95 percent\" and \"Near 100 percent\" overlap, \"Exactly at chance\" is not credible for top models, and only \"Below 70 percent\" remains.",
+      "suggestedFix": "Use separate, plausible score ranges that do not overlap."
+    }
+  ]
+}

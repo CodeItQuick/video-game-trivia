@@ -1,0 +1,53 @@
+{
+  "questionKey": "O2VenwLuPaHS",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A model with no access to current sources writes a function name that a library changed after the model's training ended. The question asks for the cause.",
+  "inferredObjective": "The player knows that a model does not know about changes made after its training cutoff unless it gets current information.",
+  "givenInformation": [
+    "The training cutoff of the model is June 2025.",
+    "The library renamed its sign-in function in October 2025.",
+    "The model wrote the code in December 2025.",
+    "The model had no access to the web or to documentation.",
+    "The code uses the old function name and fails."
+  ],
+  "explanationOnly": [
+    "A training cutoff is the date after which no data enters the training of the model.",
+    "Current documentation in the context lets a model use the new name."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The rename occurred four months after the training cutoff, and the model had no other source. Its knowledge holds only the old name.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A training cutoff means that the model learned nothing that occurred after that date.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The prompt did not give the new function name.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Without a stated language, the model can select a library version for a different language that keeps the old name.", "assumptions": ["The library exists in more than one language.", "Only one of those versions renamed the function."], "contradictsScenario": true, "standing": "wrong", "reason": "The model writes code for this library, and the failure is the old name. The dates explain that failure with no assumption about the language.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A model that was asked for short code can select a shorter older alias.", "assumptions": ["The old name is shorter.", "The model knows both names."], "contradictsScenario": true, "standing": "wrong", "reason": "The model cannot know the new name, because the rename occurred after its training cutoff.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The training ended in June 2025 and the rename occurred in October 2025. With no documentation, the model can only use the name that it learned.", "assumptions": ["The model learned the library during training."], "contradictsScenario": false, "standing": "defensible", "reason": "The dates and the lack of access give this cause directly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "When training data holds two names, the output of a model can vary between them.", "assumptions": ["The training data holds both names."], "contradictsScenario": true, "standing": "wrong", "reason": "The new name did not exist before the training cutoff, so the model does not have two names to select from.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The setup gives the whole cause: \"training cutoff of June 2025\", \"renamed its sign-in function in October 2025\" and \"no access to the web or to documentation\". A reader who never worked with software compares the two dates and selects C. Only C agrees with that timeline.",
+      "recommendation": "Change the question to ask for a decision, for example what to give the model so that the code uses the new name, with answers that each sound useful."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "A (\"which programming language\"), B (\"shortens its code by using older names\") and D (\"picks a random name\") do not connect to the dates of the setup, and a person who does software work is not likely to believe them.",
+      "recommendation": "Replace A, B and D with mistaken beliefs that use the timeline, for example that a model receives library changes automatically after release, and that the December date of the request is the problem."
+    }
+  ],
+  "verdict": "reword"
+}

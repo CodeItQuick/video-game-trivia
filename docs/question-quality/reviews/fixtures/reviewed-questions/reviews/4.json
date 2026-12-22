@@ -1,0 +1,59 @@
+{
+  "questionKey": "Sac+I00YpEVJ",
+  "promptVersion": "reviewer-brief-1",
+  "paraphrase": "If you replace a small chat model with a bigger instruction-tuned model from the same family, do its answers become more consistent when the same question is worded in different ways?",
+  "inferredObjective": "The player knows that a larger, instruction-tuned model is usually less sensitive to phrasing but still sensitive, so prompt variants must still be tested after an upgrade.",
+  "givenInformation": [
+    "The starting model is a small chat model.",
+    "The new model is larger and instruction-tuned.",
+    "Both models are in the same family.",
+    "The property of interest is stability across rephrased questions."
+  ],
+  "missingContext": [
+    "What stability measures: the same answer text, the same meaning or the same correctness."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Larger instruction-tuned models generally handle paraphrases more consistently than small ones, but they still give different results for some rewordings.",
+  "confidence": 0.97,
+  "defensibleAnswers": ["A"],
+  "assumptions": [
+    "Stability means that the answers stay consistent in content or correctness when the wording changes.",
+    "The question asks for the typical trend and not the result for one specific pair of models."
+  ],
+  "secondReadWords": [
+    "larger instruction-tuned one (a chat model is usually instruction-tuned already)",
+    "stability across rephrased questions"
+  ],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only answer A has a hedge ('It improves, imperfectly'). The others are flat claims: 'stays the same', 'becomes perfect', 'gets worse'. 'Becomes perfect' is an absolute. A player can select A with no knowledge of models.",
+      "recommendation": "Give every answer a qualifier of the same kind and length, or remove 'imperfectly' from A and make the wrong answers equally plausible."
+    },
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "No software practitioner believes that stability 'becomes perfect' after a move to a larger model.",
+      "recommendation": "Replace 'It becomes perfect' with a weaker belief that people hold, such as that the improvement removes the need to test other phrasings."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'From a small chat model to a larger instruction-tuned one' suggests that the small chat model is not instruction-tuned, but chat models usually are. The player cannot tell if the change is size only or size and tuning.",
+      "recommendation": "State whether the small model is instruction-tuned, or remove 'instruction-tuned' if only size changes."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Stability across rephrased questions' does not say what stays stable.",
+      "recommendation": "Say that it is the consistency of the answers when one question is worded in different ways."
+    }
+  ],
+  "verdict": "reword"
+}

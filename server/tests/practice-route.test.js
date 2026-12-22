@@ -79,6 +79,18 @@ describe('GET /api/mistakes', () => {
         expect([mistakes[0].review.questionText, mistakes[0].review.answers, practicable]).toEqual(['A question that left the bank', ['The old right answer', 'The old wrong answer'], 0]);
     });
 
+    it.each([
+        ['the correct answer', { correctAnswer: 'Old right words' }, ['Identical, because temperature 0 removes all randomness', 'Old right words'], 0, 1],
+        ['the chosen answer', { chosenAnswer: 'Old wrong words' }, ['Often similar, but not guaranteed to be identical', 'Old wrong words'], 1, 0],
+        ['both answers', { chosenAnswer: 'Old wrong words', correctAnswer: 'Old right words' }, ['Old right words', 'Old wrong words'], 1, 0],
+    ])('marks the stored words after a rewording of %s', async (name, texts, answers, userAnswerIndex, correctAnswerIndex) => {
+        const player = `reworded-${name.replaceAll(' ', '-')}`;
+        await seedAnswer(player, SAMPLING_QUESTION, texts);
+
+        const { mistakes } = await mistakesOf(player);
+        expect(mistakes[0].review).toMatchObject({ answers, userAnswerIndex, correctAnswerIndex });
+    });
+
     it('fills the text of an answer from before the history, and says that the choice is unknown', async () => {
         await seedAnswer('early-player', SAMPLING_QUESTION, { source: 'earlier', chosenAnswer: absent, questionText: '', correctAnswer: '', claimId: absent, topic: absent });
 
@@ -236,6 +248,19 @@ describe('a practice session', () => {
         const { review } = reply.body;
         expect([review.answers, review.userAnswerIndex]).toEqual([question.answers, payload.answerIndex]);
         expect(review.explanation).not.toBe('');
+    });
+
+    it('marks the stored words in the results and in a repeated answer after a rewording', async () => {
+        await seedAnswer('reworded-later', SAMPLING_QUESTION);
+        const id = await startedId('reworded-later', { mode: 'practice' });
+        const { question } = await practiceOf('reworded-later', id);
+        await seedAnswer('reworded-later', question.key, { sessionId: id, source: 'practice', chosenAnswer: 'Old wrong words', correctAnswer: 'Old right words' });
+
+        const { results } = await practiceOf('reworded-later', id);
+        const repeated = await postJson(server.app, `/api/practice/${id}/answers?player_id=reworded-later`, { questionKey: question.key, answerIndex: 0 });
+        const stored = { answers: ['Old right words', 'Old wrong words'], userAnswerIndex: 1, correctAnswerIndex: 0 };
+        expect(results.wrong).toMatchObject([stored]);
+        expect(repeated.body.review).toMatchObject(stored);
     });
 
     it('continues at the first question with no answer', async () => {

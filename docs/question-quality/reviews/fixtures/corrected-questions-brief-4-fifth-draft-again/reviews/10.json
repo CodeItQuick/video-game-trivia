@@ -1,0 +1,46 @@
+{
+  "questionKey": "uR4ZcbKlaLG5",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A team has 100 AI prompts to build a web app and reserves 10 for debugging. Going by the share of debugging prompts that a 2025 study of students on Replit observed, how many of the 100 go to debugging?",
+  "inferredObjective": "The player knows that debugging takes a large share, more than half, of the prompts when students build an app with an AI code writer, so a plan must reserve far more than a small fraction for it.",
+  "givenInformation": [
+    "The team has 100 prompts to build a web app on Replit, where an AI model writes the code.",
+    "The plan keeps 10 prompts for debugging.",
+    "A 2025 study counted the prompts of 19 students who built apps on Replit.",
+    "The study counted each request to find or fix an error as debugging."
+  ],
+  "explanationOnly": [
+    "The authors and title of the study.",
+    "The exact debugging percentage and the shares of the other prompt types.",
+    "Why debugging takes so many prompts when an AI model writes the code."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall that a 2025 study of student vibe coding on Replit found that most prompts, roughly 60 percent or a little more, went to testing and debugging. Practical experience also shows that debugging AI-written code takes much more than a tenth of the prompts.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study found a debugging share of about 60 percent of prompts.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team's prompt use will be similar to that of the students in the study.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Students who build with an AI code writer spend most of their prompts to find and fix errors, and the study reports a share of about 60 percent.", "assumptions": ["The study's debugging share is about 60 percent."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the share that I recall from the study and it fits the experience that debugging is the largest activity.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Debugging is a large but not dominant part of the work, because many prompts add features. A share near a third is a usual estimate.", "assumptions": ["Feature requests outnumber debugging requests in the study."], "contradictsScenario": false, "standing": "wrong", "reason": "The study's share of debugging is well above a third.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Beginners who do not read the code can fall into long loops of error fixes that use almost all prompts.", "assumptions": ["Nearly every prompt in the study was a request to find or fix an error."], "contradictsScenario": false, "standing": "wrong", "reason": "An app still needs prompts that describe it and add features, and the study does not report a share this high.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A capable model writes mostly correct code, so the current plan of 10 prompts is enough.", "assumptions": ["The study found that debugging was about a tenth of prompts."], "contradictsScenario": false, "standing": "wrong", "reason": "Work with AI-written code needs much more debugging than this.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"does the study suggest for this plan\" imply that the study recommends a budget. The setup says only that the study counted the prompts of 19 students.",
+      "recommendation": "Ask what number of the 100 prompts matches the debugging share that the study counted."
+    }
+  ],
+  "verdict": "keep"
+}

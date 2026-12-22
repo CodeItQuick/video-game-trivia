@@ -1,0 +1,48 @@
+{
+  "questionKey": "MM4VmNnskih0",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "In June 2024, when LiveBench was released, a manager wanted a model that scored 90 percent overall. Where did the top models of that time stand against that number?",
+  "inferredObjective": "The player knows that at its release LiveBench was far from saturated, so that the best models scored well below 90 percent and a 90 percent target was not realistic.",
+  "givenInformation": [
+    "LiveBench is a public benchmark for language models.",
+    "It asks math, coding and reasoning questions.",
+    "It adds new questions regularly, so that a model did not see them in training.",
+    "LiveBench came out in June 2024.",
+    "The manager wanted an overall score of 90 percent."
+  ],
+  "explanationOnly": [
+    "The LiveBench paper reported that the top models were below 65 percent accuracy at release.",
+    "The questions come from recent sources, which limits contamination and keeps the scores low."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The LiveBench paper of June 2024 reported that the best models stayed below about 65 percent overall, so all of them were at least 20 points below 90.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The scores are those that LiveBench published at its release in June 2024.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The best LiveBench overall score at release was about 70 percent or lower.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Frontier models in mid-2024 scored near 90 percent on several older benchmarks, so a player can expect the same here.", "assumptions": ["LiveBench is saturated like older benchmarks."], "contradictsScenario": true, "standing": "wrong", "reason": "New questions that models did not see keep the scores much lower, and the published top scores were well below 90.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One leading model can be far ahead of the others and pass the target.", "assumptions": ["One model scored above 90 percent overall."], "contradictsScenario": false, "standing": "wrong", "reason": "No model reached 90 percent overall on LiveBench at release.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The best models were strong at coding and reasoning, so a player can expect scores in the 80s.", "assumptions": ["Every one of the best models scored above 80 percent."], "contradictsScenario": false, "standing": "wrong", "reason": "The published top scores were about 65 percent or lower, more than 10 points below the target.", "resolvedBy": "" },
+    { "answer": "D", "argument": "LiveBench was designed to be hard and uncontaminated, and no model passed about 65 percent at release.", "assumptions": ["The best overall score was 70 percent or lower."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the results published at release.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The LiveBench overall score, which the setup names as the target measure.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"How did the best models at that time compare with this target?\" asks for a recall of leaderboard scores from June 2024. No current decision at work depends on those scores, although the general point that fresh benchmarks leave large headroom is useful.",
+      "recommendation": "Ask what the manager must expect or do about the target, with the same June 2024 facts."
+    }
+  ],
+  "verdict": "keep"
+}

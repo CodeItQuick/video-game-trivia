@@ -1,0 +1,36 @@
+{
+    "severity": { "QQ005": "Warning", "QQ006": "Warning", "QQ007": "Warning" },
+    "settings": {
+        "qualifiers": [
+            "(?<!\\b(?:what|which)\\b.{0,40})(?:may|might|could(?! not))", "(?:it|they|this) can",
+            "(?<!\\b(?:as|how|however|less|more) )often", "usually", "sometimes", "typically", "generally", "frequently", "commonly", "occasionally", "rarely", "seldom", "hardly ever",
+            "mostly", "largely", "mainly", "partly", "partially", "in part", "somewhat", "slightly", "moderately", "modestly?", "imperfect(?:ly)?", "to some extent",
+            "some", "(?<!\\b(?:the|at|among|helps|helped) )most(?! (?:common|familiar|important|likely|vulnerable)\\b)",
+            "almost", "nearly", "roughly", "approximately", "(?:about|around)(?= (?:\\d|an? (?:half|third|quarter|fifth|tenth)|half|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety))", "very few",
+            "but", "except", "unless", "(?<!\\b(?:as|even) )though", "although",
+            "unclear", "uncertain", "^unknown", "unknown$", "unproven", "inconclusive", "not settled", "mixed (?:results?|evidence|findings|verdict|picture)", "depends", "depending on",
+            "probably", "possibly", "perhaps", "(?<!\\b(?:how|less|more) )likely", "tends? to", "seems?", "appears? to", "not (?:all|always|necessarily|every)"
+        ],
+        "absolutes": [
+            "always", "never", "(?<!\\bat )all", "not at all", "none", "every", "everyone", "everything", "nobody", "no one", "nothing", "no(?!,|$)",
+            "only(?! (?:a (?:few|little|fraction|half|third|quarter|fifth|tenth)|one|two|three|four|five|six|seven|eight|nine|ten|\\d+|few|some|partly|partially|slightly|rarely|sometimes|when|if|about|around)\\b)",
+            "entirely", "completely", "fully", "totally", "perfect(?:ly)?", "solely", "exactly(?! \\d)",
+            "must", "cannot", "impossible", "guarantee(?:s|d)?"
+        ],
+        "softeners": ["almost", "nearly", "virtually", "practically", "not", "hardly"],
+        "marks": {
+            "comma": ",(?!\\d)",
+            "semicolon": ";",
+            "colon": ":(?=\\s|$)",
+            "full stop": "(?<!\\.)\\.(?=\\s|$)",
+            "ellipsis": "…|\\.\\.\\.",
+            "question mark": "\\?",
+            "exclamation mark": "!(?=\\s|$)",
+            "dash": "[–—]|(?<=\\s)-(?=\\s)",
+            "parenthesis": "(?<!\\w)\\(",
+            "quotation mark": "[“”\"]",
+            "backtick": "`"
+        }
+    },
+    "accepted": []
+}

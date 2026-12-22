@@ -1,40 +1,33 @@
-// Short-form gate for RawQuestion banks whose answers are 1-3 words.
+// Answer gate for RawQuestion banks. It began as the gate of the short form,
+// whose answers are 1-3 words, and it keeps that name.
 // See the Short-Form Rules section of SKILL.md.
 //
 //   node scripts/short-form-stats.mjs domain/src/software-testing-questions
 //   node scripts/short-form-stats.mjs domain/src/software-testing-questions/junior-tester.ts
 //
-// Exits 1 when any question is flagged, so it can gate a commit.
+// Exits 1 when any question is flagged, so it can gate a commit. A warning does
+// not change the exit code.
+//
+// Every budget is in word-budgets.json, one set for each of the three formats.
+// This script holds no number of its own. QUIZ-1203. The shape checks apply to a
+// short-form question only, because a longer answer has no single shape.
 //
 // Why this exists: stem-stats.mjs, option-parallelism.mjs and
 // answer-length-stats.mjs all measure prose. At three words a stem passes the
 // 25-word rule for free, and voice, connector and length deviation stop
 // existing. What replaces them is the failure mode short answers actually have:
 // two options that mean the same thing, so the question has no single answer.
-//
-// It measures all SIX authored options, not the four displayed ones. `d` and
-// `f` are never shown, but they rotate into future edits, so a synonym parked
-// in `d` is a defect waiting to surface.
 
-import fs from 'node:fs';
 import path from 'node:path';
-
-const LETTERS = ['a', 'b', 'c', 'd', 'e', 'f'];
-const MAX_OPTION_WORDS = 3;
-const MAX_BAND_SPREAD = 1;
-const MAX_STEM_WORDS = 25;
-// A stem this short cannot name its own scenario, so it needs a setup.
-const BARE_STEM_WORDS = 8;
-
-const FIELD = /^\s*(a|b|c|d|e|f):\s*(['"])((?:\\.|(?!\2).)*)\2,?\s*$/;
-const STEM = /^\s*question:\s*(['"])((?:\\.|(?!\1).)*)\1,?\s*$/;
-const SETUP = /^\s*setup:\s*(['"])((?:\\.|(?!\1).)*)\1,?\s*$/;
+import { pathToFileURL } from 'node:url';
+import { banksForGate } from '../../../../domain/scripts/read-bank.mjs';
+import { answerReasons, DISPLAYED, exceptionFor, formatOf, loadBudgets, sortReasons, wordCount } from './word-budgets.mjs';
 
 // Imperative verbs the "next move" format opens with. Hand-maintained: a word
 // missing from here reads as a noun phrase, which is why a 3/3 split is
 // reported as unclassified rather than flagged.
 //
-// Words that are both verb and noun in this domain are deliberately absent —
+// Words that are both verb and noun in this domain are deliberately absent:
 // `mock`, `stub`, `fake`, `spy`, `test`, `cover`. The noun reading dominates in
 // question banks ("Mock count"), so listing them mis-flags more than they catch.
 //
@@ -70,17 +63,6 @@ const SYNONYM_GROUPS = [
     ['brittle', 'fragile', 'coupled'],
 ];
 
-const target = process.argv[2];
-if (!target) {
-    console.error('usage: node short-form-stats.mjs <file.ts|dir>');
-    process.exit(2);
-}
-
-function filesUnder(p) {
-    if (fs.statSync(p).isFile()) return [p];
-    return fs.readdirSync(p).filter(n => n.endsWith('.ts')).map(n => path.join(p, n));
-}
-
 function wordsIn(text) {
     return text.split(/\s+/).filter(Boolean);
 }
@@ -111,7 +93,7 @@ function synonymGroupOf(word) {
 // Two options that a reader could defend as the same answer.
 //
 // A shared word is NOT the signal. "False positive" and "False negative" share
-// a head and mean opposite things, and a head noun repeated across all six is
+// a head and mean opposite things, and a head noun repeated across all four is
 // the parallelism the format is after. What collapses two options is the words
 // that DIFFER meaning the same thing.
 function synonymPairs(options) {
@@ -146,7 +128,7 @@ function synonymPairs(options) {
 }
 
 // The minority side of a category split, when it is small enough to be a real
-// outlier. A 3/3 split means the verb list is short, not that the bank is wrong.
+// outlier. A 2/2 split means the verb list is short, not that the bank is wrong.
 function categorySplit(options) {
     const byClass = new Map();
     for (const [letter, value] of Object.entries(options)) {
@@ -162,36 +144,34 @@ function categorySplit(options) {
     return `mixed shape: ${minority.join(', ')}, the rest ${majority[0]}`;
 }
 
-// `setup` is authored above `question`, so it is buffered and handed to the
-// question that follows it rather than the one already open.
-function parseQuestions(src) {
-    const questions = [];
-    let pendingSetup = '';
-    let current = null;
-    for (const line of src.split('\n')) {
-        const setup = line.match(SETUP);
-        if (setup) {
-            pendingSetup = setup[2].replace(/\\'/g, "'");
-            continue;
-        }
-        const stem = line.match(STEM);
-        if (stem) {
-            current = { question: stem[2].replace(/\\'/g, "'"), setup: pendingSetup, options: {} };
-            pendingSetup = '';
-            questions.push(current);
-            continue;
-        }
-        if (!current) continue;
-        const field = line.match(FIELD);
-        if (field) current.options[field[1]] = field[3].replace(/\\'/g, "'").replace(/\\"/g, '"');
-    }
-    return questions;
-}
+/** Each reason that this gate has for one question, as `{ level, text }`. */
+export function shortFormReasons(question, budgets) {
+    const flag = text => ({ level: 'flag', text });
+    const isShort = formatOf(question, budgets) === 'short';
+    const present = DISPLAYED.filter(l => question.options[l] !== undefined);
+    const options = Object.fromEntries(present.map(l => [l, question.options[l]]));
 
-let flagged = 0;
-let total = 0;
-/** Every question seen, so the near-duplicate pass can compare across files. */
-const seen = [];
+    const reasons = [...answerReasons(question, budgets)];
+
+    const counts = present.map(l => wordCount(options[l]));
+    const spread = Math.max(...counts) - Math.min(...counts);
+    if (isShort && spread > budgets.shortFormOnly.maxAnswerBandSpread) reasons.push(flag(`word band spread ${spread}`));
+
+    const split = isShort ? categorySplit(options) : null;
+    if (split) reasons.push(flag(split));
+
+    reasons.push(...synonymPairs(options).map(flag));
+
+    const sentences = sentencesOf(question.question);
+    if (sentences.length > 1) reasons.push(flag(`stem is ${sentences.length} sentences`));
+    const stemWords = wordCount(question.question);
+    if (stemWords > budgets.anyFormat.maxQuestionSentenceWords) reasons.push(flag(`stem is ${stemWords}w`));
+    // A stem this short cannot name its own scenario, so it needs a setup.
+    if (isShort && !question.setup && stemWords <= budgets.shortFormOnly.bareQuestionWords) {
+        reasons.push(flag('bare stem with no setup'));
+    }
+    return reasons;
+}
 
 /**
  * How much two questions overlap, as shared meaningful words over all of them.
@@ -216,44 +196,6 @@ function meaningfulWords(question) {
     );
 }
 
-for (const file of filesUnder(target)) {
-    const questions = parseQuestions(fs.readFileSync(file, 'utf8'));
-    questions.forEach((q, i) => {
-        total++;
-        seen.push({ file: path.basename(file), index: i + 1, q, words: meaningfulWords(q) });
-        const reasons = [];
-        const present = LETTERS.filter(l => q.options[l] !== undefined);
-        const options = Object.fromEntries(present.map(l => [l, q.options[l]]));
-
-        const counts = present.map(l => wordsIn(options[l]).length);
-        const tooLong = present.filter(l => wordsIn(options[l]).length > MAX_OPTION_WORDS);
-        if (tooLong.length) {
-            reasons.push(`over ${MAX_OPTION_WORDS} words: ${tooLong.map(l => `${l} (${wordsIn(options[l]).length}w)`).join(', ')}`);
-        }
-        const spread = Math.max(...counts) - Math.min(...counts);
-        if (spread > MAX_BAND_SPREAD) reasons.push(`word band spread ${spread}`);
-
-        const split = categorySplit(options);
-        if (split) reasons.push(split);
-
-        reasons.push(...synonymPairs(options));
-
-        const sentences = sentencesOf(q.question);
-        if (sentences.length > 1) reasons.push(`stem is ${sentences.length} sentences`);
-        const stemWords = wordsIn(q.question).length;
-        if (stemWords > MAX_STEM_WORDS) reasons.push(`stem is ${stemWords}w`);
-        if (!q.setup && stemWords <= BARE_STEM_WORDS) reasons.push('bare stem with no setup');
-
-        if (reasons.length) {
-            flagged++;
-            console.log(`${path.basename(file).padEnd(18)} #${i + 1}`);
-            for (const reason of reasons) console.log(`    ${reason}`);
-        }
-    });
-}
-
-console.log(`\n${flagged}/${total} questions flagged`);
-
 /**
  * Questions that ask the same thing. QUIZ-167.
  *
@@ -264,30 +206,76 @@ console.log(`\n${flagged}/${total} questions flagged`);
  *
  * **Reported, never failed.** The measure is fuzzy, a legitimate pair will trip
  * it, and a hard gate on a fuzzy measure blocks a good question at the worst
- * moment. The exit code stays the flag count above.
+ * moment. The exit code stays the flag count.
  */
 const NEAR_DUPLICATE = 0.55;
-const pairs = [];
-for (let first = 0; first < seen.length; first++) {
-    for (let second = first + 1; second < seen.length; second++) {
-        const score = overlap(seen[first].words, seen[second].words);
-        const sameOptions =
-            JSON.stringify(Object.values(seen[first].q.options).slice().sort())
-            === JSON.stringify(Object.values(seen[second].q.options).slice().sort());
-        if (score >= NEAR_DUPLICATE || sameOptions) {
-            pairs.push({ first: seen[first], second: seen[second], score, sameOptions });
+
+function nearDuplicates(seen) {
+    const pairs = [];
+    for (let first = 0; first < seen.length; first++) {
+        for (let second = first + 1; second < seen.length; second++) {
+            const score = overlap(seen[first].words, seen[second].words);
+            const sameOptions =
+                JSON.stringify(Object.values(seen[first].q.options).slice().sort())
+                === JSON.stringify(Object.values(seen[second].q.options).slice().sort());
+            if (score >= NEAR_DUPLICATE || sameOptions) {
+                pairs.push({ first: seen[first], second: seen[second], score, sameOptions });
+            }
         }
     }
+    return pairs.sort((one, two) => two.score - one.score);
 }
 
-if (pairs.length) {
-    console.log(`\n${pairs.length} pair(s) may ask the same thing:`);
-    for (const pair of pairs.sort((one, two) => two.score - one.score)) {
-        const why = pair.sameOptions ? 'identical options' : `${Math.round(pair.score * 100)}% shared wording`;
-        console.log(`  ${pair.first.file}#${pair.first.index} and ${pair.second.file}#${pair.second.index} — ${why}`);
-        console.log(`    ${pair.first.q.question}`);
-        console.log(`    ${pair.second.q.question}`);
+function main(argv) {
+    const target = argv[2];
+    if (!target) {
+        console.error('usage: node short-form-stats.mjs <file.ts|dir>');
+        return 2;
     }
+    const budgets = loadBudgets();
+    let flagged = 0;
+    let warned = 0;
+    let excepted = 0;
+    let total = 0;
+    /** Every question seen, so the near-duplicate pass can compare across files. */
+    const seen = [];
+
+    for (const { file, questions } of banksForGate(target)) {
+        questions.forEach((q, i) => {
+            total++;
+            seen.push({ file: path.basename(file), index: i + 1, q, words: meaningfulWords(q) });
+            const exception = exceptionFor(file, q, budgets);
+            const sorted = sortReasons(shortFormReasons(q, budgets), exception);
+            if (sorted.flags.length) flagged++;
+            else if (sorted.warnings.length) warned++;
+            if (sorted.excepted.length) excepted++;
+
+            const lines = [
+                ...sorted.flags.map(reason => reason.text),
+                ...sorted.warnings.map(reason => `warning: ${reason.text}`),
+                ...sorted.excepted.map(reason => `excepted (${exception}): ${reason.text}`),
+            ];
+            if (lines.length) {
+                console.log(`${path.basename(file).padEnd(18)} #${i + 1}`);
+                for (const line of lines) console.log(`    ${line}`);
+            }
+        });
+    }
+
+    console.log(`\n${flagged}/${total} questions flagged, ${warned} with a warning only, ${excepted} with a recorded exception`);
+
+    const pairs = nearDuplicates(seen);
+    if (pairs.length) {
+        console.log(`\n${pairs.length} pair(s) may ask the same thing:`);
+        for (const pair of pairs) {
+            const why = pair.sameOptions ? 'identical options' : `${Math.round(pair.score * 100)}% shared wording`;
+            console.log(`  ${pair.first.file}#${pair.first.index} and ${pair.second.file}#${pair.second.index} — ${why}`);
+            console.log(`    ${pair.first.q.question}`);
+            console.log(`    ${pair.second.q.question}`);
+        }
+    }
+
+    return flagged ? 1 : 0;
 }
 
-process.exit(flagged ? 1 : 0);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv));

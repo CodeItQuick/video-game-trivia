@@ -1,0 +1,44 @@
+{
+  "questionKey": "f2jRr/jzGHqY",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A chatbot is inconsistent across rephrasings of one question. If you swap its small model for a larger, instruction-tuned model of the same family, what happens to that inconsistency?",
+  "inferredObjective": "Know that a larger, instruction-tuned model can reduce sensitivity to phrasing but does not remove it, so a model upgrade alone does not fix the problem.",
+  "givenInformation": [
+    "The chatbot gives different answers when users ask one question in different words",
+    "The current model is small",
+    "The new model is larger and of the same family",
+    "The new model is instruction-tuned, which means trained to follow requests"
+  ],
+  "explanationOnly": [
+    "Research that measures answer stability across natural rephrasings as models are scaled up and instruction-tuned"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Larger instruction-tuned models usually handle paraphrases somewhat better, but language models stay sensitive to wording, so the differences do not disappear.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The small model was not already instruction-tuned, or was tuned less than the new one, so the swap changes both size and tuning", "kind": "missing", "changesAnswer": false, "resolvedBy": "State whether the small model was instruction-tuned" },
+    { "text": "'Different answers' means a difference in content or correctness, not only in wording", "kind": "missing", "changesAnswer": true, "resolvedBy": "State that the content or the correctness of the answers differs" },
+    { "text": "Larger models of one family are generally less sensitive to rephrasing, though not immune", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Sampling settings, system prompt and retrieval stay the same after the swap", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'Differ' refers to the exact text of the replies, which varies between almost any two runs with sampling", "answer": "A", "resolvedBy": "State that the content of the answers differs" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Sensitivity to phrasing is a property of language models in general, and a larger model of the same family shares the training approach, so the rate need not move.", "assumptions": ["Size and instruction tuning have no measurable effect on paraphrase consistency"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for some tasks or model pairs, but the usual expectation is some gain in robustness.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An instruction-tuned model follows the exact phrasing more closely, so small changes of wording can change the answer more.", "assumptions": ["Closer instruction following raises sensitivity to wording more than size lowers it"], "contradictsScenario": false, "standing": "wrong", "reason": "A person who does this work does not expect an upgrade in size and tuning to raise inconsistency as a rule.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A large tuned model understands that paraphrases mean the same thing and gives one answer.", "assumptions": ["The model is fully invariant to wording"], "contradictsScenario": false, "standing": "wrong", "reason": "No current language model is fully invariant to rephrasing.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A larger tuned model grasps intent better, so more paraphrases get the same answer, but probabilistic models remain sensitive to wording.", "assumptions": ["The difference concerns content", "Size and tuning improve robustness on average"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the general behavior of scaled and tuned models.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["different answers"],
+  "answerShownByForm": "D",
+  "findings": [
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "D, 'The answers still differ, but less often', is the only hedged, two-part answer and the moderate middle between 'as often as before', 'more often than before' and 'do not differ any more'. A reader with no software knowledge picks it: a bigger, better model helps but is not perfect.", "recommendation": "Give the other answers the same two-part, qualified form, for example by pairing each with a consequence or condition of equal detail." },
+    { "part": "setup", "category": "sufficient-information", "severity": "minor", "explanation": "'The larger model is instruction-tuned' does not say whether the small model was, so the player cannot tell if one thing or two things change.", "recommendation": "Add whether the small model was instruction-tuned." },
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "'Different answers' can mean different text or different content. Replies of a chatbot differ in text almost always.", "recommendation": "Say that the answers differ in what they state." }
+  ],
+  "verdict": "reword"
+}

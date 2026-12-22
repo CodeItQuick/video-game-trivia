@@ -1,0 +1,189 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264-5",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "ZAkzRIp8ERbj",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "intent": {
+        "learningObjective": "Know that AI coding assistance shows a larger productivity effect in controlled experiments than in field settings.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what a meta-analysis is"
+        ],
+        "essentialContext": [
+          "the vendor result comes from a controlled experiment",
+          "the developers do normal work on company code"
+        ],
+        "evidenceClaimIds": [
+          "ai_workflow-02"
+        ]
+      }
+    },
+    {
+      "position": 3,
+      "questionKey": "4BZR/sEJObnl",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose wrong code for a new API as a gap in the training data of the model.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a model has a training cutoff"
+        ],
+        "essentialContext": [
+          "the training cutoff is before the change",
+          "the model has no access to documentation"
+        ],
+        "evidenceClaimIds": [
+          "llm_fundamentals-80"
+        ]
+      }
+    },
+    {
+      "position": 4,
+      "questionKey": "L3eWT0xbzFaT",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "intent": {
+        "learningObjective": "Predict how stable the answers of a larger, instruction-tuned model are when a question is rephrased.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "what instruction tuning is"
+        ],
+        "essentialContext": [
+          "the new model is larger, instruction-tuned and of the same family",
+          "the difference is in the facts and not in the style"
+        ],
+        "evidenceClaimIds": [
+          "prompting-107"
+        ]
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "9bMVaRqJNZoo",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that tests regenerated after a behavior change can encode the old behavior.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what an assertion is"
+        ],
+        "essentialContext": [
+          "the change is intended and correct",
+          "the tests were written after the change",
+          "the model saw a comment with the old value",
+          "the tests fail"
+        ],
+        "evidenceClaimIds": [
+          "ai_code_review-69"
+        ]
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "da3p9hXdcrSa",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "intent": {
+        "learningObjective": "Judge how much a published privacy policy tells a buyer about the data practices of an AI vendor.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what a retention period is"
+        ],
+        "essentialContext": [
+          "the policies are for consumer chat products of six US developers"
+        ],
+        "evidenceClaimIds": [
+          "ai_governance-19"
+        ]
+      }
+    },
+    {
+      "position": 10,
+      "questionKey": "uR4ZcbKlaLG5",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging Share"
+      ],
+      "intent": {
+        "learningObjective": "Plan a vibe coding project with most of its prompts spent on repair.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what vibe coding is"
+        ],
+        "essentialContext": [
+          "the builders are students on Replit",
+          "the plan keeps 10 of 100 prompts for debugging",
+          "a study counted the prompts of students"
+        ],
+        "evidenceClaimIds": [
+          "vibe_coding-92"
+        ]
+      }
+    }
+  ]
+}

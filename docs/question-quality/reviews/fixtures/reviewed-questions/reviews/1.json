@@ -1,0 +1,51 @@
+{
+  "questionKey": "eLq8AWxT6nrk",
+  "promptVersion": "reviewer-brief-1",
+  "paraphrase": "A meta-analysis of 2019 to 2025 studies measured how AI coding help changes developer productivity. In which kind of setting or study was the measured effect bigger?",
+  "inferredObjective": "The player knows that the measured productivity gain from AI coding assistants depends on where it is measured, and probably that lab results overstate what teams see in real work.",
+  "givenInformation": [
+    "The source is a meta-analysis of studies from 2019 to 2025.",
+    "It pools 27 effect sizes.",
+    "The topic is how AI coding assistance changes developer productivity.",
+    "The effect was larger in one place than in another."
+  ],
+  "missingContext": [
+    "The comparison: larger than in what.",
+    "Which meta-analysis this is.",
+    "How productivity was measured, for example task time, output volume or delivery metrics."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Effects from tightly scoped tasks in controlled experiments are usually larger than effects measured in real work, where review, integration and context reduce the gain.",
+  "confidence": 0.6,
+  "defensibleAnswers": ["B", "D"],
+  "assumptions": [
+    "The comparison is between controlled experiments and field or production settings.",
+    "The meta-analysis follows the usual pattern that lab effects exceed field effects."
+  ],
+  "secondReadWords": ["larger", "effect sizes", "Production deployments"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"Where was the productivity effect larger?\" names no comparison. The answers hold two possible axes: open-source against enterprise settings, and controlled experiments against production deployments. A player can defend a larger effect on either axis, for example B or D.",
+      "recommendation": "Name the two things compared in the question, and keep only answers that fit that comparison."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"A meta-analysis of studies from 2019 to 2025\" does not identify the analysis or say what \"productivity\" measures. The player cannot know which moderator it reported and must guess from the general pattern.",
+      "recommendation": "Add one fact that says what was compared and how productivity was measured."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Open-source settings\" and \"Enterprise settings\" are organization types, \"Controlled experiments\" is a study design, and \"Production deployments\" reads as a release event and not as a place where an effect is studied.",
+      "recommendation": "Put all answers on one axis with one grammar."
+    }
+  ],
+  "verdict": "reword"
+}

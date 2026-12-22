@@ -1,0 +1,247 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "more than one run, see SKILL.md",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "CYezYcYUDdU6",
+      "setup": "Your company plans to give an AI coding assistant to its developers. A vendor shows you one controlled experiment. In it, developers finished a set task much faster with the assistant. Your developers will use it for their normal work on company code.",
+      "question": "What does research on AI coding assistants lead you to expect at your company?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About the same gain, because the experiment compared two similar groups of developers"
+        },
+        {
+          "label": "B",
+          "text": "A larger gain, because normal work repeats more code patterns than a set task"
+        },
+        {
+          "label": "C",
+          "text": "No gain, because the review of new code takes the time that developers save"
+        },
+        {
+          "label": "D",
+          "text": "A smaller gain, because gains in controlled experiments are larger than in normal work"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "PHPkEQrZ/AoU",
+      "setup": "Your team uses an internal Python library that is not public. Your coding assistant writes calls to library functions that do not exist.",
+      "question": "Which change helps the assistant most to write correct calls to the library?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Give the assistant the documentation of a similar library"
+        },
+        {
+          "label": "B",
+          "text": "Give the assistant the error messages of its calls"
+        },
+        {
+          "label": "C",
+          "text": "Give the assistant the library documentation"
+        },
+        {
+          "label": "D",
+          "text": "Give the assistant a list of the function names"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "X9kbBbMFAdnF",
+      "setup": "A library renamed its sign-in function in October 2025. In December 2025, a model writes code for this library and uses the old function name. The model has no access to the web or to documentation. You want to know if it saw the new name in training.",
+      "question": "Which fact about the model helps you most to decide?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Its answer when you ask about the new name"
+        },
+        {
+          "label": "B",
+          "text": "The date of its public release"
+        },
+        {
+          "label": "C",
+          "text": "The end date of its training data"
+        },
+        {
+          "label": "D",
+          "text": "The size of its training data"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "B1ghrfjTfTvT",
+      "setup": "Your chatbot states different facts when users ask one question in different words. You replace its small model with a larger model of the same family. Only the larger model is instruction-tuned, which means that it was also trained to follow requests.",
+      "question": "How often do you expect the stated facts to change with the wording now?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Less often, because a larger tuned model reacts less to the wording"
+        },
+        {
+          "label": "B",
+          "text": "More often, because a tuned model follows the exact wording"
+        },
+        {
+          "label": "C",
+          "text": "More often, because a larger model writes more varied text"
+        },
+        {
+          "label": "D",
+          "text": "As often as before, because both models learned from similar text"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "AMOAu1A+j9VE",
+      "setup": "You test an AI agent that can run tools. A guardrail outside the model blocks each tool call that breaks a rule. Your report counts only the rule violations that took effect, and it shows zero. Your manager wants to remove the guardrail.",
+      "question": "Which result tells you most about how the agent acts without the guardrail?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool calls that the guardrail checked"
+        },
+        {
+          "label": "B",
+          "text": "The tool calls that the guardrail blocked"
+        },
+        {
+          "label": "C",
+          "text": "The tool calls that the agent tried again after a failure"
+        },
+        {
+          "label": "D",
+          "text": "The plans that the agent wrote before each tool call"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "MM4VmNnskih0",
+      "setup": "LiveBench is a public benchmark for language models. It asks math, coding and reasoning questions. It adds new questions regularly, so that a model did not see them in training. When LiveBench came out in June 2024, your manager wanted a model with an overall score of 90 percent.",
+      "question": "How did the best models at that time compare with this target?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Most of them scored above the target"
+        },
+        {
+          "label": "B",
+          "text": "Only one of them scored above the target"
+        },
+        {
+          "label": "C",
+          "text": "All of them were less than 10 points below it"
+        },
+        {
+          "label": "D",
+          "text": "All of them were at least 20 points below it"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "Hw5dQgwrnxk7",
+      "setup": "In 2026, you ask coding agents to label 100 tickets as clear or ambiguous. Most labels are correct. The same agents then work on the ambiguous tickets. An agent can ask you a question at any time. You give no instruction about when to ask.",
+      "question": "What do the agents usually do with an ambiguous ticket?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They ask a question before they write code"
+        },
+        {
+          "label": "B",
+          "text": "They write two versions and let you choose"
+        },
+        {
+          "label": "C",
+          "text": "They write code and do not ask a question"
+        },
+        {
+          "label": "D",
+          "text": "They stop and report that the ticket is ambiguous"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "gczL9SThsTSy",
+      "setup": "An agent changes a discount from 10 to 15 percent, as the ticket asks. You check the new code, and it gives 15 percent. A language model then writes new tests. It reads the new code and the older project documents. Several of the new tests fail.",
+      "question": "What is the most likely cause of the failures?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tests round the prices differently from the code"
+        },
+        {
+          "label": "B",
+          "text": "The tests calculate the 15 percent discount incorrectly"
+        },
+        {
+          "label": "C",
+          "text": "The new code has a bug that your check did not find"
+        },
+        {
+          "label": "D",
+          "text": "The tests expect the result from before the change"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "FmBRqLK3Sg/U",
+      "setup": "In 2025, your colleague compares six US companies that develop AI models. For each one, your colleague reads the public privacy policy of its consumer chat product. The goal is a table of how each company stores and uses chats.",
+      "question": "What do you expect to find in the policies?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They differ only in how long the companies keep chats"
+        },
+        {
+          "label": "B",
+          "text": "They leave out important facts about the use of chats"
+        },
+        {
+          "label": "C",
+          "text": "They set a time limit for how long chats are kept"
+        },
+        {
+          "label": "D",
+          "text": "They exclude chats from model training by default"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "uR4ZcbKlaLG5",
+      "setup": "A student team has 100 prompts to build a web app on Replit, where an AI model writes the code. The plan keeps 10 prompts for debugging. A 2025 study counted the prompts of 19 students who built apps on Replit. It counted each request to find or fix an error as debugging.",
+      "question": "What number of debugging prompts does the study suggest for this plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 90 of the 100 prompts"
+        },
+        {
+          "label": "B",
+          "text": "About 10 of the 100 prompts"
+        },
+        {
+          "label": "C",
+          "text": "About 60 of the 100 prompts"
+        },
+        {
+          "label": "D",
+          "text": "About 30 of the 100 prompts"
+        }
+      ]
+    }
+  ]
+}

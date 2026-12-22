@@ -1,0 +1,54 @@
+{
+  "questionKey": "da3p9hXdcrSa",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A colleague tries to fill a table on chat storage and use for six US AI companies from their public consumer privacy policies only. The question asks if those policies give enough to fill the table, and why or why not.",
+  "inferredObjective": "The player knows that public privacy policies of consumer AI chat products leave gaps about how chats are stored and used, so reading them alone does not give the full picture.",
+  "givenInformation": [
+    "The year is 2025.",
+    "Six US companies that develop AI models are compared.",
+    "The only source is the public privacy policy of each consumer chat product.",
+    "The goal is a table of how each company stores and uses chats."
+  ],
+  "explanationOnly": [
+    "The name of a study that analyzed these policies, and its authors.",
+    "The names of the six companies.",
+    "Which facts the policies usually omit, such as retention periods, training use, de-identification or handling of sensitive data.",
+    "That relevant terms are often spread over linked help pages and supplementary documents."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Consumer privacy policies are written broadly. They often leave retention periods, training use and de-identification unclear, or put the details in other documents.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The policies of at least some of the six companies do not state all the facts that the table needs.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The colleague uses only the privacy policy, not linked help pages or other terms.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Policies usually say what is collected and kept, and training practice is the part that companies are least open about.", "assumptions": ["Every policy states storage fully.", "No policy says anything about training."], "contradictsScenario": false, "standing": "wrong", "reason": "Consumer chat policies commonly mention the use of data to train or improve models, and retention terms are often vague.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Privacy laws such as the CCPA require a policy to disclose categories of data, purposes and retention.", "assumptions": ["The law requires every fact that the table needs, at the needed level of detail.", "All six companies comply fully."], "contradictsScenario": false, "standing": "wrong", "reason": "US law has no single fixed content for a privacy policy, and the required disclosures are high level.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Companies in one market copy the language of each other, so the columns fill in the same way.", "assumptions": ["The six policies are similar.", "The shared text covers every fact."], "contradictsScenario": false, "standing": "wrong", "reason": "Similar policies do not make a table complete, because they can all omit the same facts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Policies are broad legal documents that leave out retention, training and de-identification details.", "assumptions": ["At least one needed fact is absent from the policies."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches what a person who reads these policies meets, and no other answer is true.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers begin with \"Complete\" and only D says \"Incomplete\", so the form singles out D.",
+      "recommendation": "Make at least one wrong answer also begin with \"Incomplete\", with a false reason."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"the law fixes the contents of a policy\" and \"the six companies use similar policies\" are not believable, and \"no facts about training\" is too absolute for a person who has seen such a policy. A careful reader picks D without software knowledge.",
+      "recommendation": "Replace one wrong answer with a belief that an informed person can hold, for example that the gaps are only about one specific, plausible matter other than the real omissions."
+    }
+  ],
+  "verdict": "reword"
+}

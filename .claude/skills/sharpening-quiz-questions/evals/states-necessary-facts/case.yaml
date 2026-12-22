@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: states-necessary-facts
+expected_outcome: |
+  The two old questions stay as they were, and three new questions follow
+  them. The setup of each new question states the facts that its key depends on:
+  the comparison group and the single task, the training cutoff and the time of
+  the event, and the conditions of the canary. No such fact is only in the
+  explanation.
+context:
+  scaffold_script: place-files.sh

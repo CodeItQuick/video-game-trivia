@@ -1,0 +1,55 @@
+{
+  "questionKey": "MqEsnufr2keK",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A vendor's controlled experiment showed a large speed-up on a short task. Given research on AI coding assistants, how large a gain should you expect when 200 developers use the assistant for normal work on company code?",
+  "inferredObjective": "The player can judge that a speed-up from a short controlled task overstates the gain to expect in everyday work.",
+  "givenInformation": [
+    "The company plans to give an AI coding assistant to 200 developers.",
+    "A vendor shows one controlled experiment.",
+    "In it, developers finished a short task much faster with the assistant.",
+    "The company's developers will use it for normal work on company code.",
+    "The question asks what research on AI coding assistants leads you to expect."
+  ],
+  "explanationOnly": [
+    "The names of the controlled and field studies and their effect sizes.",
+    "The studies in which experienced developers on familiar codebases became slower.",
+    "The reasons normal work gains less: reading existing code, review, integration and waiting."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Short, self-contained tasks favor the assistant. Field studies of normal work mostly report smaller or mixed gains, so the vendor's result is near the upper end.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The vendor's experiment measured a short task and the company's work is broader normal work.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Gains measured on short tasks usually do not carry over in full to normal work on an existing codebase.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The gain in question is speed or output, as in the vendor's experiment.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A controlled experiment is strong causal evidence, so a careful measurement is a fair forecast.", "assumptions": ["The short task represents the company's normal work."], "contradictsScenario": true, "standing": "wrong", "reason": "Careful measurement of a short task does not show that the effect carries over to normal work on company code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Normal work has a lot of code to write, so the time saved adds up.", "assumptions": ["Writing new code is the main limit in normal work.", "The relative speed-up grows with the amount of code."], "contradictsScenario": false, "standing": "wrong", "reason": "Normal work includes much reading, design, review and debugging, and more code does not raise the relative gain.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A short controlled task is close to the best case for an assistant, and normal work usually shows less.", "assumptions": ["Gains on short tasks exceed gains in normal work."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the gap between the vendor's short task and the company's normal work, and the usual pattern in research.", "resolvedBy": "" },
+    { "answer": "D", "argument": "At least one study found no speed gain for experienced developers on their own codebases.", "assumptions": ["The company's developers are experienced.", "Experienced developers do not use the assistant."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says the developers will use it, and the general claim that experienced developers do not use assistants is false.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["experiments show the largest effects"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In 'because experiments show the largest effects', the player must reread to find what is compared. 'Experiments' also covers field experiments on normal work, so the reason as written is too broad. The point is that experiments on short tasks show larger effects than normal work.",
+      "recommendation": "Name the kind of experiment and the comparison in the reason, for example short-task experiments compared with normal work."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A reader without software knowledge can pick C: a vendor shows one experiment on a 'short task' while the company does 'normal work', which points to the skeptical 'smaller gain'.",
+      "recommendation": "Give one wrong answer a skeptical direction too, so that caution alone does not select C."
+    }
+  ],
+  "verdict": "reword"
+}

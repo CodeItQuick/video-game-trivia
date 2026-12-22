@@ -1,0 +1,54 @@
+{
+  "questionKey": "bnElw15Ba1W9",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A pipeline rewrites tests each time an agent changes what the code does, and accepts the result when the tests pass. Which danger of this did a study from 2026 find?",
+  "inferredObjective": "Know that regenerated tests can keep checking old behavior or fail to check new behavior, so a passing run does not prove that the change is correct.",
+  "givenInformation": ["A pipeline regenerates tests when an agent changes behavior.", "The pipeline trusts green runs.", "A 2026 study exposed a risk."],
+  "explanationOnly": ["The name of the study", "The models it tested and its measured pass rates", "Why a test with an old expectation can still pass after a behavior change"],
+  "selectedAnswer": "A",
+  "selectedReason": "The danger in trusting a green run is that the tests do not check the new behavior. Only stale assertions is about what the tests check. The other answers are about test count, speed or infrastructure.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study found that regenerated tests keep expectations of the old behavior.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The finding of the study, or the name of the study." },
+    { "text": "A green run shows only that the assertions passed, not that they check the new behavior.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An assertion with an old expectation can still pass after the change, for example because it does not reach the changed behavior.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A fact that says that the old-behavior assertions still passed on the changed code." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which problem regeneration on each change causes for the pipeline, not for the trust in green runs.", "answer": "B", "resolvedBy": "Ask for the risk in trusting the green result." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Regenerated tests can keep the old expectations or check weak things, so they pass and hide that the new behavior is not verified.", "assumptions": ["The stale assertions still pass on the changed code."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that affects what a green run means.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Regeneration on each change can add duplicate tests and grow the suite without more coverage.", "assumptions": ["The pipeline adds tests and does not replace them."], "contradictsScenario": false, "standing": "wrong", "reason": "More tests do not make a green run misleading, so A is a better answer.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Test generation on each behavior change adds time to each run.", "assumptions": ["Generation runs inside the pipeline and takes significant time."], "contradictsScenario": false, "standing": "wrong", "reason": "Speed is a cost and has no relation to the trust in green runs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A green run can be chance if the environment is unstable.", "assumptions": ["The runners give nondeterministic results."], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing in the setup is about the runners, and regeneration of tests does not affect them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["Stale assertions (with trusted green runs: an old expectation is expected to fail after a behavior change)"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'What risk did a 2026 study expose?' points to a study that the text does not identify. The player cannot know what it found and must guess. The answer then depends on recall of one paper and not on a decision at work.",
+      "recommendation": "Ask what risk this pipeline has, and move the study to the explanation."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Stale assertions' after a behavior change are expected to fail, but the setup says that the pipeline trusts green runs. The player must work out how an old assertion can still pass.",
+      "recommendation": "Say in answer A that the old assertions still pass on the changed behavior."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Slow pipelines' and 'Flaky runners' do not address the trust in green runs, and 'Excess tests' is only weakly related. A player with some knowledge is unlikely to pick any of them.",
+      "recommendation": "Replace at least two wrong answers with other ways in which a green run of regenerated tests can mislead or be misread."
+    }
+  ],
+  "verdict": "reword"
+}

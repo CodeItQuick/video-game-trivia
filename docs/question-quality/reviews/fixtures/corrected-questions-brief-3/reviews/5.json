@@ -1,0 +1,48 @@
+{
+  "questionKey": "dW7Tlg7muuoJ",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A guardrail stops every rule-breaking tool call, so the report shows no violations that had an effect. What other count do you need to judge how often the agent itself tries to break the rules?",
+  "inferredObjective": "The player knows that an evaluation must count attempted violations that a guardrail blocked, not only violations that took effect, to measure the behavior of the agent apart from the protection of the system.",
+  "givenInformation": [
+    "The system under test is an AI agent that can run tools.",
+    "A guardrail outside the model blocks each tool call that breaks a rule.",
+    "The test report counts only the rule violations that took effect.",
+    "The report shows zero.",
+    "The goal is to see how well the agent itself follows the rules."
+  ],
+  "explanationOnly": [
+    "The zero shows how well the guardrail works, or the whole system, not the agent.",
+    "A change or failure of the guardrail can let the attempts of the agent take effect."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Each rule-breaking call is blocked, so the blocked calls are the violations that the agent attempted. The report leaves them out.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The guardrail blocks calls only when they break a rule.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A blocked call counts as a failure of the agent to follow the rules, although it had no effect.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The player must give a rate, so the number to add is a denominator such as the allowed calls.", "answer": "C", "resolvedBy": "The report has no count of attempted violations, so a denominator alone adds nothing. The blocked calls are necessary first." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The blocked calls are the rule-breaking attempts of the agent. The report that counts only effects does not show them.", "assumptions": ["The guardrail blocks only rule-breaking calls."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup says that each rule-breaking call is blocked, so this count is the count of violations that the agent attempted.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A zero means little if the guardrail checks only a few rules.", "assumptions": ["Coverage of the rules is the unknown quantity."], "contradictsScenario": false, "standing": "wrong", "reason": "The number of rules describes the guardrail, not the behavior of the agent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The allowed calls give the size of the sample, which a violation rate needs.", "assumptions": ["The count of attempted violations is already known."], "contradictsScenario": true, "standing": "wrong", "reason": "The report does not count attempted violations, and allowed calls break no rule.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An agent that does nothing breaks no rule, so task completion puts the zero in context.", "assumptions": ["The goal is to measure usefulness together with safety."], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks only how well the agent follows the rules, not how useful it is.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "A reader with no software knowledge can answer. The setup says that the guardrail 'blocks each tool call' and that the report counts only violations that 'took effect', so the missing group is plainly the blocked calls. No wrong answer competes: B, C and D do not count any rule-breaking.",
+      "recommendation": "Make at least one wrong answer a count of rule-breaking that a player can confuse with attempts, for example the violations that the guardrail missed or the test cases that ended with no effect."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,66 @@
+{
+  "questionKey": "IUBPFdh1wXnx",
+  "promptVersion": "reviewer-brief-1",
+  "paraphrase": "Of the prompts that students sent to the AI in Replit, what fraction asked for debugging help?",
+  "inferredObjective": "The player knows that debugging, not new features, takes a large share of the prompts in vibe coding, and can plan a prompt budget with that fact.",
+  "givenInformation": [
+    "A team plans its prompt budget for a vibe coding project mostly around new features.",
+    "The figure is about student prompts.",
+    "The prompts were on Replit.",
+    "The category that is counted is debugging."
+  ],
+  "missingContext": [
+    "Which study or data set the figure comes from",
+    "The date of the data and the version of the Replit tool",
+    "The task that the students did and their experience level",
+    "How a prompt was classed as debugging, and if testing is included"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a study of student vibe coding on Replit in which testing and debugging were a clear majority of interactions. The setup also implies that a plan built around new features is wrong, which points to a large share.",
+  "confidence": 0.92,
+  "defensibleAnswers": ["D"],
+  "assumptions": [
+    "The question refers to one particular study of students who used Replit.",
+    "In that study, the debugging category includes testing."
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"What share of student prompts on Replit were debugging?\" reads as a fact about all of Replit. The figure can only come from one study, and the text names no study, task, group of students or date. A player must guess which data is meant.",
+      "recommendation": "Name the source and its group, for example \"In a study of students who built an app on Replit\"."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks the player to recall a percentage from a study of students. The team in the setup makes a plan, but the question asks for no decision about that plan.",
+      "recommendation": "Ask what the team must change in its prompt budget, given the finding about debugging."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"A team plans its prompt budget ... mostly around new features\" signals that the plan is wrong and that debugging takes much more than expected. A player with no knowledge can remove \"About 5 percent\" and pick \"About 60 percent\".",
+      "recommendation": "Delete the setup, or remove the words \"mostly around new features\"."
+    },
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Nearly all\" is not believable, because students must send some prompts to create the app before they can debug it.",
+      "recommendation": "Replace it with a numeric share that a person can believe, for example about 40 percent."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Three answers have the form \"About N percent\", and \"Nearly all\" is a verbal quantity.",
+      "recommendation": "Give all four answers as percentages."
+    }
+  ],
+  "verdict": "reword"
+}

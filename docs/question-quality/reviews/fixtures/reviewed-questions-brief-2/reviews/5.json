@@ -1,0 +1,72 @@
+{
+  "questionKey": "2lThUqUJDMB8",
+  "promptVersion": "reviewer-brief-2",
+  "paraphrase": "A model that uses tools is under test, and a separate layer stops many of its rule-breaking actions. What information about the model does that layer keep you from seeing?",
+  "inferredObjective": "The player knows that an external guardrail can mask how often the model itself tries to break rules, so clean test outcomes do not show that the model behaves well without the guardrail.",
+  "givenInformation": [
+    "The guardrails are external to the model.",
+    "The model uses tools.",
+    "The guardrails block many rule violations, not necessarily all.",
+    "This happens during testing."
+  ],
+  "missingContext": [
+    "Whether the guardrails log or report the calls that they block.",
+    "What the tester observes: only the effects in the environment, or also the model's proposed tool calls."
+  ],
+  "explanationOnly": [
+    "Which guardrail product or method is used.",
+    "Any study that compared violation rates with and without guardrails.",
+    "The block rate."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A blocked action has no effect, so a tester who looks only at outcomes does not see that the model tried it. No other answer follows from blocking rule violations.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "defensibleAnswers": ["D"],
+  "assumptions": [
+    {
+      "text": "The tester does not see the blocked calls, because they are not logged or only the outcomes are examined.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what the tester measures, for example only the actions that take effect."
+    },
+    {
+      "text": "A blocked violation still shows a tendency of the model that matters to the tester.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "wrongAnswerConditions": [
+    { "answer": "A", "circumstances": "The guardrail wrongly blocks valid actions, so tasks that could succeed fail. This conceals success only in a loose sense and is not about rule violations.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "B", "circumstances": "The guardrail is a proxy that removes traffic from the tester's traces. The scenario does not suggest this.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "C", "circumstances": "The guardrail runs its own model calls that are left out of the cost report. The scenario does not suggest this.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "D is the only answer that shares a word and a topic with the setup ('rule violations' and 'Attempted violations'). A player who knows nothing about guardrails can match the words.",
+      "recommendation": "Remove the echo: describe the marked answer without the word 'violations', or give the other answers the same subject."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Successful tasks', 'Network traffic' and 'Token costs' have no link to blocking rule violations. No real person believes that a rule guardrail hides token costs.",
+      "recommendation": "Replace A, B and C with things about rule behavior that a tester can wrongly think are hidden."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'What do the guardrails hide from you?' assumes that blocked actions are not visible. Many guardrails log every blocked call, and then they hide nothing. The text does not say what the tester records.",
+      "recommendation": "Add one fact to the setup: the test records only the actions that take effect."
+    }
+  ],
+  "verdict": "reword"
+}

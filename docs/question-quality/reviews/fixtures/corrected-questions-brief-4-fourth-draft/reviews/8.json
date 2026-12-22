@@ -1,0 +1,57 @@
+{
+  "questionKey": "KsZrYLuWhhXl",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A discount was correctly changed from 10 to 15 percent. Tests that a language model wrote afterward fail in several cases. What is the likeliest reason?",
+  "inferredObjective": "The player knows that tests from a language model can assert outdated behavior, so a failing generated test does not prove that the code is wrong.",
+  "givenInformation": [
+    "An agent changed a discount from 10 to 15 percent, as the ticket asked.",
+    "The player checked the new code, and it gives 15 percent.",
+    "A language model then wrote new tests for this code.",
+    "Several of the new tests fail."
+  ],
+  "explanationOnly": [
+    "Why the model can expect 10 percent: old tests, documents or comments in its context, or a common value from training.",
+    "Any study on the tests that language models write after a code change."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The code is checked and correct, and the one thing that changed is the discount value. Several failures together fit tests that still expect 10 percent.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The model has some source for the 10 percent value, such as old tests, documents, comments or the old code.", "kind": "missing", "changesAnswer": true, "resolvedBy": "What the model reads when it writes the tests." },
+    { "text": "The player's check is correct, so the failures do not show a defect in the discount code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A test that expects 10 percent fails against code that gives 15 percent.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The model reads only the new code, so its expected values come from that code and the failures have a different cause, such as cases or behavior that it guessed.", "answer": "C", "resolvedBy": "A statement of what the model reads when it writes the tests." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated tests can share state, and then several of them fail together when they run in a certain order.", "assumptions": ["The tests share mutable state."], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the scenario suggests shared state or a change of run order.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The value changed from 10 to 15 and the code is correct, so tests that fail probably assert the old value from stale context.", "assumptions": ["The model has a source for the old value."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that uses the change in the scenario, and it explains several failures at one time.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A model often adds edge cases, such as rounding or an empty basket, and guesses a behavior that the code does not have.", "assumptions": ["The model reads only the new code.", "The model guesses the expected behavior of cases outside the ticket."], "contradictsScenario": false, "standing": "edge-case", "reason": "A case outside the ticket does not fail only because the ticket does not name it. The expected value must also be wrong, which the scenario does not suggest.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A model can invent inputs such as negative prices, and the code rejects them.", "assumptions": ["The code validates its inputs.", "The model does not know the valid inputs."], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the scenario mentions input rules, and a model that reads the code usually sees them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The facts of the setup: the value changed and the code is correct. The setup does not say what the model reads, which affects how likely the old value is.", "isStated": false, "changesAnswer": true, "resolvedBy": "What the model reads when it writes the tests." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"A language model then writes new tests for this code\" does not say what the model reads. A player can think that it reads only the new code, which gives 15 percent, and then there is no clear reason for tests that expect the old result.",
+      "recommendation": "Add one fact about the input of the model, for example that its context also holds project files that the agent did not update."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "Only answer B, \"before the change\", connects to the change from 10 to 15 percent. A reader with no software experience can pick it from the story.",
+      "recommendation": "Make one wrong answer refer to the change also, in a way that the checked code rules out."
+    }
+  ],
+  "verdict": "reword"
+}

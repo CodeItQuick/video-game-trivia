@@ -1,0 +1,54 @@
+{
+  "questionKey": "3OyIOo2fz+Ba",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A discount was correctly changed from 10 to 15 percent. A language model then wrote tests from the new code and older documents, and several fail. Why do they most probably fail?",
+  "inferredObjective": "The player knows that tests generated from outdated documents can assert the old behavior, so a failure can mean that the test is wrong and the code is right.",
+  "givenInformation": [
+    "The ticket asks for a change of a discount from 10 to 15 percent.",
+    "An agent made the change.",
+    "A check shows that the new code gives 15 percent.",
+    "A language model wrote new tests after the change.",
+    "The model read the new code and the older project documents.",
+    "Several of the new tests fail."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The code is checked as correct, and the model read older documents that probably still state 10 percent. Tests that take their expected values from those documents fail against 15 percent.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The older project documents state the 10 percent discount or results that follow from it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model took expected values from the documents and not only from the new code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The new code gives 15 percent.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A model that sees 10 percent in the documents and 15 percent in the code can think that both discounts apply, and then expect the two together.", "assumptions": ["The model reads the two values as two separate discounts."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup says that the discount changed. Nothing suggests two discounts, and a stale expected value is much more common.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The older documents describe the behavior before the ticket. Tests written from them expect that behavior and fail against the correct new code.", "assumptions": ["The older documents state the old discount."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the change, the checked code and the older documents, and it explains why several tests fail.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated tests can invent inputs that the code rejects.", "assumptions": ["The model ignored the input types and limits in the code that it read."], "contradictsScenario": false, "standing": "edge-case", "reason": "The model read the new code, and nothing in the setup is about inputs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated tests can share state and then fail in some run orders.", "assumptions": ["The tests share state.", "The run order exposes it."], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the setup suggests shared state or results that change between runs.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The clues of the setup: a changed value, checked code and older documents as a source for the tests.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "After a player reads the setup, no wrong answer is a strong choice. 'Inputs that the code does not accept' and 'the order in which they run' do not use the change or the documents. 'The old and the new discount together' needs a second discount that nothing suggests.",
+      "recommendation": "Replace C and D with causes that use the change or the two sources, for example a wrong calculation of the expected 15 percent result by the model."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'from 10 to 15 percent' and 'the older project documents' lead a careful reader without software knowledge directly to 'the result from before the change'.",
+      "recommendation": "Make the wrong answers use the same facts, so that the clue of the older documents does not point to only one answer."
+    }
+  ],
+  "verdict": "reword"
+}

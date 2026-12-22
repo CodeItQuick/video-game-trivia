@@ -14,8 +14,21 @@ because an insert renumbers everything after it.
 
 The answers are part of the key because two questions can share a stem.
 QUIZ-883 moved it from the server into the domain.
+
+An authored `id` wins over the content. An author writes it before a cosmetic
+edit, so the key stays the same when only the words change. ADR 0006.
 */
-export function questionKey(question: Pick<Question, 'message' | 'answer'>): string {
+export function questionKey(question: Pick<Question, 'message' | 'answer'> & Partial<Pick<Question, 'id'>>): string {
+    const id = question.id?.();
+    if (id) {return id;}
+    const key = textKey(question);
+    return key;
+}
+
+/**
+The hash of the stem and the answers, with no regard for an `id`.
+*/
+export function textKey(question: Pick<Question, 'message' | 'answer'>): string {
     const message = question.message();
     const answers = ANSWER_SLOTS.map(slot => question.answer(slot));
     const parts = [message, ...answers];

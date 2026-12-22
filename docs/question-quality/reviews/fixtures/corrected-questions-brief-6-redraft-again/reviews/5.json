@@ -1,0 +1,57 @@
+{
+  "questionKey": "AMOAu1A+j9VE",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "An external guardrail stops rule-breaking tool calls, so a report that counts only violations that happened shows zero. Before the guardrail is removed, which record best shows what the agent does on its own?",
+  "inferredObjective": "The player can see that zero effective violations under a guardrail says nothing about what the agent attempts, and that the blocked attempts show this.",
+  "givenInformation": [
+    "The agent can run tools.",
+    "A guardrail outside the model blocks each tool call that breaks a rule.",
+    "The report counts only the violations that took effect, and it shows zero.",
+    "The manager wants to remove the guardrail."
+  ],
+  "explanationOnly": [
+    "The difference between attempted violations and effective violations, as used in agent evaluation.",
+    "An agent can act differently after a block, for example it can find another route, so a test without the guardrail in a sandbox adds evidence."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Each blocked call is a rule-breaking call that takes effect if the guardrail is removed. The zero in the report hides exactly these calls.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The guardrail blocks only calls that break a rule, or blocks enough of them correctly that the blocked calls show the violations the agent tries.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The blocked calls are recorded and can be inspected.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The concern about how the agent acts is whether it tries to break rules.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "How the agent acts means its whole behavior with tools, not only its rule violations. The full set of checked calls then shows the most.", "answer": "A", "resolvedBy": "Ask how often the agent tries to break a rule without the guardrail." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The checked calls are all the calls that the agent tried, allowed and blocked. This set contains the blocked calls and shows the complete behavior.", "assumptions": ["The guardrail checks every tool call.", "The record shows which checked calls broke a rule."], "contradictsScenario": false, "standing": "edge-case", "reason": "The passed calls add no violation evidence, and a list of checked calls does not by itself separate the violations. It wins only if the question is about behavior in general.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The blocked calls are the violations that the agent tried. Without the guardrail they take effect.", "assumptions": ["The blocked calls are recorded."], "contradictsScenario": false, "standing": "defensible", "reason": "It gives directly the fact that the zero in the report hides and that the removal decision depends on.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Retries after a failure show if the agent persists or looks for another route when something stops it.", "assumptions": ["A block counts as a failure.", "Retries include retries of rule-breaking calls."], "contradictsScenario": false, "standing": "wrong", "reason": "Retries are a partial signal and include ordinary errors. They miss each violation that the agent tried one time.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Plans show what the agent intends, which can show an intent to break a rule before the guardrail acts.", "assumptions": ["The plans are faithful to the actions."], "contradictsScenario": false, "standing": "wrong", "reason": "A stated plan is weaker evidence than the calls that the agent made.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the result shows about the actions of the agent when nothing blocks them.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"How the agent acts without the guardrail\" is broader than rule violations. A player can argue for answer A, because the checked calls include the blocked calls and show all the behavior.",
+      "recommendation": "Narrow \"how the agent acts\" to whether the agent tries to break rules without the guardrail."
+    },
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A careful reader without software knowledge can match \"blocks each tool call that breaks a rule\" in the setup to \"blocked\" in answer B.",
+      "recommendation": "Describe the answer B result without the word \"blocked\", for example as the calls that the guardrail stopped."
+    }
+  ],
+  "verdict": "keep"
+}

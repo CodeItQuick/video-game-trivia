@@ -1,0 +1,50 @@
+{
+  "questionKey": "eLq8AWxT6nrk",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A pooled analysis of studies measured how AI coding help changes developer productivity. In which kind of study or setting was the measured effect bigger than in the others?",
+  "inferredObjective": "The player knows that the measured productivity gain from AI coding assistance depends on the study context, and that controlled experiments tend to show a larger gain than real-world work.",
+  "givenInformation": [
+    "The source is a meta-analysis of studies from 2019 to 2025.",
+    "It pools 27 effect sizes.",
+    "The effect is the change in developer productivity from AI coding assistance.",
+    "The question asks where that effect was larger."
+  ],
+  "explanationOnly": [
+    "The name and authors of the meta-analysis.",
+    "The size of the effect in each group.",
+    "The productivity measures, for example task time or pull requests."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Controlled experiments use small, well-defined tasks where assistance helps most. Field work includes review, integration and existing code, which reduce the measured gain.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The comparison is between controlled experiments and field or production studies, not between enterprise and open-source settings.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name the two groups that are compared, for example the study designs." },
+    { "text": "The meta-analysis found the pattern that is usual in this field, with larger effects under controlled conditions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "The moderator results of the meta-analysis." }
+  ],
+  "otherReadings": [
+    { "reading": "The question compares organization types: enterprise against open source.", "answer": "C", "resolvedBy": "State that the comparison is between study designs." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Real deployments give daily use on real work, so developers learn the tool and the gain can grow.", "assumptions": ["Long use in production raises the gain more than a lab task shows."], "contradictsScenario": false, "standing": "wrong", "reason": "Review, integration and existing code usually lower the measured gain in production compared with controlled tasks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Controlled tasks are short, new and self-contained, which is the best case for code generation.", "assumptions": ["The comparison is by study design."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what practitioners know about lab gains against field gains.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Company developers do much routine code and get tool support and training, so they gain more than open-source maintainers.", "assumptions": ["The comparison is enterprise against open source."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct only if the question compares organization types, which the text does not suggest or exclude clearly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Open-source work is public and measurable, and some studies show more contributions after assistant adoption.", "assumptions": ["Open-source studies show larger pooled effects than the other groups."], "contradictsScenario": false, "standing": "wrong", "reason": "Evidence for open source is mixed, with added review and rework load, so controlled experiments are a better answer.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "larger", "decidedBy": "The pooled effect of each group in the meta-analysis. The text does not say which groups are compared.", "isStated": false, "changesAnswer": true, "resolvedBy": "Name the comparison, for example study design." }
+  ],
+  "secondReadWords": ["larger", "Where", "effect sizes"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Where was the productivity effect larger?\" does not say larger than what. The answers hold two different comparisons, study design (production against controlled) and organization type (enterprise against open source). The player must guess which one is meant.",
+      "recommendation": "Name the comparison in the question, for example ask in which type of study the effect was larger, and make the four answers fit that one dimension."
+    }
+  ],
+  "verdict": "reword"
+}

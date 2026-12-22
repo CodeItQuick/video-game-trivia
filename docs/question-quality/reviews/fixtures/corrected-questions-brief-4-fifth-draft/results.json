@@ -1,0 +1,97 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264-7",
+  "promptVersion": "reviewer-brief-4",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 1,
+      "questionKey": "CYezYcYUDdU6",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The developers, the codebase and the kind of assistant are not so unusual that the gain disappears.",
+          "resolvedBy": "The experience of the developers with the codebase and the kind of assistant."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a speed gain from one controlled task does not carry over in full to daily work, and does not plan on the vendor's number.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "factual-correctness"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 8,
+      "questionKey": "3OyIOo2fz+Ba",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a model that writes tests can take expected values from out-of-date documents, so a failing new test can show a wrong expectation and not a defect in the code.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 9,
+      "questionKey": "FmBRqLK3Sg/U",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.94,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that consumer AI privacy policies are incomplete about data handling, so the policy alone does not tell you what happens to what you type, and cannot be assumed to protect it.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    }
+  ]
+}

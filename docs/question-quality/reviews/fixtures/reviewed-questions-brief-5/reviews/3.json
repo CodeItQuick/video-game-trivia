@@ -1,0 +1,55 @@
+{
+  "questionKey": "pGqXNeVmBzIo",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A language model produced failing code for an API that was released two months ago. What is the most probable cause of the failure?",
+  "inferredObjective": "The player knows that a model has a training cutoff, so it does not know an API released after that time and tends to invent or misuse it.",
+  "givenInformation": [
+    "A model writes code for an API.",
+    "The API was released two months ago.",
+    "The code fails."
+  ],
+  "explanationOnly": [
+    "Training data has a cutoff date that is typically months before the model is used.",
+    "Supplying the current API documentation in the context corrects the problem."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The only stated property of the API is that it is two months old. A model's training data usually ends more than two months before use, so the model has not seen the API.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The model's training cutoff is earlier than the API release two months ago.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The API documentation was not given to the model in the prompt or through a tool.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the model had only its own knowledge, with no documentation and no search tool." }
+  ],
+  "otherReadings": [
+    { "reading": "The model was given the new documentation or had web access, and the code still failed.", "answer": "A", "resolvedBy": "A statement that the model had no documentation and no search tool." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A short prompt can omit the API version, signatures or documentation, so the model guesses.", "assumptions": ["The prompt was short and omitted needed details."], "contradictsScenario": false, "standing": "wrong", "reason": "The scenario says nothing about the prompt, but it does state that the API is new, which points to missing model knowledge.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An API released two months ago is very likely after the training cutoff, so the model guesses names and signatures.", "assumptions": ["The training cutoff precedes the release.", "No documentation was supplied."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the failure with the fact that the setup gives.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A confusing API can lead any author to write code that fails.", "assumptions": ["The API has design faults."], "contradictsScenario": false, "standing": "wrong", "reason": "No fact suggests bad design, and the stated newness gives a better cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A model can decline some requests.", "assumptions": ["The model refused to use the API."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the model wrote code for the API, so it did not refuse.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "General knowledge of which cause is most probable given the age of the API.", "isStated": false, "changesAnswer": false, "resolvedBy": "The release age in the setup, together with knowledge of training cutoffs." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"The model refused to use new APIs\" is not credible: the setup says that the model writes code for the API, and a model cannot refuse APIs on the ground that they are new without saying so.",
+      "recommendation": "Replace D with a weaker but credible technical cause of the same failure."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"A model writes code for an API released two months ago\" does not say whether the model had the documentation or a search tool. A player can assume that it had neither.",
+      "recommendation": "Add that the model was given no documentation of the API."
+    }
+  ],
+  "verdict": "reword"
+}

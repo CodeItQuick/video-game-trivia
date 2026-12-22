@@ -1,0 +1,108 @@
+{
+  "questionKey": "pGqXNeVmBzIo",
+  "promptVersion": "reviewer-brief-2",
+  "paraphrase": "An AI model wrote code against an API that is only two months old, and the code does not work. What is the most probable cause?",
+  "inferredObjective": "The player knows that a model has a training cutoff, so it does not know APIs that were released after that date and can produce wrong code for them.",
+  "givenInformation": [
+    "A model writes code.",
+    "The target API was released two months ago.",
+    "The code fails."
+  ],
+  "missingContext": [
+    "Whether the model was given the documentation of the API, through the prompt or a search or retrieval tool.",
+    "The training cutoff of the model. A player can infer it, because cutoffs usually come more than two months before use.",
+    "The type of failure, such as an unknown method, a wrong parameter or a logic error."
+  ],
+  "explanationOnly": [
+    "The exact training cutoff date of the model.",
+    "The usual delay between a training cutoff and the release of a model."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A release two months ago is very likely after the training cutoff of the model, so the model guessed the names and signatures of the API.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "defensibleAnswers": ["B"],
+  "assumptions": [
+    {
+      "text": "The model is a language model with a fixed training cutoff.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The training cutoff of the model is earlier than the release of the API.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The model did not receive the documentation of the API in its context and did not use a tool to get it.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the model got only the task, with no documentation of the API."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The model had the API documentation in its context, and the code still failed. The cause is then something other than the training data.",
+      "answer": "C",
+      "resolvedBy": "A statement that the model had no documentation of the API."
+    }
+  ],
+  "wrongAnswerConditions": [
+    {
+      "answer": "A",
+      "circumstances": "The API has confusing or inconsistent behavior that causes errors even with its documentation available.",
+      "fitsScenario": false,
+      "equallyDefensible": false,
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "circumstances": "The model knows the API or has its documentation, but the prompt did not describe the task sufficiently.",
+      "fitsScenario": false,
+      "equallyDefensible": false,
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "circumstances": "The model declined to write the code. The setup says that the model wrote code, so this cannot occur.",
+      "fitsScenario": false,
+      "equallyDefensible": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The setup stresses \"released two months ago\" and only answer B is about time. A player with little knowledge can match the two and pick B.",
+      "recommendation": "Make at least one wrong answer also explain the failure through the newness of the API, for example a plausible but false belief about how models learn new releases."
+    },
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"The model refused to use new APIs\" contradicts the setup, in which the model writes the code. No player is likely to believe it.",
+      "recommendation": "Replace answer D with a cause that a real developer can suspect."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"The API is badly designed\" has no support in the setup, so a player removes it at once.",
+      "recommendation": "Replace answer A with a cause that relates to how the model produces code."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup does not say if the model had the documentation of the API. If it did, \"The API came after the model's training data\" is no longer the likely cause.",
+      "recommendation": "Add that the model got no documentation of the API."
+    }
+  ],
+  "verdict": "reword"
+}

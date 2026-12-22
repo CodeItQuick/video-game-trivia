@@ -1,0 +1,55 @@
+{
+  "questionKey": "CYezYcYUDdU6",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A vendor's experiment shows a large speed gain on one assigned task. According to research, what gain should you expect when your developers use the assistant for everyday work on company code?",
+  "inferredObjective": "The player knows that a speed gain from one controlled task does not carry over in full to daily work, and does not plan on the vendor's number.",
+  "givenInformation": [
+    "The company plans to give an AI coding assistant to its developers.",
+    "A vendor shows one controlled experiment.",
+    "In it, developers finished a set task much faster with the assistant.",
+    "The company's developers will use it for normal work on company code."
+  ],
+  "explanationOnly": [
+    "The name of the experiment and the size of its speed gain.",
+    "Results of field experiments at companies, which report smaller gains in output.",
+    "Studies of experienced developers on their own large codebases, which found little gain or a slowdown.",
+    "The effect of review and other work after the code is written on total delivery time."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Speed gains measured on a self-contained assigned task are larger than the gains seen in daily work, which includes existing code, review, and work other than writing code. Field evidence still shows some gain on average, or mixed results, so a smaller gain is the best expectation.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The vendor's set task is simpler and more self-contained than normal work on company code.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Research on normal work finds, on average, some gain that is smaller than the gain on a set task.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developers, the codebase and the kind of assistant are not so unusual that the gain disappears.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The experience of the developers with the codebase and the kind of assistant." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A controlled comparison of similar groups shows that the assistant caused the speed gain, so the company can expect it.", "assumptions": ["The set task represents the company's normal work."], "contradictsScenario": true, "standing": "wrong", "reason": "Similar groups support the causal claim for that task only. The setup says the company's use is normal work on company code, not the set task.", "resolvedBy": "" },
+    { "answer": "B", "argument": "More generated code means more review, and review is often the limit on delivery, so the saved time can disappear.", "assumptions": ["Review time grows by as much as the time saved, as a general rule."], "contradictsScenario": false, "standing": "edge-case", "reason": "This can occur in some teams, but research does not show that review cancels the gain in general.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Gains on short assigned tasks shrink in daily work with existing code, context and coordination, and field studies show this.", "assumptions": ["The vendor's experiment is a task study of the usual kind."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the difference between the task and the normal work that the setup describes, and with the research on that difference.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Company code has many repeated patterns that an assistant completes well, so daily work can gain more than one task.", "assumptions": ["Normal work is more repetitive than the set task.", "Repetition is the main source of the gain."], "contradictsScenario": false, "standing": "wrong", "reason": "Writing repeated code is only a part of daily work, and research does not show larger gains in daily work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["set task"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "factual-correctness",
+      "severity": "minor",
+      "explanation": "\"gains in controlled experiments are larger than in normal work\" contrasts two things that are not opposites. Some controlled experiments measure normal work at companies. The difference that the setup shows is between a set task and normal work.",
+      "recommendation": "In answer C, replace \"in controlled experiments\" with \"on set tasks\"."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"a set task\", the word \"set\" can be read as a group or as a verb before the reader understands that it means assigned.",
+      "recommendation": "Replace \"a set task\" with \"one assigned task\"."
+    }
+  ],
+  "verdict": "keep"
+}

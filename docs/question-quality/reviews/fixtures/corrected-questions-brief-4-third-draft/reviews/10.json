@@ -1,0 +1,48 @@
+{
+  "questionKey": "uR4ZcbKlaLG5",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A team has a budget of 100 prompts for an AI-built Replit app and reserves 10 for debugging. Based on a 2025 study of students' prompts, how many of the 100 should they expect to go to debugging?",
+  "inferredObjective": "The player knows that, when an AI writes the code, debugging (finding and fixing errors) takes a much larger share of prompts than a 10% plan allows.",
+  "givenInformation": [
+    "The team has 100 prompts to build a web app on Replit with an AI writing the code.",
+    "The plan keeps 10 prompts for debugging.",
+    "A 2025 study counted the prompts of 19 students who built apps on Replit.",
+    "The study counted each request to find or fix an error as debugging."
+  ],
+  "explanationOnly": [
+    "The year of the study, 2025.",
+    "The number of students, 19."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Studies of students who build with Replit's AI report that most prompts go to debugging and fixing rather than to new features or to code understanding. The share that I recall is well above one third, so about 60 of 100 fits best. 90 is implausibly high and 10 repeats the plan.",
+  "confidence": 0.65,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study referred to is one whose measured debugging share of prompts is near 60 percent. The setup gives only the year, the sample size and the platform.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "The measured share reported by the study." },
+    { "text": "The students' share of prompts carries over to this team's plan.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Debugging means each request to find or fix an error.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks how many prompts the study recommends that a team reserve, and the study only measured use.", "answer": "D", "resolvedBy": "Ask how many prompts went to debugging in the study, scaled to 100." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A careful team with small, clear requests gets few errors, so 10 percent is enough.", "assumptions": ["The study found a debugging share near 10 percent."], "contradictsScenario": false, "standing": "wrong", "reason": "People who build with AI code generators spend far more than a tenth of their prompts on errors, above all students.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Novices who build with an AI get into long repair loops, so nearly all prompts go to fixes.", "assumptions": ["The study found a debugging share near 90 percent."], "contradictsScenario": false, "standing": "wrong", "reason": "A finished app needs more than 10 prompts of 100 for features, design and questions.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Debugging is a large part of the work, but feature requests stay the majority, so about 30 percent is realistic.", "assumptions": ["The study found a debugging share near 30 percent."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is plausible for more experienced developers or another way to count, but the recalled student data shows a higher share with this broad definition.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Student studies of Replit report that debugging takes the majority of prompts, and the broad definition of each find or fix request raises the count.", "assumptions": ["The study found a debugging share near 60 percent."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees best with the reported finding that debugging dominates the prompts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["debugging prompts does the study suggest for this plan"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"What number of debugging prompts does the study suggest for this plan?\" implies that the study gives a recommendation. The setup says only that it counted the prompts of students.",
+      "recommendation": "Ask what number of debugging prompts matches the share that the study counted."
+    }
+  ],
+  "verdict": "keep"
+}

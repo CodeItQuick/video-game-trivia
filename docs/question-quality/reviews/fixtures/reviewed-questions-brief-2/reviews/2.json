@@ -1,0 +1,45 @@
+{
+  "questionKey": "gu7txBcOzAou",
+  "promptVersion": "reviewer-brief-2",
+  "paraphrase": "A model never saw our private Python library in training. Which of these does the most to help it write correct code that uses the library?",
+  "inferredObjective": "The player knows that a model cannot use an API it never learned unless the API information is put in its context, and that sampling settings and prompting style do not supply it.",
+  "givenInformation": [
+    "The library is a niche, internal Python library.",
+    "No public model was trained on it.",
+    "The goal is for a model to write code against the library.",
+    "The question asks for what helps most."
+  ],
+  "missingContext": [],
+  "explanationOnly": [
+    "Studies or benchmarks on retrieval-augmented code generation for private libraries.",
+    "How the documentation is retrieved (embedding search, keyword search or pasted by hand)."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The model lacks knowledge of the library, and only B puts that knowledge into the context. The other three change how the model samples, reasons or reads the task, and none of them tells it what the functions and signatures are.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "defensibleAnswers": ["B"],
+  "assumptions": [
+    { "text": "The model has not learned the library from any other source.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The library has API documentation that is accurate enough to retrieve.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The API is not already in the prompt or the open files.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "wrongAnswerConditions": [
+    { "answer": "A", "circumstances": "The API is already in the context and the only problem is random variation between outputs.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "C", "circumstances": "The longer description includes the library's signatures and usage examples, or the failures come from an unclear task and not from the unknown API.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "D", "circumstances": "The API is already known to the model and the task is hard because of its logic.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The setup says that no public model was trained on the library, and B is the only answer that gives the model anything about \"the library\". A player with general reasoning can match \"does not know the library\" to \"give it the library's documentation\" without any knowledge of how models work. A, C and D do not address the stated gap.",
+      "recommendation": "Replace one wrong answer with an option that also seems to supply library knowledge but does not, for example \"Naming the library and its version in the prompt\"."
+    }
+  ],
+  "verdict": "reword"
+}

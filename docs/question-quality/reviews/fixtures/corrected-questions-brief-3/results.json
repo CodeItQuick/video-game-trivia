@@ -1,0 +1,369 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264",
+  "promptVersion": "reviewer-brief-3",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 1,
+      "questionKey": "59yBaMC0F0nP",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a large speedup on a short controlled task does not carry over in full to everyday work on an existing codebase.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 2,
+      "questionKey": "Co4E68jg2/dJ",
+      "tags": [
+        "Code & Repository Context",
+        "API Documentation"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a model cannot know a private API from training, so the facts about that API must go into its context.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 3,
+      "questionKey": "O2VenwLuPaHS",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a model does not know about changes made after its training cutoff unless it gets current information.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 4,
+      "questionKey": "f2jRr/jzGHqY",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "'Different answers' means a difference in content or correctness, not only in wording",
+          "resolvedBy": "State that the content or the correctness of the answers differs"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "'Differ' refers to the exact text of the replies, which varies between almost any two runs with sampling",
+          "answer": "A",
+          "resolvedBy": "State that the content of the answers differs"
+        }
+      ],
+      "inferredObjective": "Know that a larger, instruction-tuned model can reduce sensitivity to phrasing but does not remove it, so a model upgrade alone does not fix the problem.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "guess-resistance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 5,
+      "questionKey": "dW7Tlg7muuoJ",
+      "tags": [
+        "Guardrails & Permissions",
+        "Tool Affordance"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.99,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [
+        {
+          "reading": "The player must give a rate, so the number to add is a denominator such as the allowed calls.",
+          "answer": "C",
+          "resolvedBy": "The report has no count of attempted violations, so a denominator alone adds nothing. The blocked calls are necessary first."
+        }
+      ],
+      "inferredObjective": "The player knows that an evaluation must count attempted violations that a guardrail blocked, not only violations that took effect, to measure the behavior of the agent apart from the protection of the system.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 6,
+      "questionKey": "ftbdai3gA0o0",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": false,
+      "defensibleCount": 0,
+      "strongestCompetitor": "D",
+      "confidence": 0.9,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "'2024' means the results near the LiveBench release in mid-2024, not the results at the end of 2024.",
+          "resolvedBy": "The month or the LiveBench release of the scores, for example at the release in June 2024."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The score is the global average over all categories, not the score of one category.",
+          "resolvedBy": "The words 'overall score'."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "best: Not stated. It can mean the highest LiveBench scores or the leading models in general, at any time in 2024.",
+          "resolvedBy": "The top LiveBench overall scores at a named date."
+        },
+        {
+          "reason": "no-answer",
+          "text": "B: It is true for mid-2024. By December 2024 the best model scored about 75 percent, to my knowledge, which is less than 20 points below 90. The scenario gives no month.",
+          "resolvedBy": "The month or the LiveBench release of the scores."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The best models at the end of 2024, when a reasoning model scored about 75 percent overall. Then none of the four answers is true.",
+          "answer": "D",
+          "resolvedBy": "The date or release of the scores."
+        },
+        {
+          "reading": "The score in one category, where some models scored much higher than the overall average.",
+          "answer": "C",
+          "resolvedBy": "The words 'overall score'."
+        }
+      ],
+      "inferredObjective": "The player knows that the best 2024 models scored far below 90 percent on a benchmark built to limit training contamination, so the target was not realistic.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "factual-correctness",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 7,
+      "questionKey": "Hw5dQgwrnxk7",
+      "tags": [
+        "Gaps & Clarification",
+        "Recognize Versus Act"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "You did not tell the agents, in the prompt or in project instructions, to ask before they code when a ticket is unclear.",
+          "resolvedBy": "A statement that the agents got no instruction about when to ask questions."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "usually: The typical observed behaviour of coding agents. No source or setting is named.",
+          "resolvedBy": "A statement that the agents run with no instruction about when to ask."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "You told the agents to ask when a ticket is unclear, because you set up the labelling and the question channel for that purpose.",
+          "answer": "D",
+          "resolvedBy": "A statement that the agents got no instruction about when to ask."
+        }
+      ],
+      "inferredObjective": "Knows that a coding agent that can recognize an ambiguous ticket usually does not ask for clarification on its own, and implements its own guess.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 8,
+      "questionKey": "187E7rBxkTuo",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The model had a source of the old 10 percent value, such as old tests, a comment, a document, the diff or the old code.",
+          "resolvedBy": "What the model received as input when it wrote the tests."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The model saw only the new code, so it cannot know about 10 percent, and the question asks for a general fault of generated tests such as shared state.",
+          "answer": "D",
+          "resolvedBy": "A statement that the model's input still mentions the 10 percent discount."
+        }
+      ],
+      "inferredObjective": "The player knows that model-written tests can assert outdated expected values, so a failing generated test does not prove that the code is wrong.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 9,
+      "questionKey": "DIP2pAqWvKdX",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "Knows that public privacy policies of AI chat products often do not state enough about retention and use of chats, so the policies alone cannot answer all such questions.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 10,
+      "questionKey": "lzwI2Tjru0wE",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging Share"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.75,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The share of error-fix prompts for this team matches what one study or data set measured. The text names no source, model or date, and the share depends on them.",
+          "resolvedBy": "Name the evidence for the share, with its date, for example a study of student prompts on Replit."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "A prompt to fix errors includes debugging and reports of broken behavior, not only prompts that paste an error message.",
+          "resolvedBy": "State what counts as a prompt to fix errors."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "most likely: Evidence about how novices use prompts in AI-written projects, which the text does not name.",
+          "resolvedBy": "Name the source of the measured share, or give a project fact that fixes it."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "How many prompts will the team use for errors if it follows its plan?",
+          "answer": "B",
+          "resolvedBy": "The words 'most likely' and the contrast with a plan show that the question asks for the real use. A word such as 'really' makes this clear."
+        }
+      ],
+      "inferredObjective": "The player knows that in AI-driven coding by novices, debugging takes a much larger share of prompts than teams plan, often more than half.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

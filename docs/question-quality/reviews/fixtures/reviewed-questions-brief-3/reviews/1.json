@@ -1,0 +1,75 @@
+{
+  "questionKey": "eLq8AWxT6nrk",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A pooled analysis of studies on AI coding assistants found a bigger productivity gain in one kind of context or study than in others. Which kind?",
+  "inferredObjective": "Know that productivity gains from AI coding assistance measured in controlled studies are larger than gains seen in real work, so a team does not expect lab figures on the job.",
+  "givenInformation": [
+    "The source is a meta-analysis of studies from 2019 to 2025",
+    "It pools 27 effect sizes",
+    "The outcome is the effect of AI coding assistance on developer productivity",
+    "The question asks where the effect was larger"
+  ],
+  "explanationOnly": [
+    "The name and authors of the meta-analysis",
+    "The size of the effect in each group",
+    "The productivity measures that were pooled, such as task time or merged pull requests",
+    "Whether the difference between the groups was statistically significant"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Controlled experiments use short, self-contained tasks with little existing context, review or integration work, so assistants usually show a larger gain there than in field settings.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The comparison is between controlled experiments and field or observational settings.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name the groups that the effect was compared across, for example study design or open-source against enterprise." },
+    { "text": "The result of this particular meta-analysis follows the usual pattern that lab effects are larger than field effects.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Identify the meta-analysis or state its moderator that was analyzed." },
+    { "text": "Controlled tasks are smaller and cleaner than production work, which favors an assistant.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Larger means a larger positive gain in productivity.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which of open-source and enterprise settings showed the larger effect.", "answer": "D", "resolvedBy": "State the comparison, for example by study design." },
+    { "reading": "Which deployment context of real work, not which study design, showed the larger effect.", "answer": "B", "resolvedBy": "State whether the groups are study designs or work settings." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Production deployments can include heavy daily use over months, so gains can accumulate as developers learn the tool.", "assumptions": ["The pooled production studies measured larger gains than the other groups"], "contradictsScenario": false, "standing": "wrong", "reason": "Review, integration and existing code usually reduce the measured gain in production, so controlled experiments are the better answer.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Enterprises run large randomized trials with licensed tools and support, and some report clear gains in merged work.", "assumptions": ["The comparison is between enterprise and open-source settings", "The enterprise effect was higher"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only if the analysis compared work settings and enterprise led, which the text does not suggest.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Short, well-specified lab tasks suit code generation and show the largest speed gains.", "assumptions": ["Study design was a moderator", "The pooled result follows the lab-over-field pattern"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what practitioners know about lab and field results, although the text does not name the comparison.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Open-source work has public, well-documented code that models know well, and field studies of it show more output after adoption.", "assumptions": ["The comparison is between open-source and enterprise settings", "The open-source effect was higher"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only under a comparison of work settings, and some studies of experienced open-source maintainers show small or negative effects.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "larger", "decidedBy": "The pooled effect size of the meta-analysis, but the groups compared are not stated", "isStated": false, "changesAnswer": true, "resolvedBy": "Name what the groups are and what they are compared against." }
+  ],
+  "secondReadWords": ["Where", "effect sizes"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"Where was the productivity effect larger?\" does not say larger than where. A comparison of study designs and a comparison of open-source against enterprise lead to different answers, and the unnamed meta-analysis cannot be identified.",
+      "recommendation": "Add the comparison to the question, for example the two kinds of study or setting that the meta-analysis compared."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The answers mix a study design (\"Controlled experiments\") with work settings (\"Enterprise settings\", \"Open-source settings\", \"Production deployments\"), and these groups overlap: an enterprise production deployment can be studied in a controlled experiment.",
+      "recommendation": "Use answers from one axis with no overlap."
+    },
+    {
+      "part": "answer C",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Controlled experiments\" is the only answer that names a research method, and a careful reader who knows that lab effects often exceed real-world effects picks it with no software knowledge.",
+      "recommendation": "Give at least one other answer that names a study method, so that C does not stand alone."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Where\" can mean a kind of study or a workplace, so a player reads it again against the answers.",
+      "recommendation": "Replace \"Where\" with the kind of group that is compared, such as study type or work setting."
+    }
+  ],
+  "verdict": "reword"
+}

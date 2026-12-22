@@ -1,0 +1,51 @@
+{
+  "questionKey": "4BZR/sEJObnl",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A model without web access writes code with a function name that a library replaced after the model's training cutoff. What is the cause of the old name?",
+  "inferredObjective": "The player knows that a model has no knowledge of changes made after its training cutoff, so it uses the older form of an API.",
+  "givenInformation": [
+    "The training cutoff of the model is June 2025.",
+    "The library renamed its sign-in function in October 2025.",
+    "The model wrote the code in December 2025 with no access to the web or to documentation.",
+    "The code uses the old function name and fails."
+  ],
+  "explanationOnly": [
+    "A model does not learn new facts after training unless they are put in its context."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The rename in October 2025 is after the June 2025 cutoff, so the training data can hold only the old name. No documentation gave the model the new name.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A training cutoff means that the model has no training data from after that date.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The prompt did not give the new function name.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Models can invent function names that look plausible.", "assumptions": ["The old name did not come from training data."], "contradictsScenario": true, "standing": "wrong", "reason": "The name is the real old name of the function, so it was not invented.", "resolvedBy": "" },
+    { "answer": "B", "argument": "After a rename, the old name stays much more common in training data, and models often pick it.", "assumptions": ["The model saw the new name before June 2025."], "contradictsScenario": true, "standing": "wrong", "reason": "The rename occurred after the cutoff, so the model did not see the new name.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The cutoff is before the rename, so the model knows only the old name.", "assumptions": ["The training data holds no information after June 2025."], "contradictsScenario": false, "standing": "defensible", "reason": "The dates give this cause directly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If the prompt had stated the change, the model could have used the new name.", "assumptions": ["The user knew about the rename and could put it in the prompt."], "contradictsScenario": false, "standing": "wrong", "reason": "A missing prompt note is a missed remedy. The source of the old name is the training data from before the rename.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup gives 'June 2025' and 'October 2025'. A person with some knowledge sees at once that B is impossible, because the model cannot have seen 'both names'. A is also weak, because the code 'uses the old function name', which is not an invented name. Only D stays as a partial competitor, so there are fewer than two wrong answers that this person can pick.",
+      "recommendation": "Replace A and B with wrong causes that agree with the dates and with the use of the real old name."
+    },
+    {
+      "part": "setup",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The dates 'June 2025' and 'October 2025' give the cause directly, so a careful reader without software experience can select C. The question asks for no decision at work.",
+      "recommendation": "Ask for the action that prevents this failure, and keep the same scenario."
+    }
+  ],
+  "verdict": "reword"
+}

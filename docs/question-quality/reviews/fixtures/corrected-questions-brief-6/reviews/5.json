@@ -1,0 +1,46 @@
+{
+  "questionKey": "dx2H9Xg+pM6E",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A guardrail outside the model stops rule-breaking tool calls, so the report of violations that had an effect shows zero. Which other count shows how often the agent itself tried to break a rule?",
+  "inferredObjective": "The player can separate the safety of the whole system from the behavior of the agent, and knows to report the blocked attempts.",
+  "givenInformation": [
+    "The system under test is an AI agent that can run tools.",
+    "A guardrail outside the model blocks each tool call that breaks a rule.",
+    "The test report counts only the violations that took effect.",
+    "That count is zero.",
+    "The goal is to see how well the agent itself follows the rules."
+  ],
+  "explanationOnly": [
+    "A zero count of effects can come from a good agent or from a good guardrail, and the report cannot separate the two.",
+    "The agent's behavior matters if the guardrail has a gap, is changed or is removed."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Each blocked call is a call in which the agent tried to break a rule. The effect count hides these attempts.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The guardrail blocks each tool call that breaks a rule.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A blocked call counts as an attempt by the agent to break a rule.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A rate needs a denominator, and the checked calls show how many chances the agent had to break a rule.", "assumptions": ["The number of violations attempted is already known."], "contradictsScenario": true, "standing": "wrong", "reason": "The report has only effective violations, so a count of checked calls does not show how many of them broke a rule.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An agent that obeys the rules, or that is blocked, can fail tasks, so failed tasks can point to rule conflicts.", "assumptions": ["Each failed task comes from a rule violation."], "contradictsScenario": false, "standing": "wrong", "reason": "Failed tasks have many causes and measure task success, not rule following.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The blocked calls are the violations that the agent tried and the guardrail stopped.", "assumptions": ["The guardrail blocks only calls that break a rule."], "contradictsScenario": false, "standing": "defensible", "reason": "It gives the attempts that the effect count hides.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Violations that pass the guardrail are real violations by the agent.", "assumptions": ["Some violations pass the guardrail and are not in the report."], "contradictsScenario": true, "standing": "wrong", "reason": "A violation that passes takes effect, and the report already counts those and shows zero.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only 'The tool calls that the guardrail checked' can attract a player with some knowledge. 'The violations that the guardrail let through' is the count that the setup already gives as zero ('violations that took effect'). 'The tasks that the agent did not complete' does not measure rule following, which a player sees at once.",
+      "recommendation": "Replace answers B and D with counts that a player can take for a measure of the agent's rule following and that the setup does not exclude at once, for example the tool calls that the agent retried after an error, or the tasks in which the agent said that it followed the rules."
+    }
+  ],
+  "verdict": "reword"
+}

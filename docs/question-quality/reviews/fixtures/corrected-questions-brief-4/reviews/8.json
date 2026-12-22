@@ -1,0 +1,57 @@
+{
+  "questionKey": "4EX9OTT4SbAA",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "The code was correctly changed to a 15 percent discount, but its comment still says 10 percent. A language model wrote tests after it read both, and several fail. What is the most probable reason?",
+  "inferredObjective": "The player knows that a language model can take a stale comment as the intended behavior and write tests that expect the wrong value.",
+  "givenInformation": [
+    "The ticket asks for a change of a discount from 10 to 15 percent.",
+    "The new code is correct.",
+    "The comment above the code still says 10 percent.",
+    "A language model reads the code and the comment and writes new tests.",
+    "Several of the new tests fail."
+  ],
+  "explanationOnly": [
+    "A language model can treat a comment as a statement of intent and prefer it over the code.",
+    "Research on the effect of outdated comments on tests that a model generates.",
+    "The advice to update or delete stale comments before a model generates tests."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The only conflict in the scenario is the stale comment. Tests that follow it expect 10 percent, and the correct code gives 15 percent, so they fail.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The tests run against the new 15 percent code.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A language model can use a comment as the source of the expected value, even when the code differs.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The code is correct.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If the change is not saved, the tests run against the old code, and tests that expect 15 percent fail.", "assumptions": ["The new code is not saved when the tests run.", "The tests expect 15 percent."], "contradictsScenario": false, "standing": "wrong", "reason": "No fact suggests an unsaved file, and the stale comment gives a direct cause.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The model reads a comment that says 10 percent and writes expected values from it. The correct code applies 15 percent, so the assertions fail.", "assumptions": ["The model takes expected values from the comment."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the stale comment and explains why correct code fails the tests.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A test that applies the discount to an already discounted price gets an expected value that does not match.", "assumptions": ["The model builds the expected values with a double discount."], "contradictsScenario": false, "standing": "wrong", "reason": "No fact suggests a double application.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models can make arithmetic or rounding errors in expected values, and 15 percent gives more fractional results than 10 percent.", "assumptions": ["The prices give fractional amounts.", "The model rounds differently from the code."], "contradictsScenario": false, "standing": "wrong", "reason": "No fact about prices or rounding is given, and the stale comment is a more probable cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The facts of the setup: the stale 10 percent comment is the only conflict that it describes.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"The tests run before the new code is saved\", \"apply the 15 percent discount two times\" and \"round the 15 percent discount incorrectly\" have no support in the setup and ignore the stale comment. A person with some knowledge of the work has no reason to pick one of them.",
+      "recommendation": "Replace one wrong answer with a belief that uses the scenario, for example that the tests expect the correct value but the model calculated the totals incorrectly."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"The comment above the code still says 10 percent\" and \"old discount of 10 percent\" match directly, so a careful reader without software experience finds the answer from the text.",
+      "recommendation": "Keep the setup, and add a wrong answer that also connects to the comment."
+    }
+  ],
+  "verdict": "reword"
+}

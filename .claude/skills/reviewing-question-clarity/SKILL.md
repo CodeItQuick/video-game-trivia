@@ -1,0 +1,440 @@
+---
+name: reviewing-question-clarity
+description: Use when a new or reworded multiple-choice question in domain/src/*-questions/*.ts needs a second opinion from a reader that cannot see the correct answer. Writes the blind form of each question, sends each one to a fresh agent that paraphrases it, picks an answer, defends all four and lists what is missing, checks each review against a schema, and only then reveals the key. A conflict or an ambiguity gets a second blind review. Then compares the objective that the reviewer inferred with the written intent of the question. Also use after a pass of sharpening-quiz-questions, when a player reports that a question is unclear or has two correct answers, or when a count of review results by bank, topic or defect category is necessary.
+---
+
+# Reviewing Question Clarity
+
+## Overview
+
+An author knows the key, so the author cannot read a question as a player does.
+In a bank file the key is always the slot `c`, so a reader of the file knows the
+answer from the field name. This skill gives each question to a reader that sees
+only what a player sees, and it records what that reader understood.
+
+The review does not prove that a key is correct or wrong. It finds a question
+that a competent reader misreads, cannot answer, or can answer from its form.
+
+## Place in the question workflow
+
+`docs/question-quality/workflow.md` shows the whole route. This skill is step 6.
+
+- **Owns:** the blind review of a question.
+- **Input:** one bank file, and the positions of its new or changed questions.
+- **Output:** one review for each question, as JSON, a `results.json` that joins the reviews to the key, a `second-results.json` for the questions with a second review, an `objective-results.json` for the questions with an intent, a `scope-results.json` for the questions with a claim, and an `explanation-results.json`.
+- **Next:** `sharpening-quiz-questions` for a `reword` or a `replace`, the user for an `escalate` or an open disagreement, and the end for a `keep` that agrees with the key.
+
+**Not for:** the words of a question (`sharpening-quiz-questions`), the link from
+a question to its evidence (`keying-a-bank-to-its-ledger`), or a survey bank,
+which has no key. When two requirements conflict,
+`docs/question-quality/precedence.md` decides.
+
+## Why the reviewer must be a fresh agent
+
+You probably wrote or read the question in this session, so you know the key and
+the reason for each word. A review from this session repeats what the author
+believes. A fresh agent has no history: it gets the reviewer brief and one
+question, and nothing else. Do not give it the bank file, the path of the bank,
+the ledger, a second question, an earlier review, or a sentence about why the
+question exists.
+
+Use one fresh agent for each question. A reviewer that reads ten questions of
+one bank learns the habits of the author, and the last review is not blind.
+
+## Process
+
+Work on **one bank file for each run**.
+
+### 1. Choose the questions
+
+Review each new or changed question one time or more. `git diff` on the bank file shows them. A
+whole file is too many for one run: a file of 100 questions is 100 agents.
+
+Each of them needs an `intent` before step 2, because step 2 copies it to
+`key.json`. If one has none, `sharpening-quiz-questions` writes it first.
+
+### 2. Write the blind form
+
+```
+cd domain
+npm run blind-questions -- src/<area>-questions/<file>.ts --out ../docs/question-quality/reviews/<area>-questions/<file> --only 12,13,14
+```
+
+The script writes two files to the folder. `blind.json` holds the setup, the
+question and the four answers of each question, in a shuffled order under the
+labels A to D. `key.json` holds the slot behind each label and the written intent. Each file records the
+seed, and `--seed <text>` repeats an order.
+
+**Do not open `key.json`.** Only the scripts of steps 5 to 7 read it.
+
+### 3. Send each question to a fresh agent
+
+Read `references/reviewer-brief.md`. For each question of `blind.json`, spawn one
+fresh agent. Its prompt is the brief, word for word, with two placeholders
+filled:
+
+- the one question object, copied from `blind.json`,
+- the output file: `<folder>/reviews/<position>.json`, as an absolute path. If the
+  path tells something about the question, such as "corrected", use a
+  neutral path and copy the file.
+
+Spawn the agents of one batch in one message, so that they run in parallel. Keep
+a batch to ten agents or fewer. Do not change the brief for one question. A
+change to the brief is a new `promptVersion`, and a result is comparable only
+with results of the same version.
+
+### 4. Check the reviews
+
+```
+node .claude/skills/reviewing-question-clarity/scripts/review-schema.mjs docs/question-quality/reviews/<area>-questions/<file>
+```
+
+The script fails when a review is missing, is not JSON, or does not fit the
+schema `REVIEW_SCHEMA` of that file. **Do not repair a review yourself.** You know
+more than the reviewer, and an edit puts that knowledge into the review. Delete
+the file, and send the question to a new fresh agent. If the second review also
+fails, report the question and the problem line.
+
+### 5. Reveal the key
+
+```
+node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+```
+
+The script runs the check of step 4 again, and it reads `key.json` only when each
+review passes. So each review is on disk before the key is revealed. It writes
+`results.json`, and it prints one line for each question and the counts.
+
+Under a question that **fails**, the script prints the reason and the information
+that resolves it. There are four reasons:
+
+- `assumption-missing`: the answer needs a fact that the text does not give and that a person who knows the subject cannot know, and the answer changes without it.
+- `comparison-undecided`: nothing states what decides "best", "most likely", "most effective" or "first", and another reasonable choice changes the answer.
+- `second-answer`: a second answer is `defensible` under the given facts.
+- `no-answer`: no answer is `defensible`.
+
+A stated fact, prior knowledge and an `edge-case` answer do not fail a question. The
+schema check rejects a `keep` on a question that fails, and a `keep` with a blocker
+or a major finding.
+
+The script also prints each other reading with the information that removes it, and
+each question that a person who does not know the subject can answer. Last, it names
+the questions that need a second review.
+
+### 6. Run a second review on each conflict
+
+One review does not decide the fate of a question. `reveal-reviews.mjs` asks for a
+second review when the first answer is not the key, the question fails, the verdict is
+`escalate`, a finding states a factual defect, or a blocker or major finding has the
+category `one-defensible-answer` or `sufficient-information`. If it names no question, go to step 7.
+
+For each named question, do step 3 again with a new fresh agent. Use the same brief
+and the same question object, and `<folder>/second-reviews/<position>.json` as the
+output file. Tell the agent nothing about the first review or the reason. Then run:
+
+```
+node .claude/skills/reviewing-question-clarity/scripts/compare-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+```
+
+The script checks the second reviews by the same schema. It prints the answer, the
+objective and the missing facts of both reviews, and it writes `second-results.json`.
+
+| Status | Means |
+|---|---|
+| `agreed` | The two reviews agree with each other and with the key, and neither fails the question |
+| `blocked` | Both reviews fail the question for the same answer, or the investigation found a defect. The question does not ship until the fix is in |
+| `to-investigate` | Any other conflict. The script exits 1 until the investigation is on disk |
+| `cleared` | The investigation found no defect |
+| `for-the-user` | The investigation did not decide |
+
+**Investigate each `to-investigate` question.** Read both reviews, the question and
+the claim in the ledger. You know the key here, and that is correct: this step is not
+blind. Write `<folder>/investigations/<position>.json`, and run the script again:
+
+```json
+{ "questionKey": "...", "cause": "fact-missing", "sameObjective": true, "explanation": "...", "fix": "..." }
+```
+
+`sameObjective` says if the two inferred objectives name one concept. A question that
+two readers read as two concepts is not clear, also when both chose the key. The script
+refuses `false` with a cause that clears the question. It prints both objectives for an
+`agreed` question too: if they name two concepts, treat the question as `reword`.
+
+| `cause` | Use it when | Status |
+|---|---|---|
+| `fact-missing` | The reviewers filled one gap with different assumptions | `blocked` |
+| `two-defensible-answers` | The given facts support a second answer | `blocked` |
+| `factual-defect` | The evidence does not support the key or a stated fact | `blocked` |
+| `evidence-unknown-to-reviewer` | The claim supports the key, and general knowledge leads to a different answer. The question tests the evidence, and that is valid | `cleared` |
+| `odd-review` | One review misread a fact that the text states. Quote the fact | `cleared` |
+| `open` | You cannot decide | `for-the-user` |
+
+Four rules hold for each investigation:
+
+- **A disagreement is not proof that the key is wrong.** It is the start of an investigation.
+- **Agreement is not proof that the key is correct.** The reviewers cannot see the evidence. If the ledger does not support the key, the cause is `factual-defect`, also when both reviewers chose the key.
+- **Do not reject a defensible answer because the author preferred another one.** The reason must be a fact of the text or of the ledger.
+- **Do not decide by a third review.** A vote hides the cause. Use `open`, and give the user both reviews.
+
+### 7. Compare the objectives
+
+```
+node .claude/skills/reviewing-question-clarity/scripts/compare-objectives.mjs --prepare docs/question-quality/reviews/<area>-questions/<file>
+```
+
+The script writes `objectives.json`: the objective that the reviewer inferred, next
+to the `intent` of the question. It refuses to run before step 5. It names each
+question with no intent, and nothing compares those. If you add an intent now, run
+step 2 again with the same `--only` and with `--seed` and the seed of `blind.json`.
+A different seed changes the labels under the finished reviews.
+
+Read `references/objective-brief.md`. Give the brief to one fresh agent, with the
+three paths filled: `objectives.json`, the description of the assessment types and the
+folder `comparisons/`. The agent also checks that the assessment type of the intent fits
+the question. This step is not
+blind, so one agent compares up to ten questions. Then check the result:
+
+```
+node .claude/skills/reviewing-question-clarity/scripts/compare-objectives.mjs docs/question-quality/reviews/<area>-questions/<file>
+```
+
+It writes `objective-results.json`, and prints each flag with an explanation and a
+fix. Do not repair a comparison yourself. Send it to a new agent.
+
+| Flag | Means |
+|---|---|
+| `different-concept` | The question tests something else than its written objective |
+| `different-type` | The assessment type of the intent does not fit the question. Correct the type in the intent, or change the question |
+| `vocabulary`, `reading`, `research-trivia` (rule QQ030) | The question tests a term, careful reading or a study result by accident |
+| `no-knowledge` | A person who does not know the subject can choose the answer |
+
+### 8. Act on each result
+
+| Result | What to do |
+|---|---|
+| The reviewer chose the key, the verdict is `keep`, and no line below fits | Nothing. |
+| The reviewer chose the key, and the verdict is `reword` | Give the findings to `sharpening-quiz-questions`. Review the new words in a new run. |
+| The verdict is `replace` | Give the findings to the Triage of `sharpening-quiz-questions`. |
+| The verdict is `escalate` | Give the review to the user. |
+| The status is `blocked` | Make the change that the line names, with `sharpening-quiz-questions`. An added fact is a material edit. Review the new words in a new run. |
+| The status is `for-the-user` | Give the user both reviews and the investigation. |
+| The comparison has a flag other than `no-knowledge` | Give the flag to `sharpening-quiz-questions`. If the written objective is the weak part, change the intent, and report the old one. |
+| The status is `agreed` or `cleared` | Use the lines above for the verdict of the first review. |
+
+### 9. Review the evidence and the explanation
+
+Do this when the words of the question no longer change. Run the
+[evidence scope review](#evidence-scope-review), then the
+[explanation review](#explanation-review). Each one uses new agents that see the key.
+Rule QQ031 of `npm run check-questions -- --since main` fails until the explanation is approved.
+
+### 10. Keep the results
+
+Commit the folder: `blind.json`, `key.json`, `reviews/`, `results.json`, and the
+files of steps 6 and 7. The counts read each `results.json`:
+
+```
+node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs --count docs/question-quality/reviews
+```
+
+It prints one group of counts for each version of the brief, and a question counts one
+time in a version. New words make a new `questionKey`, so a reworded question counts again. A group holds, by bank, by topic and by defect category: the questions reviewed, the
+questions where the reviewer chose an answer that is not the key, and the
+questions with a verdict that is not `keep`. A topic is a tag of the question. A
+defect category is one of the nine requirements of
+`docs/question-quality/precedence.md`.
+
+## The review
+
+One review is one JSON object. `REVIEW_SCHEMA` in `scripts/review-schema.mjs` is
+the schema: each field is required, and no other field is allowed.
+
+| Field | Holds |
+|---|---|
+| `questionKey` | The key of the question, from `blind.json` |
+| `promptVersion` | The version of the brief: `reviewer-brief-6` |
+| `paraphrase` | The question in the words of the reviewer |
+| `inferredObjective` | What the question appears to test |
+| `givenInformation` | The facts that the text gives |
+| `explanationOnly` | The facts that make a good explanation, and that the answer does not need |
+| `selectedAnswer`, `selectedReason`, `confidence` | The label that the reviewer chose, the reason, and a number from 0 to 1 |
+| `answerableWithoutKnowledge` | `true` when a careful reader who never worked with software can find this answer |
+| `assumptions` | Each thing that the answer needs: `text`, `kind` (`stated`, `prior-knowledge` or `missing`), `changesAnswer`, `resolvedBy`. The only place for a missing fact |
+| `otherReadings` | Each other reasonable reading: `reading`, the `answer` that it leads to, `resolvedBy` |
+| `answerDefenses` | Each of the four answers one time: `answer`, `argument`, `assumptions`, `contradictsScenario`, `standing` (`defensible`, `edge-case` or `wrong`), `reason`, `resolvedBy` |
+| `strongestCompetitor` | The label of the best answer after the selected one |
+| `comparisons` | Each comparing word of the question: `word`, `decidedBy`, `isStated`, `changesAnswer`, `resolvedBy` |
+| `secondReadWords` | The words that need a second read |
+| `answerShownByForm` | The label that the form alone shows, or `""` |
+| `findings` | For each defect: `part`, `category`, `severity`, `explanation`, `recommendation` |
+| `verdict` | `keep`, `reword`, `replace` or `escalate` |
+
+## When the brief changes
+
+A change to `references/reviewer-brief.md` is a new `promptVersion`. Measure it
+before you keep it:
+
+1. Run steps 2 to 5 on the two files in `docs/question-quality/fixtures/`: `reviewed-questions.ts` holds ten defective questions, and `corrected-questions.ts` holds a corrected version of each one. Use a new output folder for each.
+2. Give each review, and the `defects` of its fixture with `visibleBlind: true`, to a fresh grader. The grader says which defects the review names.
+3. Compare the count with the version before. `reviewer-brief-1` named 9 of 11 on 2026-12-22, and a plain prompt named 8 of 11.
+   A second grader compared version 1 with `reviewer-brief-2` on 2026-12-22: each named 10 of 11, and each had 8 in `findings`.
+   A third grader compared version 2 with `reviewer-brief-4` on 2026-12-22: 9 and 10 of 11, with 8 and 9 in `findings`.
+   A fourth grader compared version 4 with `reviewer-brief-6` on 2026-12-22: 10 and 9 of 11, with 9 and 8 in `findings`. The one difference, a scenario that adds nothing, is a borderline decision of the grader.
+4. Count the verdict `keep` in each set. See the table.
+
+A change to `references/objective-brief.md` is a new `OBJECTIVE_PROMPT_VERSION`.
+Swap the written objective of some questions in a copy of `objectives.json`, and
+count how many swaps the new brief flags. `objective-brief-1` flagged 5 of 5, and
+none of the 5 objectives that were not swapped. Version 2 adds the assessment type.
+In two runs on the ten corrected questions, with five types swapped in each,
+`objective-brief-2` flagged 10 of 10 swapped types. It also flagged 2 of 10 original
+types, of questions 9 and 10, and those two flags look correct.
+
+| Brief, on 2026-12-22 | `keep` on the defective ten | `keep` on the corrected ten |
+|---|---|---|
+| `reviewer-brief-2` | 0 | Not measured |
+| `reviewer-brief-3` | 0 | 0, first draft (`corrected-questions-brief-3`) |
+| `reviewer-brief-4` | 1 | 4, second draft (`corrected-questions-brief-4`) |
+| `reviewer-brief-4`, after a third draft of the six others | Not measured again | 6: the 4, and 2 of the six (`corrected-questions-brief-4-third-draft`) |
+| `reviewer-brief-4`, after a fourth draft of the last four | Not measured again | 7: the 6, and 1 of the four (`corrected-questions-brief-4-fourth-draft`) |
+| `reviewer-brief-4`, after a fifth draft of the last three | Not measured again | 9: the 7, and 2 of the three (`corrected-questions-brief-4-fifth-draft`) |
+| `reviewer-brief-4`, one new run of all ten on the fifth draft | Not measured again | 8 (`corrected-questions-brief-4-fifth-draft-again`) |
+| `reviewer-brief-5`, dropped | 1 | 7, fifth draft (`corrected-questions-brief-5`) |
+| `reviewer-brief-6` | 0 | 3, fifth draft (`corrected-questions-brief-6`) |
+| `reviewer-brief-6`, after a redraft of four | Not measured again | 10: see below (`corrected-questions-brief-6-redraft`) |
+
+The rows with "after" a draft are the work loop and not a measure of the brief, because the new drafts
+answer the findings of the reviews. The target of QUIZ-1264 is eight, and the loop reached
+it on the fifth draft. Expect more than one draft for most questions.
+
+**Compare `reviewer-brief-6` with the row of 8, and not with the row of 9.** Both read the
+same text one time. Version 6 asks for two credible wrong answers, as `distractor-rules.md`
+does. Version 4 asked for one, and the fifth draft was written for that rule. Version 6
+gave a `major` finding on `distractor-quality` to corrected questions 2, 3, 5 and 8, and
+the same finding again in a second run of those four. QUIZ-1276 then
+gave those four new wrong answers.
+
+**The row of 10 is the work loop too.** Each of the four redrafts got `keep` in two runs of
+two, after one to five drafts. Questions 4, 9 and 10 got `reword` in the first run and
+`keep` in the second, on the same text, so one run is not a stable verdict. Run a question
+again before you change it for one `major` finding. Questions 1, 6 and 7 have one run.
+
+**When a setup removes each wrong answer, new wrong answers do not help.** In questions 3
+and 5, the reviewers rejected each new set until the question asked something else: which
+fact settles the diagnosis, and which result informs a decision. In question 5, wrong
+answers from the same test run then stayed credible.
+
+**Version 5 was dropped because it missed the defect that it was written for.** It said
+that a wrong answer "must be a weaker answer to the same problem", and reviewers then
+excused weak answers. On defective question 2, whose wrong answers have no relation to the
+question, it gave a `major` finding on `distractor-quality` in 2 of 5 runs. Versions 4 and
+6 gave it in 5 of 5. Version 6 asks the reviewer to count the credible wrong answers.
+
+**The flag `answerableWithoutKnowledge` does not separate the sets.** Version 4 set it on
+7 of the defective ten and on 7 of the corrected ten. Do not act on the flag alone. Act
+on a `major` finding.
+
+## Evidence scope review
+
+This review asks if a question says more than its ledger row, or something else. A
+reference that resolves (rule QQ029 of `npm run check-questions`) is not proof of
+agreement. The agent of this review sees the key, so it is not part of the blind
+review: never give it a blind question, and never give a blind reviewer a file of
+this review.
+
+1. Prepare the input. `--only` takes the positions of the new and changed questions.
+
+   ```
+   node .claude/skills/reviewing-question-clarity/scripts/evidence-scope.mjs --prepare domain/src/<area>-questions/<file>.ts --out docs/question-quality/reviews/<area>-questions/<file>/scope --only 12,13
+   ```
+
+   The script writes `scope.json`: each question with its correct answer, and each
+   claim with its grade and its boundary. The claims come from `evidenceClaimIds`. If
+   that list is empty, they come from the ledger rows that name the question as `key`.
+   The script names each question with no claim. Report those, because nothing reviews them.
+
+2. Read `references/evidence-scope-brief.md`. For each question of `scope.json`, spawn
+   one fresh agent with the brief, word for word, the question object, and the output
+   file `<folder>/scope-reviews/<position>.json`. Give it no explanation and no known defect.
+
+3. Check the reviews. Do not repair one yourself. Send the question to a new agent.
+
+   ```
+   node .claude/skills/reviewing-question-clarity/scripts/evidence-scope.mjs <folder>
+   ```
+
+The script writes `scope-results.json`. It exits 1 when a question fails. A question
+fails when one of the population, the conditions, the outcome, the direction, the limits
+or the certainty is `wider` than the evidence or `different` from it. Read the ledger row,
+then give the fix to `sharpening-quiz-questions`. If the row is the weak part, use
+`evidence-based-practice-questions`.
+
+A change to the brief is a new `SCOPE_PROMPT_VERSION`. Run question 8 of both files in
+`docs/question-quality/fixtures/` two times before you keep it. `evidence-scope-brief-1`
+failed the defective version in 2 of 2 runs on 2026-12-22, for its conditions, and
+passed the corrected version in 2 of 2.
+
+## Explanation review
+
+This review is part of step 9, when the words of the question no longer change. It
+finds an explanation that contradicts the key, or that belongs to an earlier version
+of the question. The reviewer sees the key. So never give this review to the agent of
+a blind review, and never give a blind reviewer `explanations.json`.
+
+1. Write the input. The command refuses while the blind review of the folder is not recorded.
+
+   ```
+   cd domain
+   npm run explanation-input -- src/<area>-questions/<file>.ts --out ../docs/question-quality/reviews/<area>-questions/<file> --only 12,13,14
+   ```
+
+2. Read `references/explanation-brief.md`. For each question of `explanations.json`,
+   spawn one fresh agent with the brief, word for word. Fill the question object and
+   the output file, `<folder>/explanation-reviews/<position>.json`, as an absolute path.
+3. Check the reviews. Do not repair a review yourself. Send it to a new agent.
+
+   ```
+   node .claude/skills/reviewing-question-clarity/scripts/explanation-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+   ```
+
+| Status | Means | What to do |
+|---|---|---|
+| `approved` | Each of the eight checks passes | Nothing |
+| `revise` | The explanation is true, and it leaves out something that a player needs | Change the explanation, and review it again |
+| `blocked` | The explanation contradicts the key, or it is stale. The script exits 1 | The question does not ship until the explanation is correct and reviewed again |
+
+The script adds each status to `explanation-results.json`. Commit that file with
+`explanations.json` and `explanation-reviews/`. The approval belongs to
+`explanationKey`, a hash of the setup, the question, the answers and the explanation.
+So each rewrite removes the approval, also a cosmetic one that keeps the `id`. Rule
+QQ031 of `npm run check-questions -- --since main` fails a new or changed question that
+has no explanation or no approval.
+
+`explanation-brief-1` read four questions one time each on 2026-12-22. It blocked the
+two whose explanation was changed to be contradictory or stale. Of the two that were not
+changed, it approved one and gave `revise` to the other.
+
+## The report
+
+Give the user:
+
+- the bank file, the positions and the seed,
+- for each question: the verdict, and whether the reviewer chose the key,
+- each conflict of step 6, with its cause and its status,
+- each blocked question, with the change that resolves it,
+- each question for the user, with both reviews,
+- each flag of the comparison, and each question with no written objective,
+- each question whose words are outside its evidence, and each question with no claim,
+- the status of each explanation,
+- each question that failed the schema two times,
+- what you did not review.
+
+## Common mistakes
+
+- **You review the question yourself.** You know the key. Only a fresh agent is blind.
+- **You paste the question from the bank file.** The slot `c` shows the key. Copy the object from `blind.json`.
+- **You add a helpful sentence to the brief.** "This one is about the training cutoff" tells the reviewer the missing fact, and the review cannot find it.
+- **You open `key.json` to see how the reviews are doing.** Then you read each later review with the key in mind. Wait for step 5.
+- **You repair a review that fails the schema.** Send the question to a new agent.
+- **You treat a disagreement as a wrong key.** Investigate it. Step 6 lists the causes.
+- **You treat agreement as proof.** A reviewer that chose the key from its form also agrees. Read `answerShownByForm` and the `guess-resistance` findings.

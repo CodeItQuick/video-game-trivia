@@ -1,0 +1,247 @@
+{
+  "bank": "fixtures",
+  "file": "reviewed-questions.ts",
+  "seed": "quiz-1223",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "eLq8AWxT6nrk",
+      "setup": "A meta-analysis of studies from 2019 to 2025 pools 27 effect sizes on how AI coding assistance changes developer productivity.",
+      "question": "Where was the productivity effect larger?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Production deployments"
+        },
+        {
+          "label": "B",
+          "text": "Enterprise settings"
+        },
+        {
+          "label": "C",
+          "text": "Controlled experiments"
+        },
+        {
+          "label": "D",
+          "text": "Open-source settings"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "gu7txBcOzAou",
+      "setup": "Your team uses a niche internal Python library that no public model was trained on.",
+      "question": "What most helps a model write code against it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Asking the model to think step by step"
+        },
+        {
+          "label": "B",
+          "text": "Retrieving the library's API documentation"
+        },
+        {
+          "label": "C",
+          "text": "A lower sampling temperature"
+        },
+        {
+          "label": "D",
+          "text": "A longer description of the task"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "pGqXNeVmBzIo",
+      "setup": "A model writes code for an API released two months ago, and the code fails.",
+      "question": "What most likely made the new-API code fail?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The model refused to use new APIs"
+        },
+        {
+          "label": "B",
+          "text": "The prompt was too short to describe the task"
+        },
+        {
+          "label": "C",
+          "text": "The API is badly designed"
+        },
+        {
+          "label": "D",
+          "text": "The API came after the model's training data"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "Sac+I00YpEVJ",
+      "setup": "You move from a small chat model to a larger instruction-tuned one in the same family.",
+      "question": "What happens to stability across rephrased questions?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It becomes perfect"
+        },
+        {
+          "label": "B",
+          "text": "It gets worse"
+        },
+        {
+          "label": "C",
+          "text": "It improves, imperfectly"
+        },
+        {
+          "label": "D",
+          "text": "It stays the same"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "2lThUqUJDMB8",
+      "setup": "External guardrails block many rule violations by a tool-using model during testing.",
+      "question": "What do the guardrails hide from you?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Attempted violations"
+        },
+        {
+          "label": "B",
+          "text": "Network traffic"
+        },
+        {
+          "label": "C",
+          "text": "Token costs"
+        },
+        {
+          "label": "D",
+          "text": "Successful tasks"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "onvnG+F5tzjh",
+      "setup": "You keep a contamination-limited benchmark fresh with monthly questions from new sources.",
+      "question": "How did top 2024 models score on it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Near 100 percent"
+        },
+        {
+          "label": "B",
+          "text": "Exactly at chance"
+        },
+        {
+          "label": "C",
+          "text": "Above 95 percent"
+        },
+        {
+          "label": "D",
+          "text": "Below 70 percent"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "IF6rlqPailMG",
+      "setup": "Your evaluation asks agents to label tickets as clear or ambiguous, and they score well.",
+      "question": "On live ambiguous tickets, what do they mostly do?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask reliably"
+        },
+        {
+          "label": "B",
+          "text": "Proceed anyway"
+        },
+        {
+          "label": "C",
+          "text": "Ask too often"
+        },
+        {
+          "label": "D",
+          "text": "Refuse tasks"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "bnElw15Ba1W9",
+      "setup": "Your pipeline regenerates tests whenever an agent changes behavior, then trusts green runs.",
+      "question": "What risk did a 2026 study expose?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Flaky runners"
+        },
+        {
+          "label": "B",
+          "text": "Slow pipelines"
+        },
+        {
+          "label": "C",
+          "text": "Stale assertions"
+        },
+        {
+          "label": "D",
+          "text": "Excess tests"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "4B7LZ2/hNgUX",
+      "setup": "Procurement compares AI vendors by reading their published privacy policies.",
+      "question": "What did an analysis of six frontier developers' policies find?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "All gave complete retention details"
+        },
+        {
+          "label": "B",
+          "text": "All excluded chat data from training"
+        },
+        {
+          "label": "C",
+          "text": "All deleted chats after 30 days"
+        },
+        {
+          "label": "D",
+          "text": "Policies often lacked essential details"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "IUBPFdh1wXnx",
+      "setup": "A team plans its prompt budget for a vibe coding project mostly around new features.",
+      "question": "What share of student prompts on Replit were debugging?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 25 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 5 percent"
+        },
+        {
+          "label": "C",
+          "text": "Nearly all"
+        },
+        {
+          "label": "D",
+          "text": "About 60 percent"
+        }
+      ]
+    }
+  ]
+}

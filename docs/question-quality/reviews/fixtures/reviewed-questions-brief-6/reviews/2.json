@@ -1,0 +1,54 @@
+{
+  "questionKey": "gu7txBcOzAou",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A model never saw your internal Python library in training. Which step helps it most to write correct code that uses the library?",
+  "inferredObjective": "The player knows that a model needs the relevant information in its context when training did not give it that knowledge, and that prompt or sampling changes do not supply it.",
+  "givenInformation": [
+    "The team uses a niche internal Python library.",
+    "No public model was trained on the library.",
+    "The goal is that a model writes code against the library."
+  ],
+  "explanationOnly": [
+    "A model cannot reliably recall the API of a library that was not in its training data, and tends to invent function names and parameters.",
+    "Documentation retrieved into the context gives the model the real signatures and usage at inference time."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The model lacks knowledge of the library, and only retrieval of the API documentation gives it that knowledge.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "API documentation for the library exists and is reasonably accurate.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The documentation is not already in the model's context.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Retrieved text is placed in the model's context, so the model can use it.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A detailed task description can name the functions to call and the behavior wanted, which reduces guesses.", "assumptions": ["The longer description includes details of the library API."], "contradictsScenario": false, "standing": "wrong", "reason": "The answer describes the task, not the library, so the gap in the model's knowledge stays.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The model was not trained on the library, so the documentation supplies the names, signatures and usage that it needs.", "assumptions": ["Documentation exists."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that gives the model the missing knowledge.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A lower temperature makes the output more conservative and less varied.", "assumptions": ["The errors come from sampling randomness."], "contradictsScenario": true, "standing": "wrong", "reason": "Lower temperature cannot produce knowledge that the model does not have.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Step-by-step reasoning can improve the logic of generated code.", "assumptions": ["The main difficulty is reasoning, not knowledge of the API."], "contradictsScenario": true, "standing": "wrong", "reason": "Reasoning does not reveal the API of an unknown library.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the step improves the correctness of code that calls the library. The setup implies the criterion through the missing training data.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that \"no public model was trained on\" the library. \"A longer description of the task\", \"A lower sampling temperature\" and \"Asking the model to think step by step\" give the model no information about the library, so a player with some knowledge rejects all three at once.",
+      "recommendation": "Change at least two wrong answers to steps that also try to give the model knowledge of the library but work less well than retrieval of the API documentation."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Retrieving the library's API documentation\" is the only answer that mentions the library, and it repeats the word \"library\" from the setup. The form points to B.",
+      "recommendation": "Make the wrong answers refer to the library too."
+    }
+  ],
+  "verdict": "reword"
+}

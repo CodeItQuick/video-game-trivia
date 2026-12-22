@@ -1,6 +1,6 @@
 ---
 name: sharpening-quiz-questions
-description: Use when revising or authoring multiple-choice question banks in domain/src/*-questions/*.ts (RawQuestion format: a, b, c, e are displayed, c is the only correct answer, no partial credit). Use it especially when the correct answer is guessable from length, phrasing, or tone rather than knowledge, when questions read like a textbook quiz instead of a conversational self-assessment, or when distractors are all equally easy/hard to eliminate.
+description: "Use when revising or authoring multiple-choice question banks in domain/src/*-questions/*.ts (RawQuestion format: a, b, c, e are displayed, c is the only correct answer, no partial credit). Use it especially when the correct answer is guessable from length, phrasing, or tone rather than knowledge, when questions read like a textbook quiz instead of a conversational self-assessment, or when distractors are all equally easy/hard to eliminate."
 ---
 
 # Sharpening Quiz Questions
@@ -13,11 +13,14 @@ Multiple-choice question banks written in one pass tend to leak the answer throu
 
 Take a flag near the boundary as a prompt to look, not a verdict. If `c` cannot be trimmed inside the shape the other options use (see Option Parallelism), leave the length alone and sharpen a distractor instead, or accept the flag. Contorting `c` to satisfy this gate is what breaks the other two.
 
-**Confirmed baseline:** running `scripts/answer-length-stats.mjs` against this repo's own `software-testing-questions/*.ts` files showed `c` and `d` averaging 2x the word count of the wrong answers, with every question flagged. This is the default failure mode, so assume it's present until measured otherwise.
+**Confirmed baseline:** running `scripts/answer-length-stats.mjs` against this repo's own `software-testing-questions/*.ts` files showed `c` averaging 2x the word count of the wrong answers, with every question flagged. This is the default failure mode, so assume it's present until measured otherwise.
 
-**Answer format:** a question carries exactly four answers: `a`, `b`, `c` and `e`, shuffled before display. `c` is the only correct one. There is no partial credit.
+**Answer format:** a question carries exactly four answers: `a`, `b`, `c` and `e`, shuffled before display. `c` is the only correct one. There is no partial credit. The slots `d` and `f` do not exist: `RawQuestion` in `domain/src/questioners/tiered-questioner.ts` has no such field, so the build rejects them.
 
-**Explanation field:** a question may also carry an optional `explanation`, one short paragraph saying why `c` is correct and why the other three are not. It is shown after the player answers, right or wrong. It is optional per question, so a bank without it behaves exactly as before. When you write or revise one, the two Hard Constraints below apply to it as they do to any other text, and keep it out of the length comparison: it is prose, not an option.
+- Valid: `a: 'Runner bug'   b: 'Timing jitter'   c: 'Leftover data'   e: 'Duplicate coverage'`
+- Invalid: the same four with `d: 'Overlapping assertions'` and `f: 'Missing dependency'` added. The app never shows them.
+
+**Explanation field:** write an `explanation` for each question that you write or change: one short paragraph that says why `c` is correct and why the other three are not. The app shows it after the player answers, right or wrong. An old question without one still works, so the type does not require it. Rule QQ031 of `npm run check-questions -- --since main` fails a new or changed question with no explanation, or with one that no review approved for the present words. The explanation review of `reviewing-question-clarity` gives that approval, after the blind review. When you write or revise an explanation, the two Hard Constraints below apply to it as they do to any other text, and keep it out of the length comparison: it is prose, not an option.
 
 ## Scope
 
@@ -26,7 +29,8 @@ stem, the options, the `explanation`, and `tags` when a tag is wrong.
 
 **Out:** everything else. This skill does not add or delete a question, does not
 reorder a bank, and does not touch `domain/src/*-questioner.ts`,
-`docs/research/practice/`, the quiz registry, or any test. A ledger reference is
+`docs/research/practice/` (except a `Questions` cell of a claim that the question
+uses), the quiz registry, or any test. A ledger reference is
 `file#index`, so a reorder silently re-points a citation at another question.
 
 **Out of scope, and owned elsewhere:** wiring a bank into a quiz belongs to
@@ -38,6 +42,31 @@ dimension set, and that repetition stays inside the file you started on. To
 revise a second file, prompt first and start again. A run that walks a directory
 produces a diff nobody can review.
 
+## Place in the question workflow
+
+`docs/question-quality/workflow.md` shows the whole route from a research claim
+to a reviewed question. This skill is step 4.
+
+- **Owns:** the words of a question and its answers.
+- **Input:** one bank file, and the claim that each question keys. `keying-a-bank-to-its-ledger` owns that link.
+- **Output:** the revised `RawQuestion` text of that file, and the gate counts before and after.
+- **Next:** the checks of step 5 on that page. After them comes the blind review of
+  `reviewing-question-clarity`, which reads each new or changed question with no key.
+
+**When two rules conflict, `docs/question-quality/precedence.md` decides.** The
+order is: factual correctness, exactly one defensible answer, sufficient
+information, comprehension, practical relevance, distractor quality, resistance
+to guesses, brevity, consistent style. A lower requirement never overrides a
+higher one. Report a conflict that you cannot resolve. Do not pick silently.
+
+Three edits are never allowed, whatever a gate reports:
+
+- Do not remove necessary context to reach a word count. Use a wider format, or
+  report the flag.
+- Do not change a fact to make a sentence easier to read. Split the sentence.
+- Do not write a defective distractor to reach an answer length. Filler, a
+  changed meaning, and an answer that is also true are all defects.
+
 ## Hard Constraints
 
 These are not dimensions to trade off against each other. Every question must satisfy both, on every pass.
@@ -46,6 +75,9 @@ These are not dimensions to trade off against each other. Every question must sa
 
 The colon is the same tell wearing a different hat, and banning only the em dash just moves the habit: `Snapshot testing: saving output and flagging later changes` sitting beside three options of the form `X testing, since it <verb>` marks itself without being read. A colon is fine when every option uses one. It is a leak when only `c` does, so `scripts/option-parallelism.mjs` checks for it directly.
 
+- Valid: `c: 'Snapshot testing, since it saves output and flags later changes'`, beside three options of the same form.
+- Invalid: `c: 'Snapshot testing: saving output and flagging later changes'` or `c: 'Snapshot testing — it saves output'`, beside the same three.
+
 **2. Explain the technical terms a candidate needs in order to understand the question.** The quiz measures judgement, not vocabulary recall. A candidate who knows the practice but not your name for it should still be able to answer.
 
 - Gloss the term inline, in the fewest words that carry it: "a mock, a scripted stand-in object", "the build server that runs the suite on every change", "a race condition, where the result depends on which operation lands first".
@@ -53,6 +85,8 @@ The colon is the same tell wearing a different hat, and banning only the em dash
 - **Never gloss the term the question is testing.** If the stem describes snapshot testing and asks what it is called, defining it in the stem hands over the answer. Same for "What is a test fixture?" Gloss the *supporting* terms only.
 - **Do not gloss a term inside a distractor if the gloss makes it self-evidently wrong.** That converts a real distractor into a free elimination. Gloss it once in the stem, then let all four options use it bare.
 - Product and tool names that carry no load (Postgres, `new Date()`) need no gloss. Terms load-bearing for the reasoning do.
+- Valid: `setup: 'Your suite uses a mock, a scripted stand-in object, for the payment service.'` The question then tests what the team does with it.
+- Invalid: `question: 'What is a mock?'` with the gloss `a scripted stand-in object` in the setup. The gloss is the answer.
 
 ## Option Parallelism
 
@@ -73,10 +107,16 @@ Three rules:
 2. **Match the voice.** If the others are active, `c` is active. Passive voice in one option is almost always the scar of a length edit.
 3. **Match the opening.** All four should open the same way: all bare verbs, or all `A/An <noun>`, or all full clauses. Mixing one in is the tell.
 
+The block above is the invalid example for rule 2. A `c` that says `so` where the others say `since` is the invalid example for rule 1, and a `c` that opens with a bare verb is the one for rule 3. The valid `c` for that block keeps the connector, the voice and the opening of the other three:
+
+```
+c: 'Property-based testing, since it checks rules against generated inputs'
+```
+
 `scripts/option-parallelism.mjs` measures all three, plus the colon rule from Hard Constraint 1. Two narrowings keep it from firing on everything, and both matter:
 
 - It flags only the **odd one out**, so three options must agree and one must not. Four different shapes are fine. Variety is not a tell; a lone deviation is.
-- It flags only when the odd one out is **`c`**. A wrong answer that stands out gives nothing away, and a clean category error is often supposed to look different. Only the correct answer differing from all three wrong ones lets a candidate pick it without reading it.
+- It flags only when the odd one out is **`c`**. A wrong answer that stands out does not show the key. Only the correct answer differing from all three wrong ones lets a candidate pick it without reading it.
 
 Without the second narrowing the gate reports 30/40 on this repo and is useless. With it, 7/40, all real.
 
@@ -89,23 +129,108 @@ Answer-length parity pushes every gloss, qualifier and hedge out of `c` and into
 Four rules, drawn from the ASD-STE100 style this repo uses elsewhere:
 
 1. **Split the setup from the question.** Scenario sentences first, the interrogative last and alone. Never fold the question into the same sentence as the facts it depends on.
-2. **25 words maximum per sentence.** There is no cap on sentence count, so split rather than compress. Three 12-word sentences beat one 36-word sentence.
-3. **One subordinate clause per sentence, and no appositives.** `A test breaks after you rename a private helper method, one nothing outside the class calls, even though the feature behaves the same.` carries three ideas at once. Give each its own sentence.
-4. **Condition before action.** "After the rename, a test breaks", not "A test breaks after the rename". The reader should never have to revise a picture already built.
+   - Valid: `setup: 'You rename a private helper method. A test breaks.'` then `question: 'What does the break tell you?'`
+   - Invalid: `What does it tell you when a test breaks after you rename a private helper method?`
+2. **25 words maximum per sentence.** A `setup` has no cap on sentence count, so split rather than compress. Three 12-word sentences beat one 36-word sentence. The `question` stays one sentence, and `short-form-stats.mjs` flags a second one in each format.
+   - Valid: `setup: 'Your team ships once a month. Each release takes two days of manual checks.'` then `question: 'Which change shortens the release most?'`
+   - Invalid: the same facts in one sentence of 30 words that ends with the question.
+3. **One subordinate clause per sentence, and no appositives.**
+   - Valid: `setup: 'You rename a private helper method. Nothing outside the class calls it. A test breaks, and the feature behaves the same.'`
+   - Invalid: `A test breaks after you rename a private helper method, one nothing outside the class calls, even though the feature behaves the same.` It carries three ideas at once.
+4. **Condition before action.** The reader should never have to revise a picture already built.
+   - Valid: `After the rename, a test breaks.`
+   - Invalid: `A test breaks after the rename.`
 
 A gloss required by Hard Constraint 2 still belongs in the stem. Give it its own sentence rather than bolting it onto the scenario.
 
+## Language, Structure and Context
+
+Six reference files hold the rules for what a question says and what an edit
+keeps. **Read all six before you write or reword a question.** Each rule in them
+has an example that is valid and one that is not.
+
+**A new question names its assessment type in `intent.assessmentType`.** Pick the type
+before you write the setup, because each type needs different facts there.
+
+| File | Read it for | The rules, in short |
+|---|---|---|
+| `references/assessment-types.md` | The kind of thinking that the question tests | One type for each question: an action, a cause, a limit of an idea, a result, a conclusion or a size. What the setup of each type must give, and how each type fails. `examples/assessment-types.ts` has three complete questions for each type. |
+| `references/language-rules.md` | The sentences | Complete sentences. No fragment made by compression, no double negative, no pronoun with two possible referents, no abbreviation that the audience does not know. One term for one thing. Each answer reads naturally after the question. A definition does not reveal the key. Behavior that a person can observe, and not an abstract noun. No lesson is necessary. |
+| `references/structure-rules.md` | What the question asks | The circumstances come first. One task and one objective. The question names the decision, prediction, diagnosis or measurement that it wants. It states the constraints that matter, and holds no second problem. It is clear with the answers hidden. Each sentence of a setup adds a fact. |
+| `references/distractor-rules.md` | The wrong answers | Each wrong answer fits the scenario and answers the question. Two or more are credible to a player with part of the knowledge. None is absurd, a joke or a term from another subject, and an easier one still relates to the objective. The four answers share grammar, detail and units. The key is not the only answer of its kind. No padding. Each of `a`, `b` and `e` has a rationale in `intent.distractors`. |
+| `references/intent-and-identity.md` | What an edit keeps | Read the `intent` of the question first, and write one from the old words if there is none. Keep the objective, the necessary context, the assessment type and the tier, or report the new value and the reason. Call each edit cosmetic or material. Before a cosmetic edit of the question or an answer, pin the key in an `id`. A material edit removes the `id`, or writes a new one when only the setup changes, and asks for a new evidence check or review. |
+| `references/context-checklist.md` | The facts that the answer needs | The dates for a time order. The training cutoff for what a model knows. The version of an API, or the conditions of a system. What was recorded. The baseline, the measure or the objective. Answerable alone. No necessary fact first in the explanation. |
+
+No gate measures these rules. `It improves, imperfectly` passes each script and
+fails rule 2 of the language rules. When one of these rules and a word count
+conflict, the rule wins: use a wider format from Three Formats.
+
+## Three Formats
+
+A question has one of three formats. Pick the format that the objective needs
+before you write. The gates then measure the question against that format.
+
+| Format | Use it when | Setup words | Words in each answer | Total words |
+|---|---|---|---|---|
+| Short form | The answer is one action or one magnitude | 22, at most 35 | 1 to 5, at most 8 | 50, at most 75 |
+| Standard | An answer needs a clause to mean one thing | 35, at most 60 | 3 to 10, at most 15 | 80, at most 120 |
+| Scenario | The answer depends on several facts of a workplace case | 60, at most 100 | 3 to 15, at most 25 | 120, at most 180 |
+
+The first number is the recommended value. A question past it gets a warning,
+and the command exits 0. The second number is the maximum. A question past it
+gets a flag, and the command exits 1. For a flag, shorten the question, give it a
+wider format, or record an exception with its reason in the `exceptions` list of
+`scripts/word-budgets.json`. That file holds every number of this table, and
+`question-friction.mjs` and `short-form-stats.mjs` read it. The total counts the
+setup, the question and the four answers. It leaves out the explanation, the
+citations and the intent.
+
+State the format in the question: `format: 'standard'` or `format: 'scenario'`.
+A question with no `format` is measured as short form when each answer has three
+words or fewer, and as standard if not.
+
+**Do not pick the short form to make a question short.** `It improves,
+imperfectly` has three words and no clear meaning. If an answer needs 12 words to
+mean one thing, use the standard format and write the 12 words.
+
+```
+format:   'standard',
+setup:    'A flaky test passes and fails on the same code. Each night, your team
+           can run a flaky-test detector on only one part of the suite.'
+question: 'Where does the detector find the most flaky tests?'
+a: 'The tests that run on the slowest build agents'
+b: 'The tests that are the oldest in the suite'
+c: 'The tests that a recent commit added or changed'
+e: 'The tests that cover the most code'
+```
+
+`examples/formats.ts` holds this example, a scenario example and the three
+short-form shots, in a form that the gates read. Each one passes the gates of its
+format. Short form: `short-form-stats.mjs` and `question-friction.mjs`. Standard
+and scenario: those two, and `answer-length-stats.mjs`, `option-parallelism.mjs`
+and `stem-stats.mjs`.
+
 ## Short-Form Rules
 
-Some banks use the short form: **`setup` carries the scenario, `question` is one sentence, and every answer is one to three words.** `domain/src/software-testing-questions/junior-tester.ts` is the reference. Gate it with `scripts/short-form-stats.mjs`; the three prose gates above do not apply, because at three words voice, connector and length deviation stop existing.
+In the short form, **`setup` carries the scenario, `question` is one sentence, and every answer is one to five words.** Without `format: 'short'`, the gates read a question as short form only when each answer has three words or fewer. `domain/src/software-testing-questions/junior-tester.ts` is the reference. Gate it with `scripts/short-form-stats.mjs`; the three prose gates above do not apply, because at three words voice, connector and length deviation stop existing.
 
 The failure mode this form actually has is **two options that mean the same thing**, so the question has no single answer. Five rules:
 
-1. **Two answer shapes only.** *Next move* — the answer is a 1-3 word action. *Calibration* — the answer is a magnitude. Both still measure how far a belief sits from the research findings, which prose distractors used to carry.
-2. **Never a pure vocabulary item.** "Which term is this?" is what the short form degrades into if unwatched. Symptom-to-cause is allowed only when all six cause names are genuinely disjoint. "Shared state" and "Order dependence" are not.
+1. **Two answer shapes only.** *Next move* — the answer is an action of 1 to 5 words. *Calibration* — the answer is a magnitude. Both still measure how far a belief sits from the research findings, which prose distractors used to carry.
+   - Valid: `Quarantine the test` (next move), `About a quarter` (calibration).
+   - Invalid: `It depends on context`, which is not an action and not a magnitude.
+2. **Never a pure vocabulary item.** "Which term is this?" is what the short form degrades into if unwatched. Symptom-to-cause is allowed only when all four cause names are genuinely disjoint.
+   - Valid: `What is the most likely cause?` with `Leftover data`, `Runner bug`, `Timing jitter`, `Duplicate coverage`.
+   - Invalid: `Which term names this?`, or a cause list that holds both `Shared state` and `Order dependence`.
 3. **All four options share a shape.** All actions, or all magnitudes.
-4. **No two options collapse.** A shared head noun is fine and wanted — "False positive" / "False negative" is parallelism. What is banned is two options whose *differing* words are synonyms.
-5. **The scenario lives in `setup`, never in the stem.** A stem under eight words with no `setup` has no referent at all.
+   - Valid: `About half`, `About a quarter`, `Almost none`, `Nearly all`.
+   - Invalid: `About half`, `About a quarter`, `Almost none`, `Rerun the survey`.
+4. **No two options collapse.** A shared head noun is fine and wanted. What is banned is two options whose *differing* words are synonyms.
+   - Valid: `False positive` beside `False negative`. The words that differ are opposites.
+   - Invalid: `Flaky test` beside `Intermittent test`. The words that differ mean the same thing.
+5. **The scenario lives in `setup`, never in the stem.** A stem of eight words or fewer with no `setup` has no referent at all, and `short-form-stats.mjs` flags it.
+   - Valid: `setup: 'Your test passes alone and fails in the suite.'` with `question: 'What is the most likely cause?'`
+   - Invalid: `question: 'What is the most likely cause?'` with no `setup`.
 
 The nuance the long distractors used to carry now lives in `explanation`. It matters more in this form, not less.
 
@@ -132,7 +257,7 @@ two questions share a byte-identical stem, and short generic stems collide easil
 
 ### 3. Rewrite all four options
 
-1-3 words, in one of the two shapes from Rule 1.
+1 to 5 words, in one of the two shapes from Rule 1.
 
 ### 4. Rewrite `explanation` from the keyed claim
 
@@ -141,9 +266,11 @@ numbers: the ledger holds the citation, the player sees the finding.
 
 ### 5. Record the reference
 
-Add `<file>#<index>:<role>` to the claim's `Questions` column. Roles are `key`,
-`d` and `distractor`; only `strong` and `moderate` may key, and a question may
-have exactly one keyed claim.
+Add `<file>#<index>:<role>` to the claim's `Questions` column. Use the role `key`
+or `distractor`. Only `strong` and `moderate` may key, and a question may have
+exactly one keyed claim. Some ledgers hold a third role, `d`, from the time when
+a question had a `d` answer. `validate-ledger.mjs` still reads it. Do not write
+it on a new reference, because no question has that answer now.
 
 **Never reorder or drop a question.** Ledger references are `file#index`, so a
 moved question silently re-points at someone else's claim.
@@ -156,6 +283,7 @@ keeps underscores (`software_testing`).
 ```bash
 node .claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs domain/src/<area-kebab>-questions
 node .claude/skills/sharpening-quiz-questions/scripts/question-friction.mjs domain/src/<area-kebab>-questions
+node domain/scripts/question-rules.mjs domain/src/<area-kebab>-questions
 node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md
 npm run generate:citations
 cd domain && npm test -- --run && npm run build && npm run lint
@@ -173,7 +301,6 @@ for a question having moved.
 question: 'Your test passes when you run it alone. In the suite it runs right
            after test_create_user, and there it fails. What does that tell you?'
 c:        'The tests aren\'t independent, because one leaves behind data the other picks up'
-d:        'A shared fixture or global variable is causing the order-dependence'
 ```
 
 After:
@@ -182,8 +309,8 @@ After:
 setup:    'Your test passes when you run it alone. In the suite it runs right
            after test_create_user, and there it fails.'
 question: 'What is the most likely cause?'
-c:        'Leftover data'        a: 'Runner bug'       b: 'Timing jitter'
-d:        'Overlapping assertions'  e: 'Duplicate coverage'  f: 'Missing dependency'
+a:        'Runner bug'           b: 'Timing jitter'
+c:        'Leftover data'        e: 'Duplicate coverage'
 ```
 
 `c` is "Leftover data" rather than "Shared state" on purpose: "Shared state" and
@@ -199,13 +326,16 @@ Gate it with `scripts/question-friction.mjs`. It measures the half of the
 question `short-form-stats.mjs` ignores: the words read before an option means
 anything.
 
-| Field | Budget |
+| Field | Budget of the short form |
 |---|---|
-| `setup` | at most 2 sentences, at most 22 words |
+| `setup` | at most 2 sentences. 22 words recommended, at most 35 |
 | `question` | one sentence, at most 10 words |
-| `setup` + `question` | at most 30 words |
-| each option | 1-3 words, band spread at most 1 (`short-form-stats.mjs`) |
-| total displayed | at most 42 words |
+| each answer | 1 to 5 words recommended, at most 8. Band spread at most 1 (`short-form-stats.mjs`) |
+| `setup`, `question` and answers together | 50 words recommended, at most 75 |
+
+Every number is in `scripts/word-budgets.json`. The two scripts read that file
+and hold no number of their own. The Three Formats section gives the budgets of
+the standard and the scenario format.
 
 The budget is read off `junior-tester.ts` and `mid-tester.ts`, the two files
 already in the short form and already comfortable to read, rather than chosen:
@@ -230,16 +360,17 @@ budget is spent on the questions worth saving.
 **Keep** — inside budget already. Touch nothing. A question that passes is not an
 invitation to improve it.
 
-**Reword** — the scenario survives being retold in 22 words, and the answer is
-still one thing after the options shrink to three words. Split into `setup` plus
-a one-sentence stem, then rewrite all four options.
+**Reword** — the scenario fits the setup budget of a format, and the answer is
+still one thing at the answer length of that format. Split into `setup` plus a
+one-sentence stem, then rewrite all four options. If the scenario needs its
+qualifiers, or an answer needs a clause, use the standard or the scenario format.
+Do not cut a fact that the answer needs.
 
 **Replace** — overwrite the index with a new question. Any one of these is enough:
 
-- The scenario needs its qualifiers to make sense. If a gloss is load-bearing and
-  cannot be cut, the question cannot reach the budget. `staff-tester.ts#4` spends
-  its opening sentence defining "race condition" before the scenario starts.
-- Two options stay defensible at three words. `short-form-stats.mjs` catches the
+- The scenario does not fit the scenario format, which is the widest of the
+  three.
+- Two options stay defensible at the answer length of the format. `short-form-stats.mjs` catches the
   synonym pairs it knows; a pair it does not know still ruins the question.
 - The stem asks two things at once, so no single short answer is right.
 - The question keys nothing and tests nothing the evidence speaks to.
@@ -265,8 +396,8 @@ The cause is named in two words, and the reader diagnoses rather than recalls.
 setup:    'Your test passes when you run it alone. In the suite it runs right
            after test_create_user, and there it fails.'
 question: 'What is the most likely cause?'
-a: 'Runner bug'            b: 'Timing jitter'         c: 'Leftover data'
-d: 'Overlapping assertions'  e: 'Duplicate coverage'  f: 'Missing dependency'
+a: 'Runner bug'            b: 'Timing jitter'
+c: 'Leftover data'         e: 'Duplicate coverage'
 ```
 
 **Shot 2 — folklore against the finding.** `junior-tester.ts#6`, keys `-42` with
@@ -278,24 +409,24 @@ so none of them can be eliminated on shape.
 setup:    'A teammate says your suite should be mostly unit tests, because that
            is the shape the test pyramid prescribes.'
 question: 'What do measured project suites show?'
-a: 'Close agreement'       b: 'Gradual convergence'   c: 'Rare agreement'
-d: 'Perfect inversion'     e: 'Exact proportions'     f: 'Universal adoption'
+a: 'Close agreement'       b: 'Gradual convergence'
+c: 'Rare agreement'        e: 'Exact proportions'
 ```
 
-**Shot 3 — calibration.** `mid-tester.ts#9`, keys `-45`. Six magnitudes on one
+**Shot 3 — calibration.** `mid-tester.ts#9`, keys `-45`. Four magnitudes on one
 scale. The player is not asked to recall a number, only to place their own
 estimate against the measurement, so a wrong answer says how far off they are.
 
 ```
 setup:    'Your team believes it spends about half of its working time on testing.'
 question: 'What did measurement of real developers show?'
-a: 'About half'            b: 'About three quarters'  c: 'About a quarter'
-d: 'Almost none'           e: 'Nearly all'            f: 'About two thirds'
+a: 'About half'            b: 'About three quarters'
+c: 'About a quarter'       e: 'Nearly all'
 ```
 
 Each shot fixes one thing the prose form kept breaking: Shot 1 that a cause needs
 two words, Shot 2 that the folklore belongs to a character in the setup, Shot 3
-that six points on one scale beat six paraphrases of one idea.
+that four points on one scale beat four paraphrases of one idea.
 
 ## When to Use
 
@@ -311,10 +442,10 @@ Not for: single one-off questions (just write them carefully), or files that alr
 |---|---|
 | Can the answer be guessed from form? | Is the evidence reaching the player? |
 | One bank's `RawQuestion` text | The whole cycle: ledger, grading, four tiers |
-| Never opens the ledger | Owns `ENABLED_AREAS` and the `Questions` column |
+| Reads the claim that a question keys, and never grades a claim | Owns `ENABLED_AREAS` and the `Questions` column |
 | `short-form-stats.mjs` and four more | `validate-citation-wiring.mjs` |
 
-Short-Form Conversion below is step 5 of that skill. Two things it does not tell
+Short-Form Conversion above is step 5 of that skill. Two things it does not tell
 you and that skill does: converting a bank straight after an L1 research pass
 gives you no `folklore` claims to draw distractors from, and the gate loop moves
 flags rather than clearing them — trimming an option to the word cap regularly
@@ -338,12 +469,12 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 | Dimension | Tell it produces | How to check |
 |---|---|---|
 | **Answer length parity** | The correct answer is conspicuously longer or more hedged | `scripts/answer-length-stats.mjs <file>`, which flags >25% deviation from the a/b/e average, relaxing to 35% when that average is under 10 words |
-| **Distractor plausibility split** | All 3 wrong answers (a, b, e) are equally silly, or equally tempting | Read each wrong answer cold: 2 should be clean category errors (obviously wrong to anyone with basic exposure); 1 should be a real misconception or half-truth someone with partial knowledge would pick |
-| **Lexical hedging bias** | Words like "usually/often/can/typically" cluster in correct answers; "always/never/only/completely" cluster in wrong ones | Skim a/b/e vs c for absolute-language clustering |
+| **Distractor quality** | A player removes the wrong answers without thought | `references/distractor-rules.md`. For each of a, b and e, write the misconception and why it is plausible. Two or more must be credible to a player with part of the knowledge, and the third must still relate to the objective |
+| **Lexical hedging bias** | Words like "usually/often/can/typically" cluster in correct answers; "always/never/only/completely" cluster in wrong ones | `node domain/scripts/question-rules.mjs --rule QQ005,QQ006 <file>` from the repository root. It also reports the rate of each kind for the keys and for the wrong answers |
 | **Format monotony** | Every stem is "What is X?" / "What does X mean?" | Track format per question; aim for a mix (see below), and keep pure recall well under half the file |
 | **Conversational tone** | Stems read like textbook definitions, not something you'd ask a person | Rewrite stems as scenario/reaction/judgment prompts where the topic supports it |
 | **Option parallelism** | One option breaks the grammatical shape the other three share: passive voice, a different connector, a colon-gloss | `scripts/option-parallelism.mjs <dir>`, which flags only a lone deviant `c`. See Option Parallelism below |
-| **Stem readability** | The stem is one long sentence carrying the scenario, its qualifiers and the question at once | `scripts/stem-stats.mjs <dir>`, which flags a sentence over 25 words, 2+ commas, or 3+ subordinate clauses. See Stem Rules below |
+| **Stem readability** | The stem is one long sentence carrying the scenario, its qualifiers and the question at once | `scripts/stem-stats.mjs <dir>`, which flags a sentence over 25 words, 2+ commas, 2+ subordinate clauses, or an appositive. See Stem Rules below |
 
 **Question format variety** (mix across a 10-question tier, don't force every question into a novel format):
 - **Knowledge-recall**: "What is X?" (keep some, since self-assessments still need a factual floor)
@@ -355,10 +486,10 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 
 ## Process
 
-1. **Diagnose.** Run all three gates: `node scripts/answer-length-stats.mjs <file>` on the target file, then `node scripts/stem-stats.mjs <dir>` and `node scripts/option-parallelism.mjs <dir>` on its directory. They measure the answers' length, the stems, and the answers' shape. A file can pass one and fail another badly, and fixing one gate is the usual way to break the next. Read 3-4 questions cold, asking: *could I guess the answer without knowing the material?* Note which dimensions above are failing.
+1. **Diagnose.** For a short-form file, run `short-form-stats.mjs` and `question-friction.mjs` (Three Formats lists the gates of each format). For a standard or scenario file, run those two and the three prose gates: `node scripts/answer-length-stats.mjs <file>` on the target file, then `node scripts/stem-stats.mjs <dir>` and `node scripts/option-parallelism.mjs <dir>` on its directory. The three measure the answers' length, the stems, and the answers' shape. A file can pass one and fail another badly, and fixing one gate is the usual way to break the next. Read 3-4 questions cold, asking: *could I guess the answer without knowing the material?* Note which dimensions above are failing.
 2. **Pick this pass's focus.** 2-3 dimensions, based on what's actually broken, not the full checklist every time.
-3. **Revise.** Rewrite only what the chosen dimensions require. Keep `mmr` and `tags` and the underlying topic/difficulty intent unless they're wrong. Keep `c` as the correct slot: the schema is fixed, the *content* isn't. Answer order is shuffled before display, so slot position itself isn't a leak; length and phrasing are.
-4. **Verify.** Re-run the length-stats script; confirm the flagged count dropped. Cold-read a sample again.
+3. **Revise.** Read the six files of Language, Structure and Context first. For each question, read its `intent` before you change a word, or write one from the old words (`references/intent-and-identity.md`). Rewrite only what the chosen dimensions require, and keep each revised question inside those rules. Keep `mmr` and `tags` and the underlying topic/difficulty intent unless they're wrong. Keep `c` as the correct slot: the schema is fixed, the *content* isn't. Answer order is shuffled before display, so slot position itself isn't a leak; length and phrasing are.
+4. **Verify.** Re-run the length-stats script; confirm the flagged count dropped. Cold-read a sample again. For each question that you wrote or reworded, do two checks that no script does: cover the answers and say what the question asks (`references/structure-rules.md`, rule 5), and find in the setup each fact that the key needs (`references/context-checklist.md`). For each question that you wrote or changed, write a rationale for each of `a`, `b` and `e` in `intent.distractors`, also for an answer that you did not change (`references/distractor-rules.md`, rule 9). Then compare the result with the intent, say for each changed question if the edit is cosmetic or material, and run `npm run check-questions -- --since main` in `domain/`. A QQ031 problem that asks for a review stays until the explanation review, so report it and do not try to fix it here. From the repository root, run `node domain/scripts/question-rules.mjs --since main`, and fix each Error.
 5. **Repeat** for the next dimension set or move to the next file. Two to three passes per file is normal, since one giant pass tends to under-fix everything.
 6. If a question carries an `explanation`, re-read it against the revised answers. A rewrite that changes what `c` says leaves a stale explanation behind, which is worse than none.
 7. After all files in a directory are done, run this repo's standard domain check: `cd domain && npm test -- --run && npm run build && npm run lint` to confirm nothing broke the `RawQuestion` shape (`a`, `b`, `c`, `e`, `mmr`, and `tags.length >= 2`).
@@ -367,7 +498,9 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 ## Common Mistakes
 
 - **Fixing length by padding the wrong answers instead of trimming c.** Padding a/b/e with filler is the lazier fix but reads as artificial ("why does this wrong answer ramble"). Prefer tightening `c` to be *precise*, not just short.
-- **Making every wrong answer equally plausible.** A self-assessment still needs an answer a knowledgeable person eliminates instantly. Total ambiguity across all 4 options isn't "hard," it's just noisy.
+- **Writing a wrong answer that nobody believes.** A term from another subject or a silly action leaves the player with fewer real choices. Replace it with a mistake that a real person makes (`references/distractor-rules.md`).
+- **Writing a wrong answer that is also correct.** Credible is not the same as defensible. A person who knows the subject must be able to say why each wrong answer is wrong, from the facts of the setup.
+- **Cutting an answer down to a fragment.** `It improves, imperfectly` reaches the short form and means nothing alone. An answer that needs a clause gets the standard format and its words.
 - **Rewriting the whole file in one pass.** Produces surface-level fixes on every dimension instead of real fixes on the 2-3 that mattered most.
 - **Forgetting the schema constraint.** `c` must stay the fully-correct answer for `TieredQuestioner.answer()` scoring to keep working. Vary content and tone, never the slot roles.
 - **Reaching for an em dash while rewriting.** It is the natural way to bolt a clarifying clause onto an answer, which is exactly why it ends up marking the correct one. Rewrite the sentence instead.

@@ -1,0 +1,62 @@
+{
+  "questionKey": "CYezYcYUDdU6",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A vendor's experiment shows that developers finish a set task much faster with an AI assistant. According to research, how will that gain compare with the gain your developers get in their normal work on company code, and why?",
+  "inferredObjective": "The player knows not to carry a speed gain from a set-task experiment over to everyday work, and expects a smaller gain there.",
+  "givenInformation": [
+    "The company plans to give an AI coding assistant to its developers.",
+    "The evidence shown is one controlled experiment from a vendor.",
+    "In it, developers finished a set task much faster with the assistant.",
+    "Your developers will use it for normal work on company code.",
+    "The question asks what research on AI coding assistants leads you to expect."
+  ],
+  "explanationOnly": [
+    "The names of the studies (for example the GitHub Copilot task experiment, the multi-company field experiments, the METR trial).",
+    "The sizes of the gains in task experiments and in field studies.",
+    "The reasons for the difference: coding is only part of the work, large existing codebases, review and integration cost."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A set task is mostly writing new code with a clear goal. Normal work on company code includes reading, context, review and waiting, and the reported gains in field settings are mostly smaller than in the set-task experiments, sometimes near zero or negative.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A gain measured on one set task does not transfer in full to everyday work on an existing codebase.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Research on normal work finds, on average, some gain, not zero.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The vendor's set task is narrower than the company's normal work.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The player relies on the research that found no gain or a slowdown for experienced developers on code they know well.", "answer": "B", "resolvedBy": "The setup gives no seniority or codebase familiarity, and B states one fixed cause (review takes all the saved time) that is not an established general result." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A controlled experiment with comparable groups supports a causal claim, so the effect of the tool is real.", "assumptions": ["The set task represents the company's work."], "contradictsScenario": true, "standing": "wrong", "reason": "Comparable groups give internal validity only. The setup contrasts a set task with normal work on company code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Some studies found no throughput gain or a slowdown, and review of generated code is a real cost.", "assumptions": ["Review cost cancels all the time saved."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds in some settings, but the text suggests no setting in which review takes all the savings, and field research often finds a positive gain.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Gains on set tasks are larger than gains measured in daily work, where coding is only part of the job and the code has much context.", "assumptions": ["Normal work differs from the set task.", "Research on daily work finds a smaller but real gain."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the given contrast and the usual pattern in the research.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Company code has many repeated patterns and boilerplate, which assistants complete well.", "assumptions": ["Repetition in normal work is higher than in the set task and dominates the time spent."], "contradictsScenario": false, "standing": "wrong", "reason": "Set tasks are often the most favorable case. Research does not show larger gains in normal work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "same", "decidedBy": "The gain in the vendor's experiment.", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "smaller", "decidedBy": "The gain in the vendor's experiment, and in C's reason the gain in normal work.", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "larger", "decidedBy": "The gain in the vendor's experiment, and in C's reason the gain in controlled experiments.", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "more", "decidedBy": "D compares code patterns in normal work with those in a set task.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "factual-correctness",
+      "severity": "minor",
+      "explanation": "'gains in controlled experiments are larger than in normal work' sets controlled experiments against normal work, but some controlled (randomized) experiments measure normal work. The real contrast is set tasks against daily work.",
+      "recommendation": "Replace 'controlled experiments' with 'experiments on set tasks'."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup stresses 'one controlled experiment' and 'a set task' against 'normal work on company code', so a careful reader without software knowledge can pick the cautious 'A smaller gain' from general reasoning.",
+      "recommendation": "Accept it, or give one wrong answer an equally cautious reason for a smaller gain."
+    }
+  ],
+  "verdict": "keep"
+}

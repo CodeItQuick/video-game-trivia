@@ -1,0 +1,35 @@
+{
+  "questionKey": "pGqXNeVmBzIo",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A model produced code that does not work for an API that came out two months ago. What is the most probable cause?",
+  "inferredObjective": "The player knows that a model has a training cutoff and does not reliably know APIs released after it.",
+  "givenInformation": ["A model writes code for an API.", "The API was released two months ago.", "The code fails."],
+  "explanationOnly": ["The exact training cutoff of the model", "That a model can invent plausible method names for an API it does not know", "That supplying the API documentation in the context is the usual remedy"],
+  "selectedAnswer": "B",
+  "selectedReason": "Training data ends some months before a model is in use, so an API released two months ago is very probably not in it, and the model guesses the calls.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The training data of the model ends before the API was released.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "The training cutoff of the model" },
+    { "text": "The model did not get the documentation of the new API in its context or through a search tool.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement in the setup that the model has no documentation of the API" },
+    { "text": "The failure comes from wrong use of the API, not from an outage or a configuration error.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "The error message" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A short prompt can leave out the API version or its signatures, so the model guesses.", "assumptions": ["The prompt was short and left out facts that the model needs."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup says nothing about the prompt, and it stresses the release date. A longer task description without the API reference does not give the model knowledge of the API.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An API that is two months old is very probably newer than the training data, so the model cannot know it.", "assumptions": ["The training cutoff is before the release.", "No documentation was supplied."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the failure with the one specific fact of the setup.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A confusing API invites wrong calls from any author.", "assumptions": ["The API has a confusing design."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup gives no fact about the design of the API.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A model can decline a request, so it can seem to avoid a new API.", "assumptions": ["The model refused the task."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the model wrote code, so it did not refuse.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which cause is most probable, given that the API is two months old", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "A player with some knowledge has no wrong answer that is attractive. \"released two months ago\" points directly to B. \"The model refused to use new APIs\" conflicts with \"A model writes code\", and nothing supports \"The API is badly designed\" or a short prompt.", "recommendation": "Replace at least one wrong answer, for example D, with a cause that people believe about new APIs, such as that the model looks up current documentation automatically but read it wrongly." },
+    { "part": "setup", "category": "sufficient-information", "severity": "minor", "explanation": "\"A model writes code\" does not say if the model got the documentation of the API. With the documentation in the context, the training data is a much less probable cause.", "recommendation": "Add that the model got no documentation of the API." }
+  ],
+  "verdict": "reword"
+}

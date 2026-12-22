@@ -90,7 +90,7 @@ class TieredQuestioner {
             const question = new question_js_1.Question(raw.question, 
             // Slots 3 and 5 stay empty. Question holds a six-tuple because the
             // Likert questioners fill all six; a tiered bank offers four.
-            [raw.a, raw.b, raw.c, '', raw.e, ''], mmr, tags, explanation, citations, setup);
+            [raw.a, raw.b, raw.c, '', raw.e, ''], mmr, tags, explanation, citations, setup, raw.id ?? '');
             return question;
         });
         return questions;

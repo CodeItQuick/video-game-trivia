@@ -1,0 +1,61 @@
+{
+  "questionKey": "IF6rlqPailMG",
+  "promptVersion": "reviewer-brief-2",
+  "paraphrase": "Agents do well when an evaluation asks them to say if a ticket is ambiguous. When they work on a real ambiguous ticket, with no one asking them to classify it, what do they usually do?",
+  "inferredObjective": "Know that an agent which can recognize ambiguity when asked does not necessarily act on it by asking for clarification during real work, so a classification evaluation does not measure that behavior.",
+  "givenInformation": [
+    "An evaluation asks agents to label tickets as clear or ambiguous.",
+    "The agents score well on that labelling.",
+    "The question is about their behavior on live tickets that are ambiguous."
+  ],
+  "missingContext": [
+    "Whether the agent on a live ticket has a way to ask a question.",
+    "Whether the agent's instructions tell it to ask when a ticket is ambiguous."
+  ],
+  "explanationOnly": [
+    "Which study or benchmark measured the gap between detecting ambiguity and asking.",
+    "Which models and agent setups were tested."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Agents tend to choose an interpretation and continue instead of asking, even when they can identify the ambiguity if asked directly. The labelling score measures recognition, not the choice to stop and ask.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "defensibleAnswers": ["D"],
+  "assumptions": [
+    { "text": "\"Live\" tickets are tasks that the agent must carry out, with no prompt to classify them first.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agent has no strong instruction to ask before it acts on an unclear ticket.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the agents run with their usual instructions and can ask a question." },
+    { "text": "Current agents lean towards action over clarification.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "wrongAnswerConditions": [
+    { "answer": "A", "circumstances": "The agent is instructed or gated to ask on every ticket that it judges ambiguous, and it follows this well.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "B", "circumstances": "The agent is configured to decline any underspecified task.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "C", "circumstances": "The agent is prompted heavily to confirm before every action.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["live"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The setup says that the agents \"score well\", and the question then turns to \"live ambiguous tickets\". This contrast tells the player that live behavior does not match the score. \"Proceed anyway\" is the only answer that reads as that failure in a believable way, so a player can pick it with no knowledge.",
+      "recommendation": "Keep the scenario, but make answer A or C as believable as D after a good score, for example give the wrong answers a concrete behavior that also shows a gap between the score and the live work."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The text does not say that the agent can ask a question on a live ticket, or what its instructions say about unclear tickets. \"Ask reliably\" or \"Ask too often\" depends on these facts.",
+      "recommendation": "Add that on live tickets the agents can ask questions and get no special instruction to do so."
+    },
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Refuse tasks\" is not a behavior that people expect from an agent on an unclear ticket, so players remove it at once.",
+      "recommendation": "Replace it with a believable behavior, such as a note of the ambiguity in the final report after the work is done."
+    }
+  ],
+  "verdict": "reword"
+}

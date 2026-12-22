@@ -1,0 +1,46 @@
+{
+  "questionKey": "B1ghrfjTfTvT",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A chatbot gives different facts for paraphrases of one question. A small model is replaced by a larger, instruction-tuned model of the same family. Will the facts now vary with the wording more, less or as much as before, and why?",
+  "inferredObjective": "The player knows that a larger and instruction-tuned model is usually more consistent across paraphrases of a factual question than a small base model of the same family.",
+  "givenInformation": [
+    "The chatbot states different facts for different wordings of one question.",
+    "A larger model of the same family replaces the small model.",
+    "Only the larger model is instruction-tuned, so it was also trained to follow requests."
+  ],
+  "explanationOnly": [
+    "Studies that measured the stability of answers across paraphrases as models were scaled and instruction-tuned.",
+    "Consistency improves but does not become complete, so paraphrase tests are still necessary."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Scale and instruction tuning both tend to make factual answers more stable across paraphrases. The improvement is partial, but the direction is toward fewer changes.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Scale together with instruction tuning tends to reduce sensitivity to paraphrase.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The application around the model, such as the prompt, the sampling settings and any retrieval, stays the same.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A larger model has a wider range of expression, so its output can vary more between prompts.", "assumptions": ["Variety of style carries over to variety of the stated facts."], "contradictsScenario": false, "standing": "wrong", "reason": "Variety of phrasing is not variety of facts. A larger model usually knows more facts and recalls them more reliably.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A larger model has a firmer representation of the facts, and instruction tuning makes it treat paraphrases as the same request.", "assumptions": ["The usual trend of scale and tuning applies to this model family."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual behavior of larger tuned models. It does not claim that the changes stop.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The two models learned from similar text, so they have the same gaps, and size alone does not reliably give consistency.", "assumptions": ["Training text alone decides consistency.", "Size and instruction tuning have no effect."], "contradictsScenario": false, "standing": "edge-case", "reason": "It can occur for facts that neither model learned well, but the scenario does not suggest that all the facts are of that type.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A tuned model follows the request closely, so a change of wording can change what it answers.", "assumptions": ["Instruction following makes the facts depend on surface wording."], "contradictsScenario": false, "standing": "wrong", "reason": "To follow a request is to follow its meaning. Instruction tuning does not usually make facts more sensitive to paraphrase.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "How often ... now", "decidedBy": "The frequency of fact changes across wordings with the new model, compared with the small model that the setup names.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "B is the only answer in which the upgrade helps ('Less often'), and a reader who only thinks that a bigger model is better picks it. Its reason, 'reacts less to the wording', also repeats the conclusion instead of giving a cause.",
+      "recommendation": "Replace the reason of B with a cause that does not restate 'Less often', and give one wrong answer in which the changes also become less frequent, for a wrong cause."
+    }
+  ],
+  "verdict": "keep"
+}

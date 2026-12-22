@@ -1,0 +1,69 @@
+{
+  "questionKey": "IUBPFdh1wXnx",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "Among the prompts that students sent to Replit's AI tool, what fraction asked for debugging rather than for other work such as new features?",
+  "inferredObjective": "Know that debugging, not feature requests, takes a large share of prompts in vibe coding, so a prompt budget must allow for it.",
+  "givenInformation": [
+    "A team plans its prompt budget for a vibe coding project mostly around new features.",
+    "The question is about the share of student prompts on Replit that were debugging."
+  ],
+  "explanationOnly": [
+    "The name, authors and date of the study behind the figure.",
+    "The number and level of the students and the task they built.",
+    "How a prompt was classified as debugging, and whether testing was included.",
+    "The version of the Replit AI tool."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Studies and experience of student vibe coding show that most interactions go to testing and fixing the generated code. The setup suggests that a plan built around new features underestimates debugging. About 60 percent is a clear majority without the implausible extreme of nearly all.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The question refers to one particular study of students on Replit, and not to all student use of Replit.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name the study, or say that it is one study of a stated group of students and task." },
+    { "text": "The category 'debugging' in that study has a known scope, for example whether it includes testing and verification.", "kind": "missing", "changesAnswer": true, "resolvedBy": "State what counted as a debugging prompt." },
+    { "text": "In AI-assisted coding by novices, much of the effort goes to fixing generated code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Debugging means only prompts that report an error or a bug, and testing or checking prompts are counted separately.", "answer": "B", "resolvedBy": "State the categories that the study used." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated code often fails or behaves wrongly, so students spend most of their prompts on fixing and testing it.", "assumptions": ["Debugging is counted broadly.", "The figure comes from the study of students that the author has in mind."], "contradictsScenario": false, "standing": "defensible", "reason": "A majority share agrees with what is known about novice vibe coding, and it corrects the plan in the setup.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Students also ask for features, design changes and explanations, so debugging in the narrow sense can be a quarter of prompts.", "assumptions": ["Debugging excludes testing and vague 'it does not work' requests."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only under a narrow definition of debugging that the question does not suggest.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A strong model on a small project can produce code that needs little fixing.", "assumptions": ["The generated code rarely fails."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who has used these tools knows that fixing takes far more than one prompt in twenty.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Students who cannot read the code can get stuck in long loops of fix requests.", "assumptions": ["Almost no prompt asks for a feature or an explanation."], "contradictsScenario": true, "standing": "wrong", "reason": "A project needs prompts that create features, so debugging cannot be nearly all of them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["student prompts on Replit were debugging"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'What share of student prompts on Replit were debugging?' reads as a fact about all students on Replit, but the figure can only come from one study of a certain group, task and time. The past tense 'were' points to data that the text never identifies, and the meaning of 'debugging' changes the number.",
+      "recommendation": "Add that the figure is from one study of students building with Replit, and say what it counted as debugging."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'What share ... were debugging?' asks the player to recall a percentage. The budget decision in the setup needs only the knowledge that debugging takes a large part of the prompts, not the exact figure.",
+      "recommendation": "Ask what the share of debugging means for the team's budget, or how large a part of it to reserve, instead of the figure from the data."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'prompts ... were debugging' says that a prompt is debugging. The reader must change it to 'prompts that asked for debugging help'.",
+      "recommendation": "Write 'were about debugging'."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'mostly around new features' signals that the plan is wrong and that the debugging share is large, so a reader can remove 'About 5 percent' and 'About 25 percent' without knowledge.",
+      "recommendation": "State the team's plan without the emphasis on 'mostly around new features'."
+    }
+  ],
+  "verdict": "reword"
+}

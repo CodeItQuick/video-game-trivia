@@ -1,0 +1,157 @@
+{
+  "bank": "fixtures",
+  "file": "reviewed-questions.ts",
+  "seed": "quiz-1222",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "eLq8AWxT6nrk",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "gu7txBcOzAou",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Code & Repository Context",
+        "API Documentation"
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "pGqXNeVmBzIo",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "Sac+I00YpEVJ",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "2lThUqUJDMB8",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Guardrails & Permissions",
+        "Tool Affordance"
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "onvnG+F5tzjh",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "IF6rlqPailMG",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Gaps & Clarification",
+        "Recognize Versus Act"
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "bnElw15Ba1W9",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "4B7LZ2/hNgUX",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "IUBPFdh1wXnx",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging Share"
+      ]
+    }
+  ]
+}

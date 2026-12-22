@@ -1,0 +1,50 @@
+{
+  "questionKey": "MM4VmNnskih0",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A manager wanted a model that scored at least 90 percent overall on LiveBench when the benchmark came out in June 2024. The question asks how the scores of the leading models of that time stood against that 90 percent target.",
+  "inferredObjective": "The player knows that LiveBench was hard at release, so that even the best models scored well below 90 percent, and does not expect near-perfect scores from a fresh benchmark.",
+  "givenInformation": [
+    "LiveBench is a public benchmark for language models with math, coding and reasoning questions.",
+    "It adds new questions regularly, so that a model did not see them in training.",
+    "It came out in June 2024.",
+    "The manager wanted an overall score of 90 percent.",
+    "The question is about the best models at that time."
+  ],
+  "explanationOnly": [
+    "The best overall score at release in the LiveBench paper.",
+    "Which model led the leaderboard in June 2024.",
+    "The name of the LiveBench paper and its authors."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The LiveBench paper reported that the top models scored below about 65 percent overall at release, so all of them were more than 20 points under 90.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The time in question is the LiveBench release in June 2024.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The best models of June 2024 scored 70 percent or less overall on LiveBench.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The score is the LiveBench overall average, not a score in one category.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A player who knows that 2024 models scored near or above 90 percent on older benchmarks can expect the same here.", "assumptions": ["LiveBench was as saturated as older benchmarks."], "contradictsScenario": true, "standing": "wrong", "reason": "LiveBench uses new questions that models did not see in training, and the best scores at release were far below 90 percent.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A player can think that one new frontier model was well ahead of the others and passed 90 percent.", "assumptions": ["One model scored above 90 percent overall in June 2024."], "contradictsScenario": false, "standing": "wrong", "reason": "No model was near 90 percent overall at release.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A player can think that the best models scored in the 80s, a little under the target.", "assumptions": ["The best overall scores were above 80 percent."], "contradictsScenario": false, "standing": "wrong", "reason": "The best overall scores were about 65 percent or less. The wording 'All of them' also needs every best model to be within 10 points.", "resolvedBy": "" },
+    { "answer": "D", "argument": "LiveBench was designed to be hard, and no model passed about 65 percent overall at release, so the best models were at least 20 points short.", "assumptions": ["The best overall score was 70 percent or less."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the published release results.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The LiveBench overall score, which the setup names as the measure of the target.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'How did the best models at that time compare with this target?' asks the player to recall leaderboard scores of June 2024. No current decision at work depends on those scores, although the general point that fresh benchmarks score much lower is useful.",
+      "recommendation": "Tie the question to the decision that the manager must make about a 90 percent target on a fresh benchmark."
+    }
+  ],
+  "verdict": "keep"
+}

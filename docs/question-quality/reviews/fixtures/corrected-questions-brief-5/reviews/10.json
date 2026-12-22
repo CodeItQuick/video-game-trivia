@@ -1,0 +1,63 @@
+{
+  "questionKey": "uR4ZcbKlaLG5",
+  "promptVersion": "reviewer-brief-5",
+  "paraphrase": "A team has a budget of 100 prompts to build a web app with an AI that writes the code, and plans 10 of them for debugging. Based on a 2025 study of students' prompts, how many of the 100 should instead be expected to go to debugging?",
+  "inferredObjective": "Know that debugging takes a large share of prompts when an AI writes the code, far more than a 10 percent reserve.",
+  "givenInformation": [
+    "The budget is 100 prompts to build a web app on Replit with an AI that writes the code.",
+    "The plan keeps 10 prompts for debugging.",
+    "A 2025 study counted the prompts of 19 students who built apps on Replit.",
+    "The study counted each request to find or fix an error as debugging."
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "The number of students, 19",
+    "The name of the platform, Replit"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall a 2025 observational study of students vibe coding on Replit (Geng et al.) that found that most interactions were testing or debugging, and that the debugging prompts were a majority of the prompt categories. A share near 60 percent fits that better than 10, 30 or 90.",
+  "confidence": 0.6,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study meant is the one whose debugging share the author took, and the player knows its figure.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The share of prompts that the study counted as debugging, or facts in the setup from which it follows." },
+    { "text": "The share that the 19 students had is a usable estimate for this team's project.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The study's share applies per prompt, so it can be scaled to a budget of 100.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks how many prompts the study recommends to reserve, although a study that counts prompts observes and does not recommend.", "answer": "A", "resolvedBy": "Ask what share the study's students spent on debugging." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Novices with an AI code writer spend most of their effort on errors, and a majority share fits reports from the study.", "assumptions": ["The study found a debugging share near 60 percent."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the finding, as I recall it, that debugging was the largest activity by a clear margin.", "resolvedBy": "The study's figure." },
+    { "answer": "B", "argument": "About a third of effort on debugging is a common figure for software work, and it is three times the plan.", "assumptions": ["The study found a share near 30 percent."], "contradictsScenario": false, "standing": "wrong", "reason": "As I recall the study, the debugging and testing share was well above a third.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Beginners who cannot read the code can spend almost every prompt on fixing errors after the first build.", "assumptions": ["The study found a share near 90 percent."], "contradictsScenario": false, "standing": "wrong", "reason": "Feature requests and descriptions of the app take more than a tenth of the prompts, so 60 is a better estimate.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The plan can be right if the AI writes correct code and most prompts add features.", "assumptions": ["The study found a share near 10 percent."], "contradictsScenario": false, "standing": "wrong", "reason": "Work with AI-written code needs much more debugging than a tenth, and the question then has no correction to make to the plan.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["What number of debugging prompts does the study suggest for this plan"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The answer is a figure from 'A 2025 study', and the setup gives the sample and the definition of debugging but no result. A player who knows software work and has not read the study cannot choose between 'About 30' and 'About 60'.",
+      "recommendation": "Add the study's debugging count or proportion to the setup in a form that the player must apply to the 100 prompts, or name the behavior found that separates the answers."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'What number of debugging prompts does the study suggest' asks for recall of one study's percentage. The work decision is only that the reserve of 10 is too small, and the exact share from 19 students does not change it much.",
+      "recommendation": "Ask for the decision about the reserve that follows from the finding, not for the figure."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'does the study suggest for this plan' reads as a recommendation, but the study 'counted the prompts' of students and did not study this plan.",
+      "recommendation": "Ask what share the study's result predicts, not what it suggests."
+    }
+  ],
+  "verdict": "reword"
+}

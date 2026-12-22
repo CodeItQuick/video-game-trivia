@@ -1,0 +1,60 @@
+{
+  "questionKey": "Sac+I00YpEVJ",
+  "promptVersion": "reviewer-brief-2",
+  "paraphrase": "If you swap a small chat model for a bigger instruction-tuned model of the same family, does its behaviour stay more consistent when the same thing is asked in different words?",
+  "inferredObjective": "The player knows that larger instruction-tuned models tend to be more consistent under paraphrase, but that scale does not remove prompt sensitivity, so rephrasing still needs testing after an upgrade.",
+  "givenInformation": [
+    "The starting model is a small chat model.",
+    "The new model is larger, instruction-tuned and in the same family.",
+    "The property asked about is stability across rephrased questions."
+  ],
+  "missingContext": [
+    "What 'stability' measures: identical wording, same final answer, or same accuracy."
+  ],
+  "explanationOnly": [
+    "The study or benchmark that measured paraphrase consistency across model sizes.",
+    "The size of the improvement.",
+    "The model family."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Scale and instruction tuning generally reduce sensitivity to paraphrase, but large models still give different answers to some rephrasings.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": true,
+  "defensibleAnswers": ["A"],
+  "assumptions": [
+    { "text": "The larger model follows the general trend that paraphrase consistency rises with scale in a model family.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Stability means that the content of the answers agrees, not that the text is identical.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "wrongAnswerConditions": [
+    { "answer": "B", "circumstances": "A measurement shows no significant difference between the two sizes on a particular task.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "C", "circumstances": "A trivial task where every paraphrase gets the same answer.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" },
+    { "answer": "D", "circumstances": "A specific task or prompt set where the larger model is more sensitive to wording.", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["stability across rephrased questions"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only 'It improves, imperfectly' has a hedge. 'It stays the same', 'It becomes perfect' and 'It gets worse' are flat claims, and 'perfect' is an absolute that no one believes. A player can pick A from the form alone.",
+      "recommendation": "Remove ', imperfectly' from A, or give each answer a qualifier of the same kind."
+    },
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "No real person believes that a larger model 'becomes perfect' across rephrasings.",
+      "recommendation": "Replace C with a claim that people hold, for example that the change only matters for models that are not instruction-tuned."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'stability across rephrased questions' is abstract and does not say what stays stable.",
+      "recommendation": "Say that the thing measured is whether the answers agree when a question is rephrased."
+    }
+  ],
+  "verdict": "reword"
+}

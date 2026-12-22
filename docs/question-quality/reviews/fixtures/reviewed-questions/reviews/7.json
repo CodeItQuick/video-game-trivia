@@ -1,0 +1,50 @@
+{
+  "questionKey": "IF6rlqPailMG",
+  "promptVersion": "reviewer-brief-1",
+  "paraphrase": "Agents do well on a test where they are asked to say whether a ticket is clear or ambiguous. When they actually have to work on an ambiguous ticket, what is their usual behavior?",
+  "inferredObjective": "The player knows that the ability to recognize ambiguity when asked does not mean that an agent will stop and ask for clarification while it does the work, so an evaluation must measure the behavior and not only the label.",
+  "givenInformation": [
+    "An evaluation asks agents to label tickets as clear or ambiguous.",
+    "The agents score well on that labelling.",
+    "The question is about what they mostly do on live ambiguous tickets."
+  ],
+  "missingContext": [
+    "Whether the agents on live tickets are allowed or told to ask clarifying questions.",
+    "Which agents or models, and from what date.",
+    "What source or measurement supports the word 'mostly'."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Agents tend to start the work and fill the gap with their own assumption, even when they can identify the ambiguity if they are asked about it directly.",
+  "confidence": 0.97,
+  "defensibleAnswers": ["D"],
+  "assumptions": [
+    "The agents have no strong instruction to ask before they act.",
+    "The agents behave like current general-purpose coding agents, which lean toward completion of the task."
+  ],
+  "secondReadWords": ["live"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'On live ambiguous tickets, what do they mostly do?' does not say whether the agents can ask or were told to ask. With an instruction to ask, the usual behavior can be different, so the player must assume the default condition.",
+      "recommendation": "Add one fact: the agents can ask a question but no instruction tells them when to ask."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'and they score well' followed by a question about live behavior signals a contrast between the score and the behavior. A player with no knowledge rejects 'Ask reliably', which repeats the good score, and picks 'Proceed anyway'.",
+      "recommendation": "Remove 'and they score well' from the setup, or ask what the score shows about live behavior without the signal of a gap."
+    },
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Refuse tasks' has little relation to ambiguity, and few people believe that agents mostly refuse an ambiguous ticket.",
+      "recommendation": "Replace 'Refuse tasks' with a behavior that people do expect, such as a stop with a note that the ticket is ambiguous and no question."
+    }
+  ],
+  "verdict": "reword"
+}

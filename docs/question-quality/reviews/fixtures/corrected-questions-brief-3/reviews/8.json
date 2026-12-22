@@ -1,0 +1,58 @@
+{
+  "questionKey": "187E7rBxkTuo",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A correct change raised a discount from 10 to 15 percent. Tests that a language model then wrote for the changed function fail in part. Which explanation of those failures is the most probable?",
+  "inferredObjective": "The player knows that model-written tests can assert outdated expected values, so a failing generated test does not prove that the code is wrong.",
+  "givenInformation": [
+    "An agent changed a discount from 10 to 15 percent, as the ticket asked.",
+    "The reader checked the new code and it is correct.",
+    "A language model then wrote new tests for the changed function.",
+    "Several of the new tests fail."
+  ],
+  "explanationOnly": [
+    "Why a model can expect old behavior, for example old values in comments, documents, existing tests or commit history in its input.",
+    "Any study on the correctness of model-written tests after a code change."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The only change in the scenario is the discount value, and the code is correct. An expected value based on the old 10 percent explains why several tests fail together.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The code is correct, so the fault is in the tests or in how they run.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model had a source of the old 10 percent value, such as old tests, a comment, a document, the diff or the old code.", "kind": "missing", "changesAnswer": true, "resolvedBy": "What the model received as input when it wrote the tests." },
+    { "text": "A language model can follow stale context and assert old behavior even when the current code differs.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The change deleted no function and altered only the discount value.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The model saw only the new code, so it cannot know about 10 percent, and the question asks for a general fault of generated tests such as shared state.", "answer": "D", "resolvedBy": "A statement that the model's input still mentions the 10 percent discount." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Models sometimes call functions that do not exist, and a model with stale context can call a removed function.", "assumptions": ["A function was deleted.", "The model's input still showed that function."], "contradictsScenario": false, "standing": "wrong", "reason": "The scenario reports a changed value and a changed function, and no deletion.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated tests can be slow or can meet a short default time limit.", "assumptions": ["The function or the tests are slow."], "contradictsScenario": false, "standing": "wrong", "reason": "A discount value change gives no cause for slower execution.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The behavior changed from 10 to 15 percent. Tests that assert the old value fail against correct code.", "assumptions": ["The model had a source of the old value."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only cause linked to the change, and it explains failures against code that is correct.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated tests often reuse mutable fixtures, which makes some tests fail because of order.", "assumptions": ["The tests have shared mutable state."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is possible, but the scenario mentions no state, order or flaky result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The link between each cause and the only change in the scenario, the discount value.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'A language model then writes new tests for the changed function' does not say what the model received. If it read only the new code, it has no source for the 10 percent value, and the player must guess that old material was in its input.",
+      "recommendation": "Add one fact about the model's input that can still carry the old value, for example that it also received the existing material about the function."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only answer C, 'The tests expect the 10 percent discount', uses the numbers of the setup. A reader with no software experience can match the change from 10 to 15 percent to C.",
+      "recommendation": "Make at least one other answer refer to the discount or its values, so that the match with the setup does not select C."
+    }
+  ],
+  "verdict": "reword"
+}

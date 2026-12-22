@@ -1,0 +1,54 @@
+{
+  "questionKey": "DIP2pAqWvKdX",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A colleague wants to build a table that compares how six AI companies store and use chats, from their public consumer privacy policies only. What difficulty is the colleague most likely to have?",
+  "inferredObjective": "Knows that public privacy policies of AI chat products often do not state enough about retention and use of chats, so the policies alone cannot answer all such questions.",
+  "givenInformation": [
+    "The colleague compares six US companies that develop AI models",
+    "The source is the public privacy policy of each company's consumer chat product",
+    "The goal is a table of how each company stores and uses chats"
+  ],
+  "explanationOnly": [
+    "The name of a study that analyzed the privacy policies of US AI developers, and its date",
+    "Examples of facts that such policies often leave out, such as the retention period, the use of chats for training or the removal of personal data"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Privacy policies are often general and incomplete about retention periods and use for training, so some table cells cannot be filled. The other three answers are not believable for public policies of consumer chat products.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The policies do not fully state how chats are stored and used", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Consumer chat products have free users, and the policies cover them", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Six separate companies do not publish identical rules", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Policies use general language and often omit retention periods, training use and handling of sensitive data, so a table has gaps.", "assumptions": ["The policies are incomplete on storage and use of chats"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with how privacy policies are usually written and it directly blocks the goal of the table.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A company can have separate terms for business or paid plans, so a reader can think that a policy covers only one group.", "assumptions": ["The consumer policy of each company excludes free users"], "contradictsScenario": true, "standing": "wrong", "reason": "A consumer chat product has free users, and its privacy policy must cover the data of those users.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Policies sometimes use broad wording that also covers future features.", "assumptions": ["The policies are mainly about products that are not released"], "contradictsScenario": true, "standing": "wrong", "reason": "The policies belong to chat products that consumers use now.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Policies often use similar standard legal wording, so the table rows can look alike.", "assumptions": ["All six companies have the same rules for storage and use"], "contradictsScenario": false, "standing": "wrong", "reason": "Separate companies differ in retention and training rules, and identical rules are much less likely than missing facts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "General knowledge of what public privacy policies contain", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "No real person is likely to believe that consumer chat policies 'apply only to users who pay', 'describe products that are not released' or 'give the same rules for all six companies'. A reader with no software knowledge removes B, C and D and picks A.",
+      "recommendation": "Replace B, C and D with problems that a colleague can really expect from these policies, and that are less likely than missing facts."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "B and D use the absolute words 'only' and 'all'. A, 'leave out facts that the table needs', is the one cautious and general claim, and it repeats 'table' from the setup.",
+      "recommendation": "Remove 'only' and 'all' from the wrong answers, or give each answer a claim of the same strength, and remove 'that the table needs' from A."
+    }
+  ],
+  "verdict": "reword"
+}

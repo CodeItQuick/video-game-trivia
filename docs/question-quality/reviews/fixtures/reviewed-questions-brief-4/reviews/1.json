@@ -1,0 +1,72 @@
+{
+  "questionKey": "eLq8AWxT6nrk",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A meta-analysis pooled 27 effect sizes on the productivity effect of AI coding assistance. In which kind of study or work setting was the measured effect bigger? The question does not say what the setting is compared with.",
+  "inferredObjective": "Know that the measured productivity gain from AI coding assistance depends on the study context, probably that controlled experiments show larger gains than real-world work does.",
+  "givenInformation": [
+    "The source is a meta-analysis of studies from 2019 to 2025.",
+    "It pools 27 effect sizes.",
+    "It measures how AI coding assistance changes developer productivity.",
+    "The effect was larger in one of the places named in the answers."
+  ],
+  "explanationOnly": [
+    "The years 2019 to 2025.",
+    "The count of 27 effect sizes."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Controlled experiments usually use small, well-defined, new tasks, which suit AI assistance. Work in real codebases adds review, integration and context costs, so the measured gain is usually smaller there.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The comparison is between study designs (controlled experiments against field or observational settings), not between enterprise and open-source settings.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name both sides of the comparison in the question." },
+    { "text": "Controlled experiments use narrower, self-contained tasks than everyday work, so gains are larger there.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "This meta-analysis found the usual pattern of a larger effect in controlled experiments.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Identify the meta-analysis, or give the facts about the tasks in each context that lead to the result." }
+  ],
+  "otherReadings": [
+    { "reading": "The comparison is between enterprise and open-source settings, and the effect was larger in open-source projects.", "answer": "D", "resolvedBy": "State the two groups that are compared." },
+    { "reading": "The comparison is between enterprise and open-source settings, and the effect was larger in enterprises.", "answer": "C", "resolvedBy": "State the two groups that are compared." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Real deployments give sustained use on real work, where developers learn the tool and use it for much routine code.", "assumptions": ["Gains grow with long use on real systems."], "contradictsScenario": false, "standing": "wrong", "reason": "Production work carries review, integration and context costs that usually reduce the measured gain compared with experiments.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Experiments isolate short, clear coding tasks where an assistant saves the most time.", "assumptions": ["The comparison is against field settings.", "Experiment tasks are small and self-contained."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual gap between laboratory results and field results.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Enterprises have much boilerplate, internal conventions and paid tooling with support, so assistance pays off.", "assumptions": ["The comparison is enterprise against open source."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only if the comparison is with open source and the meta-analysis found this order, which the text does not suggest.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Open-source studies show more commits and contributions after assistant adoption, on public and well-documented code that models know.", "assumptions": ["The comparison is enterprise against open source.", "Productivity is measured as output volume."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only under a different comparison that the question does not exclude or state.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "larger", "decidedBy": "The pooled effect sizes of the meta-analysis, but the other side of the comparison is not named.", "isStated": false, "changesAnswer": true, "resolvedBy": "Name the two groups that are compared and the productivity measure." }
+  ],
+  "secondReadWords": ["Where", "larger", "effect sizes"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Where was the productivity effect larger?\" does not say larger than where. The answers hold what look like two different comparisons (experiments against production, enterprise against open source), so the player must guess which one is meant, and more than one answer can be correct.",
+      "recommendation": "Name the two groups in the question, and keep the answers to that one comparison."
+    },
+    {
+      "part": "setup",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks the player to recall the result of one unnamed meta-analysis. The setup gives no fact about tasks or measures from which the result follows.",
+      "recommendation": "Ask what the player should expect when a result moves from one stated context to another, and give the facts about the tasks in each."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Where\" can mean a study design (controlled experiments) or a work place (enterprise, open source), and the answers mix both.",
+      "recommendation": "Replace \"Where\" with the kind of group compared, such as study design."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"from 2019 to 2025\" and \"27 effect sizes\" add no fact that the answer needs.",
+      "recommendation": "Delete the years and the count."
+    }
+  ],
+  "verdict": "reword"
+}

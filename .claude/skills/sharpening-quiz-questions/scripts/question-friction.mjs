@@ -4,140 +4,102 @@
 //   node scripts/question-friction.mjs domain/src/software-testing-questions
 //   node scripts/question-friction.mjs domain/src/software-testing-questions/senior-tester.ts
 //
-// Exits 1 when any question is flagged, so it can gate a commit.
+// Exits 1 when any question is flagged, so it can gate a commit. A warning does
+// not change the exit code.
 //
 // Why this exists separately from short-form-stats.mjs: that script measures the
-// OPTIONS — their length band, their shape, whether two of them collapse into
-// one answer. It says almost nothing about the stem, because at three words per
-// option the stem was never the thing under suspicion. This one measures the
-// other half: the words a player reads before an option means anything.
+// OPTIONS, which is their length band, their shape, and whether two of them
+// collapse into one answer. This one measures the other half: the words a player
+// reads before an option means anything.
 //
-// The budget is not invented. It is read off junior-tester.ts and mid-tester.ts,
-// the two files already in the short form and already comfortable to read:
-//
-//   junior_tester   setup avg 16.7   stem avg 5.0   combined max 26
-//   mid_tester      setup avg 18.4   stem avg 6.8   combined max 31
+// Every budget is in word-budgets.json, one set for each of the three formats.
+// This script holds no number of its own. QUIZ-1203.
 //
 // `explanation` is deliberately unmeasured. It is shown AFTER the player answers,
 // so it costs no answering time and carries the nuance short options cannot.
 
-import fs from 'node:fs';
 import path from 'node:path';
-
-const MAX_SETUP_WORDS = 22;
-const MAX_SETUP_SENTENCES = 2;
-const MAX_STEM_WORDS = 10;
-const MAX_COMBINED_WORDS = 30;
-// A stem longer than the stem budget with no setup at all is the signature of a
-// prose question that was never converted: the scenario is still inside the
-// question sentence.
-const UNCONVERTED_STEM_WORDS = MAX_STEM_WORDS;
-
-const FIELD = /^\s*(a|b|c|d|e|f):\s*(['"])((?:\\.|(?!\2).)*)\2,?\s*$/;
-const STEM = /^\s*question:\s*(['"])((?:\\.|(?!\1).)*)\1,?\s*$/;
-const SETUP = /^\s*setup:\s*(['"])((?:\\.|(?!\1).)*)\1,?\s*$/;
-
-const target = process.argv[2];
-if (!target) {
-    console.error('usage: node question-friction.mjs <file.ts|dir>');
-    process.exit(2);
-}
-
-function filesUnder(p) {
-    if (fs.statSync(p).isFile()) return [p];
-    return fs.readdirSync(p).filter(n => n.endsWith('.ts')).map(n => path.join(p, n));
-}
-
-function wordsIn(text) {
-    return text.split(/\s+/).filter(Boolean);
-}
+import { pathToFileURL } from 'node:url';
+import { banksForGate } from '../../../../domain/scripts/read-bank.mjs';
+import {
+    exceptionFor, formatOf, formatReasons, loadBudgets, setupReasons, sortReasons, totalReasons, totalWords, wordCount,
+} from './word-budgets.mjs';
 
 function sentencesOf(text) {
     return text.split(/(?<=[.?!]["'”)]?)\s+/).map(s => s.trim()).filter(Boolean);
 }
 
-// `setup` is authored above `question`, so it is buffered and handed to the
-// question that follows it rather than the one already open.
-function parseQuestions(src) {
-    const questions = [];
-    let pendingSetup = '';
-    let current = null;
-    for (const line of src.split('\n')) {
-        const setup = line.match(SETUP);
-        if (setup) {
-            pendingSetup = setup[2].replace(/\\'/g, "'");
-            continue;
-        }
-        const stem = line.match(STEM);
-        if (stem) {
-            current = { question: stem[2].replace(/\\'/g, "'"), setup: pendingSetup, options: {} };
-            pendingSetup = '';
-            questions.push(current);
-            continue;
-        }
-        if (!current) continue;
-        const field = line.match(FIELD);
-        if (field) current.options[field[1]] = field[3].replace(/\\'/g, "'").replace(/\\"/g, '"');
+/** Each reason that this gate has for one question, as `{ level, text }`. */
+export function frictionReasons(question, budgets) {
+    const format = formatOf(question, budgets);
+    const maxStemWords = budgets.formats[format].questionWords.max;
+    const maxSetupSentences = budgets.shortFormOnly.maxSetupSentences;
+    const stemWords = wordCount(question.question);
+    const setupSentences = question.setup ? sentencesOf(question.setup).length : 0;
+
+    const reasons = [...formatReasons(question, budgets)];
+    // A long stem with no setup at all is the signature of a prose question that
+    // was never converted: the scenario is still inside the question sentence.
+    if (!question.setup && stemWords > maxStemWords) {
+        reasons.push({ level: 'flag', text: `no setup, stem carries the scenario (${stemWords}w)` });
     }
-    return questions;
+    reasons.push(...setupReasons(question, budgets));
+    if (format === 'short' && setupSentences > maxSetupSentences) {
+        reasons.push({ level: 'flag', text: `setup is ${setupSentences} sentences (max ${maxSetupSentences})` });
+    }
+    if (stemWords > maxStemWords) reasons.push({ level: 'flag', text: `stem is ${stemWords}w (max ${maxStemWords})` });
+    reasons.push(...totalReasons(question, budgets));
+    return reasons;
 }
 
-// Only a, b, c and e reach the screen. d and f are authored but never displayed,
-// so they cost the player nothing to read.
-const DISPLAYED = ['a', 'b', 'c', 'e'];
-
-let flagged = 0;
-let total = 0;
-
-for (const file of filesUnder(target)) {
-    const questions = parseQuestions(fs.readFileSync(file, 'utf8'));
-    if (!questions.length) continue;
-
-    console.log(`\n${path.basename(file)}`);
-    console.log('  #   setup  stem  read  shown');
-
-    const fileFlags = [];
-    questions.forEach((q, i) => {
-        total++;
-        const reasons = [];
-
-        const setupWords = q.setup ? wordsIn(q.setup).length : 0;
-        const setupSentences = q.setup ? sentencesOf(q.setup).length : 0;
-        const stemWords = wordsIn(q.question).length;
-        const combined = setupWords + stemWords;
-        const shown = DISPLAYED
-            .filter(l => q.options[l] !== undefined)
-            .reduce((sum, l) => sum + wordsIn(q.options[l]).length, 0);
-
-        if (!q.setup && stemWords > UNCONVERTED_STEM_WORDS) {
-            reasons.push(`no setup, stem carries the scenario (${stemWords}w)`);
-        }
-        if (setupWords > MAX_SETUP_WORDS) reasons.push(`setup is ${setupWords}w (max ${MAX_SETUP_WORDS})`);
-        if (setupSentences > MAX_SETUP_SENTENCES) {
-            reasons.push(`setup is ${setupSentences} sentences (max ${MAX_SETUP_SENTENCES})`);
-        }
-        if (stemWords > MAX_STEM_WORDS) reasons.push(`stem is ${stemWords}w (max ${MAX_STEM_WORDS})`);
-        if (combined > MAX_COMBINED_WORDS) {
-            reasons.push(`setup plus stem is ${combined}w (max ${MAX_COMBINED_WORDS})`);
-        }
-
-        const mark = reasons.length ? '!' : ' ';
-        console.log(
-            `${mark} ${String(i + 1).padStart(2)} ${String(setupWords).padStart(6)}` +
-            `${String(stemWords).padStart(6)}${String(combined).padStart(6)}${String(shown).padStart(7)}`
-        );
-
-        if (reasons.length) {
-            flagged++;
-            fileFlags.push({ index: i + 1, reasons });
-        }
-    });
-
-    for (const { index, reasons } of fileFlags) {
-        console.log(`\n  #${index}`);
-        for (const reason of reasons) console.log(`    ${reason}`);
+function main(argv) {
+    const target = argv[2];
+    if (!target) {
+        console.error('usage: node question-friction.mjs <file.ts|dir>');
+        return 2;
     }
+    const budgets = loadBudgets();
+    let flagged = 0;
+    let warned = 0;
+    let excepted = 0;
+    let total = 0;
+
+    for (const { file, questions } of banksForGate(target)) {
+        console.log(`\n${path.basename(file)}`);
+        console.log('  #   format    setup  stem  total');
+
+        const notes = [];
+        questions.forEach((q, i) => {
+            total++;
+            const exception = exceptionFor(file, q, budgets);
+            const sorted = sortReasons(frictionReasons(q, budgets), exception);
+            if (sorted.flags.length) flagged++;
+            else if (sorted.warnings.length) warned++;
+            if (sorted.excepted.length) excepted++;
+
+            const mark = sorted.flags.length ? '!' : sorted.warnings.length ? '~' : ' ';
+            console.log(
+                `${mark} ${String(i + 1).padStart(2)}   ${formatOf(q, budgets).padEnd(8)}` +
+                `${String(wordCount(q.setup ?? '')).padStart(7)}${String(wordCount(q.question)).padStart(6)}` +
+                `${String(totalWords(q)).padStart(7)}`
+            );
+
+            const lines = [
+                ...sorted.flags.map(reason => reason.text),
+                ...sorted.warnings.map(reason => `warning: ${reason.text}`),
+                ...sorted.excepted.map(reason => `excepted (${exception}): ${reason.text}`),
+            ];
+            if (lines.length) notes.push({ index: i + 1, lines });
+        });
+
+        for (const { index, lines } of notes) {
+            console.log(`\n  #${index}`);
+            for (const line of lines) console.log(`    ${line}`);
+        }
+    }
+
+    console.log(`\n${flagged}/${total} questions flagged, ${warned} with a warning only, ${excepted} with a recorded exception`);
+    return flagged ? 1 : 0;
 }
 
-console.log(`\n${flagged}/${total} questions flagged`);
-process.exit(flagged ? 1 : 0);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv));

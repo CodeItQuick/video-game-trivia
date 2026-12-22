@@ -1,0 +1,165 @@
+// Joins the blind reviews of a folder to the key, and counts results. QUIZ-1222.
+//
+//   node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs <review folder>
+//   node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs --count <root folder>
+//
+// The first form is the first step that reads key.json. It refuses to read it
+// while a review is missing or does not fit the schema, so each review is on
+// disk before the key is revealed. It writes results.json to the folder.
+//
+// The second form reads each results.json under the root, and prints the counts
+// by bank, by topic and by defect category, apart for each version of the brief.
+
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
+import { contextFailures, defensibleAnswers, PROMPT_VERSION, readReviews } from './review-schema.mjs';
+
+const categoriesOf = findings => [...new Set(findings.map(finding => finding.category))].sort();
+// A serious finding in one of these says that the question is ambiguous.
+const AMBIGUITY = ['one-defensible-answer', 'sufficient-information'];
+
+/** One result row for each reviewed question: the review, joined to the key. */
+export function reveal(blind, key, reviews) {
+    return key.questions.map(entry => {
+        const review = reviews[entry.position];
+        return {
+            bank: blind.bank,
+            file: blind.file,
+            position: entry.position,
+            questionKey: entry.questionKey,
+            tags: entry.tags,
+            selectedAnswer: review.selectedAnswer,
+            selectedSlot: entry.slots[review.selectedAnswer],
+            agreesWithKey: review.selectedAnswer === entry.correct,
+            keyIsDefensible: defensibleAnswers(review).includes(entry.correct),
+            defensibleCount: defensibleAnswers(review).length,
+            strongestCompetitor: review.strongestCompetitor,
+            confidence: review.confidence,
+            verdict: review.verdict,
+            contextFailures: contextFailures(review),
+            missingFacts: review.assumptions.filter(one => one.kind === 'missing').map(({ text, resolvedBy }) => ({ text, resolvedBy })),
+            otherReadings: review.otherReadings,
+            inferredObjective: review.inferredObjective,
+            answerableWithoutKnowledge: review.answerableWithoutKnowledge,
+            categories: categoriesOf(review.findings),
+            seriousCategories: categoriesOf(review.findings.filter(finding => finding.severity !== 'minor')),
+        };
+    });
+}
+
+/** The reasons that a question needs a second blind review. QUIZ-1224. Empty when it needs none. */
+export function secondReviewReasons(row) {
+    return [
+        ...(row.agreesWithKey ? [] : ['the answer is not the key']),
+        ...(row.contextFailures.length > 0 ? ['the question fails'] : []),
+        ...(row.verdict === 'escalate' ? ['the verdict is escalate'] : []),
+        ...(row.categories.includes('factual-correctness') ? ['a finding states a factual defect'] : []),
+        ...(row.contextFailures.length === 0 && row.seriousCategories.some(one => AMBIGUITY.includes(one)) ? ['a finding states an ambiguity'] : []),
+    ];
+}
+
+/**
+ * The files of a folder whose first reviews are recorded, or the problems. A review
+ * that changed after results.json recorded it is a problem.
+ */
+export function readRecorded(folder) {
+    const resultsFile = join(folder, 'results.json');
+    if (!existsSync(resultsFile)) {
+        return { problems: [`${resultsFile}: does not exist. Run reveal-reviews.mjs first, so that each blind review is recorded.`] };
+    }
+    const { blind, reviews, problems } = readReviews(folder);
+    if (problems.length > 0) return { problems };
+    const key = JSON.parse(readFileSync(join(folder, 'key.json'), 'utf8'));
+    const rows = reveal(blind, key, reviews);
+    if (!isDeepStrictEqual(JSON.parse(readFileSync(resultsFile, 'utf8')).results, rows)) {
+        return { problems: [`${resultsFile}: does not agree with the reviews. Run reveal-reviews.mjs again.`] };
+    }
+    return { blind, key, reviews, rows, problems: [] };
+}
+
+function tally(rows, namesOf) {
+    const groups = {};
+    for (const row of rows) {
+        for (const name of namesOf(row)) {
+            groups[name] ??= { reviewed: 0, disagree: 0, notKeep: 0 };
+            groups[name].reviewed += 1;
+            if (!row.agreesWithKey) groups[name].disagree += 1;
+            if (row.verdict !== 'keep') groups[name].notKeep += 1;
+        }
+    }
+    return groups;
+}
+
+/** The counts of result rows, by bank, by topic and by defect category. */
+export function counts(rows) {
+    return {
+        byBank: tally(rows, row => [row.bank]),
+        byTopic: tally(rows, row => row.tags),
+        byCategory: tally(rows, row => row.categories),
+    };
+}
+
+/** The rows of result files, by the version of the brief. A question counts one time in each version. */
+export function rowsByVersion(files) {
+    const versions = {};
+    for (const { promptVersion, results } of files) {
+        versions[promptVersion] ??= new Map();
+        for (const row of results) versions[promptVersion].set(`${row.bank}/${row.file} ${row.questionKey}`, row);
+    }
+    return Object.fromEntries(Object.entries(versions).map(([version, rows]) => [version, [...rows.values()]]));
+}
+
+function printCounts(rows) {
+    for (const [title, groups] of Object.entries(counts(rows))) {
+        console.log(`\n${title}`);
+        for (const name of Object.keys(groups).sort()) {
+            const { reviewed, disagree, notKeep } = groups[name];
+            console.log(`  ${name}: ${reviewed} reviewed, ${disagree} with an answer that is not the key, ${notKeep} with a verdict that is not keep`);
+        }
+    }
+}
+
+function resultFilesUnder(root) {
+    return readdirSync(root, { recursive: true })
+        .map(name => join(root, String(name)))
+        .filter(file => basename(file) === 'results.json');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    const [first, second] = process.argv.slice(2);
+    const folder = first === '--count' ? second : first;
+    if (!folder || !existsSync(folder)) {
+        console.error('usage: node reveal-reviews.mjs <review folder>, or node reveal-reviews.mjs --count <root folder>');
+        process.exit(1);
+    }
+    if (first === '--count') {
+        const files = resultFilesUnder(resolve(folder)).map(file => JSON.parse(readFileSync(file, 'utf8')));
+        for (const [version, rows] of Object.entries(rowsByVersion(files))) {
+            console.log(`\n${version}: ${rows.length} reviewed question(s) under ${folder}`);
+            printCounts(rows);
+        }
+        process.exit(0);
+    }
+    const { blind, reviews, problems } = readReviews(resolve(folder));
+    if (problems.length > 0) {
+        for (const problem of problems) console.error(problem);
+        console.error(`The key stays closed: ${problems.length} problem(s) in the reviews.`);
+        process.exit(1);
+    }
+    const key = JSON.parse(readFileSync(join(folder, 'key.json'), 'utf8'));
+    const results = reveal(blind, key, reviews);
+    writeFileSync(join(folder, 'results.json'), JSON.stringify({ bank: blind.bank, file: blind.file, seed: blind.seed, promptVersion: PROMPT_VERSION, results }, undefined, 2) + '\n');
+    for (const row of results) {
+        const answer = row.agreesWithKey ? 'the key' : `slot ${row.selectedSlot}, not the key`;
+        console.log(`#${row.position}  ${row.verdict.padEnd(8)}  chose ${answer}  ${row.categories.join(', ')}`);
+        for (const one of row.contextFailures) console.log(`      fails, ${one.reason}: ${one.text} Resolved by: ${one.resolvedBy}`);
+        for (const one of row.otherReadings) console.log(`      other reading, leads to ${one.answer}: ${one.reading} Resolved by: ${one.resolvedBy}`);
+        if (row.answerableWithoutKnowledge) console.log('      a person who does not know the subject can pick this answer');
+    }
+    printCounts(results);
+    const unsettled = results.filter(row => secondReviewReasons(row).length > 0);
+    console.log(`\n${unsettled.length} question(s) need a second review`);
+    for (const row of unsettled) console.log(`  #${row.position}: ${secondReviewReasons(row).join(', ')}`);
+}

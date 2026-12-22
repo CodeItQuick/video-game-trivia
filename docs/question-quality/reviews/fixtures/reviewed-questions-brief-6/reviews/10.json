@@ -1,0 +1,69 @@
+{
+  "questionKey": "IUBPFdh1wXnx",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "Of the prompts that students sent on Replit, what percentage were requests to debug?",
+  "inferredObjective": "Know that debugging, not new feature work, can take a large share of prompts in student vibe coding, so a prompt budget must include it.",
+  "givenInformation": [
+    "A team plans its prompt budget for a vibe coding project mostly around new features.",
+    "The question is about student prompts on Replit."
+  ],
+  "explanationOnly": [
+    "The study or dataset that measured the prompts",
+    "The sample of students, projects and prompts",
+    "The date of the measurement and the Replit tool that was used",
+    "How a prompt was classed as debugging"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup implies that the plan underestimates debugging, so the share must be large. 'Nearly all' is implausibly extreme, which leaves about 60 percent.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The question refers to one particular study or analysis of student prompts on Replit.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name or a short description of the study, with its sample and date." },
+    { "text": "The answer depends on how that study classed a prompt as debugging, as opposed to feature work or other requests.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The classification that the study used." },
+    { "text": "The marked share is meant to show that a plan built mostly around new features is wrong.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The share is among all student prompts on Replit today, a figure that the vendor or nobody has published.", "answer": "B", "resolvedBy": "Say which study measured the share." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Students who vibe code often get broken output and send repeated fix requests, so debugging takes most prompts.", "assumptions": ["The source study found a majority of debugging prompts."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only share that makes the feature-centred plan clearly wrong and is still credible.", "resolvedBy": "The study that measured the share." },
+    { "answer": "B", "argument": "Feature and code generation requests are the bulk of prompts, and debugging is a substantial minority of about a quarter.", "assumptions": ["The source study found a minority of debugging prompts."], "contradictsScenario": false, "standing": "edge-case", "reason": "A plan mostly around features would be roughly right at this share, so the setup points away from it, but a different dataset or classification can give this figure.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An agent can fix most errors itself, so students rarely ask for debugging.", "assumptions": ["Debugging prompts are rare."], "contradictsScenario": false, "standing": "wrong", "reason": "People who do this work know that fix requests are far more common than one in twenty.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Beginners spend almost the whole session on errors.", "assumptions": ["Almost no prompt asks for a feature."], "contradictsScenario": false, "standing": "wrong", "reason": "A project cannot be built if almost no prompt asks for new behavior.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'What share of student prompts on Replit were debugging?' asks for a measured figure in the past tense but names no study, sample or date. A player who knows the subject cannot know which measurement is meant.",
+      "recommendation": "Add one clause that identifies the study, its sample and its date."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for one percentage from one dataset. The decision in the setup, how to plan the prompt budget, needs only that debugging is a large share, not the recall of the figure.",
+      "recommendation": "Ask how the team must change its prompt budget, and keep the figure for the explanation."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup implies that debugging is underestimated. 'About 5 percent' then leaves the plan correct and 'Nearly all' is implausibly extreme. 'About 25 percent' also fits the feature-centred plan, so a player who reads the setup has no strong wrong answer to weigh against 'About 60 percent'.",
+      "recommendation": "Replace 'About 5 percent' and 'Nearly all' with credible shares near the marked one, for example a share near 40 percent."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'mostly around new features' signals that the plan is wrong, so a reader infers that the debugging share is high without knowledge of software work.",
+      "recommendation": "State that the team plans its prompt budget, without the words 'mostly around new features'."
+    }
+  ],
+  "verdict": "reword"
+}

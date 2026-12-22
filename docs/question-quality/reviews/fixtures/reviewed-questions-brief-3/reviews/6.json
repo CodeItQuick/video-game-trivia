@@ -1,0 +1,85 @@
+{
+  "questionKey": "onvnG+F5tzjh",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A benchmark limits training-data contamination by adding new questions from new sources each month. Roughly what score did the best models of 2024 reach on it?",
+  "inferredObjective": "Recall that the best models still scored far from the ceiling on a fresh, contamination-limited benchmark (apparently LiveBench).",
+  "givenInformation": [
+    "The benchmark is contamination-limited.",
+    "It gets new questions from new sources every month.",
+    "The question is about top models of 2024."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark and its paper.",
+    "The exact top score and the model that reached it.",
+    "Why fresh questions reduce contamination."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The description matches LiveBench, whose authors reported that the top models scored well below 70 percent at release. A hard, fresh benchmark is built so that it does not saturate. A and C say almost the same thing, and B is implausible for top models.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The benchmark is LiveBench or one with a similar difficulty. Freshness alone does not make a benchmark hard.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the benchmark, or a statement of how hard its tasks are." },
+    { "text": "The scores are from the time of the release in mid 2024, not from the reasoning models of late 2024, some of which scored above 70 percent.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The month or the release date of the reported scores." },
+    { "text": "A fresh benchmark that limits contamination usually gives lower scores than old saturated benchmarks.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Top 2024 models includes every model released up to December 2024, so the best score on the latest question set counts. Some of these scores were above 70 percent, and then no answer is exact.", "answer": "D", "resolvedBy": "A date for the scores, for example at the release of the benchmark." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Top models were very strong in 2024 and saturated many public benchmarks.", "assumptions": ["The benchmark has easy tasks."], "contradictsScenario": false, "standing": "wrong", "reason": "Saturated scores are typical of old, contaminated or easy benchmarks. A person who knows this kind of benchmark knows that the top scores were much lower.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If all earlier success came from memorization, unseen questions give chance results.", "assumptions": ["Models cannot solve any new question.", "The benchmark has a defined chance level."], "contradictsScenario": false, "standing": "wrong", "reason": "Models generalize to new questions, and an exact chance score for every top model is not credible.", "resolvedBy": "" },
+    { "answer": "C", "argument": "New questions from public sources are still similar to training data, so top models do very well.", "assumptions": ["The tasks are within easy reach of 2024 models."], "contradictsScenario": false, "standing": "wrong", "reason": "The reported top scores on such a benchmark were far below 95 percent.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A fresh and difficult benchmark stays unsaturated, and the reported top scores were below 70 percent.", "assumptions": ["The benchmark is hard, as LiveBench is.", "The scores are from the release period."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the published results at release and is the only plausible choice.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "top", "decidedBy": "The score on the benchmark among 2024 models. The date of the measurement is not stated.", "isStated": false, "changesAnswer": false, "resolvedBy": "The date of the reported scores." }
+  ],
+  "secondReadWords": ["contamination-limited", "it"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"A contamination-limited benchmark\" does not identify the benchmark. Monthly questions from new sources do not fix the difficulty, so the player must guess which benchmark and how hard it is.",
+      "recommendation": "Name the benchmark."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"How did top 2024 models score\" gives no date. The questions change each month and late 2024 models scored higher than mid 2024 models, in some cases above 70 percent.",
+      "recommendation": "Add the date of the scores, for example at the release of the benchmark."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How did top 2024 models score on it?\" asks for a historical score. No decision at work depends on it. The setup says \"You keep\" the benchmark fresh, but the question does not use that task.",
+      "recommendation": "Ask what the low scores or the monthly refresh mean for a decision of the person who keeps the benchmark."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Near 100 percent\" and \"Above 95 percent\" mean almost the same and overlap, and \"Exactly at chance\" is implausible. \"Below 70 percent\" is the only different, moderate choice, so a player can pick it with no knowledge.",
+      "recommendation": "Use score ranges that do not overlap, with more than one moderate or low value."
+    },
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "No real person believes that all top models score \"Exactly at chance\".",
+      "recommendation": "Replace it with a plausible score range."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"contamination-limited\" is a compressed term that a player can need to read twice.",
+      "recommendation": "Say that the benchmark limits the overlap of its questions with training data."
+    }
+  ],
+  "verdict": "replace"
+}

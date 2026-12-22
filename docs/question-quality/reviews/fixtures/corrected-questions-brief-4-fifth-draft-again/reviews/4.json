@@ -1,0 +1,51 @@
+{
+  "questionKey": "B1ghrfjTfTvT",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A chatbot gives different facts for different phrasings of the same question. After a switch from a small model to a larger, instruction-tuned model of the same family, will this happen less often, equally often or more often, and why?",
+  "inferredObjective": "The player can predict how a move to a larger, instruction-tuned model affects the consistency of factual answers across paraphrases.",
+  "givenInformation": [
+    "The chatbot states different facts when users word one question differently.",
+    "The small model is replaced with a larger model of the same family.",
+    "Only the larger model is instruction-tuned.",
+    "Instruction-tuned means that the model was also trained to follow requests."
+  ],
+  "explanationOnly": [
+    "The study that measured paraphrase sensitivity across model sizes and tuning",
+    "The size of each model",
+    "That some variation between phrasings remains even in large tuned models"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Larger and instruction-tuned models are generally more stable across natural rephrasings of a question, although they do not become fully consistent.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Larger, instruction-tuned models are on average less sensitive to paraphrase than small untuned models of the same family.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The size gap between the two models is large enough to give a noticeable change.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The variation comes mainly from the wording and not from sampling randomness or changing retrieved context.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks about size alone, with tuning as a side detail.", "answer": "A", "resolvedBy": "The setup states that the new model is both larger and tuned, and the answer is the same." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A larger model holds facts more reliably, and instruction tuning trains it on many phrasings of requests, so paraphrases change the facts less.", "assumptions": ["Scale and tuning improve stability across paraphrases."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual behaviour of model families and claims only a reduction, not full consistency.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Paraphrase sensitivity is a known property of language models that scale does not remove, and both models learned from similar data.", "assumptions": ["The gain from size and tuning is negligible."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only if the two models are close in size or the tuning has no effect on stability. Similar training text does not fix how robustly a model recalls it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A model trained to follow requests attends closely to the request, so it can pick up framing and leading words.", "assumptions": ["Instruction following makes factual recall depend more on exact wording."], "contradictsScenario": false, "standing": "wrong", "reason": "Instruction tuning generally makes a model handle varied phrasings of one request more alike. A tendency to agree with a leading framing does not apply to plain rewording.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A larger model has a wider vocabulary and produces more varied text.", "assumptions": ["Variety of text becomes variety of stated facts."], "contradictsScenario": false, "standing": "wrong", "reason": "Variety of expression is not a change of facts, and larger models usually recall facts more reliably.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "How often", "decidedBy": "The frequency of fact changes across wordings after the swap, compared with before it, as the answers and the word \"now\" show.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A reader with no software knowledge can pick \"Less often\" from the belief that a larger, better trained model is better. The reason \"reacts less to the wording\" only restates that the facts change less often with the wording, so it adds no mechanism.",
+      "recommendation": "Replace the reason in answer A with a cause that does not restate the outcome."
+    }
+  ],
+  "verdict": "keep"
+}

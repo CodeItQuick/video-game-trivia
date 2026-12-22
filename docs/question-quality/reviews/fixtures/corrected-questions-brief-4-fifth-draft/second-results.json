@@ -1,0 +1,44 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "CYezYcYUDdU6",
+      "status": "cleared",
+      "conflicts": [
+        "a review states a factual defect"
+      ],
+      "first": {
+        "selectedAnswer": "C",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "keep",
+        "inferredObjective": "The player knows that a speed gain from one controlled task does not carry over in full to daily work, and does not plan on the vendor's number.",
+        "contextFailures": [],
+        "missingFacts": [
+          {
+            "text": "The developers, the codebase and the kind of assistant are not so unusual that the gain disappears.",
+            "resolvedBy": "The experience of the developers with the codebase and the kind of assistant."
+          }
+        ]
+      },
+      "second": {
+        "selectedAnswer": "C",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "keep",
+        "inferredObjective": "The player knows not to carry a speed gain from a set-task experiment over to everyday work, and expects a smaller gain there.",
+        "contextFailures": [],
+        "missingFacts": []
+      },
+      "investigation": {
+        "questionKey": "CYezYcYUDdU6",
+        "cause": "evidence-unknown-to-reviewer",
+        "sameObjective": true,
+        "explanation": "Both reviewers say that some controlled experiments measure normal work. The claim ai_workflow-02 compares the two groups that the key names: the effect is larger in controlled experiments, and smaller in open-source and enterprise settings. The key says normal work for those settings.",
+        "fix": ""
+      }
+    }
+  ]
+}

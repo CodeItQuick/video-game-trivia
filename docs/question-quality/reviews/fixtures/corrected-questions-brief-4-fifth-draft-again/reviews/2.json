@@ -1,0 +1,53 @@
+{
+  "questionKey": "rTxHi2ar9y/V",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A coding assistant invents functions when it calls a private internal Python library. What change does the most to make its calls correct?",
+  "inferredObjective": "The player knows that an assistant cannot know a private library, and that it needs the reference material of the library in its context.",
+  "givenInformation": [
+    "The team uses an internal Python library that is not public.",
+    "The coding assistant writes calls to library functions that do not exist.",
+    "The goal is correct calls to the library."
+  ],
+  "explanationOnly": [
+    "The model did not see a non-public library in its training data.",
+    "A model fills such a gap with plausible but invented function names."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The library is not public, so the assistant does not know which functions exist. The documentation gives it that fact. No other answer adds it.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The assistant does not already have the documentation or the source code of the library.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Documentation of the library exists and describes the functions correctly.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The assistant invents functions because it does not know the library. The documentation lists the real functions and their parameters.", "assumptions": ["The documentation exists and is current."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that gives the assistant the missing facts about the library.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Invented calls often come from a mix of versions. The version number narrows the functions that the assistant uses.", "assumptions": ["The model knows the library at several versions."], "contradictsScenario": true, "standing": "wrong", "reason": "The library is not public, so a version number gives the model nothing to recall.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A larger model makes fewer errors and follows the local code better.", "assumptions": ["The errors come from weak reasoning and not from missing facts."], "contradictsScenario": true, "standing": "wrong", "reason": "A larger model also did not see the private library.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An assistant that has access to the repository or can run code can find a call that fails, and then correct it.", "assumptions": ["The assistant can read the library or run the calls."], "contradictsScenario": false, "standing": "wrong", "reason": "The instruction gives no facts about the library. The documentation helps more.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The effect on the correctness of the calls to the library.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "No wrong answer competes with 'Give the assistant the library documentation'. A version of a library that 'is not public', a larger model and an instruction to check do not give the assistant the missing facts, and a software person sees this at once.",
+      "recommendation": "Replace one wrong answer, for example C, with a change that software people use and that gives the assistant only part of the facts, such as a list of the module names of the library."
+    },
+    {
+      "part": "setup",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "A reader without software experience can answer: the library 'is not public' and the assistant invents functions, so it needs the documentation.",
+      "recommendation": "Make the competing answer depend on software knowledge. The setup can stay."
+    }
+  ],
+  "verdict": "reword"
+}

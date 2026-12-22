@@ -1,0 +1,113 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { explanationKeyOf, explanationProblems, explanationStatuses } from '../scripts/checks/explanation-check.js';
+
+const FILE = 'x-questions/a.ts';
+const plain = { question: 'Which one?', a: 'a', b: 'b', c: 'c', e: 'e' };
+const explained = { ...plain, setup: 'It fails.', explanation: 'Because c is true.' };
+const approved = new Map([[explanationKeyOf(explained), 'approved']]);
+const NOT_APPROVED = 'QQ031 x-questions/a.ts #1: no review approved the explanation for the present words. Run the explanation review of reviewing-question-clarity';
+
+describe('explanationProblems, rule QQ031', () => {
+    it('passes an old question that has no explanation and did not change', () => {
+        const problems = explanationProblems({ file: FILE, questions: [plain] }, [plain], new Map());
+
+        expect(problems).toEqual([]);
+    });
+
+    it('passes an old question whose explanation has no approval and did not change', () => {
+        const problems = explanationProblems({ file: FILE, questions: [explained] }, [explained], new Map());
+
+        expect(problems).toEqual([]);
+    });
+
+    it('fails a new question whose explanation is spaces only', () => {
+        const added = { ...plain, question: 'Other one?', explanation: '  ' };
+
+        const problems = explanationProblems({ file: FILE, questions: [plain, added] }, [plain], new Map());
+
+        expect(problems).toEqual(['QQ031 x-questions/a.ts #2: a new or changed question has no explanation']);
+    });
+
+    it('fails a question that lost its explanation while its words stayed', () => {
+        const after = { ...explained, explanation: undefined };
+
+        const problems = explanationProblems({ file: FILE, questions: [after] }, [explained], new Map());
+
+        expect(problems).toEqual(['QQ031 x-questions/a.ts #1: the explanation of the question was deleted']);
+    });
+
+    it('passes a new question whose explanation is approved', () => {
+        const problems = explanationProblems({ file: FILE, questions: [explained] }, [], approved);
+
+        expect(problems).toEqual([]);
+    });
+
+    it.each(['setup', 'question', 'a', 'b', 'c', 'e', 'explanation'])('removes the approval when the %s changes', field => {
+        const rewritten = { ...explained, [field]: 'changed' };
+
+        const problems = explanationProblems({ file: FILE, questions: [rewritten] }, [explained], approved);
+
+        expect(problems).toEqual([NOT_APPROVED]);
+    });
+
+    it('removes the approval of a cosmetic edit that keeps the id', () => {
+        const before = { ...explained, id: 'Ejt4I3JOPmor' };
+        const after = { ...before, c: 'c, in full words' };
+
+        const problems = explanationProblems({ file: FILE, questions: [after] }, [before], approved);
+
+        expect(problems).toEqual([NOT_APPROVED]);
+    });
+
+    it('fails a new question whose explanation is blocked', () => {
+        const blocked = new Map([[explanationKeyOf(explained), 'blocked']]);
+
+        const problems = explanationProblems({ file: FILE, questions: [explained] }, [], blocked);
+
+        expect(problems).toEqual(["QQ031 x-questions/a.ts #1: the explanation review gave the status 'blocked'. Correct the explanation, and review it again"]);
+    });
+});
+
+describe('explanationStatuses', () => {
+    let root: string;
+
+    beforeEach(() => {
+        root = mkdtempSync(path.join(tmpdir(), 'explanation-statuses-'));
+    });
+
+    afterEach(() => {
+        rmSync(root, { recursive: true, force: true });
+    });
+
+    function record(folder: string, results: object[]): void {
+        mkdirSync(path.join(root, folder), { recursive: true });
+        writeFileSync(path.join(root, folder, 'explanation-results.json'), JSON.stringify({ results }));
+    }
+
+    it('is empty for a folder that does not exist', () => {
+        const statuses = explanationStatuses(path.join(root, 'nowhere'));
+
+        expect([...statuses]).toEqual([]);
+    });
+
+    it.each([
+        ['is not JSON', '{"results": ['],
+        ['has no list of results', '{}'],
+    ])('names the file when it %s', (_, text) => {
+        writeFileSync(path.join(root, 'explanation-results.json'), text);
+
+        expect(() => explanationStatuses(root)).toThrow(`cannot read ${path.join(root, 'explanation-results.json')}: `);
+    });
+
+    it('keeps the status that is not approved when two files disagree, in each order', () => {
+        record('bank/1', [{ explanationKey: 'one', status: 'approved' }, { explanationKey: 'two', status: 'blocked' }]);
+        record('bank/2', [{ explanationKey: 'one', status: 'revise' }, { explanationKey: 'two', status: 'approved' }]);
+
+        const statuses = explanationStatuses(root);
+
+        expect(Object.fromEntries(statuses)).toEqual({ one: 'revise', two: 'blocked' });
+    });
+});

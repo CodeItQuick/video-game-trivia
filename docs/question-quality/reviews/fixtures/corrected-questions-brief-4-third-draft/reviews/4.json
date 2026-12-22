@@ -1,0 +1,56 @@
+{
+  "questionKey": "L3eWT0xbzFaT",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A chatbot gives different facts for different phrasings of one question. After a change from a small model to a larger, instruction-tuned model of the same family, will the facts change with the phrasing less often, hardly ever, as often, or more often?",
+  "inferredObjective": "A player knows that a larger, instruction-tuned model is usually less sensitive to the wording of a question, but that the upgrade does not remove the problem.",
+  "givenInformation": [
+    "The chatbot states different facts when one question is asked in different words",
+    "A small model is replaced with a larger model of the same family",
+    "Only the larger model is instruction-tuned",
+    "Instruction tuning is training to follow requests"
+  ],
+  "explanationOnly": [
+    "The study that compared wording stability across model sizes and instruction tuning",
+    "How much larger the new model is",
+    "That the remaining variation is not uniform across easy and hard questions"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Scaling and instruction tuning generally improve stability across natural rephrasings, but they do not remove the variation. A states that direction without an overclaim.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A larger instruction-tuned model of the same family is on average less sensitive to wording for factual questions", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The larger model replaces the small one with no other change to the prompt, sampling settings or retrieval", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Larger tuned models usually hold facts more reliably and handle natural rephrasings better, so the facts change less often, though they still can.", "assumptions": ["Size and instruction tuning improve stability across phrasings on average"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual effect of both changes and does not claim that the problem disappears.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A much larger tuned model knows more facts and answers common questions the same way for each phrasing.", "assumptions": ["The larger model knows every fact that users ask about"], "contradictsScenario": false, "standing": "wrong", "reason": "Larger models still state wrong facts and still vary with wording, so 'Almost never' overstates the effect.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Wording sensitivity is a property of language models that neither size nor instruction tuning fixes, so an upgrade must not be relied on for it.", "assumptions": ["Instruction tuning has no effect on factual consistency", "The increase in size has no effect either"], "contradictsScenario": false, "standing": "wrong", "reason": "Instruction tuning can change more than request following, and the answer ignores the change of size.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A larger model can phrase its replies in more varied ways, which can look like more variation.", "assumptions": ["Varied text means varied facts"], "contradictsScenario": false, "standing": "wrong", "reason": "Variety of text is not variation of facts with the wording of the question.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "How often", "decidedBy": "The frequency of changed facts across wordings, compared with the small model", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "larger", "decidedBy": "Model size relative to the small model of the same family", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Only the larger model is instruction-tuned"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "A is the only moderate claim of improvement. B uses the absolute 'Almost never', C uses 'only' in 'changes only how it follows requests', and D says that a larger model is worse. A reader with no software knowledge can pick A.",
+      "recommendation": "Remove the absolute words from B and C, and give one wrong answer a moderate, believable claim with a technical reason, so that A is not the only measured option."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Only the larger model is instruction-tuned' makes the reader go back to the two models to see that tuning is a second change. The answers then shorten the term to 'tuned' and 'tuning'.",
+      "recommendation": "State directly that the new model is larger and, unlike the old one, instruction-tuned."
+    }
+  ],
+  "verdict": "reword"
+}
