@@ -9,6 +9,7 @@ const [one, two] = placed('area-questions/rookie.ts', [first, second]);
 
 const onEach = { id: 'QQ901', checkQuestion: ({ question }, { mark }) => [{ field: 'question', message: question + mark }] };
 const onBank = { id: 'QQ902', checkBank: questions => [{ question: questions.at(-1), field: 'c', message: `${questions.length} in the bank` }] };
+const withReview = { id: 'QQ901', checkQuestion: () => [{ field: 'c', message: 'clear' }, { field: 'c', message: 'unclear', isReview: true }] };
 const withReport = { id: 'QQ903', checkQuestion: () => [], report: questions => ({ questions: questions.length }) };
 
 const severity = { QQ901: 'Error', QQ902: 'Review', QQ903: 'Warning' };
@@ -39,8 +40,7 @@ describe('checkBanks', () => {
     });
 
     it('gives the severity Review to one issue that asks for a review, and keeps the severity of the rule for the other', () => {
-        const checkQuestion = () => [{ field: 'c', message: 'clear' }, { field: 'c', message: 'unclear', isReview: true }];
-        const rules = configured('area', [{ id: 'QQ901', checkQuestion }], { severity });
+        const rules = configured('area', [withReview], { severity });
 
         const { issues } = checkBanks(rules, [one], all);
 
