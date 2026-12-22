@@ -41,7 +41,16 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
 
         const run = repository.check();
 
-        expect(run.errors).toContain("area-questions/rookie.ts #1: the claim 'area-9' is not in the ledger of the area");
+        expect(run.errors).toContain("QQ029 area-questions/rookie.ts #1: the claim 'area-9' is not in the ledger of the area");
+        expect(run.exitCode).toBe(1);
+    });
+
+    it('exits 1 for a claim whose ledger row names no source', () => {
+        repository.writeBank([{ ...which, intent: { ...intent, evidenceClaimIds: ['area-2'] } }]);
+
+        const run = repository.check();
+
+        expect(run.errors).toBe("QQ029 area-questions/rookie.ts #1: the claim 'area-2' names no source in the ledger\n");
         expect(run.exitCode).toBe(1);
     });
 

@@ -21,7 +21,7 @@ export type CheckRun = { exitCode: number | null; output: string; errors: string
 
 /**
 A small git repository that holds a copy of `check-questions.ts`, one ledger with
-the claim `area-1`, and the bank files that a test writes. The command reads the
+the claims `area-1` and `area-2`, which has no source, and the bank files that a test writes. The command reads the
 banks and the history beside its own file, so a copy never reads this repository.
 */
 export class CheckQuestionsRepository {
@@ -36,7 +36,7 @@ export class CheckQuestionsRepository {
         this.environment = { ...Object.fromEntries(inherited), ...temporary };
         for (const file of COPIED) {cpSync(path.join(DOMAIN, file), path.join(this.root, 'domain', file));}
         mkdirSync(this.temporaryFolder);
-        this.write('docs/research/practice/area.md', '| area-1 | A claim |\n');
+        this.write('docs/research/practice/area.md', '| area-1 | A claim | moderate | One study | [1] | — |\n| area-2 | A belief | folklore | None | — | — |\n');
         this.git('init', '--quiet', '--initial-branch=main');
     }
 

@@ -45,6 +45,9 @@ The reviews are in `docs/question-quality/reviews/`. Last, one more agent, which
 key, reviews the explanation. Rule QQ031 of `check-questions --since` fails a new or changed
 question until that review approves its present words.
 
+Before the explanation review, the "Evidence scope review" of the same skill also sees the key. It
+compares each question with the claim and the boundary of its ledger row.
+
 `adding-a-quiz` is not on this route. It wires a bank into the app, and it does
 not change a question.
 
