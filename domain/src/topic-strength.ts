@@ -54,7 +54,7 @@ every topic weak. QUIZ-1188.
 export function topicStrengths(events: readonly AnswerEvent[]): TopicStrength[] {
     const graded = events.filter(event => event.source !== 'earlier' && event.topic !== null);
     const groups = groupBy(graded, event => JSON.stringify([event.questionerType, event.topic]));
-    const strengths = [...groups.values()].map(group => {
+    const strengths = Array.from(groups.values(), group => {
         const { questionerType, topic } = group[0];
         const recent = tallyOf(group.slice(-ENOUGH_ANSWERS));
         return { questionerType, topic: topic!, all: tallyOf(group), recent, state: stateOf(recent) };

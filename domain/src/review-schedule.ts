@@ -94,7 +94,7 @@ export function reviewSchedule(events: readonly AnswerEvent[]): ReviewSchedule {
         if (isDelayedReview) {delayedReviews.push(event);}
         items.set(itemId, answeredOnce(previous, event));
     }
-    return { items: [...items.values()], delayedReviews };
+    return { items: Array.from(items, ([, item]) => item), delayedReviews };
 }
 
 /**

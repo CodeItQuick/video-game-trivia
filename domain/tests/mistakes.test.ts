@@ -70,7 +70,7 @@ describe('mistakesOf', () => {
 
     it('names no other question when the question itself corrected it', () => {
         const [mistake] = mistakesOf([WRONG, CORRECTED_AT_ONCE]);
-        expect(mistake!.correctedBy).toBeNull();
+        expect(mistake!.correctedBy).toBeUndefined();
     });
 
     it('is not corrected by another question on the claim in a quiz', () => {

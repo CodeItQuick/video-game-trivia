@@ -22,7 +22,7 @@ export type Mistake = {
     // The last wrong answer to this question.
     lastWrong: AnswerEvent;
     // The question that corrected it, when that was a different one. QUIZ-1177.
-    correctedBy: string | null;
+    correctedBy?: string;
 };
 
 export const isOpen = (mistake: Pick<Mistake, 'status'>): boolean =>
@@ -40,7 +40,7 @@ const changeStatus = (mistake: Mistake, status: MistakeStatus, event: AnswerEven
 function applyCorrect(mistake: Mistake, event: AnswerEvent, isDelayedReview: boolean): void {
     if (isOpen(mistake)) {
         changeStatus(mistake, 'corrected', event);
-        mistake.correctedBy = event.questionKey === mistake.questionKey ? null : event.questionText;
+        mistake.correctedBy = event.questionKey === mistake.questionKey ? undefined : event.questionText;
         return;
     }
     if (isDelayedReview) {changeStatus(mistake, 'retained', event);}
@@ -60,8 +60,18 @@ function newMistake(event: AnswerEvent): Mistake {
         changes: [{ status: 'unresolved', at: event.answeredAt, sessionId: event.sessionId }],
         wrongCount: 0,
         lastWrong: event,
-        correctedBy: null,
     };
+}
+
+/**
+The mistakes that an answer can change: the one of its own question, and in
+practice and review the ones that its question stands in for. QUIZ-1177.
+*/
+function affectedBy(event: AnswerEvent, own: Mistake | undefined, byClaim: ReadonlyMap<string, Mistake[]>): Mistake[] {
+    const isForClaim = event.source === 'practice' || event.source === 'review';
+    const sameClaim = isForClaim && event.claimId !== null ? byClaim.get(event.claimId) ?? [] : [];
+    const siblings = sameClaim.filter(mistake => mistake !== own);
+    return own ? [own, ...siblings] : siblings;
 }
 
 /**
@@ -81,11 +91,8 @@ export function mistakesOf(events: readonly AnswerEvent[]): Mistake[] {
     for (const event of events) {
         const key = mistakeKey(event);
         const own = mistakes.get(key);
-        const standsForClaim = event.claimId !== null && (event.source === 'practice' || event.source === 'review');
-        const siblings = standsForClaim ? (byClaim.get(event.claimId!) ?? []).filter(mistake => mistake !== own) : [];
-        const affected = own ? [own, ...siblings] : siblings;
 
-        for (const mistake of affected) {
+        for (const mistake of affectedBy(event, own, byClaim)) {
             if (event.isCorrect) {applyCorrect(mistake, event, delayed.has(event));}
             else {applyWrong(mistake, event);}
         }
@@ -98,7 +105,7 @@ export function mistakesOf(events: readonly AnswerEvent[]): Mistake[] {
         mistakes.set(key, mistake);
         if (event.claimId !== null) {byClaim.set(event.claimId, [...(byClaim.get(event.claimId) ?? []), mistake]);}
     }
-    return [...mistakes.values()];
+    return Array.from(mistakes, ([, mistake]) => mistake);
 }
 
 /**

@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { curriculumActivities, personalPath, recommendedActivities, type LearnerFacts, type StudyBranch, type StudyTopic } from '../src/recommendation';
 import type { TopicStrength } from '../src/topic-strength';
+import absentValues from './fixtures/absent.json';
 
-const lesson = (id: string, completed = false) => ({ id, title: `Lesson ${id}`, completed, minutes: 4 });
+const { absent } = absentValues;
+
+const lesson = (id: string, isCompleted = false) => ({ id, title: `Lesson ${id}`, completed: isCompleted, minutes: 4 });
 const topic = (title: string, fields: Partial<StudyTopic> = {}): StudyTopic => ({ title, passed: false, lessons: [lesson(`${title}-1`)], ...fields });
 const FINISHED = { passed: true, lessons: [lesson('done', true)] };
 
@@ -18,14 +21,14 @@ const branch = (id: string, fields: Partial<StudyBranch> = {}): StudyBranch => (
     nextLesson: lesson(`${id}-next`),
     ...fields,
 });
-const COMPLETE = branch('complete', { complete: true, branchQuizTaken: true, nextLesson: null, topics: [topic('finished topic', FINISHED)] });
+const COMPLETE = branch('complete', { complete: true, branchQuizTaken: true, nextLesson: absent, topics: [topic('finished topic', FINISHED)] });
 
-const strength = (questionerType: string, title: string, correct: number, state: TopicStrength['state']): TopicStrength => ({
-    questionerType, topic: title, all: { answered: 10, correct }, recent: { answered: 10, correct }, state,
+const strength = (title: string, correct: number, state: TopicStrength['state']): TopicStrength => ({
+    questionerType: 'one', topic: title, all: { answered: 10, correct }, recent: { answered: 10, correct }, state,
 });
 
 const facts = (fields: Partial<LearnerFacts> = {}): LearnerFacts => ({
-    branches: [branch('one')], openSessions: [], openLesson: null, reviewsWanted: 0, openMistakes: 0, strengths: [], studiedClaims: 0, path: 'recommended', ...fields,
+    branches: [branch('one')], openSessions: [], openLesson: absent, reviewsWanted: 0, openMistakes: 0, strengths: [], studiedClaims: 0, path: 'recommended', ...fields,
 });
 const OPEN_LESSON = { id: 'half-read', title: 'Half read', topic: 'one topic', branch: 'Branch one', step: 3, minutes: 2 };
 const EVERYTHING = facts({
@@ -33,7 +36,7 @@ const EVERYTHING = facts({
     openLesson: OPEN_LESSON,
     reviewsWanted: 5,
     openMistakes: 12,
-    strengths: [strength('one', 'one topic', 3, 'weak')],
+    strengths: [strength('one topic', 3, 'weak')],
     studiedClaims: 30,
 });
 
@@ -67,14 +70,14 @@ describe('recommendedActivities', () => {
     });
 
     it('offers the quiz of a weak topic whose lessons are read', () => {
-        const branches = [branch('one', { topics: [topic('one topic', { lessons: [lesson('read', true)], passed: true })], nextLesson: null })];
-        const [activity] = recommendedActivities(facts({ branches, strengths: [strength('one', 'one topic', 3, 'weak')] }));
+        const branches = [branch('one', { topics: [topic('one topic', { lessons: [lesson('read', true)], passed: true })], nextLesson: absent })];
+        const [activity] = recommendedActivities(facts({ branches, strengths: [strength('one topic', 3, 'weak')] }));
         expect([activity!.kind, activity!.reason]).toEqual(['topic-quiz', 'Only 3 of your last 10 answers were right.']);
     });
 
     it('leaves a weak topic of a locked branch out', () => {
         const branches = [branch('one', { locked: true })];
-        const activities = recommendedActivities(facts({ branches, strengths: [strength('one', 'one topic', 3, 'weak')] }));
+        const activities = recommendedActivities(facts({ branches, strengths: [strength('one topic', 3, 'weak')] }));
         expect(activities).toEqual([]);
     });
 
@@ -110,13 +113,13 @@ describe('curriculumActivities', () => {
     });
 
     it('offers the quiz of a topic that has no lessons', () => {
-        const branches = [branch('one', { topics: [topic('quiz only', { lessons: [] })], nextLesson: null })];
+        const branches = [branch('one', { topics: [topic('quiz only', { lessons: [] })], nextLesson: absent })];
         const [activity] = curriculumActivities(facts({ branches }));
         expect(activity!.id).toBe('topic-quiz:one:quiz only');
     });
 
     it('offers the whole-branch quiz when every topic is complete', () => {
-        const branches = [branch('one', { topics: [topic('finished topic', FINISHED)], nextLesson: null })];
+        const branches = [branch('one', { topics: [topic('finished topic', FINISHED)], nextLesson: absent })];
         const [activity] = curriculumActivities(facts({ branches }));
         expect(activity!.id).toBe('branch-quiz:one');
     });
@@ -129,8 +132,8 @@ describe('curriculumActivities', () => {
     it.each([
         ['waits for a branch that is not complete', branch('one'), []],
         ['does not wait for a locked branch', branch('one', { locked: true }), ['lesson:two topic-1']],
-        ['does not wait for a branch with no quiz', branch('one', { questionerType: null }), ['lesson:two topic-1']],
-        ['does not wait for a complete branch', branch('one', { complete: true, branchQuizTaken: true, nextLesson: null, topics: [] }), ['lesson:two topic-1']],
+        ['does not wait for a branch with no quiz', branch('one', { questionerType: absent }), ['lesson:two topic-1']],
+        ['does not wait for a complete branch', branch('one', { complete: true, branchQuizTaken: true, nextLesson: absent, topics: [] }), ['lesson:two topic-1']],
     ])('%s', (_name, dependency, expected) => {
         const activities = curriculumActivities(facts({ branches: [dependency, branch('two', { dependsOn: ['one'] })] }));
         expect(idsOf(activities).filter(id => id.includes('two'))).toEqual(expected);
@@ -138,7 +141,7 @@ describe('curriculumActivities', () => {
 
     it('skips a known topic on the personal path', () => {
         const branches = [branch('one', { topics: [topic('known topic'), topic('new topic')] })];
-        const [activity] = curriculumActivities(facts({ branches, strengths: [strength('one', 'known topic', 9, 'known')], path: 'personal' }));
+        const [activity] = curriculumActivities(facts({ branches, strengths: [strength('known topic', 9, 'known')], path: 'personal' }));
         expect(activity!.id).toBe('lesson:new topic-1');
     });
 });
@@ -148,7 +151,7 @@ describe('personalPath', () => {
         branch('one', { topics: [topic('new topic'), topic('known topic'), topic('weak topic'), topic('finished topic', FINISHED)] }),
         branch('two', { dependsOn: ['one'], topics: [topic('later topic')] }),
     ];
-    const strengths = [strength('one', 'weak topic', 3, 'weak'), strength('one', 'known topic', 9, 'known')];
+    const strengths = [strength('weak topic', 3, 'weak'), strength('known topic', 9, 'known')];
 
     it('puts weak topics first, then new ones, then those that wait, then known ones', () => {
         const path = personalPath(branches, strengths);
@@ -168,7 +171,7 @@ describe('personalPath', () => {
     });
 
     it('puts the weakest topic first', () => {
-        const twoWeak = [strength('one', 'known topic', 6, 'weak'), strength('one', 'weak topic', 1, 'weak')];
+        const twoWeak = [strength('known topic', 6, 'weak'), strength('weak topic', 1, 'weak')];
         const path = personalPath(branches, twoWeak);
         expect(path.slice(0, 2).map(entry => entry.topic)).toEqual(['weak topic', 'known topic']);
     });

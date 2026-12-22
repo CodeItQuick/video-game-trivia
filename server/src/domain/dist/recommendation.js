@@ -19,11 +19,11 @@ each one depends on. QUIZ-1189. A dependency that is locked or has no quiz
 cannot be completed, so it does not hold a branch back.
 */
 function openBranches(branches) {
-    const waitsFor = (id) => {
+    const isWaitingFor = (id) => {
         const dependency = branches.find(branch => branch.id === id);
         return dependency !== undefined && dependency.questionerType !== null && !dependency.locked && !dependency.complete;
     };
-    return branches.filter(branch => branch.questionerType !== null && !branch.locked && !branch.dependsOn.some(id => waitsFor(id)));
+    return branches.filter(branch => branch.questionerType !== null && !branch.locked && branch.dependsOn.every(id => !isWaitingFor(id)));
 }
 const isRead = (topic) => topic.lessons.every(lesson => lesson.completed);
 const isTopicDone = (topic) => topic.passed && isRead(topic);
@@ -70,7 +70,7 @@ function personalPath(branches, strengths) {
     const listed = topics.filter(topic => topic.state === 'weak' || topic.state === 'known' || !isDone(topic));
     const weakness = (topic) => {
         const strength = strengthOf(strengths, topic.questionerType, topic.topic);
-        return topic.state === 'weak' && strength ? (0, topic_strength_js_1.shareOf)(strength.recent) : 0;
+        return strength && topic.state === 'weak' ? (0, topic_strength_js_1.shareOf)(strength.recent) : 0;
     };
     // The sort is stable, so equal topics keep the order of the track.
     listed.sort((first, second) => PATH_ORDER[first.state] - PATH_ORDER[second.state] || weakness(first) - weakness(second));

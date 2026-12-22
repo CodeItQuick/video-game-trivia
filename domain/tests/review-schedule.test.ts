@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { dueItems, isOverdue, nextReviewAfter, reviewSchedule, type ReviewItem } from '../src/review-schedule';
 import { answer } from './support/answers';
+import absentValues from './fixtures/absent.json';
+
+const { absent } = absentValues;
 
 const at = (iso: string): number => Date.parse(iso);
 
@@ -69,7 +72,7 @@ describe('reviewSchedule', () => {
     });
 
     it('keeps an item for each question that cites no claim', () => {
-        const { items } = reviewSchedule([answer({ claimId: null }), answer({ claimId: null, questionKey: 'question-b' })]);
+        const { items } = reviewSchedule([answer({ claimId: absent }), answer({ claimId: absent, questionKey: 'question-b' })]);
         expect(items.map(item => item.itemId)).toEqual(['question-a', 'question-b']);
     });
 
@@ -119,8 +122,8 @@ describe('isOverdue', () => {
         ['2026-01-02T23:59:59.000Z', false],
         ['2026-01-03T00:00:00.000Z', true],
     ])('at %s answers %s for an item due on 2 January', (now, expected) => {
-        const overdue = isOverdue(item, at(now));
-        expect(overdue).toBe(expected);
+        const isLate = isOverdue(item, at(now));
+        expect(isLate).toBe(expected);
     });
 });
 

@@ -67,7 +67,7 @@ function reviewSchedule(events) {
         }
         items.set(itemId, answeredOnce(previous, event));
     }
-    return { items: [...items.values()], delayedReviews };
+    return { items: Array.from(items, ([, item]) => item), delayedReviews };
 }
 /**
 The items due at `now`: the most overdue first, then the one missed most often.
