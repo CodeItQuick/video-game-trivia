@@ -1726,6 +1726,27 @@ shows it, because the 26 results of brief 4 have 26 different keys.
 
 ---
 
+### QUIZ-1274 · The reviewer brief accepts two clearly wrong answers, and the writing rules do not
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the work on QUIZ-1213 on 2026-12-22, which replaced the distractor rules
+of `sharpening-quiz-questions`.
+
+The category `distractor-quality` in `reviewer-brief.md` says that one credible wrong answer
+is enough, and that the other two can be clearly wrong. `distractor-rules.md` asks for two or
+more credible answers. So the blind review gives `keep` to a question that the writing rules
+send back.
+
+The brief has a version and a measurement on the ten fixtures. A changed line needs a new
+version and a new measurement, so it is not part of QUIZ-1213.
+
+**Value alone:** the writer and the reviewer of a question use one rule.
+
+**Acceptance Criteria:**
+- The brief and `distractor-rules.md` ask for the same number of credible wrong answers
+- The new brief version is measured on the ten original and the ten corrected questions
+- `SKILL.md` of `reviewing-question-clarity` holds the result
+---
+
 ## E96 — Evidence and Scenario Alignment
 
 A question says what its evidence found, for the people and the conditions that
@@ -2548,3 +2569,4 @@ one is written.
 | QUIZ-1270 | Three gaps stay in the second reviewer brief and its counter | E95 Independent Question Clarity Review | P2 |Yes |
 | QUIZ-1272 | The reviewer brief is stricter on `keep` than its schema in two cases | E95 Independent Question Clarity Review | P3 | No |
 | QUIZ-1273 | The review counter keeps the last result in folder order, and not the newest | E95 Independent Question Clarity Review | P3 | No |
+| QUIZ-1274 | The reviewer brief accepts two clearly wrong answers, and the writing rules do not | E95 Independent Question Clarity Review | P2 | No |

@@ -52,6 +52,7 @@ intent: {
 | `essentialContext` | Each fact in the setup or the question that the key depends on. `references/context-checklist.md` finds them. |
 | `misconceptionTested` | Optional. The wrong belief that the strongest wrong answer states. |
 | `evidenceClaimIds` | The claim ids that the question keys, from the ledger of the area. An empty list when the area has no ledger. |
+| `distractors` | One entry for each of `a`, `b` and `e`: the misconception, why it is plausible, why it is incorrect, and its claim id or `isInvented: true`. `references/distractor-rules.md`, rule 9, has the fields and an example. |
 
 - Valid objective: `'Diagnose a test that fails only after another test as shared state.'`
 - Invalid objective: `'Flaky tests.'` It names a topic, and not what the player does.
@@ -117,7 +118,7 @@ do it silently:
 | The correct answer, or the claim | A new evidence check: `keying-a-bank-to-its-ledger` reads the claim against the new key |
 | The objective or the assessment type | A new review of the question |
 | A fact in the setup or the question | A new evidence check of the key against the new facts, and a new review of the question. If only the setup changed, also the new `id` of section 5 |
-| A wrong answer | A check of each `:distractor` reference to that position in the ledger |
+| A wrong answer | A new entry for it in `intent.distractors`, and a check of each `:distractor` reference to that position in the ledger |
 
 Each material edit also asks for a check of each ledger reference to the position, in
 each role: `key`, `distractor` and the old `d`. Find them from the root of the repository:
@@ -226,8 +227,10 @@ npm run check-questions -- --since main
 ```
 
 The command fails a new or changed question with no learning objective, and a
-question whose objective was deleted (rule QQ027). It also fails an intent that is
-not valid, a claim id that is not in the ledger of the area, an `id` that two
-questions of one bank share, and an `id` that has not the shape of a key. It compares
-with the commit where your branch left `main`. A wrong `id` of the correct shape
-passes, so copy the key and do not type it.
+question whose objective was deleted (rule QQ027). Rule QQ028 does the same for the
+rationale of each wrong answer. A cosmetic edit also counts as a change. The command
+also fails an intent that is not valid, a rationale that is not complete, a claim id
+that is not in the ledger of the area, an `id` that two questions of one bank share,
+and an `id` that has not the shape of a key. It compares with the commit where your
+branch left `main`. A wrong `id` of the correct shape passes, so copy the key and do
+not type it.

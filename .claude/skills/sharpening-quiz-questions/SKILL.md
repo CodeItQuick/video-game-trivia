@@ -115,7 +115,7 @@ c: 'Property-based testing, since it checks rules against generated inputs'
 `scripts/option-parallelism.mjs` measures all three, plus the colon rule from Hard Constraint 1. Two narrowings keep it from firing on everything, and both matter:
 
 - It flags only the **odd one out**, so three options must agree and one must not. Four different shapes are fine. Variety is not a tell; a lone deviation is.
-- It flags only when the odd one out is **`c`**. A wrong answer that stands out gives nothing away, and a clean category error is often supposed to look different. Only the correct answer differing from all three wrong ones lets a candidate pick it without reading it.
+- It flags only when the odd one out is **`c`**. A wrong answer that stands out does not show the key. Only the correct answer differing from all three wrong ones lets a candidate pick it without reading it.
 
 Without the second narrowing the gate reports 30/40 on this repo and is useless. With it, 7/40, all real.
 
@@ -144,14 +144,15 @@ A gloss required by Hard Constraint 2 still belongs in the stem. Give it its own
 
 ## Language, Structure and Context
 
-Four reference files hold the rules for what a question says and what an edit
-keeps. **Read all four before you write or reword a question.** Each rule in them
+Five reference files hold the rules for what a question says and what an edit
+keeps. **Read all five before you write or reword a question.** Each rule in them
 has one valid and one invalid example.
 
 | File | Read it for | The rules, in short |
 |---|---|---|
 | `references/language-rules.md` | The sentences | Complete sentences. No fragment made by compression, no double negative, no pronoun with two possible referents, no abbreviation that the audience does not know. One term for one thing. Each answer reads naturally after the question. A definition does not reveal the key. Behavior that a person can observe, and not an abstract noun. No lesson is necessary. |
 | `references/structure-rules.md` | What the question asks | The circumstances come first. One task and one objective. The question names the decision, prediction, diagnosis or measurement that it wants. It states the constraints that matter, and holds no second problem. It is clear with the answers hidden. Each sentence of a setup adds a fact. |
+| `references/distractor-rules.md` | The wrong answers | Each wrong answer fits the scenario and answers the question. Two or more are credible to a player with part of the knowledge. None is absurd, a joke or a term from another subject, and an easier one still relates to the objective. The four answers share grammar, detail and units. The key is not the only answer of its kind. No padding. Each of `a`, `b` and `e` has a rationale in `intent.distractors`. |
 | `references/intent-and-identity.md` | What an edit keeps | Read the `intent` of the question first, and write one from the old words if there is none. Keep the objective, the necessary context, the assessment type and the tier, or report the new value and the reason. Call each edit cosmetic or material. Before a cosmetic edit of the question or an answer, pin the key in an `id`. A material edit removes the `id`, or writes a new one when only the setup changes, and asks for a new evidence check or review. |
 | `references/context-checklist.md` | The facts that the answer needs | The dates for a time order. The training cutoff for what a model knows. The version of an API, or the conditions of a system. What was recorded. The baseline, the measure or the objective. Answerable alone. No necessary fact first in the explanation. |
 
@@ -462,7 +463,7 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 | Dimension | Tell it produces | How to check |
 |---|---|---|
 | **Answer length parity** | The correct answer is conspicuously longer or more hedged | `scripts/answer-length-stats.mjs <file>`, which flags >25% deviation from the a/b/e average, relaxing to 35% when that average is under 10 words |
-| **Distractor plausibility split** | All 3 wrong answers (a, b, e) are equally silly, or equally tempting | Read each wrong answer cold: 2 should be clean category errors (obviously wrong to anyone with basic exposure); 1 should be a real misconception or half-truth someone with partial knowledge would pick |
+| **Distractor quality** | A player removes the wrong answers without thought | `references/distractor-rules.md`. For each of a, b and e, write the misconception and why it is plausible. Two or more must be credible to a player with part of the knowledge, and the third must still relate to the objective |
 | **Lexical hedging bias** | Words like "usually/often/can/typically" cluster in correct answers; "always/never/only/completely" cluster in wrong ones | Skim a/b/e vs c for absolute-language clustering |
 | **Format monotony** | Every stem is "What is X?" / "What does X mean?" | Track format per question; aim for a mix (see below), and keep pure recall well under half the file |
 | **Conversational tone** | Stems read like textbook definitions, not something you'd ask a person | Rewrite stems as scenario/reaction/judgment prompts where the topic supports it |
@@ -481,8 +482,8 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 
 1. **Diagnose.** For a short-form file, run `short-form-stats.mjs` and `question-friction.mjs` (Three Formats lists the gates of each format). For a standard or scenario file, run those two and the three prose gates: `node scripts/answer-length-stats.mjs <file>` on the target file, then `node scripts/stem-stats.mjs <dir>` and `node scripts/option-parallelism.mjs <dir>` on its directory. The three measure the answers' length, the stems, and the answers' shape. A file can pass one and fail another badly, and fixing one gate is the usual way to break the next. Read 3-4 questions cold, asking: *could I guess the answer without knowing the material?* Note which dimensions above are failing.
 2. **Pick this pass's focus.** 2-3 dimensions, based on what's actually broken, not the full checklist every time.
-3. **Revise.** Read the four files of Language, Structure and Context first. For each question, read its `intent` before you change a word, or write one from the old words (`references/intent-and-identity.md`). Rewrite only what the chosen dimensions require, and keep each revised question inside those rules. Keep `mmr` and `tags` and the underlying topic/difficulty intent unless they're wrong. Keep `c` as the correct slot: the schema is fixed, the *content* isn't. Answer order is shuffled before display, so slot position itself isn't a leak; length and phrasing are.
-4. **Verify.** Re-run the length-stats script; confirm the flagged count dropped. Cold-read a sample again. For each question that you wrote or reworded, do two checks that no script does: cover the answers and say what the question asks (`references/structure-rules.md`, rule 5), and find in the setup each fact that the key needs (`references/context-checklist.md`). Then compare the result with the intent, say for each changed question if the edit is cosmetic or material, and run `npm run check-questions -- --since main` in `domain/`.
+3. **Revise.** Read the five files of Language, Structure and Context first. For each question, read its `intent` before you change a word, or write one from the old words (`references/intent-and-identity.md`). Rewrite only what the chosen dimensions require, and keep each revised question inside those rules. Keep `mmr` and `tags` and the underlying topic/difficulty intent unless they're wrong. Keep `c` as the correct slot: the schema is fixed, the *content* isn't. Answer order is shuffled before display, so slot position itself isn't a leak; length and phrasing are.
+4. **Verify.** Re-run the length-stats script; confirm the flagged count dropped. Cold-read a sample again. For each question that you wrote or reworded, do two checks that no script does: cover the answers and say what the question asks (`references/structure-rules.md`, rule 5), and find in the setup each fact that the key needs (`references/context-checklist.md`). For each wrong answer that you wrote or changed, write its rationale in `intent.distractors`. Then compare the result with the intent, say for each changed question if the edit is cosmetic or material, and run `npm run check-questions -- --since main` in `domain/`.
 5. **Repeat** for the next dimension set or move to the next file. Two to three passes per file is normal, since one giant pass tends to under-fix everything.
 6. If a question carries an `explanation`, re-read it against the revised answers. A rewrite that changes what `c` says leaves a stale explanation behind, which is worse than none.
 7. After all files in a directory are done, run this repo's standard domain check: `cd domain && npm test -- --run && npm run build && npm run lint` to confirm nothing broke the `RawQuestion` shape (`a`, `b`, `c`, `e`, `mmr`, and `tags.length >= 2`).
@@ -491,7 +492,8 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 ## Common Mistakes
 
 - **Fixing length by padding the wrong answers instead of trimming c.** Padding a/b/e with filler is the lazier fix but reads as artificial ("why does this wrong answer ramble"). Prefer tightening `c` to be *precise*, not just short.
-- **Making every wrong answer equally plausible.** A self-assessment still needs an answer a knowledgeable person eliminates instantly. Total ambiguity across all 4 options isn't "hard," it's just noisy.
+- **Writing a wrong answer that nobody believes.** A term from another subject or a silly action leaves the player with fewer real choices. Replace it with a mistake that a real person makes (`references/distractor-rules.md`).
+- **Writing a wrong answer that is also correct.** Credible is not the same as defensible. A person who knows the subject must be able to say why each wrong answer is wrong, from the facts of the setup.
 - **Cutting an answer down to a fragment.** `It improves, imperfectly` reaches the short form and means nothing alone. An answer that needs a clause gets the standard format and its words.
 - **Rewriting the whole file in one pass.** Produces surface-level fixes on every dimension instead of real fixes on the 2-3 that mattered most.
 - **Forgetting the schema constraint.** `c` must stay the fully-correct answer for `TieredQuestioner.answer()` scoring to keep working. Vary content and tone, never the slot roles.
