@@ -67,6 +67,12 @@ their files, and one of them shows an answer format that the app does not have.
 **The measure.** One command checks each question skill, and no worked example in
 a skill fails the gate that the same skill names.
 
+**Reviewed:** 2026-12-22, by `adversarial-pr-review` on `c23385a7..6b977412`. The report is
+`docs/notes/2026-12-22-e89-e90-adversarial-review.md`. Of 44 claims, 37 survived. Fixed:
+three examples of `sharpening-quiz-questions` that contradicted a rule (`1c3265f9`,
+`4c467d92`, `87f7b551`). Filed: QUIZ-1255, QUIZ-1256, QUIZ-1257 and QUIZ-1261. The
+author made the fixes, and no fresh agent reviewed them.
+
 ### QUIZ-1194 · Check the question skill files with one command
 **Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Shipped:** 2026-12-22.
@@ -457,6 +463,15 @@ clear.
 
 **The measure.** A question that needs 12 words in an answer gets them, and a
 script still warns when a short-form question grows.
+
+**Reviewed:** 2026-12-22, by `adversarial-pr-review` on `c23385a7..6b977412`. The report is
+`docs/notes/2026-12-22-e89-e90-adversarial-review.md`. Fixed: a bank that stated a
+`format` failed `tsc`, and the field is now a string (`7886bfed`). The Stem Rules
+examples failed `short-form-stats.mjs` (`6c6d26e9`). The standard example had a second
+defensible answer (`253bd06e`). Three more texts were wrong (`6d3ccf43`, `6f3eb28a`,
+`a2be80e7`). A second evaluation in fresh agents, on four cases with one run each, passed
+23 of 23 assertions, against 22 of 23 before the fixes. Filed: QUIZ-1258, QUIZ-1259 and
+QUIZ-1260. The author made the fixes, and no fresh agent reviewed them.
 
 ### QUIZ-1203 · Read the word budgets of three formats from one file
 **Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
