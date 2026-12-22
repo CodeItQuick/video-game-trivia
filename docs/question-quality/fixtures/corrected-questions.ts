@@ -2,17 +2,16 @@
 //
 // `corrects` names the fixture. An agent wrote each version from the ledger row of the
 // claim in `evidenceClaimIds`, to remove the defects of the fixture. No bank holds these
-// questions. The user approved seven on 2026-12-22: `approvedByUser` is true.
+// questions. The user approved nine on 2026-12-22: `approvedByUser` is true.
 //
-// Those seven, AI productivity and Regenerated tests got the verdict `keep` in a
-// blind review. Privacy policies has an open `major` finding: its key is the only broad and
+// Those nine got the verdict `keep` in a blind review. Privacy policies has an open `major` finding: its key is the only broad and
 // skeptical answer, so a person can guess it.
 //
 // The file has the shape of a bank, so `npm run blind-questions` and the gates read it.
 const correctedQuestions = [
     {
         corrects: 'AI productivity',
-        approvedByUser: false,
+        approvedByUser: true,
         format: 'standard',
         setup: 'Your company plans to give an AI coding assistant to its developers. A vendor shows you one controlled experiment. In it, developers finished a set task much faster with the assistant. Your developers will use it for their normal work on company code.',
         question: 'What does research on AI coding assistants lead you to expect at your company?',
@@ -167,7 +166,7 @@ const correctedQuestions = [
     },
     {
         corrects: 'Regenerated tests',
-        approvedByUser: false,
+        approvedByUser: true,
         format: 'standard',
         setup: 'An agent changes a discount from 10 to 15 percent, as the ticket asks. You check the new code, and it gives 15 percent. A language model then writes new tests. It reads the new code and the older project documents. Several of the new tests fail.',
         question: 'What is the most likely cause of the failures?',

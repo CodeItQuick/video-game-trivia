@@ -380,7 +380,7 @@ wider than its evidence" of Replit debugging. Each fixture has
 one candidate for four rows. The alternates are `ai-workflow-questions/mid.ts#83` for
 AI productivity, `context-retrieval-questions/junior.ts#64` for API documentation,
 `prompting-questions/staff.ts#68` for Model stability, and
-`agent-specs-questions/junior.ts#52` and `#1` for Ambiguous tickets. The user approved seven
+`agent-specs-questions/junior.ts#52` and `#1` for Ambiguous tickets. The user approved nine
 corrected versions on 2026-12-22 (QUIZ-1264). The user must confirm each match and approve each corrected
 version before this ticket is done.
 
@@ -1521,7 +1521,11 @@ the answer.
 ---
 
 ### QUIZ-1264 · The blind review gave no fixture the verdict `keep`, and no good question measures it
-**Type:** Spike | **Priority:** P1
+**Type:** Spike | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `docs/question-quality/fixtures/corrected-questions.ts` holds the ten
+corrected versions, and the user approved nine. `reviewer-brief-4` gave `keep` to 4 of 10 on
+its first pass and to 9 of 10 after more drafts. Privacy policies stays unapproved, as a
+question that is known to fail.
 **Discovered by:** the skill evaluation for QUIZ-1222 on 2026-12-22. Ten fresh
 reviewers read the ten fixtures of QUIZ-1198, and each one gave `reword` or `replace`.
 
@@ -1556,11 +1560,7 @@ Privacy policies has a real `major` finding: its key is the only broad and skept
 AI productivity got a second review, because the first one stated a factual defect. The
 ledger row supports the key, so the investigation cleared it.
 
-**The user approved seven on 2026-12-22:** API documentation, Recently released API, Model
-stability, External guardrails, LiveBench, Ambiguous tickets and Replit debugging.
-
-**Open:** the user approves AI productivity and Regenerated tests, and decides on Privacy
-policies.
+**The user approved nine on 2026-12-22:** all except Privacy policies.
 
 **Value alone:** a `reword` verdict is worth the time to read, because a good
 question gets `keep`.
@@ -2517,7 +2517,7 @@ one is written.
 | QUIZ-1261 | The workflow page routes work that its own rules do not fit | E89 Question Authoring Skill Maintenance | P3 | No |
 | QUIZ-1262 | Read an authored id as the key of a question | E91 Learning Objectives and Question Intent | P0 | Yes |
 | QUIZ-1263 | Two graders gave one question two verdicts on the same assertion | E89 Question Authoring Skill Maintenance | P3 | No |
-| QUIZ-1264 | The blind review gave no fixture the verdict `keep`, and no good question measures it | E95 Independent Question Clarity Review | P1 | No |
+| QUIZ-1264 | The blind review gave no fixture the verdict `keep`, and no good question measures it | E95 Independent Question Clarity Review | P1 |Yes |
 | QUIZ-1265 | The mistakes page marks no correct answer after a cosmetic edit of that answer | E91 Learning Objectives and Question Intent | P1 | Yes |
 | QUIZ-1266 | A material edit of the setup alone keeps the old key | E91 Learning Objectives and Question Intent | P1 | No |
 | QUIZ-1267 | The question check command is silent or wrong in five cases | E91 Learning Objectives and Question Intent | P2 | No |
