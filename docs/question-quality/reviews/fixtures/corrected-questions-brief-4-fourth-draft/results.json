@@ -1,0 +1,151 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264-6",
+  "promptVersion": "reviewer-brief-4",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 1,
+      "questionKey": "+hVLDkL9N3a/",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The player is asked what the research on normal work shows, which includes studies that found no gain, so the player expects none.",
+          "answer": "C",
+          "resolvedBy": "The reason given in C, that review takes all the saved time, is not an established general finding."
+        }
+      ],
+      "inferredObjective": "The player knows that a speed gain measured on a set experimental task does not carry over in full to everyday work on an existing codebase.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 4,
+      "questionKey": "B1ghrfjTfTvT",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.85,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a larger and instruction-tuned model is usually more consistent across paraphrases of a factual question than a small base model of the same family.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 8,
+      "questionKey": "KsZrYLuWhhXl",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.92,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The model has some source for the 10 percent value, such as old tests, documents, comments or the old code.",
+          "resolvedBy": "What the model reads when it writes the tests."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "most likely: The facts of the setup: the value changed and the code is correct. The setup does not say what the model reads, which affects how likely the old value is.",
+          "resolvedBy": "What the model reads when it writes the tests."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The model has some source for the 10 percent value, such as old tests, documents, comments or the old code.",
+          "resolvedBy": "What the model reads when it writes the tests."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The model reads only the new code, so its expected values come from that code and the failures have a different cause, such as cases or behavior that it guessed.",
+          "answer": "C",
+          "resolvedBy": "A statement of what the model reads when it writes the tests."
+        }
+      ],
+      "inferredObjective": "The player knows that tests from a language model can assert outdated behavior, so a failing generated test does not prove that the code is wrong.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 9,
+      "questionKey": "1xROhnIkO8+5",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "Know that public privacy policies of consumer AI chat products are often vague or incomplete about data retention, training use and handling, so the policy alone does not answer every question.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    }
+  ]
+}

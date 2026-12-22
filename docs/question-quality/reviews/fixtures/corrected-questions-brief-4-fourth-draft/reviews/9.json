@@ -1,0 +1,46 @@
+{
+  "questionKey": "1xROhnIkO8+5",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A colleague reads the consumer chat privacy policies of six US AI companies from 2025 to tabulate how each stores and uses chats. What will the colleague most likely find in those policies?",
+  "inferredObjective": "Know that public privacy policies of consumer AI chat products are often vague or incomplete about data retention, training use and handling, so the policy alone does not answer every question.",
+  "givenInformation": [
+    "The year is 2025.",
+    "Six US companies that develop AI models are compared.",
+    "The colleague reads the public privacy policy of each consumer chat product.",
+    "The goal is a table of how each company stores and uses chats."
+  ],
+  "explanationOnly": [
+    "The study that analyzed the privacy policies of six US AI developers, its authors and its date.",
+    "The finding that the developers use consumer chats for training by default.",
+    "Which policies state retention periods and which keep data with no limit."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Privacy policies are broad legal documents and often omit details such as retention periods, training use and de-identification. The other three answers claim a protective or complete practice for all the companies, and that is not true of consumer chat products in 2025.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Consumer chat products in the US in 2025 do not generally exclude chats from training by default.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Public privacy policies often leave retention and use details unstated or spread into other documents.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Enterprise and API offerings exclude data from training by default, so a colleague can expect the same of the chat product.", "assumptions": ["The consumer product follows the business product terms."], "contradictsScenario": true, "standing": "wrong", "reason": "The scenario is about consumer chat products, where several companies train on chats unless the user opts out.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Policies are written broadly, and details needed for a comparison table are often missing or ambiguous.", "assumptions": ["At least some of the six policies omit a needed fact."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches how privacy policies are written and no other answer is true across the six companies.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Privacy law pushes companies to state retention periods, so each type of chat can have a limit.", "assumptions": ["Every company states a period for every type of stored chat."], "contradictsScenario": false, "standing": "wrong", "reason": "Policies often say data is kept as long as needed, and a period for each chat type at all six is not realistic.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Consent is a known privacy principle, and some products show opt-in prompts for training.", "assumptions": ["Every use of a chat needs separate consent."], "contradictsScenario": false, "standing": "wrong", "reason": "Services use chats for operation and safety under the accepted policy, with no consent for each use.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "B, \"They leave out facts that the table needs\", is the only answer that reports a shortfall. A, C and D each credit all six companies with a clean protective practice (\"by default\", \"each type\", \"each use\"). A reader with no software knowledge can pick the cynical, unspecific answer from that pattern, and B also fits almost any policy comparison.",
+      "recommendation": "Change at least one wrong answer to a believable unfavorable or unspecific claim of the same kind as B, for example that the policies differ only in the retention period and state everything else, and remove \"each\" from C and D."
+    }
+  ],
+  "verdict": "reword"
+}

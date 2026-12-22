@@ -1,0 +1,127 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264-6",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "+hVLDkL9N3a/",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "intent": {
+        "learningObjective": "Know that AI coding assistance shows a larger productivity effect in controlled experiments than in field settings.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what a meta-analysis is"
+        ],
+        "essentialContext": [
+          "the vendor result comes from a controlled experiment",
+          "the developers do normal work on company code"
+        ],
+        "evidenceClaimIds": [
+          "ai_workflow-02"
+        ]
+      }
+    },
+    {
+      "position": 4,
+      "questionKey": "B1ghrfjTfTvT",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "intent": {
+        "learningObjective": "Predict how stable the answers of a larger, instruction-tuned model are when a question is rephrased.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "what instruction tuning is"
+        ],
+        "essentialContext": [
+          "the new model is larger, instruction-tuned and of the same family",
+          "the difference is in the facts and not in the style"
+        ],
+        "evidenceClaimIds": [
+          "prompting-107"
+        ]
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "KsZrYLuWhhXl",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that tests regenerated after a behavior change can encode the old behavior.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what an assertion is"
+        ],
+        "essentialContext": [
+          "the change is intended and correct",
+          "the tests were written after the change",
+          "the tests fail"
+        ],
+        "evidenceClaimIds": [
+          "ai_code_review-69"
+        ]
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "1xROhnIkO8+5",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "intent": {
+        "learningObjective": "Judge how much a published privacy policy tells a buyer about the data practices of an AI vendor.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what a retention period is"
+        ],
+        "essentialContext": [
+          "the policies are for consumer chat products of six US developers"
+        ],
+        "evidenceClaimIds": [
+          "ai_governance-19"
+        ]
+      }
+    }
+  ]
+}

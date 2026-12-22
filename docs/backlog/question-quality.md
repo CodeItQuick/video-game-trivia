@@ -380,8 +380,8 @@ wider than its evidence" of Replit debugging. Each fixture has
 one candidate for four rows. The alternates are `ai-workflow-questions/mid.ts#83` for
 AI productivity, `context-retrieval-questions/junior.ts#64` for API documentation,
 `prompting-questions/staff.ts#68` for Model stability, and
-`agent-specs-questions/junior.ts#52` and `#1` for Ambiguous tickets. No fixture has a
-corrected version. The user must confirm each match and approve each corrected
+`agent-specs-questions/junior.ts#52` and `#1` for Ambiguous tickets. The user approved six
+corrected versions on 2026-12-22 (QUIZ-1264). The user must confirm each match and approve each corrected
 version before this ticket is done.
 
 **Value alone:** ten known defects have a file that a check can be run against.
@@ -1546,14 +1546,19 @@ sets are `reviewed-questions.ts` and `corrected-questions.ts` in
 | 3 | 0 of 10 | 0 of 10, first draft | 7 of 10 |
 | 4 | 1 of 10 | 4 of 10, second draft | 7 of 10 |
 | 4 | not run again | 6 of 10, third draft of six | 7 of 10 |
+| 4 | not run again | 7 of 10, fourth draft of four | 7 of 10 |
 
 The brief changed two times, and the target of eight is not reached. The loop stopped
 there, because more drafts fit the questions to the reviewer and do not measure the brief.
-The four that failed have a real `major` finding: the form shows the key in AI productivity,
-Model stability and Privacy policies, and no wrong answer is believable in Regenerated tests.
+The three that failed have a real `major` finding. The key of AI productivity does not say
+larger than what. The setup of Regenerated tests does not say what the model reads. The key
+of Privacy policies is the only answer that names a gap.
 
-**Open:** the user approves or changes the ten corrected versions, and new words for the
-four get a review.
+**The user approved six on 2026-12-22:** API documentation, Recently released API, External
+guardrails, LiveBench, Ambiguous tickets and Replit debugging.
+
+**Open:** the user approves Model stability, and the three others get new words, a review
+and an approval. One more `keep` reaches the target.
 
 **Value alone:** a `reword` verdict is worth the time to read, because a good
 question gets `keep`.

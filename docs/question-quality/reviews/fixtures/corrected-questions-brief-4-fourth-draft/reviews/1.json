@@ -1,0 +1,48 @@
+{
+  "questionKey": "+hVLDkL9N3a/",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A vendor's controlled experiment shows a large speed gain on a set task. Based on research, what gain should you expect when your developers use the assistant for normal work on company code?",
+  "inferredObjective": "The player knows that a speed gain measured on a set experimental task does not carry over in full to everyday work on an existing codebase.",
+  "givenInformation": [
+    "The company plans to give an AI coding assistant to its developers.",
+    "A vendor shows one controlled experiment.",
+    "In it, developers finished a set task much faster with the assistant.",
+    "The company's developers will use it for normal work on company code."
+  ],
+  "explanationOnly": [
+    "The names and measured sizes of the lab, field and observational studies.",
+    "A randomized trial with experienced developers on their own repositories that measured a slowdown.",
+    "Why set tasks differ from normal work: small self-contained code, little existing context, less review and integration."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Field studies on real work mostly report gains well below the large gain of the best known set-task experiment, and some report no gain or a slowdown.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A set task in an experiment differs from normal work on company code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Research outside the vendor's experiment finds smaller gains on real work than on set tasks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The player is asked what the research on normal work shows, which includes studies that found no gain, so the player expects none.", "answer": "C", "resolvedBy": "The reason given in C, that review takes all the saved time, is not an established general finding." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A controlled experiment isolates the effect of the assistant, so the gain is causal and applies to the company.", "assumptions": ["Company work resembles the set task."], "contradictsScenario": true, "standing": "wrong", "reason": "A control group gives internal validity, not transfer to different work, and the setup separates the set task from normal work.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Gains measured on set tasks tend to shrink on real work with an existing codebase, review and integration.", "assumptions": ["'Controlled experiments' means experiments on set tasks, such as the vendor's."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the body of evidence on lab and field results, although its wording of the cause is loose.", "resolvedBy": "" },
+    { "answer": "C", "argument": "More generated code adds review load, and some organization-level studies see no delivery gain.", "assumptions": ["Review cost equals or exceeds all time saved."], "contradictsScenario": false, "standing": "edge-case", "reason": "Some settings show no gain, but research does not establish that review generally cancels the whole gain.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Company code has repeated patterns that an assistant completes well.", "assumptions": ["Repetition in normal work outweighs the cost of context, review and integration."], "contradictsScenario": false, "standing": "wrong", "reason": "Research does not show larger gains on normal work than on set tasks.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["larger effects"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'controlled experiments show larger effects' does not say larger than what. It also places the cause in the control, but field experiments and trials on real work are controlled too, and some of them show small or negative effects. The cause that the setup points to is the set task.",
+      "recommendation": "Change the reason in B to name the set task and the comparison, for example that set tasks show larger gains than normal work."
+    }
+  ],
+  "verdict": "reword"
+}

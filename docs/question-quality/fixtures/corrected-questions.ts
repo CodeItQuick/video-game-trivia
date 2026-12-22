@@ -1,13 +1,13 @@
 // A corrected version of each fixture in reviewed-questions.ts. QUIZ-1264 and QUIZ-1198.
 //
 // `corrects` names the fixture. An agent wrote each version from the ledger row of the
-// claim in `evidenceClaimIds`, to remove the defects of the fixture. The user did not
-// approve one yet: `approvedByUser` is false. No bank holds these questions.
+// claim in `evidenceClaimIds`, to remove the defects of the fixture. No bank holds these
+// questions. The user approved six on 2026-12-22: `approvedByUser` is true.
 //
-// Six got the verdict `keep` in a blind review. These four have an open `major` finding:
-// AI productivity, Model stability and Privacy policies, because the form shows the key,
-// and Regenerated tests, because no wrong answer is believable. The key of AI productivity
-// lost the word `short` after its last review.
+// Those six and Model stability got the verdict `keep` in a blind review. These three have
+// an open `major` finding: AI productivity, because its key does not say larger than what,
+// Regenerated tests, because the setup does not say what the model reads, and Privacy
+// policies, because the key is the only answer that names a gap.
 //
 // The file has the shape of a bank, so `npm run blind-questions` and the gates read it.
 const correctedQuestions = [
@@ -15,12 +15,12 @@ const correctedQuestions = [
         corrects: 'AI productivity',
         approvedByUser: false,
         format: 'standard',
-        setup: 'Your company plans to give an AI coding assistant to 200 developers. A vendor shows you one controlled experiment. In it, developers finished a short task much faster with the assistant. Your developers will use it for their normal work on company code.',
+        setup: 'Your company plans to give an AI coding assistant to its developers. A vendor shows you one controlled experiment. In it, developers finished a set task much faster with the assistant. Your developers will use it for their normal work on company code.',
         question: 'What does research on AI coding assistants lead you to expect at your company?',
         a: 'About the same gain, because the experiment had a control group',
         b: 'A larger gain, because normal work repeats more code patterns',
-        c: 'A smaller gain, because experimental tasks show larger effects than normal work',
-        e: 'No gain, because the review of new code takes all the saved time',
+        c: 'A smaller gain, because controlled experiments show larger effects',
+        e: 'No gain, because the review of new code takes the saved time',
         mmr: 100,
         tags: ['Productivity & Measurement', 'Measurement'],
         intent: {
@@ -35,7 +35,7 @@ const correctedQuestions = [
     },
     {
         corrects: 'API documentation',
-        approvedByUser: false,
+        approvedByUser: true,
         format: 'standard',
         setup: 'Your team uses an internal Python library that is not public. Your coding assistant writes calls to library functions that do not exist.',
         question: 'Which change helps the assistant most to write correct calls to the library?',
@@ -57,7 +57,7 @@ const correctedQuestions = [
     },
     {
         corrects: 'Recently released API',
-        approvedByUser: false,
+        approvedByUser: true,
         format: 'standard',
         setup: 'A model has a training cutoff of June 2025. A library renamed its sign-in function in October 2025. In December 2025, the model writes code for this library with no access to the web or to documentation. The code uses the old function name and fails.',
         question: 'Why does the model use the old function name?',
@@ -83,8 +83,8 @@ const correctedQuestions = [
         format: 'standard',
         setup: 'Your chatbot states different facts when users ask one question in different words. You replace its small model with a larger model of the same family. Only the larger model is instruction-tuned, which means that it was also trained to follow requests.',
         question: 'How often do you expect the stated facts to change with the wording now?',
-        a: 'As often as before, because tuning changes only how it follows requests',
-        b: 'Almost never, because a larger tuned model knows the correct facts',
+        a: 'More often, because a tuned model follows the exact wording',
+        b: 'As often as before, because both models learned from similar text',
         c: 'Less often, because a larger tuned model reacts less to the wording',
         e: 'More often, because a larger model writes more varied text',
         mmr: 200,
@@ -101,7 +101,7 @@ const correctedQuestions = [
     },
     {
         corrects: 'External guardrails',
-        approvedByUser: false,
+        approvedByUser: true,
         format: 'standard',
         setup: 'You test an AI agent that can run tools. A guardrail outside the model blocks each tool call that breaks a rule. Your test report counts only the rule violations that took effect, and it shows zero.',
         question: 'Which number must you add to see how well the agent itself follows the rules?',
@@ -123,7 +123,7 @@ const correctedQuestions = [
     },
     {
         corrects: 'LiveBench',
-        approvedByUser: false,
+        approvedByUser: true,
         format: 'standard',
         // The subjects are from the abstract of the paper, arXiv 2406.19314, and not from the ledger row.
         setup: 'LiveBench is a public benchmark for language models. It asks math, coding and reasoning questions. It adds new questions regularly, so that a model did not see them in training. When LiveBench came out in June 2024, your manager wanted a model with an overall score of 90 percent.',
@@ -146,7 +146,7 @@ const correctedQuestions = [
     },
     {
         corrects: 'Ambiguous tickets',
-        approvedByUser: false,
+        approvedByUser: true,
         format: 'standard',
         setup: 'In 2026, you ask coding agents to label 100 tickets as clear or ambiguous. Most labels are correct. The same agents then work on the ambiguous tickets. An agent can ask you a question at any time. You give no instruction about when to ask.',
         question: 'What do the agents usually do with an ambiguous ticket?',
@@ -170,12 +170,12 @@ const correctedQuestions = [
         corrects: 'Regenerated tests',
         approvedByUser: false,
         format: 'standard',
-        setup: 'An agent changes a discount from 10 to 15 percent, as the ticket asks. You read the new code, and it is correct. The comment above the code still says 10 percent. A language model reads both and writes new tests. Several of the tests fail.',
+        setup: 'An agent changes a discount from 10 to 15 percent, as the ticket asks. You check the new code, and it gives 15 percent. A language model then writes new tests for this code. Several of the new tests fail.',
         question: 'What is the most likely cause of the failures?',
-        a: 'The tests expect a total that is rounded incorrectly',
-        b: 'The tests still call the old version of the code',
-        c: 'The tests expect the old discount of 10 percent',
-        e: 'The tests add the 10 percent to the 15 percent',
+        a: 'The tests use inputs that the code does not accept',
+        b: 'The tests depend on the order in which they run',
+        c: 'The tests expect the result from before the change',
+        e: 'The tests check cases that the ticket does not name',
         mmr: 400,
         tags: ['Verification & Tests', 'Change Awareness'],
         intent: {
@@ -183,7 +183,7 @@ const correctedQuestions = [
             assessmentType: 'diagnosis',
             intendedAudience: 'a staff engineer',
             requiredKnowledge: ['what an assertion is'],
-            essentialContext: ['the change is intended and correct', 'the tests were written after the change', 'the model saw a comment with the old value', 'the tests fail'],
+            essentialContext: ['the change is intended and correct', 'the tests were written after the change', 'the tests fail'],
             evidenceClaimIds: ['ai_code_review-69'],
         },
         explanation: 'In a 2026 study of eight models and 22,374 program variants, more than 99 percent of the failing new tests for changed code passed on the original program. The tests kept the old behavior. Read the expected values before you change correct code.',
@@ -193,11 +193,11 @@ const correctedQuestions = [
         approvedByUser: false,
         format: 'standard',
         setup: 'In 2025, your colleague compares six US companies that develop AI models. For each one, your colleague reads the public privacy policy of its consumer chat product. The goal is a table of how each company stores and uses chats.',
-        question: 'How complete do you expect the table to be?',
-        a: 'Complete, because the law fixes the contents of a policy',
-        b: 'Complete for storage, but with no facts about training',
-        c: 'Incomplete, because the policies leave out important facts',
-        e: 'Complete, because the six companies use similar policies',
+        question: 'What do you expect to find in the policies?',
+        a: 'They give a time limit for each type of stored chat',
+        b: 'They exclude chats from model training by default',
+        c: 'They leave out facts that the table needs',
+        e: 'They ask for consent before each use of a chat',
         mmr: 400,
         tags: ['Privacy & Data Use', 'Data Use'],
         intent: {
@@ -212,7 +212,7 @@ const correctedQuestions = [
     },
     {
         corrects: 'Replit debugging',
-        approvedByUser: false,
+        approvedByUser: true,
         format: 'standard',
         // How the study counted is from its Table 1, arXiv 2507.22614: `Prompting to address an error, bug,
         // or system failure`. The ledger row does not hold it.
