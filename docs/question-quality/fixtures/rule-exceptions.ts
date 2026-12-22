@@ -10,7 +10,7 @@
 // those three as good questions.
 //
 // Each entry is a copy, so a bank edit does not change it. The file has the shape
-// of a bank, with single quotes and plain keys, because the checks read no other form.
+// of a bank, so the gates and `question-rules.mjs` read it.
 const ruleExceptions = [
     {
         source: 'domain/src/llm-fundamentals-questions/junior.ts#4',

@@ -2,6 +2,7 @@ import { Question } from '../../src/question.js';
 import { textKey } from '../../src/question-key.js';
 import { ASSESSMENT_TYPES } from '../../src/question-intent.js';
 import type { DistractorIntent } from '../../src/question-intent.js';
+import { wordsOf } from '../read-bank.mjs';
 import type { RawQuestion } from '../../src/questioners/tiered-questioner.js';
 
 export type BankFile = { file: string; questions: RawQuestion[] };
@@ -101,8 +102,6 @@ function problemsOfDistractor(one: DistractorIntent, all: DistractorIntent[], cl
     const problems = checks.filter(([failed]) => failed).map(([, text]) => text);
     return problems;
 }
-
-const wordsOf = (raw: RawQuestion): string => JSON.stringify([raw.setup ?? '', raw.question, raw.a, raw.b, raw.c, raw.e]);
 
 /**
 Rule QQ027. A question whose words are not in the base version of its file is

@@ -60,7 +60,6 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
 
         expect(run.output).toBe('2 questions in 1 banks checked, 0 problem(s)\n');
         expect(run.exitCode).toBe(0);
-        expect(repository.bankCopies()).toEqual([]);
     });
 
     it('exits 1 with --since for a question that the branch added with no intent', () => {
@@ -86,14 +85,13 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         expect(run.exitCode).toBe(1);
     });
 
-    it('prints the key of each question with --keys, and leaves no copy of the bank', () => {
+    it('prints the key of each question with --keys', () => {
         repository.writeBank([which, { ...other, id: 'Ejt4I3JOPmor-2' }]);
 
         const run = repository.check('--keys', 'src/area-questions/rookie.ts');
 
         expect(run.output).toBe('#1  OeEdsz2vfPkU  Which one?\n#2  Ejt4I3JOPmor-2  Other one?\n');
         expect(run.exitCode).toBe(0);
-        expect(repository.bankCopies()).toEqual([]);
     });
 
     it('exits 1 with --keys for a file that is no bank', () => {

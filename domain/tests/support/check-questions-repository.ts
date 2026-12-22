@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -10,6 +10,8 @@ const COPIED = [
     'scripts/tsconfig.json',
     'scripts/check-questions.ts',
     'scripts/load-bank.ts',
+    'scripts/read-bank.mjs',
+    'scripts/bank-history.mjs',
     'scripts/checks/question-check.ts',
     'src/question.ts',
     'src/question-key.ts',
@@ -63,11 +65,6 @@ export class CheckQuestionsRepository {
         const command = [TS_NODE, '--transpile-only', '--project', 'scripts/tsconfig.json', 'scripts/check-questions.ts', ...checkArguments];
         const run = spawnSync(process.execPath, command, { cwd: path.join(this.root, 'domain'), env: this.environment, encoding: 'utf8' });
         return { exitCode: run.status, output: run.stdout, errors: run.stderr };
-    }
-
-    bankCopies(): string[] {
-        const names = readdirSync(this.temporaryFolder);
-        return names.filter(name => name.startsWith('bank-copy-'));
     }
 
     remove(): void {

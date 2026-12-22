@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { frictionReasons, parseQuestions } from './question-friction.mjs';
+import { frictionReasons } from './question-friction.mjs';
 import { question, REVIEW, runOn, words } from './test-support.mjs';
 import { loadBudgets } from './word-budgets.mjs';
 
@@ -43,62 +43,11 @@ const BANK = `const questions = [
         format: 'standard',
     },
 ];
+export default questions;
 `;
 
 const PARENT = mkdtempSync(join(tmpdir(), 'question-friction-'));
 after(() => rmSync(PARENT, { recursive: true, force: true }));
-
-test('the parser reads the setup, the question and the four answers', () => {
-    const [first] = parseQuestions(BANK);
-
-    assert.deepEqual(first, {
-        setup: 'Your test passes alone. In the suite it fails.',
-        question: 'What is the most likely cause?',
-        format: undefined,
-        options: { a: 'Runner bug', b: 'Timing jitter', c: 'Leftover data', e: 'Duplicate coverage' },
-    });
-});
-
-test('the parser reads a format that is above the question', () => {
-    const [, second] = parseQuestions(BANK);
-
-    assert.equal(second.format, 'scenario');
-    assert.equal(second.setup, "A teammate's test is slow.");
-});
-
-test('the parser reads a format that is below the answers, and gives it to that question', () => {
-    const [, , third] = parseQuestions(BANK);
-
-    assert.equal(third.format, 'standard');
-    assert.equal(third.setup, '');
-});
-
-test('the parser reads a setup on two lines as one setup', () => {
-    const bank = `const questions = [
-    {
-        setup: 'Your test passes alone. ' +
-            'In the suite it fails.',
-        question: 'What is the most likely cause?',
-    },
-];
-`;
-
-    const [first] = parseQuestions(bank);
-
-    assert.equal(first.setup, 'Your test passes alone. In the suite it fails.');
-});
-
-test('the parser stops on a setup that it cannot read', () => {
-    const bank = `const questions = [
-    {
-        setup: SHARED_SETUP,
-        question: 'What is the most likely cause?',
-    },
-];
-`;
-
-    assert.throws(() => parseQuestions(bank), { message: 'cannot read this setup: setup: SHARED_SETUP,' });
-});
 
 test('a short-form question inside every budget has no reason', () => {
     assert.deepEqual(frictionReasons(question(), BUDGETS), []);
@@ -169,4 +118,19 @@ test('the command exits 1 on a flag', () => {
 
     assert.equal(run.status, 1);
     assert.equal(run.stdout.trimEnd().split('\n').at(-1), '1/3 questions flagged, 0 with a warning only, 0 with a recorded exception');
+});
+
+test('the command exits 2 on a question that it cannot read, and names the file', () => {
+    const run = runOn(SCRIPT, BANK.replace("a: 'Runner bug',", ''), PARENT);
+
+    assert.equal(run.status, 2);
+    assert.equal(run.stdout, '');
+    assert.match(run.stderr, /cannot read .*junior\.ts: question #1 has no text in the answer a/);
+});
+
+test('the command exits 2 on a survey', () => {
+    const run = runOn(SCRIPT, "export default [{ question: 'I finish what I start.', factor: 'ownership' }];", PARENT);
+
+    assert.equal(run.status, 2);
+    assert.match(run.stderr, /junior\.ts is a survey/);
 });

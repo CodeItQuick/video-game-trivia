@@ -18,72 +18,15 @@
 // `explanation` is deliberately unmeasured. It is shown AFTER the player answers,
 // so it costs no answering time and carries the nuance short options cannot.
 
-import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { banksForGate } from '../../../../domain/scripts/read-bank.mjs';
 import {
     exceptionFor, formatOf, formatReasons, loadBudgets, setupReasons, sortReasons, totalReasons, totalWords, wordCount,
 } from './word-budgets.mjs';
 
-const FIELD = /^\s*(a|b|c|e):\s*(['"])((?:\\.|(?!\2).)*)\2,?\s*$/;
-const STEM = /^\s*question:\s*(['"])((?:\\.|(?!\1).)*)\1,?\s*$/;
-const SETUP = /^\s*setup:\s*(['"])((?:\\.|(?!\1).)*)\1,?\s*$/;
-const FORMAT = /^\s*format:\s*(['"])([\w-]+)\1,?\s*$/;
-const OBJECT_START = /^\s*\{\s*$/;
-// `'one ' +` at the end of a line, then `'two'`: one string on two lines.
-const CONTINUED = /(['"])\s*\+\s*\r?\n\s*\1/g;
-const SETUP_KEY = /^\s*setup:/;
-
-function filesUnder(p) {
-    if (fs.statSync(p).isFile()) return [p];
-    return fs.readdirSync(p).filter(n => n.endsWith('.ts')).map(n => path.join(p, n));
-}
-
 function sentencesOf(text) {
     return text.split(/(?<=[.?!]["'”)]?)\s+/).map(s => s.trim()).filter(Boolean);
-}
-
-// `setup` is authored above `question`, so it is buffered and handed to the
-// question that follows it rather than the one already open. `format` can be
-// on either side of `question`, so the `{` line of an object decides which
-// question it belongs to.
-export function parseQuestions(src) {
-    const questions = [];
-    let pendingSetup = '';
-    let pendingFormat;
-    let current = null;
-    for (const line of src.replace(CONTINUED, '').split('\n')) {
-        if (OBJECT_START.test(line)) {
-            current = null;
-            pendingFormat = undefined;
-            continue;
-        }
-        const format = line.match(FORMAT);
-        if (format) {
-            if (current) current.format = format[2];
-            else pendingFormat = format[2];
-            continue;
-        }
-        const setup = line.match(SETUP);
-        if (setup) {
-            pendingSetup = setup[2].replace(/\\'/g, "'");
-            continue;
-        }
-        // A setup that this parser cannot read must not count as 0 words.
-        if (SETUP_KEY.test(line)) throw new Error(`cannot read this setup: ${line.trim()}`);
-        const stem = line.match(STEM);
-        if (stem) {
-            current = { question: stem[2].replace(/\\'/g, "'"), setup: pendingSetup, format: pendingFormat, options: {} };
-            pendingSetup = '';
-            pendingFormat = undefined;
-            questions.push(current);
-            continue;
-        }
-        if (!current) continue;
-        const field = line.match(FIELD);
-        if (field) current.options[field[1]] = field[3].replace(/\\'/g, "'").replace(/\\"/g, '"');
-    }
-    return questions;
 }
 
 /** Each reason that this gate has for one question, as `{ level, text }`. */
@@ -121,10 +64,7 @@ function main(argv) {
     let excepted = 0;
     let total = 0;
 
-    for (const file of filesUnder(target)) {
-        const questions = parseQuestions(fs.readFileSync(file, 'utf8'));
-        if (!questions.length) continue;
-
+    for (const { file, questions } of banksForGate(target)) {
         console.log(`\n${path.basename(file)}`);
         console.log('  #   format    setup  stem  total');
 

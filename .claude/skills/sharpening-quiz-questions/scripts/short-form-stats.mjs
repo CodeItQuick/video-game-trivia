@@ -18,10 +18,9 @@
 // existing. What replaces them is the failure mode short answers actually have:
 // two options that mean the same thing, so the question has no single answer.
 
-import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { parseQuestions } from './question-friction.mjs';
+import { banksForGate } from '../../../../domain/scripts/read-bank.mjs';
 import { answerReasons, DISPLAYED, exceptionFor, formatOf, loadBudgets, sortReasons, wordCount } from './word-budgets.mjs';
 
 // Imperative verbs the "next move" format opens with. Hand-maintained: a word
@@ -63,11 +62,6 @@ const SYNONYM_GROUPS = [
     ['slow', 'latency', 'timeout'],
     ['brittle', 'fragile', 'coupled'],
 ];
-
-function filesUnder(p) {
-    if (fs.statSync(p).isFile()) return [p];
-    return fs.readdirSync(p).filter(n => n.endsWith('.ts')).map(n => path.join(p, n));
-}
 
 function wordsIn(text) {
     return text.split(/\s+/).filter(Boolean);
@@ -246,8 +240,7 @@ function main(argv) {
     /** Every question seen, so the near-duplicate pass can compare across files. */
     const seen = [];
 
-    for (const file of filesUnder(target)) {
-        const questions = parseQuestions(fs.readFileSync(file, 'utf8'));
+    for (const { file, questions } of banksForGate(target)) {
         questions.forEach((q, i) => {
             total++;
             seen.push({ file: path.basename(file), index: i + 1, q, words: meaningfulWords(q) });
