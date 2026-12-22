@@ -1,0 +1,33 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "mid.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 42,
+      "questionKey": "rh0zuPHmocvc",
+      "setup": "On a commonsense benchmark, your new model scores 83 percent and your old model scores 81 percent. A score is the share of answers that match the labels. A 2024 audit found that label noise, such as wrong labels, moved ChatGPT's estimated performance on such benchmarks by more than 4 percent. Your team can check only some of the labels.",
+      "question": "Which questions do you check first to learn if wrong labels caused the lead?",
+      "correctAnswer": "Questions where only one of the models was correct",
+      "wrongAnswers": [
+        "Questions where both models gave the same wrong answer",
+        "Questions from a random sample of the full benchmark",
+        "Questions where both models gave the correct answer"
+      ],
+      "claims": [
+        {
+          "id": "llm_evaluation-104",
+          "claim": "Noise and disagreement in human labels move benchmark estimates, and consensus-only labels overstate models where people disagree",
+          "grade": "moderate",
+          "boundary": "Label noise moved ChatGPT's estimated commonsense performance by more than 4 percent, 2024. Gemma 3 and Qwen 2.5 VL on high-disagreement content moderation items, 2025"
+        },
+        {
+          "id": "llm_evaluation-102",
+          "claim": "Correcting a benchmark's label errors changes the measured scores and the gaps between models",
+          "grade": "strong",
+          "boundary": "Corrected FOLIO labels raised Gemma 4, Qwen3 and GPT-4o-mini by 11 to 23 points, 2026. Original MedCalc-Bench labels understated frontier accuracy by 16 to 23 points, 2025. Many apparent LLM mistakes on TRUE and SummEval were label errors, 2024. A code benchmark audit changed 9 percent of labels and doubled the best-to-worst spread, 2026"
+        }
+      ]
+    }
+  ]
+}

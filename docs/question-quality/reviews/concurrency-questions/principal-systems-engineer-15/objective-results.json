@@ -1,0 +1,14 @@
+{
+  "bank": "concurrency-questions",
+  "file": "principal-systems-engineer.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 15,
+      "questionKey": "xsK0eS/r7bwY",
+      "sameConcept": true,
+      "reason": "Both objectives name the limit of transactional memory at a critical section that does I/O, because a network exchange cannot be undone and repeated. The reviewer also states what transactions do fix, which is a wider statement of the same concept. The text tests it: the player must find the one bug of four that the change to transactions does not remove.",
+      "flags": []
+    }
+  ]
+}

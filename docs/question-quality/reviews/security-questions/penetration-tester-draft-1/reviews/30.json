@@ -1,0 +1,121 @@
+{
+  "questionKey": "S7wjlxpdhtVk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Studies found that password policies based on length, without required symbols and digits, gave stronger and more usable passwords. Which range of minimum length did those policies set?",
+  "inferredObjective": "The player knows how long a minimum must be before a length-based password policy can replace composition rules.",
+  "givenInformation": [
+    "The new standard drops the required symbols and digits.",
+    "The new standard relies on length.",
+    "In studies, such length policies gave stronger and more usable passwords."
+  ],
+  "explanationOnly": [
+    "The names of the studies and their authors",
+    "The number of participants and the method that measured guessability",
+    "The finding that length alone still permits some very weak passwords, so a blocklist helps"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The well-known password-policy experiments compared minimums of 12 and 16 characters with an 8-character policy that required several character classes. An 8-character minimum without composition rules is weak, and minimums of 20 or more cost usability.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The studies are the experiments that compared 12-character and 16-character minimums with an 8-character composition policy.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The setup states which policies the studies compared, or the question asks which minimum to set."
+    },
+    {
+      "text": "The comparison baseline is a short policy of about 8 characters with required character classes.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The setup names the baseline policy."
+    },
+    {
+      "text": "An 8-character minimum without composition rules is too weak against offline guessing.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The studied policies are the length policies that did well, not each policy in the experiments.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The studied policies include the short baseline that the length policies were compared with.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says 'such length policies', so the question is about the policies that rely on length."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If length replaces all composition rules, a very long passphrase minimum gives the most strength, and some experiments did include a 20-character policy.",
+      "assumptions": ["The studies centered on passphrase minimums of 20 or more characters."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Minimums of 20 or more make creation and recall harder, which fits the 'more usable' result less well, and the known results center on 12 and 16.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Minimums of 12 and 16 characters are long enough to resist guessing without required symbols, and people can still create and remember them. The known experiments used these values.",
+      "assumptions": ["The studies are the known experiments on 12-character and 16-character minimums."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "This range agrees with the known experiments and with both the strength and the usability result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Eight characters is a familiar minimum in standards, and guidance that drops composition rules long permitted it. It is also the easiest realistic minimum to use.",
+      "assumptions": ["The studies tested the minimum that standards permit."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An 8-character minimum without composition rules is weaker than one with them, so it does not give the stronger passwords that the setup reports.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Very short passwords are easy to remember, so they are usable.",
+      "assumptions": ["Usability alone decided the result."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Passwords of 5 to 7 characters fall quickly to guessing, so a policy that relies on length cannot use them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "stronger and more usable",
+      "decidedBy": "The baseline policy that the length policies were compared with",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The setup names the baseline, for example an 8-character minimum with required character classes."
+    }
+  ],
+  "secondReadWords": ["such length policies"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that length policies 'gave stronger and more usable passwords' and does not say than what. The studies are also not identified. The player must guess the baseline and the experiments, and a different baseline makes a different range plausible.",
+      "recommendation": "Name the baseline in the setup, for example 'than an 8-character minimum with required symbols and digits', if the source supports it."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'Which minimum lengths did the studied policies use?' asks the player to recall a parameter of an experiment. The setup gives the player a new standard, but the question does not ask for the minimum that this standard must set.",
+      "recommendation": "Ask which minimum length the new standard needs for the studied result to apply to it."
+    }
+  ],
+  "verdict": "reword"
+}

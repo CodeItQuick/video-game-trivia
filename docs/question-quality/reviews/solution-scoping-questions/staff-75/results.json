@@ -1,0 +1,49 @@
+{
+  "bank": "solution-scoping-questions",
+  "file": "staff.ts",
+  "seed": "1797969378559",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:57:08.425Z",
+  "results": [
+    {
+      "bank": "solution-scoping-questions",
+      "file": "staff.ts",
+      "position": 75,
+      "questionKey": "SUD2PYK0pztl",
+      "tags": [
+        "Proofs of Concept & Prototypes",
+        "A/B Testing"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The performance that the study measured is a product or business outcome, such as traffic or revenue.",
+          "resolvedBy": "The name of the performance measure in the study."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Which fact shows that the client has enough ideas to test, so that the testing tool gets used?",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the test runs on live users, so users limit the tests before the number of planned features does."
+        }
+      ],
+      "inferredObjective": "The player knows that A/B tests need enough users to detect a difference, so a published average gain does not transfer to a client with little traffic.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

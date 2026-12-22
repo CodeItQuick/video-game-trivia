@@ -1,0 +1,61 @@
+{
+  "bank": "ai-workflow-questions",
+  "file": "junior.ts",
+  "seed": "1797968826146",
+  "questions": [
+    {
+      "position": 34,
+      "questionKey": "zwOkPD5iCA7u",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Task & Setting Fit",
+        "Usage Patterns"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the usual length of a shared developer conversation with ChatGPT.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what a turn in a chat is"
+        ],
+        "essentialContext": [
+          "the conversations were shared on GitHub",
+          "the period is 2023 to 2024"
+        ],
+        "misconceptionTested": "developers usually need a long conversation to get a useful result",
+        "evidenceClaimIds": [
+          "ai_workflow-105"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A developer usually needs several corrections before the result is useful.",
+            "whyPlausible": "A first answer often does need a correction.",
+            "whyIncorrect": "Most of the conversations had one to three turns.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A developer usually works through a whole feature in one conversation.",
+            "whyPlausible": "A chat keeps its history, so a long exchange seems natural.",
+            "whyIncorrect": "Most of the conversations were short and had one clear task.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A developer keeps one conversation open for a full day of work.",
+            "whyPlausible": "Some people do keep one chat for many questions.",
+            "whyIncorrect": "Most of the conversations had one to three turns, so this length was not usual.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "seed": "1797968824374",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.138Z",
+  "results": [
+    {
+      "bank": "ai-security-questions",
+      "file": "junior.ts",
+      "position": 25,
+      "questionKey": "cTlmmqou0J6l",
+      "tags": [
+        "Model Supply Chain",
+        "Hosted Apps"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.9,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The scan counted each app with an exposed credential, and not only credentials that it proved to be live or of one type.",
+          "resolvedBy": "A statement of what the scan counted as a leaked credential"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The scan counted each app with an exposed credential, and not only credentials that it proved to be live or of one type.",
+          "resolvedBy": "A statement of what the scan counted as a leaked credential"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks only for apps whose leaked credentials the scan confirmed as valid, which is a smaller count.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "A statement of what the scan counted as a leaked credential"
+        }
+      ],
+      "inferredObjective": "The player recalls, or estimates, the count of credential leaks that one scan reported. The likely intent is that the player knows that exposed secrets in public demo apps are common enough to check for.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "ai-security-questions",
+      "file": "junior.ts",
+      "position": 77,
+      "questionKey": "n+R4Wz5Qayv+",
+      "tags": [
+        "Model Supply Chain",
+        "Hosted Apps"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": false,
+      "defensibleCount": 0,
+      "strongestCompetitor": "A",
+      "confidence": 0.38,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The scan confirmed some dozens of backdoored apps, not a handful and not some hundreds.",
+          "resolvedBy": "The published count of the scan, or a stated fact from which the player can derive the size of the count."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The count holds only confirmed malicious backdoors, not each app that has a suspicious pattern or an exposed remote entry point.",
+          "resolvedBy": "A statement of what the scan counted as a backdoor, and if a person confirmed each hit."
+        },
+        {
+          "reason": "no-answer",
+          "text": "C: It is the most plausible estimate, but neither the given facts nor common practice knowledge separates it from A or B.",
+          "resolvedBy": "The published count of the scan, or a fact in the setup that lets the player derive its size."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The scan confirmed some dozens of backdoored apps, not a handful and not some hundreds.",
+          "resolvedBy": "The published count of the scan, or a stated fact from which the player can derive the size of the count."
+        },
+        {
+          "text": "The count holds only confirmed malicious backdoors, not each app that has a suspicious pattern or an exposed remote entry point.",
+          "resolvedBy": "A statement of what the scan counted as a backdoor, and if a person confirmed each hit."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the apps that the scanner flagged as suspicious, before confirmation. That count can be much larger.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The words 'confirmed backdoors', or a statement of what the scan counted."
+        },
+        {
+          "reading": "The scan sought two things, backdoors and also hidden entry points, and the question asks only for the first.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A definition with a verb, such as 'A backdoor is a hidden entry point'."
+        }
+      ],
+      "inferredObjective": "The player recalls, or estimates to an order of magnitude, how rare backdoored demo apps are on a public model hub.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "consistent-style",
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

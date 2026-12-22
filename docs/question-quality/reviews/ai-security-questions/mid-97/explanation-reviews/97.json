@@ -1,0 +1,55 @@
+{
+  "explanationKey": "TxqJMXCB7tK/",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that \"the teammate needs the share of those apps with the flaw\", where \"those apps\" are the \"apps that a team writes from scratch\". This is the marked answer, and no sentence supports a different one.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It uses the displayed facts: the teammate's conclusion, \"hundreds of over 970,000\" and the two groups of apps. \"The share for the hub apps that you use\" is a displayed answer, named by its content. The three platforms are a detail of the study, not of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: \"The conclusion compares two groups, and the scan measured only one of them.\" The missing number is thus the rate for the other group.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the share of the hub apps in use. The explanation says that this share \"adds a second number for hub apps and still no number for the other group\", which shows why it cannot test the comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The finding is tied to the scan (\"It gives a rough share for public hub apps\"), and the text says what the scan does not show (\"It says nothing about apps that a team writes from scratch\"). The advice starts with \"At work, ask for\" and does not read as a result. The numbers agree with the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "\"The scan is one 2026 study of three platforms, including Hugging Face\" gives each limit in the boundary: a single study, the year and the platforms.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It gives an action for work: \"ask for the rate of both groups before you accept that one source of code is less safe than another\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the two sources of apps, the scan of public hub apps only, and the teammate's comparison. The answer needs no other scenario fact. \"Found with a similar check\" is knowledge about fair comparison, not a new fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

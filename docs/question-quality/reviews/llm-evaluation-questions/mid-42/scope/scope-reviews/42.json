@@ -1,0 +1,54 @@
+{
+  "questionKey": "rh0zuPHmocvc",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two language models, old and new, that a team scores on a commonsense benchmark with labels.",
+      "inEvidence": "Claim 104 covers ChatGPT on commonsense benchmarks. Claim 102 covers several models on FOLIO, MedCalc-Bench, TRUE, SummEval and a code benchmark.",
+      "standing": "match",
+      "explanation": "The setup names a 'commonsense benchmark', which is the benchmark type in the boundary of claim 104. The two unnamed models are an example of the 'models' in claim 102.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The benchmark can contain wrong labels, the models are 2 points apart, and the team can check only some of the labels.",
+      "inEvidence": "Claim 104 studied label noise in commonsense benchmarks. Claim 102 studied benchmarks before and after the correction of label errors.",
+      "standing": "match",
+      "explanation": "The studied situation is a benchmark with label errors that changes the comparison of models, and the setup describes that situation. The limit on the number of checks is a scenario detail, and the finding still applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The lead of one model over the other, where a score is 'the share of answers that match the labels'.",
+      "inEvidence": "Claim 102 measured 'the measured scores and the gaps between models'. Claim 104 measured benchmark estimates.",
+      "standing": "match",
+      "explanation": "The lead is a gap between models, which claim 102 names. The claims do not test an order for label checks. The answer follows from the score definition in the setup: the lead comes only from questions where one model matched the label and the other did not. No outside fact is necessary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Wrong labels can cause a lead between two models.",
+      "inEvidence": "Claim 102 says that the correction of label errors changes the scores and the gaps between models. Claim 104 says that label noise moves benchmark estimates.",
+      "standing": "match",
+      "explanation": "In both, the labels are the cause and the measured difference is the effect. The question asks 'if wrong labels caused the lead' and does not say that a correction makes the lead smaller or larger.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the year 2024, ChatGPT, commonsense benchmarks and the size 'more than 4 percent'.",
+      "inEvidence": "The boundary of claim 104 says 'Label noise moved ChatGPT's estimated commonsense performance by more than 4 percent, 2024'.",
+      "standing": "match",
+      "explanation": "The setup keeps the model, the benchmark type, the year and the size of the result. The other limits, such as the specific benchmarks in claim 102, do not change which questions the team checks first.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks what to check first 'to learn if' wrong labels caused the lead. It reports the 4 percent result as the result of one audit.",
+      "inEvidence": "Claim 104 has the grade moderate, and claim 102 has the grade strong.",
+      "standing": "match",
+      "explanation": "The words 'to learn if' keep the cause open. The strong grade of claim 102 supports the idea that label errors can change a gap, and the moderate result appears as one dated audit.",
+      "suggestedFix": ""
+    }
+  ]
+}

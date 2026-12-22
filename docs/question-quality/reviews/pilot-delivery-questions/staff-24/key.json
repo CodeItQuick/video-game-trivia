@@ -1,0 +1,63 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "seed": "1797970136480",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "uYblW0j5rtAC",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Handover Documentation",
+        "Quality Requirements"
+      ],
+      "intent": {
+        "learningObjective": "Decide how to handle a quality requirement that a handover document does not mention.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff delivery engineer",
+        "requiredKnowledge": [
+          "what a reliability target is",
+          "a requirements document can be incomplete"
+        ],
+        "essentialContext": [
+          "the document says nothing about reliability",
+          "the document does give another quality target",
+          "the pilot becomes a production system"
+        ],
+        "misconceptionTested": "a requirement that nobody wrote down is not important",
+        "evidenceClaimIds": [
+          "pilot_delivery-151"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A requirements document holds each need that is important.",
+            "whyPlausible": "The document is the agreed record of what the customer wants, and it does hold another target.",
+            "whyIncorrect": "The survey found important quality requirements that were not in the documents.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The customer accepted the pilot, so its reliability is sufficient for production.",
+            "whyPlausible": "The customer had no complaint, and the pilot had no reported outage.",
+            "whyIncorrect": "A customer can accept failures in a trial that stop the work in production.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Similar products have the same reliability needs.",
+            "whyPlausible": "The target of a similar product is a common start for an estimate.",
+            "whyIncorrect": "The cost of downtime depends on how this customer uses the system, and only the customer knows it.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

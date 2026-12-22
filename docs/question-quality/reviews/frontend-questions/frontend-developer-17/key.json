@@ -1,0 +1,64 @@
+{
+  "bank": "frontend-questions",
+  "file": "frontend-developer.ts",
+  "seed": "1797969447908",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "ulTLNJsNPd9i",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Load & Field Performance",
+        "Network Latency"
+      ],
+      "intent": {
+        "learningObjective": "Choose a page design that stays correct when the latency of real users varies.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a frontend developer",
+        "requiredKnowledge": [
+          "a page can have several open requests at one time",
+          "what network latency is"
+        ],
+        "essentialContext": [
+          "the page sends a new request while the user types",
+          "the page shows each reply when it arrives",
+          "some users see results for an earlier search text",
+          "the latency of real users often varied by more than 100 ms"
+        ],
+        "misconceptionTested": "a short pause between requests keeps the replies in order",
+        "evidenceClaimIds": [
+          "frontend-54"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A short pause between requests keeps the replies in order.",
+            "whyPlausible": "A pause does reduce the number of requests, and it hides the problem on a steady network.",
+            "whyIncorrect": "The latency can vary by more than 100 ms, so an older reply can still arrive after a newer one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A shorter distance to the server makes the order of the replies safe.",
+            "whyPlausible": "A closer server does make the average reply faster.",
+            "whyIncorrect": "A lower average does not remove the variation, so the replies can still change their order.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A second request repairs a late reply.",
+            "whyPlausible": "A second request does help when a reply is lost.",
+            "whyIncorrect": "The late reply still arrives, and the page still shows it. The second request also adds one more reply.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

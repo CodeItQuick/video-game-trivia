@@ -3007,32 +3007,6 @@ exports.citations = {
             ]
         }
     ],
-    "How much slower was the median visual load?": [
-        {
-            "area": "api_design",
-            "claimId": "api_design-95",
-            "claim": "Where HTTP/2 underperforms, the cause is mainly the implementation and not the protocol: browsers prioritize HTTP/2 streams in widely different ways, and naive schemes gave over 25 percent slower median visual load times.",
-            "grade": "moderate",
-            "boundary": "Browser and server implementations from 2017 and 2018, tested on emulated networks with 40 realistic web pages.",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 114,
-                    "title": "HTTP/2 Prioritization and its Impact on Web Performance",
-                    "url": "https://consensus.app/papers/details/w:23043392-55ca-46ab-aee7-9d79968d5591/?utm_source=claude_desktop",
-                    "authors": "Maarten Wijnants et al.",
-                    "year": 2018
-                },
-                {
-                    "n": 113,
-                    "title": "Concatenation, Embedding and Sharding: Do HTTP/1 Performance Best Practices Make Sense in HTTP/2?",
-                    "url": "https://consensus.app/papers/details/w:a2decbfe-8daf-4c5a-b028-abbeaedd10d9/?utm_source=claude_desktop",
-                    "authors": "Robin Marx et al.",
-                    "year": 2017
-                }
-            ]
-        }
-    ],
     "How much smaller was the gRPC exchange volume?": [
         {
             "area": "api_design",
@@ -9200,6 +9174,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:b2fa3ba4-a171-4e6c-a6f9-0c8fa4470aed/?utm_source=claude_desktop",
                     "authors": "Patrice Godefroid et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which comparison tests your suspicion best?": [
+        {
+            "area": "api_design",
+            "claimId": "api_design-95",
+            "claim": "Where HTTP/2 underperforms, the cause is mainly the implementation and not the protocol: browsers prioritize HTTP/2 streams in widely different ways, and naive schemes gave over 25 percent slower median visual load times.",
+            "grade": "moderate",
+            "boundary": "Browser and server implementations from 2017 and 2018, tested on emulated networks with 40 realistic web pages.",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 114,
+                    "title": "HTTP/2 Prioritization and its Impact on Web Performance",
+                    "url": "https://consensus.app/papers/details/w:23043392-55ca-46ab-aee7-9d79968d5591/?utm_source=claude_desktop",
+                    "authors": "Maarten Wijnants et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 113,
+                    "title": "Concatenation, Embedding and Sharding: Do HTTP/1 Performance Best Practices Make Sense in HTTP/2?",
+                    "url": "https://consensus.app/papers/details/w:a2decbfe-8daf-4c5a-b028-abbeaedd10d9/?utm_source=claude_desktop",
+                    "authors": "Robin Marx et al.",
+                    "year": 2017
                 }
             ]
         }

@@ -1,0 +1,17 @@
+{
+  "bank": "databases-questions",
+  "file": "principal-data-engineer.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 82,
+      "questionKey": "ip8M2G1TDx3D",
+      "claimIds": [
+        "databases-73"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

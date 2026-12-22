@@ -1,0 +1,54 @@
+{
+  "questionKey": "snqrzI/U5roq",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Web pages that an AI model writes for a team, and blind people who must use them.",
+      "inEvidence": "vibe_coding-73 covers 300 LLM-generated UIs from three commercial models, and ChatGPT and Claude output. It names screen reader users. vibe_coding-77 covers websites built from prompts.",
+      "standing": "match",
+      "explanation": "\"An AI model writes the web pages\" is one case of a \"generated interface\", and blind people who use the pages are a case of \"screen reader users\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automated checker that tests the code against rules found few faults. A chart of prices can still have the alt text \"a picture on our page\".",
+      "inEvidence": "vibe_coding-73 says that a generated interface \"can pass automated accessibility checks and still fail screen reader users\", with \"meaningless alt text\" as an example.",
+      "standing": "match",
+      "explanation": "The setup describes the studied situation: a good result from a rule checker, and a semantic fault that remains. \"Few faults\" is close to a pass, and the alt text in the setup is an example of \"meaningless alt text\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which test can find faults in meaning, such as useless alt text.",
+      "inEvidence": "vibe_coding-73 counts semantic violations \"that syntactic checkers cannot see\", and its boundary says that \"expert review found semantic structure barriers that persisted\". The boundary of vibe_coding-77 includes builders \"tested with a screen reader\".",
+      "standing": "match",
+      "explanation": "The question asks about faults of a kind, and expert review found faults of the semantic kind. The screen reader test comes from vibe_coding-77. The claims do not say which method found the meaningless alt text itself, but the question asks only what \"can find faults of this kind\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The expert review with a screen reader finds faults that the rule checker does not find.",
+      "inEvidence": "vibe_coding-73 says that syntactic checkers cannot see the semantic violations, and that expert review found semantic barriers.",
+      "standing": "match",
+      "explanation": "Both put the gap on the side of the automated checker and the discovery on the side of the expert. The evidence also goes against the wrong answer about a second rule checker, because it \"tests the code\" against rules too.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model, year or study size is named.",
+      "inEvidence": "The boundary of vibe_coding-73 is models of 2025 to 2026. The boundary of vibe_coding-77 is tools of 2024 to 2026.",
+      "standing": "match",
+      "explanation": "The question gives no rate and makes no claim about each model. The model years do not change which test can find a fault in meaning, so the missing limit does not send a player outside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The test \"can find\" faults of this kind.",
+      "inEvidence": "Both claims have the grade moderate. vibe_coding-73 says that an interface \"can pass\" the checks and still fail.",
+      "standing": "match",
+      "explanation": "\"Can find\" states a possibility. It does not say that the review finds all faults or how often it finds them, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ]
+}

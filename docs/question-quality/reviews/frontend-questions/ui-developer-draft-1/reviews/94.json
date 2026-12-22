@@ -1,0 +1,115 @@
+{
+  "questionKey": "OrLftP7xnNpi",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One unnamed study measured how out of date the client-side libraries of websites are. The question asks which size range holds the number of websites in its sample.",
+  "inferredObjective": "The player recalls the sample size of one specific published study. The setup suggests a skill in the appraisal of evidence, but the question does not test that skill.",
+  "givenInformation": [
+    "A study measured how far websites lag behind the newest release of their client-side libraries.",
+    "The reader checks the sample of the study before the reader uses the result.",
+    "The answers are four size ranges, from under 1,000 to over 100,000."
+  ],
+  "explanationOnly": [
+    "The name, the authors and the year of the study.",
+    "The exact number of websites and the method that selected them.",
+    "The size of the lag that the study found.",
+    "What a sample of this size does and does not support."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The best-known study of outdated client-side JavaScript libraries crawled about 133,000 websites. Automated crawls of ranked site lists also make a sample of this size practical.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study is the well-known 2017 crawl of about 133,000 websites, and not another study of library lag.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name or the authors and year of the study, or a description of its method and site list."
+    },
+    {
+      "text": "An automated crawl can detect library versions on a very large number of websites at low cost.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The count is of websites, not of pages or library inclusions.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question refers to a different, smaller study of library lag, for example one that crawled only the top 10,000 or so sites.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The identity of the study, or its method and site list."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Many web measurement studies crawl a top list of 10,000 to 50,000 sites, because that covers most traffic and keeps the crawl manageable.",
+      "assumptions": ["The study used a mid-size top list."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if the study is a smaller crawl than the well-known one. The text does not suggest a smaller crawl, but it does not exclude one.",
+      "resolvedBy": "The identity of the study, or its method and site list."
+    },
+    {
+      "answer": "B",
+      "argument": "A few thousand sites are enough for a stable estimate of the median lag, and version detection sometimes needs manual checks.",
+      "assumptions": ["The study used a small sample with manual checks."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Version detection on public sites is automated, and the known large study of this subject is far above this range.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Library versions are visible in the scripts that a page loads, so a crawler can measure a very large list of sites. The well-known study covered about 133,000 websites.",
+      "assumptions": ["The study is the well-known large crawl."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The best-known study that fits the description has a sample above 100,000 websites.",
+      "resolvedBy": "The identity of the study, or its method and site list."
+    },
+    {
+      "answer": "D",
+      "argument": "The setup tells the reader to check the sample first, which hints that the sample is small.",
+      "assumptions": ["The caution in the setup signals a weak sample."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A check of the sample does not imply a small sample, and a web crawl of client-side libraries has no reason to stop below 1,000 sites.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"That library lag study\" points to \"A study\" in the setup, and the setup gives no name, year, method or site list. More than one study measured outdated client-side libraries, with different samples. A person who knows the subject cannot derive the number and must guess which study is meant.",
+      "recommendation": "Do not ask for the sample size. If the study stays, state its sample and method in the setup as given facts."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How many websites did that library lag study measure?\" asks for one number to recall. No decision at work depends on it, and a player who knows how to manage library updates gains no advantage.",
+      "recommendation": "Replace the question with one that tests a decision about outdated client-side libraries, or what the result of the study supports."
+    },
+    {
+      "part": "setup",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"You check its sample before you use the result\" promises a judgment about the evidence, but the question uses none of it. The player does not judge if the sample fits a use.",
+      "recommendation": "Give the sample in the setup and make the question depend on the judgment, or remove the sentence."
+    }
+  ],
+  "verdict": "replace"
+}

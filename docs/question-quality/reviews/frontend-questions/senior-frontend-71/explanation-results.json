@@ -1,0 +1,15 @@
+{
+  "bank": "frontend-questions",
+  "file": "senior-frontend.ts",
+  "results": [
+    {
+      "position": 71,
+      "questionKey": "ENa2hx3tPSmH",
+      "explanationKey": "0KW5+eOm1typ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

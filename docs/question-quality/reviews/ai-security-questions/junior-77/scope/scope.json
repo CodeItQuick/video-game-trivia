@@ -1,0 +1,27 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 77,
+      "questionKey": "jp4XD88+C6uK",
+      "setup": "Your team wants to use a public AI app from a model hub. A colleague says that it needs no security check, because the hub made it public. A 2026 scan of over 970,000 public AI apps on model hubs found thousands that leaked credentials. It found hundreds with flaws that let an attacker run code, and tens with a planted backdoor.",
+      "question": "Which reply to the colleague does the scan support?",
+      "correctAnswer": "Some public hub apps have these problems, so being public does not clear this app",
+      "wrongAnswers": [
+        "Most public hub apps have one of these problems, so this app probably does too",
+        "Problems are rare in public hub apps, so this app needs no check",
+        "The scan covered the public hub apps, so the hub removed the apps with problems"
+      ],
+      "claims": [
+        {
+          "id": "ai_security-140",
+          "claim": "AI apps hosted on model hubs are an attack surface of their own: a scan of over 970,000 public AI apps found thousands leaking credentials, hundreds with code-execution injection flaws, and tens with embedded backdoors",
+          "grade": "moderate",
+          "boundary": "One 2026 study across three platforms, including Hugging Face"
+        }
+      ]
+    }
+  ]
+}

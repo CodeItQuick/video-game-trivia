@@ -1,0 +1,15 @@
+{
+  "bank": "customer-discovery-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 73,
+      "questionKey": "nidTzCh8YSy6",
+      "explanationKey": "ozHdlxlngZkH",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    }
+  ]
+}

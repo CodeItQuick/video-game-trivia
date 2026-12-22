@@ -1,0 +1,87 @@
+{
+  "bank": "security-questions",
+  "file": "ciso.ts",
+  "seed": "1797968828349",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.931Z",
+  "results": [
+    {
+      "bank": "security-questions",
+      "file": "ciso.ts",
+      "position": 51,
+      "questionKey": "U2GvdElm6Jdl",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Training"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": false,
+      "defensibleCount": 0,
+      "strongestCompetitor": "C",
+      "confidence": 0.6,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The unnamed review gives 30 percent as its level.",
+          "resolvedBy": "The identity of the review and the figure that it reports."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The percentage is the share of knowledge items that staff get wrong, and not the share of staff who have some gap.",
+          "resolvedBy": "A definition of the knowledge gap measure: percent of what, and measured how."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "commonly above: The figure that the unnamed review reports.",
+          "resolvedBy": "The identity of the review, its figure, and what the percentage counts."
+        },
+        {
+          "reason": "no-answer",
+          "text": "B: It is the most plausible figure, but neither the given facts nor the usual knowledge of this work establishes it. Only the unnamed review does.",
+          "resolvedBy": "The figure in the review and the definition of its knowledge gap measure."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The unnamed review gives 30 percent as its level.",
+          "resolvedBy": "The identity of the review and the figure that it reports."
+        },
+        {
+          "text": "The percentage is the share of knowledge items that staff get wrong, and not the share of staff who have some gap.",
+          "resolvedBy": "A definition of the knowledge gap measure: percent of what, and measured how."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The level is the share of staff who still have at least one knowledge gap after the training.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A statement of what the percentage counts: staff, or knowledge items."
+        },
+        {
+          "reading": "The question asks for any level that the gaps are above, so a lower level is also true.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the review states one level, and the question asks for that level."
+        }
+      ],
+      "inferredObjective": "Recall of one number from one unnamed systematic review. At best, the player knows that a substantial part of the knowledge is still missing after awareness training.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

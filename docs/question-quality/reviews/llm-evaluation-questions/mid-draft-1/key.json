@@ -1,0 +1,62 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "mid.ts",
+  "seed": "1797968857800",
+  "questions": [
+    {
+      "position": 42,
+      "questionKey": "fEBZKvDXs/yW",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Benchmark Validity",
+        "Label Noise"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how far label noise moves the benchmark estimate of a model.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a mid-level evaluator of language models",
+        "requiredKnowledge": [
+          "what a benchmark label is"
+        ],
+        "essentialContext": [
+          "label noise comes from annotators who disagree",
+          "the audit measured ChatGPT on commonsense benchmarks",
+          "the audit reported a lower limit"
+        ],
+        "misconceptionTested": "label noise is too small to change a benchmark score",
+        "evidenceClaimIds": [
+          "llm_evaluation-104"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Label errors cancel out, so the score stays almost the same.",
+            "whyPlausible": "Random errors in a large set do partly cancel out.",
+            "whyIncorrect": "The movement was more than 4 percent, 40 times this value.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Disagreement on labels changes about a fifth of the score.",
+            "whyPlausible": "Annotators do disagree on many commonsense items.",
+            "whyIncorrect": "The audit reported more than 4 percent, and no result as high as this one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Noisy labels make a benchmark score meaningless.",
+            "whyPlausible": "People who find wrong labels in a benchmark do often reject all of its results.",
+            "whyIncorrect": "The audit reported more than 4 percent, and no result near half.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

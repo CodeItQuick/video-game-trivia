@@ -997,32 +997,6 @@ exports.citations = {
             ]
         }
     ],
-    "How did top 2024 models score on it?": [
-        {
-            "area": "llm_evaluation",
-            "claimId": "llm_evaluation-91",
-            "claim": "A benchmark built only from text published after the training cutoff shows little memorization compared with older benchmarks",
-            "grade": "moderate",
-            "boundary": "LatestEval reading comprehension, 2023. LiveBench with monthly updates, where top 2024 models scored below 70 percent",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 139,
-                    "title": "LatestEval: Addressing Data Contamination in Language Model Evaluation through Dynamic and Time-Sensitive Test Construction",
-                    "url": "https://consensus.app/papers/details/cf102b25c4ad5c43b051216445548b6f/?utm_source=claude_desktop",
-                    "authors": "Yucheng Li et al.",
-                    "year": 2023
-                },
-                {
-                    "n": 140,
-                    "title": "LiveBench: A Challenging, Contamination-Limited LLM Benchmark",
-                    "url": "https://consensus.app/papers/details/7df4b3e717c55c0d88652602458ed098/?utm_source=claude_desktop",
-                    "authors": "Colin White et al.",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
     "How do judges tend to treat the cited answer?": [
         {
             "area": "llm_evaluation",
@@ -1424,32 +1398,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/55eac6ce846f5f31921d287d8406e6ed/?utm_source=claude_desktop",
                     "authors": "Larry Grullon-Polanco",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "How far did label noise move ChatGPT's estimate?": [
-        {
-            "area": "llm_evaluation",
-            "claimId": "llm_evaluation-104",
-            "claim": "Noise and disagreement in human labels move benchmark estimates, and consensus-only labels overstate models where people disagree",
-            "grade": "moderate",
-            "boundary": "Label noise moved ChatGPT's estimated commonsense performance by more than 4 percent, 2024. Gemma 3 and Qwen 2.5 VL on high-disagreement content moderation items, 2025",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 159,
-                    "title": "A noise audit of human-labeled benchmarks for machine commonsense reasoning",
-                    "url": "https://consensus.app/papers/details/16cbf4249f455fb8bd017b61b05a60f9/?utm_source=claude_desktop",
-                    "authors": "M. Kejriwal et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 160,
-                    "title": "Rethinking Ground Truth: A Case Study on Human Label Variation in MLLM Benchmarking",
-                    "url": "https://consensus.app/papers/details/95df1cada5415a2fa5d75ef0cccd9a42/?utm_source=claude_desktop",
-                    "authors": "T. Ruiz et al.",
-                    "year": 2025
                 }
             ]
         }
@@ -5680,6 +5628,70 @@ exports.citations = {
             ]
         }
     ],
+    "What do you recommend to the team?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-58",
+            "claim": "A small share of bad votes can move an open preference leaderboard: 10 percent of poor-quality votes moved a model up to 5 places",
+            "grade": "strong",
+            "boundary": "Chatbot Arena-style data, 2024. About a thousand targeted votes changed rankings in an offline Arena, 2025. Hundreds of rigged votes among 1.7 million historical votes raised a target model, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Challenges in Trustworthy Human Evaluation of Chatbots",
+                    "url": "https://consensus.app/papers/details/8a743e41dee05b7d96b7eef84bf9443c/?utm_source=claude_desktop",
+                    "authors": "Wen-Ting Zhao et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 84,
+                    "title": "Exploring and Mitigating Adversarial Manipulation of Voting-Based Leaderboards",
+                    "url": "https://consensus.app/papers/details/8ec4ac6323bd5d1cb89f1e0e2fb693dc/?utm_source=claude_desktop",
+                    "authors": "Yangsibo Huang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 85,
+                    "title": "Improving Your Model Ranking on Chatbot Arena by Vote Rigging",
+                    "url": "https://consensus.app/papers/details/5afc29dfbd195dfcb1529762ebb8e817/?utm_source=claude_desktop",
+                    "authors": "Rui Min et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-94",
+            "claim": "A crowdsourced arena leaderboard is a fair measure that bad votes cannot move",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted. Three 2025 papers describe Chatbot Arena as widely trusted as fair and accurate, then move rankings with small shares of bad or rigged votes",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Exploring and Mitigating Adversarial Manipulation of Voting-Based Leaderboards",
+                    "url": "https://consensus.app/papers/details/8ec4ac6323bd5d1cb89f1e0e2fb693dc/?utm_source=claude_desktop",
+                    "authors": "Yangsibo Huang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 85,
+                    "title": "Improving Your Model Ranking on Chatbot Arena by Vote Rigging",
+                    "url": "https://consensus.app/papers/details/5afc29dfbd195dfcb1529762ebb8e817/?utm_source=claude_desktop",
+                    "authors": "Rui Min et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 81,
+                    "title": "Challenges in Trustworthy Human Evaluation of Chatbots",
+                    "url": "https://consensus.app/papers/details/8a743e41dee05b7d96b7eef84bf9443c/?utm_source=claude_desktop",
+                    "authors": "Wen-Ting Zhao et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What do zero-shot LLM labels miss?": [
         {
             "area": "llm_evaluation",
@@ -6946,6 +6958,46 @@ exports.citations = {
             ]
         }
     ],
+    "What does this result show about the new model?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-101",
+            "claim": "Popular benchmarks carry many ground-truth errors: an estimated 6.49 percent of MMLU questions are wrong, and 57 percent of its Virology subset",
+            "grade": "strong",
+            "boundary": "MMLU-Redux, 2024. An item response theory audit of seven benchmarks with 114 models, 2026. At least 3.3 percent across 10 common test sets, 2021. About 37 percent of BIRD and 27 percent of Spider, 2026",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Are We Done with MMLU?",
+                    "url": "https://consensus.app/papers/details/64c1b36b05af5572ba5c27d44cb6e4f4/?utm_source=claude_desktop",
+                    "authors": "Aryo Pradipta Gema et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 151,
+                    "title": "Auditing LLM Benchmarks with Item Response Theory",
+                    "url": "https://consensus.app/papers/details/1c6e37e45b3859eb82d48b33c4514216/?utm_source=claude_desktop",
+                    "authors": "Sander Land et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 152,
+                    "title": "Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks",
+                    "url": "https://consensus.app/papers/details/61419890976a55e0990dfc0d114301be/?utm_source=claude_desktop",
+                    "authors": "Curtis G. Northcutt et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 153,
+                    "title": "SALUS: Automated Auditing of NL-to-SQL Benchmarks through Weak Supervision of Multi-Agent Output",
+                    "url": "https://consensus.app/papers/details/db843560baef5affacad06ec021ed870/?utm_source=claude_desktop",
+                    "authors": "Shi-Yuan Zhou et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What drove most such disagreements in 2024 data?": [
         {
             "area": "llm_evaluation",
@@ -7045,46 +7097,6 @@ exports.citations = {
                     "title": "Calibration of AI large language models with human subject matter experts for grading of clinical short-answer responses in dental education",
                     "url": "https://consensus.app/papers/details/fcc0fc1382085d96a0b847e835d639e5/?utm_source=claude_desktop",
                     "authors": "Fatma E. A. Hassanein et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "What error rate did a 2021 audit estimate?": [
-        {
-            "area": "llm_evaluation",
-            "claimId": "llm_evaluation-101",
-            "claim": "Popular benchmarks carry many ground-truth errors: an estimated 6.49 percent of MMLU questions are wrong, and 57 percent of its Virology subset",
-            "grade": "strong",
-            "boundary": "MMLU-Redux, 2024. An item response theory audit of seven benchmarks with 114 models, 2026. At least 3.3 percent across 10 common test sets, 2021. About 37 percent of BIRD and 27 percent of Spider, 2026",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 150,
-                    "title": "Are We Done with MMLU?",
-                    "url": "https://consensus.app/papers/details/64c1b36b05af5572ba5c27d44cb6e4f4/?utm_source=claude_desktop",
-                    "authors": "Aryo Pradipta Gema et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 151,
-                    "title": "Auditing LLM Benchmarks with Item Response Theory",
-                    "url": "https://consensus.app/papers/details/1c6e37e45b3859eb82d48b33c4514216/?utm_source=claude_desktop",
-                    "authors": "Sander Land et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 152,
-                    "title": "Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks",
-                    "url": "https://consensus.app/papers/details/61419890976a55e0990dfc0d114301be/?utm_source=claude_desktop",
-                    "authors": "Curtis G. Northcutt et al.",
-                    "year": 2021
-                },
-                {
-                    "n": 153,
-                    "title": "SALUS: Automated Auditing of NL-to-SQL Benchmarks through Weak Supervision of Multi-Agent Output",
-                    "url": "https://consensus.app/papers/details/db843560baef5affacad06ec021ed870/?utm_source=claude_desktop",
-                    "authors": "Shi-Yuan Zhou et al.",
                     "year": 2026
                 }
             ]
@@ -8572,70 +8584,6 @@ exports.citations = {
             ]
         }
     ],
-    "What share of poor votes moved a model five places?": [
-        {
-            "area": "llm_evaluation",
-            "claimId": "llm_evaluation-58",
-            "claim": "A small share of bad votes can move an open preference leaderboard: 10 percent of poor-quality votes moved a model up to 5 places",
-            "grade": "strong",
-            "boundary": "Chatbot Arena-style data, 2024. About a thousand targeted votes changed rankings in an offline Arena, 2025. Hundreds of rigged votes among 1.7 million historical votes raised a target model, 2025",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 81,
-                    "title": "Challenges in Trustworthy Human Evaluation of Chatbots",
-                    "url": "https://consensus.app/papers/details/8a743e41dee05b7d96b7eef84bf9443c/?utm_source=claude_desktop",
-                    "authors": "Wen-Ting Zhao et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 84,
-                    "title": "Exploring and Mitigating Adversarial Manipulation of Voting-Based Leaderboards",
-                    "url": "https://consensus.app/papers/details/8ec4ac6323bd5d1cb89f1e0e2fb693dc/?utm_source=claude_desktop",
-                    "authors": "Yangsibo Huang et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 85,
-                    "title": "Improving Your Model Ranking on Chatbot Arena by Vote Rigging",
-                    "url": "https://consensus.app/papers/details/5afc29dfbd195dfcb1529762ebb8e817/?utm_source=claude_desktop",
-                    "authors": "Rui Min et al.",
-                    "year": 2025
-                }
-            ]
-        },
-        {
-            "area": "llm_evaluation",
-            "claimId": "llm_evaluation-94",
-            "claim": "A crowdsourced arena leaderboard is a fair measure that bad votes cannot move",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted. Three 2025 papers describe Chatbot Arena as widely trusted as fair and accurate, then move rankings with small shares of bad or rigged votes",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 84,
-                    "title": "Exploring and Mitigating Adversarial Manipulation of Voting-Based Leaderboards",
-                    "url": "https://consensus.app/papers/details/8ec4ac6323bd5d1cb89f1e0e2fb693dc/?utm_source=claude_desktop",
-                    "authors": "Yangsibo Huang et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 85,
-                    "title": "Improving Your Model Ranking on Chatbot Arena by Vote Rigging",
-                    "url": "https://consensus.app/papers/details/5afc29dfbd195dfcb1529762ebb8e817/?utm_source=claude_desktop",
-                    "authors": "Rui Min et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 81,
-                    "title": "Challenges in Trustworthy Human Evaluation of Chatbots",
-                    "url": "https://consensus.app/papers/details/8a743e41dee05b7d96b7eef84bf9443c/?utm_source=claude_desktop",
-                    "authors": "Wen-Ting Zhao et al.",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
     "What share of prompts flipped across seeds and temperatures?": [
         {
             "area": "llm_evaluation",
@@ -9742,6 +9690,32 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/89ecc3ccd5d350ee826e6f76b3ae3f95/?utm_source=claude_desktop",
                     "authors": "Xiaoyuan Zhu et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which additional score of the model tests this claim best?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-91",
+            "claim": "A benchmark built only from text published after the training cutoff shows little memorization compared with older benchmarks",
+            "grade": "moderate",
+            "boundary": "LatestEval reading comprehension, 2023. LiveBench with monthly updates, where top 2024 models scored below 70 percent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "LatestEval: Addressing Data Contamination in Language Model Evaluation through Dynamic and Time-Sensitive Test Construction",
+                    "url": "https://consensus.app/papers/details/cf102b25c4ad5c43b051216445548b6f/?utm_source=claude_desktop",
+                    "authors": "Yucheng Li et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 140,
+                    "title": "LiveBench: A Challenging, Contamination-Limited LLM Benchmark",
+                    "url": "https://consensus.app/papers/details/7df4b3e717c55c0d88652602458ed098/?utm_source=claude_desktop",
+                    "authors": "Colin White et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -10956,6 +10930,32 @@ exports.citations = {
                     "title": "Test of Time: Rethinking Temporal Signal of Benchmark Contamination",
                     "url": "https://consensus.app/papers/details/16cba0afc3c55b7ea9f83f8c90dd6080/?utm_source=claude_desktop",
                     "authors": "Terry Jingchen Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which questions do you check first to learn if wrong labels caused the lead?": [
+        {
+            "area": "llm_evaluation",
+            "claimId": "llm_evaluation-104",
+            "claim": "Noise and disagreement in human labels move benchmark estimates, and consensus-only labels overstate models where people disagree",
+            "grade": "moderate",
+            "boundary": "Label noise moved ChatGPT's estimated commonsense performance by more than 4 percent, 2024. Gemma 3 and Qwen 2.5 VL on high-disagreement content moderation items, 2025",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 159,
+                    "title": "A noise audit of human-labeled benchmarks for machine commonsense reasoning",
+                    "url": "https://consensus.app/papers/details/16cbf4249f455fb8bd017b61b05a60f9/?utm_source=claude_desktop",
+                    "authors": "M. Kejriwal et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 160,
+                    "title": "Rethinking Ground Truth: A Case Study on Human Label Variation in MLLM Benchmarking",
+                    "url": "https://consensus.app/papers/details/95df1cada5415a2fa5d75ef0cccd9a42/?utm_source=claude_desktop",
+                    "authors": "T. Ruiz et al.",
                     "year": 2025
                 }
             ]

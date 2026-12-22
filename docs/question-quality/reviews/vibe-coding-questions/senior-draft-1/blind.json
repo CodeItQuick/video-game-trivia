@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1797968831185",
+  "questions": [
+    {
+      "position": 75,
+      "questionKey": "+Fc31nhOD167",
+      "setup": "Your team ships generated user interfaces that pass automated accessibility checks. A 2026 analysis searched 300 interfaces from three commercial models for semantic violations, such as meaningless alt text.",
+      "question": "How many violations did the 300 interfaces hold in total?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 10"
+        },
+        {
+          "label": "B",
+          "text": "About 500"
+        },
+        {
+          "label": "C",
+          "text": "About 50"
+        },
+        {
+          "label": "D",
+          "text": "About 5,000"
+        }
+      ]
+    }
+  ]
+}

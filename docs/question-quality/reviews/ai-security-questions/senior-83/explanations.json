@@ -1,0 +1,28 @@
+{
+  "bank": "ai-security-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 83,
+      "questionKey": "GZUznidIJSiD",
+      "explanationKey": "+dmoF3Igdh8I",
+      "setup": "You test a support bot with public jailbreak prompts, which are texts that make a model ignore its safety rules. A teammate wants to drop each prompt that is older than one month, because vendors patch them by then. In a 2023 study, five public prompts reached 95 percent success on GPT-4. The oldest was online for over 240 days. Your bot uses a newer model and your own system prompt.",
+      "question": "Which test do you run to judge the plan of the teammate?",
+      "correctAnswer": "Send the older prompts to the bot with your system prompt",
+      "wrongAnswers": {
+        "a": "Send only the prompts of the last month to the bot",
+        "b": "Send the older prompts to the model without your system prompt",
+        "e": "Send the older prompts to GPT-4, the model of the study"
+      },
+      "explanation": "The study gives a reason to doubt the teammate. Five public prompts reached 95 percent success on GPT-3.5 and GPT-4, and the oldest of them was online for over 240 days. But the study is from 2023, and it tested six models of that time. It does not say what works on your bot, so run the older prompts on the bot before you drop them. A test without your system prompt measures a different system from the one that users reach. A test with only new prompts says nothing about the old ones. The choice of the test is our conclusion and not a result of the study. At work, drop a security test when your own results support it, and not because of its age.",
+      "evidence": [
+        {
+          "claimId": "ai_security-56",
+          "claim": "Public jailbreak prompts stay effective for months: of 1,405 in-the-wild prompts from 131 communities, five reached 0.95 attack success on GPT-3.5 and GPT-4, and the oldest of them stayed online for over 240 days",
+          "grade": "moderate",
+          "boundary": "One large 2023 study, December 2022 to December 2023, six LLMs and 107,250 questions"
+        }
+      ]
+    }
+  ]
+}

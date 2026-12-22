@@ -1,0 +1,63 @@
+{
+  "bank": "concurrency-questions",
+  "file": "principal-systems-engineer.ts",
+  "seed": "1797970030008",
+  "questions": [
+    {
+      "position": 15,
+      "questionKey": "xsK0eS/r7bwY",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Locks & Deadlock",
+        "Transactional Memory"
+      ],
+      "intent": {
+        "learningObjective": "Recognize a concurrency bug that transactional memory does not fix, because its critical section does I/O.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a principal systems engineer",
+        "requiredKnowledge": [
+          "what a critical section is",
+          "a network message cannot be undone"
+        ],
+        "essentialContext": [
+          "a transaction is undone and repeated after a conflict",
+          "the change replaces the locks",
+          "one of the bugs has a network call inside the critical section"
+        ],
+        "misconceptionTested": "transactional memory fixes each concurrency bug that involves locks",
+        "evidenceClaimIds": [
+          "concurrency-24"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Transactional memory does not help with deadlocks.",
+            "whyPlausible": "The study does name some deadlocks among the bugs that stayed.",
+            "whyIncorrect": "This deadlock comes only from the order of two locks. Transactions replace the locks, and a conflict makes one transaction repeat.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A lost update needs an atomic counter, and a transaction does not prevent it.",
+            "whyPlausible": "An atomic counter is the usual fix for this bug.",
+            "whyIncorrect": "Two transactions that change one counter conflict, so one repeats and no update is lost.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A transaction protects one variable, and not two related ones.",
+            "whyPlausible": "Atomic operations of a processor often do cover one variable only.",
+            "whyIncorrect": "A transaction makes all its changes visible together, so no thread reads between them.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "explanationKey": "9gPbGYdjxUcQ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"It cannot show how many flaws stayed in the proposal with no report\" supports the marked answer about missed flaws. No sentence supports a different answer or reverses the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The \"9 of 10\", the benchmark, the colleague and the expert reviews are all in the setup. The 44.4 percent agrees with the displayed 44 percent, and the model name is a research detail. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: \"The 9 of 10 counts only the flaws that the agent reported\", so a flaw with no report is outside the count. The benchmark number then shows that the missed share can be large.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the one about authors who defend their proposals, because the setup says that the authors confirm the flaws. The explanation answers it directly: such authors \"reject real flaws, which makes 9 of 10 too low, and that does not weaken the case of your colleague\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The finding is attributed to the benchmark (\"matched 44.4 percent of the critiques that expert maintainers raised in historical reviews\") and agrees with the evidence. The transfer to the team is labeled: \"That your team has a similar gap is a conclusion, so measure it\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It says that the benchmark \"is one study of open-source proposals, and its agents could not run code\", which covers the single benchmark, the population and the missing execution feedback. The setup already gives the year 2026. The result on requirements documents widens the finding and changes nothing for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It gives a concrete action: \"compare the agent with the experts on the same proposals before you stop the expert reviews\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that the 9 of 10 is a share of the flaws that the agent reports, and that the colleague wants to stop the expert reviews because of it. The explanation adds only research details and general reasoning about authors, not a new fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

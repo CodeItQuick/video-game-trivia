@@ -1,0 +1,136 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "seed": "1797968828900",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.990Z",
+  "results": [
+    {
+      "bank": "security-questions",
+      "file": "penetration-tester.ts",
+      "position": 30,
+      "questionKey": "S7wjlxpdhtVk",
+      "tags": [
+        "Passwords & Authentication",
+        "Passwords"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.9,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The studies are the experiments that compared 12-character and 16-character minimums with an 8-character composition policy.",
+          "resolvedBy": "The setup states which policies the studies compared, or the question asks which minimum to set."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The comparison baseline is a short policy of about 8 characters with required character classes.",
+          "resolvedBy": "The setup names the baseline policy."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "stronger and more usable: The baseline policy that the length policies were compared with",
+          "resolvedBy": "The setup names the baseline, for example an 8-character minimum with required character classes."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The studies are the experiments that compared 12-character and 16-character minimums with an 8-character composition policy.",
+          "resolvedBy": "The setup states which policies the studies compared, or the question asks which minimum to set."
+        },
+        {
+          "text": "The comparison baseline is a short policy of about 8 characters with required character classes.",
+          "resolvedBy": "The setup names the baseline policy."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The studied policies include the short baseline that the length policies were compared with.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says 'such length policies', so the question is about the policies that rely on length."
+        }
+      ],
+      "inferredObjective": "The player knows how long a minimum must be before a length-based password policy can replace composition rules.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "security-questions",
+      "file": "penetration-tester.ts",
+      "position": 87,
+      "questionKey": "RX84iBGQ0b/V",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Phishing"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.7,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The unnamed review reports a minimum near 10 percent and not near 3 percent.",
+          "resolvedBy": "The identity of the review and the figure that it reports."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "Susceptibility means the share of people who click or give data in one test, and not the share who report or open a message.",
+          "resolvedBy": "A definition of susceptibility in the setup: the measured action and the period."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "lower limit: The minimum of the range that the unnamed review calls common.",
+          "resolvedBy": "A statement of what the limit bounds: the result of most studies, or the best result of any study."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The unnamed review reports a minimum near 10 percent and not near 3 percent.",
+          "resolvedBy": "The identity of the review and the figure that it reports."
+        },
+        {
+          "text": "Susceptibility means the share of people who click or give data in one test, and not the share who report or open a message.",
+          "resolvedBy": "A definition of susceptibility in the setup: the measured action and the period."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The lower limit is the best result that a trained group reaches, as in vendor benchmarks after a year of training, and not the minimum of the common range.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A sentence that says that most studies in the review still found at least this share of trained people susceptible."
+        }
+      ],
+      "inferredObjective": "The player recalls the size of the phishing susceptibility that remains after training, and so knows that training does not replace technical controls such as email filtering.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

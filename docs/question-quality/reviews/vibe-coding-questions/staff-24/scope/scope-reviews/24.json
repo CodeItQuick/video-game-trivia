@@ -1,0 +1,54 @@
+{
+  "questionKey": "qGnkYgzoUKHp",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The builders in seven vibe coding sessions from a 2025 study, and one team that measures its own sessions.",
+      "inEvidence": "Builders in 7 live-streamed vibe coding sessions with 254 prompts, in one 2025 grounded-theory study.",
+      "standing": "match",
+      "explanation": "The setup names 'seven vibe coding sessions', which is the studied sample. The team does not borrow the study's number, because it 'measures its own sessions and finds 24 percent'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team has sessions in which it waits for the model for 24 percent of the time. A vendor offers a model that answers in half the time, and the rest of the work does not change.",
+      "inEvidence": "Sessions in which builders spent over 20 percent of session time on waiting for the model, with the tools that the streamers chose in 2025.",
+      "standing": "match",
+      "explanation": "The team's sessions are a specific case of the studied situation, a session with a share of waiting time. The study did not test a faster model, but the setup gives that change as a premise and does not assign it to the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of session time that is waiting, and the reduction of session length that follows when that share halves.",
+      "inEvidence": "The share of session time that builders spent on waiting for the model.",
+      "standing": "match",
+      "explanation": "The measure is the same: a part of session time. The reduction is arithmetic on the numbers in the setup: half of 24 percent is 12 percent, and 'the rest of the work does not change'. No other measure is necessary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less waiting makes the session shorter, but only by the part of the session that was waiting.",
+      "inEvidence": "Waiting is a part of session time, over 20 percent of it.",
+      "standing": "match",
+      "explanation": "Waiting is a component of session time in the claim, so a smaller wait gives a shorter session when the other parts stay equal. The question states no other cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the year and the sample of seven sessions, and uses the team's own measurement for the calculation.",
+      "inEvidence": "One 2025 study, a small sample of 7 live-streamed sessions, and tools that those streamers chose in 2025.",
+      "standing": "match",
+      "explanation": "The setup shows the small sample and the year. The missing limits, live streams and the choice of tools, do not change the answer, because the answer uses the team's 24 percent and not the study's figure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The study 'found' more than 20 percent in seven sessions. The expected reduction is 'about 12 percent'.",
+      "inEvidence": "Moderate grade, from one small study.",
+      "standing": "match",
+      "explanation": "The setup reports the finding as the result of one study of seven sessions and not as a general rule. The answer is an approximate expectation from stated premises, so its certainty does not depend on the grade.",
+      "suggestedFix": ""
+    }
+  ]
+}

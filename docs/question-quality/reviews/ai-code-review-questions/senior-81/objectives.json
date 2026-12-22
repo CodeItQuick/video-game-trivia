@@ -1,0 +1,44 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "njSUgVEaCU3d",
+      "setup": "A study simulated 107,000 merges of agent pull requests. Git reported a merge conflict in 28 percent of them. Your colleague wants to merge each agent pull request automatically when git reports no conflict. The colleague says that the study shows that the other 72 percent are safe to merge.",
+      "question": "Which number does your colleague still need to support this conclusion?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How often the tests pass on a branch before its merge"
+        },
+        {
+          "label": "B",
+          "text": "How often the tests fail on the code after such a merge"
+        },
+        {
+          "label": "C",
+          "text": "How often git reports a conflict in your own repository"
+        },
+        {
+          "label": "D",
+          "text": "How often an agent resolves a reported conflict correctly"
+        }
+      ],
+      "written": {
+        "learningObjective": "Recognize that a rate of textual merge conflicts does not show how often the other merges give working code.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a merge conflict is",
+          "what a branch is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a merge without a textual conflict can still break the code, and can name the measurement that shows how often this happens.",
+        "selectedReason": "Git reports a conflict only when text edits overlap. A merge without a conflict can still combine changes that do not build or that behave wrongly. The failure rate of the tests on the merged code is the only listed number that measures the result for the 72 percent.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

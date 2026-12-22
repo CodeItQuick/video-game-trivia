@@ -1,0 +1,31 @@
+{
+  "bank": "databases-questions",
+  "file": "principal-data-engineer.ts",
+  "seed": "1797970012355",
+  "questions": [
+    {
+      "position": 82,
+      "questionKey": "ip8M2G1TDx3D",
+      "setup": "A cloud provider tuned the buffer pool size of each OLTP instance separately. Memory use across its 10,000 production instances fell by 17 percent, and response times stayed within their limits. Your colleague now plans to cut the buffer pool of each of your OLTP instances by 17 percent.",
+      "question": "Which objection to this plan does the result support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Most instances need a cut that is smaller than 17 percent"
+        },
+        {
+          "label": "B",
+          "text": "An equal cut of 17 percent saves less than 17 percent in total"
+        },
+        {
+          "label": "C",
+          "text": "Most instances can take a cut that is larger than 17 percent"
+        },
+        {
+          "label": "D",
+          "text": "The total does not show a safe cut for any single instance"
+        }
+      ]
+    }
+  ]
+}

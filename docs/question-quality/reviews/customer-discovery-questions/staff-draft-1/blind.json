@@ -1,0 +1,31 @@
+{
+  "bank": "customer-discovery-questions",
+  "file": "staff.ts",
+  "seed": "1797968853804",
+  "questions": [
+    {
+      "position": 73,
+      "questionKey": "pscrHW569MWZ",
+      "setup": "Your colleague plans a causal model of requirements change. A 2012 systematic review searched for papers with empirical data on the causes of change.",
+      "question": "How many papers with such data did the review find?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "5 papers"
+        },
+        {
+          "label": "B",
+          "text": "20 papers"
+        },
+        {
+          "label": "C",
+          "text": "100 papers"
+        },
+        {
+          "label": "D",
+          "text": "50 papers"
+        }
+      ]
+    }
+  ]
+}

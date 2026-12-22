@@ -1,0 +1,135 @@
+{
+  "questionKey": "idMDbYGHS8hC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a study of about 302,600 commits written by five AI assistants, which range holds the percentage of commits that added at least one issue, for every one of the assistants?",
+  "inferredObjective": "The player knows roughly how often AI-authored commits introduce issues that static analysis finds, and can use that rate to decide if a static analysis gate is worth its cost.",
+  "givenInformation": [
+    "The decision is whether AI commits need static analysis.",
+    "Researchers analyzed 302,600 AI commits.",
+    "The commits came from five assistants.",
+    "The question asks for one range that applies to each assistant."
+  ],
+  "explanationOnly": [
+    "The period 2024 to 2026",
+    "The exact number of commits",
+    "The name of the study",
+    "The split of the issues into code smells, bugs and security problems"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Static analysis tools report many low-severity problems such as code smells, so a rate above 15 percent of commits is plausible for every assistant. I also recall a large study of AI-authored commits that reported more than 15 percent for every assistant.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "An issue is any problem that static analysis reports, code smells included, and not only a bug or a security vulnerability.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of issue in the text, for example a code smell, bug or security problem that static analysis reports."
+    },
+    {
+      "text": "The researchers found the issues with static analysis tools, and not with bug reports or human review.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of the detection method in the setup."
+    },
+    {
+      "text": "The rates of all five assistants fall in the same answer range.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Static analysis reports many low-severity problems in ordinary code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "An issue is a real defect or a security vulnerability that the commit put into the code, so the count excludes style problems and code smells.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A definition of issue that names code smells as part of the count."
+    },
+    {
+      "reading": "The question asks for five different shares, one for each assistant.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The answers give one range each, so one range must hold for all five assistants."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Assistants produce code that compiles and follows common patterns, and many commits are small, so few of them add a serious problem.",
+      "assumptions": ["An issue is only a severe problem, such as an exploitable vulnerability."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Static analysis reports problems in ordinary code far more often than in one commit of a hundred.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Static analysis reports code smells, probable bugs and security problems. With all of these in the count, a large minority of commits from any assistant adds at least one.",
+      "assumptions": ["An issue is any static analysis finding, code smells included.", "Static analysis was the detection method."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup is about static analysis, and the broad count of such a tool gives a high rate for each assistant.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Many commits change a few lines, documentation or configuration, so only a few commits in a hundred add a problem.",
+      "assumptions": ["An issue is only a confirmed bug or a security problem."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A low rate fits only a strict count of severe problems, and the setup points to the broad output of static analysis.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "About one commit in ten with a real problem agrees with the experience of many reviewers, and it is a moderate estimate across five assistants.",
+      "assumptions": ["An issue excludes most code smells."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The range fits a count that leaves out code smells, and a static analysis count normally includes them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["share of commits from each assistant", "issue"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The words \"introduced an issue\" do not say what counts as an issue or how the researchers found it. If code smells count, a rate over 15 percent is plausible. If only bugs or vulnerabilities count, a lower range is plausible. The player must guess the definition.",
+      "recommendation": "Define the term in the text, for example \"at least one code smell, bug or security problem that static analysis found\", if the study counted these."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words \"What share of commits from each assistant\" ask for five values on the first read, but each answer gives one range. The player reads the question again to see that one range holds for all five assistants.",
+      "recommendation": "Say that one range holds for every assistant, for example \"Which range held for every assistant?\"."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup gives a decision about static analysis, but the question asks only for a percentage from one study. The rate informs the decision, but the player does not make the decision.",
+      "recommendation": "Connect the rate to the decision in the question, for example with a clause that says the rate sets how many commits a check can flag."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"between 2024 and 2026\" and the exact count of 302,600 do not help the player choose a range.",
+      "recommendation": "Move the period and the exact count to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

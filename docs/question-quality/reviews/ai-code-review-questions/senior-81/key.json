@@ -1,0 +1,63 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "senior.ts",
+  "seed": "1797970010470",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "njSUgVEaCU3d",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Pull Request Outcomes",
+        "Conflict Rates"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that a rate of textual merge conflicts does not show how often the other merges give working code.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a senior engineer",
+        "requiredKnowledge": [
+          "what a merge conflict is",
+          "what a branch is"
+        ],
+        "essentialContext": [
+          "the study counted the conflicts that git reports",
+          "the colleague concludes that the other merges are safe",
+          "the plan merges a pull request when git reports no conflict"
+        ],
+        "misconceptionTested": "a merge with no reported conflict is a safe merge",
+        "evidenceClaimIds": [
+          "ai_code_review-103"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The only weak point of the conclusion is that the rate comes from other repositories.",
+            "whyPlausible": "A local number is usually a better basis for a plan than a number from a study.",
+            "whyIncorrect": "A local conflict rate also counts only what git reports. It does not show if the other merges give working code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A branch that passes its tests is still correct after the merge.",
+            "whyPlausible": "Passed tests on the branch do remove many broken pull requests.",
+            "whyIncorrect": "Those tests run before the change meets the other changes, so they do not show the state of the merged code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The risk of a merge is only in the conflicts that git reports.",
+            "whyPlausible": "A wrong resolution of a conflict does break code.",
+            "whyIncorrect": "The conclusion is about the merges with no reported conflict, and they need no resolution.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

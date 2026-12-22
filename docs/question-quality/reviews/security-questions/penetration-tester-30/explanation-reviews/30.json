@@ -1,0 +1,55 @@
+{
+  "explanationKey": "Zyh7ufQum36J",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"The plan of the client keeps eight characters, so it is not a policy of the kind that did well\" supports the marked answer, that the plan does not increase the minimum length. The direction of the finding agrees with the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The eight characters, the 12 to 16 characters and the removed digit and symbol are all in the setup. \"The strongest wrong answer gives the credit to the removal of the digit and the symbol\" describes a displayed answer by its content, not by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason: the policies that did well \"had minimums of 12 to 16 characters\", and the plan \"keeps eight characters\", so the finding does not cover the plan.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who credits the removal of the digit and the symbol reads \"That removal alone adds no length\", after the text says that the finding is about longer minimums.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"Lab and online studies found\" introduces the finding, and it matches the claim. \"That the result does not transfer to this plan is our conclusion\" marks the inference. The last sentence is an instruction and does not read as a study result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives both parts of the boundary: \"Lab and online studies\" and \"The length policies had minimums of 12 to 16 characters\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"When you remove character rules, raise the minimum length in the same change\" tells the player what to do at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that the minimum \"stays at eight characters\", that the plan removes the required digit and symbol, and that the length policies had minimums of 12 to 16 characters. The explanation adds no fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

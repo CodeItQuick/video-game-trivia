@@ -1,0 +1,43 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "seed": "1797970136480",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:09:52.505Z",
+  "results": [
+    {
+      "bank": "pilot-delivery-questions",
+      "file": "staff.ts",
+      "position": 24,
+      "questionKey": "uYblW0j5rtAC",
+      "tags": [
+        "Handover Documentation",
+        "Quality Requirements"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for a provisional baseline to start from before a talk with the customer.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks about the reliability of the production system, and the setup gives no measured reliability for the pilot, only that no outage was reported."
+        }
+      ],
+      "inferredObjective": "The player treats silence about a quality requirement as a gap to close with the customer. The player does not read it as proof that no need exists, and does not fill it with the behavior of the pilot or with a borrowed number.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

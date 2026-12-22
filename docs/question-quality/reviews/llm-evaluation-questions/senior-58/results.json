@@ -1,0 +1,49 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "seed": "1797970132387",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:09:51.491Z",
+  "results": [
+    {
+      "bank": "llm-evaluation-questions",
+      "file": "senior.ts",
+      "position": 58,
+      "questionKey": "KWmQl8zCMEBO",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for a score that shows whether the low result on recent text repeats.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The claim is about the cause of the whole gap, and the setup says that nobody compared the difficulty."
+        },
+        {
+          "reading": "The question asks for a score that shows whether the high result on old public questions repeats.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The claim is about the cause of the whole gap between these two benchmarks, not about old benchmarks in general."
+        }
+      ],
+      "inferredObjective": "The player can separate two confounded causes of a benchmark gap, memorization and difficulty, by choosing a measurement that removes the first and holds the second constant.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

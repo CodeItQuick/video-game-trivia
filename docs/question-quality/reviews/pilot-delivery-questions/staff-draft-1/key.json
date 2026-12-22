@@ -1,0 +1,116 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "seed": "1797968858879",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "POJ3G2JWmOG3",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Handover Documentation",
+        "Quality Requirements"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how often teams leave important quality requirements undocumented.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a staff delivery engineer",
+        "requiredKnowledge": [
+          "what a quality requirement is"
+        ],
+        "essentialContext": [
+          "the respondents called the requirements important",
+          "they did not document them",
+          "the survey reported a lower limit"
+        ],
+        "misconceptionTested": "a team documents each requirement that it calls important",
+        "evidenceClaimIds": [
+          "pilot_delivery-151"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A team almost always documents what it calls important.",
+            "whyPlausible": "It is reasonable to expect that importance leads to documentation.",
+            "whyIncorrect": "The survey reported more than 22 percent with no documentation.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The gap exists, but only in a few careless teams.",
+            "whyPlausible": "Most respondents did not report this gap.",
+            "whyIncorrect": "The reported limit was about three times as high.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Almost no team documents its quality requirements.",
+            "whyPlausible": "People do often complain that such requirements are missing at handover.",
+            "whyIncorrect": "The survey reported more than 22 percent, and no result as high as this one.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 65,
+      "questionKey": "T1ASzURvhC1f",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Path to Production",
+        "Readiness Gap"
+      ],
+      "intent": {
+        "learningObjective": "Locate the part of the readiness scale where research technology often stalls.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a staff delivery engineer",
+        "requiredKnowledge": [
+          "what a prototype is"
+        ],
+        "essentialContext": [
+          "the readiness scale runs from 1 to 9, from basic principles to operation",
+          "the technology comes from research"
+        ],
+        "misconceptionTested": "the last step before operation is where research technology stops",
+        "evidenceClaimIds": [
+          "pilot_delivery-194"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Most research stops because the basic idea does not work.",
+            "whyPlausible": "Many research ideas do fail early.",
+            "whyIncorrect": "The evidence puts the stall after a validated prototype, around levels 4 to 7.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The final proof in operation is the hardest step.",
+            "whyPlausible": "Certification and rollout do take much time and money.",
+            "whyIncorrect": "The stall is around levels 4 to 7, before the system reaches this stage.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The step from an idea to a first experiment is the hardest one.",
+            "whyPlausible": "A concept without a proof does find little money.",
+            "whyIncorrect": "The evidence puts the stall later, between a validated prototype and operational use.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

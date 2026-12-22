@@ -1,0 +1,17 @@
+{
+  "bank": "security-questions",
+  "file": "security-analyst.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 33,
+      "questionKey": "fuL/V61uM4qz",
+      "claimIds": [
+        "security-20"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

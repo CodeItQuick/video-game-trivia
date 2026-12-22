@@ -1,0 +1,17 @@
+{
+  "bank": "security-questions",
+  "file": "ciso.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 51,
+      "questionKey": "xDzfvIgF7LiI",
+      "claimIds": [
+        "security-20"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

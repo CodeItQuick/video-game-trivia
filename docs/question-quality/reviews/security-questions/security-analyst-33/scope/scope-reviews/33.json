@@ -1,0 +1,54 @@
+{
+  "questionKey": "fuL/V61uM4qz",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Employees of one organization who completed a full awareness course.",
+      "inEvidence": "People who received awareness training, across the studies of a systematic review. The boundary names no narrower group.",
+      "standing": "match",
+      "explanation": "The employees are one specific case of trained people. Neither the claim nor the boundary excludes employees.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The click rate is measured \"after a full awareness course\", and nobody measured the rate before the course.",
+      "inEvidence": "The claim is about \"post-training phishing susceptibility\", the risk that persists after awareness training.",
+      "standing": "match",
+      "explanation": "Both describe the state after training. The missing earlier rate is a scenario detail, and the correct answer does not depend on a comparison with it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of employees who click the link in a simulated phishing message, 14 percent.",
+      "inEvidence": "Phishing susceptibility after training, commonly above 10%. The boundary says that studies differ in \"what counts as susceptibility\".",
+      "standing": "match",
+      "explanation": "A click on a simulated phishing link is a specific case of phishing susceptibility. The question does not use the separate result about knowledge gaps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A rate such as 14 percent is common after training, so a target near zero was unrealistic.",
+      "inEvidence": "\"Substantial residual risk persists after awareness training\", with susceptibility commonly above 10%.",
+      "standing": "match",
+      "explanation": "Both say that risk remains after training. The answer does not say that the course caused, lowered or failed to lower the rate. The finding contradicts the wrong answer that calls such rates rare, and it does not support the two that judge the course from the 10 percent figure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives \"commonly above 10 percent\" and does not say that the thresholds vary by study.",
+      "inEvidence": "\"Thresholds vary by study and by what counts as susceptibility\".",
+      "standing": "match",
+      "explanation": "The missing limit does not change the answer. The answer rests on a substantial remaining rate against a target near zero, not on an exact threshold. The wrong answers also reject the use of 10 percent as a pass or fail line.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The review supports the conclusion that the target was unrealistic, because such rates are \"common\" after training.",
+      "inEvidence": "Moderate grade, from a systematic review, with the word \"commonly\".",
+      "standing": "match",
+      "explanation": "The question keeps \"commonly\" in the setup and \"common\" in the answer, and it names the review as the source. It does not say that a rate near zero is impossible or that each course gives such a rate.",
+      "suggestedFix": ""
+    }
+  ]
+}

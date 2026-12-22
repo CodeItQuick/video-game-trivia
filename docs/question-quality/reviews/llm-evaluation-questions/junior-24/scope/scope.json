@@ -1,0 +1,27 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "junior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "jlsThSOiH13q",
+      "setup": "On a public leaderboard, people vote for the better of two model answers. In 2024 data from it, a model moved by as many as five places when 10 percent of all votes were of poor quality. Your team uses the model in sixth place. A teammate wants to switch to the model in fourth place.",
+      "question": "What do you recommend to the team?",
+      "correctAnswer": "Test both models yourself, because poor votes can explain the gap",
+      "wrongAnswers": [
+        "Switch now, because most votes on the leaderboard are good",
+        "Wait for more votes, because the poor votes then cancel out",
+        "Keep your model, because the two models are equally good"
+      ],
+      "claims": [
+        {
+          "id": "llm_evaluation-58",
+          "claim": "A small share of bad votes can move an open preference leaderboard: 10 percent of poor-quality votes moved a model up to 5 places",
+          "grade": "strong",
+          "boundary": "Chatbot Arena-style data, 2024. About a thousand targeted votes changed rankings in an offline Arena, 2025. Hundreds of rigged votes among 1.7 million historical votes raised a target model, 2025"
+        }
+      ]
+    }
+  ]
+}

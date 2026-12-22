@@ -26,6 +26,48 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Do the studies show that this plan gives stronger passwords?": [
+        {
+            "area": "security",
+            "claimId": "security-28",
+            "claim": "Password policies emphasising length produce passwords that are both stronger and more usable than policies emphasising character-class complexity",
+            "grade": "strong",
+            "boundary": "Lab and online studies of policy variants; length policies had minimums of 12 to 16 characters",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Designing Password Policies for Strength and Usability",
+                    "url": "https://consensus.app/papers/details/a2c3c8622e49552e81930d6325acc668/?utm_source=claude_desktop",
+                    "authors": "Richard Shay et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 29,
+                    "title": "Of passwords and people: measuring the effect of password-composition policies",
+                    "url": "https://consensus.app/papers/details/1d2a5ef5118255ba8a45a84333f3f756/?utm_source=claude_desktop",
+                    "authors": "Saranga Komanduri et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 43,
+                    "title": "Revisiting password rules: facilitating human management of passwords",
+                    "url": "https://consensus.app/papers/details/eb1d51ba9e2459049eb7db1df58745a2/?utm_source=claude_desktop",
+                    "authors": "L. Zhang-Kennedy et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-55",
+            "claim": "Character-class complexity rules produce stronger passwords than length requirements do",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "Does the method matter for that goal?": [
         {
             "area": "security",
@@ -1441,6 +1483,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "A Study of Multi-Factor and Risk-Based Authentication Availability",
                     "url": "https://consensus.app/papers/details/03c3fa3bdecd55d2ab57f3db0de02ab7/?utm_source=claude_desktop",
                     "authors": "Anthony Gavazzi et al."
+                }
+            ]
+        }
+    ],
+    "How many phishing messages succeed under this plan, compared with before the course?": [
+        {
+            "area": "security",
+            "claimId": "security-20",
+            "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
+            "grade": "moderate",
+            "boundary": "Systematic review of residual risk; thresholds vary by study and by what counts as susceptibility",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "A Systematic Review of Residual Risk in Cybersecurity Awareness Training",
+                    "url": "https://consensus.app/papers/details/42d94ee1679053b7965842977a012fcc/?utm_source=claude_desktop",
+                    "authors": "Venkat Laxmi Sateesh Nutulapati",
+                    "year": 2026
                 }
             ]
         }
@@ -7641,25 +7702,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What knowledge gap commonly remained?": [
-        {
-            "area": "security",
-            "claimId": "security-20",
-            "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
-            "grade": "moderate",
-            "boundary": "Systematic review of residual risk; thresholds vary by study and by what counts as susceptibility",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 16,
-                    "title": "A Systematic Review of Residual Risk in Cybersecurity Awareness Training",
-                    "url": "https://consensus.app/papers/details/42d94ee1679053b7965842977a012fcc/?utm_source=claude_desktop",
-                    "authors": "Venkat Laxmi Sateesh Nutulapati",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "What limits that inference?": [
         {
             "area": "security",
@@ -7738,48 +7780,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "area": "security",
             "claimId": "security-51",
             "claim": "Security awareness training changes what employees actually do, not only what they know",
-            "grade": "folklore",
-            "boundary": "",
-            "role": "distractor",
-            "sources": []
-        }
-    ],
-    "What minimums did the studies use?": [
-        {
-            "area": "security",
-            "claimId": "security-28",
-            "claim": "Password policies emphasising length produce passwords that are both stronger and more usable than policies emphasising character-class complexity",
-            "grade": "strong",
-            "boundary": "Lab and online studies of policy variants; length policies had minimums of 12 to 16 characters",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 24,
-                    "title": "Designing Password Policies for Strength and Usability",
-                    "url": "https://consensus.app/papers/details/a2c3c8622e49552e81930d6325acc668/?utm_source=claude_desktop",
-                    "authors": "Richard Shay et al.",
-                    "year": 2016
-                },
-                {
-                    "n": 29,
-                    "title": "Of passwords and people: measuring the effect of password-composition policies",
-                    "url": "https://consensus.app/papers/details/1d2a5ef5118255ba8a45a84333f3f756/?utm_source=claude_desktop",
-                    "authors": "Saranga Komanduri et al.",
-                    "year": 2011
-                },
-                {
-                    "n": 43,
-                    "title": "Revisiting password rules: facilitating human management of passwords",
-                    "url": "https://consensus.app/papers/details/eb1d51ba9e2459049eb7db1df58745a2/?utm_source=claude_desktop",
-                    "authors": "L. Zhang-Kennedy et al.",
-                    "year": 2016
-                }
-            ]
-        },
-        {
-            "area": "security",
-            "claimId": "security-55",
-            "claim": "Character-class complexity rules produce stronger passwords than length requirements do",
             "grade": "folklore",
             "boundary": "",
             "role": "distractor",
@@ -8061,44 +8061,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/6053aff131b25ba0aaac9e5bbe46fb75/?utm_source=claude_desktop",
                     "authors": "Georgios Liargkovas et al.",
                     "year": 2023
-                }
-            ]
-        }
-    ],
-    "What residual risk does the review predict?": [
-        {
-            "area": "security",
-            "claimId": "security-20",
-            "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
-            "grade": "moderate",
-            "boundary": "Systematic review of residual risk; thresholds vary by study and by what counts as susceptibility",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 16,
-                    "title": "A Systematic Review of Residual Risk in Cybersecurity Awareness Training",
-                    "url": "https://consensus.app/papers/details/42d94ee1679053b7965842977a012fcc/?utm_source=claude_desktop",
-                    "authors": "Venkat Laxmi Sateesh Nutulapati",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
-    "What residual susceptibility is common?": [
-        {
-            "area": "security",
-            "claimId": "security-20",
-            "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
-            "grade": "moderate",
-            "boundary": "Systematic review of residual risk; thresholds vary by study and by what counts as susceptibility",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 16,
-                    "title": "A Systematic Review of Residual Risk in Cybersecurity Awareness Training",
-                    "url": "https://consensus.app/papers/details/42d94ee1679053b7965842977a012fcc/?utm_source=claude_desktop",
-                    "authors": "Venkat Laxmi Sateesh Nutulapati",
-                    "year": 2026
                 }
             ]
         }
@@ -8856,6 +8818,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which conclusion about the 14 percent does the review support?": [
+        {
+            "area": "security",
+            "claimId": "security-20",
+            "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
+            "grade": "moderate",
+            "boundary": "Systematic review of residual risk; thresholds vary by study and by what counts as susceptibility",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "A Systematic Review of Residual Risk in Cybersecurity Awareness Training",
+                    "url": "https://consensus.app/papers/details/42d94ee1679053b7965842977a012fcc/?utm_source=claude_desktop",
+                    "authors": "Venkat Laxmi Sateesh Nutulapati",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which condition worked against detection?": [
         {
             "area": "security",
@@ -9167,6 +9148,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Which measurement tests the statement in your report most directly?": [
+        {
+            "area": "security",
+            "claimId": "security-20",
+            "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
+            "grade": "moderate",
+            "boundary": "Systematic review of residual risk; thresholds vary by study and by what counts as susceptibility",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "A Systematic Review of Residual Risk in Cybersecurity Awareness Training",
+                    "url": "https://consensus.app/papers/details/42d94ee1679053b7965842977a012fcc/?utm_source=claude_desktop",
+                    "authors": "Venkat Laxmi Sateesh Nutulapati",
+                    "year": 2026
+                }
+            ]
         }
     ],
     "Which methods caused setup trouble?": [

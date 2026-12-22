@@ -1,0 +1,43 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "a3CipnAI3boz",
+      "setup": "An AI agent reviews your design proposals. The authors confirm that 9 of 10 flaws that it reports are real. A colleague wants to stop the expert reviews because of this number. In a 2026 benchmark, the best agent found 44 percent of the flaws that maintainers of open-source projects had raised.",
+      "question": "What is the main error in the reasoning of your colleague?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number depends on authors who defend their own proposals"
+        },
+        {
+          "label": "B",
+          "text": "The number hides the time that authors spend on false reports"
+        },
+        {
+          "label": "C",
+          "text": "The number says nothing about the flaws that the agent missed"
+        },
+        {
+          "label": "D",
+          "text": "The number gives the same weight to small and large flaws"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the share of reported flaws that are real from the share of flaws that an agent finds, when an agent review is proposed in place of an expert review.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a design proposal is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell precision (how many reported flaws are real) from recall (how many real flaws are reported), and knows that high precision does not justify the removal of a second review.",
+        "selectedReason": "9 of 10 is a share of the reported flaws. It has no information about the flaws that the agent did not report. The expert reviews exist to catch flaws, so the decision to stop them depends on what the agent misses. The 44 percent result shows that the missed share can be large.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

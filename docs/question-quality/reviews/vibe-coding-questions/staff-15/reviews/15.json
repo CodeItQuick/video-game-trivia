@@ -1,0 +1,123 @@
+{
+  "questionKey": "RbflxhBSRMPG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two models score almost the same on small single-function tasks, but I will use the winner to generate whole internal apps from a description. Which test of the two models tells me the most about which one to pick?",
+  "inferredObjective": "The player knows that a high score on isolated functions does not predict success on whole applications, and selects an evaluation that matches the real task.",
+  "givenInformation": [
+    "The chosen model will generate whole internal apps from a description.",
+    "Model A solves 99 percent and model B solves 96 percent of a benchmark of single functions.",
+    "On a benchmark of whole applications, no model of 16 others got a functional score above 45 percent."
+  ],
+  "explanationOnly": [
+    "The name RAL-Bench",
+    "The year 2026",
+    "The number of models that RAL-Bench tested"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The trial has the same input (a description), the same output (a whole app) and the same domain (your internal apps) as the planned use. The other trials measure single functions or fault detection, and the setup shows that single-function scores say little about whole apps.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The models will generate whole internal apps from a description.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The past apps are similar to the apps that the model will generate.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "You can judge if a generated app works, because you know how the past app behaves.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Two apps are a small sample, but a small sample of the real task still tells more than a large sample of a different task.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the trial that best separates two models whose scores are near the maximum of the benchmark.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the models will generate whole apps, and that whole-app scores are low for models in general."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Scores of 99 and 96 percent are near the ceiling. A harder set removes the ceiling and gives many scored tasks, so a real difference between the models becomes visible.",
+      "assumptions": [
+        "Skill on hard single functions predicts skill on whole apps."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The trial still measures isolated functions. It does not measure structure, integration or the behavior of a whole app, which is the planned use.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The trial uses your own code and domain, and a fault in one function is easy to locate and score.",
+      "assumptions": [
+        "An app is as good as its separate functions."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A person already divided the app into functions, so the trial skips the design and the integration that the model must do alone in the planned use.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The trial is the planned task itself, on apps whose correct behavior you know. It compares the two models directly on whole apps.",
+      "assumptions": [
+        "The past apps are similar to the future apps.",
+        "You check the behavior of the generated apps."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only trial with the input and the output of the planned use. Two apps are few, but no other answer measures the correct task.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The trial needs an understanding of a whole app, and a model that finds faults can also correct its own output.",
+      "assumptions": [
+        "Skill at fault detection predicts skill at generation."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The planned use is generation. Review of existing code is a different task.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How well the trial predicts which model does better at the planned use, the generation of whole internal apps from a description.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says \"generate whole internal apps from a description\", and answer C says \"build two of your past apps from a description\". A reader with no knowledge of software can match the repeated words \"from a description\" and find the answer.",
+      "recommendation": "Remove the repeated phrase from one of the two places. For example, write \"from its original request\" in answer C."
+    }
+  ],
+  "verdict": "keep"
+}

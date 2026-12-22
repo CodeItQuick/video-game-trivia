@@ -1,0 +1,15 @@
+{
+  "bank": "solution-scoping-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 75,
+      "questionKey": "SUD2PYK0pztl",
+      "explanationKey": "JAMo4H2kiBL+",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

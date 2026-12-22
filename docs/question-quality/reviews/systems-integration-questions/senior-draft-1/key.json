@@ -1,0 +1,62 @@
+{
+  "bank": "systems-integration-questions",
+  "file": "senior.ts",
+  "seed": "1797968830607",
+  "questions": [
+    {
+      "position": 7,
+      "questionKey": "B9KDHZd6sDu6",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Integration Failures",
+        "Availability"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the measured availability of public cloud services before you promise an availability.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior integration engineer",
+        "requiredKnowledge": [
+          "what availability means"
+        ],
+        "essentialContext": [
+          "the integration uses several public cloud services",
+          "the data is from a 2013 public outage database",
+          "the study reported one level that many services were below"
+        ],
+        "misconceptionTested": "public cloud services almost always reach the availability that people expect of them",
+        "evidenceClaimIds": [
+          "systems_integration-62"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A cloud service that misses its goal still stays near 99.99 percent.",
+            "whyPlausible": "Service agreements often promise a level near this one.",
+            "whyIncorrect": "The study found many services below 99 percent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A weak cloud service falls a little below 99.9 percent.",
+            "whyPlausible": "This level is a common goal for a production service.",
+            "whyIncorrect": "The study reported a lower level, 99 percent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Many cloud services are unavailable for more than a tenth of the time.",
+            "whyPlausible": "A large outage gets much attention, so outages seem frequent.",
+            "whyIncorrect": "The study reported the level of 99 percent, not 90 percent.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797969402415",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:58:01.317Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 15,
+      "questionKey": "RbflxhBSRMPG",
+      "tags": [
+        "Whole-App Generation",
+        "Function to Application"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the trial that best separates two models whose scores are near the maximum of the benchmark.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the models will generate whole apps, and that whole-app scores are low for models in general."
+        }
+      ],
+      "inferredObjective": "The player knows that a high score on isolated functions does not predict success on whole applications, and selects an evaluation that matches the real task.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

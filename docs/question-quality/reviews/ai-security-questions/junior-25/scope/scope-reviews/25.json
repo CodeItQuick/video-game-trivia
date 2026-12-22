@@ -1,0 +1,54 @@
+{
+  "questionKey": "NTY48bqqWnUN",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The public AI apps on several model hubs.",
+      "inEvidence": "Over 970,000 public AI apps hosted on model hubs, across three platforms that include Hugging Face.",
+      "standing": "match",
+      "explanation": "The setup says \"the public AI apps on several model hubs\". The claim says \"public AI apps\" and \"hosted on model hubs\", and the boundary says \"three platforms\". The artifacts and the type of host are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A security team scans the apps with one check for each of three problems: leaked credentials, injection flaws that run attacker input as code, and planted backdoors. Each check reports only confirmed problems.",
+      "inEvidence": "A scan of public AI apps found leaked credentials, code-execution injection flaws and embedded backdoors.",
+      "standing": "match",
+      "explanation": "The setup describes the same activity, a scan of hosted public apps, and the same three problems. The detail \"only confirmed problems\" makes the reports comparable with what the scan \"found\". The staffing decision is a scenario detail that does not change the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of apps that have each problem, in order from most to fewest.",
+      "inEvidence": "The number of apps with each problem: thousands, hundreds and tens.",
+      "standing": "match",
+      "explanation": "The correct answer says \"in the most apps\" and \"in the fewest\", which is a count of apps. The claim also counts apps. The answer does not state a severity or a workload for each report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Leaked credentials are in the most apps and backdoors are in the fewest, so injection flaws are between them.",
+      "inEvidence": "\"thousands leaking credentials, hundreds with code-execution injection flaws, and tens with embedded backdoors\"",
+      "standing": "match",
+      "explanation": "Thousands, hundreds and tens give the same order as the correct answer. The counts support none of the wrong answers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names \"several model hubs\" and public apps, and gives no numbers and no date.",
+      "inEvidence": "One 2026 study across three platforms, including Hugging Face.",
+      "standing": "match",
+      "explanation": "The scenario stays with public apps on more than one model hub, which is where the evidence is. It does not extend the order to private apps or to other software. The missing study count and date do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which result do you plan for?\" asks for the expected order, not for a guaranteed result.",
+      "inEvidence": "Moderate grade, from one study of over 970,000 apps.",
+      "standing": "match",
+      "explanation": "The words \"plan for\" ask for a reasonable expectation. The answer gives only an order, and the counts in the claim differ by a wide margin. A moderate grade supports that level of certainty.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "seed": "1797970219338",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:11:16.665Z",
+  "results": [
+    {
+      "bank": "security-questions",
+      "file": "penetration-tester.ts",
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Phishing"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Compare the plan with the present state, after the course and with the filter: 12 against 1.2 per 100 messages sent.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question says 'compared with before the course'."
+        },
+        {
+          "reading": "Compare the share of delivered messages that succeed, not the number of messages.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question asks 'How many phishing messages succeed'."
+        }
+      ],
+      "inferredObjective": "The player can combine the effect of a technical control and the effect of training, and sees that a halved failure rate does not replace a filter that removes 90 percent of the exposure.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

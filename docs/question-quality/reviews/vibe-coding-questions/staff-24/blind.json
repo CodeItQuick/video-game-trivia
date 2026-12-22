@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797969403127",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "qGnkYgzoUKHp",
+      "setup": "A 2025 study of seven vibe coding sessions found that builders waited for the model for more than 20 percent of the time. Your team measures its own sessions and finds 24 percent. A vendor offers a model that answers in half the time, and promises sessions of half the length. The rest of the work does not change.",
+      "question": "How much shorter do you expect a session to become?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 12 percent shorter"
+        },
+        {
+          "label": "B",
+          "text": "About 50 percent shorter"
+        },
+        {
+          "label": "C",
+          "text": "About 24 percent shorter"
+        },
+        {
+          "label": "D",
+          "text": "About 38 percent shorter"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "bank": "api-design-questions",
+  "file": "principal-api-architect.ts",
+  "questions": [
+    {
+      "position": 68,
+      "questionKey": "4YxWbWPhALQb",
+      "explanationKey": "Qtdb48Wl3cKA",
+      "setup": "After a move to HTTP/2, your pages appear late in one browser. Browsers differ in the order in which they ask for files. In a lab study, some orders made pages appear over 25 percent later than other orders. You suspect the order of this browser. Your server can ignore it and choose the order itself.",
+      "question": "Which comparison tests your suspicion best?",
+      "correctAnswer": "This browser over HTTP/2, with two different orders of the same files",
+      "wrongAnswers": {
+        "a": "This browser over HTTP/1.1 and over HTTP/2, with the same files",
+        "b": "This browser and a faster browser over HTTP/2, each with its own order",
+        "e": "This browser over HTTP/2, on a fast network and on a slow network"
+      },
+      "explanation": "A fair test of the file order changes the order and nothing else. The same browser, protocol and network stay, so a difference in load time comes from the order. The comparison with a faster browser is tempting, but two browsers also differ in how they read and draw a page. The study found that HTTP/2 underperforms mainly because of the implementation, and not because of the protocol. Browsers order the files in widely different ways, and simple schemes gave median visual load times that were over 25 percent slower. It tested browsers and servers from 2017 and 2018 on emulated networks with 40 pages, so measure your own pages. The design of the test is our conclusion. Before you leave a protocol, test the implementation.",
+      "evidence": [
+        {
+          "claimId": "api_design-95",
+          "claim": "Where HTTP/2 underperforms, the cause is mainly the implementation and not the protocol: browsers prioritize HTTP/2 streams in widely different ways, and naive schemes gave over 25 percent slower median visual load times.",
+          "grade": "moderate",
+          "boundary": "Browser and server implementations from 2017 and 2018, tested on emulated networks with 40 realistic web pages."
+        }
+      ]
+    }
+  ]
+}

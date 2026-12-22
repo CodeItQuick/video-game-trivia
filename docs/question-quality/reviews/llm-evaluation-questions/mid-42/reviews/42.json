@@ -1,0 +1,131 @@
+{
+  "questionKey": "rh0zuPHmocvc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two models differ by 2 points on the same labeled benchmark, and some labels can be wrong. With time to check only some labels, which group of questions tells you soonest if the 2-point lead comes from wrong labels?",
+  "inferredObjective": "The player knows that the gap between two models on one test set comes only from the questions where exactly one model scores, so a limited label check starts with those questions.",
+  "givenInformation": [
+    "The new model scores 83 percent and the old model scores 81 percent on one commonsense benchmark.",
+    "A score is the share of answers that match the labels.",
+    "Some benchmark labels can be wrong.",
+    "The team can check only some of the labels.",
+    "The goal is to learn if wrong labels caused the lead."
+  ],
+  "explanationOnly": [
+    "A 2024 audit found that label noise moved ChatGPT's estimated performance by more than 4 percent.",
+    "The benchmark is about commonsense."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Questions that both models got right or both got wrong add the same amount to each score, so they cancel in the difference. The 2-point lead is the count of questions that only the new model got right minus the count that only the old model got right. A wrong label in this group can remove or reverse the lead, so a limited check starts there.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A score is the share of answers that match the labels, so a correct answer is one that matches the label.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The team can check only some of the labels, so the order of the check matters.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Both models answered the same questions with the same labels.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The team has the answer of each model to each question, so it can find the questions where only one model was correct.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks how to estimate the rate of wrong labels in the full benchmark.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks if wrong labels caused the lead, not how many labels are wrong."
+    },
+    {
+      "reading": "The question asks where a wrong label is most probable.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks about the cause of the lead, and a question that both models missed in the same way does not add to the lead."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A random sample gives an unbiased estimate of the label error rate, and it does not favor either model. With that rate, the team can judge if a 2-point lead is larger than the noise.",
+      "assumptions": [
+        "The goal is the error rate of the whole benchmark.",
+        "The team can check a sample large enough to resolve a 2-point gap."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Most of the sample falls on questions where the two models score the same, and those checks say little about the lead. The team has a limited number of checks, so the questions that make the gap give more information for each check.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The lead is the net count of the questions that only one model got right. A check of these labels shows directly if the new model keeps its extra points.",
+      "assumptions": [
+        "Both models answered the same questions.",
+        "The answers to each question are available."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Only these questions add to the difference between the two scores, so wrong labels here are what can create the measured lead.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "This is the largest group, at least 64 percent of the benchmark, so it can hold the most wrong labels. If a label here is wrong, both scores are too high.",
+      "assumptions": [
+        "The size of the group matters more than its effect on the gap."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "When both models match a wrong label, they gave the same answer, so a correction takes one point from each and the lead does not change.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "When two models agree with each other and disagree with the label, the label is a strong suspect. This group finds wrong labels at a high rate for each check.",
+      "assumptions": [
+        "The goal is to find as many wrong labels as possible."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both models gave the same answer, so a corrected label gives a point to both or to neither. The lead does not change, and the question asks about the lead.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "How much a check of the group tells the team about the cause of the lead, when only some labels can be checked.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A 2024 audit found that label noise, such as wrong labels, moved ChatGPT's estimated performance on such benchmarks by more than 4 percent\" gives a reason to worry, but the answer does not use the audit, its year, ChatGPT or the 4 percent. The answer needs only the fact that some labels can be wrong.",
+      "recommendation": "Replace the audit sentence with a short statement that some labels in the benchmark can be wrong, and move the audit to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

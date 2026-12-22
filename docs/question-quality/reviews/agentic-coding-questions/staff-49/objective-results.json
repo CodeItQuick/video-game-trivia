@@ -1,0 +1,20 @@
+{
+  "bank": "agentic-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 49,
+      "questionKey": "/8idCRtNeaBd",
+      "sameConcept": true,
+      "reason": "Both objectives say that the success rate of a coding agent falls strongly as the time that a skilled person needs for the task grows, and both ask the player to apply this to a long task after a good result on short tasks. The written objective says that the agent fails on most long tasks, and the reviewer says that the rate falls steeply. That is a narrower and a wider statement of one concept. The question text tests it: it gives 75 percent on tickets of less than one hour and asks for the chance on an eight-hour feature.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge, and the text agrees. The setup contrasts 'less than one hour' with 'eight hours' and adds 'many different changes' and 'works alone in one run'. General reasoning that longer and more varied work fails more often gives 'A much lower chance, because the work takes a person much longer'. The reasons of the other answers are weak: 'an agent works faster than a person' does not explain a lower chance, and 'the agent and the code are the same' ignores the change in the task.",
+          "suggestedFix": "Make the answers differ in the size of the fall, because the written objective says that the agent fails on most long tasks. For example, let the answers place the chance at about the same, a little lower, about half, and well below half, without a reason that gives the key away. Then the player must know how steep the fall is, and not only its direction."
+        }
+      ]
+    }
+  ]
+}

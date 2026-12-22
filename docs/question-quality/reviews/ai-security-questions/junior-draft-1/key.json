@@ -1,0 +1,115 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "seed": "1797968824374",
+  "questions": [
+    {
+      "position": 25,
+      "questionKey": "cTlmmqou0J6l",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Model Supply Chain",
+        "Hosted Apps"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how many public AI apps on model hubs leak credentials.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what a credential is"
+        ],
+        "essentialContext": [
+          "the apps are public AI apps on a model hub",
+          "the scan covered over 970,000 apps"
+        ],
+        "misconceptionTested": "a leaked credential in a public hub app is a rare accident",
+        "evidenceClaimIds": [
+          "ai_security-140"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A public app almost never holds a real credential.",
+            "whyPlausible": "Developers learn early not to publish a password or a key.",
+            "whyIncorrect": "The scan found thousands of apps that leaked credentials.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The hub finds and removes almost all apps that leak credentials.",
+            "whyPlausible": "A large platform has the means to scan the files that it hosts.",
+            "whyIncorrect": "The scan found thousands of such apps still public.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A leak is a known problem, but only some hundreds of apps have it.",
+            "whyPlausible": "Hundreds is the true size of a different problem, the code-execution flaws.",
+            "whyIncorrect": "The apps that leaked credentials were in the thousands.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 77,
+      "questionKey": "n+R4Wz5Qayv+",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Model Supply Chain",
+        "Hosted Apps"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how many public AI apps on model hubs hold a backdoor.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what a model hub is"
+        ],
+        "essentialContext": [
+          "the scan covered over 970,000 apps",
+          "the scan looked for backdoors"
+        ],
+        "misconceptionTested": "backdoors are as common in hub apps as leaked credentials",
+        "evidenceClaimIds": [
+          "ai_security-140"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A public hub holds almost no app with a backdoor.",
+            "whyPlausible": "Anyone can read a public app, so a backdoor seems easy to see.",
+            "whyIncorrect": "The scan found tens of apps with a backdoor.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Backdoors are as common as ordinary code flaws.",
+            "whyPlausible": "Hundreds of the apps did have a security problem that lets an attacker run code.",
+            "whyIncorrect": "Hundreds is the count for code-execution injection flaws, and backdoors were in the tens.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Attackers fill the hubs with apps that hold a backdoor.",
+            "whyPlausible": "Anyone can publish an app, and thousands of apps did leak credentials.",
+            "whyIncorrect": "The scan found a backdoor in tens of apps, and not in thousands.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

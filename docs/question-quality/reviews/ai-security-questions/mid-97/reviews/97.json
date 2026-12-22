@@ -1,0 +1,110 @@
+{
+  "questionKey": "yHDbt0Rlk+ZS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A scan tells how many public hub apps have a code injection flaw. A teammate says that hub apps have the flaw more often than apps that the team writes. The question asks which missing number is necessary to test that comparison.",
+  "inferredObjective": "The player sees that a rate for one group does not support a comparison, and that the same rate for the other group (the baseline) is necessary.",
+  "givenInformation": [
+    "The team writes some AI apps from scratch and copies others from public model hubs.",
+    "A scan of over 970,000 public AI apps on model hubs found hundreds with flaws that let an attacker inject and run code.",
+    "The teammate concludes that hub apps have this flaw more often than the apps that the team writes.",
+    "The question asks for the number that is still necessary to test the conclusion."
+  ],
+  "explanationOnly": [
+    "The year of the scan, 2026",
+    "The exact size of the scan, because only the existence of a hub rate matters"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The conclusion compares two rates. The scan gives an approximate rate for hub apps, hundreds in over 970,000. Nothing gives the rate for the apps that the team wrote, so that share is the missing side of the comparison.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The scan gives a usable rate of the flaw for hub apps.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The phrase \"hub apps\" in the conclusion means the public hub apps of the scan, not only the ones that the team copied.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A fair test looks for the same flaw with a similar method in both groups.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The conclusion is about only the hub apps that the team copied, so their rate is missing.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The conclusion says \"hub apps\" without a limit directly after the scan of hub apps. Also, the setup gives no rate for the team's own apps, so A alone does not complete the comparison in this reading either."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The scan covers all public hub apps, and the ones that the team selected can differ from them. The rate in the copied apps shows the real exposure of the team.",
+      "assumptions": [
+        "The conclusion is about only the hub apps that the team uses.",
+        "The rate for the apps that the team wrote is already known."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The scan already gives a rate for hub apps. The setup gives no rate for the apps that the team wrote, so A leaves the comparison with one side only.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Data about real attacks shows if the flaw matters in practice for the team's apps.",
+      "assumptions": [
+        "The conclusion is about how often attackers use the flaw."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The conclusion is about how often apps have the flaw. A share of attacks does not tell how many apps have it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The claim compares the flaw rate of two groups. The scan gives the hub rate, and this share gives the other rate.",
+      "assumptions": [
+        "The scan supplies the hub rate.",
+        "The same flaw is counted in both groups."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that supplies the side of the comparison that the setup does not give.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If most flaws in the team's apps come from hub code, then hub code looks like the riskier source.",
+      "assumptions": [
+        "The team uses equal amounts of hub code and its own code, or the amounts are known."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A share of flaws depends on how much hub code the team uses. It does not give the rate of flawed apps in either group.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "more often",
+      "decidedBy": "The share of apps with the flaw in each group. The setup names the two groups and the flaw, and gives the count and the total for hub apps.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

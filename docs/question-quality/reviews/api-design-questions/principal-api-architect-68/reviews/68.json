@@ -1,0 +1,137 @@
+{
+  "questionKey": "4YxWbWPhALQb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Pages appear late in one browser after a move to HTTP/2. I suspect that the order in which this browser asks for files is the cause. Which pair of measurements shows best if the order is the cause?",
+  "inferredObjective": "The player can isolate one suspected cause in a performance problem: change only the order of the files, and hold the browser, the protocol and the files constant.",
+  "givenInformation": [
+    "The pages appear late in one browser after a move to HTTP/2.",
+    "Browsers differ in the order in which they ask for files.",
+    "The suspected cause is the order of this browser.",
+    "The server can ignore the order of the browser and choose the order itself."
+  ],
+  "explanationOnly": [
+    "In a lab study, some orders made pages appear over 25 percent later than other orders."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The suspicion is about the order. Only A changes the order and holds the browser, the protocol and the files constant. The setup says that the server can set the order, so the test is possible. B changes the protocol, C changes the whole browser, and D changes the network.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The server can impose a different order on this browser.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "One of the two orders in A is the order that this browser asks for.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The network and the other conditions stay the same between the two runs of A.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Two browsers differ in more than the order of the files, for example in how they parse and render a page.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The suspicion is that the move to HTTP/2 made the pages late.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says \"You suspect the order of this browser\"."
+    },
+    {
+      "reading": "The suspicion is that this browser is worse than other browsers.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup names the order, not the browser as a whole, as the suspect."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The order is the only thing that changes. If the pages appear earlier with another order in the same browser, the order is a cause of the delay.",
+      "assumptions": [
+        "The server can impose the second order.",
+        "One of the orders is the order of the browser."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It isolates the suspected cause, and the setup says that the server can choose the order.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The problem started after the move to HTTP/2. A comparison of the two protocols with the same files shows if the move caused the delay, and the order matters more when files share one connection.",
+      "assumptions": [
+        "The order is the only relevant difference between the two protocols."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The protocols also differ in the number of connections, the header compression and the effect of packet loss. A difference confirms that the move matters, but it does not show that the order is the cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The delay is in one browser, and browsers differ in their order. A comparison with a faster browser puts two real orders side by side over the same protocol.",
+      "assumptions": [
+        "The two browsers differ only in the order."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Browsers also differ in their parser, their rendering and their script engine. The order changes together with those things, so the result does not isolate the order.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The order matters most when bandwidth is scarce. A larger delay on a slow network agrees with a problem of order.",
+      "assumptions": [
+        "Only a bad order makes the delay grow on a slow network."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Pages appear later on a slow network with any order. The order stays the same in both runs, so the comparison does not test it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How well the comparison isolates the suspected cause, which is the order of the files.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "Your server can ignore it"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"two different orders of the same files\" does not say that one of them is the order of this browser. Two orders that the server chose show that order matters, but not that the order of this browser is the bad one. A stays the best answer.",
+      "recommendation": "Say in answer A that one order is the browser's own and the other is the server's."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"In a lab study, some orders made pages appear over 25 percent later than other orders\" makes the suspicion plausible, but no answer depends on it.",
+      "recommendation": "Move the sentence to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,62 @@
+{
+  "bank": "frontend-questions",
+  "file": "principal-frontend.ts",
+  "seed": "1797968855503",
+  "questions": [
+    {
+      "position": 96,
+      "questionKey": "r9De7P7++VJm",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Load & Field Performance",
+        "Network Latency"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the delay that queueing on a loaded link adds.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a principal frontend engineer",
+        "requiredKnowledge": [
+          "what network latency is",
+          "what a median is"
+        ],
+        "essentialContext": [
+          "packets wait in busy buffers on loaded links",
+          "the value is the median when queueing occurs"
+        ],
+        "misconceptionTested": "a full buffer adds a small delay beside the distance to the server",
+        "evidenceClaimIds": [
+          "frontend-54"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A buffer empties so fast that a user cannot notice the wait.",
+            "whyPlausible": "On a fast link with little load, a packet does wait for a very short time.",
+            "whyIncorrect": "The median added delay on loaded links was more than 200 ms.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Queueing adds a delay of the size of one normal round trip.",
+            "whyPlausible": "Many round trips to a near server take some tens of milliseconds.",
+            "whyIncorrect": "The median added delay was more than 200 ms.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Queueing is noticeable but stays below a fifth of a second.",
+            "whyPlausible": "This is a large delay for one round trip, so it looks like a safe upper guess.",
+            "whyIncorrect": "The median was above 200 ms, so it was above this range.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

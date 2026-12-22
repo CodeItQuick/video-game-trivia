@@ -1,0 +1,15 @@
+{
+  "bank": "ai-workflow-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 34,
+      "questionKey": "GUWuYLdZlghp",
+      "explanationKey": "wtLy/1c0LsZJ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

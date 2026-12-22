@@ -1,0 +1,61 @@
+{
+  "bank": "solution-scoping-questions",
+  "file": "staff.ts",
+  "seed": "1797968830043",
+  "questions": [
+    {
+      "position": 75,
+      "questionKey": "TxSBdkFtYpLS",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Proofs of Concept & Prototypes",
+        "A/B Testing"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the performance gain of startups that adopt A/B testing.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a staff engineer who scopes solutions",
+        "requiredKnowledge": [
+          "what A/B testing is"
+        ],
+        "essentialContext": [
+          "the companies are startups",
+          "the measurement is one year after adoption"
+        ],
+        "misconceptionTested": "A/B testing gives a startup only a small gain",
+        "evidenceClaimIds": [
+          "solution_scoping-199"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A/B testing gives only small gains, because each test changes a detail.",
+            "whyPlausible": "One test often does change only a small part of a product.",
+            "whyIncorrect": "The adopters improved their performance by at least 30 percent after a year.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A/B testing gives a useful gain that stays below a quarter.",
+            "whyPlausible": "A gain of this size sounds realistic for a new practice.",
+            "whyIncorrect": "The range that the study found starts at 30 percent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A/B testing multiplies the performance of a startup.",
+            "whyPlausible": "A startup is small, so its numbers can grow quickly.",
+            "whyIncorrect": "The range that the study found ends at 100 percent.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

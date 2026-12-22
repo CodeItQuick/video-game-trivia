@@ -1,0 +1,28 @@
+{
+  "bank": "security-questions",
+  "file": "security-analyst.ts",
+  "questions": [
+    {
+      "position": 33,
+      "questionKey": "fuL/V61uM4qz",
+      "explanationKey": "PDygLNW7cDYx",
+      "setup": "After a full awareness course, 14 percent of employees click the link in a simulated phishing message. Nobody measured the rate before the course. Leadership expected a rate near zero. A systematic review found that phishing susceptibility after training is commonly above 10 percent.",
+      "question": "Which conclusion about the 14 percent does the review support?",
+      "correctAnswer": "The target was unrealistic, because such rates are common after training",
+      "wrongAnswers": {
+        "a": "The course worked, because the rate is close to 10 percent",
+        "b": "The course failed, because the rate is above 10 percent",
+        "e": "The message was too difficult, because such rates are rare after training"
+      },
+      "explanation": "The systematic review found phishing susceptibility commonly above 10 percent after awareness training. So a rate of 14 percent is common, and a target near zero does not agree with the evidence. The thresholds vary by study and by what counts as susceptibility, so the review does not give an exact limit for your test. The strongest wrong answer reads 10 percent as a pass mark. The review reports what commonly remains, and not what a good course reaches. The rate also does not show that the course worked, because nobody measured the rate before it. Measure before and after a course, and plan other controls for the risk that remains.",
+      "evidence": [
+        {
+          "claimId": "security-20",
+          "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
+          "grade": "moderate",
+          "boundary": "Systematic review of residual risk; thresholds vary by study and by what counts as susceptibility"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "questionKey": "Mb4krT8KeBbB",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A robot that carries medicine in a hospital, and 'studies of such projects'.",
+      "inEvidence": "pilot_delivery-51 is about 'technology pilots'. Its boundary names autonomous mobile robots at one manufacturer, industrial extended reality, smart city AI and IoT, and two scaled pilots at a pharmaceutical company. pilot_delivery-194 is about research technology in a deep tech ecosystem and aerospace practice.",
+      "standing": "match",
+      "explanation": "The robot is one specific case of a 'technology pilot', and mobile robots are among the systems that were studied. The boundary names no hospital, but the finding covers several sectors and the hospital is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The robot 'passed its validation in one ward' and must come 'into daily use in the whole hospital'.",
+      "inEvidence": "Pilots 'that succeed technically often stall before organization-wide use' (pilot_delivery-51). Technology stalls 'between a validated prototype and use in an operational system' (pilot_delivery-194).",
+      "standing": "match",
+      "explanation": "The validation in one ward is the technical success, and the whole hospital is the organization-wide use. The setup puts the project at the same point between the two that the claims describe.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The cause of a stall in the move from one ward to the whole hospital.",
+      "inEvidence": "The causes that the studies name for a stall before organization-wide use: 'governance, stakeholder incentives, process change'.",
+      "standing": "match",
+      "explanation": "The question and the claim are both about the causes of a stall. Departments that 'do not agree on who decides about the robot' are a plain example of a governance cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The lack of agreement on who decides causes the stall.",
+      "inEvidence": "The causes named for the stall are organizational 'more than technical' (pilot_delivery-51), and 'institutional, not only technical' (pilot_delivery-194).",
+      "standing": "match",
+      "explanation": "The question and the claims both go from an organizational cause to the stall. The answer puts the organizational cause before the technical ones, as pilot_delivery-51 does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no limit of the studies. It asks about one technology project that goes from a pilot to full use.",
+      "inEvidence": "The studies are qualitative and small in number, and each covers a few settings. Enterprise generative AI is graded separately. pilot_delivery-194 calls the causes 'cumulative'.",
+      "standing": "match",
+      "explanation": "The scenario is not about generative AI, so it stays out of the excluded area. The cumulative causes do not change the answer, because the question asks for the most likely cause and does not say that it is the only one. No limit that is left out sends the player to a place where the evidence does not go.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What do studies of such projects suggest as the most likely cause of a stall?'",
+      "inEvidence": "Both claims have the grade 'moderate'. The studies are qualitative, and pilot_delivery-51 says that the causes named are organizational 'more than technical'.",
+      "standing": "match",
+      "explanation": "The word 'suggest' fits moderate, qualitative evidence, and the question does not say that a stall is certain. The studies do not rank governance against the other organizational causes, but the correct answer is the only organizational cause among the options, so 'most likely' rests on 'more than technical'.",
+      "suggestedFix": ""
+    }
+  ]
+}

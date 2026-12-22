@@ -1,0 +1,54 @@
+{
+  "questionKey": "H0kXMGv7TX+/",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One booking app that \"an AI app builder made\", next to a 2026 study of \"the apps of six such platforms\".",
+      "inEvidence": "Apps from AI app builder platforms: \"Six platforms, three domains and 18 evaluation cells in 2026\".",
+      "standing": "match",
+      "explanation": "The booking app is one example of the artifact that the study scored, an app from an AI app builder. The setup gives the number of platforms and does not say that the study covered all builders.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app looks good and keeps one booking from one person in a demo. Many customers will book on the first day.",
+      "inEvidence": "The platforms produce \"polished user interfaces over absent or broken backends\", with \"concurrency handling as low as 6 percent\".",
+      "standing": "match",
+      "explanation": "The demo shows one user and one saved booking, so it does not show how the backend handles two users at once. A saved booking does not contradict a broken backend, because the weak part in the boundary is concurrency. The first-day load is a scenario detail that makes this weakness relevant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The test that is most likely to find a serious fault is two accounts that book the last free place at once.",
+      "inEvidence": "The study scored engineering quality, and the boundary names concurrency handling as a low score, \"as low as 6 percent\".",
+      "standing": "match",
+      "explanation": "The correct answer is a direct test of concurrency handling, which is a measure that the boundary names. The question does not use the security scores, which the boundary assigns to `security`.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The screens are the strong part, and the fault is behind them.",
+      "inEvidence": "\"Polished user interfaces over absent or broken backends\".",
+      "standing": "match",
+      "explanation": "The question and the claim both put the strength in the interface and the weakness in the backend. The answer sends the player to the backend and away from the checks of the screens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names the year, the six platforms and the 60 percent ceiling. It does not name the three domains or the 18 evaluation cells.",
+      "inEvidence": "\"Six platforms, three domains and 18 evaluation cells in 2026\", and the authors call the result \"descriptive of the sample\".",
+      "standing": "match",
+      "explanation": "The limits that are not in the setup do not change the answer. The player learns to choose a concurrency test for an app from an AI app builder, and that use stays with the type of app that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which test is most likely to find a serious fault that the demo missed?\"",
+      "inEvidence": "Grade `moderate`, from a sample that the authors call descriptive, with concurrency handling \"as low as 6 percent\".",
+      "standing": "match",
+      "explanation": "\"Most likely\" compares four tests and does not promise that the fault exists. The setup reports the result as the scores of one study. The evidence names concurrency as a weak area and supports none of the wrong answers.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 58,
+      "questionKey": "KWmQl8zCMEBO",
+      "setup": "A model scores 91 percent on an old public benchmark. It scores 66 percent on a new benchmark, which uses only text published after the training cutoff of the model. Such benchmarks show little memorization. Nobody compared the difficulty of the two benchmarks. A colleague says that memorization of the old questions explains the whole gap.",
+      "question": "Which additional score of the model tests this claim best?",
+      "correctAnswer": "The score on the old questions, rewritten at the same difficulty",
+      "wrongAnswers": [
+        "The score on a second old public benchmark",
+        "The score on a second benchmark of recent text",
+        "The score on the hardest old questions, in their original words"
+      ],
+      "claims": [
+        {
+          "id": "llm_evaluation-91",
+          "claim": "A benchmark built only from text published after the training cutoff shows little memorization compared with older benchmarks",
+          "grade": "moderate",
+          "boundary": "LatestEval reading comprehension, 2023. LiveBench with monthly updates, where top 2024 models scored below 70 percent"
+        },
+        {
+          "id": "llm_evaluation-120",
+          "claim": "Rewriting leaked items at evaluation time, at the same difficulty, removes much of the inflation that memorization gives",
+          "grade": "moderate",
+          "boundary": "Inference-time decontamination cut inflated accuracy by 22.9 percent on GSM8K and 19.0 percent on MMLU, 2024. Fresh variable values per run on GSM8K, ARC, CommonsenseQA and TruthfulQA, 2024"
+        }
+      ]
+    }
+  ]
+}

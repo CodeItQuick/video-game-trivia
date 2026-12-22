@@ -1,0 +1,55 @@
+{
+  "explanationKey": "kRTDPaJaO7tX",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "Each sentence supports the expert review with a screen reader: \"An expert hears 'a picture on our page', compares it with the chart, and knows that a blind person does not get the prices.\" No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The alt text \"a picture on our page\", the chart, the prices, the larger set of rules and the keyboard test are all in the displayed words. The counts 541 and 300 are research findings, and no answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: \"A screen reader speaks the alt text\", and the expert compares the words with the chart and sees that the prices are missing. That is a reason, not a repetition of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The keyboard test is the strongest wrong answer, because it is a real manual accessibility test. The explanation says that it \"finds controls that a person cannot reach, and it does not show the alt text\", so the player learns why it misses this fault.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are attributed to \"A 2026 analysis\" and \"a 2025 evaluation of two models\", and they match the evidence. The text then says \"The studies did not compare test methods, so the choice of the test is a conclusion from their results\", and the advice starts with \"At work\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the years 2025 and 2026, the size and source of the sample (\"300 interfaces from three commercial models\", \"two models\"), and the limit that matters most for the answer: the studies did not compare test methods. The limits of the second claim do not matter, because the explanation does not use its results.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence tells the player what to do: \"do not use a passed automated check as proof that a generated page works for screen reader users.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the generated pages, the blind users, the checker that tests code against rules, and the alt text on a chart of prices. The explanation adds only subject knowledge about screen readers and keyboards, and research findings.",
+      "suggestedFix": ""
+    }
+  ]
+}

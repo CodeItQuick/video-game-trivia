@@ -1,0 +1,43 @@
+{
+  "bank": "ai-workflow-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 34,
+      "questionKey": "GUWuYLdZlghp",
+      "setup": "A study read 2,547 ChatGPT conversations that developers chose to share on GitHub. Most had only one to three turns, where a developer writes and ChatGPT replies. Your manager wants to limit each chat at your company to three turns.",
+      "question": "Which data shows best if this limit fits the daily work of your team?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of conversations that your team starts each day"
+        },
+        {
+          "label": "B",
+          "text": "A random sample of the conversations that your team had last month"
+        },
+        {
+          "label": "C",
+          "text": "A larger set of conversations that developers shared on GitHub"
+        },
+        {
+          "label": "D",
+          "text": "The conversations that your team members choose to show you"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose data that shows the usual length of a chat with an AI assistant, when the known data is only what developers chose to share.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a random sample is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that conversations people chose to share are a self-selected sample from another population, and picks a representative sample of the team's own conversations before a policy is set.",
+        "selectedReason": "The limit applies to turns in the chats of this team. A random sample of the team's own conversations shows how many turns they really take, and nobody selects which ones are seen. C and D keep the selection by choice, and A does not measure turns.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

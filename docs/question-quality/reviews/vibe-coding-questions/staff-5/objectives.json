@@ -1,0 +1,44 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 5,
+      "questionKey": "H0kXMGv7TX+/",
+      "setup": "An AI app builder made a booking app for you. In a demo, one person booked a place, and the booking was still there the next day. A 2026 study scored the apps of six such platforms. The screens were polished, but no platform scored above 60 percent on engineering quality. Many customers will book on the first day.",
+      "question": "Which test is most likely to find a serious fault that the demo missed?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Open each screen in a second browser"
+        },
+        {
+          "label": "B",
+          "text": "Book a place as a new customer without help"
+        },
+        {
+          "label": "C",
+          "text": "Book the last free place from two accounts at once"
+        },
+        {
+          "label": "D",
+          "text": "Book a place on a phone with a small screen"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a test that looks behind the polished interface of an app from an AI app builder.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what an AI app builder platform is",
+          "two requests can change the same data at one time"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a single-user demo cannot show a race condition, and picks a test of two simultaneous bookings for one remaining place.",
+        "selectedReason": "The demo had one user, so it could not show what occurs when two requests compete for one place. Generated code often checks availability and then writes the booking with no transaction or constraint. The result is a double booking, which is serious and probable when many customers book on one day.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

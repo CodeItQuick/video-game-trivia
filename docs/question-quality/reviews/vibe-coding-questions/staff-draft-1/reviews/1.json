@@ -1,0 +1,132 @@
+{
+  "questionKey": "a8DpdwfbN20o",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In an unnamed 2026 benchmark, a model received only user-facing requirements and had one try to build a web app. The question asks for the percentage of tasks in which the app of Claude Opus 4.6 was fully correct.",
+  "inferredObjective": "The player recalls one benchmark score. At best, the player has a calibrated sense of how often a strong model builds a fully correct web app in one try.",
+  "givenInformation": [
+    "The benchmark is from 2026.",
+    "A task counts as a success only if the web app is fully correct.",
+    "The model gets one try.",
+    "The model sees user-facing requirements only.",
+    "The model in question is Claude Opus 4.6."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark and its authors",
+    "The number of tasks",
+    "The scores of the other models"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A fully correct app is an all-or-nothing score, and one missed requirement fails the task. That makes 90 percent and 70 percent unlikely for one try. A strong 2026 model builds many small apps correctly, so 5 percent looks too low. This is an estimate, because the text does not identify the benchmark.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The benchmark is one in which the tasks are of moderate size, so that a strong model neither fails nor passes almost all of them.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the benchmark, or the size and difficulty of its tasks"
+    },
+    {
+      "text": "One failed requirement makes the whole task a failure.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words 'fully correct' in the setup"
+    },
+    {
+      "text": "A strong model often misses at least one requirement when it builds a whole app in one try.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The share is the average part of the requirements or tests that each app passes, not the share of apps that pass all of them.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the score is whether the model built a fully correct web app."
+    },
+    {
+      "reading": "The question is about a different 2026 benchmark of web apps, with harder and larger tasks, in which strict success is rare.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The name of the benchmark, or the size and difficulty of its tasks"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The score is strict and the model has one try, so many apps fail on one missed detail. A strong model still completes a large part of the tasks. A result near half fits both facts.",
+      "assumptions": [
+        "The tasks are of moderate size and difficulty."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits a strict one-try score and a strong model better than the other three values, but the text does not prove it.",
+      "resolvedBy": "The name of the benchmark, or the size and difficulty of its tasks"
+    },
+    {
+      "answer": "B",
+      "argument": "A full web app has many behaviors. If each one must be correct and the requirements leave out technical detail, almost every app has at least one defect.",
+      "assumptions": [
+        "The tasks are large, or the hidden checks are many and strict."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if the tasks are very hard. The setup does not say that they are, and it does not exclude it.",
+      "resolvedBy": "The size and difficulty of the tasks"
+    },
+    {
+      "answer": "C",
+      "argument": "Strong models build small web apps well, and user-facing requirements are easy to read.",
+      "assumptions": [
+        "The tasks are very small apps."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person who builds apps with these models knows that one try rarely gives a fully correct app nine times in ten.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Claude Opus 4.6 is a strong coding model, and strong models get scores in this range on known coding benchmarks.",
+      "assumptions": [
+        "The tasks are as easy for the model as the fixes in common coding benchmarks."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if the tasks are fairly easy. A whole app with an all-or-nothing score is usually harder than a single fix.",
+      "resolvedBy": "The size and difficulty of the tasks"
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "from user-facing requirements only"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only 'A 2026 benchmark'. Several benchmarks of web apps can fit that description, and their scores differ with the size and difficulty of the tasks. A player who knows the subject cannot tell which one it is, and must guess how hard the tasks are.",
+      "recommendation": "Name the benchmark, or add one fact about the size or difficulty of its tasks."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'In what share of tasks did Claude Opus 4.6 succeed?' asks for one score of one model version. No decision at work is in the question, and the number goes out of date with the next model. A player who plans well for failed first tries can still miss the number.",
+      "recommendation": "Ask what a team must plan for when it uses a first-try app, and put the score in the setup or the explanation."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'from user-facing requirements only' needs a second read. It does not say what the model did not get, such as a technical design or the tests.",
+      "recommendation": "Say what the model received in plain words, for example a description of what the user sees and does, with no technical design."
+    }
+  ],
+  "verdict": "reword"
+}

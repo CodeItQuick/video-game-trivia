@@ -1,0 +1,49 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "seed": "1797970124669",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:10:04.083Z",
+  "results": [
+    {
+      "bank": "ai-security-questions",
+      "file": "junior.ts",
+      "position": 25,
+      "questionKey": "NTY48bqqWnUN",
+      "tags": [
+        "Model Supply Chain",
+        "Hosted Apps"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.72,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "A confirmed credential is a real key in public code, whether or not the key still works.",
+          "resolvedBy": "A statement of what makes a credential report confirmed: a real key, or a key that still works."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks which check needs the most people, so the effort for each report counts as well as the number of apps.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "Each answer states only the number of apps with each problem."
+        }
+      ],
+      "inferredObjective": "The player knows the relative frequency of three security problems in public AI apps: careless credential leaks are common, exploitable injection flaws are less common, and deliberate backdoors are rare.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "guess-resistance",
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

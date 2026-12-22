@@ -1,0 +1,55 @@
+{
+  "explanationKey": "74NXD9QqkOeG",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"the integration works only when all three work at the same time\" supports the measured share of time with all three services available. No sentence supports a different answer: the weakest service \"leaves out the outages of the other two\" and a promise alone is \"a weak basis\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The three services, the weakest service, the promise and the 2013 study with its 99 percent level are all in the displayed setup or answers. The explanation names no answer by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the cause: \"Each order needs all three services, so the integration works only when all three work at the same time.\" That is a reason and not a repetition of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the measured availability of the weakest service. The explanation says that it \"is tempting as a basis, but it leaves out the outages of the other two\", and that the joint share is lower \"when the services fail at different times\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"The study found\" introduces only the measured availability below 99 percent, which matches the evidence. \"Our conclusion is\" marks the view on promises, and the calculation is \"also our conclusion, and not a result of the study\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives both parts of the boundary: \"in a public outage database\" and \"The data is from 2013, so it does not describe your services today.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"Measure the services that you depend on before you promise a level.\" The first sentences show that the joint share is the number to use.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that the integration \"calls three public cloud services for each order\", that \"it has no fallback\", and that the player has a year of measurements of all three. The explanation adds only subject knowledge and the research finding.",
+      "suggestedFix": ""
+    }
+  ]
+}

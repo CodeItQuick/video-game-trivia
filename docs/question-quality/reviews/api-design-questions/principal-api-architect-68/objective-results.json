@@ -1,0 +1,20 @@
+{
+  "bank": "api-design-questions",
+  "file": "principal-api-architect.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 68,
+      "questionKey": "4YxWbWPhALQb",
+      "sameConcept": true,
+      "reason": "Both objectives choose a test that isolates the file order of one browser from other causes of late pages. The player chooses a test in a case at work, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says 'You suspect the order of this browser', and only A compares 'two different orders of the same files' in this browser. The rule to change one thing gives the answer without knowledge of HTTP/2.",
+          "suggestedFix": "Make another answer change the order together with a second thing. For example, change B to this browser over HTTP/1.1 with one order and over HTTP/2 with a different order. The player must then separate the causes, and not only find the word 'order'."
+        }
+      ]
+    }
+  ]
+}

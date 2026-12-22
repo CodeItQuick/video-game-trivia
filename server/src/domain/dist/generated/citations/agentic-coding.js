@@ -2967,6 +2967,39 @@ exports.citations = {
             ]
         }
     ],
+    "What chance of success do you plan for?": [
+        {
+            "area": "agentic_coding",
+            "claimId": "agentic_coding-10",
+            "claim": "Agent success falls steeply with how long a task takes a skilled human: 70 to 80 percent on tasks under one hour against under 20 percent on tasks over four hours",
+            "grade": "moderate",
+            "boundary": "2025 frontier agents on 189 human-timed tasks. The 50 percent horizon for Claude 3.7 Sonnet was about 50 minutes. A reanalysis fits a constant failure rate per human minute. `prompting-64` owns the decay by step count",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Measuring AI Ability to Complete Long Software Tasks",
+                    "url": "https://consensus.app/papers/details/c82c0d5cb4f258cda0af8ab5aa882f5b/?utm_source=claude_desktop",
+                    "authors": "Thomas Kwa et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 11,
+                    "title": "HCAST: Human-Calibrated Autonomy Software Tasks",
+                    "url": "https://consensus.app/papers/details/6b6ae989ae775d7480b8ca8635fd1524/?utm_source=claude_desktop",
+                    "authors": "David Rein et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 12,
+                    "title": "Is there a half-life for the success rates of AI agents?",
+                    "url": "https://consensus.app/papers/details/2237eb996ff75fdcaef19ef76ab003fb/?utm_source=claude_desktop",
+                    "authors": "Toby Ord",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What changed against the baseline at equal success?": [
         {
             "area": "agentic_coding",
@@ -9547,39 +9580,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/efb70bc429195761be8a34636f1f5b68/?utm_source=claude_desktop",
                     "authors": "Y. Park et al.",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "Which tasks fit agents best?": [
-        {
-            "area": "agentic_coding",
-            "claimId": "agentic_coding-10",
-            "claim": "Agent success falls steeply with how long a task takes a skilled human: 70 to 80 percent on tasks under one hour against under 20 percent on tasks over four hours",
-            "grade": "moderate",
-            "boundary": "2025 frontier agents on 189 human-timed tasks. The 50 percent horizon for Claude 3.7 Sonnet was about 50 minutes. A reanalysis fits a constant failure rate per human minute. `prompting-64` owns the decay by step count",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 10,
-                    "title": "Measuring AI Ability to Complete Long Software Tasks",
-                    "url": "https://consensus.app/papers/details/c82c0d5cb4f258cda0af8ab5aa882f5b/?utm_source=claude_desktop",
-                    "authors": "Thomas Kwa et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 11,
-                    "title": "HCAST: Human-Calibrated Autonomy Software Tasks",
-                    "url": "https://consensus.app/papers/details/6b6ae989ae775d7480b8ca8635fd1524/?utm_source=claude_desktop",
-                    "authors": "David Rein et al.",
-                    "year": 2025
-                },
-                {
-                    "n": 12,
-                    "title": "Is there a half-life for the success rates of AI agents?",
-                    "url": "https://consensus.app/papers/details/2237eb996ff75fdcaef19ef76ab003fb/?utm_source=claude_desktop",
-                    "authors": "Toby Ord",
-                    "year": 2025
                 }
             ]
         }

@@ -1,0 +1,15 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "results": [
+    {
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX",
+      "explanationKey": "lLkS1PrVUW3B",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    }
+  ]
+}

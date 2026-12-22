@@ -1,0 +1,31 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "seed": "1797970132387",
+  "questions": [
+    {
+      "position": 58,
+      "questionKey": "KWmQl8zCMEBO",
+      "setup": "A model scores 91 percent on an old public benchmark. It scores 66 percent on a new benchmark, which uses only text published after the training cutoff of the model. Such benchmarks show little memorization. Nobody compared the difficulty of the two benchmarks. A colleague says that memorization of the old questions explains the whole gap.",
+      "question": "Which additional score of the model tests this claim best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The score on a second benchmark of recent text"
+        },
+        {
+          "label": "B",
+          "text": "The score on the hardest old questions, in their original words"
+        },
+        {
+          "label": "C",
+          "text": "The score on a second old public benchmark"
+        },
+        {
+          "label": "D",
+          "text": "The score on the old questions, rewritten at the same difficulty"
+        }
+      ]
+    }
+  ]
+}

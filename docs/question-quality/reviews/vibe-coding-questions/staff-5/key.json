@@ -1,0 +1,64 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797969431798",
+  "questions": [
+    {
+      "position": 5,
+      "questionKey": "H0kXMGv7TX+/",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Builder Platforms"
+      ],
+      "intent": {
+        "learningObjective": "Choose a test that looks behind the polished interface of an app from an AI app builder.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer who uses generated code",
+        "requiredKnowledge": [
+          "what an AI app builder platform is",
+          "two requests can change the same data at one time"
+        ],
+        "essentialContext": [
+          "one person used the app in the demo",
+          "the booking was stored",
+          "the screens are polished and the engineering quality is low",
+          "many customers will use the app"
+        ],
+        "misconceptionTested": "an app that works for one person in a demo is ready for many customers",
+        "evidenceClaimIds": [
+          "vibe_coding-12"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The most serious faults of a generated app are on small screens.",
+            "whyPlausible": "A layout can break on a phone.",
+            "whyIncorrect": "The study found polished screens, and the weak part was the engineering behind them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A second browser shows the faults that the demo missed.",
+            "whyPlausible": "Browsers do show some pages differently.",
+            "whyIncorrect": "This test looks at the screens again, and the screens are the strong part of such apps.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Problems of a new user are the largest risk of a generated app.",
+            "whyPlausible": "A new user does find steps that are not clear.",
+            "whyIncorrect": "One customer at a time repeats the path of the demo, and does not test the engineering under load.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "bank": "concurrency-questions",
+  "file": "systems-engineer.ts",
+  "seed": "1797968827816",
+  "questions": [
+    {
+      "position": 33,
+      "questionKey": "PAmgKDkHlhDz",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Locks & Deadlock",
+        "Interrupt Deadlocks"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how many unknown interrupt deadlocks a search of the Linux kernel finds.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a systems engineer",
+        "requiredKnowledge": [
+          "what a deadlock is",
+          "what an interrupt handler is"
+        ],
+        "essentialContext": [
+          "the tool searched the Linux kernel",
+          "the count is of deadlocks that nobody knew before"
+        ],
+        "misconceptionTested": "a mature kernel has almost no unknown deadlock",
+        "evidenceClaimIds": [
+          "concurrency-67"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A mature kernel has almost no unknown deadlock.",
+            "whyPlausible": "Many people review and test the Linux kernel.",
+            "whyIncorrect": "The tool found 76 unknown deadlocks.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Reviews and existing checks leave only a small number of deadlocks.",
+            "whyPlausible": "The kernel does have a runtime check for lock order.",
+            "whyIncorrect": "Developers confirmed 53 of the reports, which is already more than 20.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The kernel is so large that a tool finds hundreds of such deadlocks.",
+            "whyPlausible": "The kernel has many drivers, and each one can handle interrupts.",
+            "whyIncorrect": "The tool found 76, which is about a quarter of this count.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

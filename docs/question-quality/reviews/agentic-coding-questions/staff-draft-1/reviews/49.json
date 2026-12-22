@@ -1,0 +1,115 @@
+{
+  "questionKey": "ZdUPXKwi4/i+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Tasks are grouped by how long a skilled human needs for each one. For which group do 2025 frontier agents have the highest rate of success?",
+  "inferredObjective": "The player knows that agent success falls as the human time for a task rises, and can use task length to decide what to delegate.",
+  "givenInformation": [
+    "The agents are frontier agents from 2025.",
+    "The tasks come from a backlog and are delegated to the agents.",
+    "The tasks are sorted by the time that a skilled human needs."
+  ],
+  "explanationOnly": [
+    "The name of the study that measured agent success against human task time.",
+    "The measured success rate for each time range.",
+    "The task length at which agents succeed about half of the time."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Measured agent success falls as the human time for a task rises. The shortest group has the fewest steps in which an agent can go wrong, so it has the highest success rate.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Agent success falls as the human time for a task rises.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "\"Most often\" means the highest success rate in a group, not the largest count of completed tasks.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"highest success rate\" or \"largest share\" in the question."
+    },
+    {
+      "text": "The agents are frontier agents from 2025.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which group gives the largest count of completed tasks? This depends on how many tasks of each length the backlog holds.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The words \"highest success rate\" or \"largest share\" in the question."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A long task gives the agent more time to explore, test and correct its own work.",
+      "assumptions": ["Extra run time corrects more errors than the extra steps add."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Agents from 2025 rarely complete tasks that take a skilled human more than a working day. Errors accumulate over the steps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The best agents of 2025 complete about half of the tasks in roughly this range, and such a task is large enough to have a clear specification.",
+      "assumptions": ["Tasks under one hour are too vague or too small for an agent to complete well."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A success rate near half in this range is lower than the rate for tasks under one hour.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Short tasks need few steps and little context, so agents complete them at the highest rate.",
+      "assumptions": ["\"Most often\" refers to the success rate."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Measurements of agents show high success on short tasks and a decline as human task time rises.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Vendors reported agent runs of several hours in 2025, so half-day tasks look suitable for them.",
+      "assumptions": ["A long run is a successful run, and it matches the human time for the task."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The run time of an agent is not the human time for the task, and success in this range is below success on shorter tasks.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most often",
+      "decidedBy": "The share of the tasks in each group that the agents complete. The text does not say share or count.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The words \"highest success rate\" or \"largest share\" in the question."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The answers are four lengths on one scale, and the question asks which length the agents complete \"most often\". Common sense says that the shortest task is the easiest. Each wrong answer needs the belief that a longer task is easier than a shorter one. A person with some knowledge can perhaps pick \"One to three hours\", but not \"Four to eight hours\" or \"Over eight hours\".",
+      "recommendation": "Keep the setup and the time ranges, and ask for the range where the success rate of the agents first falls to about half. Then make sure that the evidence supports exactly one range."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Complete most often\" can mean the success rate in a group or the count of completed tasks. The count depends on the mix of tasks in the backlog, which the setup does not give. Most players read it as a rate.",
+      "recommendation": "Replace \"complete most often\" with \"complete at the highest rate\"."
+    }
+  ],
+  "verdict": "reword"
+}

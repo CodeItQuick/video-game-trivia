@@ -1,0 +1,61 @@
+{
+  "bank": "customer-discovery-questions",
+  "file": "staff.ts",
+  "seed": "1797968853804",
+  "questions": [
+    {
+      "position": 73,
+      "questionKey": "pscrHW569MWZ",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Stakeholders & Users",
+        "Requirements Change"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how much empirical data exists on the causes of requirements change.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a staff product person",
+        "requiredKnowledge": [
+          "what a systematic review is"
+        ],
+        "essentialContext": [
+          "the review searched for papers with empirical data on the causes of change",
+          "the colleague plans a causal model"
+        ],
+        "misconceptionTested": "a common topic such as requirements change has a broad empirical base",
+        "evidenceClaimIds": [
+          "customer_discovery-117"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Requirements change is a central topic, so dozens of papers measured its causes.",
+            "whyPlausible": "Many papers do discuss requirements change.",
+            "whyIncorrect": "The review found five papers with empirical data on the causes.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The causes have a small but solid base of about twenty studies.",
+            "whyPlausible": "Twenty studies is a usual size for a review of a narrow topic.",
+            "whyIncorrect": "The base is four times smaller, with five papers.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Decades of research produced a large set of data on the causes.",
+            "whyPlausible": "Software projects had changing requirements for decades.",
+            "whyIncorrect": "The review found five papers, and not a large set.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "uYblW0j5rtAC",
+      "setup": "You take over a pilot and must make it a production system. Its requirements document gives a target for the response time. It says nothing about reliability. The customer accepted the pilot and reported no outage.",
+      "question": "What do you do first about the reliability of the production system?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask the customer for a target, because the document can omit a need"
+        },
+        {
+          "label": "B",
+          "text": "Use the reliability of the pilot, because the customer accepted it"
+        },
+        {
+          "label": "C",
+          "text": "Set no target, because the document lists the needs of the customer"
+        },
+        {
+          "label": "D",
+          "text": "Use the target of a similar product, because its users are similar"
+        }
+      ],
+      "written": {
+        "learningObjective": "Decide how to handle a quality requirement that a handover document does not mention.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a reliability target is",
+          "a requirements document can be incomplete"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player treats silence about a quality requirement as a gap to close with the customer. The player does not read it as proof that no need exists, and does not fill it with the behavior of the pilot or with a borrowed number.",
+        "selectedReason": "The document is silent about reliability, and silence does not show that the customer has no need. The customer knows what an outage costs in production, so the customer is the source for the target. The pilot and a similar product give at most an input to that conversation.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "yHDbt0Rlk+ZS",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives name the missing comparison rate: a rate for hub apps alone does not support a claim that they are worse than the apps of the team. Both ask the player to identify the same missing number, and the question text asks for that number.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge, and the text agrees. The setup names the two groups in the conclusion: \"hub apps have this flaw more often than the apps that your team writes\". It gives a count for the hub apps only. Answer C, \"The share of the apps that your team wrote that have this flaw\", repeats the second group and the same flaw, so a player can match the words. No other answer gives a rate for the apps that the team wrote.",
+      "suggestedFix": "Remove the direct word match between the conclusion and answer C. For example, let the teammate say only that hub apps are the less safe choice, so that the player must supply the second group and its rate."
+    }
+  ]
+}

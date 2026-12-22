@@ -1,0 +1,57 @@
+{
+  "questionKey": "r8W5VDGPmc/2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Background video uploads fill the user's link, packets queue in the link's buffer, and clicks wait in that queue. Which one change stops the clicks from waiting, when slower uploads are acceptable?",
+  "inferredObjective": "The player knows that a bulk upload that saturates a link builds a standing queue that delays all traffic on that link, and that the cure is to keep the sending rate below the capacity so the queue does not form.",
+  "givenInformation": [
+    "The web app uploads videos in the background.",
+    "Packets that wait in the buffers of a busy link can add a large delay.",
+    "The clicks show such a delay only when an upload uses the full capacity of the user's link.",
+    "The users accept slower uploads."
+  ],
+  "explanationOnly": [
+    "A study of real users measured the delay.",
+    "The added delay was over 200 ms in the median."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The delay is a queue in the buffer of the link, and it exists only when the upload saturates the link. An upload rate below the capacity lets the buffer stay almost empty, so the clicks do not wait. The cost is a slower upload, which the users accept.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The extra delay of the clicks comes from the queue in the buffer of the user's link.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The delay appears only when an upload uses the full capacity.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Slower uploads are acceptable.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Traffic of separate connections on one link normally shares the same buffer.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app can limit its upload rate, for example with paced chunks or a delay-based congestion control.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The clicks wait behind upload data inside one shared TCP connection, not in the buffer of the link.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the clicks show such a delay, which refers to packets that wait in the buffers of the link." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Parallel connections move the data faster, so the upload ends sooner and the period of delay is shorter.", "assumptions": ["The link has spare capacity that one connection does not use"], "contradictsScenario": true, "standing": "wrong", "reason": "The upload already uses the full capacity. More connections keep the buffer full or fill it more, so the clicks still wait.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The queue forms only when data arrives at the link faster than the link sends it. A rate below the capacity prevents the queue, and the users accept the cost.", "assumptions": ["The app can estimate the capacity and limit its rate"], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the stated cause, and its only cost is accepted in the setup.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A closer server shortens each round trip, so each click completes sooner.", "assumptions": ["Distance is the main part of the delay"], "contradictsScenario": true, "standing": "wrong", "reason": "It saves about 20 ms of a different part of the delay. The queue in the user's link remains, and the delay appears only during a full-capacity upload.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A separate connection stops the clicks from waiting behind upload bytes in the same ordered stream.", "assumptions": ["The clicks and the upload share one connection now", "The link gives each connection its own queue"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup puts the delay in the buffer of the link. Packets of a second connection on the same link normally enter the same buffer and wait there too.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says that the delay appears \"only when an upload uses the full capacity of the user's link\" and that \"Your users accept slower uploads\". Answer B repeats both ideas, \"Keep the upload speed below the capacity\", so a careful reader without network knowledge finds it from the text.",
+      "recommendation": "State the condition in other words than answer B, for example \"only while a video uploads\", and keep the fact that slower uploads are acceptable."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"A study of real users found\" and \"over 200 ms in the median\" are not necessary for the answer. Only the fact that packets wait in the buffers of a busy link is necessary.",
+      "recommendation": "Keep the fact about the buffers and move the study and its median to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

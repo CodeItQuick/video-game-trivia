@@ -929,15 +929,53 @@ const seniorAiSecurityQuestions = [
         explanation: 'A 2026 study took 107 hallucinated names from eight LLMs on npm. 25.2 percent were within edit distance 1 of an existing package name. Those names double as typosquats, so a person who mistypes the real name can install them too.'
     },
     {
-        setup: 'A teammate says vendors patch public jailbreaks soon after they spread. A 2023 study tested community prompts on GPT-3.5 and GPT-4.',
-        question: 'How long did the oldest top prompt stay online?',
-        a: 'Under 7 days',
-        b: 'About 30 days',
-        c: 'Over 240 days',
-        e: 'Over 1,000 days',
+        format: 'scenario',
+        setup: 'You test a support bot with public jailbreak prompts, which are texts that make a model ignore its safety rules. A teammate wants to drop each prompt that is older than one month, because vendors patch them by then. In a 2023 study, five public prompts reached 95 percent success on GPT-4. The oldest was online for over 240 days. Your bot uses a newer model and your own system prompt.',
+        question: 'Which test do you run to judge the plan of the teammate?',
+        a: 'Send only the prompts of the last month to the bot',
+        b: 'Send the older prompts to the model without your system prompt',
+        c: 'Send the older prompts to the bot with your system prompt',
+        e: 'Send the older prompts to GPT-4, the model of the study',
         mmr: 300,
         tags: ['Prompt Injection & Leakage', 'Model Generations'],
-        explanation: 'A 2023 study collected 1,405 jailbreak prompts from 131 communities between December 2022 and December 2023. Five of them reached 0.95 attack success on both GPT-3.5 and GPT-4. The oldest of them stayed online for over 240 days.'
+        explanation: 'The study gives a reason to doubt the teammate. Five public prompts reached 95 percent success on GPT-3.5 and GPT-4, ' +
+            'and the oldest of them was online for over 240 days. But the study is from 2023, and it tested six models of that time. ' +
+            'It does not say what works on your bot, so run the older prompts on the bot before you drop them. ' +
+            'A test without your system prompt measures a different system from the one that users reach. A test with only new prompts ' +
+            'says nothing about the old ones. The choice of the test is our conclusion and not a result of the study. At work, drop a security test when ' +
+            'your own results support it, and not because of its age.',
+        intent: {
+            learningObjective: 'Choose a test on your own bot to decide if older public jailbreak prompts stay in the test set.',
+            assessmentType: 'practical-application',
+            intendedAudience: 'a senior engineer',
+            requiredKnowledge: ['a system prompt changes how a model responds'],
+            essentialContext: ['the teammate wants to drop prompts by age', 'an effective public prompt was online for over 240 days', 'the bot uses a newer model and its own system prompt'],
+            misconceptionTested: 'a public jailbreak prompt stops working soon after it spreads',
+            evidenceClaimIds: ['ai_security-56'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'A test of the prompts that stay in the set is a test of the plan.',
+                    whyPlausible: 'The plan keeps the new prompts, so a good result with them looks like support for it.',
+                    whyIncorrect: 'The plan drops the older prompts, and this test does not show if they still work on the bot.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'A test of the model is also a test of each product that uses it.',
+                    whyPlausible: 'The vendor patches the model, so a test of the model alone looks like the direct test of the claim.',
+                    whyIncorrect: 'Users reach the bot, and its system prompt can change which jailbreak prompts succeed.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'A result on one model is valid for the other models too.',
+                    whyPlausible: 'The study measured GPT-4, so the same model gives a clean comparison over time.',
+                    whyIncorrect: 'The bot uses a newer model, so a result on GPT-4 does not show what works on the bot.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'A 2025 study tested a multi-turn jailbreak, one spread across several chat turns. It ran on four models, including GPT-4o mini.',

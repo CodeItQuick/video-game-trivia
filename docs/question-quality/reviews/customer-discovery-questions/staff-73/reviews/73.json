@@ -1,0 +1,113 @@
+{
+  "questionKey": "nidTzCh8YSy6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A forecast model uses three causes of requirements change and weights each one by how many papers name it. Given what the case studies and the small review show, which parts of the model have evidence behind them: the list of causes, its completeness, the order of the weights, or the weights themselves?",
+  "inferredObjective": "The player can separate evidence that a factor exists from evidence of how much it matters. The player knows that a count of papers that name a cause does not measure how many changes the cause produces.",
+  "givenInformation": [
+    "The model forecasts requirements change from three causes: customer needs, developer learning and company policy.",
+    "In industrial case studies, most changes came from these causes.",
+    "A 2012 review found five papers with data on the causes of change.",
+    "The weight of each cause is the number of papers that name it."
+  ],
+  "explanationOnly": [
+    "The year of the review, 2012"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The case studies attribute most changes to these causes, so the causes are a reasonable start. 'Most' leaves other causes, so the list is not complete. A count of papers shows how often authors name a cause, not how many changes it produces, and five papers are few. Thus neither the weights nor their order has support.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Some changes came from causes outside the three.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says 'most changes', not all changes."
+    },
+    {
+      "text": "The weights come from a count of papers and not from the share of changes that each cause produced.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The last sentence of the setup says it."
+    },
+    {
+      "text": "The number of papers that name a cause does not measure the size or the rank of its effect.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The weights are supported if they record how much research attention each cause got.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the model forecasts requirements change, so a weight must stand for an effect on change."
+    },
+    {
+      "reading": "The three causes are complete because the case studies found them in industry.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says 'most changes', which leaves other causes."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Industrial case studies tie most changes to these causes, which justifies them as a start. A count over five papers says nothing about the contribution of each cause.",
+      "assumptions": [
+        "A paper count is not a measure of effect."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It claims only what the case studies show, and it rejects the weights, which rest on a count of mentions.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Exact weights need more data, but a cause that more papers name is probably more common, so the rank can hold when the values do not.",
+      "assumptions": [
+        "More papers name a cause when it produces more changes."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The number of papers reflects what researchers studied and how they classified causes. With five papers, one paper can change the order. Nothing in the setup links the count to the share of changes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The case studies cover real industrial projects and the three broad causes explain the bulk of the changes, so the list is enough for a forecast.",
+      "assumptions": [
+        "The three causes cover all changes."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "'Most changes' means that some changes had other causes, so the list is not complete.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The papers have data on causes, and a count of papers is a transparent, evidence-based weight that a team can replace later.",
+      "assumptions": [
+        "The number of papers is proportional to the effect of a cause."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A count of papers ignores the size of each effect and the number of changes in each paper, so it does not support a numeric weight.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A careful reader without software experience can derive the answer. 'Most changes' removes the complete list, and 'by the number of papers that name it' shows that the weights do not measure effect.",
+      "recommendation": "No change is necessary if the question is meant to test inference from evidence."
+    }
+  ],
+  "verdict": "keep"
+}

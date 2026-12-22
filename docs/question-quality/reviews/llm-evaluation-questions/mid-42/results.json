@@ -1,0 +1,49 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "mid.ts",
+  "seed": "1797970030814",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:08:17.939Z",
+  "results": [
+    {
+      "bank": "llm-evaluation-questions",
+      "file": "mid.ts",
+      "position": 42,
+      "questionKey": "rh0zuPHmocvc",
+      "tags": [
+        "Benchmark Validity",
+        "Label Noise"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks how to estimate the rate of wrong labels in the full benchmark.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question asks if wrong labels caused the lead, not how many labels are wrong."
+        },
+        {
+          "reading": "The question asks where a wrong label is most probable.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question asks about the cause of the lead, and a question that both models missed in the same way does not add to the lead."
+        }
+      ],
+      "inferredObjective": "The player knows that the gap between two models on one test set comes only from the questions where exactly one model scores, so a limited label check starts with those questions.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

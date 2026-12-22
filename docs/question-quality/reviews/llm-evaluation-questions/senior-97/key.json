@@ -1,0 +1,63 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "seed": "1797969394315",
+  "questions": [
+    {
+      "position": 97,
+      "questionKey": "78caFV3xHPZS",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Benchmark Validity",
+        "Test Set Errors"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a test score that is higher than the share of correct labels in the test set.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a senior evaluator of language models",
+        "requiredKnowledge": [
+          "what a test set is",
+          "a score counts the matches with the labels"
+        ],
+        "essentialContext": [
+          "300 of the 10,000 labels are wrong",
+          "the model matches 99 percent of all the labels",
+          "the labels are not corrected"
+        ],
+        "misconceptionTested": "the difference between the score and 100 percent is the error rate of the model",
+        "evidenceClaimIds": [
+          "llm_evaluation-101"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A score of 99 percent means that 1 percent of the answers is wrong.",
+            "whyPlausible": "This is correct for a test set with correct labels.",
+            "whyIncorrect": "The model also matches at least 200 wrong labels, and those answers are wrong too.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A strong model gives the correct answer where the label is wrong.",
+            "whyPlausible": "A good model does contradict some wrong labels.",
+            "whyIncorrect": "The model contradicts only 100 labels in total, so it cannot contradict most of the 300 wrong labels.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Wrong labels always hide correct answers, so the true accuracy is higher.",
+            "whyPlausible": "A wrong label does count a correct answer as an error.",
+            "whyIncorrect": "At most 100 correct answers are hidden, and at least 200 wrong answers count as correct.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

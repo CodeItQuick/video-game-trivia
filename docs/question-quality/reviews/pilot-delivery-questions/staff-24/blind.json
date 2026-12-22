@@ -1,0 +1,31 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "seed": "1797970136480",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "uYblW0j5rtAC",
+      "setup": "You take over a pilot and must make it a production system. Its requirements document gives a target for the response time. It says nothing about reliability. The customer accepted the pilot and reported no outage.",
+      "question": "What do you do first about the reliability of the production system?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask the customer for a target, because the document can omit a need"
+        },
+        {
+          "label": "B",
+          "text": "Use the reliability of the pilot, because the customer accepted it"
+        },
+        {
+          "label": "C",
+          "text": "Set no target, because the document lists the needs of the customer"
+        },
+        {
+          "label": "D",
+          "text": "Use the target of a similar product, because its users are similar"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "explanationKey": "PFfVjlfAZhu9",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"thousands of apps that leaked credentials, hundreds with code-execution injection flaws, and tens with a backdoor\" gives the same order as the marked answer: credentials in the most apps, backdoors in the fewest. The last sentence, about damage, does not change the order of app counts.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The explanation discusses the three problems in the setup and the decision about people (\"Plan the most people for leaked credentials\"). The numbers belong to the cited scan and are not presented as a part of the scenario. It names no answer by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It supports the order with a measured result: a scan of \"over 970,000 public AI apps\" found thousands, hundreds and tens. The question asks for an expected frequency, so the observed counts are the reason, not a repetition of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who put injection flaws first reads \"injection flaws are a real problem, but they were in fewer apps than leaked credentials\", with hundreds against thousands. That directly corrects the strongest wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"A 2026 scan ... found\" marks the finding, and the counts match the evidence. The advice is in the imperative (\"Plan the most people\", \"use its order as a first plan\") and does not read as a result of the scan. \"The scan did not measure why\" stops a causal reading.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year (\"2026\"), the population (\"public AI apps on three platforms, including Hugging Face\") and the single source (\"It is one study\"). It also says to change the plan when the player's own results differ. This covers the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns to plan the most people for leaked credentials, to change the plan when \"your own results differ\", and that the order \"counts apps and not damage\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the public AI apps on several model hubs, the three checks, the confirmed reports and the staffing decision. The explanation adds only a research finding and general knowledge about damage, not a fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

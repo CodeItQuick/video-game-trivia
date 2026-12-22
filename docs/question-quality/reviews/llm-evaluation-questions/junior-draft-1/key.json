@@ -1,0 +1,61 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "junior.ts",
+  "seed": "1797968857192",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "Jwoo1dHthEYZ",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Benchmark Validity",
+        "Vote Quality"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the share of poor votes that is enough to move an arena leaderboard.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior evaluator of language models",
+        "requiredKnowledge": [
+          "what a crowdsourced leaderboard is"
+        ],
+        "essentialContext": [
+          "poor-quality votes moved a model up to five places",
+          "the teammate says that bad votes cannot move the leaderboard"
+        ],
+        "misconceptionTested": "bad votes move a leaderboard only when they are the majority",
+        "evidenceClaimIds": [
+          "llm_evaluation-58"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Bad votes must equal the good votes before a rank changes.",
+            "whyPlausible": "In an election between two sides, half of the votes does decide.",
+            "whyIncorrect": "Ten percent of poor votes was enough to move a model.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A leaderboard breaks only when almost all votes are bad.",
+            "whyPlausible": "A large number of votes does average out some noise.",
+            "whyIncorrect": "Ten percent of poor votes was enough to move a model.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A large minority of bad votes is necessary to move a model.",
+            "whyPlausible": "A shift of five places looks large, so it seems to need many votes.",
+            "whyIncorrect": "The share in the data was 10 percent, a third of this value.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

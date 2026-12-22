@@ -1,0 +1,43 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "qGnkYgzoUKHp",
+      "setup": "A 2025 study of seven vibe coding sessions found that builders waited for the model for more than 20 percent of the time. Your team measures its own sessions and finds 24 percent. A vendor offers a model that answers in half the time, and promises sessions of half the length. The rest of the work does not change.",
+      "question": "How much shorter do you expect a session to become?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 12 percent shorter"
+        },
+        {
+          "label": "B",
+          "text": "About 50 percent shorter"
+        },
+        {
+          "label": "C",
+          "text": "About 24 percent shorter"
+        },
+        {
+          "label": "D",
+          "text": "About 38 percent shorter"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict how much a faster model shortens a vibe coding session from the share of time that builders wait.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a faster step shortens only its own part of the work"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can apply Amdahl's law to a vendor claim: a speedup of one part shortens the whole only in proportion to the share of that part.",
+        "selectedReason": "Only the 24 percent of wait time changes. Half of 24 percent is 12 percent of the session, and the other 76 percent stays the same.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

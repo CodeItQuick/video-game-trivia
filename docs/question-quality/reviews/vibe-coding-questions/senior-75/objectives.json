@@ -1,0 +1,45 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 75,
+      "questionKey": "snqrzI/U5roq",
+      "setup": "An AI model writes the web pages of your team. Blind people must be able to use the pages. An automated accessibility checker, which tests the code against rules, found few faults. You also want to find faults such as the alt text \"a picture on our page\" on a chart of prices.",
+      "question": "Which test of the pages can find faults of this kind?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An accessibility expert reviews the pages with a screen reader"
+        },
+        {
+          "label": "B",
+          "text": "A script checks that no two images share one alt text"
+        },
+        {
+          "label": "C",
+          "text": "A second checker tests the code against a larger set of rules"
+        },
+        {
+          "label": "D",
+          "text": "A tester goes through the pages with the keyboard and no mouse"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a test that finds the accessibility faults of generated interfaces that a syntax checker cannot see.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "blind people use a screen reader",
+          "what alt text is",
+          "a rule for code does not judge the meaning of a text"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a rule-based checker can see that alt text exists but cannot judge if it conveys the content of the image, and that a person who reviews the pages with a screen reader can.",
+        "selectedReason": "The fault is one of meaning. A person must compare the alt text with the chart. A screen reader speaks the alt text, so an expert who reviews with it meets the useless text and can judge it. The other tests look at duplicates, at code rules or at keyboard operation.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

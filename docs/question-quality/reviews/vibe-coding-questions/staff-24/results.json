@@ -1,0 +1,43 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797969403127",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:58:01.501Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 24,
+      "questionKey": "qGnkYgzoUKHp",
+      "tags": [
+        "Iteration & Repair",
+        "Waiting"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The whole session scales with the speed of the model, as the vendor promises.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the wait is 24 percent of the session and that the rest of the work does not change."
+        }
+      ],
+      "inferredObjective": "The player can apply Amdahl's law to a vendor claim: a speedup of one part shortens the whole only in proportion to the share of that part.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

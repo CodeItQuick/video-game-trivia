@@ -1,0 +1,61 @@
+{
+  "bank": "frontend-questions",
+  "file": "senior-frontend.ts",
+  "seed": "1797968856071",
+  "questions": [
+    {
+      "position": 71,
+      "questionKey": "zonX7UbtUh8X",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Rendering & Runtime Performance",
+        "Third-Party Ads"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the share of the page-load workload that third-party ads take.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior frontend developer",
+        "requiredKnowledge": [
+          "what a third-party ad is"
+        ],
+        "essentialContext": [
+          "the study measured the browser workload of page loads",
+          "the study reported a lower limit for the share of the ads"
+        ],
+        "misconceptionTested": "ads take most of the work of a page load",
+        "evidenceClaimIds": [
+          "frontend-102"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Ads are small images, so their cost is almost nothing.",
+            "whyPlausible": "An ad does fill a small part of the page.",
+            "whyIncorrect": "The reported limit was 15 percent, and most of the ad cost was JavaScript.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Ads cost something, but the page itself makes almost all of the work.",
+            "whyPlausible": "The code of the site does take most of the workload.",
+            "whyIncorrect": "The reported limit was more than two times as high.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Ads take most of the work of a page load.",
+            "whyPlausible": "Pages with many ads do feel slow, and people blame the ads.",
+            "whyIncorrect": "The study reported more than 15 percent, and no result as high as half.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

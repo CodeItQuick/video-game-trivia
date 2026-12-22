@@ -1,0 +1,121 @@
+{
+  "questionKey": "Jwoo1dHthEYZ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a 2024 analysis of crowdsourced arena votes, bad votes moved a model by up to five places. What percentage of all the votes was bad in that analysis?",
+  "inferredObjective": "The player knows that a small share of careless or hostile votes is enough to change the ranks on a crowdsourced leaderboard, so a small rank difference is weak evidence.",
+  "givenInformation": [
+    "A teammate claims that bad votes cannot move a crowdsourced arena leaderboard.",
+    "In 2024 data from such an arena, poor-quality votes moved a model up to five places.",
+    "The share of poor-quality votes is one of about 10, 30, 50 or 90 percent."
+  ],
+  "explanationOnly": [
+    "The name of the study and of the arena.",
+    "The cause of the poor votes: apathetic or adversarial voters.",
+    "The reason for the effect: models with close scores swap ranks after a small change in votes."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Adjacent models on an arena leaderboard have close scores, so a small share of noisy votes can move ranks. I also recall a 2024 paper on human evaluation of chatbots that reports about 10 percent poor votes for a change of up to five places. A small share is also the strongest reply to the teammate.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The data is from the 2024 analysis in which about 10 percent of the votes were poor.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The share itself, or a question that asks what follows from the share and not for the share."
+    },
+    {
+      "text": "Models that are near each other on an arena leaderboard have close scores, so few votes can change their order.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The share is the amount that was enough to cause the move of up to five places, not the normal share of poor votes in the arena.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A question that says 'what share of poor votes was enough to cause this move'."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the natural share of poor votes that the arena collected, not for the share that was enough to cause the move.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A question that links the share to the move, for example 'what share of poor votes was enough to cause this move'."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A public arena has anonymous voters with no training, so nearly all votes can be careless, and a move of five places needs a large disturbance.",
+      "assumptions": ["Nearly all voters are careless.", "Ranks resist noise until most votes are bad."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "With 90 percent poor votes, the ranking carries almost no signal, and a model can move much more than five places.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Anonymous crowd work often has a large minority of low-effort responses, and about a third is enough to move close models by several places.",
+      "assumptions": ["The analysis used or found a share of about 30 percent."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Scores of adjacent models are close, so a smaller share already gives a move of this size, and the reported figure is about 10 percent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Good votes outvote bad votes until the two are equal, so a real change in rank needs about half of the votes to be bad.",
+      "assumptions": ["Rank changes need a majority or near-majority of bad votes."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A pairwise rating moves with each vote. It does not need a majority of bad votes, because close models swap ranks after a small change.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Close scores make ranks fragile, so a tenth of the votes is enough to move a model several places. The 2024 result reports this figure.",
+      "assumptions": ["The data is from the 2024 analysis that reports about 10 percent."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the reported result and with the close scores of adjacent models on arena leaderboards.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["poor-quality votes"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks 'What share of the votes was of poor quality?', but the setup gives only the size of the move. A player who knows that close ranks are fragile can expect a small share, but cannot derive 10 percent over 30 percent without a memory of the one analysis.",
+      "recommendation": "Give the share in the setup and ask what the team can conclude from a small rank difference. If the number stays as the answer, ask for the order of size, with options that are farther apart than 10 and 30 percent."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for one statistic to recall. The useful point is that a small share of bad votes can move a rank, and no decision about the leaderboard or the teammate's claim depends on the answer as asked.",
+      "recommendation": "Ask how the result changes the use of the leaderboard, or how it answers the teammate's claim."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'What share of the votes was of poor quality?' can mean the normal share of poor votes in the arena, or the share that was enough to cause the move of five places. The question does not link the share to the move.",
+      "recommendation": "Write 'What share of poor-quality votes was enough to cause this move?'"
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Poor-quality votes' has no definition. A player does not know if it means careless votes, hostile votes, or votes that disagree with experts.",
+      "recommendation": "Add a short definition, for example 'votes from careless or hostile voters'."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,94 @@
+{
+  "questionKey": "T1ASzURvhC1f",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "On the nine-level technology readiness scale, which band of levels is the one where technology that comes from research commonly gets stuck?",
+  "inferredObjective": "The player knows the 'valley of death': the gap between a laboratory proof and an operational system, usually placed at TRL 4 to 7.",
+  "givenInformation": [
+    "A funder expects smooth progress for a new research technology.",
+    "Technology readiness levels run from 1 (basic principles) to 9 (proven in operation).",
+    "The question asks where research technology often stalls."
+  ],
+  "explanationOnly": [
+    "The name 'valley of death'.",
+    "Levels 4 to 7 cover laboratory validation, validation in a relevant environment, and prototype demonstration.",
+    "Research funds usually stop before these levels, and commercial funds usually start after them."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The middle levels are the transition from laboratory validation to a prototype in an operational environment. Research funding ends there and commercial funding has not started, so this is the usual location of the 'valley of death'.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Levels 4 to 7 cover the move from laboratory validation to a prototype in an operational environment.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "'Stall' refers to the known funding and transition gap between research and commercial use.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A system that is complete and qualified can still fail to find a buyer or to pass from a pilot to routine operation.",
+      "assumptions": ["The stall is a failure of adoption, not a failure of development."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Technology at levels 8 and 9 is already complete and qualified or proven in operation. The known gap for research technology comes before that point.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The work is too applied for research funds and too risky for commercial funds. It also needs engineering, integration and a realistic test environment that a research group often lacks.",
+      "assumptions": ["Levels 4 to 7 are the transition from laboratory to operational prototype."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "This band is the usual location of the 'valley of death' in the literature on technology transition.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Many concepts never get an experimental proof, so a large number of ideas end at the concept stage.",
+      "assumptions": ["The count of abandoned ideas defines where technology stalls."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Levels 2 and 3 are normal research work that research grants pay for. The recognized gap starts after the proof of concept.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Most basic research never leads to an application.",
+      "assumptions": ["Basic research that has no application counts as a stalled technology."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "At level 1 only basic principles are observed, so there is not yet a technology that can stall.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Levels 4-7' covers four levels. The other answers cover two, two and one. The widest band is the most likely to contain the stall, and it is also the middle of the scale, so a player can pick it with no knowledge. 'Level 1' is singular, but the question asks for 'levels', which also weakens that answer.",
+      "recommendation": "Make the bands closer in width, for example merge 'Level 1' and 'Levels 2-3' into 'Levels 1-3' and replace the free answer, or name each band by its stage of work and not by its numbers."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a number range to recall. The setup has a funder who 'expects smooth progress', but the question does not use the funder and no decision depends on the answer.",
+      "recommendation": "Connect the question to the funder, for example ask at which levels the funder must plan for a stall."
+    }
+  ],
+  "verdict": "reword"
+}

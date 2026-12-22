@@ -1,0 +1,17 @@
+{
+  "bank": "frontend-questions",
+  "file": "senior-frontend.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 71,
+      "questionKey": "ENa2hx3tPSmH",
+      "claimIds": [
+        "frontend-102"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

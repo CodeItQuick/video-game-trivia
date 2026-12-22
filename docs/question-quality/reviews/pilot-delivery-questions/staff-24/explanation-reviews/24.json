@@ -1,0 +1,55 @@
+{
+  "explanationKey": "oHf4tL6HjdWr",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The first sentence, \"A document that says nothing about reliability does not show that reliability is unimportant\", supports the marked answer. The last sentence, \"ask about each quality requirement that the document does not mention\", tells the player to do the same thing. No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The explanation discusses the silent document, the reliability of the pilot and a similar product. The player sees each of these in the setup or the answers. It names no answer by a letter or a position. The survey numbers are a research finding and not a part of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason and not only a repetition: more than 22 percent of the respondents \"did not document requirements of this kind that they called important\". Thus a silent document can hide a real need, and the customer is the person to ask.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the reliability of the pilot, because the setup says that the customer accepted the pilot and reported no outage. The explanation answers it: \"The reliability of the pilot shows what a small trial reached, and not what production needs.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The survey result has its own sentences and agrees with the claim in the evidence. The explanation then marks the advice as the author's: \"The question to the customer is a conclusion from this result.\" The sentences about the pilot and the similar product do not read as survey results.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year and the size, \"A 2019 survey with 398 responses\", and the scope, \"requirements work in general, and not about pilots\". The name of the survey is absent, but the name does not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"At a handover, ask about each quality requirement that the document does not mention.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that the document \"says nothing about reliability\" and that the player takes over a pilot for production. The words \"small trial\" describe what a pilot usually is, and \"can serve users who accept more downtime\" is a general possibility. The answer needs no new fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

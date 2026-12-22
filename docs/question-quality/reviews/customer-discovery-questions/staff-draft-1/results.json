@@ -1,0 +1,59 @@
+{
+  "bank": "customer-discovery-questions",
+  "file": "staff.ts",
+  "seed": "1797968853804",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.457Z",
+  "results": [
+    {
+      "bank": "customer-discovery-questions",
+      "file": "staff.ts",
+      "position": 73,
+      "questionKey": "pscrHW569MWZ",
+      "tags": [
+        "Stakeholders & Users",
+        "Requirements Change"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.72,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The review is the one that kept only a handful of papers on the causes of requirements change.",
+          "resolvedBy": "The authors or the title of the 2012 review."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The review is the one that kept only a handful of papers on the causes of requirements change.",
+          "resolvedBy": "The authors or the title of the 2012 review."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the number of candidate papers that the search returned before the selection.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The words \"with such data\" limit the count to papers with empirical data on causes."
+        }
+      ],
+      "inferredObjective": "The player recalls the paper count of one review. The probable intent is that the player knows how thin the empirical evidence on the causes of requirements change is.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

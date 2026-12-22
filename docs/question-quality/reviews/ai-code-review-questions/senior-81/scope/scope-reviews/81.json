@@ -1,0 +1,54 @@
+{
+  "questionKey": "njSUgVEaCU3d",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The setup describes \"107,000 merges of agent pull requests\". The colleague applies the result to the agent pull requests of the team.",
+      "inEvidence": "The claim covers \"107,000 simulated merges\" of agent pull requests. The boundary gives 142,000 agentic pull requests from 59,000 repositories.",
+      "standing": "match",
+      "explanation": "The setup names the same artifacts and the same number of merges. The team of the colleague is one specific case of agent pull requests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "\"A study simulated 107,000 merges\" and git reported a conflict or no conflict. The colleague wants to merge automatically when git reports no conflict.",
+      "inEvidence": "The boundary says \"deterministic merge simulation\". The claim sorts the merges by textual conflict.",
+      "standing": "match",
+      "explanation": "The setup says that the merges were simulated, and it uses the same split between conflict and no conflict. The automatic merge is the proposal of the colleague, and the question does not present it as a studied situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The study measured conflicts that git reports. The correct answer says that the test failure rate after a merge without a conflict is still missing.",
+      "inEvidence": "The claim measures \"textual merge conflicts\" only. It gives no result about tests or about the behavior of the merged code.",
+      "standing": "match",
+      "explanation": "The question keeps the measured outcome apart from the safety conclusion of the colleague. The correct answer names a measure that the claim does not contain, and it presents that measure as missing. It does not state a value for it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "28 percent of the merges had a conflict, and \"the other 72 percent\" had none. The question does not accept that no conflict means safe.",
+      "inEvidence": "The claim says that 27.67 percent of the simulated merges conflicted. It says nothing about the safety of the rest.",
+      "standing": "match",
+      "explanation": "The number 28 is the rounded value of 27.67, and 72 is the remainder. The question states no cause and no effect that the claim does not give.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that the merges were simulated and that git reported the conflicts. It does not name the period or the single dataset.",
+      "inEvidence": "The boundary names 2025-26 agents, one dataset study and a deterministic merge simulation.",
+      "standing": "match",
+      "explanation": "The limit that decides the answer is that only textual conflicts were counted, and the question rests on that limit. The period and the single dataset do not change which number is missing.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports \"28 percent\" as the result of one study. The question asks which number the colleague \"still\" needs.",
+      "inEvidence": "The grade is moderate, and the boundary says \"one dataset study\".",
+      "standing": "match",
+      "explanation": "The setup attributes the number to \"a study\" and does not make it a general rate. The question teaches caution about a conclusion, and it does not claim that merges without a conflict fail.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "bank": "ai-security-questions",
+  "file": "mid.ts",
+  "seed": "1797970005973",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:08:16.623Z",
+  "results": [
+    {
+      "bank": "ai-security-questions",
+      "file": "mid.ts",
+      "position": 97,
+      "questionKey": "yHDbt0Rlk+ZS",
+      "tags": [
+        "Model Supply Chain",
+        "Hub Apps"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The conclusion is about only the hub apps that the team copied, so their rate is missing.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The conclusion says \"hub apps\" without a limit directly after the scan of hub apps. Also, the setup gives no rate for the team's own apps, so A alone does not complete the comparison in this reading either."
+        }
+      ],
+      "inferredObjective": "The player sees that a rate for one group does not support a comparison, and that the same rate for the other group (the baseline) is necessary.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

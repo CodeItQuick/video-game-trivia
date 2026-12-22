@@ -1,0 +1,31 @@
+{
+  "bank": "frontend-questions",
+  "file": "frontend-developer.ts",
+  "seed": "1797969447908",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "ulTLNJsNPd9i",
+      "setup": "Your search page sends a new request while the user types. The page shows each reply when it arrives. Some users see results for an earlier search text, and you never see this on the office network. A study found that the network latency of real users often varied by more than 100 ms.",
+      "question": "Which change stops the wrong results for these users?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Move the search server closer to the users"
+        },
+        {
+          "label": "B",
+          "text": "Send a request again if its reply takes over 100 ms"
+        },
+        {
+          "label": "C",
+          "text": "Ignore a reply that does not match the current search text"
+        },
+        {
+          "label": "D",
+          "text": "Send a request only after a typing pause of 50 ms"
+        }
+      ]
+    }
+  ]
+}

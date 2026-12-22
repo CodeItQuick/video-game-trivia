@@ -1,0 +1,54 @@
+{
+  "questionKey": "jlsThSOiH13q",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A public leaderboard where people vote for the better of two model answers, and two models on it in fourth and sixth place.",
+      "inEvidence": "An open preference leaderboard, with Chatbot Arena-style data from 2024.",
+      "standing": "match",
+      "explanation": "The setup describes the same type of system: \"people vote for the better of two model answers\" is an open preference leaderboard. The two models are one specific case on it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "In 2024 data from the leaderboard, 10 percent of all votes were of poor quality. The team now compares two models that are two places apart.",
+      "inEvidence": "10 percent of poor-quality votes, in Chatbot Arena-style data from 2024.",
+      "standing": "match",
+      "explanation": "The setup gives the share of poor votes and the year as the claim gives them. It does not say that the current share is 10 percent, and the answer says only that poor votes \"can\" explain the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The change in leaderboard place, applied to a gap of two places.",
+      "inEvidence": "The number of places that a model moved: up to 5.",
+      "standing": "match",
+      "explanation": "Both are about places on the leaderboard. A gap of two places is inside the measured movement of up to five. The claim did not study a team's own test, but the answer gives that test as the action that follows from an uncertain rank, not as a measured result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Poor votes can cause a difference in place between two models.",
+      "inEvidence": "A small share of bad votes can move the leaderboard.",
+      "standing": "match",
+      "explanation": "In both, the poor votes are the cause and the change in place is the effect. The answer \"poor votes can explain the gap\" keeps this direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names 2024 data, the 10 percent share and a maximum of five places.",
+      "inEvidence": "Chatbot Arena-style data, 2024. The 2025 results are about targeted votes in an offline Arena and rigged votes among 1.7 million historical votes.",
+      "standing": "match",
+      "explanation": "The setup keeps the limits that change the answer: \"In 2024 data from it\", \"as many as five places\" and \"10 percent of all votes\". The 2025 limits are about targeted and rigged votes, which the question does not mention.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Poor votes \"can explain\" the gap, so the team must test both models.",
+      "inEvidence": "Bad votes \"can move\" a leaderboard, by \"up to 5 places\". The grade is strong.",
+      "standing": "match",
+      "explanation": "The word \"can\" in the answer has the same strength as \"can\" in the claim. The question does not say that poor votes caused this gap, or that the two models are equal.",
+      "suggestedFix": ""
+    }
+  ]
+}

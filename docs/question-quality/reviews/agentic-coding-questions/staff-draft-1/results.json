@@ -1,0 +1,52 @@
+{
+  "bank": "agentic-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797968822640",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:48.999Z",
+  "results": [
+    {
+      "bank": "agentic-coding-questions",
+      "file": "staff.ts",
+      "position": 49,
+      "questionKey": "ZdUPXKwi4/i+",
+      "tags": [
+        "Agent Loops & Tools",
+        "Task Length"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "comparison-undecided",
+          "text": "most often: The share of the tasks in each group that the agents complete. The text does not say share or count.",
+          "resolvedBy": "The words \"highest success rate\" or \"largest share\" in the question."
+        }
+      ],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Which group gives the largest count of completed tasks? This depends on how many tasks of each length the backlog holds.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The words \"highest success rate\" or \"largest share\" in the question."
+        }
+      ],
+      "inferredObjective": "The player knows that agent success falls as the human time for a task rises, and can use task length to decide what to delegate.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "questionKey": "eYK8RfdvHTid",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A cloud provider replaced manual buffer pool sizes with automatic sizes for each instance, across about ten thousand OLTP databases. The question asks what share of memory this saved while response times stayed within their limits.",
+  "inferredObjective": "The player knows the approximate size of the memory saving that one published fleet-wide buffer pool tuning project reported.",
+  "givenInformation": [
+    "The fleet has ten thousand cloud OLTP database instances.",
+    "Each instance has a manually configured buffer pool.",
+    "One provider tuned the pools of such a fleet automatically, instance by instance.",
+    "The saving counts only within response-time limits."
+  ],
+  "explanationOnly": [
+    "The name of the provider and of the tuning system (I recall Alibaba and iBTune).",
+    "The method: it finds a tolerable miss ratio from similar instances and predicts the response time before a change."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall that the iBTune work at Alibaba reported a memory saving of about 17 percent on about ten thousand OLTP instances, with response times still acceptable. The size is also plausible: manual pools are often too large, but the response-time limit prevents a very large cut.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The provider is the one in the published iBTune work, and not another provider with a different result.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the provider or the study, or facts about the fleet that fix the size of the saving."
+    },
+    {
+      "text": "The manual pools were moderately too large at the start, and not several times too large.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The baseline: how much larger the manual pools were than the working sets, or the hit ratios before the tuning."
+    },
+    {
+      "text": "The saving is a share of the total buffer pool memory of the tuned fleet.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tuning kept response times within the limits.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the saving on the most oversized instances, not on the whole fleet.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The words \"across the fleet\" in the question."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Teams set manual pools for the worst case and rarely reduce them. An OLTP working set is often much smaller than the pool, so half of the memory can go with few extra misses.",
+      "assumptions": ["Most manual pools were at least twice the necessary size."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The published result for a fleet of this description is about 17 percent. A cut of half across a mixed fleet includes many instances whose response time depends on the pool.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Many cloud instances are almost idle, so an automatic tuner can take most of their memory.",
+      "assumptions": ["Almost all instances are idle or have very small working sets."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A cut of 80 percent across active OLTP instances increases disk reads and breaks response-time limits on many of them. The reported figure is far lower.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Response-time limits are strict and operators already tuned the pools by hand, so little memory is left to recover.",
+      "assumptions": ["The manual settings were already near the optimum."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Manual settings on ten thousand instances are usually defaults or templates, so they are not near the optimum. The reported figure is much larger than 2 percent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Manual pools leave real slack, but the response-time limit restricts the cut. A saving of about one sixth fits both facts and agrees with the published result.",
+      "assumptions": ["The provider is the one in the published work on about ten thousand OLTP instances."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the reported result for a fleet of this size and type.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only \"One provider\" and \"manually configured\". It does not say how oversized the manual pools were. A person who knows buffer pools cannot tell 17 percent from 50 percent without that baseline, unless the person remembers the study.",
+      "recommendation": "Add one fact about the baseline, for example how much slack the manual pools had or how many of the instances could shrink."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How much memory did the tuning save\" asks for one reported number. The setup puts the player in charge of a fleet, but the question asks about the past result of another provider and no decision depends on it.",
+      "recommendation": "Connect the figure to the fleet of the player, for example ask which saving to put in the capacity plan on the basis of that result."
+    },
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "\"How much memory did the tuning save\" does not say if the figure is for the whole fleet or for a typical oversized instance. The phrase \"instance by instance\" permits the second reading.",
+      "recommendation": "Add \"across the fleet\" to the question."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,31 @@
+{
+  "bank": "api-design-questions",
+  "file": "principal-api-architect.ts",
+  "seed": "1797968826722",
+  "questions": [
+    {
+      "position": 68,
+      "questionKey": "cbULYzHr/7uJ",
+      "setup": "Tests in 2017 and 2018 loaded 40 realistic pages. Naive HTTP/2 stream prioritization in some browsers slowed visual load times.",
+      "question": "How much slower was the median visual load?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 2%"
+        },
+        {
+          "label": "B",
+          "text": "Over 25%"
+        },
+        {
+          "label": "C",
+          "text": "About 10%"
+        },
+        {
+          "label": "D",
+          "text": "About 5%"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 97,
+      "questionKey": "78caFV3xHPZS",
+      "setup": "A 2021 audit estimated that at least 3.3 percent of the labels in ten common test sets are wrong. You check your own test set of 10,000 examples and find 300 wrong labels. You did not correct them yet. A new model matches 99 percent of all the labels.",
+      "question": "What does this result show about the new model?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is correct on more examples than its score says"
+        },
+        {
+          "label": "B",
+          "text": "It repeats the error on most examples with a wrong label"
+        },
+        {
+          "label": "C",
+          "text": "It is correct on most examples with a wrong label"
+        },
+        {
+          "label": "D",
+          "text": "It is wrong on about 1 percent of the examples"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a test score that is higher than the share of correct labels in the test set.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a test set is",
+          "a score counts the matches with the labels"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a score above the share of correct labels means agreement with wrong labels, so a very high score on a noisy test set is not evidence of true accuracy.",
+        "selectedReason": "The model disagrees with only 100 of the 10,000 labels. Even if all 100 disagreements fall on wrong labels, the model still matches at least 200 of the 300 wrong labels. It thus gives the wrong answer of the label on at least two thirds of them.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

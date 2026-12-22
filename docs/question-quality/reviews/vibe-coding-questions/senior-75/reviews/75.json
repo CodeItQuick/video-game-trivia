@@ -1,0 +1,116 @@
+{
+  "questionKey": "snqrzI/U5roq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A rule-based accessibility checker found few faults on pages that an AI model wrote. Which further test can find a fault where the alt text is present but tells a blind user nothing useful about the image?",
+  "inferredObjective": "The player knows that a rule-based checker can see that alt text exists but cannot judge if it conveys the content of the image, and that a person who reviews the pages with a screen reader can.",
+  "givenInformation": [
+    "An AI model writes the web pages.",
+    "Blind people must be able to use the pages.",
+    "An automated checker that tests the code against rules found few faults.",
+    "The target fault is alt text that is present but does not describe the content, such as \"a picture on our page\" on a chart of prices."
+  ],
+  "explanationOnly": [
+    "The share of accessibility faults that automated checkers can find.",
+    "The accessibility guideline that asks for a text alternative with an equivalent purpose.",
+    "The name of a study that compared automated checks with expert or screen reader reviews."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The fault is one of meaning. A person must compare the alt text with the chart. A screen reader speaks the alt text, so an expert who reviews with it meets the useless text and can judge it. The other tests look at duplicates, at code rules or at keyboard operation.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A screen reader speaks the alt text of an image.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The expert can learn what the image shows, by sight or from the page or its data, and so can compare it with the alt text.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A rule-based checker does not judge if alt text matches the meaning of an image.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The fault to find is alt text that is present and has no useful meaning.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Faults of this kind\" means generic alt text phrases, which a larger rule set can hold in a list of suspicious phrases.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup gives the phrase as one example (\"faults such as\") and names the image, a chart of prices. The fault is therefore the mismatch between text and content, and a list of phrases does not find that in general."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The expert hears what a blind user hears, and can judge that \"a picture on our page\" says nothing about the prices in the chart.",
+      "assumptions": [
+        "A screen reader speaks alt text.",
+        "The expert knows or can find out what the image shows."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only test in which a person judges the meaning of the alt text.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Generic alt text from a model often repeats, so two images with the same text are a cheap signal of text that describes neither.",
+      "assumptions": [
+        "The same generic text occurs on two or more images."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup shows the text on one chart. A useless text that occurs once passes the script, and the script does not judge meaning.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Checkers differ in their rules, and some flag suspicious alt text such as \"image\" or \"picture of\". A larger set can find what the first checker missed.",
+      "assumptions": [
+        "The larger set has a rule for suspicious phrases, and that rule matches this phrase."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A rule can match a known phrase, but it does not compare the text with the content of the chart. Most faults of this kind pass, so the expert review is better.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Many blind people use a keyboard and not a mouse, so a keyboard test is a real manual accessibility test that finds faults a checker misses.",
+      "assumptions": [
+        "The tester meets the alt text during the keyboard test."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A keyboard test finds faults of focus and operation. Without a screen reader it does not expose the alt text, and a chart image usually receives no focus.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says \"Blind people must be able to use the pages\", and only answer A names an \"accessibility expert\" and a \"screen reader\". A reader with no software experience can match these words and pick A without knowing why a rule-based checker misses the fault.",
+      "recommendation": "Remove the word \"accessibility\" from answer A, for example \"An expert reviews the pages with a screen reader\"."
+    }
+  ],
+  "verdict": "keep"
+}

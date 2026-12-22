@@ -1,0 +1,17 @@
+{
+  "bank": "api-design-questions",
+  "file": "principal-api-architect.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 68,
+      "questionKey": "4YxWbWPhALQb",
+      "claimIds": [
+        "api_design-95"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

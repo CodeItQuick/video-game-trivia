@@ -1,0 +1,31 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "mid.ts",
+  "seed": "1797968857800",
+  "questions": [
+    {
+      "position": 42,
+      "questionKey": "fEBZKvDXs/yW",
+      "setup": "Annotators disagree on some labels of your benchmark. A 2024 audit reported how far such label noise moved ChatGPT's estimated performance on commonsense benchmarks.",
+      "question": "Which lower limit did the audit report for that movement?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "50 percent"
+        },
+        {
+          "label": "B",
+          "text": "20 percent"
+        },
+        {
+          "label": "C",
+          "text": "4 percent"
+        },
+        {
+          "label": "D",
+          "text": "0.1 percent"
+        }
+      ]
+    }
+  ]
+}

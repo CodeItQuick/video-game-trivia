@@ -1,0 +1,28 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "questions": [
+    {
+      "position": 30,
+      "questionKey": "fEABmz8XBw+g",
+      "explanationKey": "Zyh7ufQum36J",
+      "setup": "A client wants stronger passwords. Its plan removes the required digit and symbol from the password policy, and the minimum stays at eight characters. The client bases the plan on studies of password policies. In the studies, policies that emphasize length gave stronger and more usable passwords than policies that emphasize digits and symbols. The length policies had minimums of 12 to 16 characters.",
+      "question": "Do the studies show that this plan gives stronger passwords?",
+      "correctAnswer": "No, because the plan does not increase the minimum length",
+      "wrongAnswers": {
+        "a": "Yes, because the plan removes the required digit and symbol",
+        "b": "Yes, because people choose longer passwords without such rules",
+        "e": "No, because strong passwords need a digit and a symbol"
+      },
+      "explanation": "Lab and online studies found that policies that emphasize length gave stronger and more usable passwords than policies that emphasize character classes, such as digits and symbols. The length policies had minimums of 12 to 16 characters. The plan of the client keeps eight characters, so it is not a policy of the kind that did well. That the result does not transfer to this plan is our conclusion, because the finding is about longer minimums. The strongest wrong answer gives the credit to the removal of the digit and the symbol. That removal alone adds no length. When you remove character rules, raise the minimum length in the same change.",
+      "evidence": [
+        {
+          "claimId": "security-28",
+          "claim": "Password policies emphasising length produce passwords that are both stronger and more usable than policies emphasising character-class complexity",
+          "grade": "strong",
+          "boundary": "Lab and online studies of policy variants; length policies had minimums of 12 to 16 characters"
+        }
+      ]
+    }
+  ]
+}

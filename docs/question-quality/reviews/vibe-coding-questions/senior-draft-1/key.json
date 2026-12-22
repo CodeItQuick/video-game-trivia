@@ -1,0 +1,63 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1797968831185",
+  "questions": [
+    {
+      "position": 75,
+      "questionKey": "+Fc31nhOD167",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Violation Count"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how many semantic accessibility violations generated interfaces hold, to decide if automated checks are enough.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior developer who uses generated code",
+        "requiredKnowledge": [
+          "what an accessibility check is",
+          "what alt text is"
+        ],
+        "essentialContext": [
+          "the analysis covered 300 interfaces from three commercial models",
+          "the count is of semantic violations",
+          "the count is the total for all the interfaces"
+        ],
+        "misconceptionTested": "generated interfaces that pass automated checks hold almost no accessibility violations",
+        "evidenceClaimIds": [
+          "vibe_coding-73"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Commercial models almost never write a semantic violation.",
+            "whyPlausible": "The generated interfaces often look finished and pass the automated checks.",
+            "whyIncorrect": "The analysis found 541 violations in the 300 interfaces.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Only a few of the interfaces hold a semantic violation.",
+            "whyPlausible": "A model that saw many good pages can seem to know the accessibility rules.",
+            "whyIncorrect": "The analysis found about ten times as many violations.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each interface holds many semantic violations.",
+            "whyPlausible": "Many people expect poor accessibility from generated code.",
+            "whyIncorrect": "The 541 violations are almost two for each interface, not more than ten.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

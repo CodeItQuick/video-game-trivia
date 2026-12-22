@@ -1,0 +1,17 @@
+{
+  "bank": "ai-workflow-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 34,
+      "questionKey": "GUWuYLdZlghp",
+      "claimIds": [
+        "ai_workflow-105"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

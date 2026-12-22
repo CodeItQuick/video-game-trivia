@@ -1,0 +1,55 @@
+{
+  "explanationKey": "PDygLNW7cDYx",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"So a rate of 14 percent is common, and a target near zero does not agree with the evidence\" supports the marked answer that the target was unrealistic. No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The 14 percent, the 10 percent, the target near zero and the missing measurement before the course are all in the setup. \"The strongest wrong answer reads 10 percent as a pass mark\" describes a displayed answer by its content, and not by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: the review found susceptibility \"commonly above 10 percent after awareness training\", so 14 percent is an ordinary result and a target near zero conflicts with the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked \"The course failed, because the rate is above 10 percent\" learns that 10 percent is not a pass mark: \"The review reports what commonly remains, and not what a good course reaches.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The finding is attributed with \"The systematic review found\", and the conclusion starts with \"So\". The advice \"Measure before and after a course, and plan other controls\" is an instruction and is not presented as a result. No claim goes past the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the boundary: \"The thresholds vary by study and by what counts as susceptibility, so the review does not give an exact limit for your test.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns what to do: \"Measure before and after a course, and plan other controls for the risk that remains.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the rate after the course, the expectation near zero, the review finding and \"Nobody measured the rate before the course\". The explanation adds no new fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

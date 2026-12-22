@@ -1,0 +1,28 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 25,
+      "questionKey": "NTY48bqqWnUN",
+      "explanationKey": "PFfVjlfAZhu9",
+      "setup": "Your security team will scan the public AI apps on several model hubs. One check looks for leaked credentials. One check looks for injection flaws, where the app runs the input of an attacker as code. One check looks for planted backdoors, which are hidden code that gives an attacker access. Each check reports only confirmed problems. You must decide how many people handle the reports of each check.",
+      "question": "Which result do you plan for?",
+      "correctAnswer": "Leaked credentials in the most apps, backdoors in the fewest",
+      "wrongAnswers": {
+        "a": "Injection flaws in the most apps, backdoors in the fewest",
+        "b": "Leaked credentials in the most apps, injection flaws in the fewest",
+        "e": "Each of the three problems in about the same number of apps"
+      },
+      "explanation": "Plan the most people for leaked credentials. A 2026 scan of over 970,000 public AI apps on three platforms, including Hugging Face, found thousands of apps that leaked credentials, hundreds with code-execution injection flaws, and tens with a backdoor. So injection flaws are a real problem, but they were in fewer apps than leaked credentials. The scan did not measure why. It is one study, so use its order as a first plan, and change the plan when your own results differ. The order counts apps and not damage: one backdoor can still need more work than one leaked key.",
+      "evidence": [
+        {
+          "claimId": "ai_security-140",
+          "claim": "AI apps hosted on model hubs are an attack surface of their own: a scan of over 970,000 public AI apps found thousands leaking credentials, hundreds with code-execution injection flaws, and tens with embedded backdoors",
+          "grade": "moderate",
+          "boundary": "One 2026 study across three platforms, including Hugging Face"
+        }
+      ]
+    }
+  ]
+}

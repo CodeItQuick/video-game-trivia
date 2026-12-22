@@ -1,0 +1,44 @@
+{
+  "bank": "frontend-questions",
+  "file": "principal-frontend.ts",
+  "seed": "1797970026789",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:08:16.031Z",
+  "results": [
+    {
+      "bank": "frontend-questions",
+      "file": "principal-frontend.ts",
+      "position": 96,
+      "questionKey": "r8W5VDGPmc/2",
+      "tags": [
+        "Load & Field Performance",
+        "Network Latency"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The clicks wait behind upload data inside one shared TCP connection, not in the buffer of the link.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the clicks show such a delay, which refers to packets that wait in the buffers of the link."
+        }
+      ],
+      "inferredObjective": "The player knows that a bulk upload that saturates a link builds a standing queue that delays all traffic on that link, and that the cure is to keep the sending rate below the capacity so the queue does not form.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity",
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

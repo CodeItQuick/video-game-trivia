@@ -1,0 +1,31 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "junior.ts",
+  "seed": "1797968857192",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "Jwoo1dHthEYZ",
+      "setup": "A teammate says bad votes cannot move a crowdsourced arena leaderboard. In 2024 data from such an arena, poor-quality votes moved a model up to five places.",
+      "question": "What share of the votes was of poor quality?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 90 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 30 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 50 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 10 percent"
+        }
+      ]
+    }
+  ]
+}

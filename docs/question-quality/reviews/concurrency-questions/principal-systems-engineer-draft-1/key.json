@@ -1,0 +1,61 @@
+{
+  "bank": "concurrency-questions",
+  "file": "principal-systems-engineer.ts",
+  "seed": "1797968827282",
+  "questions": [
+    {
+      "position": 15,
+      "questionKey": "miIFdYw+GCLU",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Locks & Deadlock",
+        "Transactional Memory"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the share of concurrency bugs that transactional memory does not fix.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a principal systems engineer",
+        "requiredKnowledge": [
+          "what a critical section is"
+        ],
+        "essentialContext": [
+          "transactional memory runs critical sections as transactions",
+          "the bugs are from three programs"
+        ],
+        "misconceptionTested": "transactional memory fixes almost all concurrency bugs",
+        "evidenceClaimIds": [
+          "concurrency-24"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Transactional memory fixes almost all concurrency bugs.",
+            "whyPlausible": "It removes the need to choose and order locks, which causes many bugs.",
+            "whyIncorrect": "It did not fit 29 percent of the studied bugs.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Transactional memory fails for most bugs, because most critical sections do I/O.",
+            "whyPlausible": "A transaction that does I/O is difficult to undo.",
+            "whyIncorrect": "The cases that it did not fit were 29 percent, which is less than half.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Transactional memory is a research idea that fixes almost no real bug.",
+            "whyPlausible": "Few production systems use it.",
+            "whyIncorrect": "The study ruled it out for only 29 percent of the bugs.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

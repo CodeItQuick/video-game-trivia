@@ -1,0 +1,45 @@
+{
+  "bank": "frontend-questions",
+  "file": "principal-frontend.ts",
+  "questions": [
+    {
+      "position": 96,
+      "questionKey": "r8W5VDGPmc/2",
+      "setup": "Your web app uploads videos in the background. A study of real users found that packets waiting in the buffers of a busy internet link added over 200 ms in the median. Your clicks show such a delay, but only when an upload uses the full capacity of the user's link. Your users accept slower uploads.",
+      "question": "Which change removes the extra delay of the clicks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Split each upload across several parallel TCP connections"
+        },
+        {
+          "label": "B",
+          "text": "Keep the upload speed below the capacity of the internet link"
+        },
+        {
+          "label": "C",
+          "text": "Move the server from 30 ms to 10 ms away from the users"
+        },
+        {
+          "label": "D",
+          "text": "Send the clicks over a separate TCP connection on the same link"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a change that removes the queueing delay that an upload adds to other requests.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what network latency is",
+          "what a median is",
+          "the connections of one user share the internet link"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a bulk upload that saturates a link builds a standing queue that delays all traffic on that link, and that the cure is to keep the sending rate below the capacity so the queue does not form.",
+        "selectedReason": "The delay is a queue in the buffer of the link, and it exists only when the upload saturates the link. An upload rate below the capacity lets the buffer stay almost empty, so the clicks do not wait. The cost is a slower upload, which the users accept.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

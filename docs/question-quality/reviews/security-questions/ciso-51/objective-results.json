@@ -1,0 +1,20 @@
+{
+  "bank": "security-questions",
+  "file": "ciso.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 51,
+      "questionKey": "xDzfvIgF7LiI",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose a measurement of what employees learned, and not of completion. The blind review names the rejected measures too, which is the same concept in more detail. The player chooses a measurement for a report, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The statement is that employees 'know what the course taught', and everyday experience says that a quiz tests knowledge. Time, incidents and reported confidence are plainly not knowledge, so no security or training knowledge is necessary.",
+          "suggestedFix": "Replace a weak answer, such as the time on each part of the course, with a closer measure, such as the share of employees who report a simulated phishing message. The player must then separate knowledge from behavior."
+        }
+      ]
+    }
+  ]
+}

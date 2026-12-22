@@ -1,0 +1,62 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797969402415",
+  "questions": [
+    {
+      "position": 15,
+      "questionKey": "RbflxhBSRMPG",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Function to Application"
+      ],
+      "intent": {
+        "learningObjective": "Choose a trial of whole applications when the known scores are for single functions.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer who uses generated code",
+        "requiredKnowledge": [
+          "what a coding benchmark is"
+        ],
+        "essentialContext": [
+          "the models will generate whole apps from a description",
+          "the known scores are for single functions",
+          "no model of 16 scored above 45 percent on whole applications"
+        ],
+        "misconceptionTested": "the model that leads the function-level benchmarks builds the better app",
+        "evidenceClaimIds": [
+          "vibe_coding-43"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The model that leads the coding benchmarks builds the better app.",
+            "whyPlausible": "The two scores are close, and a harder set does separate the models.",
+            "whyIncorrect": "A better score on single functions does not carry over to whole applications.",
+            "evidenceClaimId": "vibe_coding-64"
+          },
+          {
+            "optionId": "b",
+            "misconception": "An app is only the sum of its functions.",
+            "whyPlausible": "The functions come from a real app of the team.",
+            "whyIncorrect": "A person already divided the app into functions, so the trial leaves out the work of a whole app.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A model that understands an app can also build one.",
+            "whyPlausible": "The trial does use the code of a whole app.",
+            "whyIncorrect": "The team needs a model that builds apps, and the trial measures how well it reads finished code.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

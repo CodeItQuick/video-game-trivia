@@ -1,0 +1,128 @@
+{
+  "questionKey": "miIFdYw+GCLU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study took real concurrency bugs from three programs and checked which ones transactional memory can fix. The question asks what percentage of those bugs transactional memory leaves unfixed.",
+  "inferredObjective": "The player knows that transactional memory fixes most, but not all, real concurrency bugs, and knows the approximate size of the part that remains.",
+  "givenInformation": [
+    "Transactional memory runs critical sections as transactions.",
+    "A teammate expects it to fix all concurrency bugs.",
+    "A study covered the bugs of three programs.",
+    "The question asks for the share of the studied bugs that it does not fix."
+  ],
+  "explanationOnly": [
+    "The name and year of the study",
+    "The names of the three programs and the number of bugs",
+    "The types of bug that transactional memory does not fix, such as order violations and critical sections with I/O or long waits"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a study of about 60 bugs in Mozilla, Apache and MySQL in which transactional memory fixed about 70 percent. That leaves about 30 percent. The figure also agrees with the mechanism: transactions remove atomicity violations and many deadlocks, but they do not enforce an order between threads.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study is the one that applied transactional memory to about 60 bugs in three programs, and not another study of real concurrency bugs with a different result.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the study, or its programs and the number of bugs"
+    },
+    {
+      "text": "A bug counts as fixed when transactional memory can be used to correct it, also when the fix needs programmer work or is not the simplest fix.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what the study counted as a fix"
+    },
+    {
+      "text": "Transactions give atomicity and isolation, but they do not enforce an order between threads.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The study is the well-known survey of about 105 real concurrency bugs, in which transactional memory clearly helped with only about 40 percent. That survey covered four programs, but the text does not name the study, and few players remember the program count.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The name of the study or of its programs"
+    },
+    {
+      "reading": "Only bugs that transactional memory fixes directly, with no extra work or concern, count as fixed.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement of what the study counted as a fix"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Most concurrency bugs are errors in locks around shared data, and transactions replace those locks, so only a few bugs remain.",
+      "assumptions": ["Almost all studied bugs are atomicity violations or deadlocks that a transaction removes"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Order violations are a large part of real concurrency bugs, and critical sections with I/O or condition waits do not fit in a transaction. The remaining part is much larger than 5 percent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Order violations, I/O in critical sections and long regions are common in large programs. A well-known survey of real bugs found that transactional memory clearly helped with only about 40 percent.",
+      "assumptions": ["The study is that survey, or it counts only direct fixes with no concern"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct for a different study or a stricter count. The survey covered four programs, and the setup says three, so the given facts fit the other study better.",
+      "resolvedBy": "The name of the study and what it counted as a fix"
+    },
+    {
+      "answer": "C",
+      "argument": "Transactional memory has little use in production, and real critical sections contain I/O and system calls, so it fixes almost nothing.",
+      "assumptions": ["Almost no studied critical section can run as a transaction"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Atomicity violations and deadlocks are a large part of real bugs, and transactions address many of them. Low adoption does not show that it cannot fix them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Transactions remove most atomicity violations and many deadlocks, which are the majority of real bugs. Order violations and critical sections that cannot run as transactions remain, and they are about a third.",
+      "assumptions": ["The study is the one on three programs with about 60 bugs", "A bug counts as fixed when a transactional fix is possible"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the study of three programs that I recall, and with the usual mix of bug types.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["does it not fix", "it (transactional memory or the study)"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"A study covered three programs' bugs\" does not identify the study. Published studies of real concurrency bugs give different shares for transactional memory: about 30 percent unfixed in one, and about 60 percent not clearly helped in another. A player who knows the second one can pick B with good reason.",
+      "recommendation": "Name the three programs and the number of bugs in the setup."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Not fix\" has no criterion. The share changes if the study counts each bug that a transaction can correct, or only the bugs that a transaction corrects directly with no extra concern. The stricter count moves the answer toward B.",
+      "recommendation": "Add a few words that say what the study counted as a fix."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In \"What share of studied bugs does it not fix?\", \"it\" can refer to the study in the sentence before or to transactional memory. The negative form also makes the player invert a known fix rate, so the player reads the question twice.",
+      "recommendation": "Replace \"it\" with \"transactional memory\", and ask for the share that remains."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a percentage from one study. The useful knowledge for the teammate is which types of bug remain, such as order violations. An engineer who knows that can still miss the number.",
+      "recommendation": "Ask which type of bug remains, or connect the share to the teammate's decision."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,31 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "mid.ts",
+  "seed": "1797969462514",
+  "questions": [
+    {
+      "position": 84,
+      "questionKey": "tc91KRHgjf5w",
+      "setup": "A study ran static analysis on commits that AI coding assistants wrote. For each of five assistants, more than 15 percent of the commits introduced at least one issue. Your manager reads only this result and says: \"The assistants make our code worse than before.\"",
+      "question": "Which number do you need first to test this statement?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The share of commits by people that introduce such an issue"
+        },
+        {
+          "label": "B",
+          "text": "The share of these issues that a later commit removes"
+        },
+        {
+          "label": "C",
+          "text": "The share of these commits that come from your own assistant"
+        },
+        {
+          "label": "D",
+          "text": "The share of these issues that cause a failure in production"
+        }
+      ]
+    }
+  ]
+}

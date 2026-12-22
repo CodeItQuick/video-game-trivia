@@ -1,0 +1,44 @@
+{
+  "bank": "frontend-questions",
+  "file": "ui-developer.ts",
+  "questions": [
+    {
+      "position": 94,
+      "questionKey": "ovmTjsyFuD8P",
+      "setup": "Many websites load your team's map library, and the owner of each website picks its version. When version 5 came out six months ago, about 2,000 websites used version 4. Only version 4 needs an old API. Your team wants to turn off this API next month.",
+      "question": "How many of the 2,000 websites do you expect to use version 5 now?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About half of them, because half of the websites have active developers"
+        },
+        {
+          "label": "B",
+          "text": "Most of them, because websites usually update within a few months"
+        },
+        {
+          "label": "C",
+          "text": "Few of them, because websites often stay years behind a new release"
+        },
+        {
+          "label": "D",
+          "text": "Almost all of them, because most websites load the newest version automatically"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict how slowly websites move to a new release of a client-side library.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a client-side library is",
+          "a library can call an API"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that websites update third-party JavaScript libraries very slowly, and so does not assume that old clients are gone before an API is turned off.",
+        "selectedReason": "Each owner must act to change the version, and a working website gives the owner little reason to act. Websites commonly keep old JavaScript library versions for years, and a major version adds migration work. Six months is short against that lag.",
+        "answerableWithoutKnowledge": false
+      }
+    }
+  ],
+  "withoutIntent": []
+}

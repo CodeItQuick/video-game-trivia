@@ -1,0 +1,143 @@
+{
+  "questionKey": "cbULYzHr/7uJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In tests of 40 realistic pages, by what percentage did simple HTTP/2 prioritization schemes delay the median visual load?",
+  "inferredObjective": "The player knows that a naive HTTP/2 prioritization scheme can cost a large part of the visual load time, not a few percent.",
+  "givenInformation": [
+    "The tests ran in 2017 and 2018.",
+    "The tests loaded 40 realistic pages.",
+    "Some browsers used naive HTTP/2 stream prioritization.",
+    "The naive prioritization slowed visual load times."
+  ],
+  "explanationOnly": [
+    "The dates of the tests.",
+    "The number of pages.",
+    "The names of the browsers with naive and complex schemes."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Naive schemes share bandwidth between render-critical and other resources, or send them in a poor order, so critical CSS, scripts and fonts finish late. I recall a published comparison of prioritization schemes on 40 pages that reported median visual load times more than 25% slower for naive schemes.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The slowdown is relative to the better, more complex prioritization schemes, and not to HTTP/1.1 or to no prioritization.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The setup names the baseline of the comparison."
+    },
+    {
+      "text": "The figure is the slowdown that naive schemes can reach in the tests, and not an average over all networks, pages and browsers.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The question says if it asks for the worst reported median slowdown or for the typical one, and under which network conditions."
+    },
+    {
+      "text": "The order of resource delivery has a strong effect on visual load.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the typical slowdown over all tested networks and browsers, including fast networks where the order matters little.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The words that the figure is how much slower the median could get, with the network conditions."
+    },
+    {
+      "reading": "The question compares naive HTTP/2 with HTTP/1.1.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "The name of the baseline: the browsers or schemes with complex prioritization."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Prioritization changes only the order of bytes on one connection, so the total transfer time stays the same and the effect is almost noise.",
+      "assumptions": ["Visual load follows total transfer time."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Visual load depends on when render-critical resources finish, and the order changes that time by much more than 2% on slow links.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A naive scheme lets images and other late resources compete with critical CSS, scripts and fonts. The first useful paint then waits for much more data, so a large slowdown of the median is realistic.",
+      "assumptions": ["The baseline is a good prioritization scheme.", "The figure is the slowdown that naive schemes can reach."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the published result that I recall for 40 pages, and with the mechanism of delayed render-critical resources.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Many pages are small or load on fast networks, where the order matters little. A median over all conditions hides the bad cases, so about 10% is a moderate and realistic value.",
+      "assumptions": ["The median covers all network conditions and all schemes."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only if the figure is an average over favorable conditions. The setup presents the slowdown as the notable result of the tests, which fits the larger reported value.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Browsers discover critical resources early in the document, so even a naive scheme sends most of them first. The loss is then small.",
+      "assumptions": ["Early discovery hides most of the effect of the scheme."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A naive scheme that shares bandwidth equally still slows early critical resources when later ones join, so the reported effect is larger.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "slower",
+      "decidedBy": "The baseline of the comparison: the visual load time with a better prioritization scheme.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The setup names the baseline, for example browsers with complex prioritization."
+    }
+  ],
+  "secondReadWords": ["Naive HTTP/2 stream prioritization"],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"How much slower\" has no baseline. The text does not say if the comparison is with complex prioritization schemes, with HTTP/1.1 or with no prioritization, and the percentage depends on that.",
+      "recommendation": "Name the baseline in the setup or the question, for example \"than with the complex schemes of other browsers\"."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"How much slower was the median visual load?\" reads as one typical result. The text does not say if the figure is the slowdown that naive schemes can reach or the typical one over all networks and browsers. A typical value makes \"About 10%\" reasonable.",
+      "recommendation": "Ask how much slower the median could get, if that is what the source reports."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Over 25%\" is the only answer with \"Over\" and an open range. The three others use \"About\" and lie close together between 2% and 10%. The form points to answer B.",
+      "recommendation": "Give all four answers the same qualifier, and add a value above 25% in place of one of the small values."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for one percentage from one set of tests. No decision at work depends on the exact number, only on the fact that the effect is large.",
+      "recommendation": "Tie the size of the effect to a decision, such as whether prioritization deserves work."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Naive HTTP/2 stream prioritization\" does not say what is naive. A player who does not know the browser schemes reads it twice.",
+      "recommendation": "Add a few words that say what the naive scheme does, for example that it gives resources equal shares of the bandwidth, if the source supports that."
+    }
+  ],
+  "verdict": "reword"
+}

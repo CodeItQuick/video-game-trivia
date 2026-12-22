@@ -1,0 +1,126 @@
+{
+  "questionKey": "BAEEwhq3QBQv",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "RAL-Bench tested 16 models on the generation of whole applications. The question asks for the highest functional score, as a ceiling that no model passed.",
+  "inferredObjective": "The player knows that near-perfect scores on single functions do not carry over to whole applications, and remembers the size of the drop in one named benchmark.",
+  "givenInformation": [
+    "A colleague expects a model with almost 100 percent on single functions to build a working app.",
+    "RAL-Bench is a 2026 benchmark of whole applications.",
+    "The benchmark tested 16 models.",
+    "The benchmark reported one functional score that no model exceeded."
+  ],
+  "explanationOnly": [
+    "The name RAL-Bench",
+    "The year 2026",
+    "The count of 16 models"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "I recall that the RAL-Bench paper reports that no model exceeded a functional score of 45 percent. The value also agrees with the known large drop from single functions to whole applications, but that drop alone does not separate 45 percent from 5 or 75 percent.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The ceiling that RAL-Bench reported is 45 percent, and not another low or middle value.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The reported result of RAL-Bench, or a fact in the setup that lets the player derive the size of the drop."
+    },
+    {
+      "text": "The functional score is the share of functional tests or requirements that the generated application passes.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A definition of the functional score in the setup."
+    },
+    {
+      "text": "Whole applications are much harder for a model than single functions.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for any value that no model exceeded. If no model exceeded 45 percent, then no model exceeded 75 or 95 percent.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the benchmark reported one score, and the question asks for the reported score."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Models that solve almost every single function lose some quality on integration, configuration and dependencies. A best score of 75 percent is a clear drop, and it still explains why the app does not work.",
+      "assumptions": [
+        "The best model keeps most of its skill at application scale."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The ceiling that RAL-Bench reported is 45 percent as I recall it, so 75 percent is not the reported value. The setup alone does not exclude it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The best models are near the top of code benchmarks, so a ceiling of 95 percent continues that pattern.",
+      "assumptions": [
+        "Skill on single functions transfers almost fully to whole applications."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A ceiling of 95 percent is almost the single-function score, so it supports the colleague. Published results on repository and application tasks show a large drop.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A whole application needs many files, interfaces and dependencies to work together. The best model then passes fewer than half of the functional checks, although it solves almost every single function.",
+      "assumptions": [
+        "The reported ceiling is 45 percent."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the value that I recall from the RAL-Bench report, and it agrees with the large drop on application-scale tasks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One defect in the startup or the configuration of an application can make all its functional tests fail. If the score demands a fully correct app, a ceiling of 5 percent is believable.",
+      "assumptions": [
+        "The score counts only applications that pass every check."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The reported ceiling as I recall it is much higher. Models in 2026 pass more than 5 percent of functional checks on generated applications. The setup alone does not exclude the all-or-nothing score.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "one functional score that none of 16 models exceeded",
+    "functional score"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"Which functional score did the benchmark report?\" has an answer only in the report of RAL-Bench. An engineer who knows that whole applications are much harder than single functions still cannot separate 45 percent from 75 percent or 5 percent, because the setup gives no fact that fixes the size of the drop.",
+      "recommendation": "Give the reported score in the setup, and ask what the colleague must conclude or do from it."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for one number to recall from one named study. The setup gives a colleague with a wrong expectation, but the question does not use that expectation, and no decision at work depends on the exact percentage.",
+      "recommendation": "Ask about the expectation of the colleague, for example how to judge the model before the team relies on it for a whole app."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"One functional score that none of 16 models exceeded\" needs a second read, because it describes a maximum through a negative. \"Functional score\" is also not defined: it can be the share of passed tests or the share of fully working apps, and the second meaning makes 5 percent more believable.",
+      "recommendation": "Say that it is the best score among the 16 models, and say what the score measures."
+    }
+  ],
+  "verdict": "reword"
+}

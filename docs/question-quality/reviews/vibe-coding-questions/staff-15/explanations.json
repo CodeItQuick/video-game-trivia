@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 15,
+      "questionKey": "RbflxhBSRMPG",
+      "explanationKey": "WIg5w5PnZVVj",
+      "setup": "You choose between two models that will generate whole internal apps from a description. Model A solves 99 percent of the tasks in a benchmark of single functions, and model B solves 96 percent. In 2026, the benchmark RAL-Bench tested 16 other models on whole applications. No model got a functional score above 45 percent.",
+      "question": "Which trial helps you most to choose between the two models?",
+      "correctAnswer": "Both models build two of your past apps from a description",
+      "wrongAnswers": {
+        "a": "Both models solve a harder set of single functions",
+        "b": "Both models write the functions of a past app one at a time",
+        "e": "Both models find the faults in the code of a past app"
+      },
+      "explanation": "The team needs whole apps, so the trial must ask for whole apps. In RAL-Bench, none of 16 frontier models exceeded a functional score of 45 percent on application-level generation. Models score almost 100 percent on single functions, and these scores do not carry over. A harder set of single functions can separate the two models, but it separates them on the wrong task. RAL-Bench gave the models no examples, and it used models of 2026. It did not test how to choose a model, so the trial is a conclusion from its result. At work, test a model on the size of task that you will give to it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-43",
+          "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
+          "grade": "moderate",
+          "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent"
+        }
+      ]
+    }
+  ]
+}

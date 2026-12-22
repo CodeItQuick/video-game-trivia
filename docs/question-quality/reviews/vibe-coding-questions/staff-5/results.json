@@ -1,0 +1,43 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797969431798",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:58:01.143Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 5,
+      "questionKey": "H0kXMGv7TX+/",
+      "tags": [
+        "Prototype to Production",
+        "Builder Platforms"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "A serious fault is one that stops new customers from completion of a booking, so the test must be about ease of use.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the screens are polished and that engineering quality is the weak part, and it stresses the number of customers."
+        }
+      ],
+      "inferredObjective": "The player knows that a single-user demo cannot show a race condition, and picks a test of two simultaneous bookings for one remaining place.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

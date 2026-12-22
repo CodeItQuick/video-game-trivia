@@ -1,0 +1,7 @@
+{
+  "questionKey": "NTY48bqqWnUN",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to rank the same three problems (leaked credentials, injection flaws and backdoors) by how many public AI apps have them. The question text asks for that ranking, and the number of people for each check depends on it, so the type research-calibration fits. The setup defines the injection flaw and the backdoor and does not give the order. The player needs a practical estimate of how often each problem occurs, not an exact number from a study.",
+  "flags": []
+}

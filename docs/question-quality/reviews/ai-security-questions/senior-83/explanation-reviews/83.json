@@ -1,0 +1,15 @@
+{
+  "explanationKey": "+dmoF3Igdh8I",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"run the older prompts on the bot before you drop them\" supports the marked answer, and \"A test without your system prompt measures a different system\" supports the system prompt part of it. The direction of the finding is correct: old prompts still worked, which is \"a reason to doubt the teammate\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The teammate, the older prompts, the bot, the system prompt, the 95 percent and the 240 days are all in the displayed text. GPT-3.5 and the \"six models of that time\" are not displayed, but they are details of the research finding. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason for the test: the study \"does not say what works on your bot\", and the bot with its system prompt is the system \"that users reach\". So only the older prompts on that system can judge the plan.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer sends the older prompts to the model without the system prompt. The explanation says \"A test without your system prompt measures a different system from the one that users reach\", which tells that player why the result does not judge the plan.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is attributed to the study and matches the evidence: five prompts, 95 percent, GPT-3.5 and GPT-4, over 240 days. The advice is marked apart from it: \"The choice of the test is our conclusion and not a result of the study.\"", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"the study is from 2023, and it tested six models of that time. It does not say what works on your bot\" gives the year, the models and the single study, which are the limits that change how a player uses the answer. The question count changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a rule for work: \"drop a security test when your own results support it, and not because of its age.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the plan to drop old prompts, the newer model and \"your own system prompt\". The only new facts, GPT-3.5 and the six models, belong to the research finding and not to the scenario.", "suggestedFix": "" }
+  ]
+}

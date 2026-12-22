@@ -1,0 +1,135 @@
+{
+  "questionKey": "RX84iBGQ0b/V",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A systematic review says that, after awareness training, at least some share of people commonly still fall for phishing. The question asks for that minimum share.",
+  "inferredObjective": "The player recalls the size of the phishing susceptibility that remains after training, and so knows that training does not replace technical controls such as email filtering.",
+  "givenInformation": [
+    "The staff finished an awareness programme.",
+    "The player plans to remove the email filtering.",
+    "A systematic review gives one lower limit for the common phishing susceptibility after such training."
+  ],
+  "explanationOnly": [
+    "The fact that the figure comes from a systematic review.",
+    "The plan to remove the email filtering, because the question does not use it."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Phishing simulations after training often still show click rates of about 10 percent or more. One in 10 is a plausible minimum for a common rate. One in two is too high for a minimum, and one in 100 is lower than most studies report.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The unnamed review reports a minimum near 10 percent and not near 3 percent.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The identity of the review and the figure that it reports."
+    },
+    {
+      "text": "Susceptibility means the share of people who click or give data in one test, and not the share who report or open a message.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of susceptibility in the setup: the measured action and the period."
+    },
+    {
+      "text": "Awareness training lowers phishing susceptibility but does not remove it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The lower limit is the best result that a trained group reaches, as in vendor benchmarks after a year of training, and not the minimum of the common range.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A sentence that says that most studies in the review still found at least this share of trained people susceptible."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Vendor benchmarks for long training programmes report click rates of a few percent. One in 30 agrees with those figures, so it is a credible minimum.",
+      "assumptions": [
+        "The review includes results from long, repeated simulation programmes.",
+        "The lower limit describes good programmes."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Rates of about 3 percent come mainly from vendor data on long programmes. The setup describes one finished programme and a common rate, which is usually higher in published studies.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Published studies often find that 10 percent or more of trained people still fall for a simulated phish. One in 10 is a natural minimum for the common result.",
+      "assumptions": [
+        "The review summarizes published studies.",
+        "Susceptibility is the share of people who fall for a simulated phish."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees best with the residual rates that published studies commonly report after training.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Some laboratory studies and targeted spear phishing tests find that about half of the participants fail, also after training.",
+      "assumptions": [
+        "The review covers mainly difficult, targeted messages."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Half is a high result for difficult messages. Many studies report much lower rates after training, so it cannot be the minimum of the common range.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A very good programme with easy test messages can reach a click rate near 1 percent.",
+      "assumptions": [
+        "The test messages are easy to recognize.",
+        "The lower limit is the best case."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A rate of 1 percent is not common after training. Published studies usually report several times more.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "lower limit",
+      "decidedBy": "The minimum of the range that the unnamed review calls common.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what the limit bounds: the result of most studies, or the best result of any study."
+    }
+  ],
+  "secondReadWords": [
+    "one lower limit for the common phishing susceptibility",
+    "phishing susceptibility"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The question asks which limit \"the review\" gives, but the setup says only \"a systematic review\". It does not say what the review measured or which programmes it covers. A person who knows that long programmes report about 3 percent and that other studies report 10 percent or more cannot know which figure this review gives.",
+      "recommendation": "Do not ask for the figure of an unnamed review. State the figure in the setup, with the measured action, and ask what it means for the plan."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"Which lower limit does the review give?\" asks for a number to recall. The setup has a real decision, the removal of the email filtering, but the question does not use it. With thousands of messages, one in 100 and one in 10 both argue to keep the filtering, so the number does not change the decision.",
+      "recommendation": "Ask about the decision to remove the email filtering, and give the susceptibility figure as a fact."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"One lower limit for the common phishing susceptibility\" needs a second read. It can mean the minimum that most studies find, or the best result that training reaches. The second reading leads to answer A.",
+      "recommendation": "Write it in plain words, for example that most studies still found at least this share of trained people who fell for a phishing message."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1087,15 +1087,53 @@ const midAiSecurityQuestions = [
         explanation: 'A 2026 study cites 6.6 percent safetensors adoption across all models. A 2025 study found that adoption grows mostly through the platform\'s automated conversion bot. A majority of developers ignore the conversion pull requests.'
     },
     {
-        setup: 'Your team plans to fork a popular AI demo app from a model hub. A 2026 scan covered over 970,000 such apps.',
-        question: 'How common were code-execution flaws among those apps?',
-        a: 'Under 5',
-        b: 'About 20',
-        c: 'Over 100',
-        e: 'Over 100,000',
+        format: 'scenario',
+        setup: 'Your team writes some AI apps from scratch and copies others from public model hubs. A 2026 scan of over 970,000 public AI apps on model hubs found hundreds with flaws that let an attacker inject and run code. A teammate concludes that hub apps have this flaw more often than the apps that your team writes.',
+        question: 'Which number does the teammate still need to test this conclusion?',
+        a: 'The share of the hub apps in your use that have this flaw',
+        b: 'The share of attacks on your apps that used this flaw',
+        c: 'The share of the apps that your team wrote that have this flaw',
+        e: 'The share of the flaws in your apps that came from hub code',
         mmr: 200,
         tags: ['Model Supply Chain', 'Hub Apps'],
-        explanation: 'A 2026 study scanned over 970,000 public AI apps across three platforms, including Hugging Face. Hundreds had code-execution injection flaws. Thousands leaked credentials and tens carried embedded backdoors.'
+        explanation: 'The conclusion compares two groups, and the scan measured only one of them. It gives a rough share for public hub ' +
+            'apps: hundreds of over 970,000. It says nothing about apps that a team writes from scratch, so the teammate needs the share of ' +
+            'those apps with the flaw, found with a similar check. The share for the hub apps that you use is useful for your own ' +
+            'risk, but it adds a second number for hub apps and still no number for the other group. The scan is one 2026 study of ' +
+            'three platforms, including Hugging Face. At work, ask for the rate of both groups before you accept that one source ' +
+            'of code is less safe than another.',
+        intent: {
+            learningObjective: 'Identify the missing comparison rate before a scan of hub apps supports a claim that they are less safe than your own apps.',
+            assessmentType: 'evidence-interpretation',
+            intendedAudience: 'a mid-level developer',
+            requiredKnowledge: ['a comparison of two groups needs a rate for each group'],
+            essentialContext: ['the scan covered only public hub apps', 'the teammate compares hub apps with apps that the team wrote'],
+            misconceptionTested: 'a count of flaws in one group shows that the group is worse than another',
+            evidenceClaimIds: ['ai_security-140'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'A more exact number for hub apps completes the comparison.',
+                    whyPlausible: 'The hub apps that the team uses can differ from the average hub app.',
+                    whyIncorrect: 'It is a second number about hub apps, and the apps that the team wrote still have no number.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'The number of attacks shows how frequent a flaw is.',
+                    whyPlausible: 'Attacks show that a flaw matters in practice.',
+                    whyIncorrect: 'A flaw can exist with no attack, and the conclusion is about how many apps have the flaw.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'The origin of the known flaws shows which source is less safe.',
+                    whyPlausible: 'It does compare the two sources of code in one number.',
+                    whyIncorrect: 'It depends on how many apps came from each source, so it does not give the rate for either group.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'Your security checklist says JavaScript prompts invent more packages than Python, citing a 2024 study. You now use 2026 models.',

@@ -1,0 +1,62 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "seed": "1797970038149",
+  "questions": [
+    {
+      "position": 77,
+      "questionKey": "jp4XD88+C6uK",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Model Supply Chain",
+        "Hosted Apps"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a scan of public hub apps to judge if publication on a hub shows that an app is safe.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what a model hub is"
+        ],
+        "essentialContext": [
+          "the colleague trusts the app because it is public",
+          "the scan covered public apps",
+          "the number of apps in the scan and the number with each problem"
+        ],
+        "misconceptionTested": "an app that a hub made public is safe",
+        "evidenceClaimIds": [
+          "ai_security-140"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Thousands of apps with a problem means most apps.",
+            "whyPlausible": "Thousands is a large number when nobody compares it with the total.",
+            "whyIncorrect": "Thousands of over 970,000 apps is a small part.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A low rate of problems clears each app.",
+            "whyPlausible": "The rate is low, so this app probably has none of the problems.",
+            "whyIncorrect": "The scan found public apps with each problem, and the rate does not say if this app is one of them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A published scan means that the problems are repaired.",
+            "whyPlausible": "Researchers often report their results to a platform.",
+            "whyIncorrect": "The scan counted the problems. It does not say that a hub removed an app.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "qGnkYgzoUKHp",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to calculate how much a faster model shortens a session from the share of time that is wait time. The reviewer names the general law, which is a wider statement of the same concept. The type prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup gives each input: \"24 percent\", \"answers in half the time\" and \"The rest of the work does not change\". Half of 24 is 12, so arithmetic alone gives answer A.",
+      "suggestedFix": "Remove \"The rest of the work does not change\", so that the player must know that a faster step shortens only its own part of the work."
+    }
+  ]
+}

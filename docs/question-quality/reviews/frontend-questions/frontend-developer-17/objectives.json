@@ -1,0 +1,44 @@
+{
+  "bank": "frontend-questions",
+  "file": "frontend-developer.ts",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "ulTLNJsNPd9i",
+      "setup": "Your search page sends a new request while the user types. The page shows each reply when it arrives. Some users see results for an earlier search text, and you never see this on the office network. A study found that the network latency of real users often varied by more than 100 ms.",
+      "question": "Which change stops the wrong results for these users?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Move the search server closer to the users"
+        },
+        {
+          "label": "B",
+          "text": "Send a request again if its reply takes over 100 ms"
+        },
+        {
+          "label": "C",
+          "text": "Ignore a reply that does not match the current search text"
+        },
+        {
+          "label": "D",
+          "text": "Send a request only after a typing pause of 50 ms"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a page design that stays correct when the latency of real users varies.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a page can have several open requests at one time",
+          "what network latency is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player recognizes a race between overlapping requests and knows that the client must discard stale replies, because lower latency or a short debounce does not guarantee the order of replies.",
+        "selectedReason": "Replies can arrive in a different order from the requests, and the page shows each one. A check of the reply against the current search text discards each stale reply, whatever the latency is. The other changes leave the page able to show a late reply.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

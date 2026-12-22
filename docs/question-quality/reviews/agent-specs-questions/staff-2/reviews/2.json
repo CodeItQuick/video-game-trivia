@@ -1,0 +1,122 @@
+{
+  "questionKey": "a3CipnAI3boz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague sees that 9 of 10 flaws that an AI reviewer reports are real, and concludes that human expert reviews can stop. Which gap in that argument matters most?",
+  "inferredObjective": "The player can tell precision (how many reported flaws are real) from recall (how many real flaws are reported), and knows that high precision does not justify the removal of a second review.",
+  "givenInformation": [
+    "An AI agent reviews design proposals.",
+    "The authors confirm that 9 of 10 flaws that the agent reports are real.",
+    "A colleague wants to stop the expert reviews because of this number.",
+    "In a 2026 benchmark, the best agent found 44 percent of the flaws that maintainers had raised."
+  ],
+  "explanationOnly": [
+    "The 2026 benchmark and its 44 percent result. The answer follows from the definition of the 9 of 10 number alone.",
+    "The benchmark used open-source projects and flaws that maintainers had raised."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "9 of 10 is a share of the reported flaws. It has no information about the flaws that the agent did not report. The expert reviews exist to catch flaws, so the decision to stop them depends on what the agent misses. The 44 percent result shows that the missed share can be large.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The 9 of 10 number counts only flaws that the agent reported.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says 'flaws that it reports'."
+    },
+    {
+      "text": "The purpose of the expert reviews is to find flaws in the proposals.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The team has no separate measurement of the flaws that its own agent misses.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The main error is that the source of the number is biased, because the authors judge flaws in their own work.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The authors confirmed 9 of 10 flaws in their own proposals. A defensive author rejects flaws, so this bias makes the number too low, not too high."
+    },
+    {
+      "reading": "The main error is that a count of flaws ignores how serious each flaw is.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The colleague wants to stop the expert reviews, and the setup gives the share of flaws that the best agent found. Both point to coverage, not to severity."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The authors are not neutral judges of their own proposals, so an acceptance rate that comes from them is weak evidence for a process change.",
+      "assumptions": [
+        "The bias of the authors makes the number look better than it is."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Authors who defend their proposals deny flaws. They confirmed 9 of 10, so the bias works against the number. A perfectly neutral judge still leaves the missed flaws unknown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each false report costs the time of an author, and a success rate does not show that cost.",
+      "assumptions": [
+        "The cost of the false reports is large enough to decide if the expert reviews stay."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Only 1 of 10 reports is false, so the number shows that this cost is limited. The cost is also no reason to keep the expert reviews.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The number is precision. The decision to stop a second review needs recall. An agent that reports 10 flaws of 100 can also have 9 of 10 correct.",
+      "assumptions": [
+        "The expert reviews exist to find flaws."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup defines the number over reported flaws only, and the 44 percent result shows that an agent can miss more than half of the known flaws.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Nine confirmed small flaws do not equal one confirmed fatal flaw. If the agent finds only small ones, the experts are still necessary.",
+      "assumptions": [
+        "The flaws that the agent reports are mostly small."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The statement is true, but it is a smaller gap. Weights for the reported flaws still say nothing about the unreported ones, and the harm of small-only reports comes from the large flaws that the agent missed, which is answer C.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "main",
+      "decidedBy": "The error that most directly breaks the step from the 9 of 10 number to the end of the expert reviews.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence 'In a 2026 benchmark, the best agent found 44 percent of the flaws that maintainers of open-source projects had raised' is not necessary for the answer. It also tells the player to think about missed flaws, so a reader with no software knowledge can match it to answer C.",
+      "recommendation": "Move the benchmark sentence from the setup to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,55 @@
+{
+  "explanationKey": "8Q1zUN6L2mNA",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The explanation names the marked answer as the best check: \"a quiz on the course is the most direct check\". No sentence supports a different answer or reverses the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The completed course, the report statement, the review and the 30 percent figure are all in the setup. The quiz, \"Confidence\" and \"Incidents\" are all displayed answers, and no answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason and not only a repetition: the quiz is the most direct check \"because it measures the knowledge itself\", and the report makes a statement about knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the confidence survey, because it also asks employees about the course content. The explanation says why it fails: \"a person can feel sure and still be wrong\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The finding is attributed to the review: \"The systematic review found knowledge gaps commonly above 30 percent\", which agrees with the evidence. The choice of a quiz is marked as the author's own: \"It is our conclusion that\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the limit that matters to the player: \"The levels vary by study, so the review does not say how large the gap is at your company\". The other part of the boundary is about the definition of phishing susceptibility, which the question does not use.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence tells the player what to do at work: \"Before you report that people know something, measure what they know.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the completed course, the statement about what employees know and the review finding. The explanation adds only subject knowledge, such as \"Incidents have many causes that are not related to the course\", and no new fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

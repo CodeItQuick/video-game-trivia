@@ -1,0 +1,62 @@
+{
+  "bank": "security-questions",
+  "file": "security-analyst.ts",
+  "seed": "1797968829495",
+  "questions": [
+    {
+      "position": 33,
+      "questionKey": "4Ja8TwuxqkMe",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Phishing"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the phishing susceptibility that commonly remains after awareness training.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a security analyst",
+        "requiredKnowledge": [
+          "what phishing susceptibility means"
+        ],
+        "essentialContext": [
+          "the company finished the full programme",
+          "leadership expects a level near zero",
+          "the review states one level that susceptibility is commonly above"
+        ],
+        "misconceptionTested": "a full awareness programme brings phishing susceptibility near zero",
+        "evidenceClaimIds": [
+          "security-20"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A full programme brings phishing susceptibility near zero.",
+            "whyPlausible": "Leadership paid for a complete programme and expects a complete result.",
+            "whyIncorrect": "The review found susceptibility commonly above 10 percent after training.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A few people always make a mistake, but the rest learn.",
+            "whyPlausible": "A small remainder sounds realistic for a good programme.",
+            "whyIncorrect": "The level in the review is more than three times as high.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Training does not work, so half of the staff stay susceptible.",
+            "whyPlausible": "News reports often describe phishing attacks on trained companies.",
+            "whyIncorrect": "The review states a level of 10 percent, not 50 percent.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

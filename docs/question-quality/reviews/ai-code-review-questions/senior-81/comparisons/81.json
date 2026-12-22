@@ -1,0 +1,13 @@
+{
+  "questionKey": "njSUgVEaCU3d",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives name one concept: the absence of a textual merge conflict does not show that the merged code works. Both ask the player to see that the 28 percent figure leaves this open. The reviewer also states the measurement that fills the gap, which is a narrower statement of the same concept. The question text tests it, because the key is the failure rate of the tests on the code after a merge without a conflict.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review marks the question as answerable without knowledge. The colleague concludes that the other 72 percent 'are safe to merge', and only answer B, 'How often the tests fail on the code after such a merge', measures the result of those merges. Answer A is about the branch 'before its merge', answer C is about how often a conflict occurs, and answer D is about 'a reported conflict'. General reasoning about which number matches the conclusion gives the answer, without knowledge of what git compares.",
+      "suggestedFix": "Keep the setup and the key, and replace answer C or answer D with a number that also describes the 72 percent but does not show that the merged code works, such as how often git merges those pull requests without a manual edit. The player must then know that a merge without a conflict can still give broken code."
+    }
+  ]
+}

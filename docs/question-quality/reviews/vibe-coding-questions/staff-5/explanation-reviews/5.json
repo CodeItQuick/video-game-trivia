@@ -1,0 +1,55 @@
+{
+  "explanationKey": "nEfw2AoWriax",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The explanation supports the marked answer: \"The test with two accounts looks at the backend, which must give the last place to only one of them.\" No sentence supports a different answer or reverses the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "\"The test with two accounts\", \"the last place\", \"A demo with one person\" and \"A test as a new customer\" all match displayed words. The 6 percent for concurrency handling is not displayed, but it is a research finding that supports the answer. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a cause and not a repetition: the backend \"must give the last place to only one of them\", and \"A demo with one person cannot show that fault.\" The weak backends and the low concurrency score in the study show why the fault is likely.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the booking by a new customer without help. The explanation says that this test \"can find a step that is not clear, but it repeats the path of the demo\", so the player learns that one more single booking does not reach the missed fault.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are marked with \"In the 2026 study\" and agree with the evidence: polished interfaces over absent or broken backends, no platform above 60 percent, and concurrency handling as low as 6 percent. The reasons about the two tests are not credited to the study. The conclusion is separate: \"So it says where to look first, and not that your app has this fault.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year (\"the 2026 study\"), the size (\"The study covered six platforms\") and the descriptive scope (\"its authors describe only that sample\"). It also says what this changes for the player: the study does not show \"that your app has this fault\". The count of domains and cells does not change the use of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "A player learns that a demo with one person cannot show a fault between two simultaneous bookings, and that the backend behind a polished screen is \"where to look first\". This applies to the test of a generated app at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the demo with one person, the polished screens, the low engineering scores and \"Many customers will book on the first day.\" The last free place is in the marked answer. The explanation adds only subject knowledge about the backend and research findings.",
+      "suggestedFix": ""
+    }
+  ]
+}

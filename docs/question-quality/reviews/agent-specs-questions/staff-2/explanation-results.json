@@ -1,0 +1,15 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 2,
+      "questionKey": "a3CipnAI3boz",
+      "explanationKey": "9gPbGYdjxUcQ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

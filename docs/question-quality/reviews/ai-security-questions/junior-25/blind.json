@@ -1,0 +1,31 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "seed": "1797970124669",
+  "questions": [
+    {
+      "position": 25,
+      "questionKey": "NTY48bqqWnUN",
+      "setup": "Your security team will scan the public AI apps on several model hubs. One check looks for leaked credentials. One check looks for injection flaws, where the app runs the input of an attacker as code. One check looks for planted backdoors, which are hidden code that gives an attacker access. Each check reports only confirmed problems. You must decide how many people handle the reports of each check.",
+      "question": "Which result do you plan for?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Each of the three problems in about the same number of apps"
+        },
+        {
+          "label": "B",
+          "text": "Leaked credentials in the most apps, backdoors in the fewest"
+        },
+        {
+          "label": "C",
+          "text": "Leaked credentials in the most apps, injection flaws in the fewest"
+        },
+        {
+          "label": "D",
+          "text": "Injection flaws in the most apps, backdoors in the fewest"
+        }
+      ]
+    }
+  ]
+}

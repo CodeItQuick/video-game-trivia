@@ -814,15 +814,54 @@ const staffQuestions = [
         explanation: 'In a familiar domain, interview experience helped, while professional experience had a moderate negative effect. In an unfamiliar domain, no type of experience related to effectiveness. These were lab quasi-experiments with open interviews.'
     },
     {
-        setup: 'A colleague wants a causal model of requirements change, built from the published empirical evidence.',
-        question: 'How many review papers held data on change causes?',
-        a: 'Over fifty',
-        b: 'About twenty',
-        c: 'Only five',
-        e: 'Over a hundred',
+        format: 'standard',
+        setup: 'Your colleague builds a model that forecasts requirements change from three causes: customer needs, developer learning and company policy. In industrial case studies, most changes came from these causes. A 2012 review found five papers with data on the causes of change. Your colleague weights each cause by the number of papers that name it.',
+        question: 'Which parts of the model does this research support?',
+        a: 'The causes as a first list, and also their weights',
+        b: 'The causes as a complete list, but not their weights',
+        c: 'The causes as a first list, but not their weights',
+        e: 'The causes as a first list, and the order of their weights',
         mmr: 400,
         tags: ['Stakeholders & Users', 'Requirements Change'],
-        explanation: 'A systematic review found only five papers with empirical data on the causes of requirements change. Case studies point to customer needs, developer understanding and organization policy, but the base is thin.'
+        explanation: 'Industrial case studies found that requirements change comes mostly from customer needs, the growing ' +
+            'understanding of the developers and changes in organization policy. So these causes are a good first ' +
+            'list. The list is not complete, because "mostly" leaves other causes, and a review of 2012 found only ' +
+            'five papers with empirical data. The number of papers that name a cause shows what researchers looked ' +
+            'at. It does not show how much change the cause brings, so it gives no weight and also no order of the ' +
+            'weights. The studies did not test a forecast model, so this judgment of the model is our conclusion. ' +
+            'Newer papers can also exist. Before you put published numbers into a model, ask what each number counts.',
+        intent: {
+            learningObjective: 'Decide what a small set of published studies can give a forecast model of requirements change.',
+            assessmentType: 'evidence-interpretation',
+            intendedAudience: 'a staff product person',
+            requiredKnowledge: ['a count of papers does not measure the size of an effect'],
+            essentialContext: ['most changes in the case studies came from three causes', 'five papers have data on the causes', 'each weight is the number of papers that name the cause'],
+            misconceptionTested: 'a cause that more papers name causes more change',
+            evidenceClaimIds: ['customer_discovery-117'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'The number of papers that name a cause shows how much the cause matters.',
+                    whyPlausible: 'Agreement between papers does make it more certain that a cause exists.',
+                    whyIncorrect: 'The number counts papers and not changes, so it does not measure the effect of a cause.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'The main causes in the research are all the causes.',
+                    whyPlausible: 'Most changes came from these causes, so the list looks finished.',
+                    whyIncorrect: 'Most changes are not all changes, and five papers are too few to exclude another cause.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'A count of papers is too rough for a size, but it does rank the causes.',
+                    whyPlausible: 'A rank needs less precise data than a size, so this looks like a careful middle way.',
+                    whyIncorrect: 'The count shows what researchers studied. A cause in few papers can still bring the most change.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'Your Six Sigma client tracks definition time across 1,558 projects. Complexity and team experience vary.',

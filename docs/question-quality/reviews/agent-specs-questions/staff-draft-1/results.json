@@ -1,0 +1,49 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "seed": "1797968822074",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:48.954Z",
+  "results": [
+    {
+      "bank": "agent-specs-questions",
+      "file": "staff.ts",
+      "position": 2,
+      "questionKey": "UklQz3Zj/KxI",
+      "tags": [
+        "Drafting & Reviewing Specs",
+        "Spec Review"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.8,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The benchmark was hard enough, and its match rule strict enough, that the best agent stayed below half. The text does not name the benchmark or say how a match was scored.",
+          "resolvedBy": "The name of the benchmark, or its rule for a match and the context that the agents got"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The benchmark was hard enough, and its match rule strict enough, that the best agent stayed below half. The text does not name the benchmark or say how a match was scored.",
+          "resolvedBy": "The name of the benchmark, or its rule for a match and the context that the agents got"
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player knows roughly how reliable the best current agent is as a reviewer of a design proposal, so that the player does not treat an agent review as a replacement for an expert review.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "practical-relevance"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "senior.ts",
+  "seed": "1797968823778",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "01onF+DKJUxa",
+      "setup": "Your org will run many agents on the same repositories. Researchers simulated merging 107,000 agent pull requests from 2025 and 2026.",
+      "question": "What share of the simulated merges had a text conflict?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 78 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 8 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 28 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 3 percent"
+        }
+      ]
+    }
+  ]
+}

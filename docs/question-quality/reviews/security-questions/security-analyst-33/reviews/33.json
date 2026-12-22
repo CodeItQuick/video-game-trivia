@@ -1,0 +1,122 @@
+{
+  "questionKey": "fuL/V61uM4qz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "After training, 14 percent of employees still click a simulated phishing link, and no earlier rate exists. Given a review that says rates above 10 percent are common after training, which statement about this result follows from the review?",
+  "inferredObjective": "The player can interpret a phishing simulation result against published norms: a residual click rate above 10 percent is normal after training, a near-zero expectation is not realistic, and one rate with no baseline does not show that the course worked or failed.",
+  "givenInformation": [
+    "14 percent of employees click the simulated phishing link after a full awareness course",
+    "Nobody measured the rate before the course",
+    "Leadership expected a rate near zero",
+    "A systematic review found that susceptibility after training is commonly above 10 percent"
+  ],
+  "explanationOnly": [
+    "The name and the date of the systematic review",
+    "The effect of message difficulty on click rates",
+    "The size of the change that training usually gives"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The review says that rates above 10 percent are common after training. A rate of 14 percent is therefore ordinary, and an expectation near zero does not agree with the evidence. Without a baseline, the 14 percent cannot show that the course worked or failed. Answer B says that such rates are rare, which contradicts the review.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The 'target' in answer C is the near-zero rate that leadership expected.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The click rate in a simulation is a measure of phishing susceptibility, so the review applies to the 14 percent.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An effect of the course cannot be judged without a rate from before the course or a control group.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The 10 percent in the review is a pass mark, and a course that ends above it failed.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that rates after training are commonly above 10 percent, so the figure describes the usual result and is not a pass mark."
+    },
+    {
+      "reading": "The 10 percent in the review is the normal result of a course that works, and 14 percent is near it.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that nobody measured the rate before the course, so no improvement can be shown."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "More than one employee in ten still clicks after a full course, and leadership expected almost none. The rate is above the only number that the review gives.",
+      "assumptions": [
+        "10 percent is a limit that a successful course must stay below"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The review says that rates above 10 percent are common after training, so the figure is not a failure limit. No baseline exists to show that the course had no effect.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The difficulty of a simulated message changes the click rate strongly, so a hard message can explain a high rate.",
+      "assumptions": [
+        "Rates such as 14 percent are rare after training"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that such rates are common, which is the opposite of the reason in this answer. The setup gives no fact about the difficulty of the message.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Leadership expected a rate near zero, and the review shows that trained groups commonly stay above 10 percent. The expectation is the part that does not agree with the evidence.",
+      "assumptions": [
+        "The target is the near-zero rate that leadership expected"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows directly from the finding of the review, and it makes no claim about the effect of the course, which nobody can judge without a baseline.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A rate of 14 percent is near the figure in the review, so the course gave about the result that trained groups usually reach.",
+      "assumptions": [
+        "A usual rate after training proves that the training caused an improvement"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Nobody measured the rate before the course, so the rate can be unchanged or worse. The review gives a common level after training, not a sign of success.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says that susceptibility after training is 'commonly above 10 percent', and answer C says that 'such rates are common after training'. A reader with no knowledge of the subject can match the two phrases. The same sentence also removes answer B at once, because B says that such rates are 'rare'.",
+      "recommendation": "Change the reason in answer C so that it does not repeat the word of the setup, for example 'because trained groups often stay at this level'."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "Answer C says 'The target', but the setup names no target. It says only that 'Leadership expected a rate near zero'. The player must connect the two terms.",
+      "recommendation": "Use one term in both places: write 'Leadership set a target near zero' in the setup, or 'The expectation was unrealistic' in answer C."
+    }
+  ],
+  "verdict": "keep"
+}

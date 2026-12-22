@@ -1,0 +1,232 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797968831732",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:50.240Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 1,
+      "questionKey": "a8DpdwfbN20o",
+      "tags": [
+        "Whole-App Generation",
+        "End-to-End Success"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.55,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The benchmark is one in which the tasks are of moderate size, so that a strong model neither fails nor passes almost all of them.",
+          "resolvedBy": "The name of the benchmark, or the size and difficulty of its tasks"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The benchmark is one in which the tasks are of moderate size, so that a strong model neither fails nor passes almost all of them.",
+          "resolvedBy": "The name of the benchmark, or the size and difficulty of its tasks"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The share is the average part of the requirements or tests that each app passes, not the share of apps that pass all of them.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the score is whether the model built a fully correct web app."
+        },
+        {
+          "reading": "The question is about a different 2026 benchmark of web apps, with harder and larger tasks, in which strict success is rare.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The name of the benchmark, or the size and difficulty of its tasks"
+        }
+      ],
+      "inferredObjective": "The player recalls one benchmark score. At best, the player has a calibrated sense of how often a strong model builds a fully correct web app in one try.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 5,
+      "questionKey": "CGt1l4UY3jBp",
+      "tags": [
+        "Prototype to Production",
+        "Builder Platforms"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": false,
+      "defensibleCount": 0,
+      "strongestCompetitor": "D",
+      "confidence": 0.8,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The rubric of the study is strict enough that the best platform reaches about 60 percent and not about 80 percent.",
+          "resolvedBy": "The identity of the study, with the checks in its engineering quality score and its results."
+        },
+        {
+          "reason": "no-answer",
+          "text": "C: It is the best estimate, but it depends on a rubric that the text does not describe. The given facts do not exclude 80 percent.",
+          "resolvedBy": "The identity of the study, with its rubric and its reported ceiling."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The rubric of the study is strict enough that the best platform reaches about 60 percent and not about 80 percent.",
+          "resolvedBy": "The identity of the study, with the checks in its engineering quality score and its results."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the average score, or the score of one platform, because the study scored six platforms.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the reported score is the one that no platform exceeded."
+        }
+      ],
+      "inferredObjective": "The player recalls one number from one study, or estimates how low the engineering quality of AI-generated apps is.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 15,
+      "questionKey": "BAEEwhq3QBQv",
+      "tags": [
+        "Whole-App Generation",
+        "Function to Application"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.86,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The ceiling that RAL-Bench reported is 45 percent, and not another low or middle value.",
+          "resolvedBy": "The reported result of RAL-Bench, or a fact in the setup that lets the player derive the size of the drop."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The ceiling that RAL-Bench reported is 45 percent, and not another low or middle value.",
+          "resolvedBy": "The reported result of RAL-Bench, or a fact in the setup that lets the player derive the size of the drop."
+        },
+        {
+          "text": "The functional score is the share of functional tests or requirements that the generated application passes.",
+          "resolvedBy": "A definition of the functional score in the setup."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for any value that no model exceeded. If no model exceeded 45 percent, then no model exceeded 75 or 95 percent.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the benchmark reported one score, and the question asks for the reported score."
+        }
+      ],
+      "inferredObjective": "The player knows that near-perfect scores on single functions do not carry over to whole applications, and remembers the size of the drop in one named benchmark.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 24,
+      "questionKey": "lXtZtx5RcdQ+",
+      "tags": [
+        "Iteration & Repair",
+        "Waiting"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.77,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The study is one whose reported lower limit is 20 percent. The text does not name the study or give data that leads to the figure.",
+          "resolvedBy": "The name and the reported result of the study, or session data from which the player can derive the share"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The study is one whose reported lower limit is 20 percent. The text does not name the study or give data that leads to the figure.",
+          "resolvedBy": "The name and the reported result of the study, or session data from which the player can derive the share"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Which percentage is a valid lower bound for the waiting share? Each number below the true share is then valid, so 1 and 5 percent are also true.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question asks which limit the study reported, and the setup says that it reported one."
+        },
+        {
+          "reading": "The lower limit is the share in the session with the least waiting, not a floor for the total or the average across sessions. A short session with little generation can then give a low figure.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement that says if the limit applies to each session or to the time of all sessions together"
+        }
+      ],
+      "inferredObjective": "The player recalls one published figure, or estimates the size of the waiting cost in vibe coding.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

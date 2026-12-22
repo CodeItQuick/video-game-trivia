@@ -1,0 +1,62 @@
+{
+  "bank": "ai-security-questions",
+  "file": "senior.ts",
+  "seed": "1797970007006",
+  "questions": [
+    {
+      "position": 83,
+      "questionKey": "GZUznidIJSiD",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prompt Injection & Leakage",
+        "Model Generations"
+      ],
+      "intent": {
+        "learningObjective": "Choose a test on your own bot to decide if older public jailbreak prompts stay in the test set.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior engineer",
+        "requiredKnowledge": [
+          "a system prompt changes how a model responds"
+        ],
+        "essentialContext": [
+          "the teammate wants to drop prompts by age",
+          "an effective public prompt was online for over 240 days",
+          "the bot uses a newer model and its own system prompt"
+        ],
+        "misconceptionTested": "a public jailbreak prompt stops working soon after it spreads",
+        "evidenceClaimIds": [
+          "ai_security-56"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A test of the prompts that stay in the set is a test of the plan.",
+            "whyPlausible": "The plan keeps the new prompts, so a good result with them looks like support for it.",
+            "whyIncorrect": "The plan drops the older prompts, and this test does not show if they still work on the bot.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A test of the model is also a test of each product that uses it.",
+            "whyPlausible": "The vendor patches the model, so a test of the model alone looks like the direct test of the claim.",
+            "whyIncorrect": "Users reach the bot, and its system prompt can change which jailbreak prompts succeed.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A result on one model is valid for the other models too.",
+            "whyPlausible": "The study measured GPT-4, so the same model gives a clean comparison over time.",
+            "whyIncorrect": "The bot uses a newer model, so a result on GPT-4 does not show what works on the bot.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

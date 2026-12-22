@@ -911,15 +911,55 @@ const aiCodeReviewSeniorQuestions = [
         explanation: 'Across 182 repositories, each 10-point rise in the no-review rate went with about 6 percent more maintenance burden on agent code. It is an association, but the saved review time comes back as fixes.'
     },
     {
-        setup: 'Your org will run many agents in parallel on the same repositories.',
-        question: 'What merge-conflict rate did a large simulation find?',
-        a: 'Under 1 percent',
-        b: 'About 5 percent',
-        c: 'Over 25 percent',
-        e: 'Over 75 percent',
+        format: 'standard',
+        setup: 'A study simulated 107,000 merges of agent pull requests. Git reported a merge conflict in 28 percent of them. Your colleague wants to merge each agent pull request automatically when git reports no conflict. The colleague says that the study shows that the other 72 percent are safe to merge.',
+        question: 'Which number does your colleague still need to support this conclusion?',
+        a: 'How often git reports a conflict in your own repository',
+        b: 'How often the tests pass on a branch before its merge',
+        c: 'How often the tests fail on the code after such a merge',
+        e: 'How often an agent resolves a reported conflict correctly',
         mmr: 300,
         tags: ['Pull Request Outcomes', 'Conflict Rates'],
-        explanation: 'Deterministic merge simulation of over 107,000 agent pull requests from 2025-26 found 27.67 percent conflicting, with large variation across agents. Parallel agents need integration planning.'
+        explanation: 'The study counted textual conflicts, which are the places where git cannot combine two changes. It found ' +
+            'them in 27.67 percent of the simulated merges. That number does not say if the code of the other merges ' +
+            'works. One change can rename a function while another change adds a call to the old name, and git ' +
+            'reports nothing. Tests on the merged code show how often that happens. Tests on the branch alone do not, ' +
+            'because they run before the two changes meet. The conflict rate of your own repository tells you how ' +
+            'much work the conflicts give, and not if the other merges are safe. The study used one dataset of agent ' +
+            'pull requests from 2025 and 2026. The example of the renamed function comes from how git works, and not ' +
+            'from the study. Do not read "no conflict" as "correct".',
+        intent: {
+            learningObjective: 'Recognize that a rate of textual merge conflicts does not show how often the other merges give working code.',
+            assessmentType: 'evidence-interpretation',
+            intendedAudience: 'a senior engineer',
+            requiredKnowledge: ['what a merge conflict is', 'what a branch is'],
+            essentialContext: ['the study counted the conflicts that git reports', 'the colleague concludes that the other merges are safe', 'the plan merges a pull request when git reports no conflict'],
+            misconceptionTested: 'a merge with no reported conflict is a safe merge',
+            evidenceClaimIds: ['ai_code_review-103'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'The only weak point of the conclusion is that the rate comes from other repositories.',
+                    whyPlausible: 'A local number is usually a better basis for a plan than a number from a study.',
+                    whyIncorrect: 'A local conflict rate also counts only what git reports. It does not show if the other merges give working code.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'A branch that passes its tests is still correct after the merge.',
+                    whyPlausible: 'Passed tests on the branch do remove many broken pull requests.',
+                    whyIncorrect: 'Those tests run before the change meets the other changes, so they do not show the state of the merged code.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'The risk of a merge is only in the conflicts that git reports.',
+                    whyPlausible: 'A wrong resolution of a conflict does break code.',
+                    whyIncorrect: 'The conclusion is about the merges with no reported conflict, and they need no resolution.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'Agent X merges 90 percent of its pull requests, agent Y only 60 percent.',

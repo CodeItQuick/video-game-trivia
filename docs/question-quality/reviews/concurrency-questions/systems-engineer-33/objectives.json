@@ -1,0 +1,44 @@
+{
+  "bank": "concurrency-questions",
+  "file": "systems-engineer.ts",
+  "questions": [
+    {
+      "position": 33,
+      "questionKey": "7g7hL1uGFRDN",
+      "setup": "In your Linux driver, an interrupt handler can wait for a spinlock that the interrupted code on the same processor holds. Any local user can trigger this. A tool found 76 unknown kernel deadlocks of this type. Developers fixed 46, and two got an ID as public vulnerabilities. The security team asks about the impact.",
+      "question": "Which impact do you report for your driver?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Denial of service, because a user can make the processor hang"
+        },
+        {
+          "label": "B",
+          "text": "Higher privileges, because a user can run code in the kernel"
+        },
+        {
+          "label": "C",
+          "text": "No security impact, because the bug does not expose any data"
+        },
+        {
+          "label": "D",
+          "text": "Memory corruption, because two pieces of code use one lock"
+        }
+      ],
+      "written": {
+        "learningObjective": "Judge the security impact of an interrupt deadlock that a local user can trigger.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a spinlock waits without giving up the processor",
+          "an interrupt handler runs before the interrupted code continues"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a self-deadlock between an interrupt handler and the code it interrupted hangs the processor, and that a hang which an unprivileged user can trigger is a denial-of-service vulnerability.",
+        "selectedReason": "The handler spins until the lock is free, but the lock holder cannot run again until the handler returns. The processor hangs. A local user can trigger the hang, so the impact is a loss of availability, which is denial of service.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

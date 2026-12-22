@@ -1,0 +1,27 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "senior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "njSUgVEaCU3d",
+      "setup": "A study simulated 107,000 merges of agent pull requests. Git reported a merge conflict in 28 percent of them. Your colleague wants to merge each agent pull request automatically when git reports no conflict. The colleague says that the study shows that the other 72 percent are safe to merge.",
+      "question": "Which number does your colleague still need to support this conclusion?",
+      "correctAnswer": "How often the tests fail on the code after such a merge",
+      "wrongAnswers": [
+        "How often git reports a conflict in your own repository",
+        "How often the tests pass on a branch before its merge",
+        "How often an agent resolves a reported conflict correctly"
+      ],
+      "claims": [
+        {
+          "id": "ai_code_review-103",
+          "claim": "Agent pull requests run into textual merge conflicts often: 27.67 percent of 107,000 simulated merges conflicted",
+          "grade": "moderate",
+          "boundary": "142,000 agentic pull requests from 59,000 repositories, 2025-26 agents, one dataset study with deterministic merge simulation"
+        }
+      ]
+    }
+  ]
+}

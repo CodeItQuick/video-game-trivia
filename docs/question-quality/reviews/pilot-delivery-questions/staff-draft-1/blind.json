@@ -1,0 +1,55 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "seed": "1797968858879",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "POJ3G2JWmOG3",
+      "setup": "In a 2019 survey with 398 responses, some respondents did not document quality requirements that they called important. The survey reported their share as a lower limit.",
+      "question": "Which lower limit did the survey report for that share?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "2 percent"
+        },
+        {
+          "label": "B",
+          "text": "7 percent"
+        },
+        {
+          "label": "C",
+          "text": "75 percent"
+        },
+        {
+          "label": "D",
+          "text": "22 percent"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "T1ASzURvhC1f",
+      "setup": "A funder expects smooth progress for a new research technology. Technology readiness levels run from 1, basic principles, to 9, proven in operation.",
+      "question": "At which readiness levels does research technology often stall?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Levels 8-9"
+        },
+        {
+          "label": "B",
+          "text": "Levels 4-7"
+        },
+        {
+          "label": "C",
+          "text": "Levels 2-3"
+        },
+        {
+          "label": "D",
+          "text": "Level 1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "questionKey": "xDzfvIgF7LiI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Everybody finished the security course, and my draft report says that they now know its content. Which one of four measurements shows most directly if that claim about knowledge is true?",
+  "inferredObjective": "The player can separate course completion from knowledge, and can match a claim about knowledge to a measurement of knowledge instead of a measurement of effort, confidence or later incidents.",
+  "givenInformation": [
+    "All employees completed the yearly security awareness course.",
+    "The draft report to the board says that employees now know what the course taught.",
+    "The question asks for the measurement that tests that statement most directly."
+  ],
+  "explanationOnly": [
+    "A systematic review found that knowledge gaps after awareness training were commonly above 30 percent."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The statement is about what employees know. Quiz answers show what employees know. Time shows exposure, a confidence survey shows a belief about knowledge, and incident counts show an outcome that depends on many other causes.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The statement to test is that employees know the course content, not that they behave more safely.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup quotes the statement: employees now know what the course taught."
+    },
+    {
+      "text": "The quiz asks about the content of the course.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "A quiz after a course normally covers that course."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks if the course made the company safer.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the statement is about what employees know, and the question asks about that statement."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Completion alone can hide people who clicked through. Time on each part shows who gave the material enough attention to learn it.",
+      "assumptions": ["Time on a part is a reliable sign of learning."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Time measures exposure. An employee can leave a page open and learn nothing, so quiz answers test knowledge more directly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A board cares about results. If employees know the content, they make fewer mistakes, and the incident count falls.",
+      "assumptions": ["Knowledge changes behavior.", "Other causes of incidents stay constant."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Incidents depend on attacks, controls and reporting, and people who know a rule can still break it. The count is an indirect test of a claim about knowledge.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The survey asks each employee directly about their own knowledge of the course, and it is quick to run for the whole company.",
+      "assumptions": ["Employees judge their own knowledge accurately."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Confidence is a belief about knowledge, and people often overrate what they know. Quiz answers show the knowledge itself.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The claim is that employees know the content. A quiz makes them show that knowledge, and wrong answers show the gaps.",
+      "assumptions": ["The quiz covers the course content."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that observes knowledge and not a proxy for it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most directly",
+      "decidedBy": "The number of inference steps between the measurement and the claim that employees know the course content.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A systematic review found that knowledge gaps after awareness training were commonly above 30 percent\" adds no fact that the answer needs. It also does not say what the 30 percent counts: employees, or quiz items.",
+      "recommendation": "Move the sentence to the explanation, and say there what the percentage counts."
+    },
+    {
+      "part": "question",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says that employees \"now know what the course taught\", and only answer D describes a test of knowledge. A careful reader with no security or software experience matches \"know\" to \"quiz\" and gets the answer from the text.",
+      "recommendation": "Accept this if the objective is to match a claim to its measurement. If not, make answer A or C a closer proxy for knowledge."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,15 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 77,
+      "questionKey": "jp4XD88+C6uK",
+      "explanationKey": "qScRXnF+lZJz",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

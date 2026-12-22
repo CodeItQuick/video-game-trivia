@@ -1,0 +1,55 @@
+{
+  "explanationKey": "0KW5+eOm1typ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The text says \"half as much JavaScript saves more work than any other change on the list\", which is the marked answer. No sentence supports a different answer or reverses the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It discusses \"half as much JavaScript\" and \"smaller images\", and both are displayed answers. The 15, 88 and 7 percent figures are research findings, not facts that it gives to the scenario. It names no answer by letter or position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the cause and the arithmetic: \"About 88 percent of that ad cost was JavaScript. Half of 88 percent is 44 percent, and all other parts of the ads together are about 12 percent.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is less image data, because smaller images are common performance advice. The text answers it directly: \"Smaller images are the usual first choice, but they can change only a part of the 12 percent.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are attributed to \"A measurement study in Chrome\" and match the evidence. The text then says \"The study did not test these changes, so the comparison is a conclusion from its numbers.\" The advice to profile is an instruction and does not read as a result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the limits that change the use of the answer: \"It is one study, it covered ads only, and the ad cost was 7 percent lower on smartphones.\" It also names Chrome. The omitted note about unknown ads on top news sites does not change what a player does.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"Profile your own page, and look at the scripts of the ads first.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives Chrome, the third-party ads, the aim to reduce the work and the choice of one change. The explanation adds only research figures and subject knowledge, not a new fact about the team or its page.",
+      "suggestedFix": ""
+    }
+  ]
+}

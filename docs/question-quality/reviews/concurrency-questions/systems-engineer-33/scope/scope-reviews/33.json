@@ -1,0 +1,54 @@
+{
+  "questionKey": "7g7hL1uGFRDN",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One Linux driver with an interrupt handler that uses a spinlock.",
+      "inEvidence": "Interrupt-based deadlocks in the Linux kernel, and lock misuses in the Linux kernel and other C systems code.",
+      "standing": "match",
+      "explanation": "The setup says \"your Linux driver\" and \"kernel deadlocks of this type\". The boundary names \"interrupt-based deadlocks in the Linux kernel\". The driver is one specific case of that group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An interrupt handler waits for a spinlock that the interrupted code on the same processor holds, and any local user can trigger this.",
+      "inEvidence": "Previously unknown interrupt-based deadlocks in the Linux kernel, some of which received CVE IDs.",
+      "standing": "match",
+      "explanation": "The setup describes an interrupt-based deadlock, which is the defect that the boundary names. The local user is a scenario detail that the boundary does not name. It makes the security case specific and does not move the case out of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The impact to report is denial of service, because the processor can hang.",
+      "inEvidence": "Lock misuse causes denial of service and memory corruption and receives CVE IDs.",
+      "standing": "match",
+      "explanation": "The claim names \"denial of service\" as a security result of lock misuse. The claim also names memory corruption and does not say which result belongs to a deadlock. The setup closes that gap, because it describes a handler that waits for a lock that the interrupted code holds, and that is a hang. The wrong answer about memory corruption gives the reason \"two pieces of code use one lock\", and the evidence does not support that reason.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The lock defect causes the denial of service.",
+      "inEvidence": "Misplaced or missing locks cause denial of service and memory corruption.",
+      "standing": "match",
+      "explanation": "The question and the claim both go from the lock defect to the security impact. The claim uses the word \"cause\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A tool found 76 unknown deadlocks, developers fixed 46, and two got a public vulnerability ID.",
+      "inEvidence": "76 previously unknown interrupt-based deadlocks, 53 confirmed, 46 fixed and 2 CVE IDs. C systems code.",
+      "standing": "match",
+      "explanation": "The numbers 76, 46 and 2 agree with the boundary. The setup shows that only two of the deadlocks got an ID, so a player does not learn that each deadlock gets one. The setup omits the 53 confirmed deadlocks, and that number does not change the answer. The case stays in Linux kernel code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Denial of service is the impact for this driver, because a user \"can make the processor hang\".",
+      "inEvidence": "Moderate grade, with confirmed and fixed kernel deadlocks and 2 CVE IDs.",
+      "standing": "match",
+      "explanation": "The answer is about one driver in which the setup states that a local user can trigger the deadlock. The answer says \"can\", and it does not say that all deadlocks are vulnerabilities. A moderate grade supports that level of certainty.",
+      "suggestedFix": ""
+    }
+  ]
+}

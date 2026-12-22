@@ -1,0 +1,62 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "seed": "1797968822074",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "UklQz3Zj/KxI",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Drafting & Reviewing Specs",
+        "Spec Review"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how many expert critiques of a design proposal the best agent finds.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what a design proposal is"
+        ],
+        "essentialContext": [
+          "the benchmark is from 2026",
+          "the flaws are those that maintainers raised",
+          "the share is that of the best agent"
+        ],
+        "misconceptionTested": "the best agent can replace the expert review of a design proposal",
+        "evidenceClaimIds": [
+          "agent_specs-27"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An agent finds almost no real flaw in a design proposal.",
+            "whyPlausible": "The flaws depend on knowledge of the project that the maintainers have.",
+            "whyIncorrect": "The best agent matched 44.4 percent of the critiques.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The best agent finds most of the flaws, so the maintainers check only a small rest.",
+            "whyPlausible": "Agents do well on many coding benchmarks, so a similar score on reviews seems likely.",
+            "whyIncorrect": "The best agent missed more than half of the critiques.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The best agent can replace the expert review.",
+            "whyPlausible": "An agent writes long and convincing reviews that seem complete.",
+            "whyIncorrect": "The best agent matched 44.4 percent of the critiques, which is less than half.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

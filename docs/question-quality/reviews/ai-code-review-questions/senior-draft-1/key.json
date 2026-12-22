@@ -1,0 +1,62 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "senior.ts",
+  "seed": "1797968823778",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "01onF+DKJUxa",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Pull Request Outcomes",
+        "Conflict Rates"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how often an agent pull request has a merge conflict.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior engineer",
+        "requiredKnowledge": [
+          "what a merge conflict is"
+        ],
+        "essentialContext": [
+          "the pull requests are from agents",
+          "the merges were simulated",
+          "the share counts textual conflicts"
+        ],
+        "misconceptionTested": "merge conflicts of agent pull requests are rare",
+        "evidenceClaimIds": [
+          "ai_code_review-103"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Merge conflicts of agent pull requests are too rare to plan for.",
+            "whyPlausible": "Git merges most separate edits with no help.",
+            "whyIncorrect": "The simulation found a conflict in 27.67 percent of the merges.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Conflicts occur at times, but they are a small cost.",
+            "whyPlausible": "An agent pull request often has a small and separate task.",
+            "whyIncorrect": "The measured share was more than three times as high.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Most agent pull requests have a conflict, so agents cannot share a repository.",
+            "whyPlausible": "Many agents that change one repository seem certain to touch the same lines.",
+            "whyIncorrect": "Most of the simulated merges had no conflict.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

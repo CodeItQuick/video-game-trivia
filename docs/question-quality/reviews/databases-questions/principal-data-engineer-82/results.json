@@ -1,0 +1,41 @@
+{
+  "bank": "databases-questions",
+  "file": "principal-data-engineer.ts",
+  "seed": "1797970012355",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:09:00.783Z",
+  "results": [
+    {
+      "bank": "databases-questions",
+      "file": "principal-data-engineer.ts",
+      "position": 82,
+      "questionKey": "ip8M2G1TDx3D",
+      "tags": [
+        "Storage & Durability",
+        "Buffer Pool"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for a likely fact about the distribution of the individual cuts, for example that a few large cuts produced most of the total.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question asks what the result supports, and the setup gives only the fleet total."
+        }
+      ],
+      "inferredObjective": "The player can tell a fleet-wide aggregate from a per-instance setting, and does not turn the total result of individual tuning into a uniform configuration rule.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

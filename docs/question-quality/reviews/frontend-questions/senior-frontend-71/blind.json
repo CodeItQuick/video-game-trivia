@@ -1,0 +1,31 @@
+{
+  "bank": "frontend-questions",
+  "file": "senior-frontend.ts",
+  "seed": "1797970028235",
+  "questions": [
+    {
+      "position": 71,
+      "questionKey": "ENa2hx3tPSmH",
+      "setup": "Third-party ads take a large share of the work that Chrome does to load your page. Your team wants to reduce this work and keep the ads. The ad network offers four changes, and you can pick one.",
+      "question": "Which change do you expect to reduce Chrome's work the most?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Half as much JavaScript in the ads"
+        },
+        {
+          "label": "B",
+          "text": "Half as many network requests for the ads"
+        },
+        {
+          "label": "C",
+          "text": "Half as much response time from the ad servers"
+        },
+        {
+          "label": "D",
+          "text": "Half as much image data in the ads"
+        }
+      ]
+    }
+  ]
+}

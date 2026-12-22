@@ -1,0 +1,131 @@
+{
+  "questionKey": "tc91KRHgjf5w",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study gives an issue rate for commits by AI assistants and nothing to compare it with. The manager concludes that the assistants make the code worse than before. Which missing number do you need first to check that conclusion?",
+  "inferredObjective": "The player sees that a rate alone does not support a claim of 'worse', and asks for the baseline rate of commits by people.",
+  "givenInformation": [
+    "A study ran static analysis on commits that AI coding assistants wrote.",
+    "For each of five assistants, more than 15 percent of the commits introduced at least one issue.",
+    "The manager read only this result.",
+    "The manager claims that the assistants make the code worse than before."
+  ],
+  "explanationOnly": [
+    "The number of assistants in the study is five."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "'Worse than before' is a comparison. The study gives only the rate for the assistants. The code before the assistants came from people, so the rate of the same issues in commits by people is the missing side of the comparison.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The manager read no rate for commits by people.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the manager reads only this result, and the result has no such rate."
+    },
+    {
+      "text": "Before the assistants, people wrote the commits.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The commits by people get the same static analysis, so that the two rates are comparable.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Worse' means more harm in production, so the question asks how serious the issues are.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words 'worse than before' ask for a comparison with an earlier state. The share of failures from assistant issues still has no earlier value beside it."
+    },
+    {
+      "reading": "'Our code' means that the question asks if the study applies to the team of the manager.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the rate is above 15 percent for each of the five assistants, and the statement compares with 'before'. The share of commits from one assistant does not give that comparison."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The claim compares code with assistants to code before them. The study gives one side only. If people introduce such issues in the same share of commits or in a larger share, the result does not support the claim.",
+      "assumptions": [
+        "People wrote the code before the assistants.",
+        "The same analysis runs on both sets of commits."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that gives a baseline, and a claim of 'worse than before' has no test without a baseline.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If later commits remove most of the issues, the code base does not stay worse. The share that survives shows the lasting effect on the code.",
+      "assumptions": [
+        "The statement is about the lasting state of the code and not about the new commits."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A removal rate for assistant issues still has no value for people beside it, so it does not show if the code is worse than before. It refines the comparison after the baseline is known.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The manager speaks about 'our code'. If few of the studied commits come from the assistant of the team, the result can be a poor guide for the team.",
+      "assumptions": [
+        "The result differs much between assistants."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup gives a rate above 15 percent for each assistant, so the mix of the sample does not explain the result. The number also gives no comparison with the code before the assistants.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Static analysis reports many issues that do no harm. The share that causes a failure shows if the issues matter.",
+      "assumptions": [
+        "'Worse' means more production failures."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It measures how serious the assistant issues are, but it gives no value for the time before the assistants. The word 'before' still has no number.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The number without which the statement has no test at all. The statement is a comparison, so the baseline comes before severity and survival.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "worse than before",
+      "decidedBy": "The rate of the same issues in the code that people wrote before the assistants.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "these commits that come from your own assistant"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'These commits that come from your own assistant' is unclear for a moment. 'These commits' are the commits of the study, and 'your own assistant' can mean the product that the team uses or the assistant that works in the repository of the team. Neither meaning makes the answer correct.",
+      "recommendation": "Name the set and the product: 'The share of the studied commits that come from the assistant your team uses'."
+    }
+  ],
+  "verdict": "keep"
+}

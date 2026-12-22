@@ -1,0 +1,43 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1797970371443",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:13:36.848Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 75,
+      "questionKey": "snqrzI/U5roq",
+      "tags": [
+        "Checking Unread Code",
+        "Violation Count"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "\"Faults of this kind\" means generic alt text phrases, which a larger rule set can hold in a list of suspicious phrases.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup gives the phrase as one example (\"faults such as\") and names the image, a chart of prices. The fault is therefore the mismatch between text and content, and a list of phrases does not find that in general."
+        }
+      ],
+      "inferredObjective": "The player knows that a rule-based checker can see that alt text exists but cannot judge if it conveys the content of the image, and that a person who reviews the pages with a screen reader can.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

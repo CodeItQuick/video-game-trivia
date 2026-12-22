@@ -1,0 +1,54 @@
+{
+  "questionKey": "yHDbt0Rlk+ZS",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The scan covers \"over 970,000 public AI apps on model hubs\". The apps that the team writes are a second group, and the question asks for their number.",
+      "inEvidence": "\"a scan of over 970,000 public AI apps\" that are \"hosted on model hubs\", across three platforms, including Hugging Face.",
+      "standing": "match",
+      "explanation": "The question gives the finding only to the public hub apps. It says nothing about the flaw rate of the team's own apps, and the correct answer names that rate as the missing number.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team copies some apps from public model hubs and writes others from scratch. A teammate compares the two groups on the basis of the scan.",
+      "inEvidence": "The scan studied public AI apps as they are hosted on model hubs. The claim names no comparison with apps that a team writes.",
+      "standing": "match",
+      "explanation": "The scenario is a specific case of a reader who uses the scan result. The comparison is the teammate's conclusion, not a finding that the question states, and the correct answer depends on the absence of that comparison from the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The scan \"found hundreds with flaws that let an attacker inject and run code\". The missing number is the share of the team's apps with the same flaw.",
+      "inEvidence": "\"hundreds with code-execution injection flaws\" out of over 970,000 apps.",
+      "standing": "match",
+      "explanation": "The flaw and the count are the same in both. The count and the total give an approximate share for the hub apps, so the share for the team's apps is the same measure for the other group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The teammate concludes that hub apps have the flaw more often. The question treats this conclusion as not yet tested.",
+      "inEvidence": "The claim gives counts for hub apps only. It gives no direction for a difference between hub apps and other apps.",
+      "standing": "match",
+      "explanation": "The question does not confirm the teammate's direction. The words \"still need to test this conclusion\" keep it open, which agrees with a claim that has no comparison group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names one 2026 scan of public apps on model hubs. It does not say that the scan covered three platforms.",
+      "inEvidence": "\"One 2026 study across three platforms, including Hugging Face\".",
+      "standing": "match",
+      "explanation": "The number of platforms does not change the answer. The team's own share is missing for any number of platforms, and the player does not learn a result that goes past the scanned hubs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"A 2026 scan ... found hundreds\" reports one result, and the question says that the wider conclusion needs one more number.",
+      "inEvidence": "Grade \"moderate\", from one 2026 study.",
+      "standing": "match",
+      "explanation": "The setup attributes the count to one dated scan and does not present it as a general law. The question teaches caution about a conclusion from that scan, so it does not sound more sure than the grade.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "bank": "solution-scoping-questions",
+  "file": "staff.ts",
+  "seed": "1797968830043",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:50.092Z",
+  "results": [
+    {
+      "bank": "solution-scoping-questions",
+      "file": "staff.ts",
+      "position": 75,
+      "questionKey": "TxSBdkFtYpLS",
+      "tags": [
+        "Proofs of Concept & Prototypes",
+        "A/B Testing"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "Performance means a growth measure for the whole company, such as web traffic, and not the conversion rate of a tested page or the revenue.",
+          "resolvedBy": "The name of the performance measure that the researchers used, for example page views"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "Performance means a growth measure for the whole company, such as web traffic, and not the conversion rate of a tested page or the revenue.",
+          "resolvedBy": "The name of the performance measure that the researchers used, for example page views"
+        },
+        {
+          "text": "The gain is relative to startups that did not adopt A/B testing, or to the expected path of the same startup without it.",
+          "resolvedBy": "The baseline of the comparison"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Performance means the lift in conversion or revenue that A/B tests give, which is usually small.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The performance measure that the researchers used"
+        }
+      ],
+      "inferredObjective": "The player knows the approximate size of the measured gain from A/B testing at startups, and can use it to judge if the practice is worth its cost.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    }
+  ]
+}

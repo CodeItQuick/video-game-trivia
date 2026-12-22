@@ -1,0 +1,49 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "seed": "1797970302274",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:12:33.408Z",
+  "results": [
+    {
+      "bank": "pilot-delivery-questions",
+      "file": "staff.ts",
+      "position": 65,
+      "questionKey": "Mb4krT8KeBbB",
+      "tags": [
+        "Path to Production",
+        "Readiness Gap"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.9,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The plan has no task to settle who decides about the robot across the departments.",
+          "resolvedBy": "A statement that the three listed topics are the whole plan. The question asks for the general pattern in studies, so C stays the best answer without it."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Which task is most likely to run over its planned time?",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question asks for the cause of a stall in studies of such projects, not for a late task, and the setup says that the link has time in the plan."
+        }
+      ],
+      "inferredObjective": "The player knows that a rollout from a validated pilot to daily use across an organization stalls more often on ownership and agreement between departments than on technical work, and sees that the plan covers only technical work.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

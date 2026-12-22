@@ -1,0 +1,31 @@
+{
+  "bank": "solution-scoping-questions",
+  "file": "staff.ts",
+  "seed": "1797968830043",
+  "questions": [
+    {
+      "position": 75,
+      "questionKey": "TxSBdkFtYpLS",
+      "setup": "Your startup client must decide if A/B testing is worth its cost. Researchers measured the performance of startups one year after they adopted A/B testing.",
+      "question": "By how much did the performance of the adopters improve?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "1 to 5 percent"
+        },
+        {
+          "label": "B",
+          "text": "10 to 20 percent"
+        },
+        {
+          "label": "C",
+          "text": "200 to 500 percent"
+        },
+        {
+          "label": "D",
+          "text": "30 to 100 percent"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "questionKey": "fEBZKvDXs/yW",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2024 study measured how much annotator disagreement changes the measured performance of ChatGPT on commonsense benchmarks, and it gave a range. The question asks for the bottom number of that range.",
+  "inferredObjective": "The player recalls one number from one study. At best, the player knows that label noise moves a benchmark score by a few percent, which is enough to matter when two models are close.",
+  "givenInformation": [
+    "Annotators disagree on some labels of the benchmark.",
+    "A 2024 audit measured how far label noise moved the estimated performance of ChatGPT.",
+    "The benchmarks of the audit tested commonsense.",
+    "The audit reported a lower limit for the movement."
+  ],
+  "explanationOnly": [
+    "The year of the audit",
+    "The name of the audited model",
+    "The upper limit of the reported range"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "I recall a noise audit of commonsense benchmarks that reported a movement of about 4 to 10 percent. The size is also plausible: 0.1 percent is too small to report as a problem, and 20 or 50 percent as a minimum makes the benchmarks almost useless.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The audit is the noise audit of human-labeled commonsense benchmarks that reported a range that starts at about 4 percent.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the study"
+    },
+    {
+      "text": "Label noise on a commonsense benchmark usually moves a score by a few percent, not by a fraction of a percent or by tens of percent.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The percentages are a change in the measured accuracy, in percentage points or relative to the score. The text does not say which.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The metric and the unit of the movement"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Lower limit\" is the smallest movement that the audit can detect, not the low end of the range that it reported.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "Words that say that the audit reported a range and that the question asks for its low end"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Commonsense labels are subjective, so different annotators can reverse a large part of the results.",
+      "assumptions": ["Label noise changes at least half of the measured performance."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that annotators disagree on some labels. A minimum movement of 50 percent needs disagreement on most of the labels.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Audits of commonsense datasets found many problem items, so a movement of 20 percent is possible.",
+      "assumptions": ["Most noisy items change the score in the same direction."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A share of noisy items does not move the score by the same share, because part of the effect cancels. As a lower limit, 20 percent is too high, and the audit reported a single-digit value.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The audit reported a movement of a few percent at the low end. This is large enough to change the order of close models.",
+      "assumptions": ["The audit is the one that reported a range from about 4 percent."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the reported result as I recall it, and with the usual size of the effect of label noise.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A lower limit can be close to zero, because on a clean benchmark the noise almost cancels.",
+      "assumptions": ["At least one audited benchmark had almost no label noise."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The audit reported a noticeable effect at the low end also. A movement of 0.1 percent is below the usual sampling error of a benchmark.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["lower limit", "that movement"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Which lower limit did the audit report\" asks for one number from one study. No decision at work depends on the recall of that number. The useful point is that label noise can be as large as the gap between two models, and the question does not ask for it.",
+      "recommendation": "Ask what a movement of this size means for a decision on the benchmark, such as a small lead of one model over another, and give the number in the setup."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Lower limit ... for that movement\" needs a second read. The setup never says that the audit reported a range, so \"lower limit\" can also mean the smallest movement that the audit can detect, which leads to answer D.",
+      "recommendation": "Say in the setup that the audit reported a range, and ask for the low end of that range."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Estimated performance\" does not name the metric, and the answers say only \"percent\". The player cannot know if the movement is in percentage points of accuracy or relative to the score.",
+      "recommendation": "Name the metric and the unit, for example the accuracy in percentage points, if the audit reports it so."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Annotators disagree on some labels of your benchmark\" describes a scenario that the question does not use. The question asks only about the audit.",
+      "recommendation": "Remove the sentence, or make the question ask about the benchmark of the player."
+    }
+  ],
+  "verdict": "reword"
+}

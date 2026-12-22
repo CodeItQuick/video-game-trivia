@@ -1,0 +1,135 @@
+{
+  "questionKey": "n+R4Wz5Qayv+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 scan looked for backdoors in more than 970,000 demo apps on a model hub. The question asks which range holds the number of apps in which the scan found one.",
+  "inferredObjective": "The player recalls, or estimates to an order of magnitude, how rare backdoored demo apps are on a public model hub.",
+  "givenInformation": [
+    "The player runs an AI demo app from a model hub.",
+    "A 2026 scan covered over 970,000 apps.",
+    "The scan looked for backdoors.",
+    "A backdoor is a hidden entry point."
+  ],
+  "explanationOnly": [
+    "The name of the hub and of the study.",
+    "The method of the scan and its detection limits.",
+    "What the backdoors did, and how a user checks an app before a run."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Confirmed backdoors in public hubs are rare compared with leaked secrets or vulnerable dependencies, so a count of some dozens seems most plausible. This is an estimate. I do not know the result of the scan.",
+  "confidence": 0.38,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The scan confirmed some dozens of backdoored apps, not a handful and not some hundreds.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The published count of the scan, or a stated fact from which the player can derive the size of the count."
+    },
+    {
+      "text": "The count holds only confirmed malicious backdoors, not each app that has a suspicious pattern or an exposed remote entry point.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what the scan counted as a backdoor, and if a person confirmed each hit."
+    },
+    {
+      "text": "Deliberate backdoors are much rarer than accidental weaknesses in public repositories.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the apps that the scanner flagged as suspicious, before confirmation. That count can be much larger.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The words 'confirmed backdoors', or a statement of what the scan counted."
+    },
+    {
+      "reading": "The scan sought two things, backdoors and also hidden entry points, and the question asks only for the first.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A definition with a verb, such as 'A backdoor is a hidden entry point'."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A hub scans uploads and removes malware, and a deliberate backdoor in a public app is easy to report. A handful of confirmed cases in 970,000 apps is plausible.",
+      "assumptions": ["The scan counted only confirmed, deliberate backdoors.", "The hub removed most malicious apps before the scan."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if the count was very low. The scenario gives no fact that suggests this count over some dozens.",
+      "resolvedBy": "The published count of the scan."
+    },
+    {
+      "answer": "B",
+      "argument": "Anyone can publish an app on a hub, and earlier reports on public package and model hubs found malicious uploads in the hundreds. Some hundreds in 970,000 is still a very low rate.",
+      "assumptions": ["The scan counted suspicious apps, or attackers used the hub at a scale similar to package registries."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only with a wider count or more attacker activity, and the scenario states neither.",
+      "resolvedBy": "The published count of the scan and its definition of a backdoor."
+    },
+    {
+      "answer": "C",
+      "argument": "Deliberate backdoors are rare, but a hub with open uploads and almost a million apps attracts some attackers. Some dozens fits both facts.",
+      "assumptions": ["The scan counted confirmed backdoors.", "The count was in the dozens."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is the most plausible estimate, but neither the given facts nor common practice knowledge separates it from A or B.",
+      "resolvedBy": "The published count of the scan, or a fact in the setup that lets the player derive its size."
+    },
+    {
+      "answer": "D",
+      "argument": "Demo apps get little review, and weaknesses are common in them. More than one percent of apps with a problem is not surprising.",
+      "assumptions": ["The scan counted general weaknesses or exposed entry points as backdoors."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup limits the scan to backdoors. A rate above one percent of deliberate backdoors is far above what a person in this field expects on a moderated hub.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["sought backdoors, hidden entry points"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "No answer is defensible from the given facts and working knowledge. 'Under 10', '10 to 99' and '100 to 999' all agree with the belief that backdoors are rare. A player who knows the subject can still miss the marked range unless that player read this scan.",
+      "recommendation": "Ask what the low or high rate means for the player's own app, or use answers that differ in the conclusion and not only in the count."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'How many of those hub apps carried backdoors?' asks for one statistic to recall. The setup says 'You run an AI demo app from a model hub', but no decision about that app depends on the choice between dozens and hundreds.",
+      "recommendation": "Move the count into the setup and ask for the decision that follows from it."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that the scan 'sought backdoors', but not what it counted as one. A count of confirmed malicious apps and a count of flagged apps can fall in different ranges.",
+      "recommendation": "State that the count holds confirmed backdoors, if that is what the scan reported."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'sought backdoors, hidden entry points' reads first as the start of a list of two targets. The player reads it again to see that the second term defines the first.",
+      "recommendation": "Write the definition with a verb or in parentheses: 'backdoors (hidden entry points)'."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The ranges leave a gap: no answer covers 1,000 to 10,000. The other three ranges are adjacent, so 'Over 10,000' looks detached from the set.",
+      "recommendation": "Change answer D to '1,000 or more'."
+    }
+  ],
+  "verdict": "replace"
+}

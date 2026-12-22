@@ -1,0 +1,55 @@
+{
+  "explanationKey": "qScRXnF+lZJz",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"the fact that an app is public does not show that it is clean\" supports the marked answer. \"The problems were in a small part of the apps\" agrees with its word \"Some\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "\"each of the three problems\" and \"thousands of over 970,000\" match the setup. The three platforms are a detail of the study, and no answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: the scan found the problems \"in apps that were already public on a hub\", so public status cannot show that an app is clean.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer says that most apps have a problem and that this app probably does too. \"thousands of over 970,000 is far from most\" and \"A low rate makes a problem in this app unlikely\" refute both parts.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"The scan found\" marks the finding, \"So\" marks the conclusion, and \"Our advice for work\" marks the advice. The text also says that the study \"did not look at your app\", and it claims no more than the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "\"The result comes from one 2026 study of three platforms, including Hugging Face\" gives the full boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"check a hub app before you use it, as you check other outside code\" tells the player what to do at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the public app, the colleague's claim, the scan size and the three problems. The explanation adds only details and limits of the study, which are not facts of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "bank": "agentic-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797970080776",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "/8idCRtNeaBd",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Agent Loops & Tools",
+        "Task Length"
+      ],
+      "intent": {
+        "learningObjective": "Predict that an agent that completes most short tasks fails on most tasks that take a skilled person many hours.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what a coding agent is"
+        ],
+        "essentialContext": [
+          "the agent completed 75 percent of the short tickets",
+          "the feature takes a skilled developer eight hours and needs many different changes",
+          "the agent works alone in one run with no time limit"
+        ],
+        "misconceptionTested": "a success rate on short tasks also holds for a long task",
+        "evidenceClaimIds": [
+          "agentic_coding-10"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The success rate of an agent belongs to the agent and the code, and not to the task.",
+            "whyPlausible": "The trial used the real code of the team, so it looks like the best forecast.",
+            "whyIncorrect": "The trial had only tasks under one hour, and success falls steeply when the task takes a person longer.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An agent fails on long work only because its time ends.",
+            "whyPlausible": "A run that stops at a limit does leave the work incomplete.",
+            "whyIncorrect": "The limit is not the difference. The agents completed under 20 percent of the tasks over four hours.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Work that is long for a person is short for a fast agent, so its success falls only a little.",
+            "whyPlausible": "An agent does write code faster than a person, and a small loss looks careful.",
+            "whyIncorrect": "The measured fall is steep: from 70 to 80 percent under one hour to under 20 percent over four hours.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

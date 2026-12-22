@@ -1,0 +1,20 @@
+{
+  "bank": "concurrency-questions",
+  "file": "systems-engineer.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 33,
+      "questionKey": "7g7hL1uGFRDN",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to go from an interrupt deadlock that a local user can trigger to its security impact. The reviewer states the mechanism, a processor that hangs, and the result, denial of service. The written objective states the same judgment in fewer words.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup calls the bug one of the 'kernel deadlocks of this type' and says 'Any local user can trigger this'. A deadlock means that work stops, and only answer A describes a stop: 'a user can make the processor hang'. The player does not need to know how a spinlock waits or when an interrupt handler runs. The other answers name effects that nothing in the setup suggests, and 'two got an ID as public vulnerabilities' weakens 'No security impact'.",
+          "suggestedFix": "Remove the word 'deadlocks' from the setup, for example 'A tool found 76 unknown kernel bugs of this type', and remove the sentence part about public vulnerabilities. The player must then work out the hang from the spinlock and the interrupt handler."
+        }
+      ]
+    }
+  ]
+}

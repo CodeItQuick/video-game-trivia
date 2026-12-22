@@ -374,15 +374,53 @@ const systemsEngineerQuestions = [
         explanation: 'Of 237 undergraduates, more than 70 percent made synchronization errors with fine-grained locks, and less than 10 percent with transactions. The students still rated transactions harder to use than coarse locks. A fifteen-week study of six student teams pointed the same way.'
     },
     {
-        setup: 'A tool searched the Linux kernel for deadlocks that interrupt handlers cause.',
-        question: 'How many previously unknown interrupt deadlocks did it find?',
-        a: 'None at all',
-        b: 'About five',
-        c: 'Over seventy',
-        e: 'Over ten thousand',
+        format: 'standard',
+        setup: 'In your Linux driver, an interrupt handler can wait for a spinlock that the interrupted code on the same processor holds. Any local user can trigger this. A tool found 76 unknown kernel deadlocks of this type. Developers fixed 46, and two got an ID as public vulnerabilities. The security team asks about the impact.',
+        question: 'Which impact do you report for your driver?',
+        a: 'No security impact, because the bug does not expose any data',
+        b: 'Memory corruption, because two pieces of code use one lock',
+        c: 'Denial of service, because a user can make the processor hang',
+        e: 'Higher privileges, because a user can run code in the kernel',
         mmr: 300,
         tags: ['Locks & Deadlock', 'Interrupt Deadlocks'],
-        explanation: 'A tool found 76 previously unknown interrupt-based deadlocks in the Linux kernel. Developers confirmed 53 and fixed 46, and two received CVE IDs. In 203 confirmed lock misuses across OpenSSL, Linux, PostgreSQL and others, 16 received CVE IDs. Lock misuse is a security problem in C systems code.'
+        explanation: 'The handler waits for the lock, and the interrupted code cannot continue to release it. The processor hangs. ' +
+            'Any local user can cause this, so the bug is a denial of service. That no data leaks is true, but ' +
+            'availability is a part of security too. A tool found 76 unknown deadlocks of this type in the Linux ' +
+            'kernel. Developers confirmed 53 and fixed 46, and two received CVE IDs. In a second study, 16 of 203 ' +
+            'confirmed lock misuses in C systems code received CVE IDs. So most such bugs received no ID, and the ' +
+            'impact on your driver is our conclusion from who can trigger it. When you find a deadlock, ask who can cause it.',
+        intent: {
+            learningObjective: 'Judge the security impact of an interrupt deadlock that a local user can trigger.',
+            assessmentType: 'prediction',
+            intendedAudience: 'a systems engineer',
+            requiredKnowledge: ['a spinlock waits without giving up the processor', 'an interrupt handler runs before the interrupted code continues'],
+            essentialContext: ['the interrupted code holds the lock on the same processor', 'any local user can trigger the deadlock', 'the security team asks about the impact'],
+            misconceptionTested: 'a deadlock is an error in behavior and not a security problem',
+            evidenceClaimIds: ['concurrency-67'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'A bug that exposes no data is not a security problem.',
+                    whyPlausible: 'The deadlock does expose no data, and only two of the 76 deadlocks got an ID.',
+                    whyIncorrect: 'Any local user can stop the processor, and a loss of availability is a security impact.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'Each lock error lets two pieces of code change the same memory at one time.',
+                    whyPlausible: 'A missing lock does cause memory corruption.',
+                    whyIncorrect: 'The lock is not missing here. The handler waits for it and changes nothing.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'A user who triggers a kernel bug gets the rights of the kernel.',
+                    whyPlausible: 'Many serious kernel bugs do give a user higher privileges.',
+                    whyIncorrect: 'The user only causes a wait. The kernel does not run code that the user supplies.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'Your team plans to replace its locks with transactional memory to remove its concurrency bugs.',

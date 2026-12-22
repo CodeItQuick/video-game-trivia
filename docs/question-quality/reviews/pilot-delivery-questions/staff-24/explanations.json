@@ -1,0 +1,28 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 24,
+      "questionKey": "uYblW0j5rtAC",
+      "explanationKey": "oHf4tL6HjdWr",
+      "setup": "You take over a pilot and must make it a production system. Its requirements document gives a target for the response time. It says nothing about reliability. The customer accepted the pilot and reported no outage.",
+      "question": "What do you do first about the reliability of the production system?",
+      "correctAnswer": "Ask the customer for a target, because the document can omit a need",
+      "wrongAnswers": {
+        "a": "Set no target, because the document lists the needs of the customer",
+        "b": "Use the reliability of the pilot, because the customer accepted it",
+        "e": "Use the target of a similar product, because its users are similar"
+      },
+      "explanation": "A document that says nothing about reliability does not show that reliability is unimportant. A 2019 survey with 398 responses asked about maintainability, reliability, usability and performance. More than 22 percent of the respondents did not document requirements of this kind that they called important. The survey asked about requirements work in general, and not about pilots. The question to the customer is a conclusion from this result. The reliability of the pilot shows what a small trial reached, and not what production needs. A similar product can serve users who accept more downtime. At a handover, ask about each quality requirement that the document does not mention.",
+      "evidence": [
+        {
+          "claimId": "pilot_delivery-151",
+          "claim": "Teams often leave important non-functional requirements undocumented: more than 22 percent of respondents did not document maintainability, reliability, usability or performance requirements that they called important.",
+          "grade": "moderate",
+          "boundary": "398 responses to the NaPiRE requirements engineering survey, 2019"
+        }
+      ]
+    }
+  ]
+}

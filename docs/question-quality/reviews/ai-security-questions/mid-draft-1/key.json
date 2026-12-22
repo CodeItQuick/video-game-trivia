@@ -1,0 +1,61 @@
+{
+  "bank": "ai-security-questions",
+  "file": "mid.ts",
+  "seed": "1797968824963",
+  "questions": [
+    {
+      "position": 97,
+      "questionKey": "o2bIu2LYa0xK",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Model Supply Chain",
+        "Hub Apps"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how many public AI apps on model hubs have a code-execution flaw.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "what a code-execution flaw is"
+        ],
+        "essentialContext": [
+          "the apps are AI demo apps on a model hub",
+          "the scan covered over 970,000 apps"
+        ],
+        "misconceptionTested": "code-execution flaws are almost absent from public hub apps",
+        "evidenceClaimIds": [
+          "ai_security-140"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A demo app is too small to have a code-execution flaw.",
+            "whyPlausible": "A demo often has only a form and one call to a model.",
+            "whyIncorrect": "The scan found hundreds of apps with such a flaw.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Only a few dozen apps have a flaw this serious.",
+            "whyPlausible": "Tens is the true size of a different problem, the embedded backdoors.",
+            "whyIncorrect": "The apps with code-execution injection flaws were in the hundreds.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Code-execution flaws are as common as leaked credentials.",
+            "whyPlausible": "Thousands of the apps did have a security problem.",
+            "whyIncorrect": "Thousands is the count for leaked credentials, and these flaws were in the hundreds.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "bank": "security-questions",
+  "file": "ciso.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 51,
+      "questionKey": "xDzfvIgF7LiI",
+      "setup": "All employees completed the yearly security awareness course. Your draft report to the board says that employees now know what the course taught. A systematic review found that knowledge gaps after awareness training were commonly above 30 percent.",
+      "question": "Which measurement tests the statement in your report most directly?",
+      "correctAnswer": "The answers that employees give in a quiz after the course",
+      "wrongAnswers": [
+        "The number of security incidents in the three months after the course",
+        "The confidence that employees report in a survey after the course",
+        "The time that employees spend on each part of the course"
+      ],
+      "claims": [
+        {
+          "id": "security-20",
+          "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
+          "grade": "moderate",
+          "boundary": "Systematic review of residual risk; thresholds vary by study and by what counts as susceptibility"
+        }
+      ]
+    }
+  ]
+}

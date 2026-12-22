@@ -1,0 +1,15 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 84,
+      "questionKey": "tc91KRHgjf5w",
+      "explanationKey": "70VMFu+Ha27z",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

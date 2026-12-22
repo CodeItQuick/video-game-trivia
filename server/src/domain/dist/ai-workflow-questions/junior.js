@@ -381,15 +381,54 @@ const aiWorkflowJuniorQuestions = [
         explanation: 'Sixteen interviews with professionals who used LLM tools in early to mid 2023 found heavy use for implementation and debugging and little use for requirements gathering and collaborative work. They often discarded the generated code. Self-report from ChatGPT-era tools.'
     },
     {
-        setup: 'Researchers study 2,547 developer conversations with ChatGPT that were shared on GitHub between 2023 and 2024.',
-        question: 'How long were most of these conversations?',
-        a: 'Over ten turns',
-        b: 'Around twenty turns',
-        c: 'Under four turns',
-        e: 'Over fifty turns',
+        format: 'standard',
+        setup: 'A study read 2,547 ChatGPT conversations that developers chose to share on GitHub. Most had only one to three turns, where a developer writes and ChatGPT replies. Your manager wants to limit each chat at your company to three turns.',
+        question: 'Which data shows best if this limit fits the daily work of your team?',
+        a: 'A larger set of conversations that developers shared on GitHub',
+        b: 'The conversations that your team members choose to show you',
+        c: 'A random sample of the conversations that your team had last month',
+        e: 'The number of conversations that your team starts each day',
         mmr: 100,
         tags: ['Task & Setting Fit', 'Usage Patterns'],
-        explanation: 'An analysis of 2,547 shared ChatGPT conversation links, May 2023 to June 2024, found them short and task-focused, mostly one to three turns, and serving implementation and maintenance far more than other activities. It covers only conversations that developers chose to share.'
+        explanation: 'Developers chose which conversations to share, so the study does not show how long their other ' +
+            'conversations were. A random sample from your team includes the long and the failed conversations that ' +
+            'nobody chooses to show. A larger set from GitHub has the same problem as the first set, because people ' +
+            'chose those conversations too. The study looked at 2,547 shared links from May 2023 to June 2024, and most ' +
+            'conversations were short and had one clear task. That your team works differently is possible, and the ' +
+            'study does not say so. Before you make a rule from a set of examples, ask how somebody selected the ' +
+            'examples.',
+        intent: {
+            learningObjective: 'Choose data that shows the usual length of a chat with an AI assistant, when the known data is only what developers chose to share.',
+            assessmentType: 'evidence-interpretation',
+            intendedAudience: 'a junior developer',
+            requiredKnowledge: ['what a random sample is'],
+            essentialContext: ['developers chose to share the conversations', 'most of the conversations had one to three turns', 'the limit is for the daily work of the team'],
+            misconceptionTested: 'a larger set of shared conversations shows how developers usually work',
+            evidenceClaimIds: ['ai_workflow-105'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'More data of the same kind removes the problem of the first data.',
+                    whyPlausible: 'A larger set does give a more exact number.',
+                    whyIncorrect: 'Developers also chose which of these conversations to share, so the set still leaves out the others.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'Data from the own team is always representative of the team.',
+                    whyPlausible: 'These conversations do come from the correct people and the correct work.',
+                    whyIncorrect: 'People choose which conversations to show, so long or failed ones are easily left out.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'The number of conversations shows how the team uses the assistant.',
+                    whyPlausible: 'It is easy to count, and it does show how often the team asks for help.',
+                    whyIncorrect: 'The limit is about the length of one conversation, and this number does not give a length.',
+                    isInvented: true,
+                },
+            ],
+        },
     },
     {
         setup: 'In a 2025 survey, 72 practitioners who use generative AI rate how reliable it is for different tasks.',

@@ -1,0 +1,31 @@
+{
+  "bank": "concurrency-questions",
+  "file": "principal-systems-engineer.ts",
+  "seed": "1797968827282",
+  "questions": [
+    {
+      "position": 15,
+      "questionKey": "miIFdYw+GCLU",
+      "setup": "A teammate expects transactional memory, which runs critical sections as transactions, to fix all concurrency bugs. A study covered three programs' bugs.",
+      "question": "What share of studied bugs does it not fix?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 5 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 60 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 90 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 30 percent"
+        }
+      ]
+    }
+  ]
+}

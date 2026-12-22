@@ -1,0 +1,62 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "seed": "1797970124669",
+  "questions": [
+    {
+      "position": 25,
+      "questionKey": "NTY48bqqWnUN",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Model Supply Chain",
+        "Hosted Apps"
+      ],
+      "intent": {
+        "learningObjective": "Estimate which security problem is the most frequent and which is the rarest in public AI apps on model hubs.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what a credential is"
+        ],
+        "essentialContext": [
+          "the scan covers public AI apps on model hubs",
+          "the three checks, and what each one reports",
+          "the number of apps decides how many people handle the reports"
+        ],
+        "misconceptionTested": "injection flaws are the most frequent problem because AI apps run generated code",
+        "evidenceClaimIds": [
+          "ai_security-140"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Injection is the most frequent security problem of an AI app.",
+            "whyPlausible": "Many AI apps pass the text of a user to code, and injection gets much attention.",
+            "whyIncorrect": "The scan found injection flaws in hundreds of apps and leaked credentials in thousands.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Attackers plant more backdoors in hub apps than developers make injection flaws.",
+            "whyPlausible": "Anyone can publish an app on a hub, so a planted backdoor looks like the typical danger.",
+            "whyIncorrect": "The scan found backdoors in tens of apps and injection flaws in hundreds.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Nobody can say which problem is more frequent, so an equal plan is the safe one.",
+            "whyPlausible": "Each of the three problems is known in public apps, and an equal division looks fair.",
+            "whyIncorrect": "The scan found the three problems in thousands, hundreds and tens of apps.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

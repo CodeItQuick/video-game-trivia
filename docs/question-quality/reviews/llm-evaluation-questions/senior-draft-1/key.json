@@ -1,0 +1,116 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "seed": "1797968858348",
+  "questions": [
+    {
+      "position": 58,
+      "questionKey": "u6eW2Y0ANat3",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how top models score on a benchmark that limits contamination.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior evaluator of language models",
+        "requiredKnowledge": [
+          "what benchmark contamination is"
+        ],
+        "essentialContext": [
+          "the benchmark adds new questions each month",
+          "the models are the top models of 2024"
+        ],
+        "misconceptionTested": "top models are near the maximum on each benchmark",
+        "evidenceClaimIds": [
+          "llm_evaluation-91"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Top models solve almost every benchmark question.",
+            "whyPlausible": "Top models do reach very high scores on some older benchmarks.",
+            "whyIncorrect": "The top 2024 models scored below 70 percent on LiveBench.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "New questions reduce a near-perfect score by a small amount.",
+            "whyPlausible": "A strong model does answer many new questions correctly.",
+            "whyIncorrect": "The top 2024 models scored below 70 percent, more than ten points lower.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The top models lose some points on new questions but stay above 70 percent.",
+            "whyPlausible": "This is a careful guess for a person who expects a clear drop.",
+            "whyIncorrect": "The scores were below 70 percent, so they were below this range.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 97,
+      "questionKey": "NgIZjbVa4a3O",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Benchmark Validity",
+        "Test Set Errors"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the rate of label errors in common test sets.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior evaluator of language models",
+        "requiredKnowledge": [
+          "what a test set is",
+          "what a label error is"
+        ],
+        "essentialContext": [
+          "the audit searched ten common test sets",
+          "the estimate is a lower limit"
+        ],
+        "misconceptionTested": "common test sets have almost no wrong labels",
+        "evidenceClaimIds": [
+          "llm_evaluation-101"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A test set that many people use has almost no wrong labels.",
+            "whyPlausible": "Many users had the chance to find and report errors.",
+            "whyIncorrect": "The audit estimated at least 3.3 percent, which is 33 times this value.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "About one label in eight is wrong in a common test set.",
+            "whyPlausible": "People label large sets quickly, so they do make mistakes.",
+            "whyIncorrect": "The estimate of the lower limit was 3.3 percent, about a quarter of this value.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A third of the labels in a common test set is wrong.",
+            "whyPlausible": "Audits of some other benchmarks did find error rates near a third.",
+            "whyIncorrect": "The estimate across these ten sets was at least 3.3 percent, a tenth of this value.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

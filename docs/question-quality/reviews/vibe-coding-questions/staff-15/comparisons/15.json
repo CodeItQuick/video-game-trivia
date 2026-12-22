@@ -1,0 +1,18 @@
+{
+  "questionKey": "RbflxhBSRMPG",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose a trial of whole applications when the known scores are for single functions. The text tests this, and the type practical-application fits.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The key repeats the words of the setup. The setup says that the models \"will generate whole internal apps from a description\", and answer C says \"build two of your past apps from a description\". A player can match the words.",
+      "suggestedFix": "Remove \"from a description\" from answer C, and give each answer the same distance from the words of the setup."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. Only answer C has a model build an app. The others are \"single functions\", \"one at a time\" and \"find the faults\". The general rule to test the real task gives the key.",
+      "suggestedFix": "Change one wrong answer to a trial that also produces a whole app but does not separate the two models for this use, so that the player must judge the trial and not only its size."
+    }
+  ]
+}

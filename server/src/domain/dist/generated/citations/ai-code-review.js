@@ -8020,25 +8020,6 @@ exports.citations = {
             ]
         }
     ],
-    "What merge-conflict rate did a large simulation find?": [
-        {
-            "area": "ai_code_review",
-            "claimId": "ai_code_review-103",
-            "claim": "Agent pull requests run into textual merge conflicts often: 27.67 percent of 107,000 simulated merges conflicted",
-            "grade": "moderate",
-            "boundary": "142,000 agentic pull requests from 59,000 repositories, 2025-26 agents, one dataset study with deterministic merge simulation",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 137,
-                    "title": "AgenticFlict: A Large-Scale Dataset of Merge Conflicts in AI Coding Agent Pull Requests on GitHub",
-                    "url": "https://consensus.app/papers/details/4b97c5683f3a5675a446c8c5f69aab25/?utm_source=claude_desktop",
-                    "authors": "Daniel Ogenrwot et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "What might that review do to correctness?": [
         {
             "area": "ai_code_review",
@@ -8606,25 +8587,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/59c30b6a1dec52849090860774e52eba/?utm_source=claude_desktop",
                     "authors": "Adam Brown et al.",
                     "year": 2024
-                }
-            ]
-        }
-    ],
-    "What share of commits introduced at least one issue?": [
-        {
-            "area": "ai_code_review",
-            "claimId": "ai_code_review-06",
-            "claim": "More than 15 percent of commits from every studied AI coding assistant introduced at least one static-analysis issue, mostly code smells, and 22.7 percent of the introduced issues survived to the latest revision",
-            "grade": "moderate",
-            "boundary": "302,600 verified AI-authored commits from 6,299 repositories and five assistants, 2024-26. The issues are analyser findings, not confirmed failures",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 9,
-                    "title": "Debt Behind the AI Boom: A Large-Scale Empirical Study of AI-Generated Code in the Wild",
-                    "url": "https://consensus.app/papers/details/24c4f851daf157afa7c6cc0d689d94bf/?utm_source=claude_desktop",
-                    "authors": "Yue Liu et al.",
-                    "year": 2026
                 }
             ]
         }
@@ -12169,6 +12131,44 @@ exports.citations = {
                     "title": "Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study)",
                     "url": "https://consensus.app/papers/details/18aedbf185445f629061444f2855c0d3/?utm_source=claude_desktop",
                     "authors": "Jun-Da Zhao et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which number do you need first to test this statement?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-06",
+            "claim": "More than 15 percent of commits from every studied AI coding assistant introduced at least one static-analysis issue, mostly code smells, and 22.7 percent of the introduced issues survived to the latest revision",
+            "grade": "moderate",
+            "boundary": "302,600 verified AI-authored commits from 6,299 repositories and five assistants, 2024-26. The issues are analyser findings, not confirmed failures",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Debt Behind the AI Boom: A Large-Scale Empirical Study of AI-Generated Code in the Wild",
+                    "url": "https://consensus.app/papers/details/24c4f851daf157afa7c6cc0d689d94bf/?utm_source=claude_desktop",
+                    "authors": "Yue Liu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which number does your colleague still need to support this conclusion?": [
+        {
+            "area": "ai_code_review",
+            "claimId": "ai_code_review-103",
+            "claim": "Agent pull requests run into textual merge conflicts often: 27.67 percent of 107,000 simulated merges conflicted",
+            "grade": "moderate",
+            "boundary": "142,000 agentic pull requests from 59,000 repositories, 2025-26 agents, one dataset study with deterministic merge simulation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "AgenticFlict: A Large-Scale Dataset of Merge Conflicts in AI Coding Agent Pull Requests on GitHub",
+                    "url": "https://consensus.app/papers/details/4b97c5683f3a5675a446c8c5f69aab25/?utm_source=claude_desktop",
+                    "authors": "Daniel Ogenrwot et al.",
                     "year": 2026
                 }
             ]

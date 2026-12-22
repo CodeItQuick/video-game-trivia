@@ -1,0 +1,127 @@
+{
+  "questionKey": "POJ3G2JWmOG3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2019 survey found that at least some percentage of respondents did not write down quality requirements that they themselves called important. The question asks for that percentage.",
+  "inferredObjective": "It appears to test recall of one published number. At most, it tests a sense of how common it is to leave important quality requirements undocumented.",
+  "givenInformation": [
+    "The survey is from 2019 and has 398 responses.",
+    "Some respondents did not document quality requirements that they called important.",
+    "The survey reported the share of these respondents as a lower limit."
+  ],
+  "explanationOnly": [
+    "The year of the survey and the number of responses.",
+    "The name of the survey and its authors.",
+    "Which quality requirements were most often left undocumented."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The words 'some respondents' suggest a minority, which goes against 75 percent. Undocumented quality requirements are a common problem in practice, so 2 and 7 percent look too low. This is an estimate, because I do not recall the survey's number.",
+  "confidence": 0.6,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The survey has 398 responses and reported the share as a lower limit.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Teams commonly leave quality requirements undocumented, so the share is not tiny.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The share is a noticeable minority and not a large majority. The text does not name the survey or say how it counted a respondent, so a person who knows the subject cannot derive the number.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the survey, and whether the share counts respondents who left any important quality requirement undocumented or is the lowest share over the separate quality attributes."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The share counts each respondent who left at least one important quality requirement undocumented, so it can be a large majority.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement of how the survey counted a respondent and what the lower limit covers."
+    },
+    {
+      "reading": "The lower limit is the smallest share over the separate quality attributes, so it can be a small number.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement of how the survey counted a respondent and what the lower limit covers."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A lower limit can be very small, and people who call a requirement important usually write it down.",
+      "assumptions": ["Almost all teams document what they call important."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Practitioners know that quality requirements often stay implicit, so a floor of about 8 people in 398 is far below normal experience.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The survey reports a lower limit, which is a cautious number, and 'some respondents' fits a small minority.",
+      "assumptions": ["The lower limit is the smallest share over several quality attributes, or most teams document important requirements."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if the survey counted in a way that gives a low floor, and the text does not suggest that. The common experience of undocumented quality requirements makes a higher share more plausible.",
+      "resolvedBy": "How the survey counted the share."
+    },
+    {
+      "answer": "C",
+      "argument": "Most teams leave at least one important quality requirement undocumented, so a high share is realistic.",
+      "assumptions": ["A respondent counts when any one important quality requirement is undocumented."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only with a broad count that the text does not state. The words 'some respondents' describe a minority more naturally than three quarters.",
+      "resolvedBy": "How the survey counted the share."
+    },
+    {
+      "answer": "D",
+      "argument": "About one in five fits 'some respondents' and fits the experience that important quality requirements are often left implicit.",
+      "assumptions": ["The share is a noticeable minority."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only option that is both a minority and large enough to match common practice. The given facts make it the most plausible estimate, but they do not prove it.",
+      "resolvedBy": "The published result of the survey."
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["reported their share as a lower limit", "Which lower limit", "that share"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The question asks 'Which lower limit did the survey report', but the text does not name the survey or say how it counted a respondent. The share can be per respondent for any requirement, or per quality attribute. A person who knows requirements work can defend 7, 22 or 75 percent, and can get the question wrong without a gap in practical knowledge.",
+      "recommendation": "State in the setup what the share counts, for example whether one undocumented important requirement is enough to count a respondent."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for one published percentage to recall. No decision at work depends on whether the floor is 7 or 22 percent, and the setup already gives away the useful lesson, that people leave important quality requirements undocumented.",
+      "recommendation": "Move the percentage to the explanation, and ask what a team does or checks because important quality requirements are often undocumented."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The sentence 'The survey reported their share as a lower limit' needs a second read. It does not say why the number is a lower limit, and 'Which lower limit' in the question is an unusual way to ask for 'at least what percentage'.",
+      "recommendation": "Use the words 'at least what percentage of respondents' in the question, and delete the sentence about the lower limit."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The year '2019' and '398 responses' do not help a player to choose an answer.",
+      "recommendation": "Move the year and the number of responses to the explanation."
+    }
+  ],
+  "verdict": "replace"
+}

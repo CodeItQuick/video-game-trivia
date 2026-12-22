@@ -1,0 +1,54 @@
+{
+  "questionKey": "ip8M2G1TDx3D",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The result is about 10,000 production OLTP instances at one cloud provider. The plan is about the player's own OLTP instances.",
+      "inEvidence": "Over 10,000 OLTP cloud instances at one provider.",
+      "standing": "match",
+      "explanation": "The setup gives the studied group as 'a cloud provider' and 'its 10,000 production instances'. The player's instances are a different group, but the correct answer declines to carry the result over to them, so it claims nothing about them that the finding does not support.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The provider tuned the buffer pool size of each instance separately. The colleague plans one equal cut for each instance.",
+      "inEvidence": "The buffer pool was tuned per instance, and the 17 percent is the result across 10,000 production instances.",
+      "standing": "match",
+      "explanation": "'Tuned the buffer pool size of each OLTP instance separately' agrees with 'tuning it per instance'. The equal cut was not studied, and that is the point of the question: the correct answer says that the result does not show that such a cut is safe.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Memory use across the instances fell by 17 percent, and response times stayed within their limits.",
+      "inEvidence": "Tuning cut memory 17 percent across 10,000 production instances without breaching response-time limits.",
+      "standing": "match",
+      "explanation": "The two measures are the same: memory across the instances, and response time against its limits. 'Safe cut' in the correct answer refers to the response-time limits that the setup names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Separate tuning of each instance lowered the total memory use. The total does not give a safe cut for one instance.",
+      "inEvidence": "Tuning per instance cut memory 17 percent across the instances.",
+      "standing": "match",
+      "explanation": "The cause and the direction are the same. The correct answer follows from the form of the result, because the claim gives one figure 'across 10,000 production instances' and no figure for a single instance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names one cloud provider and OLTP instances. It does not say that the buffer pool was the memory bottleneck there.",
+      "inEvidence": "One provider, and the buffer pool is the memory bottleneck there.",
+      "standing": "match",
+      "explanation": "The missing bottleneck limit does not change the answer. The player learns not to apply the total to a single instance, so the omission does not lead the player to use the result where the evidence does not go.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports the result of one provider as a past event. The answer says only that the total 'does not show' a safe cut.",
+      "inEvidence": "Moderate grade, from one provider.",
+      "standing": "match",
+      "explanation": "The setup makes no general promise of a 17 percent saving. 'Does not show' states a limit of the result and does not say that the cut is unsafe, so it is not more certain than the evidence. The claim gives no distribution of cuts per instance, so it supports none of the wrong answers.",
+      "suggestedFix": ""
+    }
+  ]
+}

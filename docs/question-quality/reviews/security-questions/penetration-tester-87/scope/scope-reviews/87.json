@@ -1,0 +1,54 @@
+{
+  "questionKey": "v9ILLQF8dpWX",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The employees of one client, who took a training course and receive phishing messages.",
+      "inEvidence": "People after awareness training, in the studies of a systematic review of residual risk. The boundary names no narrower group.",
+      "standing": "match",
+      "explanation": "The \"employees\" who took \"a training course\" are one specific case of people with \"post-training phishing susceptibility\". The boundary does not exclude them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The training is complete, and the client wants to remove an email filter that stops 90 of every 100 phishing messages. The setup tells the player to assume the same share for the messages that the filter now stops.",
+      "inEvidence": "Residual risk \"persists after awareness training\". The claim does not mention an email filter.",
+      "standing": "match",
+      "explanation": "The state that matters is the state after training, and the claim covers it. The filter is a scenario detail. Its effect comes from the 90 of every 100 in the setup and from the stated assumption, not from the review. The setup does not say that the review studied filters.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of phishing messages that employees fall for, 12 percent after the course, and the number of messages that succeed as a result.",
+      "inEvidence": "\"Post-training phishing susceptibility commonly above 10%\". What counts as susceptibility varies by study.",
+      "standing": "match",
+      "explanation": "The share of messages that employees fall for is one form of phishing susceptibility, and 12 percent agrees with \"commonly above 10%\". The number of successful messages is arithmetic on the setup: 10 messages at 24 percent is 2.4, and 100 messages at 12 percent is 12, which is five times as many.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Training lowers the share from 24 to 12 percent, but the remaining share still lets many messages succeed when the filter is gone.",
+      "inEvidence": "\"Substantial residual risk persists after awareness training\".",
+      "standing": "match",
+      "explanation": "The question and the claim both say that risk stays after training. The fall from 24 to 12 percent is a given number for this client, and the question does not present it as a result of the review.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that studies measure phishing susceptibility \"in different ways\".",
+      "inEvidence": "\"Thresholds vary by study and by what counts as susceptibility\".",
+      "standing": "match",
+      "explanation": "The setup states the limit of the boundary in plain words. The answer uses the client's own 12 percent and not the 10 percent threshold, so the variation between studies does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The review found that susceptibility \"commonly stays above 10 percent after training\". The answer says \"about five times as many\" for this client.",
+      "inEvidence": "Grade moderate, with the words \"commonly above 10%\".",
+      "standing": "match",
+      "explanation": "The setup keeps the word \"commonly\" and does not say that the result always holds. The firm number in the answer follows from the given numbers and the stated assumption, so it does not claim more certainty for the research.",
+      "suggestedFix": ""
+    }
+  ]
+}

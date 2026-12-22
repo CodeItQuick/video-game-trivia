@@ -1,0 +1,13 @@
+{
+  "questionKey": "jp4XD88+C6uK",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to interpret the scan counts and to conclude that publication on a hub does not show that an app is safe. The reviewer adds the opposite error, that most apps are unsafe, which is a narrower statement of the same concept. The question text tests this: the player picks the reply that the scan supports.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review says that the question is answerable without knowledge, and the text agrees. The setup says that the scan of public apps found 'thousands that leaked credentials', so 'Some public hub apps have these problems' follows directly. The other answers go too far in plain sight: 'needs no check', 'Most public hub apps' and 'the hub removed the apps with problems'. Answer C is the only careful one, so general reasoning gives the answer.",
+      "suggestedFix": "Give the wrong answers the same careful strength as answer C, so that the player must compare the counts with the total of 970,000 to reject them. For example, remove 'so this app needs no check' from answer A and let it claim that the low share makes a check of this app a low priority."
+    }
+  ]
+}

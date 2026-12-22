@@ -2813,32 +2813,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How many previously unknown interrupt deadlocks did it find?": [
-        {
-            "area": "concurrency",
-            "claimId": "concurrency-67",
-            "claim": "Lock misuse is a security problem as well as a correctness one: misplaced or missing locks cause denial of service and memory corruption and receive CVE IDs",
-            "grade": "moderate",
-            "boundary": "203 confirmed lock misuses in OpenSSL, the Linux kernel, PostgreSQL, MariaDB and others, with 16 CVE IDs assigned [6]. 76 previously unknown interrupt-based deadlocks in the Linux kernel, 53 confirmed, 46 fixed and 2 CVE IDs [7]. C systems code",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 6,
-                    "title": "Place Your Locks Well: Understanding and Detecting Lock Misuse Bugs",
-                    "url": "https://consensus.app/papers/details/w:51fe920e-93af-4b56-aa28-d716684aaecb/?utm_source=claude_desktop",
-                    "authors": "Yuandao Cai",
-                    "year": 2023
-                },
-                {
-                    "n": 7,
-                    "title": "When Threads Meet Interrupts: Effective Static Detection of Interrupt-Based Deadlocks in Linux",
-                    "url": "https://consensus.app/papers/details/w:b99a5aad-fe92-4925-bd05-6877bbdca1ac/?utm_source=claude_desktop",
-                    "authors": "Chengfeng Ye",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
     "How many races got an accepted fix?": [
         {
             "area": "concurrency",
@@ -8748,25 +8722,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What share of studied bugs does it not fix?": [
-        {
-            "area": "concurrency",
-            "claimId": "concurrency-24",
-            "claim": "Transactional memory would not have fixed 29 percent of the studied concurrency bugs, especially long critical sections and deadlocks with condition variables and I/O",
-            "grade": "moderate",
-            "boundary": "Bugs from three concurrent programs",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 4,
-                    "title": "Applying transactional memory to concurrency bugs",
-                    "url": "https://consensus.app/papers/details/w:31aada67-484b-4c95-84cb-bede775e0bd4/?utm_source=claude_desktop",
-                    "authors": "Haris I. Volos",
-                    "year": 2012
-                }
-            ]
-        }
-    ],
     "What share of surveyed engineers found the detector useful?": [
         {
             "area": "concurrency",
@@ -9891,6 +9846,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which bug most likely requires a different fix?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-24",
+            "claim": "Transactional memory would not have fixed 29 percent of the studied concurrency bugs, especially long critical sections and deadlocks with condition variables and I/O",
+            "grade": "moderate",
+            "boundary": "Bugs from three concurrent programs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Applying transactional memory to concurrency bugs",
+                    "url": "https://consensus.app/papers/details/w:31aada67-484b-4c95-84cb-bede775e0bd4/?utm_source=claude_desktop",
+                    "authors": "Haris I. Volos",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "Which bug type do locks fail to express easily?": [
         {
             "area": "concurrency",
@@ -10124,6 +10098,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/w:3ce26bf9-6c7d-45f6-8747-67c3e9da88a9/?utm_source=claude_desktop",
                     "authors": "Weiyu Luo and Brian Charles Demsky",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which impact do you report for your driver?": [
+        {
+            "area": "concurrency",
+            "claimId": "concurrency-67",
+            "claim": "Lock misuse is a security problem as well as a correctness one: misplaced or missing locks cause denial of service and memory corruption and receive CVE IDs",
+            "grade": "moderate",
+            "boundary": "203 confirmed lock misuses in OpenSSL, the Linux kernel, PostgreSQL, MariaDB and others, with 16 CVE IDs assigned [6]. 76 previously unknown interrupt-based deadlocks in the Linux kernel, 53 confirmed, 46 fixed and 2 CVE IDs [7]. C systems code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Place Your Locks Well: Understanding and Detecting Lock Misuse Bugs",
+                    "url": "https://consensus.app/papers/details/w:51fe920e-93af-4b56-aa28-d716684aaecb/?utm_source=claude_desktop",
+                    "authors": "Yuandao Cai",
+                    "year": 2023
+                },
+                {
+                    "n": 7,
+                    "title": "When Threads Meet Interrupts: Effective Static Detection of Interrupt-Based Deadlocks in Linux",
+                    "url": "https://consensus.app/papers/details/w:b99a5aad-fe92-4925-bd05-6877bbdca1ac/?utm_source=claude_desktop",
+                    "authors": "Chengfeng Ye",
+                    "year": 2024
                 }
             ]
         }

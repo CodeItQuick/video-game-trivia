@@ -1,0 +1,20 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 84,
+      "questionKey": "tc91KRHgjf5w",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the baseline that the issue rate of AI commits needs before it supports a comparison. The player names the missing number behind a claim, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The manager says 'worse than before', which announces a comparison. Only answer A gives a number for the other side of it, 'commits by people'. The words of the claim give the answer without knowledge of static analysis or of AI commits.",
+          "suggestedFix": "Remove the comparison from the words of the manager. For example: 'The assistants cause our quality problem.' The player must then see without help that the rate needs a baseline."
+        }
+      ]
+    }
+  ]
+}

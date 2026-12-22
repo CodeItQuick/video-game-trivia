@@ -1,0 +1,28 @@
+{
+  "bank": "frontend-questions",
+  "file": "principal-frontend.ts",
+  "questions": [
+    {
+      "position": 96,
+      "questionKey": "r8W5VDGPmc/2",
+      "explanationKey": "kDjfOxrp9pkS",
+      "setup": "Your web app uploads videos in the background. A study of real users found that packets waiting in the buffers of a busy internet link added over 200 ms in the median. Your clicks show such a delay, but only when an upload uses the full capacity of the user's link. Your users accept slower uploads.",
+      "question": "Which change removes the extra delay of the clicks?",
+      "correctAnswer": "Keep the upload speed below the capacity of the internet link",
+      "wrongAnswers": {
+        "a": "Move the server from 30 ms to 10 ms away from the users",
+        "b": "Split each upload across several parallel TCP connections",
+        "e": "Send the clicks over a separate TCP connection on the same link"
+      },
+      "explanation": "The delay appears only when an upload uses the full capacity of the link, because the packets of a click then wait in a queue behind the packets of the upload. An upload below that capacity leaves the queue short. A separate TCP connection for the clicks is tempting, but its packets usually wait in the same buffer of the same link. In the study, queueing under load added more than 200 ms in the median when it occurred, and it explained a large part of the latency variation. The study measured network latency, and not page load. It did not test this fix, so the fix is a conclusion from your own tests. Measure the click delay before and after the change.",
+      "evidence": [
+        {
+          "claimId": "frontend-54",
+          "claim": "Network latency varies a lot for real users: two thirds of samples showed more than 100 ms of variation, the worst clients saw ten times the variation of the best, and latency variation did not fall over six years while throughput rose.",
+          "grade": "moderate",
+          "boundary": "One study [76] over a large active measurement dataset and passive ISP data. Load-induced queueing explains a large part, with more than 200 ms in the median when it occurs. It measures network latency, not page load directly."
+        }
+      ]
+    }
+  ]
+}

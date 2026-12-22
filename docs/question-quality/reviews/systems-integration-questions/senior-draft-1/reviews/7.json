@@ -1,0 +1,131 @@
+{
+  "questionKey": "B9KDHZd6sDu6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study used a 2013 public database of outages and found that many cloud services did not reach a certain availability percentage. The question asks for that percentage.",
+  "inferredObjective": "The player recalls the availability threshold that one study reported. The wider aim is probably that a player does not assume a high availability for public cloud services.",
+  "givenInformation": [
+    "The player must promise an availability for an integration.",
+    "The integration uses several public cloud services.",
+    "A study of a 2013 public outage database found many cloud services below one availability level.",
+    "The question asks which level the study reported."
+  ],
+  "explanationOnly": [
+    "The date 2013 and the type of the database.",
+    "The integration depends on several services, so its availability is lower than that of each service. The question does not use this fact."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Three nines is a common level in cloud service agreements, and outage totals of some hours per year put a service near or below it. A result of many services below 99 percent means more than 87 hours of outage per year, which is too much for typical public clouds. I infer the number from this and do not recall the study with certainty.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The threshold that the study reported is 99.9 percent and not 99.99 percent.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the study and its reported result, or the outage hours per year that the study measured."
+    },
+    {
+      "text": "The question asks for the exact threshold that the study named, not for each level that the services missed.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Typical public cloud services have hours, not days, of outage per year.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which availability level did many cloud services fail to reach? A service below 99.9 percent is also below 99.99 percent, so the highest level is always true.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "Text that gives the measured outage time, or that asks for the lowest listed level that many services missed."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Outage databases collect serious failures, and some services in them were down for days. Many services can then fall below 99 percent.",
+      "assumptions": [
+        "Many services had more than 87 hours of outage per year."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "More than 87 hours of outage per year for many public cloud services does not agree with what practitioners see. A higher level fits better.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The setup warns about a promise, so the study result can be a surprisingly low number.",
+      "assumptions": [
+        "Many services were down for more than 36 days per year."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A service that is down more than 36 days per year is not usable, and this is not true of many public cloud services.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Providers often promise 99.9 percent, which allows about 8.8 hours of outage per year. A result that many services miss this level is plausible and is a useful warning for a person who makes a promise.",
+      "assumptions": [
+        "The study used the common three nines level as its threshold."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with typical outage totals and with common service agreements, and it is the most informative level that is still plausible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Four nines allows about 53 minutes of outage per year. One recorded outage of an hour puts a service below it, so a study of outages surely finds many services below this level.",
+      "assumptions": [
+        "The study used four nines as its threshold."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The given facts do not separate it from 99.9 percent. If many services are below 99.9 percent, they are also below 99.99 percent, and a person who does this work cannot derive which threshold the authors reported.",
+      "resolvedBy": "The outage hours per year that the study measured, or the name and the result of the study."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "below one availability level"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup says that many services were 'below one availability level'. Services below 99.9 percent are also below 99.99 percent, so both answers C and D agree with the finding. A player who knows cloud availability well cannot tell which threshold the authors reported.",
+      "recommendation": "Give the measured outage time per year in the setup, and ask for the highest listed level that a service with that outage time still meets."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The setup says only 'a study of a 2013 public outage database'. It does not name the study and gives no outage figure, so the player must recall or guess the reported number.",
+      "recommendation": "Add the outage figure from the study to the setup."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'Which availability level did the study report?' asks for one number from a 2013 study. The setup describes a decision, a promise for an integration on several services, but the question does not use that decision.",
+      "recommendation": "State the study result in the setup, and ask what the player must promise for the integration."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase 'below one availability level' hides the number and reads at first as one step lower on a scale.",
+      "recommendation": "Write 'below a certain availability percentage', or state the percentage."
+    }
+  ],
+  "verdict": "replace"
+}

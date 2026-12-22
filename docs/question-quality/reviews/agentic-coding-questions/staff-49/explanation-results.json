@@ -1,0 +1,15 @@
+{
+  "bank": "agentic-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 49,
+      "questionKey": "/8idCRtNeaBd",
+      "explanationKey": "yY9QYsh6Im9P",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    }
+  ]
+}

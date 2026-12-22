@@ -1,0 +1,61 @@
+{
+  "bank": "ai-security-questions",
+  "file": "mid.ts",
+  "seed": "1797970005973",
+  "questions": [
+    {
+      "position": 97,
+      "questionKey": "yHDbt0Rlk+ZS",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Model Supply Chain",
+        "Hub Apps"
+      ],
+      "intent": {
+        "learningObjective": "Identify the missing comparison rate before a scan of hub apps supports a claim that they are less safe than your own apps.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a comparison of two groups needs a rate for each group"
+        ],
+        "essentialContext": [
+          "the scan covered only public hub apps",
+          "the teammate compares hub apps with apps that the team wrote"
+        ],
+        "misconceptionTested": "a count of flaws in one group shows that the group is worse than another",
+        "evidenceClaimIds": [
+          "ai_security-140"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A more exact number for hub apps completes the comparison.",
+            "whyPlausible": "The hub apps that the team uses can differ from the average hub app.",
+            "whyIncorrect": "It is a second number about hub apps, and the apps that the team wrote still have no number.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The number of attacks shows how frequent a flaw is.",
+            "whyPlausible": "Attacks show that a flaw matters in practice.",
+            "whyIncorrect": "A flaw can exist with no attack, and the conclusion is about how many apps have the flaw.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The origin of the known flaws shows which source is less safe.",
+            "whyPlausible": "It does compare the two sources of code in one number.",
+            "whyIncorrect": "It depends on how many apps came from each source, so it does not give the rate for either group.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

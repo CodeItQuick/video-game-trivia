@@ -1,0 +1,20 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 30,
+      "questionKey": "fEABmz8XBw+g",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to see that evidence for long minimum lengths does not support a plan that removes character rules and keeps a short minimum. The text tests this, and the type evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup gives both numbers: \"the minimum stays at eight characters\" and \"The length policies had minimums of 12 to 16 characters\". A comparison of the two gives answer A, with no knowledge of passwords.",
+          "suggestedFix": "Remove \"and the minimum stays at eight characters\" from the plan description and show the new policy as a short list of its settings, so that the player must find the difference from the studied policies."
+        }
+      ]
+    }
+  ]
+}

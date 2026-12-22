@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797969402415",
+  "questions": [
+    {
+      "position": 15,
+      "questionKey": "RbflxhBSRMPG",
+      "setup": "You choose between two models that will generate whole internal apps from a description. Model A solves 99 percent of the tasks in a benchmark of single functions, and model B solves 96 percent. In 2026, the benchmark RAL-Bench tested 16 other models on whole applications. No model got a functional score above 45 percent.",
+      "question": "Which trial helps you most to choose between the two models?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Both models solve a harder set of single functions"
+        },
+        {
+          "label": "B",
+          "text": "Both models write the functions of a past app one at a time"
+        },
+        {
+          "label": "C",
+          "text": "Both models build two of your past apps from a description"
+        },
+        {
+          "label": "D",
+          "text": "Both models find the faults in the code of a past app"
+        }
+      ]
+    }
+  ]
+}

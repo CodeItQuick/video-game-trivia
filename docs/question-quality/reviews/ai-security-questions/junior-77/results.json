@@ -1,0 +1,41 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "seed": "1797970038149",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T20:08:16.317Z",
+  "results": [
+    {
+      "bank": "ai-security-questions",
+      "file": "junior.ts",
+      "position": 77,
+      "questionKey": "jp4XD88+C6uK",
+      "tags": [
+        "Model Supply Chain",
+        "Hosted Apps"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks if the rate of problems is low enough to skip the check.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question asks what the scan supports, and the colleague's reason is that the hub made the app public. The scan found public apps with serious flaws, so it does not clear this app."
+        }
+      ],
+      "inferredObjective": "The player can read a count against its total and conclude that public availability on a hub is not evidence of safety, without the opposite error that most apps are unsafe.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

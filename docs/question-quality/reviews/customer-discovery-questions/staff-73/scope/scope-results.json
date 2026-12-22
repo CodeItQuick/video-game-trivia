@@ -1,0 +1,17 @@
+{
+  "bank": "customer-discovery-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 73,
+      "questionKey": "nidTzCh8YSy6",
+      "claimIds": [
+        "customer_discovery-117"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

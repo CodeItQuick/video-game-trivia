@@ -1,0 +1,31 @@
+{
+  "bank": "concurrency-questions",
+  "file": "principal-systems-engineer.ts",
+  "seed": "1797970030008",
+  "questions": [
+    {
+      "position": 15,
+      "questionKey": "xsK0eS/r7bwY",
+      "setup": "Your team plans to replace its locks with transactional memory. Each critical section, with or without a lock today, becomes one transaction. After a conflict, a transaction is undone and repeated. A teammate expects this change to fix all four known bugs. A study of three programs judged that it would not have fixed 29 percent of their concurrency bugs.",
+      "question": "Which bug most likely requires a different fix?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A thread waits for a network reply under a lock that the reply handler needs"
+        },
+        {
+          "label": "B",
+          "text": "Two threads take the same two locks in opposite orders, and both stop"
+        },
+        {
+          "label": "C",
+          "text": "Two threads add to one counter together, and one update is lost"
+        },
+        {
+          "label": "D",
+          "text": "A thread changes two related fields, and another reads between the changes"
+        }
+      ]
+    }
+  ]
+}

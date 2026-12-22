@@ -1,0 +1,61 @@
+{
+  "bank": "ai-security-questions",
+  "file": "senior.ts",
+  "seed": "1797968825533",
+  "questions": [
+    {
+      "position": 83,
+      "questionKey": "Pep8h7934cW+",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Prompt Injection & Leakage",
+        "Model Generations"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how long an effective public jailbreak prompt stays available.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior engineer",
+        "requiredKnowledge": [
+          "what a jailbreak prompt is"
+        ],
+        "essentialContext": [
+          "the study is from 2023",
+          "the five prompts still reached 95 percent success on GPT-4"
+        ],
+        "misconceptionTested": "a public jailbreak prompt stops working soon after it spreads",
+        "evidenceClaimIds": [
+          "ai_security-56"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Vendors patch a public jailbreak prompt within days.",
+            "whyPlausible": "A vendor can see a public prompt as soon as it spreads.",
+            "whyIncorrect": "The oldest of the five prompts stayed online for over 240 days.",
+            "evidenceClaimId": "ai_security-84"
+          },
+          {
+            "optionId": "b",
+            "misconception": "A jailbreak prompt lasts until the next monthly update.",
+            "whyPlausible": "Hosted models do get regular updates.",
+            "whyIncorrect": "The oldest prompt stayed online about eight times as long.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A jailbreak prompt lasts for one quarter at most.",
+            "whyPlausible": "A person who knows that patches are slow can still expect one within three months.",
+            "whyIncorrect": "The oldest prompt stayed online for over 240 days, which is about eight months.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

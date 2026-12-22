@@ -1,0 +1,125 @@
+{
+  "questionKey": "v9ILLQF8dpWX",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A client wants to remove an email filter that stops 90 percent of phishing, because training cut the share of messages that employees fall for from 24 to 12 percent. How does the number of successful phishing messages without the filter and with training compare with the number with the filter and without training?",
+  "inferredObjective": "The player can combine the effect of a technical control and the effect of training, and sees that a halved failure rate does not replace a filter that removes 90 percent of the exposure.",
+  "givenInformation": [
+    "The filter stops 90 of every 100 phishing messages.",
+    "Before the course, employees fell for 24 percent of the messages that passed the filter.",
+    "After the course, employees fall for 12 percent.",
+    "The client wants to remove the filter.",
+    "Employees fall for the same share of the messages that the filter now stops.",
+    "The baseline of the comparison is the time before the course."
+  ],
+  "explanationOnly": [
+    "A systematic review found that phishing susceptibility commonly stays above 10 percent after training.",
+    "Studies measure phishing susceptibility in different ways."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Of 100 messages sent, 10 passed the filter before the course and 24 percent of them succeeded, which is 2.4. Without the filter, all 100 arrive and 12 percent succeed, which is 12. The ratio is 12 / 2.4 = 5.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Employees fall for 12 percent of the messages that the filter now stops, too.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The filter was in operation before the course, at the same rate of 90 percent.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Attackers send the same number of phishing messages in the two periods. A comparison of two controls normally holds the attack volume constant.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Compare the plan with the present state, after the course and with the filter: 12 against 1.2 per 100 messages sent.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question says 'compared with before the course'."
+    },
+    {
+      "reading": "Compare the share of delivered messages that succeed, not the number of messages.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks 'How many phishing messages succeed'."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Exposure increases from 10 to 100 messages per 100 sent, and the failure rate halves. Ten times one half is five: 12 successes against 2.4.",
+      "assumptions": [
+        "The attack volume is constant.",
+        "The 12 percent rate applies to all messages."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The given numbers produce exactly this ratio, and the setup states the rate for the messages that the filter now stops.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The training made a large improvement, so trained employees can catch what the filter caught before.",
+      "assumptions": [
+        "The training reduces failures by a factor of about ten."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The training reduces failures by a factor of two only, and the filter reduces exposure by a factor of ten. The two effects do not cancel.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Without the filter, employees see 100 messages where they saw 10, so ten times as many can succeed.",
+      "assumptions": [
+        "The share that employees fall for is the same in the two periods."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The share fell from 24 to 12 percent since the baseline. Ten times is correct only against the state after the course, and the question names the state before the course.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Employees fall for 12 percent where they fell for 24 percent, so the successes halve.",
+      "assumptions": [
+        "The number of messages that reach employees does not change."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The plan removes the filter, so ten times as many messages reach employees.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "compared with before the course",
+      "decidedBy": "The number of successful messages per 100 sent, with the filter on and a share of 24 percent as the baseline.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence 'A systematic review found that phishing susceptibility, which studies measure in different ways, commonly stays above 10 percent after training' adds no fact that the answer needs. It also puts a third percentage between the two that the player must use.",
+      "recommendation": "Move the sentence about the systematic review to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

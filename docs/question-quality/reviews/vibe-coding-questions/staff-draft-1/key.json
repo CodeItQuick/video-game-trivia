@@ -1,0 +1,227 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797968831732",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "a8DpdwfbN20o",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "End-to-End Success"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how often a frontier model builds a fully correct web app on its first try.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a staff engineer who uses generated code",
+        "requiredKnowledge": [
+          "what a benchmark for models is"
+        ],
+        "essentialContext": [
+          "the app must be fully correct",
+          "the score counts the first try only",
+          "the model gets user-facing requirements only"
+        ],
+        "misconceptionTested": "a frontier model builds a whole working app on almost each first try",
+        "evidenceClaimIds": [
+          "vibe_coding-13"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A frontier model builds a correct app on almost each first try.",
+            "whyPlausible": "Frontier models get scores near the maximum on small coding tasks.",
+            "whyIncorrect": "The model succeeded in 46 percent of the tasks.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A frontier model builds a correct app in most first tries.",
+            "whyPlausible": "The first version of a generated app often looks complete.",
+            "whyIncorrect": "More than half of the first tries were not fully correct.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A model almost never builds a whole correct app without help.",
+            "whyPlausible": "One defect is enough to fail a test of a fully correct app.",
+            "whyIncorrect": "The model succeeded in almost half of the tasks.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 5,
+      "questionKey": "CGt1l4UY3jBp",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Builder Platforms"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the engineering quality of the apps that AI app builder platforms generate.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a staff engineer who uses generated code",
+        "requiredKnowledge": [
+          "what an AI app builder platform is"
+        ],
+        "essentialContext": [
+          "the measure is engineering quality",
+          "the study scored six platforms in 2026",
+          "the study reported one score that no platform exceeded"
+        ],
+        "misconceptionTested": "a polished generated app also has high engineering quality",
+        "evidenceClaimIds": [
+          "vibe_coding-12"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The best platforms generate apps that are almost ready for production.",
+            "whyPlausible": "The generated user interfaces look polished.",
+            "whyIncorrect": "No platform scored above 60 percent on engineering quality.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The best platforms have good engineering quality with a few gaps.",
+            "whyPlausible": "A platform for whole apps can seem to include a sound backend.",
+            "whyIncorrect": "The study reported a limit of 60 percent, and the backends were absent or broken.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each platform fails almost completely on engineering quality.",
+            "whyPlausible": "Concurrency handling did fall as low as 6 percent.",
+            "whyIncorrect": "That low score is for concurrency handling alone, and the reported limit for engineering quality is 60 percent.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 15,
+      "questionKey": "BAEEwhq3QBQv",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Function to Application"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how far a score on single functions carries over to whole applications.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a staff engineer who uses generated code",
+        "requiredKnowledge": [
+          "what a coding benchmark is"
+        ],
+        "essentialContext": [
+          "the models score almost 100 percent on single functions",
+          "the benchmark scores whole applications",
+          "the benchmark reported one score that none of 16 models exceeded"
+        ],
+        "misconceptionTested": "a model that leads the function-level benchmarks builds a working app",
+        "evidenceClaimIds": [
+          "vibe_coding-43"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A model that leads the coding benchmarks builds a working app.",
+            "whyPlausible": "An application consists of functions, and the model writes almost each function correctly.",
+            "whyIncorrect": "No model of 16 exceeded a functional score of 45 percent on whole applications.",
+            "evidenceClaimId": "vibe_coding-64"
+          },
+          {
+            "optionId": "b",
+            "misconception": "Whole applications cost a model only a part of its function-level score.",
+            "whyPlausible": "A harder task usually gives a somewhat lower score.",
+            "whyIncorrect": "The reported limit is 45 percent, which is less than half of the function-level score.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "No model can generate an application that works in part.",
+            "whyPlausible": "A whole application has many parts that must work together.",
+            "whyIncorrect": "The reported limit is 45 percent, not 5 percent.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 24,
+      "questionKey": "lXtZtx5RcdQ+",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Iteration & Repair",
+        "Waiting"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the share of a vibe coding session that a builder spends waiting for the model.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a staff engineer who uses generated code",
+        "requiredKnowledge": [
+          "what vibe coding is"
+        ],
+        "essentialContext": [
+          "the study timed seven live-streamed sessions in 2025",
+          "the measure is a share of the session time",
+          "the study reported one lower limit"
+        ],
+        "misconceptionTested": "the model answers so quickly that waiting costs almost no time",
+        "evidenceClaimIds": [
+          "vibe_coding-07"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The model answers so quickly that waiting costs almost no time.",
+            "whyPlausible": "The first words of an answer often appear in a few seconds.",
+            "whyIncorrect": "The builders waited for over 20 percent of the session time.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A builder waits for almost the whole session.",
+            "whyPlausible": "The model writes the code, so the builder can seem to have little to do.",
+            "whyIncorrect": "The limit that the study reported is 20 percent, not 80 percent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Waiting is a small cost beside the time to read and to write prompts.",
+            "whyPlausible": "One short wait does not feel important.",
+            "whyIncorrect": "The share in the study is more than four times as high.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -7125,6 +7125,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the main error in the reasoning of your colleague?": [
+        {
+            "area": "agent_specs",
+            "claimId": "agent_specs-27",
+            "claim": "Agents find few of the deficiencies that expert reviewers find in a design proposal: the best, GPT-5.4, matched 44.4 percent of the critiques maintainers raised in historical RFC reviews",
+            "grade": "moderate",
+            "boundary": "Tasks from Kubernetes, React, Rust, TVM and vLLM RFCs, 2026. One benchmark, without execution feedback. The about-half rate is not specific to RFCs: on requirements documents the best of ten 2026 OpenAI and Anthropic models found a median 47 percent of expert-identified issues",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "SpecBench: Evaluating Specification-Level Reasoning for Software Engineering LLM Agents",
+                    "url": "https://consensus.app/papers/details/364a8537ddcb5c36bf766227e3d6207e/?utm_source=claude_desktop",
+                    "authors": "Grant Hamblin et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 65,
+                    "title": "Two Truths and A Lie? Benchmarking Off-the-Shelf LLMs for Requirements Quality Assessment: Performance, False Alarms, and Misses",
+                    "url": "https://consensus.app/papers/details/eadd965cdffd561c8e6a7f654a4c2438/?utm_source=claude_desktop",
+                    "authors": "J. Shefa et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What is your best move before the payment agent runs?": [
         {
             "area": "agent_specs",
@@ -8096,32 +8122,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/2ceab0f9e7eb573aabbf5ac600b5909c/?utm_source=claude_desktop",
                     "authors": "Michael J.Q. Zhang et al.",
                     "year": 2023
-                }
-            ]
-        }
-    ],
-    "What share of critiques did the best agent find?": [
-        {
-            "area": "agent_specs",
-            "claimId": "agent_specs-27",
-            "claim": "Agents find few of the deficiencies that expert reviewers find in a design proposal: the best, GPT-5.4, matched 44.4 percent of the critiques maintainers raised in historical RFC reviews",
-            "grade": "moderate",
-            "boundary": "Tasks from Kubernetes, React, Rust, TVM and vLLM RFCs, 2026. One benchmark, without execution feedback. The about-half rate is not specific to RFCs: on requirements documents the best of ten 2026 OpenAI and Anthropic models found a median 47 percent of expert-identified issues",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 25,
-                    "title": "SpecBench: Evaluating Specification-Level Reasoning for Software Engineering LLM Agents",
-                    "url": "https://consensus.app/papers/details/364a8537ddcb5c36bf766227e3d6207e/?utm_source=claude_desktop",
-                    "authors": "Grant Hamblin et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 65,
-                    "title": "Two Truths and A Lie? Benchmarking Off-the-Shelf LLMs for Requirements Quality Assessment: Performance, False Alarms, and Misses",
-                    "url": "https://consensus.app/papers/details/eadd965cdffd561c8e6a7f654a4c2438/?utm_source=claude_desktop",
-                    "authors": "J. Shefa et al.",
-                    "year": 2026
                 }
             ]
         }

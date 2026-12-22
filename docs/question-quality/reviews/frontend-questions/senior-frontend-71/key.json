@@ -1,0 +1,62 @@
+{
+  "bank": "frontend-questions",
+  "file": "senior-frontend.ts",
+  "seed": "1797970028235",
+  "questions": [
+    {
+      "position": 71,
+      "questionKey": "ENa2hx3tPSmH",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Rendering & Runtime Performance",
+        "Third-Party Ads"
+      ],
+      "intent": {
+        "learningObjective": "Choose the change to third-party ads that removes the most browser work.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior frontend developer",
+        "requiredKnowledge": [
+          "a browser downloads files, shows images and runs scripts"
+        ],
+        "essentialContext": [
+          "the ads are third-party ads",
+          "the goal is less work for the browser during the page load",
+          "each change halves one part of the ads"
+        ],
+        "misconceptionTested": "the images of an ad cause most of its cost in the browser",
+        "evidenceClaimIds": [
+          "frontend-102"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The images of an ad cause most of its cost in the browser.",
+            "whyPlausible": "Images are often the largest files of an ad.",
+            "whyIncorrect": "JavaScript is about 88 percent of the ad cost, so the images are only a part of the other 12 percent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The number of requests decides the work of the browser.",
+            "whyPlausible": "Ads do add many requests, and each one has a cost.",
+            "whyIncorrect": "The requests are only a part of the 12 percent of the ad cost that is not JavaScript.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A slow ad server makes the browser work more.",
+            "whyPlausible": "A slow ad server does make an ad appear later.",
+            "whyIncorrect": "The browser waits for the server and does little work in that time. Most of the ad work is JavaScript.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "bank": "systems-integration-questions",
+  "file": "senior.ts",
+  "results": [
+    {
+      "position": 7,
+      "questionKey": "RMZ9tFTpBMSK",
+      "explanationKey": "VXA+oGGqCj5c",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "The explanation labels the calculation as \"our conclusion, and not a result of the study\". But it also says that the data \"does show that a promise and a measurement can differ\". The evidence reports only measured availability below 99 percent. It reports no promised level for those services, so this sentence gives the study a result that the evidence does not hold.",
+          "suggestedFix": "Replace \"It does show that a promise and a measurement can differ.\" with \"It does show that measured availability can be low, so we conclude that a promise alone is a weak basis.\""
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "RMZ9tFTpBMSK",
+      "explanationKey": "74NXD9QqkOeG",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

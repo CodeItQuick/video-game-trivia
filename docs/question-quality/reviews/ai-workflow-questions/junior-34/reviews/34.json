@@ -1,0 +1,122 @@
+{
+  "questionKey": "GUWuYLdZlghp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager wants a three-turn limit on each chat because a study of publicly shared ChatGPT conversations found that most were short. Which data tells you most reliably whether that limit suits the real chats of your own team?",
+  "inferredObjective": "The player sees that conversations people chose to share are a self-selected sample from another population, and picks a representative sample of the team's own conversations before a policy is set.",
+  "givenInformation": [
+    "The study read 2,547 ChatGPT conversations.",
+    "Developers chose to share those conversations on GitHub.",
+    "Most of them had one to three turns.",
+    "A turn is one message from the developer and one reply from ChatGPT.",
+    "The manager wants to limit each chat at the company to three turns.",
+    "The decision is about the daily work of your team."
+  ],
+  "explanationOnly": [
+    "The exact count of 2,547 conversations. The answer needs only the fact that the set was shared by choice.",
+    "The name of the study, which the text correctly leaves out."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The limit applies to turns in the chats of this team. A random sample of the team's own conversations shows how many turns they really take, and nobody selects which ones are seen. C and D keep the selection by choice, and A does not measure turns.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The limit is about the number of turns in one conversation, not the number of conversations.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The study's conversations were shared by choice, so they can differ from ordinary conversations.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A sampled conversation can be read in full, so its turns can be counted and its need for more turns can be judged.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Last month was a normal month for the team, and the sample is not tiny.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The size of the sample and a statement that last month was typical. The other answers stay weaker without it."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks how much the team uses chat each day, because it says \"daily work\".",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the limit is three turns in each chat, so the count of chats does not test it."
+    },
+    {
+      "reading": "The question asks how to confirm the result of the study with more data.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks about the daily work of your team."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The daily count shows how much the team depends on chat, and so how many people and tasks a limit affects.",
+      "assumptions": ["The volume of chats says something about their length."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The limit is on turns in each chat. A count of conversations gives no information about their length.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It comes from the people that the limit affects, it covers ordinary work, and random selection removes the choice of which chats are seen. The turns in each chat can be counted directly.",
+      "assumptions": ["The team's conversations are available to sample.", "Last month was a fairly normal month."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that measures the right thing in the right group without selection by choice.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "More conversations give a more precise estimate of how many turns developers use, and the data is public.",
+      "assumptions": ["Shared conversations look like unshared ones.", "Your team works like developers who share on GitHub."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A larger set keeps the same selection by choice and still does not describe your team.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "These are real conversations from the right team, and members can point to the chats where a limit hurts.",
+      "assumptions": ["Members show chats that are typical of their work."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Members select what they show, so the set can miss long, failed or embarrassing chats. B covers the same team without that selection.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How well the data represents the number of turns in the ordinary chats of the team. The question states the target: whether the limit fits the daily work of your team.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["shows best if"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The word order in \"Which data shows best if this limit fits\" is unusual. \"best if\" can be read for a moment as a condition. The meaning is clear by the end of the sentence.",
+      "recommendation": "Change \"shows best if\" to \"best shows whether\"."
+    }
+  ],
+  "verdict": "keep"
+}

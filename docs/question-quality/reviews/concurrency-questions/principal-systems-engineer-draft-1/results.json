@@ -1,0 +1,74 @@
+{
+  "bank": "concurrency-questions",
+  "file": "principal-systems-engineer.ts",
+  "seed": "1797968827282",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.368Z",
+  "results": [
+    {
+      "bank": "concurrency-questions",
+      "file": "principal-systems-engineer.ts",
+      "position": 15,
+      "questionKey": "miIFdYw+GCLU",
+      "tags": [
+        "Locks & Deadlock",
+        "Transactional Memory"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.75,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The study is the one that applied transactional memory to about 60 bugs in three programs, and not another study of real concurrency bugs with a different result.",
+          "resolvedBy": "The name of the study, or its programs and the number of bugs"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "A bug counts as fixed when transactional memory can be used to correct it, also when the fix needs programmer work or is not the simplest fix.",
+          "resolvedBy": "A statement of what the study counted as a fix"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The study is the one that applied transactional memory to about 60 bugs in three programs, and not another study of real concurrency bugs with a different result.",
+          "resolvedBy": "The name of the study, or its programs and the number of bugs"
+        },
+        {
+          "text": "A bug counts as fixed when transactional memory can be used to correct it, also when the fix needs programmer work or is not the simplest fix.",
+          "resolvedBy": "A statement of what the study counted as a fix"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The study is the well-known survey of about 105 real concurrency bugs, in which transactional memory clearly helped with only about 40 percent. That survey covered four programs, but the text does not name the study, and few players remember the program count.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The name of the study or of its programs"
+        },
+        {
+          "reading": "Only bugs that transactional memory fixes directly, with no extra work or concern, count as fixed.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "A statement of what the study counted as a fix"
+        }
+      ],
+      "inferredObjective": "The player knows that transactional memory fixes most, but not all, real concurrency bugs, and knows the approximate size of the part that remains.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

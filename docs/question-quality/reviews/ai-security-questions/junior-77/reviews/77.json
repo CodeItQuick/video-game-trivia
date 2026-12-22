@@ -1,0 +1,102 @@
+{
+  "questionKey": "jp4XD88+C6uK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague says that a public AI app from a model hub needs no security check because the hub made it public. Given the scan counts, which reply to the colleague follows from the evidence?",
+  "inferredObjective": "The player can read a count against its total and conclude that public availability on a hub is not evidence of safety, without the opposite error that most apps are unsafe.",
+  "givenInformation": [
+    "The team wants to use a public AI app from a model hub.",
+    "The colleague says that no check is necessary because the hub made the app public.",
+    "The scan covered over 970,000 public AI apps on model hubs.",
+    "Thousands of the apps leaked credentials.",
+    "Hundreds had flaws that let an attacker run code.",
+    "Tens had a planted backdoor."
+  ],
+  "explanationOnly": [
+    "The year of the scan, 2026"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The scan found public apps with each type of problem, so public status does not show that an app is safe. The counts are a small part of 970,000, so they do not support a claim about most apps.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The apps with problems were public on the hub when the scan found them.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Thousands, hundreds and tens together are far less than half of 970,000.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Leaked credentials, code execution flaws and backdoors are serious enough to justify a check before use, also when they are rare.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks if the rate of problems is low enough to skip the check.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks what the scan supports, and the colleague's reason is that the hub made the app public. The scan found public apps with serious flaws, so it does not clear this app."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Thousands of 970,000 apps is about one percent or less, so a randomly chosen app probably has none of these problems. The cost of a check can look larger than the risk.",
+      "assumptions": [
+        "A low rate is sufficient reason to skip a check, whatever the damage of one bad app."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The low rate is true, but the conclusion does not follow. The scan shows that public apps can have a backdoor or a code execution flaw, and it says nothing about this app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The scan found thousands of leaks, hundreds of code execution flaws and tens of backdoors. Those are large numbers, so a careful team assumes that its app is affected.",
+      "assumptions": [
+        "The affected apps are more than half of the scanned apps."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Thousands of over 970,000 apps is a small part, not most. The scan does not support that this app probably has a problem.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The scan found each type of problem in apps that were public. Public status therefore does not separate a safe app from an unsafe one, and the colleague's reason fails.",
+      "assumptions": [
+        "The affected apps were public when the scan found them."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It claims only what the counts show, and it answers the colleague's reason directly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Researchers usually report what they find to the platform, and a hub has a reason to remove bad apps. After a scan of this size, the remaining apps are possibly clean.",
+      "assumptions": [
+        "The hub received the results and removed each affected app.",
+        "This app was in the scan and did not change after it."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup reports what the scan found and reports no removal. A scan by itself does not remove an app, so the scan does not support this reply.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

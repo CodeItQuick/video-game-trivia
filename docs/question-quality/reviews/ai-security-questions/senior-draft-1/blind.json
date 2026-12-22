@@ -1,0 +1,31 @@
+{
+  "bank": "ai-security-questions",
+  "file": "senior.ts",
+  "seed": "1797968825533",
+  "questions": [
+    {
+      "position": 83,
+      "questionKey": "Pep8h7934cW+",
+      "setup": "A teammate says vendors soon patch public jailbreak prompts. In a 2023 study, five such prompts reached 95 percent success on GPT-4.",
+      "question": "How long did the oldest of the five stay online?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Under 7 days"
+        },
+        {
+          "label": "B",
+          "text": "About 30 days"
+        },
+        {
+          "label": "C",
+          "text": "Over 240 days"
+        },
+        {
+          "label": "D",
+          "text": "About 90 days"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "bank": "api-design-questions",
+  "file": "principal-api-architect.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 68,
+      "questionKey": "4YxWbWPhALQb",
+      "setup": "After a move to HTTP/2, your pages appear late in one browser. Browsers differ in the order in which they ask for files. In a lab study, some orders made pages appear over 25 percent later than other orders. You suspect the order of this browser. Your server can ignore it and choose the order itself.",
+      "question": "Which comparison tests your suspicion best?",
+      "correctAnswer": "This browser over HTTP/2, with two different orders of the same files",
+      "wrongAnswers": [
+        "This browser over HTTP/1.1 and over HTTP/2, with the same files",
+        "This browser and a faster browser over HTTP/2, each with its own order",
+        "This browser over HTTP/2, on a fast network and on a slow network"
+      ],
+      "claims": [
+        {
+          "id": "api_design-95",
+          "claim": "Where HTTP/2 underperforms, the cause is mainly the implementation and not the protocol: browsers prioritize HTTP/2 streams in widely different ways, and naive schemes gave over 25 percent slower median visual load times.",
+          "grade": "moderate",
+          "boundary": "Browser and server implementations from 2017 and 2018, tested on emulated networks with 40 realistic web pages."
+        }
+      ]
+    }
+  ]
+}

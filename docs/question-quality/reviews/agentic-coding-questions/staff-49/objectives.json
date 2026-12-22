@@ -1,0 +1,43 @@
+{
+  "bank": "agentic-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "/8idCRtNeaBd",
+      "setup": "In a 2025 trial, a coding agent completed 75 percent of your tickets. Each ticket takes a skilled developer less than one hour. Next, you want the agent to build a feature that takes a skilled developer eight hours. The feature needs many different changes. The agent works alone in one run, with no time limit.",
+      "question": "What chance of success do you plan for?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A slightly lower chance, because an agent works faster than a person"
+        },
+        {
+          "label": "B",
+          "text": "About the same chance, because the agent and the code are the same"
+        },
+        {
+          "label": "C",
+          "text": "A much lower chance, because the work takes a person much longer"
+        },
+        {
+          "label": "D",
+          "text": "About the same chance, because the run has no time limit"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that an agent that completes most short tasks fails on most tasks that take a skilled person many hours.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a coding agent is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that the success rate of a coding agent falls steeply as the human time for the task grows, so a rate measured on short tickets does not transfer to a long feature.",
+        "selectedReason": "Agent success falls strongly as the time that a skilled person needs for the task grows. Eight hours is at least eight times the length of the measured tickets, and many different changes in one unattended run give errors more places to occur and add up.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

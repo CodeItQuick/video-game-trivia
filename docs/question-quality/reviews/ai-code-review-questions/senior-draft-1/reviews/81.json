@@ -1,0 +1,127 @@
+{
+  "questionKey": "01onF+DKJUxa",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers replayed the merges of about 107,000 pull requests written by coding agents. What percentage of those merges stopped on a textual merge conflict?",
+  "inferredObjective": "The player knows the approximate size of the merge conflict rate for agent pull requests, and so knows that conflicts are a frequent cost and not a rare one or the normal case.",
+  "givenInformation": [
+    "The org will run many agents on the same repositories.",
+    "Researchers simulated the merges of 107,000 agent pull requests.",
+    "The pull requests are from 2025 and 2026.",
+    "The measure is the share of simulated merges with a text conflict."
+  ],
+  "explanationOnly": [
+    "The name of the study or dataset.",
+    "The conflict rate for each agent.",
+    "The effect of pull request size on the conflict rate.",
+    "The fact that a text conflict count does not include semantic conflicts."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "I recall a large dataset study of agent pull requests that replayed about 107,000 merges and reported a textual conflict rate of about 27 to 28 percent. The value also agrees with the conflict rates of roughly 10 to 20 percent in older studies of human merges, with a higher rate for agent work.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Each simulated merge joins one agent pull request with its base branch, and not two agent pull requests with each other.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the setup of what each pull request was merged into."
+    },
+    {
+      "text": "A text conflict is an overlap of changed lines that git reports, and not a semantic or build conflict.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The share is a share of pull requests and not a share of files or lines.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The researchers merged agent pull requests with each other, to simulate many agents that work in parallel on one repository. Most pairs touch different files, so a low rate is reasonable.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement that each pull request was merged into its base branch."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents make large changes and many of them work at the same time on the same files, so most branches are stale when they merge.",
+      "assumptions": [
+        "Most agent pull requests overlap with recent changes to the base branch."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Most pull requests are small and touch few files. A rate at which three of four merges fail is far above the rates that merge studies report.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Git merges changes to different lines without help, and most pull requests touch different files. Daily experience with human pull requests suggests that fewer than one in ten has a conflict.",
+      "assumptions": [
+        "Agent pull requests conflict at a rate near that of small, short-lived human pull requests."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The large study of agent pull requests that I recall reports a rate more than three times as high. The setup does not let a player derive this.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Studies of human merges report textual conflicts in roughly 10 to 20 percent of merges. Agent pull requests are numerous and often wait for review while the base branch moves, so a rate somewhat above that range is reasonable.",
+      "assumptions": [
+        "Each simulated merge joins a pull request with its base branch."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the reported result of about 27 to 28 percent for a study of this size and subject.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Agents make small, isolated changes, and git resolves nearly all of them without a conflict.",
+      "assumptions": [
+        "Agent pull requests are tiny and merge almost at once."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is below the rates that studies report for ordinary human merges, and nothing in the setup suggests that agents do better.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "simulated merging",
+    "text conflict"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Researchers simulated merging 107,000 agent pull requests\" does not say what each pull request was merged into. After \"many agents on the same repositories\", a player can read it as agent pull requests merged with each other. That reading supports a lower rate, such as 8 percent.",
+      "recommendation": "Say in the setup that each pull request was merged into its base branch."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What share of the simulated merges had a text conflict?\" asks for one statistic from one study. The setup starts a planning situation, \"Your org will run many agents on the same repositories\", but the question asks for no decision about it. An experienced engineer who does not know the study must guess between 8 and 28 percent.",
+      "recommendation": "Keep the scenario and ask what the org must plan for, with answers that connect the size of the conflict rate to a plan, such as a rare exception or a cost on about one merge in four."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"text conflict\" is not the usual term. A player can stop to ask if it means a conflict that git reports or a conflict in text files.",
+      "recommendation": "Write \"a merge conflict that git reports\" in place of \"a text conflict\"."
+    }
+  ],
+  "verdict": "reword"
+}

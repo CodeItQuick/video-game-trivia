@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1797970371443",
+  "questions": [
+    {
+      "position": 75,
+      "questionKey": "snqrzI/U5roq",
+      "setup": "An AI model writes the web pages of your team. Blind people must be able to use the pages. An automated accessibility checker, which tests the code against rules, found few faults. You also want to find faults such as the alt text \"a picture on our page\" on a chart of prices.",
+      "question": "Which test of the pages can find faults of this kind?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An accessibility expert reviews the pages with a screen reader"
+        },
+        {
+          "label": "B",
+          "text": "A script checks that no two images share one alt text"
+        },
+        {
+          "label": "C",
+          "text": "A second checker tests the code against a larger set of rules"
+        },
+        {
+          "label": "D",
+          "text": "A tester goes through the pages with the keyboard and no mouse"
+        }
+      ]
+    }
+  ]
+}

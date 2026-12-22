@@ -1,0 +1,54 @@
+{
+  "questionKey": "4YxWbWPhALQb",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Web pages that one browser loads over HTTP/2, from a server that can choose the order of the files.",
+      "inEvidence": "Browser and server implementations of HTTP/2 from 2017 and 2018, tested with 40 realistic web pages.",
+      "standing": "match",
+      "explanation": "The question is about 'one browser' and 'your pages' over HTTP/2. That is one specific case of the browsers, servers and pages that the study tested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "After a move to HTTP/2, pages appear late in one browser, and the player suspects the order in which this browser asks for files.",
+      "inEvidence": "Cases where HTTP/2 underperforms, with browsers that 'prioritize HTTP/2 streams in widely different ways', on emulated networks.",
+      "standing": "match",
+      "explanation": "Late pages over HTTP/2 in one browser are a case of 'where HTTP/2 underperforms', and the suspected cause is the one that the claim names. The claim does not give the fact that a server can ignore the order of the browser. The setup states it as a detail of the scenario, and the finding still applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How late pages appear: 'some orders made pages appear over 25 percent later than other orders'.",
+      "inEvidence": "Median visual load times, over 25 percent slower with naive schemes.",
+      "standing": "match",
+      "explanation": "'Pages appear' is a plain description of visual load time, and the number is the same. The setup leaves out the word 'median', but this does not change the measure or the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The order of the files changes how late the pages appear, so the best test changes only the order and keeps the browser, the protocol and the files.",
+      "inEvidence": "The prioritization scheme changes the visual load time, and the cause is mainly the implementation and not the protocol.",
+      "standing": "match",
+      "explanation": "The correct answer varies the cause that the claim names, 'two different orders of the same files', and holds the browser and HTTP/2 constant. The evidence does not support a wrong answer, because none of them changes only the order.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that the result comes from 'a lab study'. It does not give the years of the browsers or the number of pages.",
+      "inEvidence": "Implementations from 2017 and 2018, emulated networks, 40 realistic web pages.",
+      "standing": "match",
+      "explanation": "'In a lab study' tells the player that the result comes from a test setup. The missing years do not change the answer, because the player learns to test the order in the browser at hand and not to assume that the old result holds for it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The order is a suspicion: 'You suspect the order of this browser'. The question asks which comparison tests it best.",
+      "inEvidence": "Moderate grade, and the cause is 'mainly' the implementation.",
+      "standing": "match",
+      "explanation": "The question does not say that the order is the cause in this case. It reports the result as one of 'some orders' in one lab study and asks for a test, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ]
+}

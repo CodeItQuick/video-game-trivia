@@ -1,0 +1,117 @@
+{
+  "questionKey": "78caFV3xHPZS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A test set of 10,000 examples has 300 labels that are known to be wrong and are still in place. A model agrees with 99 percent of the labels as they stand. What must be true about the model?",
+  "inferredObjective": "The player can see that a score above the share of correct labels means agreement with wrong labels, so a very high score on a noisy test set is not evidence of true accuracy.",
+  "givenInformation": [
+    "The test set has 10,000 examples.",
+    "300 of the labels are wrong, which is 3 percent.",
+    "The wrong labels are not corrected.",
+    "The new model matches 99 percent of all the labels, so it disagrees with 100 labels."
+  ],
+  "explanationOnly": [
+    "A 2021 audit estimated that at least 3.3 percent of the labels in ten common test sets are wrong."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The model disagrees with only 100 of the 10,000 labels. Even if all 100 disagreements fall on wrong labels, the model still matches at least 200 of the 300 wrong labels. It thus gives the wrong answer of the label on at least two thirds of them.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The 99 percent is measured on the same 10,000 examples, with the 300 wrong labels still in place.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Each example has one label, and a match with a wrong label is a wrong output.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The 99 percent is a score against the true answers, so the model is wrong on 1 percent of the examples.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the labels are not corrected and that the model matches 99 percent of all the labels."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Wrong labels penalize a model that gives the true answer, so the real accuracy can be higher than the score.",
+      "assumptions": [
+        "The model disagrees with more wrong labels than the number of wrong labels that it matches."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The model matches at least 200 wrong labels, and it can gain at most 100 examples from its disagreements. It is correct on at most 9,800 examples, which is below the 9,900 of its score.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "There are 100 disagreements and 300 wrong labels, so at least 200 wrong labels are matched.",
+      "assumptions": [
+        "The score uses the uncorrected labels.",
+        "A match with a wrong label is a wrong output."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The arithmetic makes it true for every possible distribution of the 100 disagreements.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A strong model can see through bad labels, so its few disagreements are probably the places where the label is wrong.",
+      "assumptions": [
+        "The model disagrees with more than 150 of the 300 wrong labels."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The model disagrees with only 100 labels in total, so it is correct on at most 100 of the 300 examples with a wrong label.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A match on 99 percent leaves 1 percent of errors.",
+      "assumptions": [
+        "The labels are correct, or the errors that the wrong labels hide and create cancel out."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The model is wrong on each wrong label that it matches, which is at least 200 examples. Its true error rate is at least 2 percent.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "more ... than (answer A)",
+      "decidedBy": "The number of truly correct outputs against the 9,900 matches of the score.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "most (answers B and C)",
+      "decidedBy": "More than half of the 300 examples with a wrong label.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A 2021 audit estimated that at least 3.3 percent of the labels in ten common test sets are wrong\" adds no fact that the answer needs. It also puts a second error rate, 3.3 percent, next to the 3 percent of the player's own test set, which is the only one that the calculation uses.",
+      "recommendation": "Move the audit sentence to the explanation and start the setup with the player's own test set."
+    }
+  ],
+  "verdict": "keep"
+}

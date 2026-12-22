@@ -1,0 +1,110 @@
+{
+  "questionKey": "ulTLNJsNPd9i",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A search-as-you-type page shows every reply on arrival, so a slow reply to an old search text can replace the results of the newer text. Which change makes sure that users no longer see the old results?",
+  "inferredObjective": "The player recognizes a race between overlapping requests and knows that the client must discard stale replies, because lower latency or a short debounce does not guarantee the order of replies.",
+  "givenInformation": [
+    "The page sends a new request while the user types.",
+    "The page shows each reply when it arrives.",
+    "Some users see results for an earlier search text.",
+    "The problem does not appear on the office network.",
+    "The network latency of real users often varied by more than 100 ms."
+  ],
+  "explanationOnly": [
+    "The attribution of the latency figure to a study. The answer needs only the figure, and only to rule out the 50 ms pause."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Replies can arrive in a different order from the requests, and the page shows each one. A check of the reply against the current search text discards each stale reply, whatever the latency is. The other changes leave the page able to show a late reply.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The page shows a reply without a check of which search text it belongs to.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Replies to separate requests can arrive in a different order from the requests.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The page can know which search text a reply belongs to, for example because the request handler keeps the text.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for a change that makes the wrong results less frequent, not one that stops them.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question says \"stops the wrong results\", and the latency variation of more than 100 ms is larger than the 50 ms pause."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The problem appears only for users away from the office network. A closer server shortens the network path, and shorter paths usually have less variation, so fewer replies arrive out of order.",
+      "assumptions": [
+        "The distance to the server causes most of the latency variation.",
+        "The remaining variation is too small to change the order of replies."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Variation also comes from the user's own connection, such as Wi-Fi or a mobile network, and from server time. The page still shows each reply on arrival, so a late reply still replaces newer results.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The slow replies cause the problem, so a second request after 100 ms can get a faster reply for the user.",
+      "assumptions": [
+        "The second reply arrives before the reply to the next search text.",
+        "The page drops the slow first reply."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The page shows each reply when it arrives, so the slow first reply still appears. The extra request adds one more reply that can arrive late.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The defect is that the page shows a reply for a text that is no longer in the box. A comparison of the two before the page shows the reply removes the defect for each order and each latency.",
+      "assumptions": [
+        "The page can connect each reply to its search text."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only change that prevents the display of a stale reply. It does not depend on the network.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A typing pause is the usual technique for search-as-you-type. It sends fewer requests, so fewer requests overlap and fewer replies can arrive out of order.",
+      "assumptions": [
+        "The latency varies by less than the time between two requests."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Latency often varies by more than 100 ms, so two requests that are a little more than 50 ms apart can still get replies in the wrong order. Many people also type with gaps longer than 50 ms, so the pause removes few requests.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says that the page \"shows each reply when it arrives\" and that users see \"results for an earlier search text\". Answer C, \"Ignore a reply that does not match the current search text\", is the direct negative of that symptom. A careful reader with no software knowledge can match the two and pick C.",
+      "recommendation": "Describe the symptom in the setup with less of the wording of answer C, for example say that some users see results that do not fit what they typed."
+    }
+  ],
+  "verdict": "keep"
+}

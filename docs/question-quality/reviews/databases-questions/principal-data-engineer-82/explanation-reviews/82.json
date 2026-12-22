@@ -1,0 +1,55 @@
+{
+  "explanationKey": "Bv3Q5hFK0rwn",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"So the total does not show what one instance can lose before its response times pass the limit\" states the marked answer, and no sentence supports a different answer or reverses the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The separate sizes, the 17 percent, the 10,000 instances, the response-time limit and the equal cut are all in the setup or the answers. \"A smaller cut or a larger cut\" refers to displayed answers by their content, not by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: the 17 percent \"is the sum of all those choices\", so some instances can lose much more memory and others none, and the total hides that difference.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked \"Most instances need a cut that is smaller than 17 percent\" reads that the result \"does not show that most instances need a smaller cut or a larger cut, because many different sets of cuts give the same total\". That is a direct reason.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"This objection is our conclusion from how the provider tuned\" and \"The study did not test an equal cut\" separate the inference from the finding. The uneven cuts are marked as \"possible\" and as not reported, and the last sentence reads as advice, not as a result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "\"The result comes from over 10,000 instances at one provider, where buffer pool memory was the bottleneck, so your own fleet can save more or less\" gives each limit in the boundary and its effect for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"Copy the method, which is a size for each instance, and not the number\" tells the player what to do at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that the provider tuned each instance separately, that 17 percent is the fall across all instances, and that the colleague plans the same cut for each instance. The bottleneck and the untested equal cut are facts about the research, and the answer does not need them as scenario facts.",
+      "suggestedFix": ""
+    }
+  ]
+}

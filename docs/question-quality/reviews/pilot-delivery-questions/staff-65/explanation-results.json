@@ -1,0 +1,15 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 65,
+      "questionKey": "Mb4krT8KeBbB",
+      "explanationKey": "icS1YAZBFv9p",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

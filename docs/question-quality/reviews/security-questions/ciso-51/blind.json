@@ -1,0 +1,31 @@
+{
+  "bank": "security-questions",
+  "file": "ciso.ts",
+  "seed": "1797969334424",
+  "questions": [
+    {
+      "position": 51,
+      "questionKey": "xDzfvIgF7LiI",
+      "setup": "All employees completed the yearly security awareness course. Your draft report to the board says that employees now know what the course taught. A systematic review found that knowledge gaps after awareness training were commonly above 30 percent.",
+      "question": "Which measurement tests the statement in your report most directly?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The time that employees spend on each part of the course"
+        },
+        {
+          "label": "B",
+          "text": "The number of security incidents in the three months after the course"
+        },
+        {
+          "label": "C",
+          "text": "The confidence that employees report in a survey after the course"
+        },
+        {
+          "label": "D",
+          "text": "The answers that employees give in a quiz after the course"
+        }
+      ]
+    }
+  ]
+}

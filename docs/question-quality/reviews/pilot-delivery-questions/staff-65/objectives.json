@@ -1,0 +1,43 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 65,
+      "questionKey": "Mb4krT8KeBbB",
+      "setup": "A robot that carries medicine passed its validation in one ward. Six engineers have one year to bring it into daily use in the whole hospital. The plan has tasks and time for navigation, repairs and the link to the pharmacy software.",
+      "question": "What do studies of such projects suggest as the most likely cause of a stall?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The link to the pharmacy software takes longer than planned"
+        },
+        {
+          "label": "B",
+          "text": "The supplier delivers the other robots later than planned"
+        },
+        {
+          "label": "C",
+          "text": "The departments do not agree on who decides about the robot"
+        },
+        {
+          "label": "D",
+          "text": "The robot makes more errors in wards with more people"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a project stalls after a validated prototype for organizational causes more than for technical ones.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "projects that succeed technically stall for organizational causes more than for technical ones"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a rollout from a validated pilot to daily use across an organization stalls more often on ownership and agreement between departments than on technical work, and sees that the plan covers only technical work.",
+        "selectedReason": "Research on the spread of hospital technology and on pilots that do not scale reports organizational causes, such as unclear ownership and conflict between departments, more than technical ones. A hospital-wide rollout crosses many departments, and the plan lists only technical work, so nobody has the task to settle who decides.",
+        "answerableWithoutKnowledge": false
+      }
+    }
+  ],
+  "withoutIntent": []
+}

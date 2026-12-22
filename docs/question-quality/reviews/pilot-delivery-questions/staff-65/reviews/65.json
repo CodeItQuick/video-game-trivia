@@ -1,0 +1,116 @@
+{
+  "questionKey": "Mb4krT8KeBbB",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A medicine delivery robot worked in one ward, and a small team must extend it to the whole hospital in a year. The plan covers the technical work. The question asks which problem, according to research on similar rollouts, most often stops the rollout.",
+  "inferredObjective": "The player knows that a rollout from a validated pilot to daily use across an organization stalls more often on ownership and agreement between departments than on technical work, and sees that the plan covers only technical work.",
+  "givenInformation": [
+    "The robot passed its validation in one ward.",
+    "Six engineers have one year to bring it into daily use in the whole hospital.",
+    "The plan has tasks and time for navigation, repairs and the link to the pharmacy software.",
+    "The question asks for the most likely cause of a stall according to studies of such projects."
+  ],
+  "explanationOnly": [
+    "The names of the studies on robots or technology rollouts in hospitals.",
+    "The share of stalled projects that had organizational causes.",
+    "The exact team size of six engineers."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Research on the spread of hospital technology and on pilots that do not scale reports organizational causes, such as unclear ownership and conflict between departments, more than technical ones. A hospital-wide rollout crosses many departments, and the plan lists only technical work, so nobody has the task to settle who decides.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The plan already gives time to navigation, repairs and the pharmacy link.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Studies of rollouts after a pilot find organizational causes of a stall more often than technical causes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The plan has no task to settle who decides about the robot across the departments.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the three listed topics are the whole plan. The question asks for the general pattern in studies, so C stays the best answer without it."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which task is most likely to run over its planned time?",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks for the cause of a stall in studies of such projects, not for a late task, and the setup says that the link has time in the plan."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Integration with existing hospital software is often underestimated, depends on a vendor, and can block daily use of a robot that carries medicine.",
+      "assumptions": ["The time in the plan for the link is far too short.", "A late link stops the rollout and does not only delay it."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The plan already has tasks and time for the link. A longer task gives a delay that the team can see and manage, and studies of rollouts name organizational causes more often as the reason for a stall.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The whole hospital needs more robots than one ward, and late hardware leaves wards without a robot.",
+      "assumptions": ["The rollout needs more robots from an outside supplier.", "The delivery is late enough to stop the rollout."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Late delivery can hold up a rollout, but the setup names no supplier and no order, and it is not the usual cause that studies report.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The rollout moves from one ward to many departments: nursing, pharmacy, facilities and IT. Each has its own priorities. If nobody has the authority to decide on routes, duties and rules, the work stops although the technology works. The plan holds only technical work.",
+      "assumptions": ["Studies find organizational causes more often than technical ones.", "The departments share the decisions about the robot."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known pattern for technology that moves from a pilot to daily use, and it is a gap that the described plan does not cover.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One ward is a narrow test. Busier wards have more obstacles, so performance can fall outside the validated conditions.",
+      "assumptions": ["Other wards are much busier than the validated ward.", "The errors are serious enough to stop the use of the robot."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Lower performance in new conditions is a real risk, but the plan has tasks and time for navigation, and studies of rollouts put organizational causes ahead of it as the reason for a stall.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "How often studies of similar rollouts report each cause of a stall.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["the other robots"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"The other robots\" refers to robots that the setup never mentions. The setup speaks of \"a robot\" and names no supplier, so the player must infer that the rollout needs more robots.",
+      "recommendation": "Write \"more robots\" in place of \"the other robots\", or say in the setup that the hospital ordered more robots."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"The plan has tasks and time for navigation, repairs and the link to the pharmacy software\" does not say if these are the only topics in the plan. The player must infer that the plan does not cover decisions between departments. The best answer does not change.",
+      "recommendation": "Add \"only\": \"The plan has tasks and time only for navigation, repairs and the link to the pharmacy software.\""
+    }
+  ],
+  "verdict": "keep"
+}

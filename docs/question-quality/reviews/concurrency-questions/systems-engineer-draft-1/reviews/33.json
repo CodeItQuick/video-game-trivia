@@ -1,0 +1,108 @@
+{
+  "questionKey": "PAmgKDkHlhDz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An unnamed tool looked for deadlocks between interrupt handlers and other code in the Linux kernel. The question asks how many deadlocks it found that nobody knew about before.",
+  "inferredObjective": "The player recalls the result count of one study. At best, the player knows roughly how common undetected interrupt deadlocks are in a mature kernel.",
+  "givenInformation": [
+    "A tool searched the Linux kernel.",
+    "The tool looked for deadlocks that interrupt handlers cause.",
+    "The count covers only deadlocks that were previously unknown."
+  ],
+  "explanationOnly": [
+    "How an interrupt deadlock occurs: a handler waits for a lock that the interrupted code on the same CPU holds.",
+    "The fix: disable interrupts while the code holds a lock that a handler also takes, for example with spin_lock_irqsave.",
+    "How many of the reports the kernel developers confirmed and fixed."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "I recall a static analysis study of interrupt-based deadlocks in Linux (the Archerfish tool) that reported 76 previously unknown deadlocks. About 75 matches that count. Nothing in the text leads to the number.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The tool is the static analyzer from the study that I recall, and not another deadlock detector for the kernel.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the tool or the study, and its year."
+    },
+    {
+      "text": "The count is the total of new deadlocks that the tool reported, and not only those that developers confirmed or fixed.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the count is of reported, confirmed or fixed deadlocks."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question is about a different tool or a different run on the kernel, which found another number of deadlocks.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "The name of the tool or the study, and its year."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The kernel has millions of lines of driver code, and many drivers share locks with interrupt handlers. A whole-kernel static search can find hundreds of defects.",
+      "assumptions": ["The tool found far more defects than the study that I recall."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The published count that I recall for this kind of search is 76, which is far from 300.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The study of a static analyzer for interrupt-based deadlocks in Linux reported 76 previously unknown deadlocks.",
+      "assumptions": ["The unnamed tool is the one from that study."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the published count of the study that fits the setup.",
+      "resolvedBy": "The name of the tool or the study."
+    },
+    {
+      "answer": "C",
+      "argument": "The kernel is mature, and its lockdep checker already reports unsafe lock use in interrupts, so few such deadlocks remain.",
+      "assumptions": ["Lockdep and review already found nearly all of these deadlocks."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Lockdep reports only on code paths that run, so rare driver paths keep many defects. The count that I recall is much higher.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Interrupt deadlocks are a narrow class of defect, and lockdep catches many of them. A new tool then finds a few dozen at most.",
+      "assumptions": ["The tool is a different one, or it covered only a part of the kernel."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only for a different tool or a smaller search. The setup says that the tool searched the Linux kernel, and the count that I recall for that is 76.",
+      "resolvedBy": "The name of the tool or the study."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "blocker",
+      "explanation": "\"How many previously unknown interrupt deadlocks did it find?\" asks for the result count of one study. An engineer who knows how to prevent an interrupt deadlock cannot derive the number, and can get the question wrong. No decision at work depends on 75 instead of 20.",
+      "recommendation": "Ask about the practice behind the study, such as the cause of an interrupt deadlock or its prevention, and move the count to the explanation."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"A tool\" does not say which tool or when it ran. More than one tool searched the kernel for deadlocks, and each has its own count, so the player must guess which result the question means.",
+      "recommendation": "If the count stays in the question, name the tool or the study and its year in the setup."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"did it find\" does not say if the count is of reported deadlocks or of deadlocks that kernel developers confirmed. The two counts of a study differ.",
+      "recommendation": "If the count stays in the question, say \"report\" or \"confirmed\"."
+    }
+  ],
+  "verdict": "replace"
+}

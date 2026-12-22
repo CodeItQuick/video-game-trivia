@@ -1,0 +1,31 @@
+{
+  "bank": "ai-workflow-questions",
+  "file": "junior.ts",
+  "seed": "1797969463763",
+  "questions": [
+    {
+      "position": 34,
+      "questionKey": "GUWuYLdZlghp",
+      "setup": "A study read 2,547 ChatGPT conversations that developers chose to share on GitHub. Most had only one to three turns, where a developer writes and ChatGPT replies. Your manager wants to limit each chat at your company to three turns.",
+      "question": "Which data shows best if this limit fits the daily work of your team?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of conversations that your team starts each day"
+        },
+        {
+          "label": "B",
+          "text": "A random sample of the conversations that your team had last month"
+        },
+        {
+          "label": "C",
+          "text": "A larger set of conversations that developers shared on GitHub"
+        },
+        {
+          "label": "D",
+          "text": "The conversations that your team members choose to show you"
+        }
+      ]
+    }
+  ]
+}

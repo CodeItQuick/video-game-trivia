@@ -5186,6 +5186,32 @@ exports.citations = {
             ]
         }
     ],
+    "What do studies of such projects suggest as the most likely cause of a stall?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-194",
+            "claim": "Research technology often stalls between a validated prototype and use in an operational system, around readiness levels 4 to 7, and the causes there are cumulative and institutional, not only technical",
+            "grade": "moderate",
+            "boundary": "18 interviews in a deep tech ecosystem, a thesis, 2026, and aerospace practice with technology readiness levels, 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 363,
+                    "title": "Tutkimuksesta liiketoimintaan: Kaupallistamisen pullonkaulat Espoon syväteknologiaekosysteemissä",
+                    "url": "https://consensus.app/papers/details/w:64576997-f019-4aeb-b049-80fa68343950/?utm_source=claude_desktop",
+                    "authors": "Benjamin Hadaya",
+                    "year": 2026
+                },
+                {
+                    "n": 364,
+                    "title": "An Approach to Bridging the Gap Between the Attainment of Research Objectives and System Application",
+                    "url": "https://consensus.app/papers/details/w:1450f1f7-f38c-4e1e-9401-0f64169c6565/?utm_source=claude_desktop",
+                    "authors": "Susan C. Ruth",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What do sustained digital health rollouts most often cite?": [
         {
             "area": "pilot_delivery",
@@ -5473,6 +5499,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:107ab280-c27a-45df-b1bc-6a2625cc3b9f/?utm_source=claude_desktop",
                     "authors": "Vincent Blijleven et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What do you do first about the reliability of the production system?": [
+        {
+            "area": "pilot_delivery",
+            "claimId": "pilot_delivery-151",
+            "claim": "Teams often leave important non-functional requirements undocumented: more than 22 percent of respondents did not document maintainability, reliability, usability or performance requirements that they called important.",
+            "grade": "moderate",
+            "boundary": "398 responses to the NaPiRE requirements engineering survey, 2019",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 287,
+                    "title": "Technical Debt and Waste in Non-functional Requirements Documentation: An Exploratory Study",
+                    "url": "https://consensus.app/papers/details/w:59e857a4-16a5-4ad5-860b-e08ff6d9e948/?utm_source=claude_desktop",
+                    "authors": "Gabriela Robiolo et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -8960,25 +9005,6 @@ exports.citations = {
             ]
         }
     ],
-    "What share left important quality requirements undocumented?": [
-        {
-            "area": "pilot_delivery",
-            "claimId": "pilot_delivery-151",
-            "claim": "Teams often leave important non-functional requirements undocumented: more than 22 percent of respondents did not document maintainability, reliability, usability or performance requirements that they called important.",
-            "grade": "moderate",
-            "boundary": "398 responses to the NaPiRE requirements engineering survey, 2019",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 287,
-                    "title": "Technical Debt and Waste in Non-functional Requirements Documentation: An Exploratory Study",
-                    "url": "https://consensus.app/papers/details/w:59e857a4-16a5-4ad5-860b-e08ff6d9e948/?utm_source=claude_desktop",
-                    "authors": "Gabriela Robiolo et al.",
-                    "year": 2019
-                }
-            ]
-        }
-    ],
     "What share of agile team practices were personalization?": [
         {
             "area": "pilot_delivery",
@@ -10275,32 +10301,6 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/w:1fff93d5-6cd8-451d-9a16-741aebf9f1e0/?utm_source=claude_desktop",
                     "authors": "Eduardo Zimelewicz et al.",
                     "year": 2024
-                }
-            ]
-        }
-    ],
-    "Where does research technology often stall?": [
-        {
-            "area": "pilot_delivery",
-            "claimId": "pilot_delivery-194",
-            "claim": "Research technology often stalls between a validated prototype and use in an operational system, around readiness levels 4 to 7, and the causes there are cumulative and institutional, not only technical",
-            "grade": "moderate",
-            "boundary": "18 interviews in a deep tech ecosystem, a thesis, 2026, and aerospace practice with technology readiness levels, 2023",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 363,
-                    "title": "Tutkimuksesta liiketoimintaan: Kaupallistamisen pullonkaulat Espoon syväteknologiaekosysteemissä",
-                    "url": "https://consensus.app/papers/details/w:64576997-f019-4aeb-b049-80fa68343950/?utm_source=claude_desktop",
-                    "authors": "Benjamin Hadaya",
-                    "year": 2026
-                },
-                {
-                    "n": 364,
-                    "title": "An Approach to Bridging the Gap Between the Attainment of Research Objectives and System Application",
-                    "url": "https://consensus.app/papers/details/w:1450f1f7-f38c-4e1e-9401-0f64169c6565/?utm_source=claude_desktop",
-                    "authors": "Susan C. Ruth",
-                    "year": 2023
                 }
             ]
         }

@@ -1,0 +1,103 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797968831732",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "a8DpdwfbN20o",
+      "setup": "A 2026 benchmark scored whether each model built a fully correct web app on its first try, from user-facing requirements only.",
+      "question": "In what share of tasks did Claude Opus 4.6 succeed?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 45 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 5 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 90 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 70 percent"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "CGt1l4UY3jBp",
+      "setup": "In 2026, a study scored six AI app builder platforms on the engineering quality of their generated apps. The study reported one score that no platform exceeded.",
+      "question": "Which score for engineering quality did the study report?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "95 percent"
+        },
+        {
+          "label": "B",
+          "text": "10 percent"
+        },
+        {
+          "label": "C",
+          "text": "60 percent"
+        },
+        {
+          "label": "D",
+          "text": "80 percent"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "BAEEwhq3QBQv",
+      "setup": "A colleague expects a model that scores almost 100 percent on single functions to build a working app. RAL-Bench, a 2026 benchmark of whole applications, reported one functional score that none of 16 models exceeded.",
+      "question": "Which functional score did the benchmark report?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "75 percent"
+        },
+        {
+          "label": "B",
+          "text": "95 percent"
+        },
+        {
+          "label": "C",
+          "text": "45 percent"
+        },
+        {
+          "label": "D",
+          "text": "5 percent"
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "lXtZtx5RcdQ+",
+      "setup": "A 2025 study timed seven live-streamed vibe coding sessions. The study reported one lower limit for the share of session time that builders spent waiting for the model.",
+      "question": "Which lower limit did the study report for waiting?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "1 percent"
+        },
+        {
+          "label": "B",
+          "text": "20 percent"
+        },
+        {
+          "label": "C",
+          "text": "80 percent"
+        },
+        {
+          "label": "D",
+          "text": "5 percent"
+        }
+      ]
+    }
+  ]
+}

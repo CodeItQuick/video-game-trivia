@@ -1,0 +1,55 @@
+{
+  "explanationKey": "yY9QYsh6Im9P",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"The success of an agent falls steeply with the time that a task takes a skilled person\" gives the same direction, size and cause as the marked answer. No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "\"Your trial has only short tickets\", \"its 75 percent\" and \"eight hours of work\" all match the setup. \"The same agent and the same code\" matches a displayed answer. The 189 tasks are a research finding, and no answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason and not a repetition: 70 to 80 percent success under one hour against under 20 percent over four hours, so a rate from \"only short tickets\" \"does not hold for eight hours of work\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer expects only a slightly lower chance. \"Falls steeply\" and the fall from 70 to 80 percent to under 20 percent show that the drop is large. The explanation does not name the speed of the agent, but it says that success follows the time that the task takes a skilled person, so the player has the point.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"In a test on 189 timed tasks\" marks the finding, and its numbers match the evidence. \"So the low chance for this feature is our conclusion and not a measured result\" marks the inference. The last sentence is advice in the imperative and does not read as a study result.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year and the sample (\"189 timed tasks, 2025 agents\") and the reach of the result (\"The study measured other tasks than yours, and newer agents can do longer work\"). The 50 percent horizon of one model and the reanalysis do not change the answer for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"Before you trust a success rate, compare the length of the tested tasks with the length of the next task\" is an action that the player can use at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the 75 percent, the tickets of less than one hour and the feature of eight hours. The explanation adds only research findings and knowledge of the subject.",
+      "suggestedFix": ""
+    }
+  ]
+}

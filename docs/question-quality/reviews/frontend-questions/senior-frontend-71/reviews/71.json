@@ -1,0 +1,123 @@
+{
+  "questionKey": "ENa2hx3tPSmH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Third-party ads cause much of the work that Chrome does during page load. The ads must stay. Of four reductions by half (script, requests, server response time, image data), which one removes the most browser work?",
+  "inferredObjective": "The player knows that script execution, not network activity or image data, is the largest part of the browser work that ads cause, and can direct an optimization at it.",
+  "givenInformation": [
+    "Third-party ads take a large share of the work that Chrome does to load the page.",
+    "The team wants to reduce this work and keep the ads.",
+    "The ad network offers four changes, and the team can pick one.",
+    "Each change halves one named quantity.",
+    "The criterion is the reduction in Chrome's work."
+  ],
+  "explanationOnly": [
+    "The measured share of ad work that goes to scripting, compared with layout, paint and resource loading.",
+    "The name and date of the study that measured the work of ads in Chrome.",
+    "The difference between main-thread work and time spent waiting for the network."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Chrome must parse, compile and run ad JavaScript, and that script also triggers style, layout and more loads. Script is usually the largest part of the work that ads cause. Server response time is mostly waiting, and image decode and request handling cost much less.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The work in question is the computation that the browser does, not the elapsed load time.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says 'the work that Chrome does' and the question says 'Chrome's work'."
+    },
+    {
+      "text": "JavaScript is the largest part of the browser work of typical third-party ads.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Half as much JavaScript gives approximately half as much script parse, compile and execution work.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Each change affects the quantity that it names, and the other quantities stay approximately the same.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The four answers are parallel, and each one names one quantity that is halved."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The goal is a shorter load time, so time spent waiting for ad servers counts.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup and the question both name the work that Chrome does, not the load time."
+    },
+    {
+      "reading": "Half as many requests means that half of all ad resources go away, scripts included.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "Answer B names only the number of requests, and script volume and image data are separate offers in the same list."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Ad scripts run auctions, tracking, viewability checks and rendering on the main thread. Parse, compile and execution of this code is the largest part of ad work, so a cut by half removes the most.",
+      "assumptions": [
+        "Script is the largest part of the ad work.",
+        "Execution cost falls with the amount of script."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Script execution is the main browser cost of typical third-party ads, and this is the only offer that reduces it directly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Ads make many requests through long redirect and bidding chains. Each request costs browser work, and a request that goes away can take its script with it.",
+      "assumptions": [
+        "The requests that go away carry a large part of the script, and the script is not merged into the other requests."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Request handling alone costs little compared with script execution. The answer wins only if the removed requests also remove much of the script, which the text does not suggest.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Ad servers are slow, and a faster response lets the ads finish sooner and shortens the load.",
+      "assumptions": [
+        "Time spent waiting counts as Chrome's work."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Chrome does almost no work while it waits for a server. After the response arrives, it does the same work as before.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Ad creatives are often heavy images, and Chrome must download, decode and paint them.",
+      "assumptions": [
+        "Image decode and paint cost more than ad script."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Image data costs mostly bandwidth. Decode runs largely off the main thread and is cheap per byte compared with script.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "the most",
+      "decidedBy": "The size of the reduction in the work that Chrome does to load the page.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

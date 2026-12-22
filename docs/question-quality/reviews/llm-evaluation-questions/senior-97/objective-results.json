@@ -1,0 +1,20 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 97,
+      "questionKey": "78caFV3xHPZS",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to interpret a score that is higher than the share of correct labels. The blind review names the conclusion, agreement with wrong labels, which is what the key states. The setup shows a result and the player says what it means, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The numbers in the setup are enough: 1 percent of 10,000 is 100 mismatches, and there are '300 wrong labels', so at least 200 wrong labels are matched. Arithmetic gives the key, and no knowledge of evaluation is necessary beyond the word 'matches', which the setup supplies.",
+          "suggestedFix": "Say that the model 'scores 99 percent on the test set' in place of 'matches 99 percent of all the labels'. The player must then know that a score counts matches with the labels, which the author lists as required knowledge."
+        }
+      ]
+    }
+  ]
+}

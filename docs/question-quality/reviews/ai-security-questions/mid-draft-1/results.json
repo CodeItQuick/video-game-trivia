@@ -1,0 +1,67 @@
+{
+  "bank": "ai-security-questions",
+  "file": "mid.ts",
+  "seed": "1797968824963",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:49.184Z",
+  "results": [
+    {
+      "bank": "ai-security-questions",
+      "file": "mid.ts",
+      "position": 97,
+      "questionKey": "o2bIu2LYa0xK",
+      "tags": [
+        "Model Supply Chain",
+        "Hub Apps"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "e",
+      "agreesWithKey": false,
+      "keyIsDefensible": false,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.6,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The count includes each app that the scan flagged, and not only the apps for which the researchers confirmed an exploit.",
+          "resolvedBy": "A statement of what the scan counted: flagged by static analysis, or confirmed as exploitable."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The scan looked for a broad set of code-execution flaws, and not for one narrow pattern or one known vulnerability.",
+          "resolvedBy": "The flaw types that the scan looked for."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The count includes each app that the scan flagged, and not only the apps for which the researchers confirmed an exploit.",
+          "resolvedBy": "A statement of what the scan counted: flagged by static analysis, or confirmed as exploitable."
+        },
+        {
+          "text": "The scan looked for a broad set of code-execution flaws, and not for one narrow pattern or one known vulnerability.",
+          "resolvedBy": "The flaw types that the scan looked for."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the apps with a code-execution flaw that the researchers confirmed by hand.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement of whether the count is of flagged apps or of confirmed apps."
+        }
+      ],
+      "inferredObjective": "The player knows, or can estimate, how common code-execution flaws are in public AI demo apps. The likely lesson is that a team must review a demo app before it forks the app.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

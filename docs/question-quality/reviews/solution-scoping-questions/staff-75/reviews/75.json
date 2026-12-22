@@ -1,0 +1,115 @@
+{
+  "questionKey": "SUD2PYK0pztl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study reports large average gains for startups that adopted A/B testing. Which one fact about this startup best predicts whether it can get a similar gain?",
+  "inferredObjective": "The player knows that A/B tests need enough users to detect a difference, so a published average gain does not transfer to a client with little traffic.",
+  "givenInformation": [
+    "The client is a startup that wants to pay for A/B testing.",
+    "A/B testing compares two versions of a product on live users.",
+    "In a study, startups that adopted A/B testing improved their performance by 30 to 100 percent after a year.",
+    "The question asks for the fact that tells the most about the client's chance of such a gain."
+  ],
+  "explanationOnly": [
+    "The exact size of the gain, 30 to 100 percent.",
+    "The period of one year."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "An A/B test needs a large sample to separate a real effect from noise. The number of weekly active customers sets how many tests the client can finish and how small an effect it can detect. With few customers, the tests give no usable result and the gain cannot come from them.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The gain comes from decisions that valid test results support, so the client needs enough users for a conclusive test.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tests run on the live users of the client's product.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The performance that the study measured is a product or business outcome, such as traffic or revenue.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The name of the performance measure in the study."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which fact shows that the client has enough ideas to test, so that the testing tool gets used?",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the test runs on live users, so users limit the tests before the number of planned features does."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The test runs on live users. The number of active customers decides if a test reaches a clear result in a reasonable time, and how many tests fit in a year.",
+      "assumptions": ["The gain depends on conclusive tests."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Sample size is the precondition for any gain from A/B testing, and no other listed fact shows if the client meets it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A/B testing pays only when there are changes to test. A client with many planned features has more chances to find a winner.",
+      "assumptions": ["The client already has enough users to test each feature."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A plan for many features does not help if there are too few users to test them. A team can also test small changes that are not new features.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A startup with growing sales has demand for its product, so better product decisions can increase that growth. Past growth also gives a baseline for the gain.",
+      "assumptions": ["Past sales growth goes together with a large number of users."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Sales growth is a rate. It can come from a few large contracts, and it does not show if there are enough users for a test.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If few competitors test, the client can get an advantage from testing. If many do, the practice probably works in that market.",
+      "assumptions": ["The gain is relative to competitors."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "What competitors do does not show if this client can run a conclusive test, and the fact points in two directions.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How well the fact predicts that the client gets a gain like the one in the study.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup says that startups \"improved their performance by 30 to 100 percent\" and does not say what performance is. In software, the word can also mean speed. The answer does not change.",
+      "recommendation": "Replace \"performance\" with the measure that the study used."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The definition says that the test runs \"on live users\", and only answer A counts users. A careful reader with no software experience can match the two.",
+      "recommendation": "Remove \"on live users\" from the definition if the players already know what A/B testing is. Otherwise, leave it."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,61 @@
+{
+  "bank": "agentic-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797968822640",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "ZdUPXKwi4/i+",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Agent Loops & Tools",
+        "Task Length"
+      ],
+      "intent": {
+        "learningObjective": "Choose the tasks to delegate to an agent by the time that they take a skilled human.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what a coding agent is"
+        ],
+        "essentialContext": [
+          "the agents are frontier agents from 2025",
+          "the length is the time of a skilled human"
+        ],
+        "misconceptionTested": "an agent does not get tired, so a long task fits it best",
+        "evidenceClaimIds": [
+          "agentic_coding-10"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A task of half a day or more gives an agent enough room to show its strength.",
+            "whyPlausible": "Such a task saves the team the most time when the agent succeeds.",
+            "whyIncorrect": "The agents succeeded on under 20 percent of the tasks over four hours.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An agent does not get tired, so the longest tasks fit it best.",
+            "whyPlausible": "An agent can run for many hours with no break.",
+            "whyIncorrect": "The agents succeeded on under 20 percent of the tasks over four hours.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A very short task gives an agent too little context, so a medium task goes better.",
+            "whyPlausible": "A medium task often has a fuller description than a small one.",
+            "whyIncorrect": "Success falls as the human time grows, so the shortest tasks have the highest rate.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

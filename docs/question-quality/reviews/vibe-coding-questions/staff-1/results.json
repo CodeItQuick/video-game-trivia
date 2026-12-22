@@ -1,0 +1,49 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797969400223",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:58:00.986Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 1,
+      "questionKey": "b8j2Ctu0NiB/",
+      "tags": [
+        "Whole-App Generation",
+        "End-to-End Success"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Which fact shows if the 46 percent is a reliable number?",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks about the plan to write apps by hand, not about the precision of the benchmark."
+        },
+        {
+          "reading": "Which fact shows if the team has a better option than this model?",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the team must deliver the apps with this model."
+        }
+      ],
+      "inferredObjective": "The player sees that a first-try pass rate counts only fully correct results. An app that is not fully correct can need a small repair, so the rate alone does not justify a hand-written replacement.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

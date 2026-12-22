@@ -1,0 +1,62 @@
+{
+  "bank": "security-questions",
+  "file": "ciso.ts",
+  "seed": "1797969334424",
+  "questions": [
+    {
+      "position": 51,
+      "questionKey": "xDzfvIgF7LiI",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Awareness Training & Behaviour",
+        "Training"
+      ],
+      "intent": {
+        "learningObjective": "Choose a measurement that shows if employees learned the content of an awareness course that they completed.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a chief information security officer",
+        "requiredKnowledge": [
+          "what security awareness training is"
+        ],
+        "essentialContext": [
+          "all employees completed the course",
+          "the statement in the report is about knowledge",
+          "the review found that knowledge gaps commonly remain after training"
+        ],
+        "misconceptionTested": "a completed awareness course shows that employees know its content",
+        "evidenceClaimIds": [
+          "security-20"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Fewer incidents show that employees know the content of the course.",
+            "whyPlausible": "The purpose of the course is to prevent incidents, and a board asks about them.",
+            "whyIncorrect": "The number of incidents also depends on attackers and technical controls, so it does not show what employees know.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Employees who feel confident know the content.",
+            "whyPlausible": "A survey after a course is common, and it asks the employees themselves.",
+            "whyIncorrect": "The survey measures an opinion about knowledge. A person can be confident and wrong.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Employees who spend more time on the course learn its content.",
+            "whyPlausible": "A training system records the time, and very short times do suggest that a person skipped the text.",
+            "whyIncorrect": "Time shows that a page was open, and not what the person learned from it.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "bank": "systems-integration-questions",
+  "file": "senior.ts",
+  "seed": "1797968830607",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:51:50.145Z",
+  "results": [
+    {
+      "bank": "systems-integration-questions",
+      "file": "senior.ts",
+      "position": 7,
+      "questionKey": "B9KDHZd6sDu6",
+      "tags": [
+        "Integration Failures",
+        "Availability"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "b",
+      "agreesWithKey": false,
+      "keyIsDefensible": false,
+      "defensibleCount": 2,
+      "strongestCompetitor": "D",
+      "confidence": 0.7,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The threshold that the study reported is 99.9 percent and not 99.99 percent.",
+          "resolvedBy": "The name of the study and its reported result, or the outage hours per year that the study measured."
+        },
+        {
+          "reason": "second-answer",
+          "text": "D: The given facts do not separate it from 99.9 percent. If many services are below 99.9 percent, they are also below 99.99 percent, and a person who does this work cannot derive which threshold the authors reported.",
+          "resolvedBy": "The outage hours per year that the study measured, or the name and the result of the study."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The threshold that the study reported is 99.9 percent and not 99.99 percent.",
+          "resolvedBy": "The name of the study and its reported result, or the outage hours per year that the study measured."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Which availability level did many cloud services fail to reach? A service below 99.9 percent is also below 99.99 percent, so the highest level is always true.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "Text that gives the measured outage time, or that asks for the lowest listed level that many services missed."
+        }
+      ],
+      "inferredObjective": "The player recalls the availability threshold that one study reported. The wider aim is probably that a player does not assume a high availability for public cloud services.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "explanationKey": "FYsflwtMB4nD",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that a gap of two places 'does not show which model is better' and ends with 'let your own test decide between close models'. Both support the marked answer, and no sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The five places, the 10 percent and the year 2024 match the setup, and 'a gap of two places' matches sixth and fourth place. The 2025 result is a research finding, not a part of the question. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: poor votes moved a model by as many as five places, and 'a gap of two places is smaller than that', so the ranks cannot decide between the two models.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is to wait for more votes. The explanation says 'More votes help only if the poor votes are random and favor no model', then shows a case where rigged votes raised one model among 1.7 million.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It says that the recommendation to test 'is a conclusion from these results, and the studies did not measure it'. The reported findings, 'as many as five places' and 'hundreds of rigged votes among 1.7 million', do not go past the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the source and the years: 'In leaderboard data from 2024' and 'In 2025'. It also gives the upper bound, 'as many as'. The other details in the boundary, such as the offline Arena, do not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: 'Use a leaderboard to make a short list, and let your own test decide between close models.'",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the two ranks, the size of the movement and the share of poor votes. The explanation adds only a 2025 research finding and general knowledge about random votes, not a fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

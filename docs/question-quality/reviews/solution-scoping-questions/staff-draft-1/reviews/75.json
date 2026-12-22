@@ -1,0 +1,134 @@
+{
+  "questionKey": "TxSBdkFtYpLS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study followed startups that adopted A/B testing. The question asks for the size of the performance gain that the study found one year after adoption.",
+  "inferredObjective": "The player knows the approximate size of the measured gain from A/B testing at startups, and can use it to judge if the practice is worth its cost.",
+  "givenInformation": [
+    "The client is a startup.",
+    "The client must decide if A/B testing is worth its cost.",
+    "Researchers measured the performance of startups one year after they adopted A/B testing.",
+    "The performance of the adopters improved."
+  ],
+  "explanationOnly": [
+    "The name and the authors of the study",
+    "The number of startups in the sample",
+    "The fact that few startups adopt A/B testing",
+    "The mechanism: adopters introduce more products and find out sooner which ideas fail or scale"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a large study of startups and A/B testing (Koning, Hasan and Chatterji) that reported a performance gain of 30 to 100 percent after one year of use.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The gain is measured one year after adoption.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The study is the large observational study of startups that reported a gain of 30 to 100 percent.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Performance means a growth measure for the whole company, such as web traffic, and not the conversion rate of a tested page or the revenue.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the performance measure that the researchers used, for example page views"
+    },
+    {
+      "text": "The gain is relative to startups that did not adopt A/B testing, or to the expected path of the same startup without it.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The baseline of the comparison"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Performance means the lift in conversion or revenue that A/B tests give, which is usually small.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The performance measure that the researchers used"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Most single A/B tests show no gain or a gain of a few percent, so a small total effect is realistic.",
+      "assumptions": [
+        "The gain of one test is a good estimate of the gain of the company after one year"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The question asks about the performance of the startup after a year of use, not about the lift of one test. The known result for startups is much larger.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Many small wins add up over a year, and a total of 10 to 20 percent is a common result for a conversion or revenue measure.",
+      "assumptions": [
+        "Performance means conversion or revenue",
+        "Gains from separate tests add up slowly"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The known one-year result for startups is higher than this range. The range is realistic only for a different measure or a shorter period.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Startups begin from a small base, so a startup that finds a successful product can grow several times over in one year.",
+      "assumptions": [
+        "The full growth of the startup is credited to A/B testing"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Such growth occurs at a few startups. It is not a realistic average effect of one practice, and the known result is lower.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Research on a large sample of startups reported a gain of 30 to 100 percent after a year of A/B testing. Startups have a small base and high uncertainty, so better product decisions have a large effect.",
+      "assumptions": [
+        "The study is the known large study of startups",
+        "Performance is a growth measure for the company, such as web traffic"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the known published result for startups one year after adoption.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "performance"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that researchers \"measured the performance of startups\" and does not say what performance is. It can be web traffic, revenue, conversion or funding. A player who thinks of conversion or revenue has a good reason to choose 10 to 20 percent, so the player must guess the measure.",
+      "recommendation": "Name the performance measure that the researchers used in the setup."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"By how much did the performance of the adopters improve?\" gives no baseline. The reader does not know if the gain is relative to startups without A/B testing or to the earlier performance of the same startups.",
+      "recommendation": "Add the baseline of the comparison to the question."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup gives a decision about cost, but the question asks only for a number from one study. A player who does not know the study can only estimate the range, and the question does not use the decision of the client.",
+      "recommendation": "Ask which size of gain the client can use as the evidence in the cost decision, so that the number serves the decision."
+    }
+  ],
+  "verdict": "reword"
+}

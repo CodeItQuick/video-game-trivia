@@ -1,0 +1,31 @@
+{
+  "bank": "agentic-coding-questions",
+  "file": "staff.ts",
+  "seed": "1797968822640",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "ZdUPXKwi4/i+",
+      "setup": "You delegate backlog tasks to frontier agents from 2025. You sort the tasks by the time each one takes a skilled human.",
+      "question": "Which tasks do the agents complete most often?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Over eight hours"
+        },
+        {
+          "label": "B",
+          "text": "One to three hours"
+        },
+        {
+          "label": "C",
+          "text": "Under one hour"
+        },
+        {
+          "label": "D",
+          "text": "Four to eight hours"
+        }
+      ]
+    }
+  ]
+}
