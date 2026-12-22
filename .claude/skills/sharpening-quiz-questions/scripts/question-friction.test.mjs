@@ -73,6 +73,33 @@ test('the parser reads a format that is below the answers, and gives it to that 
     assert.equal(third.setup, '');
 });
 
+test('the parser reads a setup on two lines as one setup', () => {
+    const bank = `const questions = [
+    {
+        setup: 'Your test passes alone. ' +
+            'In the suite it fails.',
+        question: 'What is the most likely cause?',
+    },
+];
+`;
+
+    const [first] = parseQuestions(bank);
+
+    assert.equal(first.setup, 'Your test passes alone. In the suite it fails.');
+});
+
+test('the parser stops on a setup that it cannot read', () => {
+    const bank = `const questions = [
+    {
+        setup: SHARED_SETUP,
+        question: 'What is the most likely cause?',
+    },
+];
+`;
+
+    assert.throws(() => parseQuestions(bank), { message: 'cannot read this setup: setup: SHARED_SETUP,' });
+});
+
 test('a short-form question inside every budget has no reason', () => {
     assert.deepEqual(frictionReasons(question(), BUDGETS), []);
 });

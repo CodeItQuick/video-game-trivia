@@ -478,7 +478,15 @@ Stem Rules of the skill cover sentence length, and not what the question asks.
 ---
 
 ### QUIZ-1254 · The friction gate reads a setup on two lines as no setup
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `parseQuestions` in `question-friction.mjs` joins a string that
+continues on the next line with `+`, and it stops with an error on a `setup` that it
+cannot read. `short-form-stats.mjs` reads questions with the same parser. Two tests in
+`question-friction.test.mjs` prove both. No bank has a setup that stops the gate. The
+flag count changed in one bank: `llm-apis-questions` went from 6 to 5 in
+`short-form-stats.mjs`, because `staff.ts` #1 had a false "bare stem with no setup". The
+friction output of `context-retrieval-questions` and `llm-apis-questions` now shows the
+true word counts, with no new flag.
 **Discovered by:** the skill evaluation of QUIZ-1204 on 2026-12-22. Two fresh agents
 each wrote a `setup` as two strings joined by `+`, and each found that the gate
 counted 0 words.
@@ -1873,4 +1881,4 @@ one is written.
 | QUIZ-1248 | Measure every bank, and change none | E103 Existing Question Bank Remediation | P1 | No |
 | QUIZ-1249 | Rank the questions by how much they need a fix | E103 Existing Question Bank Remediation | P1 | No |
 | QUIZ-1250 | Fix one bank as the pilot, and file the other banks from its cost | E103 Existing Question Bank Remediation | P1 | No |
-| QUIZ-1254 | The friction gate reads a setup on two lines as no setup | E90 Improve Question Readability and Natural Language | P2 | No |
+| QUIZ-1254 | The friction gate reads a setup on two lines as no setup | E90 Improve Question Readability and Natural Language | P2 | Yes |

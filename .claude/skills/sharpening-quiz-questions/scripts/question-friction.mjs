@@ -30,6 +30,9 @@ const STEM = /^\s*question:\s*(['"])((?:\\.|(?!\1).)*)\1,?\s*$/;
 const SETUP = /^\s*setup:\s*(['"])((?:\\.|(?!\1).)*)\1,?\s*$/;
 const FORMAT = /^\s*format:\s*(['"])([\w-]+)\1,?\s*$/;
 const OBJECT_START = /^\s*\{\s*$/;
+// `'one ' +` at the end of a line, then `'two'`: one string on two lines.
+const CONTINUED = /(['"])\s*\+\s*\r?\n\s*\1/g;
+const SETUP_KEY = /^\s*setup:/;
 
 function filesUnder(p) {
     if (fs.statSync(p).isFile()) return [p];
@@ -49,7 +52,7 @@ export function parseQuestions(src) {
     let pendingSetup = '';
     let pendingFormat;
     let current = null;
-    for (const line of src.split('\n')) {
+    for (const line of src.replace(CONTINUED, '').split('\n')) {
         if (OBJECT_START.test(line)) {
             current = null;
             pendingFormat = undefined;
@@ -66,6 +69,8 @@ export function parseQuestions(src) {
             pendingSetup = setup[2].replace(/\\'/g, "'");
             continue;
         }
+        // A setup that this parser cannot read must not count as 0 words.
+        if (SETUP_KEY.test(line)) throw new Error(`cannot read this setup: ${line.trim()}`);
         const stem = line.match(STEM);
         if (stem) {
             current = { question: stem[2].replace(/\\'/g, "'"), setup: pendingSetup, format: pendingFormat, options: {} };
