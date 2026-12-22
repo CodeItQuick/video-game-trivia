@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const COMMAND = path.join(import.meta.dirname, '../../scripts/question-rules.mjs');
 const SKILL = path.join(import.meta.dirname, '../../../.claude/skills/sharpening-quiz-questions/scripts');
+const LEDGER = path.join(import.meta.dirname, '../../../.claude/skills/evidence-based-practice-questions/scripts');
 const FIXTURES = path.join(import.meta.dirname, '../../../docs/question-quality/fixtures');
 
 const clean = { question: 'Which one?', a: 'one', b: 'two', c: 'three', e: 'four' };
@@ -53,6 +54,7 @@ describe('node domain/scripts/question-rules.mjs', { timeout: 30_000 }, () => {
         const scripts = path.join(root, 'domain/scripts');
         cpSync(path.dirname(COMMAND), scripts, { recursive: true });
         cpSync(SKILL, path.join(root, '.claude/skills/sharpening-quiz-questions/scripts'), { recursive: true });
+        cpSync(LEDGER, path.join(root, '.claude/skills/evidence-based-practice-questions/scripts'), { recursive: true });
         writeFileSync(path.join(scripts, 'question-rules/rules/qq001.json'), JSON.stringify({
             severity: { QQ001: 'Error' },
             accepted: [{ rule: 'QQ001', file: 'domain/src/area-questions/rookie.ts', question: 'Which other one?', reason: 'The case counts here' }],

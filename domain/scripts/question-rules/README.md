@@ -129,6 +129,8 @@ Import these. Do not write them again.
 | Length of the key against the wrong answers | `keyLength` of `answer-length-stats.mjs` in the same folder |
 | Sentences of a text, and the words, commas and clauses of a sentence | `sentencesOf` and `countsOf` of `stem-stats.mjs` in the same folder |
 | The four answer letters | `DISPLAYED` of `domain/scripts/read-bank.mjs` |
+| The numbers and the ranges of an answer | `quantitiesOf` of `rules/numeric-answers.mjs` |
+| The ledger claims that key a question | `keyClaims` of `rules/ledger-numbers.mjs` |
 
 The ids QQ027, QQ028, QQ029 and QQ031 are in use in `domain/scripts/check-questions.ts`, and QQ030
 in `compare-objectives.mjs` of the `reviewing-question-clarity` skill.
