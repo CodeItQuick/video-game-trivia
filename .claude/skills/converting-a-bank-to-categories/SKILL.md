@@ -208,7 +208,7 @@ off fails it. QUIZ-178 widened it to take a named list. An empty list is the
 resting state, and the accident it was written for — a converted bank silently
 hidden — still fails.
 
-The first conversion also paid `server/src/app.js`, `server/src/player-questioner.js` (now `domain/src/questioners/player-questioner.ts`, QUIZ-884)
+The first conversion also paid `server/src/app.js`, the player questioner (now `domain/src/questioners/player-questioner.ts`, QUIZ-884)
 and the `CONTEXT.md` vocabulary. Those are one-off and already paid; the second
 conversion touched none of them.
 

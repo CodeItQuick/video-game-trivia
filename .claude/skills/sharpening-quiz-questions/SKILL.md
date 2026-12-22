@@ -1,6 +1,6 @@
 ---
 name: sharpening-quiz-questions
-description: Use when revising or authoring multiple-choice question banks in domain/src/*-questions/*.ts (RawQuestion format: a, b, c, e are displayed, c is the only correct answer, no partial credit). Use it especially when the correct answer is guessable from length, phrasing, or tone rather than knowledge, when questions read like a textbook quiz instead of a conversational self-assessment, or when distractors are all equally easy/hard to eliminate.
+description: "Use when revising or authoring multiple-choice question banks in domain/src/*-questions/*.ts (RawQuestion format: a, b, c, e are displayed, c is the only correct answer, no partial credit). Use it especially when the correct answer is guessable from length, phrasing, or tone rather than knowledge, when questions read like a textbook quiz instead of a conversational self-assessment, or when distractors are all equally easy/hard to eliminate."
 ---
 
 # Sharpening Quiz Questions

@@ -1,6 +1,6 @@
 ---
 name: evidence-based-practice-questions
-description: Use when the technical question banks in domain/src/*-questions/ should test evidence-based practice rather than tool vocabulary: when asked what the research actually supports about devops, testing or code quality practice, when building or deepening the evidence base for an area, or when authoring questions that measure how far a candidate's beliefs sit from the empirical findings. Researches one area one maturity level at a time via the Consensus connector, maintains a graded claims ledger in docs/research/practice/, and flags uncovered claims and folklore-backed questions. Does not author questions unless explicitly asked.
+description: "Use when the technical question banks in domain/src/*-questions/ should test evidence-based practice rather than tool vocabulary: when asked what the research actually supports about devops, testing or code quality practice, when building or deepening the evidence base for an area, or when authoring questions that measure how far a candidate's beliefs sit from the empirical findings. Researches one area one maturity level at a time via the Consensus connector, maintains a graded claims ledger in docs/research/practice/, and flags uncovered claims and folklore-backed questions. Does not author questions unless explicitly asked."
 ---
 
 # Evidence-Based Practice Questions

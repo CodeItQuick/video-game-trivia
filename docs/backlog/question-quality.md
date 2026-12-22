@@ -68,7 +68,15 @@ their files, and one of them shows an answer format that the app does not have.
 a skill fails the gate that the same skill names.
 
 ### QUIZ-1194 · Check the question skill files with one command
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22.
+`.claude/skills/sharpening-quiz-questions/scripts/validate-question-skills.mjs` reads
+`sharpening-quiz-questions`, `evidence-based-practice-questions`,
+`keying-a-bank-to-its-ledger`, `converting-a-bank-to-categories` and
+`research-backed-questions`. Its test holds one valid skill and one skill for each
+failure. The first run found two descriptions with an unquoted colon and one path that
+no longer exists, and all three are fixed. A skill name is found by its shape, a gerund
+first or `-questions` last, so a skill with another name shape is not checked.
 **Discovered by:** the user's specification on 2026-12-21, section E89.1.
 
 A skill that names a script that does not exist fails only when an agent runs it.
@@ -1724,7 +1732,7 @@ one is written.
 
 | ID | Title | Epic | Priority | Complete? |
 |----|-------|------|----------|-----------|
-| QUIZ-1194 | Check the question skill files with one command | E89 Question Authoring Skill Maintenance | P0 | No |
+| QUIZ-1194 | Check the question skill files with one command | E89 Question Authoring Skill Maintenance | P0 | Yes |
 | QUIZ-1195 | Remove the six-answer examples and the rules that disagree | E89 Question Authoring Skill Maintenance | P0 | No |
 | QUIZ-1196 | Show the question workflow on one page, with the inputs and outputs of each skill | E89 Question Authoring Skill Maintenance | P0 | No |
 | QUIZ-1197 | Give every question skill one quality precedence | E89 Question Authoring Skill Maintenance | P0 | No |
