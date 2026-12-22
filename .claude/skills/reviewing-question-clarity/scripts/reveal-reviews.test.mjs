@@ -1,8 +1,14 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
-import { counts, reveal, rowsByVersion, secondReviewReasons } from './reveal-reviews.mjs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { counts, resultsRecord, reveal, rowsByVersion, secondReviewReasons } from './reveal-reviews.mjs';
 import { defense, VALID } from './review.fixture.mjs';
 
+const SCRIPT = fileURLToPath(new URL('./reveal-reviews.mjs', import.meta.url));
 const BLIND = { bank: 'demo-questions', file: 'junior.ts', seed: '7' };
 const KEY = {
     questions: [
@@ -146,4 +152,44 @@ test('a question counts one time in each version of the brief, with its last row
         'reviewer-brief-2': [row],
         'reviewer-brief-4': [{ ...row, verdict: 'keep' }, { ...row, questionKey: 'second' }],
     });
+});
+
+test('a result with a date replaces a later one with no date', () => {
+    const row = { bank: 'demo-questions', file: 'junior.ts', questionKey: 'first' };
+    const files = [
+        { promptVersion: 'reviewer-brief-4', date: '2026-12-22T09:00:00.000Z', results: [{ ...row, verdict: 'keep' }] },
+        { promptVersion: 'reviewer-brief-4', results: [{ ...row, verdict: 'reword' }] },
+    ];
+
+    assert.deepEqual(rowsByVersion(files), { 'reviewer-brief-4': [{ ...row, verdict: 'keep' }] });
+});
+
+test('the content of results.json holds the date and time of the run', () => {
+    const { date } = resultsRecord(BLIND, [], () => new Date('2026-12-22T09:30:00.000Z'));
+
+    assert.equal(date, '2026-12-22T09:30:00.000Z');
+});
+
+let root;
+before(() => {
+    root = mkdtempSync(join(tmpdir(), 'reveal-reviews-'));
+});
+after(() => {
+    rmSync(root, { recursive: true, force: true });
+});
+
+function writeResults(folder, date, verdict) {
+    const row = { bank: 'demo-questions', file: 'junior.ts', questionKey: 'first', tags: ['Order'], categories: [], agreesWithKey: true, verdict };
+    mkdirSync(join(root, folder));
+    writeFileSync(join(root, folder, 'results.json'), JSON.stringify({ promptVersion: 'reviewer-brief-4', date, results: [row] }));
+}
+
+test('--count keeps the newest result, although its folder comes first', () => {
+    writeResults('run-10', '2026-12-22T10:00:00.000Z', 'reword');
+    writeResults('run-9', '2026-12-21T10:00:00.000Z', 'keep');
+
+    const { status, stdout } = spawnSync(process.execPath, [SCRIPT, '--count', root], { encoding: 'utf8' });
+
+    assert.equal(status, 0);
+    assert.match(stdout, /demo-questions: 1 reviewed, 0 with an answer that is not the key, 1 with a verdict that is not keep/);
 });
