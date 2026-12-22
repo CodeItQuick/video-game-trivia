@@ -12,10 +12,10 @@
 //
 // It reads domain/src through ts-node, not the compiled dist (QUIZ-879).
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { changedWithoutObjective, idProblems, intentProblems, keyOf, type BankFile } from './checks/question-check.js';
+import { questionsOf, questionsOfText } from './load-bank.js';
 import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
 
 const DOMAIN = path.join(__dirname, '..');
@@ -23,17 +23,6 @@ const ROOT = path.join(DOMAIN, '..');
 const SRC = path.join(DOMAIN, 'src');
 const LEDGERS = path.join(ROOT, 'docs/research/practice');
 const BANK_FOLDER = /-questions$/;
-
-/**
-The questions of one file, or none when the file is not a four-answer bank. A
-category file has no default export, and a survey item has no answer `c`.
-*/
-function questionsOf(file: string): RawQuestion[] {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const loaded = (require(file) as { default?: unknown }).default;
-    const isBank = Array.isArray(loaded) && loaded.every(one => typeof (one as Partial<RawQuestion>).c === 'string');
-    return isBank ? loaded as RawQuestion[] : [];
-}
 
 function git(gitArguments: string[]): string {
     // The developer runs this check, with the git of the developer.
@@ -66,17 +55,6 @@ function questionsAt(gitReference: string, current: BankFile): RawQuestion[] {
     const now = readFileSync(path.join(SRC, current.file), 'utf8');
     const isSameText = withoutCarriageReturns(now) === withoutCarriageReturns(text);
     return isSameText ? current.questions : questionsOfText(text);
-}
-
-/**
-The questions of bank text that is not a file of domain/src. The copy is in the
-temporary folder, where no package.json makes it an ES module.
-*/
-function questionsOfText(text: string): RawQuestion[] {
-    const folder = mkdtempSync(path.join(tmpdir(), 'bank-copy-'));
-    const copy = path.join(folder, 'bank.ts');
-    writeFileSync(copy, text);
-    return questionsOf(copy);
 }
 
 const keysAt = process.argv.indexOf('--keys');

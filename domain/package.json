@@ -9,6 +9,7 @@
     "typecheck:tests": "tsc -p tsconfig.test.json",
     "check-lessons": "ts-node --project scripts/tsconfig.json scripts/check-lessons.ts",
     "check-questions": "ts-node --transpile-only --project scripts/tsconfig.json scripts/check-questions.ts",
+    "blind-questions": "ts-node --transpile-only --project scripts/tsconfig.json scripts/blind-questions.ts",
     "claims-without-lesson": "ts-node --project scripts/tsconfig.json scripts/claims-without-lesson.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
