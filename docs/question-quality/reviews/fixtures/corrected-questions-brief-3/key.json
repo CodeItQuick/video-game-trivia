@@ -1,0 +1,307 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "59yBaMC0F0nP",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "intent": {
+        "learningObjective": "Know that AI coding assistance shows a larger productivity effect in controlled experiments than in field settings.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what a meta-analysis is"
+        ],
+        "essentialContext": [
+          "the vendor result comes from a controlled experiment",
+          "the developers do normal work on company code"
+        ],
+        "evidenceClaimIds": [
+          "ai_workflow-02"
+        ]
+      }
+    },
+    {
+      "position": 2,
+      "questionKey": "Co4E68jg2/dJ",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Code & Repository Context",
+        "API Documentation"
+      ],
+      "intent": {
+        "learningObjective": "Choose retrieval of the documentation when a model must use a library that it never saw in training.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what retrieval means for a language model"
+        ],
+        "essentialContext": [
+          "no model was trained on the library",
+          "the assistant invents functions"
+        ],
+        "evidenceClaimIds": [
+          "context_retrieval-120"
+        ]
+      }
+    },
+    {
+      "position": 3,
+      "questionKey": "O2VenwLuPaHS",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose wrong code for a new API as a gap in the training data of the model.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a model has a training cutoff"
+        ],
+        "essentialContext": [
+          "the training cutoff is before the change",
+          "the model has no access to documentation"
+        ],
+        "evidenceClaimIds": [
+          "llm_fundamentals-80"
+        ]
+      }
+    },
+    {
+      "position": 4,
+      "questionKey": "f2jRr/jzGHqY",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "intent": {
+        "learningObjective": "Predict how stable the answers of a larger, instruction-tuned model are when a question is rephrased.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "what instruction tuning is"
+        ],
+        "essentialContext": [
+          "the new model is larger, instruction-tuned and of the same family"
+        ],
+        "evidenceClaimIds": [
+          "prompting-107"
+        ]
+      }
+    },
+    {
+      "position": 5,
+      "questionKey": "dW7Tlg7muuoJ",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Guardrails & Permissions",
+        "Tool Affordance"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that a guardrail that blocks violations also hides how often the model attempts them.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "what an external guardrail does"
+        ],
+        "essentialContext": [
+          "the report counts only violations that took effect",
+          "the guardrail is outside the model"
+        ],
+        "evidenceClaimIds": [
+          "agentic_coding-37"
+        ]
+      }
+    },
+    {
+      "position": 6,
+      "questionKey": "ftbdai3gA0o0",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "intent": {
+        "learningObjective": "Judge a target score against what the best models reach on a benchmark that limits contamination.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "what benchmark contamination is"
+        ],
+        "essentialContext": [
+          "what LiveBench measures",
+          "new questions limit contamination",
+          "the target is 90 percent"
+        ],
+        "evidenceClaimIds": [
+          "llm_evaluation-91"
+        ]
+      }
+    },
+    {
+      "position": 7,
+      "questionKey": "Hw5dQgwrnxk7",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Gaps & Clarification",
+        "Recognize Versus Act"
+      ],
+      "intent": {
+        "learningObjective": "Separate the ability to label a ticket as ambiguous from the decision to ask about it.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what an underspecified ticket is"
+        ],
+        "essentialContext": [
+          "the agents label ambiguity well",
+          "an agent can ask at any time"
+        ],
+        "evidenceClaimIds": [
+          "agent_specs-14"
+        ]
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "187E7rBxkTuo",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that tests regenerated after a behavior change can encode the old behavior.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what an assertion is"
+        ],
+        "essentialContext": [
+          "the change is intended and correct",
+          "the tests were written after the change",
+          "the tests fail"
+        ],
+        "evidenceClaimIds": [
+          "ai_code_review-69"
+        ]
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "DIP2pAqWvKdX",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "intent": {
+        "learningObjective": "Judge how much a published privacy policy tells a buyer about the data practices of an AI vendor.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what a retention period is"
+        ],
+        "essentialContext": [
+          "the policies are for consumer chat products of six US developers"
+        ],
+        "evidenceClaimIds": [
+          "ai_governance-19"
+        ]
+      }
+    },
+    {
+      "position": 10,
+      "questionKey": "lzwI2Tjru0wE",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging Share"
+      ],
+      "intent": {
+        "learningObjective": "Plan a vibe coding project with most of its prompts spent on repair.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what vibe coding is"
+        ],
+        "essentialContext": [
+          "the builders are students on Replit",
+          "the plan gives 10 of 100 prompts to errors"
+        ],
+        "evidenceClaimIds": [
+          "vibe_coding-92"
+        ]
+      }
+    }
+  ]
+}

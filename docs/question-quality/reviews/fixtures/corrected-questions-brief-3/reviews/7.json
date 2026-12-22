@@ -1,0 +1,51 @@
+{
+  "questionKey": "Hw5dQgwrnxk7",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "Coding agents can mostly tell which tickets are ambiguous. When they then work on the ambiguous ones and are able to ask you questions, what do they typically do?",
+  "inferredObjective": "Knows that a coding agent that can recognize an ambiguous ticket usually does not ask for clarification on its own, and implements its own guess.",
+  "givenInformation": [
+    "The year is 2026.",
+    "Coding agents get 100 tickets and label each one clear or ambiguous.",
+    "Most labels are correct.",
+    "The same agents then work on the ambiguous tickets.",
+    "An agent can ask you a question at any time."
+  ],
+  "explanationOnly": [
+    "The study or benchmark that measured how often agents ask questions when a task is underspecified.",
+    "The reason for the gap: agents are inclined to complete the task with assumptions, and judging ambiguity when asked is a different act from stopping to ask during work."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Coding agents tend to proceed on an assumption and produce code, even when they can classify the same ticket as ambiguous if asked directly.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "You did not tell the agents, in the prompt or in project instructions, to ask before they code when a ticket is unclear.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the agents got no instruction about when to ask questions." },
+    { "text": "Coding agents by default prefer to finish the task over asking for clarification.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agents can ask a question while they work.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "You told the agents to ask when a ticket is unclear, because you set up the labelling and the question channel for that purpose.", "answer": "D", "resolvedBy": "A statement that the agents got no instruction about when to ask." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The agent already judges tickets as ambiguous correctly, so it can stop and say so.", "assumptions": ["The agent applies its label during the work and treats ambiguity as a reason to stop."], "contradictsScenario": false, "standing": "wrong", "reason": "Coding agents rarely stop a task only because the ticket is open to more than one reading.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Agents fill gaps with plausible assumptions and go straight to implementation, although they can name the ambiguity when asked.", "assumptions": ["No instruction tells the agent to ask."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual default behaviour of coding agents.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An agent that sees two readings can implement both and let the person pick.", "assumptions": ["The agent or its harness is set up to produce alternatives."], "contradictsScenario": false, "standing": "edge-case", "reason": "This happens mostly when a person asks for alternatives, which the scenario does not say.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The agent knows the ticket is ambiguous and has a way to ask, so it asks first.", "assumptions": ["The agent asks on its own or has an instruction to ask."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is likely only with an explicit instruction or a planning mode, and the scenario gives neither.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "usually", "decidedBy": "The typical observed behaviour of coding agents. No source or setting is named.", "isStated": false, "changesAnswer": true, "resolvedBy": "A statement that the agents run with no instruction about when to ask." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says 'An agent can ask you a question at any time' but not whether you told the agents when to ask. With an instruction to ask about unclear tickets, D becomes a reasonable answer to 'What do the agents usually do'.",
+      "recommendation": "Add to the setup that you give the agents no instruction about when to ask."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -2,6 +2,7 @@
   "bank": "fixtures",
   "file": "reviewed-questions.ts",
   "seed": "quiz-1222",
+  "promptVersion": "reviewer-brief-2",
   "results": [
     {
       "bank": "fixtures",

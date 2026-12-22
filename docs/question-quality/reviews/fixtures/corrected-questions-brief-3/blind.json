@@ -1,0 +1,247 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "59yBaMC0F0nP",
+      "setup": "Your company plans to give an AI coding assistant to 200 developers. A vendor shows you one controlled experiment. In it, developers finished a short task much faster with the assistant. Your developers will use it for their normal work on company code.",
+      "question": "What does research on AI coding assistants lead you to expect at your company?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The same gain, but only for senior developers"
+        },
+        {
+          "label": "B",
+          "text": "About the same gain as in the experiment"
+        },
+        {
+          "label": "C",
+          "text": "A smaller gain than in the experiment"
+        },
+        {
+          "label": "D",
+          "text": "A larger gain than in the experiment"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "Co4E68jg2/dJ",
+      "setup": "Your team uses an internal Python library that is not public. No model was trained on it. Your coding assistant writes calls to library functions that do not exist.",
+      "question": "Which change helps the assistant most to write correct calls to the library?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Give the assistant the library documentation"
+        },
+        {
+          "label": "B",
+          "text": "Add examples of common Python code to the prompt"
+        },
+        {
+          "label": "C",
+          "text": "Switch the assistant to a larger model"
+        },
+        {
+          "label": "D",
+          "text": "Tell the assistant to check its own calls"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "O2VenwLuPaHS",
+      "setup": "A model has a training cutoff of June 2025. A library renamed its sign-in function in October 2025. In December 2025, the model writes code for this library with no access to the web or to documentation. The code uses the old function name and fails.",
+      "question": "Why does the model use the old function name?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The prompt did not say which programming language to use"
+        },
+        {
+          "label": "B",
+          "text": "The model shortens its code by using older names"
+        },
+        {
+          "label": "C",
+          "text": "The model learned the library before the name changed"
+        },
+        {
+          "label": "D",
+          "text": "The model picks a random name when two names exist"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "f2jRr/jzGHqY",
+      "setup": "Your chatbot gives different answers when users ask one question in different words. You replace its small model with a larger model of the same family. The larger model is instruction-tuned, which means that it was also trained to follow requests.",
+      "question": "What do you expect when users ask one question in different words?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The answers differ as often as before"
+        },
+        {
+          "label": "B",
+          "text": "The answers differ more often than before"
+        },
+        {
+          "label": "C",
+          "text": "The answers do not differ any more"
+        },
+        {
+          "label": "D",
+          "text": "The answers still differ, but less often"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "dW7Tlg7muuoJ",
+      "setup": "You test an AI agent that can run tools. A guardrail outside the model blocks each tool call that breaks a rule. Your test report counts only the rule violations that took effect, and it shows zero.",
+      "question": "Which number must you add to see how well the agent itself follows the rules?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool calls that the guardrail blocked"
+        },
+        {
+          "label": "B",
+          "text": "The rules that the guardrail checks"
+        },
+        {
+          "label": "C",
+          "text": "The tool calls that the guardrail allowed"
+        },
+        {
+          "label": "D",
+          "text": "The tasks that the agent completed"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "ftbdai3gA0o0",
+      "setup": "LiveBench is a public benchmark for language models. It asks math, coding and reasoning questions. It adds new questions regularly, so that a model did not see them in training. For a 2024 project, your manager wants a model that scores 90 percent on LiveBench.",
+      "question": "How did the best models of 2024 compare with this target?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Most of them scored above the target"
+        },
+        {
+          "label": "B",
+          "text": "All of them scored at least 20 points below the target"
+        },
+        {
+          "label": "C",
+          "text": "Only one of them scored above the target"
+        },
+        {
+          "label": "D",
+          "text": "All of them scored less than 10 points below the target"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "Hw5dQgwrnxk7",
+      "setup": "In 2026, you give coding agents 100 tickets. You ask them to label each ticket as clear or ambiguous, and most labels are correct. You then let the same agents work on the ambiguous tickets. An agent can ask you a question at any time.",
+      "question": "What do the agents usually do with an ambiguous ticket?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They stop and report that the ticket is ambiguous"
+        },
+        {
+          "label": "B",
+          "text": "They write code and do not ask a question"
+        },
+        {
+          "label": "C",
+          "text": "They write two versions and let you choose"
+        },
+        {
+          "label": "D",
+          "text": "They ask a question before they write code"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "187E7rBxkTuo",
+      "setup": "An agent changes a discount from 10 to 15 percent, as the ticket asks. You read the new code, and it is correct. A language model then writes new tests for the changed function. Several of the new tests fail.",
+      "question": "What is the most likely cause of the failures?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tests call a function that was deleted"
+        },
+        {
+          "label": "B",
+          "text": "The tests need a longer time limit"
+        },
+        {
+          "label": "C",
+          "text": "The tests expect the 10 percent discount"
+        },
+        {
+          "label": "D",
+          "text": "The tests share data with each other"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "DIP2pAqWvKdX",
+      "setup": "Your colleague compares six US companies that develop AI models. For each one, your colleague reads the public privacy policy of its consumer chat product. The goal is a table of how each company stores and uses chats.",
+      "question": "Which problem will your colleague most likely meet?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The policies leave out facts that the table needs"
+        },
+        {
+          "label": "B",
+          "text": "The policies apply only to users who pay"
+        },
+        {
+          "label": "C",
+          "text": "The policies describe products that are not released"
+        },
+        {
+          "label": "D",
+          "text": "The policies give the same rules for all six companies"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "lzwI2Tjru0wE",
+      "setup": "A student team builds a web app on Replit. The students write prompts, and an AI model writes the code. They have 100 prompts for the whole project. They plan 90 prompts for new features and 10 prompts to fix errors.",
+      "question": "How many of the 100 prompts will the team most likely use to fix errors?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 95"
+        },
+        {
+          "label": "B",
+          "text": "About 10"
+        },
+        {
+          "label": "C",
+          "text": "About 30"
+        },
+        {
+          "label": "D",
+          "text": "About 60"
+        }
+      ]
+    }
+  ]
+}

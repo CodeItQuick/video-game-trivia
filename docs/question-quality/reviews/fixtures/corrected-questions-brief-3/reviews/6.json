@@ -1,0 +1,99 @@
+{
+  "questionKey": "ftbdai3gA0o0",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A manager wants a model with 90 percent on LiveBench for a 2024 project. The question asks how close the top models of 2024 came to 90 percent.",
+  "inferredObjective": "The player knows that the best 2024 models scored far below 90 percent on a benchmark built to limit training contamination, so the target was not realistic.",
+  "givenInformation": [
+    "LiveBench is a public benchmark for language models.",
+    "It asks math, coding and reasoning questions.",
+    "It adds new questions regularly, so that a model did not see them in training.",
+    "The project is in 2024.",
+    "The manager wants a model that scores 90 percent on LiveBench.",
+    "The question compares the best models of 2024 with that target."
+  ],
+  "explanationOnly": [
+    "The LiveBench paper reported that no model reached more than about 65 percent at its release in mid-2024.",
+    "Scores on new, uncontaminated questions are usually lower than scores on old public benchmarks.",
+    "The top score rose during 2024, mainly with reasoning models."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The LiveBench release in mid-2024 reported no model above about 65 percent, which is more than 20 points below 90. This is the best known statement about the benchmark, although later 2024 models scored higher.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "'2024' means the results near the LiveBench release in mid-2024, not the results at the end of 2024.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The month or the LiveBench release of the scores, for example at the release in June 2024."
+    },
+    {
+      "text": "The score is the global average over all categories, not the score of one category.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The words 'overall score'."
+    },
+    {
+      "text": "No top model of mid-2024 came near 90 percent on LiveBench.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The best models at the end of 2024, when a reasoning model scored about 75 percent overall. Then none of the four answers is true.",
+      "answer": "D",
+      "resolvedBy": "The date or release of the scores."
+    },
+    {
+      "reading": "The score in one category, where some models scored much higher than the overall average.",
+      "answer": "C",
+      "resolvedBy": "The words 'overall score'."
+    }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Vendors reported scores near or above 90 percent on many benchmarks in 2024.", "assumptions": ["LiveBench scores are like the scores on older benchmarks."], "contradictsScenario": true, "standing": "wrong", "reason": "LiveBench uses new questions, and the top 2024 models did not reach 90 percent overall.", "resolvedBy": "" },
+    { "answer": "B", "argument": "At the release of LiveBench, no model scored above about 65 percent.", "assumptions": ["The scores are those of the release in mid-2024.", "The score is the overall average."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is true for mid-2024. By December 2024 the best model scored about 75 percent, to my knowledge, which is less than 20 points below 90. The scenario gives no month.", "resolvedBy": "The month or the LiveBench release of the scores." },
+    { "answer": "C", "argument": "One new reasoning model was far ahead of the others at the end of 2024.", "assumptions": ["That model scored above 90 percent overall."], "contradictsScenario": false, "standing": "wrong", "reason": "No 2024 model reached 90 percent overall on LiveBench.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The best models improved quickly and came close to the target late in 2024.", "assumptions": ["All of the best models scored above 80 percent."], "contradictsScenario": false, "standing": "wrong", "reason": "The best models scored well below 80 percent overall.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Not stated. It can mean the highest LiveBench scores or the leading models in general, at any time in 2024.", "isStated": false, "changesAnswer": true, "resolvedBy": "The top LiveBench overall scores at a named date." },
+    { "word": "compare", "decidedBy": "The distance in points from the 90 percent target.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "'the best models of 2024' gives no month and no LiveBench release. The top score rose much during 2024, and LiveBench changes its questions. A player who knows the late 2024 results finds that 'at least 20 points below' is false.",
+      "recommendation": "Name the date of the scores, for example 'at the release of LiveBench in June 2024'."
+    },
+    {
+      "part": "answer B",
+      "category": "factual-correctness",
+      "severity": "major",
+      "explanation": "'All of them scored at least 20 points below the target' means 70 percent or less. To my knowledge a December 2024 model scored about 75 percent overall, so for the full year no answer is true.",
+      "recommendation": "Limit the question to the June 2024 release, or change '20 points' to '10 points' and remove the overlap with answer D."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "'scores 90 percent on LiveBench' does not say that this is the overall score. LiveBench also reports category scores.",
+      "recommendation": "Write 'an overall score of 90 percent'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks the player to recall old leaderboard numbers. A person at work reads the current leaderboard before a model choice.",
+      "recommendation": "Keep the target of the manager, and ask what the player can conclude about that target at the named date."
+    }
+  ],
+  "verdict": "reword"
+}

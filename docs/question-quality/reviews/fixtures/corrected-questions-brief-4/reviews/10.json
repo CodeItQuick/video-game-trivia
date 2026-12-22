@@ -1,0 +1,120 @@
+{
+  "questionKey": "/tqzlhm0I/MH",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A team with a budget of 100 AI prompts keeps 10 for debugging. Based on what a 2025 study of 19 similar students counted, is that enough, and if not, about how many debugging prompts does the study suggest?",
+  "inferredObjective": "Know that when an AI model writes the code, testing and debugging can take most of the prompts (about 60 percent), so a small debugging reserve is too low.",
+  "givenInformation": [
+    "A student team has 100 prompts to build a web app on Replit.",
+    "An AI model writes the code.",
+    "The plan keeps 10 prompts for debugging.",
+    "A 2025 study counted the prompts of 19 students who did the same kind of work."
+  ],
+  "explanationOnly": [
+    "The study is from 2025.",
+    "The study had 19 students.",
+    "The platform is Replit."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Work with AI-written code usually needs much more testing and fixing than first plans allow. I recall a study of students on Replit in which testing and debugging were the majority of the interactions, about 60 percent.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study found that about 60 percent of the prompts were for debugging.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The share of prompts that the study counted as debugging."
+    },
+    {
+      "text": "The study's count of debugging includes the same activities that the team's plan calls debugging, for example testing.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The definition of a debugging prompt in the study."
+    },
+    {
+      "text": "The share that the study saw applies to a budget of 100 prompts, and it is a fair estimate of what the team needs.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the answer scales the observed share to the team's budget."
+    },
+    {
+      "text": "Debugging AI-written code usually takes a large part of the work.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what a count of 19 students can prove. A count shows what those students did, not what this team needs, so only the direction of the answer (more than 10) follows.",
+      "answer": "C",
+      "resolvedBy": "A question that asks what share the students used, or what a reasonable estimate from that share is."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A team that writes clear and small prompts can keep the fixes to about 10 percent of the budget.",
+      "assumptions": ["The study found that debugging took about 10 percent of the prompts."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person who does this work knows that fixing and testing AI-written code usually takes much more than one tenth of the work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Testing and debugging take most of the interactions when an AI model writes the code, so about 60 of 100 prompts is a realistic reserve.",
+      "assumptions": ["The study found that about 60 percent of the prompts were for testing and debugging."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the finding that I recall and with the experience that debugging dominates this kind of work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Debugging often takes about a third of development effort, so 30 prompts is a moderate reserve.",
+      "assumptions": ["The study found that debugging took about 30 percent of the prompts."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if the study saw a much smaller debugging share than the one I recall, or if testing is counted apart from debugging.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Novices can spend almost all their prompts on fixes of errors that the model makes again and again.",
+      "assumptions": ["The study found that debugging took about 90 percent of the prompts."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A budget with about 10 prompts to build the app is not credible for work that also needs features.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["the same kind of work"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The answer is a figure from 'A 2025 study', but the text does not identify the study or say what it counted as debugging. A player who does not know this study must guess between 30 and 60, and the count of testing prompts changes the figure.",
+      "recommendation": "State what the study counted as a debugging prompt (for example, that it includes testing), and name the study or ask for the share that a person who knows this work expects."
+    },
+    {
+      "part": "answers",
+      "category": "factual-correctness",
+      "severity": "minor",
+      "explanation": "'The team needs about 60 debugging prompts' states a requirement. A count of the prompts of 19 students shows what they used, not what this team needs.",
+      "recommendation": "Word the answers as estimates from the observed share, for example 'Plan for about 60 debugging prompts'."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'the same kind of work' does not say if the students also used Replit, had a prompt limit or built web apps.",
+      "recommendation": "Replace the phrase with the work itself: students who built a web app on Replit."
+    }
+  ],
+  "verdict": "reword"
+}

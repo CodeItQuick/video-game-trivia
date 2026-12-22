@@ -1,0 +1,78 @@
+{
+  "questionKey": "onvnG+F5tzjh",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A benchmark limits training-data contamination by adding new questions from new sources each month. What scores did the best models of 2024 get on it?",
+  "inferredObjective": "Recall that the leading 2024 models scored far below saturation on a regularly refreshed, contamination-limited benchmark (probably LiveBench).",
+  "givenInformation": [
+    "The benchmark limits contamination.",
+    "It gets new questions from new sources each month.",
+    "The question is about top models of 2024."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark and its paper (probably LiveBench).",
+    "The task categories, the scoring method and the exact top score."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The LiveBench paper, which matches this description, reported that top models scored below about 65 percent. Fresh, hard questions also make near-perfect scores unlikely, and top models do far better than chance.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The benchmark is a specific published one, probably LiveBench, and not one that the player built.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the benchmark." },
+    { "text": "The score is an overall average score, not a score in one category.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the score is the overall average." },
+    { "text": "The questions are hard enough that top models do not saturate them.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The difficulty of the questions, or the name of the benchmark." },
+    { "text": "Top 2024 models perform much better than chance on software and reasoning tasks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The player's own benchmark, with any new questions the player chooses, so the score depends on their difficulty.", "answer": "B", "resolvedBy": "Name the published benchmark instead of 'You keep'." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A benchmark that resists contamination removes memorized answers, and the published result for such a benchmark was that top models stayed below 70 percent.", "assumptions": ["The benchmark is LiveBench or one of similar difficulty."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known published figure and is the only plausible level for a hard, fresh benchmark.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Freshness stops memorization but does not make questions hard, and strong models can score above 95 percent on easy new questions.", "assumptions": ["The questions are easy."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs an easy question set, which the scenario does not suggest.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If the new questions are simple lookups within what models already do well, scores approach 100 percent.", "assumptions": ["The questions are trivial for top models."], "contradictsScenario": false, "standing": "edge-case", "reason": "A benchmark near 100 percent separates no models, so there is little point in keeping it fresh.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If all earlier success came from contamination, fresh questions drop models to guessing.", "assumptions": ["Models have no real ability on new questions."], "contradictsScenario": false, "standing": "wrong", "reason": "Top 2024 models solve many unseen problems, and an exact chance score is not realistic.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "top", "decidedBy": "Presumably the rank on this benchmark or general reputation in 2024.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["contamination-limited", "it"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'You keep a contamination-limited benchmark' reads as the player's own benchmark, but 'How did top 2024 models score on it?' needs one published result. The benchmark is not named, and the score depends on which one it is and how hard it is.",
+      "recommendation": "Replace 'You keep' with the name of the published benchmark, and say that the score is the overall average."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'How did top 2024 models score on it?' asks for a dated figure from one study. No decision at work depends on recalling it.",
+      "recommendation": "Ask what decision follows from the low scores, or why the monthly new questions matter."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Above 95 percent' and 'Near 100 percent' overlap and say almost the same thing, and 'Exactly at chance' is implausible by its precision. 'Below 70 percent' is the only answer left.",
+      "recommendation": "Use ranges that do not overlap and are spaced across plausible scores, and remove 'Exactly'."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "A player who knows that a benchmark is refreshed to stay unsaturated does not pick 'Above 95 percent', 'Near 100 percent' or 'Exactly at chance'.",
+      "recommendation": "Make at least one wrong answer a believable level, such as a band somewhat above the true one."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'contamination-limited' is a compressed term that a player can read twice.",
+      "recommendation": "Say 'a benchmark that limits training-data contamination'."
+    }
+  ],
+  "verdict": "replace"
+}

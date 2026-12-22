@@ -1,0 +1,47 @@
+{
+  "questionKey": "PiSiFiFGOjw6",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A model's training data ends before a library renamed a function. With no documentation, the model writes the old name. What causes this?",
+  "inferredObjective": "The player can explain that a model does not know about changes made after its training cutoff, and so it writes outdated API names.",
+  "givenInformation": [
+    "The model's training cutoff is June 2025.",
+    "The library renamed its sign-in function in October 2025.",
+    "The model writes code for the library in December 2025.",
+    "The model has no access to the web or to documentation.",
+    "The code uses the old function name and fails."
+  ],
+  "explanationOnly": [
+    "A model's knowledge does not update after training unless new text is put in its context.",
+    "Documentation or release notes in the prompt let the model use the new name."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The rename came four months after the training cutoff and the model had no outside source, so it could only know the old name.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The training cutoff is the date after which the model saw no text in training.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The new name was not published before June 2025.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The prompt did not give the new name. The model had no web or documentation access.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If the new name was announced before the cutoff, old usage is far more frequent in the training data and the model picks it.", "assumptions": ["The new name was public before June 2025."], "contradictsScenario": false, "standing": "edge-case", "reason": "The rename is dated October 2025, after the cutoff, and nothing suggests an earlier announcement.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A model that knows two API versions often needs the version in the prompt to choose between them.", "assumptions": ["The model knows the new name."], "contradictsScenario": true, "standing": "wrong", "reason": "The new name appeared after the training cutoff.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A model can prefer a well-established name over a little-seen one.", "assumptions": ["The model saw the new name in training."], "contradictsScenario": true, "standing": "wrong", "reason": "The rename happened after the training cutoff.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Training ended in June and the rename was in October, so the model only saw the old name and had no way to learn the new one.", "assumptions": ["No new name was public before the cutoff."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from the dates and the lack of access.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "A, B and C each say that the model saw or knows the new name (\"saw both names\", \"knows both names\", \"learned the new name\"). The dates June 2025 and October 2025 rule out all three at once, so a player who knows what a training cutoff is has no wrong answer to consider. D is the only answer that agrees with the setup.",
+      "recommendation": "Replace one wrong answer with a believable but false cause that does not need the model to have seen the new name."
+    }
+  ],
+  "verdict": "reword"
+}

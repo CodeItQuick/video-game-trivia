@@ -1,0 +1,55 @@
+{
+  "questionKey": "9bMVaRqJNZoo",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A discount changed from 10 to 15 percent in correct code, but the comment still says 10. A language model wrote new tests from both, and some fail. Why do they most probably fail?",
+  "inferredObjective": "Know that a stale comment can mislead a language model, so that the tests it writes assert the outdated behavior of the comment and not the behavior of the code.",
+  "givenInformation": [
+    "An agent changed the discount from 10 to 15 percent, as the ticket asks.",
+    "The new code is correct.",
+    "The comment above the code still says 10 percent.",
+    "A language model read the code and the comment and wrote new tests.",
+    "Several of the tests fail."
+  ],
+  "explanationOnly": [
+    "Any research on the effect of outdated comments on tests that a language model generates."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The code is correct and the only stale thing is the comment that says 10 percent. The model read it, so the failing tests most probably expect 10 percent.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The code applies 15 percent correctly.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model can take an expected value from a comment when the comment and the code disagree.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The new tests run against the new code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A stale build or a stale import can make tests run against the 10 percent code or an old signature.", "assumptions": ["The test run uses an old build of the code."], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the scenario suggests a stale build, and the stale comment gives a direct cause.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A change of percentage can give fractions of a cent, and a model can compute the rounding of an expected total incorrectly.", "assumptions": ["The totals need rounding.", "The model rounds incorrectly."], "contradictsScenario": false, "standing": "edge-case", "reason": "The scenario says nothing about rounding.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The model read a comment that states 10 percent and can treat it as the intended behavior, so it asserts totals with a 10 percent discount against code that applies 15.", "assumptions": ["The model takes expected values from the comment."], "contradictsScenario": false, "standing": "defensible", "reason": "It links the one stale fact of the setup to the failures.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A model that reads two percentages can treat them as two discounts and expect 25 percent.", "assumptions": ["The model reads the comment as a second, separate discount."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is possible but much less probable than a simple use of the old value.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The facts of the setup: the stale comment is the only defect that it describes.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The wrong answers have causes that the setup does not suggest: an old version of the code, incorrect rounding, and added percentages. The setup states that the comment 'still says 10 percent', so a player with some knowledge does not pick any of them over 'the old discount of 10 percent'.",
+      "recommendation": "Replace the weakest wrong answer with a belief that a real person holds and that uses the scenario, for example that the code is wrong about the discount and the tests found it. Keep the statement that the code is correct, so that this answer stays wrong."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'The comment above the code still says 10 percent' and 'it is correct' let a careful reader without software knowledge match the failures to the answer that repeats '10 percent'.",
+      "recommendation": "Describe the stale comment without the repeated number in the answer, or ask what follows for the team, not why the tests fail."
+    }
+  ],
+  "verdict": "reword"
+}

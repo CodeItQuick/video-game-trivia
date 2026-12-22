@@ -1,0 +1,60 @@
+{
+  "questionKey": "23K7mmcLNzRD",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A chatbot gives different facts for different wordings of one question. The small model is swapped for a larger, instruction-tuned model of the same family. The question asks if the facts will change with the wording more often, less often, equally often or never.",
+  "inferredObjective": "Know that a larger, instruction-tuned model usually gives more consistent facts across paraphrases, but that the problem does not go away.",
+  "givenInformation": [
+    "The chatbot states different facts when one question is asked in different words.",
+    "The small model is replaced by a larger model of the same family.",
+    "Only the larger model is instruction-tuned, which means it was also trained to follow requests."
+  ],
+  "explanationOnly": [
+    "Studies that measure consistency across paraphrases by model size and instruction tuning.",
+    "Even large tuned models keep some sensitivity to wording."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Scale and instruction tuning tend to reduce sensitivity to wording but do not remove it, so changes become less frequent and do not stop.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Larger and instruction-tuned models of one family tend to be more consistent across paraphrases.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The question asks for the general tendency, not a guaranteed result for this chatbot, for which nothing was measured.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A larger model has a richer vocabulary and can produce more varied output, so answers can differ more.", "assumptions": ["Variety of style carries over into variety of stated facts."], "contradictsScenario": false, "standing": "wrong", "reason": "Variety of phrasing is not inconsistency of facts, and larger tuned models tend to be more consistent.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Instruction tuning teaches the model to answer the intent of a request and not its surface form.", "assumptions": ["Instruction tuning removes all sensitivity to wording."], "contradictsScenario": false, "standing": "wrong", "reason": "No language model is fully invariant to wording.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A larger model knows more facts more firmly and a tuned model handles varied requests better, so the facts change less often.", "assumptions": ["The usual effect of scale and tuning holds for this family."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual tendency and does not claim that the problem goes away.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Sensitivity to wording is a property of language models at every size, so a swap does not fix it.", "assumptions": ["Neither size nor instruction tuning affects factual consistency."], "contradictsScenario": false, "standing": "wrong", "reason": "Size affects knowledge and consistency, not only style.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "How often ... now", "decidedBy": "The frequency of changes with the small model, which the setup gives as the baseline.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Only the larger model is instruction-tuned"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Less often, because a larger tuned model is more stable' is the only moderate, favorable outcome that uses both upgrades of the setup ('larger', 'tuned'). B uses the absolute 'Never', and A and D speak only of size or writing. A reader with no software knowledge picks C because an upgrade is expected to help.",
+      "recommendation": "Make at least one wrong answer name both size and tuning with an equally plausible mechanism, and give it the same moderate tone as C."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'size affects only the style' (D) and 'a larger model writes more varied text' (A) ignore the instruction tuning that the setup stresses, and 'Never' (B) is easy to reject.",
+      "recommendation": "Base D on a belief that a practitioner holds, for example that instruction tuning changes how the model follows requests but not which facts it states."
+    },
+    {
+      "part": "answer C",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The reason 'a larger tuned model is more stable' only repeats 'Less often' and gives no mechanism.",
+      "recommendation": "Replace the reason with a mechanism, or remove the reasons from all four answers."
+    }
+  ],
+  "verdict": "reword"
+}

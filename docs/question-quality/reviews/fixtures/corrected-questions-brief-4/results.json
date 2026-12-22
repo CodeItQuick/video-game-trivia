@@ -1,0 +1,278 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264-4",
+  "promptVersion": "reviewer-brief-4",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 1,
+      "questionKey": "MqEsnufr2keK",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can judge that a speed-up from a short controlled task overstates the gain to expect in everyday work.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 2,
+      "questionKey": "rTxHi2ar9y/V",
+      "tags": [
+        "Code & Repository Context",
+        "API Documentation"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a model cannot know a private library and invents its API, so the fix is to put the real documentation or interface in its context.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 3,
+      "questionKey": "PiSiFiFGOjw6",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.99,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can explain that a model does not know about changes made after its training cutoff, and so it writes outdated API names.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 4,
+      "questionKey": "23K7mmcLNzRD",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "Know that a larger, instruction-tuned model usually gives more consistent facts across paraphrases, but that the problem does not go away.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity",
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 5,
+      "questionKey": "dx2H9Xg+pM6E",
+      "tags": [
+        "Guardrails & Permissions",
+        "Tool Affordance"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that an evaluation of an agent behind a guardrail must count blocked attempts, because a count of effective violations measures the whole system and not the agent.",
+      "answerableWithoutKnowledge": true,
+      "categories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 6,
+      "questionKey": "MM4VmNnskih0",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that LiveBench was hard at release, so that even the best models scored well below 90 percent, and does not expect near-perfect scores from a fresh benchmark.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 7,
+      "questionKey": "Hw5dQgwrnxk7",
+      "tags": [
+        "Gaps & Clarification",
+        "Recognize Versus Act"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "Knows that coding agents which can recognise ambiguity still usually go ahead and write code without asking for clarification, unless told to ask.",
+      "answerableWithoutKnowledge": false,
+      "categories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 8,
+      "questionKey": "4EX9OTT4SbAA",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a language model can take a stale comment as the intended behavior and write tests that expect the wrong value.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 9,
+      "questionKey": "raCYT3Jd64ua",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "Knows that consumer AI privacy policies are incomplete about how chats are used, so one cannot rely on them to learn what happens to data typed into these products.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 10,
+      "questionKey": "/tqzlhm0I/MH",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging Share"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.75,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The study found that about 60 percent of the prompts were for debugging.",
+          "resolvedBy": "The share of prompts that the study counted as debugging."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The study's count of debugging includes the same activities that the team's plan calls debugging, for example testing.",
+          "resolvedBy": "The definition of a debugging prompt in the study."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks what a count of 19 students can prove. A count shows what those students did, not what this team needs, so only the direction of the answer (more than 10) follows.",
+          "answer": "C",
+          "resolvedBy": "A question that asks what share the students used, or what a reasonable estimate from that share is."
+        }
+      ],
+      "inferredObjective": "Know that when an AI model writes the code, testing and debugging can take most of the prompts (about 60 percent), so a small debugging reserve is too low.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "factual-correctness",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

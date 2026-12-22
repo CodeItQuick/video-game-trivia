@@ -1,0 +1,151 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264-5",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "ZAkzRIp8ERbj",
+      "setup": "Your company plans to give an AI coding assistant to 200 developers. A vendor shows you one controlled experiment. In it, developers finished a short task much faster with the assistant. Your developers will use it for their normal work on company code.",
+      "question": "What does research on AI coding assistants lead you to expect at your company?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A larger gain, because normal work repeats more code patterns"
+        },
+        {
+          "label": "B",
+          "text": "A smaller gain, because short experimental tasks show larger effects than normal work"
+        },
+        {
+          "label": "C",
+          "text": "About the same gain, because the experiment had a control group"
+        },
+        {
+          "label": "D",
+          "text": "No gain, because the review of new code takes all the saved time"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "4BZR/sEJObnl",
+      "setup": "A model has a training cutoff of June 2025. A library renamed its sign-in function in October 2025. In December 2025, the model writes code for this library with no access to the web or to documentation. The code uses the old function name and fails.",
+      "question": "Why does the model use the old function name?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The model saw both names and chose the more common one"
+        },
+        {
+          "label": "B",
+          "text": "The model learned the library before the name changed"
+        },
+        {
+          "label": "C",
+          "text": "The prompt did not say that the library had changed"
+        },
+        {
+          "label": "D",
+          "text": "The model invented a function name that looked correct"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "L3eWT0xbzFaT",
+      "setup": "Your chatbot states different facts when users ask one question in different words. You replace its small model with a larger model of the same family. Only the larger model is instruction-tuned, which means that it was also trained to follow requests.",
+      "question": "How often do you expect the stated facts to change with the wording now?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Less often, because a larger tuned model reacts less to the wording"
+        },
+        {
+          "label": "B",
+          "text": "Almost never, because a larger tuned model knows the correct facts"
+        },
+        {
+          "label": "C",
+          "text": "As often as before, because tuning changes only how it follows requests"
+        },
+        {
+          "label": "D",
+          "text": "More often, because a larger model writes more varied text"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "9bMVaRqJNZoo",
+      "setup": "An agent changes a discount from 10 to 15 percent, as the ticket asks. You read the new code, and it is correct. The comment above the code still says 10 percent. A language model reads both and writes new tests. Several of the tests fail.",
+      "question": "What is the most likely cause of the failures?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tests still call the old version of the code"
+        },
+        {
+          "label": "B",
+          "text": "The tests expect a total that is rounded incorrectly"
+        },
+        {
+          "label": "C",
+          "text": "The tests expect the old discount of 10 percent"
+        },
+        {
+          "label": "D",
+          "text": "The tests add the 10 percent to the 15 percent"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "da3p9hXdcrSa",
+      "setup": "In 2025, your colleague compares six US companies that develop AI models. For each one, your colleague reads the public privacy policy of its consumer chat product. The goal is a table of how each company stores and uses chats.",
+      "question": "How complete do you expect the table to be?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Complete for storage, but with no facts about training"
+        },
+        {
+          "label": "B",
+          "text": "Complete, because the law fixes the contents of a policy"
+        },
+        {
+          "label": "C",
+          "text": "Complete, because the six companies use similar policies"
+        },
+        {
+          "label": "D",
+          "text": "Incomplete, because the policies leave out important facts"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "uR4ZcbKlaLG5",
+      "setup": "A student team has 100 prompts to build a web app on Replit, where an AI model writes the code. The plan keeps 10 prompts for debugging. A 2025 study counted the prompts of 19 students who built apps on Replit. It counted each request to find or fix an error as debugging.",
+      "question": "What number of debugging prompts does the study suggest for this plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 10 of the 100 prompts"
+        },
+        {
+          "label": "B",
+          "text": "About 90 of the 100 prompts"
+        },
+        {
+          "label": "C",
+          "text": "About 30 of the 100 prompts"
+        },
+        {
+          "label": "D",
+          "text": "About 60 of the 100 prompts"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "IUBPFdh1wXnx",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "Of the prompts that students sent to Replit's AI tool, what proportion were about finding and fixing faults?",
+  "inferredObjective": "The player knows that debugging, not new features, takes most of the prompts in vibe coding, or recalls a percentage from a study of students on Replit.",
+  "givenInformation": [
+    "A team plans its prompt budget mostly around new features in a vibe coding project.",
+    "The question is about student prompts on Replit.",
+    "It asks what share of those prompts were debugging."
+  ],
+  "explanationOnly": [
+    "The name, authors and year of the study",
+    "The number of students and the task they built",
+    "How each prompt was classed as debugging, testing or a feature request"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a study of students vibe coding on Replit in which testing and debugging was the largest group of interactions, at about 60 percent. The setup also implies that a plan built mostly around new features is wrong.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The question refers to one particular study of students who used Replit, not to all student use of Replit.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name the study, or its authors and year, and its sample." },
+    { "text": "The 'debugging' class includes the same activities as in that study, for example testing with debugging.", "kind": "missing", "changesAnswer": true, "resolvedBy": "State what the study counted as a debugging prompt." },
+    { "text": "In vibe coding, fixing faults in generated code takes a large part of the prompts.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The share of prompts that asked only to fix an error, without testing.", "answer": "A", "resolvedBy": "State whether testing counts as debugging." },
+    { "reading": "The share across all student prompts on the Replit platform, which only Replit can measure.", "answer": "A", "resolvedBy": "Name the study and its sample." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Most prompts ask for features or changes, and explicit error fixes are about a quarter.", "assumptions": ["Testing does not count as debugging.", "The students' projects had few faults."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only under a narrow definition of debugging that the question does not suggest.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Students use the tool mainly to generate features and seldom ask it to fix faults.", "assumptions": ["Generated code almost always works."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who does this work knows that generated code needs frequent correction.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Novices spend almost the whole session in a loop of fixes.", "assumptions": ["Almost no prompt asked for a feature or a design change."], "contradictsScenario": false, "standing": "wrong", "reason": "A project needs prompts that create the features, so debugging cannot be nearly all of them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Testing and debugging was the largest group of student interactions, well over half.", "assumptions": ["The question refers to the study with this result.", "Testing and debugging are counted together."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the study result that I recall and with the common experience of this work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["prompts on Replit were debugging", "prompt budget"],
+  "answerShownByForm": "D",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "blocker", "explanation": "'What share of student prompts on Replit were debugging?' gives a past measurement but names no study, sample or time. A player who knows software work cannot know which data is meant.", "recommendation": "Add the source and its sample, for example the authors, the year and the number of students." },
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "'debugging' is not defined. The share changes if testing prompts are counted with fixes.", "recommendation": "State whether the class includes testing." },
+    { "part": "question", "category": "practical-relevance", "severity": "major", "explanation": "The question asks the player to recall one percentage about students. The team's budget decision needs only that debugging takes a large part, not the figure from one study.", "recommendation": "Ask what the team must reserve most of its prompts for, and keep the figure for the explanation." },
+    { "part": "setup", "category": "guess-resistance", "severity": "major", "explanation": "'mostly around new features' signals that the plan is wrong and that debugging has a large share. A reader removes 'About 5 percent' and 'About 25 percent', then rejects the extreme 'Nearly all' and finds 'About 60 percent'.", "recommendation": "Remove 'mostly around new features' from the setup." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "'student prompts on Replit were debugging' reads as if the prompts did the debugging.", "recommendation": "Write 'were about debugging'." },
+    { "part": "setup", "category": "sufficient-information", "severity": "minor", "explanation": "The setup is about a team, but the question is about students. The text does not say why student data applies to the team.", "recommendation": "Make the setup about a student team." }
+  ],
+  "verdict": "reword"
+}

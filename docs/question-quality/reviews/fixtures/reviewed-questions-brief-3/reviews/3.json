@@ -1,0 +1,53 @@
+{
+  "questionKey": "pGqXNeVmBzIo",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A model produced failing code for an API that came out two months ago. Which of these is the likeliest cause of the failure?",
+  "inferredObjective": "The player knows that a model has a training cutoff, so it does not reliably know APIs released after it and can write wrong code for them.",
+  "givenInformation": ["A model writes code for an API.", "The API was released two months ago.", "The code fails."],
+  "explanationOnly": ["The gap between a model's training cutoff and its release is usually several months or more.", "Documentation put into the context, or a search tool, can supply the knowledge that training lacks."],
+  "selectedAnswer": "D",
+  "selectedReason": "An API that is two months old is very likely newer than the model's training data, so the model guesses names and signatures.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The model's training data ends before the API release.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "The training cutoff of the model" },
+    { "text": "The model did not get the documentation of the new API in its context or through a tool.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement that the model had only the request and no API documentation" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A model can decline or avoid an unfamiliar API and use an older one, which then fails.", "assumptions": ["The model recognized the new API and chose not to use it."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the model writes code for the API, and models do not have a policy of refusing new APIs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A short prompt can leave out signatures or requirements, so the generated code is wrong.", "assumptions": ["The prompt was short and left out facts that the model needed."], "contradictsScenario": false, "standing": "edge-case", "reason": "The text says nothing about the prompt, and the release date is the given fact that explains the failure.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A confusing new API leads to misuse by any author, a model included.", "assumptions": ["The design of the API is poor enough to cause the failure."], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the scenario points to the design of the API.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The model cannot have learned an API that did not exist in its training data, so it invents or misremembers calls.", "assumptions": ["The training cutoff is before the release.", "No documentation was supplied."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the release date and from how training cutoffs work, and no other answer explains more.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which cause is the most probable, given that the API is two months old", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The words \"released two months ago\" and \"new-API\" point to D, the only answer about time (\"came after the model's training data\"). A reader matches recency to D with no software knowledge.",
+      "recommendation": "Make at least one wrong answer also explain the failure through the recency of the API, for example a believable but false claim about how a model handles recent releases."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"The model refused to use new APIs\" contradicts the setup, in which the model writes code for the API, and few people believe it.",
+      "recommendation": "Replace A with a misconception that people hold about how models learn of new releases."
+    },
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"The API is badly designed\" has no support in the scenario and is easy to remove.",
+      "recommendation": "Replace C with a cause that is tied to the scenario, or add nothing to the setup and use a common wrong diagnosis of model errors."
+    }
+  ],
+  "verdict": "reword"
+}

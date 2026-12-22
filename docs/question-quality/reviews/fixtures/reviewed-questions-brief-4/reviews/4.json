@@ -1,0 +1,35 @@
+{
+  "questionKey": "Sac+I00YpEVJ",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "If you switch to a bigger, instruction-tuned model of the same family, how does the consistency of its answers change when the same question is worded in different ways?",
+  "inferredObjective": "Know that scaling up and instruction tuning make a model less sensitive to rephrasing, but do not remove that sensitivity, so prompt variants still need testing.",
+  "givenInformation": ["The starting model is a small chat model", "The new model is larger and instruction-tuned", "Both models are in the same family", "The property in question is stability across rephrased questions"],
+  "explanationOnly": ["The study that measured the effect of scale and instruction tuning on prompt sensitivity", "The benchmarks or task difficulty used to measure stability", "Error and avoidance rates of the larger models"],
+  "selectedAnswer": "C",
+  "selectedReason": "Larger, better instruction-tuned models generally handle paraphrases more consistently, but they still give different answers to some rewordings.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A larger instruction-tuned model is generally less sensitive to wording than a small chat model of the same family.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The question asks for the general trend and not a measured result for one particular family, task set or difficulty level.", "kind": "missing", "changesAnswer": false, "resolvedBy": "Words such as 'typically', or the tasks on which stability is measured" },
+    { "text": "The small chat model is not already fully stable.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'Stability' means identical output across repeated runs, which model size does not fix.", "answer": "A", "resolvedBy": "Say that the property is whether the answer stays correct or consistent when the wording changes" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both models come from one family and share training methods, so sensitivity to wording can stay similar.", "assumptions": ["Scale and instruction tuning have no effect on paraphrase sensitivity"], "contradictsScenario": false, "standing": "wrong", "reason": "People who work with these models see that larger tuned models follow reworded requests more consistently.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Larger tuned models can be less reliable, for example they answer confidently where a smaller one declines, and can fail on easy items.", "assumptions": ["Reliability findings about errors and avoidance carry over to stability across rephrasing"], "contradictsScenario": false, "standing": "wrong", "reason": "Lower reliability in error or avoidance behaviour is different from stability across rephrasing, which generally improves.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Scale and instruction tuning reduce sensitivity to phrasing, but variation remains, especially in some difficulty ranges.", "assumptions": ["The general trend applies to this family"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the general trend and allows for the remaining variation.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A large instruction-tuned model understands intent, so all paraphrases give the same answer.", "assumptions": ["Scale removes all sensitivity to wording"], "contradictsScenario": false, "standing": "wrong", "reason": "No current model is perfectly stable across rephrasing.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["stability across rephrased questions"],
+  "answerShownByForm": "C",
+  "findings": [
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "'It improves, imperfectly' is the only answer with a qualifier. The other three are flat, and 'becomes perfect' is an absolute claim. A reader with no software knowledge picks C from the form.", "recommendation": "Remove ', imperfectly', or give the other answers a qualifier of the same kind." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "'stability across rephrased questions' is abstract. A player can read it twice, or read 'stability' as run-to-run determinism.", "recommendation": "Ask how consistent the answers are when the same question is worded differently." }
+  ],
+  "verdict": "reword"
+}

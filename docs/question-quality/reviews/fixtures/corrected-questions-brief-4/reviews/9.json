@@ -1,0 +1,55 @@
+{
+  "questionKey": "raCYT3Jd64ua",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A colleague reads the 2025 consumer chat privacy policies of six US AI companies to tabulate how chats are stored and used. What do those policies turn out to say or fail to say?",
+  "inferredObjective": "Knows that consumer AI privacy policies are incomplete about how chats are used, so one cannot rely on them to learn what happens to data typed into these products.",
+  "givenInformation": [
+    "The year is 2025",
+    "Six US companies that develop AI models",
+    "The source is the public privacy policy of each consumer chat product",
+    "The goal is a table of how each company stores and uses chats"
+  ],
+  "explanationOnly": [
+    "The name and authors of any study that compared these policies",
+    "The names of the six companies",
+    "Which facts the policies leave out, such as retention periods or use for training",
+    "The default training and opt-out setting of each company"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Consumer privacy policies are broad documents that often omit detail on retention, training and de-identification. A uniform storage time and a default ban on training do not match how these companies work in 2025, and consumer product policies are not about business products.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Public consumer privacy policies are incomplete about what happens to chats", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The six companies do not share one storage time for chats", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "In 2025 the policies do not all exclude chats from training by default", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Companies in one market copy each other and could have settled on a common storage period.", "assumptions": ["All six companies state one identical period"], "contradictsScenario": false, "standing": "wrong", "reason": "Retention periods differ between companies and depend on user settings.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Privacy policies are written broadly and often do not say how chats are used, for how long, or with what safeguards, so the table has gaps.", "assumptions": ["At least some facts about chat use are absent from the policies"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches what a reader of these policies meets and needs the weakest claim about them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Vendors publicly stress privacy, and some did not train on consumer chats by default for a time.", "assumptions": ["All six exclude training unless the user opts in"], "contradictsScenario": false, "standing": "wrong", "reason": "Several major consumer chat products train on chats unless the user opts out.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Company privacy pages mention business and API terms, often to say they differ.", "assumptions": ["The consumer product policy mainly describes business products"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says these are the policies of the consumer chat products.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "B, \"leave out facts about the use of chats\", is the only cautious claim and agrees with the common belief that privacy policies are vague. A and C make uniform, strong claims (\"the same storage time\", \"rule out training\"), and D conflicts with \"consumer chat product\" in the setup. A reader with no software knowledge can pick B.",
+      "recommendation": "Make the wrong answers as modest and as believable as B, for example a partial claim about opt-out or retention, or make B name the specific fact that is left out."
+    },
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"describe the products for businesses\" is ruled out by the setup, which says the policies are for the consumer chat product, and it does not answer how chats are stored or used.",
+      "recommendation": "Replace D with a claim about storage or use of consumer chats."
+    }
+  ],
+  "verdict": "reword"
+}

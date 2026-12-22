@@ -1,0 +1,66 @@
+{
+  "questionKey": "lzwI2Tjru0wE",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A student team lets an AI write its code and plans to spend only 10 of 100 prompts on error fixing. How many prompts will really go to fixing errors?",
+  "inferredObjective": "The player knows that in AI-driven coding by novices, debugging takes a much larger share of prompts than teams plan, often more than half.",
+  "givenInformation": [
+    "A student team builds a web app on Replit.",
+    "The students write prompts and an AI model writes the code.",
+    "The team has 100 prompts for the whole project.",
+    "The plan is 90 prompts for new features and 10 for error fixes."
+  ],
+  "explanationOnly": [
+    "The study of student prompts on Replit that measured the share of debugging prompts.",
+    "The number of teams, the course, the model and the date of the measurement.",
+    "How a prompt was classed as error fixing."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Novices who do not write the code themselves usually spend most of their interaction on testing and debugging what the AI produced. About 60 of 100 fits this. About 95 would leave almost no prompts to build the app.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Novices who build software with an AI agent spend more than half of their prompts on testing and fixing errors.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The share of error-fix prompts for this team matches what one study or data set measured. The text names no source, model or date, and the share depends on them.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name the evidence for the share, with its date, for example a study of student prompts on Replit." },
+    { "text": "A prompt to fix errors includes debugging and reports of broken behavior, not only prompts that paste an error message.", "kind": "missing", "changesAnswer": true, "resolvedBy": "State what counts as a prompt to fix errors." },
+    { "text": "The team builds a working app and does not stop at the first error.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "How many prompts will the team use for errors if it follows its plan?", "answer": "B", "resolvedBy": "The words 'most likely' and the contrast with a plan show that the question asks for the real use. A word such as 'really' makes this clear." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "AI agents on beginner projects can enter long fix loops in which each fix breaks another part, so nearly all prompts go to errors.", "assumptions": ["The project is stuck in a fix loop from the first feature."], "contradictsScenario": false, "standing": "edge-case", "reason": "Only a failed project spends 95 of 100 prompts on errors, and the scenario does not suggest failure.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A strong model on a small app makes few errors, and the team planned 10.", "assumptions": ["The model makes very few errors.", "The students describe each feature precisely."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who does this work knows that AI-written code needs much more than one fix prompt for each nine feature prompts, above all with novices.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The team underestimates error work by a large factor, but features stay the main use. A current model on a simple web app can keep fixes near a third.", "assumptions": ["The model is good and the app is simple.", "Most prompts still add features."], "contradictsScenario": false, "standing": "edge-case", "reason": "For novices who direct an AI without reading the code, debugging is more often the majority. A strong model can move the share down to this value, but the text does not suggest it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Student vibe coding is mostly a loop of run, find a fault and ask for a fix, so most prompts go to errors.", "assumptions": ["Novices spend most prompts on testing and debugging."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual experience of novice AI-assisted projects and leaves enough prompts for features.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Evidence about how novices use prompts in AI-written projects, which the text does not name.", "isStated": false, "changesAnswer": true, "resolvedBy": "Name the source of the measured share, or give a project fact that fixes it." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Most likely' asks for an empirical share, but no evidence, model or date is given. The choice between 'About 30' and 'About 60' depends on which measurement the player has in mind.",
+      "recommendation": "Add the basis to the question, for example 'In a study of students who did this, ...', with the year."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Prompts ... to fix errors' does not say if testing and reports of broken behavior count. A narrow count gives a much lower share.",
+      "recommendation": "Say 'to test and fix faults', or the category that the evidence measured."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'About 95' leaves about 5 prompts to build the whole app, so few players believe it.",
+      "recommendation": "Replace it with a believable value, or keep the four values evenly spaced, such as 10, 25, 40 and 60."
+    }
+  ],
+  "verdict": "reword"
+}

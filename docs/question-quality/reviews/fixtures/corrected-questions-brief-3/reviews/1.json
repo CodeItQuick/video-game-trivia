@@ -1,0 +1,49 @@
+{
+  "questionKey": "59yBaMC0F0nP",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A vendor shows a controlled experiment in which an AI assistant made a short task much faster. Based on research, what speed gain must you expect when your developers use it for normal work on company code, compared with the gain in that experiment?",
+  "inferredObjective": "The player knows that a large speedup on a short controlled task does not carry over in full to everyday work on an existing codebase.",
+  "givenInformation": [
+    "The company plans to give an AI coding assistant to developers.",
+    "The vendor shows one controlled experiment.",
+    "In the experiment, developers finished a short task much faster with the assistant.",
+    "The company developers will use it for normal work on company code."
+  ],
+  "explanationOnly": [
+    "The name, authors and size of the vendor experiment",
+    "Field studies in companies that measured smaller gains in completed tasks",
+    "Studies in which experienced developers on familiar codebases were not faster, or were slower",
+    "Evidence that less experienced developers often gain more than senior developers",
+    "Normal work includes reading code, review, testing and coordination, which the assistant speeds up less"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A short, self-contained task is the best case for an assistant. Normal work on company code needs context about the codebase and includes review, debugging and coordination. Field studies report smaller and more mixed effects than the short-task experiments.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The gain means development speed or output, as in the experiment.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The developers in the company are a mixed group, not only novices on unfamiliar, small tasks.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Normal company work is larger and needs more context than the short experiment task.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Senior developers can judge and correct the output, so they keep the gain on complex company code.", "assumptions": ["Only senior developers can use the assistant well on real code."], "contradictsScenario": false, "standing": "wrong", "reason": "Research more often finds that less experienced developers gain more, and no fact supports the full experiment gain for seniors.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A controlled experiment shows a causal effect, so the same tool gives about the same effect at the company.", "assumptions": ["The short task represents the normal work of the company."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup separates the short task from normal work on company code, and that difference limits the transfer of the result.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Short tasks show the largest effect. Real work has parts that the assistant does not speed up much, and field results are smaller.", "assumptions": ["The company work is typical professional development."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what is known about the transfer from short controlled tasks to work on an existing codebase.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Developers use the tool for months and learn it, and company code has much repeated structure that the assistant can copy.", "assumptions": ["Long use and repeated code increase the gain above the short-task result."], "contradictsScenario": false, "standing": "wrong", "reason": "Research does not show that normal work on company code gives larger gains than a short self-contained task.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "A reader with no software knowledge can pick C. The setup contrasts 'a short task' with 'normal work on company code', and the common caution about vendor demonstrations then points to 'A smaller gain'. A is narrow, D is implausible next to a vendor claim, and B accepts the vendor claim.",
+      "recommendation": "Give the wrong answers a work-based reason that a developer can believe, such as a larger gain because company code has many repeated patterns, and give the marked answer a reason of the same length."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "rTxHi2ar9y/V",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A coding assistant invents functions of a private Python library. Which change to what the team gives or tells the assistant will most improve the correctness of its calls?",
+  "inferredObjective": "The player knows that a model cannot know a private library and invents its API, so the fix is to put the real documentation or interface in its context.",
+  "givenInformation": [
+    "The team uses an internal Python library that is not public.",
+    "The coding assistant writes calls to library functions that do not exist.",
+    "The goal is correct calls to the library."
+  ],
+  "explanationOnly": [
+    "A model learns from training data, and a private library is not in it.",
+    "A model produces plausible names when it lacks the real ones.",
+    "Studies of retrieval or documentation-augmented code generation on private libraries."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The library is not public, so the assistant cannot know its functions. The documentation supplies the real function names and signatures. The other changes add no information about the library.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The assistant does not already have the documentation or source of the library in its context.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Documentation of the library exists and describes its functions correctly.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A private library is not in the training data of the model.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The documentation gives the assistant the real functions, which it cannot get from training on public code.", "assumptions": ["Documentation exists and is accurate."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that gives the missing facts about the library.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Invented calls can come from a mix of versions, so the version number lets the assistant pick the right API.", "assumptions": ["The model already knows several versions of the library."], "contradictsScenario": true, "standing": "wrong", "reason": "The library is not public, so a version number points to nothing that the model knows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A larger model makes fewer invented calls in general.", "assumptions": ["The errors come from weak reasoning and not from missing information."], "contradictsScenario": true, "standing": "wrong", "reason": "No model size gives knowledge of a private library.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An assistant that can search the repository or run the code finds invented calls and corrects them.", "assumptions": ["The assistant has tools and access to the library source."], "contradictsScenario": false, "standing": "edge-case", "reason": "Without stated access to the source or a way to run code, an instruction to check gives no facts to check against. Documentation is better.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The effect on the correctness of the calls to the library.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "The setup says the library \"is not public\" and the calls name functions \"that do not exist\". A reader with no software experience can see that giving the documentation supplies what is missing. 'Tell the assistant to check each library call' is the only distractor that a person with some knowledge is likely to pick.",
+      "recommendation": "Make one more distractor supply partial information, for example by replacing 'Use a larger model for the library calls' with a change that gives examples of public libraries that are similar."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "4BZR/sEJObnl",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A model writes code with a function name that the library replaced after the model's training cutoff, with no way to look it up. What causes the model to write the old name?",
+  "inferredObjective": "Knows that a model's knowledge stops at its training cutoff, so it does not know later library changes unless they are supplied in context.",
+  "givenInformation": [
+    "The model's training cutoff is June 2025.",
+    "The library renamed its sign-in function in October 2025.",
+    "In December 2025 the model writes code with no web or documentation access.",
+    "The code uses the old function name and fails."
+  ],
+  "explanationOnly": [
+    "The function is a sign-in function.",
+    "The code is written in December 2025, beyond the fact that it is after the rename."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The cutoff (June 2025) is before the rename (October 2025), so the new name was not in the training data, and no documentation was available to supply it.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A training cutoff means the model has no training data from after that date.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The new name was not public before the June 2025 cutoff.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The prompt gave no information about the rename.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the user could have done to prevent the error, so the cause is the missing information in the prompt.", "answer": "C", "resolvedBy": "The question asks why the model uses the old name, and the cutoff date before the rename gives the root cause." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Models favor the most frequent form in their training data when two names exist.", "assumptions": ["The new name appeared in training data before June 2025."], "contradictsScenario": true, "standing": "wrong", "reason": "The rename happened in October 2025, after the June 2025 cutoff.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The training data ends before the rename, so the only name the model knows is the old one.", "assumptions": ["The model has no training data from after its cutoff."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from the two dates and the lack of documentation access.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If the prompt had stated the rename, the model could have used the new name despite its cutoff.", "assumptions": ["The prompt did not mention the change.", "The user knew about the change."], "contradictsScenario": false, "standing": "edge-case", "reason": "It can be true as a missed remedy, but the old name comes from the training data; silence in the prompt does not produce it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models can invent plausible function names when they do not know a library well.", "assumptions": ["The name used never existed."], "contradictsScenario": true, "standing": "wrong", "reason": "The scenario says the code uses the old function name, which existed and was not invented.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The dates in the setup (cutoff June 2025, rename October 2025) let a careful reader with no software experience pick B. A is excluded by the same dates, and D by the words 'the old function name'.",
+      "recommendation": "Keep as is if the goal is to apply the training-cutoff idea; otherwise remove the explicit statement that the cutoff precedes the rename from the obvious reading, for example by not calling the name 'old' in the setup."
+    }
+  ],
+  "verdict": "keep"
+}

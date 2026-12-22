@@ -1,0 +1,190 @@
+{
+  "bank": "fixtures",
+  "file": "reviewed-questions.ts",
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "eLq8AWxT6nrk",
+      "status": "blocked",
+      "conflicts": [],
+      "first": {
+        "selectedAnswer": "B",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "reword",
+        "inferredObjective": "Know that the measured productivity gain from AI coding assistance depends on the study context, probably that controlled experiments show larger gains than real-world work does.",
+        "contextFailures": [
+          {
+            "reason": "assumption-missing",
+            "text": "The comparison is between study designs (controlled experiments against field or observational settings), not between enterprise and open-source settings.",
+            "resolvedBy": "Name both sides of the comparison in the question."
+          },
+          {
+            "reason": "assumption-missing",
+            "text": "This meta-analysis found the usual pattern of a larger effect in controlled experiments.",
+            "resolvedBy": "Identify the meta-analysis, or give the facts about the tasks in each context that lead to the result."
+          },
+          {
+            "reason": "comparison-undecided",
+            "text": "larger: The pooled effect sizes of the meta-analysis, but the other side of the comparison is not named.",
+            "resolvedBy": "Name the two groups that are compared and the productivity measure."
+          }
+        ]
+      },
+      "second": {
+        "selectedAnswer": "B",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "reword",
+        "inferredObjective": "Know that productivity gains from AI coding assistance measured under controlled conditions tend to be larger than gains seen in real-world work.",
+        "contextFailures": [
+          {
+            "reason": "assumption-missing",
+            "text": "The comparison is between controlled experiments and field or real-world studies, not between enterprise and open-source settings",
+            "resolvedBy": "Name the two groups that are compared"
+          },
+          {
+            "reason": "assumption-missing",
+            "text": "This meta-analysis found the usual pattern of larger effects under controlled conditions",
+            "resolvedBy": "Name the meta-analysis or its subgroup result"
+          },
+          {
+            "reason": "comparison-undecided",
+            "text": "larger: The subgroup results of the meta-analysis, against a comparison group that is not named",
+            "resolvedBy": "State what the effect was larger than"
+          }
+        ]
+      }
+    },
+    {
+      "position": 6,
+      "questionKey": "onvnG+F5tzjh",
+      "status": "blocked",
+      "conflicts": [],
+      "first": {
+        "selectedAnswer": "A",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "replace",
+        "inferredObjective": "Recall that the leading 2024 models scored far below saturation on a regularly refreshed, contamination-limited benchmark (probably LiveBench).",
+        "contextFailures": [
+          {
+            "reason": "assumption-missing",
+            "text": "The benchmark is a specific published one, probably LiveBench, and not one that the player built.",
+            "resolvedBy": "The name of the benchmark."
+          },
+          {
+            "reason": "assumption-missing",
+            "text": "The score is an overall average score, not a score in one category.",
+            "resolvedBy": "A statement that the score is the overall average."
+          },
+          {
+            "reason": "assumption-missing",
+            "text": "The questions are hard enough that top models do not saturate them.",
+            "resolvedBy": "The difficulty of the questions, or the name of the benchmark."
+          }
+        ]
+      },
+      "second": {
+        "selectedAnswer": "A",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "reword",
+        "inferredObjective": "Know that on contamination-limited, regularly refreshed benchmarks (such as LiveBench), top models still score well below saturation.",
+        "contextFailures": [
+          {
+            "reason": "assumption-missing",
+            "text": "The benchmark meant is one with a published 2024 result, such as LiveBench. A benchmark that the player keeps has no known 2024 scores.",
+            "resolvedBy": "Name the benchmark or the study, and do not present it as the player's own benchmark."
+          },
+          {
+            "reason": "assumption-missing",
+            "text": "The questions are hard enough that top models do not saturate them.",
+            "resolvedBy": "State the difficulty or name the benchmark."
+          }
+        ]
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "bnElw15Ba1W9",
+      "status": "blocked",
+      "conflicts": [
+        "one review fails the question, and one does not"
+      ],
+      "first": {
+        "selectedAnswer": "A",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "reword",
+        "inferredObjective": "Know that regenerated tests can keep assertions that describe old behavior, so a passing run does not show that the new behavior is correct.",
+        "contextFailures": [
+          {
+            "reason": "assumption-missing",
+            "text": "The unnamed 2026 study reported outdated assertions, not another risk of test regeneration.",
+            "resolvedBy": "The name of the study, or a question that asks what risk follows from the pipeline and does not ask what a study found."
+          }
+        ]
+      },
+      "second": {
+        "selectedAnswer": "A",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "reword",
+        "inferredObjective": "Know that regenerated tests can keep the expectations of the old behavior, so a passing run does not show that the new behavior is checked.",
+        "contextFailures": []
+      },
+      "investigation": {
+        "questionKey": "bnElw15Ba1W9",
+        "cause": "factual-defect",
+        "sameObjective": true,
+        "explanation": "The claim ai_code_review-69 is about new tests that fail: more than 99 percent of them passed on the original program. The scenario describes tests that pass, so the evidence does not support the key for this scenario. The second reviewer cannot see the ledger, and the agreement on the key does not clear the question.",
+        "fix": "Describe regenerated tests that fail after an intended change, and ask what the failures show."
+      }
+    },
+    {
+      "position": 10,
+      "questionKey": "IUBPFdh1wXnx",
+      "status": "blocked",
+      "conflicts": [],
+      "first": {
+        "selectedAnswer": "A",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "reword",
+        "inferredObjective": "The player knows, or expects, that debugging takes a large share of the prompts in vibe coding, so a budget planned mostly around new features is too low for fixes.",
+        "contextFailures": [
+          {
+            "reason": "assumption-missing",
+            "text": "The question refers to one particular study or data set of student prompts on Replit, although none is named.",
+            "resolvedBy": "Name the study or describe the data: who the students were, what they built and when."
+          },
+          {
+            "reason": "assumption-missing",
+            "text": "The debugging category includes testing and reports of failures, not only explicit requests to fix a named error.",
+            "resolvedBy": "State what the study counted as a debugging prompt."
+          }
+        ]
+      },
+      "second": {
+        "selectedAnswer": "A",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "reword",
+        "inferredObjective": "Know that debugging, not new features, takes a large share of the prompts when students vibe code, so a prompt budget must allow for it.",
+        "contextFailures": [
+          {
+            "reason": "assumption-missing",
+            "text": "The question refers to one particular study of students who used Replit, and its figure is near 60 percent.",
+            "resolvedBy": "Name the study, or say who the students were and when they were observed."
+          },
+          {
+            "reason": "assumption-missing",
+            "text": "'Debugging' covers the same prompts that the source counted, possibly with testing and validation included.",
+            "resolvedBy": "Say what the source counted as a debugging prompt."
+          }
+        ]
+      }
+    }
+  ]
+}

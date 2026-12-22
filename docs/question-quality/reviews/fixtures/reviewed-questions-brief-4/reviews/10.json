@@ -1,0 +1,62 @@
+{
+  "questionKey": "IUBPFdh1wXnx",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "Of the prompts that students sent to the AI on Replit, what fraction asked for debugging rather than other work, such as new features?",
+  "inferredObjective": "The player knows, or expects, that debugging takes a large share of the prompts in vibe coding, so a budget planned mostly around new features is too low for fixes.",
+  "givenInformation": [
+    "A team plans its prompt budget for a vibe coding project mostly around new features.",
+    "The question is about the share of student prompts on Replit that were debugging."
+  ],
+  "explanationOnly": [
+    "The study that measured the prompts, its authors and date",
+    "The number of students, their experience level and their course",
+    "How a prompt was classed as debugging, and whether testing was counted with it"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Vibe coding users, and novices most of all, spend much of their time on reports that something does not work. I recall a study of students on Replit in which testing and debugging made up most interactions, about 60 percent. The setup, a plan weighted to new features, also suggests that the true debugging share is surprisingly high.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The question refers to one particular study or data set of student prompts on Replit, although none is named.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Name the study or describe the data: who the students were, what they built and when." },
+    { "text": "The debugging category includes testing and reports of failures, not only explicit requests to fix a named error.", "kind": "missing", "changesAnswer": true, "resolvedBy": "State what the study counted as a debugging prompt." },
+    { "text": "In vibe coding a large part of the prompts goes to fixing generated code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The setup implies that planning mostly for new features underrates debugging.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Debugging means only prompts that ask to fix an explicit error, with testing and change requests counted apart.", "answer": "B", "resolvedBy": "State the categories that were counted as debugging." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Novices who vibe code often loop on failures, so debugging and testing form the majority of prompts. A plan built on new features would run out of budget.", "assumptions": ["The data counts testing and failure reports as debugging"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known pattern that fixing dominates novice vibe coding, and it makes the plan in the setup clearly mistaken.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If only explicit error fixes are counted, a quarter is a plausible share, with the rest on features, design and questions.", "assumptions": ["Debugging is defined narrowly"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a narrow category definition that the text does not suggest.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An agent that tests and repairs its own output leaves few debugging prompts for the user.", "assumptions": ["The agent fixes almost all errors without a prompt"], "contradictsScenario": false, "standing": "wrong", "reason": "Practitioners know that users often have to report failures to the agent.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Students who cannot read the code may send little but 'it does not work' after the first prompt.", "assumptions": ["Almost no prompt asks for a feature or an explanation"], "contradictsScenario": false, "standing": "wrong", "reason": "Every project needs prompts to create and extend it, so nearly all is not credible.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["prompt budget", "were debugging"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'What share of student prompts on Replit were debugging?' reports a past measurement but names no study, period, group of students or definition of a debugging prompt. 'Were' points to a data set that the player cannot identify, and a narrow or broad definition changes the answer between 25 and 60 percent.",
+      "recommendation": "Name the study or describe its students and task, and say what it counted as debugging."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks the player to recall one percentage from one data set. The decision in the setup, how to plan a prompt budget, needs only that debugging takes a large share, not the exact figure.",
+      "recommendation": "Ask how the team should change its prompt budget, or what takes the largest share of prompts, in place of the percentage."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup is about a team, but the question is about 'student prompts'. The question does not say why student data applies to the team, and it can be answered without the setup.",
+      "recommendation": "Make the planners students, or say that the team plans from the student data."
+    }
+  ],
+  "verdict": "reword"
+}

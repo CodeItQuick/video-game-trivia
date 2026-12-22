@@ -1,0 +1,48 @@
+{
+  "questionKey": "gu7txBcOzAou",
+  "promptVersion": "reviewer-brief-3",
+  "paraphrase": "A model never saw your team's private Python library during training. Which of these four actions improves its code that uses the library the most?",
+  "inferredObjective": "The player knows that a model needs the library's facts in its context (for example by retrieval) when training did not give them, and that prompt or sampling changes do not supply them.",
+  "givenInformation": [
+    "The team uses a niche internal Python library.",
+    "No public model was trained on the library.",
+    "The goal is that a model writes code against the library."
+  ],
+  "explanationOnly": [
+    "Studies that compare retrieval of API documentation with other methods for unfamiliar libraries.",
+    "A model tends to invent function names and parameters for an API that it does not know.",
+    "Usage examples in the documentation can matter more than descriptions."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The model lacks knowledge of the library. Only B puts that knowledge in the context. The other three change how the model reasons, samples or reads the task, and add no fact about the API.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The model did not learn the library from any training data.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "API documentation for the library exists or can be produced, so that it can be retrieved.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The documentation is accurate enough to guide the code.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Step-by-step reasoning can make the model plan the code and catch logic errors.", "assumptions": ["The main errors are logic errors and not unknown API names."], "contradictsScenario": true, "standing": "wrong", "reason": "Reasoning cannot produce the names and signatures of an API that the model never saw.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The retrieved documentation gives the model the real functions, parameters and behavior of the library.", "assumptions": ["Documentation exists and is accurate."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that supplies the missing knowledge.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A lower temperature gives more conservative output with fewer random token choices.", "assumptions": ["The errors come from sampling noise."], "contradictsScenario": true, "standing": "wrong", "reason": "A lower temperature makes the model choose its likely guess more consistently. The guess is still not based on the library.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A longer description can include names of functions and the expected behavior, which helps the model.", "assumptions": ["The added text contains facts about the library's API."], "contradictsScenario": false, "standing": "edge-case", "reason": "A longer description of the task is not a description of the library. It helps with the API only if the writer happens to put API facts in it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the action helps the model to write correct code against the library.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The setup says that no model was trained on the library, and B is the only answer that gives the model information about \"the library\". A, C and D do not mention it. A reader with no software experience can match the lack of knowledge to the documentation and answer correctly.",
+      "recommendation": "Make at least one wrong answer also supply something about the library or the codebase that a real person can believe in, for example fine-tuning on a small sample of the team's code or pasting an unrelated popular library's documentation as a style example."
+    }
+  ],
+  "verdict": "reword"
+}

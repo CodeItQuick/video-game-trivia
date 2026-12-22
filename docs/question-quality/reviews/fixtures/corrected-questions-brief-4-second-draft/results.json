@@ -1,0 +1,175 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264-5",
+  "promptVersion": "reviewer-brief-4",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 1,
+      "questionKey": "ZAkzRIp8ERbj",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can judge how far a result from a short controlled task transfers to daily work, and expects a smaller effect there.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity",
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 3,
+      "questionKey": "4BZR/sEJObnl",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks what the user could have done to prevent the error, so the cause is the missing information in the prompt.",
+          "answer": "C",
+          "resolvedBy": "The question asks why the model uses the old name, and the cutoff date before the rename gives the root cause."
+        }
+      ],
+      "inferredObjective": "Knows that a model's knowledge stops at its training cutoff, so it does not know later library changes unless they are supplied in context.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 4,
+      "questionKey": "L3eWT0xbzFaT",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.92,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "A player knows that a larger, instruction-tuned model is usually less sensitive to the wording of a question, but that the upgrade does not remove the problem.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 8,
+      "questionKey": "9bMVaRqJNZoo",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "Know that a stale comment can mislead a language model, so that the tests it writes assert the outdated behavior of the comment and not the behavior of the code.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 9,
+      "questionKey": "da3p9hXdcrSa",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that public privacy policies of consumer AI chat products leave gaps about how chats are stored and used, so reading them alone does not give the full picture.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "corrected-questions.ts",
+      "position": 10,
+      "questionKey": "uR4ZcbKlaLG5",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging Share"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.65,
+      "verdict": "keep",
+      "contextFailures": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks how many prompts the study recommends that a team reserve, and the study only measured use.",
+          "answer": "D",
+          "resolvedBy": "Ask how many prompts went to debugging in the study, scaled to 100."
+        }
+      ],
+      "inferredObjective": "The player knows that, when an AI writes the code, debugging (finding and fixing errors) takes a much larger share of prompts than a 10% plan allows.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension"
+      ]
+    }
+  ]
+}
