@@ -57,23 +57,25 @@ const isBlank = (text: string | undefined): boolean => !text || text.trim() === 
 
 /**
 The schema of an intent, past what the type checks. QUIZ-1207. `claims` holds
-the claims of the ledger of the area, with the sources of each one.
+the claims of the ledger of the area, with the grade of each one.
 */
-export function intentProblems(files: BankFile[], claims: ReadonlyMap<string, string[]>): string[] {
+export function intentProblems(files: BankFile[], claims: ReadonlyMap<string, string>): string[] {
     const problems = placed(files).flatMap(one => [...problemsOfIntent(one), ...evidenceProblems(one, claims)]);
     return problems;
 }
 
 // A question of these types asks what the research says, so it needs a claim.
 const RESEARCH_TYPES = new Set(['evidence-interpretation', 'research-calibration']);
+// Many folklore claims cite the source that refutes them, so a source does not make a claim evidence.
+const EVIDENCE_GRADES = new Set(['strong', 'moderate']);
 
 /**
 Rule QQ029. Each claim that a question names is in the ledger, and the evidence of
-the key has a source. QUIZ-1225. A folklore claim has none, so it can document a
+the key has the grade strong or moderate. QUIZ-1225. A folklore claim can document a
 wrong answer and not the key. This rule does not show that the question agrees with
 the claim: `evidence-scope.mjs` of the clarity skill prepares that review.
 */
-function evidenceProblems({ where, raw }: Placed, claims: ReadonlyMap<string, string[]>): string[] {
+function evidenceProblems({ where, raw }: Placed, claims: ReadonlyMap<string, string>): string[] {
     if (!raw.intent) {return [];}
     const { assessmentType, evidenceClaimIds, distractors = [] } = raw.intent;
     const problems: string[] = [];
@@ -81,9 +83,12 @@ function evidenceProblems({ where, raw }: Placed, claims: ReadonlyMap<string, st
         problems.push(`the assessmentType is '${assessmentType}', and the intent names no claim`);
     }
     for (const claimId of evidenceClaimIds) {
-        const sources = claims.get(claimId);
-        if (!sources) {problems.push(`the claim '${claimId}' is not in the ledger of the area`);}
-        if (sources?.length === 0) {problems.push(`the claim '${claimId}' names no source in the ledger`);}
+        const grade = claims.get(claimId);
+        if (grade === undefined) {
+            problems.push(`the claim '${claimId}' is not in the ledger of the area`);
+        } else if (!EVIDENCE_GRADES.has(grade)) {
+            problems.push(`the claim '${claimId}' has the grade '${grade}', and the evidence of the key is strong or moderate`);
+        }
     }
     for (const { optionId, evidenceClaimId } of distractors) {
         if (evidenceClaimId === undefined || claims.has(evidenceClaimId)) {continue;}

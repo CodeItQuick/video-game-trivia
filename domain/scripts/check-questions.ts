@@ -29,15 +29,15 @@ const LEDGERS = path.join(ROOT, 'docs/research/practice');
 const BANK_FOLDER = /-questions$/;
 
 /**
-Each claim of the ledger of the area, with the source numbers that it cites.
+Each claim of the ledger of the area, with its grade.
 */
-function claimSourcesOf(folder: string): Map<string, string[]> {
+function claimGradesOf(folder: string): Map<string, string> {
     const area = folder.replace(BANK_FOLDER, '').replaceAll('-', '_');
     const ledger = path.join(LEDGERS, `${area}.md`);
     if (!existsSync(ledger)) {return new Map();}
     const rows = readFileSync(ledger, 'utf8').matchAll(new RegExp(String.raw`^\| (${area}-\d+) \|.*`, 'gm'));
-    // The cells: an empty one, the id, the claim, the grade, the boundary, the sources.
-    return new Map([...rows].map(row => [row[1]!, row[0].split('|', 6)[5]?.match(/\[\d+\]/g) ?? []]));
+    // The cells: an empty one, the id, the claim, the grade.
+    return new Map([...rows].map(row => [row[1]!, row[0].split('|', 4)[3]?.trim() ?? '']));
 }
 
 const keysAt = process.argv.indexOf('--keys');
@@ -77,7 +77,7 @@ for (const folder of folders) {
         .filter(name => name.endsWith('.ts'))
         .map(name => ({ file: `${folder}/${name}`, questions: questionsOf(path.join(SRC, folder, name)) }));
     questionCount += files.reduce((sum, one) => sum + one.questions.length, 0);
-    problems.push(...idProblems(files), ...intentProblems(files, claimSourcesOf(folder)));
+    problems.push(...idProblems(files), ...intentProblems(files, claimGradesOf(folder)));
     if (!since) {continue;}
     for (const one of files) {
         if (one.questions.length === 0) {continue;}

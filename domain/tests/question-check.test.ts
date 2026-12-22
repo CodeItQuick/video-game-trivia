@@ -14,8 +14,7 @@ const intent = {
     essentialContext: ['the test passes alone'],
     evidenceClaimIds: ['area-1'],
 };
-// area-2 has no source, as each folklore claim has none.
-const claims = new Map([['area-1', ['[1]']], ['area-2', []]]);
+const claims = new Map([['area-1', 'moderate'], ['area-2', 'folklore'], ['area-3', 'strong']]);
 const folkloreA = {
     optionId: 'a', misconception: 'The runner decides the result', whyPlausible: 'The failure shows only in the suite',
     whyIncorrect: 'The runner runs each test the same way', evidenceClaimId: 'area-2',
@@ -194,12 +193,12 @@ describe('intentProblems', () => {
         ]);
     });
 
-    it('reports a claim that has no source, when it is the evidence of the key', () => {
-        const question = { ...which, intent: { ...intent, evidenceClaimIds: ['area-2'] } };
+    it('reports a folklore claim, when it is the evidence of the key', () => {
+        const question = { ...which, intent: { ...intent, evidenceClaimIds: ['area-3', 'area-2'] } };
 
         const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
 
-        expect(problems).toEqual(["QQ029 x-questions/a.ts #1: the claim 'area-2' names no source in the ledger"]);
+        expect(problems).toEqual(["QQ029 x-questions/a.ts #1: the claim 'area-2' has the grade 'folklore', and the evidence of the key is strong or moderate"]);
     });
 
     it.each(['evidence-interpretation', 'research-calibration'])('reports a question of the type %s that names no claim', assessmentType => {
