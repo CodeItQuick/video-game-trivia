@@ -693,6 +693,11 @@ the gate with a `TypeError`. An exception with an empty `reason` excuses a flag,
 and its file is matched with no folder boundary. No bank has one of these lines
 today, so each defect is latent.
 
+**Narrowed on 2026-12-22.** QUIZ-1214 replaced the parser of lines with a reader that runs
+the bank text, so the cases about a line are probably solved. No test holds each input
+yet. The `TypeError` of `format: 'constructor'`, the empty `reason` and the match with no
+folder boundary are in `word-budgets.mjs`, and stay open.
+
 **Value alone:** a question that the gate cannot read is an error, and not a pass.
 
 **Acceptance Criteria:**
@@ -1312,7 +1317,14 @@ with no rule id and no JSON.
 file, its question and its field.
 
 ### QUIZ-1214 · Read every bank through one reader
-**Type:** Refactor | **Priority:** P0
+**Type:** Refactor | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `domain/scripts/read-bank.mjs` is the one reader. Plain Node and
+ts-node both load it, with no build and no `node_modules`. The five scripts,
+`check-questions` and `evidence-scope.mjs` use it. The recorded bank is
+`agile-questions`: each of the five scripts prints the same bytes as before for it and
+for `corrected-questions.ts`. A survey, a file with no question and a file that the
+reader cannot read stop a gate with exit code 2. `reviewed-questions.ts` now reads as 10
+questions, and `stem-stats` counts 29 stems of `dev-questions` that it skipped before.
 **Dependency removed on 2026-12-22.** The user decided to build the reader before
 QUIZ-1166 moves the banks to `content/`. The reader keeps the bank folder in one place,
 so the move changes one line of it.
@@ -1338,7 +1350,12 @@ script still works.
 ---
 
 ### QUIZ-1215 · Run rules with an id, a severity and JSON output
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `node domain/scripts/question-rules.mjs` runs QQ001, QQ008 and
+QQ025. A rule is one `.mjs` file and one `.json` file in
+`domain/scripts/question-rules/rules/`, and the README there says how to add one. All
+11,345 questions take under one second, with 0 issues. QQ008 does not measure the short
+form, as the skill says for this measure. With the short form it gives 100 warnings.
 **Depends on:** QUIZ-1214
 **Discovered by:** the user's specification on 2026-12-21, sections E94.1, E94.2
 and E93.4.
@@ -2154,7 +2171,16 @@ has a workplace scenario that changes nothing about the answer.
 ten questions holds one calibration question at most.
 
 ### QUIZ-1235 · Teach the authoring skill six assessment types, with three examples each
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `references/assessment-types.md` and
+`examples/assessment-types.ts` in `sharpening-quiz-questions` hold six types, with 18
+worked examples and examples that fail. The objective step of
+`reviewing-question-clarity` has the flag `different-type`, in `objective-brief-2`. The
+one place for a seventh type is `ASSESSMENT_TYPES` in `domain/src/question-intent.ts`,
+and `validate-question-skills.mjs` fails until the skill teaches it. The evaluation in
+fresh agents, three tasks and one run each, gave 34 of 36 checks for the new skill and 31
+of 36 for the old one, so the effect is small. Two examples changed after it. No blind
+review of the 18 examples ran.
 **Depends on:** QUIZ-1207
 **Discovered by:** the user's specification on 2026-12-21, section E97.1.
 
@@ -2622,8 +2648,8 @@ one is written.
 | QUIZ-1212 | Give each distractor of a new question a rationale | E93 Improve Distractor Quality | P0 |Yes |
 | QUIZ-1213 | Replace the distractor rules of the skill with the plausibility and consistency rules | E93 Improve Distractor Quality | P1 |Yes |
 | QUIZ-1275 | An old rationale passes the check after its wrong answer changes | E93 Improve Distractor Quality | P3 | No |
-| QUIZ-1214 | Read every bank through one reader | E94 Automated Question Quality Analysis | P0 | No |
-| QUIZ-1215 | Run rules with an id, a severity and JSON output | E94 Automated Question Quality Analysis | P0 | No |
+| QUIZ-1214 | Read every bank through one reader | E94 Automated Question Quality Analysis | P0 | Yes |
+| QUIZ-1215 | Run rules with an id, a severity and JSON output | E94 Automated Question Quality Analysis | P0 | Yes |
 | QUIZ-1216 | Find numeric answers that overlap or mix units | E94 Automated Question Quality Analysis | P0 | No |
 | QUIZ-1217 | Find a key that is the only qualified or the only moderate answer | E94 Automated Question Quality Analysis | P1 | No |
 | QUIZ-1218 | Find vocabulary that only the stem and the key share | E94 Automated Question Quality Analysis | P1 | No |
@@ -2643,7 +2669,7 @@ one is written.
 | QUIZ-1232 | Score a reviewed question from 0 to 100 on one rubric | E98 Question Quality Scoring and Revision | P1 | No |
 | QUIZ-1233 | Give a verdict from the score, and fail on a mandatory defect | E98 Question Quality Scoring and Revision | P1 | No |
 | QUIZ-1234 | Revise and review again, and stop after three tries | E98 Question Quality Scoring and Revision | P1 | No |
-| QUIZ-1235 | Teach the authoring skill six assessment types, with three examples each | E97 Question Diversity and Practical Application | P1 | No |
+| QUIZ-1235 | Teach the authoring skill six assessment types, with three examples each | E97 Question Diversity and Practical Application | P1 | Yes |
 | QUIZ-1236 | Report the type distribution of a bank against its target | E97 Question Diversity and Practical Application | P1 | No |
 | QUIZ-1237 | Write the rules for a workplace scenario and for a calibration question | E97 Question Diversity and Practical Application | P1 | No |
 | QUIZ-1238 | Draw a mix of types in a role test | E97 Question Diversity and Practical Application | P2 | No |
