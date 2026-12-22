@@ -1,0 +1,28 @@
+{
+    "severity": {
+        "QQ011": "Review",
+        "QQ012": "Review",
+        "QQ020": "Review",
+        "QQ022": "Review",
+        "QQ023": "Review",
+        "QQ024": "Review",
+        "QQ026": "Review"
+    },
+    "settings": {
+        "studyNouns": ["study", "experiment", "trial", "survey", "review", "analysis", "audit", "paper", "comparison", "replication"],
+        "introducedNouns": ["study", "experiment", "trial", "survey", "review", "analysis", "audit", "paper", "replication", "data", "measurement", "benchmark", "evaluation", "interviews", "studies", "experiments", "surveys", "audits", "reviews"],
+        "researchInSetup": ["study", "studies", "research", "researchers", "experiment", "experiments", "trial", "trials", "survey", "surveys", "surveyed", "review", "reviews", "meta-analysis", "analysis", "audit", "audits", "paper", "papers", "evidence", "interviews", "measured", "benchmark", "benchmarks", "benchmarked", "data", "telemetry", "simulation", "simulations", "authors"],
+        "benchmarkParts": ["program", "bug", "score", "item", "run", "suite", "result"],
+        "scenarioStart": ["you", "your", "a team", "a teammate", "a colleague", "a manager", "a client", "a vendor", "a director", "a developer", "a coach", "a programme", "a company", "a consultant", "a user", "a service", "two", "leadership", "procurement"],
+        "pointsBack": ["you", "your", "it", "its", "this", "that", "these", "those", "they", "them", "their", "such", "the", "there", "then", "here", "one", "he", "she", "his", "her", "both", "two", "either", "each", "instead", "next"],
+        "measuredResult": ["did", "was", "were", "find", "found", "study", "studies", "research"],
+        "shortestFullQuestion": 7,
+        "otherPopulations": ["students", "undergraduates", "children", "patients", "health data", "health research", "behavioral health"],
+        "samePopulation": ["student", "undergraduate", "novice", "newcomer", "beginner", "learner", "child", "patient", "hospital", "clinic", "medic", "health", "trials", "course", "classroom", "school", "faculty", "professional", "industr", "practitioner"],
+        "templateWords": 4,
+        "templateShare": 0.05,
+        "templateMinimum": 8,
+        "oldResult": 2018
+    },
+    "accepted": []
+}
