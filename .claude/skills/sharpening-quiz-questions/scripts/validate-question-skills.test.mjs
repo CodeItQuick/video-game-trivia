@@ -242,6 +242,16 @@ for (const [gate, summary] of [
     });
 }
 
+test('answer-length-stats names the file of a flagged question when the target is a folder', () => {
+    const folder = mkdtempSync(join(PARENT, 'length-questions-'));
+    const bank = `export default [{ question: 'Which?', a: 'one', b: 'two', c: 'one two three four', e: 'three' }];\n`;
+    for (const name of ['junior.ts', 'mid.ts']) writeFileSync(join(folder, name), bank);
+
+    const run = spawnSync(process.execPath, [join(HERE, 'answer-length-stats.mjs'), folder], { encoding: 'utf8' });
+
+    assert.match(run.stdout, /mid\.ts Q1 \[c\]: 4 words/);
+});
+
 test('the command exits 0 when each question skill is valid', () => {
     const root = repoWithEachQuestionSkill();
 

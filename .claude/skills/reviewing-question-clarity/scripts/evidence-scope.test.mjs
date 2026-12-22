@@ -175,3 +175,13 @@ test('--prepare refuses a folder that holds reviews, and a position that the ban
     assert.match(unknown.stderr, /does not have: 11/);
     assert.deepEqual([again.status, unknown.status], [1, 1]);
 });
+
+test('the command refuses --only with no positions, and prepares nothing', () => {
+    const folder = newFolder();
+
+    const prepared = run('--prepare', REVIEWED, '--out', folder, '--only');
+
+    assert.match(prepared.stderr, /^usage: /);
+    assert.equal(prepared.status, 1);
+    assert.deepEqual(readdirSync(folder), []);
+});

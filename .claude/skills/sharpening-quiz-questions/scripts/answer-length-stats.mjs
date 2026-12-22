@@ -53,7 +53,8 @@ function main(args) {
         shortCutoff: flagValue('--short-cutoff', DEFAULT_LIMITS.shortCutoff),
     };
 
-    const questions = banksForGate(filePath).flatMap((bank) => bank.questions);
+    const banks = banksForGate(filePath);
+    const questions = banks.flatMap((bank) => bank.questions);
     const n = questions.length;
 
     console.log(`File: ${filePath}`);
@@ -70,13 +71,13 @@ function main(args) {
     }
 
     const flagged = questions
-        .map((q, i) => ({ index: i + 1, ...keyLength(q.options, limits) }))
+        .map((q) => ({ place: banks.length > 1 ? `${q.file} Q${q.index}` : `Q${q.index}`, ...keyLength(q.options, limits) }))
         .filter((one) => one.isOutlier);
 
     console.log(`\nQuestions flagged vs the a/b/e average (>= ${(limits.threshold * 100).toFixed(0)}%, or ${(limits.shortThreshold * 100).toFixed(0)}% when that average is under ${limits.shortCutoff} words): ${flagged.length}/${n}`);
     for (const f of flagged) {
         const percent = (f.dev * 100).toFixed(0);
-        console.log(`  Q${f.index} [c]: ${f.len} words vs wrong-answer avg ${f.wrongAvg.toFixed(1)} (${percent > 0 ? '+' : ''}${percent}%, limit ${(f.limit * 100).toFixed(0)}%)`);
+        console.log(`  ${f.place} [c]: ${f.len} words vs wrong-answer avg ${f.wrongAvg.toFixed(1)} (${percent > 0 ? '+' : ''}${percent}%, limit ${(f.limit * 100).toFixed(0)}%)`);
     }
 
     if (flagged.length / n > 0.3) {

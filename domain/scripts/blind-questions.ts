@@ -19,7 +19,7 @@ const USAGE = 'usage: npm run blind-questions -- <bank file> --out <folder> [--s
 
 function valueOf(flag: string): string | undefined {
     const at = process.argv.indexOf(flag);
-    return at === -1 ? undefined : process.argv[at + 1];
+    return at === -1 ? undefined : process.argv[at + 1] ?? fail(USAGE);
 }
 
 function fail(message: string): never {

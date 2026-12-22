@@ -184,7 +184,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const valueOf = flag => (given.includes(flag) ? given[given.indexOf(flag) + 1] : undefined);
     const bankFile = valueOf('--prepare');
     const folder = given.includes('--prepare') ? valueOf('--out') : given[0];
-    if (!folder || (given.includes('--prepare') && !existsSync(bankFile))) {
+    if (!folder || given.at(-1) === '--only' || (given.includes('--prepare') && !existsSync(bankFile))) {
         fail(['usage: node evidence-scope.mjs --prepare <bank file> --out <folder> [--only 3,7], or node evidence-scope.mjs <folder>']);
     }
     if (bankFile) prepare(resolve(bankFile), resolve(folder), valueOf('--only')?.split(',').map(Number));
