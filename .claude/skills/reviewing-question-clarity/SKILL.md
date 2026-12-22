@@ -189,7 +189,9 @@ step 2 again with the same `--only` and with `--seed` and the seed of `blind.jso
 A different seed changes the labels under the finished reviews.
 
 Read `references/objective-brief.md`. Give the brief to one fresh agent, with the
-two paths filled: `objectives.json` and the folder `comparisons/`. This step is not
+three paths filled: `objectives.json`, the description of the assessment types and the
+folder `comparisons/`. The agent also checks that the assessment type of the intent fits
+the question. This step is not
 blind, so one agent compares up to ten questions. Then check the result:
 
 ```
@@ -202,6 +204,7 @@ fix. Do not repair a comparison yourself. Send it to a new agent.
 | Flag | Means |
 |---|---|
 | `different-concept` | The question tests something else than its written objective |
+| `different-type` | The assessment type of the intent does not fit the question. Correct the type in the intent, or change the question |
 | `vocabulary`, `reading`, `research-trivia` (rule QQ030) | The question tests a term, careful reading or a study result by accident |
 | `no-knowledge` | A person who does not know the subject can choose the answer |
 
@@ -275,7 +278,10 @@ before you keep it:
 A change to `references/objective-brief.md` is a new `OBJECTIVE_PROMPT_VERSION`.
 Swap the written objective of some questions in a copy of `objectives.json`, and
 count how many swaps the new brief flags. `objective-brief-1` flagged 5 of 5, and
-none of the 5 objectives that were not swapped.
+none of the 5 objectives that were not swapped. Version 2 adds the assessment type.
+In two runs on the ten corrected questions, with five types swapped in each,
+`objective-brief-2` flagged 10 of 10 swapped types. It also flagged 2 of 10 original
+types, of questions 9 and 10, and those two flags look correct.
 
 | Brief, on 2026-12-22 | `keep` on the defective ten | `keep` on the corrected ten |
 |---|---|---|

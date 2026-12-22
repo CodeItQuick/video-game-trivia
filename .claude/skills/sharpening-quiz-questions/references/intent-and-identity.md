@@ -22,7 +22,7 @@ compare your result with it last.
 ## 1. The intent of a question
 
 The intent is a field of the question in the bank file. No player receives it.
-`domain/src/question-intent.ts` holds the type and the six assessment types.
+`domain/src/question-intent.ts` holds its fields and the list of assessment types.
 
 ```
 setup:    'Your test passes when you run it alone. In the suite it runs right
@@ -47,7 +47,7 @@ intent: {
 | Field | What to write |
 |---|---|
 | `learningObjective` | One sentence: what a player who answers correctly can do. Start with a verb. |
-| `assessmentType` | One of `practical-application`, `diagnosis`, `conceptual-understanding`, `prediction`, `evidence-interpretation`, `research-calibration`. |
+| `assessmentType` | One type of `references/assessment-types.md`, which says how to pick it. |
 | `intendedAudience` | The tier, in words: `a junior tester`. |
 | `requiredKnowledge` | What the player must know before the question, and that the question does not teach. |
 | `essentialContext` | Each fact in the setup or the question that the key depends on. `references/context-checklist.md` finds them. |

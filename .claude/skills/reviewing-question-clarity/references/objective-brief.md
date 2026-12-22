@@ -1,11 +1,13 @@
 # Objective brief
 
-Version: `objective-brief-1`. `OBJECTIVE_PROMPT_VERSION` in
+Version: `objective-brief-2`. `OBJECTIVE_PROMPT_VERSION` in
 `scripts/compare-objectives.mjs` holds the same text. If you change the brief
 below, change both.
 
-Give a fresh agent the text between the two lines, with the two placeholders
-filled. Give it nothing else. One agent can compare up to ten questions, because
+Give a fresh agent the text between the two lines, with the three placeholders
+filled. Give it nothing else. The second file is
+`.claude/skills/sharpening-quiz-questions/references/assessment-types.md`, the one
+description of the types. One agent can compare up to ten questions, because
 this step is not blind.
 
 ---
@@ -16,9 +18,10 @@ know the correct answer, wrote the other after one read of the question. The
 players are software people, and the quiz tests practical knowledge of software
 work.
 
-Read this file, and no other file. Do not search the repository or the web:
+Read these two files, and no other file. Do not search the repository or the web:
 
-`<objectives.json, AS AN ABSOLUTE PATH>`
+- `<objectives.json, AS AN ABSOLUTE PATH>`: the questions
+- `<assessment-types.md, AS AN ABSOLUTE PATH>`: what each assessment type tests
 
 Each question has the text that a player sees, `written` (the objective, the
 assessment type and the knowledge that the author expects) and `blindReview` (the
@@ -34,7 +37,14 @@ For each question, do these steps:
    "choose a test runner". Judge the question text too: if the written objective
    is not what the text tests, the concept is different, although the reviewer
    used similar words.
-2. **Accident.** Say what a player needs to choose the answer. If the written
+2. **Type.** Cover `written.assessmentType`. From the question and the four answers,
+   name the type that fits best, by the section "Pick the type" of the second file.
+   Then compare it with the written type. If the written type does not fit, write a
+   `different-type` flag. Its `suggestedFix` names the type that fits, or the smallest
+   change that makes the question fit the written type. If two types fit and the
+   written type is one of them, write no flag. A wrong type alone does not make the
+   concept different.
+3. **Accident.** Say what a player needs to choose the answer. If the written
    objective does not ask for it, write a flag:
    - `vocabulary`: the player needs only the meaning of a term.
    - `reading`: the text gives the answer to a careful reader, or a hard sentence
@@ -44,12 +54,12 @@ For each question, do these steps:
      assessment type `evidence-interpretation` or `research-calibration` does not
      excuse a number that only a reader of the study knows. It does excuse a
      question that asks how large an effect is when the size changes a decision.
-3. **No knowledge.** If `answerableWithoutKnowledge` is true, write a
+4. **No knowledge.** If `answerableWithoutKnowledge` is true, write a
    `no-knowledge` flag. Write it also when it is false and you see that the
    answers alone, or general reasoning alone, give the answer.
 
-A flag has three fields: `kind`, which is `different-concept`, `vocabulary`,
-`reading`, `research-trivia` or `no-knowledge`; `explanation`, with the words of
+A flag has three fields: `kind`, which is `different-concept`, `different-type`,
+`vocabulary`, `reading`, `research-trivia` or `no-knowledge`; `explanation`, with the words of
 the question that show it; and `suggestedFix`, the smallest change that makes the
 question test the written objective. If the written objective is the weak part,
 say that. Do not write a new question.
@@ -64,7 +74,7 @@ Use exactly these fields, and no other field:
 ```json
 {
   "questionKey": "<the questionKey of the question>",
-  "promptVersion": "objective-brief-1",
+  "promptVersion": "objective-brief-2",
   "sameConcept": true,
   "reason": "...",
   "flags": [

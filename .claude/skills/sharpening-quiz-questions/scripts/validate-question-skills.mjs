@@ -8,6 +8,10 @@
 // It reads the SKILL.md of each skill in QUESTION_SKILLS and checks three things:
 // the YAML frontmatter, each script, document and skill that the file names, and
 // the answer slots of each worked example.
+//
+// It also compares the assessment types that the authoring skill teaches with
+// ASSESSMENT_TYPES in domain/src/question-intent.ts. A type that is in the list and
+// not in the skill has no instructions, so an author guesses. QUIZ-1235.
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -137,6 +141,35 @@ export function hiddenSlots(text) {
     return problems;
 }
 
+const TYPE_LIST = 'domain/src/question-intent.ts';
+const TYPE_SECTIONS = '.claude/skills/sharpening-quiz-questions/references/assessment-types.md';
+const TYPE_EXAMPLES = '.claude/skills/sharpening-quiz-questions/examples/assessment-types.ts';
+const EXAMPLES_OF_EACH_TYPE = 3;
+
+/** Each assessment type that the list, the reference file and the examples do not share. */
+export function assessmentTypeProblems(root) {
+    const absent = [TYPE_LIST, TYPE_SECTIONS, TYPE_EXAMPLES].filter(file => !existsSync(join(root, file)));
+    if (absent.length) return absent.map(file => `${file}: does not exist`);
+
+    const read = file => readFileSync(join(root, file), 'utf8');
+    const list = read(TYPE_LIST).match(/ASSESSMENT_TYPES\b[^=]*=\s*\[([^\]]*)\]/)?.[1] ?? '';
+    const types = [...list.matchAll(/'([^']+)'/g)].map(match => match[1]);
+    if (!types.length) return [`${TYPE_LIST}: has no ASSESSMENT_TYPES list that this script can read`];
+
+    const sections = [...read(TYPE_SECTIONS).matchAll(/^## `([^`]+)`/gm)].map(match => match[1]);
+    const examples = [...read(TYPE_EXAMPLES).matchAll(/^\s*assessmentType: '([^']+)'/gm)].map(match => match[1]);
+    const countOf = type => examples.filter(example => example === type).length;
+    const unknown = names => [...new Set(names)].filter(name => !types.includes(name));
+
+    return [
+        ...types.filter(type => !sections.includes(type)).map(type => `${TYPE_SECTIONS}: has no section for the type ${type}`),
+        ...types.filter(type => countOf(type) < EXAMPLES_OF_EACH_TYPE)
+            .map(type => `${TYPE_EXAMPLES}: has ${countOf(type)} example(s) of the type ${type}, and ${EXAMPLES_OF_EACH_TYPE} are necessary`),
+        ...unknown(sections).map(name => `${TYPE_SECTIONS}: has a section for ${name}, which is not in ${TYPE_LIST}`),
+        ...unknown(examples).map(name => `${TYPE_EXAMPLES}: has an example of ${name}, which is not in ${TYPE_LIST}`),
+    ];
+}
+
 /** Every problem of one skill, each as "<file>: <problem>". */
 export function checkSkill(root, name) {
     const skillDir = join(root, '.claude', 'skills', name);
@@ -158,7 +191,7 @@ function main(argv) {
     const here = dirname(fileURLToPath(import.meta.url));
     const root = rootFlag === -1 ? resolve(here, '..', '..', '..', '..') : resolve(argv[rootFlag + 1]);
 
-    const problems = QUESTION_SKILLS.flatMap(name => checkSkill(root, name));
+    const problems = [...QUESTION_SKILLS.flatMap(name => checkSkill(root, name)), ...assessmentTypeProblems(root)];
     for (const problem of problems) console.log(problem);
     console.log(`\n${QUESTION_SKILLS.length} question skills checked, ${problems.length} problem(s)`);
     return problems.length ? 1 : 0;

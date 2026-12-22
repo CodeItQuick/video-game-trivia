@@ -61,7 +61,7 @@ const PAIR = {
         answerableWithoutKnowledge: false,
     },
 };
-const SAME = { questionKey: 'first', promptVersion: 'objective-brief-1', sameConcept: true, reason: 'Both name shared state.', flags: [] };
+const SAME = { questionKey: 'first', promptVersion: 'objective-brief-2', sameConcept: true, reason: 'Both name shared state.', flags: [] };
 const flagOf = kind => ({ kind, explanation: 'The answers define a term.', suggestedFix: 'Ask for the next step.' });
 
 const PARENT = mkdtempSync(join(tmpdir(), 'objective-folders-'));
@@ -168,12 +168,18 @@ test('a comparison of a different question is a problem', () => {
     ]);
 });
 
+test('a wrong assessment type on one concept has no problem', () => {
+    const comparison = { ...SAME, flags: [flagOf('different-type')] };
+
+    assert.deepEqual(comparisonProblems(comparison, PAIR), []);
+});
+
 test('vocabulary, reading and research trivia have the rule QQ030, and the other flags have no rule', () => {
-    const flags = ['vocabulary', 'reading', 'research-trivia', 'no-knowledge', 'different-concept'].map(flagOf);
+    const flags = ['vocabulary', 'reading', 'research-trivia', 'no-knowledge', 'different-concept', 'different-type'].map(flagOf);
 
     const [row] = objectiveResults([PAIR], { 3: { ...SAME, sameConcept: false, flags } });
 
-    assert.deepEqual(row.flags.map(flag => flag.rule), ['QQ030', 'QQ030', 'QQ030', undefined, undefined]);
+    assert.deepEqual(row.flags.map(flag => flag.rule), ['QQ030', 'QQ030', 'QQ030', undefined, undefined, undefined]);
 });
 
 test('--prepare refuses while the blind reviews are not recorded in results.json', () => {
