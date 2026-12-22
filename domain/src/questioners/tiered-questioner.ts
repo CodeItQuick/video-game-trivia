@@ -18,7 +18,12 @@ export type RawQuestion = {
     explanation?: string;
     // Optional: the scenario the question asks about, so the stem stays one sentence.
     setup?: string;
+    // Optional: the word budget that the question gates measure it against. QUIZ-1203.
+    // It never reaches a player. With none, the gates work the format out.
+    format?: QuestionFormat;
 };
+
+export type QuestionFormat = 'short' | 'standard' | 'scenario';
 
 export type CategoryLabels = {
     easy: string;

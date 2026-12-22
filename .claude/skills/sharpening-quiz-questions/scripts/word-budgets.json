@@ -1,0 +1,38 @@
+{
+    "about": "The word budgets of the three question formats. QUIZ-1203. question-friction.mjs and short-form-stats.mjs read this file and hold no budget of their own. These numbers are a first configuration, and the results of QUIZ-1202 change them. A word count leaves out the explanation, the citations and the intent.",
+    "formats": {
+        "short": {
+            "setupWords": { "recommended": 22, "max": 35 },
+            "answerWords": { "recommendedMin": 1, "recommendedMax": 5, "max": 8 },
+            "totalWords": { "recommended": 50, "max": 75 },
+            "questionWords": { "max": 10 }
+        },
+        "standard": {
+            "setupWords": { "recommended": 35, "max": 60 },
+            "answerWords": { "recommendedMin": 3, "recommendedMax": 10, "max": 15 },
+            "totalWords": { "recommended": 80, "max": 120 },
+            "questionWords": { "max": 25 }
+        },
+        "scenario": {
+            "setupWords": { "recommended": 60, "max": 100 },
+            "answerWords": { "recommendedMin": 3, "recommendedMax": 15, "max": 25 },
+            "totalWords": { "recommended": 120, "max": 180 },
+            "questionWords": { "max": 25 }
+        }
+    },
+    "undeclared": {
+        "about": "A question with no format field is short form when each answer has this many words or fewer. If not, it is standard.",
+        "shortFormMaxAnswerWords": 3
+    },
+    "shortFormOnly": {
+        "about": "Checks that apply to a short-form question only. They are the checks that the two scripts held before QUIZ-1203.",
+        "maxSetupSentences": 2,
+        "maxAnswerBandSpread": 1,
+        "bareQuestionWords": 8
+    },
+    "anyFormat": {
+        "about": "The longest question sentence that short-form-stats.mjs accepts. It is the 25 words of the Stem Rules.",
+        "maxQuestionSentenceWords": 25
+    },
+    "exceptions": []
+}

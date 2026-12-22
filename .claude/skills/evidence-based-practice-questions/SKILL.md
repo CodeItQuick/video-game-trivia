@@ -380,7 +380,8 @@ Check with
   `contested` may not key; `unsupported` may not be used at all.
 - **No `RawQuestion` schema change.** Traceability lives in the ledger's
   `Questions` column. The schema is `question`, `a`, `b`, `c`, `e`, `mmr`,
-  `tags`, `explanation` and `setup`. `setup` holds the scenario a question asks about, so
+  `tags`, `explanation`, `setup` and `format`. `format` names the word budget of
+  the question, and `sharpening-quiz-questions` owns it. `setup` holds the scenario a question asks about, so
   the stem can stay one sentence; banks that keep the scenario in the stem simply
   omit it. `sharpening-quiz-questions` owns when to use it.
 - **`domain/src` is the source.** `server/src/domain/dist/` changes only by

@@ -143,13 +143,58 @@ Four rules, drawn from the ASD-STE100 style this repo uses elsewhere:
 
 A gloss required by Hard Constraint 2 still belongs in the stem. Give it its own sentence rather than bolting it onto the scenario.
 
+## Three Formats
+
+A question has one of three formats. Pick the format that the objective needs
+before you write. The gates then measure the question against that format.
+
+| Format | Use it when | Setup words | Words in each answer | Total words |
+|---|---|---|---|---|
+| Short form | The answer is one action or one magnitude | 22, at most 35 | 1 to 5, at most 8 | 50, at most 75 |
+| Standard | An answer needs a clause to mean one thing | 35, at most 60 | 3 to 10, at most 15 | 80, at most 120 |
+| Scenario | The answer depends on several facts of a workplace case | 60, at most 100 | 3 to 15, at most 25 | 120, at most 180 |
+
+The first number is the recommended value. A question past it gets a warning,
+and the command exits 0. The second number is the maximum. A question past it
+gets a flag, and the command exits 1. For a flag, shorten the question, give it a
+wider format, or record an exception with its reason in the `exceptions` list of
+`scripts/word-budgets.json`. That file holds every number of this table, and
+`question-friction.mjs` and `short-form-stats.mjs` read it. The total counts the
+setup, the question and the four answers. It leaves out the explanation, the
+citations and the intent.
+
+State the format in the question: `format: 'standard'` or `format: 'scenario'`.
+A question with no `format` is measured as short form when each answer has three
+words or fewer, and as standard if not.
+
+**Do not pick the short form to make a question short.** `It improves,
+imperfectly` has three words and no clear meaning. If an answer needs 12 words to
+mean one thing, use the standard format and write the 12 words.
+
+```
+format:   'standard',
+setup:    'A flaky test passes and fails on the same code. Each night, your team
+           can run a flaky-test detector on only one part of the suite.'
+question: 'Where does the detector find the most flaky tests?'
+a: 'The tests that take the longest to run'
+b: 'The tests that are the oldest in the suite'
+c: 'The tests that a recent commit added or changed'
+e: 'The tests that cover the most code'
+```
+
+`examples/formats.ts` holds this example, a scenario example and the three
+short-form shots, in a form that the gates read. Each one passes the gates of its
+format. Short form: `short-form-stats.mjs` and `question-friction.mjs`. Standard
+and scenario: those two, and `answer-length-stats.mjs`, `option-parallelism.mjs`
+and `stem-stats.mjs`.
+
 ## Short-Form Rules
 
-Some banks use the short form: **`setup` carries the scenario, `question` is one sentence, and every answer is one to three words.** `domain/src/software-testing-questions/junior-tester.ts` is the reference. Gate it with `scripts/short-form-stats.mjs`; the three prose gates above do not apply, because at three words voice, connector and length deviation stop existing.
+In the short form, **`setup` carries the scenario, `question` is one sentence, and every answer is one to five words.** Without `format: 'short'`, the gates read a question as short form only when each answer has three words or fewer. `domain/src/software-testing-questions/junior-tester.ts` is the reference. Gate it with `scripts/short-form-stats.mjs`; the three prose gates above do not apply, because at three words voice, connector and length deviation stop existing.
 
 The failure mode this form actually has is **two options that mean the same thing**, so the question has no single answer. Five rules:
 
-1. **Two answer shapes only.** *Next move* — the answer is a 1-3 word action. *Calibration* — the answer is a magnitude. Both still measure how far a belief sits from the research findings, which prose distractors used to carry.
+1. **Two answer shapes only.** *Next move* — the answer is an action of 1 to 5 words. *Calibration* — the answer is a magnitude. Both still measure how far a belief sits from the research findings, which prose distractors used to carry.
    - Valid: `Quarantine the test` (next move), `About a quarter` (calibration).
    - Invalid: `It depends on context`, which is not an action and not a magnitude.
 2. **Never a pure vocabulary item.** "Which term is this?" is what the short form degrades into if unwatched. Symptom-to-cause is allowed only when all four cause names are genuinely disjoint.
@@ -190,7 +235,7 @@ two questions share a byte-identical stem, and short generic stems collide easil
 
 ### 3. Rewrite all four options
 
-1-3 words, in one of the two shapes from Rule 1.
+1 to 5 words, in one of the two shapes from Rule 1.
 
 ### 4. Rewrite `explanation` from the keyed claim
 
@@ -258,13 +303,16 @@ Gate it with `scripts/question-friction.mjs`. It measures the half of the
 question `short-form-stats.mjs` ignores: the words read before an option means
 anything.
 
-| Field | Budget |
+| Field | Budget of the short form |
 |---|---|
-| `setup` | at most 2 sentences, at most 22 words |
+| `setup` | at most 2 sentences. 22 words recommended, at most 35 |
 | `question` | one sentence, at most 10 words |
-| `setup` + `question` | at most 30 words |
-| each option | 1-3 words, band spread at most 1 (`short-form-stats.mjs`) |
-| total displayed | at most 42 words |
+| each answer | 1 to 5 words recommended, at most 8. Band spread at most 1 (`short-form-stats.mjs`) |
+| `setup`, `question` and answers together | 50 words recommended, at most 75 |
+
+Every number is in `scripts/word-budgets.json`. The two scripts read that file
+and hold no number of their own. The Three Formats section gives the budgets of
+the standard and the scenario format.
 
 The budget is read off `junior-tester.ts` and `mid-tester.ts`, the two files
 already in the short form and already comfortable to read, rather than chosen:
@@ -289,16 +337,17 @@ budget is spent on the questions worth saving.
 **Keep** — inside budget already. Touch nothing. A question that passes is not an
 invitation to improve it.
 
-**Reword** — the scenario survives being retold in 22 words, and the answer is
-still one thing after the options shrink to three words. Split into `setup` plus
-a one-sentence stem, then rewrite all four options.
+**Reword** — the scenario fits the setup budget of a format, and the answer is
+still one thing at the answer length of that format. Split into `setup` plus a
+one-sentence stem, then rewrite all four options. If the scenario needs its
+qualifiers, or an answer needs a clause, use the standard or the scenario format.
+Do not cut a fact that the answer needs.
 
 **Replace** — overwrite the index with a new question. Any one of these is enough:
 
-- The scenario needs its qualifiers to make sense. If a gloss is load-bearing and
-  cannot be cut, the question cannot reach the budget. `staff-tester.ts#4` spends
-  its opening sentence defining "race condition" before the scenario starts.
-- Two options stay defensible at three words. `short-form-stats.mjs` catches the
+- The scenario does not fit the scenario format, which is the widest of the
+  three.
+- Two options stay defensible at the answer length of the format. `short-form-stats.mjs` catches the
   synonym pairs it knows; a pair it does not know still ruins the question.
 - The stem asks two things at once, so no single short answer is right.
 - The question keys nothing and tests nothing the evidence speaks to.

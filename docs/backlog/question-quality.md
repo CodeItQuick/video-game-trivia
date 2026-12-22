@@ -359,7 +359,21 @@ clear.
 script still warns when a short-form question grows.
 
 ### QUIZ-1203 · Read the word budgets of three formats from one file
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22.
+`.claude/skills/sharpening-quiz-questions/scripts/word-budgets.json` holds the table,
+and `word-budgets.mjs` reads it for `question-friction.mjs` and `short-form-stats.mjs`.
+A value past a recommended budget is a warning with exit 0. A value past a maximum is a
+flag with exit 1, and the `exceptions` list of the file records an exception.
+`RawQuestion` has an optional `format` field that no player receives. A run on all 31
+bank folders added no flag. It removed 6,022 flags, each of one of seven kinds: an
+answer past three words, an answer shape or a word band on a question that is now
+standard, a bare stem on a standard question, a setup of 23 to 35 words, a stem of 11 to
+25 words on a standard question, and the old 30-word sum of setup and stem. The file
+also holds four budgets that are not in the table: the question words of each format,
+and the sentence, band and bare-stem limits of the short form. These are the old
+constants. `examples/formats.ts` holds five worked examples, and the tests run the gates
+on them.
 **Discovered by:** the user's specification on 2026-12-21, section E90.1. The
 budget is a set of constants in `question-friction.mjs` and `short-form-stats.mjs`
 today.
@@ -1768,7 +1782,7 @@ one is written.
 | QUIZ-1200 | Measure the deterministic checks against the set | E101 Question Quality Regression Suite | P1 | No |
 | QUIZ-1201 | Measure the semantic review against the set | E101 Question Quality Regression Suite | P1 | No |
 | QUIZ-1202 | Measure reported confusion before and after | E101 Question Quality Regression Suite | P2 | No |
-| QUIZ-1203 | Read the word budgets of three formats from one file | E90 Improve Question Readability and Natural Language | P0 | No |
+| QUIZ-1203 | Read the word budgets of three formats from one file | E90 Improve Question Readability and Natural Language | P0 | Yes |
 | QUIZ-1204 | Write the natural language and terminology rules, each with a pass and a fail | E90 Improve Question Readability and Natural Language | P0 | No |
 | QUIZ-1205 | Write the structure rules: one task, stated limits, clear without the answers | E90 Improve Question Readability and Natural Language | P0 | No |
 | QUIZ-1206 | Decide how a question keeps its identity after a rewording | E91 Learning Objectives and Question Intent | P0 | No |
