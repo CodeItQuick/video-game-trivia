@@ -83,7 +83,7 @@ request that the guardrail allowed.
   - Valid: `'The 95th percentile latency increased from 200 ms to 900 ms.'`
   - Invalid: `'Performance became worse.'`
 - An optimization question states the objective.
-  - Valid: `'Which change most reduces the cost of each request, if latency can increase?'`
+  - Valid: `setup: 'The service can respond more slowly.'` then `question: 'Which change most reduces the cost of each request?'`
   - Invalid: `'Which change optimizes the service?'`
 
 A benchmark is a baseline too. Name the benchmark and say what it measures.
