@@ -14,7 +14,8 @@ const intent = {
     essentialContext: ['the test passes alone'],
     evidenceClaimIds: ['area-1'],
 };
-const claims = new Set(['area-1', 'area-2']);
+// area-2 has no source, as each folklore claim has none.
+const claims = new Map([['area-1', ['[1]']], ['area-2', []]]);
 const folkloreA = {
     optionId: 'a', misconception: 'The runner decides the result', whyPlausible: 'The failure shows only in the suite',
     whyIncorrect: 'The runner runs each test the same way', evidenceClaimId: 'area-2',
@@ -183,14 +184,38 @@ describe('intentProblems', () => {
     });
 
     it('reports a claim that the ledger of the area does not hold', () => {
-        const question = { ...which, intent: { ...intent, evidenceClaimIds: ['area-2', 'area-9', 'other-1'] } };
+        const question = { ...which, intent: { ...intent, evidenceClaimIds: ['area-1', 'area-9', 'other-1'] } };
 
         const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [other, question] }], claims);
 
         expect(problems).toEqual([
-            "x-questions/a.ts #2: the claim 'area-9' is not in the ledger of the area",
-            "x-questions/a.ts #2: the claim 'other-1' is not in the ledger of the area",
+            "QQ029 x-questions/a.ts #2: the claim 'area-9' is not in the ledger of the area",
+            "QQ029 x-questions/a.ts #2: the claim 'other-1' is not in the ledger of the area",
         ]);
+    });
+
+    it('reports a claim that has no source, when it is the evidence of the key', () => {
+        const question = { ...which, intent: { ...intent, evidenceClaimIds: ['area-2'] } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual(["QQ029 x-questions/a.ts #1: the claim 'area-2' names no source in the ledger"]);
+    });
+
+    it.each(['evidence-interpretation', 'research-calibration'])('reports a question of the type %s that names no claim', assessmentType => {
+        const question = { ...which, intent: { ...intent, assessmentType, evidenceClaimIds: [] } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual([`QQ029 x-questions/a.ts #1: the assessmentType is '${assessmentType}', and the intent names no claim`]);
+    });
+
+    it('reports nothing for a question of another type that names no claim', () => {
+        const question = { ...which, intent: { ...intent, evidenceClaimIds: [] } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual([]);
     });
 });
 
@@ -272,14 +297,22 @@ describe('intentProblems of the distractors', () => {
         ['no source', { ...inventedB, isInvented: false }, "the rationale of the answer 'b' names no claim and is not marked isInvented"],
         ['neither source field', { ...inventedB, isInvented: undefined }, "the rationale of the answer 'b' names no claim and is not marked isInvented"],
         ['two sources', { ...folkloreA, isInvented: true }, "the rationale of the answer 'a' is marked isInvented and names the claim 'area-2'"],
-        ['an unknown claim', { ...folkloreA, evidenceClaimId: 'area-9' }, "the rationale of the answer 'a' names the claim 'area-9', which is not in the ledger of the area"],
-        ['an empty claim', { ...folkloreA, evidenceClaimId: '' }, "the rationale of the answer 'a' names the claim '', which is not in the ledger of the area"],
     ])('reports a rationale with %s', (_name, distractor, problem) => {
         const question = { ...which, intent: { ...intent, distractors: [distractor] } };
 
         const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
 
         expect(problems).toEqual([`x-questions/a.ts #1: ${problem}`]);
+    });
+
+    it.each(['area-9', ''])('reports a rationale with the unknown claim %j', evidenceClaimId => {
+        const question = { ...which, intent: { ...intent, distractors: [{ ...folkloreA, evidenceClaimId }] } };
+
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual([
+            `QQ029 x-questions/a.ts #1: the rationale of the answer 'a' names the claim '${evidenceClaimId}', which is not in the ledger of the area`,
+        ]);
     });
 
     it('reports a second rationale for one answer', () => {

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Fails the domain build when a bank breaks an id rule of ADR 0006 (QUIZ-1262)
-// or holds an intent that is not valid (QUIZ-1207).
+// or holds an intent that is not valid (QUIZ-1207), such as one that names a claim
+// that is not in the ledger (rule QQ029, QUIZ-1225).
 //
 // With `--since <git ref>` it also runs rules QQ027 and QQ028: a bank question that is new
 // or changed since the branch left that ref must state a learning objective,
@@ -33,12 +34,16 @@ function git(gitArguments: string[]): string {
 
 const withoutCarriageReturns = (value: string): string => value.replaceAll('\r\n', '\n');
 
-function claimIdsOf(folder: string): Set<string> {
+/**
+Each claim of the ledger of the area, with the source numbers that it cites.
+*/
+function claimSourcesOf(folder: string): Map<string, string[]> {
     const area = folder.replace(BANK_FOLDER, '').replaceAll('-', '_');
     const ledger = path.join(LEDGERS, `${area}.md`);
-    if (!existsSync(ledger)) {return new Set();}
-    const rows = readFileSync(ledger, 'utf8').matchAll(new RegExp(String.raw`^\| (${area}-\d+) \|`, 'gm'));
-    return new Set([...rows].map(row => row[1]));
+    if (!existsSync(ledger)) {return new Map();}
+    const rows = readFileSync(ledger, 'utf8').matchAll(new RegExp(String.raw`^\| (${area}-\d+) \|.*`, 'gm'));
+    // The cells: an empty one, the id, the claim, the grade, the boundary, the sources.
+    return new Map([...rows].map(row => [row[1]!, row[0].split('|', 6)[5]?.match(/\[\d+\]/g) ?? []]));
 }
 
 /**
@@ -96,7 +101,7 @@ for (const folder of folders) {
         .filter(name => name.endsWith('.ts'))
         .map(name => ({ file: `${folder}/${name}`, questions: questionsOf(path.join(SRC, folder, name)) }));
     questionCount += files.reduce((sum, one) => sum + one.questions.length, 0);
-    problems.push(...idProblems(files), ...intentProblems(files, claimIdsOf(folder)));
+    problems.push(...idProblems(files), ...intentProblems(files, claimSourcesOf(folder)));
     if (!since) {continue;}
     for (const one of files) {
         if (one.questions.length === 0) {continue;}
