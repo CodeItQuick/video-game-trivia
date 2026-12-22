@@ -1,4 +1,5 @@
 // Prepares and checks the evidence scope review of the questions of one bank file. QUIZ-1225.
+// QUIZ-1227 adds the design of the research and five ways to overstate a finding.
 //
 //   node .claude/skills/reviewing-question-clarity/scripts/evidence-scope.mjs --prepare <bank file> --out <folder> [--only 3,7]
 //   node .claude/skills/reviewing-question-clarity/scripts/evidence-scope.mjs <folder>
@@ -9,7 +10,8 @@
 // question with the role `key`. A question with no claim is reported and not reviewed.
 //
 // The second form checks one scope-reviews/<position>.json for each question, writes
-// scope-results.json, and exits 1 when a question goes outside its evidence.
+// scope-results.json, and exits 1 when a question goes outside its evidence or overstates it
+// materially.
 //
 // scope.json shows the key, so no blind reviewer reads it. This script reads and
 // writes no file of the blind review.
@@ -24,9 +26,12 @@ import { readEach, schemaProblems } from './review-schema.mjs';
 
 const LEDGERS = fileURLToPath(new URL('../../../../docs/research/practice/', import.meta.url));
 
-export const SCOPE_PROMPT_VERSION = 'evidence-scope-brief-1';
+export const SCOPE_PROMPT_VERSION = 'evidence-scope-brief-2';
 export const ASPECTS = ['population', 'conditions', 'outcome', 'direction', 'limits', 'certainty'];
 export const STANDINGS = ['match', 'wider', 'different'];
+export const DESIGNS = ['experimental', 'observational', 'benchmark', 'mixed', 'unknown'];
+export const OVERSTATEMENTS = ['cause', 'individual', 'likelihood', 'diagnosis', 'generalization'];
+export const SEVERITIES = ['none', 'minor', 'material'];
 
 const text = { type: 'string', minLength: 1 };
 
@@ -50,8 +55,28 @@ export const SCOPE_SCHEMA = {
                 },
             },
         },
+        design: {
+            type: 'object',
+            properties: { kind: { type: 'string', enum: DESIGNS }, basis: text },
+        },
+        overstatements: {
+            type: 'array',
+            items: {
+                type: 'object',
+                properties: {
+                    kind: { type: 'string', enum: OVERSTATEMENTS },
+                    inQuestion: text,
+                    inEvidence: text,
+                    severity: { type: 'string', enum: SEVERITIES },
+                    explanation: text,
+                    suggestedFix: { type: 'string' },
+                },
+            },
+        },
     },
 };
+
+const isSameSet = (given, all) => given.toSorted().join() === all.toSorted().join();
 
 /** `ai_code_review-69` -> `ai_code_review`. */
 const areaOf = claimId => claimId.replace(/-\d+$/, '');
@@ -100,19 +125,32 @@ export function scopeProblems(review, question) {
         problems.push(`review.questionKey is '${review.questionKey}', and the question has '${question.questionKey}'`);
     }
     const checked = review.checks.map(one => one.aspect);
-    if (checked.toSorted().join() !== ASPECTS.toSorted().join()) {
+    if (!isSameSet(checked, ASPECTS)) {
         problems.push(`review.checks has '${checked.join()}', not each of '${ASPECTS.join()}' one time`);
+    }
+    const kinds = review.overstatements.map(one => one.kind);
+    if (!isSameSet(kinds, OVERSTATEMENTS)) {
+        problems.push(`review.overstatements has '${kinds.join()}', not each of '${OVERSTATEMENTS.join()}' one time`);
     }
     const withoutFix = review.checks.filter(one => one.standing !== 'match' && one.suggestedFix.trim() === '');
     problems.push(...withoutFix.map(one => `review names no fix for the ${one.aspect}, which is ${one.standing}`));
+    const overstatedWithoutFix = review.overstatements.filter(one => one.severity !== 'none' && one.suggestedFix.trim() === '');
+    problems.push(...overstatedWithoutFix.map(one => `review names no fix for the ${one.kind}, which is ${one.severity}`));
     return problems;
 }
 
-/** One result row for each reviewed question. One aspect that is no match fails the question. */
+/**
+ * One result row for each reviewed question. One aspect that is no match fails the question,
+ * and so does one material overstatement. A minor overstatement is a note.
+ */
 export function scopeResults(questions, reviews) {
     return questions.map(({ position, questionKey: key, claims }) => {
-        const flags = reviews[position].checks.filter(one => one.standing !== 'match');
-        return { position, questionKey: key, claimIds: claims.map(one => one.id), passes: flags.length === 0, flags };
+        const { checks, design, overstatements } = reviews[position];
+        const flags = checks.filter(one => one.standing !== 'match');
+        const overstated = overstatements.filter(one => one.severity === 'material');
+        const notes = overstatements.filter(one => one.severity === 'minor');
+        const passes = flags.length === 0 && overstated.length === 0;
+        return { position, questionKey: key, claimIds: claims.map(one => one.id), design, passes, flags, overstated, notes };
     });
 }
 
@@ -169,9 +207,12 @@ function check(folder) {
     const results = scopeResults(questions, values);
     save(join(folder, 'scope-results.json'), { bank, file: bankFile, promptVersion: SCOPE_PROMPT_VERSION, withoutClaim, results });
     for (const row of results) {
-        console.log(`#${row.position}  ${row.passes ? 'passes' : 'fails'}  ${row.claimIds.join(', ')}`);
+        console.log(`#${row.position}  ${row.passes ? 'passes' : 'fails'}  ${row.claimIds.join(', ')}  ${row.design.kind}`);
         for (const { aspect, standing, explanation, suggestedFix } of row.flags) {
             console.log(`      ${aspect} is ${standing}: ${explanation} Fix: ${suggestedFix}`);
+        }
+        for (const { kind, severity, explanation, suggestedFix } of [...row.overstated, ...row.notes]) {
+            console.log(`      ${kind} is overstated, ${severity}: ${explanation} Fix: ${suggestedFix}`);
         }
     }
     const failed = results.filter(row => !row.passes).length;

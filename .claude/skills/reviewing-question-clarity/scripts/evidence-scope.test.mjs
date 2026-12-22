@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { ASPECTS, evidenceOf, scopeProblems, scopeQuestion, scopeResults } from './evidence-scope.mjs';
+import { ASPECTS, evidenceOf, OVERSTATEMENTS, scopeProblems, scopeQuestion, scopeResults } from './evidence-scope.mjs';
 
 const SCRIPT = fileURLToPath(new URL('./evidence-scope.mjs', import.meta.url));
 const REVIEWED = fileURLToPath(new URL('../../../../docs/question-quality/fixtures/reviewed-questions.ts', import.meta.url));
@@ -23,9 +23,18 @@ const RAW = { setup: 'The change is large.', question: 'What is likely?', a: 'on
 const QUESTION = { position: 2, questionKey: 'second', claims: [{ id: 'demo_area-1' }] };
 
 const matching = aspect => ({ aspect, inQuestion: 'A large change', inEvidence: 'Large changes', standing: 'match', explanation: 'The same.', suggestedFix: '' });
-const MATCH = { questionKey: 'second', promptVersion: 'evidence-scope-brief-1', checks: ASPECTS.map(matching) };
+const unstated = kind => ({ kind, inQuestion: 'Reviewers miss defects', inEvidence: 'Reviewers missed defects', severity: 'none', explanation: 'The same.', suggestedFix: '' });
+const MATCH = {
+    questionKey: 'second',
+    promptVersion: 'evidence-scope-brief-2',
+    checks: ASPECTS.map(matching),
+    design: { kind: 'observational', basis: 'One company' },
+    overstatements: OVERSTATEMENTS.map(unstated),
+};
 const withCheck = fields => ({ ...MATCH, checks: MATCH.checks.map(one => (one.aspect === fields.aspect ? { ...one, ...fields } : one)) });
+const withOverstatement = fields => ({ ...MATCH, overstatements: MATCH.overstatements.map(one => (one.kind === fields.kind ? { ...one, ...fields } : one)) });
 const WIDER = withCheck({ aspect: 'population', standing: 'wider', explanation: 'The study read one company.', suggestedFix: 'Name the company.' });
+const CAUSE = withOverstatement({ kind: 'cause', severity: 'material', explanation: 'An association is stated as a cause.', suggestedFix: 'Say what the study found.' });
 
 const folders = [];
 after(() => folders.forEach(folder => rmSync(folder, { recursive: true, force: true })));
@@ -97,7 +106,7 @@ test('the reviewer sees the key and the boundary, and not the explanation', () =
     });
 });
 
-test('a review of the six aspects has no problem', () => {
+test('a review of the six aspects and the five overstatements has no problem', () => {
     assert.deepEqual(scopeProblems(MATCH, QUESTION), []);
 });
 
@@ -113,6 +122,46 @@ test('a review with a missing aspect, a wrong key or no fix is refused', () => {
         "review.questionKey is 'third', and the question has 'second'",
         'review names no fix for the outcome, which is different',
     ]);
+});
+
+test('a review with a missing overstatement, or a material one with no fix, is refused', () => {
+    const fourWays = { ...MATCH, overstatements: MATCH.overstatements.slice(1) };
+    const noFix = withOverstatement({ kind: 'diagnosis', severity: 'material' });
+
+    const problems = [fourWays, noFix].flatMap(review => scopeProblems(review, QUESTION));
+
+    assert.deepEqual(problems, [
+        "review.overstatements has 'individual,likelihood,diagnosis,generalization', not each of 'cause,individual,likelihood,diagnosis,generalization' one time",
+        'review names no fix for the diagnosis, which is material',
+    ]);
+});
+
+test('a review with a design that is not one of the five is refused', () => {
+    const review = { ...MATCH, design: { kind: 'survey', basis: 'One company' } };
+
+    assert.deepEqual(scopeProblems(review, QUESTION), ["review.design.kind is 'survey', not one of 'experimental', 'observational', 'benchmark', 'mixed', 'unknown'"]);
+});
+
+test('a material overstatement fails a question whose six aspects match', () => {
+    const [row] = scopeResults([QUESTION], { 2: CAUSE });
+
+    assert.equal(row.passes, false);
+    assert.deepEqual(row.overstated.map(one => one.kind), ['cause']);
+});
+
+test('a minor overstatement is a note, and the question passes', () => {
+    const minor = withOverstatement({ kind: 'likelihood', severity: 'minor', suggestedFix: 'Say "usually".' });
+
+    const [row] = scopeResults([QUESTION], { 2: minor });
+
+    assert.equal(row.passes, true);
+    assert.deepEqual(row.notes.map(one => one.kind), ['likelihood']);
+});
+
+test('the result names the design of the research', () => {
+    const [row] = scopeResults([QUESTION], { 2: MATCH });
+
+    assert.deepEqual(row.design, { kind: 'observational', basis: 'One company' });
 });
 
 test('a question that is wider than its evidence fails, and a match passes', () => {
@@ -138,7 +187,7 @@ test('the check exits 1 with the reason for a question outside its evidence', ()
     const checked = run(folder);
 
     assert.equal(checked.stdout,
-        '#8  fails  ai_code_review-69\n' +
+        '#8  fails  ai_code_review-69  observational\n' +
         '      population is wider: The study read one company. Fix: Name the company.\n' +
         '1 question(s) reviewed, 1 outside the evidence, 0 with no claim\n');
     assert.equal(checked.status, 1);
@@ -150,8 +199,21 @@ test('the check exits 0 for a question inside its evidence', () => {
 
     const checked = run(folder);
 
-    assert.equal(checked.stdout, '#8  passes  ai_code_review-69\n1 question(s) reviewed, 0 outside the evidence, 0 with no claim\n');
+    assert.equal(checked.stdout, '#8  passes  ai_code_review-69  observational\n1 question(s) reviewed, 0 outside the evidence, 0 with no claim\n');
     assert.equal(checked.status, 0);
+});
+
+test('the check exits 1 with the reason for a material overstatement', () => {
+    const folder = preparedFolder();
+    answer(folder, CAUSE);
+
+    const checked = run(folder);
+
+    assert.equal(checked.stdout,
+        '#8  fails  ai_code_review-69  observational\n' +
+        '      cause is overstated, material: An association is stated as a cause. Fix: Say what the study found.\n' +
+        '1 question(s) reviewed, 1 outside the evidence, 0 with no claim\n');
+    assert.equal(checked.status, 1);
 });
 
 test('the check exits 1 while a review is missing, and writes no result', () => {
