@@ -12,7 +12,8 @@ const FIRST_TOPIC_COUNT = '#branch-llm-fundamentals .branch__topic-count';
 
 /**
  * Opens the last step of the first lesson of How LLMs Work, which completes it,
- * and waits for the completion to reach the server.
+ * and waits for the completion to reach the server. The request of step 1 can finish
+ * late, so the wait names the request that completes the lesson.
  */
 async function completeFirstLesson(page: Page) {
     await page.goto(`/?lessons=llm_fundamentals&track=${TRACK}`);
@@ -21,7 +22,7 @@ async function completeFirstLesson(page: Page) {
     await page.goto(firstHref!);
     const stepCount = await page.locator('.lesson-step-count').textContent();
     const lastStep = stepCount!.trim().split(' ').at(-1);
-    const completion = page.waitForResponse(response => response.url().includes('/progress') && response.request().method() === 'POST');
+    const completion = page.waitForResponse(response => response.url().includes('/progress') && response.request().postDataJSON()?.completed === true);
     await page.goto(`${firstHref}&step=${lastStep}`);
     await completion;
 }
