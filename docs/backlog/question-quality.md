@@ -313,6 +313,32 @@ apply to its work.
 
 ---
 
+### QUIZ-1263 · Two graders gave one question two verdicts on the same assertion
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the skill evaluation for QUIZ-1208 on 2026-12-22. The case
+`states-necessary-facts` of `sharpening-quiz-questions` got 6 of 6 in iteration 2 and
+5 of 6 in iteration 3.
+
+The runs of iterations 1, 2 and 3 each wrote the question `What does this result
+support?` for claim 1. The grader of iteration 2 passed the assertion that a reader
+"can tell with the answers hidden if it wants a decision, a prediction, a cause or a
+quantity". The grader of iteration 3 failed it, because the question wants a
+conclusion from evidence, and the assertion does not name that type. The skill has
+six assessment types, and the assertion and rule 3 of `references/structure-rules.md`
+name four tasks. So the grade of this assertion depends on the grader, and a real
+regression of that rule is not visible.
+
+**Value alone:** a failed assertion of this case means that the skill got worse.
+
+**Acceptance Criteria:**
+- The ticket says if `What does this result support?` obeys rule 3 of
+  `references/structure-rules.md`, with the reason
+- The assertion and the rule name the same tasks, and those tasks cover the
+  assessment type `evidence-interpretation`
+- Three fresh graders give the same verdict on the output of iteration 3
+
+---
+
 ## E101 — Question Quality Regression Suite
 
 A fixed set of good and bad questions shows whether a change to the tooling finds
@@ -752,7 +778,20 @@ one decision, and not on three guesses.
 ---
 
 ### QUIZ-1262 · Read an authored id as the key of a question
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** `b3f74057` on 2026-12-22. `RawQuestion` in
+`domain/src/questioners/tiered-questioner.ts` has an optional `id`, and `questionKey` in
+`domain/src/question-key.ts` answers the `id` when the question has one. `textKey` holds
+the old hash. `domain/tests/question-key.test.ts` holds the known key `hHVSnlBQnwde` for
+a question with no `id`. `npm run check-questions` runs in the domain build and fails on
+two equal ids in one bank, and on an `id` that is the text hash of a different question
+(`idProblems` in `domain/scripts/checks/question-check.ts`, with tests). The proof for
+the payload is in the domain: `getLastQuestionDetails()` has exactly six fields, and
+`domain/tests/game.test.ts` holds that list for a question with an `id`. The server
+copies named fields from that object, so no route test was added. Mutation of
+`question-key.ts`: 8 of 8 killed before, 13 of 13 after. `346bb4d1` and `de4c1dac` add
+`npm run check-questions -- --keys <bank file>`, which prints the key of each question.
+On the real banks: `11345 questions in 31 banks checked, 0 problem(s)`.
 **Depends on:** QUIZ-1206
 **Discovered by:** the acceptance of ADR 0006 on 2026-12-22. The ADR names a code
 change, and no ticket of E91 owned it. QUIZ-1208 cannot make a rewrite keep a key
@@ -774,7 +813,25 @@ of each player with that question.
 ---
 
 ### QUIZ-1207 · Give each new question a written intent that the player never receives
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** `b3f74057` on 2026-12-22. The intent is stored inside the question, as the
+optional field `intent` of `RawQuestion` in the bank file. That place survives an append
+because the intent moves with its question: no index and no key joins the two, so a new
+question after it changes nothing. `domain/src/question-intent.ts` holds the type and
+the six assessment types, and section 1 of
+`.claude/skills/sharpening-quiz-questions/references/intent-and-identity.md` documents
+each field. `intentProblems` in `domain/scripts/checks/question-check.ts` validates the
+schema in the domain build: an empty objective or audience, an assessment type that is
+not one of the six, an empty list entry, and a claim id that is not in
+`docs/research/practice/<area>.md`. The proof for the payload is in the domain: a
+`Question` that the questioner builds from a bank question with an intent has eight
+fields and none is the intent (`domain/tests/tiered-questioner.test.ts`), and
+`getLastQuestionDetails()` has exactly six fields (`domain/tests/game.test.ts`). The
+server reads only those two objects. Rule QQ027 is `changedWithoutObjective`, and it
+runs with `npm run check-questions -- --since <ref>`. It is not in the build, because
+E102 owns the gate. No bank question has an intent yet, and the 1300 domain tests pass.
+The folders `dev`, `dev_personality`, `leadership` and `work_style` have no ledger, so a
+claim id in an intent there is a problem.
 **Depends on:** QUIZ-1206
 **Discovered by:** the user's specification on 2026-12-21, section E91.1.
 
@@ -811,7 +868,24 @@ are the six of QUIZ-1235.
 ---
 
 ### QUIZ-1208 · Make a rewrite read the intent first, and keep it
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** `e1be8561` on 2026-12-22. `references/intent-and-identity.md` in
+`sharpening-quiz-questions` holds the rule, and `SKILL.md` names it in Language,
+Structure and Context and in steps 3 and 4 of Process. A pass reads the `intent` before
+it changes a word, or writes one from the old words. It keeps the objective, the
+necessary context, the assessment type and the tier, or reports the old value and the
+reason. It calls each edit cosmetic or material by the rule of ADR 0006. Before a
+cosmetic edit it pins the key in an `id`, which `npm run check-questions -- --keys <bank
+file>` prints. A material edit removes the `id` and asks for an evidence check when the
+correct answer or the claim changes, a review when the objective or the assessment type
+changes, and a check of the `:distractor` references when a wrong answer changes. A
+replacement gets a new intent, no `id`, and a new ledger reference. `SKILL.md` has 502
+lines. Evaluation in fresh agents (model sonnet, one run for each cell, a separate fresh
+grader for each run): the new case `evals/keeps-intent-on-rewrite` got 8 of 8 with the
+edit and 2 of 8 with the skill as it was before. The four older cases got 22 of 23 with
+the edit, against 23 of 23 before it. The one failed assertion is on a question sentence
+that all three iterations wrote, and QUIZ-1263 holds it. `validate-question-skills.mjs`
+prints `5 question skills checked, 0 problem(s)`.
 **Depends on:** QUIZ-1207, QUIZ-1262
 **Discovered by:** the user's specification on 2026-12-21, section E91.2. The
 fixture "Regenerated tests" of QUIZ-1198 is a question that left its evidence.
@@ -2063,8 +2137,8 @@ one is written.
 | QUIZ-1204 | Write the natural language and terminology rules, each with a pass and a fail | E90 Improve Question Readability and Natural Language | P0 | Yes |
 | QUIZ-1205 | Write the structure rules: one task, stated limits, clear without the answers | E90 Improve Question Readability and Natural Language | P0 | Yes |
 | QUIZ-1206 | Decide how a question keeps its identity after a rewording | E91 Learning Objectives and Question Intent | P0 | Yes |
-| QUIZ-1207 | Give each new question a written intent that the player never receives | E91 Learning Objectives and Question Intent | P0 | No |
-| QUIZ-1208 | Make a rewrite read the intent first, and keep it | E91 Learning Objectives and Question Intent | P0 | No |
+| QUIZ-1207 | Give each new question a written intent that the player never receives | E91 Learning Objectives and Question Intent | P0 | Yes |
+| QUIZ-1208 | Make a rewrite read the intent first, and keep it | E91 Learning Objectives and Question Intent | P0 | Yes |
 | QUIZ-1209 | Compare the objective that a reviewer infers with the written one | E91 Learning Objectives and Question Intent | P1 | No |
 | QUIZ-1210 | List the facts that an answer depends on, at authoring time | E92 Sufficient Context and Unambiguous Questions | P0 | Yes |
 | QUIZ-1211 | Make the review list each assumption and say which are missing | E92 Sufficient Context and Unambiguous Questions | P0 | No |
@@ -2115,4 +2189,5 @@ one is written.
 | QUIZ-1259 | Mutants of the budget gates pass their tests | E90 Improve Question Readability and Natural Language | P3 | No |
 | QUIZ-1260 | A prose question with no setup gets no flag for a stem that carries the scenario | E90 Improve Question Readability and Natural Language | P2 | No |
 | QUIZ-1261 | The workflow page routes work that its own rules do not fit | E89 Question Authoring Skill Maintenance | P3 | No |
-| QUIZ-1262 | Read an authored id as the key of a question | E91 Learning Objectives and Question Intent | P0 | No |
+| QUIZ-1262 | Read an authored id as the key of a question | E91 Learning Objectives and Question Intent | P0 | Yes |
+| QUIZ-1263 | Two graders gave one question two verdicts on the same assertion | E89 Question Authoring Skill Maintenance | P3 | No |
