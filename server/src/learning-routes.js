@@ -137,7 +137,11 @@ const wrongInSitting = (events, sessionId) =>
 
 const newestFirst = (first, second) => timeOf(second.lastWrong) - timeOf(first.lastWrong);
 
-const mistakeRow = mistake => ({
+/**
+One row of the list. `shown` is the wrong answer to draw: the last one, or the
+one of the sitting that the page is about.
+*/
+const mistakeRow = (mistake, shown = mistake.lastWrong) => ({
     questionerType: mistake.questionerType,
     questionKey: mistake.questionKey,
     branch: labelOf(mistake.questionerType),
@@ -147,19 +151,32 @@ const mistakeRow = mistake => ({
     wrongCount: mistake.wrongCount,
     lastWrongAt: mistake.lastWrong.answeredAt,
     correctedBy: mistake.correctedBy ?? absent,
-    isAnswerKnown: mistake.lastWrong.chosenAnswer !== null,
-    review: reviewOf(mistake.lastWrong)
+    isAnswerKnown: shown.chosenAnswer !== null,
+    review: reviewOf(shown)
 });
+
+/**
+The questions that can test an item now: from every open quiz that asked about
+it, and only from the ones in scope when a scope is given.
+*/
+const candidatesFor = (item, isLocked, inScope = () => true) => {
+    const places = (item.places ?? [item]).filter(place => !isLocked(place.questionerType) && inScope(place));
+    const types = new Set(places.map(place => place.questionerType));
+    return [...types].flatMap(questionerType => questionsFor({ ...item, questionerType }));
+};
+
+const isItemInScope = (item, inScope) => item.places.some(place => inScope(place));
 
 /**
 One question for each item, never the same one twice.
 */
-const chooseQuestions = (wanted, events) => {
+const chooseQuestions = (wanted, scope, { events, isLocked }) => {
+    const inScope = scopeFilter(scope);
     const lastSeen = new Map(events.map(event => [event.questionKey, timeOf(event)]));
     const used = new Set();
     const chosen = [];
     for (const { item, lastAskedKey } of wanted) {
-        const free = questionsFor(item).filter(entry => !used.has(entry.key));
+        const free = candidatesFor(item, isLocked, inScope).filter(entry => !used.has(entry.key));
         const entry = questionToAsk(free, lastAskedKey, lastSeen);
         if (!entry) {continue;}
         used.add(entry.key);
@@ -176,7 +193,7 @@ const wantedItems = (mode, scope, { events, mistakes, askable, canAsk }) => {
         open.sort(newestFirst);
         return open.map(mistake => ({ item: mistake, lastAskedKey: mistake.questionKey }));
     }
-    const items = askable.filter(item => inScope(item));
+    const items = askable.filter(item => isItemInScope(item, inScope));
     const ordered = mode === 'review'
         ? dueItems(items, Date.now())
         : items.toSorted((first, second) => first.lastReviewAt - second.lastReviewAt);
@@ -323,7 +340,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
         const events = withTexts(rows);
         const { items, delayedReviews } = reviewSchedule(events);
         // A claim with no question left, or in a locked branch, waits in the history.
-        const canAsk = item => !isLocked(item.questionerType) && questionsFor(item).length > 0;
+        const canAsk = item => candidatesFor(item, isLocked).length > 0;
         const askable = items.filter(item => canAsk({ ...item, questionKey: item.lastQuestionKey }));
         return { events, items, askable, delayedReviews, mistakes: mistakesOf(events), canAsk, isLocked };
     };
@@ -418,7 +435,8 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
                 },
                 found: found.length,
                 practicable: found.filter(mistake => isOpen(mistake) && canAsk(mistake)).length,
-                mistakes: page.map(mistake => mistakeRow(mistake)),
+                sessionLength: await sizeOf(undefined, playerId),
+                mistakes: page.map(mistake => mistakeRow(mistake, sitting ? events.find(event => event.sessionId === sitting && event.questionKey === mistake.questionKey) : undefined)),
                 filters: {
                     roles: roleTracks.map(({ id, label }) => ({ id, label })),
                     branches: branches.map(questionerType => ({ questionerType, label: labelOf(questionerType) })),
@@ -441,7 +459,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
 
             const limit = await sizeOf(size, playerId);
             const wanted = wantedItems(mode, scope ?? {}, learnerState).slice(0, limit);
-            const items = chooseQuestions(wanted, learnerState.events);
+            const items = chooseQuestions(wanted, scope ?? {}, learnerState);
             if (items.length === 0) {return reply.code(404).send({ error: 'There is nothing to practice here now' });}
 
             const id = `${mode}-${crypto.randomUUID()}`;
@@ -477,7 +495,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             const { playerId, session, learnerState } = found;
             const { questionKey, answerIndex } = request.body ?? {};
             const item = session.items.find(candidate => candidate.questionKey === questionKey);
-            const slot = item?.order[answerIndex];
+            const slot = Number.isSafeInteger(answerIndex) ? item?.order[answerIndex] : undefined;
             const progress = sessionProgress(session, learnerState);
             const answered = progress.answers.get(questionKey);
             const isAskable = item && !learnerState.isLocked(item.questionerType) && entryFor(item.questionerType, questionKey);
@@ -503,7 +521,8 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             const [openLesson, ...sessions] = await Promise.all([
                 openLessonOf(playerId, branches),
                 unfinishedSession(playerId, 'review', learnerState),
-                unfinishedSession(playerId, 'practice', learnerState)
+                unfinishedSession(playerId, 'practice', learnerState),
+                unfinishedSession(playerId, 'mixed', learnerState)
             ]);
 
             const now = Date.now();
@@ -581,7 +600,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             if (!playerId) {return reply;}
             const learnerState = await learnerOf(request, playerId);
             const inScope = scopeFilter(request.query);
-            const items = learnerState.askable.filter(item => inScope(item));
+            const items = learnerState.askable.filter(item => isItemInScope(item, inScope));
             const delayedReviews = learnerState.delayedReviews.filter(event => inScope(event));
             const now = Date.now();
             const timeZone = timeZoneOf(request.query.tz);
@@ -590,6 +609,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             const dueNow = dueItems(items, now).length;
             const streaks = recallStreaks(delayedReviews);
             const itemIds = new Set(items.map(item => item.itemId));
+            const reviewPlaces = learnerState.items.flatMap(item => item.places);
 
             const groups = new Map();
             for (const event of delayedReviews) {
@@ -608,6 +628,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             const difficult = items.filter(item => item.failures >= DIFFICULT_MISSES).toSorted((first, second) => second.failures - first.failures);
             return {
                 enough: ENOUGH_REVIEWS,
+                sessionLength: await sizeOf(undefined, playerId),
                 due: dueNow,
                 nextReviewAt: isoOrNull(nextReviewAfter(items, now)),
                 unfinished: await unfinishedSession(playerId, 'review', learnerState) ?? absent,
@@ -624,8 +645,8 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
                 history: sessions.values().toArray().toReversed().slice(0, HISTORY_LIMIT),
                 filters: {
                     roles: roleTracks.map(({ id, label }) => ({ id, label })),
-                    branches: [...new Set(learnerState.items.map(item => item.questionerType))].map(questionerType => ({ questionerType, label: labelOf(questionerType) })),
-                    topics: topicsOf(learnerState.items)
+                    branches: [...new Set(reviewPlaces.map(place => place.questionerType))].map(questionerType => ({ questionerType, label: labelOf(questionerType) })),
+                    topics: topicsOf(reviewPlaces)
                 }
             };
         });

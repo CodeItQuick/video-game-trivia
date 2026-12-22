@@ -56,6 +56,22 @@ describe('GET /api/mistakes', () => {
         expect(review.userAnswerIndex).not.toBe(review.correctAnswerIndex);
     });
 
+    it('shows the answer of the sitting asked for, and not a later one', async () => {
+        await seedAnswer('two-answers', 'no-such-key', { sessionId: 'the-quiz', chosenAnswer: 'Quiz choice', answeredAt: '2026-06-01T00:00:00.000Z' });
+        await seedAnswer('two-answers', 'no-such-key', { sessionId: 'the-practice', chosenAnswer: 'Practice choice', answeredAt: '2026-06-02T00:00:00.000Z' });
+
+        const { mistakes } = await mistakesOf('two-answers', '&sitting=the-quiz');
+        const [{ review }] = mistakes;
+        expect(review.answers[review.userAnswerIndex]).toBe('Quiz choice');
+    });
+
+    it('sends the session length that the player saved', async () => {
+        await learnerOfApp().changeSettings('short-sessions', { sessionLength: 5 });
+
+        const { sessionLength } = await mistakesOf('short-sessions');
+        expect(sessionLength).toBe(5);
+    });
+
     it('shows the stored text of a question that left the bank', async () => {
         await seedAnswer('old-timer', 'no-such-key');
 
@@ -238,6 +254,16 @@ describe('a practice session', () => {
         expect(status).toBe(400);
     });
 
+    it.each(['length', 'map', 4, 1.5])('refuses the answer index %s', async answerIndex => {
+        const player = `odd-index-${answerIndex}`;
+        await seedAnswer(player, SAMPLING_QUESTION);
+        const id = await startedId(player, { mode: 'practice' });
+        const { question } = await practiceOf(player, id);
+
+        const { status } = await postJson(server.app, `/api/practice/${id}/answers?player_id=${player}`, { questionKey: question.key, answerIndex });
+        expect(status).toBe(400);
+    });
+
     it('is not found by another player', async () => {
         await seedAnswer('owner', SAMPLING_QUESTION);
         const id = await startedId('owner', { mode: 'practice' });
@@ -303,6 +329,15 @@ describe('a review session', () => {
 
         const { totals } = await mistakesOf('retainer');
         expect(totals).toEqual({ all: 1, unresolved: 0, corrected: 0, retained: 1 });
+    });
+
+    it('keeps a claim of two quizzes in the review of both', async () => {
+        const shared = { claimId: 'system_design-02', questionerType: 'software-testing', topic: 'Test Design', answeredAt: '2026-06-01T00:00:00.000Z' };
+        await seedAnswer('two-quizzes', 'first-key', shared);
+        await seedAnswer('two-quizzes', 'second-key', { ...shared, questionerType: 'system-design', answeredAt: '2026-06-02T00:00:00.000Z' });
+
+        const { body } = await start('two-quizzes', { mode: 'review', scope: { type: 'software-testing' } });
+        expect(body.total).toBe(1);
     });
 
     it('asks nothing about a claim that has no question left, and keeps its history', async () => {

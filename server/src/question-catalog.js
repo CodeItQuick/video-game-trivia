@@ -12,6 +12,7 @@ Folklore, holds nothing here, so its questions can be read again and not
 practiced.
 */
 const banks = new Map();
+const NO_BANK = { byKey: new Map(), byClaim: new Map() };
 
 /**
 The slots of a question that a player sees. Slot 2 is the right one.
@@ -24,7 +25,9 @@ const claimOf = question => question.citations().find(citation => citation.role 
 function bankFor(questionerType) {
     const cached = banks.get(questionerType);
     if (cached) {return cached;}
-    const questions = REGISTERED_QUESTIONER_TYPES.includes(questionerType) ? bankQuestions(questionerType) ?? [] : [];
+    // Not cached: the name can come from a request, and the cache never shrinks.
+    if (!REGISTERED_QUESTIONER_TYPES.includes(questionerType)) {return NO_BANK;}
+    const questions = bankQuestions(questionerType) ?? [];
     const byKey = new Map();
     const byClaim = new Map();
     for (const question of questions) {

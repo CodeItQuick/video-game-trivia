@@ -63,6 +63,16 @@ describe('GET /api/answer-question and the history', () => {
         expect(events).toEqual([]);
     });
 
+    it.each(['', '&answer_idx=6'])('adds no row for an answer that the question does not have: "%s"', async answer => {
+        const player = `no-answer${answer.length}`;
+        const { start } = await sitQuestions(server.app, `questioner_type=security&player_id=${player}`, 0);
+        await getJson(server.app, `/api/ask-question?session_id=${start.sessionId}`);
+        await getJson(server.app, `/api/answer-question?session_id=${start.sessionId}${answer}`);
+
+        const events = await eventsFor(player);
+        expect(events).toEqual([]);
+    });
+
     it.each(['work-style', 'leadership'])('adds no row for the %s survey', async survey => {
         await sitQuestions(server.app, `questioner_type=${survey}&player_id=${survey}-taker`, 1, 1);
 

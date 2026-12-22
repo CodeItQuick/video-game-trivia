@@ -321,6 +321,8 @@ async function recordHistory(sessionId, session, answerIndex, isCorrect) {
     if (!question || !session.playerId || SURVEY_TYPES.has(questionerType)) {return;}
 
     const { questionText, answers, correctAnswerIndex, setup } = session.game.getLastQuestionDetails();
+    // An index with no answer behind it is a bad request, not a wrong answer.
+    if (answers[answerIndex] === undefined) {return;}
     const event = {
         sessionId,
         questionerType,
@@ -329,7 +331,7 @@ async function recordHistory(sessionId, session, answerIndex, isCorrect) {
         topic: reportedTags(questionerType, question)[0] ?? absent,
         questionText,
         setup,
-        chosenAnswer: answers[answerIndex] ?? absent,
+        chosenAnswer: answers[answerIndex],
         correctAnswer: answers[correctAnswerIndex] ?? '',
         isCorrect,
         source: 'quiz'
@@ -1083,11 +1085,13 @@ fastify.get('/api/lessons/:id', async function (request, reply) {
     // QUIZ-1133. When this player completed the lesson, or null. A refused
     // token answers null, as for a guest who never read it.
     const reader = await resolvePlayer(request, tokens);
-    const completionTimes = reader.playerId && !reader.refused
-        ? await lessonProgress.completionTimesFor(reader.playerId, [lesson.id])
-        : {};
+    const [completionTimes, openedSteps] = reader.playerId && !reader.refused
+        ? await Promise.all([lessonProgress.completionTimesFor(reader.playerId, [lesson.id]), lessonProgress.stepsFor(reader.playerId, [lesson.id])])
+        : [{}, {}];
     const completedAt = completionTimes[lesson.id] ?? absent;
-    const lessonPage = { ...view, branchId: view.branchId ?? absent, trackId: view.trackId ?? absent, ...bossFight, nextLesson, completedAt };
+    // QUIZ-1186. Where a link with no step opens. A completed lesson opens at its start.
+    const step = completedAt ? absent : openedSteps[lesson.id] ?? absent;
+    const lessonPage = { ...view, branchId: view.branchId ?? absent, trackId: view.trackId ?? absent, ...bossFight, nextLesson, completedAt, step };
     reply.send(lessonPage);
 })
 const MAX_STEP = 100;

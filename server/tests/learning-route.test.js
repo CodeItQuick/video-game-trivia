@@ -72,6 +72,14 @@ describe('GET /api/learning', () => {
         expect([activities[0].sessionId, activities[0].reason]).toEqual([body.id, '1 question left of 2.']);
     });
 
+    it('offers an unfinished mixed review', async () => {
+        await seedAnswer('mixer', SAMPLING_QUESTION, { isCorrect: true });
+        const { body } = await postJson(server.app, '/api/practice?player_id=mixer', { mode: 'mixed' });
+
+        const { activities } = await learningOf('mixer');
+        expect([activities[0].sessionId, activities[0].title]).toEqual([body.id, 'Finish your mixed review']);
+    });
+
     it('sends the accuracy of the quizzes only', async () => {
         await seedAnswer('accurate', SAMPLING_QUESTION, { isCorrect: true });
         await seedAnswer('accurate', CONFIDENCE_QUESTION, { source: 'practice' });
@@ -128,6 +136,20 @@ describe('the lesson to continue', () => {
 
         const [listed, unopened] = await firstLessonsOf('lister');
         expect([listed.step, unopened.step]).toEqual([4, absent]);
+    });
+
+    it('is sent with its step by the lesson itself, until it is complete', async () => {
+        const [first] = await firstLessonsOf('returner');
+        const stepOf = async () => {
+            const lesson = await getJson(server.app, `/api/lessons/${first.id}?player_id=returner`);
+            return lesson.step;
+        };
+        await openStep('returner', first.id, 4);
+        const started = await stepOf();
+        await completeLessons(server.app, 'returner', [first.id]);
+        const completed = await stepOf();
+
+        expect([started, completed]).toEqual([4, absent]);
     });
 
     it.each([0, 1.5, '3', 101])('ignores the step %s', async step => {
