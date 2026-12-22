@@ -3,7 +3,7 @@
 // or holds an intent that is not valid (QUIZ-1207).
 //
 // With `--since <git ref>` it also runs rule QQ027: a bank question that is new
-// or changed since that ref must state a learning objective.
+// or changed since the branch left that ref must state a learning objective.
 //     npm run check-questions -- --since main
 //
 // With `--keys <bank file>` it prints the key of each question of that file, and
@@ -64,20 +64,26 @@ if (keysAt !== -1) {
         console.error(`--keys needs a bank file, and '${process.argv[keysAt + 1] ?? ''}' is not one`);
         process.exit(1);
     }
-    const numbered = questionsOfText(readFileSync(bankFile, 'utf8')).entries();
-    for (const [index, raw] of numbered) {console.log(`#${index + 1}  ${keyOf(raw)}  ${raw.question}`);}
+    const questions = questionsOfText(readFileSync(bankFile, 'utf8'));
+    if (questions.length === 0) {
+        console.error(`'${bankFile}' is not a bank: its default export must be a list of questions that each have an answer c`);
+        process.exit(1);
+    }
+    for (const [index, raw] of questions.entries()) {console.log(`#${index + 1}  ${keyOf(raw)}  ${raw.question}`);}
     process.exit(0);
 }
 
 const folders = readdirSync(SRC).filter(name => BANK_FOLDER.test(name));
 const sinceAt = process.argv.indexOf('--since');
-const since = sinceAt === -1 ? undefined : process.argv[sinceAt + 1];
+let since: string | undefined;
 if (sinceAt !== -1) {
+    const gitReference = process.argv[sinceAt + 1] ?? '';
+    // The merge base, so a question that the ref changed later is not a change of this branch.
     // A ref that git does not know gives each file an empty base, and then each question is a problem.
     try {
-        git(['rev-parse', '--verify', since + '^{commit}']);
+        since = git(['merge-base', gitReference, 'HEAD']).trim();
     } catch {
-        console.error(`--since needs a git ref, and '${since ?? ''}' is not one`);
+        console.error(`--since needs a git ref that shares history with HEAD, and '${gitReference}' is not one`);
         process.exit(1);
     }
 }
