@@ -109,6 +109,18 @@ describe('the history of an account', () => {
         expect([events.length, settings]).toEqual([1, { dailyTarget: 5 }]);
     });
 
+    it('stays when another account claims it', async () => {
+        trustLocalTenant();
+        const { fastify } = await readyApp();
+        const token = await signedTokenFor('auth0|attacker');
+        await seedAnswer('auth0|victim', SAMPLING_QUESTION);
+
+        const { status } = await postJson(fastify, '/api/claim', { playerId: 'auth0|victim' }, { authorization: `Bearer ${token}` });
+
+        const events = await eventsFor('auth0|victim');
+        expect([status, events.length]).toEqual([400, 1]);
+    });
+
     it('goes when the account is deleted', async () => {
         trustLocalTenant();
         const { fastify } = await readyApp();

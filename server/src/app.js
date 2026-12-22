@@ -573,6 +573,12 @@ fastify.post('/api/claim', async function (request, reply) {
 
     const account = identity.playerId;
     const browser = request.body?.playerId ?? request.query?.player_id;
+    // An id with a bar is an account, and only its own token can move it.
+    if (browser !== account && String(browser).includes('|')) {
+        reply.code(400);
+        reply.send({ error: 'Only the history of a browser can be claimed' });
+        return;
+    }
     const isSameAccount = browser === account;
     if (!browser || isSameAccount) {
         reply.send({ claimed: false });
