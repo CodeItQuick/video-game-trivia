@@ -143,12 +143,6 @@ test('a skill that does not exist is a problem', () => {
     ]);
 });
 
-test('a skill that a ticket makes later is not a problem', () => {
-    const root = repoWith(VALID.replace('keying-a-bank', 'reviewing-question-clarity'));
-
-    assert.deepEqual(checkSkill(root, 'demo'), []);
-});
-
 test('a path with a placeholder is not checked', () => {
     const root = repoWith(VALID.replace('scripts/count.mjs', 'docs/research/practice/<area>.md'));
 
@@ -169,7 +163,7 @@ test('the command exits 0 when each question skill is valid', () => {
     const run = spawnSync(process.execPath, [SCRIPT, '--root', root], { encoding: 'utf8' });
 
     assert.equal(run.status, 0);
-    assert.equal(run.stdout, '\n5 question skills checked, 0 problem(s)\n');
+    assert.equal(run.stdout, '\n6 question skills checked, 0 problem(s)\n');
 });
 
 test('the command exits 1 and names the file and the problem', () => {

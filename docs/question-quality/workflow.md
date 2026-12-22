@@ -35,8 +35,9 @@ review that asks for new words sends the question back to step 4.
 | 5 | No skill | The deterministic checks | One bank file or folder | A count of flags for each check | See the list below | Step 6 |
 | 6 | `reviewing-question-clarity` | The blind review of a question | The blind form of a question, with no key | A review with a verdict: keep, reword, replace or escalate | The review itself | Step 4 for a reword, or the end |
 
-`reviewing-question-clarity` does not exist yet. QUIZ-1222 makes it. Until then,
-step 5 is the last step, and a person reads the questions.
+`reviewing-question-clarity` gives each question to a fresh agent that does not
+know the key. QUIZ-1222 made it. Its reviews are in
+`docs/question-quality/reviews/`.
 
 `adding-a-quiz` is not on this route. It wires a bank into the app, and it does
 not change a question.

@@ -50,8 +50,7 @@ to a reviewed question. This skill is step 4.
 - **Input:** one bank file, and the claim that each question keys. `keying-a-bank-to-its-ledger` owns that link.
 - **Output:** the revised `RawQuestion` text of that file, and the gate counts before and after.
 - **Next:** the checks of step 5 on that page. After them comes the blind review of
-  `reviewing-question-clarity`. QUIZ-1222 makes that skill, so until it exists the
-  checks are the last step.
+  `reviewing-question-clarity`, which reads each new or changed question with no key.
 
 **When two rules conflict, `docs/question-quality/precedence.md` decides.** The
 order is: factual correctness, exactly one defensible answer, sufficient

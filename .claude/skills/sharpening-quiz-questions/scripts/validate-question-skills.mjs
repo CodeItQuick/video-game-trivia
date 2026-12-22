@@ -19,11 +19,8 @@ export const QUESTION_SKILLS = [
     'keying-a-bank-to-its-ledger',
     'converting-a-bank-to-categories',
     'research-backed-questions',
+    'reviewing-question-clarity',
 ];
-
-// A skill that a ticket makes later. Delete the name when the skill lands, and
-// add the skill to QUESTION_SKILLS.
-export const PLANNED_SKILLS = new Set(['reviewing-question-clarity']);
 
 const BLOCK_SCALAR = /^[|>][+-]?$/;
 const PLAIN_START = /^[[\]{},&*!|>'"%@`#]|^[-?:]\s/;
@@ -120,7 +117,7 @@ export function missingReferences(text, skillDir, root) {
     for (const [, name] of text.matchAll(SKILL_NAME)) {
         const isSkill = existsSync(join(root, '.claude', 'skills', name, 'SKILL.md'));
         const isBank = existsSync(join(root, 'domain', 'src', name));
-        if (!isSkill && !isBank && !PLANNED_SKILLS.has(name)) problems.add(`names the skill ${name}, which does not exist`);
+        if (!isSkill && !isBank) problems.add(`names the skill ${name}, which does not exist`);
     }
     return [...problems];
 }
