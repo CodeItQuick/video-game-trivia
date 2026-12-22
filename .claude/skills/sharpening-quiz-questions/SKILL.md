@@ -145,14 +145,15 @@ A gloss required by Hard Constraint 2 still belongs in the stem. Give it its own
 
 ## Language, Structure and Context
 
-Three reference files hold the rules for what a question says. **Read all three
-before you write or reword a question.** Each rule in them has one valid and one
-invalid example.
+Four reference files hold the rules for what a question says and what an edit
+keeps. **Read all four before you write or reword a question.** Each rule in them
+has one valid and one invalid example.
 
 | File | Read it for | The rules, in short |
 |---|---|---|
 | `references/language-rules.md` | The sentences | Complete sentences. No fragment made by compression, no double negative, no pronoun with two possible referents, no abbreviation that the audience does not know. One term for one thing. Each answer reads naturally after the question. A definition does not reveal the key. Behavior that a person can observe, and not an abstract noun. No lesson is necessary. |
 | `references/structure-rules.md` | What the question asks | The circumstances come first. One task and one objective. The question names the decision, prediction, diagnosis or measurement that it wants. It states the constraints that matter, and holds no second problem. It is clear with the answers hidden. Each sentence of a setup adds a fact. |
+| `references/intent-and-identity.md` | What an edit keeps | Read the `intent` of the question first, and write one from the old words if there is none. Keep the objective, the necessary context, the assessment type and the tier, or report the new value and the reason. Call each edit cosmetic or material. Before a cosmetic edit of the question or an answer, pin the key in an `id`. A material edit removes the `id` and asks for a new evidence check or review. |
 | `references/context-checklist.md` | The facts that the answer needs | The dates for a time order. The training cutoff for what a model knows. The version of an API, or the conditions of a system. What was recorded. The baseline, the measure or the objective. Answerable alone. No necessary fact first in the explanation. |
 
 No gate measures these rules. `It improves, imperfectly` passes each script and
@@ -481,8 +482,8 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 
 1. **Diagnose.** For a short-form file, run `short-form-stats.mjs` and `question-friction.mjs` (Three Formats lists the gates of each format). For a standard or scenario file, run those two and the three prose gates: `node scripts/answer-length-stats.mjs <file>` on the target file, then `node scripts/stem-stats.mjs <dir>` and `node scripts/option-parallelism.mjs <dir>` on its directory. The three measure the answers' length, the stems, and the answers' shape. A file can pass one and fail another badly, and fixing one gate is the usual way to break the next. Read 3-4 questions cold, asking: *could I guess the answer without knowing the material?* Note which dimensions above are failing.
 2. **Pick this pass's focus.** 2-3 dimensions, based on what's actually broken, not the full checklist every time.
-3. **Revise.** Read the three files of Language, Structure and Context first. Rewrite only what the chosen dimensions require, and keep each revised question inside those rules. Keep `mmr` and `tags` and the underlying topic/difficulty intent unless they're wrong. Keep `c` as the correct slot: the schema is fixed, the *content* isn't. Answer order is shuffled before display, so slot position itself isn't a leak; length and phrasing are.
-4. **Verify.** Re-run the length-stats script; confirm the flagged count dropped. Cold-read a sample again. For each question that you wrote or reworded, do two checks that no script does: cover the answers and say what the question asks (`references/structure-rules.md`, rule 5), and find in the setup each fact that the key needs (`references/context-checklist.md`).
+3. **Revise.** Read the four files of Language, Structure and Context first. For each question, read its `intent` before you change a word, or write one from the old words (`references/intent-and-identity.md`). Rewrite only what the chosen dimensions require, and keep each revised question inside those rules. Keep `mmr` and `tags` and the underlying topic/difficulty intent unless they're wrong. Keep `c` as the correct slot: the schema is fixed, the *content* isn't. Answer order is shuffled before display, so slot position itself isn't a leak; length and phrasing are.
+4. **Verify.** Re-run the length-stats script; confirm the flagged count dropped. Cold-read a sample again. For each question that you wrote or reworded, do two checks that no script does: cover the answers and say what the question asks (`references/structure-rules.md`, rule 5), and find in the setup each fact that the key needs (`references/context-checklist.md`). Then compare the result with the intent, say for each changed question if the edit is cosmetic or material, and run `npm run check-questions -- --since main` in `domain/`.
 5. **Repeat** for the next dimension set or move to the next file. Two to three passes per file is normal, since one giant pass tends to under-fix everything.
 6. If a question carries an `explanation`, re-read it against the revised answers. A rewrite that changes what `c` says leaves a stale explanation behind, which is worse than none.
 7. After all files in a directory are done, run this repo's standard domain check: `cd domain && npm test -- --run && npm run build && npm run lint` to confirm nothing broke the `RawQuestion` shape (`a`, `b`, `c`, `e`, `mmr`, and `tags.length >= 2`).
