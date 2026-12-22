@@ -717,7 +717,14 @@ check sees it.
 change is on record.
 
 ### QUIZ-1206 · Decide how a question keeps its identity after a rewording
-**Type:** Spike | **Priority:** P0
+**Type:** Spike | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `docs/adr/0006-pin-the-key-of-a-reworded-question.md` holds the
+decision: a question can carry an authored `id`, and the key is the `id` when there is
+one and the hash of the text when there is none. The ADR defines both kinds of edit with
+two bank examples each, the effect of each kind, the old result of a retired question,
+what QUIZ-226, QUIZ-247 and QUIZ-1169 still owe, and the cost, which is zero for the
+existing questions. The user accepted it on 2026-12-22. The ADR names a code change that
+no ticket owned, and QUIZ-1262 holds it.
 **Discovered by:** the user's specification on 2026-12-21, sections E91.1, E91.2,
 E96.5 and E103.3. A read of `content-database.md` found that the key is a hash of
 the text.
@@ -741,6 +748,28 @@ one decision, and not on three guesses.
 - It says what QUIZ-226, QUIZ-247 and QUIZ-1169 still owe after the decision
 - It gives the cost for the 11,638 existing questions
 - The user accepts the ADR
+
+---
+
+### QUIZ-1262 · Read an authored id as the key of a question
+**Type:** Feature | **Priority:** P0
+**Depends on:** QUIZ-1206
+**Discovered by:** the acceptance of ADR 0006 on 2026-12-22. The ADR names a code
+change, and no ticket of E91 owned it. QUIZ-1208 cannot make a rewrite keep a key
+before the domain reads an `id`.
+
+**Value alone:** an author who corrects the grammar of a question keeps the history
+of each player with that question.
+
+**Acceptance Criteria:**
+- `RawQuestion` has an optional `id`, and the key of a question is its `id` when it
+  has one
+- A question with no `id` keeps the key that it has today, and a test holds one
+  known key
+- The question payload and the answer route send no `id` field
+- A check fails the domain build when two questions of one bank share an `id`
+- The same check fails when an `id` equals the hash of a different question of
+  that bank
 
 ---
 
@@ -783,7 +812,7 @@ are the six of QUIZ-1235.
 
 ### QUIZ-1208 · Make a rewrite read the intent first, and keep it
 **Type:** Feature | **Priority:** P0
-**Depends on:** QUIZ-1207
+**Depends on:** QUIZ-1207, QUIZ-1262
 **Discovered by:** the user's specification on 2026-12-21, section E91.2. The
 fixture "Regenerated tests" of QUIZ-1198 is a question that left its evidence.
 
@@ -2033,7 +2062,7 @@ one is written.
 | QUIZ-1203 | Read the word budgets of three formats from one file | E90 Improve Question Readability and Natural Language | P0 | Yes |
 | QUIZ-1204 | Write the natural language and terminology rules, each with a pass and a fail | E90 Improve Question Readability and Natural Language | P0 | Yes |
 | QUIZ-1205 | Write the structure rules: one task, stated limits, clear without the answers | E90 Improve Question Readability and Natural Language | P0 | Yes |
-| QUIZ-1206 | Decide how a question keeps its identity after a rewording | E91 Learning Objectives and Question Intent | P0 | No |
+| QUIZ-1206 | Decide how a question keeps its identity after a rewording | E91 Learning Objectives and Question Intent | P0 | Yes |
 | QUIZ-1207 | Give each new question a written intent that the player never receives | E91 Learning Objectives and Question Intent | P0 | No |
 | QUIZ-1208 | Make a rewrite read the intent first, and keep it | E91 Learning Objectives and Question Intent | P0 | No |
 | QUIZ-1209 | Compare the objective that a reviewer infers with the written one | E91 Learning Objectives and Question Intent | P1 | No |
@@ -2086,3 +2115,4 @@ one is written.
 | QUIZ-1259 | Mutants of the budget gates pass their tests | E90 Improve Question Readability and Natural Language | P3 | No |
 | QUIZ-1260 | A prose question with no setup gets no flag for a stem that carries the scenario | E90 Improve Question Readability and Natural Language | P2 | No |
 | QUIZ-1261 | The workflow page routes work that its own rules do not fit | E89 Question Authoring Skill Maintenance | P3 | No |
+| QUIZ-1262 | Read an authored id as the key of a question | E91 Learning Objectives and Question Intent | P0 | No |

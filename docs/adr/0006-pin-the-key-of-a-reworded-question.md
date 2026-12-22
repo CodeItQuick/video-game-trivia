@@ -1,7 +1,6 @@
 # Pin the key of a question when its words change and its meaning does not
 
-**Status:** proposed on 2026-12-22 by QUIZ-1206. The user did not accept it yet.
-QUIZ-1207 and QUIZ-1208 wait for that answer.
+**Status:** accepted by the user on 2026-12-22. QUIZ-1206 proposed it.
 
 The key of a question is a hash of its stem and its answers
 (`domain/src/question-key.ts`). Each edit of those words gives a new key. The
