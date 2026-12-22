@@ -192,7 +192,7 @@ format:   'standard',
 setup:    'A flaky test passes and fails on the same code. Each night, your team
            can run a flaky-test detector on only one part of the suite.'
 question: 'Where does the detector find the most flaky tests?'
-a: 'The tests that take the longest to run'
+a: 'The tests that run on the slowest build agents'
 b: 'The tests that are the oldest in the suite'
 c: 'The tests that a recent commit added or changed'
 e: 'The tests that cover the most code'
