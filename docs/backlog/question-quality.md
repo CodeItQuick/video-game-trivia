@@ -1193,7 +1193,14 @@ documentation" of QUIZ-1198 shows what a category error costs.
 stands for.
 
 ### QUIZ-1212 · Give each distractor of a new question a rationale
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `8b098071` and `f4538796`. `DistractorIntent` in
+`domain/src/question-intent.ts` holds the shape, with `isInvented` for a belief that no
+ledger row documents. The build checks each field and claim id. Rule QQ028 of
+`npm run check-questions -- --since main` fails a new or changed question when `a`, `b` or
+`e` has no rationale, and it asks for a replacement when none can be written. The 11,345
+old questions pass, and none has a rationale yet. QUIZ-1275 holds one limit: an old
+rationale passes after its answer changes.
 **Depends on:** QUIZ-1207
 **Discovered by:** the user's specification on 2026-12-21, section E93.1.
 
@@ -1243,7 +1250,18 @@ whose entry is still true. Decide that first.
 ---
 
 ### QUIZ-1213 · Replace the distractor rules of the skill with the plausibility and consistency rules
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `78563723` and `44332eb9`. `references/distractor-rules.md` holds
+nine rules, each with a valid and an invalid example, and the category errors are gone
+from the skill. The evaluation `writes-credible-distractors` ran in fresh agents, model
+sonnet, with a blind grader. On the final case, two runs of the new skill passed 8 of 8
+graders each, and two runs of the old skill passed 4 of 8 each. Graders 06 and 08 ask for
+the rationale, which the old skill never named. Without those two, the counts are 6 of 6
+and 4 of 6. The first version of the rules made an agent replace a weak answer in a task
+that asked only for clarity, so a rule now forbids that. `keeps-intent-on-rewrite` and
+`rewrites-unclear-language` then passed 8 of 8 in one run each, before the last
+corrections of the review. The brief of the blind reviewer does not follow the new rules
+yet, and QUIZ-1274 holds that.
 **Depends on:** QUIZ-1197
 **Discovered by:** the user's specification on 2026-12-21, sections E93.2 and
 E93.3. The Dimensions Checklist of the skill asks for two clean category errors,
@@ -2530,8 +2548,8 @@ one is written.
 | QUIZ-1209 | Compare the objective that a reviewer infers with the written one | E91 Learning Objectives and Question Intent | P1 | Yes |
 | QUIZ-1210 | List the facts that an answer depends on, at authoring time | E92 Sufficient Context and Unambiguous Questions | P0 | Yes |
 | QUIZ-1211 | Make the review list each assumption and say which are missing | E92 Sufficient Context and Unambiguous Questions | P0 | Yes |
-| QUIZ-1212 | Give each distractor of a new question a rationale | E93 Improve Distractor Quality | P0 | No |
-| QUIZ-1213 | Replace the distractor rules of the skill with the plausibility and consistency rules | E93 Improve Distractor Quality | P1 | No |
+| QUIZ-1212 | Give each distractor of a new question a rationale | E93 Improve Distractor Quality | P0 |Yes |
+| QUIZ-1213 | Replace the distractor rules of the skill with the plausibility and consistency rules | E93 Improve Distractor Quality | P1 |Yes |
 | QUIZ-1275 | An old rationale passes the check after its wrong answer changes | E93 Improve Distractor Quality | P3 | No |
 | QUIZ-1214 | Read every bank through one reader | E94 Automated Question Quality Analysis | P0 | No |
 | QUIZ-1215 | Run rules with an id, a severity and JSON output | E94 Automated Question Quality Analysis | P0 | No |
