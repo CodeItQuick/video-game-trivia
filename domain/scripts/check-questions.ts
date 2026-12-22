@@ -6,12 +6,16 @@
 // or changed since that ref must state a learning objective.
 //     npm run check-questions -- --since main
 //
+// With `--keys <bank file>` it prints the key of each question of that file, and
+// checks nothing. An author copies a key into an `id` before a cosmetic edit.
+//     npm run check-questions -- --keys src/devops-questions/rookie.ts
+//
 // It reads domain/src through ts-node, not the compiled dist (QUIZ-879).
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { changedWithoutObjective, idProblems, intentProblems, type BankFile } from './checks/question-check.js';
+import { changedWithoutObjective, idProblems, intentProblems, keyOf, type BankFile } from './checks/question-check.js';
 import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
 
 const DOMAIN = path.join(__dirname, '..');
@@ -65,6 +69,17 @@ function questionsAt(gitReference: string, current: BankFile): RawQuestion[] {
     const copy = path.join(folder, path.basename(pathInRepository));
     writeFileSync(copy, text);
     return questionsOf(copy);
+}
+
+const keysAt = process.argv.indexOf('--keys');
+if (keysAt !== -1) {
+    const bankFile = path.resolve(process.argv[keysAt + 1] ?? '');
+    if (!bankFile.endsWith('.ts') || !existsSync(bankFile)) {
+        console.error(`--keys needs a bank file, and '${process.argv[keysAt + 1] ?? ''}' is not one`);
+        process.exit(1);
+    }
+    for (const [index, raw] of questionsOf(bankFile).entries()) {console.log(`#${index + 1}  ${keyOf(raw)}  ${raw.question}`);}
+    process.exit(0);
 }
 
 const folders = readdirSync(SRC).filter(name => BANK_FOLDER.test(name));

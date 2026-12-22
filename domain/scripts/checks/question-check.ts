@@ -14,6 +14,14 @@ function hashOf(raw: RawQuestion): string {
     return hash;
 }
 
+/**
+The key that a player record holds for this question: its id, or the hash of its text.
+*/
+export function keyOf(raw: RawQuestion): string {
+    const key = raw.id || hashOf(raw);
+    return key;
+}
+
 function placed(files: BankFile[]): Placed[] {
     const all = files.flatMap(({ file, questions }) =>
         questions.map((raw, index) => ({ where: `${file} #${index + 1}`, raw, hash: hashOf(raw) })));

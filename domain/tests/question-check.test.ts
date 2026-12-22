@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changedWithoutObjective, idProblems, intentProblems } from '../scripts/checks/question-check.js';
+import { changedWithoutObjective, idProblems, intentProblems, keyOf } from '../scripts/checks/question-check.js';
 
 const which = { question: 'Which one?', a: 'a', b: 'b', c: 'c', e: 'e' };
 const other = { question: 'Other one?', a: 'v', b: 'w', c: 'x', e: 'z' };
@@ -15,6 +15,20 @@ const intent = {
     evidenceClaimIds: ['area-1'],
 };
 const claims = new Set(['area-1', 'area-2']);
+
+describe('keyOf', () => {
+    it('gives the text hash of a question with no id', () => {
+        const key = keyOf(which);
+
+        expect(key).toBe('OeEdsz2vfPkU');
+    });
+
+    it('gives the id of a question that has one', () => {
+        const key = keyOf({ ...other, id: 'OeEdsz2vfPkU-kept' });
+
+        expect(key).toBe('OeEdsz2vfPkU-kept');
+    });
+});
 
 describe('idProblems', () => {
     it('reports nothing for a bank with no id', () => {
