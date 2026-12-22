@@ -1473,7 +1473,12 @@ command.
 ---
 
 ### QUIZ-1219 · Find sentences that are hard to read, and answers too short to mean one thing
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. `rules/readability.mjs` holds QQ010, QQ013, QQ015, QQ016 and
+QQ017. QQ015 reads the counts of `stem-stats.mjs`, and also holds the warning on dense
+technical terms. On all banks: 339 QQ010, 27 QQ013, 248 QQ015, 48 QQ016 and 84 QQ017. An
+agent judged 15 of 20, 20 of 27, 18 of 20, 20 of 20 and 10 of 20 true. The report gives
+the sentence length of each part and a reading grade, and the grade decides nothing.
 **Depends on:** QUIZ-1203, QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.6 and rules
 QQ010, QQ013 and QQ015 to QQ017. `stem-stats.mjs` already counts sentence length,
@@ -1500,6 +1505,15 @@ front of a reviewer.
 
 ### QUIZ-1220 · Nominate candidates for the semantic review
 **Type:** Feature | **Priority:** P2
+**Built in part on 2026-12-22, and open.** `rules/review-candidates.mjs` holds QQ011, QQ012,
+QQ020, QQ022, QQ023, QQ024 and QQ026, each with severity Review. One agent, who was not
+blind, read a sample for each rule and judged 14 to 17 of 20 true, and 20 of 30 for QQ022.
+QQ024 is a count. QQ020, QQ023 and QQ026 find one part of their defect. A question that
+two rules or more nominate says so in its message: 221 questions.
+Four ids have no rule, because no signal found a true defect in more than about one of
+four questions: QQ014 (3 of 11), QQ018 (5 of 20), QQ019 (5 of 20, and 8 of 40 by chance)
+and QQ021 (2 of 20). The blind review finds those defects. The precision against the set
+of QUIZ-1199 is open, because the set does not exist.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E94.2, the
 rules with severity Review.
@@ -1546,6 +1560,27 @@ does not run this rule, so no build fails today.
 - Each corrected question keeps its position, its objective and its claim
 - Each corrected question passes the checks of step 5 and the reviews of
   `docs/question-quality/workflow.md`
+
+---
+
+### QUIZ-1278 · Old explanations speak of an answer that the player does not see
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the agent of QUIZ-1220 on 2026-12-22. I confirmed it with a search.
+
+Four files in `domain/src/dev-questions/` hold 503 lines with "near miss", which was the
+name of an answer in the slot `d`. The app removed the slots `d` and `f`, so no player
+sees that answer. In `mid-level-developer.ts`, some explanations also name an answer by
+its letter, such as "option b" or "option f". The app shuffles the answers, so a letter
+points to a different answer for each player.
+
+**Value alone:** a player who reads the explanation can match each sentence to an answer
+on the screen.
+
+**Acceptance Criteria:**
+- No explanation names an answer by its letter
+- No explanation speaks of an answer that the question does not have
+- A rule of `question-rules.mjs` finds both cases, and the ticket gives its count
+- Each changed explanation passes the explanation review of `reviewing-question-clarity`
 
 ---
 
@@ -2693,7 +2728,7 @@ one is written.
 | QUIZ-1216 | Find numeric answers that overlap or mix units | E94 Automated Question Quality Analysis | P0 | Yes |
 | QUIZ-1217 | Find a key that is the only qualified or the only moderate answer | E94 Automated Question Quality Analysis | P1 | Yes |
 | QUIZ-1218 | Find vocabulary that only the stem and the key share | E94 Automated Question Quality Analysis | P1 | Yes |
-| QUIZ-1219 | Find sentences that are hard to read, and answers too short to mean one thing | E94 Automated Question Quality Analysis | P1 | No |
+| QUIZ-1219 | Find sentences that are hard to read, and answers too short to mean one thing | E94 Automated Question Quality Analysis | P1 | Yes |
 | QUIZ-1220 | Nominate candidates for the semantic review | E94 Automated Question Quality Analysis | P2 | No |
 | QUIZ-1221 | Write the blind form of a question, with a seeded shuffle | E95 Independent Question Clarity Review | P0 | Yes |
 | QUIZ-1222 | Review a blind question in a fresh agent, with structured output | E95 Independent Question Clarity Review | P0 | Yes |
@@ -2747,3 +2782,4 @@ one is written.
 | QUIZ-1274 | The reviewer brief accepts two clearly wrong answers, and the writing rules do not | E95 Independent Question Clarity Review | P2 | Yes |
 | QUIZ-1276 | Four corrected fixtures have fewer than two credible wrong answers | E95 Independent Question Clarity Review | P2 | Yes |
 | QUIZ-1277 | Separate the answers of 34 questions that overlap | E94 Automated Question Quality Analysis | P2 | No |
+| QUIZ-1278 | Old explanations speak of an answer that the player does not see | E94 Automated Question Quality Analysis | P2 | No |

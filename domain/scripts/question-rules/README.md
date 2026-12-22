@@ -127,9 +127,7 @@ Import these. Do not write them again.
 |---|---|
 | Word count, format and budgets | `.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs` |
 | Length of the key against the wrong answers | `keyLength` of `answer-length-stats.mjs` in the same folder |
+| Sentences of a text, and the words, commas and clauses of a sentence | `sentencesOf` and `countsOf` of `stem-stats.mjs` in the same folder |
 | The four answer letters | `DISPLAYED` of `domain/scripts/read-bank.mjs` |
-
-`stem-stats.mjs` runs when a file imports it, so it needs a `main` guard first. Look at the last line of
-`question-friction.mjs` for the guard. Keep the output of the script the same.
 
 The ids QQ027, QQ028, QQ029 and QQ031 are in use in `domain/scripts/check-questions.ts`.
