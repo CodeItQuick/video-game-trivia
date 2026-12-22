@@ -9,8 +9,7 @@
 // - "Ten to one" is a ratio. The rule does not compare it.
 // - "Nearly all" and "almost none" are magnitudes in words. They hold no number to read.
 //
-// A severity belongs to a rule id, so QQ004 also carries each issue that needs only a
-// review. The message of such an issue starts with "review:".
+// QQ004 also carries each number that only a reader can judge. Such an issue has `isReview`.
 import { DISPLAYED } from '../../read-bank.mjs';
 
 const SMALL = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
@@ -242,7 +241,7 @@ function keyInRange(answers) {
     const key = answers.find(one => one.slot === 'c');
     return key.only?.kind === 'about' ? answers
         .filter(one => one.only?.kind === 'range' && !isBackward(one.only) && countSame(key, one) && overlap(key.only, one.only))
-        .map(one => ({ field: one.slot, message: `review: the answer '${one.answer}' holds the number of the key, '${key.answer}'` })) : [];
+        .map(one => ({ field: one.slot, message: `the answer '${one.answer}' holds the number of the key, '${key.answer}'`, isReview: true })) : [];
 }
 
 const CHANCE = /\b(?:at|near|above|below|than|beyond|to|about|beat|around) (?:random )?(?:chance|guess(?:ing|es)?)\b(?! (?:to|that|of)\b)/i;
@@ -258,7 +257,7 @@ function forReview({ setup, question }, answers, settings) {
             loose && `the range '${loose}' has no clear ends`,
             isUnread && `the rule cannot read the number in '${answer}'`,
             CHANCE.test(answer) && quantities.length === 0 && !isChanceKnown && `the answer '${answer}' names chance, and no number says what chance is`,
-        ].filter(Boolean).map(message => ({ field: slot, message: `review: ${message}` }));
+        ].filter(Boolean).map(message => ({ field: slot, message, isReview: true }));
     });
 }
 

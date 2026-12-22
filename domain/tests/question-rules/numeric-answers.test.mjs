@@ -90,25 +90,25 @@ describe('QQ004', () => {
     it('asks for a review of a range that holds an approximate key', () => {
         const issues = issuesOf(units, withPair('About 75 percent', 'Over half'));
 
-        expect(issues).toEqual([{ index: 1, field: 'e', message: "review: the answer 'Over half' holds the number of the key, 'About 75 percent'" }]);
+        expect(issues).toEqual([{ index: 1, field: 'e', message: "the answer 'Over half' holds the number of the key, 'About 75 percent'", isReview: true }]);
     });
 
     it('asks for a review of an approximate range', () => {
         const issues = issuesOf(units, { ...words, c: 'About 5 to 20 percent' });
 
-        expect(issues).toEqual([{ index: 1, field: 'c', message: "review: the range 'About 5 to 20 percent' has no clear ends" }]);
+        expect(issues).toEqual([{ index: 1, field: 'c', message: "the range 'About 5 to 20 percent' has no clear ends", isReview: true }]);
     });
 
     it.each(['1/3', '10^6 rows', '1.2.3 percent'])('asks for a review of %s, which it cannot read', c => {
         const issues = issuesOf(units, { ...words, c });
 
-        expect(issues).toEqual([{ index: 1, field: 'c', message: `review: the rule cannot read the number in '${c}'` }]);
+        expect(issues).toEqual([{ index: 1, field: 'c', message: `the rule cannot read the number in '${c}'`, isReview: true }]);
     });
 
     it('asks for a review of chance with no number', () => {
         const issues = issuesOf(units, { ...words, c: 'Exactly at chance' });
 
-        expect(issues).toEqual([{ index: 1, field: 'c', message: "review: the answer 'Exactly at chance' names chance, and no number says what chance is" }]);
+        expect(issues).toEqual([{ index: 1, field: 'c', message: "the answer 'Exactly at chance' names chance, and no number says what chance is", isReview: true }]);
     });
 
     it('accepts chance when the setup gives its number', () => {

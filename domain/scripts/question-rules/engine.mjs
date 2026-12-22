@@ -69,10 +69,10 @@ export function checkBanks(rules, questions, { isAsked, pathInRepository }) {
         .flatMap(rule => found(rule, banks).map(issue => ({ rule, ...issue })))
         .filter(({ question }) => isAsked(question))
         .toSorted((one, two) => order.get(one.question) - order.get(two.question))
-        .map(({ rule, question, field, message }) => {
+        .map(({ rule, question, field, message, isReview }) => {
             const file = pathInRepository(question.file);
             const acceptance = rule.accepted.find(one => one.file === file && one.question === question.question);
-            return { rule: rule.id, severity: rule.severity, bank: question.bank, file, index: question.index, field, message, accepted: acceptance?.reason };
+            return { rule: rule.id, severity: isReview ? 'Review' : rule.severity, bank: question.bank, file, index: question.index, field, message, accepted: acceptance?.reason };
         });
     const withReport = rules.filter(rule => rule.report);
     const reports = Object.fromEntries(withReport.map(rule => [rule.id, rule.report(asked, rule.settings)]));
@@ -85,5 +85,5 @@ The issues of one rule on question texts, for a test and for the two examples of
 export function issuesOf(rule, ...raws) {
     const questions = placed('example-questions/example.ts', raws);
     const issues = found(rule, [questions]);
-    return issues.map(({ question, field, message }) => ({ index: question.index, field, message }));
+    return issues.map(({ question, field, message, isReview }) => ({ index: question.index, field, message, isReview }));
 }

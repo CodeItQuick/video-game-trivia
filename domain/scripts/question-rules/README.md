@@ -94,6 +94,8 @@ the key is `c`. `setup` and `explanation` are `''` when the question has none. T
 
 A rule needs `checkQuestion` or `checkBank`. It can have both. `report` is optional.
 
+- An issue with `isReview: true` has the severity Review, whatever the configuration says. Use it when one
+  rule finds a clear defect and also a case that only a reader can judge.
 - `field` is `setup`, `question`, `a`, `b`, `c`, `e`, `explanation`, `tags` or `intent`.
 - `message` quotes the text that is wrong, so a reader does not open the bank.
 - `passes` and `fails` are one question each. For a `checkBank` rule, each one is a list of questions.

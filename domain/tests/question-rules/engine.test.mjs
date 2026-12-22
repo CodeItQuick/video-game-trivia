@@ -38,6 +38,15 @@ describe('checkBanks', () => {
         expect(result.reports).toEqual({ QQ903: { questions: 1 } });
     });
 
+    it('gives the severity Review to one issue that asks for a review, and keeps the severity of the rule for the other', () => {
+        const checkQuestion = () => [{ field: 'c', message: 'clear' }, { field: 'c', message: 'unclear', isReview: true }];
+        const rules = configured('area', [{ id: 'QQ901', checkQuestion }], { severity });
+
+        const { issues } = checkBanks(rules, [one], all);
+
+        expect(issues).toMatchObject([{ severity: 'Error', message: 'clear' }, { severity: 'Review', message: 'unclear' }]);
+    });
+
     it('does not mix the questions of two banks', () => {
         const [other] = placed('other-questions/rookie.ts', [second]);
         const rules = configured('area', [onBank], { severity });
