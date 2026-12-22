@@ -1,0 +1,54 @@
+{
+  "questionKey": "bnElw15Ba1W9",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Tests that a pipeline regenerates for code that an agent changed.",
+      "inEvidence": "Tests that eight models generated for changed code, on 22,374 program variants.",
+      "standing": "match",
+      "explanation": "'Your pipeline regenerates tests whenever an agent changes behavior' is a specific case of LLM-generated tests for changed code. The setup does not name the generator, but the agent context points to a model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Tests are regenerated after a change in behavior, and the pipeline then trusts green runs.",
+      "inEvidence": "Under semantic-altering changes, the stale tests were failing tests: over 99 percent of the failing new tests passed on the original program. The claim says nothing about green runs.",
+      "standing": "different",
+      "explanation": "The change in behavior matches the study. The state 'then trusts green runs' does not: the finding shows old-behavior assertions as failures on the changed program, not as something that a green run hides. A player can learn that stale assertions pass unnoticed in green runs.",
+      "suggestedFix": "Replace 'then trusts green runs' in the setup with a clause about failures, for example: 'Your pipeline has an LLM regenerate tests whenever an agent changes behavior, and some new tests fail.'"
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The risk is stale assertions.",
+      "inEvidence": "Generated tests keep asserting the old behavior.",
+      "standing": "match",
+      "explanation": "'Stale assertions' names what was measured: tests that 'keep asserting the old behavior'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Regeneration of tests after a behavior change carries a risk of stale assertions.",
+      "inEvidence": "Tests generated for changed code keep asserting the old behavior under semantic-altering changes.",
+      "standing": "match",
+      "explanation": "Both go from a change in behavior to generated tests that assert the old behavior. None of the wrong answers has support in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A finding of a 2026 study, applied to a pipeline with an agent.",
+      "inEvidence": "Eight models on 22,374 program variants in 2026, one study.",
+      "standing": "match",
+      "explanation": "The question attributes the result to 'a 2026 study'. The omitted model count and dataset size do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A study 'exposed' a risk.",
+      "inEvidence": "Grade moderate, one study.",
+      "standing": "match",
+      "explanation": "'What risk did a 2026 study expose?' reports one study and does not claim that the risk always occurs.",
+      "suggestedFix": ""
+    }
+  ]
+}

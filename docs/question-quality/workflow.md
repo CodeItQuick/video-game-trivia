@@ -43,6 +43,9 @@ blocked question, a cleared question, or a question for the user. Then another a
 compares the objective that the reviewer inferred with the `intent` of the question.
 The reviews are in `docs/question-quality/reviews/`.
 
+The same skill has a second review, which sees the key. Its "Evidence scope review"
+compares each question with the claim and the boundary of its ledger row.
+
 `adding-a-quiz` is not on this route. It wires a bank into the app, and it does
 not change a question.
 

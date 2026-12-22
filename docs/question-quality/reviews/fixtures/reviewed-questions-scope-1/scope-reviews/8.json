@@ -1,0 +1,54 @@
+{
+  "questionKey": "bnElw15Ba1W9",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Tests that a pipeline regenerates after an agent changes behavior.",
+      "inEvidence": "Tests that eight LLMs generated for changed code, on 22,374 program variants.",
+      "standing": "match",
+      "explanation": "The pipeline is one specific case of \"Tests an LLM generates for changed code\". The setup does not name the generator, but the agent context makes an LLM the natural reading.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Behavior changes, tests are regenerated, and the pipeline trusts green runs.",
+      "inEvidence": "Under semantic-altering changes, new tests failed, and over 99 percent of those failing tests passed on the original program. Pass rates fell from 100 to 66 percent.",
+      "standing": "different",
+      "explanation": "The finding about old behavior comes from \"the failing new tests\", which give a red run on the changed program. The setup puts the risk behind \"green runs\". The claim gives no fact about what a passing test asserts or misses after the change.",
+      "suggestedFix": "Replace \"then trusts green runs\" with a failing state, for example: \"Your pipeline has an LLM write new tests after an agent changes behavior, and some of them fail.\""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Stale assertions.",
+      "inEvidence": "Generated tests \"keep asserting the old behavior\".",
+      "standing": "match",
+      "explanation": "An assertion of the old behavior on changed code is a stale assertion. None of the wrong answers is supported by the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Stale assertions are a risk to a pipeline that trusts green runs, so they imply false passes.",
+      "inEvidence": "Assertions of the old behavior made new tests fail on the changed program while they passed on the original one.",
+      "standing": "different",
+      "explanation": "A player learns that stale assertions can hide behind a green run. The claim shows the opposite symptom: \"failing new tests passed on the original program\".",
+      "suggestedFix": "Remove \"then trusts green runs\", so that the risk is not tied to passing runs."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Behavior changes, in the frame of one 2026 study.",
+      "inEvidence": "Semantic-altering changes, eight models, program variants, 2026, one study.",
+      "standing": "match",
+      "explanation": "\"Changes behavior\" keeps the semantic-altering limit, which is the limit that changes the answer. The other limits do not need to be repeated.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What risk did a 2026 study expose?\"",
+      "inEvidence": "Grade moderate, one study.",
+      "standing": "match",
+      "explanation": "The question attributes the result to a single study and does not state a general law.",
+      "suggestedFix": ""
+    }
+  ]
+}

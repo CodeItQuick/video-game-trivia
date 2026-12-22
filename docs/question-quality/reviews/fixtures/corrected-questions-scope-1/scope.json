@@ -1,0 +1,27 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "gczL9SThsTSy",
+      "setup": "An agent changes a discount from 10 to 15 percent, as the ticket asks. You check the new code, and it gives 15 percent. A language model then writes new tests. It reads the new code and the older project documents. Several of the new tests fail.",
+      "question": "What is the most likely cause of the failures?",
+      "correctAnswer": "The tests expect the result from before the change",
+      "wrongAnswers": [
+        "The tests calculate the 15 percent discount incorrectly",
+        "The new code has a bug that your check did not find",
+        "The tests round the prices differently from the code"
+      ],
+      "claims": [
+        {
+          "id": "ai_code_review-69",
+          "claim": "Tests an LLM generates for changed code keep asserting the old behavior: under semantic-altering changes, over 99 percent of the failing new tests passed on the original program",
+          "grade": "moderate",
+          "boundary": "Eight models on 22,374 program variants in 2026, one study. Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent"
+        }
+      ]
+    }
+  ]
+}
