@@ -248,7 +248,7 @@ test('the command exits 2 on a setup that names an unknown constant, and names t
     const run = runOn(SCRIPT, `export default [{ setup: SETUP, question: 'Why?', ${ANSWERS} }];`, PARENT);
 
     assert.equal(run.status, 2);
-    assert.match(run.stderr, /^cannot read .*junior\.ts: SETUP is not defined\n$/);
+    assert.match(run.stderr, /^cannot read .*junior\.ts: line 1: SETUP is not defined\n$/);
 });
 
 test('the command flags a format with the name of an object property', () => {

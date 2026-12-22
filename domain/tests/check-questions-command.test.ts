@@ -59,7 +59,7 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         repository.commit();
         repository.git('switch', '--quiet', '--create', 'topic');
         repository.writeBank([which, { ...other, intent, explanation: 'Because x is true.' }]);
-        repository.write('docs/question-quality/reviews/area/explanation-results.json', '{"results":[{"explanationKey":"5AcPOM4EMebV","status":"approved"}]}');
+        repository.write('docs/question-quality/reviews/area/explanation-results.json', '{"results":[{"explanationKey":"xXzf2KSlhuRL","status":"approved"}]}');
         repository.commit();
         repository.git('switch', '--quiet', 'main');
         repository.writeBank([{ ...which, question: 'Which one of these?' }]);

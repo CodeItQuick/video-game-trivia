@@ -53,12 +53,21 @@ describe('QQ012, a benchmark with no name', () => {
 
     it.each([
         ['has a name', 'You run a benchmark called LiveBench.', 'How did top models score on it?'],
+        ['has a name before it', 'You compare models on HumanEval, a coding benchmark.', 'How did top models score on it?'],
+        ['has a name before its measure', 'You rank models by MMLU accuracy, a knowledge benchmark.', 'How did top models score on it?'],
+        ['is one task', 'A team works on a benchmark task.', 'How did the team score?'],
         ['is a set of programs', 'A tool ran on a benchmark suite.', 'What did it find?'],
         ['has no result in the question', 'You build a benchmark for your team.', 'What do you add first?'],
     ])('passes a benchmark that %s', (_, setup, question) => {
         const issues = issuesOf(benchmark, asked(setup, question));
 
         expect(issues).toEqual([]);
+    });
+
+    it('does not take another word with a capital for the name', () => {
+        const issues = issuesOf(benchmark, asked('A benchmark ran the same code as JavaScript and as WebAssembly.', 'Which one was faster?'));
+
+        expect(issues.map(({ field }) => field)).toEqual(['setup']);
     });
 });
 

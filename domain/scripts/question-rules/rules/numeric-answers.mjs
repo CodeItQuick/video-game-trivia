@@ -36,12 +36,14 @@ const UNITS = [
 
 const WORD = `(?:${TENS.join('|')})(?:-(?:${SMALL.slice(1, 10).join('|')}))?|${SMALL.toReversed().join('|')}`;
 const DIGITS = String.raw`(?!0\d)\d+(?:,\d{3})*(?:\.\d+)?`;
+// "About an hour" is one hour. "Hundreds a day" is a rate, and "a second reviewer" is not a time.
+const ONE_UNIT = String.raw`(?<=^(?:(?:about|around|roughly|over|under|above|below|nearly|almost|at least|at most|less than|more than|up to|exactly|only|just|by|well) )*)an?(?= (?:percent|points?|minute|hour|day|week|month|year|second(?=$|[,.;]| (?:or|per|each)\b))\b(?!-))`;
 const VALUE = new RegExp([
     String.raw`(?<![\w.,/:^$€£]|(?<!\d)-)(?:`,
     String.raw`(?<part>half|(?:an?|one|two|three|four)[ -](?:third|quarter|fifth|tenth)s?)(?! an?\b)`,
     `|(?<fold>double|twice|triple)`,
     `|(?<count>${DIGITS}|${WORD}) (?:in|out of) (?<total>${DIGITS}|${WORD})`,
-    String.raw`|(?<sign>[-−+])?(?<money>[$€£])?(?:(?<digits>${DIGITS})(?<letter>[km]\b|(?<=[$€£][\d.,]+)b\b)?|(?<word>(?:${WORD})(?![a-eg-z])|a(?= (?:hundred|thousand|million|billion)\b)))`,
+    String.raw`|(?<sign>[-−+])?(?<money>[$€£])?(?:(?<digits>${DIGITS})(?<letter>[km]\b|(?<=[$€£][\d.,]+)b\b)?|(?<word>(?:${WORD})(?![a-eg-z])|a(?= (?:hundred|thousand|million|billion)\b)|${ONE_UNIT}))`,
     '(?: (?<scale>hundred|thousand|million|billion))?',
     String.raw`(?:[ -]?(?<unit>%|×|(?:percentage points?|percent points?|points?|pp|per ?cent|x|times|fold|ms|milliseconds?|s|secs?|seconds?|mins?|minutes?|hrs?|hours?|days?|weeks?|months?|years?|dollars?|cents?)\b))?`,
     String.raw`)(?![\w^]|[.,/:]\d|-[a-z])`,
@@ -180,6 +182,9 @@ function readAll(options, settings) {
 
 const isPlain = ({ only }) => only !== undefined && /^(?:of\b.*)?$/.test(only.counted);
 
+// "Ten percent slower" is on a scale. In a longer answer the number can measure a different thing.
+const isShortWithUnit = ({ only }) => only?.unit !== undefined && only.counted.split(' ').length <= 4;
+
 // "Over 50 percent faster" and "over 40 percent slower" count two things, so no number of
 // the one is a number of the other.
 function countSame({ only: one }, { only: two }) {
@@ -225,7 +230,7 @@ const unitName = unit => NAMES[unit] ?? unit ?? 'a plain number';
 function mixedUnits(answers) {
     // Zero fits each unit. "Half" fits a percentage, a multiple and a count. A number with a
     // noun, such as "20 projects", is not on a scale.
-    const scaled = answers.filter(one => isPlain(one) && !one.only.isPart && !(one.only.unit === undefined && one.only.low === 0));
+    const scaled = answers.filter(one => (isPlain(one) || isShortWithUnit(one)) && !one.only.isPart && !(one.only.unit === undefined && one.only.low === 0));
     const byUnit = Map.groupBy(scaled, one => one.only.unit);
     if (byUnit.size < 2) {return [];}
     const parts = [...byUnit].map(([unit, all]) => `${unitName(unit)} ('${all[0].answer}')`);

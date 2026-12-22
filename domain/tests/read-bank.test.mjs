@@ -58,6 +58,48 @@ describe('readBankText', () => {
             .toThrow('it holds a question, but it exports no list in which each item has a question');
     });
 
+    it('names the item of a list that has no text in the question', () => {
+        expect(() => readBankText(`export default [{ question: 'Which?', ${answers} }, { ${answers} }];`))
+            .toThrow('question #2 has no text in the question');
+    });
+
+    it('throws on two lists of questions in one file', () => {
+        const text = `export const easy = [{ question: 'Which?', ${answers} }];\nexport default [{ question: 'What?', ${answers} }];`;
+
+        expect(() => readBankText(text)).toThrow('it exports two lists of questions, and a bank file holds one');
+    });
+
+    it('reads one list that a file exports two times', () => {
+        const text = `export const all = [{ question: 'Which?', ${answers} }];\nexport default all;`;
+
+        const read = readBankText(text);
+
+        expect(read.questions).toHaveLength(1);
+    });
+
+    it('keeps an import line inside a template', () => {
+        const text = `// A bank.\nimport { topic } from './topic.js';\nexport default [{ setup: \`Code:\nimport fs from 'fs';\`, question: 'Which?', ${answers} }];`;
+
+        const read = readBankText(text);
+
+        expect(read.questions[0].setup).toBe("Code:\nimport fs from 'fs';");
+    });
+
+    it('throws on an export line inside a template, which it cannot keep', () => {
+        const text = `export default [{ setup: \`Code:\nexport default run;\`, question: 'Which?', ${answers} }];`;
+
+        expect(() => readBankText(text)).toThrow('a question holds a line of code that starts with an export');
+    });
+
+    it.each([
+        ['a constant that the file does not define', "{ setup: SETUP, question: 'What?' }", 'line 5: SETUP is not defined'],
+        ['a missing comma', "{ setup: 'It fails.' question: 'What?' }", "line 5: Expected ',', got 'ident'"],
+    ])('names the line of %s', (_, question, message) => {
+        const text = `import { topic }\n    from './topic.js';\nexport default [\n    { question: 'Which?', ${answers} },\n    ${question},\n];`;
+
+        expect(() => readBankText(text)).toThrow(message);
+    });
+
     it('throws on a question with an answer that is not a text, and names its position', () => {
         const text = `export default [{ question: 'Which?', ${answers} }, { question: 'What?', a: 'one', b: 2, c: 'three' }];`;
 

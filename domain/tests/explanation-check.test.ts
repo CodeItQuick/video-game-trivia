@@ -7,8 +7,12 @@ import { explanationKeyOf, explanationProblems, explanationStatuses } from '../s
 const FILE = 'x-questions/a.ts';
 const plain = { question: 'Which one?', a: 'a', b: 'b', c: 'c', e: 'e' };
 const explained = { ...plain, setup: 'It fails.', explanation: 'Because c is true.' };
+const INTENT = {
+    learningObjective: 'Know that c is true.', assessmentType: 'recall' as const, intendedAudience: 'a developer',
+    requiredKnowledge: [], essentialContext: [],
+};
 const approved = new Map([[explanationKeyOf(explained), 'approved']]);
-const NOT_APPROVED = 'QQ031 x-questions/a.ts #1: no review approved the explanation for the present words. Run the explanation review of reviewing-question-clarity';
+const NOT_APPROVED = 'QQ031 x-questions/a.ts #1: no review approved the explanation for the present words and evidence claims. Run the explanation review of reviewing-question-clarity';
 
 describe('explanationProblems, rule QQ031', () => {
     it('passes an old question that has no explanation and did not change', () => {
@@ -62,12 +66,46 @@ describe('explanationProblems, rule QQ031', () => {
         expect(problems).toEqual([NOT_APPROVED]);
     });
 
+    it('removes the approval when only the evidence claims change', () => {
+        const before = { ...explained, intent: { ...INTENT, evidenceClaimIds: ['x-1'] } };
+        const after = { ...explained, intent: { ...INTENT, evidenceClaimIds: ['x-2'] } };
+        const statuses = new Map([[explanationKeyOf(before), 'approved']]);
+
+        const problems = explanationProblems({ file: FILE, questions: [after] }, [before], statuses);
+
+        expect(problems).toEqual([NOT_APPROVED]);
+    });
+
+    it('keeps the approval when only the order of the evidence claims changes', () => {
+        const before = { ...explained, intent: { ...INTENT, evidenceClaimIds: ['x-1', 'x-2'] } };
+        const after = { ...explained, intent: { ...INTENT, evidenceClaimIds: ['x-2', 'x-1'] } };
+        const statuses = new Map([[explanationKeyOf(before), 'approved']]);
+
+        const problems = explanationProblems({ file: FILE, questions: [after] }, [], statuses);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('passes an old question that no review read when only its evidence claims change', () => {
+        const after = { ...explained, intent: { ...INTENT, evidenceClaimIds: ['x-1'] } };
+
+        const problems = explanationProblems({ file: FILE, questions: [after] }, [explained], new Map());
+
+        expect(problems).toEqual([]);
+    });
+
     it('fails a new question whose explanation is blocked', () => {
         const blocked = new Map([[explanationKeyOf(explained), 'blocked']]);
 
         const problems = explanationProblems({ file: FILE, questions: [explained] }, [], blocked);
 
         expect(problems).toEqual(["QQ031 x-questions/a.ts #1: the explanation review gave the status 'blocked'. Correct the explanation, and review it again"]);
+    });
+});
+
+describe('explanationKeyOf', () => {
+    it('gives a question with no claim the key that an old review recorded', () => {
+        expect(explanationKeyOf(explained)).toBe('WElZYCeEEyhD');
     });
 });
 

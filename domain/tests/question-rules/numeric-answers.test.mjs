@@ -24,6 +24,11 @@ describe('QQ002', () => {
         ['an exact key inside a range', 'Exactly 30 percent', 'Under half'],
         ['a limit after the number', '50 percent at most', '40 percent or greater'],
         ['money with one scale for two numbers', '$5 to 10 million', 'Over $8 million'],
+        ['a range with "between"', 'Between 5 and 10 percent', '8 to 12 percent'],
+        ['an open limit inside a range', 'Under 10 percent', '5 to 10 percent'],
+        ['a number of 1,000 or more', 'Over 1,000 calls', 'Over 2,000 calls'],
+        ['a count out of a total', 'Over nine out of ten', 'Over 95 percent'],
+        ['a whole that the wrong answer names', 'Over 75 percent', 'Over 50 percent of the calls'],
     ])('flags %s', (_, key, wrong) => {
         const issues = issuesOf(overlap, withPair(key, wrong));
 
@@ -33,6 +38,13 @@ describe('QQ002', () => {
     it.each([
         ['a limit that stops where a range starts', 'Under 10 percent', '10 to 20 percent'],
         ['two open limits at one number', 'Over 10 percent', 'Under 10 percent'],
+        ['a range that stops where a limit starts', '10 to 20 percent', 'Over 20 percent'],
+        ['a limit that starts where an open limit stops', 'At least 10 percent', 'Under 10 percent'],
+        ['a value near 100 that is not a percentage', 'Near 100 calls', 'Above 95 calls'],
+        ['a value near a point of the scale', 'Near 90 percent', 'Above 85 percent'],
+        ['a fall beside a gain', '-5 percent', 'Over 4 percent'],
+        ['a short year', '2016-18', 'Over 17'],
+        ['two numbers with "and"', '5 and 10 percent', '6 to 8 percent'],
         ['a point that is approximate', 'About 90 percent', 'Over 80 percent'],
         ['the largest value of a study', 'Up to 40 percent', 'Under 1 percent'],
         ['two directions', 'Over 30 percent faster', 'Over 40 percent slower'],
@@ -58,6 +70,12 @@ describe('QQ002', () => {
         const issues = issuesOf(overlap, { ...withPair('5 to 10%', '1 to 5%'), question: 'What range do you give?' });
 
         expect(issues).toHaveLength(1);
+    });
+
+    it('does not compare two ratios when another answer is the reverse of one', () => {
+        const issues = issuesOf(overlap, { ...withPair('One to ten', 'One to five'), a: 'Ten to one' });
+
+        expect(issues).toEqual([]);
     });
 
     it('compares two ranges with a unit when another answer is a ratio', () => {
@@ -97,10 +115,73 @@ describe('QQ004', () => {
         expect(issues).toEqual([{ index: 1, field: 'c', message: "the answers mix units: percent ('About 20 percent'), percentage points ('About 20 percentage points')" }]);
     });
 
+    it.each([
+        ['an hour', 'About an hour', 'About 30 percent'],
+        ['a second', 'Over a second', 'About 30 percent'],
+        ['a point', 'By a point', 'Exactly double'],
+        ['words beside the number', 'Ten percent slower', 'About four times'],
+    ])('finds mixed units with %s', (_, key, wrong) => {
+        const issues = issuesOf(units, withPair(key, wrong));
+
+        expect(issues.map(({ field, message }) => [field, message.slice(0, 21)])).toEqual([['c', 'the answers mix units']]);
+    });
+
+    it.each([
+        ['a second thing', 'A second reviewer'],
+        ['a rate', 'Hundreds a day'],
+        ['a longer word', 'A day-long outage'],
+        ['a number in a longer answer', 'It used up to 3 times the memory of the host'],
+    ])('does not read %s as a value on the scale', (_, key) => {
+        const issues = issuesOf(units, withPair(key, 'About 30 percent'));
+
+        expect(issues.filter(issue => !issue.isReview)).toEqual([]);
+    });
+
     it('finds one number in two formats', () => {
         const issues = issuesOf(units, withPair('About a quarter', 'About 25 percent'));
 
         expect(issues).toEqual([{ index: 1, field: 'e', message: "the answer 'About 25 percent' is the same number as the answer c, 'About a quarter'" }]);
+    });
+
+    it.each([
+        ['25 percent', 'Twenty-five percent'],
+        ['90 percent', 'Nine out of ten'],
+        ['75 percent', 'Three quarters'],
+        ['Up to 50 percent', 'Up to half'],
+        ['3 times', 'Triple'],
+        ['5 points', '5 percentage points'],
+        ['1 second', '1,000 ms'],
+        ['1 sec', '1000 milliseconds'],
+        ['1 minute', '60 seconds'],
+        ['1 min', '60 secs'],
+        ['1 hour', '60 minutes'],
+        ['1 hr', '60 mins'],
+        ['1 day', '24 hours'],
+        ['1 week', '7 days'],
+        ['1 year', '12 months'],
+        ['2 years', '24 months'],
+        ['1 dollar', '100 cents'],
+        ['A million', '1,000,000'],
+    ])('reads %s and %s as one number', (key, wrong) => {
+        const issues = issuesOf(units, withPair(key, wrong));
+
+        expect(issues).toEqual([{ index: 1, field: 'e', message: `the answer '${wrong}' is the same number as the answer c, '${key}'` }]);
+    });
+
+    it.each([
+        ['one text in two cases', '5 percent', '5 Percent'],
+        ['a fall and a gain', '-5 percent', '5 percent'],
+        ['a point and an approximate point', '5 percent', 'About 5 percent'],
+    ])('does not read %s as one number in two formats', (_, key, wrong) => {
+        const issues = issuesOf(units, withPair(key, wrong));
+
+        expect(issues).toEqual([]);
+    });
+
+    it('names a multiple, a duration and a plain number', () => {
+        const issues = issuesOf(units, { ...words, a: 'Double', b: 'An hour', c: '40', e: 'Nothing' });
+
+        expect(issues).toEqual([{ index: 1, field: 'c', message: "the answers mix units: a multiple ('Double'), a duration ('An hour'), a plain number ('40')" }]);
     });
 
     it('asks for a review of a range that holds an approximate key', () => {
@@ -119,6 +200,12 @@ describe('QQ004', () => {
         const issues = issuesOf(units, { ...words, c });
 
         expect(issues).toEqual([{ index: 1, field: 'c', message: `the rule cannot read the number in '${c}'`, isReview: true }]);
+    });
+
+    it('asks for a review of an answer with two numbers beside answers with one', () => {
+        const issues = issuesOf(units, { ...words, a: '10 percent', b: '20 percent', c: '30 percent then 40 percent' });
+
+        expect(issues).toEqual([{ index: 1, field: 'c', message: "the rule cannot read the number in '30 percent then 40 percent'", isReview: true }]);
     });
 
     it.each(['A few percent', 'Several hours', 'A few thousand', 'Dozens'])('asks for a review of %s beside a number', c => {

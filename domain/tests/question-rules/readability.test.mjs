@@ -60,6 +60,43 @@ it('QQ010 does not take a kind of thing after a preposition for a gloss', () => 
     expect(issues.map(({ field }) => field)).toEqual(['setup']);
 });
 
+it.each([
+    ['a report about it', 'You open the SLO report.'],
+    ['the start of the sentence', 'After an SLO breach, a page wakes you.'],
+])('QQ010 does not take %s for a gloss', (_, setup) => {
+    const issues = issuesOf(acronyms, { ...base, setup });
+
+    expect(issues.map(({ field }) => field)).toEqual(['setup']);
+});
+
+it('QQ010 accepts a gloss between two commas after the start of the sentence', () => {
+    const issues = issuesOf(acronyms, { ...base, setup: 'After an SLO breach, a missed target, the pager wakes you.' });
+
+    expect(issues).toEqual([]);
+});
+
+it('QQ013 finds a sentence that denies an absence', () => {
+    const issues = issuesOf(negatives, { ...base, setup: 'Stateless does not mean there is no state.' });
+
+    expect(issues).toHaveLength(1);
+});
+
+it('QQ015 ends a sentence at a block of code on its own lines', () => {
+    const lead = Array.from({ length: 15 }, () => 'word').join(' ');
+
+    const issues = issuesOf(sentences, { ...base, setup: `${lead}:\n\`\`\`js\nrun();\n\`\`\`\n${lead}.` });
+
+    expect(issues).toEqual([]);
+});
+
+it('QQ015 does not end a sentence at code inside it', () => {
+    const lead = Array.from({ length: 15 }, () => 'word').join(' ');
+
+    const issues = issuesOf(sentences, { ...base, setup: `${lead} \`run\` ${lead}.` });
+
+    expect(issues).toHaveLength(1);
+});
+
 it('QQ013 quotes the two negatives and the sentence', () => {
     const issues = issuesOf(negatives, { ...base, setup: 'The cache works. The bundler keeps code that it cannot prove unreachable.' });
 
@@ -80,6 +117,9 @@ it.each([
 
 it.each([
     ['one negative in each of two clauses', 'The test does not run, and no log exists.'],
+    ['a clause that holds "must not" before a second "must not"', 'Data that the model must not reveal must not reach it.'],
+    ['a clause that ends before "do not"', 'Meetings that you were not in do not count.'],
+    ['a denied place before "has no"', 'The result for JavaScript but not for WebAssembly has no replication.'],
     ['a word that starts with "un" and is not a negative', 'The team does not understand unit tests.'],
     ['"not only"', 'The cache does not only store no-cache headers.'],
     ['a condition with "without"', 'You cannot deploy without a review.'],

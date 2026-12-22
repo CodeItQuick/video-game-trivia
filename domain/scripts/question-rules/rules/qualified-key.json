@@ -3,6 +3,7 @@
     "settings": {
         "qualifiers": [
             "(?<!\\b(?:what|which)\\b.{0,40})(?:may|might|could(?! not))", "(?:it|they|this) can",
+            "(?<=^(?:(?:yes|no), |[^,]+, and )?(?!(?:nobody|nothing|none)\\b)(?:(?!(?:that|which|who|whether|what|how|when|where|until|so|if|to|because|since)\\b)[\\w-]+ ){1,4})can(?! be \\w+ed\\b)",
             "(?<!\\b(?:as|how|however|less|more) )often", "usually", "sometimes", "typically", "generally", "frequently", "commonly", "occasionally", "rarely", "seldom", "hardly ever",
             "mostly", "largely", "mainly", "partly", "partially", "in part", "somewhat", "slightly", "moderately", "modestly?", "imperfect(?:ly)?", "to some extent",
             "some", "(?<!\\b(?:the|at|among|helps|helped) )most(?! (?:common|familiar|important|likely|vulnerable)\\b)",

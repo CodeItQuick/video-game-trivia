@@ -412,7 +412,7 @@ a blind review, and never give a blind reviewer `explanations.json`.
 
 The script adds each status to `explanation-results.json`. Commit that file with
 `explanations.json` and `explanation-reviews/`. The approval belongs to
-`explanationKey`, a hash of the setup, the question, the answers and the explanation.
+`explanationKey`, a hash of the setup, the question, the answers, the explanation and the evidence claim ids.
 So each rewrite removes the approval, also a cosmetic one that keeps the `id`. Rule
 QQ031 of `npm run check-questions -- --since main` fails a new or changed question that
 has no explanation or no approval.
