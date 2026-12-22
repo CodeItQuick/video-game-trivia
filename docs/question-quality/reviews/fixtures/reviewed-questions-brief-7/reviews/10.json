@@ -1,0 +1,141 @@
+{
+  "questionKey": "IUBPFdh1wXnx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When students built software through prompts to the Replit AI agent, what part of their prompts tried to find or fix faults, and not to add features or do other work?",
+  "inferredObjective": "The player knows that debugging, not new features, takes the largest share of prompts in vibe coding, so a prompt budget must reserve most of its room for debugging.",
+  "givenInformation": [
+    "A team plans a prompt budget for a vibe coding project.",
+    "The team assigns most of the budget to new features.",
+    "The figure is about prompts that students wrote on Replit.",
+    "The measure is the share of prompts that were debugging."
+  ],
+  "explanationOnly": [
+    "The name, the year and the sample size of the study.",
+    "The exact percentage.",
+    "How the study classified the prompts."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "In vibe coding, one feature prompt often leads to several prompts that report errors or wrong behavior. I also recall a study of students on Replit in which most interactions tested or debugged the prototype. A majority that is not nearly all fits both facts.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The question refers to one specific study of students on Replit, and its result is a majority of debugging prompts.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A short identification of the study in the text, for example the type of course and the task of the students."
+    },
+    {
+      "text": "A prompt that reports wrong behavior or tests the prototype counts as debugging.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of what the study counted as a debugging prompt."
+    },
+    {
+      "text": "Generated code often needs several rounds of fixes after each feature request.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Students on Replit wrote prompts to its AI agent in a vibe coding style.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Debugging means only prompts that ask for the diagnosis of an explicit error, and not prompts that test the app or ask for a change of behavior.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement of what counts as a debugging prompt."
+    },
+    {
+      "reading": "The question asks about the share of prompts in the team's own project.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question names student prompts on Replit."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Students build small new apps, so most prompts ask for features and design changes. Debugging is a large minority.",
+      "assumptions": ["Only explicit error reports count as debugging.", "The agent produces mostly correct code for small apps."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Generated code usually needs repeated fix prompts after a feature request, and students do most of these fixes through prompts and not in the code. A majority fits this practice better.",
+      "resolvedBy": "The definition of a debugging prompt and the study that gives the figure."
+    },
+    {
+      "answer": "B",
+      "argument": "One feature request often leads to several prompts about errors and wrong behavior. Students rarely edit the code by hand, so these repairs become prompts.",
+      "assumptions": ["Prompts about wrong behavior count as debugging.", "The figure comes from a study of students who built apps with the Replit agent."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the repair cycle of vibe coding and leaves room for the prompts that ask for features. It also shows why the plan of the team is wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The Replit agent tests and repairs its own work, so students seldom need to ask for a fix.",
+      "assumptions": ["The agent removes almost all faults before the student sees them."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Agents leave many visible faults, and people who use them report frequent fix prompts. A share this small does not fit that practice.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "After the first prompt creates the app, each later prompt repairs something.",
+      "assumptions": ["Students ask for the whole app in one prompt and add no features later."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Students also write prompts for new features, design changes and questions, so the share cannot be nearly all.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["prompt budget", "debugging"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The words \"student prompts on Replit\" present one figure as a general fact. The text does not say that a study measured it, or which students and which task it covers. The share depends on these facts, so the player must guess the source.",
+      "recommendation": "Say that the figure comes from one study, and add a few words on the students and their task."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The word \"debugging\" has no definition. If prompts that test the app or report wrong behavior count, the share is a majority. If only explicit error reports count, \"About 25 percent\" becomes reasonable.",
+      "recommendation": "State what counts, for example \"testing or debugging\", in agreement with the source."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a percentage to recall. The setup describes a budget decision, but the question does not ask what the team must change, so a player can ignore the setup.",
+      "recommendation": "Connect the question to the plan of the team, for example ask which kind of prompt the budget underestimates."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The term \"prompt budget\" can mean a number of prompts, a token limit or a cost. A player reads it twice.",
+      "recommendation": "Say that the team plans how many prompts it will spend."
+    },
+    {
+      "part": "answer D",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Nearly all\" is a phrase, and the other three answers are percentages.",
+      "recommendation": "Write answer D as a percentage, for example \"About 95 percent\"."
+    }
+  ],
+  "verdict": "reword"
+}

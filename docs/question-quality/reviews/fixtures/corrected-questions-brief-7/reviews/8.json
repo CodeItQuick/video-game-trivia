@@ -1,0 +1,125 @@
+{
+  "questionKey": "gczL9SThsTSy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A discount was correctly changed from 10 to 15 percent. A language model then wrote tests from the new code and from older documents, and some tests fail. The question asks which cause explains the failures best.",
+  "inferredObjective": "The player can recognize that a generated test can take its expected value from outdated documents, so a failed test does not always show a defect in the code.",
+  "givenInformation": [
+    "The ticket asks for a change of the discount from 10 to 15 percent.",
+    "An agent made the change.",
+    "You checked the new code, and it gives 15 percent.",
+    "A language model wrote new tests after the change.",
+    "The model read the new code and the older project documents.",
+    "Several of the new tests fail."
+  ],
+  "explanationOnly": [
+    "The fact that an agent, and not a person, made the change."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The code matches the ticket and was checked. The only outdated input is the older project documents, which describe the behavior before the change. A model that takes the expected result from them writes tests that expect 10 percent, and those tests fail against correct code.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The new code gives the 15 percent that the ticket asks for.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The model read documents that are older than the change.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The older documents describe the discount with its old value, because project documents often stay unchanged after a code change.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A language model can take the expected value of a test from a document in its context, also when the code in the same context disagrees.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The failed tests are evidence of a defect in the code, because the check covered only the discount value and not each case.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the check gave the requested 15 percent, and it names the older documents as an input of the tests."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Language models make arithmetic errors when they write a literal expected value, so several tests can hold a wrong 15 percent result.",
+      "assumptions": [
+        "The model used 15 percent as the rate and made an error in the calculation in several tests."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A calculation of 15 percent is easy, and nothing in the setup points to an arithmetic error. The older documents give a direct source for a wrong expected value in several tests.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One check of the rate does not cover each path. New tests can reach an edge case, such as a second place that still uses 10 percent, and find a real defect.",
+      "assumptions": [
+        "The check was narrow.",
+        "The tests reach a path that the check did not reach."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The change is one value, and the check shows that the code gives the requested value. The setup gives no sign of another path, but it does give an outdated source for the tests.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The model read documents from before the change. Tests that follow them expect the 10 percent result, and the correct code gives 15 percent, so they fail.",
+      "assumptions": [
+        "The older documents describe the discount as it was before the change."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that uses the older documents, and it agrees with the check of the code and with the failure of several tests but not all of them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Price code often rounds to cents, and a test that rounds at another step differs by one cent and fails.",
+      "assumptions": [
+        "The prices in the tests need rounding.",
+        "The model chose a rounding rule that differs from the code that it read."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The model read the code, so it saw the rounding rule. The setup does not mention rounding, and the older documents explain the failures more directly.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The evidence in the setup: the code was checked and is correct, and one input of the tests is older than the change.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup says that the model reads \"the older project documents\", but it does not say that these documents cover the discount. The player must infer it. The inference is easy, because no other answer uses the documents.",
+      "recommendation": "Say that the older project documents describe the discount. Do not state the value that they give."
+    }
+  ],
+  "verdict": "keep"
+}

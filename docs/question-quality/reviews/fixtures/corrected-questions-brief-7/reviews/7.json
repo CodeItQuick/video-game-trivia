@@ -1,0 +1,146 @@
+{
+  "questionKey": "Hw5dQgwrnxk7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Coding agents can mostly tell clear tickets from ambiguous ones, and they are able to ask questions. When nobody tells them when to ask, what do they do in most cases with a ticket that is ambiguous?",
+  "inferredObjective": "The player knows that an agent that can detect ambiguity does not, by default, act on it: it guesses and writes code. The player therefore gives an explicit instruction about when to ask.",
+  "givenInformation": [
+    "The year is 2026.",
+    "The agents labeled 100 tickets as clear or ambiguous, and most labels are correct.",
+    "The same agents then work on the ambiguous tickets.",
+    "An agent can ask a question at any time.",
+    "The agents get no instruction about when to ask."
+  ],
+  "explanationOnly": [
+    "The exact number of tickets, 100.",
+    "The name of the study or benchmark behind the claim, and the models that it measured.",
+    "The measured share of ambiguous tickets on which the agents asked a question."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Coding agents are biased toward completing the task. Without an instruction to ask, they usually fill the gap with an assumption and write code, even when they can recognize the ambiguity if someone asks them to classify it.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The agents get no instruction about when to ask.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The agents have a working way to ask a question.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A coding agent by default prefers to complete the task over a stop for clarification.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The agents are ones whose default behavior is to proceed. Products and models of 2026 differ in how readily they ask, and some have a built-in question tool or a planning mode that prompts for questions.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of which agents or range of agents the claim covers, and that their default setup has no built-in rule to ask."
+    },
+    {
+      "text": "The agents do not necessarily see their own earlier label when they work on the ticket.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that says if the label is on the ticket or in the context of the agent during the work."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the agents ought to do with an ambiguous ticket.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question says 'usually do', which asks for observed behavior."
+    },
+    {
+      "reading": "The agents know the label of each ticket from the first task, so they act on that label.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that says if the agents see the label when they work on the ticket."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The agents already identified the ticket as ambiguous, so the consistent action is to report this and not to risk wrong code.",
+      "assumptions": [
+        "The agents carry the label into the work and treat it as a reason to stop."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Agents that are assigned a ticket try to complete it. A stop with only a report is rare without an instruction or a hard blocker.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The ability to classify a ticket as ambiguous is separate from the decision to ask. With no instruction, the agent picks an interpretation and writes code.",
+      "assumptions": [
+        "The agents have the usual default bias toward completion.",
+        "No built-in rule makes them ask."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "This matches the common default behavior of coding agents, and the setup says that nobody gave an instruction that changes it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Two versions cover both interpretations, and the agent can produce code cheaply.",
+      "assumptions": [
+        "The ambiguity has exactly two interpretations.",
+        "The agent offers alternatives without a request."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Agents normally deliver one implementation in the repository. They do not usually build alternatives without a request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The agents recognize ambiguity well and can ask at any time, so they ask first. Some agent products of 2026 have a question tool and use it readily.",
+      "assumptions": [
+        "The agent product has a default that favors questions.",
+        "The ability to detect ambiguity leads to a question."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only for an agent whose built-in setup favors questions. The scenario mentions the ability to ask but no such default.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "usually",
+      "decidedBy": "The action that the agents take on the majority of the ambiguous tickets.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only 'coding agents' in 2026. Agents differ in how readily they ask, and some have a built-in question tool or planning mode. A player who works with such an agent can pick D from experience, and the text does not say that the claim covers agents with no built-in rule to ask.",
+      "recommendation": "Add a few words that fix the scope, for example that the agents run with a default setup that has no built-in rule about when to ask, or that the result is across several agents."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "'The same agents then work on the ambiguous tickets' does not say if the agents see their own labels during the work. A player who assumes that they do has a stronger reason to pick A or D.",
+      "recommendation": "Say if the label is visible to the agent when it works on the ticket."
+    }
+  ],
+  "verdict": "reword"
+}

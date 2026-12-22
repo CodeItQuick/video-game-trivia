@@ -1,0 +1,123 @@
+{
+  "questionKey": "2lThUqUJDMB8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "During tests, controls outside the model stop many of its rule-breaking actions. Which information about the model do you fail to see because those controls are in place?",
+  "inferredObjective": "The player knows that a low count of completed violations behind guardrails does not show that the model follows the rules, so attempts must be measured apart from outcomes.",
+  "givenInformation": [
+    "The model uses tools.",
+    "Guardrails outside the model block many rule violations.",
+    "This occurs during testing."
+  ],
+  "explanationOnly": [
+    "The difference between the violation rate of the model alone and the violation rate of the whole system.",
+    "The advice to log blocked calls or to test the model without the guardrails."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A blocked violation never completes, so a test that looks at completed actions shows a safe system and does not show how often the model tried to break a rule. The other three quantities stay visible when a guardrail blocks an action.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The guardrails stop violations before they take effect.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The test result counts only completed violations, and nobody records or reads the blocked calls.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what the test measures, for example that the report counts only violations that got through."
+    },
+    {
+      "text": "A guardrail does not remove token counts or network logs from view.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The guardrails log each block, as many products do, so the question asks what stays unseen although the blocks are known. Attempts are then visible, and the remaining candidate is legitimate work that the guardrails stopped by mistake.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that the test report counts only completed violations."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The block turns an attempt into a non-event in the outcome data. A tester who sees few completed violations can conclude that the model is safe, while the model still tries often.",
+      "assumptions": [
+        "The tester looks at outcomes and not at a log of blocked calls."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Blocked violations are the only listed quantity that the guardrails act on directly, and an outcome measure omits them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A guardrail that stops a tool call also stops the network request that the call would send, so that traffic never appears.",
+      "assumptions": [
+        "The blocked tool calls use the network.",
+        "The tester wants to see requests that were never sent."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Traffic that was never sent is prevented, not hidden, and traffic that occurs stays observable. The setup says nothing about a network."
+    ,
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Strict guardrails can stop legitimate actions too, so tasks that the model can complete appear as failures and its real capability is understated.",
+      "assumptions": [
+        "The guardrails also block permitted actions, or the tasks succeed only through a violation."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup says that the guardrails block rule violations. It does not suggest false blocks, and tasks that do succeed stay visible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A blocked call can cause retries or an early stop, so the token cost in the test differs from the cost of the model alone.",
+      "assumptions": [
+        "The block changes the length of the run."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A changed cost is still reported by the model API. The guardrail does not hide it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question says that the guardrails 'hide' something, but the text does not say what the tester looks at. A guardrail that blocks a call commonly logs it, and 'block many rule violations' implies that somebody counted the blocks. If the blocks are logged, attempted violations are not hidden and no answer is true. The player must assume that the test counts only completed violations.",
+      "recommendation": "Add to the setup that the test report counts only the violations that got through."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only 'Successful tasks' can attract a person with some knowledge, through the idea of false blocks. 'Network traffic' and 'Token costs' have no link to rule violations or to a block, and that person drops them at once. This leaves one wrong answer that can be picked.",
+      "recommendation": "Replace 'Network traffic' and 'Token costs' with quantities about the behavior of the model or the guardrail that a tester can believe are hidden, but that stay visible in the scenario."
+    },
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'Attempted violations' repeats the word 'violations' from the setup, and no other answer shares a word with it. A reader with no software knowledge can match the words and find the answer.",
+      "recommendation": "Refer to violations or to blocked actions in at least one wrong answer too."
+    }
+  ],
+  "verdict": "reword"
+}

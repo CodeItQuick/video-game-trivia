@@ -1,0 +1,156 @@
+{
+  "questionKey": "eLq8AWxT6nrk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A pooled analysis of 27 effect sizes measured how AI coding assistance changes developer productivity. In which of four kinds of study setting was the measured effect larger?",
+  "inferredObjective": "The player knows that gains from AI coding tools measured in controlled experiments are larger than gains measured in real work, so a headline number from an experiment must be discounted before it is used for planning.",
+  "givenInformation": [
+    "The source is a meta-analysis of studies from 2019 to 2025.",
+    "It pools 27 effect sizes.",
+    "The effect is the change in developer productivity from AI coding assistance.",
+    "The effect was larger in one of the listed settings."
+  ],
+  "explanationOnly": [
+    "The date range 2019 to 2025.",
+    "The count of 27 effect sizes."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Controlled experiments use short, self-contained tasks, often new code, and measure task time. Such studies report large speedups. In real work, review, integration, large codebases and time not spent on code dilute the gain, and some field studies report small or negative effects.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Tasks in controlled experiments are short and isolated, and they favor AI assistance more than real work does.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The comparison is between controlled experiments and real-world settings, and not between open-source and enterprise settings.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of which settings the meta-analysis compared with each other."
+    },
+    {
+      "text": "The pooled productivity measure is one on which experiments show a large gain, such as task time, and not a volume measure such as commits or pull requests.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The productivity measure that the pooled studies used."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question compares the type of organization or project: open-source against enterprise.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement in the question that the comparison is by study setting, experiment against real-world use."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Experiments isolate one bounded task and remove review, coordination and legacy code. The measured speedup is therefore larger than the one that survives in daily work.",
+      "assumptions": [
+        "The experiments use short, well-defined tasks.",
+        "The comparison is between experiments and real-world use."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known gap between large speedups in experiments and smaller, mixed results in field studies.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "In production, developers use the tool for months, learn it well and apply it where it helps most, so the gain accumulates.",
+      "assumptions": [
+        "Learning and free choice of task outweigh the cost of review and integration."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Field measurements include review, integration and work other than code, which dilute the effect. Reported field gains are usually smaller than experimental gains.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Models are trained on public code, so their suggestions fit open-source projects better than private codebases.",
+      "assumptions": [
+        "Fit with the training data decides the size of the effect.",
+        "The open-source contributors do not already know their codebase very well."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Experienced maintainers of mature open-source projects are the group for which a slowdown was reported. A large gain needs newcomers or small projects, which the setup does not suggest.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Enterprises have much boilerplate, paid tools and training, and large company trials report more completed pull requests.",
+      "assumptions": [
+        "The comparison is between enterprise and open-source settings, or the measure is output volume."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It can be the larger one of the enterprise and open-source pair, but the text does not limit the comparison to that pair. Against controlled experiments, company field gains are usually smaller.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "larger",
+      "decidedBy": "The size of the pooled productivity effect in one setting against another. The text does not say which settings are compared or how productivity was measured.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The pair of settings that the meta-analysis compared, and the productivity measure."
+    }
+  ],
+  "secondReadWords": [
+    "larger (larger than what)",
+    "effect sizes"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Where was the productivity effect larger?\" does not say larger than what. \"Larger\" compares two things, but four settings are listed. A player who reads it as open-source against enterprise picks D, and one who reads it as experiment against real-world use picks A.",
+      "recommendation": "Name the comparison in the question, for example by study setting, or use \"largest\" if the study ranked all four settings."
+    },
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "The answers mix two dimensions that overlap. \"Controlled experiments\" and \"Production deployments\" are study conditions, while \"Open-source settings\" and \"Enterprise settings\" are kinds of organization. A controlled experiment can run in an enterprise, and an enterprise setting is often a production deployment, so two answers can be true of one study.",
+      "recommendation": "Keep all four answers on one dimension, so that no study fits two of them."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Developer productivity\" is not defined. Task time favors controlled experiments, while a volume measure such as merged pull requests can favor enterprise settings.",
+      "recommendation": "Add the productivity measure that the pooled studies used."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the result of one study. The useful decision, how far to trust an experimental speedup when a team plans its own gain, is not in the text.",
+      "recommendation": "Tie the question to a decision, such as which kind of result a team must discount."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Pools 27 effect sizes\" uses a statistics term that many software people do not know.",
+      "recommendation": "Replace it with plain words, such as \"combines 27 measured results\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The dates \"from 2019 to 2025\" and the count \"27\" do not help a player choose an answer.",
+      "recommendation": "Move the dates and the count to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

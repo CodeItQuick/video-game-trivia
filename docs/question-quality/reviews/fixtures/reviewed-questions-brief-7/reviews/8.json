@@ -1,0 +1,132 @@
+{
+  "questionKey": "bnElw15Ba1W9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A pipeline has tests regenerated each time an agent changes what the code does, and the team accepts a green result as proof. Which weakness of this practice did some 2026 study show?",
+  "inferredObjective": "The player knows that regenerated tests can still assert the old behavior after a change, so a green run does not prove that the new behavior is tested.",
+  "givenInformation": [
+    "The pipeline regenerates tests whenever an agent changes behavior.",
+    "The team trusts green runs.",
+    "A 2026 study exposed a risk."
+  ],
+  "explanationOnly": [
+    "The year of the study, 2026.",
+    "The existence of a study: the risk follows from the practice, not from the citation."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The setup is about whether green tests prove changed behavior. Assertions that still describe the old behavior are the only option that makes a green run misleading about correctness. Test generators are known to anchor on the earlier behavior of the code.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study measured whether generated tests follow a behavior change, and not test volume, run time or flakiness.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "One phrase that says what the study measured, for example that it generated tests for changed programs and compared them with the new behavior."
+    },
+    {
+      "text": "A regenerated test can still assert the old behavior.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A stale assertion can stay green, because the test does not detect the change. A stale assertion that reaches the changed behavior normally fails.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The team treats a green run as evidence that the change is correct.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what a particular study found about agent-written tests in general, for example that agents add too many tests.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "What the study measured, or a question that asks for the risk to the trust in green runs."
+    },
+    {
+      "reading": "The question asks for the operating cost of a regeneration step on every change.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup ends with the trust in green runs, which is about validity and not about cost."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Test regeneration on each behavior change adds model calls and test runs, so the pipeline becomes slower.",
+      "assumptions": ["Regeneration time is large compared with the rest of the pipeline.", "The study measured pipeline time."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Slow runs do not make a green result less trustworthy, and that trust is the exposed point of the setup.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A flaky environment can produce a green result by chance, so trust in one green run is unsafe.",
+      "assumptions": ["The runners are unstable.", "The study measured the reliability of runners."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Runner instability does not come from test regeneration, and the setup gives no sign of intermittent results.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A generator can write tests that match the old behavior or miss the change. A green run then says nothing about the new behavior.",
+      "assumptions": ["Regeneration does not guarantee that assertions follow the new behavior.", "Some stale tests do not reach the changed behavior and stay green."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only option that connects a behavior change, regenerated tests and misplaced trust in a green result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Generation on every change adds tests continuously, so the suite grows with redundant tests that give false comfort.",
+      "assumptions": ["Regeneration adds tests and does not replace them.", "The study measured the size or the redundancy of suites."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup says that tests are regenerated, which suggests replacement and not growth. Excess tests also raise cost more than they make a green result wrong.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Stale assertions", "What risk did a 2026 study expose?"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"What risk did a 2026 study expose?\" names no study and does not say what it measured. A player must guess that it measured whether tests follow changed behavior. If it measured suite size, \"Excess tests\" is the answer.",
+      "recommendation": "State in the question what was measured, or ask which risk makes the green runs of this pipeline misleading."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Stale assertions\" needs a second read. The setup says that the pipeline regenerates the tests, which seems to remove stale tests, and an assertion of old behavior normally turns a run red, not green. The two words do not say how the staleness survives.",
+      "recommendation": "Expand the answer to say that the new tests still check the old behavior."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks what \"a 2026 study\" exposed, so it reads as recall of a paper. It does not ask about \"your pipeline\", although the setup describes a real decision about trust in green runs.",
+      "recommendation": "Ask about the risk in this pipeline and move the study to the explanation."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Excess tests\" is a wrong answer that a person with some knowledge can pick. \"Slow pipelines\" and \"Flaky runners\" are generic CI problems that do not come from regenerated tests or explain why a green run misleads.",
+      "recommendation": "Replace at least one of answers A and B with a plausible way that regenerated tests can mislead, which is clearly less correct than answer C."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,127 @@
+{
+  "questionKey": "Sac+I00YpEVJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You replace a small chat model with a larger instruction-tuned model of the same family. When users ask the same thing in different words, do the answers of the new model agree with each other more, less or equally?",
+  "inferredObjective": "The player knows that a larger instruction-tuned model is usually less sensitive to paraphrase, and that the sensitivity does not go away, so prompt variants still need tests.",
+  "givenInformation": [
+    "The first model is a small chat model.",
+    "The second model is larger and instruction-tuned.",
+    "Both models are in the same family.",
+    "The question is about stability across rephrased questions."
+  ],
+  "explanationOnly": [
+    "The name of the study that measured consistency across paraphrases.",
+    "The model family and the sizes that the study compared.",
+    "The size of the improvement.",
+    "The advice to test paraphrases after a model change."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Larger instruction-tuned models usually give more consistent answers to paraphrases than small models of the same family, but no current model is fully invariant to wording.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Stability means that the model gives the same or an equivalent answer when the same question has different words.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "No current language model is fully insensitive to wording.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The question asks for the usual trend, and not for the certain result of this one model change. Results differ between families and tasks, and a larger model is not more stable in every case.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A word such as \"usually\" in the question, or the measured result for the family in the setup."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what is certain to happen for any family and any task. No direction is certain.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A word such as \"usually\" in the question."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Sensitivity to wording is a property of how language models work. Both models share a family, so the larger one can inherit the same sensitivity.",
+      "assumptions": [
+        "Size and instruction tuning do not affect consistency across paraphrases."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Some families and tasks show little change with size, but the usual trend is an improvement, and the scenario does not suggest an exception.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A larger model with instruction tuning recognizes the same intent in more wordings, so its answers agree more often. Some paraphrases still change the answer.",
+      "assumptions": [
+        "The question asks for the usual trend.",
+        "The larger model follows the usual trend of its family."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the usual trend for size and instruction tuning, and with the known sensitivity that remains in large models.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Instruction tuning trains the model to respond to intent, so a large enough model gives the same answer to each wording.",
+      "assumptions": [
+        "The larger model is fully invariant to wording."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Large instruction-tuned models still change answers on some paraphrases, so B is better.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A larger model has more varied output and can react to small differences in wording that a small model ignores.",
+      "assumptions": [
+        "The extra capacity makes the model react more to wording than to intent."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It can occur for one family or task, but it is against the usual trend, and the scenario gives no sign of it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "stability across rephrased questions"
+  ],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only answer B has a qualifier, \"imperfectly\". Answer C is its absolute opposite, \"It becomes perfect\". A reader with no knowledge of models picks the hedged improvement from the form alone.",
+      "recommendation": "Remove \"imperfectly\" from answer B and replace the absolute in answer C, or give each answer the same level of qualification."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"What happens to stability\" asks for a certain result, but the effect of size differs between families and tasks. A player who knows this must guess that the question wants the usual trend.",
+      "recommendation": "Add \"usually\" to the question."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"stability across rephrased questions\" needs a second read. The text does not say what is stable, and \"stability\" can also suggest uptime or repeated runs of one prompt.",
+      "recommendation": "Say that the answers stay the same when a user asks the same question in other words."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,537 @@
+{
+  "bank": "fixtures",
+  "file": "reviewed-questions.ts",
+  "seed": "1797968616906",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-22T19:45:26.759Z",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 1,
+      "questionKey": "eLq8AWxT6nrk",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.75,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The comparison is between controlled experiments and real-world settings, and not between open-source and enterprise settings.",
+          "resolvedBy": "A statement of which settings the meta-analysis compared with each other."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The pooled productivity measure is one on which experiments show a large gain, such as task time, and not a volume measure such as commits or pull requests.",
+          "resolvedBy": "The productivity measure that the pooled studies used."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "larger: The size of the pooled productivity effect in one setting against another. The text does not say which settings are compared or how productivity was measured.",
+          "resolvedBy": "The pair of settings that the meta-analysis compared, and the productivity measure."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The comparison is between controlled experiments and real-world settings, and not between open-source and enterprise settings.",
+          "resolvedBy": "A statement of which settings the meta-analysis compared with each other."
+        },
+        {
+          "text": "The pooled productivity measure is one on which experiments show a large gain, such as task time, and not a volume measure such as commits or pull requests.",
+          "resolvedBy": "The productivity measure that the pooled studies used."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question compares the type of organization or project: open-source against enterprise.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement in the question that the comparison is by study setting, experiment against real-world use."
+        }
+      ],
+      "inferredObjective": "The player knows that gains from AI coding tools measured in controlled experiments are larger than gains measured in real work, so a headline number from an experiment must be discounted before it is used for planning.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "comprehension",
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 2,
+      "questionKey": "gu7txBcOzAou",
+      "tags": [
+        "Code & Repository Context",
+        "API Documentation"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The longer description can itself include the library's functions and signatures.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "Answer A says that the description is of the task, not of the library."
+        }
+      ],
+      "inferredObjective": "The player knows that a model lacks knowledge of a private API, and that the fix is to put the API's reference material in the context, not to change the prompt style or the sampling settings.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 3,
+      "questionKey": "pGqXNeVmBzIo",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The model did not receive the current documentation of the API in its prompt.",
+          "resolvedBy": "A statement in the setup that says if the prompt contained the API documentation."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks what the person did wrong, so the cause is a prompt that did not give enough detail about the API.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup gives the release date of the API and says nothing about the prompt. Answer D also speaks of the description of the task, not of the API documentation."
+        }
+      ],
+      "inferredObjective": "The player knows that a model learns from data up to a cutoff, so it has no reliable knowledge of an API that was released after that cutoff.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 4,
+      "questionKey": "Sac+I00YpEVJ",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The question asks for the usual trend, and not for the certain result of this one model change. Results differ between families and tasks, and a larger model is not more stable in every case.",
+          "resolvedBy": "A word such as \"usually\" in the question, or the measured result for the family in the setup."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The question asks for the usual trend, and not for the certain result of this one model change. Results differ between families and tasks, and a larger model is not more stable in every case.",
+          "resolvedBy": "A word such as \"usually\" in the question, or the measured result for the family in the setup."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks what is certain to happen for any family and any task. No direction is certain.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A word such as \"usually\" in the question."
+        }
+      ],
+      "inferredObjective": "The player knows that a larger instruction-tuned model is usually less sensitive to paraphrase, and that the sensitivity does not go away, so prompt variants still need tests.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "guess-resistance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "guess-resistance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 5,
+      "questionKey": "2lThUqUJDMB8",
+      "tags": [
+        "Guardrails & Permissions",
+        "Tool Affordance"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The test result counts only completed violations, and nobody records or reads the blocked calls.",
+          "resolvedBy": "A statement of what the test measures, for example that the report counts only violations that got through."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The test result counts only completed violations, and nobody records or reads the blocked calls.",
+          "resolvedBy": "A statement of what the test measures, for example that the report counts only violations that got through."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The guardrails log each block, as many products do, so the question asks what stays unseen although the blocks are known. Attempts are then visible, and the remaining candidate is legitimate work that the guardrails stopped by mistake.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A statement that the test report counts only completed violations."
+        }
+      ],
+      "inferredObjective": "The player knows that a low count of completed violations behind guardrails does not show that the model follows the rules, so attempts must be measured apart from outcomes.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 6,
+      "questionKey": "onvnG+F5tzjh",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The benchmark is one specific published benchmark (LiveBench) and not the player's own benchmark or another refreshed one.",
+          "resolvedBy": "The name or a short description of the published benchmark, with its task types."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The score is average accuracy over all tasks, not the score on one easy category.",
+          "resolvedBy": "The words 'overall accuracy' or 'average score' in the question."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The benchmark is one specific published benchmark (LiveBench) and not the player's own benchmark or another refreshed one.",
+          "resolvedBy": "The name or a short description of the published benchmark, with its task types."
+        },
+        {
+          "text": "The score is average accuracy over all tasks, not the score on one easy category.",
+          "resolvedBy": "The words 'overall accuracy' or 'average score' in the question."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The benchmark is the player's own ('You keep'), so its scores depend on the questions that the player wrote. An easy private set can give near-perfect scores.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A statement that the scores come from a published benchmark of this type."
+        }
+      ],
+      "inferredObjective": "The player knows that strong models score well below the ceiling on a benchmark whose questions they cannot have seen in training, so a fresh benchmark still leaves room to tell models apart.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 7,
+      "questionKey": "IF6rlqPailMG",
+      "tags": [
+        "Gaps & Clarification",
+        "Recognize Versus Act"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The live agents have no instruction to ask for clarification when a ticket is ambiguous.",
+          "resolvedBy": "A statement that the live prompt only tells the agents to do the ticket and says nothing about questions."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The live agents have no instruction to ask for clarification when a ticket is ambiguous.",
+          "resolvedBy": "A statement that the live prompt only tells the agents to do the ticket and says nothing about questions."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The live agents run with a prompt that tells them to ask when a ticket is unclear, and the question asks how well that works.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement that the live prompt gives no instruction about questions."
+        },
+        {
+          "reading": "The live task is also to label the ticket, so the good score carries over.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The answers are actions on a ticket, not labels, and the text contrasts the evaluation with live tickets."
+        }
+      ],
+      "inferredObjective": "The player knows that the ability to recognize ambiguity when asked does not carry over to the behavior of stopping to ask during real work, so a labeling evaluation does not measure clarification behavior.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 8,
+      "questionKey": "bnElw15Ba1W9",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.8,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The study measured whether generated tests follow a behavior change, and not test volume, run time or flakiness.",
+          "resolvedBy": "One phrase that says what the study measured, for example that it generated tests for changed programs and compared them with the new behavior."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The study measured whether generated tests follow a behavior change, and not test volume, run time or flakiness.",
+          "resolvedBy": "One phrase that says what the study measured, for example that it generated tests for changed programs and compared them with the new behavior."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks what a particular study found about agent-written tests in general, for example that agents add too many tests.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "What the study measured, or a question that asks for the risk to the trust in green runs."
+        },
+        {
+          "reading": "The question asks for the operating cost of a regeneration step on every change.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup ends with the trust in green runs, which is about validity and not about cost."
+        }
+      ],
+      "inferredObjective": "The player knows that regenerated tests can still assert the old behavior after a change, so a green run does not prove that the new behavior is tested.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 9,
+      "questionKey": "4B7LZ2/hNgUX",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The analysis is recent enough to describe the policies that procurement reads now.",
+          "resolvedBy": "The year of the analysis."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "\"Frontier developers\" means software developers who work with new technology, and not companies that build the largest AI models.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup names AI vendors and their published privacy policies."
+        }
+      ],
+      "inferredObjective": "The player knows that the published privacy policies of leading AI companies leave out important facts, so a comparison that uses only the policies is not sufficient.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "guess-resistance",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "reviewed-questions.ts",
+      "position": 10,
+      "questionKey": "IUBPFdh1wXnx",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging Share"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.86,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The question refers to one specific study of students on Replit, and its result is a majority of debugging prompts.",
+          "resolvedBy": "A short identification of the study in the text, for example the type of course and the task of the students."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "A prompt that reports wrong behavior or tests the prototype counts as debugging.",
+          "resolvedBy": "A definition of what the study counted as a debugging prompt."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The question refers to one specific study of students on Replit, and its result is a majority of debugging prompts.",
+          "resolvedBy": "A short identification of the study in the text, for example the type of course and the task of the students."
+        },
+        {
+          "text": "A prompt that reports wrong behavior or tests the prototype counts as debugging.",
+          "resolvedBy": "A definition of what the study counted as a debugging prompt."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Debugging means only prompts that ask for the diagnosis of an explicit error, and not prompts that test the app or ask for a change of behavior.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A statement of what counts as a debugging prompt."
+        },
+        {
+          "reading": "The question asks about the share of prompts in the team's own project.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question names student prompts on Replit."
+        }
+      ],
+      "inferredObjective": "The player knows that debugging, not new features, takes the largest share of prompts in vibe coding, so a prompt budget must reserve most of its room for debugging.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "consistent-style",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    }
+  ]
+}

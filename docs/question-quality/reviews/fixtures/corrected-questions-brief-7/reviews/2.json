@@ -1,0 +1,116 @@
+{
+  "questionKey": "PHPkEQrZ/AoU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A coding assistant invents functions of a private Python library that it cannot know. Which one thing do you give it so that its calls to that library become correct?",
+  "inferredObjective": "The player knows that a model has no knowledge of a private library, and that the reference documentation of that exact library in the context is the best remedy, because a correct call needs names, parameters and behavior.",
+  "givenInformation": [
+    "The team uses an internal Python library.",
+    "The library is not public.",
+    "The coding assistant writes calls to library functions that do not exist.",
+    "The goal is correct calls to the library."
+  ],
+  "explanationOnly": [
+    "The model did not see the library in its training data, so it guesses names from similar libraries.",
+    "A correct call needs the parameters, the types and the behavior, and not only the name."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The assistant lacks knowledge of this library. The documentation gives the functions that exist and also how to call them. A list of names gives only the first part, error messages arrive only after a wrong call, and another library has other functions.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The library is not public, so the assistant does not know its functions.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A correct call needs the parameters and the behavior of a function, and not only its name.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The library documentation exists, describes the functions and their parameters, and agrees with the current code. This is the ordinary meaning of an answer that offers the documentation.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks only how to stop calls to functions that do not exist, so the names are sufficient.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks for correct calls to the library, and a correct call needs more than a name that exists."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A similar library shows the usual conventions and call patterns, and the assistant can imitate them when it writes calls to the internal library.",
+      "assumptions": [
+        "The internal library has the same function names and parameters as the similar library."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Another library has other functions. Its documentation gives the assistant more names that do not exist in the internal library, which is the present problem.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The visible failure is invented function names. A complete list of names is short, fits in the context and removes that failure directly.",
+      "assumptions": [
+        "The names alone show the parameters and the behavior of each function."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The names stop invented functions, but the assistant still guesses the parameters, the types and the behavior. The documentation gives the names and these facts too.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The assistant cannot know a private library. Its documentation supplies the missing facts: which functions exist, which parameters they take and what they do.",
+      "assumptions": [
+        "The documentation describes the current functions of the library."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that gives both the functions that exist and the way to call them, before the assistant writes a call.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Error messages are real feedback from the real library. An assistant that sees them can correct its calls again and again until the code runs.",
+      "assumptions": [
+        "The errors tell the assistant which function to use in place of the invented one."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An error such as AttributeError says that a function does not exist. It usually does not say which function is correct, so the assistant guesses again. The documentation gives the correct function at the start.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The outcome: how far the change lets the assistant write correct calls to the library.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "A careful reader without software knowledge can find the answer. The setup says that the assistant does not know the library, and \"the library documentation\" is plainly the fullest source about it. Answer A, \"the documentation of a similar library\", is visibly the weaker version of answer C, so it attracts few players. Answers B and D stay plausible.",
+      "recommendation": "Replace answer A with another source about the internal library itself that is less complete than its documentation."
+    }
+  ],
+  "verdict": "keep"
+}

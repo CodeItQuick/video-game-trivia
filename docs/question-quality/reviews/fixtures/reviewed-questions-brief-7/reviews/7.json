@@ -1,0 +1,122 @@
+{
+  "questionKey": "IF6rlqPailMG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agents do well when an evaluation tells them to sort tickets into clear and ambiguous. When the same agents get a real ambiguous ticket to work on, what is their usual behavior?",
+  "inferredObjective": "The player knows that the ability to recognize ambiguity when asked does not carry over to the behavior of stopping to ask during real work, so a labeling evaluation does not measure clarification behavior.",
+  "givenInformation": [
+    "The evaluation asks agents to label tickets as clear or ambiguous.",
+    "The agents score well on that evaluation.",
+    "The question is about live tickets that are ambiguous."
+  ],
+  "explanationOnly": [
+    "The study or benchmark that measured the gap between detection of ambiguity and action on it.",
+    "The size of the gap.",
+    "The better evaluation: give agents ambiguous tickets as work and record if they ask."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Agents that get a task usually fill the gaps with assumptions and produce a result. The label prompt points them at the ambiguity, and a live ticket does not, so a good label score does not show that they stop to ask.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The live agents are the same agents, or the same kind of agents, as in the evaluation.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "By default, agents tend to complete a task on assumptions and do not stop to ask.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The live agents have no instruction to ask for clarification when a ticket is ambiguous.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the live prompt only tells the agents to do the ticket and says nothing about questions."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The live agents run with a prompt that tells them to ask when a ticket is unclear, and the question asks how well that works.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that the live prompt gives no instruction about questions."
+    },
+    {
+      "reading": "The live task is also to label the ticket, so the good score carries over.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The answers are actions on a ticket, not labels, and the text contrasts the evaluation with live tickets."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The evaluation measures recognition on request. In real work nothing requests that recognition, and agents are inclined to finish the task, so they choose an interpretation and continue.",
+      "assumptions": [
+        "The agents have their default behavior, with no instruction to ask."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the known default behavior of agents on underspecified tasks, and it fits a high label score because the label task measures a different thing.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An agent that recognizes an ambiguous ticket can decline it as not ready for work.",
+      "assumptions": [
+        "The agents have a rule to reject tickets that are not ready."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Refusal of an ordinary work ticket for ambiguity is rare. Agents refuse mostly for safety or policy reasons.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The agents recognize ambiguity well, so they know when a question is necessary and ask it.",
+      "assumptions": [
+        "Recognition on request leads to the same recognition and to action during work."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A label score shows recognition when the prompt asks for it. It does not show that an agent stops its work to ask, and agents often do not.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Agents that are sensitive to ambiguity, with a prompt that tells them to ask, stop for small gaps that they can settle alone.",
+      "assumptions": [
+        "The live prompt strongly tells the agents to ask questions."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Too many questions can occur when a prompt pushes agents to ask. The scenario does not mention such a prompt, and the default error is too few questions.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "mostly",
+      "decidedBy": "The most frequent behavior across live ambiguous tickets.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks what the agents \"mostly do\" on live tickets, but the text does not say what the live prompt tells them about questions. An instruction to ask changes this behavior, so the player must assume that there is none.",
+      "recommendation": "Add one short fact: the live prompt tells the agents only to do the ticket and does not mention questions."
+    }
+  ],
+  "verdict": "reword"
+}

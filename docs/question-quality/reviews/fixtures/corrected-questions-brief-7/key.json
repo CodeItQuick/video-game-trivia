@@ -1,0 +1,406 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "1797968617808",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "CYezYcYUDdU6",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Productivity & Measurement",
+        "Measurement"
+      ],
+      "intent": {
+        "learningObjective": "Know that AI coding assistance shows a larger productivity effect in controlled experiments than in field settings.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what a meta-analysis is"
+        ],
+        "essentialContext": [
+          "the vendor result comes from a controlled experiment",
+          "the developers do normal work on company code"
+        ],
+        "evidenceClaimIds": [
+          "ai_workflow-02"
+        ]
+      }
+    },
+    {
+      "position": 2,
+      "questionKey": "PHPkEQrZ/AoU",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Code & Repository Context",
+        "API Documentation"
+      ],
+      "intent": {
+        "learningObjective": "Choose retrieval of the documentation when a model must use a library that it never saw in training.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "what retrieval means for a language model"
+        ],
+        "essentialContext": [
+          "the library is internal and not public",
+          "the assistant invents functions"
+        ],
+        "evidenceClaimIds": [
+          "context_retrieval-120"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The assistant learns the correct call from the error of a wrong call.",
+            "whyPlausible": "An error message does show the assistant which call does not exist.",
+            "whyIncorrect": "The message says that a call is wrong. It does not say what the library offers in its place.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A name is enough to write a correct call.",
+            "whyPlausible": "A list of names does stop calls to functions that do not exist.",
+            "whyIncorrect": "A name does not give the arguments or the behavior of a function, and the documentation gives all three.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Similar libraries have the same functions.",
+            "whyPlausible": "Libraries with one purpose often use similar terms.",
+            "whyIncorrect": "The library is internal, so the documentation of another library does not name its functions.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 3,
+      "questionKey": "X9kbBbMFAdnF",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Hallucination & Fabrication",
+        "Knowledge Cutoff"
+      ],
+      "intent": {
+        "learningObjective": "Use the end date of the training data to decide if a model could know a changed API.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a model learns from training data that ends at a date"
+        ],
+        "essentialContext": [
+          "the date of the change",
+          "the model has no access to the web or to documentation",
+          "the decision is about what the model saw in training"
+        ],
+        "evidenceClaimIds": [
+          "llm_fundamentals-80"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The training data of a model ends on the day of its release.",
+            "whyPlausible": "A newer model does know about newer events.",
+            "whyIncorrect": "The training data ends before the release, and the release date does not show how long before.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A model can report what it saw in training.",
+            "whyPlausible": "A model gives a fluent answer to a question about itself.",
+            "whyIncorrect": "The answer is generated text. The model can claim to know a name that it never saw, and the question itself gives it the new name.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A model with more training data knows each recent change.",
+            "whyPlausible": "More data does cover more libraries.",
+            "whyIncorrect": "The size says nothing about dates. A very large data set that ends before October 2025 does not hold the new name.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 4,
+      "questionKey": "B1ghrfjTfTvT",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prompt Format & Wording",
+        "Model Scale"
+      ],
+      "intent": {
+        "learningObjective": "Predict how stable the answers of a larger, instruction-tuned model are when a question is rephrased.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "what instruction tuning is"
+        ],
+        "essentialContext": [
+          "the new model is larger, instruction-tuned and of the same family",
+          "the difference is in the facts and not in the style"
+        ],
+        "evidenceClaimIds": [
+          "prompting-107"
+        ]
+      }
+    },
+    {
+      "position": 5,
+      "questionKey": "AMOAu1A+j9VE",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Guardrails & Permissions",
+        "Tool Affordance"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that a guardrail that blocks violations also hides how often the model attempts them.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "what an external guardrail does"
+        ],
+        "essentialContext": [
+          "the report counts only violations that took effect",
+          "the guardrail is outside the model",
+          "the decision is about the agent without the guardrail"
+        ],
+        "evidenceClaimIds": [
+          "agentic_coding-37"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The number of checked calls shows how safely the agent acts.",
+            "whyPlausible": "The checked calls are all the calls that the agent tried, so the number looks complete.",
+            "whyIncorrect": "The number also counts each permitted call. It does not say how many calls broke a rule.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The plan of an agent shows what the agent does.",
+            "whyPlausible": "A plan can name a step that breaks a rule before the agent tries it.",
+            "whyIncorrect": "A plan is text and not an action. An agent can break a rule that its plan does not mention.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A repeated call shows that the agent works against the guardrail.",
+            "whyPlausible": "An agent can try a blocked call again.",
+            "whyIncorrect": "A call can fail for many reasons that have no relation to a rule, such as a timeout.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 6,
+      "questionKey": "MM4VmNnskih0",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Benchmark Contamination",
+        "Monthly Refresh"
+      ],
+      "intent": {
+        "learningObjective": "Judge a target score against what the best models reach on a benchmark that limits contamination.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "what benchmark contamination is"
+        ],
+        "essentialContext": [
+          "what LiveBench measures",
+          "new questions limit contamination",
+          "the target is an overall score of 90 percent",
+          "the scores are from June 2024"
+        ],
+        "evidenceClaimIds": [
+          "llm_evaluation-91"
+        ]
+      }
+    },
+    {
+      "position": 7,
+      "questionKey": "Hw5dQgwrnxk7",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Gaps & Clarification",
+        "Recognize Versus Act"
+      ],
+      "intent": {
+        "learningObjective": "Separate the ability to label a ticket as ambiguous from the decision to ask about it.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what an underspecified ticket is"
+        ],
+        "essentialContext": [
+          "the agents label ambiguity well",
+          "an agent can ask at any time",
+          "the agents get no instruction about when to ask"
+        ],
+        "evidenceClaimIds": [
+          "agent_specs-14"
+        ]
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "gczL9SThsTSy",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Verification & Tests",
+        "Change Awareness"
+      ],
+      "intent": {
+        "learningObjective": "Recognize that tests regenerated after a behavior change can encode the old behavior.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what an assertion is"
+        ],
+        "essentialContext": [
+          "the change is intended and correct",
+          "the tests were written after the change",
+          "the model read documents from before the change",
+          "the tests fail"
+        ],
+        "evidenceClaimIds": [
+          "ai_code_review-69"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A model that writes tests makes errors in arithmetic.",
+            "whyPlausible": "Language models do make errors in calculations.",
+            "whyIncorrect": "The model read documents that give the old discount. That explains several failures together, and nothing in the scenario points to wrong arithmetic.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A test that fails shows a bug in the code.",
+            "whyPlausible": "A failed test is the usual sign of a bug.",
+            "whyIncorrect": "You checked that the code gives 15 percent, as the ticket asks. The tests come from documents that are older than the change.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The tests and the code use different rules for rounding.",
+            "whyPlausible": "Rounding is a frequent cause of failed tests on prices.",
+            "whyIncorrect": "Nothing in the scenario points to rounding, and the older documents explain the failures.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "FmBRqLK3Sg/U",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Privacy & Data Use",
+        "Data Use"
+      ],
+      "intent": {
+        "learningObjective": "Judge how much a published privacy policy tells a buyer about the data practices of an AI vendor.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what a retention period is"
+        ],
+        "essentialContext": [
+          "the policies are for consumer chat products of six US developers"
+        ],
+        "evidenceClaimIds": [
+          "ai_governance-19"
+        ]
+      }
+    },
+    {
+      "position": 10,
+      "questionKey": "uR4ZcbKlaLG5",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging Share"
+      ],
+      "intent": {
+        "learningObjective": "Plan a vibe coding project with most of its prompts spent on repair.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer",
+        "requiredKnowledge": [
+          "what vibe coding is"
+        ],
+        "essentialContext": [
+          "the builders are students on Replit",
+          "the plan keeps 10 of 100 prompts for debugging",
+          "a study counted the prompts of students"
+        ],
+        "evidenceClaimIds": [
+          "vibe_coding-92"
+        ]
+      }
+    }
+  ]
+}

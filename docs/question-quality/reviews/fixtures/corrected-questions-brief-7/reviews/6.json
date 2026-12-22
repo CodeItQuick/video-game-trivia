@@ -1,0 +1,124 @@
+{
+  "questionKey": "MM4VmNnskih0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When LiveBench was released in June 2024, were the overall scores of the top language models above, near or far below 90 percent?",
+  "inferredObjective": "The player knows that the top models scored far below 90 percent on a fresh, contamination-limited benchmark at its release, so a target taken from saturated benchmarks is not realistic there.",
+  "givenInformation": [
+    "LiveBench is a public benchmark for language models.",
+    "It asks math, coding and reasoning questions.",
+    "It adds new questions regularly, so that a model did not see them in training.",
+    "It came out in June 2024.",
+    "The manager wanted a model with an overall score of 90 percent.",
+    "The comparison is between the best models at that time and this target."
+  ],
+  "explanationOnly": [
+    "The regular addition of new questions explains why scores are lower than on older benchmarks. The answer does not strictly need it, but it gives a player a basis to reason."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "From memory, the top model on LiveBench at its release had an overall score of about 60 percent, and the other leading models were lower. That is about 30 points below the target, so all of them were at least 20 points below it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The scores are those of the models available at the release in June 2024.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The top overall LiveBench score at release was about 60 percent, not near 90 percent.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The overall score is the average over the LiveBench categories, not the score of one category or task.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks about the best models of today, on the current LiveBench questions.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup gives June 2024 and the question says \"at that time\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Leading models in mid-2024 scored in the high 80s on well-known benchmarks such as MMLU, so a gap of a few points to 90 percent looks natural.",
+      "assumptions": [
+        "LiveBench is about as easy for the models as the older, saturated benchmarks."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "LiveBench uses new questions that the models did not see, and the top overall score at release was about 60 percent, a gap of about 30 points.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One model often leads a new leaderboard clearly, so a single leader above 90 percent is possible.",
+      "assumptions": [
+        "The leader in June 2024 scored more than 90 percent overall."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The leader at release scored about 60 percent overall, so no model was above the target.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The benchmark was made to be hard and free of contamination, and the leading models scored about 60 percent or less overall at its release.",
+      "assumptions": [
+        "The top overall score at release was 70 percent or less."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The known scores at release put every model about 30 points or more below 90 percent, which satisfies \"at least 20 points below\". No other answer is true with these scores.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Vendors reported scores of about 90 percent or more on math word problems and coding tests such as GSM8K and HumanEval in 2024, so most leading models can pass 90 percent on similar subjects.",
+      "assumptions": [
+        "Scores on older math and coding benchmarks carry over to LiveBench."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The older scores do not carry over to new and harder questions, and no model was near 90 percent overall at release.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The overall LiveBench score at release. The setup names the overall score as the measure of the target.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "compare with this target",
+      "decidedBy": "The difference in points between the overall score of a model and 90 percent.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"How did the best models at that time compare with this target?\" asks for a leaderboard result from June 2024. The manager's target gives a decision, but the question does not ask what to do about the target, so the player recalls or estimates a historical score.",
+      "recommendation": "Connect the question to the decision in the setup, for example ask whether the target was realistic for the models of that time, and keep the size of the gap in the answers."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,107 @@
+{
+  "questionKey": "uR4ZcbKlaLG5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team plans to use 10 of its 100 Replit prompts for debugging. If the team behaves like the 19 students in a 2025 study, about how many of the 100 prompts will go to debugging?",
+  "inferredObjective": "The player knows that debugging takes most of the prompts when students build an app with an AI agent, and can correct a plan that budgets too few prompts for it.",
+  "givenInformation": [
+    "The team has 100 prompts to build a web app on Replit.",
+    "An AI model writes the code.",
+    "The plan keeps 10 prompts for debugging.",
+    "A 2025 study counted the prompts of 19 students who built apps on Replit.",
+    "The study counted each request to find or fix an error as debugging."
+  ],
+  "explanationOnly": [
+    "The year of the study.",
+    "The number of students in the study."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "In prompt-driven app building, the first prompts produce most of the features, and then the user reports errors again and again. I recall that a study of students on Replit found that most of the prompts were for testing or debugging, at a little under two thirds. About 60 fits that. About 90 leaves almost no prompts for features, and about 30 makes debugging a minority.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study found that debugging took a little more than half of the prompts, not about a third and not almost all of them.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The share of debugging prompts that the study measured, or a fact in the setup that lets the player derive it."
+    },
+    {
+      "text": "The team works like the students in the study: the same platform and a similar type of app.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Debugging includes each request to find or fix an error.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Users who build with an AI model spend many prompts on errors in the generated code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Debugging means only the requests to fix a known error, so the count is lower.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that each request to find or fix an error counts as debugging."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The AI model writes code that mostly works, so a small reserve for errors is enough and the plan is correct.",
+      "assumptions": ["The generated code has few errors that the students must report."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person who builds apps with an AI model knows that error reports take far more than one prompt in ten.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The plan is too low, but most prompts still ask for features and changes. Debugging takes about a third of the work.",
+      "assumptions": ["The students used most of their prompts to ask for features."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "As I recall the result, debugging and testing took the majority of the prompts, so about 60 is nearer. The text does not show this.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "One long prompt can produce the whole app, and then nearly each later prompt reports an error.",
+      "assumptions": ["The students asked for almost no new features after the first prompts."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Students also ask for features, design changes and explanations. Ten prompts in 100 do not cover those requests for a web app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The first prompts create the features, and the students then spend more than half of the prompts on errors in code that they did not write.",
+      "assumptions": ["The study measured a share a little above half."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the study result that I recall, and it leaves a realistic number of prompts for features.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks what \"the study\" suggests, and the setup does not give the share that the study measured or a fact that leads to it. A person who builds apps with an AI model knows that 10 is too low. That person cannot decide between \"About 30\", \"About 60\" and \"About 90\" without the result of this one study, so the player must guess it.",
+      "recommendation": "Change the answers from exact numbers to shares that experience can separate, for example \"more than half of the prompts\" against \"about the 10 that the plan keeps\". Or add one measured fact to the setup from which the player can derive the number."
+    }
+  ],
+  "verdict": "reword"
+}

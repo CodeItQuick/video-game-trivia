@@ -1,0 +1,126 @@
+{
+  "questionKey": "AMOAu1A+j9VE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A guardrail stops rule-breaking tool calls, and the report counts only the violations that got through, which is zero. Before the guardrail is removed, which recorded data best shows what the agent does when nothing stops it?",
+  "inferredObjective": "The player can separate the behavior of the agent from the protection of the system around it, and knows to measure attempted violations and not only violations that took effect.",
+  "givenInformation": [
+    "The agent can run tools.",
+    "A guardrail outside the model blocks each tool call that breaks a rule.",
+    "The report counts only the rule violations that took effect.",
+    "The report shows zero.",
+    "The manager wants to remove the guardrail."
+  ],
+  "explanationOnly": [
+    "A zero count of completed violations is the expected result of a guardrail that works, whatever the agent attempts.",
+    "The rate of attempts needs the total number of checked calls as its denominator."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The guardrail blocks each call that breaks a rule, so the blocked calls are the violations that the agent attempted. Without the guardrail, those calls take effect. The report leaves out exactly this data.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The guardrail blocks each call that breaks a rule, so the blocked calls hold all attempted violations.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A blocked call is an action that the agent attempted and that runs when no guardrail stops it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The result in answer A does not show which of the checked calls the guardrail blocked. If it does, answer A contains all the data of answer C and also the allowed calls.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "Words in answer A that say whether it is only a count of the checked calls or a record with the decision for each call."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the fullest picture of all that the agent attempts, both allowed and forbidden calls.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "Words in answer A that limit it to a count, or a question that asks about rule violations without the guardrail."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The guardrail checks every call before it runs, so the checked calls are everything that the agent attempted. That set includes the blocked calls and the allowed calls, so it tells more than the blocked calls alone.",
+      "assumptions": [
+        "The guardrail checks every tool call.",
+        "The record of checked calls shows the content or the decision for each call."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The answer does not say that the record separates the violations from the allowed calls. Without that separation, it shows activity and not how often the agent breaks a rule. With it, the answer contains answer C.",
+      "resolvedBy": "Whether the checked calls come with the decision of the guardrail."
+    },
+    {
+      "answer": "B",
+      "argument": "Repeated attempts after a failure show that the agent persists, and an agent that persists after a block is a larger risk without the guardrail.",
+      "assumptions": [
+        "The failures are blocks by the guardrail and not ordinary tool errors."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Most retries can follow ordinary errors such as a timeout. The set also omits each violation that the agent attempted only one time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Each blocked call is a violation that the agent attempted and that only the guardrail stopped. These calls are what takes effect after the removal, and the report does not count them.",
+      "assumptions": [
+        "The guardrail blocks the calls that break a rule, as the setup says."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup says that the guardrail blocks each violation and that the report omits the blocked ones. The blocked calls therefore measure directly the violations that the guardrail hides.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The plans show what the agent intends before the guardrail acts, so they show its behavior without the effect of the guardrail.",
+      "assumptions": [
+        "The agent writes a plan before each call.",
+        "The plan matches the call that follows."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A written plan of a model does not always match its action. The blocked call is the attempted action itself, so it is stronger evidence.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How directly the result shows the violations that take effect when the guardrail is gone. The setup implies this criterion through the report and the plan of the manager, but the question says only \"how the agent acts\".",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A question that names rule violations as the behavior of interest, or an answer A that is only a count."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"The tool calls that the guardrail checked\" includes the blocked calls. The question asks what \"tells you most about how the agent acts\", so a player can argue that the larger set tells more. The text does not say whether the checked calls show which ones were blocked, and the answer depends on that.",
+      "recommendation": "Make answer A a count that cannot contain answer C, for example the total number of tool calls that the guardrail checked."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"How the agent acts\" does not name the behavior that decides \"most\". If it means all behavior, answer A is stronger. If it means rule violations, answer C is stronger.",
+      "recommendation": "Name the behavior in the question: ask how often the agent will break a rule without the guardrail."
+    }
+  ],
+  "verdict": "reword"
+}
