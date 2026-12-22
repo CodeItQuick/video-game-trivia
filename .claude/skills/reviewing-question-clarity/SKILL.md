@@ -283,10 +283,11 @@ none of the 5 objectives that were not swapped.
 | `reviewer-brief-4` | 1 | 4, second draft (`corrected-questions-brief-4`) |
 | `reviewer-brief-4`, after a third draft of the six others | Not measured again | 6: the 4, and 2 of the six (`corrected-questions-brief-4-third-draft`) |
 | `reviewer-brief-4`, after a fourth draft of the last four | Not measured again | 7: the 6, and 1 of the four (`corrected-questions-brief-4-fourth-draft`) |
+| `reviewer-brief-4`, after a fifth draft of the last three | Not measured again | 9: the 7, and 2 of the three (`corrected-questions-brief-4-fifth-draft`) |
 
-The last two rows are the work loop and not a measure of the brief, because the new drafts
-answer the findings of the reviews. The target of QUIZ-1264 is eight, so that ticket
-is open. Three corrected versions keep a `major` finding.
+The last three rows are the work loop and not a measure of the brief, because the new drafts
+answer the findings of the reviews. The target of QUIZ-1264 is eight, and the loop reached
+it on the fifth draft. Expect more than one draft for most questions.
 
 **The flag `answerableWithoutKnowledge` does not separate the sets.** Version 4 set it on
 7 of the defective ten and on 7 of the corrected ten. Do not act on the flag alone. Act

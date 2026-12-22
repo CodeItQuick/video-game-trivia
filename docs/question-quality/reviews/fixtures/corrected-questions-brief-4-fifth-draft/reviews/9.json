@@ -1,0 +1,49 @@
+{
+  "questionKey": "FmBRqLK3Sg/U",
+  "promptVersion": "reviewer-brief-4",
+  "paraphrase": "A colleague reads the consumer chat privacy policies of six US AI developers in 2025 to tabulate how chats are stored and used. What will the policies generally turn out to say, or fail to say?",
+  "inferredObjective": "The player knows that consumer AI privacy policies are incomplete about data handling, so the policy alone does not tell you what happens to what you type, and cannot be assumed to protect it.",
+  "givenInformation": [
+    "The year is 2025.",
+    "Six US companies that develop AI models are compared.",
+    "The source is the public privacy policy of each consumer chat product.",
+    "The goal is a table of how each company stores and uses chats."
+  ],
+  "explanationOnly": [
+    "A published 2025 analysis of the privacy policies of large US AI developers, including the name of the institution that did it.",
+    "Which companies train on chats by default, and whether they offer an opt-out.",
+    "Which companies keep chats with no stated time limit."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Consumer chat policies are often vague and spread over several linked documents, so a table of storage and use has gaps. The other three make uniform claims that are false: not every company sets a retention limit, the policies differ in more than retention, and several companies train on consumer chats by default.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The policies are those in force in 2025.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The question is about the consumer product, not business or API terms.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Several of these companies use consumer chats for training by default in 2025.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Privacy policies of this kind are often vague about retention and use.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "'They' means all or most of the six policies.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Data protection law pushes companies to state retention periods, and many state one for deleted chats, such as 30 days.", "assumptions": ["All six state a limit for chats in general, not only for deleted chats."], "contradictsScenario": false, "standing": "wrong", "reason": "Some consumer policies keep chats as long as needed or until the user deletes them, so a limit is not set across all six.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Policies use broad language about improving services and leave retention, training and review details unclear or in other documents.", "assumptions": ["The policies are incomplete about use of chats."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches what a person who reads such policies finds.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The companies run similar products, so their practices converge and retention is the visible difference.", "assumptions": ["All six have the same rules on training, opt-out, human review and sharing."], "contradictsScenario": false, "standing": "wrong", "reason": "The companies differ on training defaults and opt-out, among other points.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Privacy expectations and business terms suggest that training needs an opt-in.", "assumptions": ["Consumer products of all six are opt-in for training."], "contradictsScenario": false, "standing": "wrong", "reason": "Opt-in exclusion is typical of business and API terms. Several consumer products train by default in 2025.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "A, C and D are specific, uniform claims about six companies ('set a time limit', 'differ only in', 'exclude ... by default'), and two of them are reassuring. B, 'leave out important facts', is the one broad, skeptical claim that is safe to believe about any privacy policy. A reader with no software knowledge can pick it.",
+      "recommendation": "Make at least one wrong answer an equally plausible skeptical claim about the policies, and remove the absolute 'only' from C."
+    }
+  ],
+  "verdict": "reword"
+}

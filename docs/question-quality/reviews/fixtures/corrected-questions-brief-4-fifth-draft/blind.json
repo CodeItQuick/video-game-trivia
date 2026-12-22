@@ -1,0 +1,79 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "seed": "quiz-1264-7",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "CYezYcYUDdU6",
+      "setup": "Your company plans to give an AI coding assistant to its developers. A vendor shows you one controlled experiment. In it, developers finished a set task much faster with the assistant. Your developers will use it for their normal work on company code.",
+      "question": "What does research on AI coding assistants lead you to expect at your company?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About the same gain, because the experiment compared two similar groups of developers"
+        },
+        {
+          "label": "B",
+          "text": "No gain, because the review of new code takes the time that developers save"
+        },
+        {
+          "label": "C",
+          "text": "A smaller gain, because gains in controlled experiments are larger than in normal work"
+        },
+        {
+          "label": "D",
+          "text": "A larger gain, because normal work repeats more code patterns than a set task"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "3OyIOo2fz+Ba",
+      "setup": "An agent changes a discount from 10 to 15 percent, as the ticket asks. You check the new code, and it gives 15 percent. A language model then writes new tests. It reads the new code and the older project documents. Several of the new tests fail.",
+      "question": "What is the most likely cause of the failures?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tests depend on the order in which they run"
+        },
+        {
+          "label": "B",
+          "text": "The tests expect the result from before the change"
+        },
+        {
+          "label": "C",
+          "text": "The tests use inputs that the code does not accept"
+        },
+        {
+          "label": "D",
+          "text": "The tests apply the old and the new discount together"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "FmBRqLK3Sg/U",
+      "setup": "In 2025, your colleague compares six US companies that develop AI models. For each one, your colleague reads the public privacy policy of its consumer chat product. The goal is a table of how each company stores and uses chats.",
+      "question": "What do you expect to find in the policies?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They set a time limit for how long chats are kept"
+        },
+        {
+          "label": "B",
+          "text": "They leave out important facts about the use of chats"
+        },
+        {
+          "label": "C",
+          "text": "They differ only in how long the companies keep chats"
+        },
+        {
+          "label": "D",
+          "text": "They exclude chats from model training by default"
+        }
+      ]
+    }
+  ]
+}

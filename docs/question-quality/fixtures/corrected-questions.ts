@@ -4,10 +4,9 @@
 // claim in `evidenceClaimIds`, to remove the defects of the fixture. No bank holds these
 // questions. The user approved seven on 2026-12-22: `approvedByUser` is true.
 //
-// Those seven got the verdict `keep` in a blind review. These three have
-// an open `major` finding: AI productivity, because its key does not say larger than what,
-// Regenerated tests, because the setup does not say what the model reads, and Privacy
-// policies, because the key is the only answer that names a gap.
+// Those seven, AI productivity and Regenerated tests got the verdict `keep` in a
+// blind review. Privacy policies has an open `major` finding: its key is the only broad and
+// skeptical answer, so a person can guess it.
 //
 // The file has the shape of a bank, so `npm run blind-questions` and the gates read it.
 const correctedQuestions = [
@@ -17,10 +16,10 @@ const correctedQuestions = [
         format: 'standard',
         setup: 'Your company plans to give an AI coding assistant to its developers. A vendor shows you one controlled experiment. In it, developers finished a set task much faster with the assistant. Your developers will use it for their normal work on company code.',
         question: 'What does research on AI coding assistants lead you to expect at your company?',
-        a: 'About the same gain, because the experiment had a control group',
-        b: 'A larger gain, because normal work repeats more code patterns',
-        c: 'A smaller gain, because controlled experiments show larger effects',
-        e: 'No gain, because the review of new code takes the saved time',
+        a: 'About the same gain, because the experiment compared two similar groups of developers',
+        b: 'A larger gain, because normal work repeats more code patterns than a set task',
+        c: 'A smaller gain, because gains in controlled experiments are larger than in normal work',
+        e: 'No gain, because the review of new code takes the time that developers save',
         mmr: 100,
         tags: ['Productivity & Measurement', 'Measurement'],
         intent: {
@@ -170,12 +169,12 @@ const correctedQuestions = [
         corrects: 'Regenerated tests',
         approvedByUser: false,
         format: 'standard',
-        setup: 'An agent changes a discount from 10 to 15 percent, as the ticket asks. You check the new code, and it gives 15 percent. A language model then writes new tests for this code. Several of the new tests fail.',
+        setup: 'An agent changes a discount from 10 to 15 percent, as the ticket asks. You check the new code, and it gives 15 percent. A language model then writes new tests. It reads the new code and the older project documents. Several of the new tests fail.',
         question: 'What is the most likely cause of the failures?',
         a: 'The tests use inputs that the code does not accept',
         b: 'The tests depend on the order in which they run',
         c: 'The tests expect the result from before the change',
-        e: 'The tests check cases that the ticket does not name',
+        e: 'The tests apply the old and the new discount together',
         mmr: 400,
         tags: ['Verification & Tests', 'Change Awareness'],
         intent: {
@@ -183,7 +182,7 @@ const correctedQuestions = [
             assessmentType: 'diagnosis',
             intendedAudience: 'a staff engineer',
             requiredKnowledge: ['what an assertion is'],
-            essentialContext: ['the change is intended and correct', 'the tests were written after the change', 'the tests fail'],
+            essentialContext: ['the change is intended and correct', 'the tests were written after the change', 'the model read documents from before the change', 'the tests fail'],
             evidenceClaimIds: ['ai_code_review-69'],
         },
         explanation: 'In a 2026 study of eight models and 22,374 program variants, more than 99 percent of the failing new tests for changed code passed on the original program. The tests kept the old behavior. Read the expected values before you change correct code.',
@@ -194,10 +193,10 @@ const correctedQuestions = [
         format: 'standard',
         setup: 'In 2025, your colleague compares six US companies that develop AI models. For each one, your colleague reads the public privacy policy of its consumer chat product. The goal is a table of how each company stores and uses chats.',
         question: 'What do you expect to find in the policies?',
-        a: 'They give a time limit for each type of stored chat',
+        a: 'They set a time limit for how long chats are kept',
         b: 'They exclude chats from model training by default',
-        c: 'They leave out facts that the table needs',
-        e: 'They ask for consent before each use of a chat',
+        c: 'They leave out important facts about the use of chats',
+        e: 'They differ only in how long the companies keep chats',
         mmr: 400,
         tags: ['Privacy & Data Use', 'Data Use'],
         intent: {

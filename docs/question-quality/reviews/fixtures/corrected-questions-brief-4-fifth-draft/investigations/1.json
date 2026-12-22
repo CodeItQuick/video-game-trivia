@@ -1,0 +1,7 @@
+{
+  "questionKey": "CYezYcYUDdU6",
+  "cause": "evidence-unknown-to-reviewer",
+  "sameObjective": true,
+  "explanation": "Both reviewers say that some controlled experiments measure normal work. The claim ai_workflow-02 compares the two groups that the key names: the effect is larger in controlled experiments, and smaller in open-source and enterprise settings. The key says normal work for those settings.",
+  "fix": ""
+}

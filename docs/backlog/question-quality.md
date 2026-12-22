@@ -1547,17 +1547,20 @@ sets are `reviewed-questions.ts` and `corrected-questions.ts` in
 | 4 | 1 of 10 | 4 of 10, second draft | 7 of 10 |
 | 4 | not run again | 6 of 10, third draft of six | 7 of 10 |
 | 4 | not run again | 7 of 10, fourth draft of four | 7 of 10 |
+| 4 | not run again | 9 of 10, fifth draft of three | 7 of 10 |
 
-The brief changed two times, and the target of eight is not reached. The loop stopped
-there, because more drafts fit the questions to the reviewer and do not measure the brief.
-The three that failed have a real `major` finding. The key of AI productivity does not say
-larger than what. The setup of Regenerated tests does not say what the model reads. The key
-of Privacy policies is the only answer that names a gap.
+The brief changed two times. The target of eight is reached after five drafts, and each
+new draft answered the findings of the review before it. So the first pass of brief 4, 4 of
+10, is the honest measure of a new question, and 9 of 10 is the result of the work loop.
+Privacy policies has a real `major` finding: its key is the only broad and skeptical answer.
+AI productivity got a second review, because the first one stated a factual defect. The
+ledger row supports the key, so the investigation cleared it.
 
 **The user approved seven on 2026-12-22:** API documentation, Recently released API, Model
 stability, External guardrails, LiveBench, Ambiguous tickets and Replit debugging.
 
-**Open:** the three others get new words, a review and an approval. One more `keep` reaches the target.
+**Open:** the user approves AI productivity and Regenerated tests, and decides on Privacy
+policies.
 
 **Value alone:** a `reword` verdict is worth the time to read, because a good
 question gets `keep`.
