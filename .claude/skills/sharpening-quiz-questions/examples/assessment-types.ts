@@ -6,7 +6,8 @@
 //
 // An example with a claim id stays inside the limits of that row in
 // docs/research/practice/. An example with an empty list follows from its setup
-// alone. No example is in a bank, so no ledger refers to one.
+// alone. No example is in a bank, so no ledger refers to one. An example has no
+// explanation, to stay short. A new question in a bank needs one (rule QQ031).
 
 export const assessmentTypeExamples = [
     // practical-application
@@ -218,7 +219,7 @@ export const assessmentTypeExamples = [
         setup: 'A report shows that the tests run each line of the price code. As an experiment, a developer changes a minus sign to a plus sign there. All tests pass in ten new builds.',
         question: 'Why do the tests pass?',
         a: 'They run in an order that hides errors',
-        b: 'They cover too little of the price code',
+        b: 'They compare the price with an old result',
         c: 'They do not check the calculated price',
         e: 'They find this change in some runs',
         intent: {
@@ -239,9 +240,9 @@ export const assessmentTypeExamples = [
                 },
                 {
                     optionId: 'b',
-                    misconception: 'A missed defect always means that coverage is too low.',
-                    whyPlausible: 'Low coverage is a common reason for a missed defect.',
-                    whyIncorrect: 'The tests already run each line of the price code.',
+                    misconception: 'A saved result hides a change of the code.',
+                    whyPlausible: 'A test that saves a new result in each run does hide a change.',
+                    whyIncorrect: 'The new price is different from the old result, so this test fails.',
                     isInvented: true,
                 },
                 {

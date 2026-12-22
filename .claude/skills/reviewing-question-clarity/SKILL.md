@@ -21,7 +21,7 @@ that a competent reader misreads, cannot answer, or can answer from its form.
 
 - **Owns:** the blind review of a question.
 - **Input:** one bank file, and the positions of its new or changed questions.
-- **Output:** one review for each question, as JSON, a `results.json` that joins the reviews to the key, a `second-results.json` for the questions with a second review, and an `objective-results.json` for the questions with an intent.
+- **Output:** one review for each question, as JSON, a `results.json` that joins the reviews to the key, a `second-results.json` for the questions with a second review, an `objective-results.json` for the questions with an intent, a `scope-results.json` for the questions with a claim, and an `explanation-results.json`.
 - **Next:** `sharpening-quiz-questions` for a `reword` or a `replace`, the user for an `escalate` or an open disagreement, and the end for a `keep` that agrees with the key.
 
 **Not for:** the words of a question (`sharpening-quiz-questions`), the link from
@@ -221,7 +221,14 @@ fix. Do not repair a comparison yourself. Send it to a new agent.
 | The comparison has a flag other than `no-knowledge` | Give the flag to `sharpening-quiz-questions`. If the written objective is the weak part, change the intent, and report the old one. |
 | The status is `agreed` or `cleared` | Use the lines above for the verdict of the first review. |
 
-### 9. Keep the results
+### 9. Review the evidence and the explanation
+
+Do this when the words of the question no longer change. Run the
+[evidence scope review](#evidence-scope-review), then the
+[explanation review](#explanation-review). Each one uses new agents that see the key.
+Rule QQ031 of `npm run check-questions -- --since main` fails until the explanation is approved.
+
+### 10. Keep the results
 
 Commit the folder: `blind.json`, `key.json`, `reviews/`, `results.json`, and the
 files of steps 6 and 7. The counts read each `results.json`:
@@ -369,7 +376,7 @@ passed the corrected version in 2 of 2.
 
 ## Explanation review
 
-Run this review after step 8, when the words of the question no longer change. It
+This review is part of step 9, when the words of the question no longer change. It
 finds an explanation that contradicts the key, or that belongs to an earlier version
 of the question. The reviewer sees the key. So never give this review to the agent of
 a blind review, and never give a blind reviewer `explanations.json`.
@@ -417,6 +424,8 @@ Give the user:
 - each blocked question, with the change that resolves it,
 - each question for the user, with both reviews,
 - each flag of the comparison, and each question with no written objective,
+- each question whose words are outside its evidence, and each question with no claim,
+- the status of each explanation,
 - each question that failed the schema two times,
 - what you did not review.
 
