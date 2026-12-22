@@ -24,6 +24,8 @@ const inventedB = {
     whyIncorrect: 'The setup names no time limit', isInvented: true,
 };
 const inventedE = { ...inventedB, optionId: 'e' };
+const rationaleE = { ...inventedE, misconception: 'A copied test fails' };
+const withRationales = { ...intent, distractors: [folkloreA, inventedB, rationaleE] };
 
 describe('keyOf', () => {
     it('gives the text hash of a question with no id', () => {
@@ -374,6 +376,83 @@ describe('changedWithoutRationale, rule QQ028', () => {
 
         expect(problems).toEqual([
             'QQ028 x-questions/a.ts #1: no rationale for the wrong answer b. Write it, or replace an answer that has none',
+        ]);
+    });
+
+    it('fails a wrong answer that changed while its rationale kept the same words', () => {
+        const before = { ...which, intent: withRationales };
+        const after = { ...before, a: 'changed' };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [other, after] }, [other, before]);
+
+        expect(problems).toEqual([
+            'QQ028 x-questions/a.ts #2: the wrong answer a changed and its rationale did not. ' +
+            'Write the rationale again, or pin the old key in an id if the edit is cosmetic',
+        ]);
+    });
+
+    it('fails two wrong answers that changed places while their rationales stayed', () => {
+        const before = { ...which, intent: withRationales };
+        const after = { ...before, a: 'b', b: 'a' };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [after] }, [before]);
+
+        expect(problems).toEqual([
+            'QQ028 x-questions/a.ts #1: the wrong answer a, b changed and its rationale did not. ' +
+            'Write the rationale again, or pin the old key in an id if the edit is cosmetic',
+        ]);
+    });
+
+    it('fails two wrong answers that changed places, also with the old key in the id', () => {
+        const before = { ...which, intent: withRationales };
+        const after = { ...before, id: HASH_OF_WHICH, a: 'b', b: 'a' };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [after] }, [before]);
+
+        expect(problems).toEqual([
+            'QQ028 x-questions/a.ts #1: the wrong answer a, b changed and its rationale did not. ' +
+            'Write the rationale again, or pin the old key in an id if the edit is cosmetic',
+        ]);
+    });
+
+    it('passes two wrong answers that changed places with their rationales', () => {
+        const before = { ...which, intent: withRationales };
+        const swapped = [{ ...inventedB, optionId: 'a' }, { ...folkloreA, optionId: 'b' }, rationaleE];
+        const after = { ...which, a: 'b', b: 'a', intent: { ...intent, distractors: swapped } };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [after] }, [before]);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('passes a wrong answer that changed with a new rationale', () => {
+        const before = { ...which, intent: withRationales };
+        const rewritten = { ...folkloreA, misconception: 'The order of the tests decides the result' };
+        const after = { ...which, a: 'changed', intent: { ...intent, distractors: [rewritten, inventedB, rationaleE] } };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [after] }, [before]);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('passes a typing correction that pins the old key in the id', () => {
+        const before = { ...which, intent: withRationales };
+        const after = { ...before, id: HASH_OF_WHICH, a: 'corrected' };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [after] }, [before]);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('fails a changed wrong answer whose id is not the key of the old question', () => {
+        const before = { ...which, intent: withRationales };
+        const after = { ...before, id: 'OeEdsz2vfPkU-2', a: 'changed' };
+
+        const problems = changedWithoutRationale({ file: 'x-questions/a.ts', questions: [after] }, [before]);
+
+        expect(problems).toEqual([
+            'QQ028 x-questions/a.ts #1: the wrong answer a changed and its rationale did not. ' +
+            'Write the rationale again, or pin the old key in an id if the edit is cosmetic',
         ]);
     });
 });

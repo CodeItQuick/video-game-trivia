@@ -153,18 +153,49 @@ export function changedWithoutObjective(current: BankFile, base: RawQuestion[]):
 
 const slotsWithRationale = (raw: RawQuestion): Set<string> => new Set(raw.intent?.distractors?.map(one => one.optionId));
 
+// Each wrong answer that has a rationale, with the words of that rationale.
+function rationalesOf(raw: RawQuestion): { slot: string; answer: string; rationale: string }[] {
+    const entries = raw.intent?.distractors ?? [];
+    return WRONG_ANSWERS.flatMap(slot => entries.filter(one => one.optionId === slot).map(one => ({
+        slot, answer: raw[slot], rationale: JSON.stringify([one.misconception, one.whyPlausible, one.whyIncorrect]),
+    })));
+}
+
 /**
-Rule QQ028. Each wrong answer of a new or changed question has a rationale. A
-question with the same words keeps each rationale that it had in the base. QUIZ-1212.
+The wrong answers whose rationale has the words that it had for a different answer.
+An `id` that is the key of the old question declares a cosmetic edit (ADR 0006), so a
+corrected answer keeps its rationale. An answer that moved to another slot is not a
+correction, so the `id` does not permit it. QUIZ-1275.
+*/
+function slotsWithOldRationale(raw: RawQuestion, old: RawQuestion): string[] {
+    const isCosmetic = raw.id === keyOf(old);
+    const oldAnswers = new Set([old.a, old.b, old.c, old.e]);
+    const oldRationales = rationalesOf(old);
+    const stale = rationalesOf(raw).filter(({ answer, rationale }) => {
+        const sameWords = oldRationales.filter(one => one.rationale === rationale);
+        const isOfOldAnswer = sameWords.length > 0 && sameWords.every(one => one.answer !== answer);
+        return isOfOldAnswer && (!isCosmetic || oldAnswers.has(answer));
+    });
+    return stale.map(one => one.slot);
+}
+
+/**
+Rule QQ028. Each wrong answer of a new or changed question has a rationale, and that
+rationale is not the one of an old answer. A question with the same words keeps each
+rationale that it had in the base. QUIZ-1212. The old question is the one at the same
+position, because an author appends or writes over a question and never inserts one.
 */
 export function changedWithoutRationale(current: BankFile, base: RawQuestion[]): string[] {
     const slotsInBase = new Map(base.map(raw => [wordsOf(raw), slotsWithRationale(raw)]));
     const problems: string[] = [];
-    for (const { where, raw } of placed([current])) {
+    for (const [index, { where, raw }] of placed([current]).entries()) {
         const needed = slotsInBase.get(wordsOf(raw)) ?? new Set<string>(WRONG_ANSWERS);
         const present = slotsWithRationale(raw);
         const missing = WRONG_ANSWERS.filter(slot => needed.has(slot) && !present.has(slot));
         if (missing.length > 0) {problems.push(`QQ028 ${where}: no rationale for the wrong answer ${missing.join(', ')}. Write it, or replace an answer that has none`);}
+        const old = base[index];
+        const stale = old && !slotsInBase.has(wordsOf(raw)) ? slotsWithOldRationale(raw, old) : [];
+        if (stale.length > 0) {problems.push(`QQ028 ${where}: the wrong answer ${stale.join(', ')} changed and its rationale did not. Write the rationale again, or pin the old key in an id if the edit is cosmetic`);}
     }
     return problems;
 }

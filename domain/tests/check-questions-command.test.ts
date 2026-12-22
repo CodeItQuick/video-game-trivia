@@ -86,6 +86,17 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         expect(run.exitCode).toBe(1);
     });
 
+    it('exits 1 with --since for a wrong answer that changed and kept its old rationale', () => {
+        repository.writeBank([{ ...which, intent }]);
+        repository.commit();
+        repository.writeBank([{ ...which, intent, a: 'changed' }]);
+
+        const run = repository.check('--since', 'main');
+
+        expect(run.errors).toContain('QQ028 area-questions/rookie.ts #1: the wrong answer a changed and its rationale did not.');
+        expect(run.exitCode).toBe(1);
+    });
+
     it('exits 1 with --since for a ref that git does not know', () => {
         repository.writeBank([which]);
         repository.commit();
