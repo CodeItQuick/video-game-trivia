@@ -1015,7 +1015,13 @@ wants to prevent. The tickets of E92 add facts to setups, so this edit is common
 ---
 
 ### QUIZ-1267 · The question check command is silent or wrong in five cases
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `domain/scripts/check-questions.ts`, `checks/question-check.ts`
+and `load-bank.ts`. `--since` compares with the merge base. `--keys` exits 1 with a reason
+for a file that is no bank. An `id` must be 12 characters of a key, with an optional `-2` or
+other number. A deleted objective fails QQ027. Each temporary folder is deleted. Tests cover
+the `id` and the objective, and a run before and after the fix shows the three others. A
+wrong `id` of the correct shape still passes, and `intent-and-identity.md` says so.
 **Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
 (`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced
 each case.
@@ -2527,7 +2533,7 @@ one is written.
 | QUIZ-1264 | The blind review gave no fixture the verdict `keep`, and no good question measures it | E95 Independent Question Clarity Review | P1 |Yes |
 | QUIZ-1265 | The mistakes page marks no correct answer after a cosmetic edit of that answer | E91 Learning Objectives and Question Intent | P1 | Yes |
 | QUIZ-1266 | A material edit of the setup alone keeps the old key | E91 Learning Objectives and Question Intent | P1 |Yes |
-| QUIZ-1267 | The question check command is silent or wrong in five cases | E91 Learning Objectives and Question Intent | P2 | No |
+| QUIZ-1267 | The question check command is silent or wrong in five cases | E91 Learning Objectives and Question Intent | P2 |Yes |
 | QUIZ-1268 | Mutants of the question check pass its tests | E91 Learning Objectives and Question Intent | P3 | No |
 | QUIZ-1269 | The rewrite procedure misses three checks, and two graders pass a wrong report | E91 Learning Objectives and Question Intent | P3 | No |
 | QUIZ-1270 | Three gaps stay in the second reviewer brief and its counter | E95 Independent Question Clarity Review | P2 |Yes |
