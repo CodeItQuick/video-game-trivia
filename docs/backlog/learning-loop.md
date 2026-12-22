@@ -15,10 +15,12 @@ decided this on 2026-12-21.
 so they ran before E82 to E85. They read the compiled banks through one file,
 `server/src/question-catalog.js`, and E83 has one place to move.
 
-**Review.** Five fresh agents read the diff and found about 17 defects after duplicates
-were merged. A sixth compared 160 criteria with the code and found 14 gaps. Each one is
-fixed, explained in its ticket, or filed as QUIZ-1253. The largest: a signed-in player could claim the
-history of another account.
+**Review.** Five fresh agents read the diff for defects. A sixth compared 160 criteria
+with the code and found 14 gaps. Four more fresh agents then tried to disprove 29 of the
+findings against the code from before the fixes. All 29 stood, six of them only in a
+narrower form. Each one is fixed, or filed as QUIZ-1253. The largest: a signed-in player
+could claim the history of another account. The refute stage ran after the fixes, with
+several findings for each agent.
 
 **Rules for all three epics:**
 
