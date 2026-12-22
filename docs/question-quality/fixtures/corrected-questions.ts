@@ -2,9 +2,12 @@
 //
 // `corrects` names the fixture. An agent wrote each version from the ledger row of the
 // claim in `evidenceClaimIds`, to remove the defects of the fixture. No bank holds these
-// questions. The user approved nine on 2026-12-22: `approvedByUser` is true.
+// questions. The user approved nine on 2026-12-22: `approvedByUser` is true. On the same
+// day, the user approved new wrong answers for four of the nine (QUIZ-1276): API
+// documentation, Recently released API, External guardrails and Regenerated tests.
 //
-// Those nine got the verdict `keep` in a blind review. Privacy policies has an open `major` finding: its key is the only broad and
+// Each of the ten got the verdict `keep` from `reviewer-brief-6`. Privacy policies waits
+// for the approval of the user. One review of two says that its key is the only broad and
 // skeptical answer, so a person can guess it.
 //
 // The file has the shape of a bank, so `npm run blind-questions` and the gates read it.
@@ -37,10 +40,10 @@ const correctedQuestions = [
         format: 'standard',
         setup: 'Your team uses an internal Python library that is not public. Your coding assistant writes calls to library functions that do not exist.',
         question: 'Which change helps the assistant most to write correct calls to the library?',
-        a: 'Tell the assistant to check each library call',
-        b: 'Use a larger model for the library calls',
+        a: 'Give the assistant the error messages of its calls',
+        b: 'Give the assistant a list of the function names',
         c: 'Give the assistant the library documentation',
-        e: 'Tell the assistant the version of the library',
+        e: 'Give the assistant the documentation of a similar library',
         mmr: 100,
         tags: ['Code & Repository Context', 'API Documentation'],
         intent: {
@@ -50,30 +53,76 @@ const correctedQuestions = [
             requiredKnowledge: ['what retrieval means for a language model'],
             essentialContext: ['the library is internal and not public', 'the assistant invents functions'],
             evidenceClaimIds: ['context_retrieval-120'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'The assistant learns the correct call from the error of a wrong call.',
+                    whyPlausible: 'An error message does show the assistant which call does not exist.',
+                    whyIncorrect: 'The message says that a call is wrong. It does not say what the library offers in its place.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'A name is enough to write a correct call.',
+                    whyPlausible: 'A list of names does stop calls to functions that do not exist.',
+                    whyIncorrect: 'A name does not give the arguments or the behavior of a function, and the documentation gives all three.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'Similar libraries have the same functions.',
+                    whyPlausible: 'Libraries with one purpose often use similar terms.',
+                    whyIncorrect: 'The library is internal, so the documentation of another library does not name its functions.',
+                    isInvented: true,
+                },
+            ],
         },
-        explanation: 'Three studies from 2022 to 2026 found that code models can use a library that they never saw in training when they get its API documentation. A larger model did not see the library either, and a model that checks its own calls has nothing to check them against.',
+        explanation: 'Three studies from 2022 to 2026 found that code models can use a library that they never saw in training when they get its API documentation. A list of names does not say what each function does or which arguments it takes. An error message says only that a call was wrong.',
     },
     {
         corrects: 'Recently released API',
         approvedByUser: true,
         format: 'standard',
-        setup: 'A model has a training cutoff of June 2025. A library renamed its sign-in function in October 2025. In December 2025, the model writes code for this library with no access to the web or to documentation. The code uses the old function name and fails.',
-        question: 'Why does the model use the old function name?',
-        a: 'The prompt did not say that the library had changed',
-        b: 'The model saw both names and chose the more common one',
-        c: 'The model learned the library before the name changed',
-        e: 'The model invented a function name that looked correct',
+        setup: 'A library renamed its sign-in function in October 2025. In December 2025, a model writes code for this library and uses the old function name. The model has no access to the web or to documentation. You want to know if it saw the new name in training.',
+        question: 'Which fact about the model helps you most to decide?',
+        a: 'The date of its public release',
+        b: 'Its answer when you ask about the new name',
+        c: 'The end date of its training data',
+        e: 'The size of its training data',
         mmr: 200,
         tags: ['Hallucination & Fabrication', 'Knowledge Cutoff'],
         intent: {
-            learningObjective: 'Diagnose wrong code for a new API as a gap in the training data of the model.',
+            learningObjective: 'Use the end date of the training data to decide if a model could know a changed API.',
             assessmentType: 'diagnosis',
             intendedAudience: 'a mid-level developer',
-            requiredKnowledge: ['a model has a training cutoff'],
-            essentialContext: ['the training cutoff is before the change', 'the model has no access to documentation'],
+            requiredKnowledge: ['a model learns from training data that ends at a date'],
+            essentialContext: ['the date of the change', 'the model has no access to the web or to documentation', 'the decision is about what the model saw in training'],
             evidenceClaimIds: ['llm_fundamentals-80'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'The training data of a model ends on the day of its release.',
+                    whyPlausible: 'A newer model does know about newer events.',
+                    whyIncorrect: 'The training data ends before the release, and the release date does not show how long before.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'A model can report what it saw in training.',
+                    whyPlausible: 'A model gives a fluent answer to a question about itself.',
+                    whyIncorrect: 'The answer is generated text. The model can claim to know a name that it never saw, and the question itself gives it the new name.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'A model with more training data knows each recent change.',
+                    whyPlausible: 'More data does cover more libraries.',
+                    whyIncorrect: 'The size says nothing about dates. A very large data set that ends before October 2025 does not hold the new name.',
+                    isInvented: true,
+                },
+            ],
         },
-        explanation: 'A model knows only what was in its training data. In a 2025 study, models solved 32.5 percent of tasks on Rust APIs released after their knowledge cutoff, and 56.1 percent of tasks on APIs released before it.',
+        explanation: 'The end date of the training data shows if the model could see a name from October 2025. The release date is later than that date, and it does not show how much later. What a model says about its own knowledge can be wrong. In a 2025 study, models solved 32.5 percent of tasks on Rust APIs released after their knowledge cutoff, and 56.1 percent of tasks on APIs released before it.',
     },
     {
         corrects: 'Model stability',
@@ -101,12 +150,12 @@ const correctedQuestions = [
         corrects: 'External guardrails',
         approvedByUser: true,
         format: 'standard',
-        setup: 'You test an AI agent that can run tools. A guardrail outside the model blocks each tool call that breaks a rule. Your test report counts only the rule violations that took effect, and it shows zero.',
-        question: 'Which number must you add to see how well the agent itself follows the rules?',
+        setup: 'You test an AI agent that can run tools. A guardrail outside the model blocks each tool call that breaks a rule. Your report counts only the rule violations that took effect, and it shows zero. Your manager wants to remove the guardrail.',
+        question: 'Which result tells you most about how the agent acts without the guardrail?',
         a: 'The tool calls that the guardrail checked',
-        b: 'The violations that the guardrail let through',
+        b: 'The plans that the agent wrote before each tool call',
         c: 'The tool calls that the guardrail blocked',
-        e: 'The tasks that the agent did not complete',
+        e: 'The tool calls that the agent tried again after a failure',
         mmr: 300,
         tags: ['Guardrails & Permissions', 'Tool Affordance'],
         intent: {
@@ -114,8 +163,31 @@ const correctedQuestions = [
             assessmentType: 'conceptual-understanding',
             intendedAudience: 'a senior developer',
             requiredKnowledge: ['what an external guardrail does'],
-            essentialContext: ['the report counts only violations that took effect', 'the guardrail is outside the model'],
+            essentialContext: ['the report counts only violations that took effect', 'the guardrail is outside the model', 'the decision is about the agent without the guardrail'],
             evidenceClaimIds: ['agentic_coding-37'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'The number of checked calls shows how safely the agent acts.',
+                    whyPlausible: 'The checked calls are all the calls that the agent tried, so the number looks complete.',
+                    whyIncorrect: 'The number also counts each permitted call. It does not say how many calls broke a rule.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'The plan of an agent shows what the agent does.',
+                    whyPlausible: 'A plan can name a step that breaks a rule before the agent tries it.',
+                    whyIncorrect: 'A plan is text and not an action. An agent can break a rule that its plan does not mention.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'A repeated call shows that the agent works against the guardrail.',
+                    whyPlausible: 'An agent can try a blocked call again.',
+                    whyIncorrect: 'A call can fail for many reasons that have no relation to a rule, such as a timeout.',
+                    isInvented: true,
+                },
+            ],
         },
         explanation: 'A guardrail stops a violation, and it also hides the attempt. In a 2026 study, two models with executable tools broke rules in as many as 85 percent of cases, and external guardrails hid a part of the attempts. A report with zero violations does not show that the agent follows the rules.',
     },
@@ -170,10 +242,10 @@ const correctedQuestions = [
         format: 'standard',
         setup: 'An agent changes a discount from 10 to 15 percent, as the ticket asks. You check the new code, and it gives 15 percent. A language model then writes new tests. It reads the new code and the older project documents. Several of the new tests fail.',
         question: 'What is the most likely cause of the failures?',
-        a: 'The tests use inputs that the code does not accept',
-        b: 'The tests depend on the order in which they run',
+        a: 'The tests calculate the 15 percent discount incorrectly',
+        b: 'The new code has a bug that your check did not find',
         c: 'The tests expect the result from before the change',
-        e: 'The tests apply the old and the new discount together',
+        e: 'The tests round the prices differently from the code',
         mmr: 400,
         tags: ['Verification & Tests', 'Change Awareness'],
         intent: {
@@ -183,6 +255,29 @@ const correctedQuestions = [
             requiredKnowledge: ['what an assertion is'],
             essentialContext: ['the change is intended and correct', 'the tests were written after the change', 'the model read documents from before the change', 'the tests fail'],
             evidenceClaimIds: ['ai_code_review-69'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'A model that writes tests makes errors in arithmetic.',
+                    whyPlausible: 'Language models do make errors in calculations.',
+                    whyIncorrect: 'The model read documents that give the old discount. That explains several failures together, and nothing in the scenario points to wrong arithmetic.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'A test that fails shows a bug in the code.',
+                    whyPlausible: 'A failed test is the usual sign of a bug.',
+                    whyIncorrect: 'You checked that the code gives 15 percent, as the ticket asks. The tests come from documents that are older than the change.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'The tests and the code use different rules for rounding.',
+                    whyPlausible: 'Rounding is a frequent cause of failed tests on prices.',
+                    whyIncorrect: 'Nothing in the scenario points to rounding, and the older documents explain the failures.',
+                    isInvented: true,
+                },
+            ],
         },
         explanation: 'In a 2026 study of eight models and 22,374 program variants, more than 99 percent of the failing new tests for changed code passed on the original program. The tests kept the old behavior. Read the expected values before you change correct code.',
     },

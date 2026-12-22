@@ -1,0 +1,50 @@
+{
+  "questionKey": "MM4VmNnskih0",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A manager wanted a model that scored 90 percent overall on LiveBench at its launch in June 2024. The question asks how far the best models of that time were from that score.",
+  "inferredObjective": "The player knows that the top models scored far below full marks on a benchmark with fresh questions, so a 90 percent target was not realistic.",
+  "givenInformation": [
+    "LiveBench is a public benchmark for language models.",
+    "It asks math, coding and reasoning questions.",
+    "It adds new questions regularly, so that a model did not see them in training.",
+    "It came out in June 2024.",
+    "The manager wanted a model with an overall score of 90 percent.",
+    "The question asks how the best models at that time compared with the target."
+  ],
+  "explanationOnly": [
+    "The name of the LiveBench paper and its authors",
+    "The score of the best model at launch",
+    "The reason that fresh questions lower scores, because they limit contamination from training data"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The LiveBench launch paper reported that no model reached 65 percent. This puts all of the best models more than 20 points below the target.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The top overall score on LiveBench at launch was 70 percent or less.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The score in question is the LiveBench overall score at its June 2024 release.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Frontier models scored about 90 percent on several older benchmarks in mid 2024.", "assumptions": ["LiveBench scores were as high as scores on older benchmarks."], "contradictsScenario": false, "standing": "wrong", "reason": "LiveBench uses fresh and hard questions, and its top launch scores were below 65 percent.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One leading model was ahead of the others at that time and could pass the target alone.", "assumptions": ["One model scored above 90 percent."], "contradictsScenario": false, "standing": "wrong", "reason": "No model was near 90 percent on the overall score.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The best models were strong at coding and reasoning, so they could score in the eighties.", "assumptions": ["The best models scored above 80 percent overall."], "contradictsScenario": false, "standing": "wrong", "reason": "The top launch scores were far below 80 percent. The word 'All' also cannot hold for a group of best models at those levels.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The launch results showed that no model reached 65 percent overall.", "assumptions": ["The top overall score was 70 percent or less."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the published launch results.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The LiveBench overall score, which the setup names as the target measure", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'How did the best models at that time compare with this target?' asks for a recall of old benchmark scores. The wider lesson is that scores on fresh questions can be far below 90 percent, but no decision in the scenario uses it.",
+      "recommendation": "Add to the setup the decision that the manager must make with this target."
+    }
+  ],
+  "verdict": "keep"
+}

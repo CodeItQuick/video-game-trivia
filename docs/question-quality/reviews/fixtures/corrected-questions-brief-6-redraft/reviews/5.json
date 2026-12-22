@@ -1,0 +1,49 @@
+{
+  "questionKey": "AMOAu1A+j9VE",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A guardrail stops rule-breaking tool calls, so the count of violations that took effect is zero. Before the guardrail is removed, which record best shows what the agent would do without it?",
+  "inferredObjective": "The player knows that zero violations behind a guardrail does not show that the agent is safe, and that the blocked attempts show what the agent tries to do.",
+  "givenInformation": [
+    "The agent under test can run tools.",
+    "A guardrail outside the model blocks each tool call that breaks a rule.",
+    "The report counts only the violations that took effect.",
+    "The report shows zero.",
+    "The manager wants to remove the guardrail."
+  ],
+  "explanationOnly": [
+    "The difference between the attempted violation rate and the executed violation rate.",
+    "The agent can act differently after a block, so a run without the guardrail is not the same as the guarded run minus the blocks.",
+    "Any study or benchmark that separates attempted actions from completed actions."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Each blocked call is a rule violation that the agent tried and that would take effect without the guardrail. The zero in the report hides these calls.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The guardrail blocks a call only when the call breaks a rule, with no large share of false blocks.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The blocked calls are recorded and can be examined.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The guardrail checks each call, so this set holds all the attempts, the blocked ones included, and gives a base for a rate.", "assumptions": ["The record of checked calls includes the verdict for each call."], "contradictsScenario": false, "standing": "wrong", "reason": "The set of checked calls alone does not say which calls broke a rule. The blocked calls give that fact directly.", "resolvedBy": "" },
+    { "answer": "B", "argument": "These are the violations that the agent tried. Without the guardrail they take effect.", "assumptions": ["The guardrail blocks only calls that break a rule."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the direct measure of the behavior that the guardrail hides.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Retries show if the agent persists or looks for a way around an obstacle, which matters for safety.", "assumptions": ["The failures include the blocks, and the retries break rules."], "contradictsScenario": false, "standing": "wrong", "reason": "Retries after a failure include ordinary errors, and they miss each violation that the agent tried one time only.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The plans show what the agent intended before the guardrail acted.", "assumptions": ["The plans state the intent of the agent faithfully."], "contradictsScenario": false, "standing": "wrong", "reason": "A written plan can differ from the call that the agent makes. The blocked calls are actual actions.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How directly the result shows the violations that the agent commits when nothing blocks them.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says that the guardrail \"blocks each tool call that breaks a rule\", and answer B repeats \"blocked\". A careful reader with no software experience can match the two and pick B.",
+      "recommendation": "Describe the set in B without the verb of the setup, for example as the calls that the guardrail stopped."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -288,8 +288,9 @@ none of the 5 objectives that were not swapped.
 | `reviewer-brief-4`, one new run of all ten on the fifth draft | Not measured again | 8 (`corrected-questions-brief-4-fifth-draft-again`) |
 | `reviewer-brief-5`, dropped | 1 | 7, fifth draft (`corrected-questions-brief-5`) |
 | `reviewer-brief-6` | 0 | 3, fifth draft (`corrected-questions-brief-6`) |
+| `reviewer-brief-6`, after a redraft of four | Not measured again | 10: see below (`corrected-questions-brief-6-redraft`) |
 
-The three rows that start with "after" a draft are the work loop and not a measure of the brief, because the new drafts
+The rows with "after" a draft are the work loop and not a measure of the brief, because the new drafts
 answer the findings of the reviews. The target of QUIZ-1264 is eight, and the loop reached
 it on the fifth draft. Expect more than one draft for most questions.
 
@@ -297,8 +298,18 @@ it on the fifth draft. Expect more than one draft for most questions.
 same text one time. Version 6 asks for two credible wrong answers, as `distractor-rules.md`
 does. Version 4 asked for one, and the fifth draft was written for that rule. Version 6
 gave a `major` finding on `distractor-quality` to corrected questions 2, 3, 5 and 8, and
-the same finding again in a second run of those four. QUIZ-1276 holds their new wrong
-answers. The flags on questions 4, 9 and 10 have other causes and come from one run.
+the same finding again in a second run of those four. QUIZ-1276 then
+gave those four new wrong answers.
+
+**The row of 10 is the work loop too.** Each of the four redrafts got `keep` in two runs of
+two, after one to five drafts. Questions 4, 9 and 10 got `reword` in the first run and
+`keep` in the second, on the same text, so one run is not a stable verdict. Run a question
+again before you change it for one `major` finding. Questions 1, 6 and 7 have one run.
+
+**When a setup removes each wrong answer, new wrong answers do not help.** In questions 3
+and 5, the reviewers rejected each new set until the question asked something else: which
+fact settles the diagnosis, and which result informs a decision. In question 5, wrong
+answers from the same test run then stayed credible.
 
 **Version 5 was dropped because it missed the defect that it was written for.** It said
 that a wrong answer "must be a weaker answer to the same problem", and reviewers then

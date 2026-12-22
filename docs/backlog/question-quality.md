@@ -1793,7 +1793,16 @@ version and a new measurement, so it is not part of QUIZ-1213.
 ---
 
 ### QUIZ-1276 · Four corrected fixtures have fewer than two credible wrong answers
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-22. The user approved new wrong answers for the four questions, with a
+new question sentence and setup for 3 and 5. Each of the four has a rationale for each
+wrong answer, and each got `keep` from `reviewer-brief-6` in two runs of two. Questions 4,
+9 and 10 got `keep` in a second run on the same text, so no finding repeated and their text
+did not change. The present ten have ten `keep` verdicts, and questions 1, 6 and 7 have one
+run each. The reviews are in
+`docs/question-quality/reviews/fixtures/corrected-questions-brief-6-redraft/` and
+`corrected-questions-brief-6-redraft-again/`. Privacy policies still waits for the approval
+of the user, in QUIZ-1198.
 **Discovered by:** the measurement of `reviewer-brief-6` for QUIZ-1274 on 2026-12-22.
 
 The user approved the ten corrected questions when the brief asked for one credible wrong
@@ -2640,4 +2649,4 @@ one is written.
 | QUIZ-1272 | The reviewer brief is stricter on `keep` than its schema in two cases | E95 Independent Question Clarity Review | P3 | No |
 | QUIZ-1273 | The review counter keeps the last result in folder order, and not the newest | E95 Independent Question Clarity Review | P3 | No |
 | QUIZ-1274 | The reviewer brief accepts two clearly wrong answers, and the writing rules do not | E95 Independent Question Clarity Review | P2 | Yes |
-| QUIZ-1276 | Four corrected fixtures have fewer than two credible wrong answers | E95 Independent Question Clarity Review | P2 | No |
+| QUIZ-1276 | Four corrected fixtures have fewer than two credible wrong answers | E95 Independent Question Clarity Review | P2 | Yes |

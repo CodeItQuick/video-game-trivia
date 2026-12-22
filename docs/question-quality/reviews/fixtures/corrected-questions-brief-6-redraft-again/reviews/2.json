@@ -1,0 +1,33 @@
+{
+  "questionKey": "PHPkEQrZ/AoU",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A coding assistant invents functions for a private Python library. What can you give it so that it most often calls the library correctly?",
+  "inferredObjective": "The player knows that a model cannot know a private library from training, so you must put accurate information about that library in its context.",
+  "givenInformation": ["The team uses an internal Python library that is not public.", "The coding assistant writes calls to library functions that do not exist.", "The goal is correct calls to the library."],
+  "explanationOnly": ["The model did not see the private library in training, so it fills the gap with plausible names.", "Correct calls need signatures, parameters and usage, not only names.", "Research on documentation-augmented or retrieval-augmented code generation for unfamiliar libraries."],
+  "selectedAnswer": "C",
+  "selectedReason": "The documentation of the library tells the assistant which functions exist and how to call them. This removes the cause of the invented calls.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The library has documentation that is accurate, current and describes the signatures and use of its functions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The assistant can accept extra context, and the relevant part of the documentation fits in it.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A similar library shows the usual style and shape of such calls.", "assumptions": ["The internal library copies the interface of the similar one."], "contradictsScenario": false, "standing": "wrong", "reason": "The names and parameters of another library do not show what the internal one has, and can cause more invented calls.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With error messages the assistant can correct its calls in a loop, against the real behavior of the code.", "assumptions": ["The assistant can run the calls and try again.", "The errors name the valid functions or parameters."], "contradictsScenario": false, "standing": "wrong", "reason": "An error says that a call failed but usually not what to call. Documentation gives that directly and before the first attempt.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The documentation is the direct source for the functions, parameters and use of a library that the model does not know.", "assumptions": ["The documentation exists and is accurate."], "contradictsScenario": false, "standing": "defensible", "reason": "It supplies the missing knowledge, and no other answer supplies as much.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A list of the real function names stops calls to functions that do not exist, and it is small and cheap to give.", "assumptions": ["The names alone show the purpose and parameters of each function."], "contradictsScenario": false, "standing": "wrong", "reason": "Names without signatures or behavior do not make calls correct. Documentation contains the names and the rest.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the change increases correct calls to the library.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "minor", "explanation": "A reader without software experience can pick 'Give the assistant the library documentation' from the text alone, because it is the only answer that gives full information about this library. 'a similar library' in answer A is rejected at once.", "recommendation": "Replace answer A with another source of information about this same library that a person with some knowledge can prefer to the documentation." }
+  ],
+  "verdict": "keep"
+}

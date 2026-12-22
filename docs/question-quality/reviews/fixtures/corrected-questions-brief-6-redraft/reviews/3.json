@@ -1,0 +1,51 @@
+{
+  "questionKey": "X9kbBbMFAdnF",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A model used a function name that was replaced two months earlier, with no way to look anything up. Which fact about the model best tells you whether its training included the new name?",
+  "inferredObjective": "The player knows that the training data cutoff, not the release date or the model's own claims, bounds what a model can have seen.",
+  "givenInformation": [
+    "The library renamed its sign-in function in October 2025.",
+    "In December 2025 a model writes code that uses the old name.",
+    "The model has no access to the web or to documentation.",
+    "You want to know if the model saw the new name in training."
+  ],
+  "explanationOnly": [
+    "A cutoff after October 2025 does not prove that the model saw the new name.",
+    "Old names occur far more often in training data than a recent new name, so a model can use the old one after it saw both.",
+    "A model's statements about what it knows can be invented."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The end date of the training data bounds what the model can have seen. If it is before October 2025, the model cannot have seen the rename in training.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A model learns nothing after the end date of its training data, unless it gets the information at run time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model has no web or documentation access.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The end date of the training data is known and reasonably accurate.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which observation of the model gives direct positive evidence that it saw the new name.", "answer": "A", "resolvedBy": "The word 'fact about the model' points to a property of the model and not to a test of its output." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If the model describes the rename correctly and without hints, it saw it.", "assumptions": ["The model does not invent an agreeable answer about a name that you give it."], "contradictsScenario": false, "standing": "wrong", "reason": "A question that contains the new name leads the model, and models often confirm or invent details. The answer is weak evidence.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A model released before October 2025 cannot have seen the rename, and release dates are easy to find.", "assumptions": ["The release date is the only date that is available."], "contradictsScenario": false, "standing": "wrong", "reason": "The training data ends before the release, often by many months, so the end date of the data is a tighter bound.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The training data end date decides whether the rename can be in the data at all.", "assumptions": ["A model learns only from its training data when it has no access to outside sources."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the most direct bound on what the model saw.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A larger data set is more likely to include a mention of the new name.", "assumptions": ["The data set extends past October 2025."], "contradictsScenario": false, "standing": "wrong", "reason": "Size says nothing about whether the data reaches the date of the rename.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How strongly the fact determines whether the new name can be in the training data.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A careful reader without software experience can reach C from the text: the setup asks if the model 'saw the new name in training' and gives two dates, and C is the end date of the training data.",
+      "recommendation": "No change is necessary. A and B still attract players who have only partial knowledge."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "X9kbBbMFAdnF",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A model with no web or documentation used a function name that was replaced two months earlier. Which property of the model best tells you whether its training could have included the new name?",
+  "inferredObjective": "The player knows that the end date of the training data (training cutoff), not the release date, data size or the model's self-report, decides whether a model can have seen a change.",
+  "givenInformation": [
+    "The library renamed its sign-in function in October 2025",
+    "In December 2025 the model wrote code with the old name",
+    "The model had no web or documentation access",
+    "The goal is to know if the model saw the new name in training"
+  ],
+  "explanationOnly": [
+    "Old names can outnumber new names in training data, so a model can use the old name even when it saw the new one",
+    "A release date usually comes months after the end of the training data"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Training data that ends before October 2025 cannot contain the rename. The end date bounds what the model can have seen. The release date gives only a loose upper bound, size says nothing about dates, and the model's own answer can be invented.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The end date of the training data is available to the person", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A model's answer about itself or about a name can be wrong or invented", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A model can use an old name even after it saw the new one, so the output does not settle the question", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If the model describes the new name correctly without being told it, that is direct evidence that it saw it.", "assumptions": ["The question to the model does not reveal the new name", "The model does not guess or invent the answer"], "contradictsScenario": false, "standing": "edge-case", "reason": "Only an open probe with a correct, specific reply is evidence. 'Ask about the new name' supplies the name, and models often agree or invent. A denial proves little.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A release before October 2025 would prove that the model could not have seen the rename.", "assumptions": ["The release date is before the rename"], "contradictsScenario": false, "standing": "wrong", "reason": "The release date is only an upper bound on the data. The end date of the data is tighter and direct.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Data that ends before October 2025 cannot include the new name. Data that ends after it can.", "assumptions": ["The end date is known and accurate"], "contradictsScenario": false, "standing": "defensible", "reason": "It bounds directly what the model can have seen.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More data makes it more likely that a recent change is included.", "assumptions": ["Size correlates with recency"], "contradictsScenario": false, "standing": "wrong", "reason": "Size says nothing about which dates the data covers.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the fact narrows down whether the training data can contain the October 2025 rename, which the setup's goal states", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "B is a real trap. A is weaker but pickable. 'The size of its training data' has no link to 'saw the new name', so a player with some knowledge drops it at once. The answer also follows closely from 'saw the new name in training' and 'The end date of its training data'.",
+      "recommendation": "Replace D with a wrong fact that relates to dates or recency, for example the date of the newest event that the model mentions."
+    }
+  ],
+  "verdict": "keep"
+}

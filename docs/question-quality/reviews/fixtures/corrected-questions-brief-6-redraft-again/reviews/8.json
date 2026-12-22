@@ -1,0 +1,56 @@
+{
+  "questionKey": "gczL9SThsTSy",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "An agent correctly raised a discount from 10 to 15 percent. A language model then wrote tests from the new code and older documents, and several tests fail. What probably causes the failures?",
+  "inferredObjective": "The player can see that generated tests can take their expected values from stale documents, so a failing test does not always mean that the code is wrong.",
+  "givenInformation": [
+    "The ticket asks for a change of the discount from 10 to 15 percent.",
+    "An agent made the change.",
+    "The player checked the new code, and it gives 15 percent.",
+    "A language model wrote new tests from the new code and the older project documents.",
+    "Several of the new tests fail."
+  ],
+  "explanationOnly": [
+    "Evidence on how much language models follow documents or code when they write expected values",
+    "The contents of the older project documents and of the failure messages"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The code was checked and gives 15 percent. The test writer read older documents, which probably state 10 percent, so its expected values probably use the old discount.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The older project documents state the 10 percent discount or results that come from it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model can take expected values from the documents instead of the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The player's check shows that the new code gives 15 percent.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A new discount rate can make prices with fractions of a cent, and tests that round differently then fail.", "assumptions": ["The prices make rounding differences.", "The tests and the code use different rounding rules."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup says nothing about rounding, and the older documents give a more direct cause.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A language model can make arithmetic errors in expected values.", "assumptions": ["The model aims at 15 percent but computes wrong values."], "contradictsScenario": false, "standing": "edge-case", "reason": "An arithmetic error is possible, but stale documents are a more likely source of several failures.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One check can miss a bug in other cases, and new tests exist to find such bugs.", "assumptions": ["The check covered only some cases.", "The code is wrong in the cases that fail."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup reports a successful check and names older documents as an input of the tests, which makes a stale expectation more likely.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The documents are older than the change, so tests that follow them expect the 10 percent result and fail against the 15 percent code.", "assumptions": ["The documents describe the old discount."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses each given fact and explains why several tests fail while the check succeeds.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The facts of the setup: the successful check of the code and the older documents that the test writer read.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The words 'the older project documents' match 'from before the change' in answer D, so a reader with no software experience can find the answer.",
+      "recommendation": "Replace 'the older project documents' with 'the project documents', only if the explanation or the setup still lets a player infer that the documents can be out of date. Otherwise keep the text."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "Nothing in the setup suggests rounding, so 'The tests round the prices differently from the code' is a weak choice.",
+      "recommendation": "Replace answer A with a wrong cause that connects to a fact of the setup."
+    }
+  ],
+  "verdict": "keep"
+}

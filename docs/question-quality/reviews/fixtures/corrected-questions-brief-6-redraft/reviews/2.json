@@ -1,0 +1,39 @@
+{
+  "questionKey": "PHPkEQrZ/AoU",
+  "promptVersion": "reviewer-brief-6",
+  "paraphrase": "A coding assistant invents functions of a private internal library. What should you give it so that its calls to the library are correct?",
+  "inferredObjective": "The player knows that an assistant cannot know a private library from training, and that the fix is to put accurate reference material about that library in its context.",
+  "givenInformation": [
+    "The team uses an internal Python library that is not public.",
+    "The coding assistant writes calls to library functions that do not exist.",
+    "The goal is correct calls to the library."
+  ],
+  "explanationOnly": [
+    "A model did not learn a non-public library in training, so it guesses plausible names.",
+    "Documentation gives signatures, parameters and usage, which a list of names does not.",
+    "Error messages come after a wrong call and help to repair it one failure at a time."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The documentation of the library itself tells the assistant which functions exist and how to call them, before it writes a call.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The library has documentation that the team can give to the assistant.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The documentation is accurate and describes the functions and their parameters.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Documentation of a similar library shows the usual patterns for this kind of task.", "assumptions": ["The two libraries have the same function names and signatures."], "contradictsScenario": false, "standing": "wrong", "reason": "A different library gives different names and can cause more invented calls.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The errors show which calls fail, and an assistant that can run code can repair them in a loop.", "assumptions": ["The assistant can run the calls and try again.", "The errors name the correct alternative."], "contradictsScenario": false, "standing": "wrong", "reason": "An error says that a call is wrong but usually does not say what the correct function is. The documentation does.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It is the source of truth for the names, parameters and use of the functions.", "assumptions": ["The documentation exists and is accurate."], "contradictsScenario": false, "standing": "defensible", "reason": "It addresses the cause directly: the assistant does not know the library.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The invented functions do not exist, so a list of the real names stops the invention at a low context cost.", "assumptions": ["The names alone show the parameters and the behavior."], "contradictsScenario": false, "standing": "wrong", "reason": "Names without signatures or descriptions leave the parameters and behavior to guesswork.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the change helps the assistant to write correct calls to the library.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}
