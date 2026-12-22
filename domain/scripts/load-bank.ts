@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { RawQuestion } from '../src/questioners/tiered-questioner.js';
@@ -22,5 +22,10 @@ export function questionsOfText(text: string): RawQuestion[] {
     const folder = mkdtempSync(path.join(tmpdir(), 'bank-copy-'));
     const copy = path.join(folder, 'bank.ts');
     writeFileSync(copy, text);
-    return questionsOf(copy);
+    try {
+        return questionsOf(copy);
+    } finally {
+        unlinkSync(copy);
+        rmdirSync(folder);
+    }
 }
