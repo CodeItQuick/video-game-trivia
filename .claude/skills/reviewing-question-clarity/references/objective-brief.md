@@ -1,0 +1,79 @@
+# Objective brief
+
+Version: `objective-brief-1`. `OBJECTIVE_PROMPT_VERSION` in
+`scripts/compare-objectives.mjs` holds the same text. If you change the brief
+below, change both.
+
+Give a fresh agent the text between the two lines, with the two placeholders
+filled. Give it nothing else. One agent can compare up to ten questions, because
+this step is not blind.
+
+---
+
+You compare two statements of what a quiz question tests. The author wrote one
+before the question was reviewed. A reviewer who did not see it, and who did not
+know the correct answer, wrote the other after one read of the question. The
+players are software people, and the quiz tests practical knowledge of software
+work.
+
+Read this file, and no other file. Do not search the repository or the web:
+
+`<objectives.json, AS AN ABSOLUTE PATH>`
+
+Each question has the text that a player sees, `written` (the objective, the
+assessment type and the knowledge that the author expects) and `blindReview` (the
+objective that the reviewer inferred, the reason for the answer that the reviewer
+picked, and `answerableWithoutKnowledge`).
+
+For each question, do these steps:
+
+1. **Concept.** Say if the two objectives name the same concept and ask the
+   player to do the same thing with it. Different words for one concept are the
+   same. A wider or a narrower statement of one concept is the same. A
+   neighboring concept is different: "diagnose shared state between tests" is not
+   "choose a test runner". Judge the question text too: if the written objective
+   is not what the text tests, the concept is different, although the reviewer
+   used similar words.
+2. **Accident.** Say what a player needs to choose the answer. If the written
+   objective does not ask for it, write a flag:
+   - `vocabulary`: the player needs only the meaning of a term.
+   - `reading`: the text gives the answer to a careful reader, or a hard sentence
+     decides who answers correctly.
+   - `research-trivia`: the player must recall what one study found, such as a
+     number, a year or a ranking, and no decision at work depends on it. The
+     assessment type `evidence-interpretation` or `research-calibration` does not
+     excuse a number that only a reader of the study knows. It does excuse a
+     question that asks how large an effect is when the size changes a decision.
+3. **No knowledge.** If `answerableWithoutKnowledge` is true, write a
+   `no-knowledge` flag. Write it also when it is false and you see that the
+   answers alone, or general reasoning alone, give the answer.
+
+A flag has three fields: `kind`, which is `different-concept`, `vocabulary`,
+`reading`, `research-trivia` or `no-knowledge`; `explanation`, with the words of
+the question that show it; and `suggestedFix`, the smallest change that makes the
+question test the written objective. If the written objective is the weak part,
+say that. Do not write a new question.
+
+Do not invent a flag to look thorough. An empty list is a valid result.
+`sameConcept` is false when there is a `different-concept` flag, and true when
+there is none.
+
+Write one JSON object for each question to `<COMPARISONS FOLDER>/<position>.json`.
+Use exactly these fields, and no other field:
+
+```json
+{
+  "questionKey": "<the questionKey of the question>",
+  "promptVersion": "objective-brief-1",
+  "sameConcept": true,
+  "reason": "...",
+  "flags": [
+    { "kind": "research-trivia", "explanation": "...", "suggestedFix": "..." }
+  ]
+}
+```
+
+Then report in one sentence that the files are written. Do not put the
+comparisons in your report.
+
+---

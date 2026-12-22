@@ -11,12 +11,17 @@ const KEY = {
 };
 const finding = category => ({ category });
 const REVIEWS = {
-    3: { selectedAnswer: 'D', defensibleAnswers: ['D'], confidence: 0.9, verdict: 'keep', findings: [] },
+    3: { selectedAnswer: 'D', defensibleAnswers: ['D'], confidence: 0.9, verdict: 'keep', assumptions: [], otherReadings: [], wrongAnswerConditions: [], inferredObjective: 'Diagnose shared state.', answerableWithoutKnowledge: false, findings: [] },
     4: {
         selectedAnswer: 'A',
         defensibleAnswers: ['A', 'C'],
         confidence: 0.4,
         verdict: 'reword',
+        assumptions: [{ text: 'The API is new.', kind: 'missing', changesAnswer: true, resolvedBy: 'The training cutoff.' }],
+        otherReadings: [{ reading: 'Which line runs first?', answer: 'B', resolvedBy: 'Name the metric.' }],
+        wrongAnswerConditions: [],
+        inferredObjective: 'Read a coverage report.',
+        answerableWithoutKnowledge: true,
         findings: [finding('sufficient-information'), finding('comprehension'), finding('comprehension')],
     },
 };
@@ -37,6 +42,10 @@ test('a review that picks the correct label agrees with the key', () => {
         defensibleCount: 1,
         confidence: 0.9,
         verdict: 'keep',
+        contextFailures: [],
+        otherReadings: [],
+        inferredObjective: 'Diagnose shared state.',
+        answerableWithoutKnowledge: false,
         categories: [],
     });
 });
@@ -57,6 +66,10 @@ test('a review that picks a wrong label names its slot, and each category one ti
         defensibleCount: 2,
         confidence: 0.4,
         verdict: 'reword',
+        contextFailures: [{ reason: 'assumption-missing', text: 'The API is new.', resolvedBy: 'The training cutoff.' }],
+        otherReadings: [{ reading: 'Which line runs first?', answer: 'B', resolvedBy: 'Name the metric.' }],
+        inferredObjective: 'Read a coverage report.',
+        answerableWithoutKnowledge: true,
         categories: ['comprehension', 'sufficient-information'],
     });
 });

@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const PROMPT_VERSION = 'reviewer-brief-1';
+export const PROMPT_VERSION = 'reviewer-brief-2';
 export const LABELS = ['A', 'B', 'C', 'D'];
 // The nine requirements of docs/question-quality/precedence.md, in its order.
 export const CATEGORIES = [
@@ -19,10 +19,23 @@ export const CATEGORIES = [
 ];
 export const SEVERITIES = ['blocker', 'major', 'minor'];
 export const VERDICTS = ['keep', 'reword', 'replace', 'escalate'];
+export const ASSUMPTION_KINDS = ['stated', 'prior-knowledge', 'missing'];
 export const PARTS = ['setup', 'question', 'answer A', 'answer B', 'answer C', 'answer D', 'answers'];
 
 const text = { type: 'string', minLength: 1 };
 const texts = { type: 'array', items: text };
+const label = { type: 'string', enum: LABELS };
+const flag = { type: 'boolean' };
+const maybeText = { type: 'string' };
+const assumption = {
+    type: 'object',
+    properties: { text, kind: { type: 'string', enum: ASSUMPTION_KINDS }, changesAnswer: flag, resolvedBy: maybeText },
+};
+const otherReading = { type: 'object', properties: { reading: text, answer: label, resolvedBy: text } };
+const wrongAnswerCondition = {
+    type: 'object',
+    properties: { answer: label, circumstances: text, fitsScenario: flag, equallyDefensible: flag, resolvedBy: maybeText },
+};
 const finding = {
     type: 'object',
     properties: {
@@ -44,11 +57,15 @@ export const REVIEW_SCHEMA = {
         inferredObjective: text,
         givenInformation: texts,
         missingContext: texts,
-        selectedAnswer: { type: 'string', enum: LABELS },
+        explanationOnly: texts,
+        selectedAnswer: label,
         selectedReason: text,
         confidence: { type: 'number', minimum: 0, maximum: 1 },
-        defensibleAnswers: { type: 'array', items: { type: 'string', enum: LABELS } },
-        assumptions: texts,
+        answerableWithoutKnowledge: flag,
+        defensibleAnswers: { type: 'array', items: label },
+        assumptions: { type: 'array', items: assumption },
+        otherReadings: { type: 'array', items: otherReading },
+        wrongAnswerConditions: { type: 'array', items: wrongAnswerCondition },
         secondReadWords: texts,
         answerShownByForm: { type: 'string', enum: ['', ...LABELS] },
         findings: { type: 'array', items: finding },
@@ -75,6 +92,21 @@ export function schemaProblems(schema, value, at) {
     return [...missing, ...extra, ...inside];
 }
 
+/**
+ * The reasons that a review fails its question for context. QUIZ-1211. A missing
+ * assumption fails it only when it changes the answer, and a wrong answer fails it
+ * only when its circumstances fit the scenario and it is equally defensible.
+ */
+export function contextFailures(review) {
+    const missing = review.assumptions
+        .filter(one => one.kind === 'missing' && one.changesAnswer)
+        .map(one => ({ reason: 'assumption-missing', text: one.text, resolvedBy: one.resolvedBy }));
+    const secondAnswers = review.wrongAnswerConditions
+        .filter(one => one.fitsScenario && one.equallyDefensible)
+        .map(one => ({ reason: 'second-answer', text: `${one.answer}: ${one.circumstances}`, resolvedBy: one.resolvedBy }));
+    return [...missing, ...secondAnswers];
+}
+
 /** The problems of one review of one blind question. */
 export function reviewProblems(review, blindQuestion) {
     const problems = schemaProblems(REVIEW_SCHEMA, review, 'review');
@@ -84,7 +116,42 @@ export function reviewProblems(review, blindQuestion) {
     }
     const hasBlocker = review.findings.some(one => one.severity === 'blocker');
     if (review.verdict === 'keep' && hasBlocker) problems.push('review.verdict is keep, and a finding is a blocker');
+    const failures = contextFailures(review);
+    if (review.verdict === 'keep' && failures.length > 0) problems.push(`review.verdict is keep, and the review fails for context: ${failures[0].text}`);
+    if (review.verdict === 'keep' && review.defensibleAnswers.length !== 1) {
+        problems.push(`review.verdict is keep, and ${review.defensibleAnswers.length} answers are defensible`);
+    }
+    for (const one of review.wrongAnswerConditions) {
+        if (one.answer === review.selectedAnswer) problems.push(`review.wrongAnswerConditions names ${one.answer}, which is the selected answer`);
+    }
+    const unresolved = [...failures, ...review.assumptions.filter(one => one.kind === 'missing' && !one.changesAnswer)]
+        .filter(one => one.resolvedBy.trim() === '');
+    problems.push(...unresolved.map(one => `review names no information that resolves '${one.text}'`));
     return problems;
+}
+
+/** Reads one JSON file for each question. Returns the values by position and the problems. */
+export function readEach(folder, questions, problemsOf) {
+    const values = {};
+    const problems = [];
+    for (const question of questions) {
+        const file = join(folder, `${question.position}.json`);
+        if (!existsSync(file)) {
+            problems.push(`${file}: does not exist`);
+            continue;
+        }
+        let value;
+        try {
+            value = JSON.parse(readFileSync(file, 'utf8'));
+        } catch (error) {
+            problems.push(`${file}: is not JSON (${error.message})`);
+            continue;
+        }
+        const found = problemsOf(value, question);
+        problems.push(...found.map(problem => `${file}: ${problem}`));
+        if (found.length === 0) values[question.position] = value;
+    }
+    return { values, problems };
 }
 
 /** Reads the reviews of a folder. Returns the blind file, the reviews by position and the problems. */
@@ -92,25 +159,7 @@ export function readReviews(folder) {
     const blindFile = join(folder, 'blind.json');
     if (!existsSync(blindFile)) return { blind: undefined, reviews: {}, problems: [`${blindFile}: does not exist`] };
     const blind = JSON.parse(readFileSync(blindFile, 'utf8'));
-    const reviews = {};
-    const problems = [];
-    for (const question of blind.questions) {
-        const file = join(folder, 'reviews', `${question.position}.json`);
-        if (!existsSync(file)) {
-            problems.push(`${file}: does not exist`);
-            continue;
-        }
-        let review;
-        try {
-            review = JSON.parse(readFileSync(file, 'utf8'));
-        } catch (error) {
-            problems.push(`${file}: is not JSON (${error.message})`);
-            continue;
-        }
-        const found = reviewProblems(review, question);
-        problems.push(...found.map(problem => `${file}: ${problem}`));
-        if (found.length === 0) reviews[question.position] = review;
-    }
+    const { values: reviews, problems } = readEach(join(folder, 'reviews'), blind.questions, reviewProblems);
     return { blind, reviews, problems };
 }
 

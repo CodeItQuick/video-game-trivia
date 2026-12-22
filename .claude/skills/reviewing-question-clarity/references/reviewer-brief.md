@@ -1,6 +1,6 @@
 # Reviewer brief
 
-Version: `reviewer-brief-1`. `PROMPT_VERSION` in `scripts/review-schema.mjs` holds
+Version: `reviewer-brief-2`. `PROMPT_VERSION` in `scripts/review-schema.mjs` holds
 the same text. If you change the brief below, change both.
 
 Give a fresh agent the text between the two lines, with the two placeholders
@@ -24,7 +24,7 @@ The question:
 <THE QUESTION OBJECT FROM blind.json>
 ```
 
-Do these steps in order, and write nothing to the file before step 7.
+Do these steps in order, and write nothing to the file before step 8.
 
 1. **Paraphrase.** Say in your own words what the question asks. If you cannot,
    that is a finding.
@@ -34,20 +34,41 @@ Do these steps in order, and write nothing to the file before step 7.
    list each fact that you need to choose an answer and that the text does not
    give. Examples of missing facts: a date, a version, a training cutoff, which
    benchmark or study, what was measured or logged, the baseline of a comparison.
+   Keep a third list apart: the facts that would make a good explanation and that
+   the answer does not need. The name of a study is often one of these.
 4. **Answer.** Pick the best answer. Give the reason. Give your confidence from 0
-   to 1 that the author marked this answer. List each assumption that you made to
-   pick it. A fact that the text gives is not an assumption.
-5. **Defensible answers.** List each answer that a person who knows the subject
-   can defend from the given facts. A good question has exactly one.
-6. **Form.** List the words or phrases that you read twice before you understood
+   to 1 that the author marked this answer. Then say if a person who does not know
+   the subject can pick this answer from the words and from general reasoning.
+5. **Assumptions.** List each thing that must be true for your answer to be the
+   correct one. Give each one a kind:
+   - `stated`: the setup or the question says it.
+   - `prior-knowledge`: the text does not say it, and a person who does this work knows it.
+   - `missing`: the text does not say it, and a person who knows the subject
+     cannot know which way it is.
+
+   For each one, say if your answer changes when the assumption is false. For a
+   `missing` one, name the information that settles it.
+6. **Other readings and other answers.** List each other reasonable reading of the
+   question, the answer that it leads to, and the information that removes it.
+   Then, for each answer that you did not pick, name the circumstances in which it
+   becomes correct, if there are any. Say if those circumstances fit the scenario
+   as it is written, and if they make the answer as defensible as yours. An
+   unlikely edge case that the scenario does not suggest does not fit. Last, list
+   each answer that a person who knows the subject can defend from the given
+   facts. A good question has exactly one.
+7. **Form.** List the words or phrases that you read twice before you understood
    them: an undefined term, an abbreviation, a double negative, a pronoun with two
    possible referents. Then look at the answers with the question covered. If the
    form alone points to one answer, name its label. Form is length, a qualifier
    that only one answer has, an absolute word such as "always" or "never" in the
    other answers only, grammar that fits the question for one answer only, or
    numeric ranges that overlap.
-7. **Findings and verdict.** Write one finding for each defect. Then give the
-   verdict.
+8. **Findings and verdict.** Write one finding for each defect. The author acts on
+   the findings only, so a defect that you put in another list is lost if it is
+   not also a finding. Go back through your missing facts, your `missing`
+   assumptions, your second-read words and your other readings, and write a
+   finding for each one that a change of the question removes. Do the same if the
+   question does not use the scenario of the setup. Then give the verdict.
 
 A finding has five fields:
 
@@ -72,7 +93,9 @@ A finding has five fields:
 
 The verdict is one of four:
 
-- `keep`: no blocker and no major finding.
+- `keep`: no blocker and no major finding. A `missing` assumption that changes
+  your answer rules out `keep`. So does a second answer whose circumstances fit
+  the scenario and that is as defensible as yours.
 - `reword`: the question tests something sound, and new words or one added fact
   remove each finding.
 - `replace`: the question tests nothing, or it has zero or two defensible answers
@@ -92,16 +115,26 @@ Use exactly these fields, and no other field:
 ```json
 {
   "questionKey": "<the questionKey of the question>",
-  "promptVersion": "reviewer-brief-1",
+  "promptVersion": "reviewer-brief-2",
   "paraphrase": "...",
   "inferredObjective": "...",
   "givenInformation": ["..."],
   "missingContext": ["..."],
+  "explanationOnly": ["..."],
   "selectedAnswer": "A",
   "selectedReason": "...",
   "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
   "defensibleAnswers": ["A"],
-  "assumptions": ["..."],
+  "assumptions": [
+    { "text": "...", "kind": "missing", "changesAnswer": true, "resolvedBy": "..." }
+  ],
+  "otherReadings": [
+    { "reading": "...", "answer": "B", "resolvedBy": "..." }
+  ],
+  "wrongAnswerConditions": [
+    { "answer": "B", "circumstances": "...", "fitsScenario": false, "equallyDefensible": false, "resolvedBy": "" }
+  ],
   "secondReadWords": ["..."],
   "answerShownByForm": "",
   "findings": [
@@ -117,7 +150,9 @@ Use exactly these fields, and no other field:
 }
 ```
 
-Each list can be empty. `answerShownByForm` is a label, or `""` when the form
+Each list can be empty. `resolvedBy` names the information that settles the
+point. It can be `""` for an assumption that is not `missing`, and for a condition
+that does not fit the scenario. `answerShownByForm` is a label, or `""` when the form
 shows no answer. Then report in one sentence that the file is written. Do not
 put the review in your report.
 

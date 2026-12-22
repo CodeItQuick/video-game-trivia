@@ -3,7 +3,7 @@
 //   node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs <review folder>
 //   node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs --count <root folder>
 //
-// The first form is the only step that reads key.json. It refuses to read it
+// The first form is the first step that reads key.json. It refuses to read it
 // while a review is missing or does not fit the schema, so each review is on
 // disk before the key is revealed. It writes results.json to the folder.
 //
@@ -11,9 +11,9 @@
 // by bank, by topic and by defect category.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { readReviews } from './review-schema.mjs';
+import { contextFailures, readReviews } from './review-schema.mjs';
 
 /** One result row for each reviewed question: the review, joined to the key. */
 export function reveal(blind, key, reviews) {
@@ -32,6 +32,10 @@ export function reveal(blind, key, reviews) {
             defensibleCount: review.defensibleAnswers.length,
             confidence: review.confidence,
             verdict: review.verdict,
+            contextFailures: contextFailures(review),
+            otherReadings: review.otherReadings,
+            inferredObjective: review.inferredObjective,
+            answerableWithoutKnowledge: review.answerableWithoutKnowledge,
             categories: [...new Set(review.findings.map(finding => finding.category))].sort(),
         };
     });
@@ -72,7 +76,7 @@ function printCounts(rows) {
 function resultFilesUnder(root) {
     return readdirSync(root, { recursive: true })
         .map(name => join(root, String(name)))
-        .filter(file => file.endsWith('results.json'));
+        .filter(file => basename(file) === 'results.json');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -100,6 +104,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     for (const row of results) {
         const answer = row.agreesWithKey ? 'the key' : `slot ${row.selectedSlot}, not the key`;
         console.log(`#${row.position}  ${row.verdict.padEnd(8)}  chose ${answer}  ${row.categories.join(', ')}`);
+        for (const one of row.contextFailures) console.log(`      fails, ${one.reason}: ${one.text} Resolved by: ${one.resolvedBy}`);
+        for (const one of row.otherReadings) console.log(`      other reading, leads to ${one.answer}: ${one.reading} Resolved by: ${one.resolvedBy}`);
+        if (row.answerableWithoutKnowledge) console.log('      a person who does not know the subject can pick this answer');
     }
     printCounts(results);
 }
