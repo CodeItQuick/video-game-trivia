@@ -76,7 +76,10 @@ export function readBankFile(file) {
     }
 }
 
-function placed(file, questions) {
+/**
+Each question with its place, and with the text that a player sees apart from the rest.
+*/
+export function placed(file, questions) {
     const bank = path.basename(path.dirname(path.resolve(file)));
     return questions.map((raw, index) => ({
         bank,

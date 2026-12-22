@@ -39,6 +39,7 @@ export const BANKS_FOLDER: string;
 export const DISPLAYED: readonly Slot[];
 export function readBankText(text: string): BankText;
 export function readBankFile(file: string): BankText;
+export function placed(file: string, questions: RawQuestion[]): BankQuestion[];
 export function bankFolders(root: string): string[];
 export function readBanks(target: string): { banks: BankFileQuestions[]; surveys: string[] };
 export function banksForGate(target: string): BankFileQuestions[];
