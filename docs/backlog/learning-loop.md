@@ -11,6 +11,15 @@ Then E82 to E85 run. Then the P0 tickets run in this order: QUIZ-1171, QUIZ-1173
 QUIZ-1174, QUIZ-1179, QUIZ-1180, QUIZ-1186, QUIZ-1187. P1 and P2 follow. The user
 decided this on 2026-12-21.
 
+**What happened.** On the same day the user set the goal to complete E86, E87 and E88,
+so they ran before E82 to E85. They read the compiled banks through one file,
+`server/src/question-catalog.js`, and E83 has one place to move.
+
+**Review.** Five fresh agents read the diff and found about 17 defects after duplicates
+were merged. A sixth compared 160 criteria with the code and found 14 gaps. Each one is
+fixed, explained in its ticket, or filed as QUIZ-1253. The largest: a signed-in player could claim the
+history of another account.
+
 **Rules for all three epics:**
 
 - There is one history, the `answer_event` table of QUIZ-1170. A mistake, its status,
@@ -32,7 +41,7 @@ decided this on 2026-12-21.
 **Changes to the specification:**
 
 - Reviews follow a claim from the start, not from step 9. On 2026-12-21, 11,345 tiered
-  questions cited 3,583 claims. Only 171 claims had one question, and 623 questions
+  questions cited 3,583 claims. Only 171 claims had one question, and 624 questions
   had no claim. A question with no claim is reviewed by its own key.
 - The count of wrong answers is a count over the history, not a field on a mistake.
 - The role is not stored on an answer, because two tracks can share a branch.
@@ -66,7 +75,10 @@ device, practices them, and sees three corrected mistakes. The quiz score does n
 change.
 
 ### QUIZ-1170 · Keep every answer a player gives
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-21. `server/src/answer-history.js` and migration 015 keep each answer
+once for a session and question. ADR 0005 gives the reason. The person applies
+migration 015 before the deploy.
 **Discovered by:** the user's specification on 2026-12-21, section E87.1. A read of
 `answered-questions.js` found that the chosen answer is not stored.
 
@@ -100,8 +112,11 @@ and claims that a player misses.
 ---
 
 ### QUIZ-1171 · List a player's mistakes, each with its explanation
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Depends on:** QUIZ-1170, QUIZ-1164
+**Shipped:** 2026-12-21. `?mistakes` opens `MistakesPage.vue` from the navbar. The rules are in
+`domain/src/mistakes.ts`. It reads the compiled banks through
+`question-catalog.js`, so it did not wait for QUIZ-1164.
 **Discovered by:** the user's specification on 2026-12-21, sections E87.2 and E87.3.
 
 The page opens from the main navigation. Each row opens the same review that the
@@ -124,8 +139,10 @@ results page draws with `QuestionReview`.
 ---
 
 ### QUIZ-1172 · Filter, sort and search the mistakes
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1171
+**Shipped:** 2026-12-21. Role, branch, topic, status, sort and search are in the address of
+`?mistakes`.
 **Discovered by:** the user's specification on 2026-12-21, section E87.2.
 
 **Value alone:** a player with 200 mistakes finds the five about one topic.
@@ -140,8 +157,11 @@ results page draws with `QuestionReview`.
 ---
 
 ### QUIZ-1173 · Practice open mistakes, and mark them corrected or reopened
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Depends on:** QUIZ-1171
+**Shipped:** 2026-12-21. `PracticePage.vue` and `POST /api/practice`, with sessions in
+`practice_session` (migration 016). `practice-route.test.js` proves that a session
+changes no MMR, tier, topic pass or quiz attempt.
 **Discovered by:** the user's specification on 2026-12-21, sections E87.5 and E87.6.
 
 A practice session is a sitting drawn from unresolved and reopened mistakes. It uses
@@ -168,8 +188,11 @@ changed.
 ---
 
 ### QUIZ-1174 · Practice the mistakes of one quiz from its results
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Depends on:** QUIZ-1173
+**Shipped:** 2026-12-21. `SittingMistakes.vue` on the results page. The practice covers the
+results, and "Back to your results" shows them again. Each row shows the answer of
+that quiz, also after a later practice.
 **Discovered by:** the user's specification on 2026-12-21, section E87.4.
 
 The results page already shows the score, the topics and each answer.
@@ -186,8 +209,10 @@ The results page already shows the score, the topics and each answer.
 ---
 
 ### QUIZ-1175 · Practice one branch or topic, and continue an unfinished session
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1173
+**Shipped:** 2026-12-21. The filters of the mistakes page scope a session. An unfinished
+session shows on that page and on the dashboard.
 **Discovered by:** the user's specification on 2026-12-21, section E87.5.
 
 **Value alone:** a player prepares for one subject, and an interruption costs nothing.
@@ -201,8 +226,10 @@ The results page already shows the score, the topics and each answer.
 ---
 
 ### QUIZ-1176 · Mark a mistake retained after a delayed review
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1173, QUIZ-1180
+**Shipped:** 2026-12-21. `mistakesOf` marks a mistake retained only for a correct answer in a
+review that was due.
 **Discovered by:** the user's specification on 2026-12-21, section E87.6.
 
 A correct answer one minute after an explanation shows recognition, not memory.
@@ -219,8 +246,11 @@ know later.
 ---
 
 ### QUIZ-1177 · Practice a claim with a different question
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1173
+**Shipped:** 2026-12-21. `questionToAsk` prefers a question that the player never saw. A
+question comes first from the quizzes in which the player met the claim, then from
+every other open quiz that cites it. A filter on one quiz keeps the practice there.
 **Discovered by:** the user's specification on 2026-12-21, sections E87.7 and E88.4.
 
 A player who meets the same question again can remember the answer and not the idea.
@@ -241,8 +271,10 @@ wording.
 ---
 
 ### QUIZ-1178 · Report a wrong or unclear question
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1171
+**Shipped:** 2026-12-21. `QuestionReport.vue` under each review, migration 018, and
+`npm run list:reports` in `server/`.
 **Discovered by:** the user's specification on 2026-12-21, section E87.3. Final key
 reads found wrong keys in most depth epics, so some can still be live.
 
@@ -280,8 +312,10 @@ claim. No schedule is stored, so a new interval table needs no migration.
 review, with a different question where one exists.
 
 ### QUIZ-1179 · Schedule each answered claim, and show how many are due
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Depends on:** QUIZ-1170, QUIZ-1161
+**Shipped:** 2026-12-21. `domain/src/review-schedule.ts` holds the one list of intervals. The
+dashboard shows the due and the overdue count, and the next date.
 **Discovered by:** the user's specification on 2026-12-21, sections E88.1 and E88.2.
 
 A new `domain/src/review-schedule.ts` takes the answers of a player and the time. It
@@ -304,8 +338,10 @@ answers in a row.
 ---
 
 ### QUIZ-1180 · Review the due claims in one session
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Depends on:** QUIZ-1173, QUIZ-1179
+**Shipped:** 2026-12-21. A review is a session with the mode `review`, from the dashboard and
+from `?reviews`.
 **Discovered by:** the user's specification on 2026-12-21, sections E88.2 and E88.3.
 
 **Value alone:** one click starts today's review, and each answer moves its next date.
@@ -327,8 +363,10 @@ answers in a row.
 ---
 
 ### QUIZ-1181 · Choose the length and subject of a review, and pause it
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1180
+**Shipped:** 2026-12-21. `PracticeStart.vue` on `?reviews`: 5, 10, 20 or all, with an estimate
+at one minute a question.
 **Discovered by:** the user's specification on 2026-12-21, sections E88.2 and E88.3.
 
 **Value alone:** a player with five minutes gets a review that fits.
@@ -342,8 +380,11 @@ answers in a row.
 ---
 
 ### QUIZ-1182 · Keep a schedule when a question changes or retires
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1152, QUIZ-1179
+**Shipped:** 2026-12-21. The catalog finds the claim of a question by its key, so this did not
+wait for QUIZ-1152. A claim that two quizzes share is in the review of both. The rule
+for a question with no claim affects 624 of 11,345 questions.
 **Discovered by:** the user's specification on 2026-12-21, section E88.4.
 
 The banks are reworded on purpose, and each new wording has a new key.
@@ -361,8 +402,9 @@ The banks are reworded on purpose, and each new wording has a new key.
 ---
 
 ### QUIZ-1183 · Show what a review session changed
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1180
+**Shipped:** 2026-12-21. The results view of `PracticePage.vue`.
 **Discovered by:** the user's specification on 2026-12-21, section E88.5.
 
 **Value alone:** a player sees what they kept, what they lost and when to return.
@@ -378,8 +420,10 @@ The banks are reworded on purpose, and each new wording has a new key.
 ---
 
 ### QUIZ-1184 · Show retention for a role, a branch and a topic
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1180
+**Shipped:** 2026-12-21. `ReviewsPage.vue` and `GET /api/retention`. A review that can still be
+continued is not in the list. One that the player replaced is, with the answers it has.
 **Discovered by:** the user's specification on 2026-12-21, section E88.6.
 
 Retention is the correct delayed reviews divided by all delayed reviews. A first
@@ -401,8 +445,11 @@ answer to a claim is not a review.
 ---
 
 ### QUIZ-1185 · Set a daily review target
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1181
+**Shipped:** 2026-12-21. `StudySettings.vue`, with the choices in `learner_settings`
+(migration 017). Reviews turned off also hides an unfinished review. "Mixed review"
+stays, because it asks what is not due.
 **Discovered by:** the user's specification on 2026-12-21, section E88.7.
 
 **Value alone:** a player who returns to 90 due claims sees a small amount for today.
@@ -440,8 +487,11 @@ The first order of recommendations:
 page says why it chose that activity.
 
 ### QUIZ-1186 · Continue a lesson at its last step on any device
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Depends on:** QUIZ-1164
+**Shipped:** 2026-12-21. Migration 019 keeps the last step and visit. A lesson link that names
+no step opens at the saved step. Until the person applies migration 019, a lesson
+write does not reach the database.
 **Discovered by:** the user's specification on 2026-12-21, section E86.2. A read of
 `lesson-steps.ts` found that the step is kept in one browser only.
 
@@ -462,8 +512,12 @@ step.
 ---
 
 ### QUIZ-1187 · Show a dashboard with one next activity above the track
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Depends on:** QUIZ-1173, QUIZ-1180, QUIZ-1186
+**Shipped:** 2026-12-21. `LearningDashboard.vue` above the branches of a track, from
+`GET /api/learning`. The mistakes, the due reviews and the target are links. The counts
+of completed lessons, topics and quizzes are plain text, because nothing is left to do
+on them.
 **Discovered by:** the user's specification on 2026-12-21, section E86.1.
 
 **Value alone:** a returning player sees one thing to do, and the numbers behind it.
@@ -481,8 +535,10 @@ step.
 ---
 
 ### QUIZ-1188 · Name the weak topics of a player
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1170, QUIZ-1161
+**Shipped:** 2026-12-21. `domain/src/topic-strength.ts` and `AnswerAccuracy.vue` on the
+progress page. The numbers are 10 answers and 70%, as proposed.
 **Discovered by:** the user's specification on 2026-12-21, section E86.3.
 
 A topic is weak when fewer than 70% of its last 10 answers are correct. The last 10
@@ -502,8 +558,11 @@ let a topic recover. The number 10 is a proposal, and this ticket confirms it.
 ---
 
 ### QUIZ-1189 · Recommend the next activity, and say why
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1187, QUIZ-1188
+**Shipped:** 2026-12-21. `domain/src/recommendation.ts`. A branch is finished before the next one
+starts, so a lesson of the first branch comes before a topic quiz of the second. The
+table of this epic orders the kinds inside one branch.
 **Discovered by:** the user's specification on 2026-12-21, section E86.4.
 
 A new `domain/src/recommendation.ts` takes the facts about a player and returns the
@@ -523,8 +582,9 @@ activities in order. The dashboard then shows its first result.
 ---
 
 ### QUIZ-1190 · Dismiss a recommendation for today, or ask for another
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1189
+**Shipped:** 2026-12-21. "Show another" and "Not today" on the dashboard.
 **Discovered by:** the user's specification on 2026-12-21, section E86.4.
 
 **Value alone:** a player who does not want a quiz now gets a different suggestion.
@@ -538,8 +598,11 @@ activities in order. The dashboard then shows its first result.
 ---
 
 ### QUIZ-1191 · Follow a path that starts with the weak topics
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1189
+**Shipped:** 2026-12-21. The Path choice in the study settings, and `personalPath`. When only
+known topics are left, the path offers them, because their quizzes open the next
+branches.
 **Discovered by:** the user's specification on 2026-12-21, section E86.5.
 
 **Value alone:** an experienced player goes to their gaps and skips what they know.
@@ -557,8 +620,10 @@ activities in order. The dashboard then shows its first result.
 ---
 
 ### QUIZ-1192 · Show answer accuracy apart from completion
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1170
+**Shipped:** 2026-12-21. `AnswerAccuracy.vue`. The two proofs are in
+`quiz-attempts-route.test.js`.
 **Discovered by:** the user's specification on 2026-12-21, section E86.6.
 
 E79 shows completion and quiz scores apart, and says how each is calculated. It does
@@ -579,8 +644,9 @@ weak.
 ---
 
 ### QUIZ-1193 · Reset my progress
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1170
+**Shipped:** 2026-12-21. The reset in the study settings, and `POST /api/progress/reset`.
 **Discovered by:** the user's specification on 2026-12-21, shared criteria.
 
 Today the only way to start again is to delete the account, or to clear the browser as
@@ -603,27 +669,27 @@ a guest.
 
 | ID | Title | Epic | Priority | Complete? |
 |----|-------|------|----------|-----------|
-| QUIZ-1170 | Keep every answer a player gives | E87 Incorrect Answer Review | P0 | No |
-| QUIZ-1171 | List a player's mistakes, each with its explanation | E87 Incorrect Answer Review | P0 | No |
-| QUIZ-1172 | Filter, sort and search the mistakes | E87 Incorrect Answer Review | P2 | No |
-| QUIZ-1173 | Practice open mistakes, and mark them corrected or reopened | E87 Incorrect Answer Review | P0 | No |
-| QUIZ-1174 | Practice the mistakes of one quiz from its results | E87 Incorrect Answer Review | P0 | No |
-| QUIZ-1175 | Practice one branch or topic, and continue an unfinished session | E87 Incorrect Answer Review | P1 | No |
-| QUIZ-1176 | Mark a mistake retained after a delayed review | E87 Incorrect Answer Review | P1 | No |
-| QUIZ-1177 | Practice a claim with a different question | E87 Incorrect Answer Review | P1 | No |
-| QUIZ-1178 | Report a wrong or unclear question | E87 Incorrect Answer Review | P2 | No |
-| QUIZ-1179 | Schedule each answered claim, and show how many are due | E88 Spaced Repetition | P0 | No |
-| QUIZ-1180 | Review the due claims in one session | E88 Spaced Repetition | P0 | No |
-| QUIZ-1181 | Choose the length and subject of a review, and pause it | E88 Spaced Repetition | P1 | No |
-| QUIZ-1182 | Keep a schedule when a question changes or retires | E88 Spaced Repetition | P1 | No |
-| QUIZ-1183 | Show what a review session changed | E88 Spaced Repetition | P1 | No |
-| QUIZ-1184 | Show retention for a role, a branch and a topic | E88 Spaced Repetition | P1 | No |
-| QUIZ-1185 | Set a daily review target | E88 Spaced Repetition | P2 | No |
-| QUIZ-1186 | Continue a lesson at its last step on any device | E86 Personalized Learning | P0 | No |
-| QUIZ-1187 | Show a dashboard with one next activity above the track | E86 Personalized Learning | P0 | No |
-| QUIZ-1188 | Name the weak topics of a player | E86 Personalized Learning | P1 | No |
-| QUIZ-1189 | Recommend the next activity, and say why | E86 Personalized Learning | P1 | No |
-| QUIZ-1190 | Dismiss a recommendation for today, or ask for another | E86 Personalized Learning | P2 | No |
-| QUIZ-1191 | Follow a path that starts with the weak topics | E86 Personalized Learning | P2 | No |
-| QUIZ-1192 | Show answer accuracy apart from completion | E86 Personalized Learning | P1 | No |
-| QUIZ-1193 | Reset my progress | E86 Personalized Learning | P2 | No |
+| QUIZ-1170 | Keep every answer a player gives | E87 Incorrect Answer Review | P0 | Yes |
+| QUIZ-1171 | List a player's mistakes, each with its explanation | E87 Incorrect Answer Review | P0 | Yes |
+| QUIZ-1172 | Filter, sort and search the mistakes | E87 Incorrect Answer Review | P2 | Yes |
+| QUIZ-1173 | Practice open mistakes, and mark them corrected or reopened | E87 Incorrect Answer Review | P0 | Yes |
+| QUIZ-1174 | Practice the mistakes of one quiz from its results | E87 Incorrect Answer Review | P0 | Yes |
+| QUIZ-1175 | Practice one branch or topic, and continue an unfinished session | E87 Incorrect Answer Review | P1 | Yes |
+| QUIZ-1176 | Mark a mistake retained after a delayed review | E87 Incorrect Answer Review | P1 | Yes |
+| QUIZ-1177 | Practice a claim with a different question | E87 Incorrect Answer Review | P1 | Yes |
+| QUIZ-1178 | Report a wrong or unclear question | E87 Incorrect Answer Review | P2 | Yes |
+| QUIZ-1179 | Schedule each answered claim, and show how many are due | E88 Spaced Repetition | P0 | Yes |
+| QUIZ-1180 | Review the due claims in one session | E88 Spaced Repetition | P0 | Yes |
+| QUIZ-1181 | Choose the length and subject of a review, and pause it | E88 Spaced Repetition | P1 | Yes |
+| QUIZ-1182 | Keep a schedule when a question changes or retires | E88 Spaced Repetition | P1 | Yes |
+| QUIZ-1183 | Show what a review session changed | E88 Spaced Repetition | P1 | Yes |
+| QUIZ-1184 | Show retention for a role, a branch and a topic | E88 Spaced Repetition | P1 | Yes |
+| QUIZ-1185 | Set a daily review target | E88 Spaced Repetition | P2 | Yes |
+| QUIZ-1186 | Continue a lesson at its last step on any device | E86 Personalized Learning | P0 | Yes |
+| QUIZ-1187 | Show a dashboard with one next activity above the track | E86 Personalized Learning | P0 | Yes |
+| QUIZ-1188 | Name the weak topics of a player | E86 Personalized Learning | P1 | Yes |
+| QUIZ-1189 | Recommend the next activity, and say why | E86 Personalized Learning | P1 | Yes |
+| QUIZ-1190 | Dismiss a recommendation for today, or ask for another | E86 Personalized Learning | P2 | Yes |
+| QUIZ-1191 | Follow a path that starts with the weak topics | E86 Personalized Learning | P2 | Yes |
+| QUIZ-1192 | Show answer accuracy apart from completion | E86 Personalized Learning | P1 | Yes |
+| QUIZ-1193 | Reset my progress | E86 Personalized Learning | P2 | Yes |
