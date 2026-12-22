@@ -22,12 +22,16 @@
       "confidence": 0.97,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "The player can judge that a speed-up from a short controlled task overstates the gain to expect in everyday work.",
       "answerableWithoutKnowledge": true,
       "categories": [
         "comprehension",
         "guess-resistance"
+      ],
+      "seriousCategories": [
+        "comprehension"
       ]
     },
     {
@@ -48,12 +52,14 @@
       "confidence": 0.99,
       "verdict": "keep",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "The player knows that a model cannot know a private library and invents its API, so the fix is to put the real documentation or interface in its context.",
       "answerableWithoutKnowledge": true,
       "categories": [
         "distractor-quality"
-      ]
+      ],
+      "seriousCategories": []
     },
     {
       "bank": "fixtures",
@@ -73,10 +79,14 @@
       "confidence": 0.99,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "The player can explain that a model does not know about changes made after its training cutoff, and so it writes outdated API names.",
       "answerableWithoutKnowledge": true,
       "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
         "distractor-quality"
       ]
     },
@@ -98,12 +108,16 @@
       "confidence": 0.93,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "Know that a larger, instruction-tuned model usually gives more consistent facts across paraphrases, but that the problem does not go away.",
       "answerableWithoutKnowledge": true,
       "categories": [
         "brevity",
         "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
         "guess-resistance"
       ]
     },
@@ -125,10 +139,12 @@
       "confidence": 0.98,
       "verdict": "keep",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "The player knows that an evaluation of an agent behind a guardrail must count blocked attempts, because a count of effective violations measures the whole system and not the agent.",
       "answerableWithoutKnowledge": true,
-      "categories": []
+      "categories": [],
+      "seriousCategories": []
     },
     {
       "bank": "fixtures",
@@ -148,12 +164,14 @@
       "confidence": 0.95,
       "verdict": "keep",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "The player knows that LiveBench was hard at release, so that even the best models scored well below 90 percent, and does not expect near-perfect scores from a fresh benchmark.",
       "answerableWithoutKnowledge": false,
       "categories": [
         "practical-relevance"
-      ]
+      ],
+      "seriousCategories": []
     },
     {
       "bank": "fixtures",
@@ -173,10 +191,12 @@
       "confidence": 0.95,
       "verdict": "keep",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "Knows that coding agents which can recognise ambiguity still usually go ahead and write code without asking for clarification, unless told to ask.",
       "answerableWithoutKnowledge": false,
-      "categories": []
+      "categories": [],
+      "seriousCategories": []
     },
     {
       "bank": "fixtures",
@@ -196,12 +216,16 @@
       "confidence": 0.98,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "The player knows that a language model can take a stale comment as the intended behavior and write tests that expect the wrong value.",
       "answerableWithoutKnowledge": true,
       "categories": [
         "distractor-quality",
         "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
       ]
     },
     {
@@ -222,11 +246,15 @@
       "confidence": 0.96,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "Knows that consumer AI privacy policies are incomplete about how chats are used, so one cannot rely on them to learn what happens to data typed into these products.",
       "answerableWithoutKnowledge": true,
       "categories": [
         "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
         "guess-resistance"
       ]
     },
@@ -259,6 +287,20 @@
           "resolvedBy": "The definition of a debugging prompt in the study."
         }
       ],
+      "missingFacts": [
+        {
+          "text": "The study found that about 60 percent of the prompts were for debugging.",
+          "resolvedBy": "The share of prompts that the study counted as debugging."
+        },
+        {
+          "text": "The study's count of debugging includes the same activities that the team's plan calls debugging, for example testing.",
+          "resolvedBy": "The definition of a debugging prompt in the study."
+        },
+        {
+          "text": "The share that the study saw applies to a budget of 100 prompts, and it is a fair estimate of what the team needs.",
+          "resolvedBy": "A statement that the answer scales the observed share to the team's budget."
+        }
+      ],
       "otherReadings": [
         {
           "reading": "The question asks what a count of 19 students can prove. A count shows what those students did, not what this team needs, so only the direction of the answer (more than 10) follows.",
@@ -271,6 +313,9 @@
       "categories": [
         "comprehension",
         "factual-correctness",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
         "sufficient-information"
       ]
     }

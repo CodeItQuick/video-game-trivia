@@ -38,6 +38,16 @@
           "resolvedBy": "Name the two groups that are compared and the productivity measure."
         }
       ],
+      "missingFacts": [
+        {
+          "text": "The comparison is between study designs (controlled experiments against field or observational settings), not between enterprise and open-source settings.",
+          "resolvedBy": "Name both sides of the comparison in the question."
+        },
+        {
+          "text": "This meta-analysis found the usual pattern of a larger effect in controlled experiments.",
+          "resolvedBy": "Identify the meta-analysis, or give the facts about the tasks in each context that lead to the result."
+        }
+      ],
       "otherReadings": [
         {
           "reading": "The comparison is between enterprise and open-source settings, and the effect was larger in open-source projects.",
@@ -55,6 +65,10 @@
       "categories": [
         "brevity",
         "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
         "practical-relevance",
         "sufficient-information"
       ]
@@ -77,6 +91,7 @@
       "confidence": 0.99,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [
         {
           "reading": "The longer task description in A includes the library's signatures and usage examples, so it supplies the same information.",
@@ -87,6 +102,9 @@
       "inferredObjective": "The player knows that a model cannot know an unseen library from training, so its documentation must be put into the context, for example by retrieval.",
       "answerableWithoutKnowledge": true,
       "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
         "distractor-quality"
       ]
     },
@@ -108,12 +126,21 @@
       "confidence": 0.99,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The model did not get the documentation of the new API in its context or through a search tool.",
+          "resolvedBy": "A statement in the setup that the model has no documentation of the API"
+        }
+      ],
       "otherReadings": [],
       "inferredObjective": "The player knows that a model has a training cutoff and does not reliably know APIs released after it.",
       "answerableWithoutKnowledge": true,
       "categories": [
         "distractor-quality",
         "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
       ]
     },
     {
@@ -134,6 +161,12 @@
       "confidence": 0.94,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The question asks for the general trend and not a measured result for one particular family, task set or difficulty level.",
+          "resolvedBy": "Words such as 'typically', or the tasks on which stability is measured"
+        }
+      ],
       "otherReadings": [
         {
           "reading": "'Stability' means identical output across repeated runs, which model size does not fix.",
@@ -145,6 +178,9 @@
       "answerableWithoutKnowledge": true,
       "categories": [
         "comprehension",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
         "guess-resistance"
       ]
     },
@@ -166,6 +202,12 @@
       "confidence": 0.98,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The evaluation looks at what took effect and does not record or review the blocked calls.",
+          "resolvedBy": "A statement that the test scores only the actions that took effect."
+        }
+      ],
       "otherReadings": [
         {
           "reading": "The guardrails log each blocked call, so they hide nothing from the tester, and the question asks what the end results alone do not show.",
@@ -179,6 +221,9 @@
         "distractor-quality",
         "guess-resistance",
         "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
       ]
     },
     {
@@ -215,6 +260,20 @@
           "resolvedBy": "The difficulty of the questions, or the name of the benchmark."
         }
       ],
+      "missingFacts": [
+        {
+          "text": "The benchmark is a specific published one, probably LiveBench, and not one that the player built.",
+          "resolvedBy": "The name of the benchmark."
+        },
+        {
+          "text": "The score is an overall average score, not a score in one category.",
+          "resolvedBy": "A statement that the score is the overall average."
+        },
+        {
+          "text": "The questions are hard enough that top models do not saturate them.",
+          "resolvedBy": "The difficulty of the questions, or the name of the benchmark."
+        }
+      ],
       "otherReadings": [
         {
           "reading": "The player's own benchmark, with any new questions the player chooses, so the score depends on their difficulty.",
@@ -226,6 +285,12 @@
       "answerableWithoutKnowledge": true,
       "categories": [
         "comprehension",
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
         "distractor-quality",
         "guess-resistance",
         "practical-relevance",
@@ -250,6 +315,7 @@
       "confidence": 0.95,
       "verdict": "keep",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [
         {
           "reading": "'They' means the agents of a setup where the labeling step also runs on live tickets, so the label drives a request for clarification.",
@@ -259,7 +325,8 @@
       ],
       "inferredObjective": "Knows that the ability to recognize ambiguity when asked does not mean an agent will act on it: agents tend to carry on with the task instead of asking for clarification.",
       "answerableWithoutKnowledge": false,
-      "categories": []
+      "categories": [],
+      "seriousCategories": []
     },
     {
       "bank": "fixtures",
@@ -285,6 +352,12 @@
           "resolvedBy": "The name of the study, or a question that asks what risk follows from the pipeline and does not ask what a study found."
         }
       ],
+      "missingFacts": [
+        {
+          "text": "The unnamed 2026 study reported outdated assertions, not another risk of test regeneration.",
+          "resolvedBy": "The name of the study, or a question that asks what risk follows from the pipeline and does not ask what a study found."
+        }
+      ],
       "otherReadings": [
         {
           "reading": "The agent changes its own behavior, for example after a prompt or model update, and the tests are regenerated then.",
@@ -298,6 +371,9 @@
         "comprehension",
         "distractor-quality",
         "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
       ]
     },
     {
@@ -318,6 +394,16 @@
       "confidence": 0.97,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The analysis is the one that examined the privacy policies of six US frontier AI developers and reported gaps in disclosure.",
+          "resolvedBy": "The authors or institution and the year of the analysis"
+        },
+        {
+          "text": "The policies meant are those that cover consumer chat products, not enterprise or API contracts.",
+          "resolvedBy": "A statement of which policies the analysis read"
+        }
+      ],
       "otherReadings": [],
       "inferredObjective": "The player knows, or suspects, that AI vendors' published privacy policies often leave out important details about how user data is handled, so reading them is not enough to compare vendors.",
       "answerableWithoutKnowledge": true,
@@ -325,6 +411,9 @@
         "guess-resistance",
         "practical-relevance",
         "sufficient-information"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
       ]
     },
     {
@@ -356,6 +445,16 @@
           "resolvedBy": "State what the study counted as a debugging prompt."
         }
       ],
+      "missingFacts": [
+        {
+          "text": "The question refers to one particular study or data set of student prompts on Replit, although none is named.",
+          "resolvedBy": "Name the study or describe the data: who the students were, what they built and when."
+        },
+        {
+          "text": "The debugging category includes testing and reports of failures, not only explicit requests to fix a named error.",
+          "resolvedBy": "State what the study counted as a debugging prompt."
+        }
+      ],
       "otherReadings": [
         {
           "reading": "Debugging means only prompts that ask to fix an explicit error, with testing and change requests counted apart.",
@@ -366,6 +465,10 @@
       "inferredObjective": "The player knows, or expects, that debugging takes a large share of the prompts in vibe coding, so a budget planned mostly around new features is too low for fixes.",
       "answerableWithoutKnowledge": true,
       "categories": [
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
         "practical-relevance",
         "sufficient-information"
       ]

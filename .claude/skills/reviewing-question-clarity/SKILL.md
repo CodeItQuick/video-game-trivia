@@ -125,7 +125,8 @@ the questions that need a second review.
 
 One review does not decide the fate of a question. `reveal-reviews.mjs` asks for a
 second review when the first answer is not the key, the question fails, the verdict is
-`escalate`, or a finding states a factual defect. If it names no question, go to step 7.
+`escalate`, a finding states a factual defect, or a blocker or major finding has the
+category `one-defensible-answer` or `sufficient-information`. If it names no question, go to step 7.
 
 For each named question, do step 3 again with a new fresh agent. Use the same brief
 and the same question object, and `<folder>/second-reviews/<position>.json` as the
@@ -141,7 +142,7 @@ objective and the missing facts of both reviews, and it writes `second-results.j
 | Status | Means |
 |---|---|
 | `agreed` | The two reviews agree with each other and with the key, and neither fails the question |
-| `blocked` | Both reviews fail the question, or the investigation found a defect. The question does not ship until the fix is in |
+| `blocked` | Both reviews fail the question for the same answer, or the investigation found a defect. The question does not ship until the fix is in |
 | `to-investigate` | Any other conflict. The script exits 1 until the investigation is on disk |
 | `cleared` | The investigation found no defect |
 | `for-the-user` | The investigation did not decide |
@@ -155,7 +156,9 @@ blind. Write `<folder>/investigations/<position>.json`, and run the script again
 ```
 
 `sameObjective` says if the two inferred objectives name one concept. A question that
-two readers read as two concepts is not clear, also when both chose the key.
+two readers read as two concepts is not clear, also when both chose the key. The script
+refuses `false` with a cause that clears the question. It prints both objectives for an
+`agreed` question too: if they name two concepts, treat the question as `reword`.
 
 | `cause` | Use it when | Status |
 |---|---|---|
@@ -212,7 +215,7 @@ fix. Do not repair a comparison yourself. Send it to a new agent.
 | The verdict is `escalate` | Give the review to the user. |
 | The status is `blocked` | Make the change that the line names, with `sharpening-quiz-questions`. An added fact is a material edit. Review the new words in a new run. |
 | The status is `for-the-user` | Give the user both reviews and the investigation. |
-| The comparison has a flag | Give the flag to `sharpening-quiz-questions`. If the written objective is the weak part, change the intent, and report the old one. |
+| The comparison has a flag other than `no-knowledge` | Give the flag to `sharpening-quiz-questions`. If the written objective is the weak part, change the intent, and report the old one. |
 | The status is `agreed` or `cleared` | Use the lines above for the verdict of the first review. |
 
 ### 9. Keep the results
@@ -225,7 +228,7 @@ node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs --coun
 ```
 
 It prints one group of counts for each version of the brief, and a question counts one
-time in a version. A group holds, by bank, by topic and by defect category: the questions reviewed, the
+time in a version. New words make a new `questionKey`, so a reworded question counts again. A group holds, by bank, by topic and by defect category: the questions reviewed, the
 questions where the reviewer chose an answer that is not the key, and the
 questions with a verdict that is not `keep`. A topic is a tag of the question. A
 defect category is one of the nine requirements of
@@ -276,13 +279,13 @@ none of the 5 objectives that were not swapped.
 | Brief, on 2026-12-22 | `keep` on the defective ten | `keep` on the corrected ten |
 |---|---|---|
 | `reviewer-brief-2` | 0 | Not measured |
-| `reviewer-brief-3` | 0 | 0, first draft |
-| `reviewer-brief-4` | 1 | 4, second draft |
-| `reviewer-brief-4`, after a new draft of the six others | Not measured again | 6 |
+| `reviewer-brief-3` | 0 | 0, first draft (`corrected-questions-brief-3`) |
+| `reviewer-brief-4` | 1 | 4, second draft (`corrected-questions-brief-4`) |
+| `reviewer-brief-4`, after a third draft of the six others | Not measured again | 6: the 4, and 2 of the six (`corrected-questions-brief-4-third-draft`) |
 
 The last row is the work loop and not a measure of the brief, because the new drafts
 answer the findings of the reviews. The target of QUIZ-1264 is eight, so that ticket
-is open. Four corrected versions keep a `major` finding on their wrong answers.
+is open. Four corrected versions keep a `major` finding: in three of them the form shows the key.
 
 **The flag `answerableWithoutKnowledge` does not separate the sets.** Version 4 set it on
 7 of the defective ten and on 7 of the corrected ten. Do not act on the flag alone. Act

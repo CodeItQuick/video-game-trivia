@@ -16,6 +16,10 @@ import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { contextFailures, defensibleAnswers, PROMPT_VERSION, readReviews } from './review-schema.mjs';
 
+const categoriesOf = findings => [...new Set(findings.map(finding => finding.category))].sort();
+// A serious finding in one of these says that the question is ambiguous.
+const AMBIGUITY = ['one-defensible-answer', 'sufficient-information'];
+
 /** One result row for each reviewed question: the review, joined to the key. */
 export function reveal(blind, key, reviews) {
     return key.questions.map(entry => {
@@ -35,10 +39,12 @@ export function reveal(blind, key, reviews) {
             confidence: review.confidence,
             verdict: review.verdict,
             contextFailures: contextFailures(review),
+            missingFacts: review.assumptions.filter(one => one.kind === 'missing').map(({ text, resolvedBy }) => ({ text, resolvedBy })),
             otherReadings: review.otherReadings,
             inferredObjective: review.inferredObjective,
             answerableWithoutKnowledge: review.answerableWithoutKnowledge,
-            categories: [...new Set(review.findings.map(finding => finding.category))].sort(),
+            categories: categoriesOf(review.findings),
+            seriousCategories: categoriesOf(review.findings.filter(finding => finding.severity !== 'minor')),
         };
     });
 }
@@ -50,6 +56,7 @@ export function secondReviewReasons(row) {
         ...(row.contextFailures.length > 0 ? ['the question fails'] : []),
         ...(row.verdict === 'escalate' ? ['the verdict is escalate'] : []),
         ...(row.categories.includes('factual-correctness') ? ['a finding states a factual defect'] : []),
+        ...(row.contextFailures.length === 0 && row.seriousCategories.some(one => AMBIGUITY.includes(one)) ? ['a finding states an ambiguity'] : []),
     ];
 }
 

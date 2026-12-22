@@ -5,13 +5,13 @@
 // reveal-reviews.mjs names the questions that need a second review. This script
 // checks one second-reviews/<position>.json for each of them, by the schema of the
 // first review, and compares the two. A question that both reviews fail is blocked.
-// Any other conflict starts an investigation, and a person or a session that can
+// Each conflict starts an investigation, and a person or a session that can
 // read the evidence writes it to investigations/<position>.json.
 //
 // It writes second-results.json. It exits 1 when a file is missing or does not fit
 // its schema, and while a conflict has no investigation.
 
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readRecorded, reveal, secondReviewReasons } from './reveal-reviews.mjs';
@@ -48,6 +48,7 @@ export function investigationProblems(investigation, question) {
         problems.push(`investigation.questionKey is '${investigation.questionKey}', and the question has '${question.questionKey}'`);
     }
     if (CAUSES[investigation.cause] === 'blocked' && investigation.fix.trim() === '') problems.push('investigation blocks the question, and names no fix');
+    if (CAUSES[investigation.cause] === 'cleared' && !investigation.sameObjective) problems.push('investigation clears the question, and the two reviewers read two objectives');
     return problems;
 }
 
@@ -68,16 +69,17 @@ function conflictsOf(first, second) {
 /**
  * One comparison of two result rows. The reviewers cannot see the evidence, so
  * their agreement does not clear a factual defect: that starts an investigation too.
- * An investigation does not clear a question that both reviews fail.
+ * An investigation does not clear a question that both reviews fail, and such a
+ * question with no other conflict needs none.
  */
 export function compareReviews(first, second, investigation) {
     const conflicts = conflictsOf(first, second);
     const bothFail = first.contextFailures.length > 0 && second.contextFailures.length > 0;
     const decided = investigation ? CAUSES[investigation.cause] : 'to-investigate';
     const settled = conflicts.length === 0 ? 'agreed' : decided;
-    const status = bothFail ? 'blocked' : settled;
-    const side = ({ selectedAnswer, selectedSlot, agreesWithKey, verdict, inferredObjective, contextFailures }) =>
-        ({ selectedAnswer, selectedSlot, agreesWithKey, verdict, inferredObjective, contextFailures });
+    const status = bothFail && ['agreed', 'cleared'].includes(settled) ? 'blocked' : settled;
+    const side = ({ selectedAnswer, selectedSlot, agreesWithKey, verdict, inferredObjective, contextFailures, missingFacts }) =>
+        ({ selectedAnswer, selectedSlot, agreesWithKey, verdict, inferredObjective, contextFailures, missingFacts });
     return {
         position: first.position,
         questionKey: first.questionKey,
@@ -96,10 +98,11 @@ function fail(lines) {
 
 function print(row, folder) {
     console.log(`#${row.position}  ${row.status}  ${row.conflicts.join('; ')}`);
-    if (row.status === 'agreed') return;
     for (const [name, review] of [['first', row.first], ['second', row.second]]) {
         console.log(`      ${name}: chose ${review.agreesWithKey ? 'the key' : `slot ${review.selectedSlot}, not the key`}, ${review.verdict}. Objective: ${review.inferredObjective}`);
         for (const one of review.contextFailures) console.log(`        fails, ${one.reason}: ${one.text} Resolved by: ${one.resolvedBy}`);
+        const failing = review.contextFailures.map(one => one.text);
+        for (const one of review.missingFacts.filter(fact => !failing.includes(fact.text))) console.log(`        missing, and the answer stays: ${one.text} Resolved by: ${one.resolvedBy}`);
     }
     if (row.investigation) console.log(`      ${row.investigation.cause}: ${row.investigation.explanation} Fix: ${row.investigation.fix || 'none'}`);
     if (row.status === 'for-the-user') {
@@ -114,6 +117,9 @@ function run(folder) {
     const questions = blind.questions.filter(one => positions.has(one.position));
     const second = readEach(join(folder, 'second-reviews'), questions, reviewProblems);
     const investigations = join(folder, 'investigations');
+    const names = existsSync(investigations) ? readdirSync(investigations) : [];
+    const unasked = names.filter(name => !questions.some(one => `${one.position}.json` === name));
+    if (unasked.length > 0) fail(unasked.map(name => `${join(investigations, name)}: this question has no second review, so nothing reads the investigation`));
     const investigated = questions.filter(one => existsSync(join(investigations, `${one.position}.json`)));
     const found = readEach(investigations, investigated, investigationProblems);
     if (second.problems.length + found.problems.length > 0) fail([...second.problems, ...found.problems]);

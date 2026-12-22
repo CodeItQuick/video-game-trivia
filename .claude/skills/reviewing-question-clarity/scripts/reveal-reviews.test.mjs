@@ -10,7 +10,7 @@ const KEY = {
         { position: 4, questionKey: 'second', slots: { A: 'b', B: 'a', C: 'c', D: 'e' }, correct: 'C', tags: ['Coverage'] },
     ],
 };
-const finding = category => ({ category });
+const finding = (category, severity = 'minor') => ({ category, severity });
 const REVIEWS = {
     3: { ...VALID, inferredObjective: 'Diagnose shared state.' },
     4: {
@@ -24,7 +24,7 @@ const REVIEWS = {
         otherReadings: [{ reading: 'Which line runs first?', answer: 'B', resolvedBy: 'Name the metric.' }],
         inferredObjective: 'Read a coverage report.',
         answerableWithoutKnowledge: true,
-        findings: [finding('sufficient-information'), finding('comprehension'), finding('comprehension')],
+        findings: [finding('sufficient-information', 'major'), finding('comprehension'), finding('comprehension')],
     },
 };
 
@@ -46,10 +46,12 @@ test('a review that picks the correct label agrees with the key', () => {
         confidence: 0.9,
         verdict: 'keep',
         contextFailures: [],
+        missingFacts: [],
         otherReadings: [],
         inferredObjective: 'Diagnose shared state.',
         answerableWithoutKnowledge: false,
         categories: [],
+        seriousCategories: [],
     });
 });
 
@@ -74,10 +76,12 @@ test('a review that picks a wrong label names its slot, and each category one ti
             { reason: 'assumption-missing', text: 'The API is new.', resolvedBy: 'The training cutoff.' },
             { reason: 'second-answer', text: 'C: The facts decide on C.', resolvedBy: 'Name the metric.' },
         ],
+        missingFacts: [{ text: 'The API is new.', resolvedBy: 'The training cutoff.' }],
         otherReadings: [{ reading: 'Which line runs first?', answer: 'B', resolvedBy: 'Name the metric.' }],
         inferredObjective: 'Read a coverage report.',
         answerableWithoutKnowledge: true,
         categories: ['comprehension', 'sufficient-information'],
+        seriousCategories: ['sufficient-information'],
     });
 });
 
@@ -110,18 +114,24 @@ test('no row gives empty counts', () => {
     assert.deepEqual(counts([]), { byBank: {}, byTopic: {}, byCategory: {} });
 });
 
-const CLEAR = { agreesWithKey: true, contextFailures: [], verdict: 'reword', categories: ['comprehension'] };
+const CLEAR = { agreesWithKey: true, contextFailures: [], verdict: 'reword', categories: ['comprehension'], seriousCategories: ['comprehension'] };
 
 test('a clear review that agrees with the key needs no second review', () => {
     assert.deepEqual(secondReviewReasons(CLEAR), []);
 });
 
 test('each conflict or ambiguity of a review is a reason for a second review', () => {
-    const row = { agreesWithKey: false, contextFailures: [{}], verdict: 'escalate', categories: ['factual-correctness'] };
+    const row = { agreesWithKey: false, contextFailures: [{}], verdict: 'escalate', categories: ['factual-correctness'], seriousCategories: [] };
 
     assert.deepEqual(secondReviewReasons(row), [
         'the answer is not the key', 'the question fails', 'the verdict is escalate', 'a finding states a factual defect',
     ]);
+});
+
+test('a serious finding on the answers or the information needs a second review, although no assumption fails the question', () => {
+    const reasons = ['one-defensible-answer', 'sufficient-information'].map(one => secondReviewReasons({ ...CLEAR, seriousCategories: [one] }));
+
+    assert.deepEqual(reasons, [['a finding states an ambiguity'], ['a finding states an ambiguity']]);
 });
 
 test('a question counts one time in each version of the brief, with its last row', () => {

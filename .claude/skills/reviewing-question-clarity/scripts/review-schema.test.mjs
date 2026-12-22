@@ -207,7 +207,30 @@ test('a comparing word that is stated, or that keeps the answer, does not fail t
 });
 
 test('a question with a comparing word and no comparison is a problem', () => {
-    assert.deepEqual(reviewProblems(VALID, COMPARING), ["review.comparisons is empty, and the question says 'most likely'"]);
+    assert.deepEqual(reviewProblems(VALID, COMPARING), ["review.comparisons has no entry for 'most likely', and the question says it"]);
+});
+
+test('each comparing word of a question needs its own entry', () => {
+    const review = { ...VALID, comparisons: [{ ...UNDECIDED, word: 'best', isStated: true, resolvedBy: '' }] };
+
+    const problems = reviewProblems(review, { ...QUESTION, question: 'Which is the Best or most effective step to do first?' });
+
+    assert.deepEqual(problems, [
+        "review.comparisons has no entry for 'most effective', and the question says it",
+        "review.comparisons has no entry for 'first', and the question says it",
+    ]);
+});
+
+test('the word first that compares nothing needs no entry', () => {
+    const questions = ["How did the first round's winning prices compare?", 'What mainly limited the first-token savings?', 'What is test-first?'];
+
+    assert.deepEqual(questions.flatMap(question => reviewProblems(VALID, { ...QUESTION, question })), []);
+});
+
+test('a reword or a replace verdict with no finding is a problem', () => {
+    const problems = ['reword', 'replace'].flatMap(verdict => reviewProblems({ ...VALID, verdict }, QUESTION));
+
+    assert.deepEqual(problems, ['review.verdict is reword, and it has no finding', 'review.verdict is replace, and it has no finding']);
 });
 
 test('a question with a comparing word and its comparison has no problem', () => {
@@ -241,7 +264,7 @@ test('a keep verdict with no defensible answer is a problem', () => {
 });
 
 test('a reword verdict on a question that fails for context is not a problem', () => {
-    const review = { ...VALID, assumptions: [MISSING], answerDefenses: defending(SECOND), comparisons: [UNDECIDED], verdict: 'reword' };
+    const review = { ...VALID, assumptions: [MISSING], answerDefenses: defending(SECOND), comparisons: [UNDECIDED], verdict: 'reword', findings: [FINDING] };
 
     assert.deepEqual(reviewProblems(review, QUESTION), []);
 });
@@ -263,7 +286,7 @@ test('a missing assumption with no information that resolves it is a problem', (
 });
 
 test('a second answer with no information that resolves it is a problem', () => {
-    const review = { ...VALID, answerDefenses: defending({ ...SECOND, resolvedBy: '' }), verdict: 'reword' };
+    const review = { ...VALID, answerDefenses: defending({ ...SECOND, resolvedBy: '' }), verdict: 'reword', findings: [FINDING] };
 
     assert.deepEqual(reviewProblems(review, QUESTION), [
         "review names no information that resolves 'B: Two tests at the same time also give this failure.'",
@@ -283,7 +306,7 @@ test('a review that defends three answers is a problem', () => {
 });
 
 test('a selected answer that the review does not defend is a problem when it defends another', () => {
-    const review = { ...VALID, answerDefenses: defending(SECOND, defense('D')), verdict: 'reword' };
+    const review = { ...VALID, answerDefenses: defending(SECOND, defense('D')), verdict: 'reword', findings: [FINDING] };
 
     assert.deepEqual(reviewProblems(review, QUESTION), ['review selects D, and it defends B']);
 });
@@ -295,7 +318,7 @@ test('a strongest competitor that is the selected answer is a problem', () => {
 });
 
 test('a defensible answer that contradicts the scenario is a problem', () => {
-    const review = { ...VALID, answerDefenses: defending({ ...SECOND, contradictsScenario: true }), verdict: 'reword' };
+    const review = { ...VALID, answerDefenses: defending({ ...SECOND, contradictsScenario: true }), verdict: 'reword', findings: [FINDING] };
 
     assert.deepEqual(reviewProblems(review, QUESTION), ['review calls B defensible, and its assumptions contradict the scenario']);
 });

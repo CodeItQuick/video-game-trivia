@@ -22,12 +22,16 @@
       "confidence": 0.98,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "The player can judge how far a result from a short controlled task transfers to daily work, and expects a smaller effect there.",
       "answerableWithoutKnowledge": true,
       "categories": [
         "brevity",
         "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
         "guess-resistance"
       ]
     },
@@ -49,6 +53,7 @@
       "confidence": 0.99,
       "verdict": "keep",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [
         {
           "reading": "The question asks what the user could have done to prevent the error, so the cause is the missing information in the prompt.",
@@ -60,7 +65,8 @@
       "answerableWithoutKnowledge": true,
       "categories": [
         "guess-resistance"
-      ]
+      ],
+      "seriousCategories": []
     },
     {
       "bank": "fixtures",
@@ -80,11 +86,15 @@
       "confidence": 0.92,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "A player knows that a larger, instruction-tuned model is usually less sensitive to the wording of a question, but that the upgrade does not remove the problem.",
       "answerableWithoutKnowledge": true,
       "categories": [
         "comprehension",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
         "guess-resistance"
       ]
     },
@@ -106,12 +116,16 @@
       "confidence": 0.98,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "Know that a stale comment can mislead a language model, so that the tests it writes assert the outdated behavior of the comment and not the behavior of the code.",
       "answerableWithoutKnowledge": true,
       "categories": [
         "distractor-quality",
         "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
       ]
     },
     {
@@ -132,10 +146,15 @@
       "confidence": 0.97,
       "verdict": "reword",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [],
       "inferredObjective": "The player knows that public privacy policies of consumer AI chat products leave gaps about how chats are stored and used, so reading them alone does not give the full picture.",
       "answerableWithoutKnowledge": true,
       "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
         "distractor-quality",
         "guess-resistance"
       ]
@@ -158,6 +177,7 @@
       "confidence": 0.65,
       "verdict": "keep",
       "contextFailures": [],
+      "missingFacts": [],
       "otherReadings": [
         {
           "reading": "The question asks how many prompts the study recommends that a team reserve, and the study only measured use.",
@@ -169,7 +189,8 @@
       "answerableWithoutKnowledge": false,
       "categories": [
         "comprehension"
-      ]
+      ],
+      "seriousCategories": []
     }
   ]
 }

@@ -21,6 +21,7 @@ const ROW = {
     verdict: 'reword',
     inferredObjective: 'Diagnose shared state.',
     contextFailures: [],
+    missingFacts: [],
     categories: [],
 };
 const OTHER = { ...ROW, selectedAnswer: 'B', selectedSlot: 'b', agreesWithKey: false };
@@ -38,8 +39,8 @@ test('a comparison holds the answers, the objectives and the failures of both re
     const { first, second } = compareReviews(FAILS, OTHER);
 
     assert.deepEqual([first, second], [
-        { selectedAnswer: 'D', selectedSlot: 'c', agreesWithKey: true, verdict: 'reword', inferredObjective: 'Diagnose shared state.', contextFailures: [FAILURE] },
-        { selectedAnswer: 'B', selectedSlot: 'b', agreesWithKey: false, verdict: 'reword', inferredObjective: 'Diagnose shared state.', contextFailures: [] },
+        { selectedAnswer: 'D', selectedSlot: 'c', agreesWithKey: true, verdict: 'reword', inferredObjective: 'Diagnose shared state.', contextFailures: [FAILURE], missingFacts: [] },
+        { selectedAnswer: 'B', selectedSlot: 'b', agreesWithKey: false, verdict: 'reword', inferredObjective: 'Diagnose shared state.', contextFailures: [], missingFacts: [] },
     ]);
 });
 
@@ -65,6 +66,20 @@ test('a question that both reviews fail is blocked', () => {
     const { status, conflicts } = compareReviews(FAILS, FAILS);
 
     assert.deepEqual([status, conflicts], ['blocked', []]);
+});
+
+test('two reviews that fail a question for different answers start an investigation', () => {
+    const { status, conflicts } = compareReviews(FAILS, { ...OTHER, contextFailures: [FAILURE] });
+
+    assert.deepEqual([status, conflicts], ['to-investigate', ['the reviewers chose different answers']]);
+});
+
+test('an open conflict on a question that both reviews fail goes to the user, and a cleared one stays blocked', () => {
+    const otherFails = { ...OTHER, contextFailures: [FAILURE] };
+
+    const statuses = ['open', 'odd-review'].map(cause => compareReviews(FAILS, otherFails, { ...INVESTIGATION, cause }).status);
+
+    assert.deepEqual(statuses, ['for-the-user', 'blocked']);
 });
 
 test('an investigation does not clear a question that both reviews fail', () => {
@@ -99,6 +114,12 @@ test('an investigation that blocks a question names the fix', () => {
     const problems = ['fact-missing', 'open'].map(cause => investigationProblems({ ...INVESTIGATION, cause }, ROW));
 
     assert.deepEqual(problems, [['investigation blocks the question, and names no fix'], []]);
+});
+
+test('an investigation does not clear a question with two objectives', () => {
+    const problems = ['odd-review', 'open'].map(cause => investigationProblems({ ...INVESTIGATION, cause, sameObjective: false }, ROW));
+
+    assert.deepEqual(problems, [['investigation clears the question, and the two reviewers read two objectives'], []]);
 });
 
 test('an investigation of a different question or with an unknown cause is a problem', () => {
@@ -175,6 +196,26 @@ test('the script refuses an investigation that does not fit its schema', () => {
     const { status, stderr } = runScript(SCRIPT, root);
 
     assert.deepEqual([status, stderr], [1, `${join(root, 'investigations', '4.json')}: investigation blocks the question, and names no fix\n`]);
+});
+
+test('the script refuses an investigation of a question with no second review', () => {
+    const root = recordedFolder();
+    save(root, 'second-reviews/4.json', { ...VALID, questionKey: 'fourth' });
+    save(root, 'investigations/3.json', { ...INVESTIGATION, questionKey: 'third', cause: 'factual-defect', fix: 'Change the key.' });
+
+    const { status, stderr } = runScript(SCRIPT, root);
+
+    assert.deepEqual([status, stderr], [1, `${join(root, 'investigations', '3.json')}: this question has no second review, so nothing reads the investigation\n`]);
+});
+
+test('the script prints a missing fact that does not change the answer', () => {
+    const root = recordedFolder();
+    const missing = { text: 'The version.', kind: 'missing', changesAnswer: false, resolvedBy: 'Name it.' };
+    save(root, 'second-reviews/4.json', { ...VALID, questionKey: 'fourth', assumptions: [missing] });
+
+    const { stdout } = runScript(SCRIPT, root);
+
+    assert.match(stdout, /missing, and the answer stays: The version\. Resolved by: Name it\./);
 });
 
 test('the script refuses to run before the first reviews are recorded', () => {

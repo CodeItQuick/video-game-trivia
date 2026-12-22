@@ -23,8 +23,9 @@ export const ASSUMPTION_KINDS = ['stated', 'prior-knowledge', 'missing'];
 // How an answer stands under the given facts. `edge-case` is correct only in
 // circumstances that the scenario does not suggest.
 export const STANDINGS = ['defensible', 'edge-case', 'wrong'];
-// The words of rule E95.3 that need a stated basis for the comparison.
-const COMPARING = /\b(best|most likely|most effective|first)\b/i;
+// The words of rule E95.3 that need a stated basis for the comparison. `first`
+// compares only at the end of a question: `the first round` and `test-first` do not.
+const COMPARING = /\b(best|most likely|most effective|(?<!-)first(?=\s*\?))\b/gi;
 export const PARTS = ['setup', 'question', 'answer A', 'answer B', 'answer C', 'answer D', 'answers'];
 
 const text = { type: 'string', minLength: 1 };
@@ -158,8 +159,10 @@ export function reviewProblems(review, blindQuestion) {
         problems.push(`review.questionKey is '${review.questionKey}', and the question has '${blindQuestion.questionKey}'`);
     }
     problems.push(...defenseProblems(review));
-    const word = blindQuestion.question.match(COMPARING)?.[0];
-    if (word && review.comparisons.length === 0) problems.push(`review.comparisons is empty, and the question says '${word}'`);
+    const compared = review.comparisons.map(one => one.word.toLowerCase());
+    const skipped = (blindQuestion.question.match(COMPARING) ?? []).filter(word => !compared.some(one => one.includes(word.toLowerCase())));
+    problems.push(...skipped.map(word => `review.comparisons has no entry for '${word}', and the question says it`));
+    if (['reword', 'replace'].includes(review.verdict) && review.findings.length === 0) problems.push(`review.verdict is ${review.verdict}, and it has no finding`);
     const serious = review.findings.find(one => one.severity !== 'minor');
     if (review.verdict === 'keep' && serious) problems.push(`review.verdict is keep, and a finding is a ${serious.severity}`);
     const failures = contextFailures(review);
