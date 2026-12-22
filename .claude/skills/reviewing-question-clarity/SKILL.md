@@ -278,7 +278,10 @@ before you keep it:
 A change to `references/objective-brief.md` is a new `OBJECTIVE_PROMPT_VERSION`.
 Swap the written objective of some questions in a copy of `objectives.json`, and
 count how many swaps the new brief flags. `objective-brief-1` flagged 5 of 5, and
-none of the 5 objectives that were not swapped.
+none of the 5 objectives that were not swapped. Version 2 adds the assessment type.
+In two runs on the ten corrected questions, with five types swapped in each,
+`objective-brief-2` flagged 10 of 10 swapped types. It also flagged 2 of 10 original
+types, of questions 9 and 10, and those two flags look correct.
 
 | Brief, on 2026-12-22 | `keep` on the defective ten | `keep` on the corrected ten |
 |---|---|---|

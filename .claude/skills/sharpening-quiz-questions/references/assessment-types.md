@@ -144,13 +144,14 @@ the team.
 Do not explain why the detail matters. That is the answer.
 
 **Worked examples:**
-1. Poor tests and defects. The study compared files and changed none, so it supports no cause.
+1. Poor tests and defects. The study compared files and changed none, so it supports where to look first, and no cause.
 2. Two changes in one month. The player picks the comparison that separates them.
-3. Defects that reviews found. The share is a share of the found defects, and not of each defect in the code.
+3. Defects that reviews found. The player names the number that a colleague left out of a share.
 
 **Examples that fail:**
 - `question: 'What did the study of 32 reviews find?'` The setup shows no result, so the player must remember it.
 - Three answers that claim a cause, beside the key `'The cause is not known'`. The one careful answer shows itself. Give each answer the same strength, or ask for the comparison that decides.
+- A key that repeats the result in other words, such as `'Packages with the practices fix flaws faster'` after a setup that says it. The player matches words. Ask what follows from the result, what is missing, or which comparison decides.
 - `setup: 'The study found a correlation, which does not prove a cause.'` The setup gives the answer.
 
 ## `research-calibration`
