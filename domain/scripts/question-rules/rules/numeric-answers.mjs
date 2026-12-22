@@ -136,9 +136,9 @@ function pairOf(value, next, answer, settings) {
 }
 
 /**
-Each quantity of an answer: one number, or a range of two.
+Each quantity of an answer: one number, or a range of two. QQ033 reads a claim with it also.
 */
-function quantitiesOf(answer, settings) {
+export function quantitiesOf(answer, settings) {
     const values = answer.matchAll(VALUE).map(match => valueOf(match)).toArray();
     const quantities = [];
     while (values.length > 0) {
