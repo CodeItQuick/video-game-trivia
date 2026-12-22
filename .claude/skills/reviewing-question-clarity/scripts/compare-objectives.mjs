@@ -21,10 +21,11 @@ import { isDeepStrictEqual } from 'node:util';
 import { readRecorded } from './reveal-reviews.mjs';
 import { readEach, schemaProblems } from './review-schema.mjs';
 
-export const OBJECTIVE_PROMPT_VERSION = 'objective-brief-1';
+export const OBJECTIVE_PROMPT_VERSION = 'objective-brief-2';
 // Rule QQ030: a question that tests one of these by accident.
 const ACCIDENTS = ['vocabulary', 'reading', 'research-trivia'];
-export const FLAG_KINDS = ['different-concept', ...ACCIDENTS, 'no-knowledge'];
+// `different-type`: the assessment type of the intent does not fit the question. QUIZ-1235.
+export const FLAG_KINDS = ['different-concept', 'different-type', ...ACCIDENTS, 'no-knowledge'];
 
 const text = { type: 'string', minLength: 1 };
 
