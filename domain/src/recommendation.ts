@@ -26,7 +26,7 @@ export type StudyBranch = {
 };
 
 export type OpenLesson = { id: string; title: string; topic: string | null; branch: string; step: number; minutes: number };
-export type OpenSession = { id: string; mode: 'practice' | 'review'; left: number; total: number };
+export type OpenSession = { id: string; mode: 'practice' | 'review' | 'mixed'; left: number; total: number };
 
 /**
 What the page can start. `id` is stable, so a dismissal can name it.
@@ -69,16 +69,21 @@ export const DEFAULT_SESSION = 10;
 const plural = (count: number, noun: string): string => `${count} ${noun}${count === 1 ? '' : 's'}`;
 
 /**
+True for a branch that must be complete before the ones that depend on it. A
+branch that is locked or has no quiz cannot be completed, so nothing waits for it.
+*/
+const isWaitedFor = (branch: StudyBranch | undefined): boolean =>
+    branch !== undefined && branch.questionerType !== null && !branch.locked && !branch.complete;
+
+const holdingBack = (branches: readonly StudyBranch[], branch: StudyBranch): StudyBranch[] =>
+    branches.filter(other => branch.dependsOn.includes(other.id) && isWaitedFor(other));
+
+/**
 The branches a player can be sent to: built, open, and after every branch that
-each one depends on. QUIZ-1189. A dependency that is locked or has no quiz
-cannot be completed, so it does not hold a branch back.
+each one depends on. QUIZ-1189.
 */
 export function openBranches(branches: readonly StudyBranch[]): StudyBranch[] {
-    const isWaitingFor = (id: string): boolean => {
-        const dependency = branches.find(branch => branch.id === id);
-        return dependency !== undefined && dependency.questionerType !== null && !dependency.locked && !dependency.complete;
-    };
-    return branches.filter(branch => branch.questionerType !== null && !branch.locked && branch.dependsOn.every(id => !isWaitingFor(id)));
+    return branches.filter(branch => branch.questionerType !== null && !branch.locked && holdingBack(branches, branch).length === 0);
 }
 
 const isRead = (topic: StudyTopic): boolean => topic.lessons.every(lesson => lesson.completed);
@@ -127,10 +132,9 @@ depends on.
 */
 export function personalPath(branches: readonly StudyBranch[], strengths: readonly TopicStrength[]): PathTopic[] {
     const open = new Set(openBranches(branches));
-    const labelOf = (id: string): string => branches.find(branch => branch.id === id)?.label ?? id;
     const reachable = branches.filter(branch => branch.questionerType !== null && !branch.locked);
     const topics = reachable.flatMap(branch => {
-        const waiting = branch.dependsOn.map(id => labelOf(id)).join(' and ');
+        const waiting = holdingBack(branches, branch).map(other => other.label).join(' and ');
         return branch.topics.map(topic => pathTopic(branch, topic, open.has(branch), strengthOf(strengths, branch.questionerType, topic.title), waiting));
     });
     // A finished topic leaves the path, unless later answers made it weak.
@@ -157,7 +161,9 @@ function studyPlaces(facts: LearnerFacts): Place[] {
     const order = personalPath(facts.branches, facts.strengths);
     const rank = (place: Place): number => order.findIndex(entry => entry.branchId === place.branch.id && entry.topic === place.topic.title);
     // A topic the player knows is skipped on this path. It is not marked complete.
+    // Once only known topics are left, they are offered: their quizzes open the next branches.
     const unknown = inTrackOrder.filter(place => strengthOf(facts.strengths, place.branch.questionerType, place.topic.title)?.state !== 'known');
+    if (unknown.length === 0) {return inTrackOrder;}
     unknown.sort((first, second) => rank(first) - rank(second));
     return unknown;
 }
@@ -187,41 +193,58 @@ const lessonActivity = (branch: StudyBranch, lesson: { id: string; title: string
     step: 1,
 });
 
+const branchQuiz = (branch: StudyBranch): Activity => ({
+    id: `branch-quiz:${branch.id}`,
+    kind: 'branch-quiz',
+    title: `Whole-branch quiz: ${branch.label}`,
+    reason: branch.topics.length > 0 ? 'Every topic of this branch is complete.' : 'The next quiz of your track.',
+    minutes: QUIZ_QUESTIONS * MINUTES_PER_QUESTION,
+    branch: branch.label,
+    branchId: branch.id,
+    questionerType: branch.questionerType!,
+});
+
 /**
-What the curriculum offers next: the quiz of a topic whose lessons are read,
-the next lesson, a topic with a quiz only, then the whole-branch quiz. QUIZ-1186.
+The next lesson of a branch: in one of its topics to study, then one that no topic holds.
+*/
+function nextLesson(branch: StudyBranch, places: readonly Place[]): Activity | undefined {
+    const unread = places.find(({ topic }) => !isRead(topic));
+    if (unread) {
+        const lesson = unread.topic.lessons.find(candidate => !candidate.completed)!;
+        return lessonActivity(branch, lesson, unread.topic.title);
+    }
+    const isLoose = branch.nextLesson !== null && branch.topics.every(topic => isRead(topic));
+    return isLoose ? lessonActivity(branch, branch.nextLesson!, undefined) : undefined;
+}
+
+/**
+What one branch offers next: the quiz of a topic whose lessons are read, the
+next lesson, a topic with a quiz only, then the whole-branch quiz.
+*/
+function branchActivities(branch: StudyBranch, places: readonly Place[]): Activity[] {
+    const activities: Activity[] = [];
+    const readTopic = places.find(({ topic }) => topic.lessons.length > 0 && isRead(topic));
+    if (readTopic) {activities.push(topicQuiz(readTopic, 'You read every lesson of this topic.'));}
+    const lesson = nextLesson(branch, places);
+    if (lesson) {activities.push(lesson);}
+    const quizOnlyTopic = places.find(({ topic }) => topic.lessons.length === 0);
+    if (quizOnlyTopic) {activities.push(topicQuiz(quizOnlyTopic, `The next topic in ${branch.label}.`));}
+    const isQuizNext = !branch.branchQuizTaken && branch.nextLesson === null && branch.topics.every(topic => topic.passed);
+    if (isQuizNext) {activities.push(branchQuiz(branch));}
+    return activities;
+}
+
+/**
+What the curriculum offers next: the first activity of each kind, one branch
+after the other, so a branch is finished before the next one starts. The personal path takes the branch of
+the weakest topic first. QUIZ-1186, QUIZ-1191.
 */
 export function curriculumActivities(facts: LearnerFacts): Activity[] {
     const places = studyPlaces(facts);
-    const readTopic = places.find(({ topic }) => topic.lessons.length > 0 && isRead(topic));
-    const unreadTopic = places.find(({ topic }) => !isRead(topic));
-    const quizOnlyTopic = places.find(({ topic }) => topic.lessons.length === 0);
     const open = openBranches(facts.branches);
-    const loose = open.find(branch => branch.nextLesson !== null && branch.topics.every(topic => isRead(topic)));
-    const branchQuiz = open.find(branch => !branch.branchQuizTaken && branch.nextLesson === null && branch.topics.every(topic => topic.passed));
-
-    const activities: Activity[] = [];
-    if (readTopic) {activities.push(topicQuiz(readTopic, 'You read every lesson of this topic.'));}
-    if (unreadTopic) {
-        const lesson = unreadTopic.topic.lessons.find(candidate => !candidate.completed)!;
-        activities.push(lessonActivity(unreadTopic.branch, lesson, unreadTopic.topic.title));
-    } else if (loose) {
-        activities.push(lessonActivity(loose, loose.nextLesson!, undefined));
-    }
-    if (quizOnlyTopic) {activities.push(topicQuiz(quizOnlyTopic, `The next topic in ${quizOnlyTopic.branch.label}.`));}
-    if (branchQuiz) {
-        activities.push({
-            id: `branch-quiz:${branchQuiz.id}`,
-            kind: 'branch-quiz',
-            title: `Whole-branch quiz: ${branchQuiz.label}`,
-            reason: 'Every topic of this branch is complete.',
-            minutes: QUIZ_QUESTIONS * MINUTES_PER_QUESTION,
-            branch: branchQuiz.label,
-            branchId: branchQuiz.id,
-            questionerType: branchQuiz.questionerType!,
-        });
-    }
-    return activities;
+    const inOrder = facts.path === 'personal' ? new Set([...places.map(place => place.branch), ...open]) : open;
+    const activities = [...inOrder].flatMap(branch => branchActivities(branch, places.filter(place => place.branch === branch)));
+    return activities.filter((activity, index) => activities.findIndex(other => other.kind === activity.kind) === index);
 }
 
 function weakTopicActivity(facts: LearnerFacts): Activity | undefined {
@@ -252,10 +275,12 @@ export const openLessonActivity = (lesson: OpenLesson): Activity => ({
     step: lesson.step,
 });
 
+const SESSION_TITLES: Record<OpenSession['mode'], string> = { practice: 'Finish your practice', review: 'Finish your review', mixed: 'Finish your mixed review' };
+
 const sessionActivity = (session: OpenSession): Activity => ({
     id: `session:${session.id}`,
     kind: 'session',
-    title: session.mode === 'review' ? 'Finish your review' : 'Finish your practice',
+    title: SESSION_TITLES[session.mode],
     reason: `${plural(session.left, 'question')} left of ${session.total}.`,
     minutes: session.left * MINUTES_PER_QUESTION,
     sessionId: session.id,

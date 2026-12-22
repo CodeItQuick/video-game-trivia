@@ -14,6 +14,8 @@ last one repeats. The one list of intervals. QUIZ-1179.
 */
 export const SUCCESS_INTERVALS: readonly number[] = [1, 3, 7, 14, 30, 60, 90, 180].map(days => days * DAY);
 
+export type ReviewPlace = { questionerType: string; topic: string | null };
+
 /**
 One claim a player answered, with its next review. A question that cites no
 claim is an item by its own key.
@@ -26,6 +28,8 @@ export type ReviewItem = {
     questionerType: string;
     topic: string | null;
     lastQuestionKey: string;
+    // Every quiz and topic that asked about it. Some claims are in two banks.
+    places: ReviewPlace[];
     lastReviewAt: number;
     nextReviewAt: number;
     interval: number;
@@ -51,6 +55,11 @@ const intervalFor = (streak: number): number => {
     return SUCCESS_INTERVALS[index];
 };
 
+function placesWith(places: readonly ReviewPlace[], { questionerType, topic }: AnswerEvent): ReviewPlace[] {
+    const isKnown = places.some(place => place.questionerType === questionerType && place.topic === topic);
+    return isKnown ? [...places] : [...places, { questionerType, topic }];
+}
+
 /**
 The item after one more answer. A wrong answer starts the count again. A
 correct answer moves the date only when the item was due, or is new.
@@ -63,6 +72,7 @@ function answeredOnce(previous: ReviewItem | undefined, event: AnswerEvent): Rev
         questionerType: event.questionerType,
         topic: event.topic,
         lastQuestionKey: event.questionKey,
+        places: placesWith(previous?.places ?? [], event),
         lastReviewAt: at,
         nextReviewAt: previous?.nextReviewAt ?? at,
         interval: previous?.interval ?? 0,

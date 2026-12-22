@@ -129,6 +129,30 @@ describe('curriculumActivities', () => {
         expect(activity!.id).toBe('lesson:two topic-1');
     });
 
+    it('finishes a branch before it starts the next one', () => {
+        const readAndPassed = branch('one', { topics: [topic('finished topic', FINISHED)], nextLesson: absent });
+        const activities = curriculumActivities(facts({ branches: [readAndPassed, branch('two')] }));
+        expect(idsOf(activities)).toEqual(['branch-quiz:one', 'lesson:two topic-1']);
+    });
+
+    it('offers a lesson that no topic holds before the lessons of the next branch', () => {
+        const loose = branch('one', { topics: [topic('finished topic', FINISHED)], nextLesson: lesson('loose') });
+        const [activity] = curriculumActivities(facts({ branches: [loose, branch('two')] }));
+        expect(activity!.id).toBe('lesson:loose');
+    });
+
+    it('does not say that topics are complete in a branch with no topic', () => {
+        const empty = branch('one', { topics: [], nextLesson: absent });
+        const [activity] = curriculumActivities(facts({ branches: [empty] }));
+        expect(activity!.reason).toBe('The next quiz of your track.');
+    });
+
+    it('offers the known topics on the personal path once no other is left', () => {
+        const branches = [branch('one', { topics: [topic('known topic')] })];
+        const [activity] = curriculumActivities(facts({ branches, strengths: [strength('known topic', 9, 'known')], path: 'personal' }));
+        expect(activity!.id).toBe('lesson:known topic-1');
+    });
+
     it.each([
         ['waits for a branch that is not complete', branch('one'), []],
         ['does not wait for a locked branch', branch('one', { locked: true }), ['lesson:two topic-1']],
@@ -168,6 +192,12 @@ describe('personalPath', () => {
             'Comes after Branch one.',
             'You know this: 9 of your last 10 answers were right.',
         ]);
+    });
+
+    it('names only the branches that still hold a topic back', () => {
+        const waiting = branch('three', { dependsOn: ['complete', 'one'], topics: [topic('waiting topic')] });
+        const path = personalPath([COMPLETE, branch('one'), waiting], []);
+        expect(path.at(-1)!.reason).toBe('Comes after Branch one.');
     });
 
     it('puts the weakest topic first', () => {

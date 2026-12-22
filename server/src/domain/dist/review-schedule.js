@@ -21,6 +21,10 @@ const intervalFor = (streak) => {
     const index = Math.min(streak - 1, lastIndex);
     return exports.SUCCESS_INTERVALS[index];
 };
+function placesWith(places, { questionerType, topic }) {
+    const isKnown = places.some(place => place.questionerType === questionerType && place.topic === topic);
+    return isKnown ? [...places] : [...places, { questionerType, topic }];
+}
 /**
 The item after one more answer. A wrong answer starts the count again. A
 correct answer moves the date only when the item was due, or is new.
@@ -33,6 +37,7 @@ function answeredOnce(previous, event) {
         questionerType: event.questionerType,
         topic: event.topic,
         lastQuestionKey: event.questionKey,
+        places: placesWith(previous?.places ?? [], event),
         lastReviewAt: at,
         nextReviewAt: previous?.nextReviewAt ?? at,
         interval: previous?.interval ?? 0,
