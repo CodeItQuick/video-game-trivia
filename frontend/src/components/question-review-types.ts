@@ -29,4 +29,7 @@ export type QuestionReviewData = {
   explanation?: string;
   citations?: PracticeCitation[];
   setup?: string;
+  // QUIZ-1178. What a report names. Absent on a survey.
+  questionerType?: string;
+  questionKey?: string;
 };

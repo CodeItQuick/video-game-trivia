@@ -7,7 +7,11 @@ export type LessonLink =
   | { kind: 'lesson'; id: string; step: number }
   | { kind: 'list'; area: string }
   | { kind: 'folklore'; area: string }
-  | { kind: 'progress'; area: string };
+  | { kind: 'progress'; area: string }
+  // QUIZ-1171, QUIZ-1173, QUIZ-1184.
+  | { kind: 'mistakes' }
+  | { kind: 'reviews' }
+  | { kind: 'practice'; id: string };
 
 /**
 Read `?lesson=`. Never throws: a malformed query string or an empty param reads as none.
@@ -17,6 +21,9 @@ export function lessonLinkFromLocation(search: string): LessonLink {
   let area: string | null;
   let folklore: string | null;
   let progress: string | null;
+  let practice: string | null;
+  let isMistakes: boolean;
+  let isReviews: boolean;
   let step: number;
   try {
     const parameters = new URLSearchParams(search);
@@ -24,6 +31,9 @@ export function lessonLinkFromLocation(search: string): LessonLink {
     area = parameters.get('lessons');
     folklore = parameters.get('folklore');
     progress = parameters.get('progress');
+    practice = parameters.get('practice');
+    isMistakes = parameters.has('mistakes');
+    isReviews = parameters.has('reviews');
     const requestedStep = parameters.get('step');
     step = Number(requestedStep);
   } catch {
@@ -42,6 +52,9 @@ export function lessonLinkFromLocation(search: string): LessonLink {
   if (area) {return { kind: 'list', area };}
   // QUIZ-1126. The progress page of one branch.
   if (progress) {return { kind: 'progress', area: progress };}
+  if (practice) {return { kind: 'practice', id: practice };}
+  if (isMistakes) {return { kind: 'mistakes' };}
+  if (isReviews) {return { kind: 'reviews' };}
   // QUIZ-492. The folklore of one area.
   return folklore ? { kind: 'folklore', area: folklore } : { kind: 'none' };
 }

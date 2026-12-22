@@ -25,7 +25,7 @@ const emit = defineEmits<{
   gameCreated: [sessionId: string, questionerType: string, notice?: string, topic?: string];
 }>();
 
-type Summary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null; status: 'completed' | 'started' | null };
+type Summary = { id: string; title: string; questionCount: number; opening: string; minutes: number; group: string | null; status: 'completed' | 'started' | null; step?: number | null };
 type Listing = { lessons: Summary[]; branchId: string | null; trackId: string | null };
 
 const listing = ref<Listing>();
@@ -141,12 +141,14 @@ const sections = computed(() => {
   return result;
 });
 
-// QUIZ-675. A started lesson opens where this browser left it, and a completed one on step 1.
+// QUIZ-675, QUIZ-1186. A started lesson opens where the player left it on any
+// device, and a completed one on step 1. A lesson from before the server kept
+// the step opens where this browser left it.
 const lessonHref = (lesson: Summary) => {
   const trackId = listing.value?.trackId;
   const firstStepHref = withTrack(`?lesson=${lesson.id}`, trackId);
   if (lesson.status !== 'started') {return firstStepHref;}
-  const step = rememberedStep(lesson.id);
+  const step = lesson.step ?? rememberedStep(lesson.id);
   const resumeHref = withTrack(`?lesson=${lesson.id}&step=${step}`, trackId);
   return step > 1 ? resumeHref : firstStepHref;
 };

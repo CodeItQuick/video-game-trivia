@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { mount, flushPromises } from '@vue/test-utils';
+import { enableAutoUnmount, mount, flushPromises } from '@vue/test-utils';
 import RoleTrack from '../../../src/features/role-track/RoleTrack.vue';
 import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchByPathRefusing, mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
@@ -10,6 +10,11 @@ import { LOGGED_OUT, expiredAuth, fakeAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
 import { noHistoryState } from '../../fixtures/browser.json';
 import { attemptAt, summaryOf } from '../../support/quiz-attempts';
+
+// The dashboard has its own spec, and its own request. QUIZ-1187.
+vi.mock('../../../src/features/learning/LearningDashboard.vue', () => ({
+  default: { name: 'LearningDashboard', props: ['hostAddress', 'trackId', 'starting'], emits: ['ready', 'startQuiz', 'reset'], template: '<div />' },
+}));
 
 /**
 QUIZ-118. The page draws the role graph the server sends. It computes only
@@ -69,6 +74,9 @@ const mountTrack = async () => {
   await flushPromises();
   return wrapper;
 };
+
+// A page listens on the window, so one that stays mounted hears the next test.
+enableAutoUnmount(afterEach);
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -649,6 +657,52 @@ describe('RoleTrack role counts', () => {
 
     const formula = wrapper.find('.track-score__formula p').text();
     expect(formula).toBe('The progress you earned in each branch quiz, added up, as a share of the progress that completes every branch. Lessons do not change it.');
+  });
+});
+
+// QUIZ-1187.
+describe('RoleTrack and the dashboard', () => {
+  const NEW_PLAYER = { ...TRACK, rating: { score: 0, complete: 0, rateable: 3 }, branches: [branch('fundamentals', 'Fundamentals', 'developer')] };
+
+  it('shows a new player no row of zeros', async () => {
+    mockFetchJson(NEW_PLAYER);
+    const wrapper = await mountTrack();
+
+    const zeros = wrapper.findAll('.track-count, .track-score');
+    expect(zeros).toHaveLength(0);
+  });
+
+  it('leaves the accent to the dashboard once that has an activity', async () => {
+    mockFetchJson(NEW_PLAYER);
+    const wrapper = await mountTrack();
+    wrapper.findComponent({ name: 'LearningDashboard' }).vm.$emit('ready');
+    await flushPromises();
+
+    const classes = wrapper.get('#start-role-test').classes();
+    expect(classes).toContain('track-test__start--secondary');
+  });
+
+  it('starts the topic quiz that the dashboard asks for', async () => {
+    mockFetchByPath({ '/api/track': NEW_PLAYER }, { gameInstanceMade: true, sessionId: 'session-9' });
+    const wrapper = await mountTrack();
+    wrapper.findComponent({ name: 'LearningDashboard' }).vm.$emit('startQuiz', 'prompting', 'Chain of Thought');
+    await flushPromises();
+
+    const created = wrapper.emitted('gameCreated');
+    const address = String(vi.mocked(fetch).mock.lastCall?.[0]);
+    expect(created).toEqual([['session-9', 'prompting', undefined]]);
+    expect(address).toContain('questioner_type=prompting');
+    expect(address).toContain('tags=Chain%20of%20Thought');
+  });
+
+  it('reads the track again when the Back button restores the page', async () => {
+    mockFetchJson(NEW_PLAYER);
+    await mountTrack();
+    const restored = Object.assign(new Event('pageshow'), { persisted: true });
+    globalThis.dispatchEvent(restored);
+    await flushPromises();
+
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 });
 

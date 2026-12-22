@@ -116,6 +116,16 @@ body {
 }
 
 /* The AppButton ring, on every error banner's Try again and Dismiss buttons. */
+/* A link with no button around it: 44px high for a finger. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-sage-text);
+  text-decoration: underline;
+}
+
+.text-link:focus-visible,
 .error-dismiss:focus-visible {
   outline: 2px solid var(--color-text-primary);
   outline-offset: 2px;

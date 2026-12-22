@@ -111,7 +111,8 @@ const recordProgress = async (isCompleted: boolean) => {
       // QUIZ-674. The write outlives a click that leaves the page.
       keepalive: true,
       headers: { 'Content-Type': 'application/json', ...(hasToken && { Authorization: `Bearer ${token}` }) },
-      body: JSON.stringify({ completed: isCompleted }),
+      // QUIZ-1186. The step, so the lesson continues there on any device.
+      body: JSON.stringify({ completed: isCompleted, step: stepIndex.value + 1 }),
     };
     await fetch(progressUrl, progressRequest);
   } catch {
@@ -258,6 +259,7 @@ const onPopState = () => {
   const isThisLesson = link.kind === 'lesson' && link.id === lessonId;
   if (!isThisLesson) {return;}
   void showStep(link.step);
+  void recordProgress(stepIndex.value === steps.value.length - 1);
 };
 onMounted(() => {
   globalThis.addEventListener('popstate', onPopState);

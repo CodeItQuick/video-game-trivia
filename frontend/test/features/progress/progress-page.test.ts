@@ -12,6 +12,11 @@ import absentValues from '../../../src/absent.json';
 
 const { absent } = absentValues;
 
+// It has its own spec, and its own request. QUIZ-1192.
+vi.mock('../../../src/features/learning/AnswerAccuracy.vue', () => ({
+  default: { name: 'AnswerAccuracy', props: ['hostAddress', 'trackId', 'questionerType', 'topics'], template: '<div />' },
+}));
+
 /**
 E79 to E81. The progress page of one branch, from `/api/lessons` and `/api/track`.
 */

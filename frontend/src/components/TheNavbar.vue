@@ -69,6 +69,15 @@ const removeAccount = async () => {
         <span>{{ item.label }}</span>
       </button>
 
+      <!-- QUIZ-1171. A link, because it opens a page with an address of its own. -->
+      <a
+        id="nav-mistakes"
+        href="?mistakes"
+        :aria-current="activeItem === 'mistakes' ? 'page' : undefined"
+        class="transition-colors duration-300 transform mx-1 sm:mx-6 whitespace-nowrap border-b-2 hover:text-text-primary hover:border-sage"
+        :class="activeItem === 'mistakes' ? 'text-text-primary border-sage' : 'border-transparent'"
+      >Mistakes</a>
+
       <template v-if="session.available">
         <span
           v-if="session.isAuthenticated.value"
