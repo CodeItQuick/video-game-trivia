@@ -34,6 +34,23 @@ describe('GameOver right answers', () => {
   });
 });
 
+// QUIZ-1174.
+const mistakesOf = (questionerType: string, correctAnswers = 2) => shallowMount(GameOver, {
+  props: { finalMmr: 1250, correctAnswers, sessionId: 's1', hostAddress: '', questionerType },
+}).findComponent({ name: 'SittingMistakes' });
+
+describe('GameOver wrong answers', () => {
+  it.each([[2, false], [10, true]])('says whether %i of 10 is perfect', (correct, isPerfect) => {
+    const properties = mistakesOf('prompting', correct).props();
+    expect(properties).toEqual({ sitting: 's1', hostAddress: '', isPerfect });
+  });
+
+  it('lists none for a survey', () => {
+    const isShown = mistakesOf('work-style').exists();
+    expect(isShown).toBe(false);
+  });
+});
+
 const mountTopic = (correctAnswers: number, topic: string | undefined) =>
   shallowMount(GameOver, {
     props: { finalMmr: 1250, correctAnswers, sessionId: 's1', hostAddress: '', questionerType: 'prompting', topic },

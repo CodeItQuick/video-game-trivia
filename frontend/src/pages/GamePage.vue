@@ -17,7 +17,7 @@ const { absent } = absentValues;
 
 const properties = defineProps<{ hostAddress: string }>()
 
-type HomePage = 'role-track' | 'not-found' | 'lesson' | 'lesson-list' | 'folklore' | 'progress';
+type HomePage = 'role-track' | 'not-found' | 'lesson' | 'lesson-list' | 'folklore' | 'progress' | 'mistakes' | 'reviews' | 'practice';
 
 /**
 QUIZ-129. Every screen in this app is the same URL, so a track could not be
@@ -35,15 +35,19 @@ const requestedStep = lessonLink.kind === 'lesson' ? lessonLink.step : 1;
 const requestedLessonArea: string | undefined = lessonLink.kind === 'list' ? lessonLink.area : undefined;
 const requestedFolkloreArea: string | undefined = lessonLink.kind === 'folklore' ? lessonLink.area : undefined;
 const requestedProgressArea: string | undefined = lessonLink.kind === 'progress' ? lessonLink.area : undefined;
+const requestedPractice: string | undefined = lessonLink.kind === 'practice' ? lessonLink.id : undefined;
 const lessonTrack = lessonTrackFromLocation(globalThis.location.search);
 const FolkloreList = defineAsyncComponent(() => import('../features/lessons/FolkloreList.vue'));
 const LessonList = defineAsyncComponent(() => import('../features/lessons/LessonList.vue'));
 const LessonPage = defineAsyncComponent(() => import('../features/lessons/LessonPage.vue'));
 const ProgressPage = defineAsyncComponent(() => import('../features/progress/ProgressPage.vue'));
-const requestedLessonPage = requestedLesson || requestedLessonArea || requestedFolkloreArea || requestedProgressArea;
+const MistakesPage = defineAsyncComponent(() => import('../features/learning/MistakesPage.vue'));
+const ReviewsPage = defineAsyncComponent(() => import('../features/learning/ReviewsPage.vue'));
+const PracticePage = defineAsyncComponent(() => import('../features/learning/PracticePage.vue'));
+const isLessonPage = lessonLink.kind !== 'none';
 
 function trackToOpen(): string | undefined {
-  if (requestedLessonPage) {return undefined;}
+  if (isLessonPage) {return undefined;}
   if (trackLink.kind === 'track') {return trackLink.id;}
   if (trackLink.kind === 'none') {return DEFAULT_TRACK.id;}
   return undefined;
@@ -54,6 +58,9 @@ function homePageToOpen(): HomePage {
   if (requestedLessonArea) {return 'lesson-list';}
   if (requestedFolkloreArea) {return 'folklore';}
   if (requestedProgressArea) {return 'progress';}
+  if (requestedPractice) {return 'practice';}
+  if (lessonLink.kind === 'mistakes') {return 'mistakes';}
+  if (lessonLink.kind === 'reviews') {return 'reviews';}
   if (requestedTrack) {return 'role-track';}
   return 'not-found';
 }
@@ -79,7 +86,7 @@ const questionerType = ref<string>(firstQuizId);
 
 // One navbar item per track, keyed by track id.
 const navItems = LISTED_TRACKS.map(track => ({ id: track.id, label: track.label }));
-const activeNavItem = requestedTrack ?? '';
+const activeNavItem = requestedTrack ?? (homePage === 'mistakes' ? 'mistakes' : '');
 
 /**
 QUIZ-155. Why the questions in this sitting look familiar. Not an error.
@@ -90,12 +97,21 @@ QUIZ-628. Why "Play again" did not start. Cleared by any start.
 */
 const replayError = ref<string | null>(absent);
 
+/**
+QUIZ-1174. Practice of the mistakes of the sitting on screen. It covers the
+results, which wait behind it with the same score.
+*/
+const resultsPractice = ref<string>();
+
 const onGameCreated = (
   newSessionId: string,
   newQuestionerType: string,
   newNotice: string | null = absent,
 ) => {
   gameInstance.value = true;
+  // The navbar can leave the results without a restart, so a new quiz clears them.
+  gameOver.value = false;
+  resultsPractice.value = undefined;
   sessionId.value = newSessionId;
   questionerType.value = newQuestionerType;
   // QUIZ-155. Carried onto the sitting rather than shown on the page that
@@ -140,7 +156,6 @@ const onReplay = async () => {
     replayError.value = started.error;
     return;
   }
-  gameOver.value = false;
   finalMMR.value = 0;
   onGameCreated(started.sessionId, type, started.notice);
 };
@@ -209,8 +224,15 @@ const handleBackToGame = () => {
           </div>
 
           <!-- Game Over Screen -->
+          <PracticePage
+            v-if="resultsPractice"
+            :host-address="properties.hostAddress"
+            :session-id="resultsPractice"
+            back-label="Back to your results"
+            @back="resultsPractice = undefined"
+          />
           <GameOver
-            v-if="gameInstance && gameOver"
+            v-else-if="gameInstance && gameOver"
             :final-mmr="finalMMR"
             :correct-answers="correctAnswers"
             :session-id="sessionId"
@@ -219,6 +241,7 @@ const handleBackToGame = () => {
             :topic="topic"
             @restart="onRestart"
             @replay="onReplay"
+            @practice="id => { resultsPractice = id; }"
           />
         </div>
 
@@ -254,6 +277,10 @@ const handleBackToGame = () => {
         <div v-else-if="currentPage === 'progress' && requestedProgressArea">
           <ProgressPage :host-address="properties.hostAddress" :area="requestedProgressArea" :track-id="lessonTrack" />
         </div>
+        <!-- E87, E88. The mistakes, the reviews, and one session of either. -->
+        <MistakesPage v-else-if="currentPage === 'mistakes'" :host-address="properties.hostAddress" />
+        <ReviewsPage v-else-if="currentPage === 'reviews'" :host-address="properties.hostAddress" :track="lessonTrack" />
+        <PracticePage v-else-if="currentPage === 'practice' && requestedPractice" :host-address="properties.hostAddress" :session-id="requestedPractice" :track="lessonTrack" />
         <!-- QUIZ-308. A broken link says it is broken. -->
         <section v-else-if="currentPage === 'not-found'" id="track-not-found" class="card">
           <h1 class="text-2xl font-semibold mb-4">Track not found</h1>

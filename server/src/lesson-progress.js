@@ -18,18 +18,40 @@ class InMemoryLessonProgress {
     #completed = new Set();
     // QUIZ-1132. The first completion time of each lesson, as Postgres keeps it.
     #completedAt = new Map();
+    // QUIZ-1186. The step opened last in each lesson, and when.
+    #visits = new Map();
 
     #key(playerId, lessonId) {
         return `${playerId} ${lessonId}`;
     }
 
-    async markStarted(playerId, lessonId) {
-        const key = this.#key(playerId, lessonId);
-        this.#started.add(key);
+    #visit(key, step) {
+        this.#visits.set(key, { step: step ?? this.#visits.get(key)?.step ?? 1, at: new Date().toISOString() });
     }
 
-    async markCompleted(playerId, lessonId) {
+    /**
+    QUIZ-1186. Moves the steps onto an account. The later visit wins.
+    */
+    #reassignVisits(fromPlayerId, toPlayerId) {
+        const prefix = `${fromPlayerId} `;
+        const moving = this.#visits.entries().filter(([key]) => key.startsWith(prefix)).toArray();
+        for (const [key, visit] of moving) {
+            const destination = this.#key(toPlayerId, key.slice(prefix.length));
+            const held = this.#visits.get(destination);
+            if (!held || visit.at > held.at) {this.#visits.set(destination, visit);}
+            this.#visits.delete(key);
+        }
+    }
+
+    async markStarted(playerId, lessonId, step) {
         const key = this.#key(playerId, lessonId);
+        this.#started.add(key);
+        this.#visit(key, step);
+    }
+
+    async markCompleted(playerId, lessonId, step) {
+        const key = this.#key(playerId, lessonId);
+        this.#visit(key, step);
         this.#started.add(key);
         this.#completed.add(key);
         if (!this.#completedAt.has(key)) {this.#completedAt.set(key, new Date().toISOString());}
@@ -42,6 +64,24 @@ class InMemoryLessonProgress {
         const completed = lessonIds.filter(id => this.#completedAt.has(this.#key(playerId, id)));
         const entries = completed.map(id => [id, this.#completedAt.get(this.#key(playerId, id))]);
         return Object.fromEntries(entries);
+    }
+
+    /**
+    QUIZ-1186. The step opened last in each lesson that was opened.
+    */
+    async stepsFor(playerId, lessonIds) {
+        const opened = lessonIds.filter(id => this.#visits.has(this.#key(playerId, id)));
+        return Object.fromEntries(opened.map(id => [id, this.#visits.get(this.#key(playerId, id)).step]));
+    }
+
+    /**
+    QUIZ-1186. The lesson opened last that is not complete, or null.
+    */
+    async lastVisit(playerId, lessonIds) {
+        const visits = lessonIds.map(lessonId => ({ lessonId, key: this.#key(playerId, lessonId) }));
+        const open = visits.filter(({ key }) => this.#visits.has(key) && !this.#completed.has(key));
+        const [last] = open.map(({ lessonId, key }) => ({ lessonId, ...this.#visits.get(key) })).toSorted((first, second) => Date.parse(second.at) - Date.parse(first.at));
+        return last ? { lessonId: last.lessonId, step: last.step } : absent;
     }
 
     /**
@@ -59,7 +99,7 @@ class InMemoryLessonProgress {
     }
 
     async forget(playerId) {
-        const sets = [this.#started, this.#completed, this.#completedAt];
+        const sets = [this.#started, this.#completed, this.#completedAt, this.#visits];
         const prefix = `${playerId} `;
         for (const set of sets) {
             for (const key of set.keys()) {
@@ -98,6 +138,7 @@ class InMemoryLessonProgress {
             if (!held || time < held) {this.#completedAt.set(destination, time);}
             this.#completedAt.delete(key);
         }
+        this.#reassignVisits(fromPlayerId, toPlayerId);
     }
 }
 
@@ -111,23 +152,25 @@ class PostgresLessonProgress {
     #fallback = new InMemoryLessonProgress();
     #logger;
 
-    constructor({ connectionString, logger } = {}) {
+    constructor({ connectionString, logger, sql } = {}) {
         const databaseUrl = connectionString ?? process.env.DATABASE_URL;
-        this.#sql = neon(databaseUrl);
+        this.#sql = sql ?? neon(databaseUrl);
         this.#logger = logger ?? console;
     }
 
     /**
     Sets the start stamp once. A later visit never moves it. QUIZ-660.
     */
-    async markStarted(playerId, lessonId) {
-        await this.#fallback.markStarted(playerId, lessonId);
+    async markStarted(playerId, lessonId, step = absent) {
+        await this.#fallback.markStarted(playerId, lessonId, step);
         try {
             await this.#sql`
-                INSERT INTO lesson_progress (player_id, lesson_id, started_at)
-                VALUES (${playerId}, ${lessonId}, now())
+                INSERT INTO lesson_progress (player_id, lesson_id, started_at, last_step, visited_at)
+                VALUES (${playerId}, ${lessonId}, now(), ${step}, now())
                 ON CONFLICT (player_id, lesson_id) DO UPDATE
-                    SET started_at = COALESCE(lesson_progress.started_at, now())
+                    SET started_at = COALESCE(lesson_progress.started_at, now()),
+                        last_step = COALESCE(EXCLUDED.last_step, lesson_progress.last_step),
+                        visited_at = now()
             `;
         } catch (error) {
             const failure = `[lessons] start write fell back to memory: ${error.message}`;
@@ -138,15 +181,17 @@ class PostgresLessonProgress {
     /**
     Sets the completion stamp once, and the start stamp if it is missing.
     */
-    async markCompleted(playerId, lessonId) {
-        await this.#fallback.markCompleted(playerId, lessonId);
+    async markCompleted(playerId, lessonId, step = absent) {
+        await this.#fallback.markCompleted(playerId, lessonId, step);
         try {
             await this.#sql`
-                INSERT INTO lesson_progress (player_id, lesson_id, started_at, completed_at)
-                VALUES (${playerId}, ${lessonId}, now(), now())
+                INSERT INTO lesson_progress (player_id, lesson_id, started_at, completed_at, last_step, visited_at)
+                VALUES (${playerId}, ${lessonId}, now(), now(), ${step}, now())
                 ON CONFLICT (player_id, lesson_id) DO UPDATE
                     SET started_at = COALESCE(lesson_progress.started_at, now()),
-                        completed_at = COALESCE(lesson_progress.completed_at, now())
+                        completed_at = COALESCE(lesson_progress.completed_at, now()),
+                        last_step = COALESCE(EXCLUDED.last_step, lesson_progress.last_step),
+                        visited_at = now()
             `;
         } catch (error) {
             const failure = `[lessons] completion write fell back to memory: ${error.message}`;
@@ -192,6 +237,38 @@ class PostgresLessonProgress {
         }
     }
 
+    /**
+    QUIZ-1186. A read that fails answers no steps, so the list uses the step
+    this browser remembers.
+    */
+    async stepsFor(playerId, lessonIds) {
+        if (lessonIds.length === 0) {return {};}
+        try {
+            const rows = await this.#sql`
+                SELECT lesson_id, last_step FROM lesson_progress
+                WHERE player_id = ${playerId} AND lesson_id = ANY(${lessonIds}) AND last_step IS NOT NULL
+            `;
+            return Object.fromEntries(rows.map(row => [row.lesson_id, row.last_step]));
+        } catch (error) {
+            const failure = `[lessons] step read answered nothing: ${error.message}`;
+            this.#logger.error(failure);
+            return {};
+        }
+    }
+
+    /**
+    QUIZ-1186. The lesson opened last that is not complete, or null. It throws
+    when the read fails, because "nothing to continue" would be a wrong answer.
+    */
+    async lastVisit(playerId, lessonIds) {
+        const rows = await this.#sql`
+            SELECT lesson_id, COALESCE(last_step, 1) AS step FROM lesson_progress
+            WHERE player_id = ${playerId} AND lesson_id = ANY(${lessonIds}) AND completed_at IS NULL
+            ORDER BY COALESCE(visited_at, started_at) DESC NULLS LAST LIMIT 1
+        `;
+        return rows.length > 0 ? { lessonId: rows[0].lesson_id, step: rows[0].step } : absent;
+    }
+
     async forget(playerId) {
         await this.#fallback.forget(playerId);
         try {
@@ -199,6 +276,8 @@ class PostgresLessonProgress {
         } catch (error) {
             const failure = `[lessons] forget failed: ${error.message}`;
             this.#logger.error(failure);
+            // QUIZ-1193. A reset must know that rows are left.
+            return false;
         }
     }
 
@@ -211,12 +290,17 @@ class PostgresLessonProgress {
         await this.#fallback.reassign(fromPlayerId, toPlayerId);
         try {
             await this.#sql`
-                INSERT INTO lesson_progress (player_id, lesson_id, started_at, completed_at)
-                SELECT ${toPlayerId}, lesson_id, started_at, completed_at
+                INSERT INTO lesson_progress (player_id, lesson_id, started_at, completed_at, last_step, visited_at)
+                SELECT ${toPlayerId}, lesson_id, started_at, completed_at, last_step, visited_at
                 FROM lesson_progress WHERE player_id = ${fromPlayerId}
                 ON CONFLICT (player_id, lesson_id) DO UPDATE
                     SET started_at = LEAST(lesson_progress.started_at, EXCLUDED.started_at),
-                        completed_at = LEAST(lesson_progress.completed_at, EXCLUDED.completed_at)
+                        completed_at = LEAST(lesson_progress.completed_at, EXCLUDED.completed_at),
+                        last_step = CASE
+                            WHEN lesson_progress.visited_at IS NULL OR EXCLUDED.visited_at > lesson_progress.visited_at THEN EXCLUDED.last_step
+                            ELSE lesson_progress.last_step
+                        END,
+                        visited_at = GREATEST(lesson_progress.visited_at, EXCLUDED.visited_at)
             `;
             await this.#sql`DELETE FROM lesson_progress WHERE player_id = ${fromPlayerId}`;
         } catch (error) {

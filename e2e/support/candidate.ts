@@ -10,6 +10,15 @@ import { trackBranches, type Quiz } from './quiz-catalog';
  * wait rather than a claim about behaviour.
  */
 
+/** The track that holds the lessons and the learning pages under test. */
+export const LESSON_TRACK = 'ai-assisted-developer';
+
+/** Clears the lesson steps that this browser remembers, so a step can come only from the server. */
+export const forgetLessonSteps = (page: Page) => page.evaluate(() => {
+    const keys = Object.keys(localStorage).filter(key => key.startsWith('quiz.lessonStep.'));
+    for (const key of keys) localStorage.removeItem(key);
+});
+
 /**
  * The track, from a cold start. QUIZ-297.
  *

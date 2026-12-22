@@ -3,15 +3,17 @@
     <header class="track-header">
       <h1 class="track-title">{{ track?.label ?? 'Role track' }}</h1>
       <div class="track-title-bar" aria-hidden="true" />
-      <p class="track-subtitle">
-        Every branch of the role, in a recommended order. Each one tests what you know of one subject.
+      <!-- QUIZ-1187. One blurb: what the page is for, until the player starts. -->
+      <p v-if="track" class="track-subtitle">
+        <template v-if="isStarted">Each branch tests what you know of one subject.</template>
+        <template v-else>Learn what the {{ track.label }} role needs, one branch at a time. Read a short lesson, take a quiz, and this page tells you what to practice and when to review it.</template>
       </p>
 
       <!-- QUIZ-122. The coverage sits with the score on purpose: a high number
            over two branches of nine is not mastery of the role. -->
       <!-- QUIZ-666. A paragraph, so a screen reader reads the number and its
            label as one statement. -->
-      <p v-if="track?.rating" class="track-score">
+      <p v-if="track?.rating && isStarted" class="track-score">
         <span class="track-score__number">{{ track.rating.score }}</span>
         <span class="track-score__of">/ 100 progress on the role</span>
         <span class="track-score__coverage">
@@ -19,18 +21,30 @@
         </span>
       </p>
       <!-- QUIZ-1123. The score above mixes the branch quizzes, so it says how. -->
-      <details v-if="track?.rating" class="track-score__formula">
+      <details v-if="track?.rating && isStarted" class="track-score__formula">
         <summary>How this score is calculated</summary>
         <p>The progress you earned in each branch quiz, added up, as a share of the progress that completes every branch. Lessons do not change it.</p>
       </details>
       <!-- QUIZ-1123. The four role measures, each apart. -->
-      <dl v-if="role" class="track-counts">
+      <dl v-if="role && isStarted" class="track-counts">
         <div class="track-count"><dt>Lessons</dt><dd>{{ role.lessons.done }}/{{ role.lessons.total }}</dd></div>
         <div class="track-count"><dt>Topics complete</dt><dd>{{ role.topics.done }}/{{ role.topics.total }}</dd></div>
         <div class="track-count"><dt>Quizzes taken</dt><dd>{{ role.quizzes.done }}/{{ role.quizzes.total }}</dd></div>
         <div class="track-count"><dt>Branches complete</dt><dd>{{ role.branches.done }}/{{ role.branches.total }}</dd></div>
       </dl>
     </header>
+
+    <!-- QUIZ-1187. What to do next, above the branches. -->
+    <LearningDashboard
+      v-if="!loading && track"
+      class="mb-8"
+      :host-address="properties.hostAddress"
+      :track-id="track.id"
+      :starting="starting !== undefined"
+      @ready="hasDashboard = true"
+      @start-quiz="(type, topic) => startType(DASHBOARD_QUIZ, type, topic ? [topic] : [])"
+      @reset="load"
+    />
 
     <!-- QUIZ-132. Thirteen branches is thirteen sittings, which nobody plays
          through on a first visit. One sitting crosses the whole role, so it is
@@ -39,8 +53,8 @@
       <AppButton
         id="start-role-test"
         class="track-test__start"
-        :class="{ 'track-test__start--secondary': nextStepId }"
-        :variant="nextStepId ? 'secondary' : 'primary'"
+        :class="{ 'track-test__start--secondary': isRoleTestSecondary }"
+        :variant="isRoleTestSecondary ? 'secondary' : 'primary'"
         :disabled="starting === ROLE_TEST"
         @click="startRoleTest"
       >
@@ -224,6 +238,8 @@ import {
 } from '../../billing';
 import absentValues from '../../absent.json';
 import { withTrack } from '../../lesson-link';
+import { useFreshOnReturn } from '../../learning';
+import LearningDashboard from '../learning/LearningDashboard.vue';
 import { roleCounts, scoreText, sentenceCase, topicSpoken, topicState, type ProgressTopic, type QuizSummary } from '../../progress';
 import TopicStatus from '../../components/TopicStatus.vue';
 import QuizStatus from '../../components/QuizStatus.vue';
@@ -378,6 +394,22 @@ onUnmounted(() => {
 
 const role = computed(() => (track.value ? roleCounts(track.value.branches) : undefined));
 
+/**
+QUIZ-1187. A new player sees what the page is for, and not a row of zeros.
+*/
+const isStarted = computed(() => {
+  const hasScore = (track.value?.rating.score ?? 0) > 0;
+  const { lessons, quizzes } = role.value ?? {};
+  return hasScore || Boolean(track.value?.roleTest) || Boolean(lessons?.done) || Boolean(quizzes?.done);
+});
+
+// QUIZ-1187. The dashboard holds the one filled button once it has an activity.
+const hasDashboard = ref(false);
+const isRoleTestSecondary = computed(() => hasDashboard.value || Boolean(nextStepId.value));
+
+// The Back button can restore the page as it was before an activity.
+useFreshOnReturn(() => load());
+
 const labelFor = (id: string): string =>
   track.value?.branches.find(branch => branch.id === id)?.label ?? id;
 
@@ -390,6 +422,7 @@ What this branch's quiz measures, from the registry. Empty on an unbuilt branch.
 const measures = (branch: TrackBranch): string => definitionFor(branch)?.description ?? '';
 
 const starting = ref<string>();
+const DASHBOARD_QUIZ = 'dashboard';
 
 /**
 QUIZ-656. The first built branch, in the track's order, that is not complete.
@@ -568,10 +601,12 @@ const startType = async (startingId: string, questionerType: string, tags: strin
 }
 
 .track-subtitle {
+  max-width: 60ch;
+  text-wrap: balance;
   font-family: var(--font-body);
   font-size: var(--type-base);
   color: var(--color-text-secondary);
-  margin: 0;
+  margin: 0 auto;
 }
 
 .track-score {

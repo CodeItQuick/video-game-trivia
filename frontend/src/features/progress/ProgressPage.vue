@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import AppButton from '../../components/AppButton.vue';
 import QuizStatus from '../../components/QuizStatus.vue';
+import AnswerAccuracy from '../learning/AnswerAccuracy.vue';
 import TopicStatus from '../../components/TopicStatus.vue';
 import { playerId } from '../../player-identity';
 import { useAuthSession } from '../../auth-session';
@@ -232,6 +233,15 @@ const barsName = (lessons: { completed: boolean }[]) => {
           </tr>
         </tbody>
       </table>
+
+      <!-- QUIZ-1188, QUIZ-1192. How the answers went, apart from what is complete. -->
+      <AnswerAccuracy
+        v-if="branch.questionerType && roleTrack"
+        :host-address="hostAddress"
+        :track-id="roleTrack.id"
+        :questioner-type="branch.questionerType"
+        :topics="(branch.topics ?? []).map(topic => ({ title: topic.title, href: topicHref(topic.title) }))"
+      />
 
       <!-- QUIZ-1132. What the server holds, newest first. -->
       <h2 class="font-heading text-(length:--type-lg) font-bold mb-2">Saved activity</h2>

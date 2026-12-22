@@ -91,6 +91,55 @@ describe('InMemoryLessonProgress', () => {
 /**
 QUIZ-661. A guest's lessons follow them onto the account at sign-in.
 */
+// QUIZ-1186.
+describe('the step where a player left a lesson', () => {
+    afterEach(() => vi.useRealTimers());
+
+    it('keeps the last step when a later visit names none', async () => {
+        const store = new InMemoryLessonProgress();
+        await store.markStarted('player-1', 'tool-selection', 4);
+        await store.markStarted('player-1', 'tool-selection');
+
+        const steps = await store.stepsFor('player-1', ['tool-selection', 'why-agents-fail']);
+        expect(steps).toEqual({ 'tool-selection': 4 });
+    });
+
+    it('goes to the account with the later visit when both opened the lesson', async () => {
+        vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2026-06-01T00:00:00.000Z') });
+        const store = new InMemoryLessonProgress();
+        await store.markStarted('auth0|account-1', 'tool-selection', 2);
+        vi.setSystemTime(Date.parse('2026-06-02T00:00:00.000Z'));
+        await store.markStarted('guid-1', 'tool-selection', 5);
+
+        await store.reassign('guid-1', 'auth0|account-1');
+
+        const steps = await store.stepsFor('auth0|account-1', ['tool-selection']);
+        expect(steps).toEqual({ 'tool-selection': 5 });
+    });
+
+    it('stays with the account when the browser visit is older', async () => {
+        vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2026-06-01T00:00:00.000Z') });
+        const store = new InMemoryLessonProgress();
+        await store.markStarted('guid-1', 'tool-selection', 5);
+        vi.setSystemTime(Date.parse('2026-06-02T00:00:00.000Z'));
+        await store.markStarted('auth0|account-1', 'tool-selection', 2);
+
+        await store.reassign('guid-1', 'auth0|account-1');
+
+        const steps = await store.stepsFor('auth0|account-1', ['tool-selection']);
+        expect(steps).toEqual({ 'tool-selection': 2 });
+    });
+});
+
+// QUIZ-1193. A reset must know that rows are left.
+describe('forgetting lesson progress with a database that is down', () => {
+    it('answers false', async () => {
+        const store = lessonProgressWithoutADatabase();
+        const forgotten = await store.forget('player-1');
+        expect(forgotten).toBe(false);
+    });
+});
+
 describe('reassigning lesson progress', () => {
     it('moves the completed and started lessons of the guest onto the account', async () => {
         const store = new InMemoryLessonProgress();

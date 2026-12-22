@@ -2732,6 +2732,63 @@ of each commit by hand.
 
 ---
 
+### QUIZ-1251 · A test of the game draws a question that cites another area
+**Type:** Bug | **Priority:** P3
+**Discovered by:** a full run of the domain suite on 2026-12-21, during E86 to E88.
+
+`getLastQuestionDetails() carries citations for a researched bank` in
+`domain/tests/game.test.ts` draws at random from the senior tester bank. It expects a
+claim that starts with `software_testing-`. One question of that bank cites
+`system_design-45` on purpose, so a run that draws it first fails.
+
+The cost: a red domain suite that is not a product failure, about once in many runs.
+
+**Value alone:** a red domain suite is always a real failure.
+
+**Acceptance Criteria:**
+- The test asks a question that it names, or controls the draw
+- 50 runs of the file in a row pass
+
+---
+
+### QUIZ-1252 · A repeated answer counts again, and an answer that is no number is wrong
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the review of E86 to E88 on 2026-12-21, then a run against
+`/api/answer-question`.
+
+Three answers to one question in one sitting gave `totalQuestionsAnswered: 3`. One of
+them was `x`. It passed the range check, scored as wrong and took 100 MMR. The answer
+history is not affected: it keeps one answer a question and skips an unknown one.
+
+The cost: a slow connection that sends a request twice changes a score.
+
+**Value alone:** one question counts once in a score.
+
+**Acceptance Criteria:**
+- A second answer to the same question returns the first result and changes no count
+- An answer that is not one of the shown slots gets status 400 and changes no count
+
+---
+
+### QUIZ-1253 · A mistake from before the history disappears when its question is reworded
+**Type:** Bug | **Priority:** P3
+**Depends on:** QUIZ-1170
+**Discovered by:** the acceptance audit of E86 to E88 on 2026-12-21.
+
+Migration 015 copies old wrong answers as `earlier` rows. The old table held no text, so
+the page reads the text from the bank by its key. A reworded question has a new key, and
+the row then has nothing to show. Rows that the app writes itself hold their text.
+
+The cost: a player loses an old mistake from the list at each reword.
+
+**Value alone:** the mistakes that a player had on the day of the migration stay readable.
+
+**Acceptance Criteria:**
+- A one-time script fills the text, the claim and the topic of each `earlier` row
+- After the script, a reworded question still shows the old mistake
+
+---
+
 ## E61 — Domain Scripts
 
 **E61 is complete, 2026-11-29.** The root `scripts/` folder holds only `hooks/`. `domain/scripts/` holds `generate-citations.mjs`, `check-lessons.ts`, `claims-without-lesson.ts` and `checks/lesson-check.ts`, and the check scripts run with `ts-node` on `domain/src`. The shipped dist holds no `lesson-check.js`. The full suite passes: domain 988, server 358, frontend 1391, e2e 46. The domain lint reports 0 errors and 11 warnings, apart from the coverage report (QUIZ-882). The `adversarial-pr-review` proposed 5 findings, and all 5 survived refutation. Each has its own fix commit, `84ab0e3f` to `c8f8afb5`: a source URL with parentheses, a Banks value on the next line, the order of two ref errors, and two stale sentences in `writing-a-lesson`. QUIZ-882 came from the run and stays open in E60. The domain build now prints a `DEP0180` warning from `ts-node`.
@@ -3067,3 +3124,6 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-936 | A frontend build on a CRLF checkout renames its output files | E2 Tech Debt | P4 | No |
 | QUIZ-940 | A frontend build with no .env.local drops the Auth0 tenant with no message | E2 Tech Debt | P3 | No |
 | QUIZ-941 | The frontend tests rewrite the line endings of a committed snapshot | E2 Tech Debt | P4 | No |
+| QUIZ-1251 | A test of the game draws a question that cites another area | E2 Tech Debt | P3 | No |
+| QUIZ-1252 | A repeated answer counts again, and an answer that is no number is wrong | E2 Tech Debt | P2 | No |
+| QUIZ-1253 | A mistake from before the history disappears when its question is reworded | E2 Tech Debt | P3 | No |

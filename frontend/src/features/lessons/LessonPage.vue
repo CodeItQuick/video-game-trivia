@@ -84,6 +84,7 @@ const load = async () => {
       throw new Error(message);
     }
     lesson.value = await response.json();
+    openAtSavedStep();
     void loadSeeLessonTitle();
     const isLastStep = stepIndex.value === steps.value.length - 1;
     void recordProgress(isLastStep);
@@ -111,7 +112,8 @@ const recordProgress = async (isCompleted: boolean) => {
       // QUIZ-674. The write outlives a click that leaves the page.
       keepalive: true,
       headers: { 'Content-Type': 'application/json', ...(hasToken && { Authorization: `Bearer ${token}` }) },
-      body: JSON.stringify({ completed: isCompleted }),
+      // QUIZ-1186. The step, so the lesson continues there on any device.
+      body: JSON.stringify({ completed: isCompleted, step: stepIndex.value + 1 }),
     };
     await fetch(progressUrl, progressRequest);
   } catch {
@@ -233,6 +235,18 @@ watch(() => finishedByStep.close, isDone => {
 });
 const stepHref = (index: number) => withTrack(`?lesson=${encodeURIComponent(lessonId)}&step=${index + 1}`, lesson.value?.trackId);
 
+/**
+QUIZ-1186. A link that names no step opens a started lesson where the player
+left it. The address then names that step, so Back returns to it.
+*/
+const openAtSavedStep = () => {
+  const savedStep = lesson.value?.step;
+  const isStepNamed = new URLSearchParams(globalThis.location.search).has('step');
+  if (isStepNamed || !savedStep || savedStep > steps.value.length) {return;}
+  currentStep.value = savedStep;
+  globalThis.history.replaceState(globalThis.history.state, '', stepHref(savedStep - 1));
+};
+
 // QUIZ-673. A step change is a history entry, not a page load. A modified click still opens a new tab.
 const pageTop = ref<HTMLElement>();
 const showStep = async (step: number) => {
@@ -258,6 +272,7 @@ const onPopState = () => {
   const isThisLesson = link.kind === 'lesson' && link.id === lessonId;
   if (!isThisLesson) {return;}
   void showStep(link.step);
+  void recordProgress(stepIndex.value === steps.value.length - 1);
 };
 onMounted(() => {
   globalThis.addEventListener('popstate', onPopState);

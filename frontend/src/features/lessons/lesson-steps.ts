@@ -33,11 +33,24 @@ export function lessonSteps(lesson: LessonView): LessonStep[] {
 }
 
 /**
-QUIZ-675. The step where this browser left each lesson, so a card opens a
-started lesson there. The server stores only started and completed, so a
-second device opens on step 1. Storage that throws reads as step 1.
+QUIZ-675. The step where this browser left each lesson. The server keeps the
+step too (QUIZ-1186), and wins. This copy covers a lesson that was started
+before it did. Storage that throws reads as step 1.
 */
-const storageKey = (lessonId: string) => `quiz.lessonStep.${lessonId}`;
+const STEP_PREFIX = 'quiz.lessonStep.';
+const storageKey = (lessonId: string) => `${STEP_PREFIX}${lessonId}`;
+
+/**
+QUIZ-1193. A reset starts every lesson at step 1 here too.
+*/
+export function forgetSteps(): void {
+  try {
+    const keys = Object.keys(localStorage).filter(key => key.startsWith(STEP_PREFIX));
+    for (const key of keys) {localStorage.removeItem(key);}
+  } catch {
+    // Private mode. There is nothing stored to forget.
+  }
+}
 
 export function rememberStep(lessonId: string, step: number): void {
   try {

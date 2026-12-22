@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { flushPromises } from '@vue/test-utils';
+import { enableAutoUnmount, flushPromises } from '@vue/test-utils';
 import LessonPage from '../../../src/features/lessons/LessonPage.vue';
 import { HOST } from '../../support/api';
 import { mockFetchByPath, mockFetchHolding, mockFetchJson, mockFetchRejected, mockFetchStatus } from '../../support/fetch-stubs';
@@ -10,6 +10,9 @@ import { noHistoryState } from '../../fixtures/browser.json';
 import { setAuth0Hook } from '../../../src/auth';
 import { expiredAuth, fakeAuth } from '../../support/auth';
 import { noAuth0Hook } from '../../fixtures/auth.json';
+
+// A page listens on the window, so one that stays mounted hears the next test.
+enableAutoUnmount(afterEach);
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -336,6 +339,22 @@ describe('LessonPage', () => {
     expect(pageLoads).toHaveLength(1);
   });
 
+  // QUIZ-1186.
+  it.each([
+    ['opens a started lesson at the saved step', '/?lesson=tool-selection', 'Step 4 of 7', '?lesson=tool-selection&step=4&track=ai-assisted-developer'],
+    ['keeps the step that the address names', '/?lesson=tool-selection&step=1', 'Step 1 of 7', '?lesson=tool-selection&step=1'],
+  ])('%s', async (_name, address, count, search) => {
+    globalThis.history.replaceState(noHistoryState, '', address);
+    mockFetchJson({ ...LESSON, step: 4 });
+
+    const wrapper = await mountLesson();
+
+    const stepCount = textAt(wrapper, '.lesson-step-count');
+    const shownSearch = globalThis.location.search;
+    globalThis.history.replaceState(noHistoryState, '', '/');
+    expect([stepCount, shownSearch]).toEqual([count, search]);
+  });
+
   it('shows the step that the browser Back button returns to', async () => {
     mockFetchJson(GAME_LESSON);
     const wrapper = await mountLesson(2);
@@ -450,7 +469,7 @@ describe('LessonPage', () => {
       return [path, init?.method, init?.body];
     });
     expect(posts)
-      .toEqual([['http://localhost:3000/api/lessons/tool-selection/progress', 'POST', '{"completed":true}']]);
+      .toEqual([['http://localhost:3000/api/lessons/tool-selection/progress', 'POST', '{"completed":true,"step":8}']]);
   });
 
   // QUIZ-660.
@@ -460,7 +479,7 @@ describe('LessonPage', () => {
     await mountLesson(7);
 
     const bodies = progressBodies();
-    expect(bodies).toEqual(['{"completed":false}']);
+    expect(bodies).toEqual(['{"completed":false,"step":7}']);
   });
 
   // QUIZ-674. Seven steps with no game: the close step is the sixth.
@@ -481,7 +500,7 @@ describe('LessonPage', () => {
     await bossNext.trigger('click');
 
     const bodies = progressBodies();
-    expect(bodies).toEqual(['{"completed":false}', '{"completed":true}']);
+    expect(bodies).toEqual(['{"completed":false,"step":6}', '{"completed":true,"step":6}']);
   });
 
   // QUIZ-691. The list of the area holds the title.
@@ -511,7 +530,20 @@ describe('LessonPage', () => {
     await notCoveredLink.trigger('click');
 
     const bodies = progressBodies();
-    expect(bodies).toEqual(['{"completed":false}', '{"completed":true}']);
+    expect(bodies).toEqual(['{"completed":false,"step":6}', '{"completed":true,"step":6}']);
+  });
+
+  // QUIZ-1186.
+  it('sends the step again after the Back button of the browser', async () => {
+    mockFetchJson(GAME_LESSON);
+    await mountLesson(3);
+
+    globalThis.history.replaceState(noHistoryState, '', '/?lesson=tool-selection&step=2');
+    globalThis.dispatchEvent(new PopStateEvent('popstate'));
+    await flushPromises();
+
+    const bodies = progressBodies();
+    expect(bodies).toEqual(['{"completed":false,"step":3}', '{"completed":false,"step":2}']);
   });
 
   // QUIZ-675. LessonList reads the step back from this key.

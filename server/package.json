@@ -10,6 +10,7 @@
     "start": "npm run build --prefix ../frontend && node --env-file-if-exists=.env --env-file-if-exists=.env.local src/app.js",
     "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
     "check:schema": "node --env-file-if-exists=.env scripts/check-schema.mjs",
+    "list:reports": "node --env-file-if-exists=.env scripts/list-reports.mjs",
     "coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary",
     "mutate": "stryker run --buildCommand \"\" --mutate",
     "lint": "eslint tests src"

@@ -98,4 +98,29 @@ describe('GET /api/track quiz attempts', () => {
 
         expect(branch.nextLesson).toEqual({ id: 'why-agents-fail', title: 'Why agents fail on real tasks', topic: 'Agent Loops & Tools' });
     });
+
+    // QUIZ-1192.
+    it('counts a quiz once after a second try', async () => {
+        await sitDrafted(server.app, 'second-try', ['Agent Loops & Tools'], 4);
+        await sitDrafted(server.app, 'second-try', ['Agent Loops & Tools'], 8);
+
+        const { topics } = await agentsBranch('second-try');
+
+        const takenTitles = topics.filter(topic => topic.taken).map(topic => topic.title);
+        expect(takenTitles).toEqual(['Agent Loops & Tools']);
+    });
+
+    // QUIZ-1192.
+    it('leaves no lesson open when every lesson that exists is complete', async () => {
+        const { lessons } = await getJson(server.app, '/api/lessons?area=agentic_coding&player_id=finisher');
+        const lessonIds = lessons.map(lesson => lesson.id);
+        await completeLessons(server.app, 'finisher', ['a-lesson-that-left', ...lessonIds]);
+
+        const { lessonCount, lessonsCompleted, topics, nextLesson } = await agentsBranch('finisher');
+
+        const openTopics = topics.filter(topic => topic.lessonsCompleted !== topic.lessonCount);
+        expect(lessonCount - lessonsCompleted).toBe(0);
+        expect(openTopics).toEqual([]);
+        expect(nextLesson).toBeNull();
+    });
 });

@@ -93,6 +93,10 @@ export type LessonView = {
   QUIZ-1133. When this player completed the lesson. Null when not completed.
   */
   completedAt?: string | null;
+  /**
+  QUIZ-1186. The step this player opened last. Null when never opened, or completed.
+  */
+  step?: number | null;
   id: string;
   area: string;
   title: string;

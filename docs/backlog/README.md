@@ -39,6 +39,9 @@ then a summary table for the tickets in that file. This file is the index.
 | [billing.md](billing.md) | Payments through Stripe | E68 |
 | [bank-depth-remaining.md](bank-depth-remaining.md) | The last seven 40-question banks, taken to 400 each | E70, E71, E72, E73, E74, E75, E76 |
 | [lesson-content-fde.md](lesson-content-fde.md) | The lesson batches for the FDE banks after bank depth | E77 |
+| [content-database.md](content-database.md) | The move of questions, lessons and claims out of the app and into Postgres | E82, E83, E84, E85 |
+| [learning-loop.md](learning-loop.md) | Mistake review, spaced repetition and a personal next step | E86, E87, E88 |
+| [question-quality.md](question-quality.md) | The skills, scripts and reviews that decide whether a question is clear, fair and true to its evidence | E89, E90, E91, E92, E93, E94, E95, E96, E97, E98, E99, E100, E101, E102, E103 |
 
 ---
 
@@ -127,6 +130,28 @@ then a summary table for the tickets in that file. This file is the index.
 | E79 | The Progress Page | Give each branch a progress page, opened from its chapter, that shows each measure with a label and says how it is calculated. | [role-tracks.md](role-tracks.md) |
 | E80 | Progress That Stays | Prove that progress survives a reload and a new session, say where it is saved, and show what moves to the account at sign-in. | [role-tracks.md](role-tracks.md) |
 | E81 | Progress Everyone Can Read | Make every progress state readable without color, by a screen reader and on a phone. | [role-tracks.md](role-tracks.md) |
+| E82 | Content In The Database | Seed every question, lesson and claim into Postgres with an idempotent script, while the app keeps its compiled copy. | [content-database.md](content-database.md) |
+| E83 | Quizzes From The Database | Read the questions of every quiz from the database, with an error and a retry when it is down. | [content-database.md](content-database.md) |
+| E84 | Lessons From The Database | Read the lesson pages, lists and topics from the database, then measure the pages again. | [content-database.md](content-database.md) |
+| E85 | Content Outside The App | Move the original files to `content/`, and remove the compiled content from git and the deploy. | [content-database.md](content-database.md) |
+| E86 | Personalized Learning | Show a returning player one next activity, and say why it was chosen. | [learning-loop.md](learning-loop.md) |
+| E87 | Incorrect Answer Review | Keep every answer, and let a player read and practice what they got wrong. | [learning-loop.md](learning-loop.md) |
+| E88 | Spaced Repetition | Bring each answered claim back at a growing interval, and show what the player retains. | [learning-loop.md](learning-loop.md) |
+| E89 | Question Authoring Skill Maintenance | Check the question skill files with a command, and remove the examples and rules that disagree. | [question-quality.md](question-quality.md) |
+| E90 | Improve Question Readability and Natural Language | Give a question one of three word budgets, and write it in natural language. | [question-quality.md](question-quality.md) |
+| E91 | Learning Objectives and Question Intent | Give each question a written objective, so a rewrite keeps what the question tests. | [question-quality.md](question-quality.md) |
+| E92 | Sufficient Context and Unambiguous Questions | Give a player each fact that the answer depends on. | [question-quality.md](question-quality.md) |
+| E93 | Improve Distractor Quality | Make each wrong answer a mistake that a real person makes, with a written rationale. | [question-quality.md](question-quality.md) |
+| E94 | Automated Question Quality Analysis | Find with a script the defects that a script can find, each with a rule id. | [question-quality.md](question-quality.md) |
+| E95 | Independent Question Clarity Review | Review each new question in a fresh agent that does not know the key. | [question-quality.md](question-quality.md) |
+| E96 | Evidence and Scenario Alignment | Check that a question says no more than its ledger row found. | [question-quality.md](question-quality.md) |
+| E97 | Question Diversity and Practical Application | Name six assessment types, report the mix of a bank, and draw a mix in a role test. | [question-quality.md](question-quality.md) |
+| E98 | Question Quality Scoring and Revision | Score a reviewed question on one rubric, give a verdict, and revise it three times at most. | [question-quality.md](question-quality.md) |
+| E99 | Answer Leakage and Guessability Evaluation | Measure how often a guess from the form of the answers finds the key. | [question-quality.md](question-quality.md) |
+| E100 | Learner Feedback and Question Analytics | Let a player report a confusing question, and find defective questions from the answers. | [question-quality.md](question-quality.md) |
+| E101 | Question Quality Regression Suite | Keep a fixed set of good and bad questions, and measure each tool change against it. | [question-quality.md](question-quality.md) |
+| E102 | Question Generation Pipeline and CI Integration | Run each question check from one npm command, and fail the domain build on a blocking defect. | [question-quality.md](question-quality.md) |
+| E103 | Existing Question Bank Remediation | Measure every bank, rank its questions, and fix one bank as the pilot. | [question-quality.md](question-quality.md) |
 
 ---
 

@@ -101,9 +101,9 @@ test('landmark, skip link and nav semantics', async ({ page }) => {
     const landmarks = () => page.evaluate(() => ({
         mains: document.querySelectorAll('main').length,
         navIsButton: document.querySelector('nav [aria-current], nav button')?.tagName,
-        navLinks: document.querySelectorAll('nav a').length,
+        deadLinks: document.querySelectorAll('nav a:not([href]), nav a[href="#"]').length,
     }));
-    await expect.poll(landmarks).toEqual({ mains: 1, navIsButton: 'BUTTON', navLinks: 0 });
+    await expect.poll(landmarks).toEqual({ mains: 1, navIsButton: 'BUTTON', deadLinks: 0 });
 
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();

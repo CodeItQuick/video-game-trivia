@@ -195,6 +195,8 @@ class PostgresPlayerTier {
         } catch (error) {
             const failure = `[tier] forget failed: ${error.message}`;
             this.#logger.error(failure);
+            // QUIZ-1193. A reset must know that rows are left.
+            return false;
         }
     }
 

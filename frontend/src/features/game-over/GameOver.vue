@@ -3,6 +3,7 @@ import { ref, computed } from 'vue';
 import Statistics from './QuizStatistics.vue';
 import QuestionHistory from './QuestionHistory.vue';
 import WeakestTopicLessons from './WeakestTopicLessons.vue';
+import SittingMistakes from '../learning/SittingMistakes.vue';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 
 const properties = defineProps<{
@@ -20,6 +21,8 @@ const properties = defineProps<{
 const emit = defineEmits<{
   restart: [];
   replay: [];
+  // QUIZ-1174. The id of a practice session over the wrong answers.
+  practice: [sessionId: string];
 }>();
 
 const showStatistics = ref(false);
@@ -113,6 +116,15 @@ const heading = computed(() =>
         Play again
       </button>
     </div>
+
+    <!-- QUIZ-1174. A survey has no wrong answer. -->
+    <SittingMistakes
+      v-if="quizDefinition.answerStyle === 'multiple-choice'"
+      :sitting="properties.sessionId"
+      :host-address="properties.hostAddress"
+      :is-perfect="correctAnswers === quizDefinition.totalQuestions"
+      @practice="id => emit('practice', id)"
+    />
 
     <!-- QUIZ-629. Its own element, below the actions. -->
     <WeakestTopicLessons

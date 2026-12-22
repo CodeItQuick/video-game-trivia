@@ -23,6 +23,16 @@ describe('lessonLinkFromLocation', () => {
     expect(links).toEqual([firstStep, firstStep, firstStep, firstStep]);
   });
 
+  it.each([
+    ['?mistakes', { kind: 'mistakes' }],
+    ['?mistakes=&type=prompting', { kind: 'mistakes' }],
+    ['?reviews&track=ai-assisted-developer', { kind: 'reviews' }],
+    ['?practice=review-1', { kind: 'practice', id: 'review-1' }],
+  ])('reads the learning page of %s', (search, expected) => {
+    const link = lessonLinkFromLocation(search);
+    expect(link).toEqual(expected);
+  });
+
   it('answers none for an empty param', () => {
     const link = lessonLinkFromLocation('?lesson=');
     expect(link).toEqual({ kind: 'none' });

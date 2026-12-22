@@ -12,6 +12,9 @@
 **Discovered by:** QUIZ-239 on 2026-09-10, when a rewritten DevOps question's
 citation silently failed to appear
 
+**See also:** QUIZ-1169, filed on 2026-12-21, links each citation to its bank in the
+database. That is the durable change that the acceptance criteria below ask for.
+
 `generate-citations.mjs` keys the generated file by question stem alone, in a
 single global namespace: `citationsByStem` maps a stem to its citations with no
 area in the key. The generator **does** fail when two questions inside one area

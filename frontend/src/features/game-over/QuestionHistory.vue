@@ -136,6 +136,7 @@ const closeFromBackdrop = (event: MouseEvent) => {
           :key="index"
           :review="review"
           :lesson-index="lessonIndex"
+          :host-address="properties.hostAddress"
           :heading="`Question ${index + 1}`"
           why-after-answers
           collapsible-why

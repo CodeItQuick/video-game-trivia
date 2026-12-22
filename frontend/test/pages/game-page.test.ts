@@ -58,9 +58,24 @@ vi.mock('../../src/features/game-over/GameOver.vue', () => ({
   default: {
     name: 'GameOver',
     props: ['finalMmr', 'correctAnswers', 'sessionId', 'hostAddress', 'questionerType', 'topic'],
-    emits: ['restart', 'replay'],
+    emits: ['restart', 'replay', 'practice'],
     template: '<div data-testid="game-over" />',
   },
+}));
+
+vi.mock('../../src/features/learning/MistakesPage.vue', () => ({
+  __esModule: true,
+  default: { name: 'MistakesPage', props: ['hostAddress'], template: '<div />' },
+}));
+
+vi.mock('../../src/features/learning/ReviewsPage.vue', () => ({
+  __esModule: true,
+  default: { name: 'ReviewsPage', props: ['hostAddress', 'track'], template: '<div />' },
+}));
+
+vi.mock('../../src/features/learning/PracticePage.vue', () => ({
+  __esModule: true,
+  default: { name: 'PracticePage', props: ['hostAddress', 'sessionId', 'track', 'backLabel'], emits: ['back'], template: '<div />' },
 }));
 
 vi.mock('../../src/features/user-profile/UserProfile.vue', () => ({
@@ -445,6 +460,69 @@ describe('GamePage - a topic sitting', () => {
 
     const area = propertyOf(wrapper, 'LessonList', 'area');
     expect(area).toBe('agentic_coding');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// E87 and E88. The learning pages, and practice from the results.
+// ---------------------------------------------------------------------------
+
+describe('GamePage - the learning pages', () => {
+  afterEach(() => {
+    globalThis.history.replaceState(noHistoryState, '', '/');
+  });
+
+  it.each([
+    ['?mistakes', 'MistakesPage', 'mistakes'],
+    ['?reviews', 'ReviewsPage', ''],
+    ['?practice=review-1', 'PracticePage', ''],
+  ])('opens %s', async (search, page, activeItem) => {
+    const wrapper = mountMain(search);
+    await vi.dynamicImportSettled();
+    await flushPromises();
+
+    const pageShown = isShown(wrapper, page);
+    const active = propertyOf(wrapper, 'Navbar', 'activeItem');
+    expect([pageShown, active]).toEqual([true, activeItem]);
+  });
+
+  // QUIZ-1174.
+  it('covers the results with the practice of a sitting', async () => {
+    const wrapper = mountMain();
+    await playToGameOver(wrapper);
+    await emitFrom(wrapper, 'GameOver', 'practice', 'practice-1');
+    await flushPromises();
+
+    const resultsShown = isShown(wrapper, 'GameOver');
+    const practiced = propertyOf(wrapper, 'PracticePage', 'sessionId');
+    expect([resultsShown, practiced]).toEqual([false, 'practice-1']);
+  });
+
+  it('shows a new quiz after the player left the practice by the navbar', async () => {
+    const wrapper = mountMain();
+    await playToGameOver(wrapper);
+    await emitFrom(wrapper, 'GameOver', 'practice', 'practice-1');
+    await emitFrom(wrapper, 'Navbar', 'itemClick', 'backend-developer');
+    await flushPromises();
+    await emitFrom(wrapper, 'RoleTrack', 'gameCreated', 'session-43', 'developer');
+    await flushPromises();
+
+    const played = propertyOf(wrapper, 'GamePlay', 'sessionId');
+    const practiceShown = isShown(wrapper, 'PracticePage');
+    expect([played, practiceShown]).toEqual(['session-43', false]);
+  });
+
+  it('returns from the practice to the same results', async () => {
+    const wrapper = mountMain();
+    await playToGameOver(wrapper);
+    await emitFrom(wrapper, 'GameOver', 'practice', 'practice-1');
+    await flushPromises();
+    await emitFrom(wrapper, 'PracticePage', 'back');
+    await flushPromises();
+
+    const correct = propertyOf(wrapper, 'GameOver', 'correctAnswers');
+    const sitting = propertyOf(wrapper, 'GameOver', 'sessionId');
+    expect([correct, sitting]).toEqual([7, 'session-42']);
   });
 });
 

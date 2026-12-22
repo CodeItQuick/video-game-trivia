@@ -41,6 +41,17 @@ describe('LessonList', () => {
     expect(href).toBe('?lesson=tool-selection&step=6&track=ai-assisted-developer');
   });
 
+  // QUIZ-1186.
+  it('opens a started lesson on the step that the server keeps, before the one of this browser', async () => {
+    localStorage.setItem('quiz.lessonStep.tool-selection', '6');
+    mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'started', step: 4 }] });
+
+    const wrapper = await mountLessonList();
+
+    const href = hrefAt(wrapper, '.lesson-list-title');
+    expect(href).toBe('?lesson=tool-selection&step=4&track=ai-assisted-developer');
+  });
+
   it('opens a completed lesson on its first step', async () => {
     localStorage.setItem('quiz.lessonStep.tool-selection', '6');
     mockFetchJson({ ...LISTING, lessons: [{ ...LISTING.lessons[0], status: 'completed' }] });

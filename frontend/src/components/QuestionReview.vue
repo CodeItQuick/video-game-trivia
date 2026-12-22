@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import QuestionEvidence from './QuestionEvidence.vue';
+import QuestionReport from './QuestionReport.vue';
 import type { QuestionReviewData } from './question-review-types';
 import type { LessonIndex } from '../features/lessons/lesson-types';
 
@@ -10,6 +11,7 @@ const {
   whyAfterAnswers = false,
   collapsibleWhy = false,
   lessonIndex = {},
+  hostAddress,
 } = defineProps<{
   review: QuestionReviewData;
   // Shown above the question. Omitted in a list, where the position is the heading.
@@ -19,6 +21,8 @@ const {
   // Fold Why away behind a toggle. Useful in a list of ten reviews.
   collapsibleWhy?: boolean;
   lessonIndex?: LessonIndex;
+  // QUIZ-1178. Where a report goes. Without it the review has no Report control.
+  hostAddress?: string;
 }>();
 
 // Correctness is read off the review itself, not off a shared "last answer"
@@ -93,5 +97,11 @@ const hasWhy = computed(() => {
         </div>
       </div>
     </div>
+    <QuestionReport
+      v-if="hostAddress !== undefined && review.questionKey && review.questionerType"
+      :host-address="hostAddress"
+      :questioner-type="review.questionerType"
+      :question-key="review.questionKey"
+    />
   </div>
 </template>

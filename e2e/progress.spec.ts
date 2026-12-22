@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { LESSON_TRACK as TRACK } from './support/candidate';
 
 /**
  * E80 and E81. Progress is kept on the server under this browser's id, so it
@@ -6,7 +7,6 @@ import { test, expect, type Page } from '@playwright/test';
  * after a return by an in-page link.
  */
 
-const TRACK = 'ai-assisted-developer';
 // The first lesson of How LLMs Work, in the topic Sampling & Reproducibility of five lessons.
 const FIRST_TOPIC_COUNT = '#branch-llm-fundamentals .branch__topic-count';
 
