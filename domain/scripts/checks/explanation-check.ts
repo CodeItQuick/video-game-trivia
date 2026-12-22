@@ -18,6 +18,18 @@ export function explanationKeyOf(raw: RawQuestion): string {
     return digest.slice(0, 12);
 }
 
+type ExplanationResult = { explanationKey: string; status: string };
+
+function resultsOf(file: string): ExplanationResult[] {
+    try {
+        const { results } = JSON.parse(readFileSync(file, 'utf8')) as { results?: ExplanationResult[] };
+        if (!Array.isArray(results)) {throw new TypeError('it has no list of results');}
+        return results;
+    } catch (error) {
+        throw new Error(`cannot read ${file}: ${(error as Error).message}`, { cause: error });
+    }
+}
+
 /**
 The status of each reviewed explanation, by its key, from each
 explanation-results.json under the folder. When two files disagree about one
@@ -29,7 +41,7 @@ export function explanationStatuses(reviewsFolder: string): Map<string, string> 
     const names = readdirSync(reviewsFolder, { recursive: true, encoding: 'utf8' });
     const resultFiles = names.filter(one => path.basename(one) === 'explanation-results.json');
     for (const name of resultFiles) {
-        const { results } = JSON.parse(readFileSync(path.join(reviewsFolder, name), 'utf8')) as { results: { explanationKey: string; status: string }[] };
+        const results = resultsOf(path.join(reviewsFolder, name));
         for (const { explanationKey, status } of results) {
             const known = statuses.get(explanationKey) ?? 'approved';
             statuses.set(explanationKey, known === 'approved' ? status : known);

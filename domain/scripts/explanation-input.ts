@@ -6,7 +6,7 @@
 // It writes explanations.json: each question with its key, its wrong answers, its
 // explanation and the ledger row of each claim. The file shows the correct answer.
 // So the script refuses a folder that holds a blind form while its blind review is
-// not recorded in results.json.
+// not recorded in results.json. A results.json of an earlier blind form does not count.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -33,13 +33,29 @@ function evidenceOf(claimId: string): Evidence {
     return { claimId, claim, grade, boundary };
 }
 
+/**
+The seed and the positions, which are the same in a blind form and in its results.
+*/
+function runOf(file: string): string {
+    type FormOrResults = { seed: string; questions?: { position: number }[]; results?: { position: number }[] };
+    const { seed, questions, results } = JSON.parse(readFileSync(file, 'utf8')) as FormOrResults;
+    const positions = (questions ?? results ?? []).map(one => one.position);
+    return [seed, ...positions].join(' ');
+}
+
+function isBlindReviewOpen(reviewFolder: string): boolean {
+    const blind = path.join(reviewFolder, 'blind.json');
+    const results = path.join(reviewFolder, 'results.json');
+    return existsSync(blind) && (!existsSync(results) || runOf(blind) !== runOf(results));
+}
+
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { out: { type: 'string' }, only: { type: 'string' } } });
 const bankFile = path.resolve(positionals[0] ?? '');
 if (!values.out || !bankFile.endsWith('.ts') || !existsSync(bankFile)) {
     fail('usage: npm run explanation-input -- <bank file> --out <folder> [--only 3,7]');
 }
 const folder = path.resolve(values.out);
-if (existsSync(path.join(folder, 'blind.json')) && !existsSync(path.join(folder, 'results.json'))) {
+if (isBlindReviewOpen(folder)) {
     fail(`${folder}: holds a blind review that is not recorded. Run reveal-reviews.mjs first, because explanations.json shows the key.`);
 }
 

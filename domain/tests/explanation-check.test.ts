@@ -93,6 +93,15 @@ describe('explanationStatuses', () => {
         expect([...statuses]).toEqual([]);
     });
 
+    it.each([
+        ['is not JSON', '{"results": ['],
+        ['has no list of results', '{}'],
+    ])('names the file when it %s', (_, text) => {
+        writeFileSync(path.join(root, 'explanation-results.json'), text);
+
+        expect(() => explanationStatuses(root)).toThrow(`cannot read ${path.join(root, 'explanation-results.json')}: `);
+    });
+
     it('keeps the status that is not approved when two files disagree, in each order', () => {
         record('bank/1', [{ explanationKey: 'one', status: 'approved' }, { explanationKey: 'two', status: 'blocked' }]);
         record('bank/2', [{ explanationKey: 'one', status: 'revise' }, { explanationKey: 'two', status: 'approved' }]);
