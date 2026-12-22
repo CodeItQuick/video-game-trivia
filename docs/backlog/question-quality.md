@@ -1073,7 +1073,12 @@ shared-id check limited to different files.
 ---
 
 ### QUIZ-1269 · The rewrite procedure misses three checks, and two graders pass a wrong report
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `intent-and-identity.md` and two graders. Section 4 has a row for
+a changed fact, and a `grep` that finds each ledger reference to a position. Section 6 uses it
+for a replacement, in each role. The `git show HEAD:./src/…` step ran from `domain/` and gave
+the key. A fresh agent applied graders 05 and 07 to four short submissions: each grader failed
+the wrong one and passed the correct one. The full evaluation did not run again.
 **Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
 (`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced
 each case.
@@ -2539,7 +2544,7 @@ one is written.
 | QUIZ-1266 | A material edit of the setup alone keeps the old key | E91 Learning Objectives and Question Intent | P1 |Yes |
 | QUIZ-1267 | The question check command is silent or wrong in five cases | E91 Learning Objectives and Question Intent | P2 |Yes |
 | QUIZ-1268 | Mutants of the question check pass its tests | E91 Learning Objectives and Question Intent | P3 |Yes |
-| QUIZ-1269 | The rewrite procedure misses three checks, and two graders pass a wrong report | E91 Learning Objectives and Question Intent | P3 | No |
+| QUIZ-1269 | The rewrite procedure misses three checks, and two graders pass a wrong report | E91 Learning Objectives and Question Intent | P3 |Yes |
 | QUIZ-1270 | Three gaps stay in the second reviewer brief and its counter | E95 Independent Question Clarity Review | P2 |Yes |
 | QUIZ-1272 | The reviewer brief is stricter on `keep` than its schema in two cases | E95 Independent Question Clarity Review | P3 | No |
 | QUIZ-1273 | The review counter keeps the last result in folder order, and not the newest | E95 Independent Question Clarity Review | P3 | No |

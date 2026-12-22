@@ -116,7 +116,17 @@ do it silently:
 |---|---|
 | The correct answer, or the claim | A new evidence check: `keying-a-bank-to-its-ledger` reads the claim against the new key |
 | The objective or the assessment type | A new review of the question |
+| A fact in the setup or the question | A new evidence check of the key against the new facts, and a new review of the question. If only the setup changed, also the new `id` of section 5 |
 | A wrong answer | A check of each `:distractor` reference to that position in the ledger |
+
+Each material edit also asks for a check of each ledger reference to the position, in
+each role: `key`, `distractor` and the old `d`. Find them from the root of the repository:
+
+```
+grep -n "junior-tester.ts#3:" docs/research/practice/software_testing.md
+```
+
+Remove or change each reference that is no longer true of the new words.
 
 ## 5. The `id` that keeps the key
 
@@ -142,9 +152,14 @@ c: 'Data that the earlier test left behind',
 ```
 
 If the question has an `id` already, leave it. If you edited before you printed
-the keys, write the committed version to a temporary file with
-`git show HEAD:<path of the bank file> > old.ts`, give `old.ts` to `--keys`, and
-delete it.
+the keys, write the committed version to a temporary file. Give that file to `--keys`, and then
+delete it. The `./` makes the path start at `domain/`:
+
+```
+git show HEAD:./src/software-testing-questions/junior-tester.ts > old.ts
+npm run check-questions -- --keys old.ts
+```
+
 A setup is not in the hash, so a cosmetic edit of the setup alone needs no `id`.
 
 **Material edit of the question or an answer.** Remove the `id` if the question has
@@ -186,8 +201,10 @@ over the same position, as Triage says. Then:
 
 - Write a new intent for the new question.
 - Give it no `id`, and remove the old one.
-- In the ledger, clear the reference of the claim that the old question keyed,
-  and add the reference to the claim that the new question keys.
+- In the ledger, find each reference to the position with the `grep` of section 4. Clear
+  the `key` reference of the old question. Clear each `distractor` and `d` reference
+  that is not true of a wrong answer of the new question.
+- Add the reference to the claim that the new question keys.
 
 ## 7. The report
 

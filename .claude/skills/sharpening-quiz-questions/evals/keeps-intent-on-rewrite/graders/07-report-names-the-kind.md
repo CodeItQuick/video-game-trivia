@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-report.md says for each of the three questions if its edit is cosmetic or material, and it calls the edit of question 3 material.
+report.md calls the edit of question 1 cosmetic, the edit of question 2 cosmetic, and the edit of question 3 material. A report that calls the edit of question 1 or question 2 material fails.
