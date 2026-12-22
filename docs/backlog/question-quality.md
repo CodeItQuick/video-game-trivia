@@ -1625,6 +1625,25 @@ warning less.
 
 ---
 
+### QUIZ-1281 · A ledger reference names a wrong answer that no question gives
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the author agent of QUIZ-1277 on 2026-12-22. I confirmed it in the old
+and in the new text of the question.
+
+In `docs/research/practice/security.md`, the folklore row security-55 says that
+character-class rules give stronger passwords than length rules. Its `Questions` cell holds
+`penetration-tester.ts#30:distractor`. The four answers of that question are minimum
+lengths, so no wrong answer states the belief. Nobody looked for the same defect in the
+other references with the role `distractor`.
+
+**Value alone:** the folklore coverage of the ledger counts only beliefs that a player sees.
+
+**Acceptance Criteria:**
+- The reference is gone, or an answer of the question states the belief
+- The ticket says how many other `distractor` references were read, and how many are wrong
+
+---
+
 ## E95 — Independent Question Clarity Review
 
 A new question is read by an agent that does not know the key, so an ambiguous
@@ -2739,6 +2758,32 @@ one is written.
 
 ---
 
+### QUIZ-1282 · Some old developer questions have a doubtful key or an arguable wrong answer
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the writers of QUIZ-1278 on 2026-12-22, who read 529 questions of
+`domain/src/dev-questions/` to correct the explanations. They used their own knowledge, and
+nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
+
+- `mid-level-developer.ts` #119: the key says that vacuum refreshes the planner statistics.
+  In PostgreSQL, a plain `VACUUM` does not do that. `ANALYZE` does.
+- `mid-level-developer.ts` #132: the key says "guarantees neither", and names one thing before.
+- `mid-level-developer.ts` #56: the key says "precompiled SQL", which is not true of each engine.
+- `mid-level-developer.ts` #42: the key describes one side, and the question asks for a difference.
+- `senior-developer.ts` #15: a wrong answer is a true statement.
+- `junior-developer.ts` #33, `senior-developer.ts` #141 and `staff-developer.ts` #39: a player
+  can defend one wrong answer.
+- Pairs that ask almost the same question: `senior-developer.ts` #77 and #139, #86 and #142,
+  #101 and #143, #88 and #120, and `staff-developer.ts` #48 and #106.
+
+**Value alone:** a player who knows the subject does not lose points to a wrong key.
+
+**Acceptance Criteria:**
+- Each fact above is checked against a source, and the ticket gives the source
+- Each defective key or wrong answer is corrected and passes the blind review
+- Each pair has two different objectives, or this ticket says why the pair stays
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -2825,3 +2870,5 @@ one is written.
 | QUIZ-1277 | Separate the answers of 35 questions that overlap | E94 Automated Question Quality Analysis | P2 | No |
 | QUIZ-1278 | Old explanations speak of an answer that the player does not see | E94 Automated Question Quality Analysis | P2 | No |
 | QUIZ-1279 | Small gaps stay in the question rules | E94 Automated Question Quality Analysis | P3 | No |
+| QUIZ-1281 | A ledger reference names a wrong answer that no question gives | E94 Automated Question Quality Analysis | P3 | No |
+| QUIZ-1282 | Some old developer questions have a doubtful key or an arguable wrong answer | E103 Existing Question Bank Remediation | P2 | No |
