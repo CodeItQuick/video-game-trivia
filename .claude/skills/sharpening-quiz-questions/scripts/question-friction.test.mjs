@@ -1,18 +1,16 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { frictionReasons } from './question-friction.mjs';
-import { question, REVIEW, runOn, words } from './test-support.mjs';
-import { loadBudgets } from './word-budgets.mjs';
+import { BUDGETS, question, REVIEW, runOn, words } from './test-support.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = join(HERE, 'question-friction.mjs');
 const EXAMPLES = join(HERE, '..', 'examples', 'formats.ts');
-const BUDGETS = loadBudgets();
 
 const BANK = `const questions = [
     {
@@ -45,6 +43,8 @@ const BANK = `const questions = [
 ];
 export default questions;
 `;
+
+const ANSWERS = "a: 'Runner bug', b: 'Timing jitter', c: 'Leftover data', e: 'Duplicate coverage'";
 
 const PARENT = mkdtempSync(join(tmpdir(), 'question-friction-'));
 after(() => rmSync(PARENT, { recursive: true, force: true }));
@@ -82,8 +82,46 @@ test('a short-form question sentence of 11 words is a flag', () => {
     ]);
 });
 
+test('a short-form question sentence of 10 words has no reason', () => {
+    assert.deepEqual(frictionReasons(question({ question: words(10) }), BUDGETS), []);
+});
+
+test('a standard question sentence of 25 words has no reason', () => {
+    assert.deepEqual(frictionReasons(question({ format: 'standard', question: words(25) }), BUDGETS), []);
+});
+
+test('a standard question sentence of 26 words is a flag', () => {
+    assert.deepEqual(frictionReasons(question({ format: 'standard', question: words(26) }), BUDGETS), [
+        { level: 'flag', text: 'stem is 26w (max 25)' },
+    ]);
+});
+
 test('a standard question sentence of 11 words has no reason', () => {
     assert.deepEqual(frictionReasons(question({ format: 'standard', question: words(11) }), BUDGETS), []);
+});
+
+test('a short-form question of 10 words with no setup has no reason', () => {
+    assert.deepEqual(frictionReasons(question({ setup: '', question: words(10) }), BUDGETS), []);
+});
+
+test('a standard question at the limit with no setup has no reason', () => {
+    assert.deepEqual(frictionReasons(question({ format: 'standard', setup: '', question: words(12) }), BUDGETS), []);
+});
+
+test('a standard question past the limit with no setup is flagged as a scenario in the stem', () => {
+    assert.deepEqual(frictionReasons(question({ format: 'standard', setup: '', question: words(13) }), BUDGETS), [
+        { level: 'flag', text: 'no setup, stem carries the scenario (13w)' },
+    ]);
+});
+
+test('a scenario question at the limit with no setup has no reason', () => {
+    assert.deepEqual(frictionReasons(question({ format: 'scenario', setup: '', question: words(14) }), BUDGETS), []);
+});
+
+test('a scenario question past the limit with no setup is flagged as a scenario in the stem', () => {
+    assert.deepEqual(frictionReasons(question({ format: 'scenario', setup: '', question: words(15) }), BUDGETS), [
+        { level: 'flag', text: 'no setup, stem carries the scenario (15w)' },
+    ]);
 });
 
 test('a long question sentence with no setup is flagged as a scenario in the stem', () => {
@@ -118,6 +156,106 @@ test('the command exits 1 on a flag', () => {
 
     assert.equal(run.status, 1);
     assert.equal(run.stdout.trimEnd().split('\n').at(-1), '1/3 questions flagged, 0 with a warning only, 0 with a recorded exception');
+});
+
+test('the command exits 0 on a flag that has a recorded exception', () => {
+    const exceptions = [{ file: 'junior.ts', question: 'What is the most likely cause?', reason: 'the dates are necessary' }];
+    const run = runOn(SCRIPT, BANK.replace('Your test passes alone. In the suite it fails.', words(36)), PARENT, { ...BUDGETS, exceptions });
+
+    assert.equal(run.status, 0);
+    assert.match(run.stdout, /excepted \(the dates are necessary\): setup is 36w/);
+    assert.equal(run.stdout.trimEnd().split('\n').at(-1), '0/3 questions flagged, 0 with a warning only, 1 with a recorded exception');
+});
+
+test('the command exits 2 on an exception with no reason, and prints one line', () => {
+    const exceptions = [{ file: 'junior.ts', question: 'What is the most likely cause?', reason: '' }];
+    const run = runOn(SCRIPT, BANK, PARENT, { ...BUDGETS, exceptions });
+
+    assert.equal(run.status, 2);
+    assert.equal(run.stdout, '');
+    assert.match(run.stderr, /^\S.*budgets\.json: the exception for 'What is the most likely cause\?' in junior\.ts has no reason\n$/);
+});
+
+test('the command flags a standard question of 20 words with no setup, with the budgets of the skill', () => {
+    const file = join(mkdtempSync(join(PARENT, 'bank-')), 'junior.ts');
+    writeFileSync(file, `export default [{ format: 'standard', question: '${words(20)}', ${ANSWERS} }];`);
+    const run = spawnSync(process.execPath, [SCRIPT, file], { encoding: 'utf8' });
+
+    assert.equal(run.status, 1);
+    assert.match(run.stdout, /no setup, stem carries the scenario \(20w\)/);
+});
+
+// QUIZ-1258. The parser of lines skipped each of these inputs, or gave it a wrong count.
+// A row of the table holds the number, the format, and the words of the setup, the question and the total.
+
+test('the command counts an answer in backticks', () => {
+    const run = runOn(SCRIPT, "export default [{ question: 'Why?', a: `Runner bug`, b: 'Timing jitter', c: 'Leftover data', e: 'Duplicate coverage' }];", PARENT);
+
+    assert.match(run.stdout, /^ {2} 1 +short +0 +1 +9$/m);
+});
+
+test('the command counts a question in backticks', () => {
+    const run = runOn(SCRIPT, `export default [{ question: \`Why does it fail?\`, ${ANSWERS} }];`, PARENT);
+
+    assert.match(run.stdout, /^ {2} 1 +short +0 +4 +12$/m);
+});
+
+test('the command counts an answer with a comment after it', () => {
+    const run = runOn(SCRIPT, "export default [{\n question: 'Why?',\n a: 'Runner bug', // not the runner\n b: 'Timing jitter',\n c: 'Leftover data',\n e: 'Duplicate coverage',\n}];", PARENT);
+
+    assert.match(run.stdout, /^ {2} 1 +short +0 +1 +9$/m);
+});
+
+test('the command reads a format with `as const`', () => {
+    const run = runOn(SCRIPT, `export default [{ format: 'scenario' as const, question: 'Why?', ${ANSWERS} }];`, PARENT);
+
+    assert.match(run.stdout, /^ {2} 1 +scenario +0 +1 +9$/m);
+});
+
+test('the command reads a format with a comment after it', () => {
+    const run = runOn(SCRIPT, `export default [{\n format: 'scenario', // a workplace case\n question: 'Why?',\n ${ANSWERS},\n}];`, PARENT);
+
+    assert.match(run.stdout, /^ {2} 1 +scenario +0 +1 +9$/m);
+});
+
+test('the command counts each line of a setup that continues with a plus sign', () => {
+    const run = runOn(SCRIPT, `export default [{\n format: 'scenario',\n setup: '${words(20)} '\n  + '${words(20)} '\n  + '${words(20)}',\n question: 'Why?',\n ${ANSWERS},\n}];`, PARENT);
+
+    assert.match(run.stdout, /^ {2} 1 +scenario +60 +1 +69$/m);
+});
+
+test('the command gives a format to its own question when two questions share a line', () => {
+    const run = runOn(SCRIPT, `export default [{\n question: 'Why?', ${ANSWERS},\n}, { format: 'scenario',\n question: 'Why?', ${ANSWERS},\n}];`, PARENT);
+
+    assert.match(run.stdout, /^ {2} 1 +short +0 +1 +9\n {3}2 +scenario +0 +1 +9$/m);
+});
+
+test('the command gives a setup below its question to that question', () => {
+    const run = runOn(SCRIPT, `export default [{\n question: 'Why?',\n setup: 'It fails.',\n ${ANSWERS},\n}, {\n question: 'Why?',\n ${ANSWERS},\n}];`, PARENT);
+
+    assert.match(run.stdout, /^ {2} 1 +short +2 +1 +11\n {3}2 +short +0 +1 +9$/m);
+});
+
+test('the command exits 2 on a setup that is not a text, and names the file and the question in one line', () => {
+    const run = runOn(SCRIPT, `export default [{ question: 'Why?', ${ANSWERS} }, { setup: 42, question: 'Why?', ${ANSWERS} }];`, PARENT);
+
+    assert.equal(run.status, 2);
+    assert.equal(run.stdout, '');
+    assert.match(run.stderr, /^cannot read .*junior\.ts: question #2 has a setup that is not a text\n$/);
+});
+
+test('the command exits 2 on a setup that names an unknown constant, and names the file in one line', () => {
+    const run = runOn(SCRIPT, `export default [{ setup: SETUP, question: 'Why?', ${ANSWERS} }];`, PARENT);
+
+    assert.equal(run.status, 2);
+    assert.match(run.stderr, /^cannot read .*junior\.ts: SETUP is not defined\n$/);
+});
+
+test('the command flags a format with the name of an object property', () => {
+    const run = runOn(SCRIPT, `export default [{ format: 'constructor', question: 'Why?', ${ANSWERS} }];`, PARENT);
+
+    assert.equal(run.status, 1);
+    assert.match(run.stdout, /unknown format 'constructor'/);
 });
 
 test('the command exits 2 on a question that it cannot read, and names the file', () => {

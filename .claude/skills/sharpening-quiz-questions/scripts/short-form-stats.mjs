@@ -5,6 +5,8 @@
 //   node scripts/short-form-stats.mjs domain/src/software-testing-questions
 //   node scripts/short-form-stats.mjs domain/src/software-testing-questions/junior-tester.ts
 //
+// A second argument names another budget file, in place of word-budgets.json.
+//
 // Exits 1 when any question is flagged, so it can gate a commit. A warning does
 // not change the exit code.
 //
@@ -20,12 +22,11 @@
 
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { banksForGate } from '../../../../domain/scripts/read-bank.mjs';
-import { answerReasons, DISPLAYED, exceptionFor, formatOf, loadBudgets, sortReasons, wordCount } from './word-budgets.mjs';
+import { answerReasons, DISPLAYED, exceptionFor, formatOf, readGateInput, sortReasons, wordCount } from './word-budgets.mjs';
 
 // Imperative verbs the "next move" format opens with. Hand-maintained: a word
-// missing from here reads as a noun phrase, which is why a 3/3 split is
-// reported as unclassified rather than flagged.
+// missing from here reads as a noun phrase, so a mixed-shape flag on two actions
+// can mean that this list is short.
 //
 // Words that are both verb and noun in this domain are deliberately absent:
 // `mock`, `stub`, `fake`, `spy`, `test`, `cover`. The noun reading dominates in
@@ -127,8 +128,8 @@ function synonymPairs(options) {
     return pairs;
 }
 
-// The minority side of a category split, when it is small enough to be a real
-// outlier. A 2/2 split means the verb list is short, not that the bank is wrong.
+// The minority side of a category split. A 2/2 split is a flag too, and it can mean
+// that the verb list is short.
 function categorySplit(options) {
     const byClass = new Map();
     for (const [letter, value] of Object.entries(options)) {
@@ -229,10 +230,10 @@ function nearDuplicates(seen) {
 function main(argv) {
     const target = argv[2];
     if (!target) {
-        console.error('usage: node short-form-stats.mjs <file.ts|dir>');
+        console.error('usage: node short-form-stats.mjs <file.ts|dir> [budgets.json]');
         return 2;
     }
-    const budgets = loadBudgets();
+    const { banks, budgets } = readGateInput(target, argv[3]);
     let flagged = 0;
     let warned = 0;
     let excepted = 0;
@@ -240,7 +241,7 @@ function main(argv) {
     /** Every question seen, so the near-duplicate pass can compare across files. */
     const seen = [];
 
-    for (const { file, questions } of banksForGate(target)) {
+    for (const { file, questions } of banks) {
         questions.forEach((q, i) => {
             total++;
             seen.push({ file: path.basename(file), index: i + 1, q, words: meaningfulWords(q) });
