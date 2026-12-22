@@ -1313,7 +1313,9 @@ file, its question and its field.
 
 ### QUIZ-1214 · Read every bank through one reader
 **Type:** Refactor | **Priority:** P0
-**Depends on:** QUIZ-1166
+**Dependency removed on 2026-12-22.** The user decided to build the reader before
+QUIZ-1166 moves the banks to `content/`. The reader keeps the bank folder in one place,
+so the move changes one line of it.
 **Discovered by:** a search of the skill scripts on 2026-12-21, for section E94.1
 of the user's specification. `option-parallelism.mjs`, `question-friction.mjs` and
 `short-form-stats.mjs` each define `parseQuestions`.
