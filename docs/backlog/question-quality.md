@@ -524,6 +524,30 @@ number.
 - A result with too few answers is reported as inconclusive
 - No factual regression is confirmed, and answer leakage does not rise
 
+### QUIZ-1283 · Rare inputs still get a wrong result from the question tools
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the adversarial review of 2026-12-22 for the last tickets of E89, E90, E93, E94
+and E95. Fresh agents reproduced each case. No present skill, question or review has one, except
+that a reviewer can meet the last case. `docs/notes/2026-12-22-last-tickets-adversarial-review.md`
+holds the list with the other findings.
+
+- `validate-question-skills.mjs` reports valid YAML: a comment on its own line, `description: >- # folded`,
+  `description: >2`, `metadata: {author: team}`, `m: {}`, and a list whose items are not indented.
+- Seven mutants of that script pass its tests: the fence type check, the leading `{` before a slot, the `''`
+  escape, the backslash escape, `~|null`, the comment after a flow list, and `?` at the end of a path.
+- QQ032 is silent on "The correct answer is c", "B is wrong", `Option "b"`, "Option b's value",
+  "Distractor d" and "This near miss".
+- A second budget file with no `maxWithNoSetup` turns that check off with no error.
+- The last paragraph of `reviewer-brief.md` asks for `resolvedBy` where `review-schema.mjs` does not,
+  and permits an empty one where the schema rejects it. A correction needs a new version of the brief
+  and a new measurement.
+
+**Value alone:** a tool gives no false problem and no false pass on an input that the next author writes.
+
+**Acceptance Criteria:**
+- Each case has a test, or the ticket says why the case stays
+- A change of the brief has a new version, and the ten corrected fixtures have a run with it
+
 ---
 
 ## E90 — Improve Question Readability and Natural Language
@@ -1587,7 +1611,14 @@ be defective.
 ---
 
 ### QUIZ-1277 · Separate the answers of 35 questions that overlap
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** The 35 questions have new text in 28 bank files, and QQ002 gives no Error with
+no accepted exception. Each one keeps its position, tier, topic tags and first claim, and
+passes the blind, evidence scope, explanation and objective reviews
+(`docs/question-quality/reviews/`). One criterion is not met: each objective changed. The
+first drafts kept the objective, and the blind review rejected all 35, because nobody can
+reason to the number of an unknown study. `docs/notes/2026-12-22-quiz-1277-objectives.md`
+gives each old and new objective. It also says that 30 of the 35 are probably easy.
 **Depends on:** QUIZ-1216
 **Discovered by:** rule QQ002 on 2026-12-22, on all 11,345 bank questions. I read the
 results, and each overlap is true. The review of E94 found the 35th.
@@ -1683,7 +1714,11 @@ warning less.
 ---
 
 ### QUIZ-1281 · A ledger reference names a wrong answer that no question gives
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** The reference is correct now, because the rewrite of QUIZ-1277 gave the
+question a wrong answer that states the belief. All 1,381 references with the role
+`distractor` were read: 129 are wrong and 63 are doubtful
+(`docs/notes/2026-12-22-distractor-references.md`). QUIZ-1284 holds their correction.
 **Discovered by:** the author agent of QUIZ-1277 on 2026-12-22. I confirmed it in the old
 and in the new text of the question.
 
@@ -1692,6 +1727,11 @@ character-class rules give stronger passwords than length rules. Its `Questions`
 `penetration-tester.ts#30:distractor`. The four answers of that question are minimum
 lengths, so no wrong answer states the belief. Nobody looked for the same defect in the
 other references with the role `distractor`.
+
+**Narrowed on 2026-12-22.** QUIZ-1277 rewrote the question, and one wrong answer now says that
+strong passwords need a digit and a symbol. So the reference is correct. The same rewrite made
+`senior.ts#83:distractor` of ai_security-84 wrong, and I removed it. I read the four `distractor`
+references to the 35 questions of QUIZ-1277. The other two are correct. Nobody read the rest.
 
 **Value alone:** the folklore coverage of the ledger counts only beliefs that a player sees.
 
@@ -2823,6 +2863,22 @@ one is written.
 
 ---
 
+### QUIZ-1284 · 129 ledger references name a belief that no wrong answer states
+**Type:** Bug | **Priority:** P2
+**Discovered by:** QUIZ-1281 on 2026-12-22. Six fresh agents read the 1,381 references with the role
+`distractor`, and `docs/notes/2026-12-22-distractor-references.md` lists the 129 wrong ones and 63
+doubtful ones. The citation generator shows these references to the player, so a player can read the
+evidence against a belief that no answer of the question gave. The reference also counts as folklore
+coverage of the claim. Only one reader read each reference, so the list is not final.
+
+**Value alone:** the evidence after an answer corrects a belief that the question gave to the player.
+
+**Acceptance Criteria:**
+- A second fresh reader reads each listed reference, and a disagreement gets a decision with a reason
+- Each reference that both readers call wrong is gone, or a new wrong answer states the belief
+- A belief that the setup states has a written rule: the ledger README says if it counts
+- The ledger validator and `npm run check:citations` pass
+
 ### QUIZ-1282 · Some old developer questions have a doubtful key or an arguable wrong answer
 **Type:** Bug | **Priority:** P2
 **Discovered by:** the writers of QUIZ-1278 on 2026-12-22, who read 529 questions of
@@ -2937,8 +2993,10 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1273 | The review counter keeps the last result in folder order, and not the newest | E95 Independent Question Clarity Review | P3 | Yes |
 | QUIZ-1274 | The reviewer brief accepts two clearly wrong answers, and the writing rules do not | E95 Independent Question Clarity Review | P2 | Yes |
 | QUIZ-1276 | Four corrected fixtures have fewer than two credible wrong answers | E95 Independent Question Clarity Review | P2 | Yes |
-| QUIZ-1277 | Separate the answers of 35 questions that overlap | E94 Automated Question Quality Analysis | P2 | No |
+| QUIZ-1277 | Separate the answers of 35 questions that overlap | E94 Automated Question Quality Analysis | P2 | Yes |
 | QUIZ-1278 | Old explanations speak of an answer that the player does not see | E94 Automated Question Quality Analysis | P2 | Yes |
 | QUIZ-1279 | Small gaps stay in the question rules | E94 Automated Question Quality Analysis | P3 | Yes |
-| QUIZ-1281 | A ledger reference names a wrong answer that no question gives | E94 Automated Question Quality Analysis | P3 | No |
+| QUIZ-1281 | A ledger reference names a wrong answer that no question gives | E94 Automated Question Quality Analysis | P3 | Yes |
 | QUIZ-1282 | Some old developer questions have a doubtful key or an arguable wrong answer | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1283 | Rare inputs still get a wrong result from the question tools | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1284 | 129 ledger references name a belief that no wrong answer states | E103 Existing Question Bank Remediation | P2 | No |
