@@ -36,9 +36,12 @@ review that asks for new words sends the question back to step 4.
 | 6 | `reviewing-question-clarity` | The blind review of a question | The blind form of a question, with no key | A review with a verdict: keep, reword, replace or escalate | The review itself | Step 4 for a reword, or the end |
 
 `reviewing-question-clarity` gives each question to a fresh agent that does not
-know the key. QUIZ-1222 made it. After the key is revealed, a second agent compares
-the objective that the reviewer inferred with the `intent` of the question. The
-reviews are in `docs/question-quality/reviews/`.
+know the key. A question gets a second blind review when the first answer is not the
+key, when the question fails, or when the first review escalates it or states a factual
+defect. A conflict between the two reviews gets an investigation. Its result is a
+blocked question, a cleared question, or a question for the user. Then another agent
+compares the objective that the reviewer inferred with the `intent` of the question.
+The reviews are in `docs/question-quality/reviews/`.
 
 `adding-a-quiz` is not on this route. It wires a bank into the app, and it does
 not change a question.

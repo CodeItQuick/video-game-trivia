@@ -18,8 +18,8 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { reveal } from './reveal-reviews.mjs';
-import { readEach, readReviews, schemaProblems } from './review-schema.mjs';
+import { readRecorded } from './reveal-reviews.mjs';
+import { readEach, schemaProblems } from './review-schema.mjs';
 
 export const OBJECTIVE_PROMPT_VERSION = 'objective-brief-1';
 // Rule QQ030: a question that tests one of these by accident.
@@ -104,16 +104,8 @@ function save(file, value) {
 
 /** The pairs of a folder, from reviews that did not change after results.json recorded them. */
 function pairsOf(folder) {
-    const resultsFile = join(folder, 'results.json');
-    if (!existsSync(resultsFile)) {
-        fail([`${resultsFile}: does not exist. Run reveal-reviews.mjs first, so that each blind review is recorded.`]);
-    }
-    const { blind, reviews, problems } = readReviews(folder);
+    const { blind, key, reviews, problems } = readRecorded(folder);
     if (problems.length > 0) fail(problems);
-    const key = JSON.parse(readFileSync(join(folder, 'key.json'), 'utf8'));
-    if (!isDeepStrictEqual(JSON.parse(readFileSync(resultsFile, 'utf8')).results, reveal(blind, key, reviews))) {
-        fail([`${resultsFile}: does not agree with the reviews. Run reveal-reviews.mjs again.`]);
-    }
     return { bank: blind.bank, file: blind.file, ...objectivePairs(blind, key, reviews) };
 }
 

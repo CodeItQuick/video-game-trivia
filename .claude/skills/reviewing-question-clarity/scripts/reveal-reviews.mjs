@@ -8,12 +8,13 @@
 // disk before the key is revealed. It writes results.json to the folder.
 //
 // The second form reads each results.json under the root, and prints the counts
-// by bank, by topic and by defect category.
+// by bank, by topic and by defect category, apart for each version of the brief.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { contextFailures, readReviews } from './review-schema.mjs';
+import { isDeepStrictEqual } from 'node:util';
+import { contextFailures, defensibleAnswers, PROMPT_VERSION, readReviews } from './review-schema.mjs';
 
 /** One result row for each reviewed question: the review, joined to the key. */
 export function reveal(blind, key, reviews) {
@@ -28,8 +29,9 @@ export function reveal(blind, key, reviews) {
             selectedAnswer: review.selectedAnswer,
             selectedSlot: entry.slots[review.selectedAnswer],
             agreesWithKey: review.selectedAnswer === entry.correct,
-            keyIsDefensible: review.defensibleAnswers.includes(entry.correct),
-            defensibleCount: review.defensibleAnswers.length,
+            keyIsDefensible: defensibleAnswers(review).includes(entry.correct),
+            defensibleCount: defensibleAnswers(review).length,
+            strongestCompetitor: review.strongestCompetitor,
             confidence: review.confidence,
             verdict: review.verdict,
             contextFailures: contextFailures(review),
@@ -39,6 +41,35 @@ export function reveal(blind, key, reviews) {
             categories: [...new Set(review.findings.map(finding => finding.category))].sort(),
         };
     });
+}
+
+/** The reasons that a question needs a second blind review. QUIZ-1224. Empty when it needs none. */
+export function secondReviewReasons(row) {
+    return [
+        ...(row.agreesWithKey ? [] : ['the answer is not the key']),
+        ...(row.contextFailures.length > 0 ? ['the question fails'] : []),
+        ...(row.verdict === 'escalate' ? ['the verdict is escalate'] : []),
+        ...(row.categories.includes('factual-correctness') ? ['a finding states a factual defect'] : []),
+    ];
+}
+
+/**
+ * The files of a folder whose first reviews are recorded, or the problems. A review
+ * that changed after results.json recorded it is a problem.
+ */
+export function readRecorded(folder) {
+    const resultsFile = join(folder, 'results.json');
+    if (!existsSync(resultsFile)) {
+        return { problems: [`${resultsFile}: does not exist. Run reveal-reviews.mjs first, so that each blind review is recorded.`] };
+    }
+    const { blind, reviews, problems } = readReviews(folder);
+    if (problems.length > 0) return { problems };
+    const key = JSON.parse(readFileSync(join(folder, 'key.json'), 'utf8'));
+    const rows = reveal(blind, key, reviews);
+    if (!isDeepStrictEqual(JSON.parse(readFileSync(resultsFile, 'utf8')).results, rows)) {
+        return { problems: [`${resultsFile}: does not agree with the reviews. Run reveal-reviews.mjs again.`] };
+    }
+    return { blind, key, reviews, rows, problems: [] };
 }
 
 function tally(rows, namesOf) {
@@ -61,6 +92,16 @@ export function counts(rows) {
         byTopic: tally(rows, row => row.tags),
         byCategory: tally(rows, row => row.categories),
     };
+}
+
+/** The rows of result files, by the version of the brief. A question counts one time in each version. */
+export function rowsByVersion(files) {
+    const versions = {};
+    for (const { promptVersion, results } of files) {
+        versions[promptVersion] ??= new Map();
+        for (const row of results) versions[promptVersion].set(`${row.bank}/${row.file} ${row.questionKey}`, row);
+    }
+    return Object.fromEntries(Object.entries(versions).map(([version, rows]) => [version, [...rows.values()]]));
 }
 
 function printCounts(rows) {
@@ -87,9 +128,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         process.exit(1);
     }
     if (first === '--count') {
-        const rows = resultFilesUnder(resolve(folder)).flatMap(file => JSON.parse(readFileSync(file, 'utf8')).results);
-        console.log(`${rows.length} reviewed question(s) under ${folder}`);
-        printCounts(rows);
+        const files = resultFilesUnder(resolve(folder)).map(file => JSON.parse(readFileSync(file, 'utf8')));
+        for (const [version, rows] of Object.entries(rowsByVersion(files))) {
+            console.log(`\n${version}: ${rows.length} reviewed question(s) under ${folder}`);
+            printCounts(rows);
+        }
         process.exit(0);
     }
     const { blind, reviews, problems } = readReviews(resolve(folder));
@@ -100,7 +143,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
     const key = JSON.parse(readFileSync(join(folder, 'key.json'), 'utf8'));
     const results = reveal(blind, key, reviews);
-    writeFileSync(join(folder, 'results.json'), JSON.stringify({ bank: blind.bank, file: blind.file, seed: blind.seed, results }, undefined, 2) + '\n');
+    writeFileSync(join(folder, 'results.json'), JSON.stringify({ bank: blind.bank, file: blind.file, seed: blind.seed, promptVersion: PROMPT_VERSION, results }, undefined, 2) + '\n');
     for (const row of results) {
         const answer = row.agreesWithKey ? 'the key' : `slot ${row.selectedSlot}, not the key`;
         console.log(`#${row.position}  ${row.verdict.padEnd(8)}  chose ${answer}  ${row.categories.join(', ')}`);
@@ -109,4 +152,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         if (row.answerableWithoutKnowledge) console.log('      a person who does not know the subject can pick this answer');
     }
     printCounts(results);
+    const unsettled = results.filter(row => secondReviewReasons(row).length > 0);
+    console.log(`\n${unsettled.length} question(s) need a second review`);
+    for (const row of unsettled) console.log(`  #${row.position}: ${secondReviewReasons(row).join(', ')}`);
 }

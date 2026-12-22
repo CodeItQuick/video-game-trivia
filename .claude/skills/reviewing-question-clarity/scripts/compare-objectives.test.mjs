@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { comparisonProblems, objectivePairs, objectiveResults } from './compare-objectives.mjs';
+import { defending, defense, VALID } from './review.fixture.mjs';
 
 const SCRIPT = fileURLToPath(new URL('./compare-objectives.mjs', import.meta.url));
 const REVEAL = fileURLToPath(new URL('./reveal-reviews.mjs', import.meta.url));
@@ -34,25 +35,13 @@ const KEY = {
     ],
 };
 const REVIEW = {
+    ...VALID,
     questionKey: 'first',
-    promptVersion: 'reviewer-brief-2',
-    paraphrase: 'Why does the test fail only in the suite?',
     inferredObjective: 'Find state that one test leaves for the next.',
-    givenInformation: [],
-    missingContext: [],
-    explanationOnly: [],
     selectedAnswer: 'B',
     selectedReason: 'Only leftover data depends on the order.',
-    confidence: 0.9,
-    answerableWithoutKnowledge: false,
-    defensibleAnswers: ['B'],
-    assumptions: [],
-    otherReadings: [],
-    wrongAnswerConditions: [],
-    secondReadWords: [],
-    answerShownByForm: '',
-    findings: [],
-    verdict: 'keep',
+    answerDefenses: defending(defense('B', 'defensible'), defense('D')),
+    strongestCompetitor: 'A',
 };
 const REVIEWS = { 3: REVIEW, 4: { ...REVIEW, questionKey: 'second' } };
 const PAIR = {
@@ -242,7 +231,7 @@ test('the count of reveal-reviews.mjs does not read objective-results.json', () 
     const { status, stdout } = spawnSync(process.execPath, [REVEAL, '--count', root], { encoding: 'utf8' });
 
     assert.equal(status, 0);
-    assert.match(stdout, /^2 reviewed question\(s\)/);
+    assert.match(stdout, /^\nreviewer-brief-4: 2 reviewed question\(s\)/);
 });
 
 test('the check fails when a comparison is missing', () => {

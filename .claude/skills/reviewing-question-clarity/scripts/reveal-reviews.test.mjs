@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { counts, reveal } from './reveal-reviews.mjs';
+import { counts, reveal, rowsByVersion, secondReviewReasons } from './reveal-reviews.mjs';
+import { defense, VALID } from './review.fixture.mjs';
 
 const BLIND = { bank: 'demo-questions', file: 'junior.ts', seed: '7' };
 const KEY = {
@@ -11,15 +12,16 @@ const KEY = {
 };
 const finding = category => ({ category });
 const REVIEWS = {
-    3: { selectedAnswer: 'D', defensibleAnswers: ['D'], confidence: 0.9, verdict: 'keep', assumptions: [], otherReadings: [], wrongAnswerConditions: [], inferredObjective: 'Diagnose shared state.', answerableWithoutKnowledge: false, findings: [] },
+    3: { ...VALID, inferredObjective: 'Diagnose shared state.' },
     4: {
+        ...VALID,
         selectedAnswer: 'A',
-        defensibleAnswers: ['A', 'C'],
+        answerDefenses: [defense('A', 'defensible'), defense('B'), defense('C', 'defensible', { resolvedBy: 'Name the metric.' }), defense('D')],
+        strongestCompetitor: 'C',
         confidence: 0.4,
         verdict: 'reword',
         assumptions: [{ text: 'The API is new.', kind: 'missing', changesAnswer: true, resolvedBy: 'The training cutoff.' }],
         otherReadings: [{ reading: 'Which line runs first?', answer: 'B', resolvedBy: 'Name the metric.' }],
-        wrongAnswerConditions: [],
         inferredObjective: 'Read a coverage report.',
         answerableWithoutKnowledge: true,
         findings: [finding('sufficient-information'), finding('comprehension'), finding('comprehension')],
@@ -40,6 +42,7 @@ test('a review that picks the correct label agrees with the key', () => {
         agreesWithKey: true,
         keyIsDefensible: true,
         defensibleCount: 1,
+        strongestCompetitor: 'B',
         confidence: 0.9,
         verdict: 'keep',
         contextFailures: [],
@@ -64,9 +67,13 @@ test('a review that picks a wrong label names its slot, and each category one ti
         agreesWithKey: false,
         keyIsDefensible: true,
         defensibleCount: 2,
+        strongestCompetitor: 'C',
         confidence: 0.4,
         verdict: 'reword',
-        contextFailures: [{ reason: 'assumption-missing', text: 'The API is new.', resolvedBy: 'The training cutoff.' }],
+        contextFailures: [
+            { reason: 'assumption-missing', text: 'The API is new.', resolvedBy: 'The training cutoff.' },
+            { reason: 'second-answer', text: 'C: The facts decide on C.', resolvedBy: 'Name the metric.' },
+        ],
         otherReadings: [{ reading: 'Which line runs first?', answer: 'B', resolvedBy: 'Name the metric.' }],
         inferredObjective: 'Read a coverage report.',
         answerableWithoutKnowledge: true,
@@ -75,7 +82,7 @@ test('a review that picks a wrong label names its slot, and each category one ti
 });
 
 test('a review that does not defend the key says so', () => {
-    const reviews = { ...REVIEWS, 4: { ...REVIEWS[4], defensibleAnswers: ['A'] } };
+    const reviews = { ...REVIEWS, 4: { ...REVIEWS[4], answerDefenses: [defense('A', 'defensible'), defense('B'), defense('C'), defense('D')] } };
 
     const [, row] = reveal(BLIND, KEY, reviews);
 
@@ -101,4 +108,32 @@ test('the counts are by bank, by topic and by defect category', () => {
 
 test('no row gives empty counts', () => {
     assert.deepEqual(counts([]), { byBank: {}, byTopic: {}, byCategory: {} });
+});
+
+const CLEAR = { agreesWithKey: true, contextFailures: [], verdict: 'reword', categories: ['comprehension'] };
+
+test('a clear review that agrees with the key needs no second review', () => {
+    assert.deepEqual(secondReviewReasons(CLEAR), []);
+});
+
+test('each conflict or ambiguity of a review is a reason for a second review', () => {
+    const row = { agreesWithKey: false, contextFailures: [{}], verdict: 'escalate', categories: ['factual-correctness'] };
+
+    assert.deepEqual(secondReviewReasons(row), [
+        'the answer is not the key', 'the question fails', 'the verdict is escalate', 'a finding states a factual defect',
+    ]);
+});
+
+test('a question counts one time in each version of the brief, with its last row', () => {
+    const row = { bank: 'demo-questions', file: 'junior.ts', questionKey: 'first' };
+    const files = [
+        { promptVersion: 'reviewer-brief-2', results: [row] },
+        { promptVersion: 'reviewer-brief-4', results: [{ ...row, verdict: 'reword' }, { ...row, questionKey: 'second' }] },
+        { promptVersion: 'reviewer-brief-4', results: [{ ...row, verdict: 'keep' }] },
+    ];
+
+    assert.deepEqual(rowsByVersion(files), {
+        'reviewer-brief-2': [row],
+        'reviewer-brief-4': [{ ...row, verdict: 'keep' }, { ...row, questionKey: 'second' }],
+    });
 });

@@ -3,31 +3,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
+import { defending, defense, VALID } from './review.fixture.mjs';
 import { contextFailures, readReviews, reviewProblems } from './review-schema.mjs';
 
-const QUESTION = { position: 3, questionKey: 'Ejt4I3JOPmor' };
-
-const VALID = {
-    questionKey: 'Ejt4I3JOPmor',
-    promptVersion: 'reviewer-brief-2',
-    paraphrase: 'A test fails only when it runs after one other test. Why?',
-    inferredObjective: 'Diagnose state that one test leaves for the next test.',
-    givenInformation: ['The test passes alone', 'It fails after test_create_user'],
-    missingContext: [],
-    explanationOnly: [],
-    selectedAnswer: 'D',
-    selectedReason: 'Only leftover data explains a failure that depends on the order.',
-    confidence: 0.9,
-    answerableWithoutKnowledge: false,
-    defensibleAnswers: ['D'],
-    assumptions: [],
-    otherReadings: [],
-    wrongAnswerConditions: [],
-    secondReadWords: [],
-    answerShownByForm: '',
-    findings: [],
-    verdict: 'keep',
-};
+const QUESTION = { position: 3, questionKey: 'Ejt4I3JOPmor', question: 'What is the cause?' };
+const COMPARING = { ...QUESTION, question: 'What is the most likely cause?' };
 
 const FINDING = {
     part: 'setup',
@@ -38,13 +18,8 @@ const FINDING = {
 };
 
 const MISSING = { text: 'The two tests share a database.', kind: 'missing', changesAnswer: true, resolvedBy: 'Say which database each test uses.' };
-const SECOND = {
-    answer: 'B',
-    circumstances: 'The two tests run at the same time.',
-    fitsScenario: true,
-    equallyDefensible: true,
-    resolvedBy: 'Say that the tests run one after the other.',
-};
+const SECOND = defense('B', 'defensible', { reason: 'Two tests at the same time also give this failure.', resolvedBy: 'Say that the tests run one after the other.' });
+const UNDECIDED = { word: 'most likely', decidedBy: 'how often each cause occurs', isStated: false, changesAnswer: true, resolvedBy: 'Say what the log shows.' };
 
 function write(root, path, text) {
     mkdirSync(dirname(join(root, path)), { recursive: true });
@@ -129,9 +104,9 @@ test('a text of spaces only is a problem', () => {
 });
 
 test('a list that is a string is a problem', () => {
-    const review = { ...VALID, missingContext: 'the training cutoff' };
+    const review = { ...VALID, secondReadWords: 'the training cutoff' };
 
-    assert.deepEqual(reviewProblems(review, QUESTION), ['review.missingContext is string, not array']);
+    assert.deepEqual(reviewProblems(review, QUESTION), ['review.secondReadWords is string, not array']);
 });
 
 test('a finding with no recommendation and an unknown category is two problems', () => {
@@ -162,8 +137,14 @@ test('a keep verdict with a blocker finding is a problem', () => {
     assert.deepEqual(reviewProblems(review, QUESTION), ['review.verdict is keep, and a finding is a blocker']);
 });
 
-test('a keep verdict with a major finding is not a problem', () => {
+test('a keep verdict with a major finding is a problem', () => {
     const review = { ...VALID, findings: [FINDING] };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), ['review.verdict is keep, and a finding is a major']);
+});
+
+test('a keep verdict with a minor finding is not a problem', () => {
+    const review = { ...VALID, findings: [{ ...FINDING, severity: 'minor' }] };
 
     assert.deepEqual(reviewProblems(review, QUESTION), []);
 });
@@ -188,26 +169,51 @@ test('stated facts and prior knowledge do not fail the question, although the an
     assert.deepEqual(contextFailures(review), []);
 });
 
-test('a second answer that fits the scenario and is equally defensible fails the question', () => {
-    const review = { ...VALID, wrongAnswerConditions: [SECOND] };
+test('a second defensible answer fails the question', () => {
+    const review = { ...VALID, answerDefenses: defending(SECOND) };
 
     assert.deepEqual(contextFailures(review), [{
         reason: 'second-answer',
-        text: 'B: The two tests run at the same time.',
+        text: 'B: Two tests at the same time also give this failure.',
         resolvedBy: 'Say that the tests run one after the other.',
     }]);
 });
 
-test('an edge case outside the scenario does not fail the question', () => {
-    const review = { ...VALID, wrongAnswerConditions: [{ ...SECOND, fitsScenario: false }] };
+test('an edge case and a wrong answer do not fail the question', () => {
+    assert.deepEqual(contextFailures(VALID), []);
+});
+
+test('a question with no defensible answer fails, with the reason of the selected answer', () => {
+    const none = defense('D', 'wrong', { reason: 'Nothing says that the tests share data.', resolvedBy: 'Name the shared table.' });
+    const review = { ...VALID, answerDefenses: defending(none) };
+
+    assert.deepEqual(contextFailures(review), [
+        { reason: 'no-answer', text: 'D: Nothing says that the tests share data.', resolvedBy: 'Name the shared table.' },
+    ]);
+});
+
+test('a comparing word that nothing decides fails the question when it changes the answer', () => {
+    const review = { ...VALID, comparisons: [UNDECIDED] };
+
+    assert.deepEqual(contextFailures(review), [
+        { reason: 'comparison-undecided', text: 'most likely: how often each cause occurs', resolvedBy: 'Say what the log shows.' },
+    ]);
+});
+
+test('a comparing word that is stated, or that keeps the answer, does not fail the question', () => {
+    const review = { ...VALID, comparisons: [{ ...UNDECIDED, isStated: true }, { ...UNDECIDED, changesAnswer: false }] };
 
     assert.deepEqual(contextFailures(review), []);
 });
 
-test('a condition that fits but leaves the answer weaker does not fail the question', () => {
-    const review = { ...VALID, wrongAnswerConditions: [{ ...SECOND, equallyDefensible: false }] };
+test('a question with a comparing word and no comparison is a problem', () => {
+    assert.deepEqual(reviewProblems(VALID, COMPARING), ["review.comparisons is empty, and the question says 'most likely'"]);
+});
 
-    assert.deepEqual(contextFailures(review), []);
+test('a question with a comparing word and its comparison has no problem', () => {
+    const review = { ...VALID, comparisons: [{ ...UNDECIDED, isStated: true, resolvedBy: '' }] };
+
+    assert.deepEqual(reviewProblems(review, COMPARING), []);
 });
 
 test('a keep verdict on a question that fails for context is a problem', () => {
@@ -219,19 +225,23 @@ test('a keep verdict on a question that fails for context is a problem', () => {
 });
 
 test('a keep verdict with two defensible answers is a problem', () => {
-    const review = { ...VALID, defensibleAnswers: ['B', 'D'] };
+    const review = { ...VALID, answerDefenses: defending(SECOND) };
 
-    assert.deepEqual(reviewProblems(review, QUESTION), ['review.verdict is keep, and 2 answers are defensible']);
+    assert.deepEqual(reviewProblems(review, QUESTION), [
+        'review.verdict is keep, and the review fails for context: B: Two tests at the same time also give this failure.',
+    ]);
 });
 
 test('a keep verdict with no defensible answer is a problem', () => {
-    const review = { ...VALID, defensibleAnswers: [] };
+    const review = { ...VALID, answerDefenses: defending(defense('D', 'wrong', { resolvedBy: 'Name the shared table.' })) };
 
-    assert.deepEqual(reviewProblems(review, QUESTION), ['review.verdict is keep, and 0 answers are defensible']);
+    assert.deepEqual(reviewProblems(review, QUESTION), [
+        'review.verdict is keep, and the review fails for context: D: The facts decide on D.',
+    ]);
 });
 
 test('a reword verdict on a question that fails for context is not a problem', () => {
-    const review = { ...VALID, assumptions: [MISSING], wrongAnswerConditions: [SECOND], verdict: 'reword' };
+    const review = { ...VALID, assumptions: [MISSING], answerDefenses: defending(SECOND), comparisons: [UNDECIDED], verdict: 'reword' };
 
     assert.deepEqual(reviewProblems(review, QUESTION), []);
 });
@@ -253,29 +263,41 @@ test('a missing assumption with no information that resolves it is a problem', (
 });
 
 test('a second answer with no information that resolves it is a problem', () => {
-    const review = { ...VALID, wrongAnswerConditions: [{ ...SECOND, resolvedBy: '' }], verdict: 'reword' };
+    const review = { ...VALID, answerDefenses: defending({ ...SECOND, resolvedBy: '' }), verdict: 'reword' };
 
     assert.deepEqual(reviewProblems(review, QUESTION), [
-        "review names no information that resolves 'B: The two tests run at the same time.'",
+        "review names no information that resolves 'B: Two tests at the same time also give this failure.'",
     ]);
 });
 
-test('stated facts and edge cases need no information that resolves them', () => {
-    const review = {
-        ...VALID,
-        assumptions: [{ ...MISSING, kind: 'stated', resolvedBy: '' }],
-        wrongAnswerConditions: [{ ...SECOND, fitsScenario: false, resolvedBy: '' }],
-    };
+test('a stated fact needs no information that resolves it', () => {
+    const review = { ...VALID, assumptions: [{ ...MISSING, kind: 'stated', resolvedBy: '' }] };
 
     assert.deepEqual(reviewProblems(review, QUESTION), []);
 });
 
-test('a wrong-answer condition on the selected answer is a problem', () => {
-    const review = { ...VALID, wrongAnswerConditions: [{ ...SECOND, answer: 'D', fitsScenario: false }] };
+test('a review that defends three answers is a problem', () => {
+    const review = { ...VALID, answerDefenses: VALID.answerDefenses.slice(1) };
 
-    assert.deepEqual(reviewProblems(review, QUESTION), [
-        'review.wrongAnswerConditions names D, which is the selected answer',
-    ]);
+    assert.deepEqual(reviewProblems(review, QUESTION), ["review.answerDefenses defends 'B,C,D', not each of 'A,B,C,D' one time"]);
+});
+
+test('a selected answer that the review does not defend is a problem when it defends another', () => {
+    const review = { ...VALID, answerDefenses: defending(SECOND, defense('D')), verdict: 'reword' };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), ['review selects D, and it defends B']);
+});
+
+test('a strongest competitor that is the selected answer is a problem', () => {
+    const review = { ...VALID, strongestCompetitor: 'D' };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), ['review.strongestCompetitor is D, which is the selected answer']);
+});
+
+test('a defensible answer that contradicts the scenario is a problem', () => {
+    const review = { ...VALID, answerDefenses: defending({ ...SECOND, contradictsScenario: true }), verdict: 'reword' };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), ['review calls B defensible, and its assumptions contradict the scenario']);
 });
 
 test('a review that is null is a problem', () => {

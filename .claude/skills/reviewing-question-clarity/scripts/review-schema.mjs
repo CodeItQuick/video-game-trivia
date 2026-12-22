@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const PROMPT_VERSION = 'reviewer-brief-2';
+export const PROMPT_VERSION = 'reviewer-brief-4';
 export const LABELS = ['A', 'B', 'C', 'D'];
 // The nine requirements of docs/question-quality/precedence.md, in its order.
 export const CATEGORIES = [
@@ -20,6 +20,11 @@ export const CATEGORIES = [
 export const SEVERITIES = ['blocker', 'major', 'minor'];
 export const VERDICTS = ['keep', 'reword', 'replace', 'escalate'];
 export const ASSUMPTION_KINDS = ['stated', 'prior-knowledge', 'missing'];
+// How an answer stands under the given facts. `edge-case` is correct only in
+// circumstances that the scenario does not suggest.
+export const STANDINGS = ['defensible', 'edge-case', 'wrong'];
+// The words of rule E95.3 that need a stated basis for the comparison.
+const COMPARING = /\b(best|most likely|most effective|first)\b/i;
 export const PARTS = ['setup', 'question', 'answer A', 'answer B', 'answer C', 'answer D', 'answers'];
 
 const text = { type: 'string', minLength: 1 };
@@ -32,10 +37,19 @@ const assumption = {
     properties: { text, kind: { type: 'string', enum: ASSUMPTION_KINDS }, changesAnswer: flag, resolvedBy: maybeText },
 };
 const otherReading = { type: 'object', properties: { reading: text, answer: label, resolvedBy: text } };
-const wrongAnswerCondition = {
+const answerDefense = {
     type: 'object',
-    properties: { answer: label, circumstances: text, fitsScenario: flag, equallyDefensible: flag, resolvedBy: maybeText },
+    properties: {
+        answer: label,
+        argument: text,
+        assumptions: texts,
+        contradictsScenario: flag,
+        standing: { type: 'string', enum: STANDINGS },
+        reason: text,
+        resolvedBy: maybeText,
+    },
 };
+const comparison = { type: 'object', properties: { word: text, decidedBy: text, isStated: flag, changesAnswer: flag, resolvedBy: maybeText } };
 const finding = {
     type: 'object',
     properties: {
@@ -56,16 +70,16 @@ export const REVIEW_SCHEMA = {
         paraphrase: text,
         inferredObjective: text,
         givenInformation: texts,
-        missingContext: texts,
         explanationOnly: texts,
         selectedAnswer: label,
         selectedReason: text,
         confidence: { type: 'number', minimum: 0, maximum: 1 },
         answerableWithoutKnowledge: flag,
-        defensibleAnswers: { type: 'array', items: label },
         assumptions: { type: 'array', items: assumption },
         otherReadings: { type: 'array', items: otherReading },
-        wrongAnswerConditions: { type: 'array', items: wrongAnswerCondition },
+        answerDefenses: { type: 'array', items: answerDefense },
+        strongestCompetitor: label,
+        comparisons: { type: 'array', items: comparison },
         secondReadWords: texts,
         answerShownByForm: { type: 'string', enum: ['', ...LABELS] },
         findings: { type: 'array', items: finding },
@@ -92,19 +106,48 @@ export function schemaProblems(schema, value, at) {
     return [...missing, ...extra, ...inside];
 }
 
+/** The labels that a review defends as fully correct under the stated conditions. */
+export const defensibleAnswers = review => review.answerDefenses.filter(one => one.standing === 'defensible').map(one => one.answer);
+
 /**
- * The reasons that a review fails its question for context. QUIZ-1211. A missing
- * assumption fails it only when it changes the answer, and a wrong answer fails it
- * only when its circumstances fit the scenario and it is equally defensible.
+ * The reasons that a review fails its question. QUIZ-1211 and QUIZ-1223. A missing
+ * assumption or an undecided comparison fails it only when it changes the answer.
+ * Zero defensible answers fail it, and so does each one after the selected answer.
+ * An edge case does not.
  */
 export function contextFailures(review) {
     const missing = review.assumptions
         .filter(one => one.kind === 'missing' && one.changesAnswer)
         .map(one => ({ reason: 'assumption-missing', text: one.text, resolvedBy: one.resolvedBy }));
-    const secondAnswers = review.wrongAnswerConditions
-        .filter(one => one.fitsScenario && one.equallyDefensible)
-        .map(one => ({ reason: 'second-answer', text: `${one.answer}: ${one.circumstances}`, resolvedBy: one.resolvedBy }));
-    return [...missing, ...secondAnswers];
+    const undecided = review.comparisons
+        .filter(one => !one.isStated && one.changesAnswer)
+        .map(one => ({ reason: 'comparison-undecided', text: `${one.word}: ${one.decidedBy}`, resolvedBy: one.resolvedBy }));
+    const failsAsAnswer = defensibleAnswers(review).length === 0
+        ? one => one.answer === review.selectedAnswer
+        : one => one.standing === 'defensible' && one.answer !== review.selectedAnswer;
+    const reason = defensibleAnswers(review).length === 0 ? 'no-answer' : 'second-answer';
+    const answers = review.answerDefenses
+        .filter(failsAsAnswer)
+        .map(one => ({ reason, text: `${one.answer}: ${one.reason}`, resolvedBy: one.resolvedBy }));
+    return [...missing, ...undecided, ...answers];
+}
+
+/** The problems of the defense of each answer. QUIZ-1223. */
+function defenseProblems(review) {
+    const defended = review.answerDefenses.map(one => one.answer).sort();
+    if (defended.join() !== LABELS.join()) return [`review.answerDefenses defends '${defended.join()}', not each of '${LABELS.join()}' one time`];
+    const problems = [];
+    const defensible = defensibleAnswers(review);
+    if (defensible.length > 0 && !defensible.includes(review.selectedAnswer)) {
+        problems.push(`review selects ${review.selectedAnswer}, and it defends ${defensible.join(' and ')}`);
+    }
+    if (review.strongestCompetitor === review.selectedAnswer) {
+        problems.push(`review.strongestCompetitor is ${review.selectedAnswer}, which is the selected answer`);
+    }
+    for (const one of review.answerDefenses) {
+        if (one.standing === 'defensible' && one.contradictsScenario) problems.push(`review calls ${one.answer} defensible, and its assumptions contradict the scenario`);
+    }
+    return problems;
 }
 
 /** The problems of one review of one blind question. */
@@ -114,16 +157,13 @@ export function reviewProblems(review, blindQuestion) {
     if (review.questionKey !== blindQuestion.questionKey) {
         problems.push(`review.questionKey is '${review.questionKey}', and the question has '${blindQuestion.questionKey}'`);
     }
-    const hasBlocker = review.findings.some(one => one.severity === 'blocker');
-    if (review.verdict === 'keep' && hasBlocker) problems.push('review.verdict is keep, and a finding is a blocker');
+    problems.push(...defenseProblems(review));
+    const word = blindQuestion.question.match(COMPARING)?.[0];
+    if (word && review.comparisons.length === 0) problems.push(`review.comparisons is empty, and the question says '${word}'`);
+    const serious = review.findings.find(one => one.severity !== 'minor');
+    if (review.verdict === 'keep' && serious) problems.push(`review.verdict is keep, and a finding is a ${serious.severity}`);
     const failures = contextFailures(review);
     if (review.verdict === 'keep' && failures.length > 0) problems.push(`review.verdict is keep, and the review fails for context: ${failures[0].text}`);
-    if (review.verdict === 'keep' && review.defensibleAnswers.length !== 1) {
-        problems.push(`review.verdict is keep, and ${review.defensibleAnswers.length} answers are defensible`);
-    }
-    for (const one of review.wrongAnswerConditions) {
-        if (one.answer === review.selectedAnswer) problems.push(`review.wrongAnswerConditions names ${one.answer}, which is the selected answer`);
-    }
     const unresolved = [...failures, ...review.assumptions.filter(one => one.kind === 'missing' && !one.changesAnswer)]
         .filter(one => one.resolvedBy.trim() === '');
     problems.push(...unresolved.map(one => `review names no information that resolves '${one.text}'`));
